@@ -120,9 +120,6 @@ export const AssistantResponse = React.memo(function AssistantResponse({
       <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {streamAnnouncement}
       </span>
-      {((isStreaming && isLatestResponse) || isSettling) && (
-        <span className="assistant-response-glow" aria-hidden="true" />
-      )}
       <div className="assistant-response-content" aria-busy={isStreaming}>
         <MarkdownBlocks
           content={pacedContent}
@@ -287,7 +284,9 @@ function renderMarkdownLines({
       const tableNode = (
         <div
           key={`table-${startIndex}`}
-          className="assistant-markdown-table-layout @container w-full min-w-0"
+          className={`assistant-markdown-table-layout @container w-full min-w-0 ${
+            (header?.length ?? 0) >= 4 ? "chat-breakout-surface" : ""
+          }`}
         >
           <div
             className="assistant-table-region assistant-markdown-table assistant-markdown-table-frame"
@@ -297,19 +296,21 @@ function renderMarkdownLines({
           >
             <table
               style={{
-                tableLayout: "fixed",
+                tableLayout: (header?.length ?? 0) >= 4 ? "auto" : "fixed",
               }}
             >
               <caption className="sr-only">{(header ?? []).join("; ")}</caption>
-              <colgroup>
-                <col style={{ width: "26%" }} />
-                {(header ?? []).slice(1).map((cell, cellIndex) => (
-                  <col
-                    key={`${cell}-${cellIndex}`}
-                    style={{ width: `${74 / Math.max((header?.length ?? 1) - 1, 1)}%` }}
-                  />
-                ))}
-              </colgroup>
+              {(header?.length ?? 0) < 4 && (
+                <colgroup>
+                  <col style={{ width: "26%" }} />
+                  {(header ?? []).slice(1).map((cell, cellIndex) => (
+                    <col
+                      key={`${cell}-${cellIndex}`}
+                      style={{ width: `${74 / Math.max((header?.length ?? 1) - 1, 1)}%` }}
+                    />
+                  ))}
+                </colgroup>
+              )}
               <thead>
                 <tr>
                   {header?.map((cell, cellIndex) => (
@@ -672,6 +673,8 @@ const CompletedMarkdownBlockChunk = React.memo(function CompletedMarkdownBlockCh
   chunkText,
   startIndex,
   precedingParagraph,
+  isStreaming,
+  isMessageTail,
   navigationId,
   repairStatus,
   onSelectSuggestion,
@@ -682,6 +685,8 @@ const CompletedMarkdownBlockChunk = React.memo(function CompletedMarkdownBlockCh
   chunkText: string;
   startIndex: number;
   precedingParagraph: string;
+  isStreaming: boolean;
+  isMessageTail: boolean;
   navigationId: string;
   repairStatus: string | null;
   onSelectSuggestion?: ((prompt: string) => void) | undefined;
@@ -698,8 +703,8 @@ const CompletedMarkdownBlockChunk = React.memo(function CompletedMarkdownBlockCh
         lines: chunkText.split("\n"),
         lineOffset: startIndex,
         initialPrecedingParagraph: precedingParagraph,
-        isStreaming: true,
-        isMessageTail: false,
+        isStreaming,
+        isMessageTail,
         navigationId,
         repairStatus,
         onSelectSuggestion,
@@ -736,6 +741,10 @@ const MarkdownBlocks = React.memo(function MarkdownBlocks({
   interactiveUiStateScope?: InteractiveUiMessageScope;
 }) {
   const navigationId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const partitionCacheRef = useRef<{
+    lines: readonly string[];
+    partition: ReturnType<typeof partitionStreamingMarkdownLines>;
+  } | null>(null);
   if (!content.trim() && isStreaming) {
     return null;
   }
@@ -745,71 +754,25 @@ const MarkdownBlocks = React.memo(function MarkdownBlocks({
   const normalizedContent =
     content.includes("`") || content.includes("~") ? normalizeVisualFences(content) : content;
   const lines = normalizedContent.replace(/\r\n/g, "\n").split("\n");
+  const partition = partitionStreamingMarkdownLines(lines, partitionCacheRef.current ?? undefined);
+  partitionCacheRef.current = { lines, partition };
 
-  if (isStreaming) {
-    // Memoize already-closed top-level blocks during active streaming so each
-    // paced-text tick only re-parses and reconciles the trailing open tail.
-    const partition = partitionStreamingMarkdownLines(lines);
-    return (
-      <>
-        {partition.completedBlocks.map((block) => (
-          <CompletedMarkdownBlockChunk
-            key={`chunk-${block.startIndex}`}
-            chunkText={block.chunkText}
-            startIndex={block.startIndex}
-            precedingParagraph={block.precedingParagraph}
-            navigationId={navigationId}
-            repairStatus={repairStatus}
-            onSelectSuggestion={onSelectSuggestion}
-            onSaveRecommendationAsTask={onSaveRecommendationAsTask}
-            onAnnotateCodeLines={onAnnotateCodeLines}
-            interactiveUiStateScope={interactiveUiStateScope}
-          />
-        ))}
-        {partition.tailStartIndex < lines.length
-          ? renderMarkdownLines({
-              lines: lines.slice(partition.tailStartIndex),
-              lineOffset: partition.tailStartIndex,
-              initialPrecedingParagraph: partition.tailPrecedingParagraph,
-              isStreaming: true,
-              isMessageTail: true,
-              navigationId,
-              repairStatus,
-              onSelectSuggestion,
-              onSaveRecommendationAsTask,
-              onAnnotateCodeLines,
-              interactiveUiStateScope,
-            })
-          : null}
-      </>
-    );
-  }
-
-  const sectionHeadings = collectMarkdownSectionHeadings(lines);
+  const sectionHeadings = isStreaming ? [] : collectMarkdownSectionHeadings(lines);
   const sectionIds = new Map(
     sectionHeadings.map((heading) => [
       heading.line,
       `assistant-section-${navigationId}-${heading.line}`,
     ])
   );
-  const allBlocks = renderMarkdownLines({
-    lines,
-    lineOffset: 0,
-    initialPrecedingParagraph: "",
-    isStreaming: false,
-    isMessageTail: true,
-    navigationId,
-    repairStatus,
-    onSelectSuggestion,
-    onSaveRecommendationAsTask,
-    onAnnotateCodeLines,
-    interactiveUiStateScope,
-  });
+  const tailText =
+    partition.tailStartIndex < lines.length
+      ? lines.slice(partition.tailStartIndex).join("\n")
+      : null;
 
   return (
     <>
       {sectionHeadings.length >= 4 && (
-        <details className="assistant-answer-navigation">
+        <details key="assistant-section-nav" className="assistant-answer-navigation">
           <summary>Jump to a section</summary>
           <nav aria-label="Sections in this answer">
             {sectionHeadings.map((heading) => (
@@ -845,7 +808,38 @@ const MarkdownBlocks = React.memo(function MarkdownBlocks({
           </nav>
         </details>
       )}
-      {allBlocks}
+      {partition.completedBlocks.map((block) => (
+        <CompletedMarkdownBlockChunk
+          key={`chunk-${block.startIndex}`}
+          chunkText={block.chunkText}
+          startIndex={block.startIndex}
+          precedingParagraph={block.precedingParagraph}
+          isStreaming={false}
+          isMessageTail={false}
+          navigationId={navigationId}
+          repairStatus={repairStatus}
+          onSelectSuggestion={onSelectSuggestion}
+          onSaveRecommendationAsTask={onSaveRecommendationAsTask}
+          onAnnotateCodeLines={onAnnotateCodeLines}
+          interactiveUiStateScope={interactiveUiStateScope}
+        />
+      ))}
+      {tailText !== null ? (
+        <CompletedMarkdownBlockChunk
+          key={`chunk-${partition.tailStartIndex}`}
+          chunkText={tailText}
+          startIndex={partition.tailStartIndex}
+          precedingParagraph={partition.tailPrecedingParagraph}
+          isStreaming={isStreaming}
+          isMessageTail={true}
+          navigationId={navigationId}
+          repairStatus={repairStatus}
+          onSelectSuggestion={onSelectSuggestion}
+          onSaveRecommendationAsTask={onSaveRecommendationAsTask}
+          onAnnotateCodeLines={onAnnotateCodeLines}
+          interactiveUiStateScope={interactiveUiStateScope}
+        />
+      ) : null}
     </>
   );
 });
@@ -1011,7 +1005,7 @@ function renderVisualOrCodeBlock({
             <summary className="w-fit cursor-pointer font-medium underline underline-offset-4">
               Inspect partial diagram source
             </summary>
-            <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-white/80 px-3 py-2 font-mono text-[11px] leading-5 text-neutral-700">
+            <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-[var(--surface-raised,#fafafa)] px-3 py-2 font-mono text-[11px] leading-5 text-[var(--text-weak,#5c5c5c)]">
               <code>{code}</code>
             </pre>
           </details>
@@ -1040,7 +1034,7 @@ function renderVisualOrCodeBlock({
         <LazyMermaidRenderer
           chart={classification.chart}
           title={classification.title}
-          isStreaming={isStreaming}
+          isStreaming={!isFenceClosed && isStreaming}
           answerContext={answerContext}
         />
       </React.Suspense>
@@ -1072,7 +1066,7 @@ function renderVisualOrCodeBlock({
             <summary className="w-fit cursor-pointer font-medium underline underline-offset-4">
               Inspect partial visual source
             </summary>
-            <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-white/80 px-3 py-2 font-mono text-[11px] leading-5 text-neutral-700">
+            <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-[var(--surface-raised,#fafafa)] px-3 py-2 font-mono text-[11px] leading-5 text-[var(--text-weak,#5c5c5c)]">
               <code>{code}</code>
             </pre>
           </details>
@@ -1085,7 +1079,7 @@ function renderVisualOrCodeBlock({
         <div
           key={`svg-${startIndex}`}
           data-testid="chat-inline-svg-visual"
-          className="my-4 w-full min-w-0 overflow-x-auto rounded-xl border border-neutral-200/80 bg-white p-4 [&>svg]:mx-auto [&>svg]:block [&>svg]:h-auto [&>svg]:max-w-full"
+          className="chat-breakout-surface my-4 min-w-0 overflow-x-auto rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] p-4 [&>svg]:mx-auto [&>svg]:block [&>svg]:h-auto [&>svg]:max-w-full"
           dangerouslySetInnerHTML={{ __html: safeSvg }}
         />
       );
@@ -1117,7 +1111,7 @@ function renderVisualOrCodeBlock({
             <summary className="w-fit cursor-pointer font-medium underline underline-offset-4">
               Inspect partial visual data
             </summary>
-            <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-white/80 px-3 py-2 font-mono text-[11px] leading-5 text-neutral-700">
+            <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-[var(--surface-raised,#fafafa)] px-3 py-2 font-mono text-[11px] leading-5 text-[var(--text-weak,#5c5c5c)]">
               <code>{code}</code>
             </pre>
           </details>

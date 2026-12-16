@@ -137,6 +137,9 @@ export const ChatRequestSchema = z.object({
   effort: z.enum(["Low", "Medium", "High", "Extra", "Max"]).optional(),
   promptTier: z.enum(["full", "voice"]).optional(),
   swarmMode: z.enum(["auto", "swarm", "off", "plan"]).optional(),
+  sideQuestion: z.boolean().optional(),
+  goalMode: z.boolean().optional(),
+  compactFocus: z.string().trim().min(1).max(1_000).optional(),
   teamPresetId: z.string().uuid().optional(),
   // Per-request consent. The destination must match the saved credential exactly.
   approvedFallbacks: z
@@ -1491,6 +1494,7 @@ export const ScheduledTaskInputSchema = z
     effort: z.enum(["Low", "Medium", "High"]).default("Medium"),
     notifications: z.enum(["Important updates", "Failed runs only"]).default("Important updates"),
     startInNewChat: z.boolean().default(false),
+    conversationId: z.string().trim().min(1).max(200).nullable().optional(),
     apiKey: z
       .string()
       .trim()

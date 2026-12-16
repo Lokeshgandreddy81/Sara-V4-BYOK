@@ -91,6 +91,7 @@ export interface ChatConversation {
   isScheduled?: boolean;
   isPinned?: boolean;
   isArchived?: boolean;
+  isSideQuestion?: boolean;
   checkpoint?: { summary: string; coveredThroughSequence: number; createdAt: number } | null;
   messages: ChatMessage[];
 }

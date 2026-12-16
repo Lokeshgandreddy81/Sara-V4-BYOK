@@ -31,14 +31,14 @@ export const EducationalTableRenderer: React.FC<EducationalTableRendererProps> =
   const [viewMode, setViewMode] = useState<"table" | "cards">("table");
 
   return (
-    <section className="@container my-5 w-full rounded-2xl border border-neutral-200/80 bg-transparent p-5 sm:p-6 shadow-2xs space-y-4 text-neutral-800 assistant-educational-table">
+    <section className="@container my-5 w-full rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-transparent p-5 sm:p-6 shadow-2xs space-y-4 text-[var(--text-strong,#161616)] assistant-educational-table">
       <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-        <h3 className="font-serif text-base font-normal tracking-tight text-neutral-900">
+        <h3 className="font-serif text-base font-normal tracking-tight text-[var(--text-strong,#161616)]">
           {typeof title === "string" && title.trim() ? title : "Comparison table"}
         </h3>
 
         <div
-          className="flex items-center rounded-full bg-neutral-100 p-0.5 text-[11px] font-medium text-neutral-600 shrink-0 border-0"
+          className="flex items-center rounded-full bg-[var(--surface-inset,#f2f2f2)] p-0.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] shrink-0 border-0"
           role="group"
           aria-label="View mode"
         >
@@ -80,7 +80,7 @@ export const EducationalTableRenderer: React.FC<EducationalTableRendererProps> =
             <table
               className="w-full border-collapse text-left text-sm"
               style={{
-                tableLayout: "fixed",
+                tableLayout: columns.length >= 4 ? "auto" : "fixed",
               }}
             >
               <colgroup>

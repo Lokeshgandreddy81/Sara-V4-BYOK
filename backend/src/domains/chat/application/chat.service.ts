@@ -301,6 +301,111 @@ Produce a clear, structured, actionable plan covering:
 3. Key trade-offs, risks, and verification checks
 End by asking the user for approval before switching out of Plan mode to implement.`;
 
+const SIDE_QUESTION_SYSTEM_INSTRUCTION = `SIDE QUESTION MODE ACTIVE (/btw · READ-ONLY):
+You are answering a quick /btw side question branched from the main conversation.
+Answer concisely and directly using read-only inspection only — do NOT modify files, run mutating commands, spawn subagents/workflows, or derail the main conversation's task.`;
+
+const GOAL_MODE_SYSTEM_INSTRUCTION = `GOAL MODE ACTIVE (/goal · AUTONOMOUS LONG-HORIZON EXECUTION):
+Work continuously through every step required to achieve the user's goal end-to-end without stopping for routine intermediate check-ins.
+Before concluding, independently verify the full result (run tests, typecheck, build, or live checks as applicable) and confirm every acceptance criterion is satisfied.`;
+
+const BROWSER_MODE_SYSTEM_INSTRUCTION = `BROWSER MODE ACTIVE (/browser):
+Use the built-in "browser" subagent (via invoke_subagent with type "browser") to open pages, inspect UI state, click/type, and verify web behavior.`;
+
+const GRILL_ME_SYSTEM_INSTRUCTION = `GRILL-ME MODE ACTIVE (/grill-me · READ-ONLY ALIGNMENT):
+Interview the user ONE focused question at a time to resolve requirements, design decisions, and edge cases before planning or writing code.
+For every question, include a clear recommended answer the user can accept, modify, or reject. Do NOT modify files or dump a multi-question list at once.`;
+
+const LEARN_MODE_SYSTEM_INSTRUCTION = `LEARN MODE ACTIVE (/learn · DISTILL REUSABLE GUIDANCE):
+Distill the user's correction, bug fix, or preferred workflow from this conversation into a concise, reusable rule or skill draft (when to apply, exact steps/constraints, and pitfalls to avoid). Present the draft clearly so the user can review and save it to Custom Instructions or Skills.`;
+
+const BOOST_MODE_SYSTEM_INSTRUCTION = `BOOST MODE ACTIVE (/boost · DEEP REASONING & RIGOROUS VERIFICATION):
+Think deeply from first principles, explore edge cases and multiple perspectives, delegate independent research/verification angles when helpful, and rigorously verify every claim, test, and build before concluding.`;
+
+function isLearnRequest(latestUserMessage: string): boolean {
+  const trimmed = latestUserMessage.trim();
+  return (
+    /^\/learn(?:\s|$)/i.test(trimmed) ||
+    /^Save this correction or setup as reusable guidance for future tasks:/i.test(trimmed)
+  );
+}
+
+function isBoostRequest(latestUserMessage: string): boolean {
+  const trimmed = latestUserMessage.trim();
+  return (
+    /^\/boost(?:\s|$)/i.test(trimmed) ||
+    /^Think deeply, plan strategically, and rigorously verify every step before concluding:/i.test(
+      trimmed
+    )
+  );
+}
+
+function isGrillMeRequest(latestUserMessage: string): boolean {
+  const trimmed = latestUserMessage.trim();
+  return (
+    /^\/grill-me(?:\s|$)/i.test(trimmed) ||
+    /^Interview me with focused questions to align on requirements and edge cases before planning:/i.test(
+      trimmed
+    )
+  );
+}
+
+function isTeamworkRequest(latestUserMessage: string): boolean {
+  const trimmed = latestUserMessage.trim();
+  return (
+    /^\/teamwork(?:\s|$)/i.test(trimmed) ||
+    /^Coordinate a multi-agent team to divide and verify this task in parallel:/i.test(trimmed)
+  );
+}
+
+function isReviewOrDiffRequest(latestUserMessage: string): boolean {
+  const trimmed = latestUserMessage.trim();
+  return (
+    /^\/(?:review|diff)(?:\s|$)/i.test(trimmed) ||
+    /^Review the recent changes for bugs, edge cases, security issues, and code quality:/i.test(
+      trimmed
+    ) ||
+    /^Summarize and inspect all recent file changes and patches:/i.test(trimmed)
+  );
+}
+
+function isGoalPrompt(latestUserMessage: string): boolean {
+  const trimmed = latestUserMessage.trim();
+  return (
+    /^\/goal(?:\s|$)/i.test(trimmed) ||
+    /^Run autonomously and verify each step until this goal is completely finished:/i.test(trimmed)
+  );
+}
+
+function isPlanRequest(payload: ChatRequest, latestUserMessage: string): boolean {
+  const trimmed = latestUserMessage.trim();
+  if (
+    isGoalPrompt(trimmed) ||
+    isBrowserRequest(trimmed) ||
+    isTeamworkRequest(trimmed) ||
+    isBoostRequest(trimmed)
+  ) {
+    return false;
+  }
+  return (
+    payload.swarmMode === "plan" ||
+    isGrillMeRequest(trimmed) ||
+    isReviewOrDiffRequest(trimmed) ||
+    /^\/plan(?:\s|$)/i.test(trimmed) ||
+    /^Create a step-by-step plan with checkpoints and wait for approval before executing:/i.test(
+      trimmed
+    )
+  );
+}
+
+function isBrowserRequest(latestUserMessage: string): boolean {
+  const trimmed = latestUserMessage.trim();
+  return (
+    /^\/browser(?:\s|$)/i.test(trimmed) ||
+    /^Use web\/browser tools to complete this task:/i.test(trimmed)
+  );
+}
+
 async function runAnthropicSkillsToolLoop(params: {
   upstreamModelId: string;
   modelId: ChatRequest["model"];
@@ -723,6 +828,21 @@ async function runAnthropicSkillsToolLoop(params: {
       ? Math.min(modelMeta.maxOutputTokens ?? 16_384, 16_384)
       : undefined;
 
+    let lastReasoningProgressAt = 0;
+    const onReasoningDelta = params.options.onProgress
+      ? (delta: string) => {
+          const now = Date.now();
+          if (now - lastReasoningProgressAt < 400) return;
+          lastReasoningProgressAt = now;
+          const snippet = delta.replace(/\s+/g, " ").trim().slice(0, 80);
+          params.options.onProgress?.({
+            type: "status",
+            summary: snippet ? `Thinking: ${snippet}` : "Thinking...",
+            kind: "step",
+          });
+        }
+      : undefined;
+
     const loopResult = await runProviderToolLoop({
       adapter: primaryAdapter,
       messages: params.messages,
@@ -733,6 +853,7 @@ async function runAnthropicSkillsToolLoop(params: {
       stream: Boolean(params.onDelta),
       ...(preloadSkills.length ? { preloadSkills } : {}),
       ...(params.onDelta ? { onDelta: params.onDelta } : {}),
+      ...(onReasoningDelta ? { onReasoningDelta } : {}),
       ...(params.sandboxPaths?.workspaceDir
         ? { workspaceDir: params.sandboxPaths.workspaceDir }
         : {}),
@@ -1126,6 +1247,12 @@ export function buildCompositeSystemInstruction(params: {
   adaptiveUiEnabled?: boolean;
   adaptiveUiMode?: "full" | "progressive" | undefined;
   planMode?: boolean | undefined;
+  sideQuestion?: boolean | undefined;
+  goalMode?: boolean | undefined;
+  browserMode?: boolean | undefined;
+  grillMeMode?: boolean | undefined;
+  learnMode?: boolean | undefined;
+  boostMode?: boolean | undefined;
 }): string {
   const isVoice = params.promptTier === "voice";
   const adaptiveUiSection =
@@ -1141,7 +1268,21 @@ export function buildCompositeSystemInstruction(params: {
     !isVoice ? params.teamPresetSection : null,
     // Preferences stay below governing prompts and tool/form contracts.
     params.customInstructionsSection,
-    !isVoice && params.planMode ? PLAN_MODE_SYSTEM_INSTRUCTION : null,
+    !isVoice && params.sideQuestion
+      ? SIDE_QUESTION_SYSTEM_INSTRUCTION
+      : !isVoice && params.grillMeMode
+        ? GRILL_ME_SYSTEM_INSTRUCTION
+        : !isVoice && params.planMode
+          ? PLAN_MODE_SYSTEM_INSTRUCTION
+          : !isVoice && params.goalMode
+            ? GOAL_MODE_SYSTEM_INSTRUCTION
+            : !isVoice && params.browserMode
+              ? BROWSER_MODE_SYSTEM_INSTRUCTION
+              : !isVoice && params.learnMode
+                ? LEARN_MODE_SYSTEM_INSTRUCTION
+                : !isVoice && params.boostMode
+                  ? BOOST_MODE_SYSTEM_INSTRUCTION
+                  : null,
     isVoice ? null : RESPONSE_TASK_PLAN_INSTRUCTION,
     adaptiveUiSection,
   ]
@@ -1262,19 +1403,38 @@ async function prepareTurnExecution(
       Boolean(options?.injectedApiKey) &&
       supportsSwarmTools(effectiveProvider) &&
       (conversationSkills.length > 0 || isMultiagentToolsEnabled());
-    const isPlanMode = payload.swarmMode === "plan";
+    const isPlanMode = isPlanRequest(payload, latestUserMessage);
+    const isGrillMeMode = isGrillMeRequest(latestUserMessage);
+    const isBrowserMode = isBrowserRequest(latestUserMessage);
+    const isTeamworkMode = isTeamworkRequest(latestUserMessage);
+    const isLearnMode = isLearnRequest(latestUserMessage);
+    const isBoostMode = isBoostRequest(latestUserMessage);
+    const isSideQuestion = Boolean(payload.sideQuestion);
+    const isGoalMode =
+      !isSideQuestion &&
+      !isPlanMode &&
+      (Boolean(payload.goalMode) ||
+        /^Run autonomously and verify each step until this goal is completely finished:/i.test(
+          latestUserMessage.trim()
+        ) ||
+        /^\/goal(?:\s|$)/i.test(latestUserMessage.trim()));
+    const isReadOnlyMode = isPlanMode || isSideQuestion;
     const unifiedOrchestratorDefault =
       process.env["SARA_UNIFIED_ORCHESTRATOR"]?.trim().toLowerCase() !== "false";
     const explicitSwarmOverride =
-      payload.swarmMode === "swarm" || /(?:^|\s)\/swarm(?:\s|$)/i.test(latestUserMessage);
+      !isSideQuestion &&
+      (payload.swarmMode === "swarm" ||
+        isTeamworkMode ||
+        /(?:^|\s)\/(?:swarm|teamwork)(?:\s|$)/i.test(latestUserMessage));
     const preferUnifiedToolLoop =
       canRunPrimaryToolLoop &&
-      !/(?:^|\s)\/swarm(?:\s|$)/i.test(latestUserMessage) &&
+      !/(?:^|\s)\/(?:swarm|teamwork)(?:\s|$)/i.test(latestUserMessage) &&
+      !isTeamworkMode &&
       (explicitlyPrefersUnifiedTools(latestUserMessage) ||
         (!explicitSwarmOverride &&
-          (unifiedOrchestratorDefault || isPlanMode || conversationSkills.length > 0)));
+          (unifiedOrchestratorDefault || isReadOnlyMode || conversationSkills.length > 0)));
     const bypassedDynamicLead =
-      isPlanMode ||
+      isReadOnlyMode ||
       preferUnifiedToolLoop ||
       (isDynamicLeadEnabled() &&
         shouldBypassDynamicLead({
@@ -1314,7 +1474,13 @@ async function prepareTurnExecution(
       promptTier,
       adaptiveUiEnabled: isAdaptiveUiOn,
       adaptiveUiMode: useProgressiveAdaptiveUi ? "progressive" : "full",
-      planMode: isPlanMode,
+      planMode: isReadOnlyMode,
+      sideQuestion: isSideQuestion,
+      goalMode: isGoalMode,
+      browserMode: isBrowserMode && !isReadOnlyMode,
+      grillMeMode: isGrillMeMode && !isSideQuestion,
+      learnMode: isLearnMode && !isSideQuestion,
+      boostMode: isBoostMode && !isReadOnlyMode,
     });
 
     return {
@@ -1473,9 +1639,16 @@ export async function processChat(
         ...(skillAgents?.length ? { skillAgents } : {}),
         options: options ?? {},
         includeLoadUiSchemaTool: useProgressiveAdaptiveUi,
-        planMode: isPlanMode,
-        directMode: payload.swarmMode === "off",
+        planMode:
+          isPlanRequest(payload, payload.messages.at(-1)?.content ?? "") ||
+          Boolean(payload.sideQuestion),
+        directMode:
+          payload.swarmMode === "off" &&
+          !isBrowserRequest(payload.messages.at(-1)?.content ?? "") &&
+          !isTeamworkRequest(payload.messages.at(-1)?.content ?? "") &&
+          !isBoostRequest(payload.messages.at(-1)?.content ?? ""),
         documents: attachedDocuments(payload),
+        ...(payload.goalMode ? { maxIterations: 40 } : {}),
       });
       const strippedText = stripChatProgressMetadata(loopResult.finalText);
       const skipPresentationOnClarification =
@@ -1720,9 +1893,16 @@ export async function processChatStream(
         includeSteering: true,
         onDelta: progressHandler.push,
         includeLoadUiSchemaTool: useProgressiveAdaptiveUi,
-        planMode: isPlanMode,
-        directMode: payload.swarmMode === "off",
+        planMode:
+          isPlanRequest(payload, payload.messages.at(-1)?.content ?? "") ||
+          Boolean(payload.sideQuestion),
+        directMode:
+          payload.swarmMode === "off" &&
+          !isBrowserRequest(payload.messages.at(-1)?.content ?? "") &&
+          !isTeamworkRequest(payload.messages.at(-1)?.content ?? "") &&
+          !isBoostRequest(payload.messages.at(-1)?.content ?? ""),
         documents: attachedDocuments(payload),
+        ...(payload.goalMode ? { maxIterations: 40 } : {}),
       });
       if (!("streamedDelta" in loopResult && loopResult.streamedDelta) && loopResult.finalText) {
         progressHandler.push(loopResult.finalText);
@@ -1732,6 +1912,16 @@ export async function processChatStream(
       const skipPresentationOnClarification =
         !rawContent.trim() &&
         Boolean("awaitingClarification" in loopResult && loopResult.awaitingClarification);
+      if (
+        !skipPresentationOnClarification &&
+        (rawContent.includes("```") || rawContent.includes("<sara"))
+      ) {
+        options?.onProgress?.({
+          type: "status",
+          summary: "Finalizing presentation...",
+          kind: "step",
+        });
+      }
       const content = skipPresentationOnClarification
         ? ""
         : await finalizeChatPresentation(

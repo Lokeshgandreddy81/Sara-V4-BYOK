@@ -189,13 +189,6 @@ test.describe("Slash Commands Popover & Execution", () => {
       expectedPreserved?: string;
     }> = [
       {
-        command: "/btw",
-        input: "main task /btw quick check",
-        cursorAt: "main task /btw".length,
-        expectedPrefix: "Quick side question (keep the main thread focused):\n",
-        expectedPreserved: "main task  quick check",
-      },
-      {
         command: "/goal",
         input: "ship release /goal",
         expectedPrefix:
@@ -252,6 +245,13 @@ test.describe("Slash Commands Popover & Execution", () => {
         expect(value).toContain(entry.expectedPreserved);
       }
     }
+
+    await composer.fill("/btw");
+    await expect(menu).toBeVisible();
+    await menu.getByRole("option").filter({ hasText: "/btw" }).first().click();
+    await expect(menu).toHaveCount(0);
+    await expect(composer).toHaveValue("");
+    await expect(page.getByTestId("branched-chat-side-pane")).toBeVisible();
   });
 
   test("selecting /plan switches to Plan mode, /teamwork switches to Swarm mode, and /clear clears draft", async ({

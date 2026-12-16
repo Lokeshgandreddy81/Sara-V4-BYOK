@@ -27,7 +27,7 @@ export const ComparisonTableSurface: React.FC<{
 }> = ({ data, userId = null, onSelectSuggestion, onSaveRecommendationAsTask }) => {
   if (resolveComparisonTableSurface(data, isIntelligentUiV1Enabled()) === "legacy") {
     return (
-      <div className="space-y-3">
+      <div className="chat-breakout-surface space-y-3">
         <EducationalTableRenderer data={data} />
         <RecommendationTaskAction
           recommendation={data.recommendation}
@@ -40,7 +40,7 @@ export const ComparisonTableSurface: React.FC<{
   const initialData = comparisonPayloadToWorkspace(data);
   if (!initialData) {
     return (
-      <div className="space-y-3">
+      <div className="chat-breakout-surface space-y-3">
         <EducationalTableRenderer data={data} />
         <RecommendationTaskAction
           recommendation={data.recommendation}
@@ -51,7 +51,7 @@ export const ComparisonTableSurface: React.FC<{
   }
 
   return (
-    <div className="space-y-3">
+    <div className="chat-breakout-surface space-y-3">
       <ComparisonWorkspaceProvider initialData={initialData}>
         <WorkspaceWithTextSwitch
           data={initialData}
@@ -100,7 +100,7 @@ const WorkspaceWithTextSwitch: React.FC<{
       <button
         type="button"
         aria-pressed={showText}
-        className="inline-flex items-center gap-2 rounded-lg bg-neutral-100 px-3 py-2 text-sm font-semibold text-neutral-700 transition-colors hover:bg-neutral-200 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2"
+        className="inline-flex items-center gap-2 rounded-lg bg-[var(--surface-inset,#f2f2f2)] px-3 py-2 text-sm font-semibold text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-raised,#e5e5e5)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2"
         onClick={() => setShowText((current) => !current)}
       >
         <ArrowLeftRight size={14} strokeWidth={2} aria-hidden="true" />

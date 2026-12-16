@@ -115,6 +115,13 @@ export const ChatWindowModals: React.FC<ChatWindowModalsProps> = React.memo(
             isOpen={scheduleModalOpen}
             onClose={onCloseScheduleModal}
             userId={userId}
+            conversationId={
+              activeConversationId &&
+              !activeConversationId.startsWith("draft:") &&
+              !activeConversationId.startsWith("temp:")
+                ? activeConversationId
+                : null
+            }
             initialPrompt={scheduleInitialPrompt}
             selectedModel={selectedModel}
             onOpenScheduledTab={onOpenScheduledTab}

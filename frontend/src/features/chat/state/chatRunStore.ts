@@ -59,11 +59,13 @@ export type StartChatRunResult =
   | { ok: false; reason: "capacity" | "already_active" | "identity_mismatch" };
 
 export const MAX_CONCURRENT_CLIENT_STREAMS = 3;
+export const MAX_SETTLED_RUNS = 20;
 
 export class ChatRunStore {
   private readonly runs = new Map<string, ActiveConversationRun>();
   private readonly aliases = new Map<string, string>();
   private readonly listeners = new Set<() => void>();
+  private readonly contentListeners = new Set<() => void>();
   private snapshot: readonly ActiveConversationRun[] = [];
   private identity: string | null | undefined;
   private identityController = new AbortController();
@@ -73,7 +75,15 @@ export class ChatRunStore {
     return () => this.listeners.delete(listener);
   };
 
+  subscribeContent = (listener: () => void): (() => void) => {
+    this.contentListeners.add(listener);
+    return () => this.contentListeners.delete(listener);
+  };
+
   getSnapshot = (): readonly ActiveConversationRun[] => this.snapshot;
+
+  getStreamingContent = (runKey: string): string =>
+    this.runs.get(this.resolveKey(runKey))?.streamingContent ?? "";
 
   getRun(runKey: string): ActiveConversationRun | undefined {
     return this.runs.get(this.resolveKey(runKey));
@@ -171,10 +181,15 @@ export class ChatRunStore {
 
   appendContent(runKey: string, delta: string): boolean {
     if (!delta) return false;
-    return this.updateRun(runKey, (run) => ({
-      ...run,
-      streamingContent: run.streamingContent + delta,
-    }));
+    const resolvedRunKey = this.resolveKey(runKey);
+    const current = this.runs.get(resolvedRunKey);
+    if (!current || current.status !== "streaming") return false;
+    this.runs.set(resolvedRunKey, {
+      ...current,
+      streamingContent: current.streamingContent + delta,
+    });
+    this.publishContent();
+    return true;
   }
 
   updateElapsed(runKey: string, now = Date.now()): boolean {
@@ -254,6 +269,7 @@ export class ChatRunStore {
     const run = this.runs.get(resolvedRunKey);
     if (!run || run.streamSettled) return false;
     this.runs.set(resolvedRunKey, { ...run, streamSettled: true });
+    this.pruneSettledRuns();
     this.publish();
     return true;
   }
@@ -431,6 +447,24 @@ export class ChatRunStore {
     return [...this.runs.values()].filter((run) => !run.streamSettled).length;
   }
 
+  private pruneSettledRuns(): void {
+    const settledKeys: string[] = [];
+    for (const [key, run] of this.runs) {
+      if (run.streamSettled) settledKeys.push(key);
+    }
+    if (settledKeys.length <= MAX_SETTLED_RUNS) return;
+    const evictCount = settledKeys.length - MAX_SETTLED_RUNS;
+    const evicted = new Set(settledKeys.slice(0, evictCount));
+    for (const key of evicted) {
+      this.runs.delete(key);
+    }
+    for (const [alias, target] of this.aliases) {
+      if (evicted.has(this.resolveKey(target))) {
+        this.aliases.delete(alias);
+      }
+    }
+  }
+
   private resolveKey(runKey: string): string {
     let resolved = runKey;
     const visited = new Set<string>();
@@ -441,9 +475,14 @@ export class ChatRunStore {
     return resolved;
   }
 
+  private publishContent(): void {
+    for (const listener of this.contentListeners) listener();
+  }
+
   private publish(): void {
     this.snapshot = [...this.runs.values()];
     for (const listener of this.listeners) listener();
+    this.publishContent();
   }
 }
 

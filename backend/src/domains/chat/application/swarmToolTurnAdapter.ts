@@ -37,6 +37,7 @@ export interface SwarmToolTurnResult {
 
 export type SwarmToolStreamEvent =
   | { type: "text_delta"; delta: string }
+  | { type: "reasoning_delta"; delta: string }
   | { type: "tool_call_start"; id: string; name: string }
   | { type: "tool_call_ready"; toolCall: SwarmToolCall }
   | { type: "usage"; usage: NonNullable<SwarmToolTurnResult["usage"]> }

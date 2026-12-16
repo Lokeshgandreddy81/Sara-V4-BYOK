@@ -195,3 +195,35 @@ test("progress rehydration resends retained progress before the cursor but never
   handle.finish();
   clearInMemoryReplaysForTest();
 });
+
+test("coalesces adjacent token events beyond 1500 events without dropping middle text", () => {
+  const runId = `replay-coalesce-${Date.now()}`;
+  const handle = createChatStreamReplay({ runId, ownerId: "user-1" });
+  const expectedChunks: string[] = [];
+  for (let i = 0; i < 2_000; i += 1) {
+    if (i % 500 === 0) {
+      handle.record("progress", { type: "swarm_phase", phase: `p-${i}` });
+    }
+    const chunk = `[${i}]`;
+    expectedChunks.push(chunk);
+    handle.record("token", { delta: chunk });
+  }
+  handle.finish();
+
+  const sub = subscribeChatStreamReplay({
+    runId,
+    ownerId: "user-1",
+    lastEventId: 0,
+    onEvent: () => undefined,
+  });
+  assert.equal(sub.status, "ok");
+  if (sub.status === "ok") {
+    assert.ok(sub.replayed.length <= 1_500);
+    const reconstructed = sub.replayed
+      .filter((item) => item.event === "token")
+      .map((item) => (item.data as { delta: string }).delta)
+      .join("");
+    assert.equal(reconstructed, expectedChunks.join(""));
+  }
+  clearInMemoryReplaysForTest();
+});

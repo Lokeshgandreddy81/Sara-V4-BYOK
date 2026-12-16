@@ -13,6 +13,7 @@ interface QuickScheduleModalProps {
   isOpen: boolean;
   onClose: () => void;
   userId?: string | null;
+  conversationId?: string | null;
   initialPrompt?: string;
   selectedModel: string;
   onOpenScheduledTab?: () => void;
@@ -22,6 +23,7 @@ export const QuickScheduleModal: React.FC<QuickScheduleModalProps> = ({
   isOpen,
   onClose,
   userId,
+  conversationId = null,
   initialPrompt = "",
   selectedModel,
   onOpenScheduledTab,
@@ -30,6 +32,7 @@ export const QuickScheduleModal: React.FC<QuickScheduleModalProps> = ({
   const [prompt, setPrompt] = useState(initialPrompt);
   const [frequency, setFrequency] = useState<TaskFrequency>("daily");
   const [time, setTime] = useState("09:00");
+  const [runInCurrentChat, setRunInCurrentChat] = useState(Boolean(conversationId));
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState<"active" | "paused" | null>(null);
   const [error, setError] = useState("");
@@ -47,7 +50,8 @@ export const QuickScheduleModal: React.FC<QuickScheduleModalProps> = ({
     setSaved(null);
     setError("");
     setNeedsSavedKey(false);
-  }, [isOpen, initialPrompt]);
+    setRunInCurrentChat(Boolean(conversationId));
+  }, [isOpen, initialPrompt, conversationId]);
 
   if (!isOpen) return null;
 
@@ -87,7 +91,8 @@ export const QuickScheduleModal: React.FC<QuickScheduleModalProps> = ({
           ...providerConfig.customModelFields,
           effort: "Medium",
           notifications: "Important updates",
-          startInNewChat: true,
+          startInNewChat: !(runInCurrentChat && conversationId),
+          ...(runInCurrentChat && conversationId ? { conversationId } : {}),
         },
         providerConfig.headers
       );
@@ -186,6 +191,17 @@ export const QuickScheduleModal: React.FC<QuickScheduleModalProps> = ({
               />
             </label>
           </div>
+          {conversationId && (
+            <label className="flex items-center gap-2 text-xs text-[var(--text-weak,#5c5c5c)] cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={runInCurrentChat}
+                onChange={(e) => setRunInCurrentChat(e.target.checked)}
+                className="h-3.5 w-3.5 rounded border-[var(--border-weak,rgba(0,0,0,0.2))] accent-[var(--text-strong,#161616)]"
+              />
+              <span>Post scheduled runs in this conversation</span>
+            </label>
+          )}
           {error && (
             <p className="text-xs font-medium text-red-700" role="alert">
               {error}

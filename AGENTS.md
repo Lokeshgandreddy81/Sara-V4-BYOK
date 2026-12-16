@@ -54,12 +54,7 @@ Full protocols, escalation rules, Sara update guidelines, and copy-ready templat
      - `npm run build` (must build cleanly)
    - Run applicable CI gates from [.github/workflows/ci.yml](.github/workflows/ci.yml) (`npm run format:check`, `npm run lint`, `npm run check:feature-boundaries`, `npm run check:backend-domain-boundaries`, `npm run audit:secrets`, Playwright, or Python `unittest`/`ruff`) before integration.
 
-5. **Commit & Push Authority (Atomic):**
-   - Workers stage and commit only the files belonging to their verified atomic piece on their task branch (never staging the full dirty working tree and never pushing directly to `origin/main`).
-   - Remote pushes to `origin/main` are restricted to the Coordinator/release path, which is now machine-enforced in `scripts/autonomous-sync.mjs`: only the Executive Orchestrator (`sara-executive-orchestrator`) may publish, with an explicit `--publish` flag, a provisioned `SARA_RELEASE_TOKEN` (≥32 chars, release-job-only), and inside the daily 20:00–20:15 IST window. The engine fails closed without every factor.
-   - See [ORCHESTRATOR.md](ORCHESTRATOR.md) and [docs/multi-agent-workflow.md](docs/multi-agent-workflow.md) for the single authoritative release policy.
-
-6. **Updates to Sara (Stakeholder):**
+5. **Updates to Sara (Stakeholder):**
    - Only the Coordinator sends updates to Sara (at kickoff, meaningful progress, blockers/plan changes, verification, and completion).
    - Always record decisions, status, and verification evidence in the shared spec/PR first, and link to that record in the update to Sara. Do not confuse Sara (Stakeholder) with the Sara product or `sara-executive-orchestrator`.
 

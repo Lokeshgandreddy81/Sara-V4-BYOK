@@ -329,7 +329,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     const visibleConversations = useMemo(
       () =>
         conversations
-          .filter((conversation) => !conversation.isArchived)
+          .filter((conversation) => !conversation.isArchived && !conversation.isSideQuestion)
           .sort((a, b) => Number(Boolean(b.isPinned)) - Number(Boolean(a.isPinned))),
       [conversations]
     );

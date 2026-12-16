@@ -421,7 +421,7 @@ export const MermaidRenderer: React.FC<MermaidRendererProps> = ({
   }
 
   return (
-    <figure className="chat-visual-column @container my-3.5 border-0 bg-transparent p-0 shadow-none">
+    <figure className="chat-visual-column chat-breakout-surface @container my-3.5 border-0 bg-transparent p-0 shadow-none">
       {title && (
         <figcaption className="mb-2 text-[15px] font-semibold tracking-tight text-neutral-900">
           {title}

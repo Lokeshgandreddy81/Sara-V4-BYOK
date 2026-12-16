@@ -332,10 +332,15 @@ export function createOpenAiCompatibleSwarmToolTurnAdapter(
             if (choice) {
               const delta = isPlainRecord(choice["delta"]) ? choice["delta"] : undefined;
               if (delta) {
-                if (typeof delta["reasoning_content"] === "string") {
-                  reasoningContent += delta["reasoning_content"];
-                } else if (typeof delta["reasoning"] === "string") {
-                  reasoningContent += delta["reasoning"];
+                const reasoningChunk =
+                  typeof delta["reasoning_content"] === "string"
+                    ? delta["reasoning_content"]
+                    : typeof delta["reasoning"] === "string"
+                      ? delta["reasoning"]
+                      : "";
+                if (reasoningChunk.length > 0) {
+                  reasoningContent += reasoningChunk;
+                  onEvent({ type: "reasoning_delta", delta: reasoningChunk });
                 }
                 if (Array.isArray(delta["reasoning_details"])) {
                   reasoningDetails.push(...delta["reasoning_details"]);

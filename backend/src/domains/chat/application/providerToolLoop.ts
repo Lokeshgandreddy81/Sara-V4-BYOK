@@ -39,6 +39,7 @@ export interface ProviderToolLoopOptions {
   preloadSkills?: Array<{ name: string; body: string }>;
   onActivity?: (summary: string) => void;
   onDelta?: ((delta: string) => void) | undefined;
+  onReasoningDelta?: ((delta: string) => void) | undefined;
   onToolEvent?: ((event: ChatAgentToolEvent) => void) | undefined;
   stream?: boolean | undefined;
   agentId?: string | undefined;
@@ -434,6 +435,10 @@ export async function runProviderToolLoop(
                       attemptStreamedText = true;
                       didStreamDelta = true;
                       options.onDelta?.(event.delta);
+                    }
+                  } else if (event.type === "reasoning_delta") {
+                    if (event.delta.length > 0) {
+                      options.onReasoningDelta?.(event.delta);
                     }
                   } else if (event.type === "tool_call_start") {
                     startedToolIdsInAttempt.add(event.id);

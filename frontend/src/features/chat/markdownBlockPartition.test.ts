@@ -72,3 +72,16 @@ test("partitionStreamingMarkdownLines freezes a table only after a non-table or 
   assert.equal(sealedTable.completedBlocks[0]?.endIndex, 3);
   assert.equal(sealedTable.tailStartIndex, 4);
 });
+
+test("partitionStreamingMarkdownLines reuses immutable completed block references incrementally", () => {
+  const lines1 = ["# Title", "Done paragraph.", "", "Streaming tail"];
+  const part1 = partitionStreamingMarkdownLines(lines1);
+  assert.equal(part1.completedBlocks.length, 2);
+
+  const lines2 = ["# Title", "Done paragraph.", "", "Streaming tail with more text"];
+  const part2 = partitionStreamingMarkdownLines(lines2, { lines: lines1, partition: part1 });
+  assert.equal(part2.completedBlocks.length, 2);
+  assert.equal(part2.completedBlocks[0], part1.completedBlocks[0]);
+  assert.equal(part2.completedBlocks[1], part1.completedBlocks[1]);
+  assert.equal(part2.tailStartIndex, part1.tailStartIndex);
+});

@@ -62,3 +62,10 @@ test("transitionPacedText resets immediately when target diverges from rendered 
   assert.equal(state.phase, "synced");
   assert.equal(state.rendered, replaced);
 });
+
+test("nextSliceEnd scales drain step proportionally for large backlogs", () => {
+  const largeBurst = "word ".repeat(1000); // 5000 chars
+  const end = nextSliceEnd(largeBurst, 0);
+  assert.ok(end > 256, `expected step > 256 for 5000-char backlog, got ${end}`);
+  assert.ok(end <= 2048 + 16, `expected bounded step, got ${end}`);
+});

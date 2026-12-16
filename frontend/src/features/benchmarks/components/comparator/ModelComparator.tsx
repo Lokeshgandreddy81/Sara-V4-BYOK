@@ -397,7 +397,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
   };
 
   return (
-    <div className="w-full bg-white flex flex-col font-sans select-none overflow-x-hidden min-w-0">
+    <div className="w-full bg-[var(--surface-base,#ffffff)] flex flex-col font-sans select-none overflow-x-hidden min-w-0">
       {/* ========================================================
           1. MODEL SELECTION DOCK (senior UIUX redesign)
           ======================================================== */}
@@ -414,7 +414,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="inline-flex h-8 items-center gap-1.5 px-3.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-[11px] font-medium transition-colors cursor-pointer border-0"
+                className="inline-flex h-8 items-center gap-1.5 px-3 rounded-none bg-[var(--surface-inset,#f2f2f2)] hover:bg-[var(--surface-raised,#e5e5e5)] text-[var(--text-strong,#161616)] text-[11px] font-medium transition-colors cursor-pointer border-0"
               >
                 {copied ? <Check size={12} className="text-emerald-600" /> : <Copy size={12} />}
                 <span>{copied ? "Link copied" : "Copy link"}</span>
@@ -423,7 +423,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                 <button
                   type="button"
                   onClick={() => setSelectedModels((prev) => prev.slice(0, 2))}
-                  className="h-8 px-3.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-[11px] font-medium transition-colors cursor-pointer border-0"
+                  className="h-8 px-3 rounded-none bg-[var(--surface-inset,#f2f2f2)] hover:bg-[var(--surface-raised,#e5e5e5)] text-[var(--text-strong,#161616)] text-[11px] font-medium transition-colors cursor-pointer border-0"
                   title="Keep only the first two models"
                 >
                   Clear extras
@@ -454,7 +454,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                     className={`h-7 px-3.5 rounded-full text-[11px] font-medium transition-all cursor-pointer border-0 ${
                       isActive
                         ? "bg-neutral-900 text-white shadow-xs"
-                        : "bg-neutral-100 hover:bg-neutral-200/80 text-neutral-700"
+                        : "bg-[var(--surface-inset,#f2f2f2)] hover:bg-[var(--surface-raised,#e5e5e5)] text-[var(--text-weak,#5c5c5c)]"
                     }`}
                   >
                     {preset.label}
@@ -477,10 +477,10 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                 return (
                   <div
                     key={`${slot}-${model.id}`}
-                    className="group relative flex min-h-[208px] flex-col items-center justify-center gap-3 rounded-none bg-neutral-50/70 p-5 text-center transition-colors hover:bg-neutral-100/80 select-none"
+                    className="group relative flex min-h-[208px] flex-col items-center justify-center gap-3 rounded-none bg-[var(--surface-raised,#fafafa)] p-5 text-center transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] select-none"
                   >
                     <CreatorLogo creator={model.creator} size={48} />
-                    <span className="absolute left-3 top-3 inline-flex h-6 min-w-6 items-center justify-center rounded-none bg-neutral-100 px-2 text-[10px] font-semibold text-neutral-600 tabular-nums">
+                    <span className="absolute left-3 top-3 inline-flex h-6 min-w-6 items-center justify-center rounded-none bg-[var(--surface-inset,#f2f2f2)] px-2 text-[10px] font-semibold text-[var(--text-weak,#5c5c5c)] tabular-nums">
                       {slot}
                     </span>
 
@@ -545,11 +545,11 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               aria-modal="true"
               aria-label={pickerAddMode ? "Add a model to compare" : "Change model"}
               data-benchmark-modal="open"
-              className="pointer-events-auto w-[94vw] sm:w-[80vw] md:w-[70vw] h-auto max-w-[720px] max-h-[85vh] rounded-none border-0 bg-white shadow-[0_30px_90px_-20px_rgba(0,0,0,0.3)] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+              className="pointer-events-auto w-[94vw] sm:w-[80vw] md:w-[70vw] h-auto max-w-[720px] max-h-[85vh] rounded-none border border-[var(--border-weak,transparent)] bg-[var(--surface-base,#ffffff)] shadow-[0_30px_90px_-20px_rgba(0,0,0,0.3)] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal header */}
-              <div className="relative px-6 py-4 border-b border-neutral-100 text-center">
+              <div className="relative px-6 py-4 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] text-center">
                 <h3 className="text-base font-medium text-neutral-900 tracking-tight">
                   {pickerAddMode ? "Add a model to compare" : "Change model"}
                 </h3>
@@ -570,12 +570,12 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               </div>
 
               {/* Search + sort */}
-              <div className="px-6 py-3 border-b border-neutral-100 flex items-center gap-2.5">
+              <div className="px-6 py-3 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] flex items-center gap-2.5">
                 <div className="relative shrink-0">
                   <button
                     type="button"
                     onClick={() => setIsSortOpen((v) => !v)}
-                    className="h-8 px-3 text-[11px] font-medium rounded-none bg-neutral-100 text-neutral-800 border-0 cursor-pointer outline-none flex items-center justify-center gap-1.5 hover:bg-neutral-200/60 transition-colors"
+                    className="h-8 px-3 text-[11px] font-medium rounded-none bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] border-0 cursor-pointer outline-none flex items-center justify-center gap-1.5 hover:bg-[var(--surface-raised,#e5e5e5)] transition-colors"
                   >
                     {pickerSort === "index"
                       ? "Intelligence"
@@ -587,7 +587,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   {isSortOpen && (
                     <>
                       <div className="fixed inset-0 z-[61]" onClick={() => setIsSortOpen(false)} />
-                      <div className="absolute left-0 top-full mt-1.5 z-[62] min-w-[120px] rounded-none border-0 bg-white shadow-[0_14px_36px_rgba(15,23,42,0.12)] overflow-hidden p-1">
+                      <div className="absolute left-0 top-full mt-1.5 z-[62] min-w-[120px] rounded-none border border-[var(--border-weak,transparent)] bg-[var(--surface-base,#ffffff)] shadow-[0_14px_36px_rgba(15,23,42,0.12)] overflow-hidden p-1">
                         {(["index", "price", "speed"] as const).map((key) => (
                           <button
                             key={key}
@@ -598,8 +598,8 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                             }}
                             className={`w-full text-left px-3 py-1.5 rounded-none text-[11px] font-medium cursor-pointer transition-colors border-0 ${
                               pickerSort === key
-                                ? "bg-neutral-100 text-neutral-900"
-                                : "text-neutral-600 hover:bg-neutral-50"
+                                ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)]"
+                                : "text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)]"
                             }`}
                           >
                             {key === "index" ? "Intelligence" : key === "price" ? "Price" : "Speed"}
@@ -620,7 +620,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                     onChange={(e) => setPickerSearchQuery(e.target.value)}
                     placeholder="Search by name, creator, or id…"
                     autoFocus
-                    className="w-full h-8 pl-8 pr-3 text-[11px] rounded-none bg-neutral-100 text-neutral-800 border-0 outline-none placeholder:text-neutral-600 transition-colors"
+                    className="w-full h-8 pl-8 pr-3 text-[11px] rounded-none bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] border-0 outline-none placeholder:text-[var(--text-muted,#808080)] transition-colors"
                   />
                 </div>
                 <span className="text-[11px] text-neutral-600 tabular-nums shrink-0 hidden sm:inline">
@@ -646,8 +646,8 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                         title={`${m.name} · ${m.creatorDisplayName}`}
                         className={`relative flex min-h-[148px] w-full flex-col items-center justify-center gap-1.5 p-3.5 rounded-none text-[10px] transition-colors border-0 cursor-pointer ${
                           isSelected
-                            ? "bg-neutral-200/80 text-neutral-900"
-                            : "bg-neutral-100/70 hover:bg-neutral-100 text-neutral-700"
+                            ? "bg-[var(--surface-inset,#e5e5e5)] text-[var(--text-strong,#161616)]"
+                            : "bg-[var(--surface-raised,#fafafa)] hover:bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-weak,#5c5c5c)]"
                         } ${disabled && !isSelected ? "opacity-40 cursor-not-allowed" : ""}`}
                       >
                         <CreatorLogo creator={m.creator} size={20} />
@@ -754,7 +754,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               GROUP 1: INTELLIGENCE & QUALITY BENCHMARKS
               ==================================================== */}
           <div
-            className="rounded-none bg-white overflow-hidden"
+            className="rounded-none bg-[var(--surface-base,#ffffff)] overflow-hidden"
             style={
               {
                 "--cols": activeModels.length + 1,
@@ -764,7 +764,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
             }
           >
             {/* Table Header: Models & Slots */}
-            <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] bg-neutral-50/80 border-b border-neutral-200/80 text-[12px] font-bold text-neutral-800 p-3.5 items-center">
+            <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] bg-[var(--surface-raised,#fafafa)] border-b border-[var(--border-weak,rgba(0,0,0,0.08))] text-[12px] font-bold text-[var(--text-strong,#161616)] p-3.5 items-center">
               <div className="text-neutral-800 uppercase tracking-wider text-xs font-bold">
                 <span>Intelligence & Quality</span>
               </div>
@@ -793,7 +793,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "higher"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-slate-900 text-[13px]">
                       Intelligence Index
                       <div className="text-xs text-neutral-600 font-normal">
@@ -833,7 +833,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "higher"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-neutral-800 text-[13px]">
                       Humanity's Last Exam (HLE)
                       <div className="text-xs text-neutral-600 font-normal">
@@ -876,7 +876,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "higher"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-neutral-800 text-[13px]">
                       Chatbot Arena Elo
                       <div className="text-xs text-neutral-600 font-normal">
@@ -919,7 +919,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "higher"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-neutral-800 text-[13px]">
                       SWE-bench Verified
                       <div className="text-xs text-neutral-600 font-normal">
@@ -962,7 +962,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "higher"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-neutral-800 text-[13px]">
                       Terminal-Bench 4.0
                       <div className="text-xs text-neutral-600 font-normal">
@@ -1005,7 +1005,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "higher"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-neutral-800 text-[13px]">
                       Terminal-Bench 4.1
                       <div className="text-xs text-neutral-600 font-normal">
@@ -1045,7 +1045,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "higher"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-neutral-800 text-[13px]">
                       GPQA Diamond
                       <div className="text-xs text-neutral-600 font-normal">
@@ -1088,7 +1088,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "higher"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-neutral-800 text-[13px]">
                       MATH-500
                       <div className="text-xs text-neutral-600 font-normal">
@@ -1131,7 +1131,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "higher"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-neutral-800 text-[13px]">
                       MMLU-Pro
                       <div className="text-xs text-neutral-600 font-normal">
@@ -1170,7 +1170,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               GROUP 2: CAPABILITY INDEXES
               ==================================================== */}
           <div
-            className="rounded-none bg-white overflow-hidden"
+            className="rounded-none bg-[var(--surface-base,#ffffff)] overflow-hidden"
             style={
               {
                 "--cols": activeModels.length + 1,
@@ -1179,7 +1179,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               } as React.CSSProperties
             }
           >
-            <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] bg-neutral-50/80 border-b border-neutral-200/80 text-[12px] font-bold text-neutral-800 p-3.5 items-center">
+            <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] bg-[var(--surface-raised,#fafafa)] border-b border-[var(--border-weak,rgba(0,0,0,0.08))] text-[12px] font-bold text-[var(--text-strong,#161616)] p-3.5 items-center">
               <div className="text-neutral-800 uppercase tracking-wider text-xs font-bold">
                 <span>Capability Indexes</span>
               </div>
@@ -1213,7 +1213,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                 return (
                   <div
                     key={index.id}
-                    className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center"
+                    className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center"
                   >
                     <div className="font-bold text-slate-900 text-[13px]">
                       {index.tabLabel}
@@ -1251,7 +1251,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               GROUP 3: SPEED & LATENCY BENCHMARKS
               ==================================================== */}
           <div
-            className="rounded-none bg-white overflow-hidden"
+            className="rounded-none bg-[var(--surface-base,#ffffff)] overflow-hidden"
             style={
               {
                 "--cols": activeModels.length + 1,
@@ -1261,7 +1261,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
             }
           >
             {/* Table Header: Models & Slots */}
-            <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] bg-neutral-50/80 border-b border-neutral-200/80 text-[12px] font-bold text-neutral-800 p-3.5 items-center">
+            <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] bg-[var(--surface-raised,#fafafa)] border-b border-[var(--border-weak,rgba(0,0,0,0.08))] text-[12px] font-bold text-[var(--text-strong,#161616)] p-3.5 items-center">
               <div className="text-neutral-800 uppercase tracking-wider text-xs font-bold">
                 <span>Throughput & Latency</span>
               </div>
@@ -1294,7 +1294,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "higher"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-slate-900 text-[13px]">
                       Output Speed (Median)
                       <div className="text-xs text-neutral-600 font-normal">
@@ -1338,7 +1338,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "lower"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-slate-900 text-[13px]">
                       Time per Intelligence Index Task
                       <div className="text-xs text-neutral-600 font-normal">
@@ -1379,7 +1379,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "lower"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-slate-900 text-[13px]">
                       Time to First Token (TTFT)
                       <div className="text-xs text-neutral-600 font-normal">
@@ -1423,7 +1423,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "lower"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-slate-900 text-[13px]">
                       Time to First Answer Token
                       <div className="text-xs text-neutral-600 font-normal">
@@ -1468,7 +1468,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "lower"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-neutral-800 text-[13px]">
                       500-Token Completion
                       <div className="text-xs text-neutral-600 font-normal">
@@ -1512,7 +1512,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "lower"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-neutral-800 text-[13px]">
                       Reasoning Deliberation Time
                       <div className="text-xs text-neutral-600 font-normal">
@@ -1554,7 +1554,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               GROUP 3: PRICING & TOKEN ECONOMICS
               ==================================================== */}
           <div
-            className="rounded-none bg-white overflow-hidden"
+            className="rounded-none bg-[var(--surface-base,#ffffff)] overflow-hidden"
             style={
               {
                 "--cols": activeModels.length + 1,
@@ -1564,7 +1564,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
             }
           >
             {/* Table Header: Models & Slots */}
-            <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] bg-neutral-50/80 border-b border-neutral-200/80 text-[12px] font-bold text-neutral-800 p-3.5 items-center">
+            <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] bg-[var(--surface-raised,#fafafa)] border-b border-[var(--border-weak,rgba(0,0,0,0.08))] text-[12px] font-bold text-[var(--text-strong,#161616)] p-3.5 items-center">
               <div className="text-neutral-800 uppercase tracking-wider text-xs font-bold">
                 <span>Pricing & Cost Economics</span>
               </div>
@@ -1597,7 +1597,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "lower"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-slate-900 text-[13px]">
                       Blended Price / 1M
                       <div className="text-xs text-neutral-600 font-normal">
@@ -1640,7 +1640,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "lower"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-neutral-800 text-[13px]">
                       Input Price / 1M
                       <div className="text-xs text-neutral-600 font-normal">
@@ -1683,7 +1683,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "lower"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-neutral-800 text-[13px]">
                       Output Price / 1M
                       <div className="text-xs text-neutral-600 font-normal">
@@ -1726,7 +1726,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "lower"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-neutral-800 text-[13px]">
                       Prompt Cache Hit / 1M
                       <div className="text-xs text-neutral-600 font-normal">
@@ -1769,7 +1769,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "lower"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-neutral-800 text-[13px]">
                       Standard Task Cost
                       <div className="text-xs text-neutral-600 font-normal">
@@ -1809,7 +1809,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               GROUP 4: ARCHITECTURE & TECHNICAL SPECIFICATIONS
               ==================================================== */}
           <div
-            className="rounded-none bg-white overflow-hidden"
+            className="rounded-none bg-[var(--surface-base,#ffffff)] overflow-hidden"
             style={
               {
                 "--cols": activeModels.length + 1,
@@ -1819,7 +1819,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
             }
           >
             {/* Table Header: Models & Slots */}
-            <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] bg-neutral-50/80 border-b border-neutral-200/80 text-[12px] font-bold text-neutral-800 p-3.5 items-center">
+            <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] bg-[var(--surface-raised,#fafafa)] border-b border-[var(--border-weak,rgba(0,0,0,0.08))] text-[12px] font-bold text-[var(--text-strong,#161616)] p-3.5 items-center">
               <div className="text-neutral-800 uppercase tracking-wider text-xs font-bold">
                 <span>Architecture & Specs</span>
               </div>
@@ -1852,7 +1852,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "higher"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-slate-900 text-[13px]">
                       Context Window
                       <div className="text-xs text-neutral-600 font-normal">
@@ -1891,7 +1891,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                   "higher"
                 );
                 return (
-                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+                  <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                     <div className="font-bold text-neutral-800 text-[13px]">
                       Max Output Capacity
                       <div className="text-xs text-neutral-600 font-normal">
@@ -1925,7 +1925,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               })()}
 
               {/* Row: Reasoning Architecture */}
-              <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+              <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                 <div className="font-bold text-neutral-800 text-[13px]">
                   Reasoning Architecture
                   <div className="text-xs text-neutral-600 font-normal">
@@ -1951,7 +1951,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               </div>
 
               {/* Row: Supported Modalities */}
-              <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+              <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                 <div className="font-bold text-neutral-800 text-[13px]">
                   Supported Modalities
                   <div className="text-xs text-neutral-600 font-normal">
@@ -1969,7 +1969,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               </div>
 
               {/* Row: License / Weights */}
-              <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+              <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                 <div className="font-bold text-neutral-800 text-[13px]">
                   License Model
                   <div className="text-xs text-neutral-600 font-normal">Weights distribution</div>
@@ -1990,7 +1990,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               </div>
 
               {/* Row: Parameters */}
-              <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+              <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                 <div className="font-bold text-neutral-800 text-[13px]">
                   Parameters
                   <div className="text-xs text-neutral-600 font-normal">
@@ -2013,7 +2013,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               </div>
 
               {/* Row: Release Date */}
-              <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-slate-50/60 transition-colors items-center">
+              <div className="grid grid-cols-[minmax(190px,1.45fr)_repeat(var(--models),minmax(130px,1fr))] px-5 py-4 text-[13px] hover:bg-[var(--surface-raised,#f8fafc)] transition-colors items-center">
                 <div className="font-bold text-neutral-800 text-[13px]">
                   Release Date
                   <div className="text-xs text-neutral-600 font-normal">Launch timeline</div>

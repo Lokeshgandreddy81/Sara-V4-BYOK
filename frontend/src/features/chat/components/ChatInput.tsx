@@ -197,7 +197,8 @@ interface ChatInputProps {
   onOpenFind?: () => void;
   onOpenCustomInstructions?: () => void;
   onOpenSchedulePrompt?: (initialPrompt: string) => void;
-  onCompactContext?: () => void;
+  onOpenBtwSideQuestion?: (initialQuestion?: string) => void;
+  onCompactContext?: (focus?: string) => void;
   canCompactContext?: boolean;
   isCompactingContext?: boolean;
   compactDisabledReason?: string;
@@ -355,6 +356,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   onOpenFind,
   onOpenCustomInstructions,
   onOpenSchedulePrompt,
+  onOpenBtwSideQuestion,
   onCompactContext,
   canCompactContext = false,
   isCompactingContext = false,
@@ -1478,6 +1480,20 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       return;
     }
 
+    if (command.id === "btw" && onOpenBtwSideQuestion) {
+      const beforeTrigger = visibleText.slice(0, activeTrigger.replaceStart).trimEnd();
+      const afterTrigger = visibleText.slice(activeTrigger.replaceEnd).trim();
+      setTextForCurrentDraft(beforeTrigger);
+      setCursorPosition(beforeTrigger.length);
+      setDismissedTriggerKey(null);
+      setMenuActiveIndex(0);
+      if (textareaRef.current && !beforeTrigger) {
+        textareaRef.current.style.height = "auto";
+      }
+      onOpenBtwSideQuestion(afterTrigger || undefined);
+      return;
+    }
+
     if ((SLASH_DIRECTIVE_IDS as readonly string[]).includes(command.id)) {
       const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText;
       const directive = buildSlashDirectivePrompt(command.id as SlashDirectiveId, stripped);
@@ -1486,6 +1502,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       }
       if (directive.recommendedReasoningBoost) {
         onChangeEffort?.("High");
+      }
+      if (directive.recommendedAutoApprove) {
+        onChangeSandboxPolicy?.("auto");
       }
       setTextForCurrentDraft(directive.text);
       setCursorPosition(directive.cursor);
@@ -1539,7 +1558,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         onToggleTemporaryChat?.();
         break;
       case "compact":
-        onCompactContext?.();
+        onCompactContext?.(nextText.trim() || undefined);
         break;
       case "auto":
         onChangeSwarmMode?.("auto");
@@ -1773,11 +1792,80 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       !draftBelongsToCurrentIdentity ||
       !isCurrentDraftIdentity(userId, userGeneration) ||
       currentUserIdRef.current !== userId ||
-      (isThinking && !queueing) ||
-      (queueing && isQueueFull) ||
-      isReadingFiles ||
       isSendDisabled
     ) {
+      return;
+    }
+    const trimmed = text.trim();
+    const btwMatch = trimmed.match(/^\/btw(?:\s+([\s\S]*))?$/i);
+    if (btwMatch) {
+      if (!onOpenBtwSideQuestion) return;
+      const sideQuestion = btwMatch[1]?.trim() || undefined;
+      setText("");
+      setCursorPosition(0);
+      setDismissedTriggerKey(null);
+      setMenuActiveIndex(0);
+      if (textareaRef.current) {
+        textareaRef.current.style.height = "auto";
+      }
+      onOpenBtwSideQuestion(sideQuestion);
+      return;
+    }
+    const scheduleMatch = trimmed.match(/^\/schedule(?:\s+([\s\S]*))?$/i);
+    if (scheduleMatch) {
+      if (!onOpenSchedulePrompt) return;
+      const initialSchedulePrompt = scheduleMatch[1]?.trim() ?? "";
+      setText("");
+      setCursorPosition(0);
+      setDismissedTriggerKey(null);
+      setMenuActiveIndex(0);
+      if (textareaRef.current) {
+        textareaRef.current.style.height = "auto";
+      }
+      onOpenSchedulePrompt(initialSchedulePrompt);
+      return;
+    }
+    const directSlashActions: Record<string, (() => void) | undefined> = {
+      "/new": onNewChat,
+      "/temp": onToggleTemporaryChat,
+      "/clear": () => {
+        setAttachments((previous) => {
+          revokeChatAttachmentPreviewUrls(previous);
+          return [];
+        });
+        attachmentsRef.current = [];
+        setFileError("");
+        setFileReadProgress(null);
+      },
+      "/auto": onChangeSwarmMode ? () => onChangeSwarmMode("auto") : undefined,
+      "/swarm": onChangeSwarmMode ? () => onChangeSwarmMode("swarm") : undefined,
+      "/direct": onChangeSwarmMode ? () => onChangeSwarmMode("off") : undefined,
+      "/files": () => fileInputRef.current?.click(),
+      "/skills": onOpenSkillsModal ?? onOpenSkills,
+      "/projects": onOpenProjects,
+      "/providers": onOpenProviders,
+      "/plugins": onOpenPlugins,
+      "/benchmarks": onOpenBenchmarks,
+      "/export": onExportChat,
+      "/find": onOpenFind,
+      "/instructions": onOpenCustomInstructions,
+      "/model": () => setIsModelCatalogOpen(true),
+    };
+    const directActionKey = trimmed.toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(directSlashActions, directActionKey)) {
+      const directAction = directSlashActions[directActionKey];
+      if (!directAction) return;
+      setText("");
+      setCursorPosition(0);
+      setDismissedTriggerKey(null);
+      setMenuActiveIndex(0);
+      if (textareaRef.current) {
+        textareaRef.current.style.height = "auto";
+      }
+      directAction();
+      return;
+    }
+    if ((isThinking && !queueing) || (queueing && isQueueFull) || isReadingFiles) {
       return;
     }
     if (
@@ -1786,8 +1874,21 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     ) {
       return;
     }
-    const trimmed = text.trim();
     if (!trimmed && attachments.length === 0 && quotes.length === 0) return;
+    const compactMatch = trimmed.match(/^\/compact(?:\s+([\s\S]*))?$/i);
+    if (compactMatch) {
+      if (!onCompactContext || isThinking || !canCompactContext) return;
+      const compactFocus = compactMatch[1]?.trim() || undefined;
+      setText("");
+      setCursorPosition(0);
+      setDismissedTriggerKey(null);
+      setMenuActiveIndex(0);
+      if (textareaRef.current) {
+        textareaRef.current.style.height = "auto";
+      }
+      onCompactContext(compactFocus);
+      return;
+    }
     const imageCount = attachments.filter((a) => Boolean(a.base64Data)).length;
     const fallbackText =
       quotes.length > 0 && attachments.length === 0
@@ -1802,11 +1903,139 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         transferredPreviewUrlsRef.current.add(attachment.previewUrl);
       }
     }
+    let submissionText = trimmed;
+    let submissionEffort = supportsEffort ? selectedEffort : undefined;
+    if (/^\/goal(?:\s+([\s\S]*))?$/i.test(trimmed)) {
+      const goalMatch = trimmed.match(/^\/goal(?:\s+([\s\S]*))?$/i);
+      const goalObjective = goalMatch?.[1]?.trim() ?? "";
+      const goalDirective = buildSlashDirectivePrompt("goal", goalObjective);
+      if (goalDirective.recommendedSwarmMode) {
+        onChangeSwarmMode?.(goalDirective.recommendedSwarmMode);
+      }
+      if (goalDirective.recommendedReasoningBoost) {
+        onChangeEffort?.("High");
+        if (supportsEffort) submissionEffort = "High";
+      }
+      if (goalDirective.recommendedAutoApprove) {
+        onChangeSandboxPolicy?.("auto");
+      }
+      if (!goalObjective) {
+        setTextForCurrentDraft(goalDirective.text);
+        setCursorPosition(goalDirective.cursor);
+        setDismissedTriggerKey(null);
+        setMenuActiveIndex(0);
+        focusComposerAt(goalDirective.cursor, true);
+        return;
+      }
+      submissionText = goalDirective.text;
+    } else if (/^\/browser(?:\s+([\s\S]*))?$/i.test(trimmed)) {
+      const browserMatch = trimmed.match(/^\/browser(?:\s+([\s\S]*))?$/i);
+      const browserTask = browserMatch?.[1]?.trim() ?? "";
+      const browserDirective = buildSlashDirectivePrompt("browser", browserTask);
+      if (browserDirective.recommendedSwarmMode) {
+        onChangeSwarmMode?.(browserDirective.recommendedSwarmMode);
+      }
+      if (!browserTask) {
+        setTextForCurrentDraft(browserDirective.text);
+        setCursorPosition(browserDirective.cursor);
+        setDismissedTriggerKey(null);
+        setMenuActiveIndex(0);
+        focusComposerAt(browserDirective.cursor, true);
+        return;
+      }
+      submissionText = browserDirective.text;
+    } else if (/^\/plan(?:\s+([\s\S]*))?$/i.test(trimmed)) {
+      const planMatch = trimmed.match(/^\/plan(?:\s+([\s\S]*))?$/i);
+      const planTask = planMatch?.[1]?.trim() ?? "";
+      onChangeSwarmMode?.("plan");
+      if (!planTask) {
+        const planTemplate =
+          "Create a step-by-step plan with checkpoints and wait for approval before executing:\n";
+        setTextForCurrentDraft(planTemplate);
+        setCursorPosition(planTemplate.length);
+        setDismissedTriggerKey(null);
+        setMenuActiveIndex(0);
+        focusComposerAt(planTemplate.length, true);
+        return;
+      }
+      submissionText = `Create a step-by-step plan with checkpoints and wait for approval before executing:\n${planTask}`;
+    } else if (/^\/grill-me(?:\s+([\s\S]*))?$/i.test(trimmed)) {
+      const grillMatch = trimmed.match(/^\/grill-me(?:\s+([\s\S]*))?$/i);
+      const grillTopic = grillMatch?.[1]?.trim() ?? "";
+      onChangeSwarmMode?.("plan");
+      const grillDirective = buildSlashDirectivePrompt("grill-me", grillTopic);
+      if (!grillTopic) {
+        setTextForCurrentDraft(grillDirective.text);
+        setCursorPosition(grillDirective.cursor);
+        setDismissedTriggerKey(null);
+        setMenuActiveIndex(0);
+        focusComposerAt(grillDirective.cursor, true);
+        return;
+      }
+      submissionText = grillDirective.text;
+    } else if (/^\/teamwork(?:\s+([\s\S]*))?$/i.test(trimmed)) {
+      const teamworkMatch = trimmed.match(/^\/teamwork(?:\s+([\s\S]*))?$/i);
+      const teamworkTask = teamworkMatch?.[1]?.trim() ?? "";
+      onChangeSwarmMode?.("swarm");
+      const teamworkDirective = buildSlashDirectivePrompt("teamwork", teamworkTask);
+      if (!teamworkTask) {
+        setTextForCurrentDraft(teamworkDirective.text);
+        setCursorPosition(teamworkDirective.cursor);
+        setDismissedTriggerKey(null);
+        setMenuActiveIndex(0);
+        focusComposerAt(teamworkDirective.cursor, true);
+        return;
+      }
+      submissionText = teamworkDirective.text;
+    } else if (/^\/learn(?:\s+([\s\S]*))?$/i.test(trimmed)) {
+      const learnMatch = trimmed.match(/^\/learn(?:\s+([\s\S]*))?$/i);
+      const learnLesson =
+        learnMatch?.[1]?.trim() ||
+        "Distill the key correction, pattern, or setup from this conversation into a reusable rule or skill proposal.";
+      submissionText = buildSlashDirectivePrompt("learn", learnLesson).text;
+    } else if (/^\/boost(?:\s+([\s\S]*))?$/i.test(trimmed)) {
+      const boostMatch = trimmed.match(/^\/boost(?:\s+([\s\S]*))?$/i);
+      const boostTask = boostMatch?.[1]?.trim() ?? "";
+      const boostDirective = buildSlashDirectivePrompt("boost", boostTask);
+      if (boostDirective.recommendedSwarmMode) {
+        onChangeSwarmMode?.(boostDirective.recommendedSwarmMode);
+      }
+      if (boostDirective.recommendedReasoningBoost) {
+        onChangeEffort?.("High");
+        if (supportsEffort) submissionEffort = "High";
+      }
+      if (!boostTask) {
+        setTextForCurrentDraft(boostDirective.text);
+        setCursorPosition(boostDirective.cursor);
+        setDismissedTriggerKey(null);
+        setMenuActiveIndex(0);
+        focusComposerAt(boostDirective.cursor, true);
+        return;
+      }
+      submissionText = boostDirective.text;
+    } else if (/^\/review(?:\s+([\s\S]*))?$/i.test(trimmed)) {
+      const reviewMatch = trimmed.match(/^\/review(?:\s+([\s\S]*))?$/i);
+      const reviewTarget = reviewMatch?.[1]?.trim() || "Review the recent changes in this session.";
+      const reviewDirective = buildSlashDirectivePrompt("review", reviewTarget);
+      if (reviewDirective.recommendedSwarmMode) {
+        onChangeSwarmMode?.(reviewDirective.recommendedSwarmMode);
+      }
+      submissionText = reviewDirective.text;
+    } else if (/^\/diff(?:\s+([\s\S]*))?$/i.test(trimmed)) {
+      const diffMatch = trimmed.match(/^\/diff(?:\s+([\s\S]*))?$/i);
+      const diffTarget =
+        diffMatch?.[1]?.trim() || "Inspect all recent file changes and patches in this session.";
+      const diffDirective = buildSlashDirectivePrompt("diff", diffTarget);
+      if (diffDirective.recommendedSwarmMode) {
+        onChangeSwarmMode?.(diffDirective.recommendedSwarmMode);
+      }
+      submissionText = diffDirective.text;
+    }
     const submit = queueing ? onQueueMessage! : onSendMessage;
     const didSend = submit(
-      trimmed || fallbackText,
+      submissionText || fallbackText,
       selectedModel,
-      supportsEffort ? selectedEffort : undefined,
+      submissionEffort,
       attachments
     );
     if (didSend === false) return;

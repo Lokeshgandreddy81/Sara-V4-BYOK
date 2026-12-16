@@ -22,7 +22,9 @@ export type PacedTextAction =
  * whitespace or punctuation boundaries.
  */
 export function nextSliceEnd(text: string, start: number): number {
-  const step = Math.min(256, Math.ceil((text.length - start) / 4));
+  const remaining = text.length - start;
+  const maxStep = remaining > 1024 ? Math.min(2048, Math.ceil(remaining / 3)) : 256;
+  const step = Math.min(maxStep, Math.ceil(remaining / 4));
   const end = Math.min(text.length, start + Math.max(1, step));
 
   if (end < text.length) {

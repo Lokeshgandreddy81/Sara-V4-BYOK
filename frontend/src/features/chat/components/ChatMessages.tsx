@@ -54,6 +54,7 @@ import { ThinkingProgressIndicator } from "./ThinkingProgressIndicator";
 import { ExecutionTraceSummary } from "./ExecutionTraceSummary";
 import { TimelineSeparator } from "./TimelineSeparator";
 import { ComparisonWorkspaceSkeleton } from "../comparison-workspace/ComparisonWorkspace";
+import { chatRunStore } from "../state/chatRunStore";
 
 const MessageTimestamp: React.FC<{ timestamp?: string }> = ({ timestamp }) => {
   if (!timestamp) return null;
@@ -282,6 +283,7 @@ function captureVisibleScrollAnchor(
 interface MemoizedAssistantMessageBodyProps {
   messageId: string;
   content: string;
+  activeRunKey?: string | undefined;
   isStreaming: boolean;
   isLatestResponse: boolean;
   repairStatus: string | null;
@@ -305,6 +307,7 @@ const MemoizedAssistantMessageBody = React.memo(
   function MemoizedAssistantMessageBody({
     messageId,
     content,
+    activeRunKey,
     isStreaming,
     isLatestResponse,
     repairStatus,
@@ -314,6 +317,19 @@ const MemoizedAssistantMessageBody = React.memo(
     interactiveUiStateUserId,
     interactiveUiStateConversationId,
   }: MemoizedAssistantMessageBodyProps) {
+    const getStreamedContentSnapshot = () =>
+      activeRunKey && isStreaming && isLatestResponse
+        ? chatRunStore.getStreamingContent(activeRunKey)
+        : "";
+    const streamedContent = React.useSyncExternalStore(
+      chatRunStore.subscribeContent,
+      getStreamedContentSnapshot,
+      getStreamedContentSnapshot
+    );
+    const displayContent =
+      activeRunKey && isStreaming && isLatestResponse && streamedContent.length > 0
+        ? streamedContent
+        : content;
     const onSelectActionChipRef = React.useRef(onSelectActionChip);
     onSelectActionChipRef.current = onSelectActionChip;
     const onSaveRecommendationRef = React.useRef(onSaveRecommendationAsTask);
@@ -358,7 +374,7 @@ const MemoizedAssistantMessageBody = React.memo(
 
     return (
       <AssistantResponse
-        content={content}
+        content={displayContent}
         isStreaming={isStreaming}
         isLatestResponse={isLatestResponse}
         repairStatus={repairStatus}
@@ -374,6 +390,7 @@ const MemoizedAssistantMessageBody = React.memo(
   (prev, next) =>
     prev.messageId === next.messageId &&
     prev.content === next.content &&
+    prev.activeRunKey === next.activeRunKey &&
     prev.isStreaming === next.isStreaming &&
     prev.isLatestResponse === next.isLatestResponse &&
     prev.repairStatus === next.repairStatus &&
@@ -460,6 +477,7 @@ interface ChatMessagesProps {
     disputedMemberIds: string[];
     instruction?: string;
   }) => Promise<SelectiveRerunClientResult>;
+  activeRunKey?: string;
 }
 
 const REFINE_MISS_OPTIONS: ReadonlyArray<{ reason: PromptGenieMissReason; label: string }> = [
@@ -550,6 +568,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     teamPresets,
     activeTeamPresetId,
     onSelectiveRerun,
+    activeRunKey,
   }) => {
     const checkpointBoundaryMessageId = checkpoint
       ? messages.find((message) => (message.sequence ?? -1) > checkpoint.coveredThroughSequence)?.id
@@ -686,7 +705,41 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     });
     const followScrollRafRef = React.useRef<number | null>(null);
     const isProgrammaticScrollRef = React.useRef(false);
+    const programmaticScrollCleanupRef = React.useRef<(() => void) | null>(null);
     const touchStartYRef = React.useRef<number | null>(null);
+
+    const clearProgrammaticScroll = React.useCallback(() => {
+      programmaticScrollCleanupRef.current?.();
+      programmaticScrollCleanupRef.current = null;
+      isProgrammaticScrollRef.current = false;
+    }, []);
+
+    const scrollToBottomProgrammatically = React.useCallback(
+      (scrollContainer: HTMLDivElement, behavior: "auto" | "smooth") => {
+        clearProgrammaticScroll();
+        isProgrammaticScrollRef.current = true;
+        if (behavior === "auto") {
+          scrollContainer.scrollTop = scrollContainer.scrollHeight;
+          const rafId = window.requestAnimationFrame(() => {
+            isProgrammaticScrollRef.current = false;
+            programmaticScrollCleanupRef.current = null;
+          });
+          programmaticScrollCleanupRef.current = () => window.cancelAnimationFrame(rafId);
+          return;
+        }
+        const onScrollEnd = () => {
+          clearProgrammaticScroll();
+        };
+        const timerId = window.setTimeout(onScrollEnd, 600);
+        scrollContainer.addEventListener("scrollend", onScrollEnd, { once: true });
+        programmaticScrollCleanupRef.current = () => {
+          window.clearTimeout(timerId);
+          scrollContainer.removeEventListener("scrollend", onScrollEnd);
+        };
+        scrollContainer.scrollTo({ top: scrollContainer.scrollHeight, behavior: "smooth" });
+      },
+      [clearProgrammaticScroll]
+    );
 
     const disengageAutoFollow = React.useCallback(() => {
       if (!followLatestRef.current.shouldFollow) return;
@@ -694,7 +747,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
         window.cancelAnimationFrame(followScrollRafRef.current);
         followScrollRafRef.current = null;
       }
-      isProgrammaticScrollRef.current = false;
+      clearProgrammaticScroll();
       followLatestRef.current = { ...followLatestRef.current, shouldFollow: false };
       const scrollContainer = scrollContainerRef.current;
       const contentColumn = contentColumnRef.current;
@@ -702,7 +755,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
         manualScrollAnchorRef.current = captureVisibleScrollAnchor(scrollContainer, contentColumn);
       }
       setShowJumpToLatest(true);
-    }, []);
+    }, [clearProgrammaticScroll]);
 
     const scheduleFollowBottom = React.useCallback(() => {
       if (followScrollRafRef.current !== null) return;
@@ -716,14 +769,10 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
           setShowJumpToLatest((prev) => (prev ? false : prev));
           return;
         }
-        isProgrammaticScrollRef.current = true;
-        scrollContainer.scrollTop = scrollContainer.scrollHeight;
+        scrollToBottomProgrammatically(scrollContainer, "auto");
         setShowJumpToLatest((prev) => (prev ? false : prev));
-        window.requestAnimationFrame(() => {
-          isProgrammaticScrollRef.current = false;
-        });
       });
-    }, []);
+    }, [scrollToBottomProgrammatically]);
 
     React.useEffect(
       () => () => {
@@ -731,8 +780,9 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
           window.cancelAnimationFrame(followScrollRafRef.current);
           followScrollRafRef.current = null;
         }
+        clearProgrammaticScroll();
       },
-      []
+      [clearProgrammaticScroll]
     );
 
     React.useEffect(() => {
@@ -747,15 +797,8 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
         if (isThinking || latestMessage?.isStreaming) {
           scheduleFollowBottom();
         } else {
-          isProgrammaticScrollRef.current = true;
-          scrollContainer.scrollTo({
-            top: scrollContainer.scrollHeight,
-            behavior: "smooth",
-          });
+          scrollToBottomProgrammatically(scrollContainer, "smooth");
           setShowJumpToLatest((prev) => (prev ? false : prev));
-          window.requestAnimationFrame(() => {
-            isProgrammaticScrollRef.current = false;
-          });
         }
       }
     }, [
@@ -766,6 +809,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
       latestMessage?.isStreaming,
       isThinking,
       scheduleFollowBottom,
+      scrollToBottomProgrammatically,
     ]);
 
     React.useEffect(() => {
@@ -809,7 +853,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
       if (!scrollContainer) return;
       followLatestRef.current = { ...followLatestRef.current, shouldFollow: true };
       manualScrollAnchorRef.current = null;
-      scrollContainer.scrollTo({ top: scrollContainer.scrollHeight, behavior: "smooth" });
+      scrollToBottomProgrammatically(scrollContainer, "smooth");
       setShowJumpToLatest(false);
     };
 
@@ -935,6 +979,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
         <div
           ref={scrollContainerRef}
           data-testid="chat-message-scroll-container"
+          style={{ overflowAnchor: "none" }}
           onScroll={handleMessagesScroll}
           onWheel={(event) => {
             if (event.deltaY < 0) disengageAutoFollow();
@@ -960,7 +1005,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
           role="log"
           aria-live="off"
           aria-label="Chat messages"
-          className="absolute inset-0 overflow-y-auto pt-2 pb-8 md:pt-3 select-text flex flex-col justify-start no-native-scrollbar no-scrollbar"
+          className="absolute inset-0 overflow-x-clip overflow-y-auto pt-2 pb-8 md:pt-3 select-text flex flex-col justify-start no-native-scrollbar no-scrollbar"
         >
           <div
             ref={contentColumnRef}
@@ -1515,6 +1560,9 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                           <MemoizedAssistantMessageBody
                             messageId={message.id}
                             content={message.content}
+                            activeRunKey={
+                              message.id === lastAssistantMessageId ? activeRunKey : undefined
+                            }
                             isStreaming={Boolean(message.isStreaming)}
                             isLatestResponse={message.id === lastAssistantMessageId}
                             repairStatus={

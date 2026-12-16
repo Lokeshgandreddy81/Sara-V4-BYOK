@@ -82,6 +82,7 @@ function toAnthropicMessages(messages: SwarmToolTurnMessage[]) {
 
 type ActiveAnthropicBlock =
   | { type: "text" }
+  | { type: "thinking" }
   | {
       type: "tool_use";
       id: string;
@@ -305,6 +306,11 @@ export function createAnthropicSwarmToolTurnAdapter(
                   text += block["text"];
                   onEvent({ type: "text_delta", delta: block["text"] });
                 }
+              } else if (block["type"] === "thinking") {
+                activeBlocks.set(index, { type: "thinking" });
+                if (typeof block["thinking"] === "string" && block["thinking"].length > 0) {
+                  onEvent({ type: "reasoning_delta", delta: block["thinking"] });
+                }
               } else if (
                 block["type"] === "tool_use" &&
                 typeof block["id"] === "string" &&
@@ -334,6 +340,12 @@ export function createAnthropicSwarmToolTurnAdapter(
               ) {
                 text += delta["text"];
                 onEvent({ type: "text_delta", delta: delta["text"] });
+              } else if (
+                delta["type"] === "thinking_delta" &&
+                typeof delta["thinking"] === "string" &&
+                delta["thinking"].length > 0
+              ) {
+                onEvent({ type: "reasoning_delta", delta: delta["thinking"] });
               } else if (
                 delta["type"] === "input_json_delta" &&
                 typeof delta["partial_json"] === "string"
