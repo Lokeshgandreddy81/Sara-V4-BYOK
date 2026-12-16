@@ -3008,6 +3008,12 @@ select:focus-visible,
     width: calc(100% - var(--agent-workspace-width, min(var(--agent-preview-width, 560px), 52%)));
     flex: 1 1 0%;
     min-height: 0;
+    justify-content: flex-end;
+    padding-bottom: 0.75rem;
+  }
+
+  .has-agent-preview > .chat-empty-main > div {
+    transform: none;
   }
 
   .chat-preview-split.has-agent-preview .chat-preview-main {
@@ -3571,7 +3577,7 @@ select:focus-visible,
 }
 
 [data-color-scheme="dark"] .sara-home-wordmark-img {
-  filter: invert(88%);
+  filter: invert(24%);
 }
 
 [data-color-scheme="dark"] .sara-home-wordmark-backing {
@@ -3850,7 +3856,7 @@ select:focus-visible,
 }
 
 [data-color-theme="tokyo-night"] .sara-home-wordmark-img {
-  filter: invert(82%) sepia(18%) saturate(750%) hue-rotate(194deg) brightness(98%) contrast(94%);
+  filter: invert(24%) sepia(22%) saturate(950%) hue-rotate(194deg) brightness(96%) contrast(94%);
 }
 
 [data-color-theme="tokyo-night"] .sara-home-wordmark-backing {
@@ -3906,7 +3912,7 @@ select:focus-visible,
 }
 
 [data-color-theme="solarized-dark"] .sara-home-wordmark-img {
-  filter: invert(82%) sepia(26%) saturate(650%) hue-rotate(155deg) brightness(96%) contrast(94%);
+  filter: invert(26%) sepia(38%) saturate(850%) hue-rotate(155deg) brightness(92%) contrast(94%);
 }
 
 [data-color-theme="solarized-dark"] .sara-home-wordmark-backing {
@@ -3962,7 +3968,7 @@ select:focus-visible,
 }
 
 [data-color-theme="monokai-dimmed"] .sara-home-wordmark-img {
-  filter: invert(86%);
+  filter: invert(26%);
 }
 
 [data-color-theme="monokai-dimmed"] .sara-home-wordmark-backing {
@@ -4012,7 +4018,7 @@ select:focus-visible,
 }
 
 [data-color-theme="monokai"] .sara-home-wordmark-img {
-  filter: invert(86%) sepia(10%) saturate(380%) hue-rotate(25deg) brightness(96%) contrast(94%);
+  filter: invert(26%) sepia(10%) saturate(420%) hue-rotate(25deg) brightness(94%) contrast(94%);
 }
 
 [data-color-theme="monokai"] .sara-home-wordmark-backing {
@@ -4170,7 +4176,7 @@ select:focus-visible,
 }
 
 [data-color-theme="kimbie-dark"] .sara-home-wordmark-img {
-  filter: invert(84%) sepia(20%) saturate(550%) hue-rotate(355deg) brightness(96%) contrast(94%);
+  filter: invert(28%) sepia(24%) saturate(650%) hue-rotate(355deg) brightness(92%) contrast(94%);
 }
 
 [data-color-theme="kimbie-dark"] .sara-home-wordmark-backing {
