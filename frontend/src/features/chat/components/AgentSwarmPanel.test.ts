@@ -591,4 +591,14 @@ test("a subagent's pending permission shows Allow once and Deny on that agent's 
     /subagent-approval-bar/
   );
   assert.doesNotMatch(renderSwarm(swarm, { pendingPermission }), /subagent-approval-bar/);
+
+  // With the asking agent already open in the inspector, the inspector asks; the row does not.
+  const withInspectorOpen = renderSwarm(swarm, {
+    pendingPermission,
+    onPermissionDecision: () => {},
+    inspectorAgentId: "writer",
+    inspectorSwarmId: "approval-run",
+    showInlineAgentPreview: false,
+  });
+  assert.doesNotMatch(withInspectorOpen, /subagent-approval-bar/);
 });

@@ -201,7 +201,7 @@ test("a subagent's approval shows on its own row and in its full view, and sibli
     page.locator("li").filter({ has: readerRow }).getByTestId("subagent-approval-bar")
   ).toHaveCount(0);
   await expect(page.getByTestId("subagent-lifecycle-dock")).toHaveText(
-    "2 subagents working · 1 awaiting approval"
+    "1 subagent working · 1 awaiting approval"
   );
   // The sidebar's run summary counts the paused agent as live, like the dock.
   await expect(page.getByRole("region", { name: "Active runs" })).toContainText("2 subagents");

@@ -587,8 +587,12 @@ export function AgentSwarmPanel({
                       const modelTag = formatModelProviderTag(agent);
                       const isLive = isLiveSubagentStatus(agent.status);
                       const rowStatus = agentRowStatus(agent.status, bucket);
+                      // When this agent is already open in the inspector, its approval shows there;
+                      // repeating it on the row would ask the same question twice on screen.
                       const rowPermission =
-                        pendingPermission?.subagentId === agent.id && onPermissionDecision
+                        pendingPermission?.subagentId === agent.id &&
+                        onPermissionDecision &&
+                        agent.id !== activeInspectorAgentId
                           ? pendingPermission
                           : null;
                       return (

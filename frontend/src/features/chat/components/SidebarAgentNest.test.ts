@@ -46,19 +46,22 @@ const sessions = [
 ];
 const group = groupWorkspaceSessionsByConversation(sessions).get("conv-1")!;
 
-test("the chat row pill shows one urgent dot and the agent count, and says what is live", () => {
+test("the chat row pill shows one urgent dot and the agent count, and opens the agents workspace", () => {
   const markup = renderToStaticMarkup(
-    createElement(SidebarAgentCount, { group, expanded: false, onToggle: () => {} })
+    createElement(SidebarAgentCount, { group, onOpen: () => {} })
   );
   assert.match(markup, /data-status-bucket="awaiting_approval"/);
-  assert.match(markup, /aria-expanded="false"/);
-  assert.match(markup, /aria-label="Show 7 agents · 2 working · 1 need approval"/);
+  assert.doesNotMatch(markup, /aria-expanded/);
+  assert.match(
+    markup,
+    /aria-label="Open agents workspace · 7 agents · 2 working · 1 need approval"/
+  );
   assert.match(markup, /bg-amber-500/);
   assert.match(markup, /rounded-full/);
   assert.match(markup, />7</);
 });
 
-test("nested agent rows drop the repeated chat title and open the child full screen", () => {
+test("nested agent rows drop the repeated chat title and open the child in the agents workspace", () => {
   const markup = renderToStaticMarkup(
     createElement(SidebarAgentList, {
       conversationTitle: "Harden session expiry",
@@ -76,7 +79,7 @@ test("nested agent rows drop the repeated chat title and open the child full scr
   assert.match(markup, /Show 2 more/);
   assert.match(
     markup,
-    /href="\/chat\?conversation=conv-1&amp;run=run-1&amp;child=a&amp;pane=full"/
+    /href="\/chat\?conversation=conv-1&amp;run=run-1&amp;child=a&amp;pane=agents"/
   );
   const row = (id: string) =>
     new RegExp(`<a[^>]*data-child-id="${id}"[\\s\\S]*?</a>`).exec(markup)?.[0] ?? "";

@@ -3,7 +3,7 @@ import type { WorkspaceChildSession } from "@charan-interiors/contracts";
 import {
   WORKSPACE_BUCKET_LABELS,
   formatActivityAge,
-  withFullAgentPane,
+  withAgentsPane,
   type ConversationAgentGroup,
 } from "../state/workspaceNavigation";
 import { moveFocusInContainer } from "../state/workspaceKeyboard";
@@ -23,15 +23,13 @@ function describeGroup(group: ConversationAgentGroup): string {
   return parts.join(" · ");
 }
 
-/** The dot-and-count pill on a chat row that has agents; toggles the nested list. */
+/** The dot-and-count pill on a chat row that has agents; opens that chat's agents workspace. */
 export function SidebarAgentCount({
   group,
-  expanded,
-  onToggle,
+  onOpen,
 }: {
   group: ConversationAgentGroup;
-  expanded: boolean;
-  onToggle: () => void;
+  onOpen: () => void;
 }) {
   const label = describeGroup(group);
   return (
@@ -39,20 +37,23 @@ export function SidebarAgentCount({
       type="button"
       data-testid="sidebar-agent-count"
       data-status-bucket={group.bucket}
-      aria-expanded={expanded}
-      aria-label={`${expanded ? "Hide" : "Show"} ${label}`}
+      aria-label={`Open agents workspace · ${label}`}
       title={label}
       onClick={(event) => {
         event.stopPropagation();
-        onToggle();
+        onOpen();
       }}
-      className="inline-flex h-5 shrink-0 items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-1.5 text-[10.5px] font-medium tabular-nums text-[var(--text-weak,#5c5c5c)] transition-colors hover:text-[var(--text-strong,#171717)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 cursor-pointer"
+      // The pill is drawn on the inner span: phones give every button a 46px touch target,
+      // which would otherwise blow the pill up into a large circle.
+      className="group/pill inline-flex shrink-0 items-center justify-center rounded-full border-0 bg-transparent p-0 text-[10.5px] font-medium tabular-nums text-[var(--text-weak,#5c5c5c)] focus-visible:outline-none cursor-pointer"
     >
-      <span
-        aria-hidden="true"
-        className={`h-1.5 w-1.5 rounded-full ${WORKSPACE_BUCKET_DOT_CLASSES[group.bucket]}`}
-      />
-      <span>{group.sessions.length}</span>
+      <span className="inline-flex h-5 items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-1.5 transition-colors group-hover/pill:text-[var(--text-strong,#171717)] group-focus-visible/pill:ring-2 group-focus-visible/pill:ring-neutral-400">
+        <span
+          aria-hidden="true"
+          className={`h-1.5 w-1.5 rounded-full ${WORKSPACE_BUCKET_DOT_CLASSES[group.bucket]}`}
+        />
+        <span>{group.sessions.length}</span>
+      </span>
     </button>
   );
 }
@@ -103,7 +104,7 @@ export function SidebarAgentList({
           return (
             <li key={session.id}>
               <a
-                href={withFullAgentPane(session.deepLink)}
+                href={withAgentsPane(session.deepLink)}
                 data-testid="workspace-session-row"
                 data-child-id={session.id}
                 data-status-bucket={session.statusBucket}

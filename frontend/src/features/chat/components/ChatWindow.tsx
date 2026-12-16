@@ -133,11 +133,14 @@ import type {
 } from "@charan-interiors/contracts";
 import {
   CHILD_RETRY_PROMPT,
+  buildAgentRailItems,
+  type AgentRailItem,
   buildFallbackSwarmForPersistedChild,
   findSwarmIdForChild,
   isLiveSubagentStatus,
   updateWorkspaceSearch,
 } from "../state/workspaceNavigation";
+import { AgentsWorkspaceRail } from "./AgentsWorkspaceRail";
 import { buildPatchRevisionPrompt } from "../state/patchRevision";
 import { resumeActiveChatRun, stripSupersededTrailingUserMessages } from "../state/chatRunExecutor";
 import { hydrateEditedMessageAttachments } from "../state/chatAttachmentsHydration";
@@ -432,8 +435,8 @@ export interface ChatWindowProps {
   /** Deep link: the parent run and child to open in the inspector once loaded. */
   initialRunId?: string;
   initialChildAgentId?: string;
-  /** Deep link: `full` opens that child in the full-screen agent view instead of the side panel. */
-  initialAgentPane?: "full";
+  /** Deep link: `agents` opens the conversation's agents workspace. */
+  initialAgentPane?: "agents";
   /** Deep link: initial status and project filters for the child sessions list. */
   initialWorkspaceFilter?: WorkspaceSessionFilter;
   initialWorkspaceProjectId?: string;
@@ -568,8 +571,16 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     const timer = window.setTimeout(() => setBranchComposerNotice(null), 2500);
     return () => window.clearTimeout(timer);
   }, [branchComposerNotice]);
-  const [agentWorkspaceLayout, setAgentWorkspaceLayout] = useState<AgentWorkspaceLayout>(() =>
-    initialConversationId && initialChildAgentId && initialAgentPane === "full" ? "full" : "auto"
+  const [agentWorkspaceLayout, setAgentWorkspaceLayout] = useState<AgentWorkspaceLayout>("auto");
+  // The agents workspace: every agent of this conversation on the left, the chat in the middle
+  // and one agent's session on the right. Holds the conversation it was opened for.
+  const [agentsWorkspaceConversationId, setAgentsWorkspaceConversationId] = useState<string | null>(
+    () => (initialConversationId && initialAgentPane === "agents" ? initialConversationId : null)
+  );
+  // Set when the workspace opens without a chosen agent: select the most urgent one once known.
+  const agentsWorkspaceShownRef = useRef(false);
+  const autoSelectRailAgentRef = useRef(
+    Boolean(initialConversationId && initialAgentPane === "agents" && !initialChildAgentId)
   );
   const inspectedSubagent = inspectedSubagents[0] ?? null;
   // A child to open once its conversation's messages (or live swarm) contain it.
@@ -2413,11 +2424,71 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     workspaceSessions,
   ]);
 
+  const isAgentsWorkspaceOpen =
+    agentsWorkspaceConversationId !== null &&
+    agentsWorkspaceConversationId === activeConversationId &&
+    activeView === "chat" &&
+    !isTemporaryChat;
+  const railAgents = useMemo(() => {
+    if (!isAgentsWorkspaceOpen) return [];
+    const history = currentMessages.flatMap((message) =>
+      message.swarmState ? [message.swarmState] : []
+    );
+    const live = thinkingProgress?.mode === "swarm" ? thinkingProgress.swarm : null;
+    return buildAgentRailItems(
+      workspaceSessions.filter((session) => session.conversationId === activeConversationId),
+      { history, live }
+    );
+  }, [
+    activeConversationId,
+    currentMessages,
+    isAgentsWorkspaceOpen,
+    thinkingProgress,
+    workspaceSessions,
+  ]);
+
+  // Leaving the conversation (or the chat view) ends its agents workspace. Only once it has
+  // been shown: while a deep link or a pill click is still switching to its conversation, the
+  // workspace is not open yet and must not be closed.
+  useEffect(() => {
+    if (isAgentsWorkspaceOpen) {
+      agentsWorkspaceShownRef.current = true;
+      return;
+    }
+    if (agentsWorkspaceConversationId === null || !agentsWorkspaceShownRef.current) return;
+    agentsWorkspaceShownRef.current = false;
+    autoSelectRailAgentRef.current = false;
+    setAgentsWorkspaceConversationId(null);
+  }, [agentsWorkspaceConversationId, isAgentsWorkspaceOpen]);
+
+  // Opened without a chosen agent (the count pill): show the most urgent one once it is known.
+  useEffect(() => {
+    if (!isAgentsWorkspaceOpen || !autoSelectRailAgentRef.current) return;
+    if (pendingChildOpen || inspectedSubagents.length > 0) {
+      autoSelectRailAgentRef.current = false;
+      return;
+    }
+    const first = railAgents[0];
+    if (!first) return;
+    autoSelectRailAgentRef.current = false;
+    setPendingChildOpen({
+      conversationId: activeConversationId,
+      runId: first.runId,
+      childId: first.id,
+    });
+  }, [
+    activeConversationId,
+    inspectedSubagents.length,
+    isAgentsWorkspaceOpen,
+    pendingChildOpen,
+    railAgents,
+  ]);
+
   // Mirror the active conversation and open child in the URL so a reload reopens them.
   const lastSyncedChildRef = useRef<{
     conversationId: string;
     childId: string | null;
-    pane: "full" | null;
+    pane: "agents" | null;
   }>({
     conversationId: "",
     childId: null,
@@ -2426,7 +2497,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   useEffect(() => {
     if (pendingChildOpen) return;
     const childId = inspectedSubagent?.agentId ?? null;
-    const pane = childId && agentWorkspaceLayout === "full" ? "full" : null;
+    const pane = isAgentsWorkspaceOpen ? "agents" : null;
     const previous = lastSyncedChildRef.current;
     if (
       childId === previous.childId &&
@@ -2454,8 +2525,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     }
   }, [
     activeConversationId,
-    agentWorkspaceLayout,
     inspectedSubagent,
+    isAgentsWorkspaceOpen,
     isTemporaryChat,
     pendingChildOpen,
   ]);
@@ -2631,21 +2702,62 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     [activeConversation?.id, currentUserId, refreshWorkspaceInbox, selectedEffort, selectedModel]
   );
 
-  const handleOpenWorkspaceSession = useCallback(
-    (session: WorkspaceChildSession) => {
+  const handleOpenAgentsWorkspace = useCallback(
+    (conversationId: string, child?: { id: string; runId: string | null }) => {
       setIsTemporaryChat(false);
-      chatRunStore.clearUnread(session.conversationId);
-      setActiveConversationId(session.conversationId);
-      setPendingChildOpen({
-        conversationId: session.conversationId,
-        runId: session.parentRunId,
-        childId: session.id,
-      });
-      // From the sidebar a child is a destination of its own: open it full screen.
-      setAgentWorkspaceLayout("full");
+      chatRunStore.clearUnread(conversationId);
+      setActiveConversationId(conversationId);
+      agentsWorkspaceShownRef.current = false;
+      setAgentsWorkspaceConversationId(conversationId);
+      // The chosen agent goes in the right panel, never over the chat in the middle.
+      setAgentWorkspaceLayout("auto");
+      setInspectedSubagents([]);
+      // Phones cannot fit three columns: the pill shows the agents list first, and an agent
+      // opens full screen only once picked.
+      const isPhone = window.matchMedia("(max-width: 767px)").matches;
+      if (child) {
+        autoSelectRailAgentRef.current = false;
+        setPendingChildOpen({ conversationId, runId: child.runId, childId: child.id });
+        if (isPhone) setIsSidebarOpen(false);
+      } else {
+        autoSelectRailAgentRef.current = !isPhone;
+        setPendingChildOpen(null);
+        if (isPhone) setIsSidebarOpen(true);
+      }
       if (activeView !== "chat") handleSelectView("chat");
     },
     [activeView, handleSelectView, setActiveConversationId, setIsTemporaryChat]
+  );
+
+  const handleOpenWorkspaceSession = useCallback(
+    (session: WorkspaceChildSession) =>
+      handleOpenAgentsWorkspace(session.conversationId, {
+        id: session.id,
+        runId: session.parentRunId,
+      }),
+    [handleOpenAgentsWorkspace]
+  );
+
+  const handleCloseAgentsWorkspace = useCallback(() => {
+    agentsWorkspaceShownRef.current = false;
+    autoSelectRailAgentRef.current = false;
+    setAgentsWorkspaceConversationId(null);
+    setPendingChildOpen(null);
+    setInspectedSubagents([]);
+  }, []);
+
+  const handleSelectRailAgent = useCallback(
+    (agent: AgentRailItem) => {
+      if (!agentsWorkspaceConversationId) return;
+      autoSelectRailAgentRef.current = false;
+      setPendingChildOpen({
+        conversationId: agentsWorkspaceConversationId,
+        runId: agent.runId,
+        childId: agent.id,
+      });
+      if (window.matchMedia("(max-width: 767px)").matches) setIsSidebarOpen(false);
+    },
+    [agentsWorkspaceConversationId]
   );
 
   const handleOpenWorkspaceApproval = useCallback(
@@ -4450,105 +4562,120 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       data-chat-surface="opencode"
       className="fixed inset-0 z-50 bg-[var(--theme-bg-canvas,#fafafa)] flex font-sans select-none overflow-hidden text-[var(--text-strong,#161616)] animate-in fade-in duration-150 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
     >
-      {/* Left history and navigation drawer */}
-      <ChatSidebar
-        conversations={conversationsWithRunStatus}
-        activeConversationId={isTemporaryChat ? "" : activeConversationId}
-        onSelectConversation={(id) => {
-          setIsTemporaryChat(false);
-          chatRunStore.clearUnread(id);
-          setActiveConversationId(id);
-          const conversation = visibleConversations.find((item) => item.id === id);
-          if (conversation?.model) setSelectedModel(getSelectableChatModel(conversation.model));
-          if (window.matchMedia("(max-width: 767px)").matches) {
-            setIsSidebarOpen(false);
+      {isAgentsWorkspaceOpen && (
+        <AgentsWorkspaceRail
+          conversationTitle={activeConversation?.title?.trim() || "Chat"}
+          agents={railAgents}
+          selectedAgentId={pendingChildOpen?.childId ?? inspectedSubagent?.agentId ?? null}
+          onSelectAgent={handleSelectRailAgent}
+          onBack={handleCloseAgentsWorkspace}
+          isOpenOnMobile={isSidebarOpen}
+          onCloseOnMobile={() => setIsSidebarOpen(false)}
+        />
+      )}
+      {/* Left history and navigation drawer; kept mounted (hidden) while the agents workspace
+          replaces it, so its search and scroll survive the round trip. */}
+      <div className={isAgentsWorkspaceOpen ? "hidden" : "contents"}>
+        <ChatSidebar
+          conversations={conversationsWithRunStatus}
+          activeConversationId={isTemporaryChat ? "" : activeConversationId}
+          onSelectConversation={(id) => {
+            setIsTemporaryChat(false);
+            chatRunStore.clearUnread(id);
+            setActiveConversationId(id);
+            const conversation = visibleConversations.find((item) => item.id === id);
+            if (conversation?.model) setSelectedModel(getSelectableChatModel(conversation.model));
+            if (window.matchMedia("(max-width: 767px)").matches) {
+              setIsSidebarOpen(false);
+            }
+          }}
+          onOpenBranchInSidePane={(parentId, branchId) => {
+            setIsTemporaryChat(false);
+            setActiveView("chat");
+            chatRunStore.clearUnread(parentId);
+            setActiveConversationId(parentId);
+            setSideBranchesByParent((prev) => {
+              const entry = prev[parentId] ?? { ids: [], activeId: null };
+              return {
+                ...prev,
+                [parentId]: {
+                  ids: [branchId, ...entry.ids.filter((id) => id !== branchId)],
+                  activeId: branchId,
+                },
+              };
+            });
+            if (window.matchMedia("(max-width: 767px)").matches) {
+              setIsSidebarOpen(false);
+            }
+          }}
+          onNewChat={() => {
+            setIsTemporaryChat(false);
+            if (window.matchMedia("(max-width: 767px)").matches) {
+              setIsSidebarOpen(false);
+            }
+            void handleNewChat();
+          }}
+          onBack={handleSidebarBack}
+          isOpen={isSidebarOpen}
+          onToggleOpen={() => setIsSidebarOpen((v) => !v)}
+          onDeleteConversation={(id, e) => {
+            e.stopPropagation();
+            if (user && !isDraftConversationId(id))
+              void authenticatedChatFetch(
+                `/api/conversations/${encodeURIComponent(id)}`,
+                {
+                  method: "DELETE",
+                },
+                user.uid
+              );
+            setConversations((prev) => prev.filter((c) => c.id !== id));
+            if (activeConversationId === id) {
+              const remaining = visibleConversations.filter((c) => c.id !== id);
+              setActiveConversationId(remaining[0]?.id || "");
+            }
+          }}
+          onPinConversation={handlePinConversation}
+          onRenameConversation={handleRenameConversation}
+          onArchiveConversation={handleArchiveConversation}
+          onExportConversation={(id, format) => void handleExportConversation(id, format)}
+          onOpenScheduledTasks={handleOpenScheduledTasks}
+          onOpenQuickSwitcher={() => setIsQuickSwitcherOpen(true)}
+          workspaceSessions={workspaceSessions}
+          workspaceApprovals={workspaceApprovals}
+          approvalBusyId={approvalBusyId}
+          approvalError={approvalError}
+          onResolveWorkspacePermission={(item, decision) =>
+            void handleResolveWorkspacePermission(item, decision)
           }
-        }}
-        onOpenBranchInSidePane={(parentId, branchId) => {
-          setIsTemporaryChat(false);
-          setActiveView("chat");
-          chatRunStore.clearUnread(parentId);
-          setActiveConversationId(parentId);
-          setSideBranchesByParent((prev) => {
-            const entry = prev[parentId] ?? { ids: [], activeId: null };
-            return {
-              ...prev,
-              [parentId]: {
-                ids: [branchId, ...entry.ids.filter((id) => id !== branchId)],
-                activeId: branchId,
-              },
-            };
-          });
-          if (window.matchMedia("(max-width: 767px)").matches) {
-            setIsSidebarOpen(false);
-          }
-        }}
-        onNewChat={() => {
-          setIsTemporaryChat(false);
-          if (window.matchMedia("(max-width: 767px)").matches) {
-            setIsSidebarOpen(false);
-          }
-          void handleNewChat();
-        }}
-        onBack={handleSidebarBack}
-        isOpen={isSidebarOpen}
-        onToggleOpen={() => setIsSidebarOpen((v) => !v)}
-        onDeleteConversation={(id, e) => {
-          e.stopPropagation();
-          if (user && !isDraftConversationId(id))
-            void authenticatedChatFetch(
-              `/api/conversations/${encodeURIComponent(id)}`,
-              {
-                method: "DELETE",
-              },
-              user.uid
-            );
-          setConversations((prev) => prev.filter((c) => c.id !== id));
-          if (activeConversationId === id) {
-            const remaining = visibleConversations.filter((c) => c.id !== id);
-            setActiveConversationId(remaining[0]?.id || "");
-          }
-        }}
-        onPinConversation={handlePinConversation}
-        onRenameConversation={handleRenameConversation}
-        onArchiveConversation={handleArchiveConversation}
-        onExportConversation={(id, format) => void handleExportConversation(id, format)}
-        onOpenScheduledTasks={handleOpenScheduledTasks}
-        onOpenQuickSwitcher={() => setIsQuickSwitcherOpen(true)}
-        workspaceSessions={workspaceSessions}
-        workspaceApprovals={workspaceApprovals}
-        approvalBusyId={approvalBusyId}
-        approvalError={approvalError}
-        onResolveWorkspacePermission={(item, decision) =>
-          void handleResolveWorkspacePermission(item, decision)
-        }
-        onApplyWorkspacePatch={(item) => void handleApplyWorkspacePatch(item)}
-        onRejectWorkspacePatch={(item) => void handleRejectWorkspacePatch(item)}
-        onOpenWorkspaceApproval={handleOpenWorkspaceApproval}
-        workspaceSpend={workspaceSpend}
-        onOpenSpendRun={handleOpenSpendRun}
-        activeWorkspaceChildId={inspectedSubagent?.agentId ?? null}
-        initialWorkspaceFilter={initialWorkspaceFilter}
-        initialWorkspaceProjectId={initialWorkspaceProjectId}
-        onOpenWorkspaceSession={handleOpenWorkspaceSession}
-        forkLineageById={forkLineageById}
-        projectGroups={mentionProjects.map((project) => ({
-          id: project.id,
-          name: project.name,
-          colorTag: project.colorTag,
-          sessions: (project.sessions ?? []).map((s) => ({ id: s.id, title: s.title })),
-        }))}
-        activeRuns={activeRunItems}
-        activeRunKey={currentRunKey}
-        onSelectRun={handleSelectRun}
-        onStopRun={handleStopRun}
-        activeView={activeView}
-        onSelectView={handleSelectView}
-        remoteSearchResults={remoteSearchResults}
-        isSearchingRemote={isSearchingRemote}
-        onSearchQueryChange={setSidebarSearchQuery}
-        onSelectSearchResult={handleSelectSearchResult}
-      />
+          onApplyWorkspacePatch={(item) => void handleApplyWorkspacePatch(item)}
+          onRejectWorkspacePatch={(item) => void handleRejectWorkspacePatch(item)}
+          onOpenWorkspaceApproval={handleOpenWorkspaceApproval}
+          workspaceSpend={workspaceSpend}
+          onOpenSpendRun={handleOpenSpendRun}
+          activeWorkspaceChildId={inspectedSubagent?.agentId ?? null}
+          initialWorkspaceFilter={initialWorkspaceFilter}
+          initialWorkspaceProjectId={initialWorkspaceProjectId}
+          onOpenWorkspaceSession={handleOpenWorkspaceSession}
+          forkLineageById={forkLineageById}
+          projectGroups={mentionProjects.map((project) => ({
+            id: project.id,
+            name: project.name,
+            colorTag: project.colorTag,
+            sessions: (project.sessions ?? []).map((s) => ({ id: s.id, title: s.title })),
+          }))}
+          activeRuns={activeRunItems}
+          activeRunKey={currentRunKey}
+          onSelectRun={handleSelectRun}
+          onStopRun={handleStopRun}
+          activeView={activeView}
+          onSelectView={handleSelectView}
+          remoteSearchResults={remoteSearchResults}
+          isSearchingRemote={isSearchingRemote}
+          onSearchQueryChange={setSidebarSearchQuery}
+          onSelectSearchResult={handleSelectSearchResult}
+          onOpenAgentsWorkspace={handleOpenAgentsWorkspace}
+        />
+      </div>
 
       <ChatWorkspaceScreens
         activeView={activeView}
@@ -5925,32 +6052,40 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               swarm={openAgentEntries[0]!.swarm}
               agent={openAgentEntries[0]!.agent}
               onClose={() => handleCloseAgentInspector(openAgentEntries[0]!.agent.id)}
-              onSelectAgent={(agentId) =>
-                setInspectedSubagents([
-                  {
-                    runKey: currentRunKey,
-                    swarmId: openAgentEntries[0]!.swarm.swarmId,
-                    agentId,
-                  },
-                ])
+              // In the agents workspace the left column switches agents, so the panel drops its
+              // own previous/next arrows, expand button and layout menu, and gives that room to
+              // the agent's name.
+              onSelectAgent={
+                isAgentsWorkspaceOpen
+                  ? undefined
+                  : (agentId) =>
+                      setInspectedSubagents([
+                        {
+                          runKey: currentRunKey,
+                          swarmId: openAgentEntries[0]!.swarm.swarmId,
+                          agentId,
+                        },
+                      ])
               }
               headerActions={
-                <>
-                  <button
-                    type="button"
-                    data-testid="agent-expand-full"
-                    aria-label={`Open ${openAgentEntries[0]!.agent.name} full screen`}
-                    title="Open full screen"
-                    onClick={() => setAgentWorkspaceLayout("full")}
-                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)] cursor-pointer sm:h-7 sm:w-7"
-                  >
-                    <Maximize2 size={14} strokeWidth={1.85} aria-hidden="true" />
-                  </button>
-                  <AgentWorkspaceLayoutMenu
-                    layout={agentWorkspaceLayout}
-                    onChangeLayout={setAgentWorkspaceLayout}
-                  />
-                </>
+                isAgentsWorkspaceOpen ? undefined : (
+                  <>
+                    <button
+                      type="button"
+                      data-testid="agent-expand-full"
+                      aria-label={`Open ${openAgentEntries[0]!.agent.name} full screen`}
+                      title="Open full screen"
+                      onClick={() => setAgentWorkspaceLayout("full")}
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)] cursor-pointer sm:h-7 sm:w-7"
+                    >
+                      <Maximize2 size={14} strokeWidth={1.85} aria-hidden="true" />
+                    </button>
+                    <AgentWorkspaceLayoutMenu
+                      layout={agentWorkspaceLayout}
+                      onChangeLayout={setAgentWorkspaceLayout}
+                    />
+                  </>
+                )
               }
               pendingPermission={localPermissionPrompt ? null : activePermissionRequest}
               onPermissionDecision={handlePermissionDecision}

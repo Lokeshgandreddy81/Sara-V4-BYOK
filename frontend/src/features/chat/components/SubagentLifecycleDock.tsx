@@ -84,12 +84,22 @@ export function SubagentLifecycleDock({
   }, [isOpen]);
 
   if (runningAgents.length === 0) return null;
-  // "working" marks this as the live subset, so it never reads as a rival to the panel's total.
-  const workingLabel = `${runningAgents.length} subagent${runningAgents.length === 1 ? "" : "s"} working`;
-  const countLabel =
-    waitingApprovalCount > 0
-      ? `${workingLabel} · ${waitingApprovalCount} awaiting approval`
-      : workingLabel;
+  // Only running agents are "working"; queued and paused ones are named for what they are, so
+  // the dock agrees with the agents list instead of rounding everything live up to "working".
+  const workingCount = runningAgents.filter((agent) => agent.status === "running").length;
+  const queuedCount = runningAgents.filter((agent) => agent.status === "queued").length;
+  const countParts = (
+    [
+      [workingCount, "working"],
+      [queuedCount, "queued"],
+      [waitingApprovalCount, "awaiting approval"],
+    ] as const
+  )
+    .filter(([count]) => count > 0)
+    .map(([count, word], index) =>
+      index === 0 ? `${count} subagent${count === 1 ? "" : "s"} ${word}` : `${count} ${word}`
+    );
+  const countLabel = countParts.join(" · ");
 
   const stopAgent = async (agentId: string) => {
     if (stoppingAgentIds.has(agentId)) return;

@@ -138,13 +138,80 @@ export function groupWorkspaceSessionsByConversation<T extends WorkspaceChildSes
   return groups;
 }
 
-/** A child's deep link that reopens it in the full-screen agent view. */
-export function withFullAgentPane(deepLink: string): string {
+/** A deep link that opens its chat's agents workspace, with the link's child selected. */
+export function withAgentsPane(deepLink: string): string {
   const [path, query = ""] = deepLink.split("?", 2);
   const params = new URLSearchParams(query);
-  if (!params.get("child")) return deepLink;
-  params.set("pane", "full");
+  if (!params.get("conversation")) return deepLink;
+  params.set("pane", "agents");
   return `${path}?${params.toString()}`;
+}
+
+/** One row of the agents workspace's left column. */
+export interface AgentRailItem {
+  id: string;
+  name: string;
+  status: ChatSubagentStatus;
+  statusBucket: WorkspaceStatusBucket;
+  /** The run (swarm) the agent belongs to, needed to open it. */
+  runId: string | null;
+  /** Last activity, when known; live agents not yet saved have none. */
+  updatedAt: number | null;
+  objective: string;
+  currentAction: string | null;
+}
+
+type RailSwarm = Pick<ChatSwarmState, "swarmId" | "agents">;
+
+/**
+ * Every agent of one chat for the agents workspace, merged by freshness: snapshots saved in the
+ * chat's messages first, then the server's child sessions (they know about pending approvals),
+ * then the live run last. Most urgent first (awaiting approval, then working), then the most
+ * recently active.
+ */
+export function buildAgentRailItems(
+  sessions: readonly WorkspaceChildSession[],
+  swarms: { history?: readonly RailSwarm[]; live?: RailSwarm | null } = {}
+): AgentRailItem[] {
+  const items = new Map<string, AgentRailItem>();
+  const addSwarm = (swarm: RailSwarm) => {
+    for (const agent of swarm.agents) {
+      const known = items.get(agent.id);
+      items.set(agent.id, {
+        id: agent.id,
+        name: agent.name || known?.name || agent.role,
+        status: agent.status,
+        statusBucket: classifyChildSessionStatusBucket(agent.status),
+        runId: swarm.swarmId,
+        updatedAt: known?.updatedAt ?? null,
+        objective: agent.objective || known?.objective || "",
+        currentAction: isLiveSubagentStatus(agent.status)
+          ? agent.currentAction?.trim() || null
+          : null,
+      });
+    }
+  };
+  for (const swarm of swarms.history ?? []) addSwarm(swarm);
+  for (const session of sessions) {
+    const known = items.get(session.id);
+    items.set(session.id, {
+      id: session.id,
+      name: known?.name || session.role,
+      status: session.status,
+      statusBucket: session.statusBucket,
+      runId: session.parentRunId ?? known?.runId ?? null,
+      updatedAt: session.updatedAt,
+      objective: session.objective || known?.objective || "",
+      currentAction: null,
+    });
+  }
+  if (swarms.live) addSwarm(swarms.live);
+  const rank = (item: AgentRailItem) => BUCKET_URGENCY.indexOf(item.statusBucket);
+  return [...items.values()].sort(
+    (a, b) =>
+      rank(a) - rank(b) ||
+      (b.updatedAt ?? Number.MAX_SAFE_INTEGER) - (a.updatedAt ?? Number.MAX_SAFE_INTEGER)
+  );
 }
 
 /** Session counts per status filter, for the filter pills. */
@@ -169,8 +236,8 @@ export interface WorkspaceDeepLink {
   childId: string | null;
   filter: WorkspaceSessionFilter | null;
   projectId: string | null;
-  /** `full` when the open child fills the screen instead of the side panel. */
-  pane: "full" | null;
+  /** `agents` when the chat's agents workspace is open. */
+  pane: "agents" | null;
 }
 
 function readParam(params: URLSearchParams, name: string): string | null {
@@ -190,8 +257,7 @@ export function parseWorkspaceDeepLink(search: string): WorkspaceDeepLink {
     // A run or child means nothing without its conversation.
     runId: conversationId ? readParam(params, "run") : null,
     childId,
-    // A full pane means nothing without the child it shows.
-    pane: childId && readParam(params, "pane") === "full" ? "full" : null,
+    pane: conversationId && readParam(params, "pane") === "agents" ? "agents" : null,
     filter: filter && FILTERS.has(filter) ? (filter as WorkspaceSessionFilter) : null,
     projectId: readParam(params, "project"),
   };
@@ -201,7 +267,7 @@ export interface WorkspaceDeepLinkTarget {
   conversationId: string;
   runId?: string | null | undefined;
   childId?: string | null | undefined;
-  pane?: "full" | null | undefined;
+  pane?: "agents" | null | undefined;
   filter?: WorkspaceSessionFilter | null | undefined;
   projectId?: string | null | undefined;
 }
@@ -211,7 +277,7 @@ function applyTarget(params: URLSearchParams, target: WorkspaceDeepLinkTarget): 
   const optional: Array<[string, string | null | undefined]> = [
     ["run", target.runId],
     ["child", target.childId],
-    ["pane", target.childId && target.pane === "full" ? "full" : null],
+    ["pane", target.pane === "agents" ? "agents" : null],
     ["filter", target.filter && target.filter !== "all" ? target.filter : null],
     ["project", target.projectId && target.projectId !== "all" ? target.projectId : null],
   ];

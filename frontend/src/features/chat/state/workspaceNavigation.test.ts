@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { WorkspaceChildSession } from "@charan-interiors/contracts";
+import type { ChatSubagentNode, WorkspaceChildSession } from "@charan-interiors/contracts";
 import {
   buildFallbackSwarmForPersistedChild,
   buildWorkspaceDeepLink,
@@ -13,7 +13,8 @@ import {
   isLiveSubagentStatus,
   parseWorkspaceDeepLink,
   updateWorkspaceSearch,
-  withFullAgentPane,
+  withAgentsPane,
+  buildAgentRailItems,
 } from "./workspaceNavigation";
 
 function session(
@@ -193,26 +194,27 @@ test("only queued, running and approval-paused subagents count as live", () => {
   }
 });
 
-test("the full agent view round-trips through the URL and needs its child", () => {
-  const full = updateWorkspaceSearch("?view=chat", {
+test("the agents workspace round-trips through the URL, with or without a chosen agent", () => {
+  const open = updateWorkspaceSearch("?view=chat", {
     conversationId: "c1",
     runId: "r1",
     childId: "k1",
-    pane: "full",
+    pane: "agents",
   });
-  assert.equal(full, "?view=chat&conversation=c1&run=r1&child=k1&pane=full");
-  assert.equal(parseWorkspaceDeepLink(full).pane, "full");
-  // Back to the side panel drops the pane; closing the child drops both.
+  assert.equal(open, "?view=chat&conversation=c1&run=r1&child=k1&pane=agents");
+  assert.equal(parseWorkspaceDeepLink(open).pane, "agents");
+  // The workspace is about the chat, so it survives with no agent picked yet.
   assert.equal(
-    updateWorkspaceSearch(full, { conversationId: "c1", runId: "r1", childId: "k1", pane: null }),
-    "?view=chat&conversation=c1&run=r1&child=k1"
+    updateWorkspaceSearch(open, { conversationId: "c1", childId: null, pane: "agents" }),
+    "?view=chat&conversation=c1&pane=agents"
   );
+  // Back to the chat drops it.
   assert.equal(
-    updateWorkspaceSearch(full, { conversationId: "c1", childId: null, pane: "full" }),
+    updateWorkspaceSearch(open, { conversationId: "c1", childId: null, pane: null }),
     "?view=chat&conversation=c1"
   );
+  assert.equal(parseWorkspaceDeepLink("?pane=agents").pane, null);
   assert.equal(parseWorkspaceDeepLink("?conversation=c1&pane=full").pane, null);
-  assert.equal(parseWorkspaceDeepLink("?conversation=c1&child=k1&pane=wide").pane, null);
 });
 
 test("activity age is compact", () => {
@@ -283,14 +285,63 @@ test("agents group under their chat with the most urgent bucket and a live count
   );
 });
 
-test("sidebar links reopen the child in the full view", () => {
+test("sidebar links open the child inside its chat's agents workspace", () => {
   assert.equal(
-    withFullAgentPane("/chat?conversation=c1&run=r1&child=k1"),
-    "/chat?conversation=c1&run=r1&child=k1&pane=full"
+    withAgentsPane("/chat?conversation=c1&run=r1&child=k1"),
+    "/chat?conversation=c1&run=r1&child=k1&pane=agents"
   );
   assert.equal(
-    withFullAgentPane("/chat?conversation=c1&run=r1&child=k1&pane=full"),
-    "/chat?conversation=c1&run=r1&child=k1&pane=full"
+    withAgentsPane("/chat?conversation=c1&pane=agents"),
+    "/chat?conversation=c1&pane=agents"
   );
-  assert.equal(withFullAgentPane("/chat?conversation=c1"), "/chat?conversation=c1");
+  assert.equal(withAgentsPane("/chat?view=chat"), "/chat?view=chat");
+});
+
+test("the agents list merges saved snapshots, server sessions and the live run by freshness", () => {
+  const sessions = [
+    session("old", { conversationId: "c1", updatedAt: 100, status: "completed" }),
+    // The server knows this one awaits a permission the message snapshot cannot show.
+    session("paused", {
+      conversationId: "c1",
+      updatedAt: 50,
+      status: "running",
+      statusBucket: "awaiting_approval",
+    }),
+    session("live", {
+      conversationId: "c1",
+      updatedAt: 10,
+      status: "running",
+      statusBucket: "active",
+    }),
+  ];
+  const agent = (id: string, status: ChatSubagentNode["status"], extra = {}) =>
+    ({ id, name: `Agent ${id}`, role: "r", objective: "o", status, ...extra }) as ChatSubagentNode;
+  const items = buildAgentRailItems(sessions, {
+    history: [
+      { swarmId: "run-0", agents: [agent("paused", "completed"), agent("legacy", "completed")] },
+    ],
+    live: {
+      swarmId: "run-2",
+      agents: [
+        agent("live", "running", { currentAction: "Reading auth.ts…" }),
+        agent("new", "queued"),
+      ],
+    },
+  });
+  // Most urgent first; within a bucket, newest first, with agents the server has not saved leading.
+  assert.deepEqual(
+    items.map((item) => [item.id, item.statusBucket]),
+    [
+      ["paused", "awaiting_approval"],
+      ["new", "active"],
+      ["live", "active"],
+      ["legacy", "finished"],
+      ["old", "finished"],
+    ]
+  );
+  const byId = new Map(items.map((item) => [item.id, item]));
+  assert.equal(byId.get("paused")!.name, "Agent paused");
+  assert.equal(byId.get("live")!.runId, "run-2");
+  assert.equal(byId.get("live")!.currentAction, "Reading auth.ts…");
+  assert.equal(byId.get("legacy")!.runId, "run-0");
 });

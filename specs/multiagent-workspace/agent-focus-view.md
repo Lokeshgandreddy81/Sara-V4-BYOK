@@ -18,6 +18,24 @@ Owner: Claude (Coordinator and implementer). Tasks share `ChatWindow.tsx`,
 | T5   | Nested sidebar             | `ChatSidebar.tsx`, new `SidebarAgentNest.tsx`, `ChatWindow.tsx` (props only), affected tests                                                                             | The flat "Child sessions" block is gone. Each chat row with agents shows a dot and a count; its agents are listed under it, expanded while any are live or the chat is open. A `?filter=` deep link still narrows the nested lists.                                                                                                                    |
 | T6   | Verification               | tests only                                                                                                                                                               | Unit tests for each task, updated e2e specs, theme screenshots in light and dark at desktop and 390px, and the full gate set green.                                                                                                                                                                                                                    |
 
+## Revision: agents workspace (replaces T4's entry point)
+
+User feedback on the shipped T4: a single agent full screen is not what was asked for. The count
+pill on a chat row now opens an **agents workspace** for that chat:
+
+- **Left:** every agent of the chat (`AgentsWorkspaceRail`), most urgent first, with a back arrow
+  to the normal chat screen. It replaces the sidebar while open.
+- **Middle:** the chat itself, unchanged: Sara's thread, the swarm panel and its composer.
+- **Right:** one agent's session in the side panel, whichever is picked on the left. The pill
+  picks the most urgent agent; an agent row in the sidebar picks that agent.
+- `?pane=agents` reopens the workspace on reload. Leaving the chat or the chat view closes it.
+- Phones show the left column as a drawer: the pill opens the list, and a tapped agent opens full
+  screen.
+
+The list merges, by freshness: run snapshots saved in the chat's messages, then the server's child
+sessions (they know about pending approvals), then the live run. The single-agent full layout
+stays available from the side panel's layout menu but is no longer where the sidebar leads.
+
 ## Decisions
 
 - Full view reuses the existing `full` workspace layout (absolute over the chat area at `xl`, so the

@@ -129,6 +129,8 @@ interface ChatSidebarProps {
   initialWorkspaceFilter?: WorkspaceSessionFilter | undefined;
   initialWorkspaceProjectId?: string | undefined;
   onOpenWorkspaceSession?: (session: WorkspaceChildSession) => void;
+  /** Opens a chat's agents workspace: all its agents, the chat, and one agent's session. */
+  onOpenAgentsWorkspace?: (conversationId: string) => void;
   remoteSearchResults?: readonly ConversationSearchHit[];
   isSearchingRemote?: boolean;
   onSearchQueryChange?: (query: string) => void;
@@ -280,6 +282,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     initialWorkspaceFilter,
     initialWorkspaceProjectId,
     onOpenWorkspaceSession,
+    onOpenAgentsWorkspace,
     remoteSearchResults,
     isSearchingRemote = false,
     onSearchQueryChange,
@@ -310,7 +313,6 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     );
     // Explicit open/closed choices per chat; without one, a chat's agents show while it is open,
     // while any of them is live, or while a deep-link filter is narrowing them.
-    const [agentNestToggles, setAgentNestToggles] = useState<Record<string, boolean>>({});
     const agentGroupsByConversation = useMemo(
       () =>
         groupWorkspaceSessionsByConversation(workspaceSessions, {
@@ -939,8 +941,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                         ? agentGroupsByConversation.get(conv.id)
                         : undefined;
                       const isAgentsExpanded = agentGroup
-                        ? (agentNestToggles[conv.id] ??
-                          (isActive || agentGroup.liveCount > 0 || hasAgentFilter))
+                        ? isActive || agentGroup.liveCount > 0 || hasAgentFilter
                         : false;
 
                       return (
@@ -1024,16 +1025,10 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                                   <span>{childBranches.length}</span>
                                 </button>
                               )}
-                              {agentGroup && editingId !== conv.id && (
+                              {agentGroup && editingId !== conv.id && onOpenAgentsWorkspace && (
                                 <SidebarAgentCount
                                   group={agentGroup}
-                                  expanded={isAgentsExpanded}
-                                  onToggle={() =>
-                                    setAgentNestToggles((prev) => ({
-                                      ...prev,
-                                      [conv.id]: !isAgentsExpanded,
-                                    }))
-                                  }
+                                  onOpen={() => onOpenAgentsWorkspace(conv.id)}
                                 />
                               )}
                             </div>
@@ -1471,6 +1466,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     if (prev.initialWorkspaceFilter !== next.initialWorkspaceFilter) return false;
     if (prev.initialWorkspaceProjectId !== next.initialWorkspaceProjectId) return false;
     if (prev.onOpenWorkspaceSession !== next.onOpenWorkspaceSession) return false;
+    if (prev.onOpenAgentsWorkspace !== next.onOpenAgentsWorkspace) return false;
     if ((prev.projectGroups?.length ?? 0) !== (next.projectGroups?.length ?? 0)) return false;
     if (prev.forkLineageById !== next.forkLineageById) return false;
     const prevRemote = prev.remoteSearchResults ?? [];
