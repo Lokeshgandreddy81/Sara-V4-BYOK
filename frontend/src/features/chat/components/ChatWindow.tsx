@@ -549,6 +549,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     Record<string, { ids: string[]; activeId: string | null }>
   >({});
   const [branchComposerNotice, setBranchComposerNotice] = useState<string | null>(null);
+  const [btwComposerPrefill, setBtwComposerPrefill] = useState<{
+    text: string;
+    nonce: number;
+  } | null>(null);
   useEffect(() => {
     if (!branchComposerNotice) return;
     const timer = window.setTimeout(() => setBranchComposerNotice(null), 2500);
@@ -2034,81 +2038,85 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     setCheckpointStatus("");
   }, [activeConversationId]);
 
-  const compactActiveConversation = useCallback(async () => {
-    if (!activeConversationId || isTemporaryChat || isThinking || isCompacting) return;
-    const controller = new AbortController();
-    compactAbortControllerRef.current = controller;
-    setIsCompacting(true);
-    setCheckpointStatus("Compacting conversation…");
-    try {
-      // Compaction calls the selected model, so it needs the same BYOK key and endpoint
-      // headers as a chat turn (signed-out keys exist only in browser memory).
-      const providerConfig = getProviderChatRequestConfig(selectedModel, currentUserId ?? null);
-      const response = await authenticatedChatFetch(
-        `/api/conversations/${encodeURIComponent(activeConversationId)}/compact`,
-        {
-          method: "POST",
-          headers: providerConfig.headers,
-          signal: controller.signal,
-          body: JSON.stringify({
-            model: selectedModel,
-            ...providerConfig.customModelFields,
-            messages: currentMessages.map(({ role, content, sequence }) => ({
-              role,
-              content,
-              ...(sequence !== undefined ? { sequence } : {}),
-            })),
-            conversationId: activeConversationId,
-          }),
-        },
-        currentUserId ?? undefined
-      );
-      const result = (await response.json()) as {
-        error?: string;
-        summary?: string;
-        coveredThroughSequence?: number;
-        createdAt?: number;
-        retainedMessages?: number;
-      };
-      if (!response.ok) throw new Error(result.error || "Could not compact this conversation.");
-      const checkpoint = {
-        summary: result.summary ?? "",
-        coveredThroughSequence: result.coveredThroughSequence ?? -1,
-        createdAt: result.createdAt ?? Date.now(),
-      };
-      chatConversationStore.setConversations((items) =>
-        items.map((item) => (item.id === activeConversationId ? { ...item, checkpoint } : item))
-      );
-      autoCompactedConversationRef.current = {
-        conversationId: activeConversationId,
-        messageCount: currentMessages.filter(
-          (message) =>
-            message.sequence === undefined || message.sequence > checkpoint.coveredThroughSequence
-        ).length,
-      };
-      setCheckpointStatus("");
-    } catch (error) {
-      setCheckpointStatus(
-        controller.signal.aborted
-          ? "Compaction cancelled"
-          : error instanceof Error
-            ? error.message
-            : "Could not compact this conversation."
-      );
-    } finally {
-      if (compactAbortControllerRef.current === controller)
-        compactAbortControllerRef.current = null;
-      setIsCompacting(false);
-    }
-  }, [
-    activeConversationId,
-    currentUserId,
-    currentMessages,
-    isCompacting,
-    isTemporaryChat,
-    isThinking,
-    selectedModel,
-  ]);
+  const compactActiveConversation = useCallback(
+    async (focus?: string) => {
+      if (!activeConversationId || isTemporaryChat || isThinking || isCompacting) return;
+      const controller = new AbortController();
+      compactAbortControllerRef.current = controller;
+      setIsCompacting(true);
+      setCheckpointStatus("Compacting conversation…");
+      try {
+        // Compaction calls the selected model, so it needs the same BYOK key and endpoint
+        // headers as a chat turn (signed-out keys exist only in browser memory).
+        const providerConfig = getProviderChatRequestConfig(selectedModel, currentUserId ?? null);
+        const response = await authenticatedChatFetch(
+          `/api/conversations/${encodeURIComponent(activeConversationId)}/compact`,
+          {
+            method: "POST",
+            headers: providerConfig.headers,
+            signal: controller.signal,
+            body: JSON.stringify({
+              model: selectedModel,
+              ...providerConfig.customModelFields,
+              ...(focus?.trim() ? { compactFocus: focus.trim() } : {}),
+              messages: currentMessages.map(({ role, content, sequence }) => ({
+                role,
+                content,
+                ...(sequence !== undefined ? { sequence } : {}),
+              })),
+              conversationId: activeConversationId,
+            }),
+          },
+          currentUserId ?? undefined
+        );
+        const result = (await response.json()) as {
+          error?: string;
+          summary?: string;
+          coveredThroughSequence?: number;
+          createdAt?: number;
+          retainedMessages?: number;
+        };
+        if (!response.ok) throw new Error(result.error || "Could not compact this conversation.");
+        const checkpoint = {
+          summary: result.summary ?? "",
+          coveredThroughSequence: result.coveredThroughSequence ?? -1,
+          createdAt: result.createdAt ?? Date.now(),
+        };
+        chatConversationStore.setConversations((items) =>
+          items.map((item) => (item.id === activeConversationId ? { ...item, checkpoint } : item))
+        );
+        autoCompactedConversationRef.current = {
+          conversationId: activeConversationId,
+          messageCount: currentMessages.filter(
+            (message) =>
+              message.sequence === undefined || message.sequence > checkpoint.coveredThroughSequence
+          ).length,
+        };
+        setCheckpointStatus("");
+      } catch (error) {
+        setCheckpointStatus(
+          controller.signal.aborted
+            ? "Compaction cancelled"
+            : error instanceof Error
+              ? error.message
+              : "Could not compact this conversation."
+        );
+      } finally {
+        if (compactAbortControllerRef.current === controller)
+          compactAbortControllerRef.current = null;
+        setIsCompacting(false);
+      }
+    },
+    [
+      activeConversationId,
+      currentUserId,
+      currentMessages,
+      isCompacting,
+      isTemporaryChat,
+      isThinking,
+      selectedModel,
+    ]
+  );
   const checkpoint = isTemporaryChat ? null : (activeConversation?.checkpoint ?? null);
   const {
     isHeaderExportMenuOpen,
@@ -3714,6 +3722,123 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     ]
   );
 
+  const handleOpenBtwSideQuestion = useCallback(
+    (initialQuestion?: string, prefillText?: string) => {
+      const parentId = (isTemporaryChat ? temporaryRunKey : activeConversationId) || "";
+      if (!parentId) return;
+
+      const parentMessages = isTemporaryChat
+        ? temporaryMessages
+        : (activeConversation?.messages ?? []);
+      const nowIso = new Date().toISOString();
+      const trimmedQuestion = initialQuestion?.trim();
+      const sideConv: ChatConversation = {
+        id: `draft:${crypto.randomUUID()}`,
+        title: trimmedQuestion ? `/btw: ${trimmedQuestion.slice(0, 48)}` : "/btw · Side question",
+        messages: parentMessages.map((message) => ({ ...message })),
+        lastUpdated: nowIso,
+        model: activeConversation?.model ?? selectedModel,
+        projectId: activeConversation?.projectId ?? null,
+        isSideQuestion: true,
+      };
+
+      const nextConversations = [
+        sideConv,
+        ...conversations.filter((item) => item.id !== sideConv.id),
+      ];
+
+      setInspectedSubagents([]);
+      setIsReviewPaneOpen(false);
+      setConversations(nextConversations);
+      setSideBranchesByParent((prev) => {
+        const entry = prev[parentId] ?? { ids: [], activeId: null };
+        return {
+          ...prev,
+          [parentId]: {
+            ids: [sideConv.id, ...entry.ids.filter((id) => id !== sideConv.id)],
+            activeId: sideConv.id,
+          },
+        };
+      });
+
+      if (prefillText) {
+        setBtwComposerPrefill((prev) => ({
+          text: prefillText,
+          nonce: (prev?.nonce ?? 0) + 1,
+        }));
+      }
+
+      if (trimmedQuestion) {
+        void chatRunStore.executeRun({
+          dispatchRunKey: sideConv.id,
+          text: trimmedQuestion,
+          model: sideConv.model ?? selectedModel,
+          effort: selectedEffort,
+          attachments: [],
+          swarmMode: "off",
+          sideQuestion: true,
+          sandboxPolicy,
+          activeConversation: sideConv,
+          activeConversationId: sideConv.id,
+          conversations: nextConversations,
+          docTitle,
+          enabledSkills,
+          isTemporaryChat: false,
+          temporaryMessages: [],
+          temporaryRunKey: "",
+          user: user?.uid ? { uid: user.uid } : null,
+          chapters,
+        });
+      }
+    },
+    [
+      activeConversation,
+      activeConversationId,
+      chapters,
+      conversations,
+      docTitle,
+      enabledSkills,
+      isTemporaryChat,
+      sandboxPolicy,
+      selectedEffort,
+      selectedModel,
+      setConversations,
+      temporaryMessages,
+      temporaryRunKey,
+      user,
+    ]
+  );
+
+  useEffect(() => {
+    const handleBtwShortcut = (event: KeyboardEvent) => {
+      if (
+        !(event.metaKey || event.ctrlKey) ||
+        event.shiftKey ||
+        event.altKey ||
+        event.key.toLowerCase() !== "e"
+      ) {
+        return;
+      }
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)
+      ) {
+        return;
+      }
+      const selection = window.getSelection()?.toString().trim();
+      if (!selection) return;
+      event.preventDefault();
+      const quoted = selection
+        .split("\n")
+        .map((line) => `> ${line}`)
+        .join("\n");
+      handleOpenBtwSideQuestion(undefined, `Regarding:\n${quoted}\n\n`);
+    };
+    window.addEventListener("keydown", handleBtwShortcut);
+    return () => window.removeEventListener("keydown", handleBtwShortcut);
+  }, [handleOpenBtwSideQuestion]);
+
   const resolveStreamPermission = useCallback(
     (streamPermission: ChatPermissionRequest, decision: PermissionDecision) => {
       if (!currentRunKey) return;
@@ -3864,6 +3989,409 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     },
     [currentMessages, requestLocalPermission, selectedEffort, selectedModel, user?.uid]
   );
+
+  const chatMessagesActionRef = useRef({
+    currentMessages,
+    isThinking,
+    isTemporaryChat,
+    activeConversation,
+    selectedModel,
+    selectedEffort,
+    user,
+    handleSaveAssistantArtifact,
+    handleSelectView,
+    handleOpenProvidersTab,
+    handleSendMessage,
+    handleForkFromMessage,
+    stopGeneration,
+    pushToast,
+  });
+  chatMessagesActionRef.current = {
+    currentMessages,
+    isThinking,
+    isTemporaryChat,
+    activeConversation,
+    selectedModel,
+    selectedEffort,
+    user,
+    handleSaveAssistantArtifact,
+    handleSelectView,
+    handleOpenProvidersTab,
+    handleSendMessage,
+    handleForkFromMessage,
+    stopGeneration,
+    pushToast,
+  };
+
+  const activeUserBranchSessionKey = isTemporaryChat
+    ? "__temporary__"
+    : activeConversation?.id || "__temporary__";
+  const activeSessionBranches = userBranchesBySession[activeUserBranchSessionKey];
+  const userBranchMeta = useMemo(
+    () => getUserBranchMetaMap(activeSessionBranches ?? [], currentMessages),
+    [activeSessionBranches, currentMessages]
+  );
+
+  const handleCancelCompaction = useCallback(() => {
+    compactAbortControllerRef.current?.abort();
+  }, []);
+
+  const handleContinueFromSelection = useCallback((selection: string, messageId: string) => {
+    setComposerQuotes((prev) =>
+      addUniqueQuote(prev, {
+        id: `quote-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        text: selection,
+        sourceMessageId: messageId,
+        sourceLabel: "Assistant",
+      })
+    );
+  }, []);
+
+  const handleAnnotateCodeLines = useCallback(
+    (annotation: {
+      messageId: string;
+      text: string;
+      language: string;
+      startLine: number;
+      endLine: number;
+    }) => {
+      setComposerQuotes((prev) =>
+        addUniqueQuote(prev, {
+          id: `quote-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          text: annotation.text,
+          sourceMessageId: annotation.messageId,
+          language: annotation.language,
+          startLine: annotation.startLine,
+          endLine: annotation.endLine,
+          sourceLabel: annotation.language,
+        })
+      );
+    },
+    []
+  );
+
+  const handleSelectActionChip = useCallback((chip: string, messageId: string) => {
+    const state = chatMessagesActionRef.current;
+    if (chip === "Export findings" || chip === "Export sequence") {
+      const assistantMessage = state.currentMessages.find((item) => item.id === messageId);
+      if (!assistantMessage) return;
+      setArtifactActionError("");
+      void state
+        .handleSaveAssistantArtifact(assistantMessage)
+        .then(() => state.handleSelectView("artifacts"))
+        .catch(() =>
+          setArtifactActionError(
+            "Could not save the artifact. Your conversation is still available; try again when the connection is back."
+          )
+        );
+      return;
+    }
+    if (chip === "Connect API Key" || chip === "Check provider connection") {
+      state.handleOpenProvidersTab();
+      return;
+    }
+    state.handleSendMessage(chip, state.selectedModel, state.selectedEffort);
+  }, []);
+
+  const handleRevertMessage = useCallback(async (messageId: string) => {
+    const state = chatMessagesActionRef.current;
+    if (state.isThinking) return;
+    setRetryActionError("");
+    const targetIndex = state.currentMessages.findIndex((m) => m.id === messageId);
+    if (targetIndex < 0) return;
+    const targetMessage = state.currentMessages[targetIndex];
+    if (!targetMessage || targetMessage.role !== "user") return;
+
+    const sessionKey = state.isTemporaryChat
+      ? "__temporary__"
+      : state.activeConversation?.id || "__temporary__";
+    const priorMessages = stripSupersededTrailingUserMessages(
+      state.currentMessages.slice(0, targetIndex)
+    );
+    setRevertStackBySession((prev) => {
+      const entry = prev[sessionKey] ?? { undo: [], redo: [] };
+      return {
+        ...prev,
+        [sessionKey]: {
+          undo: [
+            ...entry.undo,
+            {
+              messages: state.currentMessages,
+              prompt: targetMessage.content,
+              revertedMessageId: targetMessage.id,
+            },
+          ],
+          redo: [],
+        },
+      };
+    });
+
+    if (state.isTemporaryChat) setTemporaryMessages(priorMessages);
+    else if (state.activeConversation) {
+      const targetConvId = state.activeConversation.id;
+      setConversations((prev) =>
+        prev.map((conversation) =>
+          conversation.id === targetConvId
+            ? { ...conversation, messages: priorMessages }
+            : conversation
+        )
+      );
+    }
+    setComposerDraftPrompt(targetMessage.content);
+    setComposerDraftNonce((n) => n + 1);
+    setComposerQuotes(targetMessage.quotes ?? []);
+    state.pushToast("Turn reverted — click Unrevert to restore", "info");
+  }, []);
+
+  const handleRetryMessage = useCallback(
+    async (messageId: string, retryPayload: NonNullable<ChatMessage["retryPayload"]>) => {
+      const state = chatMessagesActionRef.current;
+      setRetryActionError("");
+      const failedIndex = state.currentMessages.findIndex((message) => message.id === messageId);
+      if (failedIndex < 0) return;
+      let previousUserIndex = -1;
+      for (let index = 0; index < failedIndex; index += 1) {
+        if (state.currentMessages[index]?.role === "user") previousUserIndex = index;
+      }
+      const priorMessages = state.currentMessages.slice(0, Math.max(0, previousUserIndex));
+      const previousUserMessage =
+        previousUserIndex >= 0 ? state.currentMessages[previousUserIndex] : undefined;
+      let persistedUserMessageId = previousUserMessage?.id;
+      if (persistedUserMessageId?.startsWith("msg-u-")) {
+        const pendingSave = pendingUserMessageSaves.get(persistedUserMessageId);
+        if (pendingSave && pendingSave.conversationId === state.activeConversation?.id) {
+          persistedUserMessageId = (await pendingSave.persistedId) ?? undefined;
+        } else {
+          persistedUserMessageId = undefined;
+        }
+      }
+      try {
+        if (
+          state.user &&
+          !state.isTemporaryChat &&
+          state.activeConversation &&
+          !isDraftConversationId(state.activeConversation.id) &&
+          persistedUserMessageId
+        ) {
+          const response = await authenticatedChatFetch(
+            `/api/conversations/${encodeURIComponent(state.activeConversation.id)}/messages/${encodeURIComponent(persistedUserMessageId)}`,
+            { method: "DELETE" },
+            state.user.uid
+          );
+          if (!response.ok && response.status !== 404) {
+            setRetryActionError(
+              "Could not prepare this retry because the saved conversation could not be updated. Please try again."
+            );
+            return;
+          }
+        }
+      } catch {
+        setRetryActionError(
+          "Could not prepare this retry because the saved conversation could not be updated. Please try again."
+        );
+        return;
+      }
+      if (state.isTemporaryChat) setTemporaryMessages(priorMessages);
+      else if (state.activeConversation) {
+        const targetConvId = state.activeConversation.id;
+        setConversations((prev) =>
+          prev.map((conversation) =>
+            conversation.id === targetConvId
+              ? { ...conversation, messages: priorMessages }
+              : conversation
+          )
+        );
+      }
+      if (previousUserMessage?.id.startsWith("msg-u-")) {
+        pendingUserMessageSaves.delete(previousUserMessage.id);
+      }
+      setSelectedModel(retryPayload.model);
+      setSelectedEffort(retryPayload.effort);
+      void state.handleSendMessage(
+        retryPayload.prompt,
+        retryPayload.model,
+        retryPayload.effort,
+        priorMessages,
+        retryPayload.attachments,
+        retryPayload.swarmMode
+      );
+    },
+    []
+  );
+
+  const handleForkFromMessageCallback = useCallback((messageId: string) => {
+    void chatMessagesActionRef.current.handleForkFromMessage(messageId);
+  }, []);
+
+  const handleStopRetry = useCallback(() => {
+    void chatMessagesActionRef.current.stopGeneration();
+  }, []);
+
+  const handleSelectResponseVersion = useCallback((messageId: string, versionIndex: number) => {
+    const state = chatMessagesActionRef.current;
+    const applyVersion = (list: readonly ChatMessage[]) =>
+      list.map((msg) => (msg.id === messageId ? selectMessageVersion(msg, versionIndex) : msg));
+    if (state.isTemporaryChat) {
+      setTemporaryMessages((prev) => applyVersion(prev));
+    } else if (state.activeConversation) {
+      const targetConvId = state.activeConversation.id;
+      setConversations((prev) =>
+        prev.map((conversation) =>
+          conversation.id === targetConvId
+            ? { ...conversation, messages: applyVersion(conversation.messages) }
+            : conversation
+        )
+      );
+    }
+  }, []);
+
+  const handleMessageFeedback = useCallback((messageId: string, rating: "up" | "down" | null) => {
+    const state = chatMessagesActionRef.current;
+    const applyFeedback = (list: readonly ChatMessage[]) =>
+      list.map((msg) => (msg.id === messageId ? { ...msg, feedback: rating } : msg));
+    if (state.isTemporaryChat) {
+      setTemporaryMessages((prev) => applyFeedback(prev));
+    } else if (state.activeConversation) {
+      const targetConvId = state.activeConversation.id;
+      setConversations((prev) =>
+        prev.map((conversation) =>
+          conversation.id === targetConvId
+            ? {
+                ...conversation,
+                messages: applyFeedback(conversation.messages),
+              }
+            : conversation
+        )
+      );
+    }
+  }, []);
+
+  const handleOpenReviewPane = useCallback((messageId?: string) => {
+    setActiveSourcesMessage(null);
+    setReviewFocusMessageId(messageId ?? null);
+    setIsReviewPaneOpen(true);
+  }, []);
+
+  const handleOpenSourcesPane = useCallback((msg: ChatMessage) => {
+    setIsReviewPaneOpen(false);
+    setActiveSourcesMessage(msg);
+  }, []);
+
+  const handleApproveArtifact = useCallback((msg: ChatMessage) => {
+    const state = chatMessagesActionRef.current;
+    void state.handleSendMessage(
+      buildArtifactApprovalPrompt(msg),
+      state.selectedModel,
+      state.selectedEffort
+    );
+  }, []);
+
+  const handleRequestArtifactChanges = useCallback((msg: ChatMessage, feedback: string) => {
+    const state = chatMessagesActionRef.current;
+    const prompt = buildArtifactChangeRequestPrompt(feedback);
+    if (!prompt) return;
+    void state.handleSendMessage(
+      prompt,
+      state.selectedModel,
+      state.selectedEffort,
+      undefined,
+      [],
+      undefined,
+      undefined,
+      [
+        {
+          id: `artifact-fb-${Date.now()}`,
+          sourceMessageId: msg.id,
+          sourceLabel: "Artifact review",
+          text: msg.content.slice(0, 200),
+        },
+      ]
+    );
+  }, []);
+
+  const handleRegenerateMessage = useCallback(async (messageId: string) => {
+    const state = chatMessagesActionRef.current;
+    if (state.isThinking) return;
+    setRetryActionError("");
+    const targetIndex = state.currentMessages.findIndex((m) => m.id === messageId);
+    if (targetIndex < 0) return;
+    const targetMessage = state.currentMessages[targetIndex];
+    if (!targetMessage || targetMessage.role !== "assistant") return;
+
+    let previousUserIndex = -1;
+    for (let index = targetIndex - 1; index >= 0; index -= 1) {
+      if (state.currentMessages[index]?.role === "user") {
+        previousUserIndex = index;
+        break;
+      }
+    }
+    if (previousUserIndex < 0) return;
+    const previousUserMessage = state.currentMessages[previousUserIndex];
+    if (!previousUserMessage) return;
+
+    const priorMessages = state.currentMessages.slice(0, previousUserIndex);
+    const priorVersions = extractPriorVersions(targetMessage, state.selectedModel);
+
+    let persistedUserMessageId: string | undefined = previousUserMessage.id;
+    if (persistedUserMessageId.startsWith("msg-u-")) {
+      const pendingSave = pendingUserMessageSaves.get(persistedUserMessageId);
+      if (pendingSave && pendingSave.conversationId === state.activeConversation?.id) {
+        persistedUserMessageId = (await pendingSave.persistedId) ?? undefined;
+      } else {
+        persistedUserMessageId = undefined;
+      }
+    }
+    try {
+      if (
+        state.user &&
+        !state.isTemporaryChat &&
+        state.activeConversation &&
+        !isDraftConversationId(state.activeConversation.id) &&
+        persistedUserMessageId
+      ) {
+        const response = await authenticatedChatFetch(
+          `/api/conversations/${encodeURIComponent(state.activeConversation.id)}/messages/${encodeURIComponent(persistedUserMessageId)}`,
+          { method: "DELETE" },
+          state.user.uid
+        );
+        if (!response.ok && response.status !== 404) {
+          setRetryActionError(
+            "Could not prepare regeneration because the saved conversation could not be updated. Please try again."
+          );
+          return;
+        }
+      }
+    } catch {
+      setRetryActionError(
+        "Could not prepare regeneration because the saved conversation could not be updated. Please try again."
+      );
+      return;
+    }
+
+    if (state.isTemporaryChat) setTemporaryMessages(priorMessages);
+    else if (state.activeConversation) {
+      const targetConvId = state.activeConversation.id;
+      setConversations((prev) =>
+        prev.map((conversation) =>
+          conversation.id === targetConvId
+            ? { ...conversation, messages: priorMessages }
+            : conversation
+        )
+      );
+    }
+    if (previousUserMessage.id.startsWith("msg-u-")) {
+      pendingUserMessageSaves.delete(previousUserMessage.id);
+    }
+    void state.handleSendMessage(
+      previousUserMessage.content,
+      state.selectedModel,
+      state.selectedEffort,
+      priorMessages,
+      [],
+      undefined,
+      priorVersions
+    );
+  }, []);
 
   if (!isOpen) return null;
   return (
@@ -4034,12 +4562,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           aria-label="Chat canvas"
           style={
             openAgentEntries.length > 0 ||
-            (!isEmptyChat &&
-              !isReviewPaneOpen &&
+            (!isReviewPaneOpen &&
               Boolean(
-                activeConversationId &&
-                sideBranchesByParent[activeConversationId]?.activeId &&
-                sideBranchesByParent[activeConversationId]!.ids.length > 0
+                (currentRunKey || activeConversationId) &&
+                sideBranchesByParent[currentRunKey || activeConversationId]?.activeId &&
+                sideBranchesByParent[currentRunKey || activeConversationId]!.ids.length > 0
               ))
               ? ({
                   "--agent-preview-width": `${effectiveAgentPreviewWidth}px`,
@@ -4053,12 +4580,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             !isSidebarOpen ? "md:ml-2" : ""
           } ${
             openAgentEntries.length > 0 ||
-            (!isEmptyChat &&
-              !isReviewPaneOpen &&
+            (!isReviewPaneOpen &&
               Boolean(
-                activeConversationId &&
-                sideBranchesByParent[activeConversationId]?.activeId &&
-                sideBranchesByParent[activeConversationId]!.ids.length > 0
+                (currentRunKey || activeConversationId) &&
+                sideBranchesByParent[currentRunKey || activeConversationId]?.activeId &&
+                sideBranchesByParent[currentRunKey || activeConversationId]!.ids.length > 0
               ))
               ? "has-agent-preview"
               : ""
@@ -4640,9 +5166,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         onOpenPromptGenieSettings={() => setIsPromptGenieSettingsOpen(true)}
                         onComparePromptOutputs={handleComparePromptOutputs}
                         onOpenSchedulePrompt={handleOpenSchedulePrompt}
+                        onOpenBtwSideQuestion={handleOpenBtwSideQuestion}
                         onNewChat={handleNewChat}
                         onToggleTemporaryChat={() => setIsTemporaryChat((prev) => !prev)}
-                        onCompactContext={() => void compactActiveConversation()}
+                        onCompactContext={(focus) => void compactActiveConversation(focus)}
                         canCompactContext={canCompactContext}
                         isCompactingContext={isCompacting}
                         compactDisabledReason={compactDisabledReason}
@@ -4705,12 +5232,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 ref={previewSplitRef}
                 className={`chat-preview-split relative flex min-h-0 flex-1 ${diagramPreviewFullscreen ? "overflow-visible" : "overflow-hidden"} ${diagramPreview ? "has-diagram-preview" : ""} ${
                   openAgentEntries.length > 0 ||
-                  (!isEmptyChat &&
-                    !isReviewPaneOpen &&
+                  (!isReviewPaneOpen &&
                     Boolean(
-                      activeConversationId &&
-                      sideBranchesByParent[activeConversationId]?.activeId &&
-                      sideBranchesByParent[activeConversationId]!.ids.length > 0
+                      (currentRunKey || activeConversationId) &&
+                      sideBranchesByParent[currentRunKey || activeConversationId]?.activeId &&
+                      sideBranchesByParent[currentRunKey || activeConversationId]!.ids.length > 0
                     ))
                     ? "has-agent-preview"
                     : ""
@@ -4733,10 +5259,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   <DiagramPreviewContext.Provider value={diagramPreviewController}>
                     <ChatMessages
                       messages={currentMessages}
+                      activeRunKey={currentRunKey || undefined}
                       checkpoint={checkpoint}
                       isCompacting={isCompacting}
                       compactionStatus={checkpointStatus}
-                      onCancelCompaction={() => compactAbortControllerRef.current?.abort()}
+                      onCancelCompaction={handleCancelCompaction}
                       isThinking={isThinking}
                       isResponding={isResponding}
                       interactiveUiStateUserId={isTemporaryChat ? undefined : user?.uid}
@@ -4769,356 +5296,26 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       visualRepairStatus={visualRepairStatus}
                       imageUploadProgress={imageUploadProgress}
                       onLoadAttachmentPreview={loadAttachmentPreview}
-                      onContinueFromSelection={(selection, messageId) => {
-                        setComposerQuotes((prev) =>
-                          addUniqueQuote(prev, {
-                            id: `quote-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-                            text: selection,
-                            sourceMessageId: messageId,
-                            sourceLabel: "Assistant",
-                          })
-                        );
-                      }}
-                      onAnnotateCodeLines={(annotation) => {
-                        setComposerQuotes((prev) =>
-                          addUniqueQuote(prev, {
-                            id: `quote-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-                            text: annotation.text,
-                            sourceMessageId: annotation.messageId,
-                            language: annotation.language,
-                            startLine: annotation.startLine,
-                            endLine: annotation.endLine,
-                            sourceLabel: annotation.language,
-                          })
-                        );
-                      }}
+                      onContinueFromSelection={handleContinueFromSelection}
+                      onAnnotateCodeLines={handleAnnotateCodeLines}
                       onSaveArtifact={handleSaveAssistantArtifact}
-                      onSelectActionChip={(chip, messageId) => {
-                        if (chip === "Export findings" || chip === "Export sequence") {
-                          const assistantMessage = currentMessages.find(
-                            (item) => item.id === messageId
-                          );
-                          if (!assistantMessage) return;
-                          setArtifactActionError("");
-                          void handleSaveAssistantArtifact(assistantMessage)
-                            .then(() => handleSelectView("artifacts"))
-                            .catch(() =>
-                              setArtifactActionError(
-                                "Could not save the artifact. Your conversation is still available; try again when the connection is back."
-                              )
-                            );
-                          return;
-                        }
-                        if (chip === "Connect API Key") {
-                          handleOpenProvidersTab();
-                          return;
-                        }
-                        if (chip === "Check provider connection") {
-                          handleOpenProvidersTab();
-                          return;
-                        }
-                        handleSendMessage(chip, selectedModel, selectedEffort);
-                      }}
+                      onSelectActionChip={handleSelectActionChip}
                       onEditMessage={handleEditMessage}
-                      userBranchMeta={getUserBranchMetaMap(
-                        userBranchesBySession[
-                          isTemporaryChat
-                            ? "__temporary__"
-                            : activeConversation?.id || "__temporary__"
-                        ] ?? [],
-                        currentMessages
-                      )}
+                      userBranchMeta={userBranchMeta}
                       onSelectUserBranch={handleSelectUserBranch}
-                      onRevertMessage={async (messageId) => {
-                        if (isThinking) return;
-                        setRetryActionError("");
-                        const targetIndex = currentMessages.findIndex((m) => m.id === messageId);
-                        if (targetIndex < 0) return;
-                        const targetMessage = currentMessages[targetIndex];
-                        if (!targetMessage || targetMessage.role !== "user") return;
-
-                        const sessionKey = isTemporaryChat
-                          ? "__temporary__"
-                          : activeConversation?.id || "__temporary__";
-                        const priorMessages = stripSupersededTrailingUserMessages(
-                          currentMessages.slice(0, targetIndex)
-                        );
-                        setRevertStackBySession((prev) => {
-                          const entry = prev[sessionKey] ?? { undo: [], redo: [] };
-                          return {
-                            ...prev,
-                            [sessionKey]: {
-                              undo: [
-                                ...entry.undo,
-                                {
-                                  messages: currentMessages,
-                                  prompt: targetMessage.content,
-                                  revertedMessageId: targetMessage.id,
-                                },
-                              ],
-                              redo: [],
-                            },
-                          };
-                        });
-
-                        if (isTemporaryChat) setTemporaryMessages(priorMessages);
-                        else if (activeConversation) {
-                          setConversations((prev) =>
-                            prev.map((conversation) =>
-                              conversation.id === activeConversation.id
-                                ? { ...conversation, messages: priorMessages }
-                                : conversation
-                            )
-                          );
-                        }
-                        setComposerDraftPrompt(targetMessage.content);
-                        setComposerDraftNonce((n) => n + 1);
-                        setComposerQuotes(targetMessage.quotes ?? []);
-                        pushToast("Turn reverted — click Unrevert to restore", "info");
-                      }}
-                      onRetryMessage={async (messageId, retryPayload) => {
-                        setRetryActionError("");
-                        const failedIndex = currentMessages.findIndex(
-                          (message) => message.id === messageId
-                        );
-                        if (failedIndex < 0) return;
-                        let previousUserIndex = -1;
-                        for (let index = 0; index < failedIndex; index += 1) {
-                          if (currentMessages[index]?.role === "user") previousUserIndex = index;
-                        }
-                        const priorMessages = currentMessages.slice(
-                          0,
-                          Math.max(0, previousUserIndex)
-                        );
-                        const previousUserMessage =
-                          previousUserIndex >= 0 ? currentMessages[previousUserIndex] : undefined;
-                        let persistedUserMessageId = previousUserMessage?.id;
-                        if (persistedUserMessageId?.startsWith("msg-u-")) {
-                          const pendingSave = pendingUserMessageSaves.get(persistedUserMessageId);
-                          if (
-                            pendingSave &&
-                            pendingSave.conversationId === activeConversation?.id
-                          ) {
-                            persistedUserMessageId = (await pendingSave.persistedId) ?? undefined;
-                          } else {
-                            // Without a completed save request, this optimistic ID has no server row.
-                            persistedUserMessageId = undefined;
-                          }
-                        }
-                        try {
-                          if (
-                            user &&
-                            !isTemporaryChat &&
-                            activeConversation &&
-                            !isDraftConversationId(activeConversation.id) &&
-                            persistedUserMessageId
-                          ) {
-                            const response = await authenticatedChatFetch(
-                              `/api/conversations/${encodeURIComponent(activeConversation.id)}/messages/${encodeURIComponent(persistedUserMessageId)}`,
-                              { method: "DELETE" },
-                              user.uid
-                            );
-                            if (!response.ok && response.status !== 404) {
-                              setRetryActionError(
-                                "Could not prepare this retry because the saved conversation could not be updated. Please try again."
-                              );
-                              return;
-                            }
-                          }
-                        } catch {
-                          setRetryActionError(
-                            "Could not prepare this retry because the saved conversation could not be updated. Please try again."
-                          );
-                          return;
-                        }
-                        if (isTemporaryChat) setTemporaryMessages(priorMessages);
-                        else if (activeConversation) {
-                          setConversations((prev) =>
-                            prev.map((conversation) =>
-                              conversation.id === activeConversation.id
-                                ? { ...conversation, messages: priorMessages }
-                                : conversation
-                            )
-                          );
-                        }
-                        if (previousUserMessage?.id.startsWith("msg-u-")) {
-                          pendingUserMessageSaves.delete(previousUserMessage.id);
-                        }
-                        setSelectedModel(retryPayload.model);
-                        setSelectedEffort(retryPayload.effort);
-                        void handleSendMessage(
-                          retryPayload.prompt,
-                          retryPayload.model,
-                          retryPayload.effort,
-                          priorMessages,
-                          retryPayload.attachments,
-                          retryPayload.swarmMode
-                        );
-                      }}
-                      onForkFromMessage={(messageId) => void handleForkFromMessage(messageId)}
+                      onRevertMessage={handleRevertMessage}
+                      onRetryMessage={handleRetryMessage}
+                      onForkFromMessage={handleForkFromMessageCallback}
                       onRefinePromptFromMiss={handleRefinePromptFromMiss}
                       retryState={currentRun?.retry ?? null}
-                      onStopRetry={() => {
-                        void stopGeneration();
-                      }}
-                      onSelectResponseVersion={(messageId, versionIndex) => {
-                        const applyVersion = (list: readonly ChatMessage[]) =>
-                          list.map((msg) =>
-                            msg.id === messageId ? selectMessageVersion(msg, versionIndex) : msg
-                          );
-                        if (isTemporaryChat) {
-                          setTemporaryMessages((prev) => applyVersion(prev));
-                        } else if (activeConversation) {
-                          setConversations((prev) =>
-                            prev.map((conversation) =>
-                              conversation.id === activeConversation.id
-                                ? { ...conversation, messages: applyVersion(conversation.messages) }
-                                : conversation
-                            )
-                          );
-                        }
-                      }}
-                      onMessageFeedback={(messageId, rating) => {
-                        const applyFeedback = (list: readonly ChatMessage[]) =>
-                          list.map((msg) =>
-                            msg.id === messageId ? { ...msg, feedback: rating } : msg
-                          );
-                        if (isTemporaryChat) {
-                          setTemporaryMessages((prev) => applyFeedback(prev));
-                        } else if (activeConversation) {
-                          setConversations((prev) =>
-                            prev.map((conversation) =>
-                              conversation.id === activeConversation.id
-                                ? {
-                                    ...conversation,
-                                    messages: applyFeedback(conversation.messages),
-                                  }
-                                : conversation
-                            )
-                          );
-                        }
-                      }}
-                      onOpenReviewPane={(messageId) => {
-                        setActiveSourcesMessage(null);
-                        setReviewFocusMessageId(messageId ?? null);
-                        setIsReviewPaneOpen(true);
-                      }}
-                      onOpenSourcesPane={(msg) => {
-                        setIsReviewPaneOpen(false);
-                        setActiveSourcesMessage(msg);
-                      }}
-                      onApproveArtifact={(msg) => {
-                        void handleSendMessage(
-                          buildArtifactApprovalPrompt(msg),
-                          selectedModel,
-                          selectedEffort
-                        );
-                      }}
-                      onRequestArtifactChanges={(msg, feedback) => {
-                        const prompt = buildArtifactChangeRequestPrompt(feedback);
-                        if (!prompt) return;
-                        void handleSendMessage(
-                          prompt,
-                          selectedModel,
-                          selectedEffort,
-                          undefined,
-                          [],
-                          undefined,
-                          undefined,
-                          [
-                            {
-                              id: `artifact-fb-${Date.now()}`,
-                              sourceMessageId: msg.id,
-                              sourceLabel: "Artifact review",
-                              text: msg.content.slice(0, 200),
-                            },
-                          ]
-                        );
-                      }}
-                      onRegenerateMessage={async (messageId) => {
-                        if (isThinking) return;
-                        setRetryActionError("");
-                        const targetIndex = currentMessages.findIndex((m) => m.id === messageId);
-                        if (targetIndex < 0) return;
-                        const targetMessage = currentMessages[targetIndex];
-                        if (!targetMessage || targetMessage.role !== "assistant") return;
-
-                        let previousUserIndex = -1;
-                        for (let index = targetIndex - 1; index >= 0; index -= 1) {
-                          if (currentMessages[index]?.role === "user") {
-                            previousUserIndex = index;
-                            break;
-                          }
-                        }
-                        if (previousUserIndex < 0) return;
-                        const previousUserMessage = currentMessages[previousUserIndex];
-                        if (!previousUserMessage) return;
-
-                        const priorMessages = currentMessages.slice(0, previousUserIndex);
-                        const priorVersions = extractPriorVersions(targetMessage, selectedModel);
-
-                        let persistedUserMessageId: string | undefined = previousUserMessage.id;
-                        if (persistedUserMessageId.startsWith("msg-u-")) {
-                          const pendingSave = pendingUserMessageSaves.get(persistedUserMessageId);
-                          if (
-                            pendingSave &&
-                            pendingSave.conversationId === activeConversation?.id
-                          ) {
-                            persistedUserMessageId = (await pendingSave.persistedId) ?? undefined;
-                          } else {
-                            persistedUserMessageId = undefined;
-                          }
-                        }
-                        try {
-                          if (
-                            user &&
-                            !isTemporaryChat &&
-                            activeConversation &&
-                            !isDraftConversationId(activeConversation.id) &&
-                            persistedUserMessageId
-                          ) {
-                            const response = await authenticatedChatFetch(
-                              `/api/conversations/${encodeURIComponent(activeConversation.id)}/messages/${encodeURIComponent(persistedUserMessageId)}`,
-                              { method: "DELETE" },
-                              user.uid
-                            );
-                            if (!response.ok && response.status !== 404) {
-                              setRetryActionError(
-                                "Could not prepare regeneration because the saved conversation could not be updated. Please try again."
-                              );
-                              return;
-                            }
-                          }
-                        } catch {
-                          setRetryActionError(
-                            "Could not prepare regeneration because the saved conversation could not be updated. Please try again."
-                          );
-                          return;
-                        }
-
-                        if (isTemporaryChat) setTemporaryMessages(priorMessages);
-                        else if (activeConversation) {
-                          setConversations((prev) =>
-                            prev.map((conversation) =>
-                              conversation.id === activeConversation.id
-                                ? { ...conversation, messages: priorMessages }
-                                : conversation
-                            )
-                          );
-                        }
-                        if (previousUserMessage.id.startsWith("msg-u-")) {
-                          pendingUserMessageSaves.delete(previousUserMessage.id);
-                        }
-                        void handleSendMessage(
-                          previousUserMessage.content,
-                          selectedModel,
-                          selectedEffort,
-                          priorMessages,
-                          [],
-                          undefined,
-                          priorVersions
-                        );
-                      }}
+                      onStopRetry={handleStopRetry}
+                      onSelectResponseVersion={handleSelectResponseVersion}
+                      onMessageFeedback={handleMessageFeedback}
+                      onOpenReviewPane={handleOpenReviewPane}
+                      onOpenSourcesPane={handleOpenSourcesPane}
+                      onApproveArtifact={handleApproveArtifact}
+                      onRequestArtifactChanges={handleRequestArtifactChanges}
+                      onRegenerateMessage={handleRegenerateMessage}
                       forkingMessageId={forkingMessageId}
                       findMatchedMessageIds={inThreadFindResult.matchedMessageIds}
                       activeFindMessageId={activeFindMessageId}
@@ -5416,6 +5613,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           onComparePromptOutputs={handleComparePromptOutputs}
                           pendingMissRefineRequest={pendingMissRefineRequest}
                           onOpenSchedulePrompt={handleOpenSchedulePrompt}
+                          onOpenBtwSideQuestion={handleOpenBtwSideQuestion}
                           onNewChat={handleNewChat}
                           onToggleTemporaryChat={() => setIsTemporaryChat((prev) => !prev)}
                           onExportChat={
@@ -5424,7 +5622,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                               : undefined
                           }
                           onOpenFind={currentMessages.length > 0 ? openInThreadFind : undefined}
-                          onCompactContext={() => void compactActiveConversation()}
+                          onCompactContext={(focus) => void compactActiveConversation(focus)}
                           canCompactContext={canCompactContext}
                           isCompactingContext={isCompacting}
                           compactDisabledReason={compactDisabledReason}
@@ -5717,14 +5915,13 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               previewMaxWidth={agentPreviewBounds.max}
             />
           )}
-          {!isEmptyChat &&
-            !isReviewPaneOpen &&
+          {!isReviewPaneOpen &&
             openAgentEntries.length === 0 &&
-            activeConversationId &&
-            sideBranchesByParent[activeConversationId]?.activeId &&
-            sideBranchesByParent[activeConversationId]!.ids.length > 0 &&
+            (currentRunKey || activeConversationId) &&
+            sideBranchesByParent[currentRunKey || activeConversationId]?.activeId &&
+            sideBranchesByParent[currentRunKey || activeConversationId]!.ids.length > 0 &&
             (() => {
-              const parentId = activeConversationId;
+              const parentId = (currentRunKey || activeConversationId)!;
               const entry = sideBranchesByParent[parentId]!;
               const sideBranches = entry.ids
                 .map((id) => conversations.find((item) => item.id === id))
@@ -5733,6 +5930,19 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               const currentSide =
                 sideBranches.find((item) => item.id === entry.activeId) ?? sideBranches[0]!;
               const sideRun = chatRunStore.getRun(currentSide.id);
+              const closeSideIds = (idsToClose: string[]) => {
+                const sideIdsToPrune = new Set(
+                  idsToClose.filter((id) =>
+                    conversations.some((item) => item.id === id && item.isSideQuestion)
+                  )
+                );
+                for (const id of sideIdsToPrune) {
+                  chatRunStore.stopRun(id);
+                }
+                if (sideIdsToPrune.size > 0) {
+                  setConversations((prev) => prev.filter((item) => !sideIdsToPrune.has(item.id)));
+                }
+              };
               return (
                 <BranchedChatSidePane
                   conversations={sideBranches}
@@ -5749,6 +5959,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     }))
                   }
                   onCloseConversation={(id) => {
+                    closeSideIds([id]);
                     setSideBranchesByParent((prev) => {
                       const cur = prev[parentId];
                       if (!cur) return prev;
@@ -5758,6 +5969,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     });
                   }}
                   onCloseAll={() => {
+                    closeSideIds(entry.ids);
                     setSideBranchesByParent((prev) => ({
                       ...prev,
                       [parentId]: { ids: [], activeId: null },
@@ -5765,6 +5977,13 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   }}
                   onOpenInMain={(id) => {
                     const target = sideBranches.find((item) => item.id === id);
+                    if (target?.isSideQuestion) {
+                      setConversations((prev) =>
+                        prev.map((item) =>
+                          item.id === id ? { ...item, isSideQuestion: false } : item
+                        )
+                      );
+                    }
                     setSideBranchesByParent((prev) => ({
                       ...prev,
                       [parentId]: { ids: [], activeId: null },
@@ -5779,6 +5998,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     <ChatInput
                       draftScopeId={currentSide.id}
                       isTemporaryChat={false}
+                      initialText={
+                        currentSide.isSideQuestion ? btwComposerPrefill?.text : undefined
+                      }
+                      initialTextNonce={
+                        currentSide.isSideQuestion ? btwComposerPrefill?.nonce : undefined
+                      }
                       onSendMessage={(msg, modelId, eff, files) => {
                         void chatRunStore.executeRun({
                           dispatchRunKey: currentSide.id,
@@ -5786,8 +6011,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           model: modelId,
                           effort: eff,
                           attachments: files,
-                          swarmMode,
-                          ...(activeTeamPresetId ? { teamPresetId: activeTeamPresetId } : {}),
+                          swarmMode: currentSide.isSideQuestion ? "off" : swarmMode,
+                          ...(currentSide.isSideQuestion ? { sideQuestion: true } : {}),
+                          ...(activeTeamPresetId && !currentSide.isSideQuestion
+                            ? { teamPresetId: activeTeamPresetId }
+                            : {}),
                           sandboxPolicy,
                           activeConversation: currentSide,
                           activeConversationId: currentSide.id,
@@ -5804,7 +6032,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       isThinking={sideRun?.status === "streaming"}
                       onStopThinking={() => chatRunStore.stopRun(currentSide.id)}
                       placeholder={
-                        branchComposerNotice ?? "Ask anything, / for commands, @ for context..."
+                        currentSide.isSideQuestion
+                          ? "Ask a quick follow-up (read-only)..."
+                          : (branchComposerNotice ??
+                            "Ask anything, / for commands, @ for context...")
                       }
                       selectedModel={selectedModel}
                       onChangeModel={handleModelChange}

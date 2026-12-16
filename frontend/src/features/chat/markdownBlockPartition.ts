@@ -88,11 +88,38 @@ export function parseTableAlignments(separator: string): Array<"left" | "center"
  * the end of `lines` cannot alter its parsing, closing state, or lookahead.
  */
 export function partitionStreamingMarkdownLines(
-  lines: readonly string[]
+  lines: readonly string[],
+  previous?: {
+    lines: readonly string[];
+    partition: StreamingMarkdownPartition;
+  }
 ): StreamingMarkdownPartition {
-  const completedBlocks: CompletedMarkdownBlockSlice[] = [];
+  let completedBlocks: CompletedMarkdownBlockSlice[] = [];
   let precedingParagraph = "";
   let index = 0;
+
+  // Incremental fast path: if `lines` extends `previous.lines` without changing
+  // any line before the previous tail boundary, reuse the immutable completed
+  // block slices and resume scanning from `tailStartIndex`.
+  if (
+    previous &&
+    previous.partition.tailStartIndex > 0 &&
+    lines.length >= previous.partition.tailStartIndex &&
+    previous.lines.length >= previous.partition.tailStartIndex
+  ) {
+    let prefixUnchanged = true;
+    for (let i = 0; i < previous.partition.tailStartIndex; i += 1) {
+      if (lines[i] !== previous.lines[i]) {
+        prefixUnchanged = false;
+        break;
+      }
+    }
+    if (prefixUnchanged) {
+      completedBlocks = previous.partition.completedBlocks.slice();
+      precedingParagraph = previous.partition.tailPrecedingParagraph;
+      index = previous.partition.tailStartIndex;
+    }
+  }
 
   // A trailing single newline creates one empty EOF line where text can still
   // arrive without a blank separator. Wait for either >=2 lines after `endIndex`

@@ -70,25 +70,26 @@ test("buildSlashDirectivePrompt preserves non-empty user drafts cleanly and plac
   }
 });
 
-test("buildSlashDirectivePrompt sets recommendedSwarmMode and recommendedReasoningBoost accurately", () => {
+test("buildSlashDirectivePrompt sets recommendedSwarmMode, reasoningBoost, and autoApprove accurately", () => {
   const expectedModes: Record<
     SlashDirectiveId,
-    { swarmMode?: "plan" | "swarm"; reasoningBoost?: boolean }
+    { swarmMode?: "auto" | "plan" | "swarm"; reasoningBoost?: boolean; autoApprove?: boolean }
   > = {
     btw: {},
-    goal: {},
-    browser: {},
+    goal: { swarmMode: "auto", reasoningBoost: true, autoApprove: true },
+    browser: { swarmMode: "auto" },
     "grill-me": { swarmMode: "plan" },
     teamwork: { swarmMode: "swarm" },
     learn: {},
-    boost: { reasoningBoost: true },
-    review: {},
-    diff: {},
+    boost: { swarmMode: "auto", reasoningBoost: true },
+    review: { swarmMode: "plan" },
+    diff: { swarmMode: "plan" },
   };
 
   for (const id of SLASH_DIRECTIVE_IDS) {
     const result = buildSlashDirectivePrompt(id, "Check deployment pipeline");
     assert.equal(result.recommendedSwarmMode, expectedModes[id].swarmMode);
     assert.equal(result.recommendedReasoningBoost, expectedModes[id].reasoningBoost);
+    assert.equal(result.recommendedAutoApprove, expectedModes[id].autoApprove);
   }
 });

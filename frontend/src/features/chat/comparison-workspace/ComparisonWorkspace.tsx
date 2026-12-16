@@ -581,7 +581,7 @@ export const ComparisonWorkspace: React.FC<ComparisonWorkspaceProps> = ({
     <section
       data-testid="comparison-workspace"
       aria-labelledby={headingId}
-      className="my-4 w-full space-y-5 p-4 text-neutral-900 sm:p-5"
+      className="my-4 w-full space-y-5 p-4 text-[var(--text-strong,#161616)] sm:p-5"
     >
       <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
         {statusMessage}
@@ -590,7 +590,7 @@ export const ComparisonWorkspace: React.FC<ComparisonWorkspaceProps> = ({
       <header className="space-y-1">
         <h3
           id={headingId}
-          className="font-serif text-xl font-normal tracking-tight text-neutral-900"
+          className="font-serif text-xl font-normal tracking-tight text-[var(--text-strong,#161616)]"
         >
           {data.title?.trim() || "Compare options"}
         </h3>
@@ -767,7 +767,7 @@ export const ComparisonWorkspace: React.FC<ComparisonWorkspaceProps> = ({
               closeAddForm("option");
             }
           }}
-          className="flex flex-col gap-3 rounded-xl bg-neutral-100 p-4 sm:flex-row sm:items-end"
+          className="flex flex-col gap-3 rounded-xl bg-[var(--surface-inset,#f2f2f2)] p-4 sm:flex-row sm:items-end"
         >
           <div className="min-w-0 flex-1 space-y-1.5">
             <label
@@ -784,7 +784,7 @@ export const ComparisonWorkspace: React.FC<ComparisonWorkspaceProps> = ({
               value={newOptionName}
               onChange={(event) => setNewOptionName(event.target.value)}
               placeholder="e.g. Option C"
-              className={`min-h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-sm text-neutral-900 placeholder:text-neutral-400 ${focusRingNeutral}`}
+              className={`min-h-9 w-full rounded-lg border border-[var(--border-weak,#e5e5e5)] bg-[var(--surface-base,#ffffff)] px-3 text-sm text-[var(--text-strong,#161616)] placeholder:text-[var(--text-muted,#808080)] ${focusRingNeutral}`}
             />
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -816,7 +816,7 @@ export const ComparisonWorkspace: React.FC<ComparisonWorkspaceProps> = ({
               closeAddForm("criterion");
             }
           }}
-          className="flex flex-col gap-3 rounded-xl bg-neutral-100 p-4 sm:flex-row sm:items-end"
+          className="flex flex-col gap-3 rounded-xl bg-[var(--surface-inset,#f2f2f2)] p-4 sm:flex-row sm:items-end"
         >
           <div className="min-w-0 flex-1 space-y-1.5">
             <label
@@ -833,7 +833,7 @@ export const ComparisonWorkspace: React.FC<ComparisonWorkspaceProps> = ({
               value={newCriterionName}
               onChange={(event) => setNewCriterionName(event.target.value)}
               placeholder="e.g. Support"
-              className={`min-h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-sm text-neutral-900 placeholder:text-neutral-400 ${focusRingNeutral}`}
+              className={`min-h-9 w-full rounded-lg border border-[var(--border-weak,#e5e5e5)] bg-[var(--surface-base,#ffffff)] px-3 text-sm text-[var(--text-strong,#161616)] placeholder:text-[var(--text-muted,#808080)] ${focusRingNeutral}`}
             />
           </div>
           <div className="w-full space-y-1.5 sm:w-32">
@@ -849,7 +849,7 @@ export const ComparisonWorkspace: React.FC<ComparisonWorkspaceProps> = ({
               value={newCriterionUnit}
               onChange={(event) => setNewCriterionUnit(event.target.value)}
               placeholder="e.g. hrs"
-              className={`min-h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-sm text-neutral-900 placeholder:text-neutral-400 ${focusRingNeutral}`}
+              className={`min-h-9 w-full rounded-lg border border-[var(--border-weak,#e5e5e5)] bg-[var(--surface-base,#ffffff)] px-3 text-sm text-[var(--text-strong,#161616)] placeholder:text-[var(--text-muted,#808080)] ${focusRingNeutral}`}
             />
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -1389,7 +1389,7 @@ const SortDropdown: React.FC<{
             optionRefs.current[options.length - 1]?.focus();
           }
         }}
-        className={`flex min-h-9 w-full items-center justify-between gap-2 rounded-lg border border-neutral-200 bg-white px-3 text-left text-sm font-medium text-neutral-800 shadow-xs transition-colors hover:border-neutral-300 hover:bg-neutral-50 ${focusRingNeutral}`}
+        className={`flex min-h-9 w-full items-center justify-between gap-2 rounded-lg border border-[var(--border-weak,#e5e5e5)] bg-[var(--surface-base,#ffffff)] px-3 text-left text-sm font-medium text-[var(--text-strong,#161616)] shadow-xs transition-colors hover:bg-[var(--surface-raised,#fafafa)] ${focusRingNeutral}`}
       >
         <span className="truncate">{currentLabel}</span>
         <ChevronDown
@@ -1406,7 +1406,7 @@ const SortDropdown: React.FC<{
           id={listboxId}
           role="listbox"
           aria-label="Sort options"
-          className="absolute left-0 top-full z-30 mt-1.5 max-h-64 w-full min-w-[16rem] max-w-full overflow-y-auto rounded-xl border border-neutral-200/90 bg-white p-1 shadow-lg shadow-neutral-900/10"
+          className="absolute left-0 top-full z-30 mt-1.5 max-h-64 w-full min-w-[16rem] max-w-full overflow-y-auto rounded-xl border border-[var(--border-weak,#e5e5e5)] bg-[var(--surface-base,#ffffff)] p-1 shadow-lg shadow-neutral-900/10"
         >
           {options.map((option, index) => {
             const isSelected = option.value === currentValue;
@@ -1433,8 +1433,8 @@ const SortDropdown: React.FC<{
                   }}
                   className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-neutral-700 ${
                     isSelected
-                      ? "bg-neutral-100 font-medium text-neutral-900"
-                      : "text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900"
+                      ? "bg-[var(--surface-inset,#f2f2f2)] font-medium text-[var(--text-strong,#161616)]"
+                      : "text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
                   }`}
                 >
                   <span className="truncate">{option.label}</span>

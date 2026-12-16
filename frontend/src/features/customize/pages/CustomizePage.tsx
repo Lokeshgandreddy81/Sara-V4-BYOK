@@ -1033,11 +1033,17 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
             {unavailableProviders.length > 0 && (
               <div
                 role="alert"
-                className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950"
+                className="inline-flex w-fit max-w-full items-center gap-2.5 self-start rounded-xl border border-neutral-200 bg-neutral-50 px-3.5 py-2 text-[12.5px] leading-snug text-neutral-600"
               >
-                <strong>Some saved keys need attention.</strong> The vault could not open keys for{" "}
-                {unavailableProviders.map((id) => PROVIDER_CATALOG[id].name).join(", ")}. Re-enter
-                and save those keys to restore access.
+                <KeyRound size={14} className="shrink-0 text-neutral-500" aria-hidden="true" />
+                <span>
+                  <strong className="font-medium text-neutral-900">
+                    Some saved keys need attention.
+                  </strong>{" "}
+                  The vault could not open keys for{" "}
+                  {unavailableProviders.map((id) => PROVIDER_CATALOG[id].name).join(", ")}. Re-enter
+                  and save those keys to restore access.
+                </span>
               </div>
             )}
 

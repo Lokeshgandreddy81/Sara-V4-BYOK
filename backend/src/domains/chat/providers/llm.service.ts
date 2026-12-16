@@ -169,20 +169,20 @@ async function consumeSseResponse(
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let pending = "";
+  let currentEvent = "";
+  let dataLines: string[] = [];
   let full = "";
   let reachedEnd = false;
-  const consumeEvent = (eventText: string) => {
-    const lines = eventText.split(/\r?\n/);
-    const eventType =
-      lines
-        .find((line) => line.startsWith("event:"))
-        ?.slice(6)
-        .trim()
-        .toLowerCase() || "";
-    const data = lines
-      .filter((line) => line.startsWith("data:"))
-      .map((line) => line.slice(5).trim())
-      .join("\n");
+
+  const dispatchFrame = () => {
+    if (dataLines.length === 0) {
+      currentEvent = "";
+      return;
+    }
+    const data = dataLines.join("\n");
+    const eventType = currentEvent;
+    currentEvent = "";
+    dataLines = [];
     if (!data || data === "[DONE]") return;
 
     let parsed: unknown;
@@ -207,6 +207,51 @@ async function consumeSseResponse(
       onDelta(delta);
     }
   };
+
+  const processLine = (line: string) => {
+    if (line === "") {
+      dispatchFrame();
+      return;
+    }
+    if (line.startsWith(":")) return;
+    const colonIndex = line.indexOf(":");
+    const field = colonIndex === -1 ? line : line.slice(0, colonIndex);
+    const rawValue = colonIndex === -1 ? "" : line.slice(colonIndex + 1);
+    const value = rawValue.startsWith(" ") ? rawValue.slice(1) : rawValue;
+    if (field === "event") {
+      currentEvent = value.trim().toLowerCase();
+    } else if (field === "data") {
+      dataLines.push(value);
+    }
+  };
+
+  const drainLines = (flushRemainder: boolean) => {
+    let cursor = 0;
+    while (cursor < pending.length) {
+      const lfIndex = pending.indexOf("\n", cursor);
+      const crIndex = pending.indexOf("\r", cursor);
+      if (lfIndex === -1 && crIndex === -1) break;
+      const nextBreak =
+        lfIndex === -1 ? crIndex : crIndex === -1 ? lfIndex : Math.min(lfIndex, crIndex);
+      if (pending[nextBreak] === "\r" && nextBreak === pending.length - 1 && !flushRemainder) {
+        break;
+      }
+      processLine(pending.slice(cursor, nextBreak));
+      cursor =
+        pending[nextBreak] === "\r" && pending[nextBreak + 1] === "\n"
+          ? nextBreak + 2
+          : nextBreak + 1;
+    }
+    pending = pending.slice(cursor);
+    if (flushRemainder) {
+      if (pending.length > 0) {
+        processLine(pending);
+        pending = "";
+      }
+      dispatchFrame();
+    }
+  };
+
   let receivedAnyChunk = false;
   try {
     while (true) {
@@ -220,11 +265,8 @@ async function consumeSseResponse(
       );
       receivedAnyChunk = true;
       pending += decoder.decode(value, { stream: !done });
-      const events = pending.split(/\r?\n\r?\n/);
-      pending = events.pop() || "";
-      for (const event of events) consumeEvent(event);
+      drainLines(done);
       if (done) {
-        if (pending.trim()) consumeEvent(pending);
         reachedEnd = true;
         break;
       }

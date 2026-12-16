@@ -1,4 +1,5 @@
 import { resolveIntelligentUi, type ResolvedVisualType } from "@charan-interiors/contracts";
+import { createSseChunkReader, createSseFrameScanner, type SseFrame } from "./sseStreamScanner";
 
 type StreamEvent = { type: string; data: Record<string, unknown> };
 
@@ -49,7 +50,6 @@ export async function consumeAiSdkUiMessageStream(
 
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
-  let pending = "";
   let content = "";
   let started = false;
   let finished = false;
@@ -63,12 +63,8 @@ export async function consumeAiSdkUiMessageStream(
     onDelta(delta);
   };
 
-  const handleEvent = (event: string) => {
-    const rawData = event
-      .split(/\r?\n/)
-      .filter((line) => line.startsWith("data:"))
-      .map((line) => line.slice(5).trim())
-      .join("\n");
+  const handleFrame = (frame: SseFrame) => {
+    const rawData = frame.data;
     if (!rawData) return;
     if (rawData === "[DONE]") {
       if (!finished) throw invalidStream("[DONE] arrived before finish.");
@@ -169,72 +165,32 @@ export async function consumeAiSdkUiMessageStream(
     // Tool, reasoning, source, and unknown data parts are deliberately not rendered or executed.
   };
 
-  const idleTimeoutMs = options?.idleTimeoutMs ?? 0;
-  const readNextChunk = (): Promise<ReadableStreamReadResult<Uint8Array>> => {
-    if (!signal && !(idleTimeoutMs > 0)) return reader.read();
-    if (signal?.aborted) {
-      return Promise.reject(new DOMException("Aborted", "AbortError"));
-    }
-    return new Promise<ReadableStreamReadResult<Uint8Array>>((resolve, reject) => {
-      let settled = false;
-      let timer: ReturnType<typeof setTimeout> | undefined;
-      const cleanup = () => {
-        if (timer !== undefined) clearTimeout(timer);
-        signal?.removeEventListener("abort", onAbort);
-      };
-      const onAbort = () => {
-        if (settled) return;
-        settled = true;
-        cleanup();
-        reject(new DOMException("Aborted", "AbortError"));
-      };
-      if (idleTimeoutMs > 0) {
-        timer = setTimeout(() => {
-          if (settled) return;
-          settled = true;
-          cleanup();
-          reject(
-            options?.createStallError?.() ??
-              new Error("Stream stalled with no data or heartbeat received.")
-          );
-        }, idleTimeoutMs);
-      }
-      signal?.addEventListener("abort", onAbort, { once: true });
-      reader.read().then(
-        (result) => {
-          if (settled) return;
-          settled = true;
-          cleanup();
-          resolve(result);
-        },
-        (err) => {
-          if (settled) return;
-          settled = true;
-          cleanup();
-          reject(err);
-        }
-      );
-    });
-  };
+  const scanner = createSseFrameScanner(handleFrame);
+  const chunkReader = createSseChunkReader(reader, {
+    ...(signal ? { signal } : {}),
+    ...(options?.idleTimeoutMs !== undefined ? { idleTimeoutMs: options.idleTimeoutMs } : {}),
+    ...(options?.createStallError ? { createStallError: options.createStallError } : {}),
+  });
 
   let completed = false;
   try {
     while (true) {
-      const { value, done } = await readNextChunk();
+      const { value, done } = await chunkReader.readNext();
       if (value && value.byteLength > 0) {
         options?.onActivity?.();
       }
-      pending += decoder.decode(value, { stream: !done });
-      const events = pending.split(/\r?\n\r?\n/);
-      pending = events.pop() ?? "";
-      for (const event of events) handleEvent(event);
+      const decoded = decoder.decode(value, { stream: !done });
+      if (decoded) {
+        scanner.push(decoded);
+      }
       if (done) {
         completed = true;
-        if (pending.trim()) handleEvent(pending);
+        scanner.flush();
         break;
       }
     }
   } finally {
+    chunkReader.dispose();
     if (!completed) {
       await Promise.race([
         reader.cancel().catch(() => undefined),

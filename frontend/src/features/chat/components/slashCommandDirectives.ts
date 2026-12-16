@@ -16,8 +16,9 @@ export const SLASH_DIRECTIVE_IDS: readonly SlashDirectiveId[] = [
 export interface SlashDirectivePromptResult {
   text: string;
   cursor: number;
-  recommendedSwarmMode?: "plan" | "swarm";
+  recommendedSwarmMode?: "auto" | "plan" | "swarm";
   recommendedReasoningBoost?: boolean;
+  recommendedAutoApprove?: boolean;
 }
 
 const DIRECTIVE_PREFIXES: Record<Exclude<SlashDirectiveId, "btw">, string> = {
@@ -69,6 +70,9 @@ export function buildSlashDirectivePrompt(
       return {
         text,
         cursor: text.length,
+        recommendedSwarmMode: "auto",
+        recommendedReasoningBoost: true,
+        recommendedAutoApprove: true,
       };
     }
 
@@ -77,6 +81,7 @@ export function buildSlashDirectivePrompt(
       return {
         text,
         cursor: text.length,
+        recommendedSwarmMode: "auto",
       };
     }
 
@@ -111,6 +116,7 @@ export function buildSlashDirectivePrompt(
       return {
         text,
         cursor: text.length,
+        recommendedSwarmMode: "auto",
         recommendedReasoningBoost: true,
       };
     }
@@ -120,6 +126,7 @@ export function buildSlashDirectivePrompt(
       return {
         text,
         cursor: text.length,
+        recommendedSwarmMode: "plan",
       };
     }
 
@@ -128,6 +135,7 @@ export function buildSlashDirectivePrompt(
       return {
         text,
         cursor: text.length,
+        recommendedSwarmMode: "plan",
       };
     }
   }

@@ -84,6 +84,7 @@ export interface ChatRunExecutionRequest extends ChatRunExecutionContext {
   model: AiModelId;
   effort?: EffortLevel;
   swarmMode?: SwarmMode;
+  sideQuestion?: boolean;
   teamPresetId?: string;
   priorMessagesOverride?: ChatMessage[];
   priorVersions?: ResponseVersion[];
@@ -217,6 +218,49 @@ function createStreamTextPacer(onFlush: (chunk: string) => void, cadenceMs = 25)
     cancel,
     getPending: () => queuedText,
   };
+}
+
+function createStreamProgressBatcher(
+  onFlush: (progress: LiveChatProgress) => void,
+  cadenceMs = 32
+) {
+  let pendingProgress: LiveChatProgress | null = null;
+  let timerId: ReturnType<typeof setTimeout> | null = null;
+  let lastFlushedAt = 0;
+
+  const flush = () => {
+    if (timerId !== null) {
+      clearTimeout(timerId);
+      timerId = null;
+    }
+    if (!pendingProgress) return;
+    const next = pendingProgress;
+    pendingProgress = null;
+    lastFlushedAt = Date.now();
+    onFlush(next);
+  };
+
+  const cancel = () => {
+    if (timerId !== null) {
+      clearTimeout(timerId);
+      timerId = null;
+    }
+    pendingProgress = null;
+  };
+
+  const schedule = (progress: LiveChatProgress) => {
+    pendingProgress = progress;
+    const elapsed = Date.now() - lastFlushedAt;
+    if (elapsed >= cadenceMs) {
+      flush();
+      return;
+    }
+    if (timerId === null) {
+      timerId = setTimeout(flush, cadenceMs - elapsed);
+    }
+  };
+
+  return { schedule, flush, cancel };
 }
 
 /** Stable stored ID for a run's reply, so retried or resumed saves never duplicate it. */
@@ -973,6 +1017,45 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
         }
       }
     }
+    const isGoalDirective = text.startsWith(
+      "Run autonomously and verify each step until this goal is completely finished:"
+    );
+    const isTeamworkDirective = text.startsWith(
+      "Coordinate a multi-agent team to divide and verify this task in parallel:"
+    );
+    const isPlanDirective =
+      text.startsWith(
+        "Create a step-by-step plan with checkpoints and wait for approval before executing:"
+      ) ||
+      text.startsWith(
+        "Interview me with focused questions to align on requirements and edge cases before planning:"
+      ) ||
+      text.startsWith(
+        "Review the recent changes for bugs, edge cases, security issues, and code quality:"
+      ) ||
+      text.startsWith("Summarize and inspect all recent file changes and patches:");
+    const isBrowserOrBoostDirective =
+      text.startsWith("Use web/browser tools to complete this task:") ||
+      text.startsWith(
+        "Think deeply, plan strategically, and rigorously verify every step before concluding:"
+      );
+    const effectiveSwarmMode = isTeamworkDirective
+      ? "swarm"
+      : isPlanDirective
+        ? "plan"
+        : isGoalDirective || isBrowserOrBoostDirective
+          ? swarmMode === "plan" || swarmMode === "off"
+            ? "auto"
+            : swarmMode
+          : swarmMode;
+    const effectiveEffort =
+      (isGoalDirective ||
+        text.startsWith(
+          "Think deeply, plan strategically, and rigorously verify every step before concluding:"
+        )) &&
+      (effort === "Low" || effort === "Medium" || !effort)
+        ? "High"
+        : effort;
     const body = JSON.stringify({
       ...(targetId ? { conversationId: targetId } : {}),
       messages: (reusingLastUserMessage
@@ -997,8 +1080,10 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       ...(imageAttachments.length > 0 ? { images: imageAttachments } : {}),
       model,
       ...providerConfig.customModelFields,
-      effort,
-      ...(swarmMode ? { swarmMode } : {}),
+      effort: effectiveEffort,
+      ...(effectiveSwarmMode ? { swarmMode: effectiveSwarmMode } : {}),
+      ...(request.sideQuestion ? { sideQuestion: true } : {}),
+      ...(isGoalDirective ? { goalMode: true } : {}),
       ...(teamPresetId ? { teamPresetId } : {}),
       packageSkillIds: enabledSkills.map((skill) => skill.id),
     });
@@ -1012,7 +1097,10 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
     const requestHeaders = new Headers(providerConfig.headers);
     requestHeaders.set("X-Chat-Run-Id", backendRunId);
     requestHeaders.set("X-Chat-Run-Token", steerToken);
-    requestHeaders.set("X-Sara-Permission-Mode", request.sandboxPolicy ?? "ask");
+    requestHeaders.set(
+      "X-Sara-Permission-Mode",
+      isGoalDirective ? "auto" : (request.sandboxPolicy ?? "ask")
+    );
     const requestInit = {
       method: "POST",
       headers: requestHeaders,
@@ -1111,11 +1199,19 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
             )
           );
       };
+      const progressBatcher = createStreamProgressBatcher((nextProgress) => {
+        if (!chatRunStore.isCurrentIdentity(ownerUserId)) return;
+        chatRunStore.updateRun(runKey, (run) => ({ ...run, thinkingProgress: nextProgress }));
+      });
       const textPacer = createStreamTextPacer((chunk) => {
-        updateAssistant({ content: assistantMessage.content + chunk });
+        if (!chatRunStore.isCurrentIdentity(ownerUserId)) return;
+        chatRunStore.appendContent(runKey, chunk);
       });
       flushPendingStreamText = textPacer.flush;
-      cancelPendingStreamText = textPacer.cancel;
+      cancelPendingStreamText = () => {
+        textPacer.cancel();
+        progressBatcher.cancel();
+      };
       const queueStreamText = textPacer.queue;
       let firstTokenAt: number | null = null;
       let clarificationReceived = false;
@@ -1157,13 +1253,14 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
           return;
         }
         if (event.type === "ai-sdk-ui" && event.data.type === "reset-step") {
-          cancelPendingStreamText();
-          updateAssistant({
-            content: typeof event.data.content === "string" ? event.data.content : "",
-          });
+          textPacer.cancel();
+          const nextContent = typeof event.data.content === "string" ? event.data.content : "";
+          chatRunStore.updateRun(runKey, (run) => ({ ...run, streamingContent: nextContent }));
+          updateAssistant({ content: nextContent });
           return;
         }
         if (event.type === "done") {
+          progressBatcher.cancel();
           streamUsage = parseTokenUsage(event.data.usage) ?? streamUsage;
           streamExecutionTrace =
             parseExecutionTrace(event.data.executionTrace) ?? streamExecutionTrace;
@@ -1193,6 +1290,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
         }
         const clarification = parseChatClarificationRequest(event.data);
         if (clarification) {
+          progressBatcher.cancel();
           clarificationReceived = true;
           clarificationRequestCaptured = clarification;
           const preservedTaskProgress = retainTaskProgressOnPause(requestProgress);
@@ -1209,6 +1307,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
         }
         const permission = parseChatPermissionRequest(event.data);
         if (permission) {
+          progressBatcher.cancel();
           permissionReceived = true;
           const preservedTaskProgress = retainTaskProgressOnPause(requestProgress);
           requestProgress = preservedTaskProgress ?? requestProgress;
@@ -1222,10 +1321,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
           return;
         }
         requestProgress = applyChatProgressEvent(requestProgress, event.data) ?? requestProgress;
-        chatRunStore.updateRun(runKey, (run) => ({
-          ...run,
-          thinkingProgress: requestProgress,
-        }));
+        progressBatcher.schedule(requestProgress);
       };
 
       const MAX_RESUME_ATTEMPTS = 3;
@@ -1253,7 +1349,9 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
               },
               onActivity: resetRequestTimeout,
               idleTimeoutMs: 45_000,
-              initialContent: assistantMessage.content + textPacer.getPending(),
+              initialContent:
+                (chatRunStore.getRun(runKey)?.streamingContent || assistantMessage.content) +
+                textPacer.getPending(),
               signal: controller.signal,
             }
           );
@@ -1296,7 +1394,8 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
             throw streamErr;
           }
           if (lastEventId === "0") {
-            cancelPendingStreamText();
+            textPacer.cancel();
+            chatRunStore.updateRun(runKey, (run) => ({ ...run, streamingContent: "" }));
             updateAssistant({ content: "" });
           }
           chatRunStore.setRetry(runKey, null);
@@ -1304,6 +1403,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
         }
       }
       flushPendingStreamText();
+      progressBatcher.cancel();
       const resolvedResponseContent = clarificationReceived
         ? resolveClarificationAssistantContent(finalResponseContent, clarificationRequestCaptured)
         : finalResponseContent;
@@ -1472,6 +1572,14 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
   } catch (error: unknown) {
     if (!chatRunStore.isCurrentIdentity(ownerUserId)) return;
     flushPendingStreamText();
+    const streamedSoFar = chatRunStore.getRun(runKey)?.streamingContent;
+    if (
+      streamedAssistantMessage &&
+      streamedSoFar &&
+      streamedSoFar !== streamedAssistantMessage.content
+    ) {
+      streamedAssistantMessage = { ...streamedAssistantMessage, content: streamedSoFar };
+    }
     chatRunStore.updateRun(runKey, (run) => ({ ...run, clarificationRequest: null }));
     const elapsedSeconds = Math.max(1, Math.ceil((Date.now() - generationStartMs) / 1000));
     if (chatRunStore.getRun(runKey)?.status === "stopped") {
@@ -1874,8 +1982,19 @@ export async function resumeActiveChatRun(params: {
       );
     };
 
+    if (assistantMessage.content) {
+      chatRunStore.updateRun(conversationId, (run) => ({
+        ...run,
+        streamingContent: assistantMessage.content,
+      }));
+    }
+    const resumeProgressBatcher = createStreamProgressBatcher((nextProgress) => {
+      if (!chatRunStore.isCurrentIdentity(ownerUserId)) return;
+      chatRunStore.updateRun(conversationId, (run) => ({ ...run, thinkingProgress: nextProgress }));
+    });
     const resumeTextPacer = createStreamTextPacer((chunk) => {
-      updateAssistant({ content: assistantMessage.content + chunk });
+      if (!chatRunStore.isCurrentIdentity(ownerUserId)) return;
+      chatRunStore.appendContent(conversationId, chunk);
     });
     const resumePointerSaver = createThrottledResumableChatRunSaver();
     let hasResponded = false;
@@ -1907,6 +2026,7 @@ export async function resumeActiveChatRun(params: {
         return;
       }
       if (event.type === "done") {
+        resumeProgressBatcher.cancel();
         if (Number.isFinite(currentEventId)) doneEventId = currentEventId;
         streamUsage = parseTokenUsage(event.data.usage) ?? streamUsage;
         streamExecutionTrace =
@@ -1934,10 +2054,7 @@ export async function resumeActiveChatRun(params: {
         if (parseChatClarificationRequest(event.data) || parseChatPermissionRequest(event.data))
           return;
         requestProgress = applyChatProgressEvent(requestProgress, event.data) ?? requestProgress;
-        chatRunStore.updateRun(conversationId, (run) => ({
-          ...run,
-          thinkingProgress: requestProgress,
-        }));
+        resumeProgressBatcher.schedule(requestProgress);
         return;
       }
       const repairStatus = extractVisualRepairStatus(event);
@@ -1949,6 +2066,7 @@ export async function resumeActiveChatRun(params: {
       }
       const clarification = parseChatClarificationRequest(event.data);
       if (clarification) {
+        resumeProgressBatcher.cancel();
         clarificationReceived = true;
         clarificationRequestCaptured = clarification;
         const preservedTaskProgress = retainTaskProgressOnPause(requestProgress);
@@ -1965,6 +2083,7 @@ export async function resumeActiveChatRun(params: {
       }
       const permission = parseChatPermissionRequest(event.data);
       if (permission) {
+        resumeProgressBatcher.cancel();
         const preservedTaskProgress = retainTaskProgressOnPause(requestProgress);
         requestProgress = preservedTaskProgress ?? requestProgress;
         chatRunStore.updateRun(conversationId, (run) => ({
@@ -1977,10 +2096,7 @@ export async function resumeActiveChatRun(params: {
         return;
       }
       requestProgress = applyChatProgressEvent(requestProgress, event.data) ?? requestProgress;
-      chatRunStore.updateRun(conversationId, (run) => ({
-        ...run,
-        thinkingProgress: requestProgress,
-      }));
+      resumeProgressBatcher.schedule(requestProgress);
     };
 
     try {
@@ -2008,7 +2124,9 @@ export async function resumeActiveChatRun(params: {
               },
               onActivity: resetResumeTimeout,
               idleTimeoutMs: 45_000,
-              initialContent: assistantMessage.content + resumeTextPacer.getPending(),
+              initialContent:
+                (chatRunStore.getRun(conversationId)?.streamingContent ||
+                  assistantMessage.content) + resumeTextPacer.getPending(),
               signal: controller.signal,
             }
           );
@@ -2073,12 +2191,16 @@ export async function resumeActiveChatRun(params: {
         }
       }
       resumeTextPacer.flush();
+      resumeProgressBatcher.cancel();
       // Stream settled: persist the final cursor before the recovery pointer
       // is cleared, otherwise a fast resume leaves a stale lastEventId behind.
       resumePointerSaver.flush();
 
       const elapsedSec = Math.max(1, Math.ceil((Date.now() - pointer.startedAt) / 1000));
-      const rawResolved = finalContent || assistantMessage.content;
+      const rawResolved =
+        finalContent ||
+        chatRunStore.getRun(conversationId)?.streamingContent ||
+        assistantMessage.content;
       const resolvedContent = clarificationReceived
         ? resolveClarificationAssistantContent(rawResolved, clarificationRequestCaptured)
         : rawResolved;
@@ -2135,10 +2257,14 @@ export async function resumeActiveChatRun(params: {
       return true;
     } catch (err) {
       resumeTextPacer.flush();
+      resumeProgressBatcher.cancel();
       resumePointerSaver.flush();
+      const streamedSoFar =
+        chatRunStore.getRun(conversationId)?.streamingContent || assistantMessage.content;
       if (chatRunStore.getRun(conversationId)?.status === "stopped") {
         clearResumableChatRun(conversationId);
         updateAssistant({
+          content: streamedSoFar,
           isStreaming: false,
           generationStatus: "stopped",
         });
@@ -2149,8 +2275,7 @@ export async function resumeActiveChatRun(params: {
       updateAssistant({
         isStreaming: false,
         generationStatus: "error",
-        content:
-          assistantMessage.content || "The previous response was interrupted. Reload to resume.",
+        content: streamedSoFar || "The previous response was interrupted. Reload to resume.",
       });
       chatRunStore.updateRun(conversationId, (run) => ({
         ...run,
@@ -2165,6 +2290,7 @@ export async function resumeActiveChatRun(params: {
       return false;
     } finally {
       resumeTextPacer.cancel();
+      resumeProgressBatcher.cancel();
     }
   } finally {
     clearTimeout(resumeTimeoutId);

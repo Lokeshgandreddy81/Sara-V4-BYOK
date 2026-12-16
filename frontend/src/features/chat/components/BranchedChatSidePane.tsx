@@ -135,6 +135,11 @@ export const BranchedChatSidePane: React.FC<BranchedChatSidePaneProps> = ({
             <h2 className="truncate text-[13.5px] font-medium leading-5 text-[var(--text-strong,#161616)]">
               {stripBranchPrefix(conversation.title)}
             </h2>
+            {conversation.isSideQuestion && (
+              <span className="inline-flex shrink-0 items-center rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-raised,#f7f7f7)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-weak,#5c5c5c)]">
+                Side question · Read-only
+              </span>
+            )}
           </div>
 
           <div className="flex shrink-0 items-center gap-1">
@@ -245,6 +250,12 @@ export const BranchedChatSidePane: React.FC<BranchedChatSidePaneProps> = ({
 
       <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-sm text-neutral-700 sm:px-6">
         <div className="mx-auto max-w-2xl space-y-4">
+          {conversation.isSideQuestion && conversation.messages.length === 0 && (
+            <div className="rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-[var(--text-weak,#5c5c5c)]">
+              Ask a quick side question without interrupting the main conversation. This thread is
+              read-only and won&apos;t clutter your main chat history.
+            </div>
+          )}
           {conversation.messages.map((message) =>
             message.role === "user" ? (
               <div key={message.id} className="flex justify-end">

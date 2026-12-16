@@ -203,8 +203,8 @@ export class ScheduledTaskRepository {
         `INSERT INTO scheduled_tasks (
       id, user_id, legacy_id, title, prompt, icon, frequency, time, timezone, day_of_week,
       day_of_month, is_active, model_id, custom_model, custom_provider, effort, notifications,
-      start_in_new_chat, created_at, updated_at, next_run_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      start_in_new_chat, conversation_id, created_at, updated_at, next_run_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .run(
         id,
@@ -224,6 +224,7 @@ export class ScheduledTaskRepository {
         input.effort,
         input.notifications,
         Number(input.startInNewChat),
+        input.conversationId ?? null,
         createdAt,
         updatedAt,
         nextRunAt

@@ -1275,7 +1275,7 @@ export const ChartVisualRenderer: React.FC<ChartVisualRendererProps> = ({
   const markdownTable = chartToMarkdownTable(effectiveData);
 
   return (
-    <figure className="chat-visual-column @container my-4 border-0 bg-transparent p-0 shadow-none">
+    <figure className="chat-visual-column chat-breakout-surface @container my-4 border-0 bg-transparent p-0 shadow-none">
       <figcaption className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
         <h3 className="font-serif text-[17px] font-normal tracking-tight text-neutral-900">
           {effectiveData.title || "Chart"}

@@ -336,12 +336,45 @@ export function createChatStreamReplay(params: {
       entry.nextSeq += 1;
       const item: BufferedSseEvent = { id: entry.nextSeq, event, data };
       if (entry.events.length >= MAX_BUFFERED_EVENTS) {
-        const tokenIdx = entry.events.findIndex((existing) => existing.event === "token");
-        if (tokenIdx >= 0) entry.events.splice(tokenIdx, 1);
-        else entry.events.shift();
+        // Coalesce runs of adjacent token events starting from the oldest pair so we
+        // shrink the buffer without dropping middle text chunks.
+        let merged = false;
+        const compacted: BufferedSseEvent[] = [];
+        let coalesceBudget = 64;
+        for (let i = 0; i < entry.events.length; i += 1) {
+          const current = entry.events[i]!;
+          const prev = compacted[compacted.length - 1];
+          if (
+            coalesceBudget > 0 &&
+            prev &&
+            prev.event === "token" &&
+            current.event === "token" &&
+            typeof (prev.data as { delta?: unknown } | null)?.delta === "string" &&
+            typeof (current.data as { delta?: unknown } | null)?.delta === "string"
+          ) {
+            compacted[compacted.length - 1] = {
+              id: current.id,
+              event: "token",
+              data: {
+                delta:
+                  (prev.data as { delta: string }).delta +
+                  (current.data as { delta: string }).delta,
+              },
+            };
+            coalesceBudget -= 1;
+            merged = true;
+          } else {
+            compacted.push(current);
+          }
+        }
+        if (merged) {
+          entry.events = compacted;
+        } else {
+          entry.events.shift();
+        }
       }
       entry.events.push(item);
-      queueJsonlLine(entry, { kind: "event", ...item }, event !== "token", event !== "token");
+      queueJsonlLine(entry, { kind: "event", ...item }, event !== "token", false);
       for (const subscriber of entry.subscribers) {
         subscriber(item);
       }

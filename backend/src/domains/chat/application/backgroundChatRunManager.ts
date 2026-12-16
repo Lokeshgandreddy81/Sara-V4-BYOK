@@ -277,7 +277,7 @@ export function createDecoupledChatRun(params: {
     const now = Date.now();
     if (!force && now - lastCheckpointFlushAt < 1_000) return;
     lastCheckpointFlushAt = now;
-    pendingAsyncSnapshot = checkpoint;
+    pendingAsyncSnapshot = { ...checkpoint };
     drainAsyncCheckpoints();
   };
 
@@ -290,12 +290,9 @@ export function createDecoupledChatRun(params: {
     updateProgress(patch) {
       if (checkpoint.status !== "running") return;
       const phaseChanged = Boolean(patch.phase && patch.phase !== checkpoint.phase);
-      checkpoint = {
-        ...checkpoint,
-        ...(patch.phase ? { phase: patch.phase } : {}),
-        ...(typeof patch.lastEventSeq === "number" ? { lastEventSeq: patch.lastEventSeq } : {}),
-        updatedAt: Date.now(),
-      };
+      if (patch.phase) checkpoint.phase = patch.phase;
+      if (typeof patch.lastEventSeq === "number") checkpoint.lastEventSeq = patch.lastEventSeq;
+      checkpoint.updatedAt = Date.now();
       flushAsync(phaseChanged);
     },
     markTerminal(status, details) {

@@ -27,6 +27,7 @@ import {
 } from "@charan-interiors/contracts";
 import { getSupabaseAccessToken } from "../integrations/supabaseAuth";
 import { consumeAiSdkUiMessageStream } from "./aiSdkUiMessageStream";
+import { createSseChunkReader, createSseFrameScanner, type SseFrame } from "./sseStreamScanner";
 
 export interface PersistedSubagentRun {
   id: string;
@@ -758,54 +759,6 @@ export class StreamStallError extends Error {
   }
 }
 
-function readChunkWithSignal(
-  reader: ReadableStreamDefaultReader<Uint8Array>,
-  signal?: AbortSignal,
-  idleTimeoutMs = 0
-): Promise<ReadableStreamReadResult<Uint8Array>> {
-  if (!signal && !(idleTimeoutMs > 0)) return reader.read();
-  if (signal?.aborted) {
-    return Promise.reject(new DOMException("Aborted", "AbortError"));
-  }
-  return new Promise<ReadableStreamReadResult<Uint8Array>>((resolve, reject) => {
-    let settled = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const cleanup = () => {
-      if (timer !== undefined) clearTimeout(timer);
-      signal?.removeEventListener("abort", onAbort);
-    };
-    const onAbort = () => {
-      if (settled) return;
-      settled = true;
-      cleanup();
-      reject(new DOMException("Aborted", "AbortError"));
-    };
-    if (idleTimeoutMs > 0) {
-      timer = setTimeout(() => {
-        if (settled) return;
-        settled = true;
-        cleanup();
-        reject(new StreamStallError());
-      }, idleTimeoutMs);
-    }
-    signal?.addEventListener("abort", onAbort, { once: true });
-    reader.read().then(
-      (result) => {
-        if (settled) return;
-        settled = true;
-        cleanup();
-        resolve(result);
-      },
-      (err) => {
-        if (settled) return;
-        settled = true;
-        cleanup();
-        reject(err);
-      }
-    );
-  });
-}
-
 export async function consumeChatStream(
   response: Response,
   onDelta: (delta: string) => void,
@@ -836,7 +789,6 @@ export async function consumeChatStream(
   if (!response.body) throw new Error("Chat service did not return a response stream.");
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
-  let pending = "";
   let content = options?.initialContent ?? "";
   let streamError: string | null = null;
   let finalContent: string | null = null;
@@ -848,17 +800,12 @@ export async function consumeChatStream(
   let agUiActiveMessageId: string | null = null;
   let terminalEventReceived = false;
   const agUiMessages = new Map<string, AgUiMessage>();
-  const handleEvent = (event: string) => {
-    const eventId = event.match(/^id:\s*(.+)$/m)?.[1]?.trim();
-    if (eventId) {
-      options?.onEventId?.(eventId);
+  const handleFrame = (frame: SseFrame) => {
+    if (frame.id) {
+      options?.onEventId?.(frame.id);
     }
-    const eventName = event.match(/^event:\s*(.+)$/m)?.[1]?.trim();
-    const rawData = event
-      .split(/\r?\n/)
-      .filter((line) => line.startsWith("data:"))
-      .map((line) => line.slice(5).trim())
-      .join("\n");
+    const eventName = frame.event;
+    const rawData = frame.data;
     if (!rawData) return;
     let data: Record<string, unknown>;
     try {
@@ -1024,32 +971,34 @@ export async function consumeChatStream(
     }
   };
 
+  const scanner = createSseFrameScanner(handleFrame);
+  const chunkReader = createSseChunkReader(reader, {
+    ...(options?.signal ? { signal: options.signal } : {}),
+    ...(options?.idleTimeoutMs !== undefined ? { idleTimeoutMs: options.idleTimeoutMs } : {}),
+    createStallError: () => new StreamStallError(),
+  });
+  const shouldStop = () => terminalEventReceived;
+
   let completed = false;
   try {
     while (true) {
-      const { value, done } = await readChunkWithSignal(
-        reader,
-        options?.signal,
-        options?.idleTimeoutMs ?? 0
-      );
+      const { value, done } = await chunkReader.readNext();
       if (value && value.byteLength > 0) {
         options?.onActivity?.();
       }
-      pending += decoder.decode(value, { stream: !done });
-      const events = pending.split(/\r?\n\r?\n/);
-      pending = events.pop() || "";
-      for (const event of events) {
-        handleEvent(event);
-        if (terminalEventReceived) break;
+      const decoded = decoder.decode(value, { stream: !done });
+      if (decoded) {
+        scanner.push(decoded, shouldStop);
       }
       if (terminalEventReceived) break;
       if (done) {
         completed = true;
-        if (pending.trim()) handleEvent(pending);
+        scanner.flush(shouldStop);
         break;
       }
     }
   } finally {
+    chunkReader.dispose();
     if (!completed) {
       await cancelReaderBounded(reader);
     }

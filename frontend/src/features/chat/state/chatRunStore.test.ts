@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { chatRunStore, ChatRunStore, MAX_CONCURRENT_CLIENT_STREAMS } from "./chatRunStore";
+import {
+  chatRunStore,
+  ChatRunStore,
+  MAX_CONCURRENT_CLIENT_STREAMS,
+  MAX_SETTLED_RUNS,
+} from "./chatRunStore";
 import type { QueuedChatMessage } from "./chatRunStore";
 import {
   assistantMessageIdForRun,
@@ -1030,16 +1035,23 @@ function heldResume(convId: string, runId: string) {
   let finish: () => void = () => undefined;
   let fail: (error: Error) => void = () => undefined;
   let opened: () => void = () => undefined;
+  let failed = false;
   const ready = new Promise<void>((resolve) => {
     opened = resolve;
   });
-  const fetcher: typeof fetch = async (_url, init) =>
-    new Response(
+  const fetcher: typeof fetch = async (_url, init) => {
+    if (failed) {
+      return new Response(null, { status: 503 });
+    }
+    return new Response(
       new ReadableStream({
         start(controller) {
           push = (frame) => controller.enqueue(encoder.encode(frame));
           finish = () => controller.close();
-          fail = (error) => controller.error(error);
+          fail = (error) => {
+            failed = true;
+            controller.error(error);
+          };
           init?.signal?.addEventListener("abort", () =>
             controller.error(new DOMException("Aborted", "AbortError"))
           );
@@ -1048,6 +1060,7 @@ function heldResume(convId: string, runId: string) {
       }),
       { status: 200, headers: { "Content-Type": "text/event-stream" } }
     );
+  };
   return {
     fetcher,
     ready,
@@ -1197,4 +1210,60 @@ test("without page context a resumed run restores the queued follow-up as a draf
     assert.equal(action?.type, "restore_composer");
     assert.equal(action?.type === "restore_composer" ? action.prompt : null, "Keep this draft");
   });
+});
+
+test("ChatRunStore prunes oldest settled runs beyond MAX_SETTLED_RUNS and cleans aliases", () => {
+  const store = new ChatRunStore();
+  store.setIdentity("user-prune");
+  const total = MAX_SETTLED_RUNS + 5;
+  for (let i = 0; i < total; i += 1) {
+    const draftKey = `draft-${i}`;
+    const convId = `conv-${i}`;
+    assert.equal(store.startRun({ runKey: draftKey, ownerUserId: "user-prune" }).ok, true);
+    assert.equal(store.promoteDraft(draftKey, convId), true);
+    assert.equal(store.completeRun(convId, convId), true);
+    assert.equal(store.settleRun(convId), true);
+  }
+  assert.equal(store.getSnapshot().length, MAX_SETTLED_RUNS);
+  // Oldest 5 runs and their draft aliases should be evicted
+  for (let i = 0; i < 5; i += 1) {
+    assert.equal(store.getRun(`conv-${i}`), undefined);
+    assert.equal(store.getRun(`draft-${i}`), undefined);
+  }
+  // Newest MAX_SETTLED_RUNS runs and aliases remain accessible
+  assert.ok(store.getRun(`conv-${total - 1}`));
+  assert.ok(store.getRun(`draft-${total - 1}`));
+});
+
+test("appendContent updates streamingContent without notifying structural subscribers or chatConversationStore", () => {
+  const store = new ChatRunStore();
+  store.setIdentity("user-stream");
+  assert.equal(store.startRun({ runKey: "conv-stream", ownerUserId: "user-stream" }).ok, true);
+  const initialSnapshot = store.getSnapshot();
+  let structuralUpdates = 0;
+  let contentUpdates = 0;
+  let conversationUpdates = 0;
+  const unsubStructural = store.subscribe(() => {
+    structuralUpdates += 1;
+  });
+  const unsubContent = store.subscribeContent(() => {
+    contentUpdates += 1;
+  });
+  const unsubConversation = chatConversationStore.subscribe(() => {
+    conversationUpdates += 1;
+  });
+  try {
+    assert.equal(store.appendContent("conv-stream", "Hello "), true);
+    assert.equal(store.appendContent("conv-stream", "world"), true);
+    assert.equal(store.getStreamingContent("conv-stream"), "Hello world");
+    assert.equal(store.getRun("conv-stream")?.streamingContent, "Hello world");
+    assert.equal(store.getSnapshot(), initialSnapshot);
+    assert.equal(structuralUpdates, 0);
+    assert.equal(contentUpdates, 2);
+    assert.equal(conversationUpdates, 0);
+  } finally {
+    unsubStructural();
+    unsubContent();
+    unsubConversation();
+  }
 });
