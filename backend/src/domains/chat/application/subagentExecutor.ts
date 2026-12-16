@@ -353,6 +353,7 @@ export interface AnthropicSubagentLoopParams {
   repo?: unknown;
   signal?: AbortSignal;
   workspaceDir?: string | undefined;
+  skipLoopPermissionCheck?: boolean | undefined;
   onDelta?: ((delta: string) => void) | undefined;
   onToolEvent?: ((event: ChatAgentToolEvent) => void) | undefined;
   consumeSteeringNotes?: () => string[];
@@ -1850,6 +1851,7 @@ export function createSubagentToolCoordinator(
                   repo: params.skillRepo,
                   signal: combinedSignal,
                   workspaceDir: inst.record.workspaceDir,
+                  skipLoopPermissionCheck: true,
                   ...(inst.record.parentAgentId === null && !inst.suppressParentWakeup
                     ? {
                         onDelta: handleSubagentDelta,
@@ -1879,7 +1881,36 @@ export function createSubagentToolCoordinator(
                           isError: true,
                         };
                       }
-                      return executeScopedTool(toolName, toolInput, inst.record.conversationId);
+                      return executeGuardedChildTool(
+                        doomLoopGuard,
+                        toolName,
+                        toolInput,
+                        combinedSignal,
+                        () => executeScopedTool(toolName, toolInput, inst.record.conversationId),
+                        {
+                          toolContext,
+                          subagentId: inst.record.conversationId,
+                          subagentName: inst.record.role,
+                          onApprovalStateChange: (approvalState) => {
+                            if (inst.record.status === "killed" || disposed) return;
+                            if (inst.record.parentAgentId === null && !inst.suppressParentWakeup) {
+                              uiProjector.upsertAgent({
+                                id: inst.record.conversationId,
+                                name: inst.record.role,
+                                role: inst.record.typeName,
+                                objective: inst.record.role,
+                                status: approvalState,
+                                ...agentAccountingPayload(inst.record),
+                                startedAt: inst.record.startedAt,
+                                currentAction:
+                                  approvalState === "waiting_approval"
+                                    ? `Waiting for approval: ${toolName}`
+                                    : `Running ${toolName}`,
+                              });
+                            }
+                          },
+                        }
+                      );
                     }
                     const allowBuiltinWrite =
                       inst.definition.builtinToolNames?.includes(toolName) ?? false;
