@@ -1,34 +1,4 @@
 {
-  "linux": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Linux Roadmap",
-        "roadmapId": "skill-linux"
-      }
-    ]
-  },
-  "dns-dhcp-arp-protocols": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is DNS?",
-        "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
-      },
-      {
-        "kind": "article",
-        "title": "MDN — What is a Domain Name?",
-        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
-      },
-      {
-        "kind": "article",
-        "title": "How DNS Works (Visual Walkthrough)",
-        "url": "https://howdns.works/"
-      }
-    ]
-  },
   "http-https-tls-ssl-handshake": {
     "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
     "resources": [
@@ -46,66 +16,6 @@
         "kind": "article",
         "title": "web.dev — Introduction to HTTP/2",
         "url": "https://web.dev/articles/performance-http2"
-      }
-    ]
-  },
-  "threat-vectors-vulnerability-windows": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "video",
-        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
-        "url": "https://www.3blue1brown.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Khan Academy — Statistics and Probability (Free)",
-        "url": "https://www.khanacademy.org/math/statistics-probability"
-      },
-      {
-        "kind": "course",
-        "title": "Seeing Theory — Visual Probability & Statistics",
-        "url": "https://seeing-theory.brown.edu/"
-      }
-    ]
-  },
-  "log-parsing-normalization-syslog": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "incident-escalation-matrices": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "video",
-        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
-        "url": "https://www.3blue1brown.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Khan Academy — Statistics and Probability (Free)",
-        "url": "https://www.khanacademy.org/math/statistics-probability"
-      },
-      {
-        "kind": "course",
-        "title": "Seeing Theory — Visual Probability & Statistics",
-        "url": "https://seeing-theory.brown.edu/"
       }
     ]
   },
@@ -164,46 +74,6 @@
       }
     ]
   },
-  "dns-domain-reputational-analysis": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is DNS?",
-        "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
-      },
-      {
-        "kind": "article",
-        "title": "MDN — What is a Domain Name?",
-        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
-      },
-      {
-        "kind": "article",
-        "title": "How DNS Works (Visual Walkthrough)",
-        "url": "https://howdns.works/"
-      }
-    ]
-  },
-  "dns-zone-transfers-reverse-lookups": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is DNS?",
-        "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
-      },
-      {
-        "kind": "article",
-        "title": "MDN — What is a Domain Name?",
-        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
-      },
-      {
-        "kind": "article",
-        "title": "How DNS Works (Visual Walkthrough)",
-        "url": "https://howdns.works/"
-      }
-    ]
-  },
   "masscan-high-speed-internet-scanning": {
     "description": "The internet is a global network of interconnected computers communicating via standardized packet-switching protocols (TCP/IP). Understanding how packets route across ISPs, routers, DNS resolvers, and origin servers gives you a reliable mental model for debugging latency, outages, and security.",
     "resources": [
@@ -236,86 +106,6 @@
         "kind": "article",
         "title": "Mary Thengvall — Developer Relations Guides",
         "url": "https://www.marythengvall.com/blog"
-      }
-    ]
-  },
-  "sql-injection-sqli-nosql-injection": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "sqlmap-automated-sql-injection-tool": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "kubernetes-hardening": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Kubernetes Official Concepts & Tutorials",
-        "url": "https://kubernetes.io/docs/concepts/"
-      },
-      {
-        "kind": "docs",
-        "title": "Helm Official Documentation",
-        "url": "https://helm.sh/docs/"
-      },
-      {
-        "kind": "docs",
-        "title": "Argo CD Documentation",
-        "url": "https://argo-cd.readthedocs.io/en/stable/"
-      }
-    ]
-  },
-  "kubernetes-network-policies": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Kubernetes Official Concepts & Tutorials",
-        "url": "https://kubernetes.io/docs/concepts/"
-      },
-      {
-        "kind": "docs",
-        "title": "Helm Official Documentation",
-        "url": "https://helm.sh/docs/"
-      },
-      {
-        "kind": "docs",
-        "title": "Argo CD Documentation",
-        "url": "https://argo-cd.readthedocs.io/en/stable/"
       }
     ]
   },
@@ -406,6 +196,2631 @@
         "kind": "course",
         "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
         "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "basic-it-hardware": {
+    "description": "Computer hardware fundamentals explain how processors, volatile memory, firmware, buses, and storage interact beneath the operating system. Security analysts rely on this foundation to understand DMA attacks, firmware persistence, side-channel leakage, and forensic evidence acquisition.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Linux Kernel Documentation",
+        "url": "https://docs.kernel.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST SP 800-53 Rev. 5 Security Controls",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      }
+    ]
+  },
+  "cpu-ram-storage-architecture": {
+    "description": "Understanding CPU privilege rings, virtual memory paging, and non-volatile storage layout clarifies how exploits hijack execution flow or hide artifacts. Concepts such as ASLR, DEP/NX, and RAM volatility directly govern both memory exploitation and live incident forensics.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Linux Kernel Documentation",
+        "url": "https://docs.kernel.org/"
+      }
+    ]
+  },
+  "bios-uefi-firmware": {
+    "description": "BIOS and UEFI firmware initialize hardware and hand control to the OS bootloader before security agents ever start. UEFI Secure Boot verifies cryptographic signatures along the boot chain to block rootkits and bootkits from persisting in SPI flash or the EFI System Partition.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Linux Kernel Documentation",
+        "url": "https://docs.kernel.org/"
+      },
+      {
+        "kind": "article",
+        "title": "Hardware Security Module - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hardware_security_module"
+      }
+    ]
+  },
+  "motherboard-bus-interfaces": {
+    "description": "System buses such as PCIe, USB, and Thunderbolt connect peripherals to main memory and the CPU. Unprotected direct memory access (DMA) over PCIe or malicious USB HID devices like BadUSB can bypass OS controls unless IOMMU isolation and device policies are enforced.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Linux Kernel Documentation",
+        "url": "https://docs.kernel.org/"
+      }
+    ]
+  },
+  "network-interface-cards-nic": {
+    "description": "Network Interface Cards translate between OS socket buffers and physical Ethernet or wireless frames, each identified by a burned-in MAC address. Putting a NIC into promiscuous or monitor mode enables packet capture with Wireshark or tcpdump for traffic inspection and intrusion analysis.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wireshark Documentation",
+        "url": "https://www.wireshark.org/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "Tcpdump - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tcpdump"
+      }
+    ]
+  },
+  "filesystems-ext4-ntfs-apfs": {
+    "description": "Filesystems such as ext4 on Linux, NTFS on Windows, and APFS on macOS manage metadata, permissions, journals, and deleted file space differently. Knowing structures like inodes, the NTFS Master File Table, Alternate Data Streams, and snapshots is vital for digital forensics and hardening.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ext4 Data Structures and Algorithms",
+        "url": "https://docs.kernel.org/filesystems/ext4/"
+      }
+    ]
+  },
+  "operating-systems": {
+    "description": "Operating systems enforce process isolation, user accounts, memory protection, and hardware access across Linux, Windows, and macOS. Security practitioners must administer and audit OS internals to harden hosts, investigate intrusions, and spot privilege escalation paths.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CIS Critical Security Controls",
+        "url": "https://www.cisecurity.org/controls"
+      },
+      {
+        "kind": "official",
+        "title": "The Linux Kernel Documentation",
+        "url": "https://docs.kernel.org/"
+      }
+    ]
+  },
+  "linux": {
+    "description": "Linux powers most cloud workloads, containers, security appliances, and offensive toolkits. Fluency with its filesystem hierarchy, package managers, PAM authentication, and networking stack lets you both harden production servers and operate red or blue team tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Bash Reference Manual",
+        "url": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "kind": "course",
+        "title": "OverTheWire Wargames",
+        "url": "https://overthewire.org/"
+      }
+    ]
+  },
+  "command-line-bash-scripting": {
+    "description": "The Linux shell and Bash scripting let analysts automate log triage, parse text streams with grep, awk, and sed, and chain security utilities reproducibly. Careful quoting, exit-code handling, and avoiding eval on untrusted input prevent command injection in operational scripts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Bash Reference Manual",
+        "url": "https://www.gnu.org/software/bash/manual/bash.html"
+      }
+    ]
+  },
+  "file-permissions-ownership-chmod-chown": {
+    "description": "Discretionary access control in Unix assigns read, write, and execute bits to owner, group, and others via chmod and chown. Misconfigured SUID, SGID, or world-writable directories frequently allow local privilege escalation, making regular permission audits critical.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Bash Reference Manual",
+        "url": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "kind": "docs",
+        "title": "ext4 Data Structures and Algorithms",
+        "url": "https://docs.kernel.org/filesystems/ext4/"
+      }
+    ]
+  },
+  "process-management-systemd": {
+    "description": "systemd is the init system and service manager on most Linux distributions, controlling daemons, timers, cgroups, and journald logs. Defenders audit unit files for unauthorized persistence and apply sandboxing directives like ProtectSystem and NoNewPrivileges to confine services.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Bash Reference Manual",
+        "url": "https://www.gnu.org/software/bash/manual/bash.html"
+      }
+    ]
+  },
+  "syslog-system-auditing-auditd": {
+    "description": "Syslog aggregates system and application events locally or over the network to a SIEM, while the Linux audit framework (auditd) records kernel-level syscalls, file accesses, and privilege changes. Properly tuned audit rules expose credential tampering, unexpected execve calls, and lateral movement.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wazuh Documentation",
+        "url": "https://documentation.wazuh.com/current/index.html"
+      }
+    ]
+  },
+  "kernel-basics-modules": {
+    "description": "The Linux kernel arbitrates syscalls, namespaces, capabilities, and loadable kernel modules (LKMs) in ring 0. Restricting module loading, enabling kernel lockdown, and leveraging eBPF or LSMs like SELinux and AppArmor defend against kernel rootkits and container escapes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Linux Kernel Documentation",
+        "url": "https://docs.kernel.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "Docker Engine Security",
+        "url": "https://docs.docker.com/engine/security/"
+      }
+    ]
+  },
+  "windows": {
+    "description": "Windows dominates enterprise workstations and corporate directory infrastructure, making it the primary target for ransomware and post-exploitation. Security teams need deep familiarity with Windows authentication, NTFS ACLs, services, and telemetry sources to defend enterprise fleets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Active Directory Domain Services Overview",
+        "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Defender for Endpoint Overview",
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint"
+      }
+    ]
+  },
+  "active-directory-domain-services": {
+    "description": "Active Directory Domain Services (AD DS) centralizes identities, computers, groups, and authentication policies across Windows networks via LDAP and Kerberos. Misconfigured ACLs, unconstrained delegation, and stale accounts turn AD into a prime avenue for domain-wide compromise.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Active Directory Domain Services Overview",
+        "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview"
+      }
+    ]
+  },
+  "windows-registry-group-policy-gpo": {
+    "description": "The Windows Registry stores hierarchical OS and application configuration, including common Run-key persistence locations, while Group Policy Objects (GPOs) push security baselines across domain-joined machines. Auditing GPO write permissions and registry keys stops silent policy weakening and persistence.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Active Directory Domain Services Overview",
+        "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview"
+      }
+    ]
+  },
+  "powershell-scripting": {
+    "description": "PowerShell provides an object-oriented shell and scripting language with direct access to .NET, WMI, and Windows administration APIs. Defenders use it for incident triage and hardening while enabling Script Block Logging, Constrained Language Mode, and AMSI to catch living-off-the-land abuse.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Defender for Endpoint Overview",
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint"
+      }
+    ]
+  },
+  "windows-event-logs-sysmon": {
+    "description": "Windows Security, System, and PowerShell event logs record logons, process creation, and policy changes, while Sysinternals Sysmon adds high-fidelity telemetry for network connections, image loads, and registry edits. Forwarding these events to a SIEM enables rapid detection of lateral movement and execution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Sentinel SIEM Overview",
+        "url": "https://learn.microsoft.com/en-us/azure/sentinel/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Wazuh Documentation",
+        "url": "https://documentation.wazuh.com/current/index.html"
+      }
+    ]
+  },
+  "user-account-control-uac-privileges": {
+    "description": "User Account Control (UAC) separates standard user tokens from elevated administrator tokens so processes run at medium integrity by default. Understanding integrity levels, token privileges like SeImpersonatePrivilege, and UAC bypass techniques clarifies Windows privilege boundaries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "User Account Control Settings - Microsoft Support",
+        "url": "https://support.microsoft.com/en-us/windows/security/user-account-control-settings"
+      }
+    ]
+  },
+  "macos-security-sip": {
+    "description": "macOS enforces layered platform protections including System Integrity Protection (SIP), Gatekeeper, FileVault disk encryption, and Transparency, Consent, and Control (TCC). SIP restricts even the root user from modifying protected system binaries, kernel extensions, and runtime directories.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-122: Protecting PII",
+        "url": "https://csrc.nist.gov/pubs/sp/800/122/final"
+      }
+    ]
+  },
+  "computer-networking": {
+    "description": "Computer networking underpins nearly every attack and defense, from perimeter firewalls to command-and-control beaconing. Mastery of layered protocols, IP addressing, routing, and packet inspection lets you read traffic captures and design segmented architectures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/info/rfc791/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Documentation",
+        "url": "https://www.wireshark.org/docs/"
+      }
+    ]
+  },
+  "osi-7-layer-model-vs-tcp-ip-model": {
+    "description": "The 7-layer OSI model and 4-layer TCP/IP stack organize network protocols from physical signaling up to application payloads. Mapping controls and attacks to layers—such as ARP spoofing at Layer 2, IP spoofing at Layer 3, and SQL injection at Layer 7—sharpens troubleshooting and defense design.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/info/rfc791/"
+      }
+    ]
+  },
+  "subnetting-cidr-ip-routing": {
+    "description": "Classless Inter-Domain Routing (CIDR) divides IP address space into variable-length prefixes so routers can forward packets and firewalls can scope rules cleanly. Accurate subnet math is essential for defining VLAN boundaries, ACLs, cloud VPCs, and Nmap scan targets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/info/rfc791/"
+      }
+    ]
+  },
+  "ipv4-vs-ipv6-addressing": {
+    "description": "IPv4 uses 32-bit addresses with private RFC 1918 ranges and NAT, whereas IPv6 expands to 128-bit addresses with link-local prefixes and Neighbor Discovery Protocol. Dual-stack networks frequently overlook IPv6 firewall rules and rogue Router Advertisements, creating blind spots for attackers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/info/rfc791/"
+      }
+    ]
+  },
+  "dns-dhcp-arp-protocols": {
+    "description": "DNS resolves hostnames to IP addresses, DHCP leases network configuration to clients, and ARP maps IPv4 addresses to local MAC addresses. Because all three were designed without built-in authentication, they are common targets for cache poisoning, rogue DHCP servers, and ARP spoofing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 1035: Domain Names",
+        "url": "https://www.rfc-editor.org/info/rfc1035/"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 2131: DHCP",
+        "url": "https://www.rfc-editor.org/info/rfc2131/"
+      }
+    ]
+  },
+  "tcp-handshake-udp-characteristics": {
+    "description": "TCP establishes reliable, ordered byte streams via the SYN, SYN-ACK, ACK three-way handshake, while UDP sends lightweight connectionless datagrams without delivery guarantees. Security engineers use these mechanics to understand SYN floods, half-open port scans, and UDP amplification attacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 793: Transmission Control Protocol",
+        "url": "https://www.rfc-editor.org/info/rfc793/"
+      }
+    ]
+  },
+  "ssh-telnet-ftp-sftp": {
+    "description": "Telnet and plain FTP transmit credentials and session data in cleartext, making them trivial to intercept on shared networks. Secure Shell (SSH) and its SFTP subsystem replace them with encrypted channels, host-key verification, and public-key authentication.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 4251: SSH Protocol Architecture",
+        "url": "https://www.rfc-editor.org/info/rfc4251/"
+      }
+    ]
+  },
+  "smtp-imap-pop3": {
+    "description": "SMTP relays outbound and server-to-server email while IMAP and POP3 retrieve messages for mail clients. Securing mail infrastructure requires STARTTLS encryption plus SPF, DKIM, and DMARC records to curb domain spoofing and phishing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 5321: Simple Mail Transfer Protocol",
+        "url": "https://www.rfc-editor.org/info/rfc5321/"
+      }
+    ]
+  },
+  "nat-routing-tables-default-gateways": {
+    "description": "Routing tables match destination prefixes to next-hop interfaces or a default gateway, while Network Address Translation (NAT) rewrites private RFC 1918 addresses at the perimeter. Translating NAT logs back to internal hosts is often required when tracing external alerts during an investigation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 791: Internet Protocol",
+        "url": "https://www.rfc-editor.org/info/rfc791/"
+      }
+    ]
+  },
+  "packet-capture-wireshark-basics": {
+    "description": "Packet capture tools like Wireshark and tcpdump record raw network frames into PCAP files for deep protocol dissection. Applying BPF capture filters and Wireshark display filters lets analysts isolate suspicious DNS lookups, TLS handshakes, or cleartext credentials.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wireshark Documentation",
+        "url": "https://www.wireshark.org/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "Tcpdump - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tcpdump"
+      }
+    ]
+  },
+  "core-security-principles": {
+    "description": "Core security principles provide durable mental models for designing resilient systems regardless of vendor or technology stack. They guide trade-offs between usability and protection across identity, architecture, and risk management.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CIA Triad - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/CIA_triad"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      }
+    ]
+  },
+  "cia-triad-confidentiality-integrity-availability": {
+    "description": "The CIA triad defines three primary security objectives: confidentiality restricts unauthorized disclosure, integrity prevents undetected modification, and availability keeps systems accessible when needed. Security controls and incident severity are routinely evaluated against which leg of the triad is at risk.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CIA Triad - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/CIA_triad"
+      }
+    ]
+  },
+  "aaa-authentication-authorization-accounting": {
+    "description": "AAA separates access control into three distinct functions: authentication verifies identity, authorization determines permitted actions, and accounting logs what was actually done. Protocols like RADIUS, TACACS+, and modern IdPs enforce AAA so every privileged action is both gated and auditable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-63 Digital Identity Guidelines",
+        "url": "https://pages.nist.gov/800-63-3/"
+      }
+    ]
+  },
+  "non-repudiation-trust-boundaries": {
+    "description": "Non-repudiation uses cryptographic signatures and tamper-evident logs so an actor cannot credibly deny performing an action. Trust boundaries mark transitions where data or requests cross between privilege levels, signaling exactly where validation and authentication must occur.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CIA Triad - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/CIA_triad"
+      }
+    ]
+  },
+  "defense-in-depth-strategy": {
+    "description": "Defense in depth layers independent preventive, detective, and corrective controls across network, host, identity, and application tiers. When one barrier fails—such as a phished credential—subsequent layers like MFA, endpoint detection, and segmentation contain the breach.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-53 Rev. 5 Security Controls",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      }
+    ]
+  },
+  "principle-of-least-privilege-polp": {
+    "description": "The Principle of Least Privilege grants every user, service account, and process only the minimum permissions needed to complete its task for the shortest necessary duration. Tightly scoped permissions limit blast radius if an account or workload is compromised.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-53 Rev. 5 Security Controls",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      }
+    ]
+  },
+  "zero-trust-architecture-never-trust-always-verify": {
+    "description": "Zero Trust Architecture eliminates implicit trust based on network location, requiring continuous verification of user identity, device health, and request context for every resource access. NIST SP 800-207 outlines policy decision and enforcement points that protect hybrid and cloud environments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-207: Zero Trust Architecture",
+        "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-207.pdf"
+      }
+    ]
+  },
+  "attack-surface-minimization": {
+    "description": "Attack surface minimization reduces the number of exposed ports, running services, public endpoints, and unnecessary software packages that an adversary can target. Disabling unused protocols, stripping container images, and closing public admin interfaces directly lower breach likelihood.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CIS Critical Security Controls",
+        "url": "https://www.cisecurity.org/controls"
+      }
+    ]
+  },
+  "threat-vectors-vulnerability-windows": {
+    "description": "Threat vectors are the pathways attackers use to gain initial access, such as phishing, exposed services, or compromised dependencies. The vulnerability window is the span between flaw discovery and patch deployment, which teams shrink through rapid patch management and virtual patching.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE CWE Common Weakness Enumeration",
+        "url": "https://cwe.mitre.org/"
+      }
+    ]
+  },
+  "security-by-design-default": {
+    "description": "Security by design embeds threat modeling, safe defaults, and memory- or type-safe patterns from the earliest engineering phase rather than bolting controls on after launch. Secure defaults—like denying public bucket access or requiring HTTPS out of the box—prevent common misconfigurations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-218: SSDF",
+        "url": "https://csrc.nist.gov/pubs/sp/800/218/final"
+      }
+    ]
+  },
+  "social-engineering-human-factors": {
+    "description": "Social engineering manipulates human psychology through phishing, pretexting, vishing, and baiting to bypass technical defenses. Combining phishing-resistant MFA such as FIDO2 passkeys with clear verification workflows reduces reliance on human vigilance alone.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Passkeys - MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Authentication/Passkeys"
+      }
+    ]
+  },
+  "cryptography-pki": {
+    "description": "Applied cryptography and Public Key Infrastructure protect data confidentiality, message integrity, and entity authentication across untrusted networks. Knowing which primitives to select—and which legacy algorithms to retire—prevents catastrophic implementation flaws.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenSSL Library",
+        "url": "https://openssl-library.org/"
+      },
+      {
+        "kind": "article",
+        "title": "What is Public Key Infrastructure (PKI)? - IBM",
+        "url": "https://www.ibm.com/think/topics/public-key-infrastructure"
+      }
+    ]
+  },
+  "symmetric-encryption": {
+    "description": "Symmetric encryption uses a single shared secret key for both encryption and decryption, delivering high throughput suitable for bulk data at rest and TLS record traffic. Its main operational challenge is securely distributing, rotating, and storing the shared key.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Advanced Encryption Standard - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Advanced_Encryption_Standard"
+      }
+    ]
+  },
+  "aes-advanced-encryption-standard": {
+    "description": "AES is a 128-bit block cipher standardized in FIPS 197 supporting 128-, 192-, and 256-bit keys with hardware acceleration (AES-NI) on modern CPUs. Paired with authenticated modes like AES-GCM, it is the default symmetric cipher for TLS, disk encryption, and cloud storage.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Advanced Encryption Standard - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Advanced_Encryption_Standard"
+      }
+    ]
+  },
+  "chacha20-poly1305": {
+    "description": "ChaCha20-Poly1305 pairs the ChaCha20 stream cipher with the Poly1305 message authentication code into a fast AEAD construction standardized in RFC 8439. It runs in constant time in pure software, making it ideal for mobile ARM devices without AES hardware acceleration.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "ChaCha20-Poly1305 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ChaCha20-Poly1305"
+      }
+    ]
+  },
+  "des-3des-legacy-weaknesses": {
+    "description": "DES uses a 56-bit key that can be brute-forced in hours, while 3DES still suffers from a 64-bit block size vulnerable to Sweet32 birthday attacks after 32 GB of traffic. Modern standards deprecate both algorithms in favor of AES-GCM or ChaCha20-Poly1305.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Transport Layer Security (TLS) - MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security"
+      }
+    ]
+  },
+  "block-ciphers-vs-stream-ciphers": {
+    "description": "Block ciphers such as AES transform fixed-size blocks of plaintext using a mode of operation, whereas stream ciphers like ChaCha20 XOR plaintext with a pseudorandom keystream byte by byte. Reusing a nonce or IV in a stream cipher or CTR mode completely breaks confidentiality.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "ChaCha20-Poly1305 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ChaCha20-Poly1305"
+      }
+    ]
+  },
+  "cipher-modes-cbc-gcm-ctr": {
+    "description": "Cipher modes adapt block ciphers to arbitrary-length data: CBC chains blocks with an IV and padding, CTR turns a block cipher into a parallelizable stream cipher, and GCM adds Galois authentication tags for AEAD. Prefer AEAD modes like GCM over unauthenticated CBC to avoid padding-oracle attacks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Advanced Encryption Standard - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Advanced_Encryption_Standard"
+      }
+    ]
+  },
+  "hash-functions": {
+    "description": "Cryptographic hash functions map arbitrary inputs to fixed-length digests with preimage resistance, second-preimage resistance, and collision resistance. They verify software integrity, build Merkle trees, and serve as building blocks for HMACs and digital signatures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenSSL Library",
+        "url": "https://openssl-library.org/"
+      }
+    ]
+  },
+  "sha-256-sha-384-sha-512": {
+    "description": "The SHA-2 family (SHA-256, SHA-384, and SHA-512) produces 256- to 512-bit digests widely used in TLS certificates, Git commits, container image digests, and code signing. Because SHA-2 is designed to be fast, it must never be used alone for password storage without a slow KDF.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenSSL Library",
+        "url": "https://openssl-library.org/"
+      }
+    ]
+  },
+  "md5-sha-1-collision-vulnerabilities": {
+    "description": "MD5 and SHA-1 are cryptographically broken because practical chosen-prefix collision attacks allow forging distinct files or certificates with identical hashes. Replace them with SHA-256 or SHA-3 for signatures, TLS certificates, and integrity verification.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenSSL Library",
+        "url": "https://openssl-library.org/"
+      }
+    ]
+  },
+  "hmac-password-hashing-bcrypt-argon2": {
+    "description": "HMAC combines a secret key with a hash function to authenticate messages against tampering, whereas password hashing requires salted, deliberately slow key derivation functions. Argon2id (and legacy bcrypt or scrypt) adds memory-hardness to resist GPU and ASIC offline cracking.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Argon2 Hash Reference",
+        "url": "https://argon2.online/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "asymmetric-encryption": {
+    "description": "Asymmetric cryptography uses mathematically linked public and private key pairs so anyone can encrypt data or verify signatures with the public key while only the holder decrypts or signs with the private key. In practice, hybrid schemes use it to exchange ephemeral symmetric session keys.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Elliptic-curve Cryptography - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Elliptic-curve_cryptography"
+      }
+    ]
+  },
+  "rsa-rivest-shamir-adleman": {
+    "description": "RSA bases its security on the difficulty of factoring large semiprimes and supports both key encapsulation and digital signatures. Safe modern deployments require at least 2048-bit keys with OAEP padding for encryption and PSS padding for signatures rather than legacy PKCS#1 v1.5.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenSSL Library",
+        "url": "https://openssl-library.org/"
+      }
+    ]
+  },
+  "ecc-elliptic-curve-cryptography": {
+    "description": "Elliptic Curve Cryptography relies on the elliptic-curve discrete logarithm problem to deliver equivalent security to RSA at much smaller key sizes—a 256-bit ECC key matches a 3072-bit RSA key. Curves such as P-256, Curve25519, and Ed25519 dominate modern TLS, SSH, and signing protocols.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Elliptic-curve Cryptography - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Elliptic-curve_cryptography"
+      }
+    ]
+  },
+  "diffie-hellman-key-exchange-ecdh": {
+    "description": "Diffie-Hellman and its elliptic-curve variant ECDH let two parties derive a shared secret over an untrusted network without ever transmitting the secret itself. Ephemeral ECDHE provides forward secrecy in TLS 1.3 so compromising a server's long-term key cannot decrypt past traffic.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Diffie-Hellman Key Exchange - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange"
+      }
+    ]
+  },
+  "digital-signatures-verification": {
+    "description": "Digital signatures hash a message and sign the digest with a private key using algorithms like Ed25519, ECDSA, or RSA-PSS. Recipients verify the signature with the signer's public key to guarantee authenticity, integrity, and non-repudiation for software releases, tokens, and certificates.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What is Public Key Infrastructure (PKI)? - IBM",
+        "url": "https://www.ibm.com/think/topics/public-key-infrastructure"
+      }
+    ]
+  },
+  "pki-key-management": {
+    "description": "PKI and key management govern how cryptographic keys and certificates are generated, distributed, rotated, audited, and retired across their lifecycle. Automating issuance with ACME and isolating private keys in HSMs or KMS prevents outages and key-theft incidents.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Let's Encrypt Documentation",
+        "url": "https://letsencrypt.org/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "What is Public Key Infrastructure (PKI)? - IBM",
+        "url": "https://www.ibm.com/think/topics/public-key-infrastructure"
+      }
+    ]
+  },
+  "x-509-certificates-certificate-authorities-ca": {
+    "description": "X.509 certificates bind a public key to domain or identity attributes such as Subject Alternative Names, validity dates, and key usage constraints. Certificate Authorities (CAs) sign leaf certificates via intermediate chains that browsers and OS trust stores validate during TLS handshakes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Let's Encrypt Documentation",
+        "url": "https://letsencrypt.org/docs/"
+      }
+    ]
+  },
+  "public-key-infrastructure-pki": {
+    "description": "A Public Key Infrastructure combines root and intermediate CAs, registration authorities, certificate policies, and revocation services to establish scalable trust. Enterprises operate internal PKIs for mutual TLS (mTLS), Wi-Fi 802.1X, and smart-card authentication.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What is Public Key Infrastructure (PKI)? - IBM",
+        "url": "https://www.ibm.com/think/topics/public-key-infrastructure"
+      }
+    ]
+  },
+  "certificate-revocation-crl-ocsp": {
+    "description": "When a private key is compromised before expiry, Certificate Revocation Lists (CRLs) and Online Certificate Status Protocol (OCSP) notify clients not to trust the certificate. OCSP stapling and short-lived automated certificates reduce latency and privacy leaks during revocation checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Let's Encrypt Documentation",
+        "url": "https://letsencrypt.org/docs/"
+      }
+    ]
+  },
+  "hardware-security-modules-hsm-kms": {
+    "description": "Hardware Security Modules (HSMs) are tamper-resistant appliances certified to FIPS 140 standards that generate and use private keys without ever exporting them in plaintext. Cloud Key Management Services (KMS) expose HSM-backed envelope encryption and access auditing via APIs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hardware Security Module - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hardware_security_module"
+      },
+      {
+        "kind": "official",
+        "title": "HashiCorp Vault Documentation",
+        "url": "https://developer.hashicorp.com/vault/docs"
+      }
+    ]
+  },
+  "security-operations-siem": {
+    "description": "Security Operations Centers (SOCs) and SIEM platforms centralize telemetry from endpoints, firewalls, cloud APIs, and identity providers to detect intrusions in real time. Effective operations combine clean log pipelines, tuned correlation rules, and repeatable investigation playbooks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Elastic Security",
+        "url": "https://www.elastic.co/security"
+      },
+      {
+        "kind": "article",
+        "title": "Splunk - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Splunk"
+      }
+    ]
+  },
+  "security-operations-center-soc-workflows": {
+    "description": "SOC workflows organize analysts into tiers—Tier 1 triages incoming alerts, Tier 2 performs deep investigation and containment, and Tier 3 conducts threat hunting and detection engineering. Standardized runbooks and case tracking keep mean time to detect (MTTD) and respond (MTTR) low.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Sentinel SIEM Overview",
+        "url": "https://learn.microsoft.com/en-us/azure/sentinel/overview"
+      }
+    ]
+  },
+  "alert-triage-priority-scoring": {
+    "description": "Alert triage quickly validates whether a triggered detection represents a true threat by checking asset criticality, user context, and related telemetry. Risk-based priority scoring prevents analyst burnout by surfacing high-impact intrusion chains above noisy low-severity events.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Elastic Security",
+        "url": "https://www.elastic.co/security"
+      }
+    ]
+  },
+  "false-positive-vs-false-negative-tuning": {
+    "description": "Detection tuning balances false positives—benign activity that triggers noisy alerts—against false negatives, where real attacks go unnoticed. Engineers refine thresholds, add narrow allowlists tied to hashes or paths, and replay attack simulations to verify rule fidelity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Elastic Security",
+        "url": "https://www.elastic.co/security"
+      }
+    ]
+  },
+  "log-parsing-normalization-syslog": {
+    "description": "Raw logs arrive in inconsistent formats across firewalls, Linux syslog, and cloud JSON feeds, so ingestion pipelines parse fields and normalize them into common schemas like ECS or CIM. Normalized field names allow a single detection rule to query across heterogeneous sources.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Splunk - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Splunk"
+      }
+    ]
+  },
+  "incident-escalation-matrices": {
+    "description": "Incident escalation matrices define clear thresholds, SLAs, and contact paths for handing off confirmed threats from Tier 1 analysts to IR leads, legal counsel, or executive leadership. Pre-agreed escalation criteria eliminate hesitation during high-severity breaches like ransomware.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-61: Incident Handling Guide",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+      }
+    ]
+  },
+  "splunk-enterprise-security": {
+    "description": "Splunk Enterprise Security is a widely deployed commercial SIEM built on Splunk's Search Processing Language (SPL), correlation searches, and risk-based alerting. Analysts use it to pivot across indexed logs, manage notable events, and track threat intelligence matches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Splunk - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Splunk"
+      }
+    ]
+  },
+  "elastic-siem-elk-stack": {
+    "description": "Elastic Security turns the Elasticsearch, Logstash/Beats, and Kibana stack into a SIEM and XDR platform using the Elastic Common Schema (ECS). Teams write KQL and EQL sequence detections, investigate timelines visually, and deploy open community detection rules.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Elastic Security",
+        "url": "https://www.elastic.co/security"
+      }
+    ]
+  },
+  "microsoft-sentinel-cloud-native": {
+    "description": "Microsoft Sentinel is a cloud-native SIEM and SOAR service built on Azure Log Analytics that uses Kusto Query Language (KQL) for hunting and analytics rules. Native connectors ingest Microsoft 365, Entra ID, Defender, and multi-cloud logs while Logic Apps automate response playbooks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Sentinel SIEM Overview",
+        "url": "https://learn.microsoft.com/en-us/azure/sentinel/overview"
+      }
+    ]
+  },
+  "wazuh-open-source-edr-xdr": {
+    "description": "Wazuh is an open-source security platform combining SIEM log analysis, file integrity monitoring, vulnerability detection, and CIS configuration assessment. Lightweight host agents stream telemetry to the Wazuh manager and OpenSearch-based dashboard for alerting and active response.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Wazuh Documentation",
+        "url": "https://documentation.wazuh.com/current/index.html"
+      }
+    ]
+  },
+  "network-endpoint-defense": {
+    "description": "Network and endpoint defenses combine perimeter inspection, internal segmentation, and host-level telemetry to block and detect adversaries at every hop. Pairing NGFWs and IDS/IPS sensors with EDR agents closes visibility gaps created by encrypted traffic and remote work.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Suricata Documentation",
+        "url": "https://suricata.io/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Defender for Endpoint Overview",
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint"
+      }
+    ]
+  },
+  "snort-suricata-signature-based": {
+    "description": "Snort and Suricata are open-source network intrusion detection and prevention engines that inspect packets against signature rulesets and protocol parsers. Suricata adds multithreaded processing, native TLS/DNS/HTTP JSON logging (eve.json), and file extraction for rapid SOC enrichment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Suricata Documentation",
+        "url": "https://suricata.io/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "Snort Setup Guides and Documentation",
+        "url": "https://www.snort.org/documents"
+      }
+    ]
+  },
+  "next-gen-firewalls-palo-alto-fortinet": {
+    "description": "Next-Generation Firewalls (NGFWs) from vendors like Palo Alto Networks and Fortinet extend stateful port filtering with application identification, user-identity mapping, inline IPS, and TLS decryption. They enforce granular egress policies that block unauthorized C2 channels and data exfiltration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CIS Critical Security Controls",
+        "url": "https://www.cisecurity.org/controls"
+      }
+    ]
+  },
+  "web-application-firewalls-waf": {
+    "description": "Web Application Firewalls inspect HTTP/HTTPS requests at Layer 7 to block common web attacks such as SQL injection, XSS, and automated credential stuffing. Deployed as cloud edge proxies or reverse proxies with OWASP Core Rule Set signatures, WAFs provide virtual patching while code fixes ship.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/projects/top-ten"
+      }
+    ]
+  },
+  "network-segmentation-microsegmentation": {
+    "description": "Network segmentation divides infrastructure into isolated VLANs, subnets, and security zones separated by firewalls so a breach in one zone cannot freely traverse the network. Microsegmentation extends this to workload-level policies using host firewalls, security groups, or Kubernetes NetworkPolicies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-207: Zero Trust Architecture",
+        "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-207.pdf"
+      }
+    ]
+  },
+  "endpoint-detection-response-edr": {
+    "description": "Endpoint Detection and Response (EDR) agents continuously record process trees, command lines, network sockets, and file writes to spot behavioral indicators beyond static antivirus signatures. Analysts can remotely isolate compromised hosts, kill malicious processes, and collect forensic artifacts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Defender for Endpoint Overview",
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint"
+      }
+    ]
+  },
+  "crowdstrike-falcon-microsoft-defender-for-endpoint": {
+    "description": "Enterprise EDR platforms such as CrowdStrike Falcon and Microsoft Defender for Endpoint combine kernel-level telemetry sensors with cloud analytics and automated remediation. Defenders query live host fleets, tune custom IOAs, and integrate detections directly with SIEM and SOAR pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Defender for Endpoint Overview",
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint"
+      }
+    ]
+  },
+  "sysinternals-suite-process-explorer-autoruns": {
+    "description": "The Microsoft Sysinternals suite provides lightweight utilities for inspecting live Windows internals without installing heavy agents. Process Explorer reveals parent-child process trees and loaded DLLs, while Autoruns enumerates startup persistence entries across the registry, scheduled tasks, and services.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Defender for Endpoint Overview",
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint"
+      }
+    ]
+  },
+  "host-based-intrusion-detection-ossec-wazuh": {
+    "description": "Host-based Intrusion Detection Systems (HIDS) like OSSEC and Wazuh monitor local log files, system binaries, registry keys, and rootkit indicators directly on servers. File integrity monitoring alerts immediately when critical files such as /etc/passwd or SSH configs change unexpectedly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Wazuh Documentation",
+        "url": "https://documentation.wazuh.com/current/index.html"
+      }
+    ]
+  },
+  "endpoint-baseline-hardening-cis-benchmarks": {
+    "description": "Endpoint hardening removes unnecessary services, enforces strict password and encryption policies, and locks down OS settings against known abuse patterns. CIS Benchmarks provide consensus Level 1 and Level 2 configuration checklists for Linux, Windows, macOS, and cloud platforms.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CIS Critical Security Controls",
+        "url": "https://www.cisecurity.org/controls"
+      }
+    ]
+  },
+  "honeypots-deception-technologies": {
+    "description": "Honeypots and canary tokens are intentionally deployed decoy hosts, credentials, or files that have zero legitimate business traffic. Any interaction with a decoy yields a near-zero-false-positive alert, exposing attackers performing internal reconnaissance or lateral movement early.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cyber Kill Chain - Lockheed Martin",
+        "url": "https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html"
+      }
+    ]
+  },
+  "threat-intelligence-hunting": {
+    "description": "Threat intelligence turns raw indicators and adversary reports into actionable detections, while threat hunting proactively searches telemetry for intrusions that bypassed automated alerts. Together they shift defense from reactive triage to adversary-informed detection engineering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "article",
+        "title": "Cyber Kill Chain - Lockheed Martin",
+        "url": "https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html"
+      }
+    ]
+  },
+  "mitre-att-ck-framework-mapping": {
+    "description": "MITRE ATT&CK catalogs real-world adversary tactics, techniques, and procedures (TTPs) from initial access through impact and exfiltration. Mapping SIEM rules and EDR telemetry to ATT&CK techniques exposes detection blind spots and guides purple-team testing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK",
+        "url": "https://attack.mitre.org/"
+      }
+    ]
+  },
+  "cyber-kill-chain-methodology-lockheed-martin": {
+    "description": "Lockheed Martin's Cyber Kill Chain models an intrusion across seven sequential stages: reconnaissance, weaponization, delivery, exploitation, installation, command and control, and actions on objectives. Disrupting any single stage prevents the adversary from completing their mission.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cyber Kill Chain - Lockheed Martin",
+        "url": "https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html"
+      }
+    ]
+  },
+  "indicators-of-compromise-iocs-pyramids-of-pain": {
+    "description": "Indicators of Compromise include file hashes, IP addresses, domains, and behavioral artifacts left behind during an intrusion. David Bianco's Pyramid of Pain ranks how costly it is for an attacker to change each indicator, showing why detecting TTPs beats blocking easily rotated hashes or IPs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK",
+        "url": "https://attack.mitre.org/"
+      }
+    ]
+  },
+  "opencti-misp-threat-sharing": {
+    "description": "Threat intelligence platforms like OpenCTI and MISP ingest, correlate, and share structured observables using STIX 2.1 and TAXII feeds. Analysts link IPs, malware families, and threat actors in a knowledge graph and push curated blocklists straight to SIEMs and firewalls.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cyber Kill Chain - Lockheed Martin",
+        "url": "https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html"
+      }
+    ]
+  },
+  "alienvault-otx-abuseipdb": {
+    "description": "Community threat feeds such as AlienVault OTX and AbuseIPDB aggregate crowdsourced indicators of malicious IPs, URLs, and file hashes. SOC playbooks query their APIs during alert enrichment to check whether an external host is a known scanner, botnet node, or phishing server.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Shodan Search Engine",
+        "url": "https://www.shodan.io/"
+      }
+    ]
+  },
+  "proactive-threat-hunting-hypotheses": {
+    "description": "Hypothesis-driven threat hunting starts with a concrete assumption—such as an adversary abusing scheduled tasks or DNS tunneling—and queries endpoint and network logs to prove or refute it. Successful hunts get converted into automated SIEM or EDR detection rules.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK",
+        "url": "https://attack.mitre.org/"
+      }
+    ]
+  },
+  "writing-yara-rules-for-malware-detection": {
+    "description": "YARA rules describe malware families using hexadecimal byte patterns, text strings, regular expressions, and boolean conditions evaluated over files or process memory. Malware analysts and incident responders run YARA across disk images and VirusTotal feeds to classify samples quickly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "YARA Documentation",
+        "url": "https://virustotal.github.io/yara/"
+      }
+    ]
+  },
+  "writing-sigma-rules-for-generic-siem-queries": {
+    "description": "Sigma is a vendor-agnostic YAML format for describing log-based detection signatures independently of any single SIEM query language. Security teams author detections once in Sigma and transpile them into Splunk SPL, Elastic KQL, or Microsoft Sentinel KQL.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Elastic Security",
+        "url": "https://www.elastic.co/security"
+      }
+    ]
+  },
+  "anomaly-detection-behavioral-baselines": {
+    "description": "Behavioral anomaly detection establishes normal baselines for user logins, process trees, and egress traffic volumes so deviations trigger alerts even for novel attacks without known signatures. Pairing statistical baselines with entity risk scoring curbs alert noise from benign drift.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Splunk - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Splunk"
+      }
+    ]
+  },
+  "dns-domain-reputational-analysis": {
+    "description": "Inspecting DNS query logs reveals newly registered domains, algorithmically generated DGA hostnames, fast-flux infrastructure, and high-entropy TXT tunneling payloads. Passive DNS history and WHOIS age checks help analysts distinguish legitimate SaaS endpoints from C2 domains.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 1035: Domain Names",
+        "url": "https://www.rfc-editor.org/info/rfc1035/"
+      }
+    ]
+  },
+  "incident-response-digital-forensics": {
+    "description": "Incident Response and Digital Forensics (DFIR) coordinate containment, root-cause investigation, and evidence preservation when a breach occurs. Disciplined workflows prevent evidence destruction while restoring business operations safely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-61: Incident Handling Guide",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+      }
+    ]
+  },
+  "ir-lifecycle": {
+    "description": "The incident response lifecycle structures breach handling into repeatable phases—preparation, detection and analysis, containment, eradication, recovery, and post-incident activity. Rehearsing the cycle through tabletop exercises keeps technical and legal teams aligned under pressure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-61: Incident Handling Guide",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+      }
+    ]
+  },
+  "nist-sp-800-61-incident-handling-guide": {
+    "description": "NIST SP 800-61 is the authoritative federal guide for building an incident response capability, categorizing incidents, and coordinating internal and external communications. Its four-phase model provides the standard structure adopted by most enterprise CSIRT playbooks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-61: Incident Handling Guide",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+      }
+    ]
+  },
+  "preparation-identification-phase": {
+    "description": "Preparation establishes logging, jump kits, network diagrams, and out-of-band communication channels before an attack hits, while identification correlates anomalous alerts to confirm scope and declare an incident. Strong preparation cuts hours off initial triage.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-61: Incident Handling Guide",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+      }
+    ]
+  },
+  "containment-short-term-vs-long-term": {
+    "description": "Short-term containment stops active bleeding immediately—such as isolating a host via EDR, revoking compromised sessions, or blocking a C2 IP—while long-term containment applies temporary firewall rules and clean rebuilds so operations continue while investigation finishes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-61: Incident Handling Guide",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+      }
+    ]
+  },
+  "eradication-remediation": {
+    "description": "Eradication removes every trace of the adversary—malware binaries, web shells, rogue accounts, and persistence mechanisms—and patches the root vulnerability that allowed entry. Re-imaging compromised hosts from trusted golden images is safer than attempting manual cleanup.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      }
+    ]
+  },
+  "recovery-post-incident-lessons-learned": {
+    "description": "Recovery restores services from verified clean backups under heightened monitoring to catch re-entry attempts. A blameless post-incident review documents timeline gaps, detection improvements, and control changes within days while details are fresh.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-34: Contingency Planning Guide",
+        "url": "https://www.nist.gov/privacy-framework/nist-sp-800-34"
+      }
+    ]
+  },
+  "digital-forensics-dfir": {
+    "description": "Digital forensics systematically acquires, preserves, and analyzes volatile memory, disk images, and network captures to reconstruct an attacker's actions. Analysts follow the order of volatility—capturing RAM and network state before powering down storage—to avoid losing transient evidence.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wireshark Documentation",
+        "url": "https://www.wireshark.org/docs/"
+      }
+    ]
+  },
+  "memory-dump-analysis-with-volatility-3": {
+    "description": "Volatility 3 parses raw RAM dumps from Windows, Linux, and macOS hosts to uncover fileless malware, injected DLLs, hidden processes, active network sockets, and plaintext credentials. Memory analysis catches threats that never touch disk or encrypt their payloads on storage.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "YARA Documentation",
+        "url": "https://virustotal.github.io/yara/"
+      }
+    ]
+  },
+  "disk-imaging-autopsy-ftk-imager": {
+    "description": "Forensic imaging tools like FTK Imager and dd create bit-for-bit disk copies verified with SHA-256 hashes while write blockers protect original media. Investigators then load images into Autopsy or The Sleuth Kit to recover deleted files, inspect unallocated space, and parse registry hives.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ext4 Data Structures and Algorithms",
+        "url": "https://docs.kernel.org/filesystems/ext4/"
+      }
+    ]
+  },
+  "pcap-network-forensics-with-wireshark": {
+    "description": "Network forensics reconstructs intrusion timelines from full packet captures by following TCP streams, carving transferred executables, and inspecting TLS SNI or JA3 fingerprints. Wireshark and tshark let responders verify exactly what data was exfiltrated and how C2 channels operated.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wireshark Documentation",
+        "url": "https://www.wireshark.org/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "Tcpdump - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tcpdump"
+      }
+    ]
+  },
+  "timeline-creation-prefetch-shimcache-analysis": {
+    "description": "Super-timelines merge filesystem MACB timestamps, Windows Event Logs, Prefetch execution files, and Shimcache/Amcache entries into a single chronological view. Correlating these artifacts proves when an attacker dropped a tool, executed it, and pivoted even if logs were cleared.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Sentinel SIEM Overview",
+        "url": "https://learn.microsoft.com/en-us/azure/sentinel/overview"
+      }
+    ]
+  },
+  "chain-of-custody-legal-evidence-handling": {
+    "description": "Chain of custody documents every person who collected, transferred, stored, or analyzed a piece of digital evidence along with timestamps and cryptographic hashes. Strict handling preserves admissibility in court, regulatory investigations, and cyber-insurance claims.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-122: Protecting PII",
+        "url": "https://csrc.nist.gov/pubs/sp/800/122/final"
+      }
+    ]
+  },
+  "reconnaissance-footprinting": {
+    "description": "Reconnaissance maps an organization's external attack surface—domains, IP ranges, exposed services, cloud buckets, and tech stacks—before any exploitation begins. Both ethical pentesters and defenders use footprinting to spot forgotten shadow IT.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Shodan Search Engine",
+        "url": "https://www.shodan.io/"
+      },
+      {
+        "kind": "docs",
+        "title": "Nmap Documentation",
+        "url": "https://nmap.org/docs.html"
+      }
+    ]
+  },
+  "osint-open-source-intelligence": {
+    "description": "Open-Source Intelligence gathers publicly available records from DNS, certificate logs, public code repositories, job postings, and corporate filings to profile a target without touching its servers. OSINT frequently uncovers leaked API keys, staging hosts, and software versions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Shodan Search Engine",
+        "url": "https://www.shodan.io/"
+      }
+    ]
+  },
+  "google-dorking-search-operators": {
+    "description": "Google dorking combines advanced search operators like site:, filetype:, intitle:, and inurl: to locate indexed configuration files, exposed admin panels, and public error pages. Organizations run dork queries against their own domains to find accidental data exposure.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "shodan-censys-securitytrails": {
+    "description": "Internet-wide scan engines like Shodan, Censys, and SecurityTrails index open ports, service banners, TLS certificates, and historical DNS records across the entire IPv4 space. Security teams query them to monitor exposed databases, remote desktop ports, and vulnerable appliances.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Shodan Search Engine",
+        "url": "https://www.shodan.io/"
+      }
+    ]
+  },
+  "whois-asn-bgp-routing-lookups": {
+    "description": "WHOIS records, Autonomous System Number (ASN) allocations, and BGP prefix tables map an organization's domain registrars and owned IP netblocks. Enumerating all BGP-announced CIDR blocks ensures authorized penetration tests cover subsidiary infrastructure and acquisition assets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 1035: Domain Names",
+        "url": "https://www.rfc-editor.org/info/rfc1035/"
+      }
+    ]
+  },
+  "subdomain-enumeration-amass-sublist3r": {
+    "description": "Subdomain enumeration tools like OWASP Amass and Sublist3r combine passive certificate feeds, search APIs, and active DNS brute-forcing to uncover forgotten dev, staging, and API subdomains. Forgotten subdomains are prime targets for subdomain takeover and unpatched services.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "crt.sh Certificate Transparency Overview",
+        "url": "https://hackdb.com/item/crtsh"
+      }
+    ]
+  },
+  "dns-zone-transfers-reverse-lookups": {
+    "description": "A misconfigured DNS server that allows unrestricted AXFR zone transfers dumps its entire list of internal hostnames and IP mappings to anyone who asks. Reverse DNS (PTR) lookups over an IP range similarly reveal naming conventions such as vpn, jira, or db servers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 1035: Domain Names",
+        "url": "https://www.rfc-editor.org/info/rfc1035/"
+      }
+    ]
+  },
+  "social-media-employee-osint": {
+    "description": "Profiling public employee posts, conference talks, and LinkedIn profiles reveals email naming formats, internal technology choices, and organizational hierarchy. Red teams use this context to scope realistic phishing simulations, while defenders train staff against oversharing.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "TryHackMe Cyber Training",
+        "url": "https://tryhackme.com/"
+      }
+    ]
+  },
+  "certificate-transparency-logs-crt-sh": {
+    "description": "Public Certificate Authorities publish every issued TLS certificate to append-only Certificate Transparency (CT) logs to detect misissuance. Searching CT aggregators like crt.sh passively enumerates live and historical subdomains without sending a single packet to the target.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "crt.sh Certificate Transparency Overview",
+        "url": "https://hackdb.com/item/crtsh"
+      },
+      {
+        "kind": "docs",
+        "title": "Let's Encrypt Documentation",
+        "url": "https://letsencrypt.org/docs/"
+      }
+    ]
+  },
+  "technology-stack-fingerprinting-wappalyzer-whatweb": {
+    "description": "Technology fingerprinting inspects HTTP response headers, cookies, HTML meta tags, and JavaScript bundles using tools like Wappalyzer and WhatWeb to identify web servers, CMS platforms, and frontend frameworks. Knowing exact product versions focuses vulnerability research.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "active-vs-passive-reconnaissance-strategies": {
+    "description": "Passive reconnaissance relies solely on third-party data sources like CT logs, Shodan, and WHOIS, leaving zero trace in target logs. Active reconnaissance sends direct probes—such as port scans or DNS brute-forcing—that yield fresher ground truth but risk tripping IDS alerts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Nmap Documentation",
+        "url": "https://nmap.org/docs.html"
+      }
+    ]
+  },
+  "scanning-vulnerability-assessment": {
+    "description": "Scanning and vulnerability assessment probe discovered hosts to enumerate open ports, running services, and known software flaws. Systematic scanning paired with risk-based prioritization turns raw findings into an actionable patching backlog.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Nmap Documentation",
+        "url": "https://nmap.org/docs.html"
+      },
+      {
+        "kind": "official",
+        "title": "CVE Program",
+        "url": "https://www.cve.org/"
+      }
+    ]
+  },
+  "network-scanning": {
+    "description": "Network scanning discovers live hosts, open TCP/UDP ports, firewall filtering behavior, and OS fingerprints across target subnets. Controlling scan timing, rate limits, and authorized scope avoids disrupting fragile production services or OT devices.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Nmap Documentation",
+        "url": "https://nmap.org/docs.html"
+      }
+    ]
+  },
+  "nmap-port-scanning-host-discovery": {
+    "description": "Nmap performs host discovery via ICMP, ARP, and TCP probes, then identifies open ports using SYN stealth (-sS), full connect (-sT), or UDP (-sU) scans. Combining service detection (-sV) with structured XML or grepable output feeds cleanly into downstream assessment workflows.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Nmap Documentation",
+        "url": "https://nmap.org/docs.html"
+      }
+    ]
+  },
+  "nmap-scripting-engine-nse": {
+    "description": "The Nmap Scripting Engine runs Lua scripts grouped into categories like default, safe, discovery, and vuln to automate protocol checks directly during a scan. Analysts use NSE scripts to inspect TLS ciphers, enumerate SMB shares, and test for specific CVEs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Nmap Documentation",
+        "url": "https://nmap.org/docs.html"
+      }
+    ]
+  },
+  "banner-grabbing-service-version-detection": {
+    "description": "Banner grabbing connects to open ports with netcat, curl, or Nmap -sV to read protocol greeting strings from SSH, SMTP, HTTP, or database daemons. Matching reported product names and version numbers against CVE databases quickly flags outdated, exploitable services.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CVE Program",
+        "url": "https://www.cve.org/"
+      }
+    ]
+  },
+  "snmp-smb-netbios-enumeration": {
+    "description": "Legacy administrative protocols like SNMP v1/v2c with default community strings and misconfigured SMB/NetBIOS shares frequently leak user lists, routing tables, and readable file shares. Tools such as enum4linux, smbclient, and snmpwalk audit these exposures on internal networks.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "TryHackMe Cyber Training",
+        "url": "https://tryhackme.com/"
+      }
+    ]
+  },
+  "vulnerability-scanners": {
+    "description": "Automated vulnerability scanners test hosts, containers, and web apps against large plugin libraries of known CVEs, weak ciphers, and default credentials. Authenticated credentialed scans inspect local package inventories directly for far higher accuracy than unauthenticated network probes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Trivy Security Scanner",
+        "url": "https://trivy.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "CVE Program",
+        "url": "https://www.cve.org/"
+      }
+    ]
+  },
+  "nessus-professional": {
+    "description": "Tenable Nessus Professional is a standard commercial vulnerability scanner used by pentesters and compliance teams to audit servers, network gear, and cloud configurations. Its plugin feed flags missing patches, weak TLS settings, and CIS benchmark deviations with remediation guidance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CVE Program",
+        "url": "https://www.cve.org/"
+      }
+    ]
+  },
+  "common-vulnerabilities-and-exposures-cve": {
+    "description": "The CVE Program assigns standardized identifiers (such as CVE-2024-3094) to publicly disclosed security vulnerabilities so vendors, scanners, and defenders reference the exact same flaw. CVE records link to affected product versions, references, and NVD severity metadata.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CVE Program",
+        "url": "https://www.cve.org/"
+      }
+    ]
+  },
+  "common-vulnerability-scoring-system-cvss-v3-1-v4-0": {
+    "description": "CVSS v3.1 and v4.0 score vulnerability severity from 0.0 to 10.0 across exploitability, impact, and environmental metrics. CVSS v4.0 adds Supplemental metrics and threat intelligence integration so teams can distinguish theoretical severity from real-world risk.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CVSS Specification - FIRST",
+        "url": "https://www.first.org/cvss/"
+      }
+    ]
+  },
+  "prioritizing-vulnerability-remediation": {
+    "description": "Effective vulnerability management prioritizes fixes by combining CVSS scores with exploit likelihood (EPSS), CISA KEV active exploitation status, internet exposure, and asset criticality. Focusing on reachable, actively exploited flaws prevents teams from drowning in low-risk scanner output.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CVSS Specification - FIRST",
+        "url": "https://www.first.org/cvss/"
+      }
+    ]
+  },
+  "penetration-testing-exploitation": {
+    "description": "Penetration testing simulates a real adversary under strict rules of engagement to validate whether vulnerabilities can be chained into meaningful business impact. Post-exploitation, privilege escalation, and clear reporting separate a pentest from a simple vulnerability scan.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Metasploit Documentation",
+        "url": "https://docs.metasploit.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Hack The Box",
+        "url": "https://www.hackthebox.com/"
+      }
+    ]
+  },
+  "metasploit-framework-msfconsole-payloads": {
+    "description": "Metasploit Framework provides an interactive console (msfconsole) bundling verified exploit modules, auxiliary scanners, post-exploitation scripts, and staged or stageless Meterpreter payloads. Testers configure RHOSTS, LHOST, and payload encoders while logging every action for client debriefs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Metasploit Documentation",
+        "url": "https://docs.metasploit.com/"
+      }
+    ]
+  },
+  "exploit-database-exploit-db-searchsploit": {
+    "description": "Exploit-DB archives public proof-of-concept exploit code and vulnerable software advisories maintained by OffSec, while searchsploit queries a local offline mirror from the CLI. Testers always inspect PoC code before running it to verify safety and adjust target offsets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Metasploit Documentation",
+        "url": "https://docs.metasploit.com/"
+      }
+    ]
+  },
+  "linux-privilege-escalation-linpeas-suid-sudo": {
+    "description": "Linux privilege escalation turns a low-privileged shell into root by abusing misconfigured sudo rules, SUID binaries, writable cron scripts, kernel flaws, or exposed container sockets. Enumeration scripts like LinPEAS surface candidate paths while GTFOBins documents safe-binary abuses.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "OverTheWire Wargames",
+        "url": "https://overthewire.org/"
+      }
+    ]
+  },
+  "windows-privilege-escalation-winpeas-potato-exploits": {
+    "description": "Windows privilege escalation targets weak service permissions, unquoted service paths, AlwaysInstallElevated policies, and SeImpersonatePrivilege token abuse via Potato-family techniques. Automated enumerators like WinPEAS help testers inventory misconfigurations rapidly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "User Account Control Settings - Microsoft Support",
+        "url": "https://support.microsoft.com/en-us/windows/security/user-account-control-settings"
+      }
+    ]
+  },
+  "password-cracking-hashcat-john-the-ripper": {
+    "description": "Offline password auditing tools like Hashcat (GPU-accelerated) and John the Ripper test captured NTLM, Kerberoast, or shadow hashes using wordlists, mangling rules, and mask attacks. Demonstrating weak password recovery proves why length policies and Argon2id hashing matter.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Argon2 Hash Reference",
+        "url": "https://argon2.online/"
+      }
+    ]
+  },
+  "credential-dumping-mimikatz-secretsdump": {
+    "description": "Post-exploitation credential harvesting extracts NTLM hashes, Kerberos tickets, and cached secrets from Windows LSASS memory, SAM/SYSTEM hives, or domain controller NTDS.dit databases using tools like Mimikatz and Impacket secretsdump. Credential Guard and Protected Users harden against these attacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Active Directory Domain Services Overview",
+        "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview"
+      }
+    ]
+  },
+  "lateral-movement-pass-the-hash-psexec-wmi": {
+    "description": "Lateral movement uses stolen credentials, NTLM hashes (Pass-the-Hash), or Kerberos tickets to execute commands on adjacent hosts via SMB/PsExec, WMI, WinRM, or SSH. Restricting local admin password reuse with LAPS and blocking workstation-to-workstation SMB stops lateral spread.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 4120: Kerberos V5",
+        "url": "https://www.rfc-editor.org/info/rfc4120/"
+      }
+    ]
+  },
+  "pivoting-port-forwarding-chisel-ssh-tunnels": {
+    "description": "Pivoting routes offensive traffic through a compromised dual-homed foothold into non-routable internal subnets using SSH dynamic SOCKS proxies (-D), local port forwarding, or HTTP/WebSocket tunnels like Chisel and Ligolo-ng. Defenders spot pivoting via anomalous outbound long-lived tunnels.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 4251: SSH Protocol Architecture",
+        "url": "https://www.rfc-editor.org/info/rfc4251/"
+      }
+    ]
+  },
+  "persistence-mechanisms-scheduled-tasks-cron-backdoors": {
+    "description": "Adversaries establish persistence so access survives reboots and password resets by adding Windows Scheduled Tasks, WMI event subscriptions, Linux cron jobs, systemd timers, or rogue SSH authorized_keys. Defenders hunt these exact autostart locations during incident eradication.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK",
+        "url": "https://attack.mitre.org/"
+      }
+    ]
+  },
+  "writing-professional-penetration-testing-reports": {
+    "description": "A penetration test only creates value when its report translates technical findings into an executive risk summary alongside reproducible proof-of-concept steps, severity ratings, and concrete remediation guidance. Clear evidence and prioritized fixes help engineering teams close root causes quickly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Application Security Verification Standard",
+        "url": "https://asvs.owasp.org/"
+      }
+    ]
+  },
+  "web-application-security": {
+    "description": "Web application security protects HTTP services, APIs, and browser clients against injection, broken access control, and session hijacking. Because web apps sit directly on the public internet, they represent one of the highest-volume breach vectors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/projects/top-ten"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "owasp-top-10": {
+    "description": "The OWASP Top 10 is the industry consensus ranking of the most critical web application security risks, spanning broken access control, cryptographic failures, injection, and insecure design. Development teams use it as a baseline checklist for code reviews, training, and security testing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/projects/top-ten"
+      }
+    ]
+  },
+  "sql-injection-sqli-nosql-injection": {
+    "description": "SQL and NoSQL injection occur when untrusted user input is concatenated into database queries or operator objects, allowing attackers to bypass authentication or dump entire tables via UNION, error-based, or blind payloads. Parameterized queries and strict schema validation eliminate the root cause.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "official",
+        "title": "sqlmap Official Site",
+        "url": "https://sqlmap.org/"
+      }
+    ]
+  },
+  "cross-site-scripting-reflected-stored-dom-xss": {
+    "description": "Cross-Site Scripting injects malicious JavaScript into a victim's browser via reflected URL parameters, stored database content, or unsafe client-side DOM sinks like innerHTML. Context-aware output encoding, Trusted Types, and strict Content Security Policy headers defend against XSS.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cross-site Scripting (XSS) - MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS"
+      },
+      {
+        "kind": "docs",
+        "title": "Content Security Policy (CSP) - MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP"
+      }
+    ]
+  },
+  "cross-site-request-forgery-csrf": {
+    "description": "CSRF tricks an authenticated user's browser into sending unintended state-changing requests to a target site using ambient session cookies. Defenses combine SameSite=Lax or Strict cookies, per-session anti-CSRF tokens, and Fetch Metadata origin verification.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cross-site Request Forgery (CSRF) - MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF"
+      }
+    ]
+  },
+  "server-side-request-forgery-ssrf": {
+    "description": "SSRF abuses a server that fetches user-supplied URLs to reach internal services, private RFC 1918 hosts, or cloud instance metadata endpoints (169.254.169.254). Defenses enforce strict destination allowlists, disable redirects, block private IP ranges after DNS resolution, and require IMDSv2.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP API Security Project",
+        "url": "https://owasp.org/projects/api-security-project"
+      }
+    ]
+  },
+  "broken-object-level-authorization-bola-idor": {
+    "description": "Broken Object Level Authorization (BOLA/IDOR) happens when an API or web endpoint accepts a user-supplied record ID without verifying that the authenticated caller owns or is permitted to access that object. Every data-access handler must enforce object-level ownership checks server-side.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP API Security Project",
+        "url": "https://owasp.org/projects/api-security-project"
+      }
+    ]
+  },
+  "web-pentesting-tools": {
+    "description": "Web application testing relies on intercepting HTTP proxies, automated scanners, directory fuzzers, and scriptable API clients to inspect requests beyond what browsers expose. Combining manual proxy manipulation with targeted fuzzing uncovers business-logic and authorization bugs scanners miss.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy",
+        "url": "https://portswigger.net/web-security"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP ZAP",
+        "url": "https://www.zaproxy.org/"
+      }
+    ]
+  },
+  "burp-suite-community-professional": {
+    "description": "Burp Suite is the primary intercepting HTTP/WebSocket proxy used by web pentesters and bug bounty hunters. Its Proxy, Repeater, Intruder, and Decoder tabs let testers modify live requests, replay payloads, and run active vulnerability scans in the Professional edition.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PortSwigger Web Security Academy",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "owasp-zap-zed-attack-proxy": {
+    "description": "OWASP ZAP is a free, open-source web application security proxy and DAST scanner suitable for both manual testing and headless CI/CD automation. Its spidering, passive rules, active scanner, and Automation Framework catch common injection, header, and misconfiguration issues.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP ZAP",
+        "url": "https://www.zaproxy.org/"
+      }
+    ]
+  },
+  "postman-curl-for-api-pentesting": {
+    "description": "Postman and curl let security testers craft raw REST and GraphQL requests, swap JWTs or API keys, test HTTP method overrides, and replay edge-case JSON payloads cleanly. Pairing Postman collections with an intercepting proxy streamlines BOLA, rate-limit, and mass-assignment testing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP API Security Project",
+        "url": "https://owasp.org/projects/api-security-project"
+      }
+    ]
+  },
+  "directory-fuzzing-ffuf-gobuster-dirsearch": {
+    "description": "Web content discovery tools like ffuf, Gobuster, and dirsearch send high-speed wordlist requests to uncover hidden admin panels, backup archives, API routes, and virtual hosts. Filtering by response length, word count, and status code cuts through custom 404 pages.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hack The Box",
+        "url": "https://www.hackthebox.com/"
+      }
+    ]
+  },
+  "sqlmap-automated-sql-injection-tool": {
+    "description": "sqlmap automates detection and exploitation of boolean-blind, time-blind, error-based, and UNION SQL injection across dozens of relational database engines. Pentesters feed it captured Burp request files (-r) to validate impact safely within authorized engagement scope.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "sqlmap Official Site",
+        "url": "https://sqlmap.org/"
+      }
+    ]
+  },
+  "identity-access-management": {
+    "description": "Identity and Access Management (IAM) governs how human users and machine workloads authenticate and receive scoped authorization across enterprise and cloud systems. Because identity is the modern security perimeter, strong MFA, federation, and privilege hygiene prevent most account takeovers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-63 Digital Identity Guidelines",
+        "url": "https://pages.nist.gov/800-63-3/"
+      },
+      {
+        "kind": "official",
+        "title": "AWS IAM Documentation",
+        "url": "https://docs.aws.amazon.com/iam/"
+      }
+    ]
+  },
+  "multi-factor-authentication-mfa-fido2-webauthn": {
+    "description": "Multi-Factor Authentication combines something you know, have, or are to block stolen-password logins, though SMS and push prompts remain vulnerable to phishing and MFA fatigue. FIDO2/WebAuthn passkeys and hardware security keys bind cryptographic assertions to the site origin, stopping adversary-in-the-middle phishing.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "WebAuthn vs. FIDO2 - Descope",
+        "url": "https://www.descope.com/blog/post/webauthn-vs-fido2"
+      },
+      {
+        "kind": "docs",
+        "title": "Passkeys - MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Authentication/Passkeys"
+      }
+    ]
+  },
+  "single-sign-on-sso-saml-2-0": {
+    "description": "Single Sign-On centralizes authentication in an Identity Provider (IdP) so users sign in once and access multiple enterprise SaaS apps without separate passwords. SAML 2.0 exchanges XML-signed identity assertions between the IdP and Service Provider, requiring strict signature and audience validation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-63 Digital Identity Guidelines",
+        "url": "https://pages.nist.gov/800-63-3/"
+      }
+    ]
+  },
+  "oauth-2-0-openid-connect-oidc-flows": {
+    "description": "OAuth 2.0 delegates scoped API authorization via access tokens, while OpenID Connect adds a signed JWT ID token on top for user authentication. Modern apps should use the Authorization Code flow with PKCE and validate redirect URIs, state parameters, and token audiences strictly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 6749: OAuth 2.0",
+        "url": "https://www.rfc-editor.org/info/rfc6749/"
+      },
+      {
+        "kind": "official",
+        "title": "OpenID Connect Core 1.0",
+        "url": "https://openid.net/specs/openid-connect-core-1_0.html"
+      }
+    ]
+  },
+  "active-directory-entra-id-azure-ad": {
+    "description": "Enterprise identity environments often bridge on-premises Active Directory with cloud-native Microsoft Entra ID (formerly Azure AD) via hybrid sync and Conditional Access. Securing hybrid setups requires protecting sync accounts, enforcing phishing-resistant MFA, and auditing enterprise app consent grants.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Active Directory Domain Services Overview",
+        "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview"
+      }
+    ]
+  },
+  "kerberos-authentication-ticket-granting": {
+    "description": "Kerberos authenticates clients in Active Directory domains using symmetric cryptography and time-stamped tickets issued by a Key Distribution Center (KDC) without sending passwords over the wire. Attacks like Kerberoasting, AS-REP Roasting, and Golden Tickets target weak service-account passwords and KRBTGT keys.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 4120: Kerberos V5",
+        "url": "https://www.rfc-editor.org/info/rfc4120/"
+      }
+    ]
+  },
+  "role-based-access-control-rbac": {
+    "description": "Role-Based Access Control assigns permissions to job-function roles rather than individual users, simplifying onboarding, offboarding, and periodic access reviews. Preventing role explosion and auditing privileged roles keeps RBAC aligned with least privilege.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Using RBAC Authorization - Kubernetes",
+        "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+      }
+    ]
+  },
+  "attribute-based-access-control-abac": {
+    "description": "Attribute-Based Access Control evaluates dynamic attributes of the user, resource, action, and environment—such as department tags, device compliance, or request time—to make fine-grained authorization decisions. ABAC scales cleanly in multi-tenant cloud accounts where static role hierarchies break down.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS IAM Documentation",
+        "url": "https://docs.aws.amazon.com/iam/"
+      }
+    ]
+  },
+  "privileged-access-management-pam-cyberark-beyondtrust": {
+    "description": "Privileged Access Management platforms like CyberArk and BeyondTrust vault root, domain admin, and service credentials, rotate secrets automatically, and proxy administrative sessions with full video and command recording. PAM removes standing password knowledge from individual operators.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "HashiCorp Vault Documentation",
+        "url": "https://developer.hashicorp.com/vault/docs"
+      }
+    ]
+  },
+  "just-in-time-jit-privileged-access": {
+    "description": "Just-in-Time privileged access eliminates standing admin rights by requiring operators to request temporary, ticket-linked elevation that expires automatically after a short window. Even if an engineer's workstation is compromised, attackers find zero persistent admin privileges.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-207: Zero Trust Architecture",
+        "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-207.pdf"
+      }
+    ]
+  },
+  "credential-stuffing-defense-password-managers": {
+    "description": "Credential stuffing replays breached username-password pairs across unrelated websites using automated botnets. Defenses combine enterprise password managers that generate unique high-entropy passwords, FIDO2 passkeys, rate limiting, and breach-password checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Passkeys - MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Authentication/Passkeys"
+      }
+    ]
+  },
+  "cloud-security": {
+    "description": "Cloud security adapts traditional perimeter controls to ephemeral APIs, identity-defined boundaries, and infrastructure as code across AWS, Azure, and GCP. Preventing misconfigured IAM policies, public storage buckets, and exposed metadata services eliminates the most common cloud breaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS IAM Documentation",
+        "url": "https://docs.aws.amazon.com/iam/"
+      },
+      {
+        "kind": "official",
+        "title": "Security in Amazon S3",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html"
+      }
+    ]
+  },
+  "shared-responsibility-model-iaas-paas-saas": {
+    "description": "The cloud Shared Responsibility Model divides security duties between the provider (security of the cloud: physical data centers, hypervisors, hardware) and the customer (security in the cloud: IAM, data encryption, OS patching, app code). Exact boundaries shift from IaaS to PaaS and SaaS.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Security Overview of AWS Lambda",
+        "url": "https://docs.aws.amazon.com/pdfs/whitepapers/latest/security-overview-aws-lambda/security-overview-aws-lambda.pdf"
+      }
+    ]
+  },
+  "aws-iam-roles-policy-evaluation-logic": {
+    "description": "AWS IAM evaluates every API request starting from an implicit deny, then checks explicit denies across SCPs, permission boundaries, identity policies, and resource policies before allowing access. Prefer short-lived IAM roles assumed via STS over long-lived static access keys.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS IAM Documentation",
+        "url": "https://docs.aws.amazon.com/iam/"
+      }
+    ]
+  },
+  "cloud-security-posture-management-cspm": {
+    "description": "Cloud Security Posture Management tools continuously scan cloud control planes across AWS, Azure, and GCP for misconfigurations such as public databases, overly broad IAM wildcards, disabled logging, and unencrypted volumes. Automated drift alerts map findings to CIS and NIST benchmarks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CIS Critical Security Controls",
+        "url": "https://www.cisecurity.org/controls"
+      }
+    ]
+  },
+  "cloud-workload-protection-platforms-cwpp": {
+    "description": "Cloud Workload Protection Platforms secure running VMs, containers, and serverless functions via vulnerability scanning, runtime behavioral monitoring, and process allowlisting. Combining CSPM control-plane checks with CWPP runtime telemetry yields full CNAPP visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Falco Runtime Security",
+        "url": "https://falco.org/"
+      }
+    ]
+  },
+  "aws-security-hub-guardduty-cloudtrail": {
+    "description": "AWS CloudTrail records every management and data-plane API call for auditability, GuardDuty analyzes CloudTrail, VPC Flow Logs, and DNS logs for threats like credential exfiltration or cryptomining, and Security Hub aggregates findings against CIS and FSBP standards.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS IAM Documentation",
+        "url": "https://docs.aws.amazon.com/iam/"
+      }
+    ]
+  },
+  "azure-security-center-microsoft-defender-for-cloud": {
+    "description": "Microsoft Defender for Cloud provides unified CSPM Secure Score tracking and CWPP workload protection across Azure subscriptions, hybrid servers, and multi-cloud accounts. It detects suspicious Key Vault access, storage anomalies, and container threats with native Sentinel integration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Sentinel SIEM Overview",
+        "url": "https://learn.microsoft.com/en-us/azure/sentinel/overview"
+      }
+    ]
+  },
+  "gcp-security-command-center": {
+    "description": "Google Cloud Security Command Center centralizes asset inventory, IAM misconfiguration detection, Event Threat Detection, and Container Threat Detection across GCP projects and organizations. Attack path simulations highlight toxic combinations that could lead to high-value resource compromise.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Security Concepts",
+        "url": "https://kubernetes.io/docs/concepts/security/"
+      }
+    ]
+  },
+  "s3-bucket-cloud-storage-hardening": {
+    "description": "Hardening object storage like Amazon S3 requires enabling Block Public Access at the account level, enforcing TLS-only bucket policies, disabling legacy ACLs, and encrypting objects with SSE-KMS. Access logging and Object Lock protect backups against ransomware tampering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Security in Amazon S3",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html"
+      }
+    ]
+  },
+  "serverless-security-lambda-cloud-functions": {
+    "description": "Serverless functions eliminate OS patching but still require dedicated per-function least-privilege IAM roles, strict event payload validation, and clean dependency scanning. Reused execution containers can retain /tmp files across invocations, so sensitive temporary data must be wiped.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Security Overview of AWS Lambda",
+        "url": "https://docs.aws.amazon.com/pdfs/whitepapers/latest/security-overview-aws-lambda/security-overview-aws-lambda.pdf"
+      }
+    ]
+  },
+  "multi-cloud-identity-federation": {
+    "description": "Workload and workforce identity federation lets CI/CD pipelines and cross-cloud services exchange short-lived OIDC tokens for cloud IAM roles instead of storing static long-lived API keys. Centralizing human SSO in one IdP simplifies offboarding across AWS, Azure, and GCP.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenID Connect Core 1.0",
+        "url": "https://openid.net/specs/openid-connect-core-1_0.html"
+      }
+    ]
+  },
+  "container-kubernetes-security": {
+    "description": "Container and Kubernetes security hardens the full cloud-native lifecycle—minimal signed images, admission policies, RBAC, pod isolation, and eBPF runtime detection. Because containers share the host Linux kernel, defense in depth across build, deploy, and runtime is mandatory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-190: Application Container Security Guide",
+        "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-190.pdf"
+      },
+      {
+        "kind": "official",
+        "title": "Kubernetes Security Concepts",
+        "url": "https://kubernetes.io/docs/concepts/security/"
+      }
+    ]
+  },
+  "container-security": {
+    "description": "Container isolation relies on Linux namespaces, cgroups, seccomp profiles, and dropped kernel capabilities rather than full hardware virtualization. Running containers as non-root with read-only root filesystems blocks most container-escape and persistence attempts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Engine Security",
+        "url": "https://docs.docker.com/engine/security/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST SP 800-190: Application Container Security Guide",
+        "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-190.pdf"
+      }
+    ]
+  },
+  "rootless-containers-user-namespaces": {
+    "description": "Rootless container runtimes and Linux user namespaces map UID 0 inside a container to an unprivileged UID on the host. Even if an attacker exploits a runtime bug to break out of the container namespace, they land on the host without root privileges.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Engine Security",
+        "url": "https://docs.docker.com/engine/security/"
+      }
+    ]
+  },
+  "container-image-scanning-trivy-grype": {
+    "description": "Image scanners like Trivy and Grype inspect container layers for OS package CVEs, language dependency flaws, exposed secrets, and misconfigurations during CI builds and in registries. Blocking images with critical fixable CVEs prevents known exploits from reaching clusters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Trivy Security Scanner",
+        "url": "https://trivy.dev/"
+      }
+    ]
+  },
+  "base-image-hardening-distroless-alpine": {
+    "description": "Minimal base images such as Google Distroless, Chainguard, or stripped Alpine remove shells, package managers, and unused libraries from production containers. Fewer binaries mean fewer CVEs to patch and no /bin/sh or curl for an attacker to abuse post-exploitation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-190: Application Container Security Guide",
+        "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-190.pdf"
+      }
+    ]
+  },
+  "dockerfile-security-best-practices": {
+    "description": "Secure Dockerfiles pin base images by SHA-256 digest, use multi-stage builds to exclude build tools and secrets, switch to a non-root USER, and avoid copying .env or .git directories via .dockerignore. BuildKit secret mounts keep credentials out of image layers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Engine Security",
+        "url": "https://docs.docker.com/engine/security/"
+      }
+    ]
+  },
+  "kubernetes-hardening": {
+    "description": "Hardening a Kubernetes cluster secures the API server with TLS and audit logging, encrypts etcd secrets at rest, restricts kubelet endpoints, and applies admission controls. Regular control-plane upgrades and CIS Kubernetes Benchmark checks keep clusters resilient.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Security Concepts",
+        "url": "https://kubernetes.io/docs/concepts/security/"
+      }
+    ]
+  },
+  "kubernetes-rbac-service-accounts": {
+    "description": "Kubernetes RBAC binds Roles and ClusterRoles to users and workload ServiceAccounts to control API verbs on specific resources. Disabling automatic service-account token mounting where unneeded and avoiding cluster-admin bindings stops compromised pods from taking over the cluster.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Using RBAC Authorization - Kubernetes",
+        "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+      }
+    ]
+  },
+  "pod-security-standards-privileged-baseline-restricted": {
+    "description": "Kubernetes Pod Security Standards define three tiers—Privileged, Baseline, and Restricted—enforced via the built-in Pod Security Admission controller. The Restricted profile requires non-root execution, dropped ALL capabilities, seccomp profiles, and forbids privilege escalation or hostPath mounts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Security Concepts",
+        "url": "https://kubernetes.io/docs/concepts/security/"
+      }
+    ]
+  },
+  "kubernetes-network-policies": {
+    "description": "By default, all pods in a Kubernetes cluster can communicate freely across namespaces, aiding lateral movement after a single pod compromise. NetworkPolicies enforced by CNIs like Cilium or Calico establish default-deny ingress and egress rules restricting traffic to explicit pod selectors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Security Concepts",
+        "url": "https://kubernetes.io/docs/concepts/security/"
+      }
+    ]
+  },
+  "runtime-security-with-falco": {
+    "description": "Falco is a CNCF runtime threat detection engine that monitors Linux syscalls via eBPF and Kubernetes audit logs against customizable rules. It alerts in real time on unexpected shells spawned in containers, reads of /etc/shadow, or writes to system binary directories.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Falco Runtime Security",
+        "url": "https://falco.org/"
+      }
+    ]
+  },
+  "secrets-management-hashicorp-vault-sealed-secrets": {
+    "description": "Native Kubernetes Secrets are only base64-encoded in etcd unless encrypted at rest, so production teams manage credentials via HashiCorp Vault, External Secrets Operator, or Bitnami Sealed Secrets. Dynamic short-lived secrets and audit trails prevent leaked static keys from causing prolonged breaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "HashiCorp Vault Documentation",
+        "url": "https://developer.hashicorp.com/vault/docs"
+      }
+    ]
+  },
+  "application-security-appsec": {
+    "description": "Application Security (AppSec) integrates threat modeling, secure coding standards, automated scanning, and dependency governance into software engineering workflows. Catching flaws early in design and pull requests is dramatically cheaper than patching production breaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Application Security Verification Standard",
+        "url": "https://asvs.owasp.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST SP 800-218: SSDF",
+        "url": "https://csrc.nist.gov/pubs/sp/800/218/final"
+      }
+    ]
+  },
+  "secure-software-development-lifecycle-ssdlc": {
+    "description": "An SSDLC weaves security gates into every engineering phase—requirements, threat modeling, peer code review, automated CI testing, and production monitoring. Frameworks like NIST SSDF (SP 800-218) and OWASP SAMM help organizations measure and mature their SSDLC.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-218: SSDF",
+        "url": "https://csrc.nist.gov/pubs/sp/800/218/final"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP SAMM",
+        "url": "https://owasp.org/projects/samm"
+      }
+    ]
+  },
+  "threat-modeling-stride-pasta-dread": {
+    "description": "Threat modeling analyzes architecture diagrams before code is written to enumerate attack paths and required mitigations. STRIDE classifies threats (Spoofing, Tampering, Repudiation, Information Disclosure, DoS, Elevation of Privilege), while PASTA ties threat scenarios directly to business risk.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP SAMM",
+        "url": "https://owasp.org/projects/samm"
+      }
+    ]
+  },
+  "owasp-asvs-application-security-verification-standard": {
+    "description": "OWASP ASVS defines a structured catalog of testable technical security requirements across authentication, session management, access control, cryptography, and APIs. Teams target Level 1, 2, or 3 baselines depending on application risk and regulatory exposure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Application Security Verification Standard",
+        "url": "https://asvs.owasp.org/"
+      }
+    ]
+  },
+  "cryptographic-api-implementation-best-practices": {
+    "description": "Applications should rely on vetted high-level cryptographic libraries like libsodium, Tink, or Web Crypto rather than rolling custom primitives. Key rules include using CSPRNGs for tokens and nonces, AEAD ciphers like AES-GCM, constant-time MAC comparisons, and zero hardcoded keys.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "input-validation-parameterized-queries": {
+    "description": "Strict allowlist input validation enforces expected types, lengths, and character sets at API boundaries, while parameterized queries (prepared statements) separate SQL structure from untrusted data values. Combining both with context-aware output encoding stops injection flaws reliably.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "static-application-security-testing-sast-sonarqube-semgrep": {
+    "description": "SAST tools like Semgrep and SonarQube parse source code and abstract syntax trees without running the app to catch SQLi sinks, XSS, unsafe deserialization, and hardcoded secrets directly in pull requests. Custom org-specific rules enforce safe internal library usage automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Semgrep Documentation",
+        "url": "https://docs.semgrep.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "SonarQube Documentation",
+        "url": "https://docs.sonarsource.com/"
+      }
+    ]
+  },
+  "dynamic-application-security-testing-dast-zap-burp": {
+    "description": "DAST tools such as OWASP ZAP and Burp Scanner probe live staging applications over HTTP from an attacker's perspective, uncovering runtime issues like missing security headers, CORS flaws, and broken authentication flows that static analysis cannot observe.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP ZAP",
+        "url": "https://www.zaproxy.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "Cross-Origin Resource Sharing (CORS) - MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+      }
+    ]
+  },
+  "software-composition-analysis-sca-snyk-dependabot": {
+    "description": "Software Composition Analysis inventories open-source direct and transitive packages in manifests and lockfiles to alert on known CVEs and risky licenses. Tools like Snyk and GitHub Dependabot open automated upgrade pull requests and check whether vulnerable functions are reachable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Snyk User Documentation",
+        "url": "https://docs.snyk.io/"
+      }
+    ]
+  },
+  "software-bill-of-materials-sbom-cyclonedx-spdx": {
+    "description": "A Software Bill of Materials is a machine-readable inventory of every library, version, and hash bundled into a software release, formatted in CycloneDX or SPDX. Ingesting SBOMs into tools like OWASP Dependency-Track lets teams immediately answer whether a new zero-day affects them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Dependency-Track",
+        "url": "https://owasp.org/projects/dependency-track"
+      }
+    ]
+  },
+  "interactive-application-security-testing-iast": {
+    "description": "IAST instruments running application runtimes during automated QA or integration tests to trace tainted user inputs all the way into database or OS sinks. Because it sees both HTTP traffic and live code execution, IAST achieves lower false-positive rates than standalone SAST or DAST.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Application Security Verification Standard",
+        "url": "https://asvs.owasp.org/"
+      }
+    ]
+  },
+  "branch-protection-rules-signed-commits": {
+    "description": "Repository branch protection rules require pull-request reviews, passing CI status checks, and disabled force pushes on default branches like main. Requiring GPG or SSH signed commits cryptographically verifies author identity and prevents spoofed commits in supply chains.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "About Protected Branches - GitHub Docs",
+        "url": "https://docs.github.com/articles/about-protected-branches"
+      }
+    ]
+  },
+  "automated-security-gates-in-ci-pipelines": {
+    "description": "CI security gates run secret scanning, SAST, SCA, IaC linting, and container scans on every pull request so high-severity flaws block merges before deployment. Keeping scans fast and scoped to changed diffs prevents developers from bypassing noisy checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Semgrep Documentation",
+        "url": "https://docs.semgrep.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "About Protected Branches - GitHub Docs",
+        "url": "https://docs.github.com/articles/about-protected-branches"
+      }
+    ]
+  },
+  "dependency-pinning-lockfile-integrity": {
+    "description": "Pinning third-party packages and CI actions to exact versions or immutable commit SHAs and committing lockfiles with cryptographic integrity hashes prevents silent upstream tampering and dependency-confusion attacks. CI builds should install strictly from lockfiles using frozen modes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Dependency-Track",
+        "url": "https://owasp.org/projects/dependency-track"
+      }
+    ]
+  },
+  "supply-chain-security-slsa-framework": {
+    "description": "SLSA (Supply-chain Levels for Software Artifacts) defines progressive security levels for protecting build pipelines against source tampering, compromised runners, and artifact substitution. Higher SLSA levels require isolated, hermetic CI builds that emit cryptographically signed provenance attestations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SLSA Framework",
+        "url": "https://slsa.dev/"
+      }
+    ]
+  },
+  "artifact-signing-with-sigstore-cosign": {
+    "description": "Sigstore Cosign signs container images and release artifacts using short-lived OIDC-backed certificates from Fulcio recorded in the immutable Rekor transparency log. Kubernetes admission controllers verify Cosign signatures before allowing any image to deploy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sigstore Cosign on GitHub",
+        "url": "https://github.com/sigstore/cosign"
+      },
+      {
+        "kind": "official",
+        "title": "SLSA Framework",
+        "url": "https://slsa.dev/"
+      }
+    ]
+  },
+  "security-frameworks-standards": {
+    "description": "Security frameworks and standards translate high-level governance goals into structured, auditable control catalogs and risk management processes. Adopting recognized standards aligns engineering, leadership, and external auditors around a shared security vocabulary.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "article",
+        "title": "ISO/IEC 27001 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ISO/IEC_27001"
+      }
+    ]
+  },
+  "nist-cybersecurity-framework-2-0-govern-identify-protect-detect-respond-recover": {
+    "description": "NIST CSF 2.0 organizes cybersecurity outcomes into six core functions—adding Govern alongside Identify, Protect, Detect, Respond, and Recover. Organizations use CSF profiles to benchmark current maturity, set target states, and communicate risk reduction to boards.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      }
+    ]
+  },
+  "nist-sp-800-53-security-controls": {
+    "description": "NIST SP 800-53 Rev. 5 publishes a comprehensive catalog of security and privacy controls organized into 20 families such as Access Control (AC), Audit (AU), and System Integrity (SI). Federal agencies, FedRAMP cloud providers, and regulated enterprises tailor its Low, Moderate, and High baselines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-53 Rev. 5 Security Controls",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      }
+    ]
+  },
+  "iso-iec-27001-27002-certification-standards": {
+    "description": "ISO/IEC 27001 specifies requirements for building, operating, and certifying an Information Security Management System (ISMS) through independent audits, while ISO/IEC 27002 provides implementation guidance for its Annex A organizational, people, physical, and technological controls.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "ISO/IEC 27001 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ISO/IEC_27001"
+      }
+    ]
+  },
+  "cis-critical-security-controls-v8": {
+    "description": "CIS Controls v8 distills cyber defense into 18 prioritized control areas and 153 actionable safeguards grouped into Implementation Groups (IG1–IG3) by organizational maturity. IG1 defines essential cyber hygiene such as asset inventory, MFA, patching, and tested backups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CIS Critical Security Controls",
+        "url": "https://www.cisecurity.org/controls"
+      }
+    ]
+  },
+  "risk-assessment-methodologies-nist-sp-800-30": {
+    "description": "Risk assessment methodologies like NIST SP 800-30 systematically identify threat sources, vulnerabilities, likelihoods, and business impacts to rank organizational risks. Structured assessments ensure security budgets target the highest-impact exposures rather than compliance checklists alone.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-30: Guide for Conducting Risk Assessments",
+        "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final"
+      }
+    ]
+  },
+  "risk-registers-treatment-residual-risk": {
+    "description": "A risk register tracks identified security risks, owners, severity ratings, and chosen treatment decisions—mitigate, transfer (insurance), avoid, or formally accept. Residual risk is the exposure remaining after controls are applied, which executives must explicitly sign off on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-30: Guide for Conducting Risk Assessments",
+        "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final"
+      }
+    ]
+  },
+  "third-party-vendor-risk-management-tprm": {
+    "description": "Third-Party Risk Management evaluates the security posture of SaaS providers, contractors, and supply-chain partners before granting them access to sensitive data or networks. Teams review SOC 2 reports, ISO 27001 certificates, data processing agreements, and breach-notification clauses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AICPA SOC Suite of Services",
+        "url": "https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services"
+      }
+    ]
+  },
+  "business-continuity-disaster-recovery-planning-bcdr": {
+    "description": "Business Continuity and Disaster Recovery (BCDR) plans define Recovery Time Objectives (RTO) and Recovery Point Objectives (RPO) to keep critical operations running during ransomware, cloud outages, or physical disasters. Regular immutable-backup restore drills verify plans work under stress.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-34: Contingency Planning Guide",
+        "url": "https://www.nist.gov/privacy-framework/nist-sp-800-34"
+      }
+    ]
+  },
+  "compliance-regulations": {
+    "description": "Regulatory compliance frameworks establish legally binding or contractual obligations for protecting payment cards, health records, government workloads, and personal privacy data. Aligning technical controls to compliance requirements builds customer trust and avoids steep fines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-122: Protecting PII",
+        "url": "https://csrc.nist.gov/pubs/sp/800/122/final"
+      }
+    ]
+  },
+  "soc-2-type-i-and-type-ii-audits": {
+    "description": "SOC 2 is an AICPA attestation evaluating a service organization's controls against Trust Services Criteria: Security, Availability, Processing Integrity, Confidentiality, and Privacy. Type I assesses control design at a point in time, while Type II audits operating effectiveness over 3 to 12 months.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AICPA SOC Suite of Services",
+        "url": "https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services"
+      }
+    ]
+  },
+  "pci-dss-payment-card-industry-data-security": {
+    "description": "PCI DSS v4.0 sets 12 technical and operational requirement families for any entity storing, processing, or transmitting payment cardholder data. Network segmentation of the Cardholder Data Environment (CDE) and tokenization drastically reduce audit scope and breach risk.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PCI Data Security Standard (PCI DSS)",
+        "url": "https://www.pcisecuritystandards.org/standards/pci-dss/"
+      }
+    ]
+  },
+  "hipaa-security-privacy-rules-healthcare": {
+    "description": "HIPAA mandates administrative, physical, and technical safeguards under its Security and Privacy Rules for US healthcare covered entities and business associates handling electronic Protected Health Information (ePHI). Core requirements include access controls, audit logs, encryption, and breach notification.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "HIPAA - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Health_Insurance_Portability_and_Accountability_Act"
+      }
+    ]
+  },
+  "fedramp-cloud-authorization": {
+    "description": "FedRAMP standardizes security assessment, authorization, and continuous monitoring for cloud services used by US federal agencies, built on NIST SP 800-53 baselines across Low, Moderate, and High impact levels. Third-Party Assessment Organizations (3PAOs) independently verify control evidence.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "FedRAMP Official Website",
+        "url": "https://www.fedramp.gov/"
+      }
+    ]
+  },
+  "gdpr-general-data-protection-regulation": {
+    "description": "The EU General Data Protection Regulation governs collection, lawful basis, minimization, and cross-border transfer of personal data for individuals in the European Economic Area. It enforces data-subject rights (access, erasure, portability), privacy by design, and 72-hour breach reporting.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What is GDPR?",
+        "url": "https://gdpr.eu/what-is-gdpr/"
+      }
+    ]
+  },
+  "ccpa-cpra-california-privacy-act": {
+    "description": "The California Consumer Privacy Act, as amended by CPRA, grants California residents rights to know, delete, correct, and opt out of the sale or sharing of their personal information. Businesses meeting statutory thresholds must honor Global Privacy Control signals and protect sensitive data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "California Consumer Privacy Act (CCPA) - CA OAG",
+        "url": "https://oag.ca.gov/privacy/ccpa"
+      }
+    ]
+  },
+  "security-awareness-training-phishing-simulations": {
+    "description": "Security awareness programs educate employees on recognizing phishing lures, reporting suspicious requests quickly, handling sensitive data properly, and locking devices. Constructive phishing simulations measure click and report rates without shaming staff, reinforcing a strong reporting culture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-53 Rev. 5 Security Controls",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      }
+    ]
+  },
+  "practice-platforms-ctf": {
+    "description": "Hands-on lab platforms and Capture The Flag (CTF) competitions build practical muscle memory safely inside isolated virtual networks. Solving realistic offensive and defensive challenges accelerates skill growth far faster than reading theory alone.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "TryHackMe Cyber Training",
+        "url": "https://tryhackme.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Hack The Box",
+        "url": "https://www.hackthebox.com/"
+      }
+    ]
+  },
+  "tryhackme-guided-learning-paths": {
+    "description": "TryHackMe offers browser-accessible virtual labs and structured learning paths—such as Pre-Security, SOC Level 1, and Jr Penetration Tester—tailored to beginners and career switchers. Guided rooms walk step by step through Linux, networking, SIEM triage, and exploitation fundamentals.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "TryHackMe Cyber Training",
+        "url": "https://tryhackme.com/"
+      }
+    ]
+  },
+  "hack-the-box-htb-labs-pro-labs": {
+    "description": "Hack The Box provides realistic unguided vulnerable machines, Academy modules, and multi-host Active Directory Pro Labs that mirror enterprise red-team engagements. Retired machines with community write-ups help learners sharpen enumeration, pivoting, and privilege escalation methodology.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hack The Box",
+        "url": "https://www.hackthebox.com/"
+      }
+    ]
+  },
+  "overthewire-bandit-natas-wargames": {
+    "description": "OverTheWire hosts free SSH-based wargames that teach core security skills progressively: Bandit builds Linux command-line fluency, Natas covers server-side web vulnerabilities, and Krypton introduces cryptography flaws. Each level awards the password for the next stage.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "OverTheWire Wargames",
+        "url": "https://overthewire.org/"
+      }
+    ]
+  },
+  "portswigger-web-security-academy": {
+    "description": "PortSwigger's Web Security Academy is a completely free, continuously updated interactive training platform built by the creators of Burp Suite. Hundreds of browser-launched labs let you practice SQLi, XSS, SSRF, OAuth flaws, request smuggling, and API attacks hands-on.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "blue-team-labs-online-btlo-defensive": {
+    "description": "Blue Team Labs Online focuses specifically on defensive security investigations, offering browser-based scenarios in SIEM log analysis, incident response, threat intelligence, and digital forensics. Analysts practice triaging realistic attack artifacts using Wireshark, Splunk, and Volatility.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "TryHackMe Cyber Training",
+        "url": "https://tryhackme.com/"
+      }
+    ]
+  },
+  "cyberdefenders-dfir-challenges": {
+    "description": "CyberDefenders curates blue-team challenges centered on PCAP analysis, disk forensics, memory dumps, malware triage, and threat hunting. Working through its DFIR labs builds speed in reconstructing real attack timelines from raw evidence files.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wireshark Documentation",
+        "url": "https://www.wireshark.org/docs/"
+      }
+    ]
+  },
+  "vulnhub-offline-vulnerable-vms": {
+    "description": "VulnHub distributes downloadable OVA virtual machines intentionally configured with web, network, and privilege-escalation flaws for offline practice in VirtualBox or VMware. Running VMs on a host-only network lets you test tools safely without internet dependency.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hack The Box",
+        "url": "https://www.hackthebox.com/"
+      }
+    ]
+  },
+  "bug-bounty-programs-hackerone-bugcrowd": {
+    "description": "Bug bounty platforms like HackerOne and Bugcrowd connect security researchers with organizations offering legal safe-harbor scopes and financial rewards for responsibly disclosed vulnerabilities. Strictly reading scope rules and writing crisp impact reports are key to successful submissions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/projects/top-ten"
+      }
+    ]
+  },
+  "industry-certifications": {
+    "description": "Cybersecurity certifications validate structured knowledge and hands-on capability for hiring managers and compliance frameworks. Choosing certifications aligned to your target track—SOC analyst, pentester, cloud engineer, or GRC—maximizes return on study time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CompTIA Security+ Certification",
+        "url": "https://www.comptia.org/en-us/certifications/security/"
+      }
+    ]
+  },
+  "entry-intermediate": {
+    "description": "Entry and intermediate certifications establish core vocabulary across networking, operating systems, risk fundamentals, and practical SOC or junior testing workflows. They help newcomers break into IT and security operations roles while building a foundation for specialized exams.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CompTIA Security+ Certification",
+        "url": "https://www.comptia.org/en-us/certifications/security/"
+      }
+    ]
+  },
+  "comptia-security-foundational": {
+    "description": "CompTIA Security+ is the most widely recognized vendor-neutral entry-level cybersecurity certification, covering threats, architecture, cryptography, IAM, operations, and governance. It meets US DoD 8140 baseline requirements and serves as a common screening benchmark for junior roles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CompTIA Security+ Certification",
+        "url": "https://www.comptia.org/en-us/certifications/security/"
+      }
+    ]
+  },
+  "comptia-network": {
+    "description": "CompTIA Network+ validates vendor-neutral networking fundamentals including OSI layers, IPv4/IPv6 subnetting, routing, switching, wireless security, and network troubleshooting. Strong networking fluency directly accelerates progress in firewalls, packet analysis, and cloud security.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 793: Transmission Control Protocol",
+        "url": "https://www.rfc-editor.org/info/rfc793/"
+      }
+    ]
+  },
+  "comptia-cysa-cybersecurity-analyst": {
+    "description": "CompTIA CySA+ targets intermediate blue-team and SOC analysts, testing log analysis, vulnerability management, threat intelligence, SIEM correlation, and incident response workflows. Its performance-based questions emphasize reading real logs, Nmap output, and firewall rules.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CompTIA Security+ Certification",
+        "url": "https://www.comptia.org/en-us/certifications/security/"
+      }
+    ]
+  },
+  "btl1-blue-team-level-1": {
+    "description": "Security Blue Team's BTL1 is a 24-hour hands-on practical certification assessing junior SOC skills across phishing analysis, threat intelligence, SIEM investigation, digital forensics, and incident response. Candidates investigate a simulated breach in a live lab environment rather than taking a multiple-choice test.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-82: Operational Technology Security",
+        "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/ipd"
+      }
+    ]
+  },
+  "advanced-professional": {
+    "description": "Advanced certifications verify deep hands-on exploitation mastery or enterprise-wide security leadership and risk governance. Employers typically pair them with multi-year production experience for senior pentester, architect, or CISO-track roles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      }
+    ]
+  },
+  "oscp-offensive-security-certified-professional": {
+    "description": "OffSec's OSCP is the gold-standard practical penetration testing certification, requiring candidates to compromise standalone hosts and an Active Directory domain within a 24-hour proctored lab exam followed by a formal penetration test report.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Metasploit Documentation",
+        "url": "https://docs.metasploit.com/"
+      }
+    ]
+  },
+  "ejpt-junior-penetration-tester": {
+    "description": "INE's eJPT is a practical, beginner-friendly 48-hour hands-on penetration testing exam covering host discovery, web app auditing, network pivoting, and basic exploitation inside a simulated corporate network. It serves as an accessible stepping stone before OSCP.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "TryHackMe Cyber Training",
+        "url": "https://tryhackme.com/"
+      }
+    ]
+  },
+  "cissp-certified-information-systems-security-professional": {
+    "description": "ISC2's CISSP is a premier senior-level credential spanning eight security domains—risk management, asset security, architecture, network security, IAM, assessment, operations, and software security—requiring five years of paid full-time experience to hold full certification.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-53 Rev. 5 Security Controls",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      }
+    ]
+  },
+  "cism-crisc-management-risk": {
+    "description": "ISACA's CISM focuses on enterprise information security governance, program development, and incident management, while CRISC specializes in IT risk identification, assessment, and control monitoring. Both credentials target security managers, GRC leads, and aspiring CISOs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-30: Guide for Conducting Risk Assessments",
+        "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final"
       }
     ]
   }

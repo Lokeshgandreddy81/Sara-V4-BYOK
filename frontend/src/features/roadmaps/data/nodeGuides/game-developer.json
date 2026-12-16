@@ -1,49 +1,4 @@
 {
-  "manual-memory-management": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Linux Journey (Free Interactive Guide)",
-        "url": "https://linuxjourney.com/"
-      },
-      {
-        "kind": "video",
-        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
-        "url": "https://missing.csail.mit.edu/"
-      }
-    ]
-  },
-  "rust-emerging-modern-systems": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "The Rust Programming Language (Free Official Book)",
-        "url": "https://doc.rust-lang.org/book/"
-      },
-      {
-        "kind": "course",
-        "title": "Rustlings — Interactive Small Exercises",
-        "url": "https://github.com/rust-lang/rustlings"
-      }
-    ]
-  },
-  "ownership-borrow-checker": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "The Rust Programming Language (Free Official Book)",
-        "url": "https://doc.rust-lang.org/book/"
-      },
-      {
-        "kind": "course",
-        "title": "Rustlings — Interactive Small Exercises",
-        "url": "https://github.com/rust-lang/rustlings"
-      }
-    ]
-  },
   "async-await-coroutines": {
     "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
     "resources": [
@@ -64,196 +19,6 @@
       }
     ]
   },
-  "python-prototyping-tools": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Python Official Tutorial & Docs",
-        "url": "https://docs.python.org/3/tutorial/"
-      },
-      {
-        "kind": "video",
-        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
-        "url": "https://cs50.harvard.edu/python/"
-      },
-      {
-        "kind": "article",
-        "title": "Real Python — Python Tutorials",
-        "url": "https://realpython.com/"
-      }
-    ]
-  },
-  "memory-management-hardware": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Linux Journey (Free Interactive Guide)",
-        "url": "https://linuxjourney.com/"
-      },
-      {
-        "kind": "video",
-        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
-        "url": "https://missing.csail.mit.edu/"
-      }
-    ]
-  },
-  "arrays-vectors-ring-buffers": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "video",
-        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
-        "url": "https://www.3blue1brown.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Khan Academy — Statistics and Probability (Free)",
-        "url": "https://www.khanacademy.org/math/statistics-probability"
-      },
-      {
-        "kind": "course",
-        "title": "Seeing Theory — Visual Probability & Statistics",
-        "url": "https://seeing-theory.brown.edu/"
-      }
-    ]
-  },
-  "linear-algebra": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "video",
-        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
-        "url": "https://www.3blue1brown.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Khan Academy — Statistics and Probability (Free)",
-        "url": "https://www.khanacademy.org/math/statistics-probability"
-      },
-      {
-        "kind": "course",
-        "title": "Seeing Theory — Visual Probability & Statistics",
-        "url": "https://seeing-theory.brown.edu/"
-      }
-    ]
-  },
-  "vectors-2d-3d-addition-normalization": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "matrices-transformations-model-view-projection": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "video",
-        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
-        "url": "https://www.3blue1brown.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Khan Academy — Statistics and Probability (Free)",
-        "url": "https://www.khanacademy.org/math/statistics-probability"
-      },
-      {
-        "kind": "course",
-        "title": "Seeing Theory — Visual Probability & Statistics",
-        "url": "https://seeing-theory.brown.edu/"
-      }
-    ]
-  },
-  "curves-noise-calculus": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "video",
-        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
-        "url": "https://www.3blue1brown.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Khan Academy — Statistics and Probability (Free)",
-        "url": "https://www.khanacademy.org/math/statistics-probability"
-      },
-      {
-        "kind": "course",
-        "title": "Seeing Theory — Visual Probability & Statistics",
-        "url": "https://seeing-theory.brown.edu/"
-      }
-    ]
-  },
-  "mass-entity-ecs": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
-      }
-    ]
-  },
-  "bevy-rust-ecs-engine": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "The Rust Programming Language (Free Official Book)",
-        "url": "https://doc.rust-lang.org/book/"
-      },
-      {
-        "kind": "course",
-        "title": "Rustlings — Interactive Small Exercises",
-        "url": "https://github.com/rust-lang/rustlings"
-      }
-    ]
-  },
-  "uv-unwrapping-texture-coordinates": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Python Official Tutorial & Docs",
-        "url": "https://docs.python.org/3/tutorial/"
-      },
-      {
-        "kind": "video",
-        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
-        "url": "https://cs50.harvard.edu/python/"
-      },
-      {
-        "kind": "article",
-        "title": "Real Python — Python Tutorials",
-        "url": "https://realpython.com/"
-      }
-    ]
-  },
   "entity-component-architecture": {
     "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
     "resources": [
@@ -271,61 +36,6 @@
         "kind": "course",
         "title": "Full Stack Open — React & State Management (Free)",
         "url": "https://fullstackopen.com/en/"
-      }
-    ]
-  },
-  "entity-component-system-ecs": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
-      }
-    ]
-  },
-  "traditional-oop-vs-ecs-performance": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
-      }
-    ]
-  },
-  "asset-management-serialization": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
       }
     ]
   },
@@ -404,56 +114,6 @@
       }
     ]
   },
-  "state-transitions-action-triggers": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "profiling-tools-bottleneck-analysis": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
-        "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/"
-      }
-    ]
-  },
-  "cpu-vs-gpu-bound-identification": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
-        "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/"
-      }
-    ]
-  },
-  "renderdoc-pix-for-gpu-debugging": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
-        "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/"
-      }
-    ]
-  },
   "simd-vectorization-sse-avx-neon": {
     "description": "Real-time transport protocols push updates from server to client without constant polling. Server-Sent Events (SSE) provide simple unidirectional HTTP streaming (ideal for LLM tokens and feeds), while WebSockets enable full-duplex bidirectional messaging.",
     "resources": [
@@ -466,16 +126,6 @@
         "kind": "docs",
         "title": "MDN — The WebSocket API",
         "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      }
-    ]
-  },
-  "gpu-optimization": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
-        "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/"
       }
     ]
   },
@@ -586,6 +236,2466 @@
         "kind": "article",
         "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
         "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "pick-a-primary-language": {
+    "description": "Choosing a primary programming language shapes which engines, target platforms, and memory models you work with daily. AAA console studios rely heavily on C++ for deterministic performance, whereas indie and mobile teams often favor C#, GDScript, or Rust to balance iteration speed with safety.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C++ Reference",
+        "url": "https://cppreference.net/cpp.html"
+      },
+      {
+        "kind": "official",
+        "title": "C# Documentation on Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/"
+      }
+    ]
+  },
+  "c-industry-standard-aaa": {
+    "description": "C++ dominates AAA game development because it gives engineers direct control over memory layout, SIMD instructions, and native console SDKs without garbage collection pauses. Major proprietary engines and Unreal Engine expose their core rendering, physics, and gameplay APIs in C++.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unreal Engine 5 Documentation",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-documentation"
+      }
+    ]
+  },
+  "manual-memory-management": {
+    "description": "Manual memory management lets game programmers allocate, reuse, and free buffers deterministically so frame times stay locked at 16.6 ms or 8.3 ms. Mastering RAII, smart pointers, and custom allocators prevents leaks and dangling pointers across level loads and entity lifecycles.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Object Pool & Memory Allocation",
+        "url": "https://en.wikipedia.org/wiki/Object_pool_pattern"
+      },
+      {
+        "kind": "article",
+        "title": "Game Programming Patterns",
+        "url": "https://gameprogrammingpatterns.com/"
+      }
+    ]
+  },
+  "pointers-references": {
+    "description": "Pointers store raw memory addresses and can be reassigned or null, while references act as non-null aliases to existing objects. Game code uses pointers for polymorphic interfaces, optional handles, and buffer arithmetic, while passing heavy structs like transforms by const reference to avoid copies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C++ Pointers and References",
+        "url": "https://cppreference.net/cpp.html"
+      }
+    ]
+  },
+  "templates-metaprogramming": {
+    "description": "C++ templates generate type-specific code at compile time, removing virtual dispatch overhead from hot math, container, and ECS loops. Modern constexpr functions and concepts let engine authors enforce type constraints and precompute lookup tables before the game ever launches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C++ Templates Reference",
+        "url": "https://cppreference.net/cpp.html"
+      }
+    ]
+  },
+  "modern-c-c-17-c-20-c-23": {
+    "description": "Modern C++ standards introduce std::span, std::string_view, structured bindings, ranges, and concepts that make engine code safer and more expressive without sacrificing speed. Adopting move semantics and constexpr evaluation reduces accidental heap copies across gameplay and rendering subsystems.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Modern C++ Reference",
+        "url": "https://cppreference.net/cpp.html"
+      }
+    ]
+  },
+  "standard-template-library-stl": {
+    "description": "The C++ Standard Template Library provides generic containers such as std::vector and std::unordered_map along with sorting and searching algorithms. Game studios understand STL complexity guarantees and often replace or wrap default allocators when strict memory budgets or ABI stability are required.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C++ Standard Library Reference",
+        "url": "https://cppreference.net/cpp.html"
+      }
+    ]
+  },
+  "rust-emerging-modern-systems": {
+    "description": "Rust brings C++-class execution speed with compile-time memory safety, eliminating data races and use-after-free bugs in multithreaded game loops. Its growing gamedev ecosystem—led by Bevy, wgpu, and Rapier—makes it attractive for indie engines, custom tools, and server-side simulations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language Book",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "official",
+        "title": "Bevy Engine",
+        "url": "https://bevy.org/"
+      }
+    ]
+  },
+  "ownership-borrow-checker": {
+    "description": "Rust enforces a single owner per value and checks mutable versus shared borrows at compile time, preventing dangling entity references without a runtime garbage collector. Game developers often pair ownership rules with generational indices or ECS storage instead of cyclic object graphs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ownership in The Rust Book",
+        "url": "https://doc.rust-lang.org/book/"
+      }
+    ]
+  },
+  "zero-cost-abstractions": {
+    "description": "Zero-cost abstractions allow developers to write high-level iterators, generics, and trait-based pipelines that compile down to the same tight machine code as hand-written loops. This lets gameplay and math libraries stay readable while still vectorizing cleanly on modern CPUs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language Book",
+        "url": "https://doc.rust-lang.org/book/"
+      }
+    ]
+  },
+  "bevy-macroquad-ecosystem": {
+    "description": "Bevy offers a modular, data-driven Rust game engine built around a parallel ECS scheduler and wgpu renderer, while Macroquad provides a lightweight immediate-mode 2D/3D API for rapid prototypes. Both compile cleanly to desktop and WebAssembly targets using Cargo.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Bevy Official Site",
+        "url": "https://bevy.org/"
+      }
+    ]
+  },
+  "c-unity-godot-favorite": {
+    "description": "C# combines a strongly typed, productive syntax with fast JIT and AOT compilation, making it the primary scripting language for Unity and a first-class option in Godot and MonoGame. Its rich standard library and tooling speed up gameplay iteration while still allowing unsafe spans and structs for hot paths.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "C# Guide on Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/"
+      }
+    ]
+  },
+  "unity-scripting-core": {
+    "description": "Unity scripting centers on MonoBehaviour lifecycle callbacks such as Awake, Start, Update, and FixedUpdate, alongside ScriptableObjects for shared data assets. Structuring components cleanly and caching component references avoids expensive per-frame lookups and keeps scenes maintainable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Engine Documentation",
+        "url": "https://docs.unity.com/en-us"
+      }
+    ]
+  },
+  "garbage-collection-memory-spikes": {
+    "description": "Managed runtimes reclaim unused heap objects during garbage collection passes, which can cause noticeable frame hitches if per-frame allocations pile up. Avoiding boxing, string concatenation, and temporary arrays in Update loops—and reusing pooled buffers—keeps frame pacing smooth.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unity Profiler Manual",
+        "url": "https://docs.unity3d.com/6000.1/Documentation/Manual/Profiler.html"
+      },
+      {
+        "kind": "official",
+        "title": "C# Documentation",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/"
+      }
+    ]
+  },
+  "c-generics-linq-considerations": {
+    "description": "C# generics provide type-safe collections and reusable algorithms without runtime boxing, making them well-suited for inventory, event, and pooling systems. LINQ improves readability in editor tools and setup code, but its iterator and closure allocations should be avoided inside per-frame gameplay loops.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "C# Documentation on Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/"
+      }
+    ]
+  },
+  "scripting-languages": {
+    "description": "Embedded scripting languages separate high-level game logic, quest triggers, and UI behavior from compiled C++ engine cores so designers can iterate without full rebuilds. Hot-reloading scripts at runtime shortens feedback loops during combat tuning and level scripting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Lua Reference Manual",
+        "url": "https://www.lua.org/manual/"
+      },
+      {
+        "kind": "docs",
+        "title": "GDScript Basics in Godot",
+        "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html"
+      }
+    ]
+  },
+  "lua-embedded-scripting-love2d": {
+    "description": "Lua has a tiny C footprint, fast LuaJIT execution, and flexible table data structures, making it a popular embedded scripting layer for modding, UI addons, and frameworks like LÖVE (Love2D). Its clean C API simplifies exposing engine objects and callbacks to designers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Lua Reference Manual",
+        "url": "https://www.lua.org/manual/"
+      }
+    ]
+  },
+  "python-prototyping-tools": {
+    "description": "Python is rarely used for shipping high-frame-rate game loops, but studios rely on it heavily for asset export pipelines, Blender add-ons, build automation, and gameplay data analysis. Its readable syntax also makes it handy for quick mechanics prototypes before porting to a compiled engine.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python 3 Tutorial",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Blender Overview",
+        "url": "https://en.wikipedia.org/wiki/Blender_(software)"
+      }
+    ]
+  },
+  "gdscript-godot-native": {
+    "description": "GDScript is Godot's tightly integrated, Python-inspired scripting language designed specifically for scenes, signals, and exported inspector properties. Optional static typing enables autocompletion, earlier error detection, and faster VM execution across gameplay scripts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GDScript Basics",
+        "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html"
+      }
+    ]
+  },
+  "computer-science-memory-architecture": {
+    "description": "Real-time games run against strict millisecond budgets, so understanding how CPUs fetch cache lines, allocate memory, and traverse data structures directly determines frame rate. Organizing data for sequential access often delivers far larger speedups than micro-optimizing isolated instructions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Object Pool Pattern Overview",
+        "url": "https://en.wikipedia.org/wiki/Object_pool_pattern"
+      }
+    ]
+  },
+  "memory-management-hardware": {
+    "description": "Modern CPUs execute instructions orders of magnitude faster than main RAM can supply bytes, making memory bandwidth and access patterns frequent bottlenecks in game engines. Understanding virtual memory, alignment, and allocator overhead helps engineers keep hot simulation data close to the processor.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Data-Oriented Memory Layout",
+        "url": "https://en.wikipedia.org/wiki/Entity_component_system"
+      }
+    ]
+  },
+  "stack-vs-heap-allocation": {
+    "description": "Stack allocations advance a single pointer in nanoseconds and unwind automatically when a function returns, making them ideal for short-lived math structs and scratch buffers. Heap allocations support dynamic sizes and longer lifetimes, but incur allocator bookkeeping and potential cache dispersion.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Memory Allocation & Pooling",
+        "url": "https://en.wikipedia.org/wiki/Object_pool_pattern"
+      }
+    ]
+  },
+  "memory-fragmentation-arenas": {
+    "description": "Repeatedly allocating and freeing variably sized objects on the general heap leaves small unusable gaps that inflate memory usage and slow down future allocations. Linear arenas, frame allocators, and fixed-size block pools eliminate fragmentation by resetting or recycling contiguous slabs in O(1) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Object Pool Pattern",
+        "url": "https://en.wikipedia.org/wiki/Object_pool_pattern"
+      }
+    ]
+  },
+  "cpu-cache-lines-cache-locality": {
+    "description": "CPUs load memory in fixed 64-byte cache lines, so iterating over contiguous arrays prefetches upcoming elements automatically while pointer-chasing through scattered heap objects triggers costly cache misses. Packing frequently accessed fields together dramatically speeds up physics, AI, and rendering passes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "raylib C Data-Oriented Game Library",
+        "url": "https://github.com/raysan5/raylib"
+      }
+    ]
+  },
+  "data-oriented-design-dod": {
+    "description": "Data-oriented design organizes code around how batches of data are transformed each frame rather than modeling real-world nouns as deep class hierarchies. Splitting hot and cold fields and using Structure-of-Arrays layouts maximizes cache utilization and SIMD vectorization.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Entity Component System Overview",
+        "url": "https://en.wikipedia.org/wiki/Entity_component_system"
+      },
+      {
+        "kind": "docs",
+        "title": "Unity Entities Manual",
+        "url": "https://docs.unity3d.com/Packages/com.unity.entities@1.0/manual/index.html"
+      }
+    ]
+  },
+  "data-structures-for-games": {
+    "description": "Selecting the right data structure balances lookup latency, iteration speed, and memory overhead for specific gameplay subsystems. Contiguous vectors handle particle arrays, ring buffers manage input history, and spatial trees accelerate broad-phase collision and visibility queries.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Quadtree Spatial Data Structure",
+        "url": "https://en.wikipedia.org/wiki/Quadtree"
+      }
+    ]
+  },
+  "arrays-vectors-ring-buffers": {
+    "description": "Fixed arrays and dynamic vectors store elements contiguously for maximum cache throughput during per-frame updates. Ring buffers wrap head and tail indices inside a pre-allocated array, making them ideal for audio streams, network packet queues, and rollback input histories.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Object Pool Pattern",
+        "url": "https://en.wikipedia.org/wiki/Object_pool_pattern"
+      }
+    ]
+  },
+  "spatial-hash-grids-quadtrees": {
+    "description": "Spatial hash grids bucket objects into uniform cells for O(1) neighbor queries when entities have similar sizes, while quadtrees and octrees recursively subdivide regions to adapt to uneven density. Both structures prune distant pairs so collision detection and AI perception avoid O(n^2) checks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Quadtree on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Quadtree"
+      },
+      {
+        "kind": "article",
+        "title": "Bounding Volume Overview",
+        "url": "https://en.wikipedia.org/wiki/Bounding_volume"
+      }
+    ]
+  },
+  "binary-trees-graphs": {
+    "description": "Graphs represent connected navigation waypoints, dialogue states, and tech trees where algorithms like A* and BFS compute paths or dependencies. Binary trees such as BVHs and BSP trees partition 3D geometry hierarchically for fast ray intersections and frustum culling.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "A* Search Algorithm",
+        "url": "https://en.wikipedia.org/wiki/A*_search_algorithm"
+      },
+      {
+        "kind": "article",
+        "title": "Bounding Volume Hierarchies",
+        "url": "https://en.wikipedia.org/wiki/Bounding_volume"
+      }
+    ]
+  },
+  "bitmasks-flags": {
+    "description": "Bitmasks pack dozens of boolean states—such as collision layers, status immunities, or ECS component signatures—into a single 32-bit or 64-bit integer. Bitwise AND, OR, and XOR operations test or toggle multiple flags simultaneously in a single CPU instruction.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Entity Component System Overview",
+        "url": "https://en.wikipedia.org/wiki/Entity_component_system"
+      }
+    ]
+  },
+  "game-mathematics": {
+    "description": "Game mathematics translates movement, camera framing, lighting, and procedural generation into fast numerical operations executed thousands of times per frame. Fluency with vectors, matrices, quaternions, and interpolation lets you debug visual glitches and tune feel directly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Quaternion Reference",
+        "url": "https://en.wikipedia.org/wiki/Quaternion"
+      }
+    ]
+  },
+  "linear-algebra": {
+    "description": "Linear algebra underpins every 2D and 3D game world by expressing positions, directions, and coordinate-space changes as vectors and matrices. Understanding basis vectors and matrix composition makes camera rigs, skeletal animation, and shader math intuitive.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown Essence of Linear Algebra",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "LearnOpenGL Math and Transforms",
+        "url": "https://learnopengl.com/"
+      }
+    ]
+  },
+  "vectors-2d-3d-addition-normalization": {
+    "description": "Vectors encode displacement, velocity, and surface directions in 2D or 3D space. Adding vectors combines movement forces, while normalizing divides a vector by its magnitude to produce a unit direction so diagonal movement does not run faster than cardinal movement.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "LearnOpenGL Transformations Guide",
+        "url": "https://learnopengl.com/"
+      }
+    ]
+  },
+  "dot-product-angles-projections-fov": {
+    "description": "The dot product of two unit vectors equals the cosine of the angle between them, letting you check whether an enemy sits inside a guard's field of view or compute diffuse Lambertian lighting. It also projects one vector onto another for sliding movement along walls and slopes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "LearnOpenGL Lighting and Vectors",
+        "url": "https://learnopengl.com/"
+      }
+    ]
+  },
+  "cross-product-normals-perpendiculars": {
+    "description": "The 3D cross product returns a vector perpendicular to two input vectors, which is how engines compute triangle face normals, camera right/up axes, and rotational torque. Its sign and magnitude also reveal winding order and whether a target lies to the left or right of an agent.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "LearnOpenGL Camera and Cross Product",
+        "url": "https://learnopengl.com/"
+      }
+    ]
+  },
+  "matrices-transformations-model-view-projection": {
+    "description": "4x4 transformation matrices combine translation, rotation, and scale into a single multiplication applied to vertices and bones. Chaining Model, View, and Projection matrices moves geometry from local object space into world space, camera space, and finally clip space for rasterization.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "LearnOpenGL Coordinate Systems",
+        "url": "https://learnopengl.com/"
+      }
+    ]
+  },
+  "quaternions-vs-euler-angles-gimbal-lock": {
+    "description": "Euler angles are easy for designers to read in an inspector, but rotating sequentially around three axes can align two axes and cause gimbal lock. Unit quaternions represent 3D orientations without singularities, compose cleanly, and interpolate smoothly across arbitrary rotations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Quaternion on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Quaternion"
+      }
+    ]
+  },
+  "geometry-trigonometry": {
+    "description": "Geometry and trigonometry solve everyday gameplay problems like aiming projectiles, orbiting cameras, calculating radar bearings, and mapping screen clicks to world rays. Combining basic trig identities with coordinate conversions keeps movement and targeting predictable.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Ray Casting Overview",
+        "url": "https://en.wikipedia.org/wiki/Ray_casting"
+      }
+    ]
+  },
+  "trigonometry-sine-cosine-arctan2": {
+    "description": "Sine and cosine convert angles into circular orbits, wave motion, and directional vectors, while atan2(y, x) recovers a full 360-degree heading without division-by-zero errors. Gameplay programmers use them constantly for turret aiming, recoil arcs, and oscillating animations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Ray Casting and Angles",
+        "url": "https://en.wikipedia.org/wiki/Ray_casting"
+      }
+    ]
+  },
+  "cartesian-polar-coordinates": {
+    "description": "Cartesian coordinates (x, y, z) represent grid positions and world offsets, while polar and spherical coordinates describe locations by radius and angle. Converting between the two simplifies third-person orbit cameras, radial menus, and circular spread patterns.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Quaternion and Spherical Rotations",
+        "url": "https://en.wikipedia.org/wiki/Quaternion"
+      }
+    ]
+  },
+  "interpolation-lerp-slerp-smoothstep": {
+    "description": "Linear interpolation (lerp) blends positions, colors, or scalars along a straight line, while spherical linear interpolation (slerp) rotates quaternions at constant angular speed. SmoothStep applies an S-curve ease-in and ease-out so UI transitions and camera blends feel organic.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Quaternion Slerp Reference",
+        "url": "https://en.wikipedia.org/wiki/Quaternion"
+      },
+      {
+        "kind": "article",
+        "title": "Bézier Curve Interpolation",
+        "url": "https://en.wikipedia.org/wiki/B%C3%A9zier_curve"
+      }
+    ]
+  },
+  "coordinate-systems-world-local-screen-ndc": {
+    "description": "Game objects exist simultaneously in local space relative to a parent bone, world space inside the level, normalized device coordinates (-1 to 1), and pixel screen space. Tracking handedness and Y-up versus Z-up conventions prevents inverted controls and misaligned UI markers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Khronos OpenGL Coordinate Spaces",
+        "url": "https://www.khronos.org/opengl/"
+      }
+    ]
+  },
+  "curves-noise-calculus": {
+    "description": "Curves, coherent noise, and basic calculus drive procedural worlds, smooth camera rails, and physically plausible motion. Integrating acceleration into velocity and sampling multi-octave noise lets small teams generate expansive, natural-feeling environments.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Perlin Noise Reference",
+        "url": "https://en.wikipedia.org/wiki/Perlin_noise"
+      },
+      {
+        "kind": "article",
+        "title": "Bézier Curve Reference",
+        "url": "https://en.wikipedia.org/wiki/B%C3%A9zier_curve"
+      }
+    ]
+  },
+  "pseudo-random-number-generators-prng": {
+    "description": "Deterministic PRNGs like PCG or Xorshift produce reproducible sequences from a fixed seed, which is critical for procedural level sharing, replay playback, and lockstep networking. Separating gameplay RNG streams from cosmetic particle RNG prevents visual effects from desynchronizing simulations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Perlin Noise and Seeded Generation",
+        "url": "https://en.wikipedia.org/wiki/Perlin_noise"
+      }
+    ]
+  },
+  "perlin-simplex-noise-for-procedural-gen": {
+    "description": "Perlin and Simplex noise generate smooth, continuous gradient values across 2D or 3D coordinates rather than jarring white static. Layering multiple octaves via fractional Brownian motion creates realistic terrain heightmaps, cloud density, and organic surface wear.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Perlin Noise on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Perlin_noise"
+      }
+    ]
+  },
+  "bezier-curves-splines": {
+    "description": "Bézier curves and Catmull-Rom splines define smooth paths from a handful of control points for race tracks, camera dollies, projectile arcs, and animation easing. Reparameterizing a spline by arc length ensures objects travel along it at a constant world-space speed.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bézier Curve on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/B%C3%A9zier_curve"
+      }
+    ]
+  },
+  "game-physics-collision": {
+    "description": "Game physics pairs fast geometric overlap tests with numerical motion integrators to make worlds feel tactile and responsive. Most engines separate broad-phase culling, narrow-phase contact generation, and constraint resolution so hundreds of bodies simulate within a couple of milliseconds.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Rigid Body Dynamics",
+        "url": "https://en.wikipedia.org/wiki/Rigid_body_dynamics"
+      },
+      {
+        "kind": "official",
+        "title": "Box2D Physics Engine",
+        "url": "https://github.com/erincatto/box2d"
+      }
+    ]
+  },
+  "collision-detection": {
+    "description": "Collision detection determines whether and where two shapes intersect, typically using cheap bounding volumes in a broad phase before running exact narrow-phase geometry tests. Continuous collision detection (CCD) sweeps fast-moving bullets or balls across the timestep to prevent tunneling through thin walls.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bounding Volume Overview",
+        "url": "https://en.wikipedia.org/wiki/Bounding_volume"
+      },
+      {
+        "kind": "article",
+        "title": "Separating Axis Theorem",
+        "url": "https://en.wikipedia.org/wiki/Hyperplane_separation_theorem"
+      }
+    ]
+  },
+  "axis-aligned-bounding-box-aabb": {
+    "description": "An Axis-Aligned Bounding Box wraps an object with minimum and maximum extents aligned to the world axes, allowing overlap checks with just six scalar comparisons. AABBs are the standard primitive for broad-phase physics trees, frustum checks, and simple 2D platformer hitboxes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bounding Volume Types",
+        "url": "https://en.wikipedia.org/wiki/Bounding_volume"
+      }
+    ]
+  },
+  "oriented-bounding-box-obb": {
+    "description": "An Oriented Bounding Box rotates along with its mesh, fitting long or angled objects like vehicles and swords much more tightly than an AABB. Testing two OBBs costs more math—typically via the Separating Axis Theorem—but reduces false-positive collisions on rotated geometry.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bounding Volume Overview",
+        "url": "https://en.wikipedia.org/wiki/Bounding_volume"
+      },
+      {
+        "kind": "article",
+        "title": "Separating Axis Theorem",
+        "url": "https://en.wikipedia.org/wiki/Hyperplane_separation_theorem"
+      }
+    ]
+  },
+  "circle-sphere-intersection": {
+    "description": "Circle and sphere intersection tests compare the squared distance between centers against the squared sum of their radii, avoiding expensive square roots. Because spheres are invariant under rotation, they excel for trigger zones, grenade blast radii, and early-out collision checks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bounding Volume Reference",
+        "url": "https://en.wikipedia.org/wiki/Bounding_volume"
+      }
+    ]
+  },
+  "raycasting-line-segments": {
+    "description": "Raycasting projects an origin and direction through the scene to find the closest intersecting collider or mesh triangle. Games rely on raycasts and sphere-casts for hitscan weapons, ground-height grounding, line-of-sight visibility checks, and mouse-cursor object picking.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Ray Casting on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ray_casting"
+      }
+    ]
+  },
+  "separating-axis-theorem-sat": {
+    "description": "The Separating Axis Theorem states that two convex polygons or polyhedra do not collide if there exists an axis onto which their projections do not overlap. Testing candidate face normals and edge cross products yields both intersection status and the minimum translation vector needed to resolve penetration.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hyperplane Separation Theorem",
+        "url": "https://en.wikipedia.org/wiki/Hyperplane_separation_theorem"
+      }
+    ]
+  },
+  "rigid-body-simulation": {
+    "description": "Rigid body simulation models solid objects that translate and rotate without deforming, tracking mass, inertia tensors, linear velocity, and angular momentum. Iterative impulse solvers resolve stacked contacts and joints like hinges or ragdolls stably each physics tick.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Rigid Body Dynamics on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Rigid_body_dynamics"
+      },
+      {
+        "kind": "official",
+        "title": "Jolt Physics Repository",
+        "url": "https://github.com/jrouwe/joltphysics"
+      }
+    ]
+  },
+  "kinematics-velocity-acceleration-drag": {
+    "description": "Kinematics describes motion through position, velocity, and acceleration without simulating mass or external forces directly. Adding air drag, terminal velocity, and snappy acceleration curves lets platformer and arcade controllers feel responsive rather than floaty.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Rigid Body Dynamics",
+        "url": "https://en.wikipedia.org/wiki/Rigid_body_dynamics"
+      }
+    ]
+  },
+  "newtonian-laws-forces": {
+    "description": "Accumulating forces such as gravity, thrust, springs, and buoyancy and dividing by mass produces acceleration via F = ma each simulation step. Clearing force accumulators after integration keeps continuous forces distinct from instantaneous impacts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Rigid Body Dynamics",
+        "url": "https://en.wikipedia.org/wiki/Rigid_body_dynamics"
+      }
+    ]
+  },
+  "impulse-elastic-inelastic-collisions": {
+    "description": "Impulses apply instantaneous velocity changes when bodies collide, scaled by inverse mass and the coefficient of restitution. Elastic impacts conserve kinetic energy for bouncy projectiles, while inelastic impacts absorb energy so crates and debris settle quickly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Rigid Body Dynamics",
+        "url": "https://en.wikipedia.org/wiki/Rigid_body_dynamics"
+      },
+      {
+        "kind": "official",
+        "title": "Box2D Official Repository",
+        "url": "https://github.com/erincatto/box2d"
+      }
+    ]
+  },
+  "friction-restitution-gravity": {
+    "description": "Static friction keeps resting objects from sliding down gentle slopes until tangential force exceeds a threshold, while dynamic friction slows sliding surfaces. Tuning gravity scale, restitution (bounciness), and per-material friction pairs shapes how characters and vehicles handle different terrain.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Box2D Physics Engine",
+        "url": "https://github.com/erincatto/box2d"
+      }
+    ]
+  },
+  "verlet-integration-euler-methods": {
+    "description": "Explicit Euler integration is simple but injects energy and destabilizes springs at large timesteps, whereas semi-implicit (symplectic) Euler updates velocity before position for far better stability. Verlet integration infers velocity from previous positions, making it ideal for ropes, cloth, and distance constraints.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Verlet Integration on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Verlet_integration"
+      }
+    ]
+  },
+  "physics-engines": {
+    "description": "Production physics engines handle spatial trees, sleeping islands, convex hull collisions, raycasts, and multithreaded constraint solvers out of the box. Knowing how to configure collision layers, sub-stepping, and kinematic bodies lets you leverage them without fighting simulation jitter.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Box2D on GitHub",
+        "url": "https://github.com/erincatto/box2d"
+      },
+      {
+        "kind": "official",
+        "title": "Jolt Physics on GitHub",
+        "url": "https://github.com/jrouwe/joltphysics"
+      }
+    ]
+  },
+  "physx-chaos-physics-unreal": {
+    "description": "NVIDIA PhysX powers Unity's built-in 3D physics and many custom engines, while Unreal Engine 5 uses Epic's Chaos Physics for rigid bodies, vehicles, cloth, and real-time fracture destruction. Both support async scene queries, collision channels, and networked physics replication.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unreal Engine 5 Documentation",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-documentation"
+      }
+    ]
+  },
+  "box2d-2d-standard": {
+    "description": "Box2D is the industry-standard open-source 2D rigid-body physics engine integrated into Unity, Godot extensions, and countless indie titles. It provides swept continuous collision detection, polygon and capsule fixtures, joints, and deterministic island solving.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Box2D Official Repository",
+        "url": "https://github.com/erincatto/box2d"
+      }
+    ]
+  },
+  "jolt-physics-bullet": {
+    "description": "Jolt Physics is a modern, multicore-friendly C++ 3D physics engine built for AAA scale and adopted as an option in Godot 4, offering strong determinism and thread-safe queries. Bullet remains a widely used open-source alternative across robotics, VFX, and custom game engines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Jolt Physics Official Repository",
+        "url": "https://github.com/jrouwe/joltphysics"
+      }
+    ]
+  },
+  "choose-your-game-engine": {
+    "description": "Selecting a game engine depends on target platforms, team size, licensing terms, and whether your project is 2D, mobile, or high-end 3D. Evaluating asset pipelines, source access, and community plugins upfront prevents costly mid-production migrations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Documentation",
+        "url": "https://docs.unity.com/en-us"
+      },
+      {
+        "kind": "official",
+        "title": "Godot Documentation",
+        "url": "https://docs.godotengine.org/"
+      }
+    ]
+  },
+  "unreal-engine-aaa-high-fidelity": {
+    "description": "Unreal Engine excels at photorealistic 3D visuals, open-world streaming, and console-ready multiplayer frameworks backed by full C++ source access. Studios rely on its Sequencer cinematics, Niagara VFX, and built-in profiling suite to ship large-scale titles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unreal Engine 5 Documentation",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-documentation"
+      }
+    ]
+  },
+  "unreal-engine-5-c-blueprints": {
+    "description": "Unreal Engine 5 pairs C++ for performance-critical systems and base classes with Blueprints visual scripting for rapid prototyping, UI wiring, and designer-authored level events. Exposing UPROPERTY and UFUNCTION macros bridges both worlds cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Blueprints Visual Scripting in Unreal Engine",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine"
+      }
+    ]
+  },
+  "nanite-virtualized-geometry": {
+    "description": "Nanite is Unreal Engine 5's virtualized micropolygon geometry system that streams and renders film-quality meshes at pixel-scale detail automatically. It replaces manual static-mesh LOD chains with cluster-based hierarchical culling and software rasterization.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Nanite Virtualized Geometry Docs",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine"
+      }
+    ]
+  },
+  "lumen-real-time-global-illumination": {
+    "description": "Lumen computes dynamic diffuse global illumination and specular reflections in real time without pre-baked lightmaps. Artists can move lights, open doors, or change time of day and immediately see realistic bounce lighting across large scenes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Lumen Global Illumination Docs",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine"
+      }
+    ]
+  },
+  "gameplay-ability-system-gas": {
+    "description": "Unreal's Gameplay Ability System provides a modular, network-replicated framework for skills, cooldowns, attributes, buffs, and gameplay tags. Built-in client prediction and rollback make it a standard choice for action RPGs, MOBAs, and competitive shooters.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GASDocumentation Community Guide",
+        "url": "https://github.com/tranek/GASDocumentation"
+      }
+    ]
+  },
+  "mass-entity-ecs": {
+    "description": "Mass Entity is Unreal Engine 5's data-oriented Entity Component System designed to simulate tens of thousands of background crowds, traffic vehicles, and ambient actors efficiently. It organizes fragments into contiguous archetypes processed in parallel across worker threads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unreal Engine 5 Documentation",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-documentation"
+      }
+    ]
+  },
+  "unity-indie-mobile-2d-3d": {
+    "description": "Unity targets mobile, desktop, WebGL, XR, and consoles from a unified C# editor with a mature 2D and 3D toolset. Its fast iteration loop, extensive Asset Store ecosystem, and flexible Scriptable Render Pipelines make it a staple for indie and mid-size studios.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Documentation",
+        "url": "https://docs.unity.com/en-us"
+      }
+    ]
+  },
+  "unity-engine-c-ecosystem": {
+    "description": "Unity's C# ecosystem combines Package Manager modules, custom editor inspectors, IL2CPP AOT compilation, and cross-platform build profiles. Organizing gameplay code into Assembly Definitions speeds up domain reloads and enforces clean module boundaries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Engine Manual",
+        "url": "https://docs.unity.com/en-us"
+      }
+    ]
+  },
+  "universal-hd-render-pipeline-urp-hdrp": {
+    "description": "Unity's Universal Render Pipeline (URP) scales smoothly across mobile, VR, and desktop hardware with customizable renderer features, while the High Definition Render Pipeline (HDRP) targets high-end PCs and consoles with physically based lighting and volumetric effects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Universal Render Pipeline Introduction",
+        "url": "https://docs.unity.com/en-us/engine/6000.7/manual/render-pipelines/universal-render-pipeline/urp-introduction"
+      }
+    ]
+  },
+  "unity-dots-entities-jobs-burst": {
+    "description": "Unity's Data-Oriented Technology Stack pairs the Entities ECS architecture with the C# Job System for safe multithreading and the Burst compiler for LLVM-backed SIMD machine code. DOTS enables huge unit counts and deterministic simulations without managed GC spikes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Entities Package Manual",
+        "url": "https://docs.unity3d.com/Packages/com.unity.entities@1.0/manual/index.html"
+      }
+    ]
+  },
+  "prefab-workflows-scene-management": {
+    "description": "Prefabs and prefab variants let Unity teams compose reusable hierarchies of meshes, scripts, and audio while propagating base changes safely across levels. Additive scene loading splits large worlds into modular lighting, UI, and environment chunks for cleaner collaboration.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unity Addressables Package Manual",
+        "url": "https://docs.unity3d.com/Packages/com.unity.addressables@latest/"
+      }
+    ]
+  },
+  "godot-open-source-rising-star": {
+    "description": "Godot is an MIT-licensed, lightweight 2D and 3D game engine with zero royalties and a compact editor that launches in seconds. Its dedicated 2D pixel-coordinate renderer and clean scene composition model have made it a favorite among indie studios.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Godot Engine Official Documentation",
+        "url": "https://docs.godotengine.org/"
+      }
+    ]
+  },
+  "godot-4-gdscript-c": {
+    "description": "Godot 4 combines an overhauled GDScript 2.0 with typed arrays and lambdas alongside .NET C# support and GDExtension for native C++ or Rust plugins. Developers can mix fast-iterating GDScript scenes with compiled native libraries where performance demands it.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GDScript Basics in Godot",
+        "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html"
+      }
+    ]
+  },
+  "node-tree-scene-architecture": {
+    "description": "Godot structures every level, character, and UI panel as a tree of specialized nodes that communicate upward via signals and downward via direct method calls. Any subtree can be saved as a reusable scene and instanced inside other scenes, replacing rigid prefab systems.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Godot Engine Documentation",
+        "url": "https://docs.godotengine.org/"
+      }
+    ]
+  },
+  "lightweight-100-free-open-source": {
+    "description": "Open-source licensing eliminates per-seat fees, runtime royalties, and closed-source black boxes when debugging engine crashes or porting to new hardware. Teams can inspect the renderer, patch bugs directly, and archive builds indefinitely without vendor lock-in.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Bevy Open-Source Engine",
+        "url": "https://bevy.org/"
+      }
+    ]
+  },
+  "vulkan-based-rendering": {
+    "description": "Godot 4 introduced Forward+ and Mobile rendering backends built on Vulkan and Metal, enabling clustered lighting, volumetric fog, SDFGI, and compute shaders. A Compatibility OpenGL backend remains available for older GPUs and WebGL browser exports.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vulkan Tutorial",
+        "url": "https://vulkan-tutorial.com/"
+      }
+    ]
+  },
+  "low-level-frameworks": {
+    "description": "Low-level frameworks give you window creation, input polling, audio mixing, and GPU access without imposing an editor or scene graph. Building a game on a framework teaches engine architecture firsthand and keeps binary sizes minimal.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SDL Official Wiki",
+        "url": "https://wiki.libsdl.org/"
+      },
+      {
+        "kind": "official",
+        "title": "raylib Repository",
+        "url": "https://github.com/raysan5/raylib"
+      }
+    ]
+  },
+  "sdl-simple-directmedia-layer": {
+    "description": "SDL is a battle-tested C library that abstracts OS windows, gamepads, audio devices, and 2D/GPU contexts across Windows, macOS, Linux, consoles, and mobile. Valve and countless indie engines rely on SDL for reliable controller mappings and cross-platform event loops.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SDL Documentation Wiki",
+        "url": "https://wiki.libsdl.org/"
+      }
+    ]
+  },
+  "raylib-educational-c-c": {
+    "description": "raylib is a zero-dependency C library with bindings in dozens of languages that lets you open a window and draw 2D sprites or 3D models in a few dozen lines of code. Its straightforward immediate-style API makes it ideal for learning graphics fundamentals and rapid game jams.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "raylib on GitHub",
+        "url": "https://github.com/raysan5/raylib"
+      }
+    ]
+  },
+  "monogame-fna-c-framework": {
+    "description": "MonoGame and FNA are open-source C# reimplementations of Microsoft's XNA framework that power acclaimed 2D indie titles like Celeste and Stardew Valley. They provide a clean Update/Draw loop, content pipeline, and cross-platform graphics wrappers without editor bloat.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MonoGame Documentation",
+        "url": "https://docs.monogame.net/"
+      }
+    ]
+  },
+  "bevy-rust-ecs-engine": {
+    "description": "Bevy is a refreshingly modular Rust engine where every subsystem—rendering, input, audio, and UI—is implemented as plugins over a parallel Entity Component System. Its trait-based queries automatically schedule non-conflicting systems across all CPU cores.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Bevy Engine Official Site",
+        "url": "https://bevy.org/"
+      }
+    ]
+  },
+  "graphics-pipeline-shaders": {
+    "description": "The modern GPU graphics pipeline transforms 3D triangle meshes and textures into shaded screen pixels through a sequence of programmable shader stages and fixed-function hardware units. Understanding each stage lets you author custom visual effects and diagnose rendering bottlenecks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vulkan Tutorial Pipeline Overview",
+        "url": "https://vulkan-tutorial.com/"
+      },
+      {
+        "kind": "official",
+        "title": "Khronos OpenGL Overview",
+        "url": "https://www.khronos.org/opengl/"
+      }
+    ]
+  },
+  "render-pipeline-stages": {
+    "description": "A standard rasterization pipeline moves data through input assembly, vertex shading, primitive clipping, rasterization, fragment shading, and depth/blend output merger passes. Knowing which stages are programmable versus fixed-function clarifies where to place lighting and culling math.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vulkan Graphics Pipeline Tutorial",
+        "url": "https://vulkan-tutorial.com/"
+      }
+    ]
+  },
+  "vertex-specification-buffers-vbo-vao-ebo": {
+    "description": "Vertex Buffer Objects (VBOs) store raw positions, normals, and UVs in GPU memory, Element Buffer Objects (EBOs) index shared vertices to avoid duplication, and Vertex Array Objects (VAOs) record attribute layouts. Packing vertex attributes tightly reduces memory bandwidth during draw calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Khronos OpenGL Reference",
+        "url": "https://www.khronos.org/opengl/"
+      }
+    ]
+  },
+  "vertex-shader-transforms-projections": {
+    "description": "The vertex shader runs once per mesh vertex on the GPU, multiplying local positions by model, view, and projection matrices to output clip-space coordinates. It also handles skeletal skinning, wind foliage sway, and passing interpolated normals or UVs to the fragment stage.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OpenGL Shading Language on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/OpenGL_Shading_Language"
+      }
+    ]
+  },
+  "rasterization-triangle-interpolation": {
+    "description": "Rasterization converts projected clip-space triangles into discrete pixel fragments covered by each primitive. Hardware interpolators compute perspective-correct barycentric weights across every triangle to smoothly blend UVs, vertex colors, and normals for each fragment.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vulkan Tutorial",
+        "url": "https://vulkan-tutorial.com/"
+      }
+    ]
+  },
+  "fragment-pixel-shader-colors-textures": {
+    "description": "The fragment (or pixel) shader executes for every covered screen sample to sample textures, evaluate surface lighting equations, and emit the final RGBA color. Keeping branch divergence low and minimizing dependent texture reads keeps fragment-bound scenes running smoothly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OpenGL Shading Language on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/OpenGL_Shading_Language"
+      }
+    ]
+  },
+  "depth-buffering-stencil-buffer-blending": {
+    "description": "The depth (Z) buffer discards occluded fragments so closer opaque geometry renders cleanly without manual sorting, while the stencil buffer masks portals, outlines, and mirrors. Alpha blending combines transparent surfaces with the framebuffer, requiring back-to-front sorting for accurate layering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Khronos OpenGL Overview",
+        "url": "https://www.khronos.org/opengl/"
+      }
+    ]
+  },
+  "shader-languages": {
+    "description": "Shader languages are C-like, vector-native languages built for massively parallel SIMD execution on GPUs, offering built-in types like float4 and matrix intrinsics. Most cross-platform engines author shaders once and cross-compile them via SPIR-V to HLSL, GLSL, or Metal.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "HLSL Overview on Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl"
+      },
+      {
+        "kind": "article",
+        "title": "OpenGL Shading Language Reference",
+        "url": "https://en.wikipedia.org/wiki/OpenGL_Shading_Language"
+      }
+    ]
+  },
+  "hlsl-directx-unreal": {
+    "description": "High-Level Shader Language (HLSL) is Microsoft's native shading language for Direct3D 11 and 12, and also serves as the underlying shader language for Unity and Unreal Engine. Modern Shader Model 6 compiles HLSL through DXC to DXIL or SPIR-V bytecode.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "HLSL Reference on Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-reference"
+      },
+      {
+        "kind": "docs",
+        "title": "HLSL Programming Guide",
+        "url": "https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl"
+      }
+    ]
+  },
+  "glsl-opengl-vulkan": {
+    "description": "OpenGL Shading Language (GLSL) drives OpenGL, WebGL, and many Vulkan pipelines where offline compilers translate GLSL source into portable SPIR-V binary modules. Its explicit layout qualifiers map vertex inputs, uniform buffers, and texture samplers directly to pipeline bindings.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OpenGL Shading Language on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/OpenGL_Shading_Language"
+      }
+    ]
+  },
+  "shader-graph-material-editor-visual-shaders": {
+    "description": "Node-based editors like Unity Shader Graph and Unreal's Material Editor let technical artists wire texture samplers, math nodes, and lighting inputs visually with instant live previews. They compile graphs into engine-compatible HLSL while exposing material parameters to level designers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Shader Graph Manual",
+        "url": "https://docs.unity3d.com/Packages/com.unity.shadergraph@latest/"
+      }
+    ]
+  },
+  "low-level-graphics-apis": {
+    "description": "Explicit low-level APIs like DirectX 12, Vulkan, and Metal expose command buffers, pipeline state objects, and memory barriers directly to engine programmers. They reduce CPU driver overhead and enable multithreaded command recording at the cost of significantly more boilerplate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vulkan Tutorial",
+        "url": "https://vulkan-tutorial.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Metal API Overview",
+        "url": "https://en.wikipedia.org/wiki/Metal_(API)"
+      }
+    ]
+  },
+  "directx-12-d3d11-windows-xbox": {
+    "description": "Direct3D 11 provides a mature, driver-managed rendering API for Windows, while DirectX 12 exposes explicit GPU queues, descriptor heaps, mesh shaders, and DirectX Raytracing (DXR) across Windows PC and Xbox consoles. PIX integrates deeply with DirectX 12 for frame timing and shader debugging.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DirectX 12 Overview on Microsoft Support",
+        "url": "https://support.microsoft.com/en-us/windows/hardware/display-graphics/directx-12-for-windows-subsystems"
+      },
+      {
+        "kind": "docs",
+        "title": "HLSL Reference for Direct3D",
+        "url": "https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-reference"
+      }
+    ]
+  },
+  "vulkan-cross-platform-modern": {
+    "description": "Vulkan is Khronos Group's cross-platform, explicit graphics and compute API targeting Windows, Linux, Android, and Apple devices via MoltenVK. It gives engines deterministic control over synchronization, descriptor sets, and swapchains with minimal driver overhead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vulkan Tutorial",
+        "url": "https://vulkan-tutorial.com/"
+      }
+    ]
+  },
+  "metal-apple-platforms": {
+    "description": "Metal is Apple's low-overhead graphics and compute API for iOS, iPadOS, macOS, and visionOS, pairing a concise object-oriented host API with the C++-based Metal Shading Language. Its tight integration with Apple Silicon tile-based deferred GPUs enables high efficiency on mobile and Mac hardware.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Metal API Overview on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Metal_(API)"
+      }
+    ]
+  },
+  "opengl-webgl-webgpu": {
+    "description": "OpenGL and WebGL remain approachable state-machine APIs for learning graphics and supporting legacy browsers, while WebGPU brings modern explicit command buffers and compute shaders to the web. WebGPU maps cleanly onto Vulkan, Metal, and DirectX 12 backends.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN WebGPU API Documentation",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API"
+      },
+      {
+        "kind": "official",
+        "title": "Khronos OpenGL Portal",
+        "url": "https://www.khronos.org/opengl/"
+      }
+    ]
+  },
+  "lighting-material-models": {
+    "description": "Lighting and material models approximate how photons bounce off rough, metallic, and translucent surfaces under direct and indirect illumination. Balancing physical plausibility with real-time frame budgets defines a game's visual identity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Physically Based Rendering Guide",
+        "url": "https://blog.chaos.com/what-is-pbr-physically-based-rendering-a-complete-guide"
+      },
+      {
+        "kind": "article",
+        "title": "Physically Based Rendering on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Physically_based_rendering"
+      }
+    ]
+  },
+  "pbr-albedo-roughness-metallic-normal": {
+    "description": "Physically Based Rendering uses energy-conserving microfacet BRDFs driven by standardized texture maps: albedo for base color, metallic for conductor vs. dielectric response, roughness for specular spread, and normal maps for micro-surface detail. Assets authored in PBR look consistent across any lighting setup.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Physically Based Rendering on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Physically_based_rendering"
+      },
+      {
+        "kind": "article",
+        "title": "What Is PBR? Complete Guide",
+        "url": "https://blog.chaos.com/what-is-pbr-physically-based-rendering-a-complete-guide"
+      }
+    ]
+  },
+  "lighting-ambient-directional-point-spot": {
+    "description": "Real-time scenes combine directional lights for distant sunlight, point lights for omnidirectional bulbs with inverse-square falloff, spotlights for focused cones, and ambient or image-based environment probes to fill dark shadows. Deferred and clustered forward renderers scale to dozens of active local lights.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lumen Real-Time Lighting in Unreal",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine"
+      }
+    ]
+  },
+  "shadow-mapping-cascaded-shadow-maps": {
+    "description": "Shadow mapping renders scene depth from a light's perspective into a texture, then compares each shaded fragment's depth against that map to determine occlusion. Cascaded Shadow Maps split the camera frustum into multiple depth slices so nearby shadows stay crisp while distant terrain still casts shadows.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Shadow Mapping on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Shadow_mapping"
+      }
+    ]
+  },
+  "post-processing-bloom-tonemapping-ssao": {
+    "description": "Post-processing passes operate on the rendered HDR framebuffer before display: bloom blurs bright highlights, ACES or Filmic tonemapping compresses HDR values into monitor SDR/HDR ranges, and Screen-Space Ambient Occlusion (SSAO) darkens tight geometric crevices.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Universal Render Pipeline Overview",
+        "url": "https://docs.unity.com/en-us/engine/6000.7/manual/render-pipelines/universal-render-pipeline/urp-introduction"
+      }
+    ]
+  },
+  "2d-graphics-asset-art-pipelines": {
+    "description": "Art pipelines define how sprites, tilemaps, 3D meshes, textures, and animations move cleanly from authoring tools into engine-ready formats with consistent scale and compression. Automated import presets prevent blurry textures, broken pivot points, and bloated build sizes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Aseprite Sprite Editor on GitHub",
+        "url": "https://github.com/aseprite/aseprite"
+      },
+      {
+        "kind": "article",
+        "title": "Blender 3D Creation Suite",
+        "url": "https://en.wikipedia.org/wiki/Blender_(software)"
+      }
+    ]
+  },
+  "2d-rendering-techniques": {
+    "description": "2D rendering layers textured quads with orthographic cameras, pixel-snapping, sorting layers, and 2D normal-mapped lighting. Batching sprites that share a texture atlas minimizes GPU state changes and keeps thousands of particles running effortlessly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Aseprite Sprite Tool",
+        "url": "https://github.com/aseprite/aseprite"
+      }
+    ]
+  },
+  "sprite-sheets-texture-atlases": {
+    "description": "Sprite sheets and texture atlases pack multiple animation frames or UI icons into a single larger texture, allowing the GPU to draw many sprites in one batched draw call. Adding 1–2 pixels of edge padding prevents texture bleeding during bilinear filtering or mipmapping.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Aseprite Sprite Sheet Exporter",
+        "url": "https://github.com/aseprite/aseprite"
+      }
+    ]
+  },
+  "tilemaps-autotiling-rules": {
+    "description": "Tilemaps construct large 2D levels on a regular grid from a compact tileset texture, saving memory and simplifying collision generation. Autotiling rules inspect each cell's neighboring bitmask to automatically pick matching corners, edges, and transitions as designers paint levels.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Godot Engine 2D Documentation",
+        "url": "https://docs.godotengine.org/"
+      }
+    ]
+  },
+  "2d-skeletal-animation-spine-dragonbones": {
+    "description": "2D skeletal animation rigs modular body-part sprites onto hierarchical bones with mesh deformation, inverse kinematics, and smooth pose blending. Compared to hand-drawn frame-by-frame sprites, tools like Spine and DragonBones slash texture memory and simplify equipment swaps.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Blender 2D and Rigging Overview",
+        "url": "https://en.wikipedia.org/wiki/Blender_(software)"
+      }
+    ]
+  },
+  "parallax-scrolling-layers": {
+    "description": "Parallax scrolling moves distant background layers—such as mountains, clouds, and city skylines—more slowly than the foreground camera to create an immediate illusion of 3D depth in 2D games. Repeating seamless textures or looping chunks keeps memory usage flat across wide stages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MonoGame 2D Rendering Docs",
+        "url": "https://docs.monogame.net/"
+      }
+    ]
+  },
+  "3d-asset-pipelines": {
+    "description": "A reliable 3D asset pipeline standardizes unit scale, axis orientation, naming conventions, glTF/FBX export settings, and texture channel packing between tools like Blender and the target engine. Automating LOD generation and lightmap UVs on import saves artists hours per asset.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Blender Software Overview",
+        "url": "https://en.wikipedia.org/wiki/Blender_(software)"
+      }
+    ]
+  },
+  "mesh-topology-quads-vs-tris": {
+    "description": "GPUs always rasterize triangles, so every exported 3D mesh is triangulated at render time, yet artists model with clean quad loops so subdivision surfaces and bending character joints deform without pinching. Controlling silhouette edge density while keeping flat surfaces lean maximizes visual quality per vertex.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Blender 3D Modeling Overview",
+        "url": "https://en.wikipedia.org/wiki/Blender_(software)"
+      }
+    ]
+  },
+  "uv-unwrapping-texture-coordinates": {
+    "description": "UV unwrapping flattens a 3D mesh surface onto a 2D (0 to 1) coordinate grid so 2D albedo, roughness, and normal textures map onto polygons without stretching. Consistent texel density and hidden UV seams keep nearby props visually cohesive.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Physically Based Rendering Texture Maps",
+        "url": "https://blog.chaos.com/what-is-pbr-physically-based-rendering-a-complete-guide"
+      }
+    ]
+  },
+  "lod-level-of-detail-systems": {
+    "description": "Level of Detail (LOD) systems swap high-polygon foreground meshes for progressively simpler models or billboard impostors as distance from the camera grows. Reducing sub-pixel triangles cuts vertex shading work and eliminates shimmering aliasing across open environments.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Level of Detail on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Level_of_detail_(computer_graphics)"
+      }
+    ]
+  },
+  "rigging-skinning-skeletal-hierarchies": {
+    "description": "Rigging constructs an articulated hierarchy of bones and constraints inside a 3D character, while skinning assigns per-vertex bone weights so the mesh deforms smoothly as bones rotate. Blending animation clips and applying inverse kinematics keeps feet planted cleanly on uneven terrain.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Blender Rigging and Animation",
+        "url": "https://en.wikipedia.org/wiki/Blender_(software)"
+      }
+    ]
+  },
+  "core-game-loop-system-architecture": {
+    "description": "Game architecture coordinates input polling, fixed-step simulation, AI updates, audio, and rendering inside a continuous real-time loop without tangling subsystems together. Clean architectural boundaries keep large projects testable and adaptable as mechanics evolve.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Game Programming Patterns",
+        "url": "https://gameprogrammingpatterns.com/"
+      }
+    ]
+  },
+  "entity-component-system-ecs": {
+    "description": "Entity Component System (ECS) separates identity (lightweight entity IDs), state (plain data components), and behavior (systems iterating over matching component tuples). By favoring composition over deep inheritance trees, ECS makes adding hybrid entity behaviors straightforward and cache-friendly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Entity Component System on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Entity_component_system"
+      },
+      {
+        "kind": "official",
+        "title": "Unity Entities ECS Manual",
+        "url": "https://docs.unity3d.com/Packages/com.unity.entities@1.0/manual/index.html"
+      }
+    ]
+  },
+  "data-oriented-components-archetype-sparse-sets": {
+    "description": "Archetype ECS storage groups entities with identical component signatures into contiguous memory chunks for maximum linear iteration speed, while sparse-set storage allows faster structural add/remove operations at slightly higher indirection. Choosing between them depends on how often entities mutate components.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unity Entities Archetype Manual",
+        "url": "https://docs.unity3d.com/Packages/com.unity.entities@1.0/manual/index.html"
+      },
+      {
+        "kind": "article",
+        "title": "Entity Component System Storage",
+        "url": "https://en.wikipedia.org/wiki/Entity_component_system"
+      }
+    ]
+  },
+  "system-execution-scheduling-dependencies": {
+    "description": "An ECS scheduler inspects each system's read and write component access to determine safe execution order—ensuring input runs before movement, physics runs before collision events, and independent systems run concurrently across worker threads without race conditions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Bevy Parallel ECS Engine",
+        "url": "https://bevy.org/"
+      }
+    ]
+  },
+  "traditional-oop-vs-ecs-performance": {
+    "description": "Traditional OOP game objects bundle logic and disparate data together on the heap, which is intuitive for small scenes but causes virtual-call overhead and cache misses at scale. ECS excels when updating thousands of homogeneous entities, though hybrid architectures often keep OOP for high-level UI or unique managers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Entity Component System on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Entity_component_system"
+      }
+    ]
+  },
+  "the-game-loop": {
+    "description": "The game loop continuously polls player input, advances the world simulation, and submits draw commands to the GPU dozens of times per second. Decoupling simulation time from variable display refresh rates ensures gameplay runs identically on 60 Hz and 240 Hz monitors.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Game Loop in Game Programming Patterns",
+        "url": "https://gameprogrammingpatterns.com/"
+      }
+    ]
+  },
+  "fixed-timestep-for-physics-simulation": {
+    "description": "Running physics and core gameplay logic at a constant fixed delta (such as 1/60 s) prevents tunneling, spring explosions, and inconsistent jump heights across machines with different frame rates. It also lays the foundation for deterministic replays and networked rollback.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Glenn Fiedler Game Networking & Loop Projects",
+        "url": "https://github.com/gafferongames"
+      }
+    ]
+  },
+  "variable-timestep-for-rendering": {
+    "description": "Rendering runs as fast as the GPU and display VSync allow, using variable frame durations to drive smooth camera motion, particle visuals, and UI animations. Clamping maximum frame delta prevents massive simulation jumps when a window is dragged or paused in a debugger.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SDL Event and Render Loop Wiki",
+        "url": "https://wiki.libsdl.org/"
+      }
+    ]
+  },
+  "frame-interpolation-state-accumulator": {
+    "description": "A time accumulator stores leftover frame time and drains it in fixed physics steps, leaving a fractional remainder alpha between 0 and 1. Interpolating rendered transforms between the previous and current physics states using alpha eliminates visual stutter on high-refresh-rate displays.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Glenn Fiedler Networking & Simulation Repositories",
+        "url": "https://github.com/gafferongames"
+      }
+    ]
+  },
+  "tick-rate-delta-time": {
+    "description": "Tick rate defines how many simulation updates occur per second (for example, 60 Hz or 128 Hz in competitive shooters), while delta time measures the elapsed seconds since the previous frame. Multiplying movement velocities by delta time keeps speeds consistent in units per second.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unity Netcode Documentation",
+        "url": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@latest/"
+      }
+    ]
+  },
+  "essential-game-patterns": {
+    "description": "Proven game programming patterns—including Object Pools, Command, Observer, and State—solve recurring problems like allocation spikes, tangled dependencies, and complex character transitions. Applying them pragmatically keeps gameplay code modular without over-engineering simple mechanics.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Game Programming Patterns",
+        "url": "https://gameprogrammingpatterns.com/"
+      }
+    ]
+  },
+  "object-pooling-bullet-particle-reuse": {
+    "description": "Object pooling pre-allocates a fixed bank of projectiles, particles, or enemies at level start and recycles inactive instances instead of calling new/delete or Instantiate/Destroy mid-combat. Eliminating runtime allocations prevents garbage collection hitches and heap fragmentation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Object Pool Pattern on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Object_pool_pattern"
+      }
+    ]
+  },
+  "command-pattern-undo-redo-replays": {
+    "description": "The Command pattern encapsulates player inputs or editor actions as self-contained objects with execute and undo methods. Storing streams of commands powers level-editor undo stacks, input remapping, AI control reuse, and lightweight deterministic match replays.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Game Programming Patterns",
+        "url": "https://gameprogrammingpatterns.com/"
+      }
+    ]
+  },
+  "observer-event-bus-decoupled-messaging": {
+    "description": "Observers and event buses let gameplay systems broadcast occurrences—such as EnemyDefeated or HealthChanged—without hard-coding references to UI bars, audio managers, or achievement trackers. Careful listener unsubscription prevents memory leaks when scenes unload.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Godot Signals and Node Architecture",
+        "url": "https://docs.godotengine.org/"
+      }
+    ]
+  },
+  "state-pattern-player-states-game-states": {
+    "description": "The State pattern isolates behavior for mutually exclusive modes—like Idle, Jumping, WallSliding, or Paused—into dedicated state classes with explicit enter, update, and exit hooks. Replacing sprawling boolean flags with clean state transitions eliminates impossible animation or input bugs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Game Programming Patterns",
+        "url": "https://gameprogrammingpatterns.com/"
+      }
+    ]
+  },
+  "service-locator-singleton-caveats": {
+    "description": "Singletons offer convenient global access to audio or save managers, but they hide dependencies, complicate unit testing, and cause initialization-order bugs. Service Locators or explicit dependency injection preserve global reach while allowing mock or null implementations during testing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MonoGame Architecture Docs",
+        "url": "https://docs.monogame.net/"
+      }
+    ]
+  },
+  "asset-management-serialization": {
+    "description": "Asset management and serialization control how levels, textures, audio banks, and player save files are packed, streamed into RAM on demand, and persisted reliably across patches. Strong versioning and memory-unloading policies prevent crashes on memory-constrained consoles and mobile devices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Addressables Manual",
+        "url": "https://docs.unity3d.com/Packages/com.unity.addressables@latest/"
+      }
+    ]
+  },
+  "game-state-serialization": {
+    "description": "Game state serialization converts live in-memory structs—player inventory, world flags, and entity transforms—into structured JSON, MessagePack, or compact binary formats. Including a schema version header lets future updates migrate older player data cleanly without corrupting progress.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Glenn Fiedler Serialization Libraries",
+        "url": "https://github.com/gafferongames"
+      }
+    ]
+  },
+  "save-state-game-slot-serialization": {
+    "description": "Save-slot systems write player progress atomically—typically to a temporary file before renaming over the target slot—so a sudden power loss or crash never leaves a half-written corrupted save. Separating user settings from per-slot campaign data also simplifies cloud sync.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Steamworks Partner Services",
+        "url": "https://partner.steamgames.com/steamdirect"
+      }
+    ]
+  },
+  "checksums-save-file-tamper-protection": {
+    "description": "Appending CRC32 or SHA-256 checksums detects bit-rot and truncated writes when loading local save files, allowing the game to fall back to a backup slot gracefully. For competitive or economy-driven games, authenticated HMACs or server-authoritative storage prevent trivial local save editing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Steamworks Partner Program",
+        "url": "https://partner.steamgames.com/steamdirect"
+      }
+    ]
+  },
+  "asset-streaming-management": {
+    "description": "Asset streaming loads textures, meshes, and audio banks incrementally in the background rather than stalling on long loading screens. Reference counting ensures shared assets stay resident while needed and release VRAM promptly once the player leaves a zone.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Addressables Documentation",
+        "url": "https://docs.unity3d.com/Packages/com.unity.addressables@latest/"
+      }
+    ]
+  },
+  "addressables-soft-object-references": {
+    "description": "Hard object references force an engine to pull every referenced mesh and sound into memory as soon as a scene loads. Unity Addressables and Unreal Soft Object References store lightweight string or GUID handles instead, letting code load heavy assets asynchronously only when required.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Addressables Package Manual",
+        "url": "https://docs.unity3d.com/Packages/com.unity.addressables@latest/"
+      }
+    ]
+  },
+  "asynchronous-asset-streaming": {
+    "description": "Asynchronous streaming reads compressed asset bundles on background I/O threads and spreads GPU texture uploads across multiple frames so the main game thread never hitches. Prioritizing assets closest to the camera keeps foreground visuals sharp during fast traversal.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Addressables Manual",
+        "url": "https://docs.unity3d.com/Packages/com.unity.addressables@latest/"
+      }
+    ]
+  },
+  "asset-bundles-memory-unloading": {
+    "description": "Asset bundles group related levels, DLC packs, or localization files for modular patching and on-demand downloads. Explicitly releasing unused bundles and verifying zero leaked references in memory profilers prevents out-of-memory crashes during long play sessions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unity Profiler Manual",
+        "url": "https://docs.unity3d.com/6000.1/Documentation/Manual/Profiler.html"
+      }
+    ]
+  },
+  "scene-streaming-level-partitioning": {
+    "description": "Open worlds divide terrain and interiors into spatial cells or World Partition grids that load and unload seamlessly as the player moves. Distant zones render lightweight HLOD proxy meshes until the player approaches within streaming range.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Level of Detail Systems",
+        "url": "https://en.wikipedia.org/wiki/Level_of_detail_(computer_graphics)"
+      }
+    ]
+  },
+  "gameplay-systems-controls": {
+    "description": "Gameplay systems translate raw button presses into responsive character motion, expressive combat mechanics, and tactile feedback. Tight iteration between controls, camera framing, and level metrics is what makes a game genuinely fun to play.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Input System Manual",
+        "url": "https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "Unity Cinemachine Documentation",
+        "url": "https://docs.unity3d.com/Packages/com.unity.cinemachine@2.3/manual/index.html"
+      }
+    ]
+  },
+  "player-controller-input-handling": {
+    "description": "A responsive player controller filters analog stick dead zones, normalizes movement vectors, and processes input on the exact frame it arrives to minimize perceived latency. Separating input sampling from movement execution makes AI takeover and network replay straightforward.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Input System Package",
+        "url": "https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/"
+      }
+    ]
+  },
+  "input-action-mapping-keyboard-mouse-gamepad": {
+    "description": "Input action mapping abstracts physical keys, mouse buttons, and controller triggers behind semantic actions like Jump, Aim, or Interact. This abstraction supports runtime rebinding, simultaneous device switching, and accessibility remapping without altering gameplay logic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Input System Manual",
+        "url": "https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "SDL Gamepad and Input Wiki",
+        "url": "https://wiki.libsdl.org/"
+      }
+    ]
+  },
+  "input-buffering-coyote-time-platformers": {
+    "description": "Input buffering remembers a jump or attack pressed a few frames early and fires it automatically the instant the character lands or finishes recovery, while coyote time grants a brief grace window to jump after running off a ledge. Together they make platformers feel fair and crisp.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unity Input System Documentation",
+        "url": "https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/"
+      }
+    ]
+  },
+  "character-controller-kinematic-vs-dynamic": {
+    "description": "Kinematic character controllers compute movement directly via sweep tests and custom slope, step-up, and snapping rules for tight, predictable control. Dynamic rigid-body controllers rely on physics forces and impulses, which interact naturally with moving platforms and explosions but require careful damping.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Jolt Physics Character & Rigid Body Engine",
+        "url": "https://github.com/jrouwe/joltphysics"
+      }
+    ]
+  },
+  "camera-systems-cinemachine-camera-shake-fov": {
+    "description": "Game cameras balance framing, obstacle avoidance via spring arms, and smooth damping so players always read upcoming hazards clearly. Tools like Cinemachine blend virtual cameras dynamically while subtle FOV kicks and trauma-based camera shake amplify speed and impacts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Cinemachine Manual",
+        "url": "https://docs.unity3d.com/Packages/com.unity.cinemachine@2.3/manual/index.html"
+      }
+    ]
+  },
+  "core-gameplay-mechanics": {
+    "description": "Core gameplay mechanics define the moment-to-moment loop of combat, traversal, resource management, and progression. Authoring stats, abilities, and encounter parameters as data-driven assets lets designers balance games rapidly without recompiling code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GASDocumentation for Gameplay Mechanics",
+        "url": "https://github.com/tranek/GASDocumentation"
+      }
+    ]
+  },
+  "health-damage-status-effects": {
+    "description": "Robust combat systems route damage through a centralized pipeline that applies armor mitigation, elemental multipliers, shields, and invulnerability frames in a deterministic order. Tag-based status effects handle stacking, refresh timers, and periodic ticks cleanly across players and enemies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unreal GASDocumentation Guide",
+        "url": "https://github.com/tranek/GASDocumentation"
+      }
+    ]
+  },
+  "inventory-item-systems": {
+    "description": "Inventory systems separate immutable item definitions (icons, rarity, max stack size) from mutable runtime item instances (durability, enchantments, slot index). Data-driven tables or ScriptableObjects keep item balancing decoupled from UI grid rendering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unity Addressables Asset Systems",
+        "url": "https://docs.unity3d.com/Packages/com.unity.addressables@latest/"
+      }
+    ]
+  },
+  "quest-dialogue-trees": {
+    "description": "Quest and dialogue trees model branching conversations, objective prerequisites, and world-state consequences as directed graphs backed by a centralized blackboard of story flags. Externalizing dialogue strings into localization tables enables voice-over pipelines and multi-language translation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Blueprints Visual Scripting Docs",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine"
+      }
+    ]
+  },
+  "ability-cooldowns-hitboxes-hurtboxes": {
+    "description": "Action and fighting games animate active hitboxes against vulnerable hurtboxes on exact frame windows so attacks match visual swings reliably. Tracking cooldowns, resource costs, and cancel windows through explicit ability timelines prevents double-triggers and desyncs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unreal GASDocumentation",
+        "url": "https://github.com/tranek/GASDocumentation"
+      }
+    ]
+  },
+  "game-feel-polish": {
+    "description": "Game feel combines responsive controls, crisp audio-visual feedback, and intentional motion curves so every jump, strike, and menu click feels weighty and gratifying. Small timing tweaks in animation anticipation and recovery often transform a prototype more than new features.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unity Cinemachine Manual",
+        "url": "https://docs.unity3d.com/Packages/com.unity.cinemachine@2.3/manual/index.html"
+      }
+    ]
+  },
+  "game-juice-screen-shake-hit-freeze-flash": {
+    "description": "Game juice amplifies player actions with layered micro-feedback: brief hit-stop freezes emphasize heavy blows, white impact flashes highlight damage frames, and damped screen shake plus directional particles sell physical force. Always provide accessibility toggles to reduce screen shake.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unity Cinemachine Camera Impulse",
+        "url": "https://docs.unity3d.com/Packages/com.unity.cinemachine@2.3/manual/index.html"
+      }
+    ]
+  },
+  "tweening-easing-animations": {
+    "description": "Tweening smoothly interpolates transforms, opacity, and UI scales over time using non-linear easing curves like ease-out-back or elastic bounce. Procedural tweens give menus, health bars, and pickup pop-ups snappy physical momentum without hand-keying animation clips.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bézier Curve Easing Reference",
+        "url": "https://en.wikipedia.org/wiki/B%C3%A9zier_curve"
+      }
+    ]
+  },
+  "ui-ux-in-games": {
+    "description": "Game UI must communicate health, objectives, and inventory state at a glance without cluttering the viewport or breaking immersion. Designing clear visual hierarchy, readable typography, and consistent control prompts across 16:9, ultrawide, and handheld screens keeps players focused on gameplay.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unreal UMG UI Designer Guide",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-ui-designer-user-guide?application_version=4.27"
+      }
+    ]
+  },
+  "game-ui-paradigms": {
+    "description": "Game interfaces span four classic paradigms—diegetic, non-diegetic, spatial, and meta—depending on whether elements exist inside the fictional world and 3D space. Matching the UI paradigm to the genre reinforces atmosphere while preserving tactical clarity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unreal UMG UI Designer User Guide",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-ui-designer-user-guide?application_version=4.27"
+      }
+    ]
+  },
+  "diegetic-ui-in-world-holograms-watch-displays": {
+    "description": "Diegetic UI embeds player information directly into the game world—such as ammo counters on a rifle, wrist watches, or cockpit holograms—so both the character and player read the same physical cues. It deepens immersion in horror, VR, and sci-fi titles while demanding careful legibility.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unreal UMG World-Space Widgets",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-ui-designer-user-guide?application_version=4.27"
+      }
+    ]
+  },
+  "non-diegetic-ui-hud-health-bars-mini-maps": {
+    "description": "Non-diegetic UI overlays health bars, minimaps, quest trackers, and hotbars directly on the screen plane outside the fictional world. It maximizes readability in fast-paced action, strategy, and RPG titles where instant numerical feedback matters most.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unreal UMG HUD Designer Guide",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-ui-designer-user-guide?application_version=4.27"
+      }
+    ]
+  },
+  "ui-implementation-systems": {
+    "description": "Modern UI implementation relies on anchor-based layout containers, data-binding patterns like MVVM, and batched vector or SDF font rendering so menus remain crisp and never trigger expensive full-canvas rebuilds every frame.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dear ImGui Repository",
+        "url": "https://github.com/ocornut/imgui"
+      }
+    ]
+  },
+  "canvas-scaling-multi-resolution-support": {
+    "description": "Canvas scaling adapts HUD margins, font sizes, and safe zones cleanly across 720p handhelds, 4K TVs, ultrawide monitors, and notched mobile phones. Anchoring panels to screen edges while scaling against a reference resolution prevents overlapping buttons and clipped text.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unreal UMG Scaling and Anchors",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-ui-designer-user-guide?application_version=4.27"
+      }
+    ]
+  },
+  "gamepad-keyboard-ui-navigation-focus": {
+    "description": "Console and PC players expect every menu, inventory grid, and dialog modal to work seamlessly with D-pad, thumbstick, and keyboard focus navigation without reaching for a mouse. Maintaining explicit focus history and dynamic button glyphs prevents soft-locked menus.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unity Input System UI Navigation",
+        "url": "https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/"
+      }
+    ]
+  },
+  "ui-toolkit-unreal-umg-imgui": {
+    "description": "Unity UI Toolkit adopts CSS-like USS styling and UXML hierarchies, Unreal UMG provides a visual widget designer with Blueprint/C++ bindings, and Dear ImGui powers fast immediate-mode debug overlays and custom engine editors. Many studios use UMG or UI Toolkit for player menus and Dear ImGui for developer tools.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dear ImGui on GitHub",
+        "url": "https://github.com/ocornut/imgui"
+      },
+      {
+        "kind": "docs",
+        "title": "Unreal UMG User Guide",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-ui-designer-user-guide?application_version=4.27"
+      }
+    ]
+  },
+  "pathfinding-spatial-navigation": {
+    "description": "Spatial navigation enables NPCs to traverse complex 3D terrain, doorways, and crowded corridors without getting stuck on corners. Production pipelines combine static navigation meshes for global route planning with local steering and collision avoidance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Recast Navigation on GitHub",
+        "url": "https://github.com/recastnavigation/recastnavigation"
+      },
+      {
+        "kind": "docs",
+        "title": "Godot NavigationServer Documentation",
+        "url": "https://docs.godotengine.org/en/latest/tutorials/navigation/navigation_using_navigationservers.html"
+      }
+    ]
+  },
+  "pathfinding-algorithms": {
+    "description": "Graph search algorithms compute shortest or lowest-cost routes across tile grids, waypoint graphs, and navigation mesh polygons. Choosing between A*, Dijkstra, or flow fields depends on whether you are routing one hero or hundreds of RTS units toward a shared target.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "A* Search Algorithm on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/A*_search_algorithm"
+      },
+      {
+        "kind": "article",
+        "title": "A* Search Algorithm Tutorial",
+        "url": "https://www.geeksforgeeks.org/dsa/a-search-algorithm/"
+      }
+    ]
+  },
+  "a-a-star-pathfinding-algorithm": {
+    "description": "A* expands the lowest-cost frontier node using f(n) = g(n) + h(n), combining exact travel cost so far with an admissible distance heuristic to the goal. It finds optimal paths dramatically faster than blind searches and supports weighted terrain costs like mud or danger zones.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "A* Search Algorithm on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/A*_search_algorithm"
+      },
+      {
+        "kind": "article",
+        "title": "A* Search Algorithm Implementation",
+        "url": "https://www.geeksforgeeks.org/dsa/a-search-algorithm/"
+      }
+    ]
+  },
+  "dijkstra-breadth-first-search": {
+    "description": "Breadth-First Search finds shortest paths on unweighted tile grids, while Dijkstra's algorithm handles variable edge weights and computes shortest distances from one source to every reachable node. Games use Dijkstra maps to generate shared flow fields for large hordes chasing a single player.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "A* and Dijkstra Comparison",
+        "url": "https://en.wikipedia.org/wiki/A*_search_algorithm"
+      }
+    ]
+  },
+  "dynamic-obstacle-avoidance-rvo-orca": {
+    "description": "Reciprocal Velocity Obstacles (RVO) and Optimal Reciprocal Collision Avoidance (ORCA) let dozens of moving agents smoothly negotiate around each other without oscillating or piling up. Each agent computes a collision-free velocity cone assuming neighbors share half the avoidance effort.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Recast & Detour Crowd Avoidance",
+        "url": "https://github.com/recastnavigation/recastnavigation"
+      },
+      {
+        "kind": "docs",
+        "title": "Godot NavigationServer Avoidance",
+        "url": "https://docs.godotengine.org/en/latest/tutorials/navigation/navigation_using_navigationservers.html"
+      }
+    ]
+  },
+  "navmesh-steering": {
+    "description": "NavMesh steering turns a coarse sequence of walkable polygons into smooth, natural agent movement via funnel string-pulling and local steering forces. Separating path planning from movement execution lets characters react smoothly to moving doors and allies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Recast Navigation Repository",
+        "url": "https://github.com/recastnavigation/recastnavigation"
+      },
+      {
+        "kind": "docs",
+        "title": "Godot NavigationServer Guide",
+        "url": "https://docs.godotengine.org/en/latest/tutorials/navigation/navigation_using_navigationservers.html"
+      }
+    ]
+  },
+  "navigation-mesh-navmesh-generation": {
+    "description": "NavMesh generation voxelizes level geometry, filters walkable slopes and agent clearance heights, and merges contiguous floor cells into convex polygons. Industry-standard Recast powers NavMesh baking and dynamic tile updates in Unreal, Unity, and Godot.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Recast Navigation on GitHub",
+        "url": "https://github.com/recastnavigation/recastnavigation"
+      },
+      {
+        "kind": "docs",
+        "title": "Godot NavigationServer Docs",
+        "url": "https://docs.godotengine.org/en/latest/tutorials/navigation/navigation_using_navigationservers.html"
+      }
+    ]
+  },
+  "off-mesh-links-jumping-climbing-ladders": {
+    "description": "Off-mesh links connect disconnected navigation polygons so agents can traverse gaps, drop off ledges, climb ladders, or use teleporters. When an agent reaches a link, gameplay code hands control to a bespoke traversal animation before resuming normal NavMesh steering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Recast & Detour Off-Mesh Connections",
+        "url": "https://github.com/recastnavigation/recastnavigation"
+      }
+    ]
+  },
+  "steering-behaviors-seek-flee-arrive-wander": {
+    "description": "Craig Reynolds' steering behaviors calculate desired acceleration vectors for primitives like Seek, Flee, Arrive (smooth deceleration near targets), Pursuit, and Wander. Blending weighted steering forces produces lifelike vehicles, projectiles, and wildlife.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Godot Navigation and Steering Docs",
+        "url": "https://docs.godotengine.org/en/latest/tutorials/navigation/navigation_using_navigationservers.html"
+      }
+    ]
+  },
+  "crowd-simulation-flocking-reynolds-boids": {
+    "description": "Reynolds Boids simulate emergent flocks, schools of fish, and swarming enemies using three local rules: separation to avoid crowding, alignment to match neighbor headings, and cohesion to steer toward the local center of mass. Spatial hashing keeps neighbor lookups fast for hundreds of boids.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Godot Navigation and Steering Docs",
+        "url": "https://docs.godotengine.org/en/latest/tutorials/navigation/navigation_using_navigationservers.html"
+      }
+    ]
+  },
+  "ai-decision-making-behaviors": {
+    "description": "Game AI aims to create readable, entertaining, and believable opponents rather than unbeatable bots. Choosing between state machines, behavior trees, GOAP, and utility scoring depends on how modular and reactive your NPC roles need to be.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Behavior Trees on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Behavior_tree_(artificial_intelligence,_robotics_and_control)"
+      }
+    ]
+  },
+  "state-machines": {
+    "description": "State machines model an agent's lifecycle as discrete behavioral modes—such as Patrol, Alert, Combat, and Flee—connected by explicit transition conditions. They are easy to debug visually and work well for enemies with a small, well-defined set of actions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Behavior Trees & Control Architectures",
+        "url": "https://en.wikipedia.org/wiki/Behavior_tree_(artificial_intelligence,_robotics_and_control)"
+      }
+    ]
+  },
+  "finite-state-machines-fsm-hierarchical-fsm": {
+    "description": "A Finite State Machine allows an NPC to occupy exactly one state at a time, which can become a tangled web of transitions as behaviors grow. Hierarchical FSMs nest sub-states inside parent states (like Attack and Reload inside Combat) so shared transitions like TakeDamage are wired once.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Game AI Control Models",
+        "url": "https://en.wikipedia.org/wiki/Behavior_tree_(artificial_intelligence,_robotics_and_control)"
+      }
+    ]
+  },
+  "state-transitions-action-triggers": {
+    "description": "State transitions evaluate guard conditions—such as player sightlines, low health, or timer expiry—and fire entry/exit hooks that trigger animations, sound barks, and cooldown resets. Prioritizing interrupt transitions cleanly prevents agents from getting trapped mid-animation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Blueprints and AI State Triggers",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine"
+      }
+    ]
+  },
+  "behavior-trees": {
+    "description": "Behavior trees organize AI logic into a modular tree ticked from the root down, where every node returns Success, Failure, or Running. Designers can reorder priorities, reuse subtrees across enemy archetypes, and inspect live execution paths without tangled state-transition spaghetti.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Behavior Tree on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Behavior_tree_(artificial_intelligence,_robotics_and_control)"
+      }
+    ]
+  },
+  "behavior-trees-composites-decorators-actions": {
+    "description": "Behavior trees combine composite nodes (Sequence runs children in order until one fails; Selector tries fallbacks until one succeeds), decorators (conditions, cooldowns, inverters), and leaf action tasks. Event-driven aborts let high-priority branches interrupt long-running tasks immediately.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Behavior Tree Control Flow Nodes",
+        "url": "https://en.wikipedia.org/wiki/Behavior_tree_(artificial_intelligence,_robotics_and_control)"
+      }
+    ]
+  },
+  "blackboard-data-sharing": {
+    "description": "A blackboard is a typed key-value memory store shared across an agent's behavior tree nodes, perception sensors, and animation controllers—holding facts like TargetActor, LastKnownPosition, and AmmoCount. Squad-level blackboards also coordinate flanking and cover assignments across multiple NPCs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unreal Engine AI and Gameplay Docs",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-documentation"
+      }
+    ]
+  },
+  "advanced-ai-systems": {
+    "description": "When scripted trees become too rigid for emergent sandboxes or life simulations, advanced AI architectures like GOAP and Utility AI dynamically synthesize plans or score competing desires from live world state. Combining them with rich perception creates adaptive, replayable encounters.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "A* Search for Planning & Pathfinding",
+        "url": "https://en.wikipedia.org/wiki/A*_search_algorithm"
+      }
+    ]
+  },
+  "goal-oriented-action-planning-goap": {
+    "description": "Goal-Oriented Action Planning defines goals and atomic actions with preconditions and world-state effects, then runs a fast A* search over action space to assemble a valid plan at runtime. If a door is locked or a weapon is empty, the NPC automatically improvises an alternate sequence.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "A* Search Algorithm Foundations",
+        "url": "https://en.wikipedia.org/wiki/A*_search_algorithm"
+      }
+    ]
+  },
+  "utility-ai-scoring-weighting-options": {
+    "description": "Utility AI evaluates every candidate action—such as healing, taking cover, or flanking—by passing normalized world inputs through response curves and combining them into a continuous score. Picking the highest-scoring (or weighted-random top) option produces fluid, non-repetitive NPC decisions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bézier Response Curves Reference",
+        "url": "https://en.wikipedia.org/wiki/B%C3%A9zier_curve"
+      }
+    ]
+  },
+  "perception-systems-sight-hearing-noise-stimuli": {
+    "description": "Perception systems feed AI agents realistic sensory stimuli rather than omniscient player coordinates: vision cones validated by raycasts, hearing radii triggered by footsteps or gunfire, and damage alerts. Decaying suspicion meters give stealth players fair warning before guards raise alarms.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Ray Casting for Line of Sight",
+        "url": "https://en.wikipedia.org/wiki/Ray_casting"
+      }
+    ]
+  },
+  "audio-middleware-dynamic-audio": {
+    "description": "Game audio responds dynamically to combat intensity, room acoustics, and player proximity rather than looping static clips. Dedicated middleware and engine DSP graphs give sound designers real-time mixing control without waiting on programmer builds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Wwise by Audiokinetic",
+        "url": "https://www.audiokinetic.com/en/wwise/"
+      },
+      {
+        "kind": "official",
+        "title": "FMOD Audio Middleware",
+        "url": "https://www.fmod.com/"
+      }
+    ]
+  },
+  "audio-middleware": {
+    "description": "Audio middleware decouples sound design from gameplay code: programmers trigger semantic events and update real-time parameters (RTPCs), while audio designers author randomized pitch variations, ducking buses, and memory streaming banks inside a DAW-like studio tool.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "FMOD Official Site",
+        "url": "https://www.fmod.com/"
+      },
+      {
+        "kind": "official",
+        "title": "Wwise Official Site",
+        "url": "https://www.audiokinetic.com/en/wwise/"
+      }
+    ]
+  },
+  "wwise-audiokinetic-industry-standard": {
+    "description": "Audiokinetic Wwise is the dominant audio middleware across AAA console and PC productions, offering deep spatial acoustics, real-time profiler capture, voice-limiting rules, and native Unreal and Unity plugins. Its SoundBank architecture streamlines localization and memory budgeting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Audiokinetic Wwise Official Page",
+        "url": "https://www.audiokinetic.com/en/wwise/"
+      }
+    ]
+  },
+  "fmod-studio-indie-aa-favorite": {
+    "description": "FMOD Studio pairs an approachable DAW-style timeline with parameter-driven transitions, live in-game mixing, and indie-friendly licensing. It integrates smoothly with Unity, Unreal, Godot extensions, and custom C++ engines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "FMOD Official Website",
+        "url": "https://www.fmod.com/"
+      }
+    ]
+  },
+  "engine-native-audio-unreal-metasounds-unity-audio": {
+    "description": "Unreal MetaSounds introduces a node-based DSP synthesis graph for sample-accurate procedural sound design directly inside the engine, while Unity Audio provides mixer groups, snapshot blending, and spatializer plugins out of the box without third-party licensing overhead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MetaSounds in Unreal Engine",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/metasounds-in-unreal-engine"
+      }
+    ]
+  },
+  "dynamic-audio-systems": {
+    "description": "Dynamic audio systems react continuously to gameplay telemetry—randomizing footstep samples by surface material, ducking ambient wind during dialogue, and scaling impact intensity with collision velocity so sounds never feel repetitive.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unreal MetaSounds Documentation",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/metasounds-in-unreal-engine"
+      }
+    ]
+  },
+  "spatial-audio-3d-panning": {
+    "description": "Spatial audio positions sound emitters in 3D space relative to the player's listener transform using stereo panning, surround mixes, or binaural HRTF filtering for headphones. Accurate elevation and azimuth cues help players pinpoint footsteps and threats off-screen.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAL Cross-Platform 3D Audio",
+        "url": "https://www.openal.org/"
+      }
+    ]
+  },
+  "attenuation-curves-reverb-occlusion": {
+    "description": "Distance attenuation curves fade volume and high frequencies over range, reverb zones simulate acoustic reflections in caves or hallways, and occlusion applies low-pass filters when walls block the direct path between a sound source and the listener.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAL 3D Audio Documentation",
+        "url": "https://www.openal.org/"
+      },
+      {
+        "kind": "official",
+        "title": "Wwise Spatial Audio Platform",
+        "url": "https://www.audiokinetic.com/en/wwise/"
+      }
+    ]
+  },
+  "doppler-shift-effect": {
+    "description": "The Doppler effect shifts a sound's perceived pitch upward as an emitter approaches the listener and downward as it recedes, based on their relative velocity. Racing games, flyby aircraft, and incoming rockets use subtle Doppler scaling to amplify speed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAL 3D Audio API",
+        "url": "https://www.openal.org/"
+      }
+    ]
+  },
+  "interactive-music-vertical-layering-horizontal-re-sequencing": {
+    "description": "Vertical layering plays synchronized music stems—such as percussion, strings, and brass—fading layers in or out as tension rises. Horizontal re-sequencing transitions seamlessly between distinct musical segments on beat or bar boundaries so exploration flows naturally into boss combat.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "FMOD Interactive Music Middleware",
+        "url": "https://www.fmod.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "Unreal MetaSounds Audio Graphs",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/metasounds-in-unreal-engine"
+      }
+    ]
+  },
+  "profiling-tools-bottleneck-analysis": {
+    "description": "Performance optimization always starts with measurement: capturing real frame traces on target hardware reveals whether slowdowns come from gameplay scripts, render-thread draw submission, GPU pixel shading, or memory stalls before you touch a single line of code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unreal Insights Documentation",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine"
+      },
+      {
+        "kind": "official",
+        "title": "Unity Profiler Manual",
+        "url": "https://docs.unity3d.com/6000.1/Documentation/Manual/Profiler.html"
+      }
+    ]
+  },
+  "profiling-diagnostics": {
+    "description": "Instrumenting custom scoped markers, tracking 99th-percentile frame times, and logging memory watermarks across automated fly-throughs lets teams catch regressions early rather than scrambling right before launch.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unreal Insights Profiler",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine"
+      }
+    ]
+  },
+  "frame-time-budgeting-16-6ms-for-60fps-8-3ms-for-120fps": {
+    "description": "Target frame rates translate directly into hard millisecond budgets: 33.3 ms for 30 fps, 16.6 ms for 60 fps, and 8.3 ms for 120 fps. Always optimize in milliseconds rather than FPS percentages, and allocate explicit per-subsystem budgets for physics, AI, lighting, and UI.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unity Profiler Frame Timing Manual",
+        "url": "https://docs.unity3d.com/6000.1/Documentation/Manual/Profiler.html"
+      }
+    ]
+  },
+  "cpu-vs-gpu-bound-identification": {
+    "description": "Comparing main-thread, render-thread, and GPU frame durations reveals which processor is the bottleneck—and lowering screen resolution quickly confirms GPU pixel-bound scenes if frame time drops immediately. Optimizing shaders will not speed up a CPU-bound simulation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unreal Insights Bottleneck Analysis",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine"
+      }
+    ]
+  },
+  "unreal-insights-unity-profiler": {
+    "description": "Unreal Insights records low-overhead CPU, GPU, memory, and network traces across long sessions, while the Unity Profiler inspects per-frame call stacks, GC allocations, and rendering stats live from desktop or mobile builds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unreal Insights Documentation",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine"
+      },
+      {
+        "kind": "official",
+        "title": "Unity Profiler Manual",
+        "url": "https://docs.unity3d.com/6000.1/Documentation/Manual/Profiler.html"
+      }
+    ]
+  },
+  "renderdoc-pix-for-gpu-debugging": {
+    "description": "RenderDoc and Microsoft PIX capture a complete single GPU frame so you can step through every draw call, inspect bound vertex buffers, view intermediate render targets, and debug pixel shader variables line by line.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RenderDoc on GitHub",
+        "url": "https://github.com/baldurk/renderdoc"
+      },
+      {
+        "kind": "article",
+        "title": "RenderDoc Overview on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/RenderDoc"
+      }
+    ]
+  },
+  "cpu-optimization-multithreading": {
+    "description": "Modern consoles and PCs provide 8 to 16+ CPU cores, so keeping simulation smooth requires moving animation skinning, pathfinding, audio mixing, and physics off the single main thread while minimizing lock contention and false sharing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unity Entities & Jobs Manual",
+        "url": "https://docs.unity3d.com/Packages/com.unity.entities@1.0/manual/index.html"
+      }
+    ]
+  },
+  "multithreading-task-workers": {
+    "description": "Thread pools with persistent worker threads process independent batches—such as chunk meshing, asset decompression, or AI line-of-sight queries—without the overhead of spawning OS threads each frame. Communicating via lock-free queues or double-buffered snapshots avoids mutex stalls.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Bevy Parallel Systems Engine",
+        "url": "https://bevy.org/"
+      }
+    ]
+  },
+  "job-systems-fiber-based-task-stealing": {
+    "description": "Job systems decompose frame work into hundreds of fine-grained tasks with dependency counters, letting idle worker threads steal queued jobs from busy cores. Fiber-based schedulers can suspend a waiting job mid-stack and resume it later without blocking an OS thread.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unity Entities & Job System Docs",
+        "url": "https://docs.unity3d.com/Packages/com.unity.entities@1.0/manual/index.html"
+      }
+    ]
+  },
+  "gpu-optimization": {
+    "description": "GPU optimization focuses on minimizing state changes, culling invisible triangles early, keeping shader register pressure low, and respecting VRAM bandwidth limits. Profiling individual render passes pinpoints whether vertex processing, shadow maps, or translucent overdraw dominates frame cost.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RenderDoc Graphics Debugger",
+        "url": "https://github.com/baldurk/renderdoc"
+      }
+    ]
+  },
+  "draw-call-reduction-batching": {
+    "description": "Each draw call incurs CPU validation and GPU state-setup cost, so engines merge static geometry, share material atlases, and use GPU instancing or indirect draw buffers to render thousands of trees, rocks, or props in a handful of submissions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RenderDoc Frame Capture Debugger",
+        "url": "https://github.com/baldurk/renderdoc"
+      }
+    ]
+  },
+  "frustum-occlusion-culling": {
+    "description": "Frustum culling skips any bounding volume outside the camera's six view planes, while occlusion culling—via pre-baked portals, hardware queries, or Hi-Z depth pyramids—discards objects hidden behind walls and buildings before their vertices ever reach the GPU.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Level of Detail and Visibility Culling",
+        "url": "https://en.wikipedia.org/wiki/Level_of_detail_(computer_graphics)"
+      }
+    ]
+  },
+  "texture-streaming-mipmapping": {
+    "description": "Mipmapping stores pre-filtered downscaled versions of every texture so distant surfaces sample smaller mip levels, eliminating aliasing shimmer and improving GPU texture cache hit rates. Texture streaming loads only the mip levels actually needed on screen to stay within strict VRAM budgets.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Mipmap on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mipmap"
+      }
+    ]
+  },
+  "overdraw-elimination-early-z": {
+    "description": "Overdraw occurs when multiple overlapping polygons shade the same screen pixel, especially with stacked transparent smoke or foliage cards. Running an opaque depth pre-pass or sorting opaque geometry front-to-back enables Early-Z hardware rejection so hidden fragments skip expensive lighting shaders.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RenderDoc GPU Frame Inspector",
+        "url": "https://github.com/baldurk/renderdoc"
+      }
+    ]
+  },
+  "multiplayer-foundations": {
+    "description": "Networked multiplayer synchronizes shared game state across unreliable, high-latency internet links while keeping controls feeling instant and preventing cheating. Designing with network authority and bandwidth budgets from day one is far easier than retrofitting multiplayer late.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Netcode for GameObjects",
+        "url": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "Glenn Fiedler Game Networking Repositories",
+        "url": "https://github.com/gafferongames"
+      }
+    ]
+  },
+  "networked-multiplayer": {
+    "description": "Real-time action games typically build custom reliability layers over UDP rather than TCP to avoid head-of-line blocking when a single packet drops. Compressing deltas with bit-packing and sending only relevant nearby entities keeps bandwidth lean per player.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Glenn Fiedler Netcode & Reliable UDP",
+        "url": "https://github.com/gafferongames"
+      }
+    ]
+  },
+  "authoritative-server-model": {
+    "description": "In an authoritative server architecture, clients send raw input commands while the server runs the canonical simulation, validates hits and movement speed, and broadcasts official state updates. Never trusting client-reported positions or damage prevents speed hacks and economy exploits.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Netcode Authoritative Model",
+        "url": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@latest/"
+      }
+    ]
+  },
+  "client-side-prediction-reconciliation": {
+    "description": "Client-side prediction applies the local player's inputs immediately rather than waiting a full round-trip for server confirmation, making movement feel snappy even at 80 ms ping. When the server's authoritative snapshot arrives, reconciliation rewinds and replays unacknowledged inputs if any discrepancy occurred.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Glenn Fiedler Networking Libraries",
+        "url": "https://github.com/gafferongames"
+      }
+    ]
+  },
+  "snapshot-interpolation-lag-compensation": {
+    "description": "Snapshot interpolation renders remote players slightly in the past—blending smoothly between two received server states—to absorb network jitter. Server-side lag compensation temporarily rewinds enemy hitboxes to the shooter's perceived timestamp so aiming directly at moving targets registers fairly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unity Netcode for GameObjects Docs",
+        "url": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@latest/"
+      }
+    ]
+  },
+  "game-netcode-frameworks": {
+    "description": "Production netcode frameworks provide RPCs, replicated state variables, interest management, and NAT punchthrough out of the box so teams can focus on gameplay. Evaluating host-migration, dedicated-server scaling, and transport flexibility helps match the library to your genre.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Netcode for GameObjects",
+        "url": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@latest/"
+      }
+    ]
+  },
+  "unity-netcode-for-gameobjects": {
+    "description": "Unity Netcode for GameObjects (NGO) is Unity's first-party multiplayer package offering NetworkBehaviours, synchronized NetworkVariables, client/server RPCs, and scene synchronization. It pairs with Unity Relay and Transport for rapid co-op and session-based multiplayer.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Netcode for GameObjects Manual",
+        "url": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@latest/"
+      }
+    ]
+  },
+  "photon-mirror-nakama": {
+    "description": "Photon (Fusion/Quantum) supplies managed global relays and tick-accurate prediction or deterministic rollback, Mirror offers a popular open-source Unity networking stack, and Heroic Labs Nakama provides an open-source backend for matchmaking, leaderboards, chat, and authoritative rooms.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Steamworks Matchmaking & Publishing",
+        "url": "https://partner.steamgames.com/steamdirect"
+      }
+    ]
+  },
+  "publishing-platform-sdks": {
+    "description": "Shipping a game requires integrating storefront SDKs for achievements, cloud saves, controller input, and crash reporting, then clearing technical certification and store review pipelines. Planning platform requirements early prevents last-minute submission rejections.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Steamworks Partner Program",
+        "url": "https://partner.steamgames.com/steamdirect"
+      }
+    ]
+  },
+  "platform-integration": {
+    "description": "Platform integration wraps store-specific APIs—such as Steamworks, Epic Online Services, Xbox Live, and PSN—behind an abstract interface for user authentication, friends invites, rich presence, and cloud save sync. Keeping platform calls isolated simplifies multi-store builds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Steamworks Publishing Services",
+        "url": "https://partner.steamgames.com/steamdirect"
+      }
+    ]
+  },
+  "console-certification-playstation-xbox-nintendo-switch": {
+    "description": "Console certification (TRC on PlayStation, XR on Xbox, Lotcheck on Nintendo Switch) enforces strict technical requirements covering controller disconnects, suspend/resume handling, user-profile switches, save-data corruption recovery, and frame-rate stability. Testing against checklists throughout beta avoids costly release delays.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unreal Engine Platform Documentation",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-documentation"
+      }
+    ]
+  },
+  "mobile-store-pipelines-google-play-apple-app-store": {
+    "description": "Mobile store pipelines package Android App Bundles (AAB) with Play Asset Delivery and signed iOS IPA archives for TestFlight and App Store review. Managing binary size limits, thermal throttling, store privacy disclosures, and in-app purchase receipt validation is key to smooth mobile releases.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unity Documentation",
+        "url": "https://docs.unity.com/en-us"
+      }
+    ]
+  },
+  "asset-packaging-delta-patching": {
+    "description": "Asset packaging organizes game data into compressed archive chunks (like Unreal .pak/.utoc or Unity bundles) aligned for fast sequential disk reads. Structuring chunks stably allows storefronts like Steam to compute small binary delta patches so players download megabytes instead of re-downloading the entire game.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Steamworks Distribution Program",
+        "url": "https://partner.steamgames.com/steamdirect"
       }
     ]
   }

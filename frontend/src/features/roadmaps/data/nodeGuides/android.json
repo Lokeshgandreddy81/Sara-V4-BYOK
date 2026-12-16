@@ -1,89 +1,4 @@
 {
-  "kotlin": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Kotlin Roadmap",
-        "roadmapId": "skill-kotlin"
-      }
-    ]
-  },
-  "java": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Java Roadmap",
-        "roadmapId": "skill-java"
-      }
-    ]
-  },
-  "sdk-manager-avd-manager": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "DevRel Collective — Community Resources",
-        "url": "https://devrelcollective.fun/"
-      },
-      {
-        "kind": "article",
-        "title": "Mary Thengvall — Developer Relations Guides",
-        "url": "https://www.marythengvall.com/blog"
-      }
-    ]
-  },
-  "version-control": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Git & GitHub Roadmap",
-        "roadmapId": "skill-git-github"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Requests & Collaboration",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "git": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Git & GitHub Roadmap",
-        "roadmapId": "skill-git-github"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Requests & Collaboration",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "git-basics-commit-branch-merge": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Requests & Collaboration",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "github-gitlab": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Requests & Collaboration",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
   "theming-typography": {
     "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
     "resources": [
@@ -179,46 +94,6 @@
       }
     ]
   },
-  "code-quality-profiling": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "Biome Documentation",
-        "url": "https://biomejs.dev/guides/getting-started/"
-      }
-    ]
-  },
-  "static-analysis-quality": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "Biome Documentation",
-        "url": "https://biomejs.dev/guides/getting-started/"
-      }
-    ]
-  },
-  "timber-logging": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
-      },
-      {
-        "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
-      }
-    ]
-  },
   "firebase-authentication": {
     "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
     "resources": [
@@ -254,38 +129,2173 @@
       }
     ]
   },
-  "google-maps-sdk": {
-    "description": "",
+  "pick-a-language": {
+    "description": "Choosing between Kotlin and Java shapes every layer of an Android project, from syntax ergonomics to coroutine-based concurrency. Google recommends Kotlin as the primary language for modern Android apps because of its null safety, concise idioms, and Jetpack Compose support, while Java remains valuable for maintaining legacy codebases.",
     "resources": [
       {
-        "kind": "article",
-        "title": "DevRel Collective — Community Resources",
-        "url": "https://devrelcollective.fun/"
+        "kind": "official",
+        "title": "Kotlin and Android",
+        "url": "https://developer.android.com/kotlin"
+      },
+      {
+        "kind": "docs",
+        "title": "Kotlin Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      }
+    ]
+  },
+  "kotlin": {
+    "description": "Kotlin is a statically typed, multiplatform programming language that compiles to JVM bytecode and interoperates seamlessly with existing Java libraries. On Android, it powers Jetpack Compose, structured concurrency with coroutines, and concise data modeling with minimal boilerplate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kotlin Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "official",
+        "title": "Kotlin and Android",
+        "url": "https://developer.android.com/kotlin"
+      }
+    ]
+  },
+  "basic-syntax-types": {
+    "description": "Kotlin distinguishes read-only references declared with val from mutable variables declared with var, while inferring types automatically when unambiguous. Its unified type system treats primitives like Int, Double, and Boolean as objects at the language level while optimizing them to JVM primitives at runtime.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kotlin Basic Syntax",
+        "url": "https://kotlinlang.org/docs/basic-syntax.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Kotlin Basic Types",
+        "url": "https://kotlinlang.org/docs/basic-types.html"
+      }
+    ]
+  },
+  "null-safety": {
+    "description": "Kotlin separates nullable types from non-null types directly in the type system, catching potential NullPointerExceptions at compile time rather than in production. Safe call operators, the Elvis operator, and safe casts let you handle absent values explicitly without verbose null checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kotlin Null Safety",
+        "url": "https://kotlinlang.org/docs/null-safety.html"
+      }
+    ]
+  },
+  "oop-in-kotlin": {
+    "description": "Classes in Kotlin are final by default, requiring the open modifier before inheritance is allowed, which encourages composition over fragile class hierarchies. Primary constructors, init blocks, interfaces with default methods, and object declarations streamline everyday object-oriented modeling.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kotlin Classes and Inheritance",
+        "url": "https://kotlinlang.org/docs/classes.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Kotlin Interfaces",
+        "url": "https://kotlinlang.org/docs/interfaces.html"
+      }
+    ]
+  },
+  "functions-lambdas": {
+    "description": "Kotlin treats functions as first-class citizens, supporting higher-order functions, trailing lambda syntax, default parameter values, and named arguments. Inline functions eliminate lambda allocation overhead in hot paths and power DSL builders throughout Jetpack Compose and Gradle.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kotlin Functions",
+        "url": "https://kotlinlang.org/docs/functions.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Higher-Order Functions and Lambdas",
+        "url": "https://kotlinlang.org/docs/lambdas.html"
+      }
+    ]
+  },
+  "data-sealed-classes": {
+    "description": "Data classes automatically generate equals, hashCode, toString, copy, and destructuring functions for immutable value holders like UI state and API models. Sealed classes and sealed interfaces restrict subclass hierarchies to a known set of types, enabling exhaustive when expressions without fallback branches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kotlin Data Classes",
+        "url": "https://kotlinlang.org/docs/data-classes.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Kotlin Sealed Classes and Interfaces",
+        "url": "https://kotlinlang.org/docs/sealed-classes.html"
+      }
+    ]
+  },
+  "extension-functions": {
+    "description": "Extension functions and properties let you add helper behavior to existing Android SDK or third-party classes without subclassing them or modifying their source code. They are resolved statically at compile time and form the backbone of Android KTX utilities and Compose modifier chains.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kotlin Extensions",
+        "url": "https://kotlinlang.org/docs/extensions.html"
+      }
+    ]
+  },
+  "coroutines-basics": {
+    "description": "Kotlin coroutines let you write asynchronous, non-blocking Android code in a sequential style using suspend functions instead of nested callbacks. Coroutine builders like launch and async run lightweight tasks that suspend without blocking the underlying thread, keeping the UI responsive.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kotlin Coroutines Overview",
+        "url": "https://kotlinlang.org/docs/coroutines-overview.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Coroutines Basics",
+        "url": "https://kotlinlang.org/docs/coroutines-basics.html"
+      }
+    ]
+  },
+  "java": {
+    "description": "Java was the original language of Android development and still underpins the Android framework APIs and many enterprise codebases. Understanding Java semantics, checked exceptions, and JVM bytecode interoperability helps you debug framework internals and maintain mixed Kotlin-Java projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Dev.java Learning Resources",
+        "url": "https://dev.java/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Calling Java from Kotlin",
+        "url": "https://kotlinlang.org/docs/java-interop.html"
+      }
+    ]
+  },
+  "oop-concepts": {
+    "description": "Encapsulation, inheritance, polymorphism, and abstraction define how Java structures classes, interfaces, and access modifiers across Android applications. Mastering these principles helps you interpret Android SDK base classes, implement listener callbacks, and design clean module boundaries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Java Classes and Objects",
+        "url": "https://dev.java/learn/classes-objects/"
+      },
+      {
+        "kind": "docs",
+        "title": "Java Inheritance",
+        "url": "https://dev.java/learn/inheritance/"
+      }
+    ]
+  },
+  "collections-framework": {
+    "description": "The Java Collections Framework provides core data structures such as ArrayList, HashMap, HashSet, and ArrayDeque along with sorting and iteration utilities. Knowing their time complexity and memory characteristics prevents jank when manipulating large datasets on mobile devices.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Java Collections Framework",
+        "url": "https://dev.java/learn/api/collections-framework/"
+      }
+    ]
+  },
+  "generics": {
+    "description": "Java generics enable parameterized classes and methods that enforce type safety at compile time while avoiding unsafe runtime casts. Understanding type erasure, bounded type parameters, and wildcards like extends and super is necessary when working with Retrofit, Room, and ViewHolder APIs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Java Generics",
+        "url": "https://dev.java/learn/generics/"
+      }
+    ]
+  },
+  "concurrency-threads": {
+    "description": "Android enforces a single-threaded UI model where blocking the main thread for more than a few seconds triggers an Application Not Responding dialog. Java threading primitives, ExecutorService thread pools, and synchronization tools explain how background work is coordinated on the JVM.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Java Concurrency Utilities",
+        "url": "https://docs.oracle.com/javase/tutorial/essential/concurrency/"
+      },
+      {
+        "kind": "official",
+        "title": "Processes and Threads Overview",
+        "url": "https://developer.android.com/guide/components/processes-and-threads"
+      }
+    ]
+  },
+  "android-studio-tooling": {
+    "description": "Android Studio bundles the code editor, Gradle build integration, device emulators, visual layout inspectors, and performance profilers into one workflow. Learning its shortcuts, refactoring tools, and diagnostic windows speeds up daily iteration and catches bugs before builds reach testers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Android Studio Overview",
+        "url": "https://developer.android.com/studio"
+      },
+      {
+        "kind": "official",
+        "title": "Meet Android Studio",
+        "url": "https://developer.android.com/studio/intro"
+      }
+    ]
+  },
+  "android-studio": {
+    "description": "Built on JetBrains IntelliJ IDEA, Android Studio is the official IDE for writing, debugging, and packaging Android apps. It provides Kotlin and Compose Live Edit, smart code completion, APK Analyzer, and tight integration with the Android Gradle Plugin.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Android Studio",
+        "url": "https://developer.android.com/studio"
+      },
+      {
+        "kind": "official",
+        "title": "Meet Android Studio",
+        "url": "https://developer.android.com/studio/intro"
+      }
+    ]
+  },
+  "project-structure-manifest": {
+    "description": "An Android project organizes source sets into Kotlin or Java code, XML resources under res, and Gradle scripts at the project and module levels. The AndroidManifest.xml file declares the app package, components, hardware features, and permissions required by the operating system.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Projects Overview",
+        "url": "https://developer.android.com/studio/projects"
+      },
+      {
+        "kind": "official",
+        "title": "App Manifest Overview",
+        "url": "https://developer.android.com/guide/topics/manifest/manifest-intro"
+      }
+    ]
+  },
+  "android-emulator-physical-device": {
+    "description": "The Android Emulator simulates phones, tablets, foldables, and Wear OS devices across API levels, network speeds, and GPS coordinates directly on your workstation. Pairing it with physical devices over USB or Wi-Fi debugging lets you verify real-world sensors, thermal throttling, and OEM quirks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Run Apps on the Android Emulator",
+        "url": "https://developer.android.com/studio/run/emulator"
+      },
+      {
+        "kind": "official",
+        "title": "Run Apps on a Hardware Device",
+        "url": "https://developer.android.com/studio/run/device"
+      }
+    ]
+  },
+  "logcat-debugger": {
+    "description": "Logcat streams real-time system messages, app logs, and uncaught exception stack traces with structured filtering by package, tag, and severity level. The Android Studio debugger complements Logcat with conditional breakpoints, expression evaluation, and step-by-step inspection of coroutine and thread state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "View Logs with Logcat",
+        "url": "https://developer.android.com/studio/debug/logcat"
+      },
+      {
+        "kind": "official",
+        "title": "Debug Your App",
+        "url": "https://developer.android.com/studio/debug"
+      }
+    ]
+  },
+  "sdk-manager-avd-manager": {
+    "description": "The SDK Manager installs and updates Android platform APIs, build-tools, command-line tools, and platform-tools such as adb. The Device Manager (AVD Manager) creates and configures Android Virtual Devices with chosen screen densities, RAM allocations, and Google Play system images.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Update Your Tools with the SDK Manager",
+        "url": "https://developer.android.com/studio/intro/update"
+      },
+      {
+        "kind": "official",
+        "title": "Create and Manage Virtual Devices",
+        "url": "https://developer.android.com/studio/run/managing-avds"
+      }
+    ]
+  },
+  "layout-inspector": {
+    "description": "Layout Inspector captures a live hierarchy of your running app's Compose nodes and XML Views so you can inspect bounds, modifiers, attributes, and recomposition counts. Its 3D view reveals overdraw, clipped widgets, and unintended Z-order layering without recompiling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Debug Your Layout with Layout Inspector",
+        "url": "https://developer.android.com/studio/debug/layout-inspector"
+      }
+    ]
+  },
+  "build-system-gradle": {
+    "description": "Gradle automates compiling Kotlin and Java code, processing resources, resolving transitive libraries, running tests, and packaging signed APKs or App Bundles. Understanding its initialization, configuration, and execution phases helps you keep builds fast and reproducible across CI and developer machines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gradle Build Overview",
+        "url": "https://developer.android.com/build/gradle-build-overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Gradle User Manual",
+        "url": "https://docs.gradle.org/current/userguide/userguide.html"
+      }
+    ]
+  },
+  "gradle-basics": {
+    "description": "Gradle models builds as directed acyclic graphs of tasks with declared inputs and outputs so up-to-date tasks can be skipped or fetched from the build cache. Multi-module Android projects coordinate shared settings in settings.gradle.kts and module-level Android Gradle Plugin blocks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Configure Your Build",
+        "url": "https://developer.android.com/build"
+      },
+      {
+        "kind": "official",
+        "title": "Gradle Build Overview",
+        "url": "https://developer.android.com/build/gradle-build-overview"
+      }
+    ]
+  },
+  "build-gradle-kts-kotlin-dsl": {
+    "description": "Gradle's Kotlin DSL replaces untyped Groovy build scripts with statically typed build.gradle.kts files that offer IDE autocomplete, refactoring, and compile-time error checking. Combined with convention plugins, it keeps complex multi-module Android builds maintainable and consistent.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Migrate Your Build Configuration from Groovy to Kotlin",
+        "url": "https://developer.android.com/build/migrate-to-kotlin-dsl"
+      },
+      {
+        "kind": "docs",
+        "title": "Gradle Kotlin DSL Primer",
+        "url": "https://docs.gradle.org/current/userguide/kotlin_dsl.html"
+      }
+    ]
+  },
+  "dependencies-management": {
+    "description": "Android projects declare third-party libraries and internal modules using Gradle configurations such as implementation, api, testImplementation, and ksp. Version catalogs in libs.versions.toml centralize coordinates and versions so every module upgrades cleanly without drift.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Add Build Dependencies",
+        "url": "https://developer.android.com/build/dependencies"
+      },
+      {
+        "kind": "official",
+        "title": "Migrate Your Build to Version Catalogs",
+        "url": "https://developer.android.com/build/migrate-to-catalogs"
+      }
+    ]
+  },
+  "build-types-debug-release": {
+    "description": "Build types define how an Android module is compiled and packaged for different stages of development, with debug and release provided by default. Debug builds enable debugging symbols and fast incremental installs, while release builds turn on R8 shrinking, obfuscation, and release signing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Configure Build Variants",
+        "url": "https://developer.android.com/build/build-variants"
+      }
+    ]
+  },
+  "product-flavors": {
+    "description": "Product flavors let a single codebase produce distinct versions of an app—such as free versus paid tiers or staging versus production environments—with customized application IDs, resources, and source sets. Combining product flavors with build types generates the full matrix of build variants.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Configure Build Variants",
+        "url": "https://developer.android.com/build/build-variants"
+      }
+    ]
+  },
+  "version-control": {
+    "description": "Version control records every change to your Android source code, Gradle files, and resources so teams can collaborate safely and roll back regressions. Structured branching, atomic commits, and pull request reviews protect release stability as mobile codebases grow.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pro Git Book",
+        "url": "https://git-scm.com/book/en/v2"
+      }
+    ]
+  },
+  "git": {
+    "description": "Git is a distributed version control system that tracks snapshots of your repository locally, enabling fast branching, offline commits, and history inspection. Every Android team relies on Git to coordinate feature branches, bisect regressions, and trigger CI builds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Git Documentation",
+        "url": "https://git-scm.com/doc"
+      },
+      {
+        "kind": "docs",
+        "title": "Pro Git Book",
+        "url": "https://git-scm.com/book/en/v2"
+      }
+    ]
+  },
+  "git-basics-commit-branch-merge": {
+    "description": "Daily Git workflows revolve around staging changes, writing clear commit messages, isolating work on feature branches, and integrating code via merge or rebase. Resolving merge conflicts cleanly—especially in Gradle files and XML resources—keeps main deployable at all times.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Git Branching Basics",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging"
+      }
+    ]
+  },
+  "github-gitlab": {
+    "description": "Code hosting platforms like GitHub and GitLab layer pull or merge requests, branch protection rules, issue tracking, and CI/CD pipelines on top of Git. Android teams use them to run automated unit tests, lint checks, and signed build uploads on every commit.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Get Started",
+        "url": "https://docs.github.com/en/get-started"
+      },
+      {
+        "kind": "docs",
+        "title": "GitLab Documentation",
+        "url": "https://docs.gitlab.com/"
+      }
+    ]
+  },
+  "gitignore-for-android": {
+    "description": "A well-configured .gitignore excludes generated build directories, .gradle caches, local.properties containing machine-specific SDK paths, and keystore secrets from version control. Keeping ephemeral artifacts out of Git prevents merge conflicts and accidental credential leaks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Git Ignore Documentation",
+        "url": "https://git-scm.com/docs/gitignore"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Android.gitignore Template",
+        "url": "https://github.com/github/gitignore/blob/main/Android.gitignore"
+      }
+    ]
+  },
+  "app-components": {
+    "description": "Android apps are assembled from four system-managed entry points: Activities, Services, Broadcast Receivers, and Content Providers. Because the operating system can instantiate any exported component independently, apps must never assume a single fixed launch path.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Application Fundamentals",
+        "url": "https://developer.android.com/guide/components/fundamentals"
+      }
+    ]
+  },
+  "core-components": {
+    "description": "Each core Android component serves a distinct responsibility and follows its own system-driven lifecycle declared in AndroidManifest.xml. Knowing when to use an Activity for UI, a Service for ongoing work, a BroadcastReceiver for system events, or a ContentProvider for shared data prevents architectural leaks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Application Fundamentals",
+        "url": "https://developer.android.com/guide/components/fundamentals"
+      }
+    ]
+  },
+  "activity": {
+    "description": "An Activity provides the window in which an Android app draws its user interface and handles system interactions such as back navigation and permissions. Modern apps typically adopt a single-activity architecture where one host Activity renders multiple Compose screens or Fragments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to Activities",
+        "url": "https://developer.android.com/guide/components/activities/intro-activities"
+      }
+    ]
+  },
+  "services": {
+    "description": "A Service performs long-running operations without a user interface, such as audio playback, active location tracking, or bound interprocess communication. Android strictly restricts background execution, so user-visible ongoing work requires a foreground service with a persistent notification.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Services Overview",
+        "url": "https://developer.android.com/develop/background-work/services"
+      }
+    ]
+  },
+  "broadcast-receivers": {
+    "description": "Broadcast Receivers listen for publish-subscribe system or app-wide messages such as connectivity changes, battery events, or boot completion. You can register them statically in the manifest for allowed implicit broadcasts or dynamically in code tied to a component's lifecycle.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Broadcasts Overview",
+        "url": "https://developer.android.com/develop/background-work/background-tasks/broadcasts"
+      }
+    ]
+  },
+  "content-providers": {
+    "description": "Content Providers manage structured data access across process boundaries using content URIs and fine-grained read or write permissions. Even if you never author a custom provider, you interact with system providers for contacts, media, and FileProvider secure file sharing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Content Providers Basics",
+        "url": "https://developer.android.com/guide/topics/providers/content-provider-basics"
+      }
+    ]
+  },
+  "intents": {
+    "description": "An Intent is a messaging object used to request an action from another app component, whether starting a new Activity, launching a Service, or delivering a broadcast. Intents carry target information, action names, data URIs, flags, and key-value extras across component boundaries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Intents and Intent Filters",
+        "url": "https://developer.android.com/guide/components/intents-filters"
+      }
+    ]
+  },
+  "explicit-intents": {
+    "description": "Explicit intents specify the exact target application package or component class name to launch. Developers use them for internal navigation between their own Activities or Services where the destination is known at compile time and should not be intercepted by other apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Intents and Intent Filters",
+        "url": "https://developer.android.com/guide/components/intents-filters"
+      }
+    ]
+  },
+  "implicit-intents": {
+    "description": "Implicit intents declare a general action such as viewing a web page, sending an email, or sharing text without naming a specific app component. The Android system resolves the intent against installed apps' intent filters and presents a chooser when multiple handlers match.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Common Intents",
+        "url": "https://developer.android.com/guide/components/intents-common"
+      },
+      {
+        "kind": "official",
+        "title": "Intents and Intent Filters",
+        "url": "https://developer.android.com/guide/components/intents-filters"
+      }
+    ]
+  },
+  "intent-filters": {
+    "description": "Intent filters declared inside AndroidManifest.xml advertise which implicit intents an Activity, Service, or BroadcastReceiver can handle based on action, category, and data URI patterns. On Android 12 and higher, any component with an intent filter must explicitly declare android:exported.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Intents and Intent Filters",
+        "url": "https://developer.android.com/guide/components/intents-filters"
+      }
+    ]
+  },
+  "passing-data-with-bundles": {
+    "description": "Bundle objects serialize small key-value payloads—primitives, Strings, and Parcelable objects—when transferring arguments between components or saving instance state. Because Binder transactions share a 1 MB buffer across the process, pass lightweight IDs rather than large bitmaps or lists.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Parcelables and Bundles",
+        "url": "https://developer.android.com/guide/components/activities/parcelables-and-bundles"
+      }
+    ]
+  },
+  "lifecycle-tasks": {
+    "description": "Android manages app memory aggressively by transitioning Activities through lifecycle states and organizing screens into back-stack tasks. Designing your state management around these system callbacks prevents memory leaks, lost user input, and crashes when apps move between foreground and background.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Activity Lifecycle",
+        "url": "https://developer.android.com/guide/components/activities/activity-lifecycle"
+      }
+    ]
+  },
+  "activity-lifecycle-callbacks": {
+    "description": "Activities transition through six primary callbacks—onCreate, onStart, onResume, onPause, onStop, and onDestroy—as users open, switch away from, and close screens. Pairing setup and teardown in symmetric callbacks such as onStart and onStop keeps resources clean and avoids leaks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Activity Lifecycle",
+        "url": "https://developer.android.com/guide/components/activities/activity-lifecycle"
+      }
+    ]
+  },
+  "state-changes-foreground-background": {
+    "description": "When a user answers a call, enters multi-window mode, or switches apps, Android moves your Activity from resumed to paused or stopped and may reclaim its process under memory pressure. Persisting unsaved edits in onStop and releasing active sensors or animations keeps battery usage low.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Activity Lifecycle",
+        "url": "https://developer.android.com/guide/components/activities/activity-lifecycle"
+      }
+    ]
+  },
+  "tasks-and-back-stack": {
+    "description": "A task is a collection of Activities that users interact with when completing a workflow, arranged in a last-in-first-out back stack. Launch modes like singleTop and singleTask plus Intent flags control whether navigating creates a fresh instance or reuses an existing screen.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tasks and the Back Stack",
+        "url": "https://developer.android.com/guide/components/activities/tasks-and-back-stack"
+      }
+    ]
+  },
+  "configuration-changes": {
+    "description": "Events such as screen rotation, foldable posture changes, dark mode toggles, or locale switches destroy and recreate the current Activity by default so Android can load matching alternative resources. Storing UI state in a ViewModel preserves in-memory data cleanly across recreations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Handle Configuration Changes",
+        "url": "https://developer.android.com/guide/topics/resources/runtime-changes"
+      }
+    ]
+  },
+  "savedinstancestate-process-death": {
+    "description": "If Android kills a backgrounded app process to reclaim memory, ViewModels are wiped while savedInstanceState and SavedStateHandle survive to restore essential navigation and form state. Testing with Don't Keep Activities or adb shell am kill verifies that your screens recover gracefully.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Save UI States",
+        "url": "https://developer.android.com/topic/libraries/architecture/saving-states"
+      }
+    ]
+  },
+  "building-user-interfaces": {
+    "description": "Android supports two UI toolkits: the modern declarative Jetpack Compose framework and the legacy imperative XML View system. Understanding how layouts measure, place, and draw pixels lets you build responsive interfaces that adapt smoothly across phones, tablets, and foldables.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Develop UI on Android",
+        "url": "https://developer.android.com/develop/ui"
+      }
+    ]
+  },
+  "jetpack-compose-modern": {
+    "description": "Jetpack Compose is Android's recommended declarative UI toolkit written in Kotlin, letting you describe screens as functions of state rather than mutating XML view trees. It integrates Material 3 theming, animation APIs, and Compose previews directly inside Android Studio.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Jetpack Compose Overview",
+        "url": "https://developer.android.com/compose"
+      },
+      {
+        "kind": "official",
+        "title": "Thinking in Compose",
+        "url": "https://developer.android.com/develop/ui/compose/mental-model"
+      }
+    ]
+  },
+  "composable-functions": {
+    "description": "Composable functions annotated with @Composable transform input state into UI elements and can execute in any order, in parallel, or be skipped when inputs have not changed. Keeping composables idempotent and free of side effects ensures predictable rendering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Thinking in Compose",
+        "url": "https://developer.android.com/develop/ui/compose/mental-model"
+      }
+    ]
+  },
+  "state-recomposition": {
+    "description": "Recomposition is the process of re-invoking composable functions whose observed State inputs have changed so the UI stays in sync with data. Using remember, rememberSaveable, state hoisting, and stable data classes minimizes unnecessary recompositions and keeps scrolling smooth.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "State and Jetpack Compose",
+        "url": "https://developer.android.com/develop/ui/compose/state"
+      }
+    ]
+  },
+  "layouts-column-row-box": {
+    "description": "Column arranges children vertically, Row arranges them horizontally, and Box stacks elements on top of one another with configurable alignment and spacing. Because Compose measures each child only once per pass, deeply nested layouts remain fast without needing flat XML hierarchies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Compose Layout Basics",
+        "url": "https://developer.android.com/develop/ui/compose/layouts/basics"
+      }
+    ]
+  },
+  "lazycolumn-lazyrow": {
+    "description": "LazyColumn and LazyRow compose and lay out only the items currently visible in the viewport, replacing RecyclerView for scrolling lists and carousels. Providing stable item keys and contentType hints preserves scroll state and improves recycling performance during updates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Lists and Grids in Compose",
+        "url": "https://developer.android.com/develop/ui/compose/lists"
+      }
+    ]
+  },
+  "modifiers": {
+    "description": "Modifiers decorate or augment composables with sizing, padding, backgrounds, click handlers, scrolling, and accessibility semantics. Because modifiers apply sequentially from outer to inner, the order of chained calls such as padding before clickable directly changes touch targets and visuals.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Compose Modifiers",
+        "url": "https://developer.android.com/develop/ui/compose/modifiers"
+      }
+    ]
+  },
+  "material-3-components": {
+    "description": "Material 3 in Compose provides ready-made accessible components such as Scaffold, TopAppBar, NavigationBar, Cards, Dialogs, and BottomSheets wired to dynamic color schemes and typography tokens. Customizing MaterialTheme ensures consistent light, dark, and dynamic wallpaper theming.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Material Design 3 in Compose",
+        "url": "https://developer.android.com/develop/ui/compose/designsystems/material3"
+      }
+    ]
+  },
+  "side-effects-launchedeffect": {
+    "description": "Compose side-effect APIs such as LaunchedEffect, DisposableEffect, SideEffect, and rememberCoroutineScope safely coordinate work that escapes a composable's scope, like triggering snackbars or registering listeners. Keying effects correctly guarantees automatic cancellation and cleanup.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Side-Effects in Compose",
+        "url": "https://developer.android.com/develop/ui/compose/side-effects"
+      }
+    ]
+  },
+  "views-xml-legacy": {
+    "description": "The traditional Android View system declares UI hierarchies in XML layout files and inflates them into stateful View and ViewGroup objects at runtime. Many production apps still maintain XML screens or interoperate between Views and Compose via ComposeView and AndroidView.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Views Overview",
+        "url": "https://developer.android.com/develop/ui/views/layout/declaring-layout"
+      }
+    ]
+  },
+  "constraintlayout": {
+    "description": "ConstraintLayout positions XML views relative to sibling widgets and parent edges using constraints, chains, guidelines, and barriers. It lets you build complex responsive screens with a flat view hierarchy, avoiding the nested measurement penalties of older layout containers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Build a Responsive UI with ConstraintLayout",
+        "url": "https://developer.android.com/develop/ui/views/layout/constraint-layout"
+      }
+    ]
+  },
+  "linearlayout-framelayout": {
+    "description": "LinearLayout aligns child views sequentially in a single horizontal or vertical row with optional layout weights, while FrameLayout stacks children in a single container commonly used for fragments or overlays. Both remain simple, low-overhead primitives for small XML view groups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linear Layout",
+        "url": "https://developer.android.com/develop/ui/views/layout/linear"
+      },
+      {
+        "kind": "official",
+        "title": "Views Overview",
+        "url": "https://developer.android.com/develop/ui/views/layout/declaring-layout"
+      }
+    ]
+  },
+  "recyclerview-viewholder": {
+    "description": "RecyclerView efficiently renders large scrolling datasets in the View system by recycling off-screen item views through the ViewHolder pattern. Pairing ListAdapter with DiffUtil computes minimal item animations on a background thread without calling notifyDataSetChanged.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Create Dynamic Lists with RecyclerView",
+        "url": "https://developer.android.com/develop/ui/views/layout/recyclerview"
+      }
+    ]
+  },
+  "viewbinding-databinding": {
+    "description": "View Binding generates null-safe, type-safe binding classes for every XML layout, eliminating error-prone findViewById calls with minimal build overhead. Data Binding extends this with declarative XML expressions and observable fields, though View Binding or Compose is preferred for new code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "View Binding",
+        "url": "https://developer.android.com/topic/libraries/view-binding"
+      },
+      {
+        "kind": "official",
+        "title": "Data Binding Library",
+        "url": "https://developer.android.com/topic/libraries/data-binding"
+      }
+    ]
+  },
+  "custom-views-canvas": {
+    "description": "When built-in widgets cannot express a specialized chart, gauge, or interactive drawing surface, you subclass View and override onMeasure, onLayout, and onDraw using Canvas and Paint. Avoiding object allocations inside onDraw keeps frame times under 16 milliseconds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Create Custom View Components",
+        "url": "https://developer.android.com/develop/ui/views/layout/custom-views/create-view"
+      }
+    ]
+  },
+  "xml-styles-and-attributes": {
+    "description": "Styles extract reusable view attributes such as padding and text appearance into XML resources, while themes apply semantic color and typography attributes across an entire Activity or app. Defining custom declare-styleable attributes lets XML layouts configure custom views declaratively.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Styles and Themes",
+        "url": "https://developer.android.com/develop/ui/views/theming/themes"
+      }
+    ]
+  },
+  "navigation": {
+    "description": "Android navigation coordinates how users move between screens, preserve back-stack history, switch top-level tabs, and enter specific destinations from deep links. Jetpack Navigation standardizes these transitions while integrating with ViewModels and predictive back gestures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Navigation Component Overview",
+        "url": "https://developer.android.com/guide/navigation"
+      }
+    ]
+  },
+  "compose-navigation": {
+    "description": "Navigation Compose adapts the Jetpack Navigation library for pure Compose apps, swapping composable destinations inside a single Activity without Fragments. It manages back-stack entries, scoped ViewModels, and animated transitions directly in Kotlin.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Navigation with Compose",
+        "url": "https://developer.android.com/develop/ui/compose/navigation"
+      }
+    ]
+  },
+  "navigation-compose": {
+    "description": "The navigation-compose artifact integrates Jetpack Navigation directly with Jetpack Compose screens, allowing you to declare destinations as Kotlin lambdas instead of XML graphs. It supports nested graphs, bottom navigation bars, saved back-stack state, and lifecycle-aware argument extraction.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Navigation with Compose",
+        "url": "https://developer.android.com/develop/ui/compose/navigation"
+      }
+    ]
+  },
+  "navhost-navcontroller": {
+    "description": "NavController is the central stateful API that tracks the back stack of screens and executes navigation actions, while NavHost is the container composable that displays the active destination from the navigation graph. Hoisting NavController calls out of leaf composables keeps screens easy to preview and test.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Navigation with Compose",
+        "url": "https://developer.android.com/develop/ui/compose/navigation"
+      }
+    ]
+  },
+  "type-safe-destinations": {
+    "description": "Modern Jetpack Navigation uses Kotlin Serialization annotations on data classes and objects to define compile-time type-safe routes instead of brittle string templates. Passing structured arguments via serializable route types eliminates URL-encoding bugs and mismatched parameter keys.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Navigation with Compose",
+        "url": "https://developer.android.com/develop/ui/compose/navigation"
+      },
+      {
+        "kind": "docs",
+        "title": "Kotlin Serialization",
+        "url": "https://kotlinlang.org/docs/serialization.html"
+      }
+    ]
+  },
+  "deep-linking": {
+    "description": "Deep links allow external URLs, notifications, or other apps to open a specific screen inside your Android app with pre-populated arguments and a synthesized back stack. Android App Links verify domain ownership via Digital Asset Links JSON so HTTPS links open your app directly without a browser chooser.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Navigation Component Overview",
+        "url": "https://developer.android.com/guide/navigation"
+      }
+    ]
+  },
+  "fragment-navigation-xml": {
+    "description": "View-based Android apps often use Fragment navigation to swap modular UI screens inside a single host Activity using a FragmentContainerView. Navigating between Fragments avoids the overhead of launching separate Activities while sharing Activity-scoped state and toolbars.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Fragments Overview",
+        "url": "https://developer.android.com/guide/fragments"
+      }
+    ]
+  },
+  "fragment-lifecycle": {
+    "description": "A Fragment has two distinct lifecycles: the Fragment instance itself and its View hierarchy, which can be destroyed and recreated while the Fragment stays on the back stack. Observing LiveData or Flows with viewLifecycleOwner and nulling out View Binding references in onDestroyView prevents subtle memory leaks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Fragments Overview",
+        "url": "https://developer.android.com/guide/fragments"
+      }
+    ]
+  },
+  "fragmentmanager-transactions": {
+    "description": "FragmentManager coordinates adding, replacing, removing, and hiding Fragments inside a host container through atomic FragmentTransaction operations. Calling addToBackStack records a transaction so the system back button reverses it cleanly, while commitNow avoids asynchronous state timing issues.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Fragments Overview",
+        "url": "https://developer.android.com/guide/fragments"
+      }
+    ]
+  },
+  "jetpack-navigation-component": {
+    "description": "The Jetpack Navigation Component replaces manual FragmentManager boilerplate with a declarative navigation graph, a NavHostFragment container, and a NavController. It handles Up and Back button consistency, transition animations, dialog destinations, and deep-link back stacks automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Navigation Component Overview",
+        "url": "https://developer.android.com/guide/navigation"
+      }
+    ]
+  },
+  "safeargs-plugin": {
+    "description": "Safe Args is a Gradle plugin for XML-based Navigation graphs that generates type-safe Directions and Args classes for every destination and action. It catches missing or wrongly typed navigation parameters at compile time instead of failing with runtime Bundle casting errors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Navigation Component Overview",
+        "url": "https://developer.android.com/guide/navigation"
+      }
+    ]
+  },
+  "asynchronous-programming": {
+    "description": "Mobile apps constantly fetch network data, query SQLite databases, and decode bitmaps while rendering 60 to 120 frames per second on the main thread. Asynchronous programming offloads I/O and CPU-heavy work to background threads so the interface stays responsive and avoids ANR crashes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kotlin Coroutines Overview",
+        "url": "https://kotlinlang.org/docs/coroutines-overview.html"
+      }
+    ]
+  },
+  "kotlin-coroutines": {
+    "description": "Kotlin coroutines provide lightweight, structured concurrency built into the language and adopted across Jetpack libraries like Room, WorkManager, and Lifecycle. They replace callback pyramids with readable suspending code that integrates cleanly with cancellation and lifecycle scopes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kotlin Coroutines Overview",
+        "url": "https://kotlinlang.org/docs/coroutines-overview.html"
+      }
+    ]
+  },
+  "coroutinescope-coroutinecontext": {
+    "description": "Every coroutine runs inside a CoroutineScope that tracks its lifetime and holds a CoroutineContext combining a Job, Dispatcher, name, and exception handler. Android provides lifecycle-bound scopes such as viewModelScope and lifecycleScope so in-flight work cancels automatically when a screen closes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kotlin Coroutines Overview",
+        "url": "https://kotlinlang.org/docs/coroutines-overview.html"
+      }
+    ]
+  },
+  "dispatchers-main-io-default": {
+    "description": "Coroutine dispatchers determine which thread pool executes a coroutine: Dispatchers.Main updates UI state, Dispatchers.IO handles blocking disk or network calls, and Dispatchers.Default runs CPU-intensive sorting or parsing. Switching contexts with withContext keeps repositories main-safe.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kotlin Coroutines Basics",
+        "url": "https://kotlinlang.org/docs/coroutines-basics.html"
+      }
+    ]
+  },
+  "suspend-functions": {
+    "description": "A suspend function can pause execution at suspension points without blocking its thread and resume later once an asynchronous result is ready. By convention, suspend functions exposed by data and domain layers should be main-safe so callers can invoke them safely from Dispatchers.Main.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kotlin Coroutines Basics",
+        "url": "https://kotlinlang.org/docs/coroutines-basics.html"
+      }
+    ]
+  },
+  "structured-concurrency": {
+    "description": "Structured concurrency binds child coroutines to a parent scope so that a parent waits for all children to finish, cancellation propagates downward, and failures bubble up predictably. Using coroutineScope and supervisorScope prevents orphaned background jobs and leaked resources.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kotlin Coroutines Basics",
+        "url": "https://kotlinlang.org/docs/coroutines-basics.html"
+      }
+    ]
+  },
+  "coroutine-exception-handling": {
+    "description": "Uncaught exceptions inside launch cancel sibling coroutines and propagate up the Job hierarchy unless isolated by a SupervisorJob or caught inside the coroutine. Always rethrow CancellationException when catching generic exceptions so cooperative cancellation is never swallowed.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kotlin Coroutines Basics",
+        "url": "https://kotlinlang.org/docs/coroutines-basics.html"
+      }
+    ]
+  },
+  "reactive-programming": {
+    "description": "Reactive programming models UI events, database changes, and network updates as asynchronous streams of values that propagate automatically to observers. On Android, Kotlin Flow is the standard reactive stream primitive, replacing older RxJava pipelines in modern architectures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Flows on Android",
+        "url": "https://developer.android.com/kotlin/flow"
+      }
+    ]
+  },
+  "flow-basics-cold-streams": {
+    "description": "A Kotlin Flow is a cold asynchronous stream that emits multiple sequentially computed values only when a terminal operator like collect starts listening. Each collector triggers its own independent execution of the producer block, making cold flows ideal for Room queries and on-demand repository reads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Flows on Android",
+        "url": "https://developer.android.com/kotlin/flow"
+      }
+    ]
+  },
+  "stateflow-sharedflow-hot-streams": {
+    "description": "StateFlow is a hot observable state holder that always holds a latest value and replays it to new collectors, making it the standard way to expose UI state from a ViewModel. SharedFlow broadcasts one-time events or multi-subscriber streams with configurable replay and buffer overflow policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "StateFlow and SharedFlow",
+        "url": "https://developer.android.com/kotlin/flow/stateflow-and-sharedflow"
+      }
+    ]
+  },
+  "flow-operators-map-filter-combine": {
+    "description": "Intermediate Flow operators transform streams declaratively without triggering collection: map reshapes values, filter drops unwanted emissions, flatMapLatest switches upstream queries on search input, and combine merges multiple sources into a single UI state object. Using flowOn moves upstream work to a background dispatcher.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Flows on Android",
+        "url": "https://developer.android.com/kotlin/flow"
+      }
+    ]
+  },
+  "lifecycle-aware-collection": {
+    "description": "Collecting hot flows naively inside a screen keeps upstream producers active even when the app moves to the background, wasting battery and bandwidth. Using repeatOnLifecycle in Views or collectAsStateWithLifecycle in Compose automatically pauses collection when the UI stops and resumes it on start.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "StateFlow and SharedFlow",
+        "url": "https://developer.android.com/kotlin/flow/stateflow-and-sharedflow"
+      }
+    ]
+  },
+  "rxjava-rxkotlin-legacy": {
+    "description": "RxJava and RxKotlin brought composable reactive streams—Observable, Single, Completable, and Maybe—to Android long before Kotlin Coroutines existed. Many mature production apps still rely on RxJava schedulers and CompositeDisposable cleanup, so understanding how to read and bridge it to Flow remains practical.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Flows on Android",
+        "url": "https://developer.android.com/kotlin/flow"
+      }
+    ]
+  },
+  "networking-apis": {
+    "description": "Android apps communicate with backend REST, GraphQL, and WebSocket services over HTTPS while handling flaky cellular connections, timeouts, authentication tokens, and offline caching. Choosing a well-tested HTTP stack keeps network layers resilient and testable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OkHttp HTTP Client",
+        "url": "https://okhttp.org/"
       },
       {
         "kind": "article",
-        "title": "Mary Thengvall — Developer Relations Guides",
-        "url": "https://www.marythengvall.com/blog"
+        "title": "Introduction to Retrofit in Android",
+        "url": "https://www.geeksforgeeks.org/android/introduction-retofit-2-android-set-1/"
+      }
+    ]
+  },
+  "retrofit-rest-client": {
+    "description": "Retrofit turns HTTP REST APIs into declarative Kotlin or Java interfaces using annotations like @GET, @POST, @Path, and @Query. It pairs natively with Kotlin suspend functions, pluggable JSON converters, and OkHttp to keep endpoint definitions clean and type-safe.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Introduction to Retrofit in Android",
+        "url": "https://www.geeksforgeeks.org/android/introduction-retofit-2-android-set-1/"
+      }
+    ]
+  },
+  "okhttp-interceptors": {
+    "description": "OkHttp is the default HTTP engine behind most Android networking, providing connection pooling, HTTP/2 multiplexing, transparent GZIP, and response caching. Interceptors hook into every request and response to attach auth headers, refresh expired tokens, or log traffic during debugging.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OkHttp HTTP Client",
+        "url": "https://okhttp.org/"
+      }
+    ]
+  },
+  "ktor-client": {
+    "description": "Ktor Client is JetBrains' Kotlin-first, multiplatform asynchronous HTTP client built directly on coroutines and pluggable engines such as OkHttp or CIO. Its modular plugin system handles content negotiation, authentication, retries, and WebSockets across both Android and Kotlin Multiplatform projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Create a Ktor Client Application",
+        "url": "https://ktor.io/docs/client-create-new-application.html"
+      }
+    ]
+  },
+  "serialization-media": {
+    "description": "Network payloads and remote images must be decoded off the main thread into strongly typed Kotlin models and memory-efficient bitmaps. Selecting compile-time serializers and lifecycle-aware image loaders prevents frame drops and OutOfMemoryError crashes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kotlin Serialization",
+        "url": "https://kotlinlang.org/docs/serialization.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Coil Image Loading",
+        "url": "https://coil-kt.github.io/coil/"
+      }
+    ]
+  },
+  "kotlinx-serialization": {
+    "description": "kotlinx.serialization is JetBrains' official multiplatform serialization library that generates JSON, Protobuf, and CBOR encoders at compile time via a Kotlin compiler plugin. Unlike reflection-based parsers, it respects Kotlin nullability and default property values while working cleanly with R8 shrinking.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kotlin Serialization",
+        "url": "https://kotlinlang.org/docs/serialization.html"
+      }
+    ]
+  },
+  "moshi": {
+    "description": "Moshi is a modern JSON library for Android and the JVM created by Square that supports Kotlin code generation via KSP to avoid runtime reflection overhead. Its custom JsonAdapter API makes handling polymorphic payloads, dates, and strict null checks straightforward.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kotlin Serialization",
+        "url": "https://kotlinlang.org/docs/serialization.html"
+      }
+    ]
+  },
+  "gson-legacy": {
+    "description": "Gson is Google's long-standing Java JSON library that maps JSON strings to objects via runtime reflection. Although still common in legacy Android apps, it ignores Kotlin non-null types and default constructor values unless carefully guarded, so newer Kotlin projects prefer kotlinx.serialization or Moshi.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gson GitHub Repository",
+        "url": "https://github.com/google/gson"
+      }
+    ]
+  },
+  "coil-image-loading": {
+    "description": "Coil (Coroutine Image Loader) is a lightweight, Kotlin-first image loading library with native Jetpack Compose support through AsyncImage. It automatically handles memory and disk caching, bitmap downsampling, hardware bitmaps, and request cancellation when composables leave the screen.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Coil Documentation",
+        "url": "https://coil-kt.github.io/coil/"
+      }
+    ]
+  },
+  "glide-image-loading": {
+    "description": "Glide is a mature Android image loading and caching framework designed for smooth scrolling through large lists of photos, GIFs, and video thumbnails. It integrates with Activity and Fragment lifecycles to pause or cancel loads automatically and supports Compose via its integration library.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Glide GitHub Repository",
+        "url": "https://github.com/bumptech/glide"
+      }
+    ]
+  },
+  "local-storage": {
+    "description": "Persisting data locally lets Android apps launch quickly, work reliably offline, and remember user preferences between sessions. Android offers distinct storage tiers—structured SQLite databases, key-value DataStore, app-specific files, and shared media collections—each with specific privacy rules.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Data and File Storage Overview",
+        "url": "https://developer.android.com/training/data-storage"
+      }
+    ]
+  },
+  "relational-database": {
+    "description": "Relational databases on Android store structured, queryable datasets inside local SQLite files with ACID transactions, indexes, and foreign-key constraints. Libraries like Room and SQLDelight wrap SQLite to provide compile-time SQL verification and reactive Kotlin Flow updates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Save Data in a Local Database Using Room",
+        "url": "https://developer.android.com/training/data-storage/room"
+      }
+    ]
+  },
+  "room-database": {
+    "description": "Room is Jetpack's official abstraction layer over SQLite that validates SQL queries at compile time and eliminates cursor-mapping boilerplate. It integrates directly with Kotlin coroutines, Flow, and Paging 3 to serve as the offline-first single source of truth.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Save Data in a Local Database Using Room",
+        "url": "https://developer.android.com/training/data-storage/room"
+      }
+    ]
+  },
+  "entities-daos-database": {
+    "description": "Room organizes persistence into three building blocks: @Entity data classes that define SQLite tables, @Dao interfaces that declare typed insert, update, delete, and @Query operations, and an abstract @Database class that holds schema versioning and exposes DAO instances.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Save Data in a Local Database Using Room",
+        "url": "https://developer.android.com/training/data-storage/room"
+      }
+    ]
+  },
+  "typeconverters": {
+    "description": "SQLite natively stores only basic types such as integers, reals, text, and blobs, so Room uses @TypeConverter methods to translate richer Kotlin types like Instant, UUID, or enums into database-storable primitives. Registering converters on the database or entity keeps domain models clean.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Save Data in a Local Database Using Room",
+        "url": "https://developer.android.com/training/data-storage/room"
+      }
+    ]
+  },
+  "database-migrations": {
+    "description": "When your Room schema evolves across app releases, you must increment the database version and supply either automated @AutoMigration specs or explicit Migration SQL scripts so existing users never lose data. Exporting schema JSON files enables instrumented migration tests across every version jump.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Save Data in a Local Database Using Room",
+        "url": "https://developer.android.com/training/data-storage/room"
+      }
+    ]
+  },
+  "flow-integration-with-room": {
+    "description": "Returning Flow from a Room DAO query turns your local database into an observable stream that automatically re-emits whenever underlying tables change. Combining Room Flows with StateFlow in a ViewModel keeps screens synchronized across background syncs without manual refresh calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Save Data in a Local Database Using Room",
+        "url": "https://developer.android.com/training/data-storage/room"
+      },
+      {
+        "kind": "official",
+        "title": "Kotlin Flows on Android",
+        "url": "https://developer.android.com/kotlin/flow"
+      }
+    ]
+  },
+  "sqldelight": {
+    "description": "SQLDelight takes a SQL-first approach by generating type-safe Kotlin APIs directly from .sq schema and query files at compile time. Because it supports Android SQLite alongside iOS, JVM, and JS drivers, it is a popular choice for Kotlin Multiplatform apps.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SQLDelight Documentation",
+        "url": "https://sqldelight.github.io/sqldelight/2.4.0/"
+      }
+    ]
+  },
+  "preferences-files": {
+    "description": "Small settings such as theme selection, onboarding flags, and user-generated documents belong in lightweight key-value stores or app-scoped files rather than a full SQL database. Choosing the right storage API balances performance, schema safety, and Android privacy restrictions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Data and File Storage Overview",
+        "url": "https://developer.android.com/training/data-storage"
+      }
+    ]
+  },
+  "preferences-datastore": {
+    "description": "Preferences DataStore is Jetpack's asynchronous replacement for SharedPreferences, built on Kotlin Coroutines and Flow to avoid blocking the main thread or throwing runtime parsing exceptions. It stores simple typed key-value pairs transactionally without requiring a predefined schema.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DataStore Overview",
+        "url": "https://developer.android.com/topic/libraries/architecture/datastore"
+      }
+    ]
+  },
+  "proto-datastore": {
+    "description": "Proto DataStore persists strongly typed custom objects serialized with Protocol Buffers or another Serializer, combining DataStore's transactional coroutine safety with compile-time schema validation. It is ideal when user settings form a structured object rather than unrelated keys.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DataStore Overview",
+        "url": "https://developer.android.com/topic/libraries/architecture/datastore"
+      }
+    ]
+  },
+  "sharedpreferences-legacy": {
+    "description": "SharedPreferences stores small primitive key-value pairs in an XML file inside app-private storage, but its synchronous API can block the UI thread and cause ANRs if misused. Although still widespread in older codebases, Google recommends migrating to Jetpack DataStore for new apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DataStore Overview",
+        "url": "https://developer.android.com/topic/libraries/architecture/datastore"
+      }
+    ]
+  },
+  "internal-external-storage": {
+    "description": "App-specific internal storage is private to your application and automatically removed on uninstall, while app-specific external storage holds larger non-sensitive files without requiring runtime storage permissions. Use Context.filesDir and Context.cacheDir rather than hardcoded filesystem paths.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Data and File Storage Overview",
+        "url": "https://developer.android.com/training/data-storage"
+      }
+    ]
+  },
+  "scoped-storage": {
+    "description": "Introduced in Android 10, scoped storage restricts apps from browsing arbitrary directories on shared external storage to protect user privacy. Apps access shared photos, videos, and downloads through MediaStore APIs, the Photo Picker, or the Storage Access Framework instead of broad storage permissions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Data and File Storage Overview",
+        "url": "https://developer.android.com/training/data-storage"
+      }
+    ]
+  },
+  "app-architecture": {
+    "description": "A well-defined Android architecture decouples UI rendering from business logic and data persistence so features remain testable, scalable, and resilient to OS lifecycle events. Google's recommended architecture organizes apps into reactive UI, optional Domain, and Data layers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Android Architecture Overview",
+        "url": "https://www.geeksforgeeks.org/android/android-architecture/"
+      }
+    ]
+  },
+  "guide-to-app-architecture": {
+    "description": "Android's official Guide to App Architecture establishes a layered model driven by immutable data models, unidirectional data flow, and offline-first repositories. Following these conventions ensures your codebase integrates smoothly with Jetpack ViewModel, Room, Hilt, and Compose.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Android Jetpack",
+        "url": "https://developer.android.com/jetpack"
+      }
+    ]
+  },
+  "separation-of-concerns": {
+    "description": "Separation of concerns prevents Activities, Fragments, and Composables from becoming monolithic classes that directly perform network calls, database queries, and formatting logic. Keeping UI components thin and delegating work to ViewModels and repositories makes every layer independently testable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ViewModel Overview",
+        "url": "https://developer.android.com/topic/libraries/architecture/viewmodel"
+      }
+    ]
+  },
+  "single-source-of-truth": {
+    "description": "The Single Source of Truth (SSOT) principle designates one authoritative owner—typically a local Room database or repository—for every piece of application data. All mutations flow through that owner and expose read-only immutable streams so screens never display conflicting copies of the same record.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DataStore Overview",
+        "url": "https://developer.android.com/topic/libraries/architecture/datastore"
+      }
+    ]
+  },
+  "unidirectional-data-flow-udf": {
+    "description": "Unidirectional Data Flow (UDF) sends immutable state downward from ViewModels to UI composables and passes user events upward from the UI to state holders. This single loop makes state transitions easy to trace, prevents race conditions, and simplifies automated UI testing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "State and Jetpack Compose",
+        "url": "https://developer.android.com/develop/ui/compose/state"
+      }
+    ]
+  },
+  "ui-layer-ui-state-ui-events": {
+    "description": "The UI layer renders application data on screen and converts user taps or lifecycle triggers into state updates via screen-level state holders like ViewModels. Modeling transient notifications such as snackbars as part of UI state rather than fire-and-forget channels guarantees events are never dropped across configuration changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "StateFlow and SharedFlow",
+        "url": "https://developer.android.com/kotlin/flow/stateflow-and-sharedflow"
+      }
+    ]
+  },
+  "data-layer-repositories-data-sources": {
+    "description": "The Data layer contains repositories that expose domain-ready data APIs and coordinate one or more data sources such as Retrofit services, Room DAOs, and DataStore. Repositories encapsulate caching policies, offline sync, and error mapping while keeping data sources focused on a single storage or network mechanism.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Data and File Storage Overview",
+        "url": "https://developer.android.com/training/data-storage"
+      }
+    ]
+  },
+  "domain-layer-use-cases": {
+    "description": "The optional Domain layer houses reusable use-case (interactor) classes that encapsulate complex business rules or combine data from multiple repositories. Introducing use cases only when logic is shared across ViewModels or genuinely complex avoids unnecessary pass-through boilerplate.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Android Architecture Overview",
+        "url": "https://www.geeksforgeeks.org/android/android-architecture/"
+      }
+    ]
+  },
+  "patterns-models": {
+    "description": "Architectural and object-oriented design patterns give Android teams a shared vocabulary for organizing UI state, decoupling data access, and coordinating asynchronous events. Selecting pragmatic patterns like MVVM, MVI, and Repository keeps features consistent across large codebases.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Android Architecture Overview",
+        "url": "https://www.geeksforgeeks.org/android/android-architecture/"
+      }
+    ]
+  },
+  "mvvm-model-view-viewmodel": {
+    "description": "Model-View-ViewModel (MVVM) separates declarative UI rendering (View) from screen state and presentation logic (ViewModel) and data persistence (Model). Because the ViewModel holds no reference to Android Views and exposes observable StateFlow streams, it survives configuration changes and runs cleanly in JVM unit tests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ViewModel Overview",
+        "url": "https://developer.android.com/topic/libraries/architecture/viewmodel"
+      },
+      {
+        "kind": "article",
+        "title": "Android Architecture Overview",
+        "url": "https://www.geeksforgeeks.org/android/android-architecture/"
+      }
+    ]
+  },
+  "mvi-model-view-intent": {
+    "description": "Model-View-Intent (MVI) formalizes unidirectional data flow by representing all user interactions as sealed Intent actions processed by a reducer to produce a single immutable UI state. It pairs naturally with Jetpack Compose and StateFlow on complex screens where strict state predictability matters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "StateFlow and SharedFlow",
+        "url": "https://developer.android.com/kotlin/flow/stateflow-and-sharedflow"
+      }
+    ]
+  },
+  "repository-pattern": {
+    "description": "The Repository pattern mediates between the domain or UI layers and underlying data sources, exposing a clean collection-like API while hiding whether data comes from memory, Room, or a remote REST endpoint. It centralizes conflict resolution, caching, and offline synchronization.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Data and File Storage Overview",
+        "url": "https://developer.android.com/training/data-storage"
+      }
+    ]
+  },
+  "factory-pattern": {
+    "description": "The Factory pattern encapsulates object construction behind a dedicated creator interface, letting Android code instantiate ViewModels with constructor parameters or swap platform implementations without coupling callers to concrete classes. ViewModelProvider.Factory and assisted injection are everyday examples.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ViewModel Overview",
+        "url": "https://developer.android.com/topic/libraries/architecture/viewmodel"
+      }
+    ]
+  },
+  "observer-pattern": {
+    "description": "The Observer pattern defines a one-to-many dependency where subscribers receive automatic notifications whenever a subject's state changes. On Android, StateFlow, LiveData, Compose Snapshot State, and lifecycle observers all implement reactive observation to keep UI synchronized with data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "StateFlow and SharedFlow",
+        "url": "https://developer.android.com/kotlin/flow/stateflow-and-sharedflow"
+      }
+    ]
+  },
+  "android-jetpack": {
+    "description": "Android Jetpack is Google's suite of unbundled AndroidX libraries that solve recurring mobile challenges—lifecycle management, navigation, persistence, background work, and modern UI—consistently across Android OS versions. Because Jetpack ships independently of the OS, apps receive fixes and features immediately.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Android Jetpack",
+        "url": "https://developer.android.com/jetpack"
+      }
+    ]
+  },
+  "architecture-components": {
+    "description": "Jetpack Architecture Components—including ViewModel, Lifecycle, Room, DataStore, WorkManager, Navigation, and Paging—form the backbone of resilient Android apps. They handle OS lifecycle transitions, process death, and background constraints with minimal boilerplate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Android Jetpack",
+        "url": "https://developer.android.com/jetpack"
+      }
+    ]
+  },
+  "viewmodel": {
+    "description": "ViewModel is a screen-level state holder whose lifecycle outlives Activity and Fragment configuration changes such as screen rotation. It provides viewModelScope for launching coroutines and works alongside SavedStateHandle to restore critical state after system-initiated process death.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ViewModel Overview",
+        "url": "https://developer.android.com/topic/libraries/architecture/viewmodel"
+      }
+    ]
+  },
+  "livedata-legacy-view-based": {
+    "description": "LiveData is a lifecycle-aware observable data holder originally built for Java and XML-based Android apps to update Views only while they are in an active state. While still encountered in legacy codebases, StateFlow is now preferred in Kotlin projects for its coroutine operators and platform independence.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ViewModel Overview",
+        "url": "https://developer.android.com/topic/libraries/architecture/viewmodel"
+      }
+    ]
+  },
+  "lifecycle-lifecycleowner": {
+    "description": "LifecycleOwner represents Android components such as Activities, Fragments, and NavBackStackEntries that have an Android Lifecycle, while LifecycleObserver lets independent classes react to state transitions cleanly. Moving setup and cleanup into lifecycle-aware components keeps host classes lean.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Activity Lifecycle",
+        "url": "https://developer.android.com/guide/components/activities/activity-lifecycle"
+      }
+    ]
+  },
+  "workmanager-deferred-tasks": {
+    "description": "WorkManager is Android's recommended API for persistent, deferrable background work—such as uploading logs, syncing offline edits, or compressing media—that must survive app restarts and device reboots. It supports network, battery, and charging constraints along with exponential backoff retries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Getting Started with WorkManager",
+        "url": "https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started"
+      }
+    ]
+  },
+  "paging-3-library": {
+    "description": "Paging 3 loads large datasets incrementally in pages from network APIs, Room databases, or both via RemoteMediator, reducing memory footprint and network bandwidth. It integrates natively with Kotlin Flow, RecyclerView, and Compose LazyColumn while handling loading states and retries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Paging Library Overview",
+        "url": "https://developer.android.com/topic/libraries/architecture/paging/v3-overview"
+      }
+    ]
+  },
+  "dependency-injection": {
+    "description": "Dependency injection supplies a class's collaborators from the outside rather than constructing them internally, making Android components easier to reuse, swap, and unit test with fakes. Constructor injection is the baseline technique, scaled across large apps with Hilt, Dagger, or Koin.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dependency Injection with Hilt",
+        "url": "https://developer.android.com/training/dependency-injection/hilt-android"
+      }
+    ]
+  },
+  "hilt-google-recommended": {
+    "description": "Hilt is Jetpack's recommended dependency injection library built on top of Dagger that generates standard Android component containers tied to Application, Activity, ViewModel, and Service lifecycles. Annotating entry points with @HiltAndroidApp, @AndroidEntryPoint, and @HiltViewModel removes manual graph wiring.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dependency Injection with Hilt",
+        "url": "https://developer.android.com/training/dependency-injection/hilt-android"
+      }
+    ]
+  },
+  "dagger-2": {
+    "description": "Dagger 2 is a compile-time dependency injection framework that validates the entire object graph and generates factory code with zero runtime reflection overhead. While Hilt simplifies standard Android setups, Dagger 2 remains valuable for custom multi-module scopes and pure JVM libraries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Dagger Official Site",
+        "url": "https://dagger.dev/"
+      }
+    ]
+  },
+  "koin-kotlin-dsl": {
+    "description": "Koin is a pragmatic Kotlin dependency injection framework that declares bindings using a concise DSL instead of annotation processors or KSP boilerplate. It supports Android ViewModels, Jetpack Compose, and Kotlin Multiplatform targets with fast build times.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Koin Framework",
+        "url": "https://insert-koin.io/"
+      }
+    ]
+  },
+  "dependency-inversion-principle": {
+    "description": "The Dependency Inversion Principle states that high-level modules such as ViewModels and use cases should depend on repository interfaces rather than concrete Retrofit or Room implementations. Inverting dependencies lets you test business logic in milliseconds on the JVM without emulators or live servers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Fundamentals of Testing Android Apps",
+        "url": "https://developer.android.com/training/testing/fundamentals"
+      }
+    ]
+  },
+  "testing": {
+    "description": "Automated testing verifies Android business logic, state transitions, and UI interactions across local JVM unit tests and on-device instrumented tests. Investing in a fast pyramid of unit tests backed by targeted UI tests catches regressions before releases reach the Play Store.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Fundamentals of Testing Android Apps",
+        "url": "https://developer.android.com/training/testing/fundamentals"
+      }
+    ]
+  },
+  "junit-4-junit-5": {
+    "description": "JUnit is the standard test runner for JVM and Android unit tests, with JUnit 4 still widely used in Android instrumented suites and JUnit 5 (Jupiter) offering parameterized tests, nested suites, and flexible extensions for pure Kotlin unit tests.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "JUnit 5 User Guide",
+        "url": "https://docs.junit.org/5.10.2/user-guide/index.html"
+      }
+    ]
+  },
+  "mockk-kotlin-mocking": {
+    "description": "MockK is a Kotlin-native mocking library designed around final classes, top-level functions, object singletons, and suspend functions via coEvery and coVerify. It fits idiomatic Kotlin codebases cleanly without requiring open classes or verbose Java workarounds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MockK GitHub Repository",
+        "url": "https://github.com/mockk/mockk"
+      }
+    ]
+  },
+  "mockito": {
+    "description": "Mockito is a widely adopted JVM mocking framework for stubbing dependencies and verifying method interactions in Java and Android unit tests. Pairing Mockito with mockito-kotlin or opting for lightweight fakes keeps tests focused on observable behavior rather than internal calls.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "JUnit 5 User Guide",
+        "url": "https://docs.junit.org/5.10.2/user-guide/index.html"
+      }
+    ]
+  },
+  "turbine-flow-testing": {
+    "description": "Turbine is Cash App's lightweight testing library for Kotlin Flows that wraps emissions in a channel-backed test block with awaitItem, awaitComplete, and awaitError assertions. It eliminates flaky manual collector lists and enforces timeouts whenever an expected emission never arrives.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cash App Turbine GitHub",
+        "url": "https://github.com/cashapp/turbine"
+      }
+    ]
+  },
+  "testdispatcher-coroutines-test": {
+    "description": "The kotlinx-coroutines-test library provides runTest, StandardTestDispatcher, and UnconfinedTestDispatcher to execute suspending code deterministically using virtual time. Skipping delay() calls instantly and advancing coroutines manually eliminates real-time sleeps and flaky asynchronous tests.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kotlin Coroutines Overview",
+        "url": "https://kotlinlang.org/docs/coroutines-overview.html"
+      }
+    ]
+  },
+  "truth-assertions": {
+    "description": "Google Truth is a fluent assertion library for Java and Android tests that produces clear, human-readable failure messages when collections, strings, or custom objects mismatch. Its assertThat syntax reads naturally and integrates cleanly with JUnit 4 and JUnit 5.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Truth GitHub",
+        "url": "https://github.com/google/truth"
+      }
+    ]
+  },
+  "ui-instrumentation-tests": {
+    "description": "Instrumented tests run inside the Android runtime on an emulator or physical device, exercising real View hierarchies, Compose semantics trees, Room databases, and framework APIs. Keeping instrumented suites focused on critical end-to-end user journeys balances confidence against CI execution time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Fundamentals of Testing Android Apps",
+        "url": "https://developer.android.com/training/testing/fundamentals"
+      }
+    ]
+  },
+  "compose-testing-composetestrule": {
+    "description": "Compose UI testing uses createComposeRule or createAndroidComposeRule to locate nodes by text, content description, or testTag in the semantics tree and drive clicks, scrolls, and text input. Synchronization with the Compose clock happens automatically without brittle Thread.sleep calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Jetpack Compose Overview",
+        "url": "https://developer.android.com/compose"
+      }
+    ]
+  },
+  "espresso-view-testing": {
+    "description": "Espresso is Android's UI testing framework for XML View hierarchies, synchronizing assertions automatically with the main message queue and custom IdlingResources. Its concise onView, perform, and check API verifies single-app screens reliably on devices and emulators.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Espresso Testing Guide",
+        "url": "https://developer.android.com/training/testing/espresso"
+      }
+    ]
+  },
+  "ui-automator": {
+    "description": "UI Automator tests user flows across process boundaries, letting you interact with system permission dialogs, notifications, Picture-in-Picture windows, and other installed apps. It also drives user journeys inside Macrobenchmark and Baseline Profile generation runs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Write Automated Tests with UI Automator",
+        "url": "https://developer.android.com/training/testing/other-components/ui-automator"
+      }
+    ]
+  },
+  "robolectric": {
+    "description": "Robolectric simulates the Android framework—including resource inflation, SQLite, and Activity lifecycles—directly inside a local JVM without needing an emulator. It allows Compose UI tests and Android-dependent unit tests to execute in seconds on developer machines and CI servers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Robolectric Official Site",
+        "url": "https://robolectric.org/"
+      }
+    ]
+  },
+  "hilt-in-instrumented-tests": {
+    "description": "Hilt supports instrumented testing through @HiltAndroidTest, HiltAndroidRule, and @UninstallModules or @TestInstallIn to swap production network and database bindings with deterministic fakes. Pairing a custom HiltTestRunner lets UI tests run hermetically offline.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dependency Injection with Hilt",
+        "url": "https://developer.android.com/training/dependency-injection/hilt-android"
+      }
+    ]
+  },
+  "code-quality-profiling": {
+    "description": "Maintaining a fast, crash-free Android app requires combining automated static analysis in CI with runtime CPU, memory, and network profiling. Catching style drift, memory leaks, and frame drops early protects Android Vitals ratings and user retention.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Profile Your App Performance",
+        "url": "https://developer.android.com/studio/profile"
+      }
+    ]
+  },
+  "static-analysis-quality": {
+    "description": "Static analysis tools inspect Kotlin, Java, XML, and Gradle files without executing the app to flag bugs, security risks, API compatibility issues, and formatting inconsistencies. Running these checks on every pull request keeps code reviews focused on architecture rather than style.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "detekt Static Code Analyzer",
+        "url": "https://detekt.dev/"
+      }
+    ]
+  },
+  "android-lint": {
+    "description": "Android Lint is built directly into Android Studio and the Android Gradle Plugin to detect Android-specific issues such as missing runtime permission checks, unused resources, hardcoded strings, accessibility gaps, and NewApi crashes. Baseline files let teams adopt stricter rules incrementally.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Android Studio Overview",
+        "url": "https://developer.android.com/studio"
+      }
+    ]
+  },
+  "ktlint": {
+    "description": "ktlint is an opinionated Kotlin linter and auto-formatter that enforces official Kotlin coding conventions and Android Kotlin style rules via .editorconfig. Integrating it through Gradle or pre-commit hooks removes formatting debates across the team.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ktlint GitHub Repository",
+        "url": "https://github.com/pinterest/ktlint"
+      }
+    ]
+  },
+  "detekt-kotlin-code-analysis": {
+    "description": "detekt performs deep static analysis on Kotlin codebases to detect code smells, high cyclomatic complexity, potential bugs, and coroutine anti-patterns. Teams can configure thresholds in detekt.yml, generate HTML or SARIF reports, and author custom rules.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "detekt Official Site",
+        "url": "https://detekt.dev/"
+      }
+    ]
+  },
+  "sonarqube": {
+    "description": "SonarQube aggregates static code analysis, security vulnerability scanning, test coverage, and code duplication metrics into automated CI quality gates. Android teams connect JaCoCo coverage and lint or detekt reports to track technical debt over time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SonarQube Code Quality",
+        "url": "https://www.sonarsource.com/products/sonarqube/"
+      }
+    ]
+  },
+  "debugging-profiling": {
+    "description": "Runtime diagnostics uncover performance bottlenecks that unit tests miss, such as main-thread disk I/O, retained Activities, redundant network requests, and slow cold starts. Combining Android Studio Profiler with LeakCanary and on-device inspectors turns vague slowness into measurable traces.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Profile Your App Performance",
+        "url": "https://developer.android.com/studio/profile"
+      }
+    ]
+  },
+  "android-studio-profiler-cpu-memory": {
+    "description": "Android Studio Profiler records live CPU call stacks, system traces, heap dumps, memory allocations, and battery usage on profileable release builds. Inspecting flame charts and retained object graphs pinpoints janky frames, GC churn, and slow app startup paths.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Profile Your App Performance",
+        "url": "https://developer.android.com/studio/profile"
+      }
+    ]
+  },
+  "leakcanary-memory-leaks": {
+    "description": "LeakCanary automatically watches destroyed Activities, Fragments, Views, and ViewModels in debug builds and captures a heap dump whenever an object fails to be garbage collected. It computes the shortest reference path from GC roots so you can fix memory leaks before they cause OutOfMemoryError crashes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "LeakCanary Official Documentation",
+        "url": "https://square.github.io/leakcanary/"
+      }
+    ]
+  },
+  "timber-logging": {
+    "description": "Timber wraps Android's Log API with pluggable Tree implementations so debug builds log automatically tagged messages to Logcat while release builds strip verbose logs or forward errors to Crashlytics. Its bundled lint rules also catch format-string bugs at compile time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Timber GitHub Repository",
+        "url": "https://github.com/JakeWharton/timber"
+      }
+    ]
+  },
+  "chucker-network-inspector": {
+    "description": "Chucker attaches as an OkHttp interceptor in debug builds to record HTTP and HTTPS requests, headers, and JSON payloads directly on the device with a searchable notification UI. Including its library-no-op dependency for release builds guarantees sensitive traffic is never logged in production.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Chucker GitHub Repository",
+        "url": "https://github.com/ChuckerTeam/chucker"
+      }
+    ]
+  },
+  "macrobenchmark-baseline-profiles": {
+    "description": "Jetpack Macrobenchmark measures cold startup time and scrolling frame timing on real release builds, while Baseline Profiles ship a curated list of hot classes and methods inside your APK so ART ahead-of-time compiles them during install. Together they dramatically cut jank on first launch.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Write Automated Tests with UI Automator",
+        "url": "https://developer.android.com/training/testing/other-components/ui-automator"
+      }
+    ]
+  },
+  "security-hardening": {
+    "description": "Mobile apps operate on untrusted user devices where binaries can be decompiled and network traffic intercepted. Android security hardening combines hardware-backed cryptography, strict TLS policies, R8 obfuscation, and Play Integrity attestation to protect user data and backend APIs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Android Security Overview",
+        "url": "https://source.android.com/docs/security"
+      }
+    ]
+  },
+  "app-security": {
+    "description": "Core Android app security starts with least-privilege permissions, non-exported internal components, input validation on deep links, and keeping sensitive tokens out of logs and backups. Treating the client binary as public ensures real authorization always happens on your backend.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Android Security Overview",
+        "url": "https://source.android.com/docs/security"
+      }
+    ]
+  },
+  "android-keystore-system": {
+    "description": "The Android Keystore system generates and stores cryptographic keys in a container backed by a Trusted Execution Environment or StrongBox secure element so raw key material never enters the app process. Keys can require biometric or lock-screen authentication before every cryptographic operation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Android Keystore System",
+        "url": "https://developer.android.com/privacy-and-security/keystore"
+      }
+    ]
+  },
+  "encryptedsharedpreferences": {
+    "description": "EncryptedSharedPreferences encrypts both preference keys and values using Android Keystore master keys so local tokens remain unreadable if device storage is inspected. Because Jetpack Security Crypto is deprecated, modern apps combine Android Keystore directly with Jetpack DataStore or Tink encryption.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Android Keystore System",
+        "url": "https://developer.android.com/privacy-and-security/keystore"
+      }
+    ]
+  },
+  "network-security-configuration": {
+    "description": "Android's Network Security Configuration XML file lets you disable cleartext HTTP traffic, customize trusted Certificate Authorities for debug builds, enforce Certificate Transparency, and declare domain-specific TLS rules without modifying application networking code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Network Security Configuration",
+        "url": "https://developer.android.com/privacy-and-security/security-config"
+      }
+    ]
+  },
+  "certificate-pinning-ssl": {
+    "description": "Certificate pinning restricts HTTPS connections to specific public key hashes declared in Network Security Configuration or OkHttp's CertificatePinner, defending against rogue certificate authorities and proxy interception. Always include backup pins and expiration dates to avoid locking users out during key rotation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Network Security Configuration",
+        "url": "https://developer.android.com/privacy-and-security/security-config"
+      }
+    ]
+  },
+  "biometricprompt-api": {
+    "description": "AndroidX BiometricPrompt presents the standard system fingerprint, face, or device-credential authentication dialog consistently across OEMs. Binding BiometricPrompt to a CryptoObject backed by Android Keystore cryptographically proves user presence before decrypting local secrets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Android Keystore System",
+        "url": "https://developer.android.com/privacy-and-security/keystore"
+      }
+    ]
+  },
+  "obfuscation-shrinking": {
+    "description": "Release builds shrink unused bytecode and resources while obfuscating class and method names to cut APK size, speed up startup, and raise the bar against reverse engineering. Uploading mapping files to Google Play or Crashlytics restores readable stack traces for production crashes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Enable App Optimization with R8",
+        "url": "https://developer.android.com/topic/performance/app-optimization/enable-app-optimization"
+      }
+    ]
+  },
+  "r8-code-shrinker": {
+    "description": "R8 is Android's default compiler-integrated optimizer that performs tree shaking, method inlining, class merging, and identifier obfuscation in a single step during release builds. Running R8 in full mode delivers smaller DEX files and faster runtime execution when paired with accurate keep rules.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Enable App Optimization with R8",
+        "url": "https://developer.android.com/topic/performance/app-optimization/enable-app-optimization"
+      }
+    ]
+  },
+  "proguard-obfuscation-rules": {
+    "description": "ProGuard-format keep rules in proguard-rules.pro tell R8 which classes, fields, or methods invoked via reflection, JNI, or serialization must not be removed or renamed. Keeping rules narrowly scoped prevents runtime ClassNotFoundException crashes without disabling R8 optimizations across the whole app.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Enable App Optimization with R8",
+        "url": "https://developer.android.com/topic/performance/app-optimization/enable-app-optimization"
+      }
+    ]
+  },
+  "resource-shrinking": {
+    "description": "Enabling shrinkResources alongside R8 removes unused drawables, layouts, strings, and library assets that are no longer referenced by reachable code. Optimized resource shrinking integrates directly with R8's code graph to prune even resources referenced only from dead code paths.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Enable App Optimization with R8",
+        "url": "https://developer.android.com/topic/performance/app-optimization/enable-app-optimization"
+      }
+    ]
+  },
+  "play-integrity-api": {
+    "description": "The Play Integrity API lets your backend verify that an incoming request originates from your unmodified app binary, installed via Google Play, running on a genuine Android device. It helps defend high-value endpoints against bots, tampering, and unauthorized redistribution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Play Integrity API",
+        "url": "https://developer.android.com/google/play/integrity"
+      }
+    ]
+  },
+  "secrets-gradle-plugin": {
+    "description": "The Secrets Gradle Plugin reads API keys from an untracked secrets.properties file and injects them into BuildConfig fields and AndroidManifest placeholders at build time. Remember that client-embedded keys can still be extracted from binaries, so always restrict keys by package name and SHA-1 certificate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Secrets Gradle Plugin for Android",
+        "url": "https://developers.google.com/maps/documentation/android-sdk/secrets-gradle-plugin"
+      }
+    ]
+  },
+  "firebase-cloud-services": {
+    "description": "Firebase provides managed mobile backend and operations services—push messaging, crash reporting, remote feature flags, analytics, and tester distribution—through unified Android SDKs configured via google-services.json and the Firebase BOM.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Add Firebase to Your Android Project",
+        "url": "https://firebase.google.com/docs/android/setup"
+      }
+    ]
+  },
+  "firebase-ecosystem": {
+    "description": "The Firebase Android ecosystem spans Build services like Authentication and Cloud Firestore alongside Release and Monitor tools like Crashlytics, Performance Monitoring, and Remote Config. Managing dependencies with the Firebase Bill of Materials ensures all SDK versions remain mutually compatible.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Add Firebase to Your Android Project",
+        "url": "https://firebase.google.com/docs/android/setup"
+      }
+    ]
+  },
+  "cloud-messaging-fcm-push": {
+    "description": "Firebase Cloud Messaging (FCM) delivers cross-platform push notifications and silent data messages to individual device tokens or subscribed topics without keeping persistent app sockets open. On Android 13 and higher, apps must request the POST_NOTIFICATIONS runtime permission before displaying notifications.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Add Firebase to Your Android Project",
+        "url": "https://firebase.google.com/docs/android/setup"
+      },
+      {
+        "kind": "article",
+        "title": "Firebase Cloud Messaging Overview",
+        "url": "https://en.wikipedia.org/wiki/Firebase_Cloud_Messaging"
+      }
+    ]
+  },
+  "firebase-crashlytics": {
+    "description": "Firebase Crashlytics collects real-time fatal crash reports, non-fatal exceptions, and ANR traces grouped by root cause and user impact. Uploading R8 mapping files automatically deobfuscates stack traces and surfaces issues directly inside Android Studio's App Quality Insights window.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Firebase Crashlytics",
+        "url": "https://firebase.google.com/products/crashlytics"
+      }
+    ]
+  },
+  "firebase-remote-config": {
+    "description": "Firebase Remote Config stores server-side key-value parameters that your Android app fetches and activates to toggle features, tune UI copy, or run A/B experiments without shipping a Play Store update. Always supply safe in-app defaults and never store secrets in Remote Config parameters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Firebase Remote Config",
+        "url": "https://firebase.google.com/docs/remote-config"
+      }
+    ]
+  },
+  "device-google-apis": {
+    "description": "Android apps tap into device hardware and Google Play Services APIs for interactive maps, battery-efficient geolocation, camera capture, and monetization. Each capability requires handling runtime permissions, hardware availability checks, and graceful fallbacks cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Fused Location Provider API",
+        "url": "https://developers.google.com/location-context/fused-location-provider"
+      }
+    ]
+  },
+  "google-maps-sdk": {
+    "description": "The Maps SDK for Android embeds interactive Google Maps views—with custom markers, polylines, clustering, and Compose Maps bindings—directly into your screens. Securing the API key with Android package and SHA-1 restrictions prevents unauthorized quota usage.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Secrets Gradle Plugin for Maps SDK",
+        "url": "https://developers.google.com/maps/documentation/android-sdk/secrets-gradle-plugin"
+      }
+    ]
+  },
+  "location-services-fusedlocationprovider": {
+    "description": "FusedLocationProviderClient combines GPS, Wi-Fi, cell towers, and device sensors behind a single battery-conscious API for last-known location and interval updates. Requesting coarse versus fine location permissions accurately and stopping updates in onStop preserves user trust and battery life.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Fused Location Provider API",
+        "url": "https://developers.google.com/location-context/fused-location-provider"
+      }
+    ]
+  },
+  "google-play-services": {
+    "description": "Google Play Services ships background APIs—including location, sign-in, maps, billing, and safety checks—as independently updated modules separate from the Android OS version. Checking API availability cleanly ensures apps behave gracefully on devices without Play Services.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Fused Location Provider API",
+        "url": "https://developers.google.com/location-context/fused-location-provider"
+      }
+    ]
+  },
+  "camerax-api": {
+    "description": "Jetpack CameraX provides a lifecycle-aware, device-consistent abstraction over Camera2 for preview, image capture, video recording, and real-time image analysis such as QR scanning. It automatically handles manufacturer-specific quirks across thousands of Android devices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CameraX Jetpack Releases",
+        "url": "https://developer.android.com/jetpack/androidx/releases/camera"
+      }
+    ]
+  },
+  "google-mobile-ads-admob": {
+    "description": "Google AdMob integrates banner, interstitial, native, and rewarded ad formats into Android apps alongside mediation and bidding controls. Always use official test ad unit IDs during development and respect user consent policies via the User Messaging Platform SDK.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google AdMob",
+        "url": "https://admob.google.com/home/"
+      }
+    ]
+  },
+  "publishing-app-distribution": {
+    "description": "Shipping an Android app to users involves building signed release artifacts, configuring Play App Signing, validating builds across testing tracks, and monitoring post-launch health. Automating versioning, signing, and Play Console uploads in CI keeps releases repeatable and low-risk.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sign Your App",
+        "url": "https://developer.android.com/studio/publish/app-signing"
+      }
+    ]
+  },
+  "build-outputs-signing": {
+    "description": "Android requires every installable APK or Android App Bundle to be cryptographically signed with a digital certificate that establishes developer identity and guarantees update integrity. Keeping release keystores encrypted outside source control prevents compromised or un-updatable apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sign Your App",
+        "url": "https://developer.android.com/studio/publish/app-signing"
+      }
+    ]
+  },
+  "android-app-bundle-aab": {
+    "description": "Android App Bundle (AAB) is the required publishing format for Google Play, containing compiled code and resources so Play can dynamically generate optimized split APKs tailored to each user's ABI, screen density, and language. This significantly shrinks download sizes compared to universal APKs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "About Android App Bundles",
+        "url": "https://developer.android.com/guide/app-bundle"
+      }
+    ]
+  },
+  "upload-keystore-app-signing": {
+    "description": "An upload keystore holds the private key used locally or in CI to sign AAB releases before submitting them to Google Play. Separating the upload key from the production app signing key allows Google Play Support to reset a lost or compromised upload key without forcing a new app listing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sign Your App",
+        "url": "https://developer.android.com/studio/publish/app-signing"
+      }
+    ]
+  },
+  "google-play-app-signing": {
+    "description": "Play App Signing stores and safeguards your app's production signing key on Google's infrastructure and signs the optimized distribution APKs generated from each uploaded AAB. It also supports key upgrades to stronger cryptographic algorithms over an app's multi-year lifespan.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sign Your App",
+        "url": "https://developer.android.com/studio/publish/app-signing"
+      },
+      {
+        "kind": "official",
+        "title": "Play Integrity API",
+        "url": "https://developer.android.com/google/play/integrity"
+      }
+    ]
+  },
+  "play-feature-delivery": {
+    "description": "Play Feature Delivery builds on Android App Bundles to split optional capabilities into dynamic feature modules that install on demand, conditionally by device capability, or as instant experiences. Deferring heavy rarely used features keeps initial install size small and boosts conversion.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "About Android App Bundles",
+        "url": "https://developer.android.com/guide/app-bundle"
+      }
+    ]
+  },
+  "distribution-channels": {
+    "description": "Android apps reach testers and end users through Google Play Console release tracks, pre-release tools like Firebase App Distribution, or managed enterprise stores. Selecting the right channel for each build stage ensures QA catches bugs before public rollouts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Play Console",
+        "url": "https://play.google.com/console/signup"
+      }
+    ]
+  },
+  "google-play-console": {
+    "description": "Google Play Console is the central dashboard for uploading AAB releases, managing store listings, configuring pricing and country availability, reviewing policy declarations, and tracking crash rates and user reviews. Its Publishing API also automates releases from CI/CD pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Play Console",
+        "url": "https://play.google.com/console/signup"
+      }
+    ]
+  },
+  "release-tracks-internal-closed-open-prod": {
+    "description": "Play Console separates rollouts into Internal testing for rapid team QA, Closed testing for invited cohorts, Open testing for public beta opt-ins, and staged Production rollouts. Promoting a tested bundle from 5 percent to 100 percent lets you halt bad releases before they impact all users.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Play Console",
+        "url": "https://play.google.com/console/signup"
+      }
+    ]
+  },
+  "firebase-app-distribution": {
+    "description": "Firebase App Distribution delivers pre-release APK and AAB builds to internal testers and QA groups in minutes via Gradle plugins, CLI, or CI pipelines without waiting for Play review. Testers receive email or in-app update alerts and can submit screenshots and feedback directly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Add Firebase to Your Android Project",
+        "url": "https://firebase.google.com/docs/android/setup"
       }
     ]
   },
   "android-vitals-crash-monitoring": {
-    "description": "",
+    "description": "Android Vitals in Play Console tracks user-perceived crash rates, ANR rates, excessive wakeups, and slow rendering across real production devices. Crossing Google Play's bad-behavior thresholds directly harms store discoverability and warns users on your listing page.",
     "resources": [
       {
         "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
-      },
+        "title": "Firebase Crashlytics",
+        "url": "https://firebase.google.com/products/crashlytics"
+      }
+    ]
+  },
+  "store-listing-screenshots": {
+    "description": "A compelling Play Store listing combines a clear app icon, feature graphic, localized descriptions, privacy and data-safety disclosures, and high-resolution screenshots tailored to phones, tablets, and foldables. Custom store listings and A/B experiments help optimize install conversion across markets.",
+    "resources": [
       {
         "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        "title": "Google Play Console",
+        "url": "https://play.google.com/console/signup"
       }
     ]
   }

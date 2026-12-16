@@ -114,76 +114,6 @@
       }
     ]
   },
-  "adjacency-matrix": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "video",
-        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
-        "url": "https://www.3blue1brown.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Khan Academy — Statistics and Probability (Free)",
-        "url": "https://www.khanacademy.org/math/statistics-probability"
-      },
-      {
-        "kind": "course",
-        "title": "Seeing Theory — Visual Probability & Statistics",
-        "url": "https://seeing-theory.brown.edu/"
-      }
-    ]
-  },
-  "probability": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "video",
-        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
-        "url": "https://www.3blue1brown.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Khan Academy — Statistics and Probability (Free)",
-        "url": "https://www.khanacademy.org/math/statistics-probability"
-      },
-      {
-        "kind": "course",
-        "title": "Seeing Theory — Visual Probability & Statistics",
-        "url": "https://seeing-theory.brown.edu/"
-      }
-    ]
-  },
-  "osi-model": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "docs",
-        "title": "Wireshark Official User's Guide",
-        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
-      }
-    ]
-  },
-  "tcp-ip-model": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "docs",
-        "title": "Wireshark Official User's Guide",
-        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
-      }
-    ]
-  },
   "dns": {
     "description": "The Domain Name System (DNS) translates human-readable domain names into IP addresses through recursive resolvers, root servers, TLD servers, and authoritative name servers. Understanding A, AAAA, CNAME, MX, TXT records and TTL caching is essential for deployments and reliability.",
     "resources": [
@@ -204,46 +134,6 @@
       }
     ]
   },
-  "http": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
-      {
-        "kind": "article",
-        "title": "web.dev — Introduction to HTTP/2",
-        "url": "https://web.dev/articles/performance-http2"
-      }
-    ]
-  },
-  "tls-https": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
-      {
-        "kind": "article",
-        "title": "web.dev — Introduction to HTTP/2",
-        "url": "https://web.dev/articles/performance-http2"
-      }
-    ]
-  },
   "data-modeling": {
     "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
     "resources": [
@@ -261,16 +151,6 @@
         "kind": "course",
         "title": "Mode — SQL & BI Analytics Tutorials",
         "url": "https://mode.com/sql-tutorial/"
-      }
-    ]
-  },
-  "system-design": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated System Design Roadmap",
-        "roadmapId": "skill-system-design"
       }
     ]
   },
@@ -394,81 +274,6 @@
       }
     ]
   },
-  "long-polling": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      }
-    ]
-  },
-  "short-polling": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      }
-    ]
-  },
-  "sse": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      }
-    ]
-  },
-  "security": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Linux Journey (Free Interactive Guide)",
-        "url": "https://linuxjourney.com/"
-      }
-    ]
-  },
-  "how-computers-work": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Linux Journey (Free Interactive Guide)",
-        "url": "https://linuxjourney.com/"
-      }
-    ]
-  },
-  "processes-and-threads": {
-    "description": "",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Linux Journey (Free Interactive Guide)",
-        "url": "https://linuxjourney.com/"
-      }
-    ]
-  },
   "memory-management": {
     "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
     "resources": [
@@ -481,6 +286,2536 @@
         "kind": "video",
         "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
         "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "pick-a-language": {
+    "description": "Learning computer science fundamentals works best when you pair theory with one concrete programming language so you can implement data structures, trace memory, and benchmark algorithms directly. Systems languages reveal pointers and layout, while managed languages let you iterate quickly on algorithmic logic.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C++ Reference",
+        "url": "https://cppreference.net/cpp.html"
+      },
+      {
+        "kind": "official",
+        "title": "C# Documentation on Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/"
+      }
+    ]
+  },
+  "systems-languages": {
+    "description": "Systems languages compile directly to native machine code and expose manual memory allocation, pointers, and hardware-level data layouts without runtime garbage collection. They are the standard tools for operating systems, compilers, database storage engines, and embedded firmware.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C++ Reference Portal",
+        "url": "https://cppreference.net/cpp.html"
+      }
+    ]
+  },
+  "lang-c": {
+    "description": "C is a minimal procedural language that maps closely to CPU instructions, stack frames, and raw virtual memory addresses. Implementing linked lists, allocators, and sockets in C builds deep intuition for how operating systems and higher-level runtimes operate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Linux fork(2) and C System Calls Manual",
+        "url": "https://man7.org/linux/man-pages/man2/fork.2.html"
+      },
+      {
+        "kind": "article",
+        "title": "Beej's Guide to Network Programming",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "lang-cpp": {
+    "description": "C++ extends C with zero-overhead abstractions—templates, RAII resource management, value semantics, and the Standard Template Library—for high-performance software. Mastering move semantics, iterators, and contiguous containers prepares you for competitive programming and systems engineering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C++ Language Reference",
+        "url": "https://cppreference.net/cpp.html"
+      }
+    ]
+  },
+  "application-languages": {
+    "description": "Application languages manage memory automatically and ship rich standard libraries for collections, concurrency, and web networking. They allow engineers to focus on domain modeling, clean architecture, and algorithmic correctness rather than manual pointer bookkeeping.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "C# Documentation",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/"
+      }
+    ]
+  },
+  "lang-csharp": {
+    "description": "C# is a strongly typed, multi-paradigm language on the .NET runtime featuring generics, async/await concurrency, LINQ, and value-type structs for high-throughput services. It is widely used for enterprise backends, cross-platform APIs, and game engines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "C# Guide on Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/"
+      }
+    ]
+  },
+  "linear-data-structures": {
+    "description": "Linear data structures arrange elements sequentially so each item has a clear predecessor and successor, differing mainly in whether memory is contiguous or pointer-linked. Choosing among arrays, linked lists, stacks, and queues balances random-access speed against insertion and deletion cost.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Linked List Overview on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Linked_list"
+      }
+    ]
+  },
+  "array": {
+    "description": "An array stores fixed-size elements in a single contiguous block of memory, enabling O(1) indexed access via base-address arithmetic and strong CPU cache locality. Dynamic arrays amortize O(1) appends by doubling capacity when full, though inserting or deleting in the middle costs O(n) shifts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Time Complexity Reference",
+        "url": "https://en.wikipedia.org/wiki/Time_complexity"
+      }
+    ]
+  },
+  "linked-list": {
+    "description": "A linked list chains heap-allocated nodes together via next (and optionally previous) pointers, allowing O(1) insertion and removal once you hold a reference to the target node. Because nodes are scattered in memory, indexed lookup takes O(n) time and incurs more cache misses than arrays.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Linked List on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Linked_list"
+      },
+      {
+        "kind": "article",
+        "title": "Singly Linked List Guide",
+        "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/singly-linked-list"
+      }
+    ]
+  },
+  "stack": {
+    "description": "A stack enforces Last-In, First-Out (LIFO) ordering with O(1) push, pop, and peek operations at a single top end. Call frames, expression parsers, undo histories, and iterative depth-first search all rely directly on stack semantics.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Depth-First Search and Stacks",
+        "url": "https://en.wikipedia.org/wiki/Depth-first_search"
+      }
+    ]
+  },
+  "queue": {
+    "description": "A queue enforces First-In, First-Out (FIFO) ordering, inserting at the tail and removing from the head in O(1) time using a ring buffer or linked list. Operating-system task schedulers, breadth-first search, and asynchronous message buffers depend on queues for fair ordering.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Breadth-First Search and Queues",
+        "url": "https://en.wikipedia.org/wiki/Breadth-first_search"
+      }
+    ]
+  },
+  "hash-table": {
+    "description": "A hash table maps arbitrary keys to array bucket indices through a hash function, delivering O(1) expected lookup, insertion, and deletion. Collisions are resolved via separate chaining or open addressing, and resizing when the load factor grows keeps probe sequences short.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hash Table on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hash_table"
+      }
+    ]
+  },
+  "trees": {
+    "description": "Trees organize data hierarchically with a single root, parent-child edges, and no cycles, capturing nested structure naturally. They power file systems, syntax parsers, database indexes, and logarithmic-time search dictionaries.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Search Tree on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_search_tree"
+      }
+    ]
+  },
+  "tree": {
+    "description": "A general tree is a connected acyclic graph of n nodes and n - 1 edges where every node except the root has exactly one parent. Key metrics—height, depth, degree, and branching factor—govern both memory footprint and traversal cost.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Spanning Tree Properties",
+        "url": "https://en.wikipedia.org/wiki/Spanning_tree"
+      }
+    ]
+  },
+  "binary-tree": {
+    "description": "A binary tree restricts each node to at most two children, conventionally labeled left and right. This fixed branching factor simplifies recursive algorithms, expression evaluation, and compact array representations for heaps.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Search Tree Overview",
+        "url": "https://en.wikipedia.org/wiki/Binary_search_tree"
+      }
+    ]
+  },
+  "binary-search-tree": {
+    "description": "A binary search tree maintains the ordering invariant that every key in a node's left subtree is smaller and every key in its right subtree is larger. Search, insert, and delete run in O(h) time, which is O(log n) when balanced but degrades to O(n) on skewed inputs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Search Tree on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_search_tree"
+      },
+      {
+        "kind": "docs",
+        "title": "Binary Search Tree Lecture Notes (IISc)",
+        "url": "https://gtl.csa.iisc.ac.in/dsa/node91.html"
+      }
+    ]
+  },
+  "full-binary-tree": {
+    "description": "A full (or proper) binary tree is one in which every node has either zero or two children—never a single child. Because every internal node splits into two branches, a full binary tree with L leaves always contains exactly 2L - 1 total nodes, a property used in Huffman coding trees.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Search Tree Reference",
+        "url": "https://en.wikipedia.org/wiki/Binary_search_tree"
+      }
+    ]
+  },
+  "complete-binary-tree": {
+    "description": "A complete binary tree fills every level completely except possibly the deepest level, whose nodes are packed strictly from left to right. This dense shape allows storing the entire tree in a flat array without child pointers, which is how binary heaps achieve compact memory layout.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Heap Array Layout",
+        "url": "https://en.wikipedia.org/wiki/Binary_heap"
+      }
+    ]
+  },
+  "balanced-tree": {
+    "description": "A balanced tree keeps the heights of sibling subtrees close—typically within a constant factor or O(log n) bound—using rotations or node splits on every update. Guaranteeing logarithmic height prevents worst-case linear slowdowns on sorted or adversarial input streams.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AVL Tree Self-Balancing Reference",
+        "url": "https://en.wikipedia.org/wiki/AVL_tree"
+      },
+      {
+        "kind": "article",
+        "title": "Red-Black Tree Reference",
+        "url": "https://en.wikipedia.org/wiki/Red%E2%80%93black_tree"
+      }
+    ]
+  },
+  "unbalanced-tree": {
+    "description": "An unbalanced tree arises when keys arrive in sorted or nearly sorted order without rebalancing rotations, collapsing the structure into a degenerate chain of height n. Every search, insert, and delete then degrades from O(log n) to O(n), motivating self-balancing structures like AVL and Red-Black trees.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Binary Search Tree Skew Analysis (IISc)",
+        "url": "https://gtl.csa.iisc.ac.in/dsa/node91.html"
+      }
+    ]
+  },
+  "graphs": {
+    "description": "Graphs model arbitrary pairwise relationships among entities—such as road maps, social networks, compiler dependencies, and network topologies—as sets of vertices connected by edges. Choosing the right representation and traversal unlocks shortest-path, connectivity, and flow algorithms.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Breadth-First Search on Graphs",
+        "url": "https://en.wikipedia.org/wiki/Breadth-first_search"
+      },
+      {
+        "kind": "article",
+        "title": "Spanning Tree Graph Concepts",
+        "url": "https://www.geeksforgeeks.org/dsa/spanning-tree/"
+      }
+    ]
+  },
+  "graph": {
+    "description": "Formally written G = (V, E), a graph consists of a vertex set V and an edge set E that may carry numeric weights, directions, or cycles. Core properties like vertex degree, connected components, and bipartiteness determine which algorithms apply efficiently.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Spanning Tree & Graph Properties",
+        "url": "https://en.wikipedia.org/wiki/Spanning_tree"
+      }
+    ]
+  },
+  "directed-graph": {
+    "description": "A directed graph (digraph) assigns an orientation from source to target on every edge, modeling one-way streets, web hyperlinks, and task prerequisites. Acyclic digraphs (DAGs) admit topological orderings used in build systems and job schedulers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Depth-First Search & Topological Sort",
+        "url": "https://en.wikipedia.org/wiki/Depth-first_search"
+      }
+    ]
+  },
+  "undirected-graph": {
+    "description": "An undirected graph treats edges as symmetric bidirectional connections between pairs of vertices, representing mutual friendships, physical network links, or grid adjacency. Connectivity, bridges, and minimum spanning trees are classic problems on undirected graphs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Spanning Tree on Undirected Graphs",
+        "url": "https://en.wikipedia.org/wiki/Spanning_tree"
+      }
+    ]
+  },
+  "spanning-tree": {
+    "description": "A spanning tree of a connected undirected graph is an acyclic subgraph that touches all |V| vertices using exactly |V| - 1 edges. Weighted graphs often seek a minimum spanning tree (MST) to connect every node at the lowest total cable, road, or routing cost.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Spanning Tree on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Spanning_tree"
+      },
+      {
+        "kind": "article",
+        "title": "Spanning Tree Tutorial on GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/spanning-tree/"
+      }
+    ]
+  },
+  "representation": {
+    "description": "How you store a graph in memory—typically as an adjacency matrix, adjacency list, or edge list—controls both space usage and neighbor-iteration speed. Sparse real-world graphs strongly favor adjacency lists, whereas dense matrices suit all-pairs or bitset operations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Graph Representations in BFS",
+        "url": "https://en.wikipedia.org/wiki/Breadth-first_search"
+      }
+    ]
+  },
+  "adjacency-matrix": {
+    "description": "An adjacency matrix stores a |V| x |V| 2D array where entry (u, v) holds a boolean or edge weight, granting O(1) edge-existence checks. Its O(|V|^2) memory footprint makes it practical for dense or small graphs, or when matrix multiplication computes path counts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Graph Traversal Representations",
+        "url": "https://en.wikipedia.org/wiki/Depth-first_search"
+      }
+    ]
+  },
+  "adjacency-list": {
+    "description": "An adjacency list maps each vertex to a dynamic list of its outgoing neighbors, consuming only O(|V| + |E|) space. Iterating over all neighbors of a vertex takes time proportional to its degree, making adjacency lists the default for BFS, DFS, and Dijkstra on sparse graphs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Linked List & Adjacency Structures",
+        "url": "https://en.wikipedia.org/wiki/Linked_list"
+      }
+    ]
+  },
+  "priority-queues-heaps": {
+    "description": "A priority queue serves elements by highest or lowest priority rather than arrival order, supporting O(log n) insertion and O(log n) extraction of the top key. Event simulators, OS schedulers, and shortest-path algorithms like Dijkstra and A* depend on priority queues.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Heap on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_heap"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust std::collections::BinaryHeap Docs",
+        "url": "https://doc.rust-lang.org/beta/std/collections/struct.BinaryHeap.html"
+      }
+    ]
+  },
+  "heap": {
+    "description": "A binary heap is a complete binary tree stored in a flat array where every parent satisfies the min-heap or max-heap ordering property against its children. Building a heap bottom-up takes linear O(n) time, while push and pop restore order in O(log n) swaps.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Heap Reference",
+        "url": "https://en.wikipedia.org/wiki/Binary_heap"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust BinaryHeap Documentation",
+        "url": "https://doc.rust-lang.org/beta/std/collections/struct.BinaryHeap.html"
+      }
+    ]
+  },
+  "asymptotic-notation": {
+    "description": "Asymptotic notation compares how an algorithm's runtime or memory scales as input size n grows toward infinity, stripping away hardware speed and constant factors. Mastering upper, lower, and tight bounds lets you predict bottlenecks before deploying to production scale.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Big O Notation on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Big_O_notation"
+      },
+      {
+        "kind": "article",
+        "title": "Big-O Notation on Khan Academy",
+        "url": "https://www.khanacademy.org/computing/computer-science/algorithms/asymptotic-notation/a/big-o-notation"
+      }
+    ]
+  },
+  "asymptotic-bounds": {
+    "description": "Asymptotic bounds classify growth rates from above (O, o), from below (Omega, omega), or tightly from both sides (Theta). Separating the case being analyzed (best, average, worst) from the bound notation prevents a common source of interview and analysis errors.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Big-O, Theta, and Omega on Khan Academy",
+        "url": "https://www.khanacademy.org/computing/computer-science/algorithms/asymptotic-notation/a/big-o-notation"
+      }
+    ]
+  },
+  "big-o": {
+    "description": "Big O notation f(n) = O(g(n)) expresses an asymptotic upper bound: beyond some threshold n0, f(n) never exceeds a constant multiple of g(n). Engineers use Big O primarily to cap worst-case latency and memory growth as datasets expand.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Big O Notation on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Big_O_notation"
+      },
+      {
+        "kind": "article",
+        "title": "Khan Academy Big-O Guide",
+        "url": "https://www.khanacademy.org/computing/computer-science/algorithms/asymptotic-notation/a/big-o-notation"
+      }
+    ]
+  },
+  "big-theta": {
+    "description": "Big-Theta f(n) = Theta(g(n)) gives a tight asymptotic bound, meaning f(n) is bounded both above and below by constant multiples of g(n). Saying merge sort runs in Theta(n log n) is more precise than O(n log n) because it rules out faster growth rates too.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Big-Theta vs Big-O on Khan Academy",
+        "url": "https://www.khanacademy.org/computing/computer-science/algorithms/asymptotic-notation/a/big-o-notation"
+      }
+    ]
+  },
+  "big-omega": {
+    "description": "Big Omega f(n) = Omega(g(n)) establishes an asymptotic lower bound, proving a function grows at least as fast as a constant multiple of g(n). Classic information-theoretic proofs show any comparison-based sort requires Omega(n log n) comparisons in the worst case.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Big O and Omega Notation on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Big_O_notation"
+      }
+    ]
+  },
+  "small-o": {
+    "description": "Little-o notation f(n) = o(g(n)) denotes a strict asymptotic upper bound where the ratio f(n)/g(n) approaches zero as n approaches infinity. Unlike Big O, little-o excludes functions of the same growth order—for instance, n is o(n^2) but not o(n).",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Little-o in Big O Notation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Big_O_notation"
+      }
+    ]
+  },
+  "small-omega": {
+    "description": "Little-omega f(n) = omega(g(n)) expresses a strict asymptotic lower bound where f(n) dominates g(n) so that f(n)/g(n) diverges to infinity. It is the strict counterpart to Big Omega, analogous to the strictly-greater-than sign for growth rates.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Asymptotic Notations on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Big_O_notation"
+      }
+    ]
+  },
+  "common-runtimes": {
+    "description": "Recognizing the hierarchy of standard runtime classes—from O(1) and O(log n) through O(n), O(n log n), O(n^2), O(2^n), and O(n!)—lets you estimate maximum feasible input sizes immediately. Dropping from O(n^2) to O(n log n) can turn an hour-long job into milliseconds.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Time Complexity on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Time_complexity"
+      }
+    ]
+  },
+  "constant": {
+    "description": "Constant time O(1) means execution time stays bounded by a fixed upper limit regardless of input size n. Array indexing, hash-table lookup (expected), stack push/pop, and pointer swaps all execute in constant time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Big O Notation - Brilliant",
+        "url": "https://brilliant.org/wiki/big-o-notation/"
+      }
+    ]
+  },
+  "logarithmic": {
+    "description": "Logarithmic time O(log n) discards a constant fraction of the remaining search space on every step, so doubling input size adds only one extra iteration. Binary search and balanced-tree lookups handle billions of items in roughly 30 comparisons.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Big O Notation - Brilliant",
+        "url": "https://brilliant.org/wiki/big-o-notation/"
+      }
+    ]
+  },
+  "linear": {
+    "description": "Linear time O(n) scales directly in proportion to the input size, typically visiting each element a constant number of times. Single-pass scans, array sums, two-pointer merges, and linear-time graph traversals O(|V| + |E|) fall into this class.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Big O Notation - Brilliant",
+        "url": "https://brilliant.org/wiki/big-o-notation/"
+      }
+    ]
+  },
+  "polynomial": {
+    "description": "Polynomial time O(n^k) covers quadratic O(n^2) nested loops, cubic O(n^3) matrix multiplication, and all problems in complexity class P. While theoretically tractable compared to exponential search, high-degree polynomials still hit practical limits on large datasets.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Big O Notation - Brilliant",
+        "url": "https://brilliant.org/wiki/big-o-notation/"
+      }
+    ]
+  },
+  "exponential": {
+    "description": "Exponential time O(c^n) multiplies work by a constant factor every time n increases by one, appearing in naive recursive Fibonacci, subset enumeration, and brute-force SAT solvers. Even n = 40 becomes impractical without pruning, memoization, or heuristics.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Exponential Time Complexity",
+        "url": "https://en.wikipedia.org/wiki/Time_complexity"
+      }
+    ]
+  },
+  "factorial": {
+    "description": "Factorial time O(n!) explores every possible permutation of n items, such as naive brute-force solutions to the Travelling Salesman Problem. Because 20! exceeds 2.4 quintillion, factorial algorithms are feasible only for tiny inputs unless replaced with dynamic programming or branch-and-bound.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Travelling Salesman Problem Overview",
+        "url": "https://en.wikipedia.org/wiki/Travelling_salesman_problem"
+      }
+    ]
+  },
+  "common-algorithms": {
+    "description": "Core algorithmic paradigms—sorting, searching, divide-and-conquer, greedy choice, backtracking, graph traversal, and caching—form the reusable toolkit behind compilers, databases, routers, and search engines. Knowing their invariants and trade-offs helps you adapt proven solutions to new problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Quicksort Overview",
+        "url": "https://en.wikipedia.org/wiki/Quicksort"
+      },
+      {
+        "kind": "article",
+        "title": "Merge Sort Overview",
+        "url": "https://en.wikipedia.org/wiki/Merge_sort"
+      }
+    ]
+  },
+  "sorting": {
+    "description": "Sorting arranges records into a canonical order to unlock binary search, deduplication, and efficient join algorithms. Production sorts balance O(n log n) worst-case guarantees, stability for equal keys, in-place memory usage, and CPU cache locality.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Merge Sort on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Merge_sort"
+      },
+      {
+        "kind": "article",
+        "title": "Heapsort on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Heapsort"
+      }
+    ]
+  },
+  "quick-sort": {
+    "description": "Quicksort partitions an array in place around a chosen pivot and recursively sorts both halves, achieving fast O(n log n) average performance with minimal cache misses. Randomized or median-of-three pivot selection avoids its O(n^2) worst case on already-sorted arrays.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Quicksort on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Quicksort"
+      },
+      {
+        "kind": "article",
+        "title": "Quicksort Algorithm Overview (Built In)",
+        "url": "https://builtin.com/articles/quicksort"
+      }
+    ]
+  },
+  "merge-sort": {
+    "description": "Merge sort recursively splits a sequence in half and merges sorted halves in linear time, guaranteeing O(n log n) worst-case runtime and preserving relative order of equal keys (stability). Its sequential access pattern makes it ideal for linked lists and external disk sorting.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Merge Sort on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Merge_sort"
+      }
+    ]
+  },
+  "heap-sort": {
+    "description": "Heapsort builds a max-heap in place in O(n) time, then repeatedly swaps the maximum root to the end of the array and sifts down in O(log n). It guarantees O(n log n) worst-case time with O(1) extra space, though it is unstable and less cache-friendly than quicksort.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Heapsort on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Heapsort"
+      }
+    ]
+  },
+  "insertion-sort": {
+    "description": "Insertion sort grows a sorted prefix one element at a time by shifting larger elements rightward until the new item fits. Although O(n^2) on reversed data, it is stable, in-place, and O(n) on nearly sorted inputs—so hybrid sorts like Timsort and Introsort use it for small subarrays.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Merge Sort & Timsort Hybrid Context",
+        "url": "https://en.wikipedia.org/wiki/Merge_sort"
+      }
+    ]
+  },
+  "bubble-sort": {
+    "description": "Bubble sort repeatedly passes through an array, swapping adjacent out-of-order pairs so the largest remaining values drift to the end. Its O(n^2) average and worst-case swap count makes it unsuitable for production, though an early-exit flag yields O(n) on already-sorted input.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Sorting Algorithm Comparison (Built In)",
+        "url": "https://builtin.com/articles/quicksort"
+      }
+    ]
+  },
+  "selection-sort": {
+    "description": "Selection sort scans the unsorted suffix on each pass to locate the minimum element and swaps it into the next sorted slot. It always performs O(n^2) comparisons regardless of initial order, but executes at most n - 1 swaps, which matters only when writes are unusually expensive.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Heapsort vs Selection Sort",
+        "url": "https://en.wikipedia.org/wiki/Heapsort"
+      }
+    ]
+  },
+  "searching-recursion": {
+    "description": "Searching locates target keys or decision boundaries in collections, while recursion expresses self-similar problems by reducing them to smaller subproblems with explicit base cases. Understanding call-stack depth prevents stack overflows on deep inputs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Big-O and Binary Search on Khan Academy",
+        "url": "https://www.khanacademy.org/computing/computer-science/algorithms/asymptotic-notation/a/big-o-notation"
+      }
+    ]
+  },
+  "binary-search": {
+    "description": "Binary search halves a sorted array or monotonic predicate domain on each step, finding a target or insertion boundary in O(log n) time. Computing midpoint as lo + (hi - lo) / 2 avoids signed integer overflow and careful loop invariants prevent off-by-one infinite loops.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Search Runtime Analysis (Khan Academy)",
+        "url": "https://www.khanacademy.org/computing/computer-science/algorithms/asymptotic-notation/a/big-o-notation"
+      }
+    ]
+  },
+  "linear-search": {
+    "description": "Linear search inspects elements sequentially until it matches the target or reaches the end, taking O(n) worst-case time and requiring no prior sorting or index structure. It remains practical for tiny arrays where cache prefetching beats hash or tree overhead.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Singly Linked List Traversal",
+        "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/singly-linked-list"
+      }
+    ]
+  },
+  "tail-recursion": {
+    "description": "A function is tail-recursive when the recursive call is the very last operation performed before returning, leaving no pending work on the current stack frame. Compilers supporting tail-call optimization (TCO) reuse the existing frame in O(1) stack space, matching an iterative loop.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Quicksort Tail-Recursive Structure (Built In)",
+        "url": "https://builtin.com/articles/quicksort"
+      }
+    ]
+  },
+  "non-tail-recursion": {
+    "description": "Non-tail recursion performs additional computation after a recursive call returns—such as combining left and right subtree results in merge sort or tree traversals. Because each active call must retain local variables on the call stack, space grows with recursion depth O(d).",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Merge Sort Recursive Divide-and-Conquer",
+        "url": "https://en.wikipedia.org/wiki/Merge_sort"
+      }
+    ]
+  },
+  "tree-traversals": {
+    "description": "Tree traversals visit every node in a deterministic order—either depth-first (pre-order, in-order, post-order) or level-by-level via breadth-first search. Picking the right order lets you serialize hierarchies, evaluate syntax trees, or extract sorted keys in O(n) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Tree Walks in Binary Search Trees",
+        "url": "https://en.wikipedia.org/wiki/Binary_search_tree"
+      }
+    ]
+  },
+  "pre-order-traversal": {
+    "description": "Pre-order traversal visits the current node before recursing into its left and right subtrees (Root, Left, Right). It is naturally suited for cloning a tree, printing directory hierarchies, or serializing a BST so re-insertion reproduces the exact same shape.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Pre-order Traversal in Binary Search Trees",
+        "url": "https://en.wikipedia.org/wiki/Binary_search_tree"
+      }
+    ]
+  },
+  "in-order-traversal": {
+    "description": "In-order traversal visits the left subtree, then the current node, then the right subtree (Left, Root, Right). On any valid binary search tree, in-order traversal emits all keys in non-decreasing sorted order in O(n) time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "In-order Traversal Reference (IISc)",
+        "url": "https://gtl.csa.iisc.ac.in/dsa/node91.html"
+      }
+    ]
+  },
+  "post-order-traversal": {
+    "description": "Post-order traversal processes both child subtrees before visiting the parent node (Left, Right, Root). It is the required order for freeing tree memory safely, evaluating postfix expression trees, and computing bottom-up subtree sizes or heights.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Post-order DFS Ordering on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Depth-first_search"
+      }
+    ]
+  },
+  "tree-bfs": {
+    "description": "Breadth-first traversal on a tree visits all nodes at depth d before moving to depth d + 1 using a FIFO queue. Level-order traversal finds the shallowest leaf immediately and powers zigzag prints, right-side views, and level-by-level serialization.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Breadth-First Search on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Breadth-first_search"
+      }
+    ]
+  },
+  "tree-dfs": {
+    "description": "Depth-first traversal on a tree plunges down one branch to a leaf before backtracking to sibling branches, implemented via recursion or an explicit stack. Its O(h) memory usage is far smaller than BFS on wide, bushy trees.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Depth-First Search on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Depth-first_search"
+      }
+    ]
+  },
+  "graph-algorithms": {
+    "description": "Graph algorithms solve reachability, shortest paths, cycle detection, topological ordering, and network flow across arbitrary connected structures. Marking visited vertices prevents infinite loops in cyclic graphs and keeps basic traversals linear in O(|V| + |E|).",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "A* Search Algorithm on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/A*_search_algorithm"
+      },
+      {
+        "kind": "article",
+        "title": "Breadth-First Search Reference",
+        "url": "https://en.wikipedia.org/wiki/Breadth-first_search"
+      }
+    ]
+  },
+  "graph-bfs": {
+    "description": "Graph BFS explores vertices in concentric waves of edge distance from a source using a queue and a visited set, guaranteeing the shortest path in unweighted graphs in O(|V| + |E|) time. It also tests bipartiteness and finds connected components cleanly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Breadth-First Search on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Breadth-first_search"
+      }
+    ]
+  },
+  "graph-dfs": {
+    "description": "Graph DFS follows edges as deeply as possible before backtracking, running in O(|V| + |E|) time. Discovery and finish timestamps from DFS power cycle detection, topological sorting of DAGs, bridge finding, and Kosaraju or Tarjan strongly connected components.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Depth-First Search on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Depth-first_search"
+      }
+    ]
+  },
+  "graph-dijkstra": {
+    "description": "Dijkstra's algorithm computes shortest paths from a single source to all vertices in a graph with non-negative edge weights by greedily settling the closest unsettled vertex from a min-heap. With a binary heap and adjacency list, it runs in O((|V| + |E|) log |V|) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "A* and Dijkstra's Algorithm Comparison",
+        "url": "https://en.wikipedia.org/wiki/A*_search_algorithm"
+      }
+    ]
+  },
+  "bellman-ford-s-algorithm": {
+    "description": "Bellman-Ford relaxes every edge |V| - 1 times to compute single-source shortest paths even when edges carry negative weights, running in O(|V| |E|) time. A final |V|-th pass detects negative-weight cycles if any distance still decreases.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Graph Shortest Paths & B-Tree DSA Index (Programiz)",
+        "url": "https://www.programiz.com/dsa/b-tree"
+      }
+    ]
+  },
+  "a-algorithm": {
+    "description": "A* accelerates shortest-path search toward a specific target by prioritizing vertices with the smallest f(n) = g(n) + h(n), combining exact path cost so far with an admissible heuristic estimate to the goal. It is the standard pathfinder for maps, robotics, and games.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "A* Search Algorithm on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/A*_search_algorithm"
+      },
+      {
+        "kind": "article",
+        "title": "A* Search Algorithm on GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/a-search-algorithm/"
+      }
+    ]
+  },
+  "greedy-algorithms": {
+    "description": "Greedy algorithms build a solution step by step by always selecting the locally optimal choice without reconsidering past decisions. They yield globally optimal answers only when a problem exhibits both optimal substructure and the greedy-choice property, as in MSTs and Huffman coding.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Greedy MST Algorithms on GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/spanning-tree/"
+      }
+    ]
+  },
+  "greedy-dijkstra": {
+    "description": "Viewed through the greedy paradigm, Dijkstra's algorithm commits permanently to the minimum-distance frontier vertex because non-negative edge weights guarantee no future path through other unsettled vertices can ever be shorter. Negative edges break this greedy invariant.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "A* and Dijkstra Greedy Optimality",
+        "url": "https://en.wikipedia.org/wiki/A*_search_algorithm"
+      }
+    ]
+  },
+  "kruskal-s-algorithm": {
+    "description": "Kruskal's algorithm constructs a Minimum Spanning Tree by sorting all edges in ascending weight order and adding each edge that connects two distinct components, tracked via a Disjoint Set Union (Union-Find) structure. It runs in O(|E| log |E|) time and excels on sparse graphs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Kruskal's MST Algorithm on GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/spanning-tree/"
+      }
+    ]
+  },
+  "prim-s-algorithm": {
+    "description": "Prim's algorithm grows a Minimum Spanning Tree from an arbitrary starting vertex by repeatedly adding the lowest-weight edge crossing from the visited tree to an unvisited vertex using a min-heap. On dense graphs with an adjacency matrix or binary heap, it rivals or beats Kruskal's algorithm.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prim's MST Algorithm on GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/spanning-tree/"
+      }
+    ]
+  },
+  "huffman-coding": {
+    "description": "Huffman coding builds an optimal prefix-free binary tree by repeatedly merging the two least-frequent symbols from a min-heap, assigning shorter bit codes to frequent characters and longer codes to rare ones. It forms the entropy-coding stage inside formats like DEFLATE, PNG, and JPEG.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Heap Priority Queue Reference",
+        "url": "https://en.wikipedia.org/wiki/Binary_heap"
+      }
+    ]
+  },
+  "ford-fulkerson-algorithm": {
+    "description": "The Ford-Fulkerson method computes maximum flow through a capacitated network by repeatedly locating augmenting paths from source to sink in the residual graph and pushing flow along them until none remain. Choosing shortest augmenting paths via BFS (Edmonds-Karp) guarantees O(|V| |E|^2) polynomial termination.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Big O notation - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Big_O_notation"
+      }
+    ]
+  },
+  "back-tracking": {
+    "description": "Backtracking explores candidate partial solutions incrementally along a decision tree and immediately abandons (prunes) any branch that violates problem constraints before recursing deeper. It solves constraint-satisfaction puzzles like Sudoku, graph coloring, and subset-sum search cleanly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Backtracking Algorithms on GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/backtracking-algorithms/"
+      }
+    ]
+  },
+  "solving-n-queen-problem": {
+    "description": "The N-Queens problem places N chess queens on an N x N board so no two share a row, column, or diagonal. Backtracking places one queen per row while tracking occupied columns and both diagonals in O(1) bitmasks or boolean arrays to prune invalid placements immediately.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "N-Queen Backtracking Guide (GeeksforGeeks)",
+        "url": "https://www.geeksforgeeks.org/dsa/backtracking-algorithms/"
+      }
+    ]
+  },
+  "finding-hamiltonian-paths": {
+    "description": "A Hamiltonian path visits every vertex of a graph exactly once without repeating any vertex. Backtracking searches partial vertex sequences and backtracks whenever a branch hits a dead end, though the general decision problem is NP-complete and exponential in the worst case.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Backtracking Problem Patterns (GeeksforGeeks)",
+        "url": "https://www.geeksforgeeks.org/dsa/backtracking-algorithms/"
+      }
+    ]
+  },
+  "maze-solving-problem": {
+    "description": "Maze solving models a 2D grid of walls and open cells as an implicit graph where backtracking or DFS explores corridors until hitting dead ends and unwinding to unvisited forks. Switching to BFS finds the shortest path in fewest steps rather than merely any valid exit.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Maze Solving with Backtracking (GeeksforGeeks)",
+        "url": "https://www.geeksforgeeks.org/dsa/backtracking-algorithms/"
+      }
+    ]
+  },
+  "the-knight-s-tour-problem": {
+    "description": "The Knight's Tour seeks a sequence of legal L-shaped chess moves visiting every square on a board exactly once. Pure backtracking explores huge trees on 8 x 8 boards, whereas pairing backtracking with Warnsdorff's heuristic—always moving to the square with the fewest onward exits—finds tours almost instantly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Knight's Tour Backtracking (GeeksforGeeks)",
+        "url": "https://www.geeksforgeeks.org/dsa/backtracking-algorithms/"
+      }
+    ]
+  },
+  "caches": {
+    "description": "Software and hardware caches store a bounded working set of recently or frequently accessed data in fast memory to avoid repeated disk reads, database queries, or expensive recomputation. Eviction policies decide which entry to discard once capacity is reached.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CPU Cache Principles on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/CPU_cache"
+      },
+      {
+        "kind": "article",
+        "title": "Hash Table Lookup Mechanics",
+        "url": "https://en.wikipedia.org/wiki/Hash_table"
+      }
+    ]
+  },
+  "lru-cache": {
+    "description": "A Least Recently Used (LRU) cache evicts the item untouched for the longest time when capacity fills, exploiting temporal locality. Combining a hash map for O(1) key lookup with a doubly linked list for O(1) promotion to the head achieves constant-time get and put operations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Doubly Linked Lists on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Linked_list"
+      },
+      {
+        "kind": "article",
+        "title": "Hash Table Reference",
+        "url": "https://en.wikipedia.org/wiki/Hash_table"
+      }
+    ]
+  },
+  "lfu-cache": {
+    "description": "A Least Frequently Used (LFU) cache tracks access counts and evicts the key with the lowest historical frequency, breaking ties by recency. Using a hash map of keys plus frequency buckets backed by doubly linked lists delivers O(1) updates and resists one-off scan pollution better than LRU.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hash Table Data Structure",
+        "url": "https://en.wikipedia.org/wiki/Hash_table"
+      }
+    ]
+  },
+  "mfu-cache": {
+    "description": "A Most Frequently Used (MFU) cache evicts the entry with the highest access count under the assumption that newly inserted items have not yet finished being read while heavily accessed items are done. It fits niche streaming workloads but underperforms LRU and LFU on typical web traffic.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CPU Cache Replacement Context",
+        "url": "https://en.wikipedia.org/wiki/CPU_cache"
+      }
+    ]
+  },
+  "low-level-computational-primitives": {
+    "description": "Every string, integer, floating-point number, and network packet reduces to sequences of bits interpreted according to hardware and protocol conventions. Understanding byte order, character encoding, bitwise logic, and IEEE 754 floats prevents subtle cross-platform corruption bugs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Endianness on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Endianness"
+      },
+      {
+        "kind": "article",
+        "title": "Bitwise Operation Reference",
+        "url": "https://en.wikipedia.org/wiki/Bitwise_operation"
+      }
+    ]
+  },
+  "endianess": {
+    "description": "Endianness specifies the byte order in which multi-byte integers and floats are laid out in memory or transmitted over a wire. Ignoring endianness when reading binary files or raw network packets silently scrambles numeric values between mismatched architectures.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Endianness on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Endianness"
+      }
+    ]
+  },
+  "big-endian": {
+    "description": "Big-endian layout places the most significant byte at the lowest memory address, matching how humans write hexadecimal numbers left to right. Internet protocols (IP, TCP, UDP) standardize on big-endian 'network byte order', requiring htons/ntohl conversion on little-endian hosts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Big-Endian Format on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Endianness"
+      }
+    ]
+  },
+  "little-endian": {
+    "description": "Little-endian layout places the least significant byte at the lowest memory address, allowing CPUs to read a 32-bit integer as an 8-bit or 16-bit prefix without offsetting the pointer. Modern x86-64 and most ARM consumer processors operate in little-endian mode.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Little-Endian Format on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Endianness"
+      }
+    ]
+  },
+  "character-encodings": {
+    "description": "Character encodings map abstract symbols and scripts to concrete byte sequences for storage and transmission. Always decoding bytes explicitly at system boundaries and standardizing internally on UTF-8 eliminates garbled mojibake text across databases and APIs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Unicode Standard Overview on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Unicode"
+      }
+    ]
+  },
+  "ascii": {
+    "description": "ASCII defines 128 seven-bit character codes covering English letters, digits, punctuation, and control characters like newline and tab. Because UTF-8 preserves all 128 ASCII values verbatim as single bytes, legacy ASCII tools and protocols interoperate seamlessly with modern UTF-8 text.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "ASCII & UTF-8 Compatibility in Unicode",
+        "url": "https://en.wikipedia.org/wiki/Unicode"
+      }
+    ]
+  },
+  "unicode": {
+    "description": "Unicode assigns a unique code point to over 170,000 characters across world writing systems, mathematical symbols, and emoji, encoded on disk as UTF-8, UTF-16, or UTF-32. Correctly handling multi-byte code points, combining marks, and grapheme clusters prevents broken string slicing.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Unicode on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Unicode"
+      }
+    ]
+  },
+  "bit-manipulation": {
+    "description": "Bit manipulation operates directly on individual binary bits inside machine words to pack boolean flags, compute fast power-of-two alignments, implement bloom filters, and optimize low-level parsers. Classic idioms like n & (n - 1) clear the lowest set bit in a single cycle.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bitwise Operation on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bitwise_operation"
+      }
+    ]
+  },
+  "bitwise-operators": {
+    "description": "Bitwise AND (&), OR (|), XOR (^), NOT (~), and left/right shifts (<<, >>) transform integers bit by bit in parallel across a CPU register. Engineers use AND to test or clear masks, OR to set flags, XOR to toggle bits, and shifts to pack or unpack fixed-width protocol fields.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bitwise Operators Reference on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bitwise_operation"
+      }
+    ]
+  },
+  "numerical-representation": {
+    "description": "Computers represent signed integers in two's complement—eliminating negative zero and unifying addition hardware—and approximate real numbers using binary floating-point formats. Knowing fixed-width bit limits prevents silent integer wraparound and precision loss.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IEEE 754 Floating-Point Standard",
+        "url": "https://en.wikipedia.org/wiki/IEEE_754"
+      },
+      {
+        "kind": "article",
+        "title": "Bitwise Two's Complement Notes",
+        "url": "https://en.wikipedia.org/wiki/Bitwise_operation"
+      }
+    ]
+  },
+  "floating-point-math": {
+    "description": "IEEE 754 floating-point numbers encode a sign bit, biased exponent, and binary significand, which means decimal fractions like 0.1 cannot be represented exactly and rounding errors accumulate. Compare floats with an epsilon tolerance and use fixed-point integers or decimal types for money.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IEEE 754 on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/IEEE_754"
+      }
+    ]
+  },
+  "string-search-manipulations": {
+    "description": "String processing underpins text editors, search engines, DNA sequence alignment, and network intrusion detectors. Moving beyond naive character-by-character loops to rolling hashes, prefix automata, and suffix indexes turns quadratic scans into linear-time lookups.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Rabin-Karp String Search on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Rabin%E2%80%93Karp_algorithm"
+      },
+      {
+        "kind": "article",
+        "title": "Suffix Array on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Suffix_array"
+      }
+    ]
+  },
+  "text-pattern-processing": {
+    "description": "Text and pattern processing structures raw character streams for fast substring queries, tokenization, and fuzzy matching. Preprocessing either the query pattern (KMP, Boyer-Moore) or the corpus itself (suffix arrays, tries) depends on whether the text or the pattern is reused repeatedly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Suffix Array Overview",
+        "url": "https://en.wikipedia.org/wiki/Suffix_array"
+      }
+    ]
+  },
+  "substring-search": {
+    "description": "Substring search determines whether and where a pattern of length m occurs inside a text of length n. While naive matching degrades to O(n * m) on repetitive inputs like 'aaaaab', linear-time algorithms guarantee O(n + m) performance regardless of character distribution.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Rabin-Karp Algorithm Overview",
+        "url": "https://en.wikipedia.org/wiki/Rabin%E2%80%93Karp_algorithm"
+      }
+    ]
+  },
+  "brute-force-search": {
+    "description": "Brute-force substring search slides the pattern one position at a time across the text and compares characters left to right, restarting from scratch on every mismatch. Its simplicity and zero preprocessing make it decent on short random strings, though worst-case runtime is O(n * m).",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Rabin-Karp vs Naive String Matching",
+        "url": "https://en.wikipedia.org/wiki/Rabin%E2%80%93Karp_algorithm"
+      }
+    ]
+  },
+  "search-pattern-in-text": {
+    "description": "Searching a pattern in a large document stream involves balancing preprocessing cost, memory overhead, and alphabet size. Single-pattern searches favor KMP or Boyer-Moore, multi-pattern scans favor Rabin-Karp or Aho-Corasick, and static full-text corpora favor suffix arrays or inverted indexes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Trie and String Indexing on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Trie"
+      }
+    ]
+  },
+  "suffix-arrays": {
+    "description": "A suffix array stores the starting indices of all suffixes of a string in lexicographical order, using far less memory and achieving better cache locality than a suffix tree. Pairing it with binary search locates any pattern of length m in O(m log n) time, and adding an LCP array enables repeated-substring analysis.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Suffix Array on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Suffix_array"
+      }
+    ]
+  },
+  "string-matching-algorithms": {
+    "description": "Exact string-matching algorithms avoid redundant character comparisons after a mismatch by precomputing prefix borders, bad-character jump tables, or rolling polynomial hashes. They power grep, IDE find-in-files, and plagiarism detection engines.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Rabin-Karp String Matching",
+        "url": "https://en.wikipedia.org/wiki/Rabin%E2%80%93Karp_algorithm"
+      }
+    ]
+  },
+  "knuth-morris-pratt": {
+    "description": "Knuth-Morris-Pratt (KMP) precomputes a longest-prefix-suffix (LPS) failure table for the pattern so that on any mismatch the search shifts forward without ever moving the text pointer backward. This guarantees strict O(n + m) worst-case time even on streaming input.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prefix Automata and Tries",
+        "url": "https://en.wikipedia.org/wiki/Trie"
+      }
+    ]
+  },
+  "boyer-moore": {
+    "description": "Boyer-Moore aligns the pattern from left to right but compares characters from right to left, applying bad-character and good-suffix shift tables on mismatch. On typical natural-language text with long patterns, it skips huge chunks of the text and runs in sublinear O(n / m) average time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Suffix Array & String Search Context",
+        "url": "https://en.wikipedia.org/wiki/Suffix_array"
+      }
+    ]
+  },
+  "robin-karp": {
+    "description": "Rabin-Karp (often spelled Robin-Karp in older notes) computes a rolling hash over each m-character window of the text in O(1) time per shift, performing an exact character check only when hashes collide. It shines when searching for many fixed-length patterns simultaneously.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Rabin-Karp Algorithm on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Rabin%E2%80%93Karp_algorithm"
+      }
+    ]
+  },
+  "rabin-karp-full": {
+    "description": "The full Rabin-Karp algorithm evaluates a polynomial rolling hash modulo a large prime (or double hashes to virtually eliminate false positives), giving O(n + m) expected runtime for single patterns and O(n + k * m) for matching k patterns in one pass over a corpus.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Rabin-Karp Algorithm Reference",
+        "url": "https://en.wikipedia.org/wiki/Rabin%E2%80%93Karp_algorithm"
+      }
+    ]
+  },
+  "design-patterns-uml": {
+    "description": "Software design patterns provide a shared vocabulary for recurring object-oriented and architectural solutions, while Unified Modeling Language (UML) diagrams visually communicate class boundaries, lifecycles, and request flows before teams commit to code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Refactoring.Guru Design Patterns",
+        "url": "https://refactoring.guru/"
+      },
+      {
+        "kind": "docs",
+        "title": "RefactoringGuru Code Examples on GitHub",
+        "url": "https://github.com/RefactoringGuru"
+      }
+    ]
+  },
+  "common-uml-diagrams": {
+    "description": "UML diagrams divide into structural views (class, component, deployment) that show static relationships and behavioral views (sequence, activity, use-case, state machine) that show runtime interactions. Lightweight, focused diagrams clarify tricky boundaries without becoming stale documentation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      }
+    ]
+  },
+  "class-diagrams": {
+    "description": "Class diagrams depict classes, interfaces, attributes, methods, and relationships—inheritance, composition, aggregation, and association—along with multiplicity. Engineers use them to verify domain boundaries and spot circular dependencies during design reviews.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Refactoring.Guru Pattern Class Diagrams",
+        "url": "https://refactoring.guru/"
+      }
+    ]
+  },
+  "sequence-diagrams": {
+    "description": "Sequence diagrams trace time-ordered messages exchanged between actors, services, and databases along vertical lifelines. They are one of the highest-value diagrams in engineering docs for explaining OAuth handshakes, webhook retries, and distributed race conditions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler Architecture Articles",
+        "url": "https://martinfowler.com/architecture/"
+      }
+    ]
+  },
+  "usecase-diagrams": {
+    "description": "Use-case diagrams capture external actors (users, admins, third-party gateways) and the high-level goals they accomplish against a system boundary. They align product and engineering stakeholders on scope and permissions before diving into internal implementation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler Software Architecture",
+        "url": "https://martinfowler.com/architecture/"
+      }
+    ]
+  },
+  "activity-diagrams": {
+    "description": "Activity diagrams model step-by-step workflows with decision diamonds, parallel fork/join bars, and swimlanes assigning responsibilities across teams or microservices. They map business processes like checkout fulfillment or CI/CD approval gates clearly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App Methodology",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "statemachine-diagrams": {
+    "description": "State machine diagrams represent the finite lifecycle states of an entity—such as an order moving from Pending to Paid, Shipped, or Refunded—along with the events and guard conditions that trigger transitions. Modeling states upfront eliminates illegal status combinations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Refactoring.Guru State Pattern & Diagrams",
+        "url": "https://refactoring.guru/"
+      }
+    ]
+  },
+  "design-patterns": {
+    "description": "Design patterns document reusable structural blueprints that decouple callers from concrete implementations and localize change. Applying a pattern only when the corresponding flexibility pain is real avoids unnecessary indirection and boilerplate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Refactoring.Guru Design Patterns Catalog",
+        "url": "https://refactoring.guru/"
+      },
+      {
+        "kind": "docs",
+        "title": "RefactoringGuru Examples on GitHub",
+        "url": "https://github.com/RefactoringGuru"
+      }
+    ]
+  },
+  "gof-design-patterns": {
+    "description": "The 23 Gang of Four (GoF) patterns group into Creational (Factory, Builder, Singleton), Structural (Adapter, Decorator, Facade, Proxy), and Behavioral (Observer, Strategy, Command, State) families. Many modern language features—like closures and iterators—subsume the simpler patterns directly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Refactoring.Guru GoF Patterns",
+        "url": "https://refactoring.guru/"
+      },
+      {
+        "kind": "docs",
+        "title": "RefactoringGuru GitHub Repositories",
+        "url": "https://github.com/RefactoringGuru"
+      }
+    ]
+  },
+  "architectural-patterns": {
+    "description": "Architectural patterns—including Layered, Hexagonal (Ports & Adapters), Event-Driven, CQRS, and Microservices—organize entire applications across modules and network boundaries. Each trades deployment independence and scalability against operational complexity and latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "dependency-injection": {
+    "description": "Dependency injection supplies an object's collaborators (such as repositories, clocks, or HTTP clients) through its constructor or method parameters rather than instantiating concrete classes internally. Inverting control makes unit testing with fakes trivial and keeps modules loosely coupled.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dependency Injection on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dependency_injection"
+      }
+    ]
+  },
+  "null-object-pattern": {
+    "description": "The Null Object pattern replaces raw null references with a harmless default implementation of an interface—such as a no-op logger or empty discount strategy—so callers invoke methods safely without scattering defensive null checks everywhere.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Refactoring.Guru Patterns Catalog",
+        "url": "https://refactoring.guru/"
+      }
+    ]
+  },
+  "type-object-pattern": {
+    "description": "The Type Object pattern lets you define new entity categories at runtime via data-driven descriptor objects instead of creating a new subclass for every variant. Product catalogs, permission roles, and RPG monster templates stay flexible without recompiling class hierarchies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RefactoringGuru Pattern Implementations",
+        "url": "https://github.com/RefactoringGuru"
+      }
+    ]
+  },
+  "basic-math-skills": {
+    "description": "Discrete math, probability, and combinatorics provide the formal reasoning tools behind algorithm proofs, randomized data structures, cryptographic security bounds, and performance modeling. Comfort with summations, recurrences, and proofs by induction sharpens every engineering decision.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown Math Visualizations",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Combinatorics on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Combinatorics"
+      }
+    ]
+  },
+  "discrete-mathematics": {
+    "description": "Discrete mathematics studies countable structures—propositional logic, sets, relations, functions, modular arithmetic, and graph theory—rather than continuous calculus. Induction, Pigeonhole Principle, and recurrence relations form the backbone of correctness and runtime proofs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Combinatorics & Discrete Structures",
+        "url": "https://en.wikipedia.org/wiki/Combinatorics"
+      }
+    ]
+  },
+  "probability": {
+    "description": "Probability theory models uncertainty in randomized algorithms (quicksort, skip lists, hash tables), network packet loss, and machine learning inference. Mastering conditional probability, Bayes' theorem, expectation, and variance lets you analyze average-case behavior rigorously.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Khan Academy Statistics and Probability",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      }
+    ]
+  },
+  "combinatorics": {
+    "description": "Combinatorics counts arrangements, permutations, combinations, and graph structures without enumerating them one by one. Engineers apply combinatorial counting to estimate brute-force key spaces, analyze hash collision birthdays, and design dynamic programming state spaces.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Combinatorics on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Combinatorics"
+      }
+    ]
+  },
+  "prefix-trees-retrieval": {
+    "description": "Prefix trees index string sets by shared leading characters so autocomplete suggestions, IP longest-prefix routing tables, and spell checkers narrow candidates character by character without hashing full keys.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Trie Retrieval Tree on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Trie"
+      }
+    ]
+  },
+  "tries": {
+    "description": "A trie stores strings along root-to-node edge paths so lookup, insertion, and prefix queries run in O(m) time proportional only to key length m, independent of how many millions of words are stored. Compressed radix trees collapse single-child chains to save memory.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Trie on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Trie"
+      }
+    ]
+  },
+  "complexity-classes": {
+    "description": "Computational complexity theory classifies decision problems by the intrinsic time or space required on any deterministic or nondeterministic Turing machine. Recognizing when a business problem is NP-hard tells you to reach for heuristics, ILP solvers, or approximations instead of hunting for an exact polynomial trick.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Time Complexity Classes on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Time_complexity"
+      },
+      {
+        "kind": "article",
+        "title": "Knapsack Problem Complexity",
+        "url": "https://en.wikipedia.org/wiki/Knapsack_problem"
+      }
+    ]
+  },
+  "core-complexity-classes": {
+    "description": "The core complexity hierarchy—P, NP, co-NP, NP-complete, and NP-hard—maps the boundary between efficiently solvable problems, efficiently verifiable problems, and intractable optimization tasks via polynomial-time reductions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Travelling Salesman & Complexity Classes",
+        "url": "https://en.wikipedia.org/wiki/Travelling_salesman_problem"
+      }
+    ]
+  },
+  "p": {
+    "description": "Complexity class P contains all decision problems solvable by a deterministic algorithm in polynomial time O(n^k). Sorting, shortest paths, minimum spanning trees, maximum flow, and linear programming all reside in P and scale reliably to large inputs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Polynomial Time Class P on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Time_complexity"
+      }
+    ]
+  },
+  "np": {
+    "description": "Complexity class NP contains decision problems whose 'yes' answers can be verified in polynomial time given a candidate certificate—even if finding that certificate from scratch appears exponential. Every problem in P is automatically in NP.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Knapsack Decision Problem in NP",
+        "url": "https://en.wikipedia.org/wiki/Knapsack_problem"
+      }
+    ]
+  },
+  "p-np": {
+    "description": "The P vs. NP question asks whether every problem whose solution can be checked quickly in polynomial time can also be solved quickly from scratch. Resolving whether P = NP remains the central open problem in theoretical computer science and underpins modern cryptographic assumptions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "P vs NP Discussion in Time Complexity",
+        "url": "https://en.wikipedia.org/wiki/Time_complexity"
+      }
+    ]
+  },
+  "np-hard": {
+    "description": "A problem is NP-hard if every problem in NP can be reduced to it in polynomial time, meaning it is at least as hard as the hardest problems in NP. Optimization variants like finding the shortest Travelling Salesman tour are NP-hard even when they are not yes/no decision problems in NP.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Travelling Salesman Problem (NP-Hard)",
+        "url": "https://en.wikipedia.org/wiki/Travelling_salesman_problem"
+      }
+    ]
+  },
+  "co-np": {
+    "description": "Complexity class co-NP consists of decision problems whose 'no' instances possess short, polynomial-time verifiable counterexamples—such as proving a boolean formula is a tautology or a graph has no Hamiltonian cycle. Whether NP equals co-NP is also an open question.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Combinatorial Decision Problems",
+        "url": "https://en.wikipedia.org/wiki/Combinatorics"
+      }
+    ]
+  },
+  "np-complete": {
+    "description": "NP-complete problems lie in both NP and NP-hard: they are verifiable in polynomial time, and a polynomial solver for any single NP-complete problem (such as 3-SAT, Clique, or Subset Sum) would immediately solve every problem in NP in polynomial time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Knapsack & Karp's NP-Complete Problems",
+        "url": "https://en.wikipedia.org/wiki/Knapsack_problem"
+      }
+    ]
+  },
+  "travelling-salesman-problem": {
+    "description": "The Travelling Salesman Problem (TSP) asks for the shortest closed tour visiting every city in a weighted graph exactly once. Because TSP is NP-hard, practical logistics systems combine Held-Karp dynamic programming for small instances with branch-and-bound, Christofides approximation, or Lin-Kernighan heuristics.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Travelling Salesman Problem on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Travelling_salesman_problem"
+      }
+    ]
+  },
+  "knapsack-problem": {
+    "description": "The 0-1 Knapsack problem maximizes total item value without exceeding a weight capacity W. Although NP-complete in general, integer capacities admit an O(n * W) pseudo-polynomial dynamic programming solution and fully polynomial-time approximation schemes (FPTAS).",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Knapsack Problem on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Knapsack_problem"
+      }
+    ]
+  },
+  "longest-path-problem": {
+    "description": "Unlike shortest paths on non-negative graphs, finding a longest simple path between two vertices in a general graph is NP-hard because it generalizes Hamiltonian Path. On directed acyclic graphs (DAGs), however, topological sorting solves the longest path cleanly in linear O(|V| + |E|) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Travelling Salesman & Path Hardness",
+        "url": "https://en.wikipedia.org/wiki/Travelling_salesman_problem"
+      }
+    ]
+  },
+  "networking": {
+    "description": "Computer networking moves bytes reliably and securely between processes across local links and the global internet through layered encapsulation. Understanding packets, sockets, TLS handshakes, and HTTP semantics is vital for debugging latency and outages.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OSI Model on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/OSI_model"
+      },
+      {
+        "kind": "article",
+        "title": "Beej's Guide to Network Programming",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "network-protocols-models": {
+    "description": "Layered network models separate physical signaling, frame switching, IP routing, reliable transport, and application semantics so each layer evolves independently. Tracing a request down the stack quickly isolates DNS, routing, TLS, or application-level failures.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OSI Model Reference on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/OSI_model"
+      }
+    ]
+  },
+  "osi-model": {
+    "description": "The OSI 7-layer reference model divides communication into Physical, Data Link, Network, Transport, Session, Presentation, and Application layers. Even though the internet runs TCP/IP, engineers still refer to 'L4 load balancers' and 'L7 proxies' using OSI layer numbers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OSI Model on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/OSI_model"
+      }
+    ]
+  },
+  "tcp-ip-model": {
+    "description": "The practical four-layer TCP/IP suite (Link, Internet, Transport, Application) powers the modern internet: IP routes packets across autonomous networks, TCP guarantees ordered reliable delivery with congestion control, and UDP offers low-overhead datagrams.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Beej's Guide to Network Programming",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "http": {
+    "description": "HTTP is a stateless client-server request/response protocol built on methods (GET, POST, PUT, DELETE), headers, status codes, and caching directives. HTTP/2 adds multiplexed binary streams over a single TCP connection, while HTTP/3 runs over QUIC/UDP to eliminate transport head-of-line blocking.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      }
+    ]
+  },
+  "tls-https": {
+    "description": "Transport Layer Security (TLS) wraps TCP connections in authenticated encryption, turning HTTP into HTTPS. During the handshake, asymmetric certificates verify server identity and establish ephemeral symmetric session keys (providing forward secrecy) before fast AES or ChaCha20 bulk encryption begins.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Transport Layer Security (TLS) Guide",
+        "url": "https://www.geeksforgeeks.org/computer-networks/transport-layer-security-tls/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN HTTP & HTTPS Overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      }
+    ]
+  },
+  "sockets": {
+    "description": "A network socket is an OS file-descriptor endpoint identified by an IP address, port, and transport protocol (stream TCP or datagram UDP). High-concurrency servers pair non-blocking sockets with kernel event loops like epoll or kqueue to handle tens of thousands of connections per process.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Beej's Guide to Network Programming",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "specialized-networking": {
+    "description": "Beyond application-level HTTP and sockets, specialized networking covers BGP internet routing, VLAN segmentation, NAT traversal, DNS resolution internals, and deep packet analysis for resilient global infrastructure.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wireshark Packet Analysis Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "network-engineer-track": {
+    "description": "Specializing in network engineering builds on computer science fundamentals to design, configure, and troubleshoot enterprise routing, switching, and cloud networking infrastructure. Engineers on this path manage BGP, VLANs, firewalls, load balancers, and network telemetry at production scale.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Beej's Guide to Network Concepts",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "databases": {
+    "description": "Databases provide durable, structured storage and query engines that let applications persist, index, and retrieve data reliably under concurrent load. Mastering relational and non-relational data models helps engineers choose the right storage semantics for each workload.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      },
+      {
+        "kind": "course",
+        "title": "SQLBolt Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      }
+    ]
+  },
+  "sql-vs-nosql-databases": {
+    "description": "Relational SQL databases enforce strict schemas, joins, and ACID transactions over tabular data, whereas NoSQL stores trade relational structure for flexible documents, key-value pairs, wide columns, or graphs. Picking between them depends on query patterns, consistency requirements, and scaling behavior.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "ACID Database Definition - ScyllaDB",
+        "url": "https://www.scylladb.com/glossary/acid-database/"
+      }
+    ]
+  },
+  "normalization-denormalization": {
+    "description": "Normalization decomposes tables into normal forms to eliminate redundant data and prevent insert, update, or delete anomalies. Denormalization intentionally reintroduces controlled duplication to reduce join overhead and accelerate read-heavy analytical or high-throughput queries.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Database Normalization - IBM Think",
+        "url": "https://www.ibm.com/think/topics/database-normalization"
+      }
+    ]
+  },
+  "entity-relationship-model": {
+    "description": "Entity-relationship modeling represents domain objects as entities, their properties as attributes, and their associations with explicit cardinality constraints. Sketching an ER diagram before writing schema migrations clarifies foreign keys, junction tables, and ownership boundaries.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Database Normalization - IBM Think",
+        "url": "https://www.ibm.com/think/topics/database-normalization"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "sql-sublanguages": {
+    "description": "SQL organizes its commands into distinct sublanguages covering schema definition, data manipulation, querying, access control, and transaction control. Separating these concerns helps teams manage migrations, least-privilege permissions, and application queries cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      },
+      {
+        "kind": "course",
+        "title": "SQLBolt Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      }
+    ]
+  },
+  "ddl": {
+    "description": "Data Definition Language statements such as CREATE, ALTER, DROP, and TRUNCATE define and evolve database tables, indexes, constraints, and schemas. Production teams run DDL through versioned migration tools to avoid locking tables unexpectedly during deployments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      },
+      {
+        "kind": "course",
+        "title": "SQLBolt Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      }
+    ]
+  },
+  "dml": {
+    "description": "Data Manipulation Language covers INSERT, UPDATE, and DELETE statements that modify rows stored inside database tables. Combining DML with transactions, parameterized queries, and appropriate WHERE filters prevents accidental data loss and SQL injection.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "dql": {
+    "description": "Data Query Language centers on SELECT statements, joins, filtering, grouping, window functions, and subqueries to retrieve and aggregate stored records. Understanding how the query planner executes DQL helps engineers write fast, index-friendly queries.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "dcl": {
+    "description": "Data Control Language uses GRANT and REVOKE statements to assign or withdraw privileges on schemas, tables, views, and routines for database roles. Enforcing least-privilege DCL policies limits the blast radius if an application credential is compromised.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  "transactions-internals": {
+    "description": "Database engines implement transactions using write-ahead logging, buffer pools, undo or MVCC version chains, and commit records so crash recovery leaves storage consistent. Knowing these internals explains why long-running transactions bloat storage and delay vacuuming.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "ACID - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ACID"
+      },
+      {
+        "kind": "article",
+        "title": "What Are ACID Transactions? - Databricks",
+        "url": "https://www.databricks.com/blog/what-are-acid-transactions"
+      }
+    ]
+  },
+  "locking": {
+    "description": "Database locking coordinates concurrent readers and writers through shared, exclusive, row-level, and table-level locks to prevent conflicting modifications. Balancing lock granularity with isolation levels avoids deadlocks and lock contention under heavy write traffic.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "ACID - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ACID"
+      }
+    ]
+  },
+  "acid-model": {
+    "description": "The ACID model guarantees Atomicity, Consistency, Isolation, and Durability for database transactions so multi-step updates either commit cleanly or roll back completely. Financial ledgers, inventory systems, and booking engines rely on ACID semantics to prevent partial writes and race conditions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "ACID - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ACID"
+      },
+      {
+        "kind": "article",
+        "title": "What Are ACID Transactions? - Databricks",
+        "url": "https://www.databricks.com/blog/what-are-acid-transactions"
+      }
+    ]
+  },
+  "transactions": {
+    "description": "A transaction groups one or more database operations into a single logical unit of work bounded by BEGIN, COMMIT, and ROLLBACK. Choosing the appropriate isolation level determines whether concurrent transactions can encounter dirty reads, non-repeatable reads, or phantom rows.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What Are ACID Transactions? - Databricks",
+        "url": "https://www.databricks.com/blog/what-are-acid-transactions"
+      },
+      {
+        "kind": "article",
+        "title": "ACID Database Definition - ScyllaDB",
+        "url": "https://www.scylladb.com/glossary/acid-database/"
+      }
+    ]
+  },
+  "indexes": {
+    "description": "Database indexes maintain auxiliary B-tree, hash, or inverted structures over selected columns so queries locate matching rows without scanning entire tables. Because every index adds storage and write amplification on inserts and updates, engineers design composite indexes around actual query predicates.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "views": {
+    "description": "A database view stores a named SELECT query that behaves like a virtual table, encapsulating complex joins, aggregations, or column-level access boundaries. Materialized views persist query results on disk for faster reads at the cost of periodic refresh overhead.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "stored-procedures": {
+    "description": "Stored procedures save precompiled SQL and procedural logic directly inside the database server so clients can invoke multi-step operations with a single round trip. Teams weigh their reduced network latency against harder version control, testing, and portability across database engines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  "base": {
+    "description": "The BASE model stands for Basically Available, Soft state, and Eventual consistency, prioritizing availability and horizontal write throughput over strict immediate consistency. Distributed NoSQL systems often adopt BASE semantics when brief replica staleness is acceptable for the domain.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "ACID Database Definition - ScyllaDB",
+        "url": "https://www.scylladb.com/glossary/acid-database/"
+      }
+    ]
+  },
+  "distributed-systems": {
+    "description": "Distributed systems coordinate multiple networked machines to store data or execute workloads beyond the capacity and fault tolerance of a single host. Designing them requires handling partial failures, network partitions, clock skew, consensus, and replica divergence explicitly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "The CAP Theorem in DBMS - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dbms/the-cap-theorem-in-dbms/"
+      }
+    ]
+  },
+  "cap-theorem": {
+    "description": "The CAP theorem states that during a network partition, a distributed data store must choose between returning consistent up-to-date values or remaining available on every reachable node. Understanding this trade-off clarifies why systems fail closed for payments while staying available for social feeds.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The CAP Theorem in DBMS - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dbms/the-cap-theorem-in-dbms/"
+      }
+    ]
+  },
+  "pacelc": {
+    "description": "The PACELC theorem extends CAP by observing that even when no network partition is occurring, a distributed system still trades off latency against consistency on every replicated write. It helps engineers compare databases on normal-case response time rather than only outage behavior.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The CAP Theorem in DBMS - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dbms/the-cap-theorem-in-dbms/"
+      }
+    ]
+  },
+  "database-federation": {
+    "description": "Database federation splits data by functional domain—such as separating users, billing, and catalog tables into independent databases—so each service scales and deploys independently. Cross-domain joins are replaced by application-level orchestration or asynchronous event pipelines.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What is Database Sharding? - AWS",
+        "url": "https://aws.amazon.com/what-is/database-sharding/"
+      },
+      {
+        "kind": "article",
+        "title": "What is Data Sharding? - Google Cloud",
+        "url": "https://cloud.google.com/discover/what-is-database-sharding"
+      }
+    ]
+  },
+  "replication": {
+    "description": "Database replication copies changes from a primary node to one or more standbys to increase read capacity, geographic locality, and failover resilience. Choosing synchronous versus asynchronous replication trades lower write latency against the risk of losing recent commits during a primary crash.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What is Database Replication? - Aerospike",
+        "url": "https://aerospike.com/blog/what-is-database-replication/"
+      },
+      {
+        "kind": "article",
+        "title": "What is Database Replication? - Qlik",
+        "url": "https://www.qlik.com/us/data-replication/database-replication"
+      }
+    ]
+  },
+  "sharding": {
+    "description": "Database sharding horizontally partitions rows across multiple independent servers using a shard key so both storage and write throughput scale beyond one machine. Selecting a well-distributed shard key prevents hot spots and minimizes expensive cross-shard queries and resharding migrations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What is Database Sharding? - AWS",
+        "url": "https://aws.amazon.com/what-is/database-sharding/"
+      },
+      {
+        "kind": "article",
+        "title": "What is Data Sharding? - Google Cloud",
+        "url": "https://cloud.google.com/discover/what-is-database-sharding"
+      }
+    ]
+  },
+  "system-design": {
+    "description": "System design translates functional and non-functional requirements—latency, throughput, durability, and cost—into concrete architectures combining services, caches, queues, and storage layers. Evaluating bottlenecks quantitatively before coding prevents costly rewrites as traffic grows.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "scalability-resilience": {
+    "description": "Scalability measures how smoothly a system handles growing traffic or data volume, while resilience measures how gracefully it survives component failures and traffic spikes. Redundancy, health checks, rate limiting, and circuit breakers keep degraded dependencies from causing full outages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      }
+    ]
+  },
+  "horizontal-vs-vertical-scaling": {
+    "description": "Vertical scaling adds more CPU, memory, or faster storage to a single machine, whereas horizontal scaling distributes load across additional stateless or partitioned nodes. Most systems scale vertically first for simplicity and add horizontal scaling once hardware limits or availability goals require multiple hosts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What is Database Sharding? - AWS",
+        "url": "https://aws.amazon.com/what-is/database-sharding/"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "queues": {
+    "description": "Message queues decouple producers from consumers by buffering asynchronous tasks until worker processes have capacity to handle them. They smooth traffic bursts, isolate slow downstream jobs like email delivery or media encoding, and support retries and dead-letter handling on failure.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "proxy": {
+    "description": "Forward proxies mediate outbound requests on behalf of clients, while reverse proxies sit in front of backend servers to handle TLS termination, caching, compression, and load balancing. Reverse proxies also hide internal topology and centralize routing and security policies.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Reverse proxy - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Reverse_proxy"
+      }
+    ]
+  },
+  "apis-integration": {
+    "description": "APIs define explicit contracts—using REST, RPC, GraphQL, or webhooks—through which services and third-party clients exchange data and trigger operations. Designing idempotent endpoints, clear versioning, and consistent error codes keeps integrations stable as systems evolve.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Software Architecture Guide - Martin Fowler",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "architectural-styles": {
+    "description": "Architectural styles such as modular monoliths, microservices, event-driven architectures, and layered or hexagonal designs organize how codebases split responsibilities and communicate. Matching the style to team size and deployment cadence avoids unnecessary distributed complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "cloud-design-patterns": {
+    "description": "Cloud design patterns address recurring distributed challenges such as retry with exponential backoff, bulkhead isolation, CQRS, saga orchestration, and cache-aside reads. Applying established patterns helps teams build observable, fault-tolerant services on elastic cloud infrastructure.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      }
+    ]
+  },
+  "real-time-communication": {
+    "description": "Real-time communication patterns deliver live server updates to clients for chat, collaborative editing, stock tickers, and notifications without manual page refreshes. Engineers choose between polling, Server-Sent Events, and WebSockets based on update frequency, directionality, and proxy support.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The WebSocket API - MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      },
+      {
+        "kind": "docs",
+        "title": "Using Server-Sent Events - MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+      }
+    ]
+  },
+  "long-polling": {
+    "description": "Long polling keeps an HTTP request open on the server until new data becomes available or a timeout expires, after which the client immediately opens a fresh request. It lowers wasted empty responses compared to short polling while still working over standard HTTP proxies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "An overview of HTTP - MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      }
+    ]
+  },
+  "short-polling": {
+    "description": "Short polling sends periodic HTTP requests on a fixed interval to check whether the server has new state to return. It is straightforward to implement and cache, though tight intervals waste bandwidth and server CPU when updates are infrequent.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "An overview of HTTP - MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      }
+    ]
+  },
+  "web-sockets": {
+    "description": "WebSockets upgrade an initial HTTP connection into a persistent, full-duplex TCP channel where both client and server push framed messages with minimal header overhead. They suit low-latency bidirectional workloads like multiplayer games, live collaboration, and chat applications.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The WebSocket API - MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      }
+    ]
+  },
+  "sse": {
+    "description": "Server-Sent Events stream unidirectional text updates from a server to a browser over a long-lived HTTP connection with built-in automatic reconnection and event IDs. SSE is simpler to deploy behind standard HTTP infrastructure than WebSockets when only server-to-client push is required.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Using Server-Sent Events - MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+      }
+    ]
+  },
+  "balanced-search-trees": {
+    "description": "Balanced search trees maintain structural invariants during insertions and deletions so tree height stays logarithmic in the number of stored keys. Keeping height bounded prevents binary search trees from degenerating into linked lists and guarantees O(log n) lookup, insert, and delete performance.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "B-tree Data Structure - Programiz",
+        "url": "https://www.programiz.com/dsa/b-tree"
+      },
+      {
+        "kind": "article",
+        "title": "AVL tree - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/AVL_tree"
+      }
+    ]
+  },
+  "avl-trees": {
+    "description": "An AVL tree is a self-balancing binary search tree that keeps the height difference between left and right subtrees of every node at most one through single and double rotations. Its strict balance yields slightly faster lookups than red-black trees at the expense of extra rotations on writes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AVL tree - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/AVL_tree"
+      }
+    ]
+  },
+  "red-black-trees": {
+    "description": "A red-black tree enforces color invariants on nodes and paths so no root-to-leaf path is more than twice as long as any other, guaranteeing O(log n) worst-case operations. Because rebalancing needs fewer rotations than AVL trees, standard library ordered maps and sets frequently use red-black trees.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Red-black tree - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Red%E2%80%93black_tree"
+      }
+    ]
+  },
+  "b-tree": {
+    "description": "A B-tree is a self-balancing multi-way search tree whose nodes hold many sorted keys and child pointers, minimizing tree height and disk page reads. Relational database indexes and filesystems rely on B-trees and B+ trees to align node sizes with storage blocks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "B-tree - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/B-tree"
+      },
+      {
+        "kind": "article",
+        "title": "B-tree Data Structure - Programiz",
+        "url": "https://www.programiz.com/dsa/b-tree"
+      }
+    ]
+  },
+  "2-3-search-trees": {
+    "description": "A 2-3 search tree keeps all leaves at the same depth by allowing internal nodes to store either one key with two children or two keys with three children. Splitting overflowing 3-nodes upward during insertion preserves perfect height balance and directly motivates B-trees and left-leaning red-black trees.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "B-tree - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/B-tree"
+      },
+      {
+        "kind": "article",
+        "title": "B-tree Data Structure - Programiz",
+        "url": "https://www.programiz.com/dsa/b-tree"
+      }
+    ]
+  },
+  "2-3-4-trees": {
+    "description": "A 2-3-4 tree is a balanced multi-way search tree of order 4 where nodes contain one, two, or three keys and all leaf nodes share the same depth. Each 2-3-4 tree maps isomorphically to a red-black tree, making it a clear conceptual model for understanding red-black rebalancing rules.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Red-black tree - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Red%E2%80%93black_tree"
+      },
+      {
+        "kind": "article",
+        "title": "B-tree - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/B-tree"
+      }
+    ]
+  },
+  "k-ary-m-ary-tree": {
+    "description": "A k-ary or m-ary tree generalizes binary trees by allowing every internal node to have up to k children. Higher branching factors reduce tree depth for fixed node counts, which improves cache locality and underlies tries, heaps, and multi-way disk trees.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "B-tree - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/B-tree"
+      },
+      {
+        "kind": "article",
+        "title": "B-tree Data Structure - Programiz",
+        "url": "https://www.programiz.com/dsa/b-tree"
+      }
+    ]
+  },
+  "k-d-trees": {
+    "description": "A k-d tree recursively partitions k-dimensional space with axis-aligned hyperplanes that cycle across dimensions at each level of the tree. Spatial databases, graphics engines, and machine learning libraries use k-d trees to accelerate range searches and nearest-neighbor queries in low dimensions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "k-d tree - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/K-d_tree"
+      },
+      {
+        "kind": "article",
+        "title": "CMU Lecture Notes on k-d Trees",
+        "url": "https://www.cs.cmu.edu/~ckingsf/bioinfo-lectures/kdtrees.pdf"
+      }
+    ]
+  },
+  "skip-lists": {
+    "description": "A skip list layers probabilistic express lanes over a sorted linked list so search, insertion, and deletion run in expected O(log n) time without complex tree rotations. Its localized pointer updates make skip lists attractive for concurrent ordered maps and in-memory database indexes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Skip list - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Skip_list"
+      }
+    ]
+  },
+  "security": {
+    "description": "Computer security protects the confidentiality, integrity, and availability of software systems and data across networks, operating systems, and application layers. Building secure software combines threat modeling, cryptographic primitives, input validation, and least-privilege defaults.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Foundation",
+        "url": "https://owasp.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/projects/top-ten"
+      }
+    ]
+  },
+  "cryptography-web-security": {
+    "description": "Web security applies cryptographic primitives like TLS, digital signatures, and message authentication codes alongside browser defenses such as CSP, CORS, and secure cookies. Together they prevent eavesdropping, session hijacking, and tampering across untrusted networks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Transport Layer Security (TLS) - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/computer-networks/transport-layer-security-tls/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP Foundation",
+        "url": "https://owasp.org/"
+      }
+    ]
+  },
+  "owasp-top-10": {
+    "description": "The OWASP Top 10 catalogs the most critical web application security risks, including broken access control, cryptographic failures, injection flaws, and insecure design. Engineering teams use it as a baseline checklist for code reviews, security testing, and developer training.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/projects/top-ten"
+      }
+    ]
+  },
+  "public-key-cryptography": {
+    "description": "Public-key cryptography uses mathematically linked key pairs so anyone can encrypt data or verify a digital signature with a public key while only the holder of the private key can decrypt or sign. It underpins TLS handshakes, SSH authentication, and software package verification.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Public-key cryptography - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Public-key_cryptography"
+      },
+      {
+        "kind": "article",
+        "title": "Public Key Encryption - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/computer-networks/public-key-encryption/"
+      }
+    ]
+  },
+  "hashing-encryption-encoding": {
+    "description": "Encoding transforms data into another format for transport without secrecy, encryption hides data reversibly using a key, and cryptographic hashing produces a one-way fixed-size digest. Confusing the three leads to severe flaws such as storing reversible passwords or treating Base64 as protection.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Public-key cryptography - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Public-key_cryptography"
+      },
+      {
+        "kind": "article",
+        "title": "SHA-2 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/SHA-2"
+      }
+    ]
+  },
+  "hashing-algorithms": {
+    "description": "Cryptographic hash algorithms such as SHA-256 map arbitrary inputs to fixed-length digests that are preimage-resistant and collision-resistant for integrity checks and signatures. Password storage specifically requires slow, salted key derivation functions like Argon2 or bcrypt rather than fast general-purpose hashes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SHA-2 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/SHA-2"
+      },
+      {
+        "kind": "article",
+        "title": "What is SHA-256? - Encryption Consulting",
+        "url": "https://www.encryptionconsulting.com/education-center/sha-256/"
+      }
+    ]
+  },
+  "security-specialization": {
+    "description": "Security specialization deepens general computer science knowledge into focused disciplines such as application security, penetration testing, cloud security, incident response, and cryptography engineering. Choosing a track guides which protocols, tooling, and defensive architectures to master next.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Foundation",
+        "url": "https://owasp.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/projects/top-ten"
+      }
+    ]
+  },
+  "cyber-security-track": {
+    "description": "The cyber security track builds on networking, operating systems, and cryptography to teach threat detection, vulnerability assessment, hardening, and incident response. Practitioners apply these skills across blue-team defense, red-team testing, and security architecture roles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Foundation",
+        "url": "https://owasp.org/"
+      },
+      {
+        "kind": "article",
+        "title": "Transport Layer Security (TLS) - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/computer-networks/transport-layer-security-tls/"
+      }
+    ]
+  },
+  "how-computers-work": {
+    "description": "Computers execute software by translating high-level code into binary machine instructions that flow through digital logic gates, processor registers, caches, and main memory. Understanding this hardware-software stack demystifies performance bottlenecks, memory safety, and operating system abstractions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Computer architecture - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Computer_architecture"
+      },
+      {
+        "kind": "course",
+        "title": "The Missing Semester of Your CS Education - MIT",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "computer-hardware-architecture": {
+    "description": "Computer hardware architecture defines how the CPU, control unit, ALU, memory hierarchy, buses, and I/O devices connect and coordinate via an instruction set architecture. Trade-offs between pipelining, branch prediction, and memory bandwidth directly shape real-world program throughput.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Computer architecture - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Computer_architecture"
+      },
+      {
+        "kind": "article",
+        "title": "Instruction cycle - Simple English Wikipedia",
+        "url": "https://simple.wikipedia.org/wiki/Instruction_cycle"
+      }
+    ]
+  },
+  "how-cpu-executes-programs": {
+    "description": "A CPU runs programs through the fetch-decode-execute cycle, reading instructions pointed to by the program counter, decoding opcodes, executing ALU or memory operations, and writing results back. Modern processors overlap multiple stages via pipelining and out-of-order execution to maximize instruction throughput.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CPU cache - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/CPU_cache"
+      },
+      {
+        "kind": "article",
+        "title": "Multithreading (computer architecture) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Multithreading_(computer_architecture)"
+      }
+    ]
+  },
+  "registers-and-ram": {
+    "description": "CPU registers hold a small number of operands directly inside the processor core for single-cycle access, whereas RAM provides gigabytes of volatile main memory at much higher latency. Compilers allocate hot variables to registers and spill less active data to stack frames in RAM.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Computer architecture - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Computer_architecture"
+      },
+      {
+        "kind": "article",
+        "title": "Endianness - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Endianness"
+      }
+    ]
+  },
+  "instructions-and-programs": {
+    "description": "Compiled programs become sequences of machine instructions encoding opcodes, register operands, and memory addresses stored alongside static data in executable binaries. Knowing how function calls, stack frames, and jumps map to instructions helps when profiling or reading assembly output.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Instruction cycle - Simple English Wikipedia",
+        "url": "https://simple.wikipedia.org/wiki/Instruction_cycle"
+      },
+      {
+        "kind": "course",
+        "title": "The Missing Semester of Your CS Education - MIT",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "cpu-cache": {
+    "description": "CPU caches (L1, L2, and L3) store recently and spatially adjacent memory lines in fast SRAM close to processor cores to bridge the latency gap to main RAM. Writing cache-friendly data layouts with contiguous arrays reduces cache misses and can speed up hot loops by an order of magnitude.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CPU cache - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/CPU_cache"
+      }
+    ]
+  },
+  "how-computers-calculate": {
+    "description": "Processors perform arithmetic using binary representations—such as two's complement for signed integers and IEEE 754 for floating-point numbers—implemented with logic-gate adders and bitwise circuits. Knowing overflow rules and floating-point rounding explains subtle numerical bugs in software.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IEEE 754 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/IEEE_754"
+      },
+      {
+        "kind": "article",
+        "title": "Bitwise operation - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bitwise_operation"
+      }
+    ]
+  },
+  "hardware-interrupts": {
+    "description": "Hardware interrupts are asynchronous electrical signals from external devices such as keyboards, timers, disk controllers, and network cards requesting immediate processor attention. They let the CPU perform useful work instead of wasting cycles polling peripherals continuously.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Operating Systems: CPU Scheduling - UIC",
+        "url": "https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/6_CPU_Scheduling.html"
+      }
+    ]
+  },
+  "cpu-interrupts": {
+    "description": "When an interrupt or trap fires, the CPU saves the current execution context, switches to privileged kernel mode, and jumps to the corresponding handler in the interrupt descriptor table. Timer interrupts in particular allow preemptive operating systems to enforce fair time-slicing across running programs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Operating Systems: CPU Scheduling - UIC",
+        "url": "https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/6_CPU_Scheduling.html"
+      }
+    ]
+  },
+  "processes-and-threads": {
+    "description": "Operating systems isolate running programs into processes with dedicated virtual address spaces while allowing concurrent execution paths called threads to share memory inside a process. Mastering both abstractions is necessary for building responsive servers, parallel pipelines, and safe concurrent code.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Multithreading (computer architecture) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Multithreading_(computer_architecture)"
+      },
+      {
+        "kind": "docs",
+        "title": "fork(2) - Linux manual page",
+        "url": "https://man7.org/linux/man-pages/man2/fork.2.html"
+      }
+    ]
+  },
+  "os-process-model": {
+    "description": "The operating system process model tracks each program's lifecycle across new, ready, running, waiting, and terminated states inside a process control block. Context switches save and restore registers and page tables so the kernel can multiplex many processes onto limited CPU cores.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Operating Systems: CPU Scheduling - UIC",
+        "url": "https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/6_CPU_Scheduling.html"
+      },
+      {
+        "kind": "docs",
+        "title": "fork(2) - Linux manual page",
+        "url": "https://man7.org/linux/man-pages/man2/fork.2.html"
+      }
+    ]
+  },
+  "processes-vs-threads": {
+    "description": "Processes do not share memory by default, offering stronger fault isolation at the cost of heavier creation and inter-process communication overhead. Threads share heap memory and file descriptors within one process for cheaper switching and communication, but require careful synchronization to avoid data races.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Multithreading (computer architecture) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Multithreading_(computer_architecture)"
+      },
+      {
+        "kind": "article",
+        "title": "Semaphore (programming) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Semaphore_(programming)"
+      }
+    ]
+  },
+  "process-forking": {
+    "description": "On Unix-like systems, the fork system call creates a child process as a near-exact duplicate of the parent, typically using copy-on-write memory pages so unchanged RAM is shared until modified. Shells and servers commonly pair fork with exec to launch new programs cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "fork(2) - Linux manual page",
+        "url": "https://man7.org/linux/man-pages/man2/fork.2.html"
+      }
+    ]
+  },
+  "concurrency-synchronization": {
+    "description": "Concurrency synchronization coordinates threads or processes accessing shared state so interleaved execution cannot produce race conditions, corrupted invariants, or lost updates. Careful lock ordering, atomic operations, and message passing prevent deadlocks, livelocks, and starvation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Semaphore (programming) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Semaphore_(programming)"
+      }
+    ]
+  },
+  "lock-mutex-semaphore": {
+    "description": "A mutex enforces mutual exclusion so only the owning thread can enter a critical section at a time, whereas a semaphore maintains an integer permit counter to bound concurrent access or signal between threads. Picking the right primitive and keeping critical sections short avoids contention and priority inversion.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Semaphore (programming) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Semaphore_(programming)"
+      }
+    ]
+  },
+  "concurrency-in-multiple-cores": {
+    "description": "Multi-core processors execute threads genuinely in parallel across independent cores, introducing hardware memory ordering and cache coherence concerns beyond single-core interleaving. Scalable parallel software minimizes shared mutable state, avoids false sharing across cache lines, and uses memory fences or standard atomic types.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Multithreading (computer architecture) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Multithreading_(computer_architecture)"
+      },
+      {
+        "kind": "article",
+        "title": "CPU cache - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/CPU_cache"
+      }
+    ]
+  },
+  "scheduling-algorithms": {
+    "description": "CPU scheduling algorithms—such as First-Come First-Served, Shortest Job Next, Round Robin, priority queues, and multilevel feedback queues—decide which ready process runs next on a core. Each policy balances throughput, turnaround time, interactive response latency, and fairness against starvation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Operating Systems: CPU Scheduling - UIC",
+        "url": "https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/6_CPU_Scheduling.html"
       }
     ]
   }

@@ -14,103 +14,2053 @@
       }
     ]
   },
-  "hashing-mechanics": {
-    "description": "",
+  "big-o-notation": {
+    "description": "Big-O notation characterizes how an algorithm's runtime or memory usage scales as input size grows toward infinity, abstracting away hardware speeds and constant factors. Mastering asymptotic notation lets you compare competing algorithms objectively before writing a single line of production code.",
     "resources": [
       {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
+        "kind": "article",
+        "title": "Big O Notation — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Big_O_notation"
+      }
+    ]
+  },
+  "asymptotic-bounds": {
+    "description": "Asymptotic bounds formalize upper, lower, and tight growth rates of resource functions using Big-O, Big-Omega, Big-Theta, and strict little-o/little-omega families. Distinguishing tight bounds from loose upper bounds prevents misleading complexity claims during algorithm analysis.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Big O Notation — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Big_O_notation"
+      }
+    ]
+  },
+  "worst-case-big-o-o": {
+    "description": "Big-O gives an asymptotic upper bound on a function's growth, most commonly used to guarantee that an algorithm will never exceed a specified runtime even on adversarial inputs. Because worst-case bounds hold across all inputs of size n, they are vital for latency-sensitive systems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Big O Notation — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Big_O_notation"
+      }
+    ]
+  },
+  "average-case-big-theta": {
+    "description": "Big-Theta denotes an asymptotically tight bound where a function is sandwiched between constant multiples of g(n) from both above and below. Note that Theta describes tightness of a bound, while average-case analysis computes expected cost over a defined input probability distribution.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Big O Notation — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Big_O_notation"
+      }
+    ]
+  },
+  "best-case-big-omega": {
+    "description": "Big-Omega expresses an asymptotic lower bound, indicating that an algorithm takes at least a constant multiple of g(n) steps for sufficiently large inputs. It is used both to characterize best-case scenarios like insertion sort on already sorted data and to prove theoretical lower bounds such as Omega(n log n) for comparison sorting.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Big O Notation — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Big_O_notation"
+      }
+    ]
+  },
+  "little-o-and-little-omega-o": {
+    "description": "Little-o and little-omega represent strict asymptotic inequalities where the ratio f(n)/g(n) approaches zero or infinity respectively, meaning the two functions cannot share the same growth rate. They mirror the strict less-than and greater-than relations in contrast to the non-strict Big-O and Big-Omega bounds.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Big O Notation — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Big_O_notation"
+      }
+    ]
+  },
+  "resource-complexities": {
+    "description": "Evaluating an algorithm requires measuring both how many elementary operations it performs and how much memory it allocates as inputs scale. Balancing time complexity, auxiliary space, and amortized costs guides real-world trade-offs between speed and memory footprint.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Amortized Analysis — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Amortized_analysis"
+      }
+    ]
+  },
+  "time-complexity": {
+    "description": "Time complexity counts the number of elementary operations an algorithm executes as a function of input size under the RAM model, independent of CPU clock speed or language overhead. Identifying dominant terms such as nested loops, divide-and-conquer recurrences, or graph traversals reveals whether a solution will meet time limits.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Time Complexity - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Time_complexity"
+      }
+    ]
+  },
+  "space-complexity": {
+    "description": "Space complexity measures the total memory an algorithm needs as input grows, combining the input representation, explicit data structures, and implicit recursion call-stack frames. In-place algorithms minimize extra allocations to fit within tight memory budgets and CPU caches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Computational Complexity - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Computational_complexity"
+      }
+    ]
+  },
+  "auxiliary-space-vs-input-space": {
+    "description": "Total space complexity includes both the memory occupied by the input itself and the auxiliary space allocated temporarily during execution, whereas auxiliary space isolates only the extra working memory. For example, merge sort uses O(n) auxiliary space on arrays while heapsort uses O(1) auxiliary space.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Merge Sort — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Merge_sort"
+      }
+    ]
+  },
+  "amortized-analysis": {
+    "description": "Amortized analysis proves a worst-case average cost per operation over an entire sequence of operations, even when occasional operations are expensive. Using the aggregate, accounting, or potential methods shows why dynamic array appends and two-stack queues achieve O(1) amortized time without probabilistic assumptions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Amortized Analysis — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Amortized_analysis"
+      }
+    ]
+  },
+  "complexity-classes": {
+    "description": "Grouping algorithms into standard growth classes—from O(1) and O(log n) up through O(n^2), O(2^n), and O(n!)—lets engineers estimate feasible input limits immediately. A typical competitive programming or backend budget of around 10^8 operations per second maps directly to these classes.",
+    "resources": [
       {
         "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
+        "title": "USACO Guide",
+        "url": "https://usaco.guide/"
+      }
+    ]
+  },
+  "sub-linear-linear-growth": {
+    "description": "Sub-linear and linear complexities—O(1), O(log n), O(n), and O(n log n)—scale gracefully to millions of records and represent the target efficiency tier for most production systems. Reaching these bounds usually relies on hashing, binary search, sorting, or single-pass streaming techniques.",
+    "resources": [
       {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
+        "kind": "docs",
+        "title": "USACO Guide",
+        "url": "https://usaco.guide/"
+      }
+    ]
+  },
+  "constant-time-o-1": {
+    "description": "Constant-time O(1) operations execute in a bounded number of steps regardless of input size, such as indexing an array, pushing onto a stack, or computing a bitwise mask. Note that O(1) guarantees scale invariance rather than zero latency, since constant factors still matter in hot loops.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dynamic Array — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_array"
+      }
+    ]
+  },
+  "logarithmic-time-o-log-n": {
+    "description": "Logarithmic-time O(log n) algorithms discard a constant fraction of the remaining search space on every step, allowing them to search a billion sorted items in roughly 30 comparisons. Classic examples include binary search, balanced BST lookups, binary heap operations, and binary exponentiation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Time Complexity - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Time_complexity"
+      }
+    ]
+  },
+  "linear-time-o-n": {
+    "description": "Linear-time O(n) algorithms perform a constant amount of work per input element, such as scanning an unsorted array, computing prefix sums, or running two pointers and monotonic stacks. Linear time is optimal whenever every element of the input must be inspected at least once.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prefix Sum — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Prefix_sum"
+      }
+    ]
+  },
+  "linearithmic-time-o-n-log-n": {
+    "description": "Linearithmic O(n log n) complexity arises naturally from divide-and-conquer algorithms that split inputs in half and do linear work per level, or from executing n logarithmic heap or tree operations. It is the proven lower bound for comparison-based sorting algorithms like merge sort and heapsort.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Merge Sort — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Merge_sort"
+      }
+    ]
+  },
+  "polynomial-non-polynomial": {
+    "description": "Polynomial runtimes like O(n^2) and O(n^3) remain practical for moderate input sizes, whereas exponential O(2^n) and factorial O(n!) algorithms blow up rapidly past n around 20 or 12. Recognizing when a brute-force search is non-polynomial motivates memoization, pruning, or meet-in-the-middle.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CP-Algorithms Main Page",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "quadratic-time-o-n": {
+    "description": "Quadratic-time O(n^2) algorithms typically compare all pairs of elements via nested loops, as seen in insertion sort, selection sort, and naive 2D dynamic programming. They are viable for inputs up to a few thousand items but quickly time out at n = 10^5.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Quicksort — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Quicksort"
+      }
+    ]
+  },
+  "cubic-time-o-n": {
+    "description": "Cubic-time O(n^3) algorithms use three nested iterations over input dimensions, appearing in classic algorithms such as Floyd-Warshall all-pairs shortest paths, naive matrix multiplication, and interval DP like matrix chain multiplication. They are generally practical for n up to roughly 400 to 500.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Floyd–Warshall Algorithm — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm"
+      }
+    ]
+  },
+  "exponential-time-o-2": {
+    "description": "Exponential-time O(2^n) algorithms branch into multiple recursive choices at every step, such as enumerating all subsets of an n-element set or solving unmemoized recursive Fibonacci. Bitmask DP, branch-and-bound pruning, and meet-in-the-middle are the standard tools for taming exponential search spaces.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Backtracking - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Backtracking"
+      }
+    ]
+  },
+  "factorial-time-o-n": {
+    "description": "Factorial-time O(n!) algorithms evaluate every possible ordering of n elements, such as brute-force Traveling Salesperson or unconstrained permutation generation. Because 13! already exceeds six billion, any problem with n above 10 requires dynamic programming over bitmasks or heuristic pruning.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Backtracking Algorithm — GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/backtracking-algorithms/"
+      }
+    ]
+  },
+  "arrays-dynamic-arrays": {
+    "description": "Arrays store elements sequentially in contiguous memory, enabling O(1) random access by index and strong CPU cache locality. Dynamic arrays extend fixed buffers with geometric resizing so you get flexible growth without sacrificing fast indexed reads.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dynamic Array — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_array"
+      }
+    ]
+  },
+  "array-fundamentals": {
+    "description": "Understanding contiguous memory layout explains why reading or writing arr[i] takes O(1) arithmetic offset computation while inserting or deleting in the middle costs O(n) element shifts. Choosing between fixed arrays and resizable vectors depends on whether capacity is known up front.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dynamic Array — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_array"
+      }
+    ]
+  },
+  "static-arrays-fixed-size": {
+    "description": "Static arrays allocate a fixed contiguous block of memory whose capacity cannot change after creation, avoiding heap reallocation overhead and pointer indirection. They excel when element count is known ahead of time, such as frequency tables for ASCII characters or small DP rows.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dynamic Array — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_array"
+      }
+    ]
+  },
+  "dynamic-arrays-vector-arraylist": {
+    "description": "Dynamic arrays such as C++ std::vector, Rust Vec, Java ArrayList, and Python list manage an underlying contiguous buffer that automatically reallocates and copies elements when capacity is exhausted. Pre-reserving capacity when size is known avoids intermediate allocations and copies.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dynamic Array — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_array"
+      }
+    ]
+  },
+  "amortized-o-1-push-back": {
+    "description": "When a dynamic array doubles its capacity upon filling up, a single push_back may take O(n) time to copy elements, yet across n consecutive pushes the geometric series of copies sums to fewer than 2n operations. Amortized analysis proves each append averages O(1) worst-case time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Amortized Analysis — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Amortized_analysis"
+      }
+    ]
+  },
+  "essential-array-techniques": {
+    "description": "Core array patterns—two pointers, sliding windows, prefix sums, difference arrays, and Kadane's algorithm—turn naive O(n^2) subarray scans into clean O(n) passes. Recognizing these invariants quickly solves a huge share of coding interview and real-world data processing tasks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Introduction to Two Pointers — ByteByteGo",
+        "url": "https://bytebytego.com/courses/coding-patterns/two-pointers/introduction-to-two-pointers"
+      }
+    ]
+  },
+  "two-pointers-technique": {
+    "description": "The two-pointers pattern maintains two indices moving either toward each other from opposite ends of a sorted array or in the same direction at different speeds. By exploiting monotonicity or partitioning invariants, it eliminates nested loops to solve pair-sum, deduplication, and container problems in O(n) time and O(1) space.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Introduction to Two Pointers — ByteByteGo",
+        "url": "https://bytebytego.com/courses/coding-patterns/two-pointers/introduction-to-two-pointers"
+      }
+    ]
+  },
+  "sliding-window-technique": {
+    "description": "Sliding window maintains a contiguous subarray [left, right] whose right boundary expands to include new elements and whose left boundary shrinks whenever a constraint is violated. Updating running sums or character counts incrementally achieves O(n) time for fixed-size and variable-size subarray problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Introduction to Two Pointers — ByteByteGo",
+        "url": "https://bytebytego.com/courses/coding-patterns/two-pointers/introduction-to-two-pointers"
+      }
+    ]
+  },
+  "prefix-sum-difference-arrays": {
+    "description": "A prefix sum array stores cumulative totals so any immutable subarray sum [l, r] answers in O(1) via pref[r+1] - pref[l] after an O(n) build. Conversely, a difference array applies multiple range-addition updates in O(1) each and reconstructs the final array with a single prefix sum pass.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prefix Sum — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Prefix_sum"
+      }
+    ]
+  },
+  "kadane-s-algorithm-max-subarray": {
+    "description": "Kadane's algorithm finds the contiguous subarray with the maximum sum in O(n) time and O(1) space by tracking the best subarray ending at each index. Whenever the running prefix drops below zero, starting fresh at the current element strictly beats extending the negative prefix.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Kadane's Algorithm — AlgoMaster",
+        "url": "https://algomaster.io/learn/dsa/kadane-s-algorithm-introduction"
+      }
+    ]
+  },
+  "linked-lists": {
+    "description": "Linked lists store elements in heap-allocated nodes connected by pointers rather than contiguous memory, allowing O(1) insertion and deletion once you hold a node reference. The trade-off is O(n) indexed access, extra pointer memory per node, and poorer CPU cache locality than arrays.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Linked List — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Linked_list"
+      }
+    ]
+  },
+  "linked-list-variants": {
+    "description": "Linked lists adapt to different traversal and concurrency needs through singly linked, doubly linked, circular, and probabilistic skip-list variants. Choosing the right link topology determines whether backward traversal, tail removal, or logarithmic search is possible.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Linked List — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Linked_list"
+      }
+    ]
+  },
+  "singly-linked-list": {
+    "description": "Each node in a singly linked list holds a payload and a single next pointer, enabling O(1) push and pop at the head with minimal memory overhead. Deleting an arbitrary node requires either a reference to its predecessor or copying the next node's value when it is not the tail.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Linked List — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Linked_list"
+      }
+    ]
+  },
+  "doubly-linked-list": {
+    "description": "Doubly linked lists store both prev and next pointers on every node so you can traverse in either direction and unlink any known node in O(1) time without scanning from the head. They pair directly with hash maps to power O(1) LRU caches and OS task queues.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Linked List — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Linked_list"
+      }
+    ]
+  },
+  "circular-linked-list": {
+    "description": "In a circular linked list, the tail node's next pointer wraps back to the head instead of null, eliminating null-termination checks during cyclic iteration. It fits round-robin schedulers, multiplayer turn rotation, and ring-style buffers where traversal naturally loops.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Linked List — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Linked_list"
+      }
+    ]
+  },
+  "skip-lists": {
+    "description": "A skip list layers multiple express linked lists above a sorted base list, promoting nodes probabilistically so searches skip large stretches of keys in O(log n) expected time. Because updates require no global tree rotations, skip lists are popular in concurrent maps and databases like Redis and RocksDB.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Skip List — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Skip_list"
+      }
+    ]
+  },
+  "core-list-algorithms": {
+    "description": "Classic linked-list problems manipulate pointers in-place without extra O(n) storage, relying on sentinel head nodes, iterative pointer rewiring, and slow/fast runners. Careful pointer ordering prevents lost sublists and null-dereference bugs on empty or single-node inputs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Linked List — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Linked_list"
+      }
+    ]
+  },
+  "floyd-s-tortoise-and-hare-cycle-detection": {
+    "description": "Floyd's cycle-finding algorithm advances a slow pointer by one step and a fast pointer by two steps; if a cycle exists, they must collide inside the loop in O(n) time and O(1) space. Resetting one pointer to the head and stepping both by one then locates the exact cycle entry node.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cycle Detection — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cycle_detection"
+      }
+    ]
+  },
+  "in-place-list-reversal": {
+    "description": "Reversing a singly linked list in O(n) time and O(1) space maintains three pointers—prev, curr, and next—saving curr.next before redirecting curr.next to prev and advancing forward. The same template extends cleanly to reversing sublists or k-node groups.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "USACO Guide",
+        "url": "https://usaco.guide/"
+      }
+    ]
+  },
+  "dummy-sentinel-nodes-technique": {
+    "description": "Placing a temporary dummy node before the real head eliminates special-case branches whenever an algorithm might insert, delete, or partition the very first node of a linked list. Returning dummy.next at the end keeps merge, partition, and deduplication code concise and bug-free.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "USACO Guide",
+        "url": "https://usaco.guide/"
+      }
+    ]
+  },
+  "fast-and-slow-pointer-median-finding": {
+    "description": "Advancing a fast pointer twice as quickly as a slow pointer places the slow pointer right at the middle of a linked list the moment the fast pointer reaches the end. This single-pass O(n) technique powers linked-list merge sort, palindrome checks, and list reordering.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cycle Detection — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cycle_detection"
+      }
+    ]
+  },
+  "stacks-queues": {
+    "description": "Stacks and queues restrict insertion and removal to designated ends—LIFO for stacks and FIFO for queues—giving O(1) operations that model function calls, backtracking, breadth-first search, and task scheduling. Their monotonic variants unlock linear-time range queries.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Stack (Abstract Data Type) — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Stack_(abstract_data_type)"
+      }
+    ]
+  },
+  "stack-primitives": {
+    "description": "A stack exposes push, pop, and peek at its top end in O(1) time, mirroring how nested scopes, recursion frames, and undo histories unwind in reverse order. Both dynamic arrays and singly linked lists implement stacks cleanly with minimal overhead.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Stack (Abstract Data Type) — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Stack_(abstract_data_type)"
+      }
+    ]
+  },
+  "stack-invariant-lifo": {
+    "description": "The Last-In, First-Out (LIFO) invariant guarantees that the most recently pushed element is always the first one removed. Whenever a problem requires matching the latest unresolved open state—like nested brackets, HTML tags, or DFS traversal—LIFO is the natural abstraction.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Stack (Abstract Data Type) — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Stack_(abstract_data_type)"
+      }
+    ]
+  },
+  "array-node-implementations": {
+    "description": "Implementing a stack over a dynamic array yields superior cache locality and amortized O(1) push/pop, while a linked-node implementation guarantees strict O(1) worst-case latency per operation without resizing spikes. Queues similarly choose between circular arrays and linked lists.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Stack (Abstract Data Type) — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Stack_(abstract_data_type)"
+      }
+    ]
+  },
+  "monotonic-stack": {
+    "description": "A monotonic stack maintains elements in strictly increasing or decreasing order by popping any entries that violate the invariant before pushing a new value. Because each item enters and leaves the stack at most once, it solves next-greater-element, daily temperatures, and largest-rectangle-in-histogram problems in O(n) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Introduction to Monotonic Stack — GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/introduction-to-monotonic-stack-2/"
+      }
+    ]
+  },
+  "balanced-parentheses-rpn-evaluator": {
+    "description": "Validating nested brackets pushes opening delimiters onto a stack and verifies each closing delimiter matches the top entry, while Reverse Polish Notation (postfix) evaluation pushes operands and applies each operator to the top two values. Both run in a single O(n) pass.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Stack (Abstract Data Type) — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Stack_(abstract_data_type)"
+      }
+    ]
+  },
+  "queue-deque-primitives": {
+    "description": "Queues process items in arrival order for BFS level expansion and producer-consumer pipelines, while double-ended queues (deques) allow O(1) push and pop at both ends. Both avoid the O(n) front-shift penalty of plain arrays.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Circular Buffer — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Circular_buffer"
+      }
+    ]
+  },
+  "queue-invariant-fifo": {
+    "description": "The First-In, First-Out (FIFO) invariant ensures elements depart in the exact order they arrived, which is why breadth-first search discovers unweighted shortest paths level by level. A queue can also be simulated using two stacks in O(1) amortized time per operation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Amortized Analysis — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Amortized_analysis"
+      }
+    ]
+  },
+  "circular-buffer-queue": {
+    "description": "A circular buffer (ring buffer) stores queue elements in a fixed-size array with head and tail indices that wrap around modulo capacity. It achieves true O(1) enqueue and dequeue with zero per-item heap allocation, making it ideal for audio streams, network packets, and bounded queues.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Circular Buffer — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Circular_buffer"
+      }
+    ]
+  },
+  "deque-double-ended-queue": {
+    "description": "A double-ended queue supports O(1) insertion and removal at both front and back, generalizing stacks and queues in a single structure. Standard libraries implement deques using resizable circular arrays or chunked blocks, enabling 0-1 BFS and sliding-window algorithms.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Circular Buffer — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Circular_buffer"
+      }
+    ]
+  },
+  "monotonic-deque-sliding-window-maximum": {
+    "description": "A monotonic deque keeps candidate indices in decreasing order of value while discarding indices that fall outside the current window from the front and dominated smaller values from the back. The front always holds the sliding window maximum, delivering O(n) total time across all windows.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Introduction to Monotonic Stack — GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/introduction-to-monotonic-stack-2/"
+      }
+    ]
+  },
+  "hash-tables-hashing": {
+    "description": "Hash tables map arbitrary keys to bucket indices via a hash function to provide O(1) expected-time lookup, insertion, and deletion. Understanding hash uniformity, load factors, and collision handling explains both their everyday speed and their worst-case O(n) pitfalls.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hash Table — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hash_table"
+      }
+    ]
+  },
+  "hashing-mechanics": {
+    "description": "Hashing converts keys of variable size into fixed-width integers compressed modulo the table size to index an underlying bucket array. Good hash table performance depends on minimizing clustering, keeping load factors healthy, and handling hash collisions gracefully.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hash Table — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hash_table"
+      }
+    ]
+  },
+  "hash-function-properties-uniformity": {
+    "description": "A strong non-cryptographic hash function is deterministic, fast to compute, and satisfies the avalanche effect so small input changes spread keys uniformly across buckets. Randomized hash seeds protect server-side hash maps against adversarial collision-flooding denial-of-service attacks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hash Table — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hash_table"
+      }
+    ]
+  },
+  "hash-collisions-birthday-paradox": {
+    "description": "By the pigeonhole principle, distinct keys inevitably map to the same bucket, and the birthday paradox shows collisions occur far sooner than table capacity—around sqrt(m) keys. Every hash table therefore requires an explicit collision resolution strategy.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hash Table — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hash_table"
+      }
+    ]
+  },
+  "load-factor-dynamic-rehashing": {
+    "description": "The load factor alpha = n / m measures how full a hash table is; once alpha crosses a threshold (often 0.7 to 0.75), probe chains lengthen rapidly. Dynamic rehashing allocates a larger bucket array and re-inserts every key, preserving O(1) amortized insert and lookup times.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hash Table — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hash_table"
+      }
+    ]
+  },
+  "bloom-filters": {
+    "description": "A Bloom filter is a compact probabilistic bit-array set hashed by k independent functions that answers membership queries in O(k) time with zero false negatives and a tunable false-positive rate. Databases like RocksDB and web caches use Bloom filters to skip expensive disk lookups for absent keys.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bloom Filter — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bloom_filter"
+      }
+    ]
+  },
+  "collision-resolution-strategies": {
+    "description": "When two keys hash to the same slot, hash tables either store colliding entries in an auxiliary per-bucket structure (separate chaining) or probe alternative slots inside the main array (open addressing). Cache behavior, deletion complexity, and load-factor tolerance drive the choice.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hash Table — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hash_table"
+      }
+    ]
+  },
+  "separate-chaining-lists-red-black-trees": {
+    "description": "Separate chaining stores all entries hashing to the same bucket in a linked list or dynamic array, tolerating load factors above 1 and making deletion trivial. Modern maps like Java's HashMap upgrade long collision chains into balanced red-black trees to cap worst-case lookup at O(log n).",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Red–Black Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Red%E2%80%93black_tree"
+      }
+    ]
+  },
+  "open-addressing-linear-probing": {
+    "description": "Linear probing stores all entries directly inside the bucket array and resolves collisions by scanning consecutive slots (h(k) + i) mod m. It enjoys outstanding CPU cache locality, though it suffers from primary clustering at high load factors and requires tombstones or backward-shift deletion.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CP-Algorithms Main Page",
+        "url": "https://cp-algorithms.com/"
       }
     ]
   },
   "quadratic-probing-double-hashing": {
-    "description": "",
+    "description": "Quadratic probing steps by i^2 offsets to break up primary clustering, while double hashing uses a second hash function as the step size to eliminate both primary and secondary clustering. Both trade slightly less sequential cache locality for shorter probe sequences on denser tables.",
     "resources": [
       {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
         "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
+        "title": "CP-Algorithms Main Page",
+        "url": "https://cp-algorithms.com/"
       }
     ]
   },
   "robin-hood-hashing-cuckoo-hashing": {
-    "description": "",
+    "description": "Robin Hood hashing evens out probe distances by letting a newly inserted key displace an existing key that sits closer to its home bucket, lowering worst-case lookup variance. Cuckoo hashing uses two hash tables and evicts colliding keys between them to guarantee O(1) worst-case lookup.",
     "resources": [
       {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
+        "kind": "docs",
+        "title": "CP-Algorithms Main Page",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "binary-trees-bst": {
+    "description": "Binary trees organize hierarchical data where each node has at most two children, forming the structural foundation for expression trees, heaps, and binary search trees. Adding the BST ordering invariant enables ordered traversal, predecessor queries, and O(h) dictionary operations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Search Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_search_tree"
+      }
+    ]
+  },
+  "binary-tree-fundamentals": {
+    "description": "Every binary tree consists of a root node branching into left and right subtrees, which makes recursive divide-and-conquer definitions natural. Grasping node degrees, leaf counts, and full versus complete tree shapes underpins heaps, segment trees, and balanced search trees.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Search Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_search_tree"
+      }
+    ]
+  },
+  "binary-tree-node-edge-properties": {
+    "description": "A non-empty binary tree with n nodes always contains exactly n - 1 edges, at most 2^d nodes at depth d, and at most 2^(h+1) - 1 total nodes at height h. These invariants explain why a balanced tree's height grows logarithmically with its node count.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Search Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_search_tree"
+      }
+    ]
+  },
+  "depth-height-diameter": {
+    "description": "A node's depth is the number of edges from the root down to that node, its height is the longest downward path to a leaf, and the tree's diameter is the longest path between any two nodes. Computing diameter in O(n) time tracks the sum of left and right subtree heights during a single postorder DFS.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Search Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_search_tree"
+      }
+    ]
+  },
+  "traversals-inorder-preorder-postorder": {
+    "description": "Depth-first tree traversals visit each node in O(n) time: preorder (root, left, right) serializes structure, inorder (left, root, right) yields sorted keys on a BST, and postorder (left, right, root) evaluates child subtrees before freeing or aggregating a parent.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Search Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_search_tree"
+      }
+    ]
+  },
+  "level-order-traversal-bfs": {
+    "description": "Level-order traversal uses a FIFO queue to visit a binary tree row by row from top to bottom and left to right in O(n) time. Tracking the queue size at the start of each iteration cleanly separates levels for zigzag printing, right-side views, and minimum depth queries.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Breadth-First Search — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Breadth-first_search"
+      }
+    ]
+  },
+  "binary-search-tree-bst": {
+    "description": "A Binary Search Tree orders keys so every node in the left subtree is strictly smaller and every node in the right subtree is strictly larger than the parent. When balanced, BSTs support ordered lookup, range queries, and dynamic insertion in O(log n) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Search Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_search_tree"
+      }
+    ]
+  },
+  "bst-invariant-property": {
+    "description": "Validating a BST requires enforcing global min and max bounds passed down recursively rather than checking only immediate parent-child pairs. A subtree that locally obeys left < node < right can still violate an ancestor's bound higher up in the tree.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AVL Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/AVL_tree"
+      }
+    ]
+  },
+  "bst-search-insert-delete-o-h": {
+    "description": "Searching and inserting in a BST follow a single root-to-leaf path in O(h) time, while deleting a node with two children replaces it with its inorder successor or predecessor before removing that single-child leaf. Without balancing, skewed insertions degrade height h to O(n).",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AVL Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/AVL_tree"
+      }
+    ]
+  },
+  "lowest-common-ancestor-lca": {
+    "description": "The Lowest Common Ancestor of two nodes u and v is the deepest node that has both u and v as descendants. In a BST, LCA takes O(h) time by stepping left or right until u and v split across the current node; in general trees, postorder DFS or binary lifting solves it.",
+    "resources": [
       {
         "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
+        "title": "CP-Algorithms Main Page",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "inorder-successor-predecessor": {
+    "description": "The inorder successor of a BST node is the smallest key strictly greater than it—either the leftmost node in its right subtree or the lowest ancestor for which it lies in the left subtree. Finding successors and predecessors in O(h) time enables ordered iterators and range scans.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AVL Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/AVL_tree"
+      }
+    ]
+  },
+  "self-balancing-trees-heaps": {
+    "description": "Self-balancing trees prevent worst-case O(n) skew through rotations or node splits to guarantee O(log n) ordered operations, while binary heaps relax full sorting to partial heap order so finding and extracting the extremum runs in O(1) peek and O(log n) pop.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Red–Black Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Red%E2%80%93black_tree"
+      }
+    ]
+  },
+  "balanced-search-trees": {
+    "description": "Balanced search trees maintain strict height invariants across dynamic updates—AVL trees cap height difference at 1, Red-Black trees cap black-height ratios, and B-trees keep all leaves at identical depth for disk pages. Each trades rotation work against lookup speed.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AVL Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/AVL_tree"
+      }
+    ]
+  },
+  "avl-trees-balance-factor-rotations": {
+    "description": "An AVL tree stores each node's height and enforces a balance factor in {-1, 0, +1} on every insertion and deletion using single (LL, RR) and double (LR, RL) rotations. Because AVL trees stay more rigidly balanced than Red-Black trees, they excel in read-heavy workloads.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AVL Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/AVL_tree"
+      }
+    ]
+  },
+  "red-black-trees-color-invariants": {
+    "description": "Red-Black trees color each node red or black so that no red node has a red child and every root-to-leaf path shares the same black height, capping total height at 2 log2(n + 1). Requiring at most two rotations per insert and three per delete, they power C++ std::map and Java TreeMap.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Red–Black Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Red%E2%80%93black_tree"
+      }
+    ]
+  },
+  "b-trees-and-b-trees-database-indexing": {
+    "description": "B-trees and B+ trees are high-fanout, self-balancing search trees whose wide nodes match disk or SSD page sizes, slashing tree height to 3 or 4 levels even for billions of rows. B+ trees store all row pointers in linked leaf pages, making range scans sequential and fast in PostgreSQL and MySQL.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "B-Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/B-tree"
+      }
+    ]
+  },
+  "treap-splay-trees": {
+    "description": "A treap combines BST key ordering with random heap priorities so expected height stays O(log n) while supporting clean split and merge operations. A splay tree moves every accessed node to the root via splay rotations, giving O(log n) amortized cost and strong temporal locality.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Red–Black Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Red%E2%80%93black_tree"
+      }
+    ]
+  },
+  "heaps-priority-queues": {
+    "description": "Heaps implement priority queues that always expose the minimum or maximum element in O(1) time while supporting O(log n) insertions and extractions. They drive Dijkstra's shortest paths, Prim's MST, Huffman coding, event schedulers, and streaming top-K queries.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Heap — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_heap"
+      }
+    ]
+  },
+  "min-heap-max-heap-properties": {
+    "description": "A min-heap ensures every parent key is less than or equal to its children so the global minimum sits at the root, whereas a max-heap reverses the invariant to place the global maximum at the root. Combining a max-heap and a min-heap tracks a streaming median in O(log n) per update.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Heap — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_heap"
+      }
+    ]
+  },
+  "binary-heap-in-array-representation": {
+    "description": "Because a binary heap is always a complete binary tree, it packs tightly into a flat 0-indexed array without child pointers: node i has parent (i - 1) / 2, left child 2i + 1, and right child 2i + 2. This implicit layout cuts memory overhead and maximizes cache friendliness.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Heap — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_heap"
+      }
+    ]
+  },
+  "heapify-in-o-n-push-pop-in-o-log-n": {
+    "description": "Pushing appends at the end and sifts up in O(log n), while popping swaps the root with the last element and sifts down in O(log n). Floyd's bottom-up heapify builds a valid heap from an arbitrary array in O(n) linear time because most nodes sit near the leaves and sift down only a few steps.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Heap — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_heap"
+      }
+    ]
+  },
+  "priority-queue-top-k-elements-pattern": {
+    "description": "To find the K largest elements in a stream of n items without sorting all n values, maintain a min-heap of size K and evict the smallest root whenever a larger item arrives. This runs in O(n log K) time and O(K) memory, ideal when K is much smaller than n.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Heap — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_heap"
+      }
+    ]
+  },
+  "tries-advanced-trees": {
+    "description": "Specialized trees extend basic binary trees to handle string prefixes, bitwise XOR queries, dynamic range aggregations, and connectivity queries in logarithmic or word-length time. Mastering tries, segment trees, Fenwick trees, and DSU unlocks advanced algorithmic problem solving.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Trie — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Trie"
+      }
+    ]
+  },
+  "trie-string-trees": {
+    "description": "String trees organize dictionaries by shared character prefixes rather than whole-key comparisons, avoiding hash collisions and supporting lexicographic prefix queries naturally. They power autocomplete engines, spell checkers, and IP routing tables.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Trie — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Trie"
+      }
+    ]
+  },
+  "trie-prefix-tree-structure": {
+    "description": "A trie represents each word as a path from the root where edges correspond to characters and terminal flags mark complete words. Common prefixes share ancestor nodes, saving space across dense dictionaries while exposing all strings beginning with any prefix.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Trie — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Trie"
+      }
+    ]
+  },
+  "word-insertion-prefix-search-o-l": {
+    "description": "Inserting, searching, or checking a prefix of length L in a trie traverses exactly L edges in O(L) time, independent of how many total words are stored. Choosing fixed child arrays versus hash maps per node trades memory footprint against alphabet size.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Trie — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Trie"
+      }
+    ]
+  },
+  "bitwise-trie-xor-maximum": {
+    "description": "A bitwise trie inserts fixed-width integers bit by bit from most significant bit to least significant bit using two children (0 and 1). To maximize x XOR y over a set of numbers, greedily take the opposite bit branch at each level in O(32) time per query.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Trie — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Trie"
+      }
+    ]
+  },
+  "compressed-trie-radix-tree-patricia": {
+    "description": "A radix tree (compressed trie or Patricia trie) merges chains of single-child nodes into single multi-character edges, drastically reducing node count and pointer hops. Operating system kernels, HTTP routers, and longest-prefix IP lookup engines rely on radix trees for compact speed.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Radix Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Radix_tree"
+      }
+    ]
+  },
+  "range-query-disjoint-structures": {
+    "description": "When static prefix sums cannot handle interleaved point or range updates, segment trees and Fenwick trees maintain dynamic range aggregates in O(log n) time. Alongside them, Disjoint Set Union maintains dynamic equivalence classes in nearly constant amortized time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Segment Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Segment_tree"
+      }
+    ]
+  },
+  "segment-tree-range-queries-updates": {
+    "description": "A segment tree partitions an array of size n into a binary tree of intervals, storing any associative aggregate—sum, min, max, or GCD—at each node in 4n array space. Both point updates and arbitrary range queries visit at most O(log n) nodes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Segment Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Segment_tree"
+      }
+    ]
+  },
+  "lazy-propagation-in-segment-trees": {
+    "description": "Lazy propagation extends segment trees to support range updates—such as adding a value or assigning a constant across [l, r]—in O(log n) time instead of updating every leaf. Pending updates sit in a lazy tag on fully covered nodes and push down to children only when needed.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Segment Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Segment_tree"
+      }
+    ]
+  },
+  "fenwick-tree-binary-indexed-tree-bit": {
+    "description": "A Fenwick tree (Binary Indexed Tree) uses the lowest set bit trick (i & -i) over a 1-indexed array of size n to perform point updates and prefix-sum queries in O(log n) time with tiny constant factors. It is simpler and leaner than a segment tree whenever the operation is invertible.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Fenwick Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Fenwick_tree"
+      }
+    ]
+  },
+  "disjoint-set-union-dsu-union-find": {
+    "description": "Disjoint Set Union tracks partitioned sets with two operations: find(x) locates a component's representative and union(x, y) merges two components. Combining path compression with union by rank or size achieves O(alpha(n)) amortized time per operation—practically O(1)—powering Kruskal's MST and connectivity queries.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Disjoint-Set Data Structure — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Disjoint-set_data_structure"
+      }
+    ]
+  },
+  "searching-binary-search": {
+    "description": "Searching locates a target value or optimal threshold within a collection, scaling from O(n) linear scans on unsorted data to O(log n) binary search on any monotonic predicate. Mastering boundary invariants eliminates off-by-one bugs and infinite loops.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Search — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_search"
+      }
+    ]
+  },
+  "discrete-searching": {
+    "description": "Discrete search algorithms find exact matches or insertion boundaries inside indexed sequences. Knowing when linear scanning beats sorting overhead versus when binary search or bisect pays off across repeated queries is a core performance instinct.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Search — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_search"
+      }
+    ]
+  },
+  "linear-search-o-n": {
+    "description": "Linear search inspects elements sequentially from start to finish in O(n) time and O(1) space without requiring sorted order or extra indexing. For tiny arrays or single-pass queries on unsorted input, linear search is both optimal and highly cache-friendly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Search — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_search"
+      }
+    ]
+  },
+  "binary-search-o-log-n": {
+    "description": "Binary search halves the candidate interval on every step by testing the midpoint mid = low + (high - low) / 2 to avoid integer overflow. Defining a crisp loop invariant—such as half-open [low, high) or closed [low, high]—guarantees termination in O(log n) steps.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Search — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_search"
+      }
+    ]
+  },
+  "binary-search-on-sorted-arrays": {
+    "description": "On sorted arrays, binary search finds exact targets, counts occurrences of duplicates, or identifies closest neighbors in O(log n) comparisons. Pairing an initial O(n log n) sort with Q binary searches answers Q queries in O((n + Q) log n) total time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Search — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_search"
+      }
+    ]
+  },
+  "lower-bound-upper-bound-bisect": {
+    "description": "Lower bound (bisect_left) returns the first index whose element is greater than or equal to target, while upper bound (bisect_right) returns the first index strictly greater than target. Subtracting the two immediately gives the frequency of target in a sorted array in O(log n) time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "USACO Guide",
+        "url": "https://usaco.guide/"
+      }
+    ]
+  },
+  "advanced-binary-search-patterns": {
+    "description": "Binary search generalizes far beyond sorted arrays to any monotonic boolean predicate, rotated sorted sequences, mountain peaks, and unimodal continuous functions. Identifying monotonicity in a problem's feasibility check unlocks logarithmic solutions where brute force looks unavoidable.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Ternary Search — GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/ternary-search/"
+      }
+    ]
+  },
+  "binary-search-on-answer-space": {
+    "description": "Binary search on the answer space solves minimax and maximin optimization problems—like minimizing maximum ship capacity or maximizing minimum distance—by binary searching the answer value itself and checking feasibility with a greedy O(n) predicate. Total runtime drops to O(n log(range)).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "USACO Guide",
+        "url": "https://usaco.guide/"
+      }
+    ]
+  },
+  "search-in-rotated-sorted-array": {
+    "description": "When a sorted array is rotated at an unknown pivot, at least one half around any midpoint remains strictly sorted. Checking which half is sorted and whether the target falls inside its range lets you discard half the array each step in O(log n) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Binary Search — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Binary_search"
+      }
+    ]
+  },
+  "peak-index-mountain-arrays": {
+    "description": "In a mountain array that strictly increases up to a peak and strictly decreases afterward, comparing arr[mid] with arr[mid + 1] tells you whether you are on the ascending or descending slope. Stepping toward the higher neighbor finds the peak in O(log n) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Ternary Search — GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/ternary-search/"
+      }
+    ]
+  },
+  "ternary-search-unimodal-functions": {
+    "description": "Ternary search locates the maximum or minimum of a unimodal function by evaluating two interior points m1 and m2 and discarding the outer third that cannot contain the extremum. On continuous intervals, 60 to 100 iterations converge to floating-point precision in O(log n) steps.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Ternary Search — GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/ternary-search/"
+      }
+    ]
+  },
+  "sorting-algorithms": {
+    "description": "Sorting arranges records into a defined order, enabling binary search, deduplication, sweep-line algorithms, and greedy scheduling. Choosing a sort balances worst-case runtime, memory usage, stability, and whether keys have bounded integer structure.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Quicksort — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Quicksort"
+      }
+    ]
+  },
+  "comparison-based-sorts": {
+    "description": "Comparison sorts order arbitrary types using only pairwise comparisons, which information theory proves requires at least Omega(n log n) comparisons in the worst case. Production libraries combine Quicksort, Heapsort, MergeSort, and Insertion Sort into hybrids like Introsort and Timsort.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Merge Sort — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Merge_sort"
+      }
+    ]
+  },
+  "quicksort-lomuto-hoare-partition": {
+    "description": "Quicksort partitions an array around a pivot—using Lomuto's simpler single-direction scan or Hoare's faster two-ended scan—and recursively sorts both sides in O(n log n) average time and O(log n) stack space. Randomized or median-of-three pivot selection avoids O(n^2) worst-case behavior on sorted inputs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Quicksort — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Quicksort"
+      }
+    ]
+  },
+  "mergesort-stable-o-n-log-n": {
+    "description": "MergeSort recursively halves the input and merges sorted subarrays in linear time, guaranteeing O(n log n) worst-case runtime and stability for equal keys. Its sequential access pattern also makes it the algorithm of choice for sorting linked lists and external disk-based datasets.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Merge Sort — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Merge_sort"
+      }
+    ]
+  },
+  "heapsort-in-place-o-n-log-n": {
+    "description": "Heapsort builds a max-heap in-place in O(n) time and repeatedly swaps the root with the end of the unsorted prefix, sifting down in O(log n) for O(n log n) worst-case time and O(1) auxiliary space. Though unstable and less cache-local than Quicksort, it serves as Introsort's worst-case fallback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Heapsort — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Heapsort"
+      }
+    ]
+  },
+  "insertion-selection-bubble-sort": {
+    "description": "Quadratic O(n^2) sorts are simple to implement, and insertion sort shines on tiny subarrays (typically n under 32) and nearly sorted data where it runs in O(n) time. Selection sort minimizes swaps while bubble sort mainly serves as a pedagogical baseline.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Heapsort — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Heapsort"
+      }
+    ]
+  },
+  "linear-time-sorts-selection": {
+    "description": "Non-comparison sorting algorithms break the Omega(n log n) barrier by exploiting integer ranges, digit structure, or uniform key distributions to run in linear time. Alongside them, Quickselect finds the k-th order statistic in O(n) expected time without sorting the entire array.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Counting Sort — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Counting_sort"
+      }
+    ]
+  },
+  "counting-sort-non-comparison": {
+    "description": "Counting sort tallies frequencies of integer keys in a bounded range [0, k], computes prefix sums for final positions, and places items stably in O(n + k) time and space. It is fastest when k is comparable to n and serves as the stable digit subroutine inside radix sort.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Counting Sort — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Counting_sort"
+      }
+    ]
+  },
+  "radix-sort-digit-by-digit": {
+    "description": "Radix sort sorts fixed-width integers or strings digit by digit—typically from least significant to most significant digit using a stable counting sort per pass—in O(d * (n + b)) time. Using base 256 or 65536 minimizes passes and outperforms comparison sorts on large integer arrays.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Radix Sort — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Radix_sort"
+      }
+    ]
+  },
+  "bucket-sort-uniform-distribution": {
+    "description": "Bucket sort distributes elements into k evenly spaced bins, sorts each small bucket individually with insertion sort, and concatenates the results. When inputs are drawn uniformly from a known range, expected bucket sizes stay constant and total runtime averages O(n).",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bucket Sort — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bucket_sort"
+      }
+    ]
+  },
+  "quickselect-o-n-median-order-statistic": {
+    "description": "Quickselect partitions an array around a random pivot like Quicksort but recurses only into the single partition containing index k, yielding O(n) average time and O(1) space to find the median or k-th smallest element. It underpins C++ std::nth_element.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Quickselect — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Quickselect"
+      }
+    ]
+  },
+  "recursion-backtracking": {
+    "description": "Recursion decomposes problems into smaller self-similar subproblems on the call stack, while backtracking systematically explores decision trees by trying a choice, recursing, and undoing it on dead ends. Together they solve combinatorial search, constraint satisfaction, and tree/graph algorithms.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Backtracking Algorithm — GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/backtracking-algorithms/"
+      }
+    ]
+  },
+  "recursion-primitives": {
+    "description": "Every sound recursive algorithm defines a base case that terminates recursion and a recursive step that strictly shrinks the input toward that base case. Understanding stack frame allocation, recurrence trees, and tail calls prevents subtle stack-overflow crashes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Tail Call — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tail_call"
+      }
+    ]
+  },
+  "call-stack-base-cases": {
+    "description": "Each recursive call pushes a stack frame holding parameters, local variables, and the return address onto the thread's call stack until a base case unwinds the chain. Missing or unreachable base cases cause infinite recursion and immediate stack overflow.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Tail Call — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tail_call"
+      }
+    ]
+  },
+  "recurrence-relations-recursion-trees": {
+    "description": "Recurrence relations express a recursive function's cost T(n) in terms of smaller inputs, such as T(n) = 2T(n/2) + O(n) for MergeSort. Drawing a recursion tree sums work per level across tree depth to derive closed-form asymptotic bounds even when the Master Theorem does not apply.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Master Theorem — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Master_theorem_(analysis_of_algorithms)"
+      }
+    ]
+  },
+  "tail-call-optimization": {
+    "description": "A tail call occurs when a function returns the direct result of a recursive call with no remaining work afterward, allowing compilers that support tail-call optimization (TCO) to reuse the current stack frame in O(1) stack space. Note that languages like Python and Java do not guarantee TCO.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Tail Call — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tail_call"
+      }
+    ]
+  },
+  "stack-overflow-prevention": {
+    "description": "Deep recursions—such as DFS on a skewed 10^5-node graph or tree—can exhaust default OS thread stack limits (often 1 to 8 MB). Converting recursion to an explicit heap-allocated stack or iterative dynamic programming guarantees safe execution regardless of depth.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Tail Call — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tail_call"
+      }
+    ]
+  },
+  "backtracking-strategies": {
+    "description": "Backtracking builds candidate solutions incrementally and abandons any partial branch the instant it violates a constraint, pruning huge portions of exponential search trees. Maintaining mutable state in-place with choose-explore-unchoose keeps memory usage linear in recursion depth.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Backtracking Algorithm — GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/backtracking-algorithms/"
+      }
+    ]
+  },
+  "generate-subsets-power-set": {
+    "description": "Generating all 2^n subsets of an n-element set branches at each index between including or excluding the current element, or iterates integer bitmasks from 0 to 2^n - 1. Sorting the input and skipping duplicate siblings avoids generating duplicate subsets when elements repeat.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Backtracking Algorithm — GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/backtracking-algorithms/"
+      }
+    ]
+  },
+  "permutations-combinations": {
+    "description": "Combinations select k items where order does not matter by advancing a start index forward, whereas permutations arrange all n items where order matters by tracking used elements or swapping in-place. Recognizing whether order matters immediately cuts search spaces from n! down to C(n, k).",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Backtracking Algorithm — GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/backtracking-algorithms/"
+      }
+    ]
+  },
+  "n-queens-sudoku-solver": {
+    "description": "N-Queens and Sudoku are classic constraint-satisfaction benchmarks for backtracking where bitsets or boolean arrays track occupied rows, columns, boxes, and diagonals in O(1) time. Choosing the most constrained cell first (minimum remaining values) dramatically reduces search nodes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Backtracking Algorithm — GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/backtracking-algorithms/"
+      }
+    ]
+  },
+  "pruning-branch-and-bound": {
+    "description": "Pruning cuts off infeasible branches early during backtracking, while branch-and-bound tracks the best complete solution found so far and discards any partial branch whose optimistic lower or upper bound cannot beat it. Tight bounds turn intractable optimization problems into fast searches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CP-Algorithms Main Page",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "graph-representations-traversals": {
+    "description": "Graphs model arbitrary pairwise relationships—networks, dependencies, maps, and state machines—as vertices connected by edges. Choosing the right storage representation and mastering BFS and DFS traversals form the foundation for every advanced graph algorithm.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Breadth-First Search — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Breadth-first_search"
+      }
+    ]
+  },
+  "graph-representations": {
+    "description": "Choosing how to store a graph in memory determines the speed of neighbor iteration, edge lookups, and memory footprint across every downstream algorithm. Adjacency lists, adjacency matrices, and edge lists each optimize for different graph densities and access patterns.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Adjacency List - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Adjacency_list"
       },
       {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
+        "kind": "article",
+        "title": "Adjacency Matrix - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Adjacency_matrix"
       }
     ]
   },
   "adjacency-matrix-vs-adjacency-list": {
-    "description": "",
+    "description": "An adjacency matrix uses O(V^2) space to answer edge-existence queries in O(1) time, whereas an adjacency list uses O(V + E) space and iterates over a vertex's neighbors in time proportional to its degree. Sparse graphs with far fewer than V^2 edges almost always favor adjacency lists, while dense graphs or matrix-power algorithms benefit from matrices.",
     "resources": [
       {
-        "kind": "video",
-        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
-        "url": "https://www.3blue1brown.com/"
+        "kind": "article",
+        "title": "Adjacency Matrix - Brilliant Wiki",
+        "url": "https://brilliant.org/wiki/adjacency-matrix/"
       },
       {
-        "kind": "course",
-        "title": "Khan Academy — Statistics and Probability (Free)",
-        "url": "https://www.khanacademy.org/math/statistics-probability"
+        "kind": "article",
+        "title": "Adjacency List - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Adjacency_list"
+      }
+    ]
+  },
+  "edge-list-representation": {
+    "description": "An edge list stores a graph as a flat array of (u, v) pairs or (u, v, weight) triples using O(E) memory with minimal overhead. It is awkward for fast neighbor lookups, but ideal for algorithms like Kruskal's and Bellman-Ford that sort or scan every edge sequentially.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Adjacency List - GitHub Reference",
+        "url": "https://github.com/cirosantilli/codex-wiki-md/blob/master/adjacency-list.md"
+      }
+    ]
+  },
+  "directed-vs-undirected-graphs": {
+    "description": "Undirected graphs model symmetric relationships where every edge connects two vertices bidirectionally, producing a symmetric adjacency matrix and duplicating each edge in adjacency lists. Directed graphs assign an orientation from source to target, separating in-degree from out-degree and enabling dependency modeling and flow networks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Adjacency Matrix - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Adjacency_matrix"
+      }
+    ]
+  },
+  "weighted-cyclic-bipartite-graphs": {
+    "description": "Graph algorithms depend heavily on structural properties such as numeric edge weights, the presence of cycles, and whether vertices can be partitioned into two independent sets. Recognizing whether a graph is weighted, acyclic, or bipartite immediately narrows the viable shortest-path, coloring, and matching algorithms.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bipartite Graph - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bipartite_graph"
+      }
+    ]
+  },
+  "core-graph-traversals": {
+    "description": "Graph traversals visit reachable vertices systematically while marking visited nodes so cycles cannot trigger infinite loops. Breadth-first and depth-first search both run in O(V + E) time on adjacency lists, yet the order in which they explore vertices unlocks completely different problem families.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Depth-First Search - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Depth-first_search"
       },
       {
-        "kind": "course",
-        "title": "Seeing Theory — Visual Probability & Statistics",
-        "url": "https://seeing-theory.brown.edu/"
+        "kind": "article",
+        "title": "Breadth-First Search - Simple Wikipedia",
+        "url": "https://simple.wikipedia.org/wiki/Breadth-first_search"
+      }
+    ]
+  },
+  "breadth-first-search-bfs-o-v-e": {
+    "description": "Breadth-first search uses a FIFO queue to explore a graph level by level outward from one or more source vertices in O(V + E) time. Because vertices are first discovered in non-decreasing order of hop count, BFS automatically yields shortest paths in unweighted graphs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Breadth-First Search - Simple Wikipedia",
+        "url": "https://simple.wikipedia.org/wiki/Breadth-first_search"
+      }
+    ]
+  },
+  "depth-first-search-dfs-o-v-e": {
+    "description": "Depth-first search follows each branch as far as possible using recursion or an explicit stack before backtracking, running in O(V + E) time. Recording discovery and finish timestamps during DFS classifies edges into tree, back, forward, and cross edges, powering cycle detection, topological sorting, and connectivity analysis.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Depth-First Search - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Depth-first_search"
+      },
+      {
+        "kind": "article",
+        "title": "Depth-First Search (DFS) - Brilliant Wiki",
+        "url": "https://brilliant.org/wiki/depth-first-search-dfs/"
+      }
+    ]
+  },
+  "connected-components-flood-fill": {
+    "description": "Launching BFS or DFS from each unvisited vertex partitions an undirected graph into its connected components in O(V + E) time. On 2D grids, the same technique acts as flood fill to count islands, measure region areas, or recolor contiguous cells sharing a property.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Flood Fill - scikit-image Documentation",
+        "url": "https://scikit-image.org/docs/0.25.x/auto_examples/segmentation/plot_floodfill.html"
+      }
+    ]
+  },
+  "cycle-detection-directed-undirected": {
+    "description": "In an undirected graph, encountering any already-visited neighbor other than the immediate DFS parent confirms a cycle, or union-find can detect one edge by edge. In a directed graph, a cycle exists only when DFS reaches a vertex still active on the current recursion stack (three-color marking) rather than any previously finished node.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Depth-First Search - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Depth-first_search"
+      }
+    ]
+  },
+  "topological-sort-connectivity": {
+    "description": "Ordering directed graphs by dependency constraints and decomposing graphs into strongly or biconnected regions reveal their global structure in linear time. These techniques let you condense arbitrary directed graphs into DAGs and pinpoint single points of failure.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Topological Sorting - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Topological_sorting"
+      },
+      {
+        "kind": "article",
+        "title": "Strongly Connected Component - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Strongly_connected_component"
+      }
+    ]
+  },
+  "topological-sorting": {
+    "description": "A topological sort produces a linear ordering of vertices in a directed acyclic graph such that every directed edge u to v places u before v. Multiple valid orderings can exist, and no topological ordering is possible if the graph contains a directed cycle.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Topological Sorting - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Topological_sorting"
+      }
+    ]
+  },
+  "directed-acyclic-graph-dag-properties": {
+    "description": "A directed acyclic graph contains no directed cycles, guaranteeing at least one source vertex with in-degree zero, at least one sink with out-degree zero, and a valid topological order. Because dependencies never loop back, dynamic programming and shortest- or longest-path queries run on DAGs in linear O(V + E) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Directed Acyclic Graph - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Directed_acyclic_graph"
+      },
+      {
+        "kind": "article",
+        "title": "What Is a Directed Acyclic Graph (DAG)? - IBM",
+        "url": "https://www.ibm.com/think/topics/directed-acyclic-graph"
+      }
+    ]
+  },
+  "kahn-s-algorithm-in-degree-queue": {
+    "description": "Kahn's algorithm computes a topological ordering iteratively by tracking each vertex's in-degree and enqueueing all vertices with in-degree zero. Popping a vertex appends it to the result and decrements its neighbors' in-degrees; if fewer than V vertices are output, the remaining subgraph contains a cycle.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Topological Sorting - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Topological_sorting"
+      }
+    ]
+  },
+  "dfs-based-topological-sort": {
+    "description": "DFS-based topological sort appends each vertex to a list only after recursively visiting all of its outgoing neighbors, then reverses that post-order list. Tracking active recursion states alongside finished states detects back edges so cyclic inputs are rejected cleanly in O(V + E) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Depth-First Search - Simple Wikipedia",
+        "url": "https://simple.wikipedia.org/wiki/Depth-first_search"
+      }
+    ]
+  },
+  "course-schedule-task-dependency-resolution": {
+    "description": "Scheduling courses, build targets, or pipeline stages with prerequisites reduces directly to constructing a directed graph of dependencies and running topological sort. Checking whether every task can be completed tests acyclicity, while swapping the queue for a min-heap yields the lexicographically smallest valid schedule.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What Is a Directed Acyclic Graph (DAG)? - IBM",
+        "url": "https://www.ibm.com/think/topics/directed-acyclic-graph"
+      }
+    ]
+  },
+  "strong-connectivity-cuts": {
+    "description": "Strong connectivity partitions a directed graph into maximal subsets where every vertex can reach every other vertex in its component. In undirected graphs, identifying bridges and articulation points exposes the exact edges and vertices whose removal disconnects the network.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Strongly Connected Component - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Strongly_connected_component"
+      },
+      {
+        "kind": "article",
+        "title": "Bridge (Graph Theory) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bridge_(graph_theory)"
+      }
+    ]
+  },
+  "kosaraju-s-algorithm-for-scc": {
+    "description": "Kosaraju's algorithm finds all strongly connected components in O(V + E) time using two depth-first searches. The first pass records vertices in decreasing finish-time order on the original graph, and the second pass traverses the reversed transpose graph in that order so each DFS tree yields one complete SCC.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Strongly Connected Component - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Strongly_connected_component"
+      }
+    ]
+  },
+  "tarjan-s-strongly-connected-components": {
+    "description": "Tarjan's algorithm identifies every strongly connected component in a single O(V + E) DFS pass by maintaining a stack of active vertices along with discovery indices and low-link values. Whenever a vertex finishes with low-link equal to its own discovery index, popping the stack down to that vertex emits an SCC in reverse topological order.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Tarjan's Strongly Connected Components Algorithm - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tarjan%27s_strongly_connected_components_algorithm"
+      }
+    ]
+  },
+  "bridges-articulation-points-tarjan": {
+    "description": "Using DFS discovery times and low-link values on an undirected graph, an edge (u, v) is a bridge when low[v] > disc[u], meaning v's subtree has no back edge reaching u or above. Similarly, a non-root vertex u is an articulation point if any child v has low[v] >= disc[u], while the DFS root is one if it has two or more tree children.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bridge (Graph Theory) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bridge_(graph_theory)"
+      }
+    ]
+  },
+  "bipartite-graph-verification-2-coloring": {
+    "description": "An undirected graph is bipartite if and only if it contains no odd-length cycles, which can be verified in O(V + E) time by greedily 2-coloring vertices with BFS or DFS. Assigning alternating colors across every edge immediately flags a conflict whenever two adjacent vertices receive the same color.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bipartite Graph - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bipartite_graph"
+      }
+    ]
+  },
+  "shortest-path-spanning-trees": {
+    "description": "Weighted graphs raise two canonical optimization goals: finding minimum-cost paths between vertices and connecting all vertices with minimum total edge weight. Selecting the right algorithm depends on whether edge weights can be negative, whether you need single-source or all-pairs answers, and how dense the graph is.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Shortest Path Problem - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Shortest_path_problem"
+      }
+    ]
+  },
+  "shortest-path-algorithms": {
+    "description": "Shortest-path algorithms relax edges repeatedly to tighten upper bounds on path cost from a source to every destination. Unweighted graphs use BFS, non-negative weights use Dijkstra, negative weights require Bellman-Ford, DAGs relax in topological order, and small dense graphs use Floyd-Warshall for all pairs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Shortest Path Problem - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Shortest_path_problem"
+      }
+    ]
+  },
+  "dijkstra-s-algorithm-priority-queue": {
+    "description": "Dijkstra's algorithm computes single-source shortest paths in graphs with non-negative edge weights by repeatedly extracting the closest unsettled vertex from a min-heap and relaxing its outgoing edges. With a binary heap and adjacency list, it runs in O((V + E) log V) time, skipping stale heap entries whose popped distance exceeds the current best.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dijkstra's Algorithm - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm"
+      }
+    ]
+  },
+  "bellman-ford-algorithm-negative-weights": {
+    "description": "Bellman-Ford handles negative edge weights by relaxing every edge in the graph V - 1 times, taking O(V * E) time to guarantee optimal single-source distances when no negative cycles exist. Running one extra relaxation pass detects a reachable negative-weight cycle if any distance still decreases.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bellman-Ford Algorithm - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bellman%E2%80%93Ford_algorithm"
+      }
+    ]
+  },
+  "floyd-warshall-all-pairs-o-v": {
+    "description": "Floyd-Warshall computes shortest paths between every pair of vertices in O(V^3) time and O(V^2) space by iteratively allowing vertex k as an intermediate stop. It handles negative edge weights cleanly and flags negative cycles whenever any diagonal entry dist[i][i] drops below zero.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Floyd-Warshall Algorithm - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm"
+      }
+    ]
+  },
+  "a-search-algorithm-heuristic": {
+    "description": "A* extends Dijkstra's algorithm by prioritizing nodes according to f(n) = g(n) + h(n), combining the exact cost g(n) from the start with a heuristic estimate h(n) to the goal. Whenever h(n) is admissible (never overestimates true remaining cost), A* finds the optimal path while exploring far fewer states than uninformed search.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "A* Search Algorithm - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/A*_search_algorithm"
+      }
+    ]
+  },
+  "minimum-spanning-trees": {
+    "description": "A minimum spanning tree connects all V vertices of a connected weighted undirected graph using exactly V - 1 edges with the lowest possible sum of weights. MST algorithms power network cabling, clustering via single-linkage hierarchies, and constant-factor approximations for metric traveling salesman problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Parallel Algorithms for Minimum Spanning Trees - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Parallel_algorithms_for_minimum_spanning_trees"
+      }
+    ]
+  },
+  "minimum-spanning-tree-mst-concept": {
+    "description": "Every spanning tree of a connected graph on V vertices is acyclic and contains V - 1 edges, and a minimum spanning tree minimizes total edge weight among all such trees. If all edge weights are distinct, the MST is unique; if the graph is disconnected, the same greedy algorithms produce a minimum spanning forest.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Parallel Algorithms for Minimum Spanning Trees - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Parallel_algorithms_for_minimum_spanning_trees"
+      }
+    ]
+  },
+  "kruskal-s-algorithm-with-dsu": {
+    "description": "Kruskal's algorithm sorts all edges by ascending weight and adds each edge to the spanning forest unless its endpoints already belong to the same component. Backing component checks with a Disjoint Set Union structure gives O(E log E) total runtime dominated by the initial edge sort.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Kruskal's Algorithm - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Kruskal%27s_algorithm"
+      }
+    ]
+  },
+  "prim-s-algorithm-with-min-heap": {
+    "description": "Prim's algorithm grows a single minimum spanning tree from an arbitrary starting vertex by repeatedly picking the lightest edge crossing from the current tree to an unvisited vertex. Using a min-heap on adjacency lists achieves O(E log V) time, while an array scan on dense graphs runs in O(V^2).",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prim's Algorithm - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Prim%27s_algorithm"
+      }
+    ]
+  },
+  "cut-property-cycle-property": {
+    "description": "The cut property states that for any partition of vertices into two non-empty sets, the lightest edge crossing the cut belongs to some MST, justifying Prim's and Kruskal's greedy choices. Conversely, the cycle property states that the heaviest edge on any cycle is never needed in an MST, enabling reverse-delete and dynamic edge-replacement reasoning.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Kruskal's Algorithm - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Kruskal%27s_algorithm"
+      },
+      {
+        "kind": "article",
+        "title": "Prim's Algorithm - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Prim%27s_algorithm"
+      }
+    ]
+  },
+  "divide-conquer-greedy": {
+    "description": "Divide-and-conquer and greedy design represent two contrasting ways to avoid brute-force search without storing large DP tables. Divide-and-conquer splits a problem into independent smaller instances and merges their answers, while greedy commits irrevocably to a locally optimal step backed by a proof of global optimality.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Divide-and-Conquer Algorithm - Simple Wikipedia",
+        "url": "https://simple.wikipedia.org/wiki/Divide-and-conquer_algorithm"
+      },
+      {
+        "kind": "article",
+        "title": "Greedy Algorithms - Brilliant Wiki",
+        "url": "https://brilliant.org/wiki/greedy-algorithm/"
+      }
+    ]
+  },
+  "divide-conquer": {
+    "description": "Divide-and-conquer solves a problem by partitioning the input into smaller independent subproblems, solving them recursively down to a trivial base case, and combining the sub-results. Classic examples like merge sort, quicksort, and closest-pair points turn quadratic scans into O(n log n) algorithms.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Divide-and-Conquer Algorithm - Simple Wikipedia",
+        "url": "https://simple.wikipedia.org/wiki/Divide-and-conquer_algorithm"
+      }
+    ]
+  },
+  "master-theorem-for-recurrences": {
+    "description": "The Master Theorem gives closed-form asymptotic bounds for divide-and-conquer recurrences of the form T(n) = a*T(n/b) + f(n) by comparing the leaf growth rate n^(log_b a) against the combine cost f(n). Its three cases quickly classify whether work is dominated by the leaves, balanced across log n levels, or dominated at the root.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Master Theorem - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Master_theorem"
+      }
+    ]
+  },
+  "binary-exponentiation-o-log-n": {
+    "description": "Binary exponentiation (exponentiation by squaring) computes a^n in O(log n) multiplications by repeatedly squaring the base and multiplying into the result whenever the current bit of n is set. It pairs naturally with modular arithmetic for cryptography and extends directly to fast matrix powers for linear recurrences.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Divide-and-Conquer Algorithm - Simple Wikipedia",
+        "url": "https://simple.wikipedia.org/wiki/Divide-and-conquer_algorithm"
       }
     ]
   },
   "strassen-s-matrix-multiplication": {
-    "description": "",
+    "description": "Strassen's algorithm multiplies two n x n matrices by splitting them into quadrants and algebraically reducing the eight recursive half-size products to seven at the cost of extra matrix additions. That reduction lowers asymptotic complexity from O(n^3) to roughly O(n^2.807), with practical implementations switching to standard multiplication below a base-case block size.",
     "resources": [
       {
-        "kind": "video",
-        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
-        "url": "https://www.3blue1brown.com/"
+        "kind": "article",
+        "title": "Strassen Algorithm - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Strassen_algorithm"
+      }
+    ]
+  },
+  "karatsuba-integer-multiplication": {
+    "description": "Karatsuba's algorithm multiplies two n-digit integers faster than grade-school O(n^2) multiplication by splitting each number into high and low halves and computing three recursive products instead of four. Reusing the cross-term via (x1 + x0)(y1 + y0) - z2 - z0 yields an O(n^log2(3)) or roughly O(n^1.585) runtime.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Karatsuba Algorithm - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Karatsuba_algorithm"
       },
       {
-        "kind": "course",
-        "title": "Khan Academy — Statistics and Probability (Free)",
-        "url": "https://www.khanacademy.org/math/statistics-probability"
+        "kind": "article",
+        "title": "Karatsuba Algorithm - Brilliant Wiki",
+        "url": "https://brilliant.org/wiki/karatsuba-algorithm/"
+      }
+    ]
+  },
+  "greedy-algorithms": {
+    "description": "Greedy algorithms construct a solution step by step, always picking the candidate that looks best under a local heuristic without reconsidering past decisions. Because greedy heuristics often fail on subtly different inputs, correctness must be verified with an exchange argument or a stays-ahead proof.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Greedy Algorithm - Simple Wikipedia",
+        "url": "https://simple.wikipedia.org/wiki/Greedy_algorithm"
       },
       {
-        "kind": "course",
-        "title": "Seeing Theory — Visual Probability & Statistics",
-        "url": "https://seeing-theory.brown.edu/"
+        "kind": "article",
+        "title": "Greedy Algorithms - Brilliant Wiki",
+        "url": "https://brilliant.org/wiki/greedy-algorithm/"
+      }
+    ]
+  },
+  "greedy-choice-property-optimal-substructure": {
+    "description": "A problem admits a greedy solution when it satisfies two criteria: optimal substructure, meaning optimal solutions contain optimal subproblem solutions, and the greedy-choice property, meaning a locally best choice is guaranteed to belong to some global optimum. When only optimal substructure holds without the greedy-choice property, dynamic programming is required instead.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Greedy Algorithms - Brilliant Wiki",
+        "url": "https://brilliant.org/wiki/greedy-algorithm/"
+      }
+    ]
+  },
+  "activity-selection-interval-scheduling": {
+    "description": "To select the maximum number of non-overlapping intervals from a set of start and finish times, sort intervals by earliest finish time and greedily accept each interval whose start does not precede the last chosen finish. Picking the earliest finish leaves the maximum remaining timeline for future activities, running in O(n log n) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Greedy Algorithm - Simple Wikipedia",
+        "url": "https://simple.wikipedia.org/wiki/Greedy_algorithm"
+      }
+    ]
+  },
+  "huffman-coding-data-compression": {
+    "description": "Huffman coding builds an optimal variable-length prefix-free binary code for lossless compression by assigning shorter bitstrings to more frequent symbols. Repeatedly merging the two lowest-frequency nodes from a min-heap constructs the optimal binary tree in O(n log n) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Huffman Coding - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Huffman_coding"
+      }
+    ]
+  },
+  "fractional-knapsack-problem": {
+    "description": "Unlike 0-1 knapsack, fractional knapsack allows taking arbitrary portions of an item, so sorting items by descending value-to-weight ratio and filling the remaining capacity greedily is provably optimal. The algorithm runs in O(n log n) time and illustrates how relaxing an integrality constraint changes a problem from NP-hard to greedy.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Continuous Knapsack Problem - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Continuous_knapsack_problem"
+      }
+    ]
+  },
+  "dynamic-programming-dp": {
+    "description": "Dynamic programming turns exponential recursive searches into polynomial-time algorithms by identifying a compact state space and storing each subproblem's answer once. Mastering DP means defining clear states, writing recurrence transitions, setting base cases, and choosing the right evaluation order.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dynamic Programming - Simple Wikipedia",
+        "url": "https://simple.wikipedia.org/wiki/Dynamic_programming"
+      }
+    ]
+  },
+  "dp-foundations": {
+    "description": "Every dynamic programming solution rests on formulating a recurrence relation over well-defined states whose dependency graph is acyclic. Once the state and transition are sound, you can implement the computation either top-down with memoization or bottom-up with iterative tables.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dynamic Programming - Simple Wikipedia",
+        "url": "https://simple.wikipedia.org/wiki/Dynamic_programming"
+      },
+      {
+        "kind": "article",
+        "title": "Memoization - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Memoization"
+      }
+    ]
+  },
+  "overlapping-subproblems-optimal-substructure": {
+    "description": "Dynamic programming pays off when a recursive decomposition visits the same subproblems repeatedly (overlapping subproblems) and an optimal global answer can be built from optimal subproblem answers (optimal substructure). Without overlap, divide-and-conquer suffices; without optimal substructure, local subproblem optima cannot be combined safely.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dynamic Programming - Simple Wikipedia",
+        "url": "https://simple.wikipedia.org/wiki/Dynamic_programming"
+      }
+    ]
+  },
+  "memoization-top-down-approach": {
+    "description": "Top-down memoization keeps the natural recursive structure of a recurrence and caches each computed state in a hash map or array before returning it. It computes only states actually reachable from the target query, though deep recursion trees can hit call-stack limits if not bounded.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Memoization - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Memoization"
+      }
+    ]
+  },
+  "tabulation-bottom-up-approach": {
+    "description": "Bottom-up tabulation fills a DP table iteratively from base cases up to the target state in topological dependency order. Avoiding recursive function calls removes stack-overflow risk, improves cache locality, and makes it straightforward to compress memory by discarding older rows.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Memoization - Simple Wikipedia",
+        "url": "https://simple.wikipedia.org/wiki/Memoization"
+      }
+    ]
+  },
+  "space-optimization-rolling-arrays": {
+    "description": "When row i of a DP table depends only on row i - 1 (or a fixed window of prior states), you can replace the full 2D table with one or two 1D rolling arrays. Iterating capacities in reverse for 0-1 knapsack or forward for unbounded knapsack even collapses two rows into a single in-place 1D array.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Knapsack Problem - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Knapsack_problem"
+      }
+    ]
+  },
+  "core-dp-patterns": {
+    "description": "Most interview and competitive DP problems map onto a handful of recurring state templates: linear sequence DP, knapsack/subset capacity DP, two-string alignment DP, interval DP, tree DP, and bitmask/digit DP. Recognizing the underlying pattern quickly reveals the state dimensions and transition cost.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dynamic Programming - Simple Wikipedia",
+        "url": "https://simple.wikipedia.org/wiki/Dynamic_programming"
+      }
+    ]
+  },
+  "0-1-knapsack-unbounded-knapsack": {
+    "description": "In 0-1 knapsack each item can be chosen at most once, giving dp[i][w] = max(dp[i-1][w], val[i] + dp[i-1][w - wt[i]]) in O(n * W) pseudo-polynomial time. Unbounded knapsack allows unlimited copies of each item, transitioning from dp[i][w - wt[i]] instead and covering coin-change and rod-cutting variants.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Knapsack Problem - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Knapsack_problem"
+      },
+      {
+        "kind": "article",
+        "title": "List of Knapsack Problems - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/List_of_knapsack_problems"
+      }
+    ]
+  },
+  "longest-common-subsequence-lcs": {
+    "description": "Longest common subsequence finds the longest sequence appearing in the same relative order (not necessarily contiguously) in two strings using dp[i][j] over prefixes in O(m * n) time. The same 2D prefix-alignment table generalizes directly to edit distance, diff utilities, and shortest common supersequence.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Longest Common Subsequence - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Longest_common_subsequence"
+      }
+    ]
+  },
+  "longest-increasing-subsequence-lis": {
+    "description": "The basic DP for longest increasing subsequence computes the best strictly increasing chain ending at each index in O(n^2) time. Maintaining an array of minimum possible tail values for each subsequence length and updating it with binary search improves the runtime to O(n log n).",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Longest Increasing Subsequence - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Longest_increasing_subsequence"
+      },
+      {
+        "kind": "article",
+        "title": "Longest Increasing Subsequence - CP-Algorithms",
+        "url": "https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html"
+      }
+    ]
+  },
+  "matrix-chain-multiplication-interval-dp": {
+    "description": "Matrix chain multiplication finds the parenthesization of a matrix product that minimizes scalar multiplications by solving dp[l][r] over increasing subarray lengths and trying every split point k in O(n^3) time. This interval DP pattern also solves burst balloons, optimal binary search trees, and polygon triangulation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Matrix Chain Multiplication - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Matrix_chain_multiplication"
+      }
+    ]
+  },
+  "digit-dp-bitmask-dp": {
+    "description": "Bitmask DP encodes a subset of up to about 20 elements as an integer bitmask so problems like traveling salesman or assignment run in O(n^2 * 2^n) instead of O(n!). Digit DP counts integers in a huge range [L, R] satisfying digit constraints by building numbers one digit at a time while tracking whether the prefix is still tightly bound to the upper limit.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bitwise Operation - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bitwise_operation"
+      }
+    ]
+  },
+  "bit-manipulation-advanced-topics": {
+    "description": "Operating directly on binary representations unlocks constant-time set operations, compact DP states, and hardware-friendly tricks for low-level optimization. Combining bitwise primitives with techniques like meet-in-the-middle and matrix exponentiation extends tractable input bounds dramatically.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bitwise Operation - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bitwise_operation"
+      }
+    ]
+  },
+  "bitwise-primitives": {
+    "description": "Bitwise primitives operate in parallel across every bit of a fixed-width integer in a single CPU cycle. Understanding masking, shifting, and signed integer encoding prevents subtle sign-extension and overflow bugs when writing bit-level algorithms.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bitwise Operation - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bitwise_operation"
+      }
+    ]
+  },
+  "bitwise-operators-and-or-xor-not": {
+    "description": "AND (&) masks and tests bits, OR (|) sets bits, NOT (~) inverts every bit, and XOR (^) flips bits while satisfying x ^ x = 0 and x ^ 0 = x. XOR's self-canceling property solves single-unique-element and missing-number problems in O(n) time and O(1) extra space.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bitwise Operation - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bitwise_operation"
+      }
+    ]
+  },
+  "left-and-right-bit-shifts": {
+    "description": "Left-shifting x << k moves bits toward higher significance, multiplying unsigned integers by 2^k, while right-shifting x >> k divides by 2^k. Logical right shifts fill vacated top bits with zeros, whereas arithmetic right shifts replicate the sign bit to preserve signed division behavior.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bitwise Operation - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bitwise_operation"
+      }
+    ]
+  },
+  "two-s-complement-sign-bit": {
+    "description": "Two's complement encodes negative N-bit integers by inverting all bits and adding one, giving the most significant bit a weight of -2^(N-1) and eliminating duplicate representations of zero. Because addition and subtraction use identical unsigned binary circuits, -x equals ~x + 1 and x & -x isolates the lowest set bit.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Two's Complement - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Two%27s_complement"
+      }
+    ]
+  },
+  "check-set-clear-toggle-k-th-bit": {
+    "description": "Using a single-bit mask (1 << k), you check bit k with (x & (1 << k)) != 0, set it with x | (1 << k), clear it with x & ~(1 << k), and toggle it with x ^ (1 << k). Always watch integer width so shifting by k >= 31 uses an unsigned or 64-bit literal like 1ULL << k.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Two's Complement - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Two%27s_complement"
+      }
+    ]
+  },
+  "bit-manipulation-tricks": {
+    "description": "Classic bit identities exploit two's complement arithmetic to run set checks and bit scans without loops: x & (x - 1) clears the lowest set bit (and tests powers of two), x & -x extracts the lowest set bit, and submask iteration enumerates all submasks of a mask in O(3^n) total time across all masks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Two's Complement - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Two%27s_complement"
+      }
+    ]
+  },
+  "bitmasking-for-combinatorics-subsets": {
+    "description": "Iterating an integer mask from 0 to (1 << n) - 1 generates all 2^n subsets of an n-element set without recursion, where bit i indicates whether element i is included. Bitmasks also let you perform subset union, intersection, and difference in O(1) using OR, AND, and AND-NOT.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Backtracking - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Backtracking"
+      }
+    ]
+  },
+  "brian-kernighan-s-algorithm-count-set-bits": {
+    "description": "Brian Kernighan's algorithm counts the number of 1-bits (Hamming weight) in an integer by repeatedly executing x &= (x - 1) until x becomes zero. Because each iteration clears the rightmost set bit, the loop runs only once per set bit rather than once per bit position.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hamming Weight Overview - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hamming"
+      }
+    ]
+  },
+  "meet-in-the-middle-technique": {
+    "description": "Meet-in-the-middle splits an exponential search of size n (typically n around 40) into two halves of size n/2, enumerates all 2^(n/2) states for each half, and combines them with sorting, binary search, or a hash table. This drops an intractable O(2^n) brute-force search to a fast O(n * 2^(n/2)) solution, as in large subset-sum problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Knapsack Problem - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Knapsack_problem"
+      }
+    ]
+  },
+  "monotonic-queue-matrix-exponentiation": {
+    "description": "A monotonic deque maintains sliding-window minimums or maximums in O(1) amortized time per element, often accelerating DP transitions from O(n * k) to O(n). Matrix exponentiation expresses linear recurrences as a transition matrix raised to the n-th power via binary exponentiation, computing the n-th term in O(k^3 log n) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Matrix Multiplication Algorithm - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Matrix_multiplication_algorithm"
       }
     ]
   }
