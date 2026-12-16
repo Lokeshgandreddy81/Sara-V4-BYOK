@@ -910,7 +910,7 @@ export function AgentInspectorDrawer({
                   submitChildMessage();
                 }}
                 data-testid="agent-composer-shell"
-                className="relative flex flex-col gap-0 rounded-[10px] bg-white shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_1px_2px_-1px_rgba(0,0,0,0.08)] transition-colors duration-150 focus-within:shadow-[0_0_0_0.5px_rgba(0,0,0,0.22),0_1px_2px_-1px_rgba(0,0,0,0.10)] sm:min-h-[88px]"
+                className="relative flex flex-col gap-0 rounded-xl border border-[var(--border-weak,#e7e7e7)] bg-[var(--surface-raised,#ffffff)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors duration-150 focus-within:border-[var(--theme-focus-ring,#dcdcdc)] sm:min-h-[88px]"
               >
                 <textarea
                   ref={composerTextareaRef}
@@ -943,18 +943,20 @@ export function AgentInspectorDrawer({
                       <CornerDownRight
                         size={13}
                         strokeWidth={1.75}
-                        className="shrink-0 text-neutral-400"
+                        className="shrink-0 text-[var(--text-muted,#8c8c8c)]"
                         aria-hidden="true"
                       />
-                      <span className="shrink-0 font-[440] text-neutral-400">To</span>
-                      <span className="min-w-0 truncate font-medium text-neutral-700">
+                      <span className="shrink-0 font-[440] text-[var(--text-muted,#8c8c8c)]">
+                        To
+                      </span>
+                      <span className="min-w-0 truncate font-medium text-[var(--text-strong,#161616)]">
                         {agent.name}
                       </span>
                     </span>
                     {isSendingFollowUp ? (
                       <span
                         role="status"
-                        className="shrink-0 text-[11px] font-[440] text-neutral-500"
+                        className="shrink-0 text-[11px] font-[440] text-[var(--text-weak,#5c5c5c)]"
                       >
                         Sending…
                       </span>
@@ -1031,7 +1033,7 @@ export function AgentInspectorDrawer({
             ) : (
               <div
                 data-testid="agent-composer-shell"
-                className="relative flex flex-col gap-0 rounded-[10px] bg-[var(--surface-raised,#fafafa)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.10)] sm:min-h-[88px]"
+                className="relative flex flex-col gap-0 rounded-xl border border-[var(--border-weak,#e7e7e7)] bg-[var(--surface-inset,#f5f5f5)] sm:min-h-[88px]"
               >
                 <textarea
                   aria-label="Subagent composer is locked"
@@ -1064,7 +1066,7 @@ export function AgentInspectorDrawer({
         </footer>
       ) : (
         <footer className="relative z-10 w-full min-w-0 shrink-0 bg-gradient-to-t from-[var(--surface-base)] from-70% via-[var(--surface-base)]/95 to-transparent px-5 pt-3 pb-2 sm:px-7 sm:pb-2.5">
-          <div className="mx-auto max-w-3xl rounded-[10px] bg-[var(--surface-raised,#fafafa)] px-4 py-3 shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]">
+          <div className="mx-auto max-w-3xl rounded-xl border border-[var(--border-weak,#e7e7e7)] bg-[var(--surface-raised,#fafafa)] px-4 py-3">
             <p className="text-[13px] font-[440] leading-[20px] text-[var(--text-muted,#8c8c8c)]">
               This agent&apos;s preview is read-only.
             </p>
