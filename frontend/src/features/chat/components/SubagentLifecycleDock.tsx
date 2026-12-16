@@ -3,6 +3,7 @@ import { LoaderCircle, X } from "lucide-react";
 import type { ChatSubagentNode } from "@charan-interiors/contracts";
 import { SubagentProgressIndicator } from "./SubagentProgressIndicator";
 import { formatSubagentDuration } from "./subagentDuration";
+import { isLiveSubagentStatus } from "../state/workspaceNavigation";
 
 interface SubagentLifecycleDockProps {
   swarmId: string;
@@ -25,13 +26,7 @@ export function SubagentLifecycleDock({
   onCancelAgent,
 }: SubagentLifecycleDockProps) {
   const runningAgents = useMemo(
-    () =>
-      agents.filter(
-        (agent) =>
-          agent.status === "running" ||
-          agent.status === "queued" ||
-          agent.status === "waiting_approval"
-      ),
+    () => agents.filter((agent) => isLiveSubagentStatus(agent.status)),
     [agents]
   );
   const waitingApprovalCount = useMemo(
@@ -89,10 +84,12 @@ export function SubagentLifecycleDock({
   }, [isOpen]);
 
   if (runningAgents.length === 0) return null;
+  // "working" marks this as the live subset, so it never reads as a rival to the panel's total.
+  const workingLabel = `${runningAgents.length} subagent${runningAgents.length === 1 ? "" : "s"} working`;
   const countLabel =
     waitingApprovalCount > 0
-      ? `${runningAgents.length} subagent${runningAgents.length === 1 ? "" : "s"} · ${waitingApprovalCount} awaiting approval`
-      : `${runningAgents.length} subagent${runningAgents.length === 1 ? "" : "s"}`;
+      ? `${workingLabel} · ${waitingApprovalCount} awaiting approval`
+      : workingLabel;
 
   const stopAgent = async (agentId: string) => {
     if (stoppingAgentIds.has(agentId)) return;

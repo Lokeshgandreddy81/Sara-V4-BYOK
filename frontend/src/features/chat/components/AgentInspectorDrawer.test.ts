@@ -647,3 +647,143 @@ test("child session detail pane omits empty metadata sections and the branch but
   }
   assert.doesNotMatch(markup, /branch-agent-button|child-model-provider/);
 });
+
+test("the objective is a task card and the header names the live step instead of Thinking", () => {
+  const swarm: ChatSwarmState = {
+    swarmId: "swarm-live-step",
+    goal: "Harden session expiry",
+    phase: "deliberating",
+    agents: [
+      {
+        id: "auth",
+        name: "Auth review",
+        role: "Review",
+        objective: "Audit the auth middleware",
+        status: "running",
+        startedAt: Date.now() - 5_000,
+        currentAction: "Reading backend/src/middleware/auth.ts…",
+      },
+      {
+        id: "idle",
+        name: "Planner",
+        role: "Plan",
+        objective: "Plan the work",
+        status: "running",
+        startedAt: Date.now() - 5_000,
+      },
+    ],
+    messages: [],
+    toolEvents: [],
+  };
+  const render = (agent: ChatSwarmState["agents"][number]) =>
+    renderToStaticMarkup(createElement(AgentInspectorDrawer, { swarm, agent, onClose: () => {} }));
+
+  const live = render(swarm.agents[0]!);
+  assert.match(live, /data-testid="child-task-card"/);
+  assert.match(live, /data-testid="child-objective"[^>]*>Audit the auth middleware</);
+  assert.doesNotMatch(live, /rounded-2xl bg-neutral-100/);
+  assert.match(
+    live,
+    /data-testid="agent-live-action"[^>]*><span class="sr-only">Thinking: <\/span>Reading backend\/src\/middleware\/auth\.ts…</
+  );
+  // The step appears only in the header (its text and title); the body does not repeat it.
+  assert.equal((live.match(/Reading backend\/src\/middleware\/auth\.ts…/g) ?? []).length, 2);
+  assert.doesNotMatch(live, /Thinking through the assignment…/);
+
+  const noStep = render(swarm.agents[1]!);
+  assert.doesNotMatch(noStep, /data-testid="agent-live-action"/);
+  assert.match(noStep, /Thinking through the assignment…/);
+});
+
+test("the inspector shows the approval bar only for the agent that asked", () => {
+  const swarm: ChatSwarmState = {
+    swarmId: "swarm-approval",
+    goal: "Ship",
+    phase: "deliberating",
+    agents: [
+      {
+        id: "writer",
+        name: "Schema migration",
+        role: "Write",
+        objective: "Write the migration",
+        status: "waiting_approval",
+        currentAction: "Waiting for approval: Write",
+      },
+      { id: "reader", name: "Auth review", role: "Read", objective: "Read", status: "running" },
+    ],
+    messages: [],
+    toolEvents: [],
+  };
+  const pendingPermission = {
+    id: "perm-2",
+    title: "Write file",
+    actionKind: "workspace_write" as const,
+    target: "db/migrations/0042.sql",
+    summary: "Create the sessions migration",
+    subagentId: "writer",
+  };
+  const render = (agent: ChatSwarmState["agents"][number]) =>
+    renderToStaticMarkup(
+      createElement(AgentInspectorDrawer, {
+        swarm,
+        agent,
+        onClose: () => {},
+        pendingPermission,
+        onPermissionDecision: () => {},
+      })
+    );
+  const writer = render(swarm.agents[0]!);
+  assert.match(writer, /data-testid="subagent-approval-bar"/);
+  assert.match(writer, /data-testid="agent-live-action"[^>]*>.*Waiting for approval: Write</);
+  assert.doesNotMatch(render(swarm.agents[1]!), /subagent-approval-bar/);
+});
+
+test("the focus variant drops its own back button and splits the work from its context", () => {
+  const swarm: ChatSwarmState = {
+    swarmId: "swarm-focus",
+    goal: "Ship",
+    phase: "deliberating",
+    agents: [
+      {
+        id: "auth",
+        name: "Auth review",
+        role: "Review",
+        objective: "Audit the middleware",
+        status: "completed",
+        summary: "Expiry is only checked on refresh.",
+        handoffFrom: ["docs"],
+      },
+      { id: "docs", name: "Docs check", role: "Docs", objective: "o", status: "completed" },
+    ],
+    messages: [
+      { id: "m1", from: "docs", to: "auth", round: 2, kind: "finding", content: "Docs drift" },
+    ],
+    toolEvents: [],
+  };
+  const render = (variant: "panel" | "focus") =>
+    renderToStaticMarkup(
+      createElement(AgentInspectorDrawer, {
+        swarm,
+        agent: swarm.agents[0]!,
+        onClose: () => {},
+        embedded: true,
+        variant,
+      })
+    );
+  const focus = render("focus");
+  assert.doesNotMatch(focus, /aria-label="Close Auth review"/);
+  const main = /data-testid="agent-focus-main"[\s\S]*?(?=<aside aria-label="Agent context")/.exec(
+    focus
+  )?.[0];
+  const context = /<aside aria-label="Agent context"[\s\S]*?<\/aside>/.exec(focus)?.[0];
+  assert.ok(main && context);
+  assert.match(main, /data-testid="child-task-card"/);
+  assert.match(main, /Expiry is only checked on refresh\./);
+  assert.match(context, /Handoff lineage/);
+  assert.match(context, /Peer &amp; coordination notes/);
+  assert.doesNotMatch(context, /child-task-card/);
+
+  const panel = render("panel");
+  assert.match(panel, /aria-label="Close Auth review"/);
+  assert.doesNotMatch(panel, /agent-focus-main|Agent context/);
+});

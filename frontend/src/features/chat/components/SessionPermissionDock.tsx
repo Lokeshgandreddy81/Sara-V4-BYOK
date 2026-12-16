@@ -101,7 +101,11 @@ export const SessionPermissionDock: React.FC<SessionPermissionDockProps> = ({
                 className="shrink-0 text-[var(--text-muted,#808080)]"
                 aria-hidden="true"
               />
-              <span>Permission required</span>
+              <span data-testid="session-permission-requester">
+                {request.subagentName
+                  ? `${request.subagentName} needs permission`
+                  : "Permission required"}
+              </span>
             </div>
             {metaParts && (
               <span className="text-[12px] font-[440] text-[var(--text-muted,#808080)] tabular-nums">

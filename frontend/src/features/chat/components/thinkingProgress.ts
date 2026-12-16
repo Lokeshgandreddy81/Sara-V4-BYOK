@@ -18,6 +18,7 @@ import {
   ChatSubagentAccountingSchema,
   TypedHandoffContractSchema,
 } from "@charan-interiors/contracts";
+import { isLiveSubagentStatus } from "../state/workspaceNavigation";
 
 export interface LiveChatActivity {
   id: string;
@@ -43,9 +44,7 @@ function reconcileTerminalSwarm(swarm: ChatSwarmState, phase: ChatSwarmPhase): C
     ...swarm,
     phase,
     agents: swarm.agents.map((agent) =>
-      agent.status === "running" || agent.status === "queued"
-        ? { ...agent, status: agentStatus }
-        : agent
+      isLiveSubagentStatus(agent.status) ? { ...agent, status: agentStatus } : agent
     ),
     toolEvents: swarm.toolEvents.map((event) =>
       event.status === "running" ? { ...event, status: eventStatus } : event
@@ -931,6 +930,17 @@ export function retainTaskProgressOnPause(
   progress: LiveChatProgress | null
 ): LiveChatProgress | null {
   return progress?.mode === "tasks" ? progress : null;
+}
+
+/**
+ * A permission prompt pauses one tool call, not the run: a swarm keeps its live agents on
+ * screen (siblings are still working, and the asking agent shows its approval inline), and a
+ * task plan stays visible as on any pause.
+ */
+export function retainProgressOnPermissionPause(
+  progress: LiveChatProgress | null
+): LiveChatProgress | null {
+  return progress?.mode === "swarm" ? progress : retainTaskProgressOnPause(progress);
 }
 
 /**

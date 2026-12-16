@@ -532,8 +532,8 @@ test("item 17: approval inbox, spend dashboard, keyboard navigation, and mobile 
   await expect(inbox).toBeHidden();
 
   // 5. Workspace list keyboard navigation.
-  const activitySection = page.getByTestId("workspace-activity");
-  const sessionRows = activitySection.getByTestId("workspace-session-row");
+  // Agents are nested under their open chat in the sidebar.
+  const sessionRows = page.getByTestId("sidebar-agent-list").getByTestId("workspace-session-row");
   await expect(sessionRows).toHaveCount(2);
   await sessionRows.nth(0).focus();
   await page.keyboard.press("ArrowDown");

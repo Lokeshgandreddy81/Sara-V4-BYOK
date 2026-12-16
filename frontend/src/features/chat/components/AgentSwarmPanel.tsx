@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, ChevronRight, CircleStop, RotateCcw } from "lucide-react";
 import {
+  type ChatPermissionRequest,
   type ChatSubagentNode,
   type ChatSubagentReviewStatus,
   type ChatSubagentStatus,
@@ -13,6 +14,8 @@ import { computeSelectiveRerunPreview, formatMemberRouteLabel } from "../state/t
 import { AgentInspectorDrawer } from "./AgentInspectorDrawer";
 import { SharpSelectDropdown } from "./SharpSelectDropdown";
 import { SubagentProgressIndicator } from "./SubagentProgressIndicator";
+import { SubagentApprovalBar } from "./SubagentApprovalBar";
+import type { PermissionDecision } from "../state/permissionGate";
 import { useSwarmHistory } from "./useSwarmHistory";
 import { ActivityTimeline } from "./ActivityTimeline";
 import type { LiveChatActivity } from "./thinkingProgress";
@@ -20,6 +23,7 @@ import {
   WORKSPACE_BUCKET_LABELS,
   classifyChildSessionStatusBucket,
   formatModelProviderTag,
+  isLiveSubagentStatus,
   type WorkspaceStatusBucket,
 } from "../state/workspaceNavigation";
 import type { SwarmView } from "../state/swarmGraph";
@@ -46,6 +50,10 @@ interface AgentSwarmPanelProps {
   onRetryAgent?: (swarmId: string, agentId: string) => void;
   /** Children with a pending patch review or permission prompt. */
   awaitingApprovalAgentIds?: ReadonlySet<string>;
+  /** The run's pending permission request; shown on the agent row it belongs to. */
+  pendingPermission?: ChatPermissionRequest | null;
+  /** Gets the request id the user answered, so a newer request is never resolved by mistake. */
+  onPermissionDecision?: (decision: PermissionDecision, permissionId?: string) => void;
   onResizeAgentPreview?: (event: React.PointerEvent<HTMLDivElement>) => void;
   showInlineAgentPreview?: boolean;
   activities?: LiveChatActivity[];
@@ -138,6 +146,31 @@ const BUCKET_DOT_CLASSES: Record<WorkspaceStatusBucket, string> = {
   finished: "bg-neutral-400",
 };
 
+/**
+ * Label and dot for an agent row. Queued agents share the server's `active` bucket for filters
+ * and counts, but the row must not claim a queued agent is already working.
+ */
+function agentRowStatus(
+  status: ChatSubagentStatus,
+  bucket: WorkspaceStatusBucket
+): { label: string; dotClass: string } {
+  if (status === "queued" && bucket === "active") {
+    return { label: "Queued", dotClass: "bg-neutral-400" };
+  }
+  return { label: WORKSPACE_BUCKET_LABELS[bucket], dotClass: BUCKET_DOT_CLASSES[bucket] };
+}
+
+/** Reply state for a coordination message; one-way notes (no status) have none. */
+function coordinationReplyLabel(
+  status: "sent" | "completed" | "failed" | undefined,
+  swarmIsLive: boolean
+): string | null {
+  if (status === "failed") return "Reply unavailable";
+  if (status === "completed") return "Reply received";
+  if (status === "sent") return swarmIsLive ? "Awaiting reply" : "No reply";
+  return null;
+}
+
 function coordinationAgentName(agentId: string, agents: ChatSubagentNode[]) {
   if (agentId === "coordinator") return "Coordinator";
   if (agentId === "Sara") return "Sara";
@@ -213,6 +246,8 @@ export function AgentSwarmPanel({
   onCancelAgent,
   onRetryAgent,
   awaitingApprovalAgentIds,
+  pendingPermission = null,
+  onPermissionDecision,
   onResizeAgentPreview,
   showInlineAgentPreview = true,
   activities,
@@ -332,9 +367,7 @@ export function AgentSwarmPanel({
     (message) => message.kind === "handoff" || (message.kind === undefined && message.round > 1)
   ).length;
   const isDelegating = ["planning", "spawning"].includes(swarm.phase);
-  const hasRunningAgents = swarm.agents.some(
-    (agent) => agent.status === "running" || agent.status === "waiting_approval"
-  );
+  const hasRunningAgents = swarm.agents.some((agent) => isLiveSubagentStatus(agent.status));
   const coordinationMessages = swarm.messages.filter(
     (message) =>
       message.round > 1 ||
@@ -552,130 +585,141 @@ export function AgentSwarmPanel({
                         hasPendingPatch: awaitingApprovalAgentIds?.has(agent.id) ?? false,
                       });
                       const modelTag = formatModelProviderTag(agent);
-                      const isLive =
-                        agent.status === "running" ||
-                        agent.status === "queued" ||
-                        agent.status === "waiting_approval";
+                      const isLive = isLiveSubagentStatus(agent.status);
+                      const rowStatus = agentRowStatus(agent.status, bucket);
+                      const rowPermission =
+                        pendingPermission?.subagentId === agent.id && onPermissionDecision
+                          ? pendingPermission
+                          : null;
                       return (
-                        <li key={agent.id} className="flex min-w-0 items-center gap-1">
-                          <button
-                            type="button"
-                            aria-label={`Open ${agent.name} preview · ${stateLabel}`}
-                            onClick={(event) => {
-                              inspectorTriggerRef.current = event.currentTarget;
-                              setLocalInspectorAgentId(agent.id);
-                              onInspectAgent?.(swarm.swarmId, agent.id);
-                            }}
-                            data-testid="chat-agent-row"
-                            data-agent-id={agent.id}
-                            data-agent-status={agent.status}
-                            data-review-status={agent.reviewStatus ?? "none"}
-                            data-status-bucket={bucket}
-                            data-component="task-tool-card"
-                            className="group flex w-full min-w-0 items-center gap-2 rounded-none border-0 bg-transparent p-0 text-left text-[13px] text-neutral-900 shadow-none dark:text-neutral-900"
-                          >
-                            <div
-                              data-component="task-tool-surface"
-                              className="flex min-w-0 flex-1 items-center gap-2 rounded-[8px] bg-neutral-100 px-3 py-2"
+                        <li key={agent.id} className="min-w-0 space-y-1">
+                          <div className="flex min-w-0 items-center gap-1">
+                            <button
+                              type="button"
+                              aria-label={`Open ${agent.name} preview · ${stateLabel}`}
+                              onClick={(event) => {
+                                inspectorTriggerRef.current = event.currentTarget;
+                                setLocalInspectorAgentId(agent.id);
+                                onInspectAgent?.(swarm.swarmId, agent.id);
+                              }}
+                              data-testid="chat-agent-row"
+                              data-agent-id={agent.id}
+                              data-agent-status={agent.status}
+                              data-review-status={agent.reviewStatus ?? "none"}
+                              data-status-bucket={bucket}
+                              data-component="task-tool-card"
+                              className="group flex w-full min-w-0 items-center gap-2 rounded-none border-0 bg-transparent p-0 text-left text-[13px] text-neutral-900 shadow-none dark:text-neutral-900"
                             >
-                              {agent.status === "running" && (
-                                <SubagentProgressIndicator testId="subagent-progress-indicator" />
-                              )}
-                              <span
-                                data-component="task-tool-title"
-                                className="h-5 shrink-0 text-[13px] font-[530] leading-5 tracking-[-0.04px] text-[var(--text-strong,#161616)]"
+                              <div
+                                data-component="task-tool-surface"
+                                className="flex min-w-0 flex-1 items-center gap-2 rounded-[8px] bg-neutral-100 px-3 py-2"
                               >
-                                {agent.name}
-                              </span>
-                              {modelTag && (
+                                {agent.status === "running" && (
+                                  <SubagentProgressIndicator testId="subagent-progress-indicator" />
+                                )}
                                 <span
-                                  data-testid="chat-agent-model-tag"
-                                  title={modelTag}
-                                  className="hidden max-w-[9rem] shrink truncate rounded-full px-1.5 text-[11px] font-[440] text-[var(--text-muted,#808080)] sm:inline"
+                                  data-component="task-tool-title"
+                                  className="h-5 shrink-0 text-[13px] font-[530] leading-5 tracking-[-0.04px] text-[var(--text-strong,#161616)]"
                                 >
-                                  {modelTag}
+                                  {agent.name}
                                 </span>
-                              )}
-                              {activeToolEvent ? (
-                                <span
-                                  data-slot="basic-tool-tool-subtitle"
-                                  className="min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-weak,#5c5c5c)]"
-                                >
-                                  {extraRunningTools > 0
-                                    ? `${activeToolEvent.summary} (+${extraRunningTools} more)`
-                                    : activeToolEvent.summary}
-                                </span>
-                              ) : agent.currentAction ? (
-                                <span
-                                  data-slot="basic-tool-tool-subtitle"
-                                  className="min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-weak,#5c5c5c)]"
-                                >
-                                  {agent.currentAction}
-                                </span>
-                              ) : toolSummary ? (
-                                <span
-                                  data-slot="basic-tool-tool-subtitle"
-                                  className="min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-weak,#5c5c5c)]"
-                                  data-testid="chat-agent-tool-summary"
-                                >
-                                  {toolSummary.calls}{" "}
-                                  {toolSummary.calls === 1 ? "tool result" : "tool results"} ·{" "}
-                                  {toolSummary.grounded} succeeded
-                                </span>
-                              ) : null}
-                              <span className="ml-auto flex shrink-0 items-center gap-2">
-                                {agent.usage ? (
+                                {modelTag && (
                                   <span
-                                    data-testid="chat-agent-token-badge"
-                                    title={agentUsageTitle(agent)}
-                                    className="shrink-0 text-[11px] font-[440] tabular-nums text-[var(--text-muted,#808080)]"
+                                    data-testid="chat-agent-model-tag"
+                                    title={modelTag}
+                                    className="hidden max-w-[9rem] shrink truncate rounded-full px-1.5 text-[11px] font-[440] text-[var(--text-muted,#808080)] sm:inline"
                                   >
-                                    {formatCompactTokens(agent.usage.totalTokens)}
+                                    {modelTag}
+                                  </span>
+                                )}
+                                {activeToolEvent ? (
+                                  <span
+                                    data-slot="basic-tool-tool-subtitle"
+                                    className="min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-weak,#5c5c5c)]"
+                                  >
+                                    {extraRunningTools > 0
+                                      ? `${activeToolEvent.summary} (+${extraRunningTools} more)`
+                                      : activeToolEvent.summary}
+                                  </span>
+                                ) : agent.currentAction ? (
+                                  <span
+                                    data-slot="basic-tool-tool-subtitle"
+                                    className="min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-weak,#5c5c5c)]"
+                                  >
+                                    {agent.currentAction}
+                                  </span>
+                                ) : toolSummary ? (
+                                  <span
+                                    data-slot="basic-tool-tool-subtitle"
+                                    className="min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-weak,#5c5c5c)]"
+                                    data-testid="chat-agent-tool-summary"
+                                  >
+                                    {toolSummary.calls}{" "}
+                                    {toolSummary.calls === 1 ? "tool result" : "tool results"} ·{" "}
+                                    {toolSummary.grounded} succeeded
                                   </span>
                                 ) : null}
-                                <span
-                                  data-testid="chat-agent-status-pill"
-                                  className="inline-flex h-5 shrink-0 items-center gap-1.5 text-[11px] font-[500] text-[var(--text-weak,#5c5c5c)]"
-                                >
+                                <span className="ml-auto flex shrink-0 items-center gap-2">
+                                  {agent.usage ? (
+                                    <span
+                                      data-testid="chat-agent-token-badge"
+                                      title={agentUsageTitle(agent)}
+                                      className="shrink-0 text-[11px] font-[440] tabular-nums text-[var(--text-muted,#808080)]"
+                                    >
+                                      {formatCompactTokens(agent.usage.totalTokens)}
+                                    </span>
+                                  ) : null}
                                   <span
-                                    aria-hidden="true"
-                                    className={`h-1.5 w-1.5 rounded-full ${BUCKET_DOT_CLASSES[bucket]}`}
-                                  />
-                                  {WORKSPACE_BUCKET_LABELS[bucket]}
+                                    data-testid="chat-agent-status-pill"
+                                    className="inline-flex h-5 shrink-0 items-center gap-1.5 text-[11px] font-[500] text-[var(--text-weak,#5c5c5c)]"
+                                  >
+                                    <span
+                                      aria-hidden="true"
+                                      className={`h-1.5 w-1.5 rounded-full ${rowStatus.dotClass}`}
+                                    />
+                                    {rowStatus.label}
+                                  </span>
                                 </span>
-                              </span>
-                            </div>
-                            <div
-                              data-component="task-tool-action"
-                              className="-translate-x-1 flex w-0 shrink-0 items-center justify-center overflow-hidden text-[var(--text-muted,#808080)] opacity-0 transition-[width,margin,opacity,transform] duration-150 group-hover:ml-0.5 group-hover:w-4 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:ml-0.5 group-focus-visible:w-4 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 [@media(hover:none)]:ml-0.5 [@media(hover:none)]:w-4 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100"
-                            >
-                              <ChevronRight size={13} aria-hidden="true" />
-                            </div>
-                          </button>
-                          {isLive && onCancelAgent && (
-                            <button
-                              type="button"
-                              data-testid="chat-agent-stop"
-                              aria-label={`Stop ${agent.name}`}
-                              title="Stop agent"
-                              onClick={() => void onCancelAgent(swarm.swarmId, agent.id)}
-                              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted,#808080)] hover:bg-black/[0.06] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
-                            >
-                              <CircleStop size={13} aria-hidden="true" />
+                              </div>
+                              <div
+                                data-component="task-tool-action"
+                                className="-translate-x-1 flex w-0 shrink-0 items-center justify-center overflow-hidden text-[var(--text-muted,#808080)] opacity-0 transition-[width,margin,opacity,transform] duration-150 group-hover:ml-0.5 group-hover:w-4 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:ml-0.5 group-focus-visible:w-4 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 [@media(hover:none)]:ml-0.5 [@media(hover:none)]:w-4 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100"
+                              >
+                                <ChevronRight size={13} aria-hidden="true" />
+                              </div>
                             </button>
-                          )}
-                          {bucket === "interrupted" && onRetryAgent && (
-                            <button
-                              type="button"
-                              data-testid="chat-agent-retry"
-                              aria-label={`Retry ${agent.name}`}
-                              title="Retry agent"
-                              onClick={() => onRetryAgent(swarm.swarmId, agent.id)}
-                              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted,#808080)] hover:bg-black/[0.06] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
-                            >
-                              <RotateCcw size={13} aria-hidden="true" />
-                            </button>
-                          )}
+                            {isLive && onCancelAgent && (
+                              <button
+                                type="button"
+                                data-testid="chat-agent-stop"
+                                aria-label={`Stop ${agent.name}`}
+                                title="Stop agent"
+                                onClick={() => void onCancelAgent(swarm.swarmId, agent.id)}
+                                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted,#808080)] hover:bg-black/[0.06] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                              >
+                                <CircleStop size={13} aria-hidden="true" />
+                              </button>
+                            )}
+                            {bucket === "interrupted" && onRetryAgent && (
+                              <button
+                                type="button"
+                                data-testid="chat-agent-retry"
+                                aria-label={`Retry ${agent.name}`}
+                                title="Retry agent"
+                                onClick={() => onRetryAgent(swarm.swarmId, agent.id)}
+                                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted,#808080)] hover:bg-black/[0.06] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                              >
+                                <RotateCcw size={13} aria-hidden="true" />
+                              </button>
+                            )}
+                          </div>
+                          {rowPermission && onPermissionDecision ? (
+                            <SubagentApprovalBar
+                              compact
+                              request={rowPermission}
+                              onDecision={onPermissionDecision}
+                            />
+                          ) : null}
                         </li>
                       );
                     })}
@@ -742,14 +786,10 @@ export function AgentSwarmPanel({
                                         : message.kind === "question"
                                           ? "Question"
                                           : "Handoff";
-                      const status =
-                        message.status === "failed"
-                          ? "Reply unavailable"
-                          : message.status === "sent"
-                            ? "Awaiting reply"
-                            : message.status === "completed"
-                              ? "Reply received"
-                              : "In progress";
+                      const status = coordinationReplyLabel(
+                        message.status,
+                        hasRunningAgents || isDelegating
+                      );
                       return (
                         <li
                           key={message.id}
@@ -761,9 +801,14 @@ export function AgentSwarmPanel({
                           <span>
                             {from} → {to}
                           </span>
-                          <span className="rounded-full bg-[var(--surface-inset,#f5f5f5)] px-2 py-0.5 text-[11px] font-[500] text-[var(--text-weak,#5c5c5c)]">
-                            {status}
-                          </span>
+                          {status ? (
+                            <span
+                              data-testid="coordination-reply-status"
+                              className="rounded-full bg-[var(--surface-inset,#f5f5f5)] px-2 py-0.5 text-[11px] font-[500] text-[var(--text-weak,#5c5c5c)]"
+                            >
+                              {status}
+                            </span>
+                          ) : null}
                         </li>
                       );
                     })}
@@ -991,6 +1036,8 @@ export function AgentSwarmPanel({
           onClose={closeInspector}
           onCancelAgent={onCancelAgent}
           onResizeStart={onResizeAgentPreview}
+          pendingPermission={pendingPermission}
+          {...(onPermissionDecision ? { onPermissionDecision } : {})}
         />
       )}
     </section>

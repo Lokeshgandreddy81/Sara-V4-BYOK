@@ -81,6 +81,7 @@ export const ChatPageContent: React.FC<ChatPageProps> = ({ chapters = [] }) => {
         initialConversationId={initialConversationId}
         initialRunId={deepLink.runId ?? undefined}
         initialChildAgentId={deepLink.childId ?? undefined}
+        initialAgentPane={deepLink.pane ?? undefined}
         initialWorkspaceFilter={deepLink.filter ?? undefined}
         initialWorkspaceProjectId={deepLink.projectId ?? undefined}
         onViewChange={handleViewChange}

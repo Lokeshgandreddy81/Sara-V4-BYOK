@@ -32,6 +32,16 @@ export const WORKSPACE_BUCKET_LABELS: Record<WorkspaceStatusBucket, string> = {
 };
 
 const ACTIVE = new Set<ChatSubagentStatus>(["queued", "running", "idle"]);
+const LIVE = new Set<ChatSubagentStatus>(["queued", "running", "waiting_approval"]);
+
+/**
+ * True while a subagent can still act: queued, running, or paused on an approval prompt.
+ * Use this, not `status === "running"`, wherever a stop, steer or terminal sweep applies.
+ */
+export function isLiveSubagentStatus(status: ChatSubagentStatus): boolean {
+  return LIVE.has(status);
+}
+
 const FINISHED = new Set<ChatSubagentStatus>(["completed", "closed", "released"]);
 const FILTERS = new Set<string>(WORKSPACE_STATUS_FILTERS.map((filter) => filter.value));
 
@@ -83,6 +93,60 @@ export function filterWorkspaceSessions<T extends WorkspaceChildSession>(
     .sort((a, b) => b.updatedAt - a.updatedAt);
 }
 
+/** Most urgent first: what a parent row's single dot should say about its agents. */
+const BUCKET_URGENCY: readonly WorkspaceStatusBucket[] = [
+  "awaiting_approval",
+  "active",
+  "interrupted",
+  "finished",
+];
+
+export interface ConversationAgentGroup<T extends WorkspaceChildSession = WorkspaceChildSession> {
+  /** Newest activity first. */
+  sessions: T[];
+  /** Agents still queued, running or waiting on an approval. */
+  liveCount: number;
+  awaitingApprovalCount: number;
+  /** The most urgent bucket among the sessions, for the parent row's dot. */
+  bucket: WorkspaceStatusBucket;
+}
+
+/**
+ * Child sessions grouped under the conversation that started them, after the status and
+ * project filters, so the sidebar can nest agents under their chat row.
+ */
+export function groupWorkspaceSessionsByConversation<T extends WorkspaceChildSession>(
+  items: readonly T[],
+  filters: Pick<WorkspaceSessionFilters, "status" | "projectId"> = {}
+): Map<string, ConversationAgentGroup<T>> {
+  const groups = new Map<string, ConversationAgentGroup<T>>();
+  for (const item of filterWorkspaceSessions(items, filters)) {
+    let group = groups.get(item.conversationId);
+    if (!group) {
+      group = { sessions: [], liveCount: 0, awaitingApprovalCount: 0, bucket: "finished" };
+      groups.set(item.conversationId, group);
+    }
+    group.sessions.push(item);
+    if (item.statusBucket === "awaiting_approval") group.awaitingApprovalCount += 1;
+    if (item.statusBucket === "awaiting_approval" || isLiveSubagentStatus(item.status)) {
+      group.liveCount += 1;
+    }
+    if (BUCKET_URGENCY.indexOf(item.statusBucket) < BUCKET_URGENCY.indexOf(group.bucket)) {
+      group.bucket = item.statusBucket;
+    }
+  }
+  return groups;
+}
+
+/** A child's deep link that reopens it in the full-screen agent view. */
+export function withFullAgentPane(deepLink: string): string {
+  const [path, query = ""] = deepLink.split("?", 2);
+  const params = new URLSearchParams(query);
+  if (!params.get("child")) return deepLink;
+  params.set("pane", "full");
+  return `${path}?${params.toString()}`;
+}
+
 /** Session counts per status filter, for the filter pills. */
 export function countWorkspaceSessionsByStatus(
   items: readonly WorkspaceChildSession[]
@@ -105,6 +169,8 @@ export interface WorkspaceDeepLink {
   childId: string | null;
   filter: WorkspaceSessionFilter | null;
   projectId: string | null;
+  /** `full` when the open child fills the screen instead of the side panel. */
+  pane: "full" | null;
 }
 
 function readParam(params: URLSearchParams, name: string): string | null {
@@ -112,17 +178,20 @@ function readParam(params: URLSearchParams, name: string): string | null {
   return value ? value.slice(0, 200) : null;
 }
 
-/** Reads `conversation`, `run`, `child`, `filter` and `project` from a query string. */
+/** Reads `conversation`, `run`, `child`, `pane`, `filter` and `project` from a query string. */
 export function parseWorkspaceDeepLink(search: string): WorkspaceDeepLink {
   const params = new URLSearchParams(search);
   const filter = readParam(params, "filter");
   const conversationId = readParam(params, "conversation");
+  const childId = conversationId ? readParam(params, "child") : null;
   return {
     view: readParam(params, "view"),
     conversationId,
     // A run or child means nothing without its conversation.
     runId: conversationId ? readParam(params, "run") : null,
-    childId: conversationId ? readParam(params, "child") : null,
+    childId,
+    // A full pane means nothing without the child it shows.
+    pane: childId && readParam(params, "pane") === "full" ? "full" : null,
     filter: filter && FILTERS.has(filter) ? (filter as WorkspaceSessionFilter) : null,
     projectId: readParam(params, "project"),
   };
@@ -132,6 +201,7 @@ export interface WorkspaceDeepLinkTarget {
   conversationId: string;
   runId?: string | null | undefined;
   childId?: string | null | undefined;
+  pane?: "full" | null | undefined;
   filter?: WorkspaceSessionFilter | null | undefined;
   projectId?: string | null | undefined;
 }
@@ -141,6 +211,7 @@ function applyTarget(params: URLSearchParams, target: WorkspaceDeepLinkTarget): 
   const optional: Array<[string, string | null | undefined]> = [
     ["run", target.runId],
     ["child", target.childId],
+    ["pane", target.childId && target.pane === "full" ? "full" : null],
     ["filter", target.filter && target.filter !== "all" ? target.filter : null],
     ["project", target.projectId && target.projectId !== "all" ? target.projectId : null],
   ];

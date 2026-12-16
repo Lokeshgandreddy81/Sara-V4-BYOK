@@ -7,6 +7,7 @@ import {
   normalizeChatSwarmState,
   parseChatClarificationRequest,
   resolveClarificationAssistantContent,
+  retainProgressOnPermissionPause,
   retainTaskProgressOnPause,
 } from "./thinkingProgress.js";
 
@@ -1096,4 +1097,49 @@ test("approval state, live step narration, typed kinds and handoff contracts sur
     reloaded?.messages[4]?.handoffContracts,
     progress.swarm.messages[4]?.handoffContracts
   );
+});
+
+test("a settled swarm never leaves an approval-paused or queued agent looking live", () => {
+  const started = applyChatProgressEvent(null, {
+    type: "swarm_started",
+    swarmId: "swarm-ghost",
+    goal: "Ship the migration",
+    agents: [
+      { id: "a", name: "Writer", role: "Write", objective: "Write it", status: "waiting_approval" },
+      { id: "b", name: "Tester", role: "Test", objective: "Test it", status: "queued" },
+      { id: "c", name: "Docs", role: "Docs", objective: "Doc it", status: "completed" },
+    ],
+  });
+  for (const [phase, expected] of [
+    ["cancelled", "cancelled"],
+    ["failed", "failed"],
+    ["completed", "completed"],
+  ] as const) {
+    const settled = applyChatProgressEvent(started, {
+      type: "swarm_phase",
+      swarmId: "swarm-ghost",
+      phase,
+    });
+    assert.equal(settled?.mode, "swarm");
+    if (settled?.mode !== "swarm") continue;
+    assert.deepEqual(
+      settled.swarm.agents.map((agent) => agent.status),
+      [expected, expected, "completed"],
+      phase
+    );
+  }
+});
+
+test("a permission pause keeps a live swarm on screen; other progress follows the task rule", () => {
+  const swarm = applyChatProgressEvent(null, {
+    type: "swarm_started",
+    swarmId: "swarm-pause",
+    goal: "Ship",
+    agents: [{ id: "a", name: "Writer", role: "W", objective: "o", status: "waiting_approval" }],
+  });
+  assert.equal(retainProgressOnPermissionPause(swarm), swarm);
+  const tasks = { mode: "tasks" as const, tasks: [] };
+  assert.equal(retainProgressOnPermissionPause(tasks), tasks);
+  assert.equal(retainProgressOnPermissionPause({ mode: "status", summary: "Working" }), null);
+  assert.equal(retainProgressOnPermissionPause(null), null);
 });

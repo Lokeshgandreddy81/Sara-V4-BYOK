@@ -8,8 +8,12 @@ import {
   countWorkspaceSessionsByStatus,
   filterWorkspaceSessions,
   findSwarmIdForChild,
+  formatActivityAge,
+  groupWorkspaceSessionsByConversation,
+  isLiveSubagentStatus,
   parseWorkspaceDeepLink,
   updateWorkspaceSearch,
+  withFullAgentPane,
 } from "./workspaceNavigation";
 
 function session(
@@ -104,6 +108,7 @@ test("deep links round-trip conversation, run, child, filter and project", () =>
     childId: "child&3",
     filter: "interrupted",
     projectId: "p1",
+    pane: null,
   });
   assert.equal(
     buildWorkspaceDeepLink({ conversationId: "c", filter: "all", projectId: "all" }),
@@ -167,4 +172,125 @@ test("buildFallbackSwarmForPersistedChild reconstructs a valid swarm and agent f
   assert.equal(agent.durationMs, 2_500);
   assert.equal(agent.summary, "Timed out");
   assert.equal(agent.catalogModelId, "gpt-6-astra");
+});
+
+test("only queued, running and approval-paused subagents count as live", () => {
+  assert.equal(isLiveSubagentStatus("queued"), true);
+  assert.equal(isLiveSubagentStatus("running"), true);
+  assert.equal(isLiveSubagentStatus("waiting_approval"), true);
+  for (const status of [
+    "idle",
+    "completed",
+    "failed",
+    "cancelled",
+    "timed_out",
+    "aborted",
+    "closed",
+    "released",
+    "unknown",
+  ] as const) {
+    assert.equal(isLiveSubagentStatus(status), false, status);
+  }
+});
+
+test("the full agent view round-trips through the URL and needs its child", () => {
+  const full = updateWorkspaceSearch("?view=chat", {
+    conversationId: "c1",
+    runId: "r1",
+    childId: "k1",
+    pane: "full",
+  });
+  assert.equal(full, "?view=chat&conversation=c1&run=r1&child=k1&pane=full");
+  assert.equal(parseWorkspaceDeepLink(full).pane, "full");
+  // Back to the side panel drops the pane; closing the child drops both.
+  assert.equal(
+    updateWorkspaceSearch(full, { conversationId: "c1", runId: "r1", childId: "k1", pane: null }),
+    "?view=chat&conversation=c1&run=r1&child=k1"
+  );
+  assert.equal(
+    updateWorkspaceSearch(full, { conversationId: "c1", childId: null, pane: "full" }),
+    "?view=chat&conversation=c1"
+  );
+  assert.equal(parseWorkspaceDeepLink("?conversation=c1&pane=full").pane, null);
+  assert.equal(parseWorkspaceDeepLink("?conversation=c1&child=k1&pane=wide").pane, null);
+});
+
+test("activity age is compact", () => {
+  const now = 10_000_000;
+  assert.equal(formatActivityAge(now, now), "now");
+  assert.equal(formatActivityAge(now - 5 * 60_000, now), "5m");
+  assert.equal(formatActivityAge(now - 3 * 3_600_000, now), "3h");
+  assert.equal(formatActivityAge(now - 2 * 86_400_000, now), "2d");
+});
+
+test("agents group under their chat with the most urgent bucket and a live count", () => {
+  const make = (
+    id: string,
+    conversationId: string,
+    status: WorkspaceChildSession["status"],
+    statusBucket: WorkspaceChildSession["statusBucket"],
+    updatedAt: number,
+    projectId: string | null = null
+  ): WorkspaceChildSession => ({
+    id,
+    conversationId,
+    conversationTitle: conversationId,
+    projectId,
+    ownerId: "o",
+    parentRunId: "run",
+    parentAgentId: null,
+    role: id,
+    typeName: "self",
+    objective: "",
+    status,
+    statusBucket,
+    toolEventsCount: 0,
+    startedAt: 1,
+    updatedAt,
+    finishedAt: null,
+    deepLink: `/chat?conversation=${conversationId}&run=run&child=${id}`,
+  });
+  const sessions = [
+    make("done", "c1", "completed", "finished", 10),
+    make("asks", "c1", "waiting_approval", "awaiting_approval", 30),
+    make("runs", "c1", "running", "active", 20),
+    make("idle", "c2", "idle", "active", 5, "p1"),
+    make("broke", "c2", "failed", "interrupted", 6, "p1"),
+  ];
+  const groups = groupWorkspaceSessionsByConversation(sessions);
+  const c1 = groups.get("c1")!;
+  assert.deepEqual(
+    c1.sessions.map((session) => session.id),
+    ["asks", "runs", "done"]
+  );
+  assert.equal(c1.bucket, "awaiting_approval");
+  assert.equal(c1.liveCount, 2);
+  assert.equal(c1.awaitingApprovalCount, 1);
+  const c2 = groups.get("c2")!;
+  // Idle waits for a follow-up: it is in the active bucket but not working.
+  assert.equal(c2.liveCount, 0);
+  assert.equal(c2.bucket, "active");
+
+  const interrupted = groupWorkspaceSessionsByConversation(sessions, { status: "interrupted" });
+  assert.deepEqual([...interrupted.keys()], ["c2"]);
+  assert.deepEqual(
+    interrupted.get("c2")!.sessions.map((session) => session.id),
+    ["broke"]
+  );
+  assert.deepEqual(
+    [...groupWorkspaceSessionsByConversation(sessions, { projectId: "p1" }).keys()],
+    ["c2"]
+  );
+});
+
+test("sidebar links reopen the child in the full view", () => {
+  assert.equal(
+    withFullAgentPane("/chat?conversation=c1&run=r1&child=k1"),
+    "/chat?conversation=c1&run=r1&child=k1&pane=full"
+  );
+  assert.equal(
+    withFullAgentPane("/chat?conversation=c1&run=r1&child=k1&pane=full"),
+    "/chat?conversation=c1&run=r1&child=k1&pane=full"
+  );
+  assert.equal(withFullAgentPane("/chat?conversation=c1"), "/chat?conversation=c1");
 });

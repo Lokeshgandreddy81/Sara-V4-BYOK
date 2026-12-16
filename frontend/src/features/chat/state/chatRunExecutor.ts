@@ -38,6 +38,7 @@ export { createQueuedRunRequest, pendingUserMessageSaves };
 import type { QueuedChatMessage } from "../state/chatRunStore";
 import { chatConversationStore } from "../state/chatConversationStore";
 import { chatRunUiStore } from "../state/chatRunUiStore";
+import { isLiveSubagentStatus } from "./workspaceNavigation";
 import type { SandboxPolicyMode } from "./permissionGate";
 import {
   applyChatProgressEvent,
@@ -46,6 +47,7 @@ import {
   parseChatClarificationRequest,
   parseChatPermissionRequest,
   resolveClarificationAssistantContent,
+  retainProgressOnPermissionPause,
   retainTaskProgressOnPause,
   type LiveChatProgress,
 } from "../components/thinkingProgress";
@@ -1309,14 +1311,16 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
         if (permission) {
           progressBatcher.cancel();
           permissionReceived = true;
-          const preservedTaskProgress = retainTaskProgressOnPause(requestProgress);
-          requestProgress = preservedTaskProgress ?? requestProgress;
+          const preservedProgress = retainProgressOnPermissionPause(requestProgress);
+          requestProgress = preservedProgress ?? requestProgress;
           chatRunStore.updateRun(runKey, (run) => ({
             ...run,
             permissionRequest: permission,
-            thinkingProgress: preservedTaskProgress,
+            thinkingProgress: preservedProgress,
             visualRepairStatus: null,
-            isResponding: true,
+            // A live swarm keeps working while one agent waits, so its panel must not
+            // collapse as if Sara had started answering.
+            isResponding: preservedProgress?.mode === "swarm" ? run.isResponding : true,
           }));
           return;
         }
@@ -1618,7 +1622,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
                   ...requestProgress.swarm,
                   phase: "cancelled" as const,
                   agents: requestProgress.swarm.agents.map((agent) =>
-                    agent.status === "running" || agent.status === "queued"
+                    isLiveSubagentStatus(agent.status)
                       ? { ...agent, status: "cancelled" as const }
                       : agent
                   ),
@@ -2084,14 +2088,16 @@ export async function resumeActiveChatRun(params: {
       const permission = parseChatPermissionRequest(event.data);
       if (permission) {
         resumeProgressBatcher.cancel();
-        const preservedTaskProgress = retainTaskProgressOnPause(requestProgress);
-        requestProgress = preservedTaskProgress ?? requestProgress;
+        const preservedProgress = retainProgressOnPermissionPause(requestProgress);
+        requestProgress = preservedProgress ?? requestProgress;
         chatRunStore.updateRun(conversationId, (run) => ({
           ...run,
           permissionRequest: permission,
-          thinkingProgress: preservedTaskProgress,
+          thinkingProgress: preservedProgress,
           visualRepairStatus: null,
-          isResponding: true,
+          // A live swarm keeps working while one agent waits, so its panel must not
+          // collapse as if Sara had started answering.
+          isResponding: preservedProgress?.mode === "swarm" ? run.isResponding : true,
         }));
         return;
       }

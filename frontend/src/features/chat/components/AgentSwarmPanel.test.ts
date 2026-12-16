@@ -486,3 +486,109 @@ test("AgentSwarmPanel renders selective re-run toggle for settled swarms when pr
   );
   assert.doesNotMatch(runningMarkup, /data-testid="selective-rerun-section"/);
 });
+
+test("queued rows say Queued, and one-way notes carry no reply pill", () => {
+  const live = renderSwarm({
+    swarmId: "truth-run",
+    goal: "Harden session expiry",
+    phase: "deliberating",
+    agents: [
+      { id: "q", name: "Test runner", role: "Test", objective: "Run tests", status: "queued" },
+      { id: "r", name: "Auth review", role: "Review", objective: "Review", status: "running" },
+    ],
+    messages: [
+      { id: "note", from: "r", to: "q", round: 2, kind: "finding", content: "x" },
+      {
+        id: "ask",
+        from: "Sara",
+        to: "r",
+        round: 2,
+        kind: "followup",
+        content: "y",
+        status: "sent",
+      },
+    ],
+    toolEvents: [],
+  });
+  const queuedRow =
+    /data-agent-id="q"[\s\S]*?data-testid="chat-agent-status-pill"[^>]*>([\s\S]*?)<\/span><\/span>/.exec(
+      live
+    )?.[1] ?? "";
+  assert.match(queuedRow, /bg-neutral-400/);
+  assert.match(queuedRow, /Queued/);
+  assert.doesNotMatch(queuedRow, /Active/);
+  assert.doesNotMatch(live, /In progress/);
+  assert.equal((live.match(/data-testid="coordination-reply-status"/g) ?? []).length, 1);
+  assert.match(live, /Awaiting reply/);
+
+  const settled = renderSwarm(
+    {
+      swarmId: "truth-run-settled",
+      goal: "Harden session expiry",
+      phase: "completed",
+      agents: [
+        { id: "r", name: "Auth review", role: "Review", objective: "Review", status: "completed" },
+      ],
+      messages: [
+        {
+          id: "ask",
+          from: "Sara",
+          to: "r",
+          round: 2,
+          kind: "followup",
+          content: "y",
+          status: "sent",
+        },
+      ],
+      toolEvents: [],
+    },
+    { defaultExpanded: true }
+  );
+  assert.match(settled, /No reply/);
+  assert.doesNotMatch(settled, /Awaiting reply/);
+});
+
+test("a subagent's pending permission shows Allow once and Deny on that agent's row only", () => {
+  const swarm: ChatSwarmState = {
+    swarmId: "approval-run",
+    goal: "Harden session expiry",
+    phase: "deliberating",
+    agents: [
+      {
+        id: "writer",
+        name: "Schema migration",
+        role: "Write",
+        objective: "Write the migration",
+        status: "waiting_approval",
+      },
+      { id: "reader", name: "Auth review", role: "Read", objective: "Read", status: "running" },
+    ],
+    messages: [],
+    toolEvents: [],
+  };
+  const pendingPermission = {
+    id: "perm-1",
+    title: "Write file",
+    actionKind: "workspace_write" as const,
+    target: "db/migrations/0042.sql",
+    summary: "Create the sessions migration",
+    subagentId: "writer",
+    subagentName: "Schema migration",
+  };
+  const markup = renderSwarm(swarm, { pendingPermission, onPermissionDecision: () => {} });
+  assert.equal((markup.match(/data-testid="subagent-approval-bar"/g) ?? []).length, 1);
+  const writerItem = /data-agent-id="writer"[\s\S]*?<\/li>/.exec(markup)?.[0] ?? "";
+  assert.match(writerItem, /data-testid="subagent-approval-allow"[^>]*>Allow once</);
+  assert.match(writerItem, /data-testid="subagent-approval-deny"[^>]*>Deny</);
+  assert.match(writerItem, /db\/migrations\/0042\.sql/);
+  const readerItem = /data-agent-id="reader"[\s\S]*?<\/li>/.exec(markup)?.[0] ?? "";
+  assert.doesNotMatch(readerItem, /subagent-approval-bar/);
+
+  // Sara's own requests (no subagentId) and a missing handler render nothing on rows.
+  const saraRequest = { ...pendingPermission, subagentId: undefined, subagentName: undefined };
+  assert.doesNotMatch(
+    renderSwarm(swarm, { pendingPermission: saraRequest, onPermissionDecision: () => {} }),
+    /subagent-approval-bar/
+  );
+  assert.doesNotMatch(renderSwarm(swarm, { pendingPermission }), /subagent-approval-bar/);
+});
