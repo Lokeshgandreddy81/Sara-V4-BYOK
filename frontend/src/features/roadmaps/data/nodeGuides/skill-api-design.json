@@ -1,124 +1,4 @@
 {
-  "cors": {
-    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
-      }
-    ]
-  },
-  "understand-tcp-ip": {
-    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
-      {
-        "kind": "docs",
-        "title": "Wireshark Official User's Guide",
-        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
-      }
-    ]
-  },
-  "basics-of-dns": {
-    "description": "The Domain Name System (DNS) translates human-readable domain names into IP addresses through recursive resolvers, root servers, TLD servers, and authoritative name servers. Understanding A, AAAA, CNAME, MX, TXT records and TTL caching is essential for deployments and reliability.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is DNS?",
-        "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
-      },
-      {
-        "kind": "article",
-        "title": "MDN — What is a Domain Name?",
-        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
-      },
-      {
-        "kind": "article",
-        "title": "How DNS Works (Visual Walkthrough)",
-        "url": "https://howdns.works/"
-      }
-    ]
-  },
-  "grpc-apis": {
-    "description": "gRPC is a high-performance RPC framework built on HTTP/2 and Protocol Buffers, supporting bidirectional streaming and strongly typed contracts for low-latency microservice communication.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "gRPC Official Documentation",
-        "url": "https://grpc.io/docs/"
-      },
-      {
-        "kind": "docs",
-        "title": "Protocol Buffers Documentation",
-        "url": "https://protobuf.dev/"
-      }
-    ]
-  },
-  "graphql-apis": {
-    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "GraphQL Official Learning Guide",
-        "url": "https://graphql.org/learn/"
-      },
-      {
-        "kind": "docs",
-        "title": "Apollo GraphQL Documentation",
-        "url": "https://www.apollographql.com/docs/"
-      }
-    ]
-  },
-  "server-sent-events": {
-    "description": "Real-time transport protocols push updates from server to client without constant polling. Server-Sent Events (SSE) provide simple unidirectional HTTP streaming (ideal for LLM tokens and feeds), while WebSockets enable full-duplex bidirectional messaging.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      }
-    ]
-  },
-  "scopes-permissions": {
-    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Linux Journey (Free Interactive Guide)",
-        "url": "https://linuxjourney.com/"
-      },
-      {
-        "kind": "video",
-        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
-        "url": "https://missing.csail.mit.edu/"
-      }
-    ]
-  },
   "api-documentation-tools": {
     "description": "",
     "resources": [
@@ -149,36 +29,6 @@
       }
     ]
   },
-  "caching-strategies": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Redis Official Documentation",
-        "url": "https://redis.io/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — HTTP Caching Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      }
-    ]
-  },
-  "load-balancing": {
-    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "NGINX Beginner's Guide & Docs",
-        "url": "https://nginx.org/en/docs/beginners_guide.html"
-      },
-      {
-        "kind": "docs",
-        "title": "Caddy Official Documentation",
-        "url": "https://caddyserver.com/docs/"
-      }
-    ]
-  },
   "performance-testing": {
     "description": "",
     "resources": [
@@ -201,26 +51,6 @@
         "kind": "official",
         "title": "RabbitMQ Tutorials",
         "url": "https://www.rabbitmq.com/tutorials"
-      }
-    ]
-  },
-  "microservices-architecture": {
-    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems Patterns",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -306,21 +136,6 @@
         "kind": "docs",
         "title": "web.dev — Core Web Vitals & Performance",
         "url": "https://web.dev/explore/learn-core-web-vitals"
-      }
-    ]
-  },
-  "developer-portal-dx": {
-    "description": "Developer Relations bridges engineering teams and external developer communities through high-signal docs, sample apps, community programs, talks, and structured product feedback—driving measurable developer activation and friction reduction.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "DevRel Collective — Community Resources",
-        "url": "https://devrelcollective.fun/"
-      },
-      {
-        "kind": "article",
-        "title": "Mary Thengvall — Developer Relations Guides",
-        "url": "https://www.marythengvall.com/blog"
       }
     ]
   }

@@ -1,44 +1,4 @@
 {
-  "object-prototype": {
-    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
-      },
-      {
-        "kind": "article",
-        "title": "Laws of UX — Psychology Principles for Designers",
-        "url": "https://lawsofux.com/"
-      }
-    ]
-  },
-  "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
-    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "SVPG — Silicon Valley Product Group Articles",
-        "url": "https://www.svpg.com/articles/"
-      },
-      {
-        "kind": "article",
-        "title": "Lenny's Newsletter — Product Guides",
-        "url": "https://www.lennysnewsletter.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
-      }
-    ]
-  },
   "data-structures": {
     "description": "",
     "resources": [
@@ -46,26 +6,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated DSA Roadmap",
         "roadmapId": "skill-dsa"
-      }
-    ]
-  },
-  "rest": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
       }
     ]
   },
@@ -106,21 +46,6 @@
         "kind": "course",
         "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
         "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
-      }
-    ]
-  },
-  "memory-management": {
-    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Linux Journey (Free Interactive Guide)",
-        "url": "https://linuxjourney.com/"
-      },
-      {
-        "kind": "video",
-        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
-        "url": "https://missing.csail.mit.edu/"
       }
     ]
   },
@@ -166,76 +91,6 @@
         "kind": "video",
         "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
         "url": "https://missing.csail.mit.edu/"
-      }
-    ]
-  },
-  "react": {
-    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated React Roadmap",
-        "roadmapId": "skill-react"
-      },
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "course",
-        "title": "Full Stack Open — React & State Management (Free)",
-        "url": "https://fullstackopen.com/en/"
-      }
-    ]
-  },
-  "typescript": {
-    "description": "TypeScript adds structural static typing on top of JavaScript, catching contract mismatches, null-safety bugs, and broken refactors at compile time. Strict mode, discriminated unions, and generics make large codebases dramatically safer to evolve.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated TypeScript Roadmap",
-        "roadmapId": "skill-typescript"
-      },
-      {
-        "kind": "official",
-        "title": "TypeScript Handbook (Official Docs)",
-        "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
-      },
-      {
-        "kind": "course",
-        "title": "Total TypeScript — Beginners Tutorial (Free)",
-        "url": "https://www.totaltypescript.com/tutorials/beginners-typescript"
-      }
-    ]
-  },
-  "node-js": {
-    "description": "Node.js runs JavaScript on the server atop V8 and libuv's non-blocking event loop, excelling at I/O-heavy APIs and streaming services. Frameworks like Express, Fastify, and NestJS structure routing, validation, and middleware cleanly.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Node.js Roadmap",
-        "roadmapId": "skill-nodejs"
-      },
-      {
-        "kind": "official",
-        "title": "Node.js Official Learn Guides",
-        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
-      },
-      {
-        "kind": "docs",
-        "title": "Fastify Official Documentation",
-        "url": "https://fastify.dev/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "Express.js Guide",
-        "url": "https://expressjs.com/en/guide/routing.html"
       }
     ]
   }

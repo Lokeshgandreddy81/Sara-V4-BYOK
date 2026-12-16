@@ -19,41 +19,6 @@
       }
     ]
   },
-  "form-container-labels": {
-    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Docker Official Get Started Guide",
-        "url": "https://docs.docker.com/get-started/"
-      },
-      {
-        "kind": "docs",
-        "title": "Dockerfile Best Practices",
-        "url": "https://docs.docker.com/build/building/best-practices/"
-      }
-    ]
-  },
-  "email-tel-url-inputs-triggers-mobile-keyboards": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
   "valid-and-invalid-css-pseudo-classes": {
     "description": "",
     "resources": [
@@ -71,21 +36,6 @@
         "kind": "article",
         "title": "CSS-Tricks — Complete Guide to Flexbox",
         "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
-      }
-    ]
-  },
-  "explicit-width-height-to-prevent-cumulative-layout-shift-cls": {
-    "description": "Performance and load testing measure latency percentiles (p50/p95/p99), throughput, and browser rendering vitals (LCP, INP, CLS) under realistic traffic so bottlenecks are caught before production spikes.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring & Performance",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -206,21 +156,6 @@
         "kind": "course",
         "title": "Eloquent JavaScript (Free Online Book)",
         "url": "https://eloquentjavascript.net/"
-      }
-    ]
-  },
-  "service-worker-registration-offline-caching": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Redis Official Documentation",
-        "url": "https://redis.io/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — HTTP Caching Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
       }
     ]
   }

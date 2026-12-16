@@ -9,26 +9,6 @@
       }
     ]
   },
-  "google-web-vitals-thresholds": {
-    "description": "As part of Core Web Vitals & Field Telemetry in Frontend Performance Best Practices, applying Google Web Vitals Thresholds directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — Web Performance Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work"
-      },
-      {
-        "kind": "article",
-        "title": "web.dev — How Browsers Work",
-        "url": "https://web.dev/articles/howbrowserswork"
-      }
-    ]
-  },
   "largest-contentful-paint-lcp-2-5s": {
     "description": "",
     "resources": [
@@ -94,21 +74,6 @@
       }
     ]
   },
-  "performance-budgets-in-ci-bundlesize-lighthouse-ci": {
-    "description": "Performance and load testing measure latency percentiles (p50/p95/p99), throughput, and browser rendering vitals (LCP, INP, CLS) under realistic traffic so bottlenecks are caught before production spikes.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring & Performance",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
-      }
-    ]
-  },
   "synthetic-monitoring-speedcurve-calibre-alerts": {
     "description": "",
     "resources": [
@@ -134,31 +99,6 @@
       }
     ]
   },
-  "modern-media-typography-loading": {
-    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
-      },
-      {
-        "kind": "article",
-        "title": "Laws of UX — Psychology Principles for Designers",
-        "url": "https://lawsofux.com/"
-      }
-    ]
-  },
   "image-vector-delivery": {
     "description": "",
     "resources": [
@@ -176,46 +116,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      }
-    ]
-  },
-  "responsive-images-with-srcset-and-sizes-attribute": {
-    "description": "As part of Modern Media & Typography Loading in Frontend Performance Best Practices, applying Responsive Images with srcset and sizes attribute directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
-      }
-    ]
-  },
-  "svgo-optimization-modern-vector-sprite-sheets": {
-    "description": "As part of Modern Media & Typography Loading in Frontend Performance Best Practices, applying SVGO optimization & modern vector sprite sheets directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
       }
     ]
   },
@@ -246,26 +146,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      }
-    ]
-  },
-  "lazy-load-below-the-fold-images-loading-lazy": {
-    "description": "As part of Modern Media & Typography Loading in Frontend Performance Best Practices, applying Lazy-load Below-the-Fold images (loading='lazy') directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
       }
     ]
   },
@@ -309,46 +189,6 @@
       }
     ]
   },
-  "audit-dependencies-bundlephobia-depcheck": {
-    "description": "As part of Bundle Splitting & Main Thread Responsiveness in Frontend Performance Best Practices, applying Audit Dependencies (bundlephobia & depcheck) directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — Web Performance Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work"
-      },
-      {
-        "kind": "article",
-        "title": "web.dev — How Browsers Work",
-        "url": "https://web.dev/articles/howbrowserswork"
-      }
-    ]
-  },
-  "execution-scheduling": {
-    "description": "As part of Bundle Splitting & Main Thread Responsiveness in Frontend Performance Best Practices, applying Execution & Scheduling directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — Web Performance Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work"
-      },
-      {
-        "kind": "article",
-        "title": "web.dev — How Browsers Work",
-        "url": "https://web.dev/articles/howbrowserswork"
-      }
-    ]
-  },
   "avoid-long-tasks-50ms-blocking-main-thread": {
     "description": "",
     "resources": [
@@ -369,26 +209,6 @@
       }
     ]
   },
-  "offload-compute-to-web-workers-comlink": {
-    "description": "As part of Bundle Splitting & Main Thread Responsiveness in Frontend Performance Best Practices, applying Offload compute to Web Workers (Comlink) directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — Web Performance Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work"
-      },
-      {
-        "kind": "article",
-        "title": "web.dev — How Browsers Work",
-        "url": "https://web.dev/articles/howbrowserswork"
-      }
-    ]
-  },
   "css-delivery-layout-shift-elimination": {
     "description": "",
     "resources": [
@@ -404,26 +224,6 @@
       }
     ]
   },
-  "rendering-engine-tuning": {
-    "description": "As part of CSS Delivery & Layout Shift Elimination in Frontend Performance Best Practices, applying Rendering Engine Tuning directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
-      }
-    ]
-  },
   "critical-css-inlining-for-above-the-fold-render": {
     "description": "",
     "resources": [
@@ -431,111 +231,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      }
-    ]
-  },
-  "avoid-layout-thrashing-forced-synchronous-layouts": {
-    "description": "As part of CSS Delivery & Layout Shift Elimination in Frontend Performance Best Practices, applying Avoid Layout Thrashing / Forced Synchronous Layouts directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
-      }
-    ]
-  },
-  "content-visibility-auto-for-offscreen-components": {
-    "description": "As part of CSS Delivery & Layout Shift Elimination in Frontend Performance Best Practices, applying content-visibility: auto for offscreen components directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
-      }
-    ]
-  },
-  "compositing-layer-management": {
-    "description": "As part of CSS Delivery & Layout Shift Elimination in Frontend Performance Best Practices, applying Compositing & Layer Management directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
-      }
-    ]
-  },
-  "gpu-composited-transforms-translate3d-scale-opacity": {
-    "description": "LLM inference engineering optimizes latency (TTFT, inter-token latency), throughput (tokens/sec), and GPU memory across prefill and decode phases. Key levers include PagedAttention KV-cache management, continuous batching, FP8/INT4 quantization, speculative decoding, and tensor parallelism.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "official",
-        "title": "vLLM Official Documentation",
-        "url": "https://docs.vllm.ai/en/latest/"
-      },
-      {
-        "kind": "official",
-        "title": "SGLang Official Documentation",
-        "url": "https://docs.sglang.ai/"
-      },
-      {
-        "kind": "article",
-        "title": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
-        "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/"
-      }
-    ]
-  },
-  "use-will-change-sparingly-on-animating-layers": {
-    "description": "As part of CSS Delivery & Layout Shift Elimination in Frontend Performance Best Practices, applying Use will-change sparingly on animating layers directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
       }
     ]
   },
@@ -569,26 +264,6 @@
       }
     ]
   },
-  "dom-virtualization": {
-    "description": "As part of DOM Tree Depth & React Re-render Hygiene in Frontend Performance Best Practices, applying DOM Virtualization directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      }
-    ]
-  },
   "virtual-scrolling-with-tanstack-virtual-react-window": {
     "description": "",
     "resources": [
@@ -601,86 +276,6 @@
         "kind": "course",
         "title": "Full Stack Open — React & State Management (Free)",
         "url": "https://fullstackopen.com/en/"
-      }
-    ]
-  },
-  "keep-dom-tree-depth-32-nodes-total-elements-1500": {
-    "description": "As part of DOM Tree Depth & React Re-render Hygiene in Frontend Performance Best Practices, applying Keep DOM tree depth < 32 nodes & total elements < 1500 directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      }
-    ]
-  },
-  "windowing-long-dropdown-menus-and-data-grids": {
-    "description": "As part of DOM Tree Depth & React Re-render Hygiene in Frontend Performance Best Practices, applying Windowing long dropdown menus and data grids directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      }
-    ]
-  },
-  "state-reactivity-scope": {
-    "description": "As part of DOM Tree Depth & React Re-render Hygiene in Frontend Performance Best Practices, applying State Reactivity Scope directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      }
-    ]
-  },
-  "memoize-costly-calculations-with-usememo-usecallback": {
-    "description": "As part of DOM Tree Depth & React Re-render Hygiene in Frontend Performance Best Practices, applying Memoize costly calculations with useMemo & useCallback directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
       }
     ]
   },
@@ -744,46 +339,6 @@
       }
     ]
   },
-  "cache-control-immutable-for-content-hashed-assets": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "official",
-        "title": "Redis Official Documentation",
-        "url": "https://redis.io/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — HTTP Caching Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      }
-    ]
-  },
-  "stale-while-revalidate-for-dynamic-api-endpoints": {
-    "description": "As part of Edge Delivery & HTTP Caching Protocols in Frontend Performance Best Practices, applying stale-while-revalidate for dynamic API endpoints directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      }
-    ]
-  },
   "global-cdn-delivery-with-http-2-or-http-3-quic": {
     "description": "",
     "resources": [
@@ -796,66 +351,6 @@
         "kind": "article",
         "title": "web.dev — Introduction to HTTP/2",
         "url": "https://web.dev/articles/performance-http2"
-      }
-    ]
-  },
-  "pwa-network-resiliency": {
-    "description": "As part of Edge Delivery & HTTP Caching Protocols in Frontend Performance Best Practices, applying PWA & Network Resiliency directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      }
-    ]
-  },
-  "service-worker-precaching-with-workbox": {
-    "description": "As part of Edge Delivery & HTTP Caching Protocols in Frontend Performance Best Practices, applying Service Worker precaching with Workbox directly supports achieving fast Core Web Vitals (LCP, INP, CLS), lean bundles, and smooth 60fps browser rendering. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      }
-    ]
-  },
-  "offline-fallback-shell-with-cachefirst-strategy": {
-    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Frontend Roadmap",
-        "roadmapId": "frontend"
-      },
-      {
-        "kind": "course",
-        "title": "Linux Journey (Free Interactive Guide)",
-        "url": "https://linuxjourney.com/"
-      },
-      {
-        "kind": "video",
-        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
-        "url": "https://missing.csail.mit.edu/"
       }
     ]
   },

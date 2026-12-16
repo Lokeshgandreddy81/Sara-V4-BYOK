@@ -1,24 +1,4 @@
 {
-  "letting-go-of-coding-as-primary-output": {
-    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "A Tour of Go (Interactive Official Tutorial)",
-        "url": "https://go.dev/tour/welcome/1"
-      },
-      {
-        "kind": "docs",
-        "title": "Effective Go",
-        "url": "https://go.dev/doc/effective_go"
-      },
-      {
-        "kind": "article",
-        "title": "Go by Example",
-        "url": "https://gobyexample.com/"
-      }
-    ]
-  },
   "shared-documentation-tracking-commitments": {
     "description": "",
     "resources": [
@@ -36,21 +16,6 @@
         "kind": "docs",
         "title": "Write the Docs — Documentation Guide",
         "url": "https://www.writethedocs.org/guide/"
-      }
-    ]
-  },
-  "conflict-resolution": {
-    "description": "Effective product and engineering leadership relies on structured customer discovery, constructive conflict resolution across stakeholders, and clear delegation that builds team ownership.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "SVPG — Silicon Valley Product Group Articles",
-        "url": "https://www.svpg.com/articles/"
-      },
-      {
-        "kind": "article",
-        "title": "Will Larson — Engineering Leadership Guides",
-        "url": "https://lethain.com/"
       }
     ]
   },
@@ -161,26 +126,6 @@
         "kind": "article",
         "title": "Intercom on Product Management",
         "url": "https://www.intercom.com/blog/product-management/"
-      }
-    ]
-  },
-  "incident-response-on-call-health": {
-    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "MITRE ATT&CK Knowledge Base",
-        "url": "https://attack.mitre.org/"
-      },
-      {
-        "kind": "official",
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   }

@@ -1,24 +1,4 @@
 {
-  "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
-    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "SVPG — Silicon Valley Product Group Articles",
-        "url": "https://www.svpg.com/articles/"
-      },
-      {
-        "kind": "article",
-        "title": "Lenny's Newsletter — Product Guides",
-        "url": "https://www.lennysnewsletter.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
-      }
-    ]
-  },
   "routing-controllers": {
     "description": "",
     "resources": [
@@ -66,21 +46,6 @@
         "kind": "course",
         "title": "PortSwigger Web Security Academy (Free Labs)",
         "url": "https://portswigger.net/web-security"
-      }
-    ]
-  },
-  "caching": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Redis Official Documentation",
-        "url": "https://redis.io/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — HTTP Caching Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
       }
     ]
   },
@@ -314,26 +279,6 @@
       }
     ]
   },
-  "http-exceptions": {
-    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
-      {
-        "kind": "article",
-        "title": "web.dev — Introduction to HTTP/2",
-        "url": "https://web.dev/articles/performance-http2"
-      }
-    ]
-  },
   "monitoring": {
     "description": "",
     "resources": [
@@ -341,26 +286,6 @@
         "kind": "article",
         "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
         "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
-      }
-    ]
-  },
-  "localization": {
-    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
-      },
-      {
-        "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
-      },
-      {
-        "kind": "docs",
-        "title": "Write the Docs — Documentation Guide",
-        "url": "https://www.writethedocs.org/guide/"
       }
     ]
   },

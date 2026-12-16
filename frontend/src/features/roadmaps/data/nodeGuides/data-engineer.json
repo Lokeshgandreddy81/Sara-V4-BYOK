@@ -54,26 +54,6 @@
       }
     ]
   },
-  "containers-with-docker": {
-    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Docker Roadmap",
-        "roadmapId": "skill-docker"
-      },
-      {
-        "kind": "official",
-        "title": "Docker Official Get Started Guide",
-        "url": "https://docs.docker.com/get-started/"
-      },
-      {
-        "kind": "docs",
-        "title": "Dockerfile Best Practices",
-        "url": "https://docs.docker.com/build/building/best-practices/"
-      }
-    ]
-  },
   "python": {
     "description": "",
     "resources": [
@@ -129,21 +109,6 @@
       }
     ]
   },
-  "java-or-scala": {
-    "description": "Java is a mature, strongly typed JVM language powering enterprise backends and distributed data systems. Modern Java pairs records and virtual threads with frameworks like Spring Boot for resilient microservices.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Dev.java — Official Java Tutorials",
-        "url": "https://dev.java/learn/"
-      },
-      {
-        "kind": "docs",
-        "title": "Spring Boot Reference Documentation",
-        "url": "https://docs.spring.io/spring-boot/index.html"
-      }
-    ]
-  },
   "sql": {
     "description": "",
     "resources": [
@@ -171,61 +136,6 @@
         "kind": "course",
         "title": "PostgreSQL Tutorial (Free)",
         "url": "https://www.postgresqltutorial.com/"
-      }
-    ]
-  },
-  "object-storage-s3-gcs-azure": {
-    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
-      }
-    ]
-  },
-  "idempotency-deduplication": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
-      }
-    ]
-  },
-  "distributed-processing-with-apache-spark": {
-    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "NGINX Beginner's Guide & Docs",
-        "url": "https://nginx.org/en/docs/beginners_guide.html"
-      },
-      {
-        "kind": "docs",
-        "title": "Caddy Official Documentation",
-        "url": "https://caddyserver.com/docs/"
       }
     ]
   },
@@ -294,26 +204,6 @@
       }
     ]
   },
-  "tests-documentation": {
-    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
-      },
-      {
-        "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
-      },
-      {
-        "kind": "docs",
-        "title": "Write the Docs — Documentation Guide",
-        "url": "https://www.writethedocs.org/guide/"
-      }
-    ]
-  },
   "data-quality-observability": {
     "description": "",
     "resources": [
@@ -331,101 +221,6 @@
         "kind": "article",
         "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
         "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
-      }
-    ]
-  },
-  "slas-and-incident-response": {
-    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "MITRE ATT&CK Knowledge Base",
-        "url": "https://attack.mitre.org/"
-      },
-      {
-        "kind": "official",
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
-      }
-    ]
-  },
-  "identity-access-management": {
-    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-      },
-      {
-        "kind": "article",
-        "title": "JWT.io — Introduction to JSON Web Tokens",
-        "url": "https://jwt.io/introduction"
-      }
-    ]
-  },
-  "infrastructure-as-code": {
-    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Terraform Official Tutorials",
-        "url": "https://developer.hashicorp.com/terraform/tutorials"
-      },
-      {
-        "kind": "docs",
-        "title": "Ansible Official Documentation",
-        "url": "https://docs.ansible.com/"
-      }
-    ]
-  },
-  "secrets-and-encryption": {
-    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
-      }
-    ]
-  },
-  "pii-classification-masking": {
-    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "scikit-learn User Guide",
-        "url": "https://scikit-learn.org/stable/user_guide.html"
-      },
-      {
-        "kind": "course",
-        "title": "Google Machine Learning Crash Course (Free)",
-        "url": "https://developers.google.com/machine-learning/crash-course"
-      },
-      {
-        "kind": "course",
-        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
-        "url": "https://www.kaggle.com/learn"
       }
     ]
   },

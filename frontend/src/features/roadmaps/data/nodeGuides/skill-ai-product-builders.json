@@ -89,76 +89,6 @@
       }
     ]
   },
-  "html-css-javascript": {
-    "description": "HTML (HyperText Markup Language) defines the semantic structure and accessible document tree of every web page. Using native landmarks, headings, labels, and form controls improves accessibility, keyboard navigation, and SEO automatically.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — HTML: HyperText Markup Language",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn HTML",
-        "url": "https://web.dev/learn/html"
-      },
-      {
-        "kind": "video",
-        "title": "Harvard CS50W — HTML & CSS Lecture",
-        "url": "https://cs50.harvard.edu/web/"
-      }
-    ]
-  },
-  "react": {
-    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated React Roadmap",
-        "roadmapId": "skill-react"
-      },
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "course",
-        "title": "Full Stack Open — React & State Management (Free)",
-        "url": "https://fullstackopen.com/en/"
-      }
-    ]
-  },
-  "node-js": {
-    "description": "Node.js runs JavaScript on the server atop V8 and libuv's non-blocking event loop, excelling at I/O-heavy APIs and streaming services. Frameworks like Express, Fastify, and NestJS structure routing, validation, and middleware cleanly.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Node.js Roadmap",
-        "roadmapId": "skill-nodejs"
-      },
-      {
-        "kind": "official",
-        "title": "Node.js Official Learn Guides",
-        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
-      },
-      {
-        "kind": "docs",
-        "title": "Fastify Official Documentation",
-        "url": "https://fastify.dev/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "Express.js Guide",
-        "url": "https://expressjs.com/en/guide/routing.html"
-      }
-    ]
-  },
   "testing-feedback": {
     "description": "",
     "resources": [
@@ -296,46 +226,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      }
-    ]
-  },
-  "postgresql-mysql": {
-    "description": "PostgreSQL is an advanced open-source relational database prized for strict ACID guarantees, MVCC concurrency, rich indexing (B-Tree, GIN, GiST, BRIN), JSONB, and extensibility. Mastering query plans (`EXPLAIN ANALYZE`), vacuuming, WAL, and connection pooling is critical at scale.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "PostgreSQL Official Documentation",
-        "url": "https://www.postgresql.org/docs/current/"
-      },
-      {
-        "kind": "course",
-        "title": "PostgreSQL Tutorial (Free)",
-        "url": "https://www.postgresqltutorial.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — SQL Indexing Guide",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "mongodb-atlas": {
-    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated MongoDB Roadmap",
-        "roadmapId": "skill-mongodb"
-      },
-      {
-        "kind": "official",
-        "title": "MongoDB Official Documentation",
-        "url": "https://www.mongodb.com/docs/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS — What is NoSQL?",
-        "url": "https://aws.amazon.com/nosql/"
       }
     ]
   }

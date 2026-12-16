@@ -39,41 +39,6 @@
       }
     ]
   },
-  "pagination-infinite-scroll-handling": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
-      }
-    ]
-  },
-  "server-side-rendering-ssr-ssg": {
-    "description": "Next.js is a full-stack React framework supporting React Server Components, file-system routing, streaming SSR, static generation, and server endpoints—bridging client interactivity with fast server rendering and edge caching.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
   "https-hsts-tls-security": {
     "description": "",
     "resources": [
@@ -189,26 +154,6 @@
       }
     ]
   },
-  "google-knowledge-vault-alignment": {
-    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
-      }
-    ]
-  },
   "keyword-strategy-topic-clusters": {
     "description": "",
     "resources": [
@@ -221,96 +166,6 @@
         "kind": "course",
         "title": "Google Machine Learning Crash Course (Free)",
         "url": "https://developers.google.com/machine-learning/crash-course"
-      }
-    ]
-  },
-  "paa-community-mining-reddit-quora": {
-    "description": "Developer Relations bridges engineering teams and external developer communities through high-signal docs, sample apps, community programs, talks, and structured product feedback—driving measurable developer activation and friction reduction.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "DevRel Collective — Community Resources",
-        "url": "https://devrelcollective.fun/"
-      },
-      {
-        "kind": "article",
-        "title": "Mary Thengvall — Developer Relations Guides",
-        "url": "https://www.marythengvall.com/blog"
-      }
-    ]
-  },
-  "regional-currency-phone-date-localization": {
-    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
-      },
-      {
-        "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
-      },
-      {
-        "kind": "docs",
-        "title": "Write the Docs — Documentation Guide",
-        "url": "https://www.writethedocs.org/guide/"
-      }
-    ]
-  },
-  "google-analytics-4-ga4-organic-conversions": {
-    "description": "Product analytics platforms capture structured user events, funnels, retention cohorts, and feature-flag experiments so teams make product and AI engineering decisions backed by real usage data.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "OpenTelemetry — Instrumentation & Telemetry Docs",
-        "url": "https://opentelemetry.io/docs/"
-      },
-      {
-        "kind": "official",
-        "title": "Langfuse — Product & LLM Observability Docs",
-        "url": "https://langfuse.com/docs"
-      }
-    ]
-  },
-  "end-to-end-technical-content-audits": {
-    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Vitest Official Guide",
-        "url": "https://vitest.dev/guide/"
-      },
-      {
-        "kind": "official",
-        "title": "Playwright Official Documentation",
-        "url": "https://playwright.dev/docs/intro"
-      },
-      {
-        "kind": "article",
-        "title": "Testing Library — Guiding Principles",
-        "url": "https://testing-library.com/docs/guiding-principles"
-      }
-    ]
-  },
-  "prioritization-frameworks-impact-vs-effort": {
-    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "SVPG — Silicon Valley Product Group Articles",
-        "url": "https://www.svpg.com/articles/"
-      },
-      {
-        "kind": "article",
-        "title": "Lenny's Newsletter — Product Guides",
-        "url": "https://www.lennysnewsletter.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
       }
     ]
   }

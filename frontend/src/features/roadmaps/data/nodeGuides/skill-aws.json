@@ -1,24 +1,4 @@
 {
-  "internet-gateway": {
-    "description": "The internet is a global network of interconnected computers communicating via standardized packet-switching protocols (TCP/IP). Understanding how packets route across ISPs, routers, DNS resolvers, and origin servers gives you a reliable mental model for debugging latency, outages, and security.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "MDN — How does the Internet work?",
-        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning — What is the Internet?",
-        "url": "https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/"
-      },
-      {
-        "kind": "video",
-        "title": "CS50 — Web Programming Lectures (Harvard)",
-        "url": "https://cs50.harvard.edu/web/"
-      }
-    ]
-  },
   "identity-based": {
     "description": "",
     "resources": [
@@ -36,41 +16,6 @@
         "kind": "article",
         "title": "JWT.io — Introduction to JSON Web Tokens",
         "url": "https://jwt.io/introduction"
-      }
-    ]
-  },
-  "load-balancing-policies": {
-    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "NGINX Beginner's Guide & Docs",
-        "url": "https://nginx.org/en/docs/beginners_guide.html"
-      },
-      {
-        "kind": "docs",
-        "title": "Caddy Official Documentation",
-        "url": "https://caddyserver.com/docs/"
-      }
-    ]
-  },
-  "dns-traffic-routing": {
-    "description": "The Domain Name System (DNS) translates human-readable domain names into IP addresses through recursive resolvers, root servers, TLD servers, and authoritative name servers. Understanding A, AAAA, CNAME, MX, TXT records and TTL caching is essential for deployments and reliability.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is DNS?",
-        "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
-      },
-      {
-        "kind": "article",
-        "title": "MDN — What is a Domain Name?",
-        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
-      },
-      {
-        "kind": "article",
-        "title": "How DNS Works (Visual Walkthrough)",
-        "url": "https://howdns.works/"
       }
     ]
   },
@@ -94,26 +39,6 @@
       }
     ]
   },
-  "feedback-handling": {
-    "description": "Engineering management multiplies team impact through clear technical direction, predictable delivery, hiring, and individual coaching. Balancing psychological safety with high engineering standards and sustainable pace builds durable teams.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
-        "url": "https://lethain.com/"
-      },
-      {
-        "kind": "article",
-        "title": "DORA — DevOps Research & Engineering Metrics",
-        "url": "https://dora.dev/guides/"
-      },
-      {
-        "kind": "article",
-        "title": "Google re:Work — Guide to Effective Teams",
-        "url": "https://rework.withgoogle.com/"
-      }
-    ]
-  },
   "primary-keys-secondary-indexes": {
     "description": "",
     "resources": [
@@ -131,46 +56,6 @@
         "kind": "article",
         "title": "Use The Index, Luke — Database Indexing & Performance",
         "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "data-modeling": {
-    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Microsoft Learn — Power BI Documentation",
-        "url": "https://learn.microsoft.com/en-us/power-bi/"
-      },
-      {
-        "kind": "docs",
-        "title": "dbt — Analytics Engineering & Dimensional Modeling",
-        "url": "https://docs.getdbt.com/guides"
-      },
-      {
-        "kind": "course",
-        "title": "Mode — SQL & BI Analytics Tutorials",
-        "url": "https://mode.com/sql-tutorial/"
-      }
-    ]
-  },
-  "distributions": {
-    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
-    "resources": [
-      {
-        "kind": "video",
-        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
-        "url": "https://www.3blue1brown.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Khan Academy — Statistics and Probability (Free)",
-        "url": "https://www.khanacademy.org/math/statistics-probability"
-      },
-      {
-        "kind": "course",
-        "title": "Seeing Theory — Visual Probability & Statistics",
-        "url": "https://seeing-theory.brown.edu/"
       }
     ]
   },
@@ -259,31 +144,6 @@
       }
     ]
   },
-  "devops-roadmap": {
-    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated DevOps Roadmap",
-        "roadmapId": "devops"
-      },
-      {
-        "kind": "article",
-        "title": "SVPG — Silicon Valley Product Group Articles",
-        "url": "https://www.svpg.com/articles/"
-      },
-      {
-        "kind": "article",
-        "title": "Lenny's Newsletter — Product Guides",
-        "url": "https://www.lennysnewsletter.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
-      }
-    ]
-  },
   "lambda": {
     "description": "",
     "resources": [
@@ -296,26 +156,6 @@
         "kind": "docs",
         "title": "Dockerfile Best Practices",
         "url": "https://docs.docker.com/build/building/best-practices/"
-      }
-    ]
-  },
-  "versioning-aliases": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
       }
     ]
   },

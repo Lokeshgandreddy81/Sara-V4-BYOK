@@ -1,119 +1,4 @@
 {
-  "python": {
-    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Python Roadmap",
-        "roadmapId": "skill-python"
-      },
-      {
-        "kind": "official",
-        "title": "Python Official Tutorial & Docs",
-        "url": "https://docs.python.org/3/tutorial/"
-      },
-      {
-        "kind": "video",
-        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
-        "url": "https://cs50.harvard.edu/python/"
-      },
-      {
-        "kind": "article",
-        "title": "Real Python — Python Tutorials",
-        "url": "https://realpython.com/"
-      }
-    ]
-  },
-  "rust": {
-    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Rust Roadmap",
-        "roadmapId": "skill-rust"
-      },
-      {
-        "kind": "official",
-        "title": "The Rust Programming Language (Free Official Book)",
-        "url": "https://doc.rust-lang.org/book/"
-      },
-      {
-        "kind": "course",
-        "title": "Rustlings — Interactive Small Exercises",
-        "url": "https://github.com/rust-lang/rustlings"
-      }
-    ]
-  },
-  "go": {
-    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Go Roadmap",
-        "roadmapId": "skill-go"
-      },
-      {
-        "kind": "official",
-        "title": "A Tour of Go (Interactive Official Tutorial)",
-        "url": "https://go.dev/tour/welcome/1"
-      },
-      {
-        "kind": "docs",
-        "title": "Effective Go",
-        "url": "https://go.dev/doc/effective_go"
-      },
-      {
-        "kind": "article",
-        "title": "Go by Example",
-        "url": "https://gobyexample.com/"
-      }
-    ]
-  },
-  "javascript-node-js": {
-    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated JavaScript Roadmap",
-        "roadmapId": "skill-javascript"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — JavaScript Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
-      },
-      {
-        "kind": "course",
-        "title": "JavaScript.info — The Modern JavaScript Tutorial",
-        "url": "https://javascript.info/"
-      },
-      {
-        "kind": "course",
-        "title": "Eloquent JavaScript (Free Online Book)",
-        "url": "https://eloquentjavascript.net/"
-      }
-    ]
-  },
-  "bash": {
-    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Shell / Bash Roadmap",
-        "roadmapId": "skill-shell"
-      },
-      {
-        "kind": "course",
-        "title": "Linux Journey (Free Interactive Guide)",
-        "url": "https://linuxjourney.com/"
-      },
-      {
-        "kind": "video",
-        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
-        "url": "https://missing.csail.mit.edu/"
-      }
-    ]
-  },
   "authentication": {
     "description": "",
     "resources": [
@@ -131,106 +16,6 @@
         "kind": "article",
         "title": "JWT.io — Introduction to JSON Web Tokens",
         "url": "https://jwt.io/introduction"
-      }
-    ]
-  },
-  "vlans": {
-    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
-      {
-        "kind": "docs",
-        "title": "Wireshark Official User's Guide",
-        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
-      }
-    ]
-  },
-  "dns": {
-    "description": "The Domain Name System (DNS) translates human-readable domain names into IP addresses through recursive resolvers, root servers, TLD servers, and authoritative name servers. Understanding A, AAAA, CNAME, MX, TXT records and TTL caching is essential for deployments and reliability.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is DNS?",
-        "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
-      },
-      {
-        "kind": "article",
-        "title": "MDN — What is a Domain Name?",
-        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
-      },
-      {
-        "kind": "article",
-        "title": "How DNS Works (Visual Walkthrough)",
-        "url": "https://howdns.works/"
-      }
-    ]
-  },
-  "http": {
-    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
-      {
-        "kind": "article",
-        "title": "web.dev — Introduction to HTTP/2",
-        "url": "https://web.dev/articles/performance-http2"
-      }
-    ]
-  },
-  "sql-injection-prevention": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "monitoring": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
-      },
-      {
-        "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -289,26 +74,6 @@
       }
     ]
   },
-  "iam": {
-    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
-      }
-    ]
-  },
   "docker": {
     "description": "",
     "resources": [
@@ -316,51 +81,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Docker Roadmap",
         "roadmapId": "skill-docker"
-      }
-    ]
-  },
-  "kubernetes": {
-    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Kubernetes Roadmap",
-        "roadmapId": "skill-kubernetes"
-      },
-      {
-        "kind": "official",
-        "title": "Kubernetes Official Concepts & Tutorials",
-        "url": "https://kubernetes.io/docs/concepts/"
-      },
-      {
-        "kind": "docs",
-        "title": "Helm Official Documentation",
-        "url": "https://helm.sh/docs/"
-      },
-      {
-        "kind": "docs",
-        "title": "Argo CD Documentation",
-        "url": "https://argo-cd.readthedocs.io/en/stable/"
-      }
-    ]
-  },
-  "secure-api-design": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
       }
     ]
   },
@@ -391,21 +111,6 @@
         "kind": "article",
         "title": "Cloudflare Learning Center — Network Security",
         "url": "https://www.cloudflare.com/learning/"
-      }
-    ]
-  },
-  "governance": {
-    "description": "Governance is a core competency for a DevSecOps Engineer, directly supporting embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery. Start by learning the mental model behind Governance, then practice applying it on a small end-to-end project.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "OWASP DevSecOps Guideline",
-        "url": "https://owasp.org/www-project-devsecops-guideline/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
       }
     ]
   }

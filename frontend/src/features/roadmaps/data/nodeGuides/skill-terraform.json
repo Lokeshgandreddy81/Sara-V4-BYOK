@@ -1,84 +1,4 @@
 {
-  "introduction": {
-    "description": "Introduction is an essential building block of Terraform. Build solid intuition for how Introduction works under real workloads, then reinforce it by writing small, testable examples.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Terraform Official Tutorials",
-        "url": "https://developer.hashicorp.com/terraform/tutorials"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      }
-    ]
-  },
-  "project-initialization": {
-    "description": "Project Initialization is an essential building block of Terraform. Build solid intuition for how Project Initialization works under real workloads, then reinforce it by writing small, testable examples.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Terraform Official Tutorials",
-        "url": "https://developer.hashicorp.com/terraform/tutorials"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      }
-    ]
-  },
-  "providers": {
-    "description": "Providers is an essential building block of Terraform. Build solid intuition for how Providers works under real workloads, then reinforce it by writing small, testable examples.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Terraform Official Tutorials",
-        "url": "https://developer.hashicorp.com/terraform/tutorials"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      }
-    ]
-  },
-  "hashicorp-config-language-hcl": {
-    "description": "Hashicorp Config. Language (HCL) is an essential building block of Terraform. Build solid intuition for how Hashicorp Config. Language (HCL) works under real workloads, then reinforce it by writing small, testable examples.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Terraform Official Tutorials",
-        "url": "https://developer.hashicorp.com/terraform/tutorials"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      }
-    ]
-  },
-  "versioning": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
-      }
-    ]
-  },
   "ci-cd-integration": {
     "description": "",
     "resources": [
@@ -236,26 +156,6 @@
         "kind": "article",
         "title": "Testing Library — Guiding Principles",
         "url": "https://testing-library.com/docs/guiding-principles"
-      }
-    ]
-  },
-  "authentication": {
-    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-      },
-      {
-        "kind": "article",
-        "title": "JWT.io — Introduction to JSON Web Tokens",
-        "url": "https://jwt.io/introduction"
       }
     ]
   }

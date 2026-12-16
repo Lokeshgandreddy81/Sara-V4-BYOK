@@ -1,39 +1,4 @@
 {
-  "create-action-funnel": {
-    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "SVPG — Silicon Valley Product Group Articles",
-        "url": "https://www.svpg.com/articles/"
-      },
-      {
-        "kind": "article",
-        "title": "Lenny's Newsletter — Product Guides",
-        "url": "https://www.lennysnewsletter.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
-      }
-    ]
-  },
-  "event-driven-process-chain": {
-    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Apache Kafka Documentation",
-        "url": "https://kafka.apache.org/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
-      }
-    ]
-  },
   "attention-patterns-label": {
     "description": "",
     "resources": [
@@ -71,46 +36,6 @@
         "kind": "docs",
         "title": "Anthropic — Prompt Engineering & LLM Overview",
         "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
-      }
-    ]
-  },
-  "conscious-evaluation-label": {
-    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAI — Working with Evals Guide",
-        "url": "https://platform.openai.com/docs/guides/evals"
-      },
-      {
-        "kind": "official",
-        "title": "Langfuse Open-Source LLM Observability Docs",
-        "url": "https://langfuse.com/docs"
-      },
-      {
-        "kind": "docs",
-        "title": "RAGAS Evaluation Framework Docs",
-        "url": "https://docs.ragas.io/"
-      }
-    ]
-  },
-  "incremental-ab-testing": {
-    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
-    "resources": [
-      {
-        "kind": "video",
-        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
-        "url": "https://www.3blue1brown.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Khan Academy — Statistics and Probability (Free)",
-        "url": "https://www.khanacademy.org/math/statistics-probability"
-      },
-      {
-        "kind": "course",
-        "title": "Seeing Theory — Visual Probability & Statistics",
-        "url": "https://seeing-theory.brown.edu/"
       }
     ]
   }

@@ -44,26 +44,6 @@
       }
     ]
   },
-  "semantic-versioning": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
-      }
-    ]
-  },
   "npm-workspaces": {
     "description": "",
     "resources": [
@@ -71,46 +51,6 @@
         "kind": "docs",
         "title": "MDN — Package Management Basics",
         "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Package_management"
-      }
-    ]
-  },
-  "authentication": {
-    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-      },
-      {
-        "kind": "article",
-        "title": "JWT.io — Introduction to JSON Web Tokens",
-        "url": "https://jwt.io/introduction"
-      }
-    ]
-  },
-  "http-module": {
-    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
-      {
-        "kind": "article",
-        "title": "web.dev — Introduction to HTTP/2",
-        "url": "https://web.dev/articles/performance-http2"
       }
     ]
   },
@@ -174,21 +114,6 @@
       }
     ]
   },
-  "nosql-dbs": {
-    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "MongoDB Official Documentation",
-        "url": "https://www.mongodb.com/docs/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS — What is NoSQL?",
-        "url": "https://aws.amazon.com/nosql/"
-      }
-    ]
-  },
   "cypress": {
     "description": "",
     "resources": [
@@ -246,26 +171,6 @@
         "kind": "article",
         "title": "Use The Index, Luke — Database Indexing & Performance",
         "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "logging": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
-      },
-      {
-        "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },

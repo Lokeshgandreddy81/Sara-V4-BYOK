@@ -19,21 +19,6 @@
       }
     ]
   },
-  "typescript-in-mobile-dev": {
-    "description": "TypeScript adds structural static typing on top of JavaScript, catching contract mismatches, null-safety bugs, and broken refactors at compile time. Strict mode, discriminated unions, and generics make large codebases dramatically safer to evolve.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "TypeScript Handbook (Official Docs)",
-        "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
-      },
-      {
-        "kind": "course",
-        "title": "Total TypeScript — Beginners Tutorial (Free)",
-        "url": "https://www.totaltypescript.com/tutorials/beginners-typescript"
-      }
-    ]
-  },
   "javascript-core-es6": {
     "description": "",
     "resources": [
@@ -51,26 +36,6 @@
         "kind": "course",
         "title": "Eloquent JavaScript (Free Online Book)",
         "url": "https://eloquentjavascript.net/"
-      }
-    ]
-  },
-  "command-line-tools-package-managers": {
-    "description": "JavaScript package managers resolve dependency graphs, enforce reproducible installs via lockfiles, and run workspace scripts. Choosing between npm, pnpm, yarn, and Bun balances speed, disk efficiency, monorepo ergonomics, and supply-chain safety.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "npm Documentation",
-        "url": "https://docs.npmjs.com/"
-      },
-      {
-        "kind": "official",
-        "title": "pnpm Documentation",
-        "url": "https://pnpm.io/motivation"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — Package Management Basics",
-        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Package_management"
       }
     ]
   },
@@ -129,26 +94,6 @@
       }
     ]
   },
-  "text-typography-nesting": {
-    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
-      },
-      {
-        "kind": "article",
-        "title": "Laws of UX — Psychology Principles for Designers",
-        "url": "https://lawsofux.com/"
-      }
-    ]
-  },
   "flexbox-styling": {
     "description": "",
     "resources": [
@@ -199,26 +144,6 @@
       }
     ]
   },
-  "end-reached-pagination-triggers": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
   "file-based-routing-deep-linking": {
     "description": "",
     "resources": [
@@ -266,96 +191,6 @@
         "kind": "course",
         "title": "Full Stack Open — React & State Management (Free)",
         "url": "https://fullstackopen.com/en/"
-      }
-    ]
-  },
-  "build-configurations-ci-cd": {
-    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "GitHub Actions Documentation",
-        "url": "https://docs.github.com/en/actions"
-      },
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Continuous Integration & Delivery",
-        "url": "https://martinfowler.com/articles/continuousIntegration.html"
-      }
-    ]
-  },
-  "github-actions-for-mobile-ci-cd": {
-    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Pro Git Book (Free Official Book)",
-        "url": "https://git-scm.com/book/en/v2"
-      },
-      {
-        "kind": "course",
-        "title": "Learn Git Branching (Interactive)",
-        "url": "https://learngitbranching.js.org/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Requests & Collaboration",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "android-gradle-flavors-keystore-signing": {
-    "description": "Java is a mature, strongly typed JVM language powering enterprise backends and distributed data systems. Modern Java pairs records and virtual threads with frameworks like Spring Boot for resilient microservices.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Dev.java — Official Java Tutorials",
-        "url": "https://dev.java/learn/"
-      },
-      {
-        "kind": "docs",
-        "title": "Spring Boot Reference Documentation",
-        "url": "https://docs.spring.io/spring-boot/index.html"
-      }
-    ]
-  },
-  "native-pods-cocoapods-management": {
-    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Kubernetes Official Concepts & Tutorials",
-        "url": "https://kubernetes.io/docs/concepts/"
-      },
-      {
-        "kind": "docs",
-        "title": "Helm Official Documentation",
-        "url": "https://helm.sh/docs/"
-      },
-      {
-        "kind": "docs",
-        "title": "Argo CD Documentation",
-        "url": "https://argo-cd.readthedocs.io/en/stable/"
-      }
-    ]
-  },
-  "sentry-bugsnag-crash-reporting": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
-      },
-      {
-        "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   }

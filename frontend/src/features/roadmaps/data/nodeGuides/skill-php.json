@@ -9,26 +9,6 @@
       }
     ]
   },
-  "static-analysis": {
-    "description": "Linters catch static bugs, hook misuse, and unsafe code patterns before runtime, while formatters enforce deterministic style automatically—eliminating style debates in pull requests.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "ESLint Documentation",
-        "url": "https://eslint.org/docs/latest/"
-      },
-      {
-        "kind": "official",
-        "title": "Prettier Documentation",
-        "url": "https://prettier.io/docs/en/"
-      },
-      {
-        "kind": "docs",
-        "title": "Biome Documentation",
-        "url": "https://biomejs.dev/guides/getting-started/"
-      }
-    ]
-  },
   "evolution-and-history": {
     "description": "",
     "resources": [
@@ -56,51 +36,6 @@
         "kind": "official",
         "title": "Prettier Documentation",
         "url": "https://prettier.io/docs/en/"
-      }
-    ]
-  },
-  "style-tools": {
-    "description": "Within PHP, Style Tools belongs to the Phase 1 — Find the detailed version of this roadmap along with other similar roadmaps area. Learn how Style Tools works in practice, when to apply it, and the edge cases or trade-offs to watch for in real PHP projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "SVPG — Silicon Valley Product Group Articles",
-        "url": "https://www.svpg.com/articles/"
-      },
-      {
-        "kind": "article",
-        "title": "Lenny's Newsletter — Product Guides",
-        "url": "https://www.lennysnewsletter.com/"
-      },
-      {
-        "kind": "official",
-        "title": "PHP Official Manual",
-        "url": "https://www.php.net/manual/en/"
-      },
-      {
-        "kind": "official",
-        "title": "Laravel Official Documentation",
-        "url": "https://laravel.com/docs"
-      }
-    ]
-  },
-  "arrow-functions": {
-    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Pandas Official Getting Started Tutorials",
-        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
-      },
-      {
-        "kind": "official",
-        "title": "dbt Developer Documentation",
-        "url": "https://docs.getdbt.com/docs/introduction"
-      },
-      {
-        "kind": "course",
-        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
-        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
       }
     ]
   },
@@ -156,26 +91,6 @@
         "kind": "article",
         "title": "Use The Index, Luke — Database Indexing & Performance",
         "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "state-management": {
-    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "course",
-        "title": "Full Stack Open — React & State Management (Free)",
-        "url": "https://fullstackopen.com/en/"
       }
     ]
   },
@@ -316,31 +231,6 @@
         "kind": "article",
         "title": "Intercom on Product Management",
         "url": "https://www.intercom.com/blog/product-management/"
-      }
-    ]
-  },
-  "system-design": {
-    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated System Design Roadmap",
-        "roadmapId": "skill-system-design"
-      },
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems Patterns",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },

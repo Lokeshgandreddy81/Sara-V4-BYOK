@@ -1,44 +1,4 @@
 {
-  "v-html-v-text": {
-    "description": "HTML (HyperText Markup Language) defines the semantic structure and accessible document tree of every web page. Using native landmarks, headings, labels, and form controls improves accessibility, keyboard navigation, and SEO automatically.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — HTML: HyperText Markup Language",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn HTML",
-        "url": "https://web.dev/learn/html"
-      },
-      {
-        "kind": "video",
-        "title": "Harvard CS50W — HTML & CSS Lecture",
-        "url": "https://cs50.harvard.edu/web/"
-      }
-    ]
-  },
-  "performance-tracing": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
-      },
-      {
-        "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
-      }
-    ]
-  },
   "lifecycle-hooks": {
     "description": "",
     "resources": [
@@ -46,26 +6,6 @@
         "kind": "course",
         "title": "Full Stack Open — React & State Management (Free)",
         "url": "https://fullstackopen.com/en/"
-      }
-    ]
-  },
-  "routing": {
-    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
-      {
-        "kind": "docs",
-        "title": "Wireshark Official User's Guide",
-        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
       }
     ]
   },
@@ -149,21 +89,6 @@
       }
     ]
   },
-  "apollo-client-graphql": {
-    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "GraphQL Official Learning Guide",
-        "url": "https://graphql.org/learn/"
-      },
-      {
-        "kind": "docs",
-        "title": "Apollo GraphQL Documentation",
-        "url": "https://www.apollographql.com/docs/"
-      }
-    ]
-  },
   "vitest": {
     "description": "",
     "resources": [
@@ -201,26 +126,6 @@
         "kind": "article",
         "title": "Testing Library — Guiding Principles",
         "url": "https://testing-library.com/docs/guiding-principles"
-      }
-    ]
-  },
-  "tailwind-css": {
-    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
-      },
-      {
-        "kind": "article",
-        "title": "CSS-Tricks — Complete Guide to Flexbox",
-        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
       }
     ]
   }

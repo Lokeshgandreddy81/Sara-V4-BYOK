@@ -164,26 +164,6 @@
       }
     ]
   },
-  "model-evaluation-tuning": {
-    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAI — Working with Evals Guide",
-        "url": "https://platform.openai.com/docs/guides/evals"
-      },
-      {
-        "kind": "official",
-        "title": "Langfuse Open-Source LLM Observability Docs",
-        "url": "https://langfuse.com/docs"
-      },
-      {
-        "kind": "docs",
-        "title": "RAGAS Evaluation Framework Docs",
-        "url": "https://docs.ragas.io/"
-      }
-    ]
-  },
   "gpu-hardware-acceleration-cuda": {
     "description": "",
     "resources": [
@@ -221,26 +201,6 @@
         "kind": "course",
         "title": "Hugging Face AI Agents Course (Free)",
         "url": "https://huggingface.co/learn/agents-course"
-      }
-    ]
-  },
-  "ai-agent-architectures-react-loops": {
-    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "course",
-        "title": "Full Stack Open — React & State Management (Free)",
-        "url": "https://fullstackopen.com/en/"
       }
     ]
   },
@@ -404,21 +364,6 @@
       }
     ]
   },
-  "docker-containerization-for-ml-services": {
-    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Docker Official Get Started Guide",
-        "url": "https://docs.docker.com/get-started/"
-      },
-      {
-        "kind": "docs",
-        "title": "Dockerfile Best Practices",
-        "url": "https://docs.docker.com/build/building/best-practices/"
-      }
-    ]
-  },
   "experiment-tracking-with-mlflow-w-b": {
     "description": "",
     "resources": [
@@ -431,26 +376,6 @@
         "kind": "course",
         "title": "DataTalks.Club — MLOps Zoomcamp (Free)",
         "url": "https://github.com/DataTalksClub/mlops-zoomcamp"
-      }
-    ]
-  },
-  "model-registries-semantic-versioning": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
       }
     ]
   },
@@ -551,46 +476,6 @@
         "kind": "course",
         "title": "DataTalks.Club — MLOps Zoomcamp (Free)",
         "url": "https://github.com/DataTalksClub/mlops-zoomcamp"
-      }
-    ]
-  },
-  "rapid-prototyping-uis-streamlit-gradio": {
-    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
-      },
-      {
-        "kind": "article",
-        "title": "Laws of UX — Psychology Principles for Designers",
-        "url": "https://lawsofux.com/"
-      }
-    ]
-  },
-  "automated-code-generation-unit-testing": {
-    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Vitest Official Guide",
-        "url": "https://vitest.dev/guide/"
-      },
-      {
-        "kind": "official",
-        "title": "Playwright Official Documentation",
-        "url": "https://playwright.dev/docs/intro"
-      },
-      {
-        "kind": "article",
-        "title": "Testing Library — Guiding Principles",
-        "url": "https://testing-library.com/docs/guiding-principles"
       }
     ]
   }

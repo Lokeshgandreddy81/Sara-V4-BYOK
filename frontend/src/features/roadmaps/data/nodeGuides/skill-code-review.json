@@ -59,46 +59,6 @@
       }
     ]
   },
-  "pre-commit-hooks-husky": {
-    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "course",
-        "title": "Full Stack Open — React & State Management (Free)",
-        "url": "https://fullstackopen.com/en/"
-      }
-    ]
-  },
-  "e2e-regression-testing": {
-    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Vitest Official Guide",
-        "url": "https://vitest.dev/guide/"
-      },
-      {
-        "kind": "official",
-        "title": "Playwright Official Documentation",
-        "url": "https://playwright.dev/docs/intro"
-      },
-      {
-        "kind": "article",
-        "title": "Testing Library — Guiding Principles",
-        "url": "https://testing-library.com/docs/guiding-principles"
-      }
-    ]
-  },
   "documentation": {
     "description": "",
     "resources": [
@@ -149,21 +109,6 @@
       }
     ]
   },
-  "interface-design-dx": {
-    "description": "Developer Relations bridges engineering teams and external developer communities through high-signal docs, sample apps, community programs, talks, and structured product feedback—driving measurable developer activation and friction reduction.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "DevRel Collective — Community Resources",
-        "url": "https://devrelcollective.fun/"
-      },
-      {
-        "kind": "article",
-        "title": "Mary Thengvall — Developer Relations Guides",
-        "url": "https://www.marythengvall.com/blog"
-      }
-    ]
-  },
   "error-schemas-idempotency": {
     "description": "",
     "resources": [
@@ -211,26 +156,6 @@
         "kind": "course",
         "title": "Learn Git Branching (Interactive)",
         "url": "https://learngitbranching.js.org/"
-      }
-    ]
-  },
-  "automated-security-sast-scanners": {
-    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   }

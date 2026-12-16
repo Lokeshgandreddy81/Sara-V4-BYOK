@@ -1,24 +1,4 @@
 {
-  "lazy-val-lazy-evaluation": {
-    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAI — Working with Evals Guide",
-        "url": "https://platform.openai.com/docs/guides/evals"
-      },
-      {
-        "kind": "official",
-        "title": "Langfuse Open-Source LLM Observability Docs",
-        "url": "https://langfuse.com/docs"
-      },
-      {
-        "kind": "docs",
-        "title": "RAGAS Evaluation Framework Docs",
-        "url": "https://docs.ragas.io/"
-      }
-    ]
-  },
   "futures-promises-reactive-systems": {
     "description": "",
     "resources": [
@@ -36,61 +16,6 @@
         "kind": "course",
         "title": "Eloquent JavaScript (Free Online Book)",
         "url": "https://eloquentjavascript.net/"
-      }
-    ]
-  },
-  "spark-dataframes-spark-sql": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "spark-structured-streaming": {
-    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Pandas Official Getting Started Tutorials",
-        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
-      },
-      {
-        "kind": "official",
-        "title": "dbt Developer Documentation",
-        "url": "https://docs.getdbt.com/docs/introduction"
-      },
-      {
-        "kind": "course",
-        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
-        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
-      }
-    ]
-  },
-  "delta-lake-kafka-integration": {
-    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Apache Kafka Documentation",
-        "url": "https://kafka.apache.org/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
       }
     ]
   }

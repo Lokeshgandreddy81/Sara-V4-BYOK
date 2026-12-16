@@ -59,41 +59,6 @@
       }
     ]
   },
-  "remote-proxy-caching-proxy": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Redis Official Documentation",
-        "url": "https://redis.io/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — HTTP Caching Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      }
-    ]
-  },
-  "payment-compression-routing-handlers": {
-    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
-      {
-        "kind": "docs",
-        "title": "Wireshark Official User's Guide",
-        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
-      }
-    ]
-  },
   "reliability-availability-sla-slo-sli": {
     "description": "",
     "resources": [
@@ -114,46 +79,6 @@
       }
     ]
   },
-  "circuit-breaker-retry-rate-limiting": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
-      }
-    ]
-  },
-  "testability-test-pyramid": {
-    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Vitest Official Guide",
-        "url": "https://vitest.dev/guide/"
-      },
-      {
-        "kind": "official",
-        "title": "Playwright Official Documentation",
-        "url": "https://playwright.dev/docs/intro"
-      },
-      {
-        "kind": "article",
-        "title": "Testing Library — Guiding Principles",
-        "url": "https://testing-library.com/docs/guiding-principles"
-      }
-    ]
-  },
   "security-defense-in-depth-zero-trust": {
     "description": "",
     "resources": [
@@ -171,56 +96,6 @@
         "kind": "course",
         "title": "PortSwigger Web Security Academy (Free Labs)",
         "url": "https://portswigger.net/web-security"
-      }
-    ]
-  },
-  "documentation-governance": {
-    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
-      },
-      {
-        "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
-      },
-      {
-        "kind": "docs",
-        "title": "Write the Docs — Documentation Guide",
-        "url": "https://www.writethedocs.org/guide/"
-      }
-    ]
-  },
-  "c4-model-context-container-component-code": {
-    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Docker Official Get Started Guide",
-        "url": "https://docs.docker.com/get-started/"
-      },
-      {
-        "kind": "docs",
-        "title": "Dockerfile Best Practices",
-        "url": "https://docs.docker.com/build/building/best-practices/"
-      }
-    ]
-  },
-  "canary-blue-green-deployment-strategies": {
-    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "GitHub Actions Documentation",
-        "url": "https://docs.github.com/en/actions"
-      },
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Continuous Integration & Delivery",
-        "url": "https://martinfowler.com/articles/continuousIntegration.html"
       }
     ]
   },

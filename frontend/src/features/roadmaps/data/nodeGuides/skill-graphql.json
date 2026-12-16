@@ -49,41 +49,6 @@
       }
     ]
   },
-  "schema-comments-docstrings-markdown": {
-    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
-      },
-      {
-        "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
-      },
-      {
-        "kind": "docs",
-        "title": "Write the Docs — Documentation Guide",
-        "url": "https://www.writethedocs.org/guide/"
-      }
-    ]
-  },
-  "event-driven-architecture-with-pubsub": {
-    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Apache Kafka Documentation",
-        "url": "https://kafka.apache.org/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
-      }
-    ]
-  },
   "scalability-infrastructure": {
     "description": "",
     "resources": [
@@ -164,41 +129,6 @@
       }
     ]
   },
-  "dataloader-with-sql-in-queries": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "dataloader-for-nosql-microservice-fan-out": {
-    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "MongoDB Official Documentation",
-        "url": "https://www.mongodb.com/docs/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS — What is NoSQL?",
-        "url": "https://aws.amazon.com/nosql/"
-      }
-    ]
-  },
   "federation-microservices": {
     "description": "",
     "resources": [
@@ -206,21 +136,6 @@
         "kind": "article",
         "title": "AWS Builders' Library — Distributed Systems Patterns",
         "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "rover-cli-apollo-router-rust-engine": {
-    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "The Rust Programming Language (Free Official Book)",
-        "url": "https://doc.rust-lang.org/book/"
-      },
-      {
-        "kind": "course",
-        "title": "Rustlings — Interactive Small Exercises",
-        "url": "https://github.com/rust-lang/rustlings"
       }
     ]
   },
@@ -266,21 +181,6 @@
         "kind": "docs",
         "title": "MDN — HTTP Caching Guide",
         "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      }
-    ]
-  },
-  "typescript-types-generation-from-schema": {
-    "description": "TypeScript adds structural static typing on top of JavaScript, catching contract mismatches, null-safety bugs, and broken refactors at compile time. Strict mode, discriminated unions, and generics make large codebases dramatically safer to evolve.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "TypeScript Handbook (Official Docs)",
-        "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
-      },
-      {
-        "kind": "course",
-        "title": "Total TypeScript — Beginners Tutorial (Free)",
-        "url": "https://www.totaltypescript.com/tutorials/beginners-typescript"
       }
     ]
   },

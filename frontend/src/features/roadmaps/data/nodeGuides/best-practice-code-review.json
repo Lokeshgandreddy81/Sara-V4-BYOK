@@ -59,36 +59,6 @@
       }
     ]
   },
-  "author-preparation": {
-    "description": "As part of Bite-Sized Diffs & PR Context in Code Review Best Practices, applying Author Preparation directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
-  "comprehensive-pr-description-context-why": {
-    "description": "As part of Bite-Sized Diffs & PR Context in Code Review Best Practices, applying Comprehensive PR description: Context & 'Why' directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
-  "include-visual-proof-ui-screenshots-recordings-or-api-curl": {
-    "description": "As part of Bite-Sized Diffs & PR Context in Code Review Best Practices, applying Include visual proof: UI screenshots, recordings, or API cURL directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
   "self-review-your-own-diff-before-requesting-review": {
     "description": "",
     "resources": [
@@ -109,16 +79,6 @@
       }
     ]
   },
-  "local-pre-commit": {
-    "description": "As part of Automated Quality & Pre-Commit Gates in Code Review Best Practices, applying Local & Pre-Commit directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
   "pre-commit-hooks-with-husky-and-lint-staged": {
     "description": "",
     "resources": [
@@ -126,31 +86,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      }
-    ]
-  },
-  "automate-code-formatting-with-prettier-biome": {
-    "description": "Linters catch static bugs, hook misuse, and unsafe code patterns before runtime, while formatters enforce deterministic style automatically—eliminating style debates in pull requests.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "ESLint Documentation",
-        "url": "https://eslint.org/docs/latest/"
-      },
-      {
-        "kind": "official",
-        "title": "Prettier Documentation",
-        "url": "https://prettier.io/docs/en/"
-      },
-      {
-        "kind": "docs",
-        "title": "Biome Documentation",
-        "url": "https://biomejs.dev/guides/getting-started/"
       }
     ]
   },
@@ -166,16 +101,6 @@
   },
   "ci-pipeline-gates": {
     "description": "",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
-  "block-pr-on-failing-unit-and-integration-tests": {
-    "description": "As part of Automated Quality & Pre-Commit Gates in Code Review Best Practices, applying Block PR on failing unit and integration tests directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
     "resources": [
       {
         "kind": "roadmap",
@@ -214,181 +139,6 @@
       }
     ]
   },
-  "review-intent-taxonomy": {
-    "description": "As part of Constructive Reviewing & Psychological Safety in Code Review Best Practices, applying Review Intent & Taxonomy directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
-  "review-for-architecture-intent-and-maintainability": {
-    "description": "As part of Constructive Reviewing & Psychological Safety in Code Review Best Practices, applying Review for architecture, intent, and maintainability directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
-  "distinguish-blocking-defects-from-subjective-preferences": {
-    "description": "As part of Constructive Reviewing & Psychological Safety in Code Review Best Practices, applying Distinguish blocking defects from subjective preferences directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
-  "adopt-conventional-comments-nit-suggestion-chore": {
-    "description": "As part of Constructive Reviewing & Psychological Safety in Code Review Best Practices, applying Adopt Conventional Comments (nit:, suggestion:, chore:) directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
-  "empathy-collaboration": {
-    "description": "As part of Constructive Reviewing & Psychological Safety in Code Review Best Practices, applying Empathy & Collaboration directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
-  "frame-feedback-as-questions-rather-than-demands": {
-    "description": "Engineering management multiplies team impact through clear technical direction, predictable delivery, hiring, and individual coaching. Balancing psychological safety with high engineering standards and sustainable pace builds durable teams.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "article",
-        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
-        "url": "https://lethain.com/"
-      },
-      {
-        "kind": "article",
-        "title": "DORA — DevOps Research & Engineering Metrics",
-        "url": "https://dora.dev/guides/"
-      },
-      {
-        "kind": "article",
-        "title": "Google re:Work — Guide to Effective Teams",
-        "url": "https://rework.withgoogle.com/"
-      }
-    ]
-  },
-  "offer-praise-and-recognize-elegant-solutions": {
-    "description": "As part of Constructive Reviewing & Psychological Safety in Code Review Best Practices, applying Offer praise and recognize elegant solutions directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
-  "hop-on-a-quick-huddle-if-review-exceeds-2-rounds": {
-    "description": "As part of Constructive Reviewing & Psychological Safety in Code Review Best Practices, applying Hop on a quick huddle if review exceeds 2 rounds directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
-  "defensive-verification-edge-case-auditing": {
-    "description": "As part of Verification, Security & Correctness in Code Review Best Practices, applying Defensive Verification & Edge Case Auditing directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
-  "correctness-robustness": {
-    "description": "As part of Defensive Verification & Edge Case Auditing in Code Review Best Practices, applying Correctness & Robustness directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
-  "verify-edge-cases-nullability-error-boundary-states": {
-    "description": "As part of Defensive Verification & Edge Case Auditing in Code Review Best Practices, applying Verify edge cases, nullability & error boundary states directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
-  "inspect-database-migrations-for-backward-compatibility": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "check-concurrency-race-conditions-idempotency": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
-      }
-    ]
-  },
   "security-observability": {
     "description": "",
     "resources": [
@@ -411,16 +161,6 @@
         "kind": "article",
         "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
         "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
-      }
-    ]
-  },
-  "security-review-injection-idor-bola-auth-checks": {
-    "description": "As part of Defensive Verification & Edge Case Auditing in Code Review Best Practices, applying Security review: Injection, IDOR / BOLA & auth checks directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
       }
     ]
   },
@@ -449,41 +189,6 @@
       }
     ]
   },
-  "validate-api-documentation-and-schema-synchronization": {
-    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
-      },
-      {
-        "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
-      },
-      {
-        "kind": "docs",
-        "title": "Write the Docs — Documentation Guide",
-        "url": "https://www.writethedocs.org/guide/"
-      }
-    ]
-  },
-  "prompt-slas-clean-branch-merging": {
-    "description": "As part of Turnaround SLA & Merge Hygiene in Code Review Best Practices, applying Prompt SLAs & Clean Branch Merging directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
   "turnaround-sla": {
     "description": "",
     "resources": [
@@ -496,56 +201,6 @@
   },
   "aim-for-first-pass-review-turnaround-under-24-hours": {
     "description": "",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
-  "prioritize-unblocking-team-prs-at-the-start-of-your-day": {
-    "description": "As part of Prompt SLAs & Clean Branch Merging in Code Review Best Practices, applying Prioritize unblocking team PRs at the start of your day directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
-  "fast-follow-up-prs-for-non-critical-improvements": {
-    "description": "As part of Prompt SLAs & Clean Branch Merging in Code Review Best Practices, applying Fast follow-up PRs for non-critical improvements directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
-  "repository-hygiene": {
-    "description": "As part of Prompt SLAs & Clean Branch Merging in Code Review Best Practices, applying Repository Hygiene directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
-  "clear-merge-strategies-squash-vs-semi-linear-rebase": {
-    "description": "As part of Prompt SLAs & Clean Branch Merging in Code Review Best Practices, applying Clear merge strategies: Squash vs Semi-linear Rebase directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Code Review Roadmap",
-        "roadmapId": "skill-code-review"
-      }
-    ]
-  },
-  "auto-delete-merged-feature-branches": {
-    "description": "As part of Prompt SLAs & Clean Branch Merging in Code Review Best Practices, applying Auto-delete merged feature branches directly supports keeping pull requests fast, constructive, thorough, and high-signal across engineering teams. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
     "resources": [
       {
         "kind": "roadmap",

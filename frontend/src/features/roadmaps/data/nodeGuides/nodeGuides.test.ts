@@ -20,6 +20,11 @@ const TEMPLATE_PATTERNS = [
   /is a key part of .{2,80}\. Study how/i,
   /Focus on understanding how it works under the hood/i,
   /is a foundational pillar in/i,
+  /^As part of .+ in .+, applying /i,
+  /is a core competency for/i,
+  /is an essential building block of/i,
+  /belongs to the Phase 1/i,
+  /find the detailed version of this roadmap/i,
 ];
 
 /** A link this widely reused inside one roadmap is a generic link, not a topic resource. */
@@ -53,6 +58,7 @@ test("every guide file belongs to a catalog roadmap and only keys real nodes", (
 });
 
 test("guide descriptions are topic-specific: no templates, no paragraph shared between nodes", () => {
+  const seenAcrossRoadmaps = new Map<string, string>();
   for (const roadmapId of guideFiles) {
     const seen = new Map<string, string>();
     for (const [nodeId, guide] of Object.entries(readGuides(roadmapId))) {
@@ -67,7 +73,10 @@ test("guide descriptions are topic-specific: no templates, no paragraph shared b
       }
       const previous = seen.get(description);
       assert.ok(!previous, `${roadmapId}/${nodeId} repeats the description of ${previous}`);
+      const otherRoadmap = seenAcrossRoadmaps.get(description);
+      assert.ok(!otherRoadmap, `${roadmapId}/${nodeId} repeats the description of ${otherRoadmap}`);
       seen.set(description, nodeId);
+      seenAcrossRoadmaps.set(description, `${roadmapId}/${nodeId}`);
     }
   }
 });

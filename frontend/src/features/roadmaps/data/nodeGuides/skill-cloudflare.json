@@ -19,101 +19,6 @@
       }
     ]
   },
-  "basic-command-line-knowledge": {
-    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Linux Journey (Free Interactive Guide)",
-        "url": "https://linuxjourney.com/"
-      },
-      {
-        "kind": "video",
-        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
-        "url": "https://missing.csail.mit.edu/"
-      }
-    ]
-  },
-  "http-and-web-protocols": {
-    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
-      {
-        "kind": "article",
-        "title": "web.dev — Introduction to HTTP/2",
-        "url": "https://web.dev/articles/performance-http2"
-      }
-    ]
-  },
-  "git-basics": {
-    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Git & GitHub Roadmap",
-        "roadmapId": "skill-git-github"
-      },
-      {
-        "kind": "official",
-        "title": "Pro Git Book (Free Official Book)",
-        "url": "https://git-scm.com/book/en/v2"
-      },
-      {
-        "kind": "course",
-        "title": "Learn Git Branching (Interactive)",
-        "url": "https://learngitbranching.js.org/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Requests & Collaboration",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "node-js-and-npm": {
-    "description": "JavaScript package managers resolve dependency graphs, enforce reproducible installs via lockfiles, and run workspace scripts. Choosing between npm, pnpm, yarn, and Bun balances speed, disk efficiency, monorepo ergonomics, and supply-chain safety.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "npm Documentation",
-        "url": "https://docs.npmjs.com/"
-      },
-      {
-        "kind": "official",
-        "title": "pnpm Documentation",
-        "url": "https://pnpm.io/motivation"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — Package Management Basics",
-        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Package_management"
-      }
-    ]
-  },
-  "typescript-fundamentals": {
-    "description": "TypeScript adds structural static typing on top of JavaScript, catching contract mismatches, null-safety bugs, and broken refactors at compile time. Strict mode, discriminated unions, and generics make large codebases dramatically safer to evolve.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "TypeScript Handbook (Official Docs)",
-        "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
-      },
-      {
-        "kind": "course",
-        "title": "Total TypeScript — Beginners Tutorial (Free)",
-        "url": "https://www.totaltypescript.com/tutorials/beginners-typescript"
-      }
-    ]
-  },
   "understand-serverless-architecture": {
     "description": "",
     "resources": [
@@ -209,21 +114,6 @@
       }
     ]
   },
-  "ci-cd-pipelines": {
-    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "GitHub Actions Documentation",
-        "url": "https://docs.github.com/en/actions"
-      },
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Continuous Integration & Delivery",
-        "url": "https://martinfowler.com/articles/continuousIntegration.html"
-      }
-    ]
-  },
   "caching-patterns": {
     "description": "",
     "resources": [
@@ -236,26 +126,6 @@
         "kind": "docs",
         "title": "MDN — HTTP Caching Guide",
         "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      }
-    ]
-  },
-  "eventual-consistency-model": {
-    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems Patterns",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -291,101 +161,6 @@
         "kind": "official",
         "title": "Microsoft Azure Architecture Center",
         "url": "https://learn.microsoft.com/en-us/azure/architecture/"
-      }
-    ]
-  },
-  "rate-limiting": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
-      }
-    ]
-  },
-  "state-management": {
-    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "course",
-        "title": "Full Stack Open — React & State Management (Free)",
-        "url": "https://fullstackopen.com/en/"
-      }
-    ]
-  },
-  "vector-embeddings": {
-    "description": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date knowledge by indexing chunked documents as embeddings and retrieving the most relevant passages at query time. High-accuracy RAG combines hybrid lexical+vector search, reranking, and citation checks.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Hugging Face — RAG & Embeddings Cookbook",
-        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
-      },
-      {
-        "kind": "docs",
-        "title": "Qdrant — Vector Search & RAG Documentation",
-        "url": "https://qdrant.tech/documentation/"
-      },
-      {
-        "kind": "article",
-        "title": "Anthropic — Contextual Retrieval",
-        "url": "https://www.anthropic.com/news/contextual-retrieval"
-      }
-    ]
-  },
-  "routing": {
-    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
-      {
-        "kind": "docs",
-        "title": "Wireshark Official User's Guide",
-        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
-      }
-    ]
-  },
-  "browser-rendering": {
-    "description": "Web browsers fetch HTML, CSS, and JavaScript, build DOM and CSSOM trees, compute layout geometry, and paint/composite layers onto the screen. Understanding the critical rendering path helps you avoid layout thrashing and ship smooth 60fps UIs.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "web.dev — How Browsers Work",
-        "url": "https://web.dev/articles/howbrowserswork"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — Populating the Page: How Browsers Work",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work"
       }
     ]
   },
@@ -426,26 +201,6 @@
         "kind": "course",
         "title": "PortSwigger Web Security Academy (Free Labs)",
         "url": "https://portswigger.net/web-security"
-      }
-    ]
-  },
-  "html-rewriting": {
-    "description": "HTML (HyperText Markup Language) defines the semantic structure and accessible document tree of every web page. Using native landmarks, headings, labels, and form controls improves accessibility, keyboard navigation, and SEO automatically.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — HTML: HyperText Markup Language",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn HTML",
-        "url": "https://web.dev/learn/html"
-      },
-      {
-        "kind": "video",
-        "title": "Harvard CS50W — HTML & CSS Lecture",
-        "url": "https://cs50.harvard.edu/web/"
       }
     ]
   },

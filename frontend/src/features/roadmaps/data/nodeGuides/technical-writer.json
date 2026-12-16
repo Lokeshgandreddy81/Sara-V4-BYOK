@@ -1,24 +1,4 @@
 {
-  "chunking-progressive-disclosure": {
-    "description": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date knowledge by indexing chunked documents as embeddings and retrieving the most relevant passages at query time. High-accuracy RAG combines hybrid lexical+vector search, reranking, and citation checks.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Hugging Face — RAG & Embeddings Cookbook",
-        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
-      },
-      {
-        "kind": "docs",
-        "title": "Qdrant — Vector Search & RAG Documentation",
-        "url": "https://qdrant.tech/documentation/"
-      },
-      {
-        "kind": "article",
-        "title": "Anthropic — Contextual Retrieval",
-        "url": "https://www.anthropic.com/news/contextual-retrieval"
-      }
-    ]
-  },
   "reader-personas-devs-sysadmins-end-users": {
     "description": "",
     "resources": [
@@ -49,26 +29,6 @@
       }
     ]
   },
-  "telemetry-search-log-analysis": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
-      },
-      {
-        "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
-      }
-    ]
-  },
   "information-architecture": {
     "description": "",
     "resources": [
@@ -76,66 +36,6 @@
         "kind": "article",
         "title": "Laws of UX — Psychology Principles for Designers",
         "url": "https://lawsofux.com/"
-      }
-    ]
-  },
-  "search-engine-optimization-seo-for-docs": {
-    "description": "Search Engine Optimization (SEO) and GEO align technical crawlability, Core Web Vitals performance, semantic HTML, Schema.org structured data, and genuinely helpful content so search engines and AI answer engines accurately index and surface your pages.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Search Central — SEO Starter Guide",
-        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
-      },
-      {
-        "kind": "docs",
-        "title": "Schema.org Structured Data Reference",
-        "url": "https://schema.org/docs/gs.html"
-      }
-    ]
-  },
-  "html5-semantic-tags-elements": {
-    "description": "HTML (HyperText Markup Language) defines the semantic structure and accessible document tree of every web page. Using native landmarks, headings, labels, and form controls improves accessibility, keyboard navigation, and SEO automatically.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — HTML: HyperText Markup Language",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn HTML",
-        "url": "https://web.dev/learn/html"
-      },
-      {
-        "kind": "video",
-        "title": "Harvard CS50W — HTML & CSS Lecture",
-        "url": "https://cs50.harvard.edu/web/"
-      }
-    ]
-  },
-  "css-basics-for-doc-styling": {
-    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
-      },
-      {
-        "kind": "article",
-        "title": "CSS-Tricks — Complete Guide to Flexbox",
-        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
       }
     ]
   },
@@ -174,61 +74,6 @@
       }
     ]
   },
-  "reading-code-snippets-javascript-python": {
-    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — JavaScript Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
-      },
-      {
-        "kind": "course",
-        "title": "JavaScript.info — The Modern JavaScript Tutorial",
-        "url": "https://javascript.info/"
-      },
-      {
-        "kind": "course",
-        "title": "Eloquent JavaScript (Free Online Book)",
-        "url": "https://eloquentjavascript.net/"
-      }
-    ]
-  },
-  "package-managers-npm-pip-cargo": {
-    "description": "JavaScript package managers resolve dependency graphs, enforce reproducible installs via lockfiles, and run workspace scripts. Choosing between npm, pnpm, yarn, and Bun balances speed, disk efficiency, monorepo ergonomics, and supply-chain safety.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "npm Documentation",
-        "url": "https://docs.npmjs.com/"
-      },
-      {
-        "kind": "official",
-        "title": "pnpm Documentation",
-        "url": "https://pnpm.io/motivation"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — Package Management Basics",
-        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Package_management"
-      }
-    ]
-  },
-  "docker-basics-for-running-local-services": {
-    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Docker Official Get Started Guide",
-        "url": "https://docs.docker.com/get-started/"
-      },
-      {
-        "kind": "docs",
-        "title": "Dockerfile Best Practices",
-        "url": "https://docs.docker.com/build/building/best-practices/"
-      }
-    ]
-  },
   "clean-terminal-ui-recording-asciinema-cleanshot": {
     "description": "",
     "resources": [
@@ -241,41 +86,6 @@
         "kind": "video",
         "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
         "url": "https://missing.csail.mit.edu/"
-      }
-    ]
-  },
-  "docusaurus-react-based": {
-    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "course",
-        "title": "Full Stack Open — React & State Management (Free)",
-        "url": "https://fullstackopen.com/en/"
-      }
-    ]
-  },
-  "vitepress-vue-based": {
-    "description": "Vue is a progressive JavaScript framework centered around reactive state, Single-File Components, and the Composition API. Paired with Nuxt for full-stack SSR and routing, it delivers a concise, high-ergonomics developer experience.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Vue.js Official Guide",
-        "url": "https://vuejs.org/guide/introduction.html"
-      },
-      {
-        "kind": "docs",
-        "title": "Nuxt Official Documentation",
-        "url": "https://nuxt.com/docs"
       }
     ]
   },
@@ -346,41 +156,6 @@
         "kind": "article",
         "title": "Real Python — Python Tutorials",
         "url": "https://realpython.com/"
-      }
-    ]
-  },
-  "doc-automation-ci-cd": {
-    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "GitHub Actions Documentation",
-        "url": "https://docs.github.com/en/actions"
-      },
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Continuous Integration & Delivery",
-        "url": "https://martinfowler.com/articles/continuousIntegration.html"
-      }
-    ]
-  },
-  "linters-quality-gates": {
-    "description": "Linters catch static bugs, hook misuse, and unsafe code patterns before runtime, while formatters enforce deterministic style automatically—eliminating style debates in pull requests.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "ESLint Documentation",
-        "url": "https://eslint.org/docs/latest/"
-      },
-      {
-        "kind": "official",
-        "title": "Prettier Documentation",
-        "url": "https://prettier.io/docs/en/"
-      },
-      {
-        "kind": "docs",
-        "title": "Biome Documentation",
-        "url": "https://biomejs.dev/guides/getting-started/"
       }
     ]
   },
@@ -461,21 +236,6 @@
         "kind": "article",
         "title": "JWT.io — Introduction to JSON Web Tokens",
         "url": "https://jwt.io/introduction"
-      }
-    ]
-  },
-  "graphql-documentation-schemas": {
-    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "GraphQL Official Learning Guide",
-        "url": "https://graphql.org/learn/"
-      },
-      {
-        "kind": "docs",
-        "title": "Apollo GraphQL Documentation",
-        "url": "https://www.apollographql.com/docs/"
       }
     ]
   },
@@ -566,26 +326,6 @@
         "kind": "article",
         "title": "Google re:Work — Guide to Effective Teams",
         "url": "https://rework.withgoogle.com/"
-      }
-    ]
-  },
-  "data-driven-content-optimization-roadmap": {
-    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "SVPG — Silicon Valley Product Group Articles",
-        "url": "https://www.svpg.com/articles/"
-      },
-      {
-        "kind": "article",
-        "title": "Lenny's Newsletter — Product Guides",
-        "url": "https://www.lennysnewsletter.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
       }
     ]
   }

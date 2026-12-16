@@ -1,39 +1,4 @@
 {
-  "ordering-pagination": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
-      }
-    ]
-  },
-  "rollup-and-cube": {
-    "description": "Module bundlers transform TypeScript, JSX, CSS, and ESM dependency graphs into optimized, code-split browser bundles. Vite pairs native ESM dev serving with fast production builds for instant local feedback and lean bundles.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Vite Official Guide",
-        "url": "https://vite.dev/guide/"
-      },
-      {
-        "kind": "docs",
-        "title": "esbuild Documentation",
-        "url": "https://esbuild.github.io/"
-      }
-    ]
-  },
   "relational-concepts-rdbms": {
     "description": "A relational database management system stores data as tables of rows and enforces relationships between them through keys, letting you query any combination of data declaratively with SQL. The engine, not your application, guarantees integrity rules and transactional consistency, which is why most business data still lives in an RDBMS.",
     "resources": [

@@ -44,46 +44,6 @@
       }
     ]
   },
-  "design-patterns": {
-    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems Patterns",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "package-managers": {
-    "description": "JavaScript package managers resolve dependency graphs, enforce reproducible installs via lockfiles, and run workspace scripts. Choosing between npm, pnpm, yarn, and Bun balances speed, disk efficiency, monorepo ergonomics, and supply-chain safety.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "npm Documentation",
-        "url": "https://docs.npmjs.com/"
-      },
-      {
-        "kind": "official",
-        "title": "pnpm Documentation",
-        "url": "https://pnpm.io/motivation"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — Package Management Basics",
-        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Package_management"
-      }
-    ]
-  },
   "protobuf": {
     "description": "",
     "resources": [

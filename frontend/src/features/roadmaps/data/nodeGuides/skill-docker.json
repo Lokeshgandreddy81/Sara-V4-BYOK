@@ -19,66 +19,6 @@
       }
     ]
   },
-  "memory-limits-and-oom-killer-triggers": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "docker-tag-semantic-versioning-registries": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
-      }
-    ]
-  },
-  "expose-documentation-vs-actual-port-binding": {
-    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
-      },
-      {
-        "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
-      },
-      {
-        "kind": "docs",
-        "title": "Write the Docs — Documentation Guide",
-        "url": "https://www.writethedocs.org/guide/"
-      }
-    ]
-  },
   "user-switching-away-from-root": {
     "description": "",
     "resources": [
@@ -96,26 +36,6 @@
         "kind": "docs",
         "title": "Wireshark Official User's Guide",
         "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
-      }
-    ]
-  },
-  "from-scratch-statically-compiled-go-rust": {
-    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "A Tour of Go (Interactive Official Tutorial)",
-        "url": "https://go.dev/tour/welcome/1"
-      },
-      {
-        "kind": "docs",
-        "title": "Effective Go",
-        "url": "https://go.dev/doc/effective_go"
-      },
-      {
-        "kind": "article",
-        "title": "Go by Example",
-        "url": "https://gobyexample.com/"
       }
     ]
   },
@@ -146,46 +66,6 @@
         "kind": "docs",
         "title": "MDN — HTTP Caching Guide",
         "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      }
-    ]
-  },
-  "dockerignore-rules-git-node-modules-logs": {
-    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Pro Git Book (Free Official Book)",
-        "url": "https://git-scm.com/book/en/v2"
-      },
-      {
-        "kind": "course",
-        "title": "Learn Git Branching (Interactive)",
-        "url": "https://learngitbranching.js.org/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Requests & Collaboration",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "overlay-network-multi-host-swarm-k8s-clusters": {
-    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Kubernetes Official Concepts & Tutorials",
-        "url": "https://kubernetes.io/docs/concepts/"
-      },
-      {
-        "kind": "docs",
-        "title": "Helm Official Documentation",
-        "url": "https://helm.sh/docs/"
-      },
-      {
-        "kind": "docs",
-        "title": "Argo CD Documentation",
-        "url": "https://argo-cd.readthedocs.io/en/stable/"
       }
     ]
   },
@@ -261,26 +141,6 @@
         "kind": "docs",
         "title": "OWASP Cheat Sheet Series",
         "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
-      }
-    ]
-  },
-  "preventing-privilege-escalation-security-opt-no-new-privileges": {
-    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "MITRE ATT&CK Knowledge Base",
-        "url": "https://attack.mitre.org/"
-      },
-      {
-        "kind": "official",
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
       },
       {
         "kind": "course",

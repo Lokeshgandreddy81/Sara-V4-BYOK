@@ -19,66 +19,6 @@
       }
     ]
   },
-  "fine-tuning-vs-prompt-engg": {
-    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "PyTorch Official Tutorials",
-        "url": "https://pytorch.org/tutorials/"
-      },
-      {
-        "kind": "video",
-        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
-        "url": "https://course.fast.ai/"
-      },
-      {
-        "kind": "course",
-        "title": "Stanford CS231n Deep Learning Notes",
-        "url": "https://cs231n.github.io/"
-      }
-    ]
-  },
-  "rag": {
-    "description": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date knowledge by indexing chunked documents as embeddings and retrieving the most relevant passages at query time. High-accuracy RAG combines hybrid lexical+vector search, reranking, and citation checks.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Hugging Face — RAG & Embeddings Cookbook",
-        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
-      },
-      {
-        "kind": "docs",
-        "title": "Qdrant — Vector Search & RAG Documentation",
-        "url": "https://qdrant.tech/documentation/"
-      },
-      {
-        "kind": "article",
-        "title": "Anthropic — Contextual Retrieval",
-        "url": "https://www.anthropic.com/news/contextual-retrieval"
-      }
-    ]
-  },
-  "react-prompting": {
-    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "course",
-        "title": "Full Stack Open — React & State Management (Free)",
-        "url": "https://fullstackopen.com/en/"
-      }
-    ]
-  },
   "ai-engineer-roadmap": {
     "description": "",
     "resources": [
@@ -96,31 +36,6 @@
         "kind": "article",
         "title": "Intercom on Product Management",
         "url": "https://www.intercom.com/blog/product-management/"
-      }
-    ]
-  },
-  "ai-agents-roadmap": {
-    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AI Agents Roadmap",
-        "roadmapId": "skill-ai-agents"
-      },
-      {
-        "kind": "article",
-        "title": "Anthropic — Building Effective Agents",
-        "url": "https://www.anthropic.com/engineering/building-effective-agents"
-      },
-      {
-        "kind": "official",
-        "title": "Model Context Protocol (MCP) Official Docs",
-        "url": "https://modelcontextprotocol.io/introduction"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face AI Agents Course (Free)",
-        "url": "https://huggingface.co/learn/agents-course"
       }
     ]
   }

@@ -9,31 +9,6 @@
       }
     ]
   },
-  "postgresql": {
-    "description": "PostgreSQL is an advanced open-source relational database prized for strict ACID guarantees, MVCC concurrency, rich indexing (B-Tree, GIN, GiST, BRIN), JSONB, and extensibility. Mastering query plans (`EXPLAIN ANALYZE`), vacuuming, WAL, and connection pooling is critical at scale.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated PostgreSQL Roadmap",
-        "roadmapId": "postgresql"
-      },
-      {
-        "kind": "official",
-        "title": "PostgreSQL Official Documentation",
-        "url": "https://www.postgresql.org/docs/current/"
-      },
-      {
-        "kind": "course",
-        "title": "PostgreSQL Tutorial (Free)",
-        "url": "https://www.postgresqltutorial.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — SQL Indexing Guide",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
   "pick-a-programming-language": {
     "description": "",
     "resources": [
@@ -104,26 +79,6 @@
       }
     ]
   },
-  "consuming-rest-apis-requests-library": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
-      }
-    ]
-  },
   "python-plotting-libraries": {
     "description": "",
     "resources": [
@@ -141,46 +96,6 @@
         "kind": "article",
         "title": "Real Python — Python Tutorials",
         "url": "https://realpython.com/"
-      }
-    ]
-  },
-  "color-theory-palettes-contrast": {
-    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
-      },
-      {
-        "kind": "article",
-        "title": "Laws of UX — Psychology Principles for Designers",
-        "url": "https://lawsofux.com/"
-      }
-    ]
-  },
-  "accessibility-clear-executive-takeaways": {
-    "description": "Accessibility ensures people using screen readers, keyboards, voice control, or assistive displays can perceive and operate every workflow. Build on semantic HTML, visible focus indicators, strong color contrast, and WCAG 2.1 AA audits.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "web.dev — Learn Accessibility",
-        "url": "https://web.dev/learn/accessibility"
-      },
-      {
-        "kind": "official",
-        "title": "W3C WAI — Accessibility Fundamentals",
-        "url": "https://www.w3.org/WAI/fundamentals/"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — Accessibility Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
       }
     ]
   },
@@ -211,41 +126,6 @@
         "kind": "docs",
         "title": "Write the Docs — Documentation Guide",
         "url": "https://www.writethedocs.org/guide/"
-      }
-    ]
-  },
-  "hosting-public-dashboards-tableau-public-streamlit": {
-    "description": "Web hosting provides the compute, storage, and networking required to serve web apps and assets, while Content Delivery Networks (CDNs) cache content at edge nodes close to users to cut latency and absorb traffic spikes.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "MDN — Publishing Your Website & Hosting Basics",
-        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is a CDN?",
-        "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
-      }
-    ]
-  },
-  "model-evaluation-r-rmse-precision-recall": {
-    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAI — Working with Evals Guide",
-        "url": "https://platform.openai.com/docs/guides/evals"
-      },
-      {
-        "kind": "official",
-        "title": "Langfuse Open-Source LLM Observability Docs",
-        "url": "https://langfuse.com/docs"
-      },
-      {
-        "kind": "docs",
-        "title": "RAGAS Evaluation Framework Docs",
-        "url": "https://docs.ragas.io/"
       }
     ]
   },

@@ -1,24 +1,4 @@
 {
-  "introduction": {
-    "description": "Introduction is a core competency for a Inference Engineer, directly supporting maximizing model throughput, GPU utilization, and tail-latency efficiency in production serving stacks. Start by learning the mental model behind Introduction, then practice applying it on a small end-to-end project.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "vLLM Documentation — High-Throughput Inference",
-        "url": "https://docs.vllm.ai/en/latest/"
-      },
-      {
-        "kind": "article",
-        "title": "Hugging Face — LLM Optimization & Serving Guides",
-        "url": "https://huggingface.co/docs/transformers/llm_optims"
-      },
-      {
-        "kind": "article",
-        "title": "NVIDIA — Mastering LLM Inference Optimization",
-        "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/"
-      }
-    ]
-  },
   "neural-networks": {
     "description": "",
     "resources": [
@@ -29,26 +9,6 @@
       }
     ]
   },
-  "end-to-end-metrics": {
-    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Vitest Official Guide",
-        "url": "https://vitest.dev/guide/"
-      },
-      {
-        "kind": "official",
-        "title": "Playwright Official Documentation",
-        "url": "https://playwright.dev/docs/intro"
-      },
-      {
-        "kind": "article",
-        "title": "Testing Library — Guiding Principles",
-        "url": "https://testing-library.com/docs/guiding-principles"
-      }
-    ]
-  },
   "diffusion-models": {
     "description": "",
     "resources": [
@@ -56,26 +16,6 @@
         "kind": "course",
         "title": "Stanford CS231n Deep Learning Notes",
         "url": "https://cs231n.github.io/"
-      }
-    ]
-  },
-  "model-evaluation": {
-    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAI — Working with Evals Guide",
-        "url": "https://platform.openai.com/docs/guides/evals"
-      },
-      {
-        "kind": "official",
-        "title": "Langfuse Open-Source LLM Observability Docs",
-        "url": "https://langfuse.com/docs"
-      },
-      {
-        "kind": "docs",
-        "title": "RAGAS Evaluation Framework Docs",
-        "url": "https://docs.ragas.io/"
       }
     ]
   },
@@ -96,41 +36,6 @@
         "kind": "course",
         "title": "Stanford CS231n Deep Learning Notes",
         "url": "https://cs231n.github.io/"
-      }
-    ]
-  },
-  "locust": {
-    "description": "Performance and load testing measure latency percentiles (p50/p95/p99), throughput, and browser rendering vitals (LCP, INP, CLS) under realistic traffic so bottlenecks are caught before production spikes.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring & Performance",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
-      }
-    ]
-  },
-  "structured-outputs": {
-    "description": "Prompt and context engineering guide model behavior through clear system instructions, schemas, tool definitions, and concise retrieved context. Combining structured JSON outputs, tool calling, and automated evals turns fragile prompts into reliable software.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering Guide",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "Anthropic — Prompt Engineering Guide",
-        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
-      },
-      {
-        "kind": "docs",
-        "title": "Google Gemini API — Prompt Design Strategies",
-        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
       }
     ]
   },
@@ -244,21 +149,6 @@
       }
     ]
   },
-  "containerization": {
-    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Docker Official Get Started Guide",
-        "url": "https://docs.docker.com/get-started/"
-      },
-      {
-        "kind": "docs",
-        "title": "Dockerfile Best Practices",
-        "url": "https://docs.docker.com/build/building/best-practices/"
-      }
-    ]
-  },
   "dependency-management": {
     "description": "",
     "resources": [
@@ -309,21 +199,6 @@
       }
     ]
   },
-  "geo-aware-load-balancing": {
-    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "NGINX Beginner's Guide & Docs",
-        "url": "https://nginx.org/en/docs/beginners_guide.html"
-      },
-      {
-        "kind": "docs",
-        "title": "Caddy Official Documentation",
-        "url": "https://caddyserver.com/docs/"
-      }
-    ]
-  },
   "lora-aware-routing": {
     "description": "",
     "resources": [
@@ -341,41 +216,6 @@
         "kind": "docs",
         "title": "Wireshark Official User's Guide",
         "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
-      }
-    ]
-  },
-  "zero-downtime-deplo": {
-    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "GitHub Actions Documentation",
-        "url": "https://docs.github.com/en/actions"
-      },
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Continuous Integration & Delivery",
-        "url": "https://martinfowler.com/articles/continuousIntegration.html"
-      }
-    ]
-  },
-  "observability": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
-      },
-      {
-        "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   }

@@ -1,24 +1,4 @@
 {
-  "cryptographic-hashing-sha-1-sha-256": {
-    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
-      }
-    ]
-  },
   "ssh-keys-vs-personal-access-tokens-pat": {
     "description": "",
     "resources": [
@@ -64,26 +44,6 @@
       }
     ]
   },
-  "release-branching-semantic-tags": {
-    "description": "HTML (HyperText Markup Language) defines the semantic structure and accessible document tree of every web page. Using native landmarks, headings, labels, and form controls improves accessibility, keyboard navigation, and SEO automatically.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — HTML: HyperText Markup Language",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn HTML",
-        "url": "https://web.dev/learn/html"
-      },
-      {
-        "kind": "video",
-        "title": "Harvard CS50W — HTML & CSS Lecture",
-        "url": "https://cs50.harvard.edu/web/"
-      }
-    ]
-  },
   "hooks-internals": {
     "description": "",
     "resources": [
@@ -124,26 +84,6 @@
       }
     ]
   },
-  "triggers-push-pull-request-workflow-dispatch": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
   "ci-cd-automation": {
     "description": "",
     "resources": [
@@ -159,26 +99,6 @@
       }
     ]
   },
-  "matrix-builds-multiple-os-language-versions": {
-    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
-    "resources": [
-      {
-        "kind": "video",
-        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
-        "url": "https://www.3blue1brown.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Khan Academy — Statistics and Probability (Free)",
-        "url": "https://www.khanacademy.org/math/statistics-probability"
-      },
-      {
-        "kind": "course",
-        "title": "Seeing Theory — Visual Probability & Statistics",
-        "url": "https://seeing-theory.brown.edu/"
-      }
-    ]
-  },
   "automated-linting-testing-and-continuous-delivery": {
     "description": "",
     "resources": [
@@ -191,26 +111,6 @@
         "kind": "article",
         "title": "Martin Fowler — Continuous Integration & Delivery",
         "url": "https://martinfowler.com/articles/continuousIntegration.html"
-      }
-    ]
-  },
-  "semantic-versioning-semver-major-minor-patch": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
       }
     ]
   }

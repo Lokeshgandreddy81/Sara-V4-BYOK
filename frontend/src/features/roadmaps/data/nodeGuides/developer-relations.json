@@ -1,64 +1,4 @@
 {
-  "devrel-personas-roles": {
-    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
-      },
-      {
-        "kind": "article",
-        "title": "Laws of UX — Psychology Principles for Designers",
-        "url": "https://lawsofux.com/"
-      }
-    ]
-  },
-  "idempotency-clear-http-status-codes-intuitive-error-messages": {
-    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
-      {
-        "kind": "article",
-        "title": "web.dev — Introduction to HTTP/2",
-        "url": "https://web.dev/articles/performance-http2"
-      }
-    ]
-  },
-  "multi-language-sdk-generation-openapi-fern-speakeasy": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
-      }
-    ]
-  },
   "cli-tools-modern-terminal-user-experience": {
     "description": "",
     "resources": [
@@ -71,26 +11,6 @@
         "kind": "video",
         "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
         "url": "https://missing.csail.mit.edu/"
-      }
-    ]
-  },
-  "technical-seo-keyword-intent-for-developer-queries": {
-    "description": "Search Engine Optimization (SEO) and GEO align technical crawlability, Core Web Vitals performance, semantic HTML, Schema.org structured data, and genuinely helpful content so search engines and AI answer engines accurately index and surface your pages.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Search Central — SEO Starter Guide",
-        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
-      },
-      {
-        "kind": "docs",
-        "title": "Schema.org Structured Data Reference",
-        "url": "https://schema.org/docs/gs.html"
       }
     ]
   },
@@ -149,26 +69,6 @@
       }
     ]
   },
-  "project-showcases-transparent-prize-distributions": {
-    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
-    "resources": [
-      {
-        "kind": "video",
-        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
-        "url": "https://www.3blue1brown.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Khan Academy — Statistics and Probability (Free)",
-        "url": "https://www.khanacademy.org/math/statistics-probability"
-      },
-      {
-        "kind": "course",
-        "title": "Seeing Theory — Visual Probability & Statistics",
-        "url": "https://seeing-theory.brown.edu/"
-      }
-    ]
-  },
   "venue-logistics-local-community-co-hosting": {
     "description": "",
     "resources": [
@@ -181,26 +81,6 @@
         "kind": "article",
         "title": "Cloudflare — What is a CDN?",
         "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
-      }
-    ]
-  },
-  "technical-keynote-storytelling-arcs-narrative-tension": {
-    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Microsoft Learn — Power BI Documentation",
-        "url": "https://learn.microsoft.com/en-us/power-bi/"
-      },
-      {
-        "kind": "docs",
-        "title": "dbt — Analytics Engineering & Dimensional Modeling",
-        "url": "https://docs.getdbt.com/guides"
-      },
-      {
-        "kind": "course",
-        "title": "Mode — SQL & BI Analytics Tutorials",
-        "url": "https://mode.com/sql-tutorial/"
       }
     ]
   },
@@ -241,21 +121,6 @@
         "kind": "article",
         "title": "Intercom on Product Management",
         "url": "https://www.intercom.com/blog/product-management/"
-      }
-    ]
-  },
-  "open-source-licensing-mit-apache-2-0-bsd": {
-    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "NGINX Beginner's Guide & Docs",
-        "url": "https://nginx.org/en/docs/beginners_guide.html"
-      },
-      {
-        "kind": "docs",
-        "title": "Caddy Official Documentation",
-        "url": "https://caddyserver.com/docs/"
       }
     ]
   },

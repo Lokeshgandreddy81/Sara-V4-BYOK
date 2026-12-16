@@ -1,24 +1,4 @@
 {
-  "explain-api-explain-for-score-breakdown": {
-    "description": "PostgreSQL is an advanced open-source relational database prized for strict ACID guarantees, MVCC concurrency, rich indexing (B-Tree, GIN, GiST, BRIN), JSONB, and extensibility. Mastering query plans (`EXPLAIN ANALYZE`), vacuuming, WAL, and connection pooling is critical at scale.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "PostgreSQL Official Documentation",
-        "url": "https://www.postgresql.org/docs/current/"
-      },
-      {
-        "kind": "course",
-        "title": "PostgreSQL Tutorial (Free)",
-        "url": "https://www.postgresqltutorial.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — SQL Indexing Guide",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
   "advanced-queries-pagination": {
     "description": "",
     "resources": [
@@ -56,26 +36,6 @@
         "kind": "article",
         "title": "Google Cloud API Design Guide",
         "url": "https://cloud.google.com/apis/design"
-      }
-    ]
-  },
-  "int8-scalar-quantization-byte-vectors-for-memory-compression": {
-    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
-    "resources": [
-      {
-        "kind": "video",
-        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
-        "url": "https://www.3blue1brown.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Khan Academy — Statistics and Probability (Free)",
-        "url": "https://www.khanacademy.org/math/statistics-probability"
-      },
-      {
-        "kind": "course",
-        "title": "Seeing Theory — Visual Probability & Statistics",
-        "url": "https://seeing-theory.brown.edu/"
       }
     ]
   },
@@ -166,41 +126,6 @@
         "kind": "article",
         "title": "Anthropic — Contextual Retrieval",
         "url": "https://www.anthropic.com/news/contextual-retrieval"
-      }
-    ]
-  },
-  "jvm-heap-sizing-set-heap-30gb-to-keep-compressed-oops-active": {
-    "description": "Java is a mature, strongly typed JVM language powering enterprise backends and distributed data systems. Modern Java pairs records and virtual threads with frameworks like Spring Boot for resilient microservices.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Dev.java — Official Java Tutorials",
-        "url": "https://dev.java/learn/"
-      },
-      {
-        "kind": "docs",
-        "title": "Spring Boot Reference Documentation",
-        "url": "https://docs.spring.io/spring-boot/index.html"
-      }
-    ]
-  },
-  "snapshot-repositories-aws-s3-google-cloud-storage-shared-nfs": {
-    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
       }
     ]
   }

@@ -1,19 +1,4 @@
 {
-  "memory-contiguity-cpu-caching": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Redis Official Documentation",
-        "url": "https://redis.io/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — HTTP Caching Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      }
-    ]
-  },
   "big-o-notation": {
     "description": "Big-O notation characterizes how an algorithm's runtime or memory usage scales as input size grows toward infinity, abstracting away hardware speeds and constant factors. Mastering asymptotic notation lets you compare competing algorithms objectively before writing a single line of production code.",
     "resources": [

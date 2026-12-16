@@ -39,26 +39,6 @@
       }
     ]
   },
-  "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
-    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "SVPG — Silicon Valley Product Group Articles",
-        "url": "https://www.svpg.com/articles/"
-      },
-      {
-        "kind": "article",
-        "title": "Lenny's Newsletter — Product Guides",
-        "url": "https://www.lennysnewsletter.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
-      }
-    ]
-  },
   "routing": {
     "description": "",
     "resources": [
@@ -154,26 +134,6 @@
       }
     ]
   },
-  "typescript": {
-    "description": "TypeScript adds structural static typing on top of JavaScript, catching contract mismatches, null-safety bugs, and broken refactors at compile time. Strict mode, discriminated unions, and generics make large codebases dramatically safer to evolve.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated TypeScript Roadmap",
-        "roadmapId": "skill-typescript"
-      },
-      {
-        "kind": "official",
-        "title": "TypeScript Handbook (Official Docs)",
-        "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
-      },
-      {
-        "kind": "course",
-        "title": "Total TypeScript — Beginners Tutorial (Free)",
-        "url": "https://www.totaltypescript.com/tutorials/beginners-typescript"
-      }
-    ]
-  },
   "eslint": {
     "description": "",
     "resources": [
@@ -211,46 +171,6 @@
         "kind": "docs",
         "title": "Biome Documentation",
         "url": "https://biomejs.dev/guides/getting-started/"
-      }
-    ]
-  },
-  "opentelemetry": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
-      },
-      {
-        "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
-      }
-    ]
-  },
-  "markdown-and-mdx": {
-    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
-      },
-      {
-        "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
-      },
-      {
-        "kind": "docs",
-        "title": "Write the Docs — Documentation Guide",
-        "url": "https://www.writethedocs.org/guide/"
       }
     ]
   },
@@ -301,21 +221,6 @@
         "kind": "docs",
         "title": "Express.js Guide",
         "url": "https://expressjs.com/en/guide/routing.html"
-      }
-    ]
-  },
-  "docker-container": {
-    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Docker Official Get Started Guide",
-        "url": "https://docs.docker.com/get-started/"
-      },
-      {
-        "kind": "docs",
-        "title": "Dockerfile Best Practices",
-        "url": "https://docs.docker.com/build/building/best-practices/"
       }
     ]
   },

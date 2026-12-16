@@ -1,49 +1,4 @@
 {
-  "introduction": {
-    "description": "Introduction is a core competency for a Machine Learning Engineer, directly supporting formulating ML problems, engineering leakage-free features, training strong models, and validating generalization. Start by learning the mental model behind Introduction, then practice applying it on a small end-to-end project.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Google Machine Learning Crash Course (Free)",
-        "url": "https://developers.google.com/machine-learning/crash-course"
-      },
-      {
-        "kind": "official",
-        "title": "scikit-learn User Guide",
-        "url": "https://scikit-learn.org/stable/user_guide.html"
-      },
-      {
-        "kind": "video",
-        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
-        "url": "https://course.fast.ai/"
-      }
-    ]
-  },
-  "python": {
-    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Python Roadmap",
-        "roadmapId": "skill-python"
-      },
-      {
-        "kind": "official",
-        "title": "Python Official Tutorial & Docs",
-        "url": "https://docs.python.org/3/tutorial/"
-      },
-      {
-        "kind": "video",
-        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
-        "url": "https://cs50.harvard.edu/python/"
-      },
-      {
-        "kind": "article",
-        "title": "Real Python — Python Tutorials",
-        "url": "https://realpython.com/"
-      }
-    ]
-  },
   "data-structures": {
     "description": "",
     "resources": [
@@ -74,46 +29,6 @@
       }
     ]
   },
-  "internet": {
-    "description": "The internet is a global network of interconnected computers communicating via standardized packet-switching protocols (TCP/IP). Understanding how packets route across ISPs, routers, DNS resolvers, and origin servers gives you a reliable mental model for debugging latency, outages, and security.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "MDN — How does the Internet work?",
-        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning — What is the Internet?",
-        "url": "https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/"
-      },
-      {
-        "kind": "video",
-        "title": "CS50 — Web Programming Lectures (Harvard)",
-        "url": "https://cs50.harvard.edu/web/"
-      }
-    ]
-  },
-  "excel": {
-    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Microsoft Learn — Power BI Documentation",
-        "url": "https://learn.microsoft.com/en-us/power-bi/"
-      },
-      {
-        "kind": "docs",
-        "title": "dbt — Analytics Engineering & Dimensional Modeling",
-        "url": "https://docs.getdbt.com/guides"
-      },
-      {
-        "kind": "course",
-        "title": "Mode — SQL & BI Analytics Tutorials",
-        "url": "https://mode.com/sql-tutorial/"
-      }
-    ]
-  },
   "feature-scaling-normalization": {
     "description": "",
     "resources": [
@@ -134,26 +49,6 @@
       }
     ]
   },
-  "what-is-model-evaluation": {
-    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAI — Working with Evals Guide",
-        "url": "https://platform.openai.com/docs/guides/evals"
-      },
-      {
-        "kind": "official",
-        "title": "Langfuse Open-Source LLM Observability Docs",
-        "url": "https://langfuse.com/docs"
-      },
-      {
-        "kind": "docs",
-        "title": "RAGAS Evaluation Framework Docs",
-        "url": "https://docs.ragas.io/"
-      }
-    ]
-  },
   "why-is-it-important": {
     "description": "",
     "resources": [
@@ -166,26 +61,6 @@
         "kind": "official",
         "title": "Langfuse Open-Source LLM Observability Docs",
         "url": "https://langfuse.com/docs"
-      }
-    ]
-  },
-  "embeddings": {
-    "description": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date knowledge by indexing chunked documents as embeddings and retrieving the most relevant passages at query time. High-accuracy RAG combines hybrid lexical+vector search, reranking, and citation checks.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Hugging Face — RAG & Embeddings Cookbook",
-        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
-      },
-      {
-        "kind": "docs",
-        "title": "Qdrant — Vector Search & RAG Documentation",
-        "url": "https://qdrant.tech/documentation/"
-      },
-      {
-        "kind": "article",
-        "title": "Anthropic — Contextual Retrieval",
-        "url": "https://www.anthropic.com/news/contextual-retrieval"
       }
     ]
   }

@@ -9,86 +9,6 @@
       }
     ]
   },
-  "javascript": {
-    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated JavaScript Roadmap",
-        "roadmapId": "skill-javascript"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — JavaScript Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
-      },
-      {
-        "kind": "course",
-        "title": "JavaScript.info — The Modern JavaScript Tutorial",
-        "url": "https://javascript.info/"
-      },
-      {
-        "kind": "course",
-        "title": "Eloquent JavaScript (Free Online Book)",
-        "url": "https://eloquentjavascript.net/"
-      }
-    ]
-  },
-  "kafka": {
-    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Apache Kafka Documentation",
-        "url": "https://kafka.apache.org/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
-      }
-    ]
-  },
-  "spark": {
-    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Pandas Official Getting Started Tutorials",
-        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
-      },
-      {
-        "kind": "official",
-        "title": "dbt Developer Documentation",
-        "url": "https://docs.getdbt.com/docs/introduction"
-      },
-      {
-        "kind": "course",
-        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
-        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
-      }
-    ]
-  },
-  "kerberos-authentication": {
-    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-      },
-      {
-        "kind": "article",
-        "title": "JWT.io — Introduction to JSON Web Tokens",
-        "url": "https://jwt.io/introduction"
-      }
-    ]
-  },
   "encryption": {
     "description": "",
     "resources": [
@@ -109,21 +29,6 @@
       }
     ]
   },
-  "for-ecosystem-and-more-check-these-other-tracks-involving-graphql": {
-    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "GraphQL Official Learning Guide",
-        "url": "https://graphql.org/learn/"
-      },
-      {
-        "kind": "docs",
-        "title": "Apollo GraphQL Documentation",
-        "url": "https://www.apollographql.com/docs/"
-      }
-    ]
-  },
   "frontend-roadmap": {
     "description": "",
     "resources": [
@@ -131,26 +36,6 @@
         "kind": "article",
         "title": "Intercom on Product Management",
         "url": "https://www.intercom.com/blog/product-management/"
-      }
-    ]
-  },
-  "encryption-at-rest": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
       }
     ]
   },

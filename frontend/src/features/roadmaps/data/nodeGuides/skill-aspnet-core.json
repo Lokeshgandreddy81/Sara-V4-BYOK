@@ -9,41 +9,6 @@
       }
     ]
   },
-  "http-https-protocol": {
-    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
-      {
-        "kind": "article",
-        "title": "web.dev — Introduction to HTTP/2",
-        "url": "https://web.dev/articles/performance-http2"
-      }
-    ]
-  },
-  "database-fundamentals": {
-    "description": "Database Fundamentals is an essential building block of ASP.NET Core. Build solid intuition for how Database Fundamentals works under real workloads, then reinforce it by writing small, testable examples.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Microsoft Learn — ASP.NET Core Docs",
-        "url": "https://learn.microsoft.com/en-us/aspnet/core/"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Learn — C# Guide",
-        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/"
-      }
-    ]
-  },
   "rest": {
     "description": "",
     "resources": [
@@ -86,31 +51,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Redis Roadmap",
         "roadmapId": "skill-redis"
-      }
-    ]
-  },
-  "postgresql": {
-    "description": "PostgreSQL is an advanced open-source relational database prized for strict ACID guarantees, MVCC concurrency, rich indexing (B-Tree, GIN, GiST, BRIN), JSONB, and extensibility. Mastering query plans (`EXPLAIN ANALYZE`), vacuuming, WAL, and connection pooling is critical at scale.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated PostgreSQL Roadmap",
-        "roadmapId": "postgresql"
-      },
-      {
-        "kind": "official",
-        "title": "PostgreSQL Official Documentation",
-        "url": "https://www.postgresql.org/docs/current/"
-      },
-      {
-        "kind": "course",
-        "title": "PostgreSQL Tutorial (Free)",
-        "url": "https://www.postgresqltutorial.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — SQL Indexing Guide",
-        "url": "https://use-the-index-luke.com/"
       }
     ]
   },
@@ -164,26 +104,6 @@
       }
     ]
   },
-  "logging-frameworks": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
-      },
-      {
-        "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
-      }
-    ]
-  },
   "rest-querying": {
     "description": "",
     "resources": [
@@ -231,21 +151,6 @@
         "kind": "docs",
         "title": "Apollo GraphQL Documentation",
         "url": "https://www.apollographql.com/docs/"
-      }
-    ]
-  },
-  "grpc": {
-    "description": "gRPC is a high-performance RPC framework built on HTTP/2 and Protocol Buffers, supporting bidirectional streaming and strongly typed contracts for low-latency microservice communication.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "gRPC Official Documentation",
-        "url": "https://grpc.io/docs/"
-      },
-      {
-        "kind": "docs",
-        "title": "Protocol Buffers Documentation",
-        "url": "https://protobuf.dev/"
       }
     ]
   },
@@ -371,31 +276,6 @@
         "kind": "docs",
         "title": "Dockerfile Best Practices",
         "url": "https://docs.docker.com/build/building/best-practices/"
-      }
-    ]
-  },
-  "kubernetes": {
-    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Kubernetes Roadmap",
-        "roadmapId": "skill-kubernetes"
-      },
-      {
-        "kind": "official",
-        "title": "Kubernetes Official Concepts & Tutorials",
-        "url": "https://kubernetes.io/docs/concepts/"
-      },
-      {
-        "kind": "docs",
-        "title": "Helm Official Documentation",
-        "url": "https://helm.sh/docs/"
-      },
-      {
-        "kind": "docs",
-        "title": "Argo CD Documentation",
-        "url": "https://argo-cd.readthedocs.io/en/stable/"
       }
     ]
   },

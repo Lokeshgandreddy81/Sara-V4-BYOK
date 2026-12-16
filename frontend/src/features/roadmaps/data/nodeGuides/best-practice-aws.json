@@ -9,31 +9,6 @@
       }
     ]
   },
-  "identity-baseline": {
-    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-      },
-      {
-        "kind": "article",
-        "title": "JWT.io — Introduction to JSON Web Tokens",
-        "url": "https://jwt.io/introduction"
-      }
-    ]
-  },
   "lock-away-root-account-with-hardware-mfa": {
     "description": "",
     "resources": [
@@ -64,21 +39,6 @@
       }
     ]
   },
-  "automate-credential-rotation-90-day-cycles": {
-    "description": "As part of IAM Account Hygiene & Multi-Factor Auth in AWS Best Practices, applying Automate Credential Rotation (90-day cycles) directly supports operating secure, resilient, cost-efficient AWS cloud environments. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
   "service-control-policies-scps-with-aws-organizations": {
     "description": "",
     "resources": [
@@ -99,31 +59,6 @@
       }
     ]
   },
-  "network-segmentation-firewalls": {
-    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "MITRE ATT&CK Knowledge Base",
-        "url": "https://attack.mitre.org/"
-      },
-      {
-        "kind": "official",
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
-      }
-    ]
-  },
   "delete-default-vpc-in-all-regions": {
     "description": "",
     "resources": [
@@ -134,31 +69,6 @@
       }
     ]
   },
-  "strict-public-vs-private-subnet-separation": {
-    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
-      {
-        "kind": "docs",
-        "title": "Wireshark Official User's Guide",
-        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
-      }
-    ]
-  },
   "nat-gateways-in-multi-az-configuration": {
     "description": "",
     "resources": [
@@ -166,26 +76,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      }
-    ]
-  },
-  "security-groups-minimal-whitelisted-ports": {
-    "description": "As part of Network Segmentation & Firewalls in AWS Best Practices, applying Security Groups: Minimal Whitelisted Ports directly supports operating secure, resilient, cost-efficient AWS cloud environments. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "MITRE ATT&CK Knowledge Base",
-        "url": "https://attack.mitre.org/"
-      },
-      {
-        "kind": "official",
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
       }
     ]
   },
@@ -239,31 +129,6 @@
       }
     ]
   },
-  "enforce-https-only-via-aws-securetransport-policy": {
-    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
-      {
-        "kind": "article",
-        "title": "web.dev — Introduction to HTTP/2",
-        "url": "https://web.dev/articles/performance-http2"
-      }
-    ]
-  },
   "s3-versioning-mfa-delete-protection": {
     "description": "",
     "resources": [
@@ -294,36 +159,6 @@
       }
     ]
   },
-  "compute-resilience-database-failover": {
-    "description": "As part of Compute Reliability & Disaster Recovery in AWS Best Practices, applying Compute Resilience & Database Failover directly supports operating secure, resilient, cost-efficient AWS cloud environments. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "auto-scaling-groups-spanning-3-availability-zones": {
-    "description": "As part of Compute Resilience & Database Failover in AWS Best Practices, applying Auto Scaling Groups spanning 3 Availability Zones directly supports operating secure, resilient, cost-efficient AWS cloud environments. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
   "enforce-imdsv2-on-all-ec2-instances": {
     "description": "",
     "resources": [
@@ -334,26 +169,6 @@
       }
     ]
   },
-  "use-distroless-scanned-ecr-container-images": {
-    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "Docker Official Get Started Guide",
-        "url": "https://docs.docker.com/get-started/"
-      },
-      {
-        "kind": "docs",
-        "title": "Dockerfile Best Practices",
-        "url": "https://docs.docker.com/build/building/best-practices/"
-      }
-    ]
-  },
   "rds-multi-az-automated-replication": {
     "description": "",
     "resources": [
@@ -361,41 +176,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      }
-    ]
-  },
-  "point-in-time-recovery-pitr-for-dynamodb-rds": {
-    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "MongoDB Official Documentation",
-        "url": "https://www.mongodb.com/docs/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS — What is NoSQL?",
-        "url": "https://aws.amazon.com/nosql/"
-      }
-    ]
-  },
-  "read-replicas-to-offload-read-heavy-workloads": {
-    "description": "As part of Compute Resilience & Database Failover in AWS Best Practices, applying Read Replicas to offload read-heavy workloads directly supports operating secure, resilient, cost-efficient AWS cloud environments. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -446,36 +226,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      }
-    ]
-  },
-  "compute-savings-plans-reserved-instances": {
-    "description": "As part of Observability & FinOps Governance in AWS Best Practices, applying Compute Savings Plans & Reserved Instances directly supports operating secure, resilient, cost-efficient AWS cloud environments. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "cloudwatch-synthetic-canaries-for-api-health": {
-    "description": "As part of Observability & FinOps Governance in AWS Best Practices, applying CloudWatch Synthetic Canaries for API health directly supports operating secure, resilient, cost-efficient AWS cloud environments. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   }

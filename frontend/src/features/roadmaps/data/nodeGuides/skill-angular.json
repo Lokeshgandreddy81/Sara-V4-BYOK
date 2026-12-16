@@ -19,71 +19,6 @@
       }
     ]
   },
-  "typescript-basics": {
-    "description": "TypeScript adds structural static typing on top of JavaScript, catching contract mismatches, null-safety bugs, and broken refactors at compile time. Strict mode, discriminated unions, and generics make large codebases dramatically safer to evolve.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "TypeScript Handbook (Official Docs)",
-        "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
-      },
-      {
-        "kind": "course",
-        "title": "Total TypeScript — Beginners Tutorial (Free)",
-        "url": "https://www.totaltypescript.com/tutorials/beginners-typescript"
-      }
-    ]
-  },
-  "components": {
-    "description": "Components is an essential building block of Angular. Build solid intuition for how Components works under real workloads, then reinforce it by writing small, testable examples.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Angular Official Documentation",
-        "url": "https://angular.dev/overview"
-      },
-      {
-        "kind": "course",
-        "title": "Angular Interactive Tutorials",
-        "url": "https://angular.dev/tutorials/learn-angular"
-      }
-    ]
-  },
-  "modules": {
-    "description": "Modules is an essential building block of Angular. Build solid intuition for how Modules works under real workloads, then reinforce it by writing small, testable examples.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Angular Official Documentation",
-        "url": "https://angular.dev/overview"
-      },
-      {
-        "kind": "course",
-        "title": "Angular Interactive Tutorials",
-        "url": "https://angular.dev/tutorials/learn-angular"
-      }
-    ]
-  },
-  "routing": {
-    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
-      {
-        "kind": "docs",
-        "title": "Wireshark Official User's Guide",
-        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
-      }
-    ]
-  },
   "http-client": {
     "description": "",
     "resources": [
@@ -121,26 +56,6 @@
         "kind": "course",
         "title": "Eloquent JavaScript (Free Online Book)",
         "url": "https://eloquentjavascript.net/"
-      }
-    ]
-  },
-  "rate-limiting": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
       }
     ]
   },
@@ -241,21 +156,6 @@
         "kind": "docs",
         "title": "MDN — Accessibility Guide",
         "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
-      }
-    ]
-  },
-  "containers": {
-    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Docker Official Get Started Guide",
-        "url": "https://docs.docker.com/get-started/"
-      },
-      {
-        "kind": "docs",
-        "title": "Dockerfile Best Practices",
-        "url": "https://docs.docker.com/build/building/best-practices/"
       }
     ]
   },

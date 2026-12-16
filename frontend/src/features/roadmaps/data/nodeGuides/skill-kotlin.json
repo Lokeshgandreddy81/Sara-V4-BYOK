@@ -1,59 +1,4 @@
 {
-  "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
-    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "SVPG — Silicon Valley Product Group Articles",
-        "url": "https://www.svpg.com/articles/"
-      },
-      {
-        "kind": "article",
-        "title": "Lenny's Newsletter — Product Guides",
-        "url": "https://www.lennysnewsletter.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
-      }
-    ]
-  },
-  "documentation": {
-    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
-      },
-      {
-        "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
-      },
-      {
-        "kind": "docs",
-        "title": "Write the Docs — Documentation Guide",
-        "url": "https://www.writethedocs.org/guide/"
-      }
-    ]
-  },
-  "build-tools": {
-    "description": "Module bundlers transform TypeScript, JSX, CSS, and ESM dependency graphs into optimized, code-split browser bundles. Vite pairs native ESM dev serving with fast production builds for instant local feedback and lean bundles.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Vite Official Guide",
-        "url": "https://vite.dev/guide/"
-      },
-      {
-        "kind": "docs",
-        "title": "esbuild Documentation",
-        "url": "https://esbuild.github.io/"
-      }
-    ]
-  },
   "build-tool-api": {
     "description": "",
     "resources": [
@@ -99,21 +44,6 @@
       }
     ]
   },
-  "ci-cd-tools": {
-    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "GitHub Actions Documentation",
-        "url": "https://docs.github.com/en/actions"
-      },
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Continuous Integration & Delivery",
-        "url": "https://martinfowler.com/articles/continuousIntegration.html"
-      }
-    ]
-  },
   "ides": {
     "description": "",
     "resources": [
@@ -129,21 +59,6 @@
       }
     ]
   },
-  "swift-objective-c-interop": {
-    "description": "Swift is Apple's type-safe, high-performance language for iOS, macOS, and visionOS apps, combining protocol-oriented design, value semantics, and structured concurrency (`async`/`await` and actors).",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "The Swift Programming Language (Official Book)",
-        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
-      },
-      {
-        "kind": "course",
-        "title": "Apple — Develop in Swift Tutorials",
-        "url": "https://developer.apple.com/tutorials/develop-in-swift"
-      }
-    ]
-  },
   "spring-boot": {
     "description": "",
     "resources": [
@@ -151,26 +66,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Spring Boot Roadmap",
         "roadmapId": "skill-spring-boot"
-      }
-    ]
-  },
-  "kotlin-javascript": {
-    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — JavaScript Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
-      },
-      {
-        "kind": "course",
-        "title": "JavaScript.info — The Modern JavaScript Tutorial",
-        "url": "https://javascript.info/"
-      },
-      {
-        "kind": "course",
-        "title": "Eloquent JavaScript (Free Online Book)",
-        "url": "https://eloquentjavascript.net/"
       }
     ]
   },
@@ -216,21 +111,6 @@
         "kind": "course",
         "title": "JavaScript.info — The Modern JavaScript Tutorial",
         "url": "https://javascript.info/"
-      }
-    ]
-  },
-  "android-sdk": {
-    "description": "Developer Relations bridges engineering teams and external developer communities through high-signal docs, sample apps, community programs, talks, and structured product feedback—driving measurable developer activation and friction reduction.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "DevRel Collective — Community Resources",
-        "url": "https://devrelcollective.fun/"
-      },
-      {
-        "kind": "article",
-        "title": "Mary Thengvall — Developer Relations Guides",
-        "url": "https://www.marythengvall.com/blog"
       }
     ]
   },

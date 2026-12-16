@@ -1,44 +1,4 @@
 {
-  "git-and-terminal-usage": {
-    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Pro Git Book (Free Official Book)",
-        "url": "https://git-scm.com/book/en/v2"
-      },
-      {
-        "kind": "course",
-        "title": "Learn Git Branching (Interactive)",
-        "url": "https://learngitbranching.js.org/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Requests & Collaboration",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "rest-api-knowledge": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
-      }
-    ]
-  },
   "fine-tuning-vs-prompt-engineering": {
     "description": "",
     "resources": [
@@ -89,26 +49,6 @@
       }
     ]
   },
-  "npc-game-ai": {
-    "description": "Game development combines real-time rendering pipelines, deterministic simulation loops, physics, AI pathfinding, and low-latency multiplayer networking. Managing frame budgets, memory allocation, and authoritative server reconciliation keeps gameplay responsive and fair.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Game Programming Patterns (Free Online Book)",
-        "url": "https://gameprogrammingpatterns.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Red Blob Games — Interactive Pathfinding & Game Algorithms",
-        "url": "https://www.redblobgames.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Gabriel Gambetta — Fast-Paced Multiplayer Architecture",
-        "url": "https://www.gabrielgambetta.com/client-server-game-architecture.html"
-      }
-    ]
-  },
   "prompt-engineering": {
     "description": "",
     "resources": [
@@ -144,26 +84,6 @@
       }
     ]
   },
-  "agent-memory": {
-    "description": "Agent Memory is an essential building block of AI Agents. Build solid intuition for how Agent Memory works under real workloads, then reinforce it by writing small, testable examples.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic — Building Effective Agents",
-        "url": "https://www.anthropic.com/engineering/building-effective-agents"
-      },
-      {
-        "kind": "official",
-        "title": "Model Context Protocol (MCP) Official Docs",
-        "url": "https://modelcontextprotocol.io/introduction"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face AI Agents Course (Free)",
-        "url": "https://huggingface.co/learn/agents-course"
-      }
-    ]
-  },
   "rag-and-vector-databases": {
     "description": "",
     "resources": [
@@ -184,26 +104,6 @@
       }
     ]
   },
-  "react-reason-act": {
-    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "course",
-        "title": "Full Stack Open — React & State Management (Free)",
-        "url": "https://fullstackopen.com/en/"
-      }
-    ]
-  },
   "rag-agent": {
     "description": "",
     "resources": [
@@ -221,26 +121,6 @@
         "kind": "article",
         "title": "Anthropic — Contextual Retrieval",
         "url": "https://www.anthropic.com/news/contextual-retrieval"
-      }
-    ]
-  },
-  "building-agents": {
-    "description": "Building Agents is an essential building block of AI Agents. Build solid intuition for how Building Agents works under real workloads, then reinforce it by writing small, testable examples.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic — Building Effective Agents",
-        "url": "https://www.anthropic.com/engineering/building-effective-agents"
-      },
-      {
-        "kind": "official",
-        "title": "Model Context Protocol (MCP) Official Docs",
-        "url": "https://modelcontextprotocol.io/introduction"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face AI Agents Course (Free)",
-        "url": "https://huggingface.co/learn/agents-course"
       }
     ]
   },
@@ -346,26 +226,6 @@
         "kind": "official",
         "title": "Prometheus Official Documentation",
         "url": "https://prometheus.io/docs/introduction/overview/"
-      }
-    ]
-  },
-  "safety-red-team-testing": {
-    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "MITRE ATT&CK Knowledge Base",
-        "url": "https://attack.mitre.org/"
-      },
-      {
-        "kind": "official",
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   }

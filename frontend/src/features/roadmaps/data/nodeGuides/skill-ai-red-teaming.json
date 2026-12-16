@@ -79,26 +79,6 @@
       }
     ]
   },
-  "neural-networks": {
-    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "PyTorch Official Tutorials",
-        "url": "https://pytorch.org/tutorials/"
-      },
-      {
-        "kind": "video",
-        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
-        "url": "https://course.fast.ai/"
-      },
-      {
-        "kind": "course",
-        "title": "Stanford CS231n Deep Learning Notes",
-        "url": "https://cs231n.github.io/"
-      }
-    ]
-  },
   "large-language-models": {
     "description": "",
     "resources": [
@@ -116,31 +96,6 @@
         "kind": "docs",
         "title": "Anthropic — Prompt Engineering & LLM Overview",
         "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
-      }
-    ]
-  },
-  "prompt-engineering": {
-    "description": "Prompt and context engineering guide model behavior through clear system instructions, schemas, tool definitions, and concise retrieved context. Combining structured JSON outputs, tool calling, and automated evals turns fragile prompts into reliable software.",
-    "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Prompt Engineering Roadmap",
-        "roadmapId": "skill-prompt-engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering Guide",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "Anthropic — Prompt Engineering Guide",
-        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
-      },
-      {
-        "kind": "docs",
-        "title": "Google Gemini API — Prompt Design Strategies",
-        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
       }
     ]
   },
@@ -264,21 +219,6 @@
       }
     ]
   },
-  "community-engagement": {
-    "description": "Developer Relations bridges engineering teams and external developer communities through high-signal docs, sample apps, community programs, talks, and structured product feedback—driving measurable developer activation and friction reduction.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "DevRel Collective — Community Resources",
-        "url": "https://devrelcollective.fun/"
-      },
-      {
-        "kind": "article",
-        "title": "Mary Thengvall — Developer Relations Guides",
-        "url": "https://www.marythengvall.com/blog"
-      }
-    ]
-  },
   "red-team-simulations": {
     "description": "",
     "resources": [
@@ -316,26 +256,6 @@
         "kind": "docs",
         "title": "Anthropic — Prompt Engineering & LLM Overview",
         "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
-      }
-    ]
-  },
-  "agentic-ai-security": {
-    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic — Building Effective Agents",
-        "url": "https://www.anthropic.com/engineering/building-effective-agents"
-      },
-      {
-        "kind": "official",
-        "title": "Model Context Protocol (MCP) Official Docs",
-        "url": "https://modelcontextprotocol.io/introduction"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face AI Agents Course (Free)",
-        "url": "https://huggingface.co/learn/agents-course"
       }
     ]
   }

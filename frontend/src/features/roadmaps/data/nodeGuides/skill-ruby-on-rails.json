@@ -179,46 +179,6 @@
       }
     ]
   },
-  "javascript-bundling": {
-    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — JavaScript Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
-      },
-      {
-        "kind": "course",
-        "title": "JavaScript.info — The Modern JavaScript Tutorial",
-        "url": "https://javascript.info/"
-      },
-      {
-        "kind": "course",
-        "title": "Eloquent JavaScript (Free Online Book)",
-        "url": "https://eloquentjavascript.net/"
-      }
-    ]
-  },
-  "importmaps-no-node-js-build-step": {
-    "description": "Node.js runs JavaScript on the server atop V8 and libuv's non-blocking event loop, excelling at I/O-heavy APIs and streaming services. Frameworks like Express, Fastify, and NestJS structure routing, validation, and middleware cleanly.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Node.js Official Learn Guides",
-        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
-      },
-      {
-        "kind": "docs",
-        "title": "Fastify Official Documentation",
-        "url": "https://fastify.dev/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "Express.js Guide",
-        "url": "https://expressjs.com/en/guide/routing.html"
-      }
-    ]
-  },
   "asynchronous-jobs": {
     "description": "",
     "resources": [
@@ -234,26 +194,6 @@
       }
     ]
   },
-  "queue-prioritization-queue-as-critical": {
-    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "SVPG — Silicon Valley Product Group Articles",
-        "url": "https://www.svpg.com/articles/"
-      },
-      {
-        "kind": "article",
-        "title": "Lenny's Newsletter — Product Guides",
-        "url": "https://www.lennysnewsletter.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
-      }
-    ]
-  },
   "goodjob-postgres-advisory-lock-queue": {
     "description": "",
     "resources": [
@@ -266,21 +206,6 @@
         "kind": "course",
         "title": "PostgreSQL Tutorial (Free)",
         "url": "https://www.postgresqltutorial.com/"
-      }
-    ]
-  },
-  "real-time-websockets": {
-    "description": "Real-time transport protocols push updates from server to client without constant polling. Server-Sent Events (SSE) provide simple unidirectional HTTP streaming (ideal for LLM tokens and feeds), while WebSockets enable full-duplex bidirectional messaging.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
       }
     ]
   },
@@ -356,26 +281,6 @@
         "kind": "article",
         "title": "AWS Builders' Library — Distributed Systems Patterns",
         "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "anycable-high-performance-go-grpc-cable": {
-    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "A Tour of Go (Interactive Official Tutorial)",
-        "url": "https://go.dev/tour/welcome/1"
-      },
-      {
-        "kind": "docs",
-        "title": "Effective Go",
-        "url": "https://go.dev/doc/effective_go"
-      },
-      {
-        "kind": "article",
-        "title": "Go by Example",
-        "url": "https://gobyexample.com/"
       }
     ]
   },
@@ -514,26 +419,6 @@
       }
     ]
   },
-  "activestorage-direct-upload-to-s3-r2": {
-    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
-      }
-    ]
-  },
   "solid-cache-memorystore-redis-cache": {
     "description": "",
     "resources": [
@@ -546,26 +431,6 @@
         "kind": "docs",
         "title": "MDN — HTTP Caching Guide",
         "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      }
-    ]
-  },
-  "capybara-with-selenium-cuprite-system-tests": {
-    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Vitest Official Guide",
-        "url": "https://vitest.dev/guide/"
-      },
-      {
-        "kind": "official",
-        "title": "Playwright Official Documentation",
-        "url": "https://playwright.dev/docs/intro"
-      },
-      {
-        "kind": "article",
-        "title": "Testing Library — Guiding Principles",
-        "url": "https://testing-library.com/docs/guiding-principles"
       }
     ]
   },
@@ -646,21 +511,6 @@
         "kind": "article",
         "title": "web.dev — Introduction to HTTP/2",
         "url": "https://web.dev/articles/performance-http2"
-      }
-    ]
-  },
-  "deployment-hosting": {
-    "description": "Web hosting provides the compute, storage, and networking required to serve web apps and assets, while Content Delivery Networks (CDNs) cache content at edge nodes close to users to cut latency and absorb traffic spikes.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "MDN — Publishing Your Website & Hosting Basics",
-        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is a CDN?",
-        "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
       }
     ]
   },

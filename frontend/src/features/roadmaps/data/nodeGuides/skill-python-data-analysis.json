@@ -1,24 +1,4 @@
 {
-  "google-colab-free-gpu-tpu-access": {
-    "description": "LLM inference engineering optimizes latency (TTFT, inter-token latency), throughput (tokens/sec), and GPU memory across prefill and decode phases. Key levers include PagedAttention KV-cache management, continuous batching, FP8/INT4 quantization, speculative decoding, and tensor parallelism.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "vLLM Official Documentation",
-        "url": "https://docs.vllm.ai/en/latest/"
-      },
-      {
-        "kind": "official",
-        "title": "SGLang Official Documentation",
-        "url": "https://docs.sglang.ai/"
-      },
-      {
-        "kind": "article",
-        "title": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
-        "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/"
-      }
-    ]
-  },
   "modern-python-env-tools": {
     "description": "",
     "resources": [
@@ -79,26 +59,6 @@
       }
     ]
   },
-  "json-rest-api-responses-pd-read-json": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
-      }
-    ]
-  },
   "apache-parquet-pd-read-parquet": {
     "description": "",
     "resources": [
@@ -111,81 +71,6 @@
         "kind": "docs",
         "title": "Caddy Official Documentation",
         "url": "https://caddyserver.com/docs/"
-      }
-    ]
-  },
-  "chunking-large-files-chunksize-parameter": {
-    "description": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date knowledge by indexing chunked documents as embeddings and retrieving the most relevant passages at query time. High-accuracy RAG combines hybrid lexical+vector search, reranking, and citation checks.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Hugging Face — RAG & Embeddings Cookbook",
-        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
-      },
-      {
-        "kind": "docs",
-        "title": "Qdrant — Vector Search & RAG Documentation",
-        "url": "https://qdrant.tech/documentation/"
-      },
-      {
-        "kind": "article",
-        "title": "Anthropic — Contextual Retrieval",
-        "url": "https://www.anthropic.com/news/contextual-retrieval"
-      }
-    ]
-  },
-  "plotly-express-px-scatter-px-line-px-bar-px-choropleth": {
-    "description": "Node.js runs JavaScript on the server atop V8 and libuv's non-blocking event loop, excelling at I/O-heavy APIs and streaming services. Frameworks like Express, Fastify, and NestJS structure routing, validation, and middleware cleanly.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Node.js Official Learn Guides",
-        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
-      },
-      {
-        "kind": "docs",
-        "title": "Fastify Official Documentation",
-        "url": "https://fastify.dev/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "Express.js Guide",
-        "url": "https://expressjs.com/en/guide/routing.html"
-      }
-    ]
-  },
-  "plotly-graph-objects-go-figure-layouts-traces": {
-    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "A Tour of Go (Interactive Official Tutorial)",
-        "url": "https://go.dev/tour/welcome/1"
-      },
-      {
-        "kind": "docs",
-        "title": "Effective Go",
-        "url": "https://go.dev/doc/effective_go"
-      },
-      {
-        "kind": "article",
-        "title": "Go by Example",
-        "url": "https://gobyexample.com/"
-      }
-    ]
-  },
-  "polars-blazing-fast-rust-based-dataframe-library": {
-    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "The Rust Programming Language (Free Official Book)",
-        "url": "https://doc.rust-lang.org/book/"
-      },
-      {
-        "kind": "course",
-        "title": "Rustlings — Interactive Small Exercises",
-        "url": "https://github.com/rust-lang/rustlings"
       }
     ]
   },
