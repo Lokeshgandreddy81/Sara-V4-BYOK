@@ -36,15 +36,10 @@ import {
   readBlobAsBase64,
   stripFileExtension,
 } from "../services/imageProcessor";
-import { type IngestedWorkspaceFile } from "../../../app/integrations/workspaceLiveSync";
 import {
   getSupabaseAccessToken,
   subscribeToChatAuth,
 } from "../../../app/integrations/supabaseAuth";
-import {
-  clearSavedWorkspaceSession,
-  getSavedWorkspaceSession,
-} from "../../../app/integrations/workspaceSession";
 import { sanitizeRawReceipt } from "../services/sanitizeRawReceipt";
 import {
   clearChapterSession,
@@ -80,10 +75,6 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
   const [receiptModel, setReceiptModel] = useState("gemini-3.8-flash");
   const [duplicateReviewError, setDuplicateReviewError] = useState<string | null>(null);
   const [rows, setRows] = useState<ReceiptRow[]>([]);
-  const [isWorkspaceModalOpen, setIsWorkspaceModalOpen] = useState<boolean>(false);
-  const [connectedEmail, setConnectedEmail] = useState<string | null>(
-    () => getSavedWorkspaceSession()?.accountEmail ?? null
-  );
   const authenticatedUserIdRef = useRef<string | null>(null);
   const hasResolvedAuthIdentityRef = useRef(false);
   const hasHydratedSessionRef = useRef(false);
@@ -111,10 +102,6 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
         setFailedBatches([]);
         setDuplicateReviewError(null);
         setReadingPhase("idle");
-      }
-      if (!user || (authenticatedUserIdRef.current && authenticatedUserIdRef.current !== user.id)) {
-        clearSavedWorkspaceSession();
-        setConnectedEmail(null);
       }
       authenticatedUserIdRef.current = nextUserId;
       hasResolvedAuthIdentityRef.current = true;
@@ -884,49 +871,6 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
     );
   }, []);
 
-  const handleIngestWorkspaceFiles = useCallback((items: IngestedWorkspaceFile[]) => {
-    const validItems = items
-      .filter((it) => isSupportedImageFile(it.file))
-      .sort((a, b) =>
-        a.file.name.localeCompare(b.file.name, undefined, { numeric: true, sensitivity: "base" })
-      );
-    if (validItems.length === 0) return;
-
-    const startIdx = photosRef.current.length;
-    const newlyAdded: UploadedPhoto[] = validItems.map((item, idx) => ({
-      id: `ws-${item.file.name}-${item.file.size}-${Date.now()}-${idx}-${Math.random()
-        .toString(36)
-        .slice(2, 7)}`,
-      globalIndex: startIdx + idx + 1,
-      docIndex: startIdx + idx + 1,
-      file: item.file,
-      name: item.file.name,
-      displayName: stripFileExtension(item.file.name),
-      objectUrl: URL.createObjectURL(item.file),
-      status: "idle",
-      receiptsCount: 0,
-      sourceMeta: item.sourceMeta,
-    }));
-
-    const combined = [...photosRef.current, ...newlyAdded].map((p, i) => ({
-      ...p,
-      globalIndex: i + 1,
-      docIndex: p.docIndex ?? i + 1,
-    }));
-    photosRef.current = combined;
-    setPhotos(combined);
-    setPrivacyAccepted(true);
-
-    const pendingPhotos = combined.filter(
-      (p) => p.status !== "done" || !receiptsByPhotoIdRef.current.has(p.id)
-    );
-    void runBatchesPipelineRef.current(
-      pendingPhotos.length > 0 ? pendingPhotos : combined.slice(startIdx),
-      combined.length,
-      combined
-    );
-  }, []);
-
   const handleRemovePhoto = useCallback((id: string) => {
     const currentPhotos = photosRef.current;
     const target = currentPhotos.find((p) => p.id === id);
@@ -1125,15 +1069,10 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
     setReceiptModel,
     duplicateReviewError,
     setDuplicateReviewError,
-    isWorkspaceModalOpen,
-    setIsWorkspaceModalOpen,
-    connectedEmail,
-    setConnectedEmail,
     isDemo,
     isPdfDemo,
     engineOutput,
     handleAddFiles,
-    handleIngestWorkspaceFiles,
     handleRemovePhoto,
     handleStartVisualise,
     handleRetryFailedBatches,

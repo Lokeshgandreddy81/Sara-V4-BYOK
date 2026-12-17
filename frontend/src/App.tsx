@@ -8,7 +8,7 @@ import {
   useNavigate,
   useNavigationType,
 } from "react-router-dom";
-import { AppProvider, useAppContext, WorkspaceSyncModal } from "./features/chapters/publicApi";
+import { AppProvider, useAppContext } from "./features/chapters/publicApi";
 import { ChatAuthProvider } from "./app/auth/ChatAuthContext";
 import { useChatAuth } from "./app/auth/useChatAuth";
 import { RequireAuth } from "./app/auth/RequireAuth";
@@ -145,14 +145,7 @@ const HomeRoute: React.FC<{ allowChatClose?: boolean }> = ({ allowChatClose = fa
 };
 
 export const AppShell: React.FC = () => {
-  const {
-    engineOutput,
-    isWorkspaceModalOpen,
-    setIsWorkspaceModalOpen,
-    handleIngestWorkspaceFiles,
-    connectedEmail,
-    setConnectedEmail,
-  } = useAppContext();
+  const { engineOutput } = useAppContext();
 
   return (
     <>
@@ -305,14 +298,6 @@ export const AppShell: React.FC = () => {
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-
-      <WorkspaceSyncModal
-        isOpen={isWorkspaceModalOpen}
-        onClose={() => setIsWorkspaceModalOpen(false)}
-        onIngestFiles={handleIngestWorkspaceFiles}
-        connectedEmail={connectedEmail}
-        onConnectedEmailChange={setConnectedEmail}
-      />
     </>
   );
 };

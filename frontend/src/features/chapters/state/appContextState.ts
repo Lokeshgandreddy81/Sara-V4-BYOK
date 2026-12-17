@@ -9,7 +9,6 @@ import type {
   ComputedRow,
   SegmentCorrectionMetadata,
 } from "@charan-interiors/contracts";
-import type { IngestedWorkspaceFile } from "../../../app/integrations/workspaceLiveSync";
 import type { DocumentChapterTarget } from "../services/chapterReviewOps";
 import { computeShoeboxEngine } from "../services/engine";
 
@@ -28,10 +27,6 @@ export interface AppContextType {
   setReceiptModel: React.Dispatch<React.SetStateAction<string>>;
   duplicateReviewError: string | null;
   setDuplicateReviewError: React.Dispatch<React.SetStateAction<string | null>>;
-  isWorkspaceModalOpen: boolean;
-  setIsWorkspaceModalOpen: (open: boolean) => void;
-  connectedEmail: string | null;
-  setConnectedEmail: (email: string | null) => void;
   isDemo: boolean;
   isPdfDemo: boolean;
   engineOutput: {
@@ -40,7 +35,6 @@ export interface AppContextType {
     reconciliation: ReconciliationResult;
   };
   handleAddFiles: (fileList: FileList | File[]) => void;
-  handleIngestWorkspaceFiles: (items: IngestedWorkspaceFile[]) => void;
   handleRemovePhoto: (id: string) => void;
   handleStartVisualise: () => void;
   handleRetryFailedBatches: () => void;
@@ -83,15 +77,10 @@ export const DEFAULT_APP_CONTEXT: AppContextType = {
   setReceiptModel: () => {},
   duplicateReviewError: null,
   setDuplicateReviewError: () => {},
-  isWorkspaceModalOpen: false,
-  setIsWorkspaceModalOpen: () => {},
-  connectedEmail: null,
-  setConnectedEmail: () => {},
   isDemo: false,
   isPdfDemo: false,
   engineOutput: computeShoeboxEngine([], 1),
   handleAddFiles: () => {},
-  handleIngestWorkspaceFiles: () => {},
   handleRemovePhoto: () => {},
   handleStartVisualise: () => {},
   handleRetryFailedBatches: () => {},

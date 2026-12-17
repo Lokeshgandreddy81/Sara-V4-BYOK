@@ -67,7 +67,7 @@ import {
 } from "../../../app/components/MotionPrimitives";
 import { usePrefersReducedMotion } from "../../../app/hooks/usePrefersReducedMotion";
 import { ProofPanel } from "./ProofPanel";
-import { COST_CENTER_OPTIONS } from "./WorkspaceSyncModal";
+import { COST_CENTER_OPTIONS } from "../data/costCenters";
 import { useModelCatalog } from "../../customize/publicApi";
 import { modelSupportsInput, PROVIDER_CATALOG } from "@charan-interiors/contracts";
 

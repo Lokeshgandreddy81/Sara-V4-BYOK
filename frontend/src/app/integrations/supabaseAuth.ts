@@ -1,5 +1,4 @@
 import type { AuthChangeEvent, User } from "@supabase/supabase-js";
-import { clearSavedWorkspaceSession } from "./workspaceSession";
 import { requireSupabase, supabase } from "./supabaseClient";
 
 function authCallbackUrl(nextPath: string): string {
@@ -18,7 +17,6 @@ export function subscribeToChatAuth(
 
   const { data } = supabase.auth.onAuthStateChange((event, session) => {
     callback(session?.user ?? null, event);
-    if (event === "SIGNED_OUT") clearSavedWorkspaceSession();
   });
   return () => data.subscription.unsubscribe();
 }
@@ -58,5 +56,4 @@ export async function logout(): Promise<void> {
   if (!supabase) return;
   const { error } = await supabase.auth.signOut();
   if (error) throw error;
-  clearSavedWorkspaceSession();
 }

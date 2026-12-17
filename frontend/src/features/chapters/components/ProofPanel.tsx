@@ -31,7 +31,7 @@ import {
   segmentsFromParsedPdf,
   shouldShowChapterReview,
 } from "../services/chapterReviewOps";
-import { COST_CENTER_OPTIONS } from "./WorkspaceSyncModal";
+import { COST_CENTER_OPTIONS } from "../data/costCenters";
 import {
   getCachedPdfDocument,
   setCachedPdfDocument,

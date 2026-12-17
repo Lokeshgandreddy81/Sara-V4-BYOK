@@ -79,7 +79,6 @@ export const docApiEndpoints = [
 export const docEnvVars = [
   { name: "PORT", defaultValue: "3000" },
   { name: "BYOK_ENCRYPTION_KEY", defaultValue: "None" },
-  { name: "OPENROUTER_FREE_API_KEY", defaultValue: "None" },
   { name: "SANDBOX_MODE", defaultValue: "docker" },
 ];
 
@@ -88,7 +87,19 @@ export const docFaqs = [
     id: "faq-byok-model",
     question: "How do I connect a model provider?",
     answer:
-      "Save your key in Customize or send it with x-provider-key. Signed in, saved keys are encrypted at rest in your account vault and decrypted only for the request. Signed out, keys stay in this tab's memory and are never written to browser storage.",
+      "Sign in and save your key in Customize. Keys need an account and are stored encrypted in your vault, decrypted only for requests to the endpoint saved with them. API clients may also send x-provider-key with a signed-in request.",
+  },
+  {
+    id: "faq-connectors",
+    question: "How do web search and MCP tools work?",
+    answer:
+      "Add them in Customize → Connectors with your own credentials: a Tavily, Brave Search or Serper key for web search, and MCP servers from the directory or by URL, signed in with your account (or your own OAuth app, for servers like Asana and the Google Workspace apps that require one; when Google asks to confirm an action such as sending mail, Sara asks you first) or a token. Connector tools run only in chats, where you can approve them; in multi-agent chats and Teamwork Sara can hand them to the specialists that need them, and each of their tool calls still asks you first. Sara checks each one before saving and stores it encrypted in your vault. Sara has no search key or tool server of its own.",
+  },
+  {
+    id: "faq-plugins",
+    question: "What do plugins do?",
+    answer:
+      "A plugin is a workflow Sara follows in your chats, such as reviewing GitHub pull requests or planning work in Linear and Notion, plus the connectors it uses. Install it in Customize → Plugins; it is saved to your account. Plugins never run code, and Sara still asks before any tool takes an action.",
   },
   {
     id: "faq-scanned-pdfs",
