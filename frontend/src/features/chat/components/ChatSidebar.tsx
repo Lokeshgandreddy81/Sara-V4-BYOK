@@ -33,6 +33,7 @@ import type {
   WorkspaceSessionFilter,
   WorkspaceSpendDashboard,
   WorkspaceSpendEntry,
+  ChatElicitationValue,
 } from "@charan-interiors/contracts";
 import { ApprovalInboxPanel, type InboxPermissionDecision } from "./ApprovalInboxPanel";
 import { SidebarAgentCount, SidebarAgentList } from "./SidebarAgentNest";
@@ -118,7 +119,8 @@ interface ChatSidebarProps {
   approvalError?: string | null;
   onResolveWorkspacePermission?: (
     item: WorkspaceApprovalItem,
-    decision: InboxPermissionDecision
+    decision: InboxPermissionDecision,
+    formValues?: Record<string, ChatElicitationValue>
   ) => void;
   onApplyWorkspacePatch?: (item: WorkspaceApprovalItem) => void;
   onRejectWorkspacePatch?: (item: WorkspaceApprovalItem) => void;

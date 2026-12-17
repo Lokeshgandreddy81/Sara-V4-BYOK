@@ -36,7 +36,8 @@ test("getBenchmarkOverview: returns active model, API configuration status, and 
 
   assert.equal(body["activeModel"], MODEL_ID);
   assert.equal(body["defaultModel"], MODEL_ID);
-  assert.equal(typeof body["apiKeyConfigured"], "boolean");
+  // Sara is strictly BYOK, so the overview never reports a server-owned provider key.
+  assert.equal("apiKeyConfigured" in body, false);
 
   const dimensions = body["benchmarkDimensions"] as string[];
   assert.ok(Array.isArray(dimensions));

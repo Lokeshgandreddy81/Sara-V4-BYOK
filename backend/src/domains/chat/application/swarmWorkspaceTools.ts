@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { randomUUID } from "node:crypto";
 import type { CapabilityId } from "@charan-interiors/contracts";
 import { getSandboxBaseDir, type SandboxPaths } from "../../skills/application/sandboxManager.js";
 import { VercelSandboxExecutor } from "../../skills/application/sandboxExecutor.js";
@@ -14,7 +15,8 @@ export type SafeToolErrorCode =
   | "not_found"
   | "tool_timeout"
   | "tool_aborted"
-  | "io_error";
+  | "io_error"
+  | "remote_error";
 
 export interface SwarmToolContext {
   signal: AbortSignal;
@@ -32,9 +34,17 @@ export interface SwarmToolExecutionResult {
 }
 
 export interface SwarmToolDefinition {
-  name: "list_files" | "read_file" | "search_files";
+  name: string;
   capabilityId: CapabilityId;
-  readOnly: true;
+  /**
+   * Read-only tools may share one execution and a cached result across specialists. Others (a
+   * connector that can change data) run once per approved call.
+   */
+  readOnly: boolean;
+  /** Overrides the session's per-tool timeout (remote connectors are slower than local reads). */
+  timeoutMs?: number;
+  /** Activity line shown while the tool runs. */
+  activityLabel?: (input: Record<string, unknown>) => string;
   description: string;
   inputSchema: Record<string, unknown>;
   execute: (
@@ -426,7 +436,7 @@ export function createWorkspaceFileTools(
     attachmentsDir: overridePaths?.attachmentsDir ?? path.join(baseDir, "attachments"),
   };
   const execute = (
-    name: SwarmToolDefinition["name"],
+    name: "list_files" | "read_file" | "search_files",
     input: Record<string, unknown>,
     ctx: SwarmToolContext
   ) =>
@@ -571,7 +581,9 @@ export class SwarmToolCoalescer {
     maxOutputChars: number;
   }): Promise<CoalescedToolCallResult> {
     const startedAt = this.now();
-    const key = `${params.tool.name}:${stableCanonicalJson(params.input)}`;
+    const key = params.tool.readOnly
+      ? `${params.tool.name}:${stableCanonicalJson(params.input)}`
+      : `${params.tool.name}:${randomUUID()}`;
     if (params.specialistSignal.aborted) {
       return {
         result: {
@@ -592,7 +604,7 @@ export class SwarmToolCoalescer {
       const controller = new AbortController();
       const timeout = setTimeout(
         () => controller.abort("tool_timeout"),
-        Math.max(0, params.perToolTimeoutMs)
+        Math.max(0, params.tool.timeoutMs ?? params.perToolTimeoutMs)
       );
       const promise = Promise.resolve()
         .then(() =>
@@ -614,7 +626,9 @@ export class SwarmToolCoalescer {
             : resultForError(error, params.tool.name)
         )
         .then((result) => {
-          if (result.status === "ok" || result.status === "empty") this.completed.set(key, result);
+          if (params.tool.readOnly && (result.status === "ok" || result.status === "empty")) {
+            this.completed.set(key, result);
+          }
           return result;
         })
         .finally(() => {

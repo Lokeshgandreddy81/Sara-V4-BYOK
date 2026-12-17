@@ -22,6 +22,8 @@ export interface BenchmarkRunSample {
   planningFallback: boolean;
   steeringLatencyMs: number | null;
   cancelLatencyMs: number | null;
+  /** Turns taken by Teamwork's dynamic lead (0 when the run did not use it). */
+  dynamicLeadTurns: number;
 }
 
 export interface LatencySummary {

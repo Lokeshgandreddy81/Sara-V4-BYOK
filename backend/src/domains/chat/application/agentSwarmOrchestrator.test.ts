@@ -125,6 +125,73 @@ test("coordinator routes direct and complex prompts without keyword matching", a
   }
 });
 
+test("Teamwork planner can grant the user's connectors to the specialists that need them", async () => {
+  let plannerPrompt = "";
+  const plan = (connectorCapability: boolean) =>
+    resolveAgentSwarmRoute({
+      payload: makeRequest({
+        swarmMode: "swarm",
+        messages: [{ role: "user", content: "Triage this week's Linear bugs and research fixes." }],
+      }),
+      baseParams: { modelId: "claude-sonnet-5" },
+      availableCapabilities: connectorCapability ? ["connectors"] : [],
+      connectorNames: ["web search", "Linear"],
+      deps: {
+        toolsAvailable: true,
+        generateChat: async (request) => {
+          plannerPrompt = request.systemInstruction ?? "";
+          return {
+            text: JSON.stringify({
+              mode: "swarm",
+              goal: "Triage bugs",
+              decisionAxis: null,
+              specialists: [
+                {
+                  id: "triage",
+                  name: "Bug triager",
+                  role: "Triage",
+                  objective: "List and rank the open Linear bugs.",
+                  allowedCapabilities: ["connectors"],
+                },
+                {
+                  id: "writer",
+                  name: "Summary writer",
+                  role: "Writing",
+                  objective: "Write the summary.",
+                  allowedCapabilities: [],
+                },
+              ],
+            }),
+            modelUsed: "claude-sonnet-5",
+            providerUsed: "anthropic",
+          };
+        },
+        generateChatStream: async () => {
+          throw new Error("Streaming is not expected in this test.");
+        },
+        runAgentSession: async () => {
+          throw new Error("The session adapter is not called while planning.");
+        },
+      },
+    });
+
+  const granted = await plan(true);
+  assert.match(plannerPrompt, /Available capabilities: connectors\./);
+  assert.match(plannerPrompt, /connected apps for live data and actions: web search, Linear/);
+  assert.equal(granted.mode, "swarm");
+  if (granted.mode === "swarm") {
+    assert.deepEqual(granted.specialists[0]?.allowedCapabilities, ["connectors"]);
+    assert.deepEqual(granted.specialists[1]?.allowedCapabilities, []);
+  }
+
+  // Without connectors on the run, a planner that asks for them anyway gets nothing.
+  const ungranted = await plan(false);
+  assert.doesNotMatch(plannerPrompt, /connected apps/);
+  if (ungranted.mode === "swarm") {
+    assert.deepEqual(ungranted.specialists[0]?.allowedCapabilities, []);
+  }
+});
+
 test("planner deadline falls back to Sara's direct route", async (context) => {
   context.mock.timers.enable({ apis: ["setTimeout"] });
   let now = 0;

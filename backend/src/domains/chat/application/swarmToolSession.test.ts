@@ -652,3 +652,32 @@ test("a steering note queued during a tool call reaches the next model call exac
   assert.ok(calls.slice(2).every((_, offset) => guidance(offset + 2) <= 1));
   assert.deepEqual(queue, []);
 });
+
+test("attached images reach the specialist's tool turns alongside its tools", async () => {
+  const seen: Array<Parameters<SwarmToolTurnAdapter["runToolTurn"]>[0]> = [];
+  const session = createSwarmToolSession({
+    adapter: adapter(async (params) => {
+      seen.push(params);
+      return turn({ text: envelope });
+    }),
+    tools: [readTool(async () => ({ status: "ok", sourceLabel: "a", excerpt: "a" }))],
+  });
+  await session.run(
+    request({
+      messages: [{ role: "user", content: "What does this screenshot show?" }],
+      images: [{ mimeType: "image/png", base64Data: "iVBORw0KGgo=" }],
+    })
+  );
+  const first = seen[0]!;
+  assert.deepEqual(
+    first.tools.map((tool) => tool.name),
+    ["read_file"],
+    "tools stay on with an image"
+  );
+  const lastUser = first.messages[first.messages.length - 1]!;
+  assert.ok(Array.isArray(lastUser.content));
+  assert.deepEqual(lastUser.content, [
+    { type: "text", text: "What does this screenshot show?" },
+    { type: "image", source: { type: "base64", media_type: "image/png", data: "iVBORw0KGgo=" } },
+  ]);
+});

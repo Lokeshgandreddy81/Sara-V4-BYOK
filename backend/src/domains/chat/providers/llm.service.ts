@@ -82,6 +82,8 @@ const DEFAULT_SSE_INITIAL_EVENT_TIMEOUT_MS = 120_000;
 const DEFAULT_SSE_EVENT_TIMEOUT_MS = 60_000;
 const PROVIDER_CONNECT_TIMEOUT_MS = 15_000;
 const PROVIDER_HEADERS_TIMEOUT_MS = 90_000;
+/** Longest silence allowed between response body chunks before the socket is dropped. */
+const PROVIDER_BODY_IDLE_TIMEOUT_MS = 300_000;
 
 function cancelStreamReaderBounded(reader: ReadableStreamDefaultReader<Uint8Array>): Promise<void> {
   return Promise.race([
@@ -1336,6 +1338,14 @@ function isTransientProviderNetworkError(error: unknown): boolean {
   return false;
 }
 
+/**
+ * One SSRF-guarded HTTPS request (public address only, DNS pinned, no redirects) with no retry,
+ * for calls that must not be replayed, such as an MCP tools/call on a user's connector.
+ */
+export function fetchPublicHttpsOnce(url: string, init: RequestInit): Promise<Response> {
+  return fetchProviderAttempt(url, init);
+}
+
 async function fetchProviderAttempt(
   url: string,
   init: RequestInit,
@@ -1387,7 +1397,7 @@ async function fetchProviderAttempt(
   const dispatcher = new Agent({
     connectTimeout: PROVIDER_CONNECT_TIMEOUT_MS,
     headersTimeout: PROVIDER_HEADERS_TIMEOUT_MS,
-    bodyTimeout: 0,
+    bodyTimeout: PROVIDER_BODY_IDLE_TIMEOUT_MS,
     connect: { lookup: pinnedLookup },
   });
   let response: Response;

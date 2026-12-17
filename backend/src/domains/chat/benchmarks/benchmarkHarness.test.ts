@@ -25,6 +25,15 @@ test("offline Direct/Auto/Swarm benchmark suite is bit-for-bit reproducible for 
   const latenciesDiff = runDifferentSeed.samples.map((s) => s.totalLatencyMs);
   assert.notDeepEqual(latenciesA, latenciesDiff);
 
+  // Swarm measures Teamwork as shipped: the dynamic lead spawns, waits, then answers.
+  for (const sample of runA.samples) {
+    if (sample.mode === "swarm" && !sample.cancelled) {
+      assert.equal(sample.dynamicLeadTurns, 3, `${sample.workloadId} ran the dynamic lead`);
+    } else if (sample.mode !== "swarm") {
+      assert.equal(sample.dynamicLeadTurns, 0, `${sample.workloadId} (${sample.mode})`);
+    }
+  }
+
   // Verify every mode executed all 6 workloads and produced valid metrics.
   for (const mode of ["direct", "auto", "swarm"] as const) {
     const summary = runA.modes[mode];

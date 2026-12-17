@@ -7,10 +7,20 @@ import {
   PROVIDER_IDS,
   type ProviderId,
 } from "@charan-interiors/contracts";
+import { createAnthropicSwarmToolTurnAdapter } from "./anthropicSwarmToolAdapter.js";
 import { createGeminiSwarmToolTurnAdapter } from "./geminiSwarmToolAdapter.js";
 import { createOpenAiCompatibleSwarmToolTurnAdapter } from "./openAiCompatibleSwarmToolAdapter.js";
-import { createSwarmToolTurnAdapter, supportsSwarmTools } from "./swarmToolAdapters.js";
+import {
+  createSwarmToolTurnAdapter,
+  supportsSwarmTools,
+  supportsSwarmToolsForModel,
+} from "./swarmToolAdapters.js";
 import type { SwarmToolDefinition } from "../application/swarmWorkspaceTools.js";
+import {
+  attachImagesToLastUserMessage,
+  withoutImageData,
+  type SwarmToolTurnMessage,
+} from "../application/swarmToolTurnAdapter.js";
 
 const tool: SwarmToolDefinition = {
   name: "read_file",
@@ -552,4 +562,100 @@ test("newly enabled OpenAI-compatible providers build tool turns only for tool-c
     createSwarmToolTurnAdapter({ modelId: nvidia.id, injectedApiKey: "fixture-nvidia-key" }),
     null
   );
+});
+
+test("models without a tool adapter never qualify for the Anthropic-backed primary tool loop", () => {
+  // Catalog models on tool-capable providers whose own supportsTools is false.
+  for (const modelId of ["qwen/qwen-mt-flash", "xai/grok-4.20-multi-agent-0309"]) {
+    assert.equal(
+      createSwarmToolTurnAdapter({ modelId, injectedApiKey: "sk-user-secret-0123456789" }),
+      null
+    );
+    assert.equal(supportsSwarmToolsForModel(modelId), false, modelId);
+  }
+  assert.equal(supportsSwarmToolsForModel("claude-sonnet-5.5"), true);
+  assert.equal(supportsSwarmToolsForModel("custom-model", "openrouter"), true);
+  assert.equal(supportsSwarmToolsForModel("custom-model", "perplexity"), false);
+});
+
+test("every tool adapter sends attached images in its provider's own format", async (context) => {
+  const bodies: Array<Record<string, unknown>> = [];
+  context.mock.method(globalThis, "fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+    bodies.push(JSON.parse(String(init?.body)) as Record<string, unknown>);
+    const url = String(input);
+    const payload = url.includes("/messages")
+      ? { content: [{ type: "text", text: "Done" }], stop_reason: "end_turn" }
+      : url.includes(":generateContent")
+        ? { candidates: [{ content: { parts: [{ text: "Done" }] } }] }
+        : { choices: [{ message: { content: "Done" }, finish_reason: "stop" }] };
+    return new Response(JSON.stringify(payload), {
+      headers: { "Content-Type": "application/json" },
+    });
+  });
+  const messages = attachImagesToLastUserMessage(
+    [{ role: "user" as const, content: "File an issue for this bug." }],
+    [{ mimeType: "image/png", base64Data: "iVBORw0KGgo=" }]
+  ) as SwarmToolTurnMessage[];
+  const turn = {
+    messages,
+    systemPrompt: "Use tools.",
+    tools: [tool],
+    signal: new AbortController().signal,
+  };
+
+  await createAnthropicSwarmToolTurnAdapter({
+    modelId: "claude-sonnet-5.5",
+    injectedApiKey: "fixture-anthropic-key",
+    injectedBaseUrl: "https://1.1.1.1/v1",
+  })!.runToolTurn(turn);
+  await createOpenAiCompatibleSwarmToolTurnAdapter({
+    modelId: "gpt-6-luna",
+    injectedApiKey: "fixture-openai-key",
+    injectedBaseUrl: "https://1.1.1.1/v1",
+  })!.runToolTurn(turn);
+  await createGeminiSwarmToolTurnAdapter({
+    modelId: "gemini-3.8-flash",
+    injectedApiKey: "fixture-google-key",
+    injectedBaseUrl: "https://1.1.1.1/v1beta",
+  })!.runToolTurn(turn);
+
+  const [anthropic, openAi, gemini] = bodies;
+  assert.deepEqual((anthropic?.["messages"] as unknown[])[0], {
+    role: "user",
+    content: [
+      { type: "text", text: "File an issue for this bug." },
+      { type: "image", source: { type: "base64", media_type: "image/png", data: "iVBORw0KGgo=" } },
+    ],
+  });
+  assert.deepEqual((openAi?.["messages"] as unknown[])[1], {
+    role: "user",
+    content: [
+      { type: "text", text: "File an issue for this bug." },
+      { type: "image_url", image_url: { url: "data:image/png;base64,iVBORw0KGgo=" } },
+    ],
+  });
+  assert.deepEqual((gemini?.["contents"] as unknown[])[0], {
+    role: "user",
+    parts: [
+      { text: "File an issue for this bug." },
+      { inlineData: { mimeType: "image/png", data: "iVBORw0KGgo=" } },
+    ],
+  });
+  // Tools still go out with the images.
+  assert.equal((anthropic?.["tools"] as unknown[]).length, 1);
+  assert.equal((openAi?.["tools"] as unknown[]).length, 1);
+  assert.equal((gemini?.["tools"] as unknown[]).length, 1);
+});
+
+test("sub-agents get a note in place of image data", () => {
+  const history = attachImagesToLastUserMessage(
+    [{ role: "user" as const, content: "What is in this?" }],
+    [{ mimeType: "image/jpeg", base64Data: "AAAA" }]
+  );
+  const forked = withoutImageData(history);
+  assert.doesNotMatch(JSON.stringify(forked), /AAAA/);
+  assert.match(JSON.stringify(forked), /An image the user attached/);
+  // Text-only history is returned unchanged.
+  const plain = [{ role: "user" as const, content: "Hi" }];
+  assert.deepEqual(withoutImageData(plain), plain);
 });

@@ -914,6 +914,18 @@ export function createSubagentToolCoordinator(
     ...(params.mcpTools ?? []),
     ...(params.mcpBindings ?? []).map((binding) => binding.definition),
   ];
+  const connectorsAvailable = allMcpTools.length > 0 || Boolean(params.webSearchFn);
+  /** A copy of the type that also holds the user's connectors, for one granted handoff. */
+  const withConnectors = (definition: SubagentDefinition): SubagentDefinition => ({
+    ...definition,
+    enableMcpTools: true,
+    builtinToolNames: [
+      ...new Set([
+        ...(definition.builtinToolNames ?? []),
+        ...(params.webSearchFn ? ["web_search"] : []),
+      ]),
+    ],
+  });
 
   const getDirectChildren = (parentAgentId: string | null): ManagedSubagentInstance[] =>
     [...instances.values()].filter((inst) => inst.record.parentAgentId === parentAgentId);
@@ -1089,34 +1101,32 @@ export function createSubagentToolCoordinator(
 
   const buildDynamicInvokeDefinition = () => {
     const customSummary = typeRegistry.formatAvailableTypesSummary({ includeBuiltins: false });
-    if (!customSummary) {
-      return {
-        ...INVOKE_SUBAGENT_TOOL_DEFINITION,
-        description: INVOKE_SUBAGENT_TOOL_DEFINITION.description as string,
-        input_schema: {
-          ...INVOKE_SUBAGENT_TOOL_DEFINITION.input_schema,
-          properties: {
-            ...INVOKE_SUBAGENT_TOOL_DEFINITION.input_schema.properties,
-            TypeName: {
-              ...INVOKE_SUBAGENT_TOOL_DEFINITION.input_schema.properties.TypeName,
-              description: INVOKE_SUBAGENT_TOOL_DEFINITION.input_schema.properties.TypeName
-                .description as string,
+    const baseProperties = INVOKE_SUBAGENT_TOOL_DEFINITION.input_schema.properties;
+    const typeNameDescription = customSummary
+      ? `${baseProperties.TypeName.description}\nAvailable custom & skill types:\n${customSummary}`
+      : (baseProperties.TypeName.description as string);
+    // Offered only when the user has connectors and approvals gate the run.
+    const connectorProperty =
+      connectorsAvailable && params.permissionCoordinator
+        ? {
+            UseConnectors: {
+              type: "boolean",
+              description:
+                "Give this specialist the user's connected tools for this task: web search and the tools of their MCP servers. Each MCP call still needs the user's approval in Ask mode. Leave it off for work that needs only the context you pass.",
             },
-          },
-        },
-      };
-    }
+          }
+        : {};
     return {
       ...INVOKE_SUBAGENT_TOOL_DEFINITION,
-      description: `${INVOKE_SUBAGENT_TOOL_DEFINITION.description}\n\nAvailable custom & skill subagents:\n${customSummary}`,
+      description: customSummary
+        ? `${INVOKE_SUBAGENT_TOOL_DEFINITION.description}\n\nAvailable custom & skill subagents:\n${customSummary}`
+        : (INVOKE_SUBAGENT_TOOL_DEFINITION.description as string),
       input_schema: {
         ...INVOKE_SUBAGENT_TOOL_DEFINITION.input_schema,
         properties: {
-          ...INVOKE_SUBAGENT_TOOL_DEFINITION.input_schema.properties,
-          TypeName: {
-            ...INVOKE_SUBAGENT_TOOL_DEFINITION.input_schema.properties.TypeName,
-            description: `${INVOKE_SUBAGENT_TOOL_DEFINITION.input_schema.properties.TypeName.description}\nAvailable custom & skill types:\n${customSummary}`,
-          },
+          ...baseProperties,
+          TypeName: { ...baseProperties.TypeName, description: typeNameDescription },
+          ...connectorProperty,
         },
       },
     };
@@ -1203,7 +1213,11 @@ export function createSubagentToolCoordinator(
       const name = getToolName(tool);
       if (
         !name ||
-        !isSpecialistToolAllowed(name, definition.builtinToolNames ?? []) ||
+        !isSpecialistToolAllowed(
+          name,
+          definition.builtinToolNames ?? [],
+          definition.enableMcpTools
+        ) ||
         seenNames.has(name)
       ) {
         return;
@@ -1300,7 +1314,8 @@ export function createSubagentToolCoordinator(
           ...scratch.map((tool) => ({ name: tool.name })),
           ...artifacts.map((tool) => ({ name: tool.name })),
         ],
-        definition.builtinToolNames ?? []
+        definition.builtinToolNames ?? [],
+        definition.enableMcpTools
       );
       const names = tools.map((tool) => getToolName(tool)).filter((name): name is string => !!name);
       return {
@@ -1756,7 +1771,8 @@ export function createSubagentToolCoordinator(
     );
     const tools = filterSpecialistTools(
       [...baseTools, ...scratchToolDefinitions, ...subagentArtifactToolDefinitions],
-      inst.definition.builtinToolNames ?? []
+      inst.definition.builtinToolNames ?? [],
+      inst.definition.enableMcpTools
     );
 
     const runPromise = (async () => {
@@ -1867,7 +1883,11 @@ export function createSubagentToolCoordinator(
                   waitForPendingWakeup: (sig) => waitForWakeup(inst.record.conversationId, sig),
                   executeCustomTool: async (toolName, toolInput, _toolSignal, toolContext) => {
                     if (
-                      !isSpecialistToolAllowed(toolName, inst.definition.builtinToolNames ?? [])
+                      !isSpecialistToolAllowed(
+                        toolName,
+                        inst.definition.builtinToolNames ?? [],
+                        inst.definition.enableMcpTools
+                      )
                     ) {
                       return {
                         content: `Tool '${toolName}' is unavailable to specialists in this release.`,
@@ -2797,8 +2817,8 @@ export function createSubagentToolCoordinator(
       const rawTypeInput = typeof input["TypeName"] === "string" ? input["TypeName"].trim() : "";
       // An omitted TypeName means the general "self" specialist; a named one must exist.
       const typeName = rawTypeInput ? normalizeSubagentTypeName(rawTypeInput) : "self";
-      const definition = typeName ? typeRegistry.get(typeName) : undefined;
-      if (!definition) {
+      const registeredDefinition = typeName ? typeRegistry.get(typeName) : undefined;
+      if (!registeredDefinition) {
         const names = typeRegistry.list().map((d) => d.name);
         const suggestion = suggestSubagentType(rawTypeInput, names);
         const blocked = BLOCKED_LEGACY_SUBAGENT_TYPES.has(rawTypeInput.toLowerCase())
@@ -2812,6 +2832,17 @@ export function createSubagentToolCoordinator(
           isError: true,
         };
       }
+      // The lead may hand this specialist the user's own connectors. Granted only when a
+      // permission coordinator gates the run, so every MCP call can be approved or denied, and
+      // never by a specialist that does not hold connectors itself.
+      const grantingInstance = callerParentAgentId ? instances.get(callerParentAgentId) : undefined;
+      const definition: SubagentDefinition =
+        input["UseConnectors"] === true &&
+        connectorsAvailable &&
+        params.permissionCoordinator &&
+        (!grantingInstance || grantingInstance.definition.enableMcpTools)
+          ? withConnectors(registeredDefinition)
+          : registeredDefinition;
       if (input["Model"] !== undefined && !isSubagentModelTier(input["Model"])) {
         return {
           content:

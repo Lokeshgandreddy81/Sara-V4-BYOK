@@ -1,4 +1,5 @@
 import test from "node:test";
+import { createRunPermissionCoordinator } from "./toolPermissionGate.js";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import os from "node:os";
@@ -87,6 +88,10 @@ function setup(options: {
   generateChatStream?: Parameters<typeof runDynamicLeadOrchestrator>[0]["generateChatStream"];
   onDelta?: Parameters<typeof runDynamicLeadOrchestrator>[0]["onDelta"];
   limits?: Parameters<typeof runDynamicLeadOrchestrator>[0]["limits"];
+  connectorsAvailable?: boolean;
+  images?: Array<{ mimeType: string; base64Data: string }>;
+  connectorTools?: SwarmToolDefinition[];
+  permissionCoordinator?: Parameters<typeof runDynamicLeadOrchestrator>[0]["permissionCoordinator"];
 }) {
   const defaultWorkspaceTool: SwarmToolDefinition = {
     name: "read_file",
@@ -106,7 +111,10 @@ function setup(options: {
       model: "gemini-3.8-flash",
       messages: [{ role: "user", content: "Assess the launch plan." }],
     } satisfies ChatRequest,
-    baseParams: { modelId: "gemini-3.8-flash" },
+    baseParams: {
+      modelId: "gemini-3.8-flash",
+      ...(options.images ? { images: options.images } : {}),
+    },
     systemInstruction: "You are Sara. Do not expose hidden reasoning.",
     goal: "Assess the launch plan",
     ...(options.priorDigest ? { priorDigest: options.priorDigest } : {}),
@@ -138,6 +146,11 @@ function setup(options: {
     ...(options.events ? { onProgress: (event) => options.events!.push(event) } : {}),
     ...(options.onDelta ? { onDelta: options.onDelta } : {}),
     ...(options.limits ? { limits: options.limits } : {}),
+    ...(options.connectorsAvailable ? { connectorsAvailable: true } : {}),
+    ...(options.connectorTools ? { connectorTools: options.connectorTools } : {}),
+    ...(options.permissionCoordinator
+      ? { permissionCoordinator: options.permissionCoordinator }
+      : {}),
     telemetry: options.telemetry ?? telemetry(),
   });
 }
@@ -3266,6 +3279,195 @@ test("non-workspace specialists still receive peer board and scratch tools when 
     "list_scratch",
   ]);
   assert.equal(result.swarmState.agents[0]?.status, "idle");
+});
+
+test("the lead's own connector calls ask the user first; a denied call never runs", async () => {
+  const executed: unknown[] = [];
+  const asked: string[] = [];
+  const permissions = createRunPermissionCoordinator({
+    runId: "lead-run",
+    ownerId: "user-1",
+    onAskPermission: (req) => {
+      asked.push(req.id);
+      const approved = asked.length === 1;
+      queueMicrotask(() =>
+        permissions.resolvePermissionDecision({
+          runId: "lead-run",
+          ownerId: "user-1",
+          permissionId: req.id,
+          approved,
+          rememberScope: "once",
+        })
+      );
+    },
+  });
+  const tracker: SwarmToolDefinition = {
+    name: "mcp_tracker_create_issue",
+    capabilityId: "connectors",
+    readOnly: false,
+    description: "Create an issue.",
+    inputSchema: { type: "object", properties: { title: { type: "string" } } },
+    execute: async (input) => {
+      executed.push(input);
+      return { status: "ok", sourceLabel: "tracker", excerpt: "Created ISSUE-7" };
+    },
+  };
+  let leadPromptText = "";
+  const toolResults: string[] = [];
+  let turnIndex = 0;
+  const adapter: SwarmToolTurnAdapter = {
+    providerId: "google",
+    modelUsed: "gemini-3.8-flash",
+    async runToolTurn({ tools, systemPrompt, messages }) {
+      turnIndex += 1;
+      if (turnIndex === 1) {
+        leadPromptText = systemPrompt;
+        assert.ok(tools.some((tool) => tool.name === "mcp_tracker_create_issue"));
+        return turn({
+          toolCalls: [
+            { id: "c1", name: "mcp_tracker_create_issue", input: { title: "A" } },
+            { id: "c2", name: "mcp_tracker_create_issue", input: { title: "B" } },
+          ],
+        });
+      }
+      toolResults.push(JSON.stringify(messages[messages.length - 1]?.content));
+      return turn({
+        text: "Filed one issue; the second was not approved.",
+        stopReason: "end_turn",
+      });
+    },
+  };
+  try {
+    await setup({ adapter, connectorTools: [tracker], permissionCoordinator: permissions });
+  } finally {
+    permissions.dispose();
+  }
+  assert.match(leadPromptText, /connector tools .* are available to you directly/);
+  assert.equal(asked.length, 2);
+  assert.deepEqual(executed, [{ title: "A" }]);
+  assert.match(toolResults[0] ?? "", /Created ISSUE-7/);
+  assert.match(toolResults[0] ?? "", /denied/);
+});
+
+test("without an approval coordinator the lead is offered no connector tools", async () => {
+  let toolNames: string[] = [];
+  const adapter: SwarmToolTurnAdapter = {
+    providerId: "google",
+    modelUsed: "gemini-3.8-flash",
+    async runToolTurn({ tools }) {
+      toolNames = tools.map((tool) => tool.name);
+      return turn({ text: "Done.", stopReason: "end_turn" });
+    },
+  };
+  await setup({
+    adapter,
+    connectorTools: [
+      {
+        name: "mcp_tracker_create_issue",
+        capabilityId: "connectors",
+        readOnly: false,
+        description: "Create an issue.",
+        inputSchema: { type: "object" },
+        execute: async () => ({ status: "ok", sourceLabel: "t", excerpt: "x" }),
+      },
+    ],
+  });
+  assert.equal(toolNames.includes("mcp_tracker_create_issue"), false);
+});
+
+test("the dynamic lead keeps its tools and sees the user's images", async () => {
+  let firstTurn: Parameters<SwarmToolTurnAdapter["runToolTurn"]>[0] | undefined;
+  const adapter: SwarmToolTurnAdapter = {
+    providerId: "google",
+    modelUsed: "gemini-3.8-flash",
+    async runToolTurn(params) {
+      firstTurn ??= params;
+      return turn({ text: "The screenshot shows a login error.", stopReason: "end_turn" });
+    },
+  };
+  await setup({ adapter, images: [{ mimeType: "image/png", base64Data: "iVBORw0KGgo=" }] });
+  assert.ok(firstTurn?.tools.some((tool) => tool.name === "spawn_agent"));
+  const lastUser = firstTurn!.messages[firstTurn!.messages.length - 1]!;
+  assert.ok(Array.isArray(lastUser.content));
+  assert.deepEqual((lastUser.content as Array<Record<string, unknown>>)[1], {
+    type: "image",
+    source: { type: "base64", media_type: "image/png", data: "iVBORw0KGgo=" },
+  });
+});
+
+test("the dynamic lead grants connectors per spawn, only when the user has them", async () => {
+  for (const connectorsAvailable of [true, false]) {
+    const observed = new Map<string, { capabilities: string[]; name: string | undefined }>();
+    let spawnSchema: Record<string, unknown> = {};
+    let turnIndex = 0;
+    const adapter: SwarmToolTurnAdapter = {
+      providerId: "google",
+      modelUsed: "gemini-3.8-flash",
+      async runToolTurn({ tools }) {
+        turnIndex += 1;
+        if (turnIndex === 1) {
+          spawnSchema = (tools.find((t) => t.name === "spawn_agent")?.inputSchema ?? {}) as Record<
+            string,
+            unknown
+          >;
+          return turn({
+            toolCalls: [
+              {
+                id: "spawn-1",
+                name: "spawn_agent",
+                input: {
+                  title: "Bug triager",
+                  objective: "Rank Linear bugs.",
+                  useConnectors: true,
+                },
+              },
+              {
+                id: "spawn-2",
+                name: "spawn_agent",
+                input: { title: "Writer", objective: "Write the summary." },
+              },
+            ],
+          });
+        }
+        if (turnIndex === 2) {
+          return turn({
+            toolCalls: [{ id: "wait-1", name: "wait_agent", input: { mode: "all" } }],
+          });
+        }
+        return turn({ text: "Done.", stopReason: "end_turn" });
+      },
+    };
+    await setup({
+      adapter,
+      workspaceToolsEnabled: false,
+      conversationId: `conv-connectors-${connectorsAvailable}`,
+      connectorsAvailable,
+      runAgentSession: async ({ allowedCapabilities, agentName }) => {
+        observed.set(agentName ?? "?", { capabilities: [...allowedCapabilities], name: agentName });
+        return {
+          text: JSON.stringify({
+            confidence: "high",
+            hasBlockingGap: false,
+            axisPosition: null,
+            headline: "h",
+            conclusion: "c",
+            keyPoints: [],
+            assumptions: [],
+            gaps: [],
+          }),
+          modelUsed: "gemini-3.8-flash",
+          providerUsed: "google",
+        };
+      },
+    });
+    const properties = (spawnSchema["properties"] ?? {}) as Record<string, unknown>;
+    assert.equal("useConnectors" in properties, connectorsAvailable);
+    assert.deepEqual(
+      observed.get("Bug triager")?.capabilities,
+      connectorsAvailable ? ["connectors"] : []
+    );
+    assert.deepEqual(observed.get("Writer")?.capabilities, []);
+  }
 });
 
 test("lead inspects peer board notes and specialist scratch artifacts via wait_agent and direct read tools", async () => {

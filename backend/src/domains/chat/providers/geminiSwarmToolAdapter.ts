@@ -1,3 +1,4 @@
+import { toGeminiToolParameters } from "./toolSchema.js";
 import { getModelMeta, resolveLiveModelId, type ProviderId } from "@charan-interiors/contracts";
 import { isValidApiKey } from "../../../platform/config/index.js";
 import { redactSecretsString } from "../../../platform/observability/logger.js";
@@ -15,6 +16,7 @@ import {
   normalizeSwarmUsage,
   parseSseJsonPayload,
   parseSwarmToolArguments,
+  readImageBlock,
   swarmUsageEquals,
   type SwarmToolCall,
   type SwarmToolTurnAdapter,
@@ -158,11 +160,14 @@ export function createGeminiSwarmToolTurnAdapter(
         ? {
             tools: [
               {
-                functionDeclarations: params.tools.map((tool) => ({
-                  name: tool.name,
-                  description: tool.description,
-                  parameters: sanitizeGeminiSchema(tool.inputSchema),
-                })),
+                functionDeclarations: params.tools.map((tool) => {
+                  const parameters = toGeminiToolParameters(tool.inputSchema);
+                  return {
+                    name: tool.name,
+                    description: tool.description,
+                    ...(parameters ? { parameters } : {}),
+                  };
+                }),
               },
             ],
             toolConfig: { functionCallingConfig: { mode: "AUTO" } },
@@ -351,16 +356,6 @@ export function createGeminiSwarmToolTurnAdapter(
   return adapter;
 }
 
-function sanitizeGeminiSchema(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(sanitizeGeminiSchema);
-  if (!value || typeof value !== "object") return value;
-  return Object.fromEntries(
-    Object.entries(value as Record<string, unknown>)
-      .filter(([key]) => !["additionalProperties", "$schema", "default"].includes(key))
-      .map(([key, nested]) => [key, sanitizeGeminiSchema(nested)])
-  );
-}
-
 function toGeminiContents(messages: SwarmToolTurnMessage[]) {
   const callsById = new Map<string, { name: string; providerCallId?: string }>();
   return messages.map((message) => {
@@ -372,8 +367,11 @@ function toGeminiContents(messages: SwarmToolTurnMessage[]) {
     }
     const parts: Array<Record<string, unknown>> = [];
     for (const block of message.content) {
+      const image = readImageBlock(block);
       if (block.type === "text" && typeof block.text === "string" && block.text.length > 0) {
         parts.push({ text: block.text });
+      } else if (image) {
+        parts.push({ inlineData: { mimeType: image.mimeType, data: image.data } });
       } else if (
         block.type === "tool_use" &&
         typeof block.id === "string" &&

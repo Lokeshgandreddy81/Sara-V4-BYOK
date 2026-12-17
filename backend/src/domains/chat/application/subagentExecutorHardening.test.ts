@@ -767,6 +767,8 @@ test("subagent tool calls check permission once with subagentId and skipLoopPerm
     },
     resolvePermissionDecision: () => "resolved",
     getSessionRules: () => [],
+    confirmServerAction: async () => false,
+    requestServerForm: async () => ({ action: "decline" as const }),
     dispose: () => {},
   };
 

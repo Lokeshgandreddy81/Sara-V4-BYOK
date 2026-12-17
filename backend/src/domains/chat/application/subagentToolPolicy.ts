@@ -70,14 +70,30 @@ export function isBudgetedReadTool(toolName: string): boolean {
 }
 
 /**
+ * The user's own connectors: web search on their search key and tools from the MCP servers
+ * they connected. A specialist holds them only when the lead grants them for that handoff, and
+ * every MCP call still goes through the user's approval (see `executeGuardedChildTool`).
+ */
+export function isConnectorToolName(toolName: string): boolean {
+  return toolName === "web_search" || toolName.startsWith("mcp_") || toolName.startsWith("mcp__");
+}
+
+/**
  * Specialists get coordination tools, plus read-only workspace or document
  * tools, origin-gated browser tools, or isolated implementer tools only when
  * their type grants them (`repo-reader`, `doc-analyst`, `browser`, `implementer`).
+ * The user's connectors are allowed only when `connectorsGranted` is set for the handoff.
  */
 export function isSpecialistToolAllowed(
   toolName: string,
-  grantedToolNames: readonly string[] = []
+  grantedToolNames: readonly string[] = [],
+  connectorsGranted = false
 ): boolean {
+  if (isConnectorToolName(toolName)) {
+    return (
+      connectorsGranted && (toolName !== "web_search" || grantedToolNames.includes("web_search"))
+    );
+  }
   return (
     isSpecialistCoordinationTool(toolName) ||
     ((isBudgetedReadTool(toolName) ||
@@ -89,10 +105,14 @@ export function isSpecialistToolAllowed(
 
 export function filterSpecialistTools<T>(
   tools: readonly T[],
-  grantedToolNames: readonly string[] = []
+  grantedToolNames: readonly string[] = [],
+  connectorsGranted = false
 ): T[] {
   return tools.filter((tool) => {
     if (!tool || typeof tool !== "object" || !("name" in tool)) return false;
-    return typeof tool.name === "string" && isSpecialistToolAllowed(tool.name, grantedToolNames);
+    return (
+      typeof tool.name === "string" &&
+      isSpecialistToolAllowed(tool.name, grantedToolNames, connectorsGranted)
+    );
   });
 }

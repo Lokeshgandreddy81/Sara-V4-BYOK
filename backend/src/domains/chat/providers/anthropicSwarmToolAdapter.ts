@@ -1,8 +1,10 @@
+import { toPortableToolSchema } from "./toolSchema.js";
 import { getModelMeta, PROVIDER_CATALOG, resolveLiveModelId } from "@charan-interiors/contracts";
 import { isValidApiKey } from "../../../platform/config/index.js";
 import { redactSecretsString } from "../../../platform/observability/logger.js";
 import {
   fetchProvider,
+  normalizeAnthropicMediaType,
   resolveProviderCredentials,
   type LlmGenerateParams,
 } from "./llm.service.js";
@@ -15,6 +17,7 @@ import {
   normalizeSwarmUsage,
   parseSseJsonPayload,
   parseSwarmToolArguments,
+  readImageBlock,
   swarmUsageEquals,
   type SwarmToolCall,
   type SwarmToolTurnAdapter,
@@ -50,8 +53,18 @@ function toAnthropicMessages(messages: SwarmToolTurnMessage[]) {
     }
     const sanitizedBlocks: Array<Record<string, unknown>> = [];
     for (const block of message.content) {
+      const image = readImageBlock(block);
       if (block.type === "text" && typeof block.text === "string" && block.text.length > 0) {
         sanitizedBlocks.push({ type: "text", text: block.text });
+      } else if (image) {
+        sanitizedBlocks.push({
+          type: "image",
+          source: {
+            type: "base64",
+            media_type: normalizeAnthropicMediaType(image.mimeType),
+            data: image.data,
+          },
+        });
       } else if (
         block.type === "tool_use" &&
         typeof block.id === "string" &&
@@ -180,7 +193,7 @@ export function createAnthropicSwarmToolTurnAdapter(
         tools: params.tools.map((tool) => ({
           name: tool.name,
           description: tool.description,
-          input_schema: tool.inputSchema,
+          input_schema: toPortableToolSchema(tool.inputSchema),
         })),
         ...(stream ? { stream: true } : {}),
       }),

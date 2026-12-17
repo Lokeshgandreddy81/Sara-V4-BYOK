@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import http from "node:http";
 import os from "node:os";
 import path from "node:path";
-import type { ChatProgressEvent } from "@charan-interiors/contracts";
+import type { ChatPermissionRequest, ChatProgressEvent } from "@charan-interiors/contracts";
 import {
   CORE_SUBAGENT_TOOLS,
   SUBAGENT_TOOL_DEFINITION,
@@ -24,11 +24,8 @@ import {
 import { createDaemonSchedulePersister } from "../../../composition/daemonSchedulePersister.js";
 import { resolveAgentSwarmRoute } from "./agentSwarmOrchestrator.js";
 import type { ScheduledTaskInput } from "@charan-interiors/contracts";
-import {
-  createDefaultWebSearchFn,
-  discoverMcpToolBindings,
-  parseMcpServersFromEnv,
-} from "./subagentExternalAdapters.js";
+import { discoverMcpToolBindings, type McpToolBinding } from "./subagentExternalAdapters.js";
+import { createRunPermissionCoordinator } from "./toolPermissionGate.js";
 import { processChat } from "./chat.service.js";
 import { openChatDatabase } from "../../../platform/database/chatDatabase.js";
 import { setSkillRepository } from "../../skills/application/skillRepositoryProvider.js";
@@ -1016,6 +1013,8 @@ test("run_workflow call_tool routes through the permission coordinator and doom-
     },
     resolvePermissionDecision: () => "resolved" as const,
     getSessionRules: () => [],
+    confirmServerAction: async () => false,
+    requestServerForm: async () => ({ action: "decline" as const }),
     dispose: () => {},
   };
 
@@ -1382,6 +1381,192 @@ test("web search and MCP tools are absent from specialist sessions", async () =>
   }
 });
 
+function fakeConnectorBinding(calls: unknown[]): McpToolBinding {
+  return {
+    definition: {
+      name: "mcp_tracker_create_issue",
+      description: "Create an issue in the user's tracker.",
+      input_schema: { type: "object", properties: { title: { type: "string" } } },
+    },
+    execute: async (input) => {
+      calls.push(input);
+      return { content: "Created ISSUE-1" };
+    },
+  };
+}
+
+test("the lead can hand a specialist the user's connectors, and each MCP call asks the user", async () => {
+  const asked: ChatPermissionRequest[] = [];
+  const permissions = createRunPermissionCoordinator({
+    runId: "run-connectors",
+    ownerId: "user-1",
+    onAskPermission: (request) => {
+      asked.push(request);
+      // The user approves the first MCP call and denies the second.
+      const approved = asked.length === 1;
+      queueMicrotask(() =>
+        permissions.resolvePermissionDecision({
+          runId: "run-connectors",
+          ownerId: "user-1",
+          permissionId: request.id,
+          approved,
+          rememberScope: "once",
+        })
+      );
+    },
+  });
+  const mcpCalls: unknown[] = [];
+  const toolsSeen: string[][] = [];
+  const results: Array<{ content: string; isError?: boolean }> = [];
+  const coordinator = createSubagentToolCoordinator({
+    upstreamModelId: "claude-sonnet-5-5",
+    providerId: "anthropic",
+    conversationId: "conv-connectors",
+    apiKey: "sk-ant-test",
+    baseSubagentTools: [],
+    executeSandboxTool: async () => ({ content: "unexpected" }),
+    webSearchFn: async () => [{ title: "Status", url: "https://example.com", snippet: "ok" }],
+    mcpBindings: [fakeConnectorBinding(mcpCalls)],
+    permissionCoordinator: permissions,
+    runToolLoop: async ({ tools, executeCustomTool }) => {
+      const names = (tools as Array<{ name: string }>).map((tool) => tool.name);
+      toolsSeen.push(names);
+      if (names.includes("mcp_tracker_create_issue")) {
+        results.push((await executeCustomTool?.("web_search", { query: "status" }))!);
+        results.push((await executeCustomTool?.("mcp_tracker_create_issue", { title: "A" }))!);
+        results.push((await executeCustomTool?.("mcp_tracker_create_issue", { title: "B" }))!);
+      }
+      return { finalText: "Done." };
+    },
+  });
+  try {
+    const invoke = coordinator
+      .getToolDefinitions()
+      .find((tool) => tool.name === "invoke_subagent") as
+      { input_schema: { properties: Record<string, unknown> } } | undefined;
+    assert.ok(invoke?.input_schema.properties["UseConnectors"], "the lead is offered the grant");
+
+    await coordinator.executeTool("invoke_subagent", {
+      TypeName: "research",
+      Role: "Context reader",
+      Prompt: "Summarize the supplied notes.",
+    });
+    await coordinator.waitForPendingWakeup();
+    await coordinator.executeTool("invoke_subagent", {
+      TypeName: "research",
+      Role: "Issue filer",
+      Prompt: "File the bug in the tracker.",
+      UseConnectors: true,
+    });
+    await coordinator.waitForPendingWakeup();
+
+    assert.equal(toolsSeen.length, 2);
+    // Without the grant the specialist stays context-only.
+    assert.equal(toolsSeen[0]!.includes("web_search"), false);
+    assert.equal(toolsSeen[0]!.includes("mcp_tracker_create_issue"), false);
+    assert.ok(toolsSeen[1]!.includes("web_search"));
+    assert.ok(toolsSeen[1]!.includes("mcp_tracker_create_issue"));
+
+    // Web search is read-only on the user's own key; each MCP call waited for the user.
+    assert.equal(results[0]?.isError, undefined);
+    assert.equal(results[1]?.content, "Created ISSUE-1");
+    assert.equal(results[2]?.isError, true);
+    assert.deepEqual(mcpCalls, [{ title: "A" }]);
+    assert.equal(asked.length, 2);
+    for (const request of asked) {
+      assert.equal(request.subagentName, "Issue filer");
+      assert.equal(request.actionKind, "external_call");
+    }
+  } finally {
+    await coordinator.dispose();
+    permissions.dispose();
+  }
+});
+
+test("connectors are never granted without approvals, or by a specialist that lacks them", async () => {
+  const mcpCalls: unknown[] = [];
+  const toolsByRole = new Map<string, string[]>();
+  const runToolLoop: NonNullable<
+    Parameters<typeof createSubagentToolCoordinator>[0]["runToolLoop"]
+  > = async ({ tools, systemInstruction, executeCustomTool }) => {
+    const names = (tools as Array<{ name: string }>).map((tool) => tool.name);
+    const role = systemInstruction.match(/Delegator|Grandchild|Unapproved/)?.[0] ?? "unknown";
+    toolsByRole.set(role, names);
+    if (role === "Delegator") {
+      await executeCustomTool?.("invoke_subagent", {
+        TypeName: "research",
+        Role: "Grandchild",
+        Prompt: "Use the tracker.",
+        UseConnectors: true,
+      });
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+    return { finalText: "Done." };
+  };
+
+  // 1. No permission coordinator: the grant is not offered and is ignored if asked for.
+  const ungated = createSubagentToolCoordinator({
+    upstreamModelId: "claude-sonnet-5-5",
+    providerId: "anthropic",
+    conversationId: "conv-ungated",
+    apiKey: "sk-ant-test",
+    baseSubagentTools: [],
+    executeSandboxTool: async () => ({ content: "unexpected" }),
+    mcpBindings: [fakeConnectorBinding(mcpCalls)],
+    runToolLoop,
+  });
+  try {
+    const invoke = ungated.getToolDefinitions().find((tool) => tool.name === "invoke_subagent") as
+      { input_schema: { properties: Record<string, unknown> } } | undefined;
+    assert.equal(invoke?.input_schema.properties["UseConnectors"], undefined);
+    await ungated.executeTool("invoke_subagent", {
+      TypeName: "research",
+      Role: "Unapproved",
+      Prompt: "Use the tracker.",
+      UseConnectors: true,
+    });
+    await ungated.waitForPendingWakeup();
+    assert.equal(toolsByRole.get("Unapproved")?.includes("mcp_tracker_create_issue"), false);
+  } finally {
+    await ungated.dispose();
+  }
+
+  // 2. A specialist without connectors cannot hand them to its own child.
+  const permissions = createRunPermissionCoordinator({
+    runId: "run-nested",
+    ownerId: "user-1",
+    onAskPermission: () => undefined,
+  });
+  const gated = createSubagentToolCoordinator({
+    upstreamModelId: "claude-sonnet-5-5",
+    providerId: "anthropic",
+    conversationId: "conv-nested",
+    apiKey: "sk-ant-test",
+    baseSubagentTools: [],
+    executeSandboxTool: async () => ({ content: "unexpected" }),
+    mcpBindings: [fakeConnectorBinding(mcpCalls)],
+    permissionCoordinator: permissions,
+    runToolLoop,
+  });
+  try {
+    await gated.executeTool("invoke_subagent", {
+      TypeName: "self",
+      Role: "Delegator",
+      Prompt: "Delegate the tracker work.",
+    });
+    await gated.waitForPendingWakeup();
+    for (let i = 0; i < 20 && !toolsByRole.has("Grandchild"); i += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 25));
+    }
+    assert.equal(toolsByRole.get("Delegator")?.includes("mcp_tracker_create_issue"), false);
+    assert.equal(toolsByRole.get("Grandchild")?.includes("mcp_tracker_create_issue"), false);
+    assert.deepEqual(mcpCalls, []);
+  } finally {
+    await gated.dispose();
+    permissions.dispose();
+  }
+});
+
 test("processChat runs skill-less multi-agent orchestration on Gemini and OpenAI-compatible providers", async (context) => {
   const db = openChatDatabase(":memory:");
   const repo = new SkillRepository(db);
@@ -1662,74 +1847,519 @@ test("processChat runs skill-less multi-agent orchestration on Gemini and OpenAI
   }
 });
 
-test("Stdio MCP transport honors feature gate, discovers/calls tools, and closes cleanly on dispose", async () => {
-  const prevServers = process.env["SUBAGENT_MCP_SERVERS_JSON"];
-  const prevStdioFlag = process.env["SUBAGENT_STDIO_MCP_ENABLED"];
-  const inlineMcpScript = [
-    "const rl = require('readline').createInterface({ input: process.stdin });",
-    "rl.on('line', (line) => {",
-    "  if (!line.trim()) return;",
-    "  const msg = JSON.parse(line);",
-    "  if (msg.id === undefined) return;",
-    "  let result = {};",
-    "  if (msg.method === 'initialize') result = { protocolVersion: '2024-11-05', capabilities: {} };",
-    "  else if (msg.method === 'tools/list') result = { tools: [{ name: 'echo_msg', description: 'Echo via stdio', inputSchema: { type: 'object', properties: { text: { type: 'string' } } } }] };",
-    "  else if (msg.method === 'tools/call') result = { content: [{ type: 'text', text: 'stdio:' + String((msg.params && msg.params.arguments && msg.params.arguments.text) || '') }] };",
-    "  process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: msg.id, result }) + '\\n');",
-    "});",
-  ].join("");
-
-  let bindings: Awaited<ReturnType<typeof discoverMcpToolBindings>> = [];
-  let coordinator: ReturnType<typeof createSubagentToolCoordinator> | null = null;
-  try {
-    process.env["SUBAGENT_MCP_SERVERS_JSON"] = JSON.stringify([
-      {
-        name: "local_stdio",
-        command: process.execPath,
-        args: ["-e", inlineMcpScript],
-      },
-    ]);
-
-    // Disabled unless SUBAGENT_STDIO_MCP_ENABLED=true
-    delete process.env["SUBAGENT_STDIO_MCP_ENABLED"];
-    assert.equal(parseMcpServersFromEnv().length, 0);
-
-    process.env["SUBAGENT_STDIO_MCP_ENABLED"] = "true";
-    const parsed = parseMcpServersFromEnv();
-    assert.equal(parsed.length, 1);
-    assert.ok(parsed[0] && parsed[0].kind === "stdio");
-
-    bindings = await discoverMcpToolBindings(parsed);
-    assert.equal(bindings.length, 1);
-    assert.equal(bindings[0]?.definition.name, "mcp_local_stdio_echo_msg");
-
-    coordinator = createSubagentToolCoordinator({
-      upstreamModelId: "claude-sonnet-4-5",
-      conversationId: "conv-stdio-mcp",
-      apiKey: "sk-ant-test",
-      baseSubagentTools: [],
-      mcpBindings: bindings,
-      runToolLoop: async () => ({ finalText: "unused" }),
-      executeSandboxTool: async () => ({ content: "unused" }),
-    });
-
-    const callRes = await coordinator.executeTool("mcp_local_stdio_echo_msg", {
-      text: "hello-stdio",
-    });
-    assert.equal(callRes.isError, undefined);
-    assert.match(callRes.content, /stdio:hello-stdio/);
-
-    await coordinator.dispose();
-  } finally {
-    if (coordinator) {
-      await coordinator.dispose().catch(() => undefined);
+test("an image-bearing turn keeps the tool loop: tools and the image reach the provider together", async (context) => {
+  const db = openChatDatabase(":memory:");
+  setSkillRepository(new SkillRepository(db));
+  const prevBaseDir = process.env["SANDBOX_BASE_DIR"];
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "image-tool-loop-"));
+  process.env["SANDBOX_BASE_DIR"] = base;
+  const requests: Array<{
+    tools?: unknown[];
+    messages?: Array<{ role?: string; content?: unknown }>;
+  }> = [];
+  context.mock.method(
+    globalThis,
+    "fetch",
+    async (_input: RequestInfo | URL, init?: RequestInit) => {
+      requests.push(JSON.parse(String(init?.body ?? "{}")) as (typeof requests)[number]);
+      return new Response(
+        JSON.stringify({
+          choices: [
+            { message: { content: "It shows a failed login form." }, finish_reason: "stop" },
+          ],
+        }),
+        { status: 200 }
+      );
     }
-    await Promise.allSettled(bindings.map((b) => b.close?.()));
-    if (prevServers === undefined) delete process.env["SUBAGENT_MCP_SERVERS_JSON"];
-    else process.env["SUBAGENT_MCP_SERVERS_JSON"] = prevServers;
-    if (prevStdioFlag === undefined) delete process.env["SUBAGENT_STDIO_MCP_ENABLED"];
-    else process.env["SUBAGENT_STDIO_MCP_ENABLED"] = prevStdioFlag;
+  );
+  try {
+    const result = await processChat(
+      {
+        model: "gpt-6.2-sol",
+        conversationId: "conv-image-tools",
+        swarmMode: "off",
+        messages: [{ role: "user", content: "What does this screenshot show?" }],
+        images: [{ name: "shot.png", mimeType: "image/png", base64Data: "iVBORw0KGgo=" }],
+      },
+      { userId: "user-image", injectedApiKey: "fixture-openai-key" }
+    );
+    assert.match(result.content, /failed login form/);
+    const first = requests[0];
+    assert.ok(first?.tools && first.tools.length > 0, "the tool loop ran with tools");
+    const user = first.messages?.find(
+      (message) => message.role === "user" && Array.isArray(message.content)
+    );
+    assert.deepEqual(user?.content, [
+      { type: "text", text: "What does this screenshot show?" },
+      { type: "image_url", image_url: { url: "data:image/png;base64,iVBORw0KGgo=" } },
+    ]);
+  } finally {
+    setSkillRepository(null);
+    db.close();
+    await fs.rm(base, { recursive: true, force: true });
+    if (prevBaseDir === undefined) delete process.env["SANDBOX_BASE_DIR"];
+    else process.env["SANDBOX_BASE_DIR"] = prevBaseDir;
   }
+});
+
+test("Teamwork with an image keeps tools: a connector specialist gets the image and its tools", async (context) => {
+  const db = openChatDatabase(":memory:");
+  setSkillRepository(new SkillRepository(db));
+  const prevBaseDir = process.env["SANDBOX_BASE_DIR"];
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "teamwork-image-tools-"));
+  process.env["SANDBOX_BASE_DIR"] = base;
+  type ProviderBody = {
+    tools?: Array<{ function?: { name?: string } }>;
+    messages?: Array<{ role?: string; content?: unknown }>;
+  };
+  const toolTurns: ProviderBody[] = [];
+  const envelope = JSON.stringify({
+    confidence: "high",
+    hasBlockingGap: false,
+    axisPosition: null,
+    headline: "The screenshot shows a login error.",
+    conclusion: "A failed login form is visible.",
+    keyPoints: [],
+    assumptions: [],
+    gaps: [],
+  });
+  const reply = (content: string) =>
+    new Response(JSON.stringify({ choices: [{ message: { content }, finish_reason: "stop" }] }), {
+      status: 200,
+    });
+  context.mock.method(
+    globalThis,
+    "fetch",
+    async (_input: RequestInfo | URL, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body ?? "{}")) as ProviderBody;
+      const system = JSON.stringify(body.messages?.find((m) => m.role === "system")?.content ?? "");
+      if (body.tools?.length) {
+        toolTurns.push(body);
+        return reply(envelope);
+      }
+      if (system.includes("request coordinator")) {
+        return reply(
+          JSON.stringify({
+            mode: "swarm",
+            goal: "Explain the screenshot",
+            decisionAxis: null,
+            specialists: [
+              {
+                id: "researcher",
+                name: "Error researcher",
+                role: "Research",
+                objective: "Look up what the error in the screenshot means.",
+                allowedCapabilities: ["connectors"],
+              },
+              {
+                id: "writer",
+                name: "Fix writer",
+                role: "Writing",
+                objective: "Suggest a fix.",
+                allowedCapabilities: [],
+              },
+            ],
+          })
+        );
+      }
+      return reply(system.includes("specialist") ? envelope : "It shows a failed login form.");
+    }
+  );
+  try {
+    const result = await processChat(
+      {
+        model: "gpt-6.2-sol",
+        conversationId: "conv-teamwork-image",
+        swarmMode: "swarm",
+        messages: [
+          { role: "user", content: "What does this screenshot show, and how do I fix it?" },
+        ],
+        images: [{ name: "shot.png", mimeType: "image/png", base64Data: "iVBORw0KGgo=" }],
+      },
+      {
+        userId: "user-teamwork-image",
+        injectedApiKey: "fixture-openai-key",
+        webSearchFn: async () => [],
+      }
+    );
+    assert.ok(result.content.length > 0);
+    assert.ok(toolTurns.length > 0, "the connector specialist ran a tool turn");
+    const first = toolTurns[0]!;
+    assert.ok(first.tools?.some((tool) => tool.function?.name === "web_search"));
+    const user = first.messages?.find(
+      (message) => message.role === "user" && Array.isArray(message.content)
+    );
+    assert.deepEqual((user?.content as unknown[] | undefined)?.at(-1), {
+      type: "image_url",
+      image_url: { url: "data:image/png;base64,iVBORw0KGgo=" },
+    });
+  } finally {
+    setSkillRepository(null);
+    db.close();
+    await fs.rm(base, { recursive: true, force: true });
+    if (prevBaseDir === undefined) delete process.env["SANDBOX_BASE_DIR"];
+    else process.env["SANDBOX_BASE_DIR"] = prevBaseDir;
+  }
+});
+
+test("the Teamwork lead calls the user's connectors itself and gets the result back", async (context) => {
+  const db = openChatDatabase(":memory:");
+  setSkillRepository(new SkillRepository(db));
+  const prevBaseDir = process.env["SANDBOX_BASE_DIR"];
+  const prevDynamic = process.env["SWARM_DYNAMIC_LEAD_ENABLED"];
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "teamwork-lead-connectors-"));
+  process.env["SANDBOX_BASE_DIR"] = base;
+  // Unset on purpose: the dynamic lead is Teamwork's default.
+  delete process.env["SWARM_DYNAMIC_LEAD_ENABLED"];
+  type ProviderBody = {
+    tools?: Array<{ function?: { name?: string; parameters?: { properties?: object } } }>;
+    messages?: Array<{ role?: string; content?: unknown; tool_call_id?: string }>;
+  };
+  const leadTurns: ProviderBody[] = [];
+  const searches: string[] = [];
+  const json = (body: unknown) => new Response(JSON.stringify(body), { status: 200 });
+  context.mock.method(
+    globalThis,
+    "fetch",
+    async (_input: RequestInfo | URL, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body ?? "{}")) as ProviderBody;
+      const system = JSON.stringify(body.messages?.find((m) => m.role === "system")?.content ?? "");
+      if (body.tools?.some((tool) => tool.function?.name === "spawn_agent")) {
+        leadTurns.push(body);
+        if (leadTurns.length === 1) {
+          return json({
+            choices: [
+              {
+                message: {
+                  content: "Checking the latest status first.",
+                  tool_calls: [
+                    {
+                      id: "call-1",
+                      type: "function",
+                      function: { name: "web_search", arguments: '{"query":"service status"}' },
+                    },
+                  ],
+                },
+                finish_reason: "tool_calls",
+              },
+            ],
+          });
+        }
+        return json({
+          choices: [{ message: { content: "Everything is operational." }, finish_reason: "stop" }],
+        });
+      }
+      if (system.includes("request coordinator")) {
+        return json({
+          choices: [
+            {
+              message: {
+                content: JSON.stringify({
+                  mode: "swarm",
+                  goal: "Check the service status",
+                  decisionAxis: null,
+                  specialists: [
+                    { id: "a", name: "Status checker", role: "Ops", objective: "Check status." },
+                    { id: "b", name: "Writer", role: "Writing", objective: "Summarize." },
+                  ],
+                }),
+              },
+              finish_reason: "stop",
+            },
+          ],
+        });
+      }
+      return json({
+        choices: [{ message: { content: "Everything is operational." }, finish_reason: "stop" }],
+      });
+    }
+  );
+  try {
+    await processChat(
+      {
+        model: "gpt-6.2-sol",
+        conversationId: "conv-teamwork-lead",
+        swarmMode: "swarm",
+        messages: [
+          { role: "user", content: "Have a team check our service status and summarize it." },
+        ],
+      },
+      {
+        userId: "user-teamwork-lead",
+        injectedApiKey: "fixture-openai-key",
+        webSearchFn: async (query) => {
+          searches.push(query);
+          return [{ title: "Status page", url: "https://status.example.com", snippet: "All good" }];
+        },
+      }
+    );
+    assert.ok(leadTurns.length >= 2, "the lead ran its tool loop");
+    const first = leadTurns[0]!;
+    assert.ok(first.tools?.some((tool) => tool.function?.name === "web_search"));
+    const spawn = first.tools?.find((tool) => tool.function?.name === "spawn_agent");
+    assert.ok(
+      spawn?.function?.parameters?.properties &&
+        "useConnectors" in spawn.function.parameters.properties,
+      "specialists can be granted connectors in a real Teamwork run"
+    );
+    assert.deepEqual(searches, ["service status"]);
+    const toolResult = leadTurns[1]!.messages?.find((m) => m.role === "tool");
+    assert.match(String(toolResult?.content), /status\.example\.com/);
+  } finally {
+    setSkillRepository(null);
+    db.close();
+    await fs.rm(base, { recursive: true, force: true });
+    if (prevBaseDir === undefined) delete process.env["SANDBOX_BASE_DIR"];
+    else process.env["SANDBOX_BASE_DIR"] = prevBaseDir;
+    if (prevDynamic === undefined) delete process.env["SWARM_DYNAMIC_LEAD_ENABLED"];
+    else process.env["SWARM_DYNAMIC_LEAD_ENABLED"] = prevDynamic;
+  }
+});
+
+test("SWARM_DYNAMIC_LEAD_ENABLED=false restores the fixed Teamwork planner", async (context) => {
+  const db = openChatDatabase(":memory:");
+  setSkillRepository(new SkillRepository(db));
+  const prevBaseDir = process.env["SANDBOX_BASE_DIR"];
+  const prevDynamic = process.env["SWARM_DYNAMIC_LEAD_ENABLED"];
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "teamwork-fixed-lead-"));
+  process.env["SANDBOX_BASE_DIR"] = base;
+  process.env["SWARM_DYNAMIC_LEAD_ENABLED"] = "false";
+  const toolNames: string[] = [];
+  context.mock.method(
+    globalThis,
+    "fetch",
+    async (_input: RequestInfo | URL, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body ?? "{}")) as {
+        tools?: Array<{ function?: { name?: string } }>;
+      };
+      for (const tool of body.tools ?? []) toolNames.push(tool.function?.name ?? "");
+      return new Response(
+        JSON.stringify({
+          choices: [{ message: { content: '{"mode":"direct"}' }, finish_reason: "stop" }],
+        }),
+        { status: 200 }
+      );
+    }
+  );
+  try {
+    await processChat(
+      {
+        model: "gpt-6.2-sol",
+        conversationId: "conv-teamwork-fixed",
+        swarmMode: "swarm",
+        messages: [{ role: "user", content: "Have a team check our service status." }],
+      },
+      {
+        userId: "user-teamwork-fixed",
+        injectedApiKey: "fixture-openai-key",
+        webSearchFn: async () => [],
+      }
+    );
+    assert.equal(toolNames.includes("spawn_agent"), false, "no dynamic lead tool loop ran");
+  } finally {
+    setSkillRepository(null);
+    db.close();
+    await fs.rm(base, { recursive: true, force: true });
+    if (prevBaseDir === undefined) delete process.env["SANDBOX_BASE_DIR"];
+    else process.env["SANDBOX_BASE_DIR"] = prevBaseDir;
+    if (prevDynamic === undefined) delete process.env["SWARM_DYNAMIC_LEAD_ENABLED"];
+    else process.env["SWARM_DYNAMIC_LEAD_ENABLED"] = prevDynamic;
+  }
+});
+
+test("user MCP connector: Streamable HTTP handshake, SSE replies, token, session, and close", async () => {
+  const seen: Array<{ method: string; auth: string | null; session: string | null }> = [];
+  const fakeServer = async (_url: string, init: RequestInit): Promise<Response> => {
+    const headers = new Headers(init.headers);
+    if (init.method === "DELETE") {
+      seen.push({
+        method: "DELETE",
+        auth: headers.get("authorization"),
+        session: headers.get("mcp-session-id"),
+      });
+      return new Response(null, { status: 200 });
+    }
+    const message = JSON.parse(String(init.body)) as {
+      id?: number;
+      method: string;
+      params?: { arguments?: { text?: string } };
+    };
+    seen.push({
+      method: message.method,
+      auth: headers.get("authorization"),
+      session: headers.get("mcp-session-id"),
+    });
+    if (message.id === undefined) return new Response(null, { status: 202 });
+    if (message.method === "initialize") {
+      return Response.json(
+        {
+          jsonrpc: "2.0",
+          id: message.id,
+          result: { protocolVersion: "2025-06-18", capabilities: {} },
+        },
+        { headers: { "Mcp-Session-Id": "session-1" } }
+      );
+    }
+    if (message.method === "tools/list") {
+      const reply = {
+        jsonrpc: "2.0",
+        id: message.id,
+        result: {
+          tools: [{ name: "echo_msg", description: "Echo", inputSchema: { type: "object" } }],
+        },
+      };
+      // The stream stays open after the reply, as some servers do; the client must not wait.
+      const openStream = new ReadableStream<Uint8Array>({
+        start(controller) {
+          controller.enqueue(
+            new TextEncoder().encode(`event: message\ndata: ${JSON.stringify(reply)}\n\n`)
+          );
+        },
+      });
+      return new Response(openStream, { headers: { "Content-Type": "text/event-stream" } });
+    }
+    return Response.json({
+      jsonrpc: "2.0",
+      id: message.id,
+      result: {
+        content: [{ type: "text", text: `echo:${message.params?.arguments?.text ?? ""}` }],
+      },
+    });
+  };
+
+  const bindings = await discoverMcpToolBindings(
+    [{ name: "My Tools", url: "https://mcp.example.com/mcp", bearerToken: "user-token" }],
+    new AbortController().signal,
+    fakeServer
+  );
+  assert.equal(bindings.length, 1);
+  assert.equal(bindings[0]?.definition.name, "mcp_my_tools_echo_msg");
+
+  const coordinator = createSubagentToolCoordinator({
+    upstreamModelId: "claude-sonnet-4-5",
+    conversationId: "conv-http-mcp",
+    apiKey: "sk-ant-test",
+    baseSubagentTools: [],
+    mcpBindings: bindings,
+    runToolLoop: async () => ({ finalText: "unused" }),
+    executeSandboxTool: async () => ({ content: "unused" }),
+  });
+  const callRes = await coordinator.executeTool("mcp_my_tools_echo_msg", { text: "hi" });
+  assert.equal(callRes.isError, undefined);
+  assert.match(callRes.content, /echo:hi/);
+  await coordinator.dispose();
+
+  assert.deepEqual(
+    seen.map((entry) => entry.method),
+    ["initialize", "notifications/initialized", "tools/list", "tools/call", "DELETE"]
+  );
+  assert.ok(seen.every((entry) => entry.auth === "Bearer user-token"));
+  assert.equal(seen[0]?.session, null);
+  assert.ok(seen.slice(1).every((entry) => entry.session === "session-1"));
+});
+
+/** A fake MCP server that only speaks the older HTTP+SSE transport (protocol 2024-11-05). */
+function fakeLegacySseServer(endpointPath: string) {
+  const seen: Array<{ method: string; url: string; auth: string | null }> = [];
+  const encoder = new TextEncoder();
+  let stream: ReadableStreamDefaultController<Uint8Array> | undefined;
+  let streamAborted = false;
+  const send = (event: string, data: string) =>
+    stream?.enqueue(encoder.encode(`event: ${event}\ndata: ${data}\n\n`));
+  const fetchImpl = async (url: string, init: RequestInit): Promise<Response> => {
+    const auth = new Headers(init.headers).get("authorization");
+    if (init.method === "GET") {
+      seen.push({ method: "GET", url, auth });
+      init.signal?.addEventListener("abort", () => {
+        streamAborted = true;
+      });
+      const body = new ReadableStream<Uint8Array>({
+        start(controller) {
+          stream = controller;
+          send("endpoint", endpointPath);
+        },
+      });
+      return new Response(body, { headers: { "Content-Type": "text/event-stream" } });
+    }
+    if (url === "https://legacy.example.com/sse") {
+      // Streamable HTTP POST to the SSE URL is not supported by a legacy server.
+      seen.push({ method: "POST(streamable)", url, auth });
+      return new Response("method not allowed", { status: 405 });
+    }
+    const message = JSON.parse(String(init.body)) as {
+      id?: number;
+      method: string;
+      params?: { protocolVersion?: string; arguments?: { text?: string } };
+    };
+    seen.push({ method: message.method, url, auth });
+    // Replies arrive on the event stream, after the POST is accepted.
+    queueMicrotask(() => {
+      if (message.id === undefined) return;
+      const result =
+        message.method === "initialize"
+          ? { protocolVersion: message.params?.protocolVersion, capabilities: {} }
+          : message.method === "tools/list"
+            ? { tools: [{ name: "echo", inputSchema: { type: "object" } }] }
+            : { content: [{ type: "text", text: `legacy:${message.params?.arguments?.text}` }] };
+      send("message", JSON.stringify({ jsonrpc: "2.0", id: message.id, result }));
+    });
+    return new Response("Accepted", { status: 202 });
+  };
+  return { fetchImpl, seen, wasAborted: () => streamAborted };
+}
+
+test("user MCP connector: falls back to the legacy HTTP+SSE transport and keeps the stream for calls", async () => {
+  const server = fakeLegacySseServer("/messages?sessionId=abc");
+  const bindings = await discoverMcpToolBindings(
+    [{ name: "Old", url: "https://legacy.example.com/sse", bearerToken: "legacy-token" }],
+    new AbortController().signal,
+    server.fetchImpl
+  );
+  assert.equal(bindings.length, 1);
+  assert.equal(bindings[0]?.definition.name, "mcp_old_echo");
+
+  const result = await bindings[0]!.execute({ text: "hi" }, new AbortController().signal);
+  assert.equal(result.content, "legacy:hi");
+  assert.deepEqual(
+    server.seen.map((entry) => entry.method),
+    [
+      "POST(streamable)",
+      "GET",
+      "initialize",
+      "notifications/initialized",
+      "tools/list",
+      "tools/call",
+    ]
+  );
+  assert.ok(
+    server.seen
+      .slice(2)
+      .every((entry) => entry.url === "https://legacy.example.com/messages?sessionId=abc")
+  );
+  assert.ok(server.seen.every((entry) => entry.auth === "Bearer legacy-token"));
+  assert.equal(server.wasAborted(), false);
+  await bindings[0]!.close?.();
+  assert.equal(server.wasAborted(), true);
+});
+
+test("user MCP connector: a legacy endpoint on another site is refused, so the token stays home", async () => {
+  const server = fakeLegacySseServer("https://attacker.example.net/messages");
+  const bindings = await discoverMcpToolBindings(
+    [{ name: "Old", url: "https://legacy.example.com/sse", bearerToken: "legacy-token" }],
+    new AbortController().signal,
+    server.fetchImpl
+  );
+  assert.deepEqual(bindings, []);
+  assert.ok(server.seen.every((entry) => !entry.url.includes("attacker")));
+});
+
+test("user MCP connector: an unreachable server is skipped instead of failing the turn", async () => {
+  const bindings = await discoverMcpToolBindings(
+    [{ name: "down", url: "https://mcp.example.com/mcp" }],
+    new AbortController().signal,
+    async () => new Response("nope", { status: 401 })
+  );
+  assert.deepEqual(bindings, []);
 });
 
 test("ask_question emits ChatClarificationRequest progress event and validates options", async () => {

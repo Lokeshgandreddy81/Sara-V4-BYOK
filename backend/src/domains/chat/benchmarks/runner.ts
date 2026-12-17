@@ -72,6 +72,19 @@ function isSwarmPlannerRequest(bodyStr: string): boolean {
   return bodyStr.includes("Return ONLY JSON using this schema:") && bodyStr.includes("specialists");
 }
 
+/** A turn of Teamwork's dynamic lead: its tool loop over spawn_agent, wait_agent and friends. */
+function isDynamicLeadTurn(body: Record<string, unknown>): boolean {
+  return hasToolNamed(body, "spawn_agent") && hasToolNamed(body, "wait_agent");
+}
+
+/** A dynamic-lead specialist, which must answer with a JSON findings envelope. */
+function isSpecialistRequest(bodyStr: string): boolean {
+  return (
+    bodyStr.includes("specialist, titled") ||
+    bodyStr.includes("formatting the final specialist result")
+  );
+}
+
 function isAbortError(error: unknown): boolean {
   if (!error || typeof error !== "object") return false;
   const err = error as { name?: unknown; message?: unknown; cause?: unknown };
@@ -118,6 +131,7 @@ async function runSingleWorkload(params: {
   const baseUrl =
     workload.providerId === "anthropic" ? BENCHMARK_ANTHROPIC_BASE_URL : BENCHMARK_OPENAI_BASE_URL;
 
+  let dynamicLeadTurns = 0;
   const transport = installOfflineBenchmarkTransport({
     clock,
     responder: ({ body, callIndex }): MockProviderReply => {
@@ -159,6 +173,75 @@ async function runSingleWorkload(params: {
           }),
           inputTokens: Math.round(workload.mockUsage.inputTokens * 0.4),
           outputTokens: 80,
+          latencyProfile: workload.latencyProfile,
+          generationChunks: 2,
+          cancelSettlementDelayMs,
+        };
+      }
+
+      // Teamwork's dynamic lead (the product default): spawn two specialists, wait for them, then
+      // answer. Only the lead's own turns carry spawn_agent and wait_agent.
+      if (mode === "swarm" && isDynamicLeadTurn(body)) {
+        dynamicLeadTurns += 1;
+        if (dynamicLeadTurns === 1) {
+          return {
+            text: "Launching a researcher and a reviewer.",
+            inputTokens: Math.round(workload.mockUsage.inputTokens * 0.45),
+            outputTokens: 70,
+            latencyProfile: workload.latencyProfile,
+            generationChunks: 2,
+            cancelSettlementDelayMs,
+            toolCalls: [
+              {
+                id: `bench_spawn_researcher_${workload.id}`,
+                name: "spawn_agent",
+                input: {
+                  title: "Researcher",
+                  objective: `Analyze core requirements for: ${workload.title}`,
+                },
+              },
+              {
+                id: `bench_spawn_reviewer_${workload.id}`,
+                name: "spawn_agent",
+                input: {
+                  title: "Reviewer",
+                  objective: `Verify risks and edge cases for: ${workload.title}`,
+                },
+              },
+            ],
+          };
+        }
+        if (dynamicLeadTurns === 2) {
+          return {
+            text: "",
+            inputTokens: Math.round(workload.mockUsage.inputTokens * 0.3),
+            outputTokens: 20,
+            latencyProfile: workload.latencyProfile,
+            generationChunks: 1,
+            cancelSettlementDelayMs,
+            toolCalls: [
+              { id: `bench_wait_${workload.id}`, name: "wait_agent", input: { mode: "all" } },
+            ],
+          };
+        }
+      }
+
+      if (mode === "swarm" && isSpecialistRequest(bodyStr)) {
+        return {
+          text: JSON.stringify({
+            confidence: "high",
+            hasBlockingGap: false,
+            axisPosition: null,
+            headline: `Findings for ${workload.title}`,
+            conclusion: "The assignment was analyzed within its bounds.",
+            keyPoints: [
+              { claim: "Scoped analysis completed.", basis: "reasoning", confidence: "high" },
+            ],
+            assumptions: [],
+            gaps: [],
+          }),
+          inputTokens: Math.round(workload.mockUsage.inputTokens * 0.35),
+          outputTokens: 120,
           latencyProfile: workload.latencyProfile,
           generationChunks: 2,
           cancelSettlementDelayMs,
@@ -353,6 +436,7 @@ async function runSingleWorkload(params: {
     planningFallback,
     steeringLatencyMs,
     cancelLatencyMs,
+    dynamicLeadTurns,
   };
 }
 
@@ -376,12 +460,15 @@ export async function runOfflineBenchmarkSuite(
     SANDBOX_BASE_DIR: process.env.SANDBOX_BASE_DIR,
     KEY_STORAGE_DIR: process.env.KEY_STORAGE_DIR,
     SARA_UNIFIED_ORCHESTRATOR: process.env.SARA_UNIFIED_ORCHESTRATOR,
+    SWARM_DYNAMIC_LEAD_ENABLED: process.env.SWARM_DYNAMIC_LEAD_ENABLED,
   };
 
   process.env.CHAT_DB_PATH = path.join(tmpDir, "chat-bench.sqlite");
   process.env.SANDBOX_BASE_DIR = path.join(tmpDir, "sandbox");
   process.env.KEY_STORAGE_DIR = path.join(tmpDir, "keys");
   process.env.SARA_UNIFIED_ORCHESTRATOR = "true";
+  // Swarm mode measures Teamwork as shipped: the dynamic lead (see isDynamicLeadTurn).
+  delete process.env.SWARM_DYNAMIC_LEAD_ENABLED;
 
   const clock = new FakeBenchmarkClock({ epochMs, seed });
   const samples: BenchmarkRunSample[] = [];
@@ -408,6 +495,11 @@ export async function runOfflineBenchmarkSuite(
     else process.env.SANDBOX_BASE_DIR = prevEnv.SANDBOX_BASE_DIR;
     if (prevEnv.KEY_STORAGE_DIR === undefined) delete process.env.KEY_STORAGE_DIR;
     else process.env.KEY_STORAGE_DIR = prevEnv.KEY_STORAGE_DIR;
+    if (prevEnv.SWARM_DYNAMIC_LEAD_ENABLED === undefined) {
+      delete process.env.SWARM_DYNAMIC_LEAD_ENABLED;
+    } else {
+      process.env.SWARM_DYNAMIC_LEAD_ENABLED = prevEnv.SWARM_DYNAMIC_LEAD_ENABLED;
+    }
     if (prevEnv.SARA_UNIFIED_ORCHESTRATOR === undefined) {
       delete process.env.SARA_UNIFIED_ORCHESTRATOR;
     } else {

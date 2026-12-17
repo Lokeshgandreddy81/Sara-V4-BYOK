@@ -19,6 +19,7 @@ import type {
   ChatSwarmState,
   SubagentAttemptRecord,
   SubagentPatchPreviewRecord,
+  ChatElicitationValue,
 } from "@charan-interiors/contracts";
 import { AssistantResponse } from "./AssistantResponse";
 import {
@@ -62,7 +63,11 @@ interface AgentInspectorDrawerProps {
   /** The run's pending permission request; shown here when this agent is the one asking. */
   pendingPermission?: ChatPermissionRequest | null;
   /** Gets the request id the user answered, so a newer request is never resolved by mistake. */
-  onPermissionDecision?: (decision: PermissionDecision, permissionId?: string) => void;
+  onPermissionDecision?: (
+    decision: PermissionDecision,
+    permissionId?: string,
+    formValues?: Record<string, ChatElicitationValue>
+  ) => void;
   /** Persisted attempt history (initial run, retries, follow-ups) from the child detail endpoint. */
   attempts?: readonly SubagentAttemptRecord[];
   onBranchAgent?: (agent: ChatSubagentNode) => void | Promise<void>;

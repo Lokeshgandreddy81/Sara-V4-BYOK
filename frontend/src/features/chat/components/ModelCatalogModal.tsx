@@ -48,6 +48,8 @@ interface ModelCatalogModalProps {
   onSelectDiscoveredModel?: (providerId: ProviderId, upstreamModelId: string) => void;
   /** Opens provider key settings from an unconnected provider's section. */
   onConnectProvider?: (providerId: ProviderId) => void;
+  /** Keys need an account, so a signed-out picker asks people to sign in first. */
+  signedIn?: boolean;
   onClose: () => void;
 }
 
@@ -215,6 +217,7 @@ export function ModelCatalogModal({
   onSelectModel,
   onSelectDiscoveredModel,
   onConnectProvider,
+  signedIn = true,
   onClose,
 }: ModelCatalogModalProps) {
   const { models: catalogModels, failed } = useModelCatalog();
@@ -392,10 +395,14 @@ export function ModelCatalogModal({
                         <button
                           type="button"
                           onClick={() => onConnectProvider(section.providerId!)}
-                          aria-label={`Connect ${section.label} key`}
+                          aria-label={
+                            signedIn
+                              ? `Connect ${section.label} key`
+                              : `Sign in to connect a ${section.label} key`
+                          }
                           className="rounded-full border-[0.5px] border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] cursor-pointer"
                         >
-                          Connect key
+                          {signedIn ? "Connect key" : "Sign in to connect"}
                         </button>
                       ) : (
                         <span

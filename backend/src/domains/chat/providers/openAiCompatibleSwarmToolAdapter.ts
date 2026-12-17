@@ -1,3 +1,4 @@
+import { toPortableToolSchema } from "./toolSchema.js";
 import {
   getModelMeta,
   PROVIDER_CATALOG,
@@ -21,6 +22,7 @@ import {
   normalizeSwarmUsage,
   parseSseJsonPayload,
   parseSwarmToolArguments,
+  readImageBlock,
   type SwarmToolCall,
   type SwarmToolTurnAdapter,
   type SwarmToolTurnMessage,
@@ -212,7 +214,7 @@ export function createOpenAiCompatibleSwarmToolTurnAdapter(
                 function: {
                   name: tool.name,
                   description: tool.description,
-                  parameters: tool.inputSchema,
+                  parameters: toPortableToolSchema(tool.inputSchema),
                 },
               })),
               tool_choice: "auto",
@@ -494,8 +496,21 @@ function toOpenAiMessages(messages: SwarmToolTurnMessage[], systemPrompt: string
         ...(toolCalls.length ? { tool_calls: toolCalls } : {}),
       });
     } else {
+      // Text and images the user sent together stay in one message; tool results each become
+      // their own `tool` message.
+      let pending: Array<Record<string, unknown>> = [];
+      const flush = () => {
+        if (pending.some((part) => part["type"] === "image_url")) {
+          result.push({ role: "user", content: pending });
+        } else {
+          for (const part of pending) result.push({ role: "user", content: part["text"] });
+        }
+        pending = [];
+      };
       for (const block of blocks) {
+        const image = readImageBlock(block);
         if (block.type === "tool_result" && typeof block.tool_use_id === "string") {
+          flush();
           result.push({
             role: "tool",
             tool_call_id: block.tool_use_id,
@@ -505,9 +520,15 @@ function toOpenAiMessages(messages: SwarmToolTurnMessage[], systemPrompt: string
                 : JSON.stringify(block.content ?? ""),
           });
         } else if (block.type === "text" && typeof block.text === "string") {
-          result.push({ role: "user", content: block.text });
+          pending.push({ type: "text", text: block.text });
+        } else if (image) {
+          pending.push({
+            type: "image_url",
+            image_url: { url: `data:${image.mimeType};base64,${image.data}` },
+          });
         }
       }
+      flush();
     }
   }
   return result;

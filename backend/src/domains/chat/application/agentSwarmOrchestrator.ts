@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import type { RunPermissionCoordinator } from "./toolPermissionGate.js";
 import { classifyProviderFailure } from "../providers/providerErrors.js";
 import type {
   ChatAgentMessage,
@@ -297,6 +298,8 @@ export interface AgentSessionToolActivity {
 
 export interface AgentSessionRequest {
   agentId: string;
+  /** Display name, shown when a connector call asks the user for approval. */
+  agentName?: string | undefined;
   sessionId: string;
   runId: string;
   slotIndex: number;
@@ -383,6 +386,10 @@ export interface RunAgentSwarmParams {
         priorDigest?: ChatSwarmDigest;
         priorThreads?: PriorSwarmThreadSnapshot[];
         consumeSteeringNotes?: () => string[];
+        /** The user has connectors: specialists may be granted them, and the lead may call them. */
+        connectorsAvailable?: boolean;
+        connectorTools?: SwarmToolDefinition[];
+        permissionCoordinator?: RunPermissionCoordinator;
       }
     | undefined;
 }
@@ -639,6 +646,8 @@ export async function resolveAgentSwarmRoute(params: {
   deps?: SwarmLlmDeps;
   availableCapabilities?: CapabilityId[];
   workspaceManifest?: string;
+  /** Names of the user's connected apps (and "web search"), described to the planner. */
+  connectorNames?: readonly string[] | undefined;
   onProgress?: ((event: ChatProgressEvent) => void) | undefined;
   budgetClock?: SwarmBudgetClock | undefined;
 }): Promise<AgentSwarmRoute> {
@@ -672,10 +681,13 @@ export async function resolveAgentSwarmRoute(params: {
     availableCapabilities.includes("workspace_files") && params.workspaceManifest
       ? `\nReadable workspace manifest (paths and byte sizes; do not assume file contents):\n${params.workspaceManifest}`
       : "";
+  const connectorsNote = availableCapabilities.includes("connectors")
+    ? `\nThe connectors capability gives a specialist the user's own connected apps for live data and actions${params.connectorNames?.length ? `: ${params.connectorNames.slice(0, 12).join(", ")}` : ""}. Assign it only to specialists whose assignment needs those apps; each call may wait for the user's approval.`
+    : "";
   const plannerPrompt = `You are Sara's request coordinator. Decide whether the user's request needs parallel specialist analysis before Sara answers.
 Choose "direct" for greetings, simple facts, and questions one focused answer can handle. Choose "swarm" only when the request has multiple substantial, separable areas that benefit from independent expertise or explicit cross-review.
-When choosing swarm, create as many distinct, non-overlapping specialist assignments as the request genuinely warrants (typically 2–4 for focused tasks, and up to 12 when the user requests more or the task spans many independent domains). For each assignment, include up to 3 doNotCover boundaries naming sibling work that should stay out of scope. Assign only capabilities from the explicitly available list, at most 2 per specialist; leave the list empty for pure synthesis or work that does not need files. Never invent tool names. Add one shared decisionAxis only for genuine comparisons or decisions; otherwise return decisionAxis: null. A decision axis must include a stable snake_case axisId, a short question, and 2–4 short allowedPositions. An informational question about agent systems can be answered directly; a direct request to delegate substantive work should be honored.
-Available capabilities: ${availableCapabilities.join(", ") || "none"}.${workspaceManifest}
+When choosing swarm, create as many distinct, non-overlapping specialist assignments as the request genuinely warrants (typically 2–4 for focused tasks, and up to 12 when the user requests more or the task spans many independent domains). For each assignment, include up to 3 doNotCover boundaries naming sibling work that should stay out of scope. Assign only capabilities from the explicitly available list, at most 2 per specialist; leave the list empty for pure synthesis or work that needs neither files nor the user's apps. Never invent tool names. Add one shared decisionAxis only for genuine comparisons or decisions; otherwise return decisionAxis: null. A decision axis must include a stable snake_case axisId, a short question, and 2–4 short allowedPositions. An informational question about agent systems can be answered directly; a direct request to delegate substantive work should be honored.
+Available capabilities: ${availableCapabilities.join(", ") || "none"}.${workspaceManifest}${connectorsNote}
 Return ONLY JSON using this schema: {"mode":"direct"} OR {"mode":"swarm","goal":"one-sentence goal","decisionAxis":null,"specialists":[{"id":"lowercase-slug","name":"short role name","role":"expertise","objective":"specific bounded work","doNotCover":["sibling boundary"],"allowedCapabilities":["workspace_files"],"decisionAxis":null}]}`;
   const planningStartedAt = performance.now();
   const budgetClock = params.budgetClock ?? new SwarmBudgetClock();
@@ -878,6 +890,13 @@ async function runAgentSwarmOrchestrationInternal(
       ...(params.onDelta ? { onDelta: params.onDelta } : {}),
       ...(params.dynamicLead.consumeSteeringNotes
         ? { consumeSteeringNotes: params.dynamicLead.consumeSteeringNotes }
+        : {}),
+      ...(params.dynamicLead.connectorsAvailable ? { connectorsAvailable: true } : {}),
+      ...(params.dynamicLead.connectorTools?.length && params.dynamicLead.permissionCoordinator
+        ? {
+            connectorTools: params.dynamicLead.connectorTools,
+            permissionCoordinator: params.dynamicLead.permissionCoordinator,
+          }
         : {}),
       telemetry,
     });
@@ -1393,6 +1412,7 @@ async function runAgentSwarmOrchestrationInternal(
               const call = deps.runAgentSession
                 ? deps.runAgentSession({
                     agentId: agent.id,
+                    agentName: agent.name,
                     sessionId,
                     runId: swarmId,
                     slotIndex: agents.indexOf(agent),

@@ -58,6 +58,7 @@ test("aggregateModeMetrics computes p50/p95, cost per accepted outcome, unpriced
       planningFallback: false,
       steeringLatencyMs: null,
       cancelLatencyMs: null,
+      dynamicLeadTurns: 0,
     },
     {
       workloadId: "w2",
@@ -76,6 +77,7 @@ test("aggregateModeMetrics computes p50/p95, cost per accepted outcome, unpriced
       planningFallback: false,
       steeringLatencyMs: 45,
       cancelLatencyMs: null,
+      dynamicLeadTurns: 0,
     },
     {
       workloadId: "w3",
@@ -94,6 +96,7 @@ test("aggregateModeMetrics computes p50/p95, cost per accepted outcome, unpriced
       planningFallback: false,
       steeringLatencyMs: null,
       cancelLatencyMs: null,
+      dynamicLeadTurns: 0,
     },
     {
       workloadId: "w4",
@@ -112,6 +115,7 @@ test("aggregateModeMetrics computes p50/p95, cost per accepted outcome, unpriced
       planningFallback: false,
       steeringLatencyMs: null,
       cancelLatencyMs: 25,
+      dynamicLeadTurns: 0,
     },
   ];
 

@@ -1160,6 +1160,8 @@ function createChatPermissions(
     ...(permissionMode === "ask" && onProgress
       ? { onAskPermission: (req) => onProgress({ type: "permission", ...req }) }
       : {}),
+    // Even in Auto mode a connector's own confirmation or form reaches the person in the chat.
+    ...(onProgress ? { onAskServer: (req) => onProgress({ type: "permission", ...req }) } : {}),
   });
 }
 

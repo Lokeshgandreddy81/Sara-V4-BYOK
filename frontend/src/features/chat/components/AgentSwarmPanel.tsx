@@ -8,6 +8,7 @@ import {
   type ChatSwarmState,
   type SelectiveRerunResponse,
   type TeamPreset,
+  type ChatElicitationValue,
 } from "@charan-interiors/contracts";
 import type { SelectiveRerunClientResult } from "../../../app/api/chatApi";
 import { computeSelectiveRerunPreview, formatMemberRouteLabel } from "../state/teamPresets";
@@ -53,7 +54,11 @@ interface AgentSwarmPanelProps {
   /** The run's pending permission request; shown on the agent row it belongs to. */
   pendingPermission?: ChatPermissionRequest | null;
   /** Gets the request id the user answered, so a newer request is never resolved by mistake. */
-  onPermissionDecision?: (decision: PermissionDecision, permissionId?: string) => void;
+  onPermissionDecision?: (
+    decision: PermissionDecision,
+    permissionId?: string,
+    formValues?: Record<string, ChatElicitationValue>
+  ) => void;
   onResizeAgentPreview?: (event: React.PointerEvent<HTMLDivElement>) => void;
   showInlineAgentPreview?: boolean;
   activities?: LiveChatActivity[];
