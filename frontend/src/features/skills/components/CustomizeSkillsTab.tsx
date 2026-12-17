@@ -689,18 +689,18 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
           )}
 
           {/* 2-column horizontal card grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {filteredDirectory.map((skill) => {
               const isAdded = libraryNames.has(skill.name);
               return (
                 <div
                   key={skill.id}
                   onClick={() => setModalSkillId(skill.id)}
-                  className="p-4 rounded-2xl bg-neutral-100/70 hover:bg-neutral-100 transition-colors flex items-start gap-3.5 cursor-pointer group select-none min-h-[105px] border-0"
+                  className="p-4 rounded-2xl border border-neutral-200 bg-white hover:border-neutral-300 transition-colors flex items-start gap-3 cursor-pointer group select-none min-h-[105px]"
                 >
                   {/* Left: Icon Box */}
-                  <div className="w-9 h-9 rounded-xl bg-white shadow-2xs flex items-center justify-center shrink-0 text-neutral-800 transition-colors border-0">
-                    {getSkillIcon(skill.name, 18)}
+                  <div className="w-8 h-8 rounded-xl bg-neutral-900 text-white flex items-center justify-center shrink-0 transition-colors">
+                    {getSkillIcon(skill.name, 16)}
                   </div>
 
                   {/* Center & Right: Content */}
@@ -809,16 +809,16 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
             </div>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {filteredLibrary.map((skill) => (
               <div
                 key={skill.id}
                 onClick={() => setModalSkillId(skill.id)}
-                className="p-4 rounded-2xl bg-neutral-100/70 hover:bg-neutral-100 transition-colors flex items-start gap-3.5 cursor-pointer group select-none min-h-[105px] border-0"
+                className="p-4 rounded-2xl border border-neutral-200 bg-white hover:border-neutral-300 transition-colors flex items-start gap-3 cursor-pointer group select-none min-h-[105px]"
               >
                 {/* Left: Icon Box */}
-                <div className="w-9 h-9 rounded-xl bg-white shadow-2xs flex items-center justify-center shrink-0 text-neutral-800 transition-colors border-0">
-                  {getSkillIcon(skill.name, 18)}
+                <div className="w-8 h-8 rounded-xl bg-neutral-900 text-white flex items-center justify-center shrink-0 transition-colors">
+                  {getSkillIcon(skill.name, 16)}
                 </div>
 
                 {/* Center: Content */}

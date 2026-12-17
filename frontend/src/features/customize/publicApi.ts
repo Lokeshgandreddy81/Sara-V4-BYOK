@@ -12,3 +12,4 @@ export {
 } from "./services/keyStore";
 export { useModelCatalog } from "./services/modelCatalog";
 export { fetchConnectors } from "./services/connectorStore";
+export { CatalogLogo } from "./components/CatalogLogo";

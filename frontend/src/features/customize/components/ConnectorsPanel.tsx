@@ -247,7 +247,7 @@ function CatalogCard({
     <div className="flex flex-col rounded-2xl border border-neutral-200 bg-white p-4">
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 items-start gap-2.5">
-          <CatalogLogo id={connector.id} name={connector.name} />
+          <CatalogLogo id={connector.id} name={connector.name} category={connector.category} />
           <div className="min-w-0">
             <div className="text-[13.5px] font-semibold text-neutral-900">{connector.name}</div>
             <div className="mt-0.5 text-[11px] text-neutral-400">{connector.category}</div>

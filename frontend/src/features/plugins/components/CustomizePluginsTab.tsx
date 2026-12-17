@@ -10,7 +10,7 @@ import {
   type UserConnectorStatus,
 } from "@charan-interiors/contracts";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
-import { fetchConnectors } from "../../customize/publicApi";
+import { CatalogLogo, fetchConnectors } from "../../customize/publicApi";
 import { useInstalledPlugins } from "../state/pluginStore";
 
 interface CustomizePluginsTabProps {
@@ -81,11 +81,14 @@ function PluginCard({
   return (
     <div className="flex flex-col rounded-2xl border border-neutral-200 bg-white p-4">
       <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <h3 className="font-serif text-[16px] font-normal tracking-tight text-neutral-900">
-            {plugin.name}
-          </h3>
-          <div className="mt-0.5 text-[11px] text-neutral-400">{plugin.category}</div>
+        <div className="flex min-w-0 items-start gap-2.5">
+          <CatalogLogo id={plugin.id} name={plugin.name} category={plugin.category} />
+          <div className="min-w-0">
+            <h3 className="font-serif text-[16px] font-normal tracking-tight text-neutral-900">
+              {plugin.name}
+            </h3>
+            <div className="mt-0.5 text-[11px] text-neutral-400">{plugin.category}</div>
+          </div>
         </div>
         {installed && (
           <span className="inline-flex items-center gap-1 rounded-full bg-neutral-900 px-2.5 py-0.5 text-[10.5px] font-medium text-white">
