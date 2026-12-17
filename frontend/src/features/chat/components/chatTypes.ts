@@ -3,6 +3,12 @@ import type {
   ChatExecutionTrace,
   ChatProgressTask,
   ChatSwarmState,
+  CodingChallengeMetadata,
+  DrawingPadMetadata,
+  FlashcardsMetadata,
+  SessionNotesMetadata,
+  SideChatMetadata,
+  TeachingPracticeMetadata,
   TokenUsage,
 } from "@charan-interiors/contracts";
 
@@ -60,6 +66,14 @@ export interface ChatMessage {
   executionTrace?: ChatExecutionTrace;
   taskPlan?: ChatProgressTask[];
   swarmState?: ChatSwarmState;
+  /** /teaching or /practice state after this turn, including the question awaiting the learner. */
+  teachingPractice?: TeachingPracticeMetadata;
+  /** Slash-command mode state after this turn (/flashcards, /coding, /notes, /draw, /side). */
+  flashcards?: FlashcardsMetadata;
+  coding?: CodingChallengeMetadata;
+  notes?: SessionNotesMetadata;
+  draw?: DrawingPadMetadata;
+  side?: SideChatMetadata;
   actionChips?: string[];
   isThinking?: boolean;
   isStreaming?: boolean;
@@ -92,6 +106,9 @@ export interface ChatConversation {
   isPinned?: boolean;
   isArchived?: boolean;
   isSideQuestion?: boolean;
+  /** /side on a lesson: the lesson conversation it reads, and how many of its messages were copied. */
+  sideParentId?: string;
+  sideParentMessageCount?: number;
   checkpoint?: { summary: string; coveredThroughSequence: number; createdAt: number } | null;
   messages: ChatMessage[];
 }

@@ -15,8 +15,12 @@ import type {
   SideChatSlashCommandPayload,
   TeachingPracticeMetadata,
   TeachingPracticeSessionState,
+  AnsweredQuestionReveal,
+  PracticeAttemptSubmission,
+  QuestionAnswerSubmission,
 } from "@charan-interiors/contracts";
 import { composeTeachingPracticePrompt } from "../prompts/teaching-practice/index.js";
+import { formatPracticeAttemptForModel, gradeQuestionAnswer } from "./teachingPracticeGrading.js";
 import {
   CODING_CHALLENGE_SYSTEM_PROMPT,
   CodingChallengeStore,
@@ -185,6 +189,10 @@ export interface ResolveTeachingPracticeTurnParams {
   conversationId: string;
   latestUserMessage: string;
   requestedMode?: ChatMode | "flashcards" | "coding" | "notes" | "draw" | "side" | undefined;
+  /** Structured answer to the open question, from the learner's question card. */
+  questionAnswer?: QuestionAnswerSubmission | undefined;
+  /** Structured attempt on the active /practice problem, from the learner's problem card. */
+  practiceAttempt?: PracticeAttemptSubmission | undefined;
   store?: TeachingPracticeSessionStore | undefined;
 }
 
@@ -196,6 +204,10 @@ export interface ResolvedTeachingPracticeTurn {
   systemPrompt?: string | undefined;
   tools: TeachingPracticeAnthropicToolDefinition[];
   parsedCommand: ParsedSlashCommand | null;
+  /** The graded answer to the open question, when the learner answered through its card. */
+  answeredQuestion?: AnsweredQuestionReveal | undefined;
+  /** Replaces the learner's latest message in the model's context with the graded answer. */
+  answerForModel?: string | undefined;
 }
 
 /**
@@ -236,6 +248,8 @@ export function resolveTeachingPracticeTurn(
   const parsedCommand = parseTeachingPracticeSlashCommand(params.latestUserMessage);
 
   let state: TeachingPracticeSessionState;
+  let graded: ReturnType<typeof gradeQuestionAnswer> | undefined;
+  let practiceAttemptModelText: string | undefined;
   if (parsedCommand) {
     state =
       parsedCommand.mode === "teaching"
@@ -246,7 +260,21 @@ export function resolveTeachingPracticeTurn(
     if (params.requestedMode && params.requestedMode !== existing.mode) {
       state = store.setMode(params.conversationId, params.requestedMode);
     } else {
+      const openQuestion = existing.hasOpenQuestion ? existing.openQuestion : undefined;
+      if (openQuestion && params.questionAnswer?.questionId === openQuestion.id) {
+        graded = gradeQuestionAnswer(openQuestion, params.questionAnswer);
+      }
       state = store.markQuestionAnswered(params.conversationId);
+      if (
+        state.mode === "practice" &&
+        state.activeProblem &&
+        params.practiceAttempt?.problemId === state.activeProblem.id
+      ) {
+        practiceAttemptModelText = formatPracticeAttemptForModel(
+          state.activeProblem,
+          params.practiceAttempt
+        );
+      }
       if (
         state.mode === "practice" &&
         state.concludePaused &&
@@ -265,20 +293,29 @@ export function resolveTeachingPracticeTurn(
       state,
       tools: [],
       parsedCommand: null,
+      // Confirms an explicit exit so the client can drop the mode pill.
+      ...(params.requestedMode === "default"
+        ? { metadata: toTeachingPracticeMetadata(state) }
+        : {}),
     };
   }
 
-  const systemPrompt = composeTeachingPracticePrompt(activeAgent);
+  const systemPrompt = composeTeachingPracticePrompt(activeAgent, { notationBlocks: true });
   const tools = getTeachingPracticeToolDefinitions(activeAgent);
+  const answerForModel = graded?.modelText ?? practiceAttemptModelText;
 
   return {
     active: true,
     activeAgent,
     state,
-    metadata: toTeachingPracticeMetadata(state),
+    metadata: graded
+      ? { ...toTeachingPracticeMetadata(state), answeredQuestion: graded.reveal }
+      : toTeachingPracticeMetadata(state),
     systemPrompt,
     tools,
     parsedCommand,
+    ...(graded ? { answeredQuestion: graded.reveal } : {}),
+    ...(answerForModel ? { answerForModel } : {}),
   };
 }
 
@@ -535,7 +572,6 @@ export function resolveDrawTurn(params: ResolveDrawTurnParams): ResolvedDrawTurn
   };
 }
 
-
 export interface ResolveSideTurnParams {
   conversationId: string;
   latestUserMessage: string;
@@ -602,4 +638,31 @@ export function resolveSideTurn(params: ResolveSideTurnParams): ResolvedSideTurn
     metadata: resolved.metadata,
     mutatesActivePipelineState: false,
   };
+}
+
+/** Prefix for a mode that cannot run on this request; the text after it is shown to the user. */
+export const MODE_UNAVAILABLE_PREFIX = "MODE_UNAVAILABLE:";
+
+/**
+ * /teaching and /practice only work through tools (questions, plan, problems). Returns the
+ * reason this request cannot run them, or null when it can, so the learner gets a clear
+ * message instead of a prompt that asks for tools the model was never given.
+ */
+export function teachingPracticeUnavailableReason(params: {
+  mode: "teaching" | "practice";
+  hasConversation: boolean;
+  hasApiKey: boolean;
+  modelSupportsTools: boolean;
+}): string | null {
+  const name = params.mode === "teaching" ? "Teaching" : "Practice";
+  if (!params.hasApiKey) {
+    return `${name} mode needs your own API key for this provider. Add it in Customize → Providers, then send your message again.`;
+  }
+  if (!params.modelSupportsTools) {
+    return `${name} mode needs a model that can use tools, and this one can't. Choose another model, then send your message again.`;
+  }
+  if (!params.hasConversation) {
+    return `${name} mode needs a saved conversation. Turn off the temporary chat, then send your message again.`;
+  }
+  return null;
 }

@@ -24,6 +24,7 @@ export interface ProviderToolTrace {
   input: Record<string, unknown>;
   output: string;
   isError: boolean;
+  terminatesTurn?: boolean;
 }
 
 export interface ProviderToolLoopOptions {
@@ -66,7 +67,9 @@ export interface ProviderToolLoopOptions {
     input: Record<string, unknown>,
     signal?: AbortSignal,
     context?: ProviderToolExecutionContext
-  ) => Promise<{ content: string; isError?: boolean }> | { content: string; isError?: boolean };
+  ) =>
+    | Promise<{ content: string; isError?: boolean; terminatesTurn?: boolean }>
+    | { content: string; isError?: boolean; terminatesTurn?: boolean };
 }
 
 /** Passed to `executeCustomTool` so a tool can give up its concurrency slot while it blocks. */
@@ -119,7 +122,10 @@ function resolveLoopCompletion(params: {
   if (params.finalText.trim().length > 0) {
     return { finalText: params.finalText, awaitingClarification: false };
   }
-  if (hasSettledToolCall(params.toolTraces, "ask_question")) {
+  if (
+    hasSettledToolCall(params.toolTraces, "ask_question") ||
+    params.toolTraces.some((trace) => !trace.isError && trace.terminatesTurn === true)
+  ) {
     return { finalText: "", awaitingClarification: true };
   }
   if (params.toolTraces.length === 0) {
@@ -166,7 +172,8 @@ function hasOpenTodoItems(traces: readonly ProviderToolTrace[]): boolean {
 function buildToolOutcome(
   call: SwarmToolCall,
   content: string,
-  isError: boolean
+  isError: boolean,
+  terminatesTurn = false
 ): SettledToolOutcome {
   return {
     trace: {
@@ -174,6 +181,7 @@ function buildToolOutcome(
       input: call.input,
       output: content,
       isError,
+      ...(terminatesTurn && !isError ? { terminatesTurn: true } : {}),
     },
     result: {
       type: "tool_result",
@@ -396,7 +404,7 @@ export async function runProviderToolLoop(
         }
       },
     };
-    let result: { content: string; isError?: boolean };
+    let result: { content: string; isError?: boolean; terminatesTurn?: boolean };
     try {
       result = await options.executeCustomTool(
         call.name,
@@ -433,7 +441,7 @@ export async function runProviderToolLoop(
       isError ? "failed" : "completed",
       isError ? `${call.name} failed` : `Completed ${call.name}`
     );
-    return buildToolOutcome(call, finalContent, isError);
+    return buildToolOutcome(call, finalContent, isError, Boolean(result.terminatesTurn));
   };
 
   let iteration = 0;
@@ -722,6 +730,11 @@ export async function runProviderToolLoop(
       toolResultBlocks.push(entry.result);
     }
     conversationHistory.push({ role: "user", content: toolResultBlocks });
+
+    // A posed question (quiz/explain/probe/problem...) hands the turn to the learner.
+    if (settledTools.some((entry) => entry.trace.terminatesTurn === true)) {
+      break;
+    }
   }
 
   if (options.signal?.aborted) {

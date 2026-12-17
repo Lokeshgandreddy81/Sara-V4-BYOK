@@ -117,3 +117,12 @@ test("loader ignores non-numeric files like README.md and strips empty segments"
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test("live prompts tell the model about smiles and abc blocks, not tikz", () => {
+  const prompt = composeTeachingPracticePrompt("teacher", { notationBlocks: true });
+  assert.match(prompt, /# Notation blocks/);
+  assert.match(prompt, /smiles fenced code block/);
+  assert.match(prompt, /abc fenced code block/);
+  assert.doesNotMatch(prompt, /tikz fenced code block/);
+  assert.doesNotMatch(composeTeachingPracticePrompt("teacher"), /# Notation blocks/);
+});

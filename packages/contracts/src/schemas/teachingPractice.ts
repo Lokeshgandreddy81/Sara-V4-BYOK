@@ -370,8 +370,64 @@ export const TeachingPracticeSessionStateSchema = z.object({
   concludePaused: z.boolean(),
   lastConcludedProblem: ConcludedPracticeProblemSchema.nullable(),
   hasOpenQuestion: z.boolean(),
+  openQuestion: z.lazy(() => StoredQuestionCardSchema).optional(),
   updatedAt: z.number().int().nonnegative(),
 });
+
+/** Released after the learner answers: the server's grade plus the committed answer. */
+export const AnsweredQuestionRevealSchema = z
+  .object({
+    id: z.string().min(1).max(200),
+    /** null when the answer is free text and the model judges it. */
+    correct: z.boolean().nullable(),
+    dontKnow: z.boolean(),
+    correctAnswer: z.union([z.string(), z.array(z.string())]),
+    explanation: z.string().optional(),
+  })
+  .strict();
+
+const LearnerQuestionCardBaseSchema = z.object({
+  id: z.string().min(1).max(200),
+  role: QuestionRoleSchema.optional(),
+  nodeId: z.string().max(200).optional(),
+  question: z.string().min(1),
+  details: z.string().optional(),
+});
+
+/** Learner-safe question card: never carries correctAnswer or explanation. */
+export const LearnerQuestionCardSchema = z.union([
+  LearnerQuestionCardBaseSchema.extend({
+    kind: z.enum(["quiz", "probe"]),
+    options: z.array(z.object({ label: z.string(), value: z.string() })),
+    multiSelect: z.boolean().optional(),
+  }).strict(),
+  LearnerQuestionCardBaseSchema.extend({ kind: z.enum(["explain", "recall"]) }).strict(),
+]);
+
+/** Learner-safe practice problem card: never carries modelSolution. */
+export const LearnerPracticeProblemCardSchema = z
+  .object({
+    id: z.string().min(1).max(200),
+    statement: z.string().min(1),
+    mode: PracticeDemandModeSchema,
+    target: z.array(z.string().min(1)).optional(),
+  })
+  .strict();
+
+/** Server-only stored question: the learner card plus its committed answer. */
+const StoredQuestionCardSchema = z.union([
+  LearnerQuestionCardBaseSchema.extend({
+    kind: z.enum(["quiz", "probe"]),
+    options: z.array(z.object({ label: z.string(), value: z.string() })),
+    multiSelect: z.boolean().optional(),
+    explanation: z.string(),
+    correctAnswer: z.union([z.string(), z.array(z.string())]),
+  }),
+  LearnerQuestionCardBaseSchema.extend({
+    kind: z.enum(["explain", "recall"]),
+    correctAnswer: z.string(),
+  }),
+]);
 
 export const TeachingPracticeMetadataSchema = z.object({
   mode: ChatModeSchema,
@@ -380,6 +436,12 @@ export const TeachingPracticeMetadataSchema = z.object({
   concludePaused: z.boolean().optional(),
   activeProblemId: z.string().max(200).optional(),
   currentPlanNodeId: z.string().max(200).optional(),
+  openQuestion: LearnerQuestionCardSchema.optional(),
+  answeredQuestion: AnsweredQuestionRevealSchema.optional(),
+  plan: TeachingPlanTreeSchema.optional(),
+  visitedPlanNodeIds: z.array(z.string().max(200)).max(500).optional(),
+  activeProblem: LearnerPracticeProblemCardSchema.optional(),
+  lastConcludedProblem: ConcludedPracticeProblemSchema.optional(),
 });
 
 export const QuestionAnswerSubmissionSchema = z.object({
@@ -393,6 +455,12 @@ export const QuestionAnswerSubmissionSchema = z.object({
   confidence: z.number().min(0).max(100).optional(),
 });
 
+export const PracticeAttemptSubmissionSchema = z.object({
+  problemId: z.string().trim().min(1),
+  text: z.string().optional(),
+  dontKnow: z.boolean().optional(),
+});
+
 export type SlashCommandPayload = z.infer<typeof SlashCommandPayloadSchema>;
 export type ProbeInput = z.infer<typeof ProbeInputSchema>;
 export type RecallInput = z.infer<typeof RecallInputSchema>;
@@ -404,3 +472,4 @@ export type ProblemInput = z.infer<typeof ProblemInputSchema>;
 export type ConcludeInput = z.infer<typeof ConcludeInputSchema>;
 export type TeachingPracticeToolResult = z.infer<typeof TeachingPracticeToolResultSchema>;
 export type QuestionAnswerSubmission = z.infer<typeof QuestionAnswerSubmissionSchema>;
+export type PracticeAttemptSubmission = z.infer<typeof PracticeAttemptSubmissionSchema>;

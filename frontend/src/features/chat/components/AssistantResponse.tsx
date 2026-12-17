@@ -22,6 +22,7 @@ import type { InteractiveUiMessageScope } from "./intelligent-ui/interactiveUiSt
 import { SpeechPlaybackControl } from "./SpeechPlaybackControl";
 import { ComparisonWorkspaceSkeleton } from "../comparison-workspace/ComparisonWorkspace";
 import { usePacedText } from "./pacedText";
+import { RichCodeFence, renderableRichLanguage } from "./rich-code-blocks";
 import {
   collectMarkdownSectionHeadings,
   isMarkdownFenceClose,
@@ -1001,6 +1002,18 @@ function renderVisualOrCodeBlock({
   }) => void;
   interactiveUiStateScope?: InteractiveUiMessageScope;
 }): React.ReactNode {
+  const richLanguage = renderableRichLanguage(rawLanguage);
+  if (richLanguage) {
+    return (
+      <RichCodeFence
+        key={`rich-${startIndex}`}
+        language={richLanguage}
+        source={code}
+        complete={isFenceClosed}
+        interrupted={!isFenceClosed && isCodeComplete}
+      />
+    );
+  }
   const classification = classifyVisualFence(rawLanguage, code, isFenceClosed);
 
   if (classification.kind === "mermaid") {

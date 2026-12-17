@@ -30,7 +30,8 @@ describe("texDiagnostics & prepareTexSource", () => {
   });
 
   it("stops scanning after tokenization-changing primitives like \\def or \\catcode", () => {
-    const input = "\\def\\foo{\\documentclass{article}}\n\\documentclass{article}\n\\begin{document}x\\end{document}";
+    const input =
+      "\\def\\foo{\\documentclass{article}}\n\\documentclass{article}\n\\begin{document}x\\end{document}";
     const prepared = prepareTexSource(input);
     assert.equal(prepared, input);
   });

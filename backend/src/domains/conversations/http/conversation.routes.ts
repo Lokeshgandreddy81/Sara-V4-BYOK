@@ -1,5 +1,7 @@
 import { Router } from "express";
 import {
+  AppendConversationNoteRequestSchema,
+  SaveConversationNoteRequestSchema,
   AppendConversationMessageRequestSchema,
   CreateConversationRequestSchema,
   ForkConversationRequestSchema,
@@ -10,6 +12,9 @@ import { validateBody } from "../../../platform/http/middleware/validate.js";
 import { ChatRequestSchema } from "@charan-interiors/contracts";
 import { asyncHandler } from "../../../platform/http/middleware/asyncHandler.js";
 import {
+  appendConversationNote,
+  getConversationNote,
+  saveConversationNote,
   appendConversationMessage,
   createConversation,
   deleteConversation,
@@ -33,6 +38,17 @@ conversationRouter.post(
   asyncHandler(createConversation)
 );
 conversationRouter.get("/:id", asyncHandler(getConversation));
+conversationRouter.get("/:id/notes", asyncHandler(getConversationNote));
+conversationRouter.put(
+  "/:id/notes",
+  validateBody(SaveConversationNoteRequestSchema),
+  asyncHandler(saveConversationNote)
+);
+conversationRouter.post(
+  "/:id/notes/append",
+  validateBody(AppendConversationNoteRequestSchema),
+  asyncHandler(appendConversationNote)
+);
 conversationRouter.post(
   "/:id/compact",
   validateBody(ChatRequestSchema),

@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { TeachingPracticeSessionStore } from "./teachingPracticeState.js";
+import { TeachingPracticeMetadataSchema } from "@charan-interiors/contracts";
+import {
+  TeachingPracticeSessionStore,
+  toTeachingPracticeMetadata,
+} from "./teachingPracticeState.js";
 import {
   executeTeachingPracticeTool,
   getTeachingPracticeToolDefinitions,
@@ -243,7 +247,7 @@ graph TD
       store,
     });
     assert.equal(concluded.ok, true);
-    assert.equal(concluded.terminateTurn, true);
+    assert.equal(concluded.terminateTurn, false);
     const concludeCard = concluded.details?.["card"] as Record<string, unknown> | undefined;
     assert.equal(
       concludeCard?.["modelSolution"],
@@ -263,5 +267,102 @@ graph TD
       store,
     });
     assert.equal(pausedBlock.ok, false);
+  });
+  it("exposes the posed question to the learner without its answer or explanation", () => {
+    const store = new TeachingPracticeSessionStore(() => 1000);
+    store.enterTeachingMode("conv-open-q", "derivatives");
+    const posed = executeTeachingPracticeTool({
+      conversationId: "conv-open-q",
+      toolName: "probe",
+      input: {
+        question: "What is the derivative of x^2?",
+        options: [{ label: "2x" }, { label: "x" }],
+        explanation: "Power rule: bring the exponent down.",
+        correctAnswer: "2x",
+      },
+      store,
+    });
+    assert.equal(posed.ok, true);
+
+    const state = store.get("conv-open-q");
+    assert.equal(state?.openQuestion?.correctAnswer, "2x", "server keeps the answer for grading");
+
+    const metadata = toTeachingPracticeMetadata(state!);
+    assert.equal(metadata.openQuestion?.kind, "probe");
+    assert.equal(metadata.openQuestion?.question, "What is the derivative of x^2?");
+    const serialized = JSON.stringify(metadata);
+    assert.doesNotMatch(serialized, /correctAnswer|Power rule/);
+    assert.equal(TeachingPracticeMetadataSchema.safeParse(metadata).success, true);
+
+    store.markQuestionAnswered("conv-open-q");
+    assert.equal(store.get("conv-open-q")?.openQuestion, undefined);
+    assert.equal(toTeachingPracticeMetadata(store.get("conv-open-q")!).openQuestion, undefined);
+  });
+
+  it("exposes activeProblem without modelSolution and reveals it in lastConcludedProblem after conclude", () => {
+    const store = new TeachingPracticeSessionStore(() => 2000);
+    store.enterPracticeMode("conv-practice-meta", "Dynamic Programming");
+
+    const secretSolution = "Use bottom-up DP where dp[i] = min(dp[i-c] + 1) for each coin c.";
+    const posed = executeTeachingPracticeTool({
+      conversationId: "conv-practice-meta",
+      toolName: "problem",
+      input: {
+        statement: "Compute the minimum number of coins to make amount A.",
+        mode: "composition",
+        target: ["dp", "coin-change"],
+        modelSolution: secretSolution,
+      },
+      store,
+    });
+    assert.equal(posed.ok, true);
+
+    const activeState = store.get("conv-practice-meta")!;
+    assert.equal(activeState.activeProblem?.modelSolution, secretSolution);
+
+    const activeMetadata = toTeachingPracticeMetadata(activeState);
+    assert.equal(activeMetadata.activeProblem?.id, activeState.activeProblem?.id);
+    assert.equal(
+      activeMetadata.activeProblem?.statement,
+      "Compute the minimum number of coins to make amount A."
+    );
+    assert.equal(activeMetadata.activeProblem?.mode, "composition");
+    assert.deepEqual(activeMetadata.activeProblem?.target, ["dp", "coin-change"]);
+    assert.equal(activeMetadata.lastConcludedProblem, undefined);
+    const activeSerialized = JSON.stringify(activeMetadata);
+    assert.doesNotMatch(activeSerialized, /modelSolution|bottom-up DP/);
+    assert.equal(TeachingPracticeMetadataSchema.safeParse(activeMetadata).success, true);
+
+    // Strict schema rejects any leaked modelSolution on activeProblem
+    const leaked = {
+      ...activeMetadata,
+      activeProblem: {
+        ...activeMetadata.activeProblem!,
+        modelSolution: secretSolution,
+      },
+    };
+    assert.equal(TeachingPracticeMetadataSchema.safeParse(leaked).success, false);
+
+    // Conclude moves the problem to lastConcludedProblem with modelSolution revealed
+    const concluded = executeTeachingPracticeTool({
+      conversationId: "conv-practice-meta",
+      toolName: "conclude",
+      input: {
+        outcome: "solvedWithHints",
+        verdict: "Right recurrence after a hint on base case.",
+        rung: "R2",
+        missClass: "cue",
+        retest: true,
+      },
+      store,
+    });
+    assert.equal(concluded.ok, true);
+
+    const concludedMetadata = toTeachingPracticeMetadata(store.get("conv-practice-meta")!);
+    assert.equal(concludedMetadata.activeProblem, undefined);
+    assert.equal(concludedMetadata.concludePaused, true);
+    assert.equal(concludedMetadata.lastConcludedProblem?.modelSolution, secretSolution);
+    assert.equal(concludedMetadata.lastConcludedProblem?.outcome, "solvedWithHints");
+    assert.equal(TeachingPracticeMetadataSchema.safeParse(concludedMetadata).success, true);
   });
 });

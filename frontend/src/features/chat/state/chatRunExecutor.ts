@@ -26,6 +26,9 @@ import type {
   ChatClarificationRequest,
   ChatExecutionTrace,
   ComputedRow,
+  PracticeAttemptSubmission,
+  QuestionAnswerSubmission,
+  ChatRequest,
   TokenUsage,
 } from "@charan-interiors/contracts";
 import type { SkillItem } from "../../skills";
@@ -52,6 +55,8 @@ import {
   type LiveChatProgress,
 } from "../components/thinkingProgress";
 import { parseTokenUsage } from "./contextCompaction";
+import { parseChatModeMetadata, pickChatModeMetadata, type ChatModeMetadata } from "./modeMetadata";
+import { resolveTeachingPracticeContent } from "./teachingPracticeMessage";
 
 function parseExecutionTrace(raw: unknown): ChatExecutionTrace | undefined {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
@@ -87,6 +92,16 @@ export interface ChatRunExecutionRequest extends ChatRunExecutionContext {
   effort?: EffortLevel;
   swarmMode?: SwarmMode;
   sideQuestion?: boolean;
+  /** /side on a lesson: the lesson conversation the side question reads. */
+  sideParentConversationId?: string;
+  /** Side questions the teacher has not seen yet. */
+  sideExchanges?: Array<{ question: string; answer: string }>;
+  /** Structured answer to the open /teaching question, graded server-side. */
+  questionAnswer?: QuestionAnswerSubmission;
+  /** Structured attempt on the active /practice problem, formatted server-side. */
+  practiceAttempt?: PracticeAttemptSubmission;
+  /** Sticky slash-command mode for this message; "default" leaves the mode (the pill's exit). */
+  chatMode?: ChatRequest["chatMode"];
   teamPresetId?: string;
   priorMessagesOverride?: ChatMessage[];
   priorVersions?: ResponseVersion[];
@@ -561,7 +576,8 @@ async function persistAssistantCompletion(params: {
   timeoutMs?: number;
 }): Promise<boolean> {
   const { message } = params;
-  if (!message.content) return false;
+  const content = resolveTeachingPracticeContent(message.content, message.teachingPractice);
+  if (!content) return false;
   const { signal, cleanup } = createBoundedIdentitySignal(
     params.ownerUserId,
     params.timeoutMs ?? PERSISTENCE_TIMEOUT_MS
@@ -575,7 +591,7 @@ async function persistAssistantCompletion(params: {
         body: JSON.stringify({
           id: assistantMessageIdForRun(params.runId),
           role: "assistant",
-          content: message.content,
+          content,
           metadata: {
             model: message.model ?? params.fallbackModel,
             ...(message.reasoning ? { reasoning: message.reasoning } : {}),
@@ -586,6 +602,7 @@ async function persistAssistantCompletion(params: {
             ...(message.executionTrace ? { executionTrace: message.executionTrace } : {}),
             ...(message.swarmState ? { swarmState: message.swarmState } : {}),
             ...(message.taskPlan ? { taskPlan: message.taskPlan } : {}),
+            ...pickChatModeMetadata(message),
           },
         }),
         signal,
@@ -1371,6 +1388,13 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       effort: effectiveEffort,
       ...(effectiveSwarmMode ? { swarmMode: effectiveSwarmMode } : {}),
       ...(request.sideQuestion ? { sideQuestion: true } : {}),
+      ...(request.sideParentConversationId
+        ? { chatMode: "side" as const, sideParentConversationId: request.sideParentConversationId }
+        : {}),
+      ...(request.sideExchanges?.length ? { sideExchanges: request.sideExchanges } : {}),
+      ...(request.questionAnswer ? { questionAnswer: request.questionAnswer } : {}),
+      ...(request.practiceAttempt ? { practiceAttempt: request.practiceAttempt } : {}),
+      ...(request.chatMode ? { chatMode: request.chatMode } : {}),
       ...(isGoalDirective ? { goalMode: true } : {}),
       ...(teamPresetId ? { teamPresetId } : {}),
       packageSkillIds: enabledSkills.map((skill) => skill.id),
@@ -1507,6 +1531,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       let permissionReceived = false;
       let streamUsage: TokenUsage | undefined;
       let streamExecutionTrace: ChatExecutionTrace | undefined;
+      let streamModeMetadata: ChatModeMetadata = {};
       let streamSources: ChatSource[] = [];
       const streamReasoning = "";
       let lastEventId = "0";
@@ -1552,6 +1577,10 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
           streamUsage = parseTokenUsage(event.data.usage) ?? streamUsage;
           streamExecutionTrace =
             parseExecutionTrace(event.data.executionTrace) ?? streamExecutionTrace;
+          streamModeMetadata = {
+            ...streamModeMetadata,
+            ...parseChatModeMetadata(event.data),
+          };
           if (Array.isArray(event.data.sources)) {
             streamSources = parseStreamSources(event.data.sources);
           }
@@ -1753,6 +1782,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
         ...(streamReasoning ? { reasoning: streamReasoning } : {}),
         ...(streamUsage ? { usage: streamUsage } : {}),
         ...(streamExecutionTrace ? { executionTrace: streamExecutionTrace } : {}),
+        ...streamModeMetadata,
         ...(requestProgress.mode === "tasks" ? { taskPlan: requestProgress.tasks } : {}),
         ...(requestProgress.mode === "swarm" ? { swarmState: requestProgress.swarm } : {}),
       };
@@ -2331,6 +2361,7 @@ export async function resumeActiveChatRun(params: {
     let requestProgress: LiveChatProgress = getInitialChatProgress();
     let streamUsage: TokenUsage | undefined;
     let streamExecutionTrace: ChatExecutionTrace | undefined;
+    let streamModeMetadata: ChatModeMetadata = {};
     let streamSources: ChatSource[] = [];
     let doneEventId: number | null = null;
     let clarificationReceived = false;
@@ -2360,6 +2391,10 @@ export async function resumeActiveChatRun(params: {
         streamUsage = parseTokenUsage(event.data.usage) ?? streamUsage;
         streamExecutionTrace =
           parseExecutionTrace(event.data.executionTrace) ?? streamExecutionTrace;
+        streamModeMetadata = {
+          ...streamModeMetadata,
+          ...parseChatModeMetadata(event.data),
+        };
         if (Array.isArray(event.data.sources)) {
           streamSources = parseStreamSources(event.data.sources);
         }
@@ -2529,6 +2564,7 @@ export async function resumeActiveChatRun(params: {
         ...(streamSources.length > 0 ? { sources: streamSources } : {}),
         ...(streamUsage ? { usage: streamUsage } : {}),
         ...(streamExecutionTrace ? { executionTrace: streamExecutionTrace } : {}),
+        ...streamModeMetadata,
         ...(requestProgress.mode === "tasks" ? { taskPlan: requestProgress.tasks } : {}),
         ...(requestProgress.mode === "swarm" ? { swarmState: requestProgress.swarm } : {}),
       });

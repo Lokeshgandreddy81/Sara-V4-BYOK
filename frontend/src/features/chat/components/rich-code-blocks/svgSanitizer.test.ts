@@ -31,7 +31,9 @@ describe("svgSanitizer & appearance engine", () => {
 
   it("rejects DOCTYPE and ENTITY declarations", () => {
     assert.throws(() =>
-      sanitizeSvgMarkup('<!DOCTYPE svg [<!ENTITY x "1">]><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>')
+      sanitizeSvgMarkup(
+        '<!DOCTYPE svg [<!ENTITY x "1">]><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>'
+      )
     );
   });
 
@@ -70,7 +72,10 @@ describe("svgSanitizer & appearance engine", () => {
     `;
     assert.throws(() => sanitizeSvgMarkup(cyclic), /Cyclic SVG references/);
     assert.throws(
-      () => sanitizeSvgMarkup('<svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1"/></svg>'),
+      () =>
+        sanitizeSvgMarkup(
+          '<svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1"/></svg>'
+        ),
       /dimensions are missing/
     );
   });

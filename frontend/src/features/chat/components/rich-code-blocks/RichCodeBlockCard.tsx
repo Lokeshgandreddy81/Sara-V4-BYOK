@@ -37,9 +37,7 @@ function resolveLanguage(
   return kind;
 }
 
-function formatThemeStyle(
-  appearance?: RichCodeBlockAppearance
-): React.CSSProperties {
+function formatThemeStyle(appearance?: RichCodeBlockAppearance): React.CSSProperties {
   const theme = appearance?.theme ?? "auto";
   const isDark = theme === "dark";
   return {
@@ -134,9 +132,7 @@ export function RichCodeBlockCard({
     >
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 bg-stone-50 px-3 py-2 text-xs dark:border-stone-700 dark:bg-stone-800/70">
         <div className="flex items-center gap-2">
-          <span className="font-medium text-stone-700 dark:text-stone-200">
-            {displayLabel}
-          </span>
+          <span className="font-medium text-stone-700 dark:text-stone-200">{displayLabel}</span>
           <span className="rounded bg-stone-200/80 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-stone-600 dark:bg-stone-700 dark:text-stone-300">
             {effectiveLanguage}
           </span>
@@ -249,10 +245,7 @@ export function RichCodeBlockCard({
           <code>{source}</code>
         </pre>
       ) : canShowPreview && sanitized.result ? (
-        <div
-          className="overflow-auto p-4"
-          data-testid="rich-code-block-preview"
-        >
+        <div className="overflow-auto p-4" data-testid="rich-code-block-preview">
           <div
             className="mx-auto flex items-center justify-center transition-transform"
             style={{

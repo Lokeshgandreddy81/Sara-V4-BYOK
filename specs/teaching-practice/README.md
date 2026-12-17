@@ -96,3 +96,30 @@ Rules:
 - Reference `../learnharness/src/core/prompt-segments.ts`, `../learnharness/src/core/question-core.ts`, and `../learnharness/src/agent/teacher-agent.ts` as the behavioral source of truth.
 - Do not report done until all quality gates pass 100%.
 ```
+
+## LearnHarness parity fixes (2026-12-17)
+
+Audit against `/Users/lokeshgandreddy/Desktop/learnharness` found that `/teaching` is not wired end to end. Tasks, in order:
+
+| Task | Goal | Status |
+|---|---|---|
+| T1 | Tool loops stop after a successful turn-terminating tool (`terminateTurn`), so a posed quiz waits for the learner | Done: `providerToolLoop.ts`, `anthropicToolLoop.ts`, `chat.service.ts`; test `providerToolLoopTerminate.test.ts` |
+| T2 | Expose the posed question to the client without `correctAnswer`/`explanation` (server keeps the full card for grading) | Done: `openQuestion` on session state + `TeachingPracticeMetadata`, forwarded in the stream `done` event. Saving it on the message moves to T3 (frontend). |
+| T3 | Render quiz/explain/probe cards in the message list and keep them across reloads | Done: `teachingPractice` captured from the stream `done` event, saved in message metadata, rendered via `QuizPredictCheckCard` (learner-safe card + optional server `reveal`). Answers are sent as a plain chat message until T4. |
+| T4 | Learner answer returns as the graded result of the question (options, confidence, don't-know) | Done: card sends `questionAnswer` with the chat request; `teachingPracticeGrading.ts` grades it against the committed answer, the model sees the graded result in place of the learner's text, and the next reply carries `answeredQuestion` (grade + answer + explanation) which the card reveals. Thinking fields not yet on the card. |
+| T5 | `probe_done` automatically starts the teacher planning turn; render the `plan_init` plan | Done: `runSkillsToolLoopWithTeachingHandoff` (chat.service.ts) runs the teacher pass with `TEACHING_HANDOFF_TEXT` in the same response after a clean `probe_done`; metadata carries `plan` + `visitedPlanNodeIds`; `TeachingPlanCard` renders on the reply that made/changed the plan. Handoff loop itself has no automated test (needs a provider fake). |
+| T6 | Persist teaching/practice state per conversation; wire mode pill, exit, `chatMode` | Done: `teaching_practice_sessions` table (SQLite schema + `supabase/migrations/20261217000000_teaching_practice_sessions.sql`), `TeachingPracticeStateRepository`, loaded before / saved after each turn in chat.controller.ts (database wins over the in-memory cache). Composer pill reads the latest reply's metadata; exit sends `chatMode: "default"` and the backend confirms with default-mode metadata. Covers practice state too (Neon P6 persistence part). |
+| T7 | Refuse or warn when teaching runs on a path with no tool loop | Done: `teachingPracticeUnavailableReason` (slashCommands.ts) + `MODE_UNAVAILABLE:` error shown verbatim by `actionableProviderError`; non-stream route returns 400. |
+
+## Practice parity
+
+LearnHarness parity fixes for `/practice` mode (source: `/Users/lokeshgandreddy/Desktop/learnharness`, verified against `app/api/chats/route.ts`, `src/server/chat-handler.ts`, `src/agent/tools/practice.ts`, `src/agent/tool-execute.ts`, `src/agent/teacher-agent.ts`, `src/core/input-events.ts`, `src/core/native-messages.ts`, `components/practice-cards.tsx`, `components/practice-dock.tsx`, `components/composer.tsx`, `tests/practice-agents.test.ts`). Tasks, in order:
+
+| Task | Goal | Scope | Depends on | Status |
+|---|---|---|---|---|
+| P1 | Remove `terminateTurn: true` from `conclude` so closing prose streams after revealing the solution while keeping `concludePaused` active | `teachingPracticeTools.ts`, `teachingPracticeTools.test.ts` | — | Done (`5/5` pass) |
+| P2 | Emit learner-facing `activeProblem` (without `modelSolution`) and `lastConcludedProblem` cards via `TeachingPracticeMetadata` and stream `done` event | `packages/contracts`, `teachingPracticeState.ts`, `teachingPracticeTools.test.ts` | P1 | Done (`10/10` pass, contracts build ok) |
+| P3 | Render `PracticeProblemCard` and `ConcludeSolutionCard` in Sara's chat message list; fix repeat-card bug (`posePracticeProblem` clears `lastConcludedProblem`; `introducesActiveProblem` / `introducesConcludedProblem` render each card once) | `frontend/src/features/chat/`, `teachingPracticeState.ts` | P2 | Done (`typecheck` ok, `9/9` + `4/4` pass) |
+| P4 | Wire explicit `"Next problem"` action in `ConcludeSolutionCard` / composer to clear `concludePaused` and request the next problem | `frontend/src/features/chat/`, `slashCommands.ts` | P3 | Done (`isExplicitPracticeAdvanceMessage` verified via `slashCommands.test.ts`) |
+| P5 | Wire learner attempt submission (`PracticeAttemptSubmission`, `formatPracticeAttemptForModel`, `PracticeProblemCard` attempt UI) against the active problem without leaking `modelSolution` before `conclude` | `packages/contracts`, `frontend/src/features/chat/`, `backend/src/domains/chat/` | P4 | Done (`37/37` pass, `typecheck` 0 errors) |
+| P6 | Persist/derive practice state per conversation, wire mode pill & exit, and warn/refuse on non-tool-loop provider paths | `backend/src/domains/chat/`, `frontend/src/features/chat/` | P5 | Skipped (already covered by T6/T7) |

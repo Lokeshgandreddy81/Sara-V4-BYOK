@@ -129,6 +129,10 @@ import {
 } from "../repositories/subagentRunRepository.js";
 import { TeamPresetRepository } from "../repositories/teamPresetRepository.js";
 import {
+  loadTeachingPracticeState,
+  saveTeachingPracticeState,
+} from "../application/teachingPracticePersistence.js";
+import {
   computeSelectiveRerunPlan,
   executeSelectiveRerun,
   findUnsupportedSelectiveRerunMembers,
@@ -465,6 +469,11 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
       payload.conversationId
     );
 
+    await loadTeachingPracticeState(identity.userId, payload.conversationId);
+    if (payload.chatMode === "side" && payload.sideParentConversationId) {
+      // Read only: the side thread never saves the lesson's state.
+      await loadTeachingPracticeState(identity.userId, payload.sideParentConversationId);
+    }
     const result = await processChat(payload, {
       injectedApiKey: credential.apiKey,
       injectedBaseUrl: credential.baseUrl,
@@ -488,6 +497,7 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
       ...(priorSwarmContext.digest ? { priorSwarmDigest: priorSwarmContext.digest } : {}),
       ...(priorSwarmContext.threads.length ? { priorSwarmThreads: priorSwarmContext.threads } : {}),
     });
+    await saveTeachingPracticeState(identity.userId, payload.conversationId);
     if (abortController.signal.aborted || res.writableEnded) return;
     const sources = extractTurnSources({
       content: result.content,
@@ -514,6 +524,7 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
       classifyProviderFailure(error) === "invalid_request" ||
       message.startsWith("UNKNOWN_MODEL:") ||
       message.startsWith("MISSING_CUSTOM_MODEL:") ||
+      message.startsWith("MODE_UNAVAILABLE:") ||
       message.includes("does not support image analysis");
     const status =
       error instanceof AppError
@@ -528,7 +539,7 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
       ? PROVIDER_CREDENTIAL_UNAVAILABLE
       : timeoutSignal.aborted
         ? "This model took too long to respond. Try again or choose another model."
-        : status === 500
+        : status === 500 || message.startsWith("MODE_UNAVAILABLE:")
           ? publicProviderError(message)
           : redactSecretsString(message);
     res.status(status).json({
@@ -940,6 +951,11 @@ export async function handleChatStream(
     const serverOverheadMs = upstreamStartTime - startTime;
     const progressTaskTitles = new Map<string, string>();
 
+    await loadTeachingPracticeState(identity.userId, payload.conversationId);
+    if (payload.chatMode === "side" && payload.sideParentConversationId) {
+      // Read only: the side thread never saves the lesson's state.
+      await loadTeachingPracticeState(identity.userId, payload.sideParentConversationId);
+    }
     const result = await processChatStream(
       payload,
       {
@@ -1025,6 +1041,7 @@ export async function handleChatStream(
       }
     );
 
+    await saveTeachingPracticeState(identity.userId, payload.conversationId);
     if (abortController.signal.aborted) {
       decoupledRun?.markTerminal("cancelled", { lastEventSeq: lastRecordedSeq });
       return;
@@ -1047,6 +1064,12 @@ export async function handleChatStream(
       ...(result.usage ? { usage: result.usage } : {}),
       ...(result.executionTrace ? { executionTrace: result.executionTrace } : {}),
       ...(result.swarmState ? { swarmState: result.swarmState } : {}),
+      ...(result.teachingPractice ? { teachingPractice: result.teachingPractice } : {}),
+      ...(result.flashcards ? { flashcards: result.flashcards } : {}),
+      ...(result.coding ? { coding: result.coding } : {}),
+      ...(result.notes ? { notes: result.notes } : {}),
+      ...(result.draw ? { draw: result.draw } : {}),
+      ...(result.side ? { side: result.side } : {}),
       ...(sources.length > 0 ? { sources } : {}),
     });
     decoupledRun?.markTerminal("completed", { lastEventSeq: lastRecordedSeq });

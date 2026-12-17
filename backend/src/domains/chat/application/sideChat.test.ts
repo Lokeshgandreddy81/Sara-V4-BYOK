@@ -185,7 +185,12 @@ describe("sideChat context projection & isolation", () => {
     const turns = sideChatModelTurns(
       [
         { id: "u1", role: "user", text: "What is u?", at: "2026-12-17T14:00:00.000Z" },
-        { id: "a1", role: "assistant", text: "The inner function.", at: "2026-12-17T14:00:01.000Z" },
+        {
+          id: "a1",
+          role: "assistant",
+          text: "The inner function.",
+          at: "2026-12-17T14:00:01.000Z",
+        },
         { id: "u2", role: "user", text: "And its derivative?", at: "2026-12-17T14:00:02.000Z" },
       ],
       "Chain rule lesson text",

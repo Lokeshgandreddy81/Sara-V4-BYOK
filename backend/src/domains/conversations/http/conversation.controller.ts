@@ -1,4 +1,9 @@
 import type { Request, Response } from "express";
+import { ConversationNotesRepository } from "../repositories/conversationNotesRepository.js";
+import type {
+  AppendConversationNoteRequest,
+  SaveConversationNoteRequest,
+} from "@charan-interiors/contracts";
 import {
   ConversationSearchQuerySchema,
   type AppendConversationMessageRequest,
@@ -235,4 +240,28 @@ export async function getConversationMessageAttachment(req: Request, res: Respon
     .set("Cache-Control", "private, no-store")
     .set("X-Content-Type-Options", "nosniff")
     .send(bytes);
+}
+
+const conversationNotes = new ConversationNotesRepository();
+
+export async function getConversationNote(req: Request, res: Response): Promise<void> {
+  res.json({ note: await conversationNotes.get(req.principal!.uid, req.params["id"]!) });
+}
+
+export async function saveConversationNote(req: Request, res: Response): Promise<void> {
+  const body = req.body as SaveConversationNoteRequest;
+  const outcome = await conversationNotes.save(
+    req.principal!.uid,
+    req.params["id"]!,
+    body.content,
+    body.expectedRevision
+  );
+  res.status(outcome.status === "conflict" ? 409 : 200).json(outcome);
+}
+
+export async function appendConversationNote(req: Request, res: Response): Promise<void> {
+  const body = req.body as AppendConversationNoteRequest;
+  res.json({
+    note: await conversationNotes.append(req.principal!.uid, req.params["id"]!, body.text),
+  });
 }

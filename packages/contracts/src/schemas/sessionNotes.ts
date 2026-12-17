@@ -114,3 +114,24 @@ export const SessionNotesMetadataSchema = z.object({
   revision: NoteRevisionSchema.optional(),
   updatedAt: z.number().int().nonnegative().optional(),
 });
+
+/** Save the conversation's notes; `expectedRevision` is the revision the draft was based on. */
+export const SaveConversationNoteRequestSchema = z.object({
+  content: z.string().max(200_000),
+  expectedRevision: NoteRevisionSchema,
+});
+
+/** "Add to Notes": append selected tutor text as a new paragraph. */
+export const AppendConversationNoteRequestSchema = z.object({
+  text: z.string().trim().min(1).max(20_000),
+});
+
+export const ConversationNoteSchema = z.object({
+  content: z.string(),
+  revision: NoteRevisionSchema,
+  updatedAt: z.number().int().nonnegative().nullable(),
+});
+
+export type SaveConversationNoteRequest = z.infer<typeof SaveConversationNoteRequestSchema>;
+export type AppendConversationNoteRequest = z.infer<typeof AppendConversationNoteRequestSchema>;
+export type ConversationNote = z.infer<typeof ConversationNoteSchema>;

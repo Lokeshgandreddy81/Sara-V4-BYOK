@@ -189,7 +189,38 @@ import { ActiveTeamPresetPill } from "./TeamPresetPanel";
 import { chatRunStore, MAX_QUEUED_FOLLOW_UPS } from "../state/chatRunStore";
 import { chatConversationStore } from "../state/chatConversationStore";
 import { chatRunUiStore } from "../state/chatRunUiStore";
-import type { PromptGenieMissFeedback, PromptGeniePreferences } from "@charan-interiors/contracts";
+import { appendConversationNote, isOpenNotesCommand } from "../state/conversationNotesApi";
+import { ConversationNotesPanel } from "./session-notes";
+import {
+  collectSideExchanges,
+  lessonMessagesForSideThread,
+  parseSideCommand,
+} from "../state/sideQuestions";
+import {
+  afterDrawingSent,
+  captureDrawing,
+  drawingReference,
+  isOpenDrawCommand,
+  toDrawingAttachment,
+} from "../state/drawingSubmission";
+import {
+  DrawingPadPanel,
+  createDrawingState,
+  isDrawingPending,
+  rasterizeDrawing,
+  type DrawingCanvasSnapshot,
+} from "./drawing-pad";
+import {
+  latestStickyChatMode,
+  resolveOutgoingChatMode,
+  type ChatModeMetadata,
+} from "../state/modeMetadata";
+import type {
+  PracticeAttemptSubmission,
+  PromptGenieMissFeedback,
+  PromptGeniePreferences,
+  QuestionAnswerSubmission,
+} from "@charan-interiors/contracts";
 import {
   loadPersistedSessionMeta,
   resolveSessionSandboxPolicy,
@@ -664,6 +695,19 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   );
 
   const [artifactActionError, setArtifactActionError] = useState("");
+  // Session Notes: one panel per conversation, opened by /notes or ⌘⇧N.
+  const [notesOpen, setNotesOpen] = useState(false);
+  const [notesRefreshKey, setNotesRefreshKey] = useState(0);
+  const [notesStatus, setNotesStatus] = useState("");
+  // Drawing Pad: one sheet per conversation, kept in memory across open/close.
+  const [drawOpen, setDrawOpen] = useState(false);
+  const [drawSheets, setDrawSheets] = useState<Record<string, DrawingCanvasSnapshot>>({});
+  const drawSheetsRef = useRef(drawSheets);
+  drawSheetsRef.current = drawSheets;
+  const [drawStatus, setDrawStatus] = useState("");
+  // /side: opens a side thread (defined below); counts of side messages the teacher has seen.
+  const openSideQuestionRef = useRef<(question?: string) => void>(() => undefined);
+  const deliveredSideMessagesRef = useRef<Record<string, number>>({});
   const [retryActionError, setRetryActionError] = useState("");
   const [forkingMessageId, setForkingMessageId] = useState<string | null>(null);
   const [forkActionError, setForkActionError] = useState("");
@@ -1740,6 +1784,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     }
   }, [currentRunKey, user?.uid]);
 
+  // Sessions whose /teaching or /practice pill was dismissed: the next request leaves the
+  // mode, and the pill stays hidden until a reply confirms the default mode.
+  const [teachingPracticeExitSessions, setTeachingPracticeExitSessions] = useState<
+    ReadonlySet<string>
+  >(() => new Set());
+
   const handleSendMessage = useCallback(
     (
       text: string,
@@ -1749,8 +1799,29 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       attachments: ChatAttachmentFile[] = [],
       swarmModeOverride?: SwarmMode,
       priorVersions?: ResponseVersion[],
-      quotes?: ChatQuote[]
+      quotes?: ChatQuote[],
+      questionAnswer?: QuestionAnswerSubmission,
+      practiceAttempt?: PracticeAttemptSubmission
     ) => {
+      if (isOpenNotesCommand(text)) {
+        if (isTemporaryChat || !activeConversation || !user?.uid) {
+          setNotesStatus(
+            "Notes are saved with a conversation. Sign in and start a saved chat first."
+          );
+        } else {
+          setNotesOpen(true);
+        }
+        return Promise.resolve();
+      }
+      if (isOpenDrawCommand(text)) {
+        setDrawOpen(true);
+        return Promise.resolve();
+      }
+      const sideCommand = parseSideCommand(text);
+      if (sideCommand) {
+        openSideQuestionRef.current(sideCommand.question || undefined);
+        return Promise.resolve();
+      }
       const sessionKey = isTemporaryChat
         ? "__temporary__"
         : activeConversation?.id || "__temporary__";
@@ -1760,28 +1831,84 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         delete next[sessionKey];
         return next;
       });
-      return chatRunStore.executeRun({
+      const currentChatMode = latestStickyChatMode(
+        isTemporaryChat ? temporaryMessages : (activeConversation?.messages ?? [])
+      ).mode;
+      const outgoingChatMode = resolveOutgoingChatMode({
         text,
-        model,
-        effort,
-        priorMessagesOverride,
-        priorVersions,
-        quotes,
-        attachments,
-        swarmMode: swarmModeOverride ?? swarmMode,
-        ...(activeTeamPresetId ? { teamPresetId: activeTeamPresetId } : {}),
-        sandboxPolicy,
-        activeConversation,
-        activeConversationId,
-        conversations,
-        docTitle,
-        enabledSkills,
-        isTemporaryChat,
-        temporaryMessages,
-        temporaryRunKey,
-        user: user?.uid ? { uid: user.uid } : null,
-        chapters,
+        currentMode: currentChatMode,
+        leaving: teachingPracticeExitSessions.has(sessionKey),
       });
+      // The teacher sees side questions asked since its last turn (LearnHarness).
+      let sideExchanges: Array<{ question: string; answer: string }> = [];
+      if (
+        !isTemporaryChat &&
+        activeConversation &&
+        (currentChatMode === "teaching" || currentChatMode === "practice")
+      ) {
+        const collected = collectSideExchanges(
+          conversations.filter((item) => item.sideParentId === activeConversation.id),
+          deliveredSideMessagesRef.current
+        );
+        deliveredSideMessagesRef.current = collected.delivered;
+        sideExchanges = collected.exchanges;
+      }
+      const run = (finalAttachments: ChatAttachmentFile[]) =>
+        chatRunStore.executeRun({
+          ...(outgoingChatMode ? { chatMode: outgoingChatMode } : {}),
+          text,
+          model,
+          effort,
+          priorMessagesOverride,
+          priorVersions,
+          quotes,
+          attachments: finalAttachments,
+          swarmMode: swarmModeOverride ?? swarmMode,
+          ...(activeTeamPresetId ? { teamPresetId: activeTeamPresetId } : {}),
+          ...(questionAnswer ? { questionAnswer } : {}),
+          ...(practiceAttempt ? { practiceAttempt } : {}),
+          ...(sideExchanges.length > 0 ? { sideExchanges } : {}),
+          sandboxPolicy,
+          activeConversation,
+          activeConversationId,
+          conversations,
+          docTitle,
+          enabledSkills,
+          isTemporaryChat,
+          temporaryMessages,
+          temporaryRunKey,
+          user: user?.uid ? { uid: user.uid } : null,
+          chapters,
+        });
+      // Unsent ink on this conversation's drawing pad rides along with the message.
+      const sheet = drawSheetsRef.current[sessionKey];
+      if (!sheet || !isDrawingPending(sheet)) return run(attachments);
+      const captured = captureDrawing(sheet);
+      return rasterizeDrawing(sheet)
+        .then((image) => {
+          const sent = run([...attachments, toDrawingAttachment(image)]);
+          setDrawSheets((prev) => {
+            const current = prev[sessionKey];
+            if (!current) return prev;
+            return {
+              ...prev,
+              [sessionKey]: afterDrawingSent(
+                current,
+                captured,
+                currentChatMode === "practice" ? "practice" : "other"
+              ),
+            };
+          });
+          return sent;
+        })
+        .catch((error: unknown) => {
+          // Export failed: keep the drawing and the typed message unsent.
+          setDrawStatus(
+            error instanceof Error
+              ? error.message
+              : "Could not attach your drawing. It has been kept."
+          );
+        });
     },
     [
       activeConversation,
@@ -1794,10 +1921,46 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       isTemporaryChat,
       sandboxPolicy,
       swarmMode,
+      teachingPracticeExitSessions,
       temporaryMessages,
       temporaryRunKey,
       user?.uid,
     ]
+  );
+
+  const handleSubmitQuestionAnswer = useCallback(
+    (text: string, answer: QuestionAnswerSubmission) => {
+      void handleSendMessage(
+        text,
+        selectedModel,
+        selectedEffort,
+        undefined,
+        [],
+        undefined,
+        undefined,
+        undefined,
+        answer
+      );
+    },
+    [handleSendMessage, selectedEffort, selectedModel]
+  );
+
+  const handleSubmitPracticeAttempt = useCallback(
+    (text: string, attempt: PracticeAttemptSubmission) => {
+      void handleSendMessage(
+        text,
+        selectedModel,
+        selectedEffort,
+        undefined,
+        [],
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        attempt
+      );
+    },
+    [handleSendMessage, selectedEffort, selectedModel]
   );
 
   const handleDismissClarification = useCallback(() => {
@@ -2093,6 +2256,58 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     () => (isTemporaryChat ? temporaryMessages : (activeConversation?.messages ?? [])),
     [isTemporaryChat, temporaryMessages, activeConversation?.messages]
   );
+
+  const teachingPracticeSessionKey = isTemporaryChat
+    ? "__temporary__"
+    : activeConversation?.id || "__temporary__";
+  const latestChatMode = useMemo(() => latestStickyChatMode(currentMessages), [currentMessages]);
+  const isLeavingTeachingPractice = teachingPracticeExitSessions.has(teachingPracticeSessionKey);
+  // The composer pill shows the current slash-command mode; hidden once the learner leaves it.
+  const composerModeMetadata: ChatModeMetadata =
+    isLeavingTeachingPractice || latestChatMode.mode === "default"
+      ? {}
+      : latestChatMode.mode === "teaching" || latestChatMode.mode === "practice"
+        ? {
+            ...(latestChatMode.metadata.teachingPractice
+              ? { teachingPractice: latestChatMode.metadata.teachingPractice }
+              : {}),
+          }
+        : { [latestChatMode.mode]: latestChatMode.metadata[latestChatMode.mode] };
+
+  useEffect(() => {
+    // The backend confirmed the default mode: the exit is complete.
+    if (!isLeavingTeachingPractice || latestChatMode.mode !== "default") return;
+    setTeachingPracticeExitSessions((prev) => {
+      const next = new Set(prev);
+      next.delete(teachingPracticeSessionKey);
+      return next;
+    });
+  }, [isLeavingTeachingPractice, latestChatMode.mode, teachingPracticeSessionKey]);
+
+  const currentDrawSheet = useMemo(
+    () => drawSheets[teachingPracticeSessionKey] ?? createDrawingState(),
+    [drawSheets, teachingPracticeSessionKey]
+  );
+  const currentDrawReference = drawingReference(latestChatMode.metadata.teachingPractice);
+  // Like LearnHarness: a newly posed practice problem starts a fresh sheet.
+  const activePracticeProblemId = latestChatMode.metadata.teachingPractice?.activeProblem?.id;
+  const lastPracticeProblemRef = useRef<Record<string, string | undefined>>({});
+  useEffect(() => {
+    const previous = lastPracticeProblemRef.current[teachingPracticeSessionKey];
+    lastPracticeProblemRef.current[teachingPracticeSessionKey] = activePracticeProblemId;
+    if (!activePracticeProblemId || !previous || previous === activePracticeProblemId) return;
+    setDrawSheets((prev) => {
+      if (!prev[teachingPracticeSessionKey]) return prev;
+      const next = { ...prev };
+      delete next[teachingPracticeSessionKey];
+      return next;
+    });
+    setDrawOpen(false);
+  }, [activePracticeProblemId, teachingPracticeSessionKey]);
+
+  const handleExitTeachingPracticeMode = useCallback(() => {
+    setTeachingPracticeExitSessions((prev) => new Set(prev).add(teachingPracticeSessionKey));
+  }, [teachingPracticeSessionKey]);
 
   useEffect(() => {
     if (!checkpointStatus || checkpointStatus === "Compacting conversation…") return;
@@ -3991,10 +4206,22 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         : (activeConversation?.messages ?? []);
       const nowIso = new Date().toISOString();
       const trimmedQuestion = initialQuestion?.trim();
+      // On a /teaching or /practice lesson the side thread reads the lesson read-only
+      // and is answered with the side-question rules (no solving the open question).
+      const parentMode = latestStickyChatMode(parentMessages).mode;
+      const onLesson = !isTemporaryChat && (parentMode === "teaching" || parentMode === "practice");
+      const label = onLesson ? "/side" : "/btw";
       const sideConv: ChatConversation = {
         id: `draft:${crypto.randomUUID()}`,
-        title: trimmedQuestion ? `/btw: ${trimmedQuestion.slice(0, 48)}` : "/btw · Side question",
-        messages: parentMessages.map((message) => ({ ...message })),
+        title: trimmedQuestion
+          ? `${label}: ${trimmedQuestion.slice(0, 48)}`
+          : `${label} · Side question`,
+        messages: onLesson
+          ? lessonMessagesForSideThread(parentMessages)
+          : parentMessages.map((message) => ({ ...message })),
+        ...(onLesson
+          ? { sideParentId: parentId, sideParentMessageCount: parentMessages.length }
+          : {}),
         lastUpdated: nowIso,
         model: activeConversation?.model ?? selectedModel,
         projectId: activeConversation?.projectId ?? null,
@@ -4036,6 +4263,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           attachments: [],
           swarmMode: "off",
           sideQuestion: true,
+          ...(sideConv.sideParentId ? { sideParentConversationId: sideConv.sideParentId } : {}),
           sandboxPolicy,
           activeConversation: sideConv,
           activeConversationId: sideConv.id,
@@ -4067,6 +4295,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       user,
     ]
   );
+
+  openSideQuestionRef.current = (question?: string) => handleOpenBtwSideQuestion(question);
 
   useEffect(() => {
     const handleBtwShortcut = (event: KeyboardEvent) => {
@@ -4313,6 +4543,60 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
 
   const handleCancelCompaction = useCallback(() => {
     compactAbortControllerRef.current?.abort();
+  }, []);
+
+  const canUseNotes = Boolean(!isTemporaryChat && activeConversation && user?.uid);
+  const handleAddToNotes = useCallback(
+    (text: string) => {
+      if (!activeConversation || !user?.uid) return;
+      void appendConversationNote(activeConversation.id, text, user.uid)
+        .then(() => {
+          setNotesRefreshKey((key) => key + 1);
+          setNotesStatus("Added to Notes.");
+        })
+        .catch((error: Error) => setNotesStatus(error.message));
+    },
+    [activeConversation, user?.uid]
+  );
+
+  useEffect(() => {
+    if (!notesStatus) return;
+    const timeout = window.setTimeout(() => setNotesStatus(""), 3_000);
+    return () => window.clearTimeout(timeout);
+  }, [notesStatus]);
+
+  useEffect(() => {
+    if (!canUseNotes) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.shiftKey && event.key.toLowerCase() === "n") {
+        event.preventDefault();
+        setNotesOpen((open) => !open);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [canUseNotes]);
+
+  useEffect(() => {
+    setNotesOpen(false);
+    setDrawOpen(false);
+  }, [activeConversation?.id]);
+
+  useEffect(() => {
+    if (!drawStatus) return;
+    const timeout = window.setTimeout(() => setDrawStatus(""), 4_000);
+    return () => window.clearTimeout(timeout);
+  }, [drawStatus]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.shiftKey && event.key.toLowerCase() === "d") {
+        event.preventDefault();
+        setDrawOpen((open) => !open);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   const handleContinueFromSelection = useCallback((selection: string, messageId: string) => {
@@ -5584,6 +5868,53 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   className="chat-preview-main relative flex min-h-0 min-w-0 flex-1 flex-col"
                 >
                   {/* Scrollable Conversation Thread */}
+                  {notesOpen && canUseNotes && activeConversation && (
+                    <ConversationNotesPanel
+                      conversationId={activeConversation.id}
+                      conversationTitle={activeConversation.title}
+                      userId={user?.uid}
+                      refreshKey={notesRefreshKey}
+                      onClose={() => setNotesOpen(false)}
+                    />
+                  )}
+                  {drawOpen && (
+                    <DrawingPadPanel
+                      state={currentDrawSheet}
+                      onStateChange={(next) =>
+                        setDrawSheets((prev) => ({ ...prev, [teachingPracticeSessionKey]: next }))
+                      }
+                      reference={currentDrawReference}
+                      onClose={() => setDrawOpen(false)}
+                    />
+                  )}
+                  {!drawOpen && isDrawingPending(currentDrawSheet) && (
+                    <button
+                      type="button"
+                      data-testid="drawing-unsent"
+                      onClick={() => setDrawOpen(true)}
+                      className="fixed bottom-28 right-6 z-[59] rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-[12px] text-[var(--text-strong,#161616)] shadow-sm cursor-pointer"
+                    >
+                      Draw (unsent)
+                    </button>
+                  )}
+                  {drawStatus && (
+                    <div
+                      role="status"
+                      data-testid="drawing-status"
+                      className="fixed bottom-24 left-1/2 z-[61] -translate-x-1/2 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-[12px] text-[var(--text-strong,#161616)] shadow-sm"
+                    >
+                      {drawStatus}
+                    </div>
+                  )}
+                  {notesStatus && (
+                    <div
+                      role="status"
+                      data-testid="notes-status"
+                      className="fixed bottom-24 left-1/2 z-[61] -translate-x-1/2 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-[12px] text-[var(--text-strong,#161616)] shadow-sm"
+                    >
+                      {notesStatus}
+                    </div>
+                  )}
                   <DiagramPreviewContext.Provider value={diagramPreviewController}>
                     <ChatMessages
                       messages={currentMessages}
@@ -5627,9 +5958,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       imageUploadProgress={imageUploadProgress}
                       onLoadAttachmentPreview={loadAttachmentPreview}
                       onContinueFromSelection={handleContinueFromSelection}
+                      {...(canUseNotes ? { onAddToNotes: handleAddToNotes } : {})}
                       onAnnotateCodeLines={handleAnnotateCodeLines}
                       onSaveArtifact={handleSaveAssistantArtifact}
                       onSelectActionChip={handleSelectActionChip}
+                      onSubmitQuestionAnswer={handleSubmitQuestionAnswer}
+                      onSubmitPracticeAttempt={handleSubmitPracticeAttempt}
                       onEditMessage={handleEditMessage}
                       userBranchMeta={userBranchMeta}
                       onSelectUserBranch={handleSelectUserBranch}
@@ -5913,6 +6247,16 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                               pendingQuotes
                             );
                           }}
+                          teachingPracticeMetadata={composerModeMetadata.teachingPractice}
+                          flashcardsMetadata={composerModeMetadata.flashcards}
+                          codingMetadata={composerModeMetadata.coding}
+                          notesMetadata={composerModeMetadata.notes}
+                          drawMetadata={composerModeMetadata.draw}
+                          onExitTeachingPracticeMode={handleExitTeachingPracticeMode}
+                          onExitFlashcardsMode={handleExitTeachingPracticeMode}
+                          onExitCodingMode={handleExitTeachingPracticeMode}
+                          onExitNotesMode={handleExitTeachingPracticeMode}
+                          onExitDrawMode={handleExitTeachingPracticeMode}
                           queuedMessages={queuedMessages}
                           onQueueMessage={handleQueueMessage}
                           onSendQueuedNow={handleSendQueuedNow}
@@ -6382,6 +6726,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           attachments: files,
                           swarmMode: currentSide.isSideQuestion ? "off" : swarmMode,
                           ...(currentSide.isSideQuestion ? { sideQuestion: true } : {}),
+                          ...(currentSide.sideParentId
+                            ? { sideParentConversationId: currentSide.sideParentId }
+                            : {}),
                           ...(activeTeamPresetId && !currentSide.isSideQuestion
                             ? { teamPresetId: activeTeamPresetId }
                             : {}),

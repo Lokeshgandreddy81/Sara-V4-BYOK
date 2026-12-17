@@ -124,9 +124,24 @@ const STYLE_ATTRIBUTES = new Set([
 ]);
 
 const NEUTRALS = [
-  { color: "rgb(0, 0, 0)", original: "#000000", aliases: new Set(["#000", "#000000", "black", "rgb(0,0,0)", "rgb(0, 0, 0)"]), variable: "--rich-code-blocks-black" },
-  { color: "rgb(34, 34, 34)", original: "#222222", aliases: new Set(["#222", "#222222", "rgb(34,34,34)", "rgb(34, 34, 34)"]), variable: "--rich-code-blocks-carbon" },
-  { color: "rgb(102, 102, 102)", original: "#666666", aliases: new Set(["#666", "#666666", "rgb(102,102,102)", "rgb(102, 102, 102)"]), variable: "--rich-code-blocks-hydrogen" },
+  {
+    color: "rgb(0, 0, 0)",
+    original: "#000000",
+    aliases: new Set(["#000", "#000000", "black", "rgb(0,0,0)", "rgb(0, 0, 0)"]),
+    variable: "--rich-code-blocks-black",
+  },
+  {
+    color: "rgb(34, 34, 34)",
+    original: "#222222",
+    aliases: new Set(["#222", "#222222", "rgb(34,34,34)", "rgb(34, 34, 34)"]),
+    variable: "--rich-code-blocks-carbon",
+  },
+  {
+    color: "rgb(102, 102, 102)",
+    original: "#666666",
+    aliases: new Set(["#666", "#666666", "rgb(102,102,102)", "rgb(102, 102, 102)"]),
+    variable: "--rich-code-blocks-hydrogen",
+  },
 ] as const;
 
 const TIKZ_BLUE = {
@@ -197,7 +212,10 @@ function escapeXmlText(input: string): string {
 }
 
 function parseViewBox(value: string): [number, number, number, number] | undefined {
-  const numbers = value.trim().split(/[\s,]+/).map(Number);
+  const numbers = value
+    .trim()
+    .split(/[\s,]+/)
+    .map(Number);
   if (
     numbers.length === 4 &&
     numbers.every(Number.isFinite) &&
@@ -455,8 +473,7 @@ function prepareInkTree(
   const protectedRoots = allNodes
     .filter(
       (node) =>
-        node.tag === "mask" ||
-        (language !== "smiles" && PAINT_SERVER_ELEMENTS.has(node.tag))
+        node.tag === "mask" || (language !== "smiles" && PAINT_SERVER_ELEMENTS.has(node.tag))
     )
     .map((node) => ({
       node,
@@ -514,9 +531,7 @@ function prepareInkTree(
 }
 
 function serializeXml(node: ParsedNode): string {
-  const attrsText = node.attrs
-    .map((a) => `${a.localName}="${escapeXmlAttr(a.value)}"`)
-    .join(" ");
+  const attrsText = node.attrs.map((a) => `${a.localName}="${escapeXmlAttr(a.value)}"`).join(" ");
   const open = attrsText ? `<${node.tag} ${attrsText}` : `<${node.tag}`;
   if (node.children.length === 0) return `${open}/>`;
   const inner = node.children

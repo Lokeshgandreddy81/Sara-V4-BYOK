@@ -75,6 +75,7 @@ export function classifyProviderFailure(error: unknown, timedOut = false): Provi
 /** Convert upstream errors into safe guidance without exposing provider response bodies. */
 export function actionableProviderError(message: string): string {
   const sanitized = redactSecretsString(message);
+  if (sanitized.startsWith("MODE_UNAVAILABLE:")) return sanitized.slice("MODE_UNAVAILABLE:".length);
   if (sanitized.startsWith("MISSING_API_KEY:")) return sanitized;
   if (sanitized.startsWith("UNKNOWN_MODEL:") || sanitized.startsWith("MISSING_CUSTOM_MODEL:"))
     return sanitized;

@@ -167,7 +167,7 @@ describe("TeachingPracticeSessionStore", () => {
     assert.equal(blockedNext.ok, false);
     assert.match(blockedNext.error ?? "", /Wait for the learner/i);
 
-    // Clearing conclude pause allows posing next problem
+    // Clearing conclude pause allows posing next problem and clears lastConcludedProblem
     store.clearConcludePause("conv-3");
     const allowedNext = store.posePracticeProblem("conv-3", {
       id: "prob-2",
@@ -177,6 +177,7 @@ describe("TeachingPracticeSessionStore", () => {
     });
     assert.equal(allowedNext.ok, true);
     assert.equal(allowedNext.state.activeProblem?.id, "prob-2");
+    assert.equal(allowedNext.state.lastConcludedProblem, null);
   });
 
   it("cleanly switches between /teaching and /practice without leaking state", () => {

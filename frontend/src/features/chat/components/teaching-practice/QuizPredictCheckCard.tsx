@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import { Check, ChevronDown, HelpCircle } from "lucide-react";
 import {
   questionNeedsReveal,
-  type ExplainCardPayload,
-  type QuizCardPayload,
+  type LearnerQuestionCard,
+  type LearnerQuizCard,
 } from "@charan-interiors/contracts";
 
 export const CONFIDENCE_STOPS = [0, 30, 50, 70, 90, 100] as const;
@@ -11,15 +11,23 @@ export type ConfidenceStop = (typeof CONFIDENCE_STOPS)[number];
 
 export interface QuizPredictCheckSubmission {
   cardId: string;
-  kind: QuizCardPayload["kind"] | ExplainCardPayload["kind"];
+  kind: LearnerQuestionCard["kind"];
   selectedValues?: string[] | undefined;
   freeText?: string | undefined;
   confidence: ConfidenceStop | null;
   dontKnow: boolean;
 }
 
+/** The committed answer, released by the server only after the learner has answered. */
+export interface QuizPredictCheckReveal {
+  correctAnswer: string | string[];
+  explanation?: string | undefined;
+}
+
 export interface QuizPredictCheckCardProps {
-  card: QuizCardPayload | ExplainCardPayload;
+  /** Learner-safe card: the server never sends the answer before the learner commits. */
+  card: LearnerQuestionCard;
+  reveal?: QuizPredictCheckReveal | undefined;
   /** Override for Reveal Law; defaults to `questionNeedsReveal(...)` from contracts. */
   needsReveal?: boolean | undefined;
   /** Initial submitted state (useful for replay/history or tests). */
@@ -27,7 +35,7 @@ export interface QuizPredictCheckCardProps {
   onSubmit?: ((submission: QuizPredictCheckSubmission) => void) | undefined;
 }
 
-function isQuizCard(card: QuizCardPayload | ExplainCardPayload): card is QuizCardPayload {
+function isQuizCard(card: LearnerQuestionCard): card is LearnerQuizCard {
   return card.kind === "quiz" || card.kind === "probe";
 }
 
@@ -47,6 +55,7 @@ function formatCorrectAnswer(answer: string | string[]): string {
  */
 export const QuizPredictCheckCard: React.FC<QuizPredictCheckCardProps> = ({
   card,
+  reveal,
   needsReveal: needsRevealProp,
   initialSubmitted = false,
   onSubmit,
@@ -269,12 +278,22 @@ export const QuizPredictCheckCard: React.FC<QuizPredictCheckCardProps> = ({
           data-testid="teaching-question-feedback"
           className="rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-inset,#f5f5f5)] p-3 space-y-1.5 text-[12px]"
         >
-          <div className="font-medium text-[var(--text-strong,#161616)]">
-            {submittedDontKnow ? "Revealed answer" : "Committed answer"}:{" "}
-            <span className="font-normal">{formatCorrectAnswer(card.correctAnswer)}</span>
-          </div>
-          {mcCard && (
-            <p className="leading-relaxed text-[var(--text-muted,#5c5c5c)]">{mcCard.explanation}</p>
+          {reveal ? (
+            <>
+              <div className="font-medium text-[var(--text-strong,#161616)]">
+                {submittedDontKnow ? "Revealed answer" : "Committed answer"}:{" "}
+                <span className="font-normal">{formatCorrectAnswer(reveal.correctAnswer)}</span>
+              </div>
+              {reveal.explanation && (
+                <p className="leading-relaxed text-[var(--text-muted,#5c5c5c)]">
+                  {reveal.explanation}
+                </p>
+              )}
+            </>
+          ) : (
+            <div className="text-[var(--text-muted,#5c5c5c)]">
+              {submittedDontKnow ? "Sent: I don't know." : "Answer sent."} Sara will respond next.
+            </div>
           )}
         </div>
       )}

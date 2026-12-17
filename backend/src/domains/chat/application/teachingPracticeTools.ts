@@ -521,13 +521,13 @@ function formatZodIssues(issues: ReadonlyArray<{ path: PropertyKey[]; message: s
     .join("; ");
 }
 
-function healCorrectAnswerAgainstOptions(
-  rawCorrect: unknown,
-  rawOptions: unknown
-): unknown {
+function healCorrectAnswerAgainstOptions(rawCorrect: unknown, rawOptions: unknown): unknown {
   if (!Array.isArray(rawOptions) || rawOptions.length === 0) return rawCorrect;
   const opts = rawOptions
-    .filter((o): o is { label: string; value?: string } => isPlainRecord(o) && typeof o["label"] === "string")
+    .filter(
+      (o): o is { label: string; value?: string } =>
+        isPlainRecord(o) && typeof o["label"] === "string"
+    )
     .map((o) => ({
       label: o.label,
       value: typeof o.value === "string" && o.value.trim().length > 0 ? o.value : o.label,
@@ -650,7 +650,6 @@ export function executeTeachingPracticeTool(
           error: err,
         };
       }
-      store.markQuestionOpened(params.conversationId);
       const id = makeCardId("probe");
       const card: QuizCardPayload = {
         kind: "probe",
@@ -665,6 +664,7 @@ export function executeTeachingPracticeTool(
         correctAnswer: parsed.data.correctAnswer,
         ...(parsed.data.details !== undefined ? { details: parsed.data.details } : {}),
       };
+      store.markQuestionOpened(params.conversationId, card);
       return {
         ok: true,
         tool: "probe",
@@ -688,7 +688,6 @@ export function executeTeachingPracticeTool(
           error: err,
         };
       }
-      store.markQuestionOpened(params.conversationId);
       const id = makeCardId("recall");
       const card: ExplainCardPayload = {
         kind: "recall",
@@ -697,6 +696,7 @@ export function executeTeachingPracticeTool(
         correctAnswer: parsed.data.correctAnswer,
         ...(parsed.data.details !== undefined ? { details: parsed.data.details } : {}),
       };
+      store.markQuestionOpened(params.conversationId, card);
       return {
         ok: true,
         tool: "recall",
@@ -802,7 +802,6 @@ export function executeTeachingPracticeTool(
           error: nodeVisit.error ?? "Invalid nodeId for quiz.",
         };
       }
-      store.markQuestionOpened(params.conversationId);
       const id = makeCardId("quiz");
       const needsReveal = questionNeedsReveal("quiz", parsed.data, "teacher");
       const card: QuizCardPayload = {
@@ -820,6 +819,7 @@ export function executeTeachingPracticeTool(
         correctAnswer: parsed.data.correctAnswer,
         ...(parsed.data.details !== undefined ? { details: parsed.data.details } : {}),
       };
+      store.markQuestionOpened(params.conversationId, card);
       return {
         ok: true,
         tool: "quiz",
@@ -852,7 +852,6 @@ export function executeTeachingPracticeTool(
           error: nodeVisit.error ?? "Invalid nodeId for explain.",
         };
       }
-      store.markQuestionOpened(params.conversationId);
       const id = makeCardId("explain");
       const needsReveal = questionNeedsReveal("explain", parsed.data, "teacher");
       const card: ExplainCardPayload = {
@@ -864,6 +863,7 @@ export function executeTeachingPracticeTool(
         correctAnswer: parsed.data.correctAnswer,
         ...(parsed.data.details !== undefined ? { details: parsed.data.details } : {}),
       };
+      store.markQuestionOpened(params.conversationId, card);
       return {
         ok: true,
         tool: "explain",
@@ -959,7 +959,7 @@ export function executeTeachingPracticeTool(
       return {
         ok: true,
         tool: "conclude",
-        terminateTurn: true,
+        terminateTurn: false,
         text: "Practice problem concluded. Committed modelSolution revealed verbatim; paused until learner explicitly moves on.",
         details: {
           card,

@@ -5,7 +5,11 @@ import type {
   ConcludeOutcome,
   ConcludeRung,
   ConcludedPracticeProblem,
+  ExplainCardPayload,
+  LearnerPracticeProblemCard,
+  LearnerQuestionCard,
   PracticeDemandMode,
+  QuizCardPayload,
   ProbeAssessment,
   PromptAgent,
   TeachingPhase,
@@ -67,6 +71,32 @@ export function getActivePromptAgent(state: TeachingPracticeSessionState): Promp
 }
 
 /**
+ * Strip everything the learner must not see before answering: the committed
+ * correct answer and (for quiz/probe) the explanation.
+ */
+export function toLearnerQuestionCard(
+  card: QuizCardPayload | ExplainCardPayload
+): LearnerQuestionCard {
+  if (card.kind === "quiz" || card.kind === "probe") {
+    const { correctAnswer: _answer, explanation: _explanation, ...learner } = card;
+    return learner;
+  }
+  const { correctAnswer: _answer, ...learner } = card;
+  return learner;
+}
+
+/**
+ * Strip `modelSolution` (and server timestamp) from an active practice problem
+ * before sending it to the client.
+ */
+export function toLearnerPracticeProblemCard(
+  problem: ActivePracticeProblem
+): LearnerPracticeProblemCard {
+  const { modelSolution: _solution, posedAt: _posedAt, ...learner } = problem;
+  return learner;
+}
+
+/**
  * Project internal session state to the lightweight contract metadata exposed
  * in chat API responses, stream progress events, and persisted message metadata.
  */
@@ -81,11 +111,22 @@ export function toTeachingPracticeMetadata(
     if (state.currentPlanNodeId) {
       metadata.currentPlanNodeId = state.currentPlanNodeId;
     }
+    if (state.hasOpenQuestion && state.openQuestion) {
+      metadata.openQuestion = toLearnerQuestionCard(state.openQuestion);
+    }
+    if (state.planTree) {
+      metadata.plan = state.planTree;
+      metadata.visitedPlanNodeIds = [...state.visitedPlanNodeIds];
+    }
   }
   if (state.mode === "practice") {
     metadata.concludePaused = state.concludePaused;
     if (state.activeProblem) {
       metadata.activeProblemId = state.activeProblem.id;
+      metadata.activeProblem = toLearnerPracticeProblemCard(state.activeProblem);
+    }
+    if (state.lastConcludedProblem) {
+      metadata.lastConcludedProblem = state.lastConcludedProblem;
     }
   }
   if (state.topic) {
@@ -125,6 +166,12 @@ export class TeachingPracticeSessionStore {
     const created = createInitialSessionState(conversationId, this.nowFn());
     this.sessions.set(conversationId, created);
     return created;
+  }
+
+  /** Replaces the cached state with a stored copy (loaded from the database). */
+  restore(state: TeachingPracticeSessionState): TeachingPracticeSessionState {
+    this.sessions.set(state.conversationId, state);
+    return state;
   }
 
   delete(conversationId: string): boolean {
@@ -187,11 +234,16 @@ export class TeachingPracticeSessionStore {
     return this.resetToDefaultMode(conversationId);
   }
 
-  markQuestionOpened(conversationId: string): TeachingPracticeSessionState {
+  markQuestionOpened(
+    conversationId: string,
+    question?: QuizCardPayload | ExplainCardPayload
+  ): TeachingPracticeSessionState {
     const current = this.getOrCreate(conversationId);
+    const { openQuestion: _previous, ...rest } = current;
     const next: TeachingPracticeSessionState = {
-      ...current,
+      ...rest,
       hasOpenQuestion: true,
+      ...(question ? { openQuestion: question } : {}),
       updatedAt: this.nowFn(),
     };
     this.sessions.set(conversationId, next);
@@ -201,8 +253,9 @@ export class TeachingPracticeSessionStore {
   markQuestionAnswered(conversationId: string): TeachingPracticeSessionState {
     const current = this.getOrCreate(conversationId);
     if (!current.hasOpenQuestion) return current;
+    const { openQuestion: _answered, ...rest } = current;
     const next: TeachingPracticeSessionState = {
-      ...current,
+      ...rest,
       hasOpenQuestion: false,
       updatedAt: this.nowFn(),
     };
@@ -387,6 +440,7 @@ export class TeachingPracticeSessionStore {
       ...current,
       activeProblem,
       concludePaused: false,
+      lastConcludedProblem: null,
       updatedAt: now,
     };
     this.sessions.set(conversationId, next);

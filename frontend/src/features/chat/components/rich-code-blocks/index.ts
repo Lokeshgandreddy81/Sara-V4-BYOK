@@ -1,3 +1,10 @@
+export { RichCodeFence } from "./RichCodeFence.js";
+export {
+  renderRichSource,
+  renderableRichLanguage,
+  richSourceProblem,
+  type RenderableRichLanguage,
+} from "./richRenderers.js";
 export { RichCodeBlockCard, type RichCodeBlockCardProps } from "./RichCodeBlockCard.js";
 export {
   ALLOWED_SVG_ELEMENTS,

@@ -49,6 +49,23 @@ CREATE TABLE IF NOT EXISTS conversation_checkpoints (
   FOREIGN KEY(conversation_id) REFERENCES conversations(id) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS conversation_notes (
+  user_id TEXT NOT NULL,
+  conversation_id TEXT NOT NULL,
+  content TEXT NOT NULL,
+  revision TEXT NOT NULL,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY(user_id, conversation_id)
+);
+
+CREATE TABLE IF NOT EXISTS teaching_practice_sessions (
+  user_id TEXT NOT NULL,
+  conversation_id TEXT NOT NULL,
+  state_json TEXT NOT NULL,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY(user_id, conversation_id)
+);
+
 CREATE TABLE IF NOT EXISTS user_chat_preferences (
   user_id TEXT PRIMARY KEY,
   custom_instructions TEXT NOT NULL DEFAULT '',

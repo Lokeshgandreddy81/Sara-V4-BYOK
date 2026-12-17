@@ -10,6 +10,7 @@ import {
 } from "@charan-interiors/contracts";
 import type { SelectiveRerunClientResult } from "../../../app/api/chatApi";
 import {
+  NotebookPen,
   ArrowDown,
   BookmarkPlus,
   ChevronDown,
@@ -58,6 +59,26 @@ import { ExecutionTraceSummary } from "./ExecutionTraceSummary";
 import { TimelineSeparator } from "./TimelineSeparator";
 import { ComparisonWorkspaceSkeleton } from "../comparison-workspace/ComparisonWorkspace";
 import { chatRunStore } from "../state/chatRunStore";
+import {
+  findAnsweredQuestionReveal,
+  formatLearnerAnswerMessage,
+  formatPracticeAttemptMessage,
+  introducesActiveProblem,
+  introducesConcludedProblem,
+  introducesTeachingPlan,
+  toPracticeAttemptSubmission,
+  toQuestionAnswerSubmission,
+} from "../state/teachingPracticeMessage";
+import type {
+  PracticeAttemptSubmission,
+  QuestionAnswerSubmission,
+} from "@charan-interiors/contracts";
+import {
+  ConcludeSolutionCard,
+  PracticeProblemCard,
+  QuizPredictCheckCard,
+  TeachingPlanCard,
+} from "./teaching-practice";
 import type { PermissionDecision } from "../state/permissionGate";
 
 const MessageTimestamp: React.FC<{ timestamp?: string }> = ({ timestamp }) => {
@@ -423,10 +444,16 @@ interface ChatMessagesProps {
   thinkingLabel?: string;
   imageUploadProgress?: MessageUploadProgress | null;
   onSelectActionChip?: (chipText: string, messageId: string) => void;
+  /** Sends the learner's answer to a /teaching question card. */
+  onSubmitQuestionAnswer?: (text: string, answer: QuestionAnswerSubmission) => void;
+  /** Sends the learner's attempt on an active /practice problem card. */
+  onSubmitPracticeAttempt?: (text: string, attempt: PracticeAttemptSubmission) => void;
   onSaveRecommendationAsTask?: (
     recommendation: NonNullable<ComparisonTablePayload["recommendation"]>
   ) => void;
   onContinueFromSelection?: (text: string, messageId: string) => void;
+  /** "Add to Notes": appends tutor text to the conversation's notes without opening them. */
+  onAddToNotes?: (text: string, messageId: string) => void;
   onAnnotateCodeLines?: (annotation: {
     messageId: string;
     text: string;
@@ -543,8 +570,11 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     thinkingLabel = "Thinking",
     imageUploadProgress,
     onSelectActionChip,
+    onSubmitQuestionAnswer,
+    onSubmitPracticeAttempt,
     onSaveRecommendationAsTask,
     onContinueFromSelection,
+    onAddToNotes,
     onAnnotateCodeLines,
     onEditMessage,
     onRevertMessage,
@@ -980,6 +1010,12 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
         setSelectionCopyFailed(false);
         copyFeedbackTimerRef.current = null;
       }, 2000);
+    };
+
+    const handleAddSelectionToNotes = () => {
+      if (!selectedResponse) return;
+      onAddToNotes?.(selectedResponse.text, selectedResponse.messageId);
+      clearSelectedResponse();
     };
 
     const handleContinueFromSelection = () => {
@@ -1592,6 +1628,96 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                           />
                         </CollapsibleMessageContent>
                       </div>
+                      {message.teachingPractice?.plan &&
+                        !message.isStreaming &&
+                        introducesTeachingPlan(messages, messageIndex) && (
+                          <div className="mt-3" data-testid="teaching-plan">
+                            <TeachingPlanCard
+                              plan={message.teachingPractice.plan}
+                              visitedNodeIds={message.teachingPractice.visitedPlanNodeIds}
+                              currentNodeId={message.teachingPractice.currentPlanNodeId}
+                            />
+                          </div>
+                        )}
+                      {message.teachingPractice?.openQuestion && !message.isStreaming && (
+                        <div className="mt-3" data-testid="teaching-open-question">
+                          <QuizPredictCheckCard
+                            key={message.teachingPractice.openQuestion.id}
+                            card={message.teachingPractice.openQuestion}
+                            reveal={findAnsweredQuestionReveal(
+                              messages,
+                              message.teachingPractice.openQuestion.id
+                            )}
+                            initialSubmitted={message.id !== lastAssistantMessageId}
+                            onSubmit={(submission) => {
+                              const card = message.teachingPractice?.openQuestion;
+                              if (!card) return;
+                              const answer = { card, ...submission };
+                              const text = formatLearnerAnswerMessage(answer);
+                              if (onSubmitQuestionAnswer) {
+                                onSubmitQuestionAnswer(text, toQuestionAnswerSubmission(answer));
+                              } else {
+                                onSelectActionChip?.(text, message.id);
+                              }
+                            }}
+                          />
+                        </div>
+                      )}
+                      {message.teachingPractice?.activeProblem &&
+                        !message.isStreaming &&
+                        introducesActiveProblem(messages, messageIndex) && (
+                          <div className="mt-3" data-testid="practice-active-problem">
+                            <PracticeProblemCard
+                              key={message.teachingPractice.activeProblem.id}
+                              card={{
+                                kind: "problem",
+                                id: message.teachingPractice.activeProblem.id,
+                                statement: message.teachingPractice.activeProblem.statement,
+                                mode: message.teachingPractice.activeProblem.mode,
+                                ...(message.teachingPractice.activeProblem.target
+                                  ? { target: message.teachingPractice.activeProblem.target }
+                                  : {}),
+                              }}
+                              initialSubmitted={message.id !== lastAssistantMessageId}
+                              onSubmitAttempt={(submission) => {
+                                const problem = message.teachingPractice?.activeProblem;
+                                if (!problem) return;
+                                const attempt = { problemId: problem.id, ...submission };
+                                const text = formatPracticeAttemptMessage(attempt);
+                                if (onSubmitPracticeAttempt) {
+                                  onSubmitPracticeAttempt(
+                                    text,
+                                    toPracticeAttemptSubmission(attempt)
+                                  );
+                                } else {
+                                  onSelectActionChip?.(text, message.id);
+                                }
+                              }}
+                            />
+                          </div>
+                        )}
+                      {message.teachingPractice?.lastConcludedProblem &&
+                        !message.isStreaming &&
+                        introducesConcludedProblem(messages, messageIndex) && (
+                          <div className="mt-3" data-testid="practice-concluded-problem">
+                            <ConcludeSolutionCard
+                              card={{
+                                kind: "conclude",
+                                id: message.teachingPractice.lastConcludedProblem.problemId,
+                                outcome: message.teachingPractice.lastConcludedProblem.outcome,
+                                verdict: message.teachingPractice.lastConcludedProblem.verdict,
+                                rung: message.teachingPractice.lastConcludedProblem.rung,
+                                missClass: message.teachingPractice.lastConcludedProblem.missClass,
+                                retest: message.teachingPractice.lastConcludedProblem.retest,
+                                modelSolution:
+                                  message.teachingPractice.lastConcludedProblem.modelSolution,
+                                statement: message.teachingPractice.lastConcludedProblem.statement,
+                                paused: Boolean(message.teachingPractice.concludePaused),
+                              }}
+                              onNextProblem={() => onSelectActionChip?.("Next problem", message.id)}
+                            />
+                          </div>
+                        )}
                       {renderMessageSupplement?.(message)}
 
                       {hasCompletedResponse &&
@@ -1661,6 +1787,18 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                               ) : (
                                 <Copy size={13} strokeWidth={1.75} />
                               )}
+                            </button>
+                          )}
+                          {hasCompletedResponse && !isError && onAddToNotes && (
+                            <button
+                              type="button"
+                              data-testid="add-response-to-notes"
+                              onClick={() => onAddToNotes(message.content, message.id)}
+                              title="Add to Notes"
+                              aria-label="Add response to notes"
+                              className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--text-muted,#808080)] transition-colors hover:bg-neutral-100 hover:text-neutral-900 border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                            >
+                              <NotebookPen size={13} strokeWidth={1.75} />
                             </button>
                           )}
                           {hasCompletedResponse && !isError && (
@@ -2246,6 +2384,18 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
             >
               Continue from this
             </button>
+            {onAddToNotes && (
+              <button
+                type="button"
+                data-testid="add-selection-to-notes"
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={handleAddSelectionToNotes}
+                className="inline-flex h-7 items-center gap-1.5 rounded-[6px] border-0 bg-transparent px-2.5 text-[12px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-black/[0.04] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd]"
+              >
+                <NotebookPen size={13} aria-hidden="true" />
+                Add to Notes
+              </button>
+            )}
           </div>
         )}
         {showJumpToLatest && (

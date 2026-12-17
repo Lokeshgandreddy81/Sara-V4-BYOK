@@ -44,6 +44,7 @@ export interface ToolCallTrace {
   input: Record<string, unknown>;
   output: string;
   isError: boolean;
+  terminatesTurn?: boolean;
 }
 
 export interface AnthropicToolLoopOptions {
@@ -102,6 +103,10 @@ function hasOpenTodoItems(traces: readonly ToolCallTrace[]): boolean {
   return false;
 }
 
+function hasSettledTerminatingCall(traces: readonly ToolCallTrace[]): boolean {
+  return traces.some((trace) => !trace.isError && trace.terminatesTurn === true);
+}
+
 function resolveAnthropicLoopCompletion(params: {
   finalText: string;
   toolTraces: readonly ToolCallTrace[];
@@ -111,7 +116,10 @@ function resolveAnthropicLoopCompletion(params: {
   if (params.finalText.trim().length > 0) {
     return { finalText: params.finalText, awaitingClarification: false };
   }
-  if (hasSettledToolCall(params.toolTraces, "ask_question")) {
+  if (
+    hasSettledToolCall(params.toolTraces, "ask_question") ||
+    hasSettledTerminatingCall(params.toolTraces)
+  ) {
     return { finalText: "", awaitingClarification: true };
   }
   if (params.toolTraces.length === 0) {
@@ -467,6 +475,7 @@ export async function runAnthropicToolLoop(
             input: toolInput,
             output: result.content,
             isError: Boolean(result.isError),
+            ...(result.terminatesTurn && !result.isError ? { terminatesTurn: true } : {}),
           },
           result: {
             type: "tool_result" as const,
@@ -488,6 +497,11 @@ export async function runAnthropicToolLoop(
       role: "user",
       content: toolResults,
     });
+
+    // A posed question (quiz/explain/probe/problem...) hands the turn to the learner.
+    if (settledTools.some((entry) => entry.trace.terminatesTurn === true)) {
+      break;
+    }
   }
 
   if (options.signal?.aborted) {

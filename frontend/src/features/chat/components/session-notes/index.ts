@@ -1,4 +1,5 @@
 export { SessionNotesCard, type SessionNotesCardProps } from "./SessionNotesCard";
+export { ConversationNotesPanel, type ConversationNotesPanelProps } from "./ConversationNotesPanel";
 export {
   formatNoteFilename,
   formatNoteForExport,

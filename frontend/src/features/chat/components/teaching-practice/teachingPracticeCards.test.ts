@@ -85,8 +85,22 @@ describe("Teaching & Practice Interactive Cards", () => {
     assert.ok(openExplainHtml.includes('data-testid="teaching-explain-textarea"'));
     assert.ok(!openExplainHtml.includes("One backward pass computes gradients"));
 
+    const { correctAnswer, ...learnerExplainCard } = explainCard;
+    const awaitingHtml = renderToStaticMarkup(
+      React.createElement(QuizPredictCheckCard, {
+        card: learnerExplainCard,
+        initialSubmitted: true,
+      })
+    );
+    assert.ok(awaitingHtml.includes('data-testid="teaching-question-feedback"'));
+    assert.ok(awaitingHtml.includes("Answer sent."));
+
     const submittedExplainHtml = renderToStaticMarkup(
-      React.createElement(QuizPredictCheckCard, { card: explainCard, initialSubmitted: true })
+      React.createElement(QuizPredictCheckCard, {
+        card: learnerExplainCard,
+        initialSubmitted: true,
+        reveal: { correctAnswer },
+      })
     );
     assert.ok(submittedExplainHtml.includes('data-testid="teaching-question-feedback"'));
     assert.ok(submittedExplainHtml.includes("One backward pass computes gradients"));

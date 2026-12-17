@@ -1,7 +1,4 @@
-import {
-  RICH_CODE_BLOCK_TEX_ERROR_BYTES,
-  type TexDiagnostic,
-} from "@charan-interiors/contracts";
+import { RICH_CODE_BLOCK_TEX_ERROR_BYTES, type TexDiagnostic } from "@charan-interiors/contracts";
 
 export const TEX_ERROR_BYTES = RICH_CODE_BLOCK_TEX_ERROR_BYTES;
 
@@ -16,7 +13,7 @@ export function prepareTexSource(source: string): string {
   let brackets = 0;
   let documentStart: number | undefined;
 
-  for (let i = 0; i < source.length; ) {
+  for (let i = 0; i < source.length;) {
     const char = source[i];
     if (char === "%") {
       i = commentEnd(source, i);
@@ -223,10 +220,11 @@ export function extractTexDiagnostics(error: unknown, source: string): TexDiagno
     lineNumber !== undefined && lineNumber > 0 ? sourceLines[lineNumber - 1]?.trim() : undefined;
   const agrees = Boolean(
     originalLine &&
-      excerpt &&
-      originalLine.replace(/\s+/g, " ").includes(excerpt.replace(/\s+/g, " "))
+    excerpt &&
+    originalLine.replace(/\s+/g, " ").includes(excerpt.replace(/\s+/g, " "))
   );
-  const context = agrees && originalLine ? ` Line ${lineNumber}: ${originalLine.slice(0, 400)}` : "";
+  const context =
+    agrees && originalLine ? ` Line ${lineNumber}: ${originalLine.slice(0, 400)}` : "";
 
   return [
     {

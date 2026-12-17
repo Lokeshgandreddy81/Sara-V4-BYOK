@@ -9,6 +9,7 @@ import {
   type ChatSwarmDigest,
   type CodingChallengeMetadata,
   type DrawingPadMetadata,
+  type SideChatMetadata,
   type FlashcardsMetadata,
   type PromptAgent,
   type SessionNotesMetadata,
@@ -121,7 +122,9 @@ import {
   resolveFlashcardsTurn,
   resolveNotesTurn,
   resolveSideTurn,
+  MODE_UNAVAILABLE_PREFIX,
   resolveTeachingPracticeTurn,
+  teachingPracticeUnavailableReason,
 } from "./slashCommands.js";
 import {
   codingChallengeStore,
@@ -151,8 +154,11 @@ import {
   teachingPracticeSessionStore,
   toTeachingPracticeMetadata,
 } from "./teachingPracticeState.js";
+import { composeTeachingPracticePrompt } from "../prompts/teaching-practice/index.js";
+import { formatSideExchangesForTeacher } from "./sideChat.js";
 import {
   executeTeachingPracticeTool,
+  getTeachingPracticeToolDefinitions,
   isTeachingPracticeToolName,
   type TeachingPracticeAnthropicToolDefinition,
 } from "./teachingPracticeTools.js";
@@ -802,7 +808,7 @@ async function runAnthropicSkillsToolLoop(params: {
       toolName: string,
       toolInput: Record<string, unknown>,
       signal?: AbortSignal
-    ): Promise<{ content: string; isError?: boolean }> => {
+    ): Promise<{ content: string; isError?: boolean; terminatesTurn?: boolean }> => {
       if (params.drawMode && isDrawingPadToolName(toolName)) {
         const drawResult = await executeDrawingPadTool(toolName, toolInput, {
           conversationId: params.conversationId,
@@ -843,7 +849,11 @@ async function runAnthropicSkillsToolLoop(params: {
           toolName,
           input: toolInput,
         });
-        return { content: JSON.stringify(tpResult), isError: !tpResult.ok };
+        return {
+          content: JSON.stringify(tpResult),
+          isError: !tpResult.ok,
+          ...(tpResult.ok && tpResult.terminateTurn ? { terminatesTurn: true } : {}),
+        };
       }
       if (params.planMode && !isPlanModeToolAllowed(toolName)) {
         return {
@@ -1057,6 +1067,68 @@ async function runAnthropicSkillsToolLoop(params: {
       await closeMcpBindings(mcpBindings);
     }
   }
+}
+
+/**
+ * The learner-voice handoff that starts the teacher's planning turn once the prober
+ * concludes (LearnHarness HANDOFF_TEXT): no learner action is needed between
+ * assessment and plan.
+ */
+export const TEACHING_HANDOFF_TEXT =
+  "Next: plan the full teaching arc from my current understanding to the goal understanding. " +
+  "Apply the teaching methodology in your system prompt, and find the optimal way to teach me this. " +
+  "Find the unconditional truths, plan the motivated derivations/discoveries, so every reasoning step has to land as obviously true. " +
+  "Take your time here and really think this through. " +
+  "When it's genuinely reasoned out, call plan_init and present the plan; I'll accept it or ask for changes.";
+
+type SkillsToolLoopParams = Parameters<typeof runAnthropicSkillsToolLoop>[0];
+type SkillsToolLoopResult = Awaited<ReturnType<typeof runAnthropicSkillsToolLoop>>;
+
+/**
+ * Runs the tool loop; when a prober turn ends with a clean `probe_done`, immediately
+ * runs the teacher's planning turn in the same response, with the teacher prompt and
+ * tools, so the plan follows the assessment without the learner typing anything.
+ */
+async function runSkillsToolLoopWithTeachingHandoff(
+  params: SkillsToolLoopParams,
+  teachingSystemPrompt: string | undefined
+): Promise<SkillsToolLoopResult> {
+  const first = await runAnthropicSkillsToolLoop(params);
+  if (params.teachingPracticeAgent !== "prober" || !teachingSystemPrompt) return first;
+  if (params.options.signal?.aborted) return first;
+  const session = teachingPracticeSessionStore.get(params.conversationId);
+  if (session?.mode !== "teaching" || session.teachingPhase !== "teacher") return first;
+
+  const firstText = first.finalText.trim();
+  const firstStreamed = "streamedDelta" in first && Boolean(first.streamedDelta);
+  if (firstText && firstStreamed) params.onDelta?.("\n\n");
+  params.options.onProgress?.({ type: "status", summary: "Planning the lesson...", kind: "step" });
+
+  const second = await runAnthropicSkillsToolLoop({
+    ...params,
+    systemInstruction: params.systemInstruction.replace(
+      teachingSystemPrompt,
+      composeTeachingPracticePrompt("teacher", { notationBlocks: true })
+    ),
+    messages: [
+      ...params.messages,
+      { role: "assistant", content: firstText || "Assessment recorded." },
+      { role: "user", content: TEACHING_HANDOFF_TEXT },
+    ],
+    teachingPracticeAgent: "teacher",
+    teachingPracticeTools: getTeachingPracticeToolDefinitions("teacher"),
+  });
+  const secondStreamed = "streamedDelta" in second && Boolean(second.streamedDelta);
+  if (firstStreamed && !secondStreamed && second.finalText) {
+    params.onDelta?.(second.finalText);
+  }
+  return {
+    ...second,
+    finalText: [firstText, second.finalText.trim()].filter(Boolean).join("\n\n"),
+    toolTraces: [...first.toolTraces, ...second.toolTraces],
+    iterations: first.iterations + second.iterations,
+    ...(firstStreamed || secondStreamed ? { streamedDelta: true } : {}),
+  } as SkillsToolLoopResult;
 }
 
 export const CHAT_GENERATION_TIMEOUT_MS = 180_000;
@@ -1661,11 +1733,18 @@ async function prepareTurnExecution(
   try {
     const latestUserMessage =
       [...messages].reverse().find((message) => message.role === "user")?.content ?? "";
-    const sideOriginMode =
-      payload.chatMode && payload.chatMode !== "side" ? payload.chatMode : "default";
-    const activeTeachingSnapshot = payload.conversationId
-      ? teachingPracticeSessionStore.get(payload.conversationId)
+    // A side question reads the lesson it was asked from, never its own thread's state.
+    const sideLessonConversationId =
+      payload.chatMode === "side" && payload.sideParentConversationId
+        ? payload.sideParentConversationId
+        : payload.conversationId;
+    const activeTeachingSnapshot = sideLessonConversationId
+      ? teachingPracticeSessionStore.get(sideLessonConversationId)
       : undefined;
+    const sideOriginMode =
+      payload.chatMode && payload.chatMode !== "side"
+        ? payload.chatMode
+        : (activeTeachingSnapshot?.mode ?? "default");
     const sideHistory = messages
       .filter(
         (m): m is typeof m & { role: "user" | "assistant" } =>
@@ -1684,6 +1763,11 @@ async function prepareTurnExecution(
       history: sideHistory,
       activeSessionSnapshot: activeTeachingSnapshot,
     });
+    if (sideTurn.active && sideTurn.modelTurns.length > 0) {
+      // As in LearnHarness, the side model sees the lesson as a quoted <lesson>
+      // document plus this side thread, not the main conversation as its own.
+      messages = sideTurn.modelTurns.map((turn) => ({ role: turn.role, content: turn.text }));
+    }
     const drawTurn = resolveDrawTurn({
       conversationId: payload.conversationId ?? "ephemeral",
       latestUserMessage,
@@ -1709,7 +1793,32 @@ async function prepareTurnExecution(
       conversationId: payload.conversationId ?? "ephemeral",
       latestUserMessage,
       requestedMode: payload.chatMode,
+      questionAnswer: payload.questionAnswer,
+      practiceAttempt: payload.practiceAttempt,
     });
+    if (teachingPracticeTurn.answerForModel) {
+      // The learner answered through the question card: the model sees the graded
+      // result of its question, not the learner's display text.
+      const answerText = teachingPracticeTurn.answerForModel;
+      const lastUserIndex = messages.map((m) => m.role).lastIndexOf("user");
+      if (lastUserIndex >= 0) {
+        messages = messages.map((m, index) =>
+          index === lastUserIndex ? { ...m, content: answerText } : m
+        );
+      }
+    }
+    const sideExchangesNote =
+      teachingPracticeTurn.active && !sideTurn.active
+        ? formatSideExchangesForTeacher(payload.sideExchanges ?? [])
+        : "";
+    if (sideExchangesNote) {
+      const lastUserIndex = messages.map((m) => m.role).lastIndexOf("user");
+      if (lastUserIndex >= 0) {
+        messages = messages.map((m, index) =>
+          index === lastUserIndex ? { ...m, content: `${m.content}\n\n${sideExchangesNote}` } : m
+        );
+      }
+    }
     // Images stay with the tool loop: the model was checked above to accept image input.
     const canRunPrimaryToolLoop =
       !sideTurn.active &&
@@ -1723,6 +1832,15 @@ async function prepareTurnExecution(
         codingTurn.active ||
         notesTurn.active ||
         drawTurn.active);
+    if (teachingPracticeTurn.active && !canRunPrimaryToolLoop) {
+      const reason = teachingPracticeUnavailableReason({
+        mode: teachingPracticeTurn.state.mode === "practice" ? "practice" : "teaching",
+        hasConversation: Boolean(payload.conversationId),
+        hasApiKey: Boolean(options?.injectedApiKey),
+        modelSupportsTools: supportsSwarmToolsForModel(model, customProvider),
+      });
+      if (reason) throw new Error(`${MODE_UNAVAILABLE_PREFIX}${reason}`);
+    }
     const isPlanMode = isPlanRequest(payload, latestUserMessage);
     const isGrillMeMode = isGrillMeRequest(latestUserMessage);
     const isBrowserMode = isBrowserRequest(latestUserMessage);
@@ -1896,6 +2014,7 @@ export async function processChat(
   coding?: CodingChallengeMetadata | undefined;
   notes?: SessionNotesMetadata | undefined;
   draw?: DrawingPadMetadata | undefined;
+  side?: SideChatMetadata | undefined;
 }> {
   const startTime = Date.now();
   const ctx = await prepareTurnExecution(payload, options, startTime);
@@ -1934,7 +2053,12 @@ export async function processChat(
     if (!teachingPracticeTurn.active) return teachingPracticeTurn.metadata;
     if (payload.conversationId) {
       const session = teachingPracticeSessionStore.get(payload.conversationId);
-      if (session) return toTeachingPracticeMetadata(session);
+      if (session) {
+        const metadata = toTeachingPracticeMetadata(session);
+        return teachingPracticeTurn.answeredQuestion
+          ? { ...metadata, answeredQuestion: teachingPracticeTurn.answeredQuestion }
+          : metadata;
+      }
     }
     return teachingPracticeTurn.metadata;
   };
@@ -2043,65 +2167,68 @@ export async function processChat(
       const sandboxPaths = SANDBOX_TOOLS.length
         ? initSandbox(payload.conversationId, conversationSkills)
         : undefined;
-      const loopResult = await runAnthropicSkillsToolLoop({
-        upstreamModelId: customModel?.trim() || meta.upstreamModelId,
-        modelId: model,
-        customModel,
-        customProvider,
-        effectiveProvider,
-        conversationId: payload.conversationId,
-        messages,
-        systemInstruction,
-        sandboxPaths,
-        skillRepo,
-        conversationSkills,
-        ...(skillAgents?.length ? { skillAgents } : {}),
-        options: options ?? {},
-        includeLoadUiSchemaTool: useProgressiveAdaptiveUi,
-        planMode:
-          isPlanRequest(payload, payload.messages.at(-1)?.content ?? "") ||
-          Boolean(payload.sideQuestion),
-        directMode:
-          payload.swarmMode === "off" &&
-          !isBrowserRequest(payload.messages.at(-1)?.content ?? "") &&
-          !isTeamworkRequest(payload.messages.at(-1)?.content ?? "") &&
-          !isBoostRequest(payload.messages.at(-1)?.content ?? ""),
-        documents: attachedDocuments(payload),
-        ...(images?.length || imagePages?.length
-          ? { images: resolveAllImages({ images, imagePages }) }
-          : {}),
-        ...(payload.goalMode ? { maxIterations: 40 } : {}),
-        ...(teachingPracticeTurn.active && teachingPracticeTurn.activeAgent
-          ? {
-              teachingPracticeAgent: teachingPracticeTurn.activeAgent,
-              teachingPracticeTools: teachingPracticeTurn.tools,
-            }
-          : {}),
-        ...(flashcardsTurn.active
-          ? {
-              flashcardsMode: true,
-              flashcardsTools: flashcardsTurn.tools,
-            }
-          : {}),
-        ...(codingTurn.active
-          ? {
-              codingMode: true,
-              codingTools: codingTurn.tools,
-            }
-          : {}),
-        ...(notesTurn.active
-          ? {
-              notesMode: true,
-              notesTools: notesTurn.tools,
-            }
-          : {}),
-        ...(drawTurn.active
-          ? {
-              drawMode: true,
-              drawTools: drawTurn.tools,
-            }
-          : {}),
-      });
+      const loopResult = await runSkillsToolLoopWithTeachingHandoff(
+        {
+          upstreamModelId: customModel?.trim() || meta.upstreamModelId,
+          modelId: model,
+          customModel,
+          customProvider,
+          effectiveProvider,
+          conversationId: payload.conversationId,
+          messages,
+          systemInstruction,
+          sandboxPaths,
+          skillRepo,
+          conversationSkills,
+          ...(skillAgents?.length ? { skillAgents } : {}),
+          options: options ?? {},
+          includeLoadUiSchemaTool: useProgressiveAdaptiveUi,
+          planMode:
+            isPlanRequest(payload, payload.messages.at(-1)?.content ?? "") ||
+            Boolean(payload.sideQuestion),
+          directMode:
+            payload.swarmMode === "off" &&
+            !isBrowserRequest(payload.messages.at(-1)?.content ?? "") &&
+            !isTeamworkRequest(payload.messages.at(-1)?.content ?? "") &&
+            !isBoostRequest(payload.messages.at(-1)?.content ?? ""),
+          documents: attachedDocuments(payload),
+          ...(images?.length || imagePages?.length
+            ? { images: resolveAllImages({ images, imagePages }) }
+            : {}),
+          ...(payload.goalMode ? { maxIterations: 40 } : {}),
+          ...(teachingPracticeTurn.active && teachingPracticeTurn.activeAgent
+            ? {
+                teachingPracticeAgent: teachingPracticeTurn.activeAgent,
+                teachingPracticeTools: teachingPracticeTurn.tools,
+              }
+            : {}),
+          ...(flashcardsTurn.active
+            ? {
+                flashcardsMode: true,
+                flashcardsTools: flashcardsTurn.tools,
+              }
+            : {}),
+          ...(codingTurn.active
+            ? {
+                codingMode: true,
+                codingTools: codingTurn.tools,
+              }
+            : {}),
+          ...(notesTurn.active
+            ? {
+                notesMode: true,
+                notesTools: notesTurn.tools,
+              }
+            : {}),
+          ...(drawTurn.active
+            ? {
+                drawMode: true,
+                drawTools: drawTurn.tools,
+              }
+            : {}),
+        },
+        teachingPracticeTurn.active ? teachingPracticeTurn.systemPrompt : undefined
+      );
       const strippedText = stripChatProgressMetadata(loopResult.finalText);
       const skipPresentationOnClarification =
         !strippedText.trim() &&
@@ -2277,6 +2404,7 @@ export async function processChatStream(
   coding?: CodingChallengeMetadata | undefined;
   notes?: SessionNotesMetadata | undefined;
   draw?: DrawingPadMetadata | undefined;
+  side?: SideChatMetadata | undefined;
 }> {
   const startTime = Date.now();
   const ctx = await prepareTurnExecution(payload, options, startTime);
@@ -2315,7 +2443,12 @@ export async function processChatStream(
     if (!teachingPracticeTurn.active) return teachingPracticeTurn.metadata;
     if (payload.conversationId) {
       const session = teachingPracticeSessionStore.get(payload.conversationId);
-      if (session) return toTeachingPracticeMetadata(session);
+      if (session) {
+        const metadata = toTeachingPracticeMetadata(session);
+        return teachingPracticeTurn.answeredQuestion
+          ? { ...metadata, answeredQuestion: teachingPracticeTurn.answeredQuestion }
+          : metadata;
+      }
     }
     return teachingPracticeTurn.metadata;
   };
@@ -2426,67 +2559,70 @@ export async function processChatStream(
       const sandboxPaths = SANDBOX_TOOLS.length
         ? initSandbox(payload.conversationId, conversationSkills)
         : undefined;
-      const loopResult = await runAnthropicSkillsToolLoop({
-        upstreamModelId: customModel?.trim() || meta.upstreamModelId,
-        modelId: model,
-        customModel,
-        customProvider,
-        effectiveProvider,
-        conversationId: payload.conversationId,
-        messages,
-        systemInstruction,
-        sandboxPaths,
-        skillRepo,
-        conversationSkills,
-        ...(skillAgents?.length ? { skillAgents } : {}),
-        options: options ?? {},
-        includeSteering: true,
-        onDelta: progressHandler.push,
-        includeLoadUiSchemaTool: useProgressiveAdaptiveUi,
-        planMode:
-          isPlanRequest(payload, payload.messages.at(-1)?.content ?? "") ||
-          Boolean(payload.sideQuestion),
-        directMode:
-          payload.swarmMode === "off" &&
-          !isBrowserRequest(payload.messages.at(-1)?.content ?? "") &&
-          !isTeamworkRequest(payload.messages.at(-1)?.content ?? "") &&
-          !isBoostRequest(payload.messages.at(-1)?.content ?? ""),
-        documents: attachedDocuments(payload),
-        ...(images?.length || imagePages?.length
-          ? { images: resolveAllImages({ images, imagePages }) }
-          : {}),
-        ...(payload.goalMode ? { maxIterations: 40 } : {}),
-        ...(teachingPracticeTurn.active && teachingPracticeTurn.activeAgent
-          ? {
-              teachingPracticeAgent: teachingPracticeTurn.activeAgent,
-              teachingPracticeTools: teachingPracticeTurn.tools,
-            }
-          : {}),
-        ...(flashcardsTurn.active
-          ? {
-              flashcardsMode: true,
-              flashcardsTools: flashcardsTurn.tools,
-            }
-          : {}),
-        ...(codingTurn.active
-          ? {
-              codingMode: true,
-              codingTools: codingTurn.tools,
-            }
-          : {}),
-        ...(notesTurn.active
-          ? {
-              notesMode: true,
-              notesTools: notesTurn.tools,
-            }
-          : {}),
-        ...(drawTurn.active
-          ? {
-              drawMode: true,
-              drawTools: drawTurn.tools,
-            }
-          : {}),
-      });
+      const loopResult = await runSkillsToolLoopWithTeachingHandoff(
+        {
+          upstreamModelId: customModel?.trim() || meta.upstreamModelId,
+          modelId: model,
+          customModel,
+          customProvider,
+          effectiveProvider,
+          conversationId: payload.conversationId,
+          messages,
+          systemInstruction,
+          sandboxPaths,
+          skillRepo,
+          conversationSkills,
+          ...(skillAgents?.length ? { skillAgents } : {}),
+          options: options ?? {},
+          includeSteering: true,
+          onDelta: progressHandler.push,
+          includeLoadUiSchemaTool: useProgressiveAdaptiveUi,
+          planMode:
+            isPlanRequest(payload, payload.messages.at(-1)?.content ?? "") ||
+            Boolean(payload.sideQuestion),
+          directMode:
+            payload.swarmMode === "off" &&
+            !isBrowserRequest(payload.messages.at(-1)?.content ?? "") &&
+            !isTeamworkRequest(payload.messages.at(-1)?.content ?? "") &&
+            !isBoostRequest(payload.messages.at(-1)?.content ?? ""),
+          documents: attachedDocuments(payload),
+          ...(images?.length || imagePages?.length
+            ? { images: resolveAllImages({ images, imagePages }) }
+            : {}),
+          ...(payload.goalMode ? { maxIterations: 40 } : {}),
+          ...(teachingPracticeTurn.active && teachingPracticeTurn.activeAgent
+            ? {
+                teachingPracticeAgent: teachingPracticeTurn.activeAgent,
+                teachingPracticeTools: teachingPracticeTurn.tools,
+              }
+            : {}),
+          ...(flashcardsTurn.active
+            ? {
+                flashcardsMode: true,
+                flashcardsTools: flashcardsTurn.tools,
+              }
+            : {}),
+          ...(codingTurn.active
+            ? {
+                codingMode: true,
+                codingTools: codingTurn.tools,
+              }
+            : {}),
+          ...(notesTurn.active
+            ? {
+                notesMode: true,
+                notesTools: notesTurn.tools,
+              }
+            : {}),
+          ...(drawTurn.active
+            ? {
+                drawMode: true,
+                drawTools: drawTurn.tools,
+              }
+            : {}),
+        },
+        teachingPracticeTurn.active ? teachingPracticeTurn.systemPrompt : undefined
+      );
       if (!("streamedDelta" in loopResult && loopResult.streamedDelta) && loopResult.finalText) {
         progressHandler.push(loopResult.finalText);
       }

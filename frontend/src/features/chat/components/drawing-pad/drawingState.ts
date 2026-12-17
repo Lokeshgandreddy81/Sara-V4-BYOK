@@ -301,7 +301,12 @@ export function exportRaster(
  * A camera translation, never a scale. References stay bottom-centered with a
  * 24px gap plus the saved pan offset; blank sheets retain their centered origin.
  */
-export function viewOrigin(width: number, height: number, pan: Offset, referenceHeight = 0): Offset {
+export function viewOrigin(
+  width: number,
+  height: number,
+  pan: Offset,
+  referenceHeight = 0
+): Offset {
   return {
     x: width / 2 + pan.x,
     y: (referenceHeight > 0 ? height - 24 - referenceHeight / 2 : height / 2) + pan.y,
@@ -329,7 +334,9 @@ export function inkBounds(history: readonly Stroke[]): Bounds | undefined {
       bottom = Math.max(bottom, a.y + radius, b.y + radius);
     }
   }
-  return left === Infinity ? undefined : { x: left, y: top, width: right - left, height: bottom - top };
+  return left === Infinity
+    ? undefined
+    : { x: left, y: top, width: right - left, height: bottom - top };
 }
 
 /** Independent of camera, viewport, and erased history. Reuse the existing 24px margin. */
@@ -472,7 +479,11 @@ export function addStroke(state: DrawingCanvasSnapshot, stroke: Stroke): Drawing
   const committed: Stroke =
     stroke.tool === "pen" && !stroke.color
       ? { tool: stroke.tool, points: [...stroke.points], color: state.color }
-      : { tool: stroke.tool, points: [...stroke.points], ...(stroke.color ? { color: stroke.color } : {}) };
+      : {
+          tool: stroke.tool,
+          points: [...stroke.points],
+          ...(stroke.color ? { color: stroke.color } : {}),
+        };
   const strokes = [...state.strokes, committed];
   return {
     ...state,
@@ -573,7 +584,11 @@ export function markSubmissionAccepted(
 }
 
 function escapeXmlAttr(value: string): string {
-  return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
 }
 
 function formatNum(value: number): string {

@@ -124,6 +124,8 @@ export interface TeachingPracticeSessionState {
   concludePaused: boolean;
   lastConcludedProblem: ConcludedPracticeProblem | null;
   hasOpenQuestion: boolean;
+  /** Server-only: the full question currently awaiting the learner, including its answer. */
+  openQuestion?: QuizCardPayload | ExplainCardPayload | undefined;
   updatedAt: number;
 }
 
@@ -134,6 +136,18 @@ export interface TeachingPracticeMetadata {
   concludePaused?: boolean | undefined;
   activeProblemId?: string | undefined;
   currentPlanNodeId?: string | undefined;
+  /** The question awaiting the learner, with its answer and explanation removed. */
+  openQuestion?: LearnerQuestionCard | undefined;
+  /** The grade and committed answer for the question the learner answered this turn. */
+  answeredQuestion?: AnsweredQuestionReveal | undefined;
+  /** The teaching plan from `plan_init`, once the teacher has made one. */
+  plan?: TeachingPlanTree | undefined;
+  /** Plan nodes a quiz/explain has been posed on so far. */
+  visitedPlanNodeIds?: string[] | undefined;
+  /** The active practice problem as the learner may see it: no modelSolution. */
+  activeProblem?: LearnerPracticeProblemCard | undefined;
+  /** The most recently concluded practice problem, including the revealed modelSolution. */
+  lastConcludedProblem?: ConcludedPracticeProblem | undefined;
 }
 
 export interface QuizCardPayload {
@@ -184,3 +198,21 @@ export interface ConcludeCardPayload {
 
 export type TeachingPracticeCardPayload =
   QuizCardPayload | ExplainCardPayload | ProblemCardPayload | ConcludeCardPayload;
+
+/** A quiz/probe as the learner may see it before answering: no correct answer, no explanation. */
+export type LearnerQuizCard = Omit<QuizCardPayload, "correctAnswer" | "explanation">;
+/** An explain/recall prompt as the learner may see it before answering: no model answer. */
+export type LearnerExplainCard = Omit<ExplainCardPayload, "correctAnswer">;
+export type LearnerQuestionCard = LearnerQuizCard | LearnerExplainCard;
+/** A practice problem as the learner may see it before conclude: no modelSolution. */
+export type LearnerPracticeProblemCard = Omit<ActivePracticeProblem, "modelSolution" | "posedAt">;
+
+/** Released after the learner answers: the server's grade plus the committed answer. */
+export interface AnsweredQuestionReveal {
+  id: string;
+  /** null when the answer is free text and the model judges it. */
+  correct: boolean | null;
+  dontKnow: boolean;
+  correctAnswer: string | string[];
+  explanation?: string | undefined;
+}

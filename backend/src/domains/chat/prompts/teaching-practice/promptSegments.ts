@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { PromptAgent } from "@charan-interiors/contracts";
+import { RICH_CODE_BLOCK_INSTRUCTIONS, type PromptAgent } from "@charan-interiors/contracts";
 
 /**
  * Pure prompt-segment grammar + loader mirroring learnharness
@@ -53,6 +53,8 @@ export interface ComposeTeachingPracticePromptOptions {
   hasSessionMemory?: boolean | undefined;
   topic?: string | undefined;
   promptsDir?: string | undefined;
+  /** Add the rendered notation blocks (smiles, abc) Sara can draw in replies. */
+  notationBlocks?: boolean | undefined;
 }
 
 const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -209,6 +211,18 @@ export function composeTeachingPracticePrompt(
     )
     .map((text) => text.trim())
     .filter((text) => text.length > 0);
+
+  // The rendered notation families (LearnHarness rich code blocks). TikZ is not
+  // rendered in Sara yet, so the model is not told to use it.
+  if (options.notationBlocks) {
+    parts.push(
+      [
+        "# Notation blocks",
+        RICH_CODE_BLOCK_INSTRUCTIONS.chemicalStructures,
+        RICH_CODE_BLOCK_INSTRUCTIONS.musicalNotation,
+      ].join("\n\n")
+    );
+  }
 
   const trimmedTopic = options.topic?.trim();
   if (trimmedTopic) {

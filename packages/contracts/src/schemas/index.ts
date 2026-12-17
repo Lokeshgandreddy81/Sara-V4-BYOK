@@ -8,7 +8,12 @@ import {
   TYPED_HANDOFF_LIMITS,
 } from "../types/chatProgress.js";
 import { PromptGeniePreferencesSchema } from "./promptGenie.js";
-import { ChatModeSchema, TeachingPracticeMetadataSchema } from "./teachingPractice.js";
+import {
+  ChatModeSchema,
+  PracticeAttemptSubmissionSchema,
+  QuestionAnswerSubmissionSchema,
+  TeachingPracticeMetadataSchema,
+} from "./teachingPractice.js";
 import { FlashcardsMetadataSchema } from "./flashcards.js";
 import { CodingChallengeMetadataSchema } from "./codingChallenges.js";
 import { SessionNotesMetadataSchema } from "./sessionNotes.js";
@@ -167,6 +172,24 @@ export const ChatRequestSchema = z.object({
     ])
     .optional(),
   sideQuestion: z.boolean().optional(),
+  /** /side: the lesson conversation a side question is about. Read only. */
+  sideParentConversationId: z.string().trim().min(1).max(200).optional(),
+  /** Side questions asked since the teacher's last turn; the teacher sees them next. */
+  sideExchanges: z
+    .array(
+      z
+        .object({
+          question: z.string().trim().min(1).max(4_000),
+          answer: z.string().max(8_000),
+        })
+        .strict()
+    )
+    .max(20)
+    .optional(),
+  /** Structured answer to the open /teaching question; graded server-side. */
+  questionAnswer: QuestionAnswerSubmissionSchema.optional(),
+  /** Structured attempt on the active /practice problem; formatted server-side without revealing modelSolution. */
+  practiceAttempt: PracticeAttemptSubmissionSchema.optional(),
   goalMode: z.boolean().optional(),
   compactFocus: z.string().trim().min(1).max(1_000).optional(),
   teamPresetId: z.string().uuid().optional(),

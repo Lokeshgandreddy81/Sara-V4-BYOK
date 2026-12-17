@@ -7,7 +7,7 @@ import { RichCodeBlockCard } from "./RichCodeBlockCard.js";
 test("RichCodeBlockCard renders sanitized SVG preview and strips XSS vectors", () => {
   const dirtySvg =
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50">' +
-    '<script>alert(1)</script>' +
+    "<script>alert(1)</script>" +
     '<rect x="10" y="10" width="30" height="30" fill="#000" onclick="alert(2)" />' +
     "</svg>";
 

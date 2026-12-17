@@ -167,10 +167,13 @@ function redactHiddenSolutionsInString(input: string, found: Set<string>): strin
     }
   }
 
-  output = output.replace(XML_HIDDEN_TAG_RE, (_match, open: string, tag: string, _body: string, close: string) => {
-    addRedactedField(found, tag);
-    return `${open}${REDACTION_MARKER}${close}`;
-  });
+  output = output.replace(
+    XML_HIDDEN_TAG_RE,
+    (_match, open: string, tag: string, _body: string, close: string) => {
+      addRedactedField(found, tag);
+      return `${open}${REDACTION_MARKER}${close}`;
+    }
+  );
 
   output = output.replace(JSON_HIDDEN_FIELD_RE, (_match, prefix: string) => {
     const keyMatch = /"([^"]+)"/.exec(prefix);
@@ -304,9 +307,7 @@ export function projectSideChatContext(
 
     if (charBudget <= 0) break;
     const clipped =
-      sanitized.length > charBudget
-        ? sanitized.slice(sanitized.length - charBudget)
-        : sanitized;
+      sanitized.length > charBudget ? sanitized.slice(sanitized.length - charBudget) : sanitized;
     charBudget -= clipped.length;
 
     const entry: SideChatProjectedMessage = {
@@ -343,6 +344,13 @@ export function projectSideChatContext(
     }
   }
 
+  const openWorkNote = describeOpenWork(options.activeSessionSnapshot);
+  if (openWorkNote && charBudget > 0) {
+    safeSnapshotNote = [safeSnapshotNote, clipText(openWorkNote, charBudget)]
+      .filter(Boolean)
+      .join("\n\n");
+  }
+
   const messageBlocks = projectedMessages.map((msg) => {
     const speaker = msg.role === "user" ? "Learner" : "Teacher";
     return `**${speaker}:** ${msg.content}`;
@@ -361,16 +369,65 @@ export function projectSideChatContext(
   };
 }
 
+/**
+ * Names the question or problem still awaiting the learner, so the side model knows
+ * what not to solve. Only learner-visible text is read: never an answer key,
+ * explanation, or committed solution.
+ */
+export function describeOpenWork(snapshot: unknown): string {
+  if (!isPlainRecord(snapshot)) return "";
+  const lines: string[] = [];
+  const question = snapshot["openQuestion"];
+  if (isPlainRecord(question) && typeof question["question"] === "string") {
+    const options = Array.isArray(question["options"])
+      ? question["options"]
+          .map((option) => (isPlainRecord(option) ? option["label"] : undefined))
+          .filter((label): label is string => typeof label === "string")
+      : [];
+    lines.push(
+      `OPEN question (awaiting the learner's answer; its answer key is hidden): ${question["question"].trim()}` +
+        (options.length > 0 ? `\nOptions: ${options.join(" | ")}` : "")
+    );
+  }
+  const problem = snapshot["activeProblem"];
+  if (isPlainRecord(problem) && typeof problem["statement"] === "string") {
+    lines.push(
+      `OPEN practice problem (its committed solution is hidden): ${problem["statement"].trim()}`
+    );
+  }
+  return lines.join("\n\n");
+}
+
+const SIDE_EXCHANGES_MAX_CHARS = 12_000;
+
+/**
+ * The learner's side questions since the teacher's last turn, appended to the
+ * learner's next message so the teacher knows what confused them (LearnHarness
+ * delivers new side exchanges with the next main request).
+ */
+export function formatSideExchangesForTeacher(
+  exchanges: ReadonlyArray<{ question: string; answer: string }>
+): string {
+  const blocks = exchanges
+    .filter((exchange) => exchange.question.trim())
+    .map(
+      (exchange) =>
+        `Q: ${exchange.question.trim()}\nA: ${exchange.answer.trim() || "(no answer yet)"}`
+    );
+  if (blocks.length === 0) return "";
+  return clipText(
+    `<side_questions>\nSince your last turn the learner asked these side questions, answered by a separate helper. Use them to see what confused them; do not repeat the answers.\n\n${blocks.join("\n\n")}\n</side_questions>`,
+    SIDE_EXCHANGES_MAX_CHARS
+  );
+}
+
 /** One text turn for the side model (mirrors `learnharness` `SideModelTurn`). */
 export interface SideModelTurn {
   role: SideChatRole;
   text: string;
 }
 
-export function sideQuestionText(
-  question: string,
-  quotes?: readonly string[]
-): string {
+export function sideQuestionText(question: string, quotes?: readonly string[]): string {
   const safeQuotes = (quotes ?? [])
     .map((q) => clipText(q.trim(), SIDE_CHAT_QUOTE_MAX_CHARS))
     .filter(Boolean)
@@ -391,10 +448,7 @@ export function sideAnchorContext(anchorPassage?: string): string {
   return `The learner opened this side question on the following passage of the lesson:\n\n<passage>\n${clipText(trimmed, SIDE_CHAT_QUOTE_MAX_CHARS)}\n</passage>`;
 }
 
-export function sideInitialContext(
-  lessonDocument: string,
-  anchorPassage?: string
-): string {
+export function sideInitialContext(lessonDocument: string, anchorPassage?: string): string {
   const lessonBlock = `<lesson>\n${lessonDocument || "(The session has no teaching content yet.)"}\n</lesson>`;
   const anchorBlock = sideAnchorContext(anchorPassage);
   return [lessonBlock, anchorBlock].filter(Boolean).join("\n\n");
@@ -455,9 +509,7 @@ export interface ResolvedSideChatTurn {
  * Resolve an isolated `/side [question]` turn without mutating any active
  * pipeline store (`/teaching`, `/practice`, `/coding`, `/flashcards`, `/notes`, `/draw`).
  */
-export function resolveSideChatTurn(
-  params: ResolveSideChatTurnParams
-): ResolvedSideChatTurn {
+export function resolveSideChatTurn(params: ResolveSideChatTurnParams): ResolvedSideChatTurn {
   const now = params.now ?? new Date().toISOString();
   const safeQuestion = clipText(params.question.trim(), SIDE_CHAT_QUESTION_MAX_CHARS);
   const safeQuotes = (params.quotes ?? [])
@@ -487,11 +539,7 @@ export function resolveSideChatTurn(
 
   const turns: SideChatTurn[] = [...(params.existingTurns ?? []), userTurn];
   const systemPrompt = buildSideChatSystemPrompt();
-  const modelTurns = sideChatModelTurns(
-    turns,
-    projection.lessonDocument,
-    params.anchorPassage
-  );
+  const modelTurns = sideChatModelTurns(turns, projection.lessonDocument, params.anchorPassage);
   const userPrompt = modelTurns[modelTurns.length - 1]?.text ?? "";
 
   const metadata: SideChatMetadata = {
@@ -506,9 +554,7 @@ export function resolveSideChatTurn(
       ? { anchorPassage: clipText(params.anchorPassage, SIDE_CHAT_QUOTE_MAX_CHARS) }
       : {}),
     turns,
-    ...(projection.redactedFields.length > 0
-      ? { redactedFields: projection.redactedFields }
-      : {}),
+    ...(projection.redactedFields.length > 0 ? { redactedFields: projection.redactedFields } : {}),
   };
 
   return {

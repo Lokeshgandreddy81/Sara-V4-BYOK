@@ -23,6 +23,8 @@ export const SKILL_TOOL_DEFINITION = {
 export interface SkillToolResult {
   content: string;
   isError?: boolean;
+  /** A successful call that hands the turn to the learner/user (e.g. a posed quiz): the loop stops after this batch. */
+  terminatesTurn?: boolean;
 }
 
 /**

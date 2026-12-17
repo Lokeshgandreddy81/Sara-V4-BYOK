@@ -51,6 +51,13 @@ export interface DrawingPadCardProps {
   height?: number | undefined;
   initialColor?: string | undefined;
   onSubmit?: ((payload: DrawingPadSubmitPayload) => void | Promise<void>) | undefined;
+  /** Controlled mode: the sheet lives with the caller (e.g. kept across open/close). */
+  state?: DrawingCanvasSnapshot | undefined;
+  onStateChange?: ((next: DrawingCanvasSnapshot) => void) | undefined;
+  /** Hide caption + submit when ink is sent with the learner's next message instead. */
+  showSubmit?: boolean | undefined;
+  /** Read-only content shown above the canvas (the question being worked on). */
+  reference?: React.ReactNode;
 }
 
 function renderStrokeElements(
@@ -64,13 +71,7 @@ function renderStrokeElements(
     const width = strokeWidth(prev, point);
     if (prev.x === point.x && prev.y === point.y) {
       return (
-        <circle
-          key={`${keyPrefix}-${index}`}
-          cx={prev.x}
-          cy={prev.y}
-          r={width / 2}
-          fill={color}
-        />
+        <circle key={`${keyPrefix}-${index}`} cx={prev.x} cy={prev.y} r={width / 2} fill={color} />
       );
     }
     return (
@@ -98,8 +99,12 @@ export const DrawingPadCard: React.FC<DrawingPadCardProps> = ({
   height = 360,
   initialColor = "#111827",
   onSubmit,
+  state: controlledState,
+  onStateChange,
+  showSubmit = true,
+  reference,
 }) => {
-  const [state, setState] = useState<DrawingCanvasSnapshot>(() =>
+  const [internalState, setInternalState] = useState<DrawingCanvasSnapshot>(() =>
     createDrawingState({
       color: initialColor,
       backgroundColor: "#ffffff",
@@ -107,13 +112,32 @@ export const DrawingPadCard: React.FC<DrawingPadCardProps> = ({
       height: 0,
     })
   );
+  const state = controlledState ?? internalState;
+  const latestStateRef = useRef(state);
+  latestStateRef.current = state;
+  const onStateChangeRef = useRef(controlledState ? onStateChange : undefined);
+  onStateChangeRef.current = controlledState ? onStateChange : undefined;
+  // Stable, so the handlers below need no extra dependencies.
+  const setState = useCallback((update: (prev: DrawingCanvasSnapshot) => DrawingCanvasSnapshot) => {
+    const notify = onStateChangeRef.current;
+    if (notify) {
+      const next = update(latestStateRef.current);
+      latestStateRef.current = next;
+      notify(next);
+      return;
+    }
+    setInternalState(update);
+  }, []);
   const [activeStroke, setActiveStroke] = useState<Stroke | null>(null);
   const [caption, setCaption] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
-  const panStartRef = useRef<{ clientX: number; clientY: number; panX: number; panY: number } | null>(
-    null
-  );
+  const panStartRef = useRef<{
+    clientX: number;
+    clientY: number;
+    panX: number;
+    panY: number;
+  } | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
 
   const visible = useMemo(() => {
@@ -173,9 +197,7 @@ export const DrawingPadCard: React.FC<DrawingPadCardProps> = ({
       }
       if (!activeStroke) return;
       const point = toWorldPoint(event);
-      setActiveStroke((prev) =>
-        prev ? { ...prev, points: [...prev.points, point] } : null
-      );
+      setActiveStroke((prev) => (prev ? { ...prev, points: [...prev.points, point] } : null));
     },
     [activeStroke, state.tool, toWorldPoint]
   );
@@ -255,7 +277,11 @@ export const DrawingPadCard: React.FC<DrawingPadCardProps> = ({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1" role="toolbar" aria-label="Drawing tools">
+        <div
+          className="flex flex-wrap items-center gap-1"
+          role="toolbar"
+          aria-label="Drawing tools"
+        >
           <button
             type="button"
             data-testid="drawing-tool-pen"
@@ -299,7 +325,10 @@ export const DrawingPadCard: React.FC<DrawingPadCardProps> = ({
             <Hand size={14} aria-hidden="true" />
           </button>
 
-          <span className="mx-1 h-4 w-px bg-[var(--border-weak,rgba(0,0,0,0.12))]" aria-hidden="true" />
+          <span
+            className="mx-1 h-4 w-px bg-[var(--border-weak,rgba(0,0,0,0.12))]"
+            aria-hidden="true"
+          />
 
           {DRAWING_COLOR_SWATCHES.map((swatch) => (
             <button
@@ -318,7 +347,10 @@ export const DrawingPadCard: React.FC<DrawingPadCardProps> = ({
             />
           ))}
 
-          <span className="mx-1 h-4 w-px bg-[var(--border-weak,rgba(0,0,0,0.12))]" aria-hidden="true" />
+          <span
+            className="mx-1 h-4 w-px bg-[var(--border-weak,rgba(0,0,0,0.12))]"
+            aria-hidden="true"
+          />
 
           <button
             type="button"
@@ -353,6 +385,7 @@ export const DrawingPadCard: React.FC<DrawingPadCardProps> = ({
         </div>
       </header>
 
+      {reference}
       <div className="relative overflow-hidden rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white">
         {referenceSvg && (
           <div
@@ -372,43 +405,43 @@ export const DrawingPadCard: React.FC<DrawingPadCardProps> = ({
           onPointerCancel={finishStroke}
         >
           <g transform={`translate(${state.pan.x} ${state.pan.y})`}>
-            {visible.map((stroke, idx) =>
-              renderStrokeElements(stroke, state.color, `s-${idx}`)
-            )}
+            {visible.map((stroke, idx) => renderStrokeElements(stroke, state.color, `s-${idx}`))}
             {activeStroke?.tool === "pen" &&
               renderStrokeElements(activeStroke, state.color, "active")}
           </g>
         </svg>
       </div>
 
-      <footer className="flex flex-wrap items-center gap-2">
-        <input
-          type="text"
-          data-testid="drawing-caption-input"
-          value={caption}
-          onChange={(e) => setCaption(e.target.value)}
-          placeholder="Optional note about your drawing..."
-          className="min-w-[180px] flex-1 rounded-md border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 py-1.5 text-[12px] text-[var(--text-strong,#161616)] placeholder:text-[var(--text-muted,#737373)]"
-        />
-        <span
-          data-testid="drawing-stroke-count"
-          className="text-[11px] tabular-nums text-[var(--text-muted,#737373)]"
-        >
-          {visible.length} {visible.length === 1 ? "stroke" : "strokes"}
-        </span>
-        <button
-          type="button"
-          data-testid="drawing-submit"
-          disabled={!state.hasInk || submitting}
-          onClick={() => {
-            void handleSubmit();
-          }}
-          className="inline-flex items-center gap-1.5 rounded-md border-0 bg-[var(--text-strong,#161616)] px-3 py-1.5 text-[12px] font-medium text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
-        >
-          <Send size={13} aria-hidden="true" />
-          <span>{submitting ? "Sending…" : "Submit to Sara"}</span>
-        </button>
-      </footer>
+      {showSubmit && (
+        <footer className="flex flex-wrap items-center gap-2">
+          <input
+            type="text"
+            data-testid="drawing-caption-input"
+            value={caption}
+            onChange={(e) => setCaption(e.target.value)}
+            placeholder="Optional note about your drawing..."
+            className="min-w-[180px] flex-1 rounded-md border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 py-1.5 text-[12px] text-[var(--text-strong,#161616)] placeholder:text-[var(--text-muted,#737373)]"
+          />
+          <span
+            data-testid="drawing-stroke-count"
+            className="text-[11px] tabular-nums text-[var(--text-muted,#737373)]"
+          >
+            {visible.length} {visible.length === 1 ? "stroke" : "strokes"}
+          </span>
+          <button
+            type="button"
+            data-testid="drawing-submit"
+            disabled={!state.hasInk || submitting}
+            onClick={() => {
+              void handleSubmit();
+            }}
+            className="inline-flex items-center gap-1.5 rounded-md border-0 bg-[var(--text-strong,#161616)] px-3 py-1.5 text-[12px] font-medium text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+          >
+            <Send size={13} aria-hidden="true" />
+            <span>{submitting ? "Sending…" : "Submit to Sara"}</span>
+          </button>
+        </footer>
+      )}
 
       {submittedMessage && (
         <p data-testid="drawing-submitted-status" className="m-0 text-[11px] text-emerald-700">
