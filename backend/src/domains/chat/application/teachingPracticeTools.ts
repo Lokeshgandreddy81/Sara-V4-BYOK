@@ -521,6 +521,53 @@ function formatZodIssues(issues: ReadonlyArray<{ path: PropertyKey[]; message: s
     .join("; ");
 }
 
+function healCorrectAnswerAgainstOptions(
+  rawCorrect: unknown,
+  rawOptions: unknown
+): unknown {
+  if (!Array.isArray(rawOptions) || rawOptions.length === 0) return rawCorrect;
+  const opts = rawOptions
+    .filter((o): o is { label: string; value?: string } => isPlainRecord(o) && typeof o["label"] === "string")
+    .map((o) => ({
+      label: o.label,
+      value: typeof o.value === "string" && o.value.trim().length > 0 ? o.value : o.label,
+    }));
+  if (opts.length === 0) return rawCorrect;
+
+  const resolveSingle = (candidate: unknown): unknown => {
+    if (typeof candidate !== "string") return candidate;
+    const trimmed = candidate.trim();
+    if (!trimmed) return candidate;
+    const lower = trimmed.toLowerCase();
+
+    const exactVal = opts.find((o) => o.value === trimmed);
+    if (exactVal) return exactVal.value;
+
+    const exactLabel = opts.find((o) => o.label === trimmed);
+    if (exactLabel) return exactLabel.value;
+
+    const ciMatch = opts.find(
+      (o) => o.value.trim().toLowerCase() === lower || o.label.trim().toLowerCase() === lower
+    );
+    if (ciMatch) return ciMatch.value;
+
+    if (/^[a-z]$/i.test(trimmed)) {
+      const idx = trimmed.toUpperCase().charCodeAt(0) - 65;
+      if (idx >= 0 && idx < opts.length) return opts[idx]!.value;
+    }
+    if (/^[1-9]$/.test(trimmed)) {
+      const idx = Number(trimmed) - 1;
+      if (idx >= 0 && idx < opts.length) return opts[idx]!.value;
+    }
+    return candidate;
+  };
+
+  if (Array.isArray(rawCorrect)) {
+    return rawCorrect.map(resolveSingle);
+  }
+  return resolveSingle(rawCorrect);
+}
+
 function preprocessQuizLikeInput(raw: unknown, includeRoleNormalization: boolean): unknown {
   if (!isPlainRecord(raw)) return raw;
   const copy: Record<string, unknown> = { ...raw };
@@ -529,6 +576,9 @@ function preprocessQuizLikeInput(raw: unknown, includeRoleNormalization: boolean
     if (typeof rawOptions === "string" || Array.isArray(rawOptions) || rawOptions === undefined) {
       copy["options"] = parseOptionsIfString(rawOptions);
     }
+  }
+  if ("correctAnswer" in copy && "options" in copy) {
+    copy["correctAnswer"] = healCorrectAnswerAgainstOptions(copy["correctAnswer"], copy["options"]);
   }
   if (includeRoleNormalization && "role" in copy) {
     const normalized = normalizeQuestionRole(copy["role"]);
