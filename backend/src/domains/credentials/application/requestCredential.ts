@@ -24,7 +24,9 @@ import {
   getInstalledPlugins,
   getUserMcpServers,
   getWebSearchConnector,
+  mcpNameKey,
   saveUserMcpServers,
+  type McpOAuthGrant,
 } from "./connectorVault.js";
 import { grantNeedsRefresh, refreshMcpOAuthGrant, type OAuthFetch } from "./mcpOAuth.js";
 import { createUserWebSearchFn, type UserWebSearchFn } from "./webSearchClient.js";
@@ -307,6 +309,107 @@ export interface UserConnectorTools {
   pluginInstructions?: string;
 }
 
+const inFlightMcpRefreshes = new Map<string, Promise<McpOAuthGrant | null>>();
+
+/**
+ * Serializes OAuth token refreshes per user and MCP server within this process so concurrent
+ * chat turns never race on a rotated refresh token or overwrite unrelated server edits.
+ */
+async function refreshMcpGrantSingleFlight(params: {
+  uid: string;
+  serverName: string;
+  serverUrl: string;
+  fetchImpl: OAuthFetch;
+  requestId: string | undefined;
+}): Promise<McpOAuthGrant | null> {
+  const key = mcpNameKey(params.serverName);
+  const lockKey = `${params.uid}:${key}`;
+  const existing = inFlightMcpRefreshes.get(lockKey);
+  if (existing) return existing;
+
+  const work = (async (): Promise<McpOAuthGrant | null> => {
+    const latest = await getUserMcpServers(params.uid);
+    const index = latest.findIndex(
+      (entry) => mcpNameKey(entry.name) === key && entry.url === params.serverUrl
+    );
+    const target = index >= 0 ? latest[index] : undefined;
+    if (!target?.oauth) return null;
+    if (target.oauth.invalid || !grantNeedsRefresh(target.oauth)) {
+      return target.oauth;
+    }
+
+    let nextGrant: McpOAuthGrant;
+    try {
+      nextGrant = await refreshMcpOAuthGrant(target.oauth, params.fetchImpl);
+    } catch {
+      nextGrant = { ...target.oauth, invalid: true };
+      logEvent("WARN connector oauth refresh failed", {
+        requestId: params.requestId,
+        connector: "mcp",
+      });
+    }
+
+    // Re-read before saving so a concurrent add/remove on another server is preserved.
+    const currentList = await getUserMcpServers(params.uid);
+    const currentIndex = currentList.findIndex(
+      (entry) => mcpNameKey(entry.name) === key && entry.url === params.serverUrl
+    );
+    const currentTarget = currentIndex >= 0 ? currentList[currentIndex] : undefined;
+    if (!currentTarget?.oauth) return null;
+    // Keep a grant that changed meanwhile (a newer sign-in, or a refresh by another instance):
+    // every sign-in and refresh issues a new access token, even when the refresh token stays.
+    if (currentTarget.oauth.accessToken !== target.oauth.accessToken) {
+      return currentTarget.oauth;
+    }
+    const updated = [...currentList];
+    updated[currentIndex] = { ...currentTarget, oauth: nextGrant };
+    await saveUserMcpServers(params.uid, updated);
+    return nextGrant;
+  })();
+
+  inFlightMcpRefreshes.set(lockKey, work);
+  try {
+    return await work;
+  } finally {
+    if (inFlightMcpRefreshes.get(lockKey) === work) {
+      inFlightMcpRefreshes.delete(lockKey);
+    }
+  }
+}
+
+/**
+ * Entry the composer sends to switch web search off for one chat. It starts with "@", which an
+ * MCP server name never can, so it cannot be mistaken for a server.
+ */
+const WEB_SEARCH_SWITCH = "@web-search";
+
+/**
+ * Plugins and connectors the user switched off for this chat from the composer. Both lists are
+ * validated by the chat request schema; anything else is ignored, and nothing is switched off by
+ * default.
+ */
+function readToolSwitches(req: Request): {
+  disabledPluginIds: Set<string>;
+  disabledConnectors: Set<string>;
+  webSearchOff: boolean;
+} {
+  const body: unknown = req.body;
+  const record =
+    body && typeof body === "object" && !Array.isArray(body)
+      ? (body as Record<string, unknown>)
+      : {};
+  const strings = (value: unknown): string[] =>
+    Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === "string") : [];
+  const connectors = strings(record["disabledConnectors"]);
+  return {
+    disabledPluginIds: new Set(strings(record["disabledPluginIds"])),
+    disabledConnectors: new Set(
+      connectors.filter((name) => name !== WEB_SEARCH_SWITCH).map(mcpNameKey)
+    ),
+    webSearchOff: connectors.includes(WEB_SEARCH_SWITCH),
+  };
+}
+
 /**
  * The signed-in user's own connectors and plugins for this turn. OAuth access tokens about to
  * expire are refreshed first (through `fetchImpl`, which callers bind to the SSRF-guarded
@@ -319,16 +422,19 @@ export async function resolveUserConnectorTools(
 ): Promise<UserConnectorTools> {
   const uid = req.principal?.uid;
   if (!uid) return { mcpServers: [] };
+  const { disabledPluginIds, disabledConnectors, webSearchOff } = readToolSwitches(req);
   const [webSearch, storedServers, pluginIds] = await Promise.all([
     getWebSearchConnector(uid).catch((error: unknown) => skipUnreadable(req, "web-search", error)),
     getUserMcpServers(uid).catch((error: unknown) => skipUnreadable(req, "mcp", error)),
     getInstalledPlugins(uid).catch((error: unknown) => skipUnreadable(req, "plugins", error)),
   ]);
 
-  const servers = storedServers ?? [];
-  let changed = false;
+  // Servers switched off for this chat are skipped before any sign-in refresh is attempted.
+  const servers = (storedServers ?? []).filter(
+    (server) => !disabledConnectors.has(mcpNameKey(server.name))
+  );
   const usable: UserConnectorTools["mcpServers"] = [];
-  for (const [index, server] of servers.entries()) {
+  for (const server of servers) {
     if (!server.oauth) {
       usable.push({
         name: server.name,
@@ -337,27 +443,27 @@ export async function resolveUserConnectorTools(
       });
       continue;
     }
-    let grant = server.oauth;
+    let grant: McpOAuthGrant | null = server.oauth;
     if (!grant.invalid && grantNeedsRefresh(grant) && fetchImpl) {
-      try {
-        grant = await refreshMcpOAuthGrant(grant, fetchImpl);
-      } catch {
-        grant = { ...grant, invalid: true };
-        logEvent("WARN connector oauth refresh failed", { requestId: req.id, connector: "mcp" });
-      }
-      servers[index] = { ...server, oauth: grant };
-      changed = true;
+      grant = await refreshMcpGrantSingleFlight({
+        uid,
+        serverName: server.name,
+        serverUrl: server.url,
+        fetchImpl,
+        requestId: typeof req.id === "string" ? req.id : undefined,
+      });
     }
-    if (!grant.invalid) {
+    if (grant && !grant.invalid) {
       usable.push({ name: server.name, url: server.url, bearerToken: grant.accessToken });
     }
   }
-  if (changed) await saveUserMcpServers(uid, servers);
 
-  const pluginInstructions = buildPluginInstructions(pluginIds ?? []);
+  const pluginInstructions = buildPluginInstructions(
+    (pluginIds ?? []).filter((id) => !disabledPluginIds.has(id))
+  );
 
   return {
-    ...(webSearch
+    ...(webSearch && !webSearchOff
       ? { webSearchFn: createUserWebSearchFn(webSearch.service, webSearch.apiKey) }
       : {}),
     mcpServers: usable,

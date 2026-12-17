@@ -120,6 +120,7 @@ import { formatQuoteLocationLabel } from "../state/chatQuotes";
 import type { ArtifactItem } from "../../artifacts";
 import type { ProjectItem } from "../../projects";
 import type { SkillItem } from "../../skills";
+import { ComposerToolMenus, type ComposerToolCategory } from "./ComposerToolMenus";
 
 const ProjectsIcon: React.FC<{ size?: number; className?: string }> = ({
   size = 15,
@@ -210,6 +211,11 @@ interface ChatInputProps {
   compactDisabledReason?: string;
   contextUsage?: ChatInputContextUsage;
   enabledSkills?: readonly SkillItem[];
+  /** Signed-in user and chat the + menu's Skills, Plugins and Connectors rows act on. */
+  toolsUserId?: string | undefined;
+  toolsConversationId?: string | undefined;
+  onSkillsChange?: ((skills: SkillItem[]) => void) | undefined;
+  onOpenCustomizeTab?: ((category: ComposerToolCategory) => void) | undefined;
   projects?: readonly ProjectItem[];
   artifacts?: readonly ArtifactItem[];
   quotes?: readonly ChatQuote[];
@@ -384,6 +390,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   compactDisabledReason,
   contextUsage,
   enabledSkills,
+  toolsUserId,
+  toolsConversationId,
+  onSkillsChange,
+  onOpenCustomizeTab,
   projects,
   artifacts,
   quotes = [],
@@ -2901,6 +2911,17 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                               {isDictating ? "Stop dictation" : "Dictate"}
                             </span>
                           </button>
+
+                          {toolsUserId && onSkillsChange && (
+                            <ComposerToolMenus
+                              userId={toolsUserId}
+                              conversationId={toolsConversationId}
+                              enabledSkills={enabledSkills ?? []}
+                              onSkillsChange={onSkillsChange}
+                              onOpenCustomizeTab={onOpenCustomizeTab}
+                              onNavigate={closePlusMenu}
+                            />
+                          )}
 
                           {showTeamsItem && (
                             <button

@@ -32,6 +32,7 @@ import type {
   TokenUsage,
 } from "@charan-interiors/contracts";
 import type { SkillItem } from "../../skills";
+import { chatToolSelectionRequestFields, moveChatToolSelection } from "./chatToolSelection";
 import {
   chatRunStore,
   createQueuedRunRequest,
@@ -1029,6 +1030,8 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
 
         if (createdRealId) {
           const realId = createdRealId;
+          moveChatToolSelection(tempId, realId);
+          if (activeConversationId !== tempId) moveChatToolSelection(activeConversationId, realId);
           targetId = realId;
           chatRunStore.promoteDraft(runKey, realId);
           runKey = realId;
@@ -1411,6 +1414,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       ...(isGoalDirective ? { goalMode: true } : {}),
       ...(teamPresetId ? { teamPresetId } : {}),
       packageSkillIds: enabledSkills.map((skill) => skill.id),
+      ...chatToolSelectionRequestFields(targetId, activeConversationId),
     });
     const backendRunId = crypto.randomUUID();
     const steerToken = crypto.randomUUID();

@@ -220,6 +220,18 @@ export const ChatRequestSchema = z.object({
     .max(20)
     .refine((ids) => new Set(ids).size === ids.length, "Package skill IDs must be unique.")
     .optional(),
+  /** Installed plugins the user switched off for this chat; omitted means all stay on. */
+  disabledPluginIds: z
+    .array(z.string().trim().min(1).max(64))
+    .max(MAX_INSTALLED_PLUGINS)
+    .refine((ids) => new Set(ids).size === ids.length, "Plugin IDs must be unique.")
+    .optional(),
+  /** Connected MCP server names, or "web-search", switched off for this chat. */
+  disabledConnectors: z
+    .array(z.string().trim().min(1).max(64))
+    .max(40)
+    .refine((ids) => new Set(ids).size === ids.length, "Connector names must be unique.")
+    .optional(),
   images: z
     .array(
       z

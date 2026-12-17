@@ -32,6 +32,7 @@ export default defineConfig({
     "frontend/e2e/acceptance-matrix.spec.ts",
     "frontend/e2e/subagent-inline-approval.spec.ts",
     "frontend/e2e/connectors-panel.spec.ts",
+    "frontend/e2e/composer-tool-menus.spec.ts",
   ],
   fullyParallel: false,
   workers: 1,

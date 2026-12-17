@@ -4,12 +4,19 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import type { Request } from "express";
-import { ChatRequestSchema, PROVIDER_CATALOG } from "@charan-interiors/contracts";
+import { ChatRequestSchema, PROVIDER_CATALOG, getCatalogPlugin } from "@charan-interiors/contracts";
 import {
   resolveRequestProviderCredential,
   resolveCrossProviderFallbackCredentials,
+  resolveUserConnectorTools,
 } from "./requestCredential.js";
 import { saveProviderCredential } from "./credentialVault.js";
+import {
+  getUserMcpServers,
+  saveInstalledPlugins,
+  saveUserMcpServers,
+  saveWebSearchConnector,
+} from "./connectorVault.js";
 
 const FREE_MODEL = "openrouter-nemotron-3.5-lightning-free";
 const HOST_FREE_KEY = "sk-or-v1-host-owned-free-tier-key";
@@ -29,8 +36,16 @@ function setupIsolatedEnv() {
   };
 }
 
-function makeRequest(headers: Record<string, string>, uid?: string): Request {
-  return { headers, ...(uid ? { principal: { uid } } : {}) } as unknown as Request;
+function makeRequest(
+  headers: Record<string, string>,
+  uid?: string,
+  body?: Record<string, unknown>
+): Request {
+  return {
+    headers,
+    ...(body ? { body } : {}),
+    ...(uid ? { principal: { uid } } : {}),
+  } as unknown as Request;
 }
 
 test("free catalog models get no server-owned key, even when OPENROUTER_FREE_API_KEY is set", async () => {
@@ -232,6 +247,185 @@ test("a saved vault key never follows a caller-chosen x-provider-base-url", asyn
       { model: "claude-sonnet-5.5" }
     );
     assert.equal(withSavedEndpoint.baseUrl, "https://gateway.user.example/v1");
+  } finally {
+    cleanup();
+  }
+});
+
+test("concurrent OAuth refreshes share one token exchange and preserve unrelated server edits", async () => {
+  const cleanup = setupIsolatedEnv();
+  try {
+    const userId = "oauth-refresh-race-user";
+    await saveUserMcpServers(userId, [
+      {
+        name: "Tracker",
+        url: "https://tracker.example.org/mcp",
+        oauth: {
+          accessToken: "old-access",
+          refreshToken: "old-refresh",
+          expiresAt: Date.now() - 10_000,
+          tokenEndpoint: "https://auth.example.org/token",
+          clientId: "sara-client",
+        },
+      },
+    ]);
+
+    let tokenCalls = 0;
+    let releaseRefresh!: () => void;
+    const refreshStarted = new Promise<void>((resolve) => {
+      releaseRefresh = resolve;
+    });
+    let allowFinish!: () => void;
+    const waitToFinish = new Promise<void>((resolve) => {
+      allowFinish = resolve;
+    });
+
+    const mockFetch = async () => {
+      tokenCalls += 1;
+      releaseRefresh();
+      await waitToFinish;
+      return new Response(
+        JSON.stringify({
+          access_token: "new-access",
+          refresh_token: "new-refresh",
+          expires_in: 3600,
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    };
+
+    const first = resolveUserConnectorTools(makeRequest({}, userId), mockFetch);
+    const second = resolveUserConnectorTools(makeRequest({}, userId), mockFetch);
+    await refreshStarted;
+
+    // Simulate another server being added while the OAuth refresh is in flight.
+    const current = await getUserMcpServers(userId);
+    await saveUserMcpServers(userId, [
+      ...current,
+      { name: "Docs", url: "https://docs.example.org/mcp", bearerToken: "docs-token" },
+    ]);
+
+    allowFinish();
+    const [res1, res2] = await Promise.all([first, second]);
+
+    assert.equal(tokenCalls, 1);
+    assert.equal(res1.mcpServers[0]?.bearerToken, "new-access");
+    assert.equal(res2.mcpServers[0]?.bearerToken, "new-access");
+
+    const saved = await getUserMcpServers(userId);
+    assert.equal(saved.length, 2);
+    const tracker = saved.find((s) => s.name === "Tracker");
+    const docs = saved.find((s) => s.name === "Docs");
+    assert.equal(tracker?.oauth?.accessToken, "new-access");
+    assert.equal(tracker?.oauth?.refreshToken, "new-refresh");
+    assert.equal(tracker?.oauth?.invalid, undefined);
+    assert.equal(docs?.bearerToken, "docs-token");
+  } finally {
+    cleanup();
+  }
+});
+
+test("a failed refresh never overwrites a grant another instance refreshed meanwhile", async () => {
+  const cleanup = setupIsolatedEnv();
+  try {
+    const userId = "oauth-refresh-cross-instance-user";
+    const expiring = {
+      accessToken: "old-access",
+      // Providers like Google keep the same refresh token across refreshes.
+      refreshToken: "stable-refresh",
+      expiresAt: Date.now() - 10_000,
+      tokenEndpoint: "https://auth.example.org/token",
+      clientId: "sara-client",
+    };
+    await saveUserMcpServers(userId, [
+      { name: "Drive", url: "https://drive.example.org/mcp", oauth: expiring },
+    ]);
+
+    // This instance's token call fails after another instance has saved a fresh grant.
+    const failingFetch = async () => {
+      await saveUserMcpServers(userId, [
+        {
+          name: "Drive",
+          url: "https://drive.example.org/mcp",
+          oauth: {
+            ...expiring,
+            accessToken: "other-instance-access",
+            expiresAt: Date.now() + 3_600_000,
+          },
+        },
+      ]);
+      return new Response(JSON.stringify({ error: "temporarily_unavailable" }), {
+        status: 503,
+        headers: { "Content-Type": "application/json" },
+      });
+    };
+
+    const result = await resolveUserConnectorTools(makeRequest({}, userId), failingFetch);
+
+    assert.equal(result.mcpServers[0]?.bearerToken, "other-instance-access");
+    const saved = await getUserMcpServers(userId);
+    assert.equal(saved[0]?.oauth?.accessToken, "other-instance-access");
+    assert.equal(saved[0]?.oauth?.invalid, undefined);
+  } finally {
+    cleanup();
+  }
+});
+
+test("a chat can switch off installed plugins, servers and web search without touching the vault", async () => {
+  const cleanup = setupIsolatedEnv();
+  try {
+    const userId = "tool-switch-user";
+    await saveWebSearchConnector(userId, { service: "tavily", apiKey: "tvly-test-key" });
+    await saveInstalledPlugins(userId, ["github-engineer", "incident-responder"]);
+    await saveUserMcpServers(userId, [
+      { name: "Docs", url: "https://docs.example.org/mcp", bearerToken: "docs-token" },
+      { name: "Web Search", url: "https://ws.example.org/mcp", bearerToken: "ws-token" },
+    ]);
+
+    const everything = await resolveUserConnectorTools(makeRequest({}, userId));
+    assert.equal(everything.mcpServers.length, 2);
+    assert.ok(everything.webSearchFn);
+
+    // Web search has its own entry: a server that happens to be named "Web Search" stays on.
+    const noSearch = await resolveUserConnectorTools(
+      makeRequest({}, userId, { disabledConnectors: ["@web-search"] })
+    );
+    assert.equal(noSearch.webSearchFn, undefined);
+    assert.deepEqual(
+      noSearch.mcpServers.map((server) => server.name),
+      ["Docs", "Web Search"]
+    );
+
+    const noDocs = await resolveUserConnectorTools(
+      makeRequest({}, userId, {
+        disabledConnectors: ["docs"],
+        disabledPluginIds: ["incident-responder"],
+      })
+    );
+    assert.deepEqual(
+      noDocs.mcpServers.map((server) => server.name),
+      ["Web Search"]
+    );
+    assert.ok(noDocs.webSearchFn);
+    const githubName = getCatalogPlugin("github-engineer")?.name ?? "";
+    const incidentName = getCatalogPlugin("incident-responder")?.name ?? "";
+    assert.ok(githubName && incidentName);
+    assert.ok(everything.pluginInstructions?.includes(`### ${incidentName} plugin`));
+    assert.ok(noDocs.pluginInstructions?.includes(`### ${githubName} plugin`));
+    assert.equal(noDocs.pluginInstructions?.includes(`### ${incidentName} plugin`), false);
+
+    const nothing = await resolveUserConnectorTools(
+      makeRequest({}, userId, {
+        disabledConnectors: ["Docs", "Web Search", "@web-search"],
+        disabledPluginIds: ["github-engineer", "incident-responder"],
+      })
+    );
+    assert.equal(nothing.mcpServers.length, 0);
+    assert.equal(nothing.webSearchFn, undefined);
+    assert.equal(nothing.pluginInstructions, undefined);
+
+    // Switching off is per request: the vault is unchanged.
+    assert.equal((await getUserMcpServers(userId)).length, 2);
   } finally {
     cleanup();
   }

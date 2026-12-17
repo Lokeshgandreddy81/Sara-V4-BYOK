@@ -919,6 +919,14 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     setCustomizeInitialCategory("Skills");
   }, [handleSelectView]);
 
+  const handleOpenCustomizeTab = useCallback(
+    (category: "Skills" | "Plugins" | "Connectors") => {
+      handleSelectView("customize");
+      setCustomizeInitialCategory(category);
+    },
+    [handleSelectView]
+  );
+
   const handleOpenScheduledTasks = useCallback(() => {
     if (onOpenScheduledTasks) {
       onOpenScheduledTasks();
@@ -5861,6 +5869,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         onSelectTeamPreset={setActiveTeamPresetId}
                         onOpenTeams={() => handleSelectView("teams")}
                         enabledSkills={enabledSkills}
+                        toolsUserId={user?.uid}
+                        toolsConversationId={activeConversationId || undefined}
+                        onSkillsChange={setEnabledSkills}
+                        onOpenCustomizeTab={handleOpenCustomizeTab}
                         projects={mentionProjects}
                         artifacts={mentionArtifacts}
                       />
@@ -6388,6 +6400,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           onSelectTeamPreset={setActiveTeamPresetId}
                           onOpenTeams={() => handleSelectView("teams")}
                           enabledSkills={enabledSkills}
+                          toolsUserId={user?.uid}
+                          toolsConversationId={activeConversationId || undefined}
+                          onSkillsChange={setEnabledSkills}
+                          onOpenCustomizeTab={handleOpenCustomizeTab}
                           projects={mentionProjects}
                           artifacts={mentionArtifacts}
                         />
@@ -6853,6 +6869,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onSelectTeamPreset={setActiveTeamPresetId}
                       onOpenTeams={() => handleSelectView("teams")}
                       enabledSkills={enabledSkills}
+                      toolsUserId={user?.uid}
+                      toolsConversationId={activeConversationId || undefined}
+                      onSkillsChange={setEnabledSkills}
+                      onOpenCustomizeTab={handleOpenCustomizeTab}
                       projects={mentionProjects}
                       artifacts={mentionArtifacts}
                     />
