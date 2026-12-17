@@ -90,10 +90,10 @@ function WebSearchCard({
   };
 
   return (
-    <section className="rounded-2xl border border-neutral-200 bg-white p-5">
+    <section className="rounded-2xl border-0 bg-white p-5">
       <div className="flex items-start gap-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-600">
-          <Globe size={17} />
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-700">
+          <Globe size={18} strokeWidth={1.8} />
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -267,13 +267,11 @@ function CatalogCard({
           >
             Docs <ExternalLink size={11} />
           </a>
-          <span className="hidden text-[12px] text-neutral-500 sm:inline sm:text-[12.5px]">
-            {connected
-              ? "Connected"
-              : connector.ownOAuthClient
-                ? "Your OAuth app"
-                : AUTH_LABEL[connector.auth]}
-          </span>
+          {!connected && (
+            <span className="hidden text-[12px] text-neutral-500 sm:inline sm:text-[12.5px]">
+              {connector.ownOAuthClient ? "Your OAuth app" : AUTH_LABEL[connector.auth]}
+            </span>
+          )}
           {connected ? (
             <span className="rounded-full bg-neutral-900 px-3 py-1 text-[11px] font-medium text-white">
               Connected
@@ -516,7 +514,7 @@ export function ConnectorsPanel({ userId, onSignIn }: ConnectorsPanelProps) {
             title="Your MCP servers"
             detail={`${servers.length}/${MAX_USER_MCP_SERVERS} connected`}
           />
-          <ul className="flex flex-col divide-y divide-neutral-100 rounded-2xl border border-neutral-200 bg-white">
+          <ul className="flex flex-col divide-y divide-neutral-100 rounded-2xl border-0 bg-white">
             {servers.map((server) => (
               <ConnectedServerRow
                 key={server.name}
@@ -611,9 +609,9 @@ export function ConnectorsPanel({ userId, onSignIn }: ConnectorsPanelProps) {
         )}
       </section>
 
-      <section className="rounded-2xl border border-neutral-200 bg-white p-5">
+      <section className="rounded-2xl border-0 bg-white p-5">
         <div className="flex items-start gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-600">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-700">
             <Plug size={17} />
           </div>
           <div>
@@ -726,7 +724,7 @@ function OAuthClientForm({
     <section
       ref={sectionRef}
       aria-label={`OAuth app for ${serverName}`}
-      className="scroll-mt-6 rounded-2xl border border-neutral-200 bg-white p-5"
+      className="scroll-mt-6 rounded-2xl border-0 bg-white p-5"
     >
       <h3 className="text-[14px] font-semibold text-neutral-900">
         Use your own OAuth app for {serverName}

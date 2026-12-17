@@ -107,6 +107,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
     "all" | "connected" | "unconnected"
   >("all");
   const [isAddMenuOpen, setIsAddMenuOpen] = useState(false);
+  const [vaultAlertDismissed, setVaultAlertDismissed] = useState(false);
 
   const {
     baseUrls,
@@ -1070,7 +1071,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                 </button>
               </div>
             )}
-            {unavailableProviders.length > 0 && (
+            {unavailableProviders.length > 0 && !vaultAlertDismissed && (
               <div
                 role="alert"
                 className="inline-flex w-fit max-w-full items-center gap-2.5 self-start rounded-xl border border-neutral-200 bg-neutral-50 px-3.5 py-2 text-[12.5px] leading-snug text-neutral-600"
@@ -1084,6 +1085,14 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                   {unavailableProviders.map((id) => PROVIDER_CATALOG[id].name).join(", ")}. Re-enter
                   and save those keys to restore access.
                 </span>
+                <button
+                  type="button"
+                  onClick={() => setVaultAlertDismissed(true)}
+                  aria-label="Dismiss key attention notice"
+                  className="ml-1 inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-neutral-400 transition-colors hover:bg-neutral-200/60 hover:text-neutral-900"
+                >
+                  <X size={13} />
+                </button>
               </div>
             )}
 

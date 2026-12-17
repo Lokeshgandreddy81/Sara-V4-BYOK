@@ -700,7 +700,10 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                 >
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-neutral-900 text-white">
+                      <div
+                        style={{ backgroundColor: "#171717", color: "#ffffff" }}
+                        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg"
+                      >
                         {getSkillIcon(skill.name, 14)}
                       </div>
                       <div className="min-w-0">
@@ -715,9 +718,11 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                     </div>
 
                     <div className="flex items-center justify-self-end gap-4 whitespace-nowrap">
-                      <span className="hidden text-[12px] text-neutral-500 sm:inline sm:text-[12.5px]">
-                        {isAdded ? "Added" : "Available"}
-                      </span>
+                      {!isAdded && (
+                        <span className="hidden text-[12px] text-neutral-500 sm:inline sm:text-[12.5px]">
+                          Available
+                        </span>
+                      )}
                       <button
                         type="button"
                         onClick={async (e) => {
@@ -811,7 +816,10 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
               >
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-neutral-900 text-white">
+                    <div
+                      style={{ backgroundColor: "#171717", color: "#ffffff" }}
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg"
+                    >
                       {getSkillIcon(skill.name, 14)}
                     </div>
                     <div className="min-w-0">

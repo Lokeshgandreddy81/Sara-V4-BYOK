@@ -143,8 +143,8 @@ export function CatalogLogo({ id, name, category = "", size = 32 }: CatalogLogoP
     return (
       <span
         aria-hidden="true"
-        style={{ width: size, height: size }}
-        className="inline-flex shrink-0 items-center justify-center rounded-xl border border-neutral-200 bg-white"
+        style={{ width: size, height: size, backgroundColor: "#ffffff" }}
+        className="inline-flex shrink-0 items-center justify-center rounded-xl border border-black/10 shadow-2xs"
       >
         <svg
           width={iconSize}
@@ -165,12 +165,12 @@ export function CatalogLogo({ id, name, category = "", size = 32 }: CatalogLogoP
     CATEGORY_FALLBACK.find((r) => r.match.test(category));
 
   const Icon = matched?.icon ?? Cpu;
-  const tone = matched?.tone ?? "bg-neutral-100 text-neutral-700 border border-neutral-200";
+  const tone = matched?.tone ?? "bg-neutral-800 text-white";
 
   return (
     <span
       aria-hidden="true"
-      style={{ width: size, height: size }}
+      style={{ width: size, height: size, color: "#ffffff" }}
       className={`inline-flex shrink-0 items-center justify-center rounded-xl ${tone}`}
     >
       <Icon size={iconSize} strokeWidth={1.9} />
