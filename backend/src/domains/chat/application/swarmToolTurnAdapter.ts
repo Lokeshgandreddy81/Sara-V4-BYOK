@@ -70,6 +70,76 @@ export function isPlainRecord(value: unknown): value is Record<string, unknown> 
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
+/** An image the user attached to the turn, as base64. */
+export interface ToolLoopImage {
+  mimeType: string;
+  base64Data: string;
+}
+
+/**
+ * Images ride in the tool loop as Anthropic-shaped `image` blocks; each adapter converts them to
+ * its provider's format. Returns the image, or null for any other block.
+ */
+export function readImageBlock(
+  block: Record<string, unknown>
+): { mimeType: string; data: string } | null {
+  if (block["type"] !== "image" || !isPlainRecord(block["source"])) return null;
+  const source = block["source"];
+  if (source["type"] !== "base64") return null;
+  const mimeType = source["media_type"];
+  const data = source["data"];
+  if (typeof mimeType !== "string" || typeof data !== "string" || !data) return null;
+  return { mimeType, data };
+}
+
+/** Puts the turn's images on the latest user message, after its text. */
+export function attachImagesToLastUserMessage<T extends { role: string; content: unknown }>(
+  messages: readonly T[],
+  images: readonly ToolLoopImage[]
+): Array<T | { role: T["role"]; content: Array<Record<string, unknown>> }> {
+  if (images.length === 0) return [...messages];
+  const lastUser = messages.map((message) => message.role).lastIndexOf("user");
+  if (lastUser < 0) return [...messages];
+  return messages.map((message, index) => {
+    if (index !== lastUser) return message;
+    const text =
+      typeof message.content === "string" && message.content.trim()
+        ? message.content
+        : "Please look at the attached image(s).";
+    return {
+      role: message.role,
+      content: [
+        { type: "text", text },
+        ...images.map((image) => ({
+          type: "image",
+          source: { type: "base64", media_type: image.mimeType, data: image.base64Data },
+        })),
+      ],
+    };
+  });
+}
+
+/**
+ * The same messages with image data replaced by a note. Sub-agents get history this way: they
+ * may run on models without vision, and the base64 would crowd their context.
+ */
+export function withoutImageData<T extends { role: string; content: unknown }>(
+  messages: readonly T[]
+): T[] {
+  return messages.map((message) => {
+    if (!Array.isArray(message.content)) return message;
+    let changed = false;
+    const content = (message.content as unknown[]).map((block) => {
+      if (isPlainRecord(block) && readImageBlock(block)) {
+        changed = true;
+        return { type: "text", text: "[An image the user attached; ask the lead to describe it.]" };
+      }
+      return block;
+    });
+    return changed ? { ...message, content } : message;
+  });
+}
+
 /** Parse tool call JSON arguments safely, flagging malformed JSON or non-object values. */
 export function parseSwarmToolArguments(rawArguments: string): {
   input: Record<string, unknown>;
