@@ -398,6 +398,16 @@ function parseStreamSources(raw: unknown): ChatSource[] {
 const PERSISTENCE_TIMEOUT_MS = 15_000;
 const STREAM_EVENT_IDLE_TIMEOUT_MS = 90_000;
 const RECONNECT_CONNECT_TIMEOUT_MS = 15_000;
+/** Longest wait for the chat stream's response headers (they precede any model work). */
+const STREAM_FIRST_RESPONSE_TIMEOUT_MS = 45_000;
+const RECONNECT_TIMEOUT_MESSAGE = "Reconnect timed out while waiting for server response.";
+
+export class StreamFirstResponseTimeoutError extends Error {
+  constructor() {
+    super("Sara's server didn't respond. Check your connection and try again.");
+    this.name = "StreamFirstResponseTimeoutError";
+  }
+}
 const NON_RETRYABLE_RECONNECT_STATUSES = new Set([400, 401, 403, 404, 410]);
 
 function sleepWithAbortSignal(ms: number, signal: AbortSignal): Promise<void> {
@@ -464,7 +474,7 @@ export async function fetchWithBoundedConnectTimeout(
   } catch (err) {
     connect.onError();
     if (connect.didTimeout()) {
-      throw new Error("Reconnect timed out while waiting for server response.");
+      throw new Error(RECONNECT_TIMEOUT_MESSAGE);
     }
     throw err;
   }
@@ -1444,9 +1454,22 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
     let response!: Response;
     for (let attempt = 0; attempt <= MAX_STREAM_RETRIES; attempt += 1) {
       try {
-        response = user
-          ? await authenticatedChatFetch("/api/chat/stream", requestInit, user.uid)
-          : await fetch("/api/chat/stream", requestInit);
+        // The server sends SSE headers before any model work, so a request that
+        // has no response after STREAM_FIRST_RESPONSE_TIMEOUT_MS is hung: fail it
+        // with a clear message instead of leaving the spinner up for minutes.
+        response = await fetchWithBoundedConnectTimeout(
+          (signal) =>
+            user
+              ? authenticatedChatFetch("/api/chat/stream", { ...requestInit, signal }, user.uid)
+              : fetch("/api/chat/stream", { ...requestInit, signal }),
+          controller.signal,
+          STREAM_FIRST_RESPONSE_TIMEOUT_MS
+        ).catch((error: unknown) => {
+          if (error instanceof Error && error.message === RECONNECT_TIMEOUT_MESSAGE) {
+            throw new StreamFirstResponseTimeoutError();
+          }
+          throw error;
+        });
         if (
           TRANSIENT_STATUSES.has(response.status) &&
           attempt < MAX_STREAM_RETRIES &&
@@ -1466,6 +1489,11 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
         break;
       } catch (fetchErr: unknown) {
         if (fetchErr instanceof Error && fetchErr.name === "AbortError") {
+          throw fetchErr;
+        }
+        // Re-sending the POST could start a second run on a server that is still
+        // working on the first, so a hung request is reported, not retried.
+        if (fetchErr instanceof StreamFirstResponseTimeoutError) {
           throw fetchErr;
         }
         if (attempt < MAX_STREAM_RETRIES && !controller.signal.aborted) {
