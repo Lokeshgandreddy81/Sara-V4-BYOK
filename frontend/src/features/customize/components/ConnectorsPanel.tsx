@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { CatalogLogo } from "./CatalogLogo";
 import { ExternalLink, Globe, KeyRound, Plug, RefreshCw, Search, Trash2 } from "lucide-react";
 import {
   CONNECTOR_CATALOG,
@@ -245,9 +246,12 @@ function CatalogCard({
   return (
     <div className="flex flex-col rounded-2xl border border-neutral-200 bg-white p-4">
       <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <div className="text-[13.5px] font-semibold text-neutral-900">{connector.name}</div>
-          <div className="mt-0.5 text-[11px] text-neutral-400">{connector.category}</div>
+        <div className="flex min-w-0 items-start gap-2.5">
+          <CatalogLogo id={connector.id} name={connector.name} />
+          <div className="min-w-0">
+            <div className="text-[13.5px] font-semibold text-neutral-900">{connector.name}</div>
+            <div className="mt-0.5 text-[11px] text-neutral-400">{connector.category}</div>
+          </div>
         </div>
         <span className={pillClass}>
           {connector.ownOAuthClient ? "Your OAuth app" : AUTH_LABEL[connector.auth]}
