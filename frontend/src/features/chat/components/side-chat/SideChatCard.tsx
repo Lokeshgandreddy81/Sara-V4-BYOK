@@ -75,11 +75,7 @@ export function SideChatCard({
           <span className="tabular-nums">
             {turnCount} {turnCount === 1 ? "turn" : "turns"}
           </span>
-          {open ? (
-            <ChevronDown size={15} aria-hidden />
-          ) : (
-            <ChevronRight size={15} aria-hidden />
-          )}
+          {open ? <ChevronDown size={15} aria-hidden /> : <ChevronRight size={15} aria-hidden />}
         </div>
       </button>
 
@@ -105,7 +101,9 @@ export function SideChatCard({
                 >
                   <div className="mb-1 flex items-center justify-between gap-2 text-[11px] uppercase tracking-wide text-[var(--text-weak,#666)]">
                     <span>{turn.role === "user" ? "Side question" : "Clarification"}</span>
-                    {turn.stopped && <span className="rounded-full border px-1.5 py-0.5">Stopped</span>}
+                    {turn.stopped && (
+                      <span className="rounded-full border px-1.5 py-0.5">Stopped</span>
+                    )}
                     {turn.error && <span className="rounded-full border px-1.5 py-0.5">Error</span>}
                   </div>
                   <p className="whitespace-pre-wrap leading-relaxed">{turn.text}</p>
@@ -114,8 +112,10 @@ export function SideChatCard({
             </div>
           ) : (
             <p className="text-xs text-[var(--text-weak,#5c5c5c)]">
-              Context snapshot projected from <span className="tabular-nums">{metadata.projectedMessageCount}</span> recent{" "}
-              {metadata.projectedMessageCount === 1 ? "message" : "messages"} without modifying active session state.
+              Context snapshot projected from{" "}
+              <span className="tabular-nums">{metadata.projectedMessageCount}</span> recent{" "}
+              {metadata.projectedMessageCount === 1 ? "message" : "messages"} without modifying
+              active session state.
             </p>
           )}
         </div>

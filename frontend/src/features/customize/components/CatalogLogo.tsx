@@ -101,22 +101,74 @@ type LucideIcon = typeof Globe;
 
 const ICON_RULES: Array<{ match: RegExp; icon: LucideIcon; tone: string }> = [
   { match: /github|gitlab|bitbucket|git/i, icon: GitBranch, tone: "bg-neutral-900 text-white" },
-  { match: /vercel|netlify|cloudflare|render|aws|gcp|azure|cloud/i, icon: Cloud, tone: "bg-sky-600 text-white" },
-  { match: /sentry|datadog|semgrep|snyk|security|auth/i, icon: Shield, tone: "bg-purple-700 text-white" },
-  { match: /postgres|mysql|sqlite|mongo|redis|supabase|neon|snowflake|bigquery|data/i, icon: Database, tone: "bg-emerald-700 text-white" },
+  {
+    match: /vercel|netlify|cloudflare|render|aws|gcp|azure|cloud/i,
+    icon: Cloud,
+    tone: "bg-sky-600 text-white",
+  },
+  {
+    match: /sentry|datadog|semgrep|snyk|security|auth/i,
+    icon: Shield,
+    tone: "bg-purple-700 text-white",
+  },
+  {
+    match: /postgres|mysql|sqlite|mongo|redis|supabase|neon|snowflake|bigquery|data/i,
+    icon: Database,
+    tone: "bg-emerald-700 text-white",
+  },
   { match: /gmail|mail|resend|sendgrid|postmark/i, icon: Mail, tone: "bg-red-600 text-white" },
-  { match: /slack|discord|gchat|google-chat|intercom|zendesk|chat/i, icon: MessageSquare, tone: "bg-indigo-600 text-white" },
-  { match: /gdrive|google-drive|dropbox|box|drive/i, icon: HardDrive, tone: "bg-blue-600 text-white" },
-  { match: /gdocs|google-docs|notion|confluence|wiki|docs|context7|deepwiki/i, icon: BookOpen, tone: "bg-neutral-800 text-white" },
-  { match: /gsheets|google-sheets|airtable|excel|sheet/i, icon: FileSpreadsheet, tone: "bg-emerald-600 text-white" },
+  {
+    match: /slack|discord|gchat|google-chat|intercom|zendesk|chat/i,
+    icon: MessageSquare,
+    tone: "bg-indigo-600 text-white",
+  },
+  {
+    match: /gdrive|google-drive|dropbox|box|drive/i,
+    icon: HardDrive,
+    tone: "bg-blue-600 text-white",
+  },
+  {
+    match: /gdocs|google-docs|notion|confluence|wiki|docs|context7|deepwiki/i,
+    icon: BookOpen,
+    tone: "bg-neutral-800 text-white",
+  },
+  {
+    match: /gsheets|google-sheets|airtable|excel|sheet/i,
+    icon: FileSpreadsheet,
+    tone: "bg-emerald-600 text-white",
+  },
   { match: /gslides|google-slides|slide/i, icon: Presentation, tone: "bg-amber-500 text-white" },
-  { match: /gcalendar|google-calendar|cal|schedule/i, icon: Calendar, tone: "bg-blue-600 text-white" },
-  { match: /linear|jira|asana|monday|trello|clickup|gtasks|google-tasks|project/i, icon: FolderKanban, tone: "bg-indigo-600 text-white" },
+  {
+    match: /gcalendar|google-calendar|cal|schedule/i,
+    icon: Calendar,
+    tone: "bg-blue-600 text-white",
+  },
+  {
+    match: /linear|jira|asana|monday|trello|clickup|gtasks|google-tasks|project/i,
+    icon: FolderKanban,
+    tone: "bg-indigo-600 text-white",
+  },
   { match: /figma|canva|design|ui/i, icon: Palette, tone: "bg-rose-500 text-white" },
-  { match: /stripe|shopify|paypal|square|payment|commerce/i, icon: CreditCard, tone: "bg-indigo-600 text-white" },
-  { match: /posthog|mixpanel|amplitude|analytics|hubspot|salesforce|crm/i, icon: BarChart3, tone: "bg-orange-600 text-white" },
-  { match: /hugging|openai|anthropic|gemini|ai|ml/i, icon: Sparkles, tone: "bg-violet-600 text-white" },
-  { match: /terminal|cli|shell|docker|kubernetes/i, icon: Terminal, tone: "bg-neutral-800 text-white" },
+  {
+    match: /stripe|shopify|paypal|square|payment|commerce/i,
+    icon: CreditCard,
+    tone: "bg-indigo-600 text-white",
+  },
+  {
+    match: /posthog|mixpanel|amplitude|analytics|hubspot|salesforce|crm/i,
+    icon: BarChart3,
+    tone: "bg-orange-600 text-white",
+  },
+  {
+    match: /hugging|openai|anthropic|gemini|ai|ml/i,
+    icon: Sparkles,
+    tone: "bg-violet-600 text-white",
+  },
+  {
+    match: /terminal|cli|shell|docker|kubernetes/i,
+    icon: Terminal,
+    tone: "bg-neutral-800 text-white",
+  },
   { match: /code|dev|api/i, icon: Code2, tone: "bg-neutral-900 text-white" },
 ];
 

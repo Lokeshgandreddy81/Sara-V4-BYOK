@@ -17,10 +17,7 @@ export const SideChatTurnSchema = z
     id: z.string().trim().min(1).max(160),
     role: SideChatRoleSchema,
     text: z.string().max(40_000),
-    quotes: z
-      .array(z.string().max(SIDE_CHAT_QUOTE_MAX_CHARS))
-      .max(SIDE_CHAT_QUOTES_MAX)
-      .optional(),
+    quotes: z.array(z.string().max(SIDE_CHAT_QUOTE_MAX_CHARS)).max(SIDE_CHAT_QUOTES_MAX).optional(),
     anchorMessageId: z.string().trim().min(1).max(160).optional(),
     anchorPassage: z.string().max(SIDE_CHAT_QUOTE_MAX_CHARS).optional(),
     status: SideChatTurnStatusSchema.optional(),
@@ -37,10 +34,7 @@ export const SideChatSlashCommandPayloadSchema = z
     mode: z.literal("side"),
     question: z.string().max(SIDE_CHAT_QUESTION_MAX_CHARS),
     rawInput: z.string().max(SIDE_CHAT_QUESTION_MAX_CHARS + 64),
-    quotes: z
-      .array(z.string().max(SIDE_CHAT_QUOTE_MAX_CHARS))
-      .max(SIDE_CHAT_QUOTES_MAX)
-      .optional(),
+    quotes: z.array(z.string().max(SIDE_CHAT_QUOTE_MAX_CHARS)).max(SIDE_CHAT_QUOTES_MAX).optional(),
     anchorMessageId: z.string().trim().min(1).max(160).optional(),
     anchorPassage: z.string().max(SIDE_CHAT_QUOTE_MAX_CHARS).optional(),
   })

@@ -1693,10 +1693,13 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                       )}
                       {message.teachingPractice?.activeProblem &&
                         !message.isStreaming &&
-                        introducesActiveProblem(messages, messageIndex) && (
+                        // Shown where the problem first appears, and again under the latest
+                        // reply while it is still open, so every attempt can use the card.
+                        (introducesActiveProblem(messages, messageIndex) ||
+                          message.id === lastAssistantMessageId) && (
                           <div className="mt-3" data-testid="practice-active-problem">
                             <PracticeProblemCard
-                              key={message.teachingPractice.activeProblem.id}
+                              key={`${message.teachingPractice.activeProblem.id}-${message.id}`}
                               card={{
                                 kind: "problem",
                                 id: message.teachingPractice.activeProblem.id,

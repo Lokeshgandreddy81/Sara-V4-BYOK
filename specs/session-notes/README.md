@@ -9,6 +9,7 @@
 ## 1. Architecture Overview
 
 When a user invokes `/notes [topic]` in Sara's chat composer:
+
 1. **Note Document Model & Storage** manages structured markdown session notes (`id`, `conversationId`, `title`, `content`, `highlights`, `updatedAt`) with atomic persistence.
 2. **Markdown & Highlighting Engine** parses/formats structured note sections, key takeaways, and concept highlights from `learnharness/plugins/session-notes/src/markdown.ts` and `highlighting.ts`.
 3. **Slash Command & Tool Integration** wires `/notes` into `slashCommands.ts` and `chat.service.ts` with `upsert_session_note` and `append_note_highlight` tools.
@@ -19,6 +20,7 @@ When a user invokes `/notes [topic]` in Sara's chat composer:
 ## 2. Parallel Task Decomposition (Atomic, Disjoint Scopes)
 
 ### Wave 1 — Contracts & Markdown/Highlighting Core (Run in Parallel)
+
 - **`T1` — Session Notes Contracts & Schemas**
   - **Scope:** `packages/contracts/src/types/sessionNotes.ts`, `packages/contracts/src/schemas/sessionNotes.ts`, `packages/contracts/src/schemas/sessionNotes.test.ts`, `packages/contracts/src/browser.ts`, `packages/contracts/src/schemas/index.ts`
   - **Work:** Define `SessionNote`, `NoteHighlight`, `UpsertSessionNoteInput`, `AppendNoteHighlightInput`, `SessionNotesSlashCommandPayload`, `SessionNotesMetadata`, and add `"notes"` to `chatMode` + `notes` to `ConversationMessageMetadataSchema`.
@@ -30,6 +32,7 @@ When a user invokes `/notes [topic]` in Sara's chat composer:
   - **DoD:** Unit tests verify round-trip markdown formatting and highlight extraction.
 
 ### Wave 2 — Backend Store, Tools, Slash Integration & Frontend UI (Run in Parallel after `T1`)
+
 - **`T3` — Session Notes Store & Tools**
   - **Scope:** `backend/src/domains/chat/application/sessionNotesStore.ts`, `backend/src/domains/chat/application/sessionNotesTools.ts` (+ unit tests)
   - **Work:** Implement atomic per-conversation note CRUD (`documents.ts`/`storage.ts` semantics) and `upsert_session_note` + `append_note_highlight` tool handlers.
@@ -51,6 +54,7 @@ When a user invokes `/notes [topic]` in Sara's chat composer:
   - **DoD:** Component tests verify rendering, edit/save state, and highlight display.
 
 ### Wave 3 — Full-Stack Verification & Quality Gates (Sequential after Wave 2)
+
 - **`T7` — Full-Stack Verification**
   - **Scope:** Repo-wide verification (no feature edits)
   - **Work:** Run `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, `npm run check:feature-boundaries`, `npm run check:backend-domain-boundaries`.

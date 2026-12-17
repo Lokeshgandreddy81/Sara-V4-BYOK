@@ -386,7 +386,6 @@ describe("slashCommands & teaching/practice/flashcards turn resolution", () => {
   });
 });
 
-
 describe("/side slash command integration & isolation", () => {
   it("parses /side [question] slash commands", () => {
     const parsed = parseSideSlashCommand("/side Why does this recurrence run in O(n)?");

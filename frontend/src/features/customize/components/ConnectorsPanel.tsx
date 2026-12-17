@@ -247,7 +247,12 @@ function CatalogCard({
     <section className="w-full rounded-2xl bg-white transition-colors hover:bg-neutral-50/50">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
         <div className="flex min-w-0 items-center gap-3">
-          <CatalogLogo id={connector.id} name={connector.name} category={connector.category} size={24} />
+          <CatalogLogo
+            id={connector.id}
+            name={connector.name}
+            category={connector.category}
+            size={24}
+          />
           <div className="min-w-0">
             <div className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px]">
               {connector.name}

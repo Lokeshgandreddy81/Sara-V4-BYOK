@@ -730,10 +730,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                           if (isAdded) return;
                           const requestUserId = userId;
                           try {
-                            const copy = await addDirectorySkillToLibrary(
-                              skill.id,
-                              requestUserId
-                            );
+                            const copy = await addDirectorySkillToLibrary(skill.id, requestUserId);
                             if (!isCurrentUser(requestUserId)) return;
                             setSkills((prev) => [copy, ...prev]);
                           } catch (err) {

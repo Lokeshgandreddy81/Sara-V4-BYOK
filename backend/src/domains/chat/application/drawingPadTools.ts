@@ -147,18 +147,30 @@ export function acceptedPoseKeys(messages: readonly unknown[]): string[] {
   const poses: string[] = [];
   messages.forEach((value, index) => {
     const message = asRecord(value);
-    if (!message || message.role !== "assistant" || typeof message.id !== "string" || !Array.isArray(message.content)) {
+    if (
+      !message ||
+      message.role !== "assistant" ||
+      typeof message.id !== "string" ||
+      !Array.isArray(message.content)
+    ) {
       return;
     }
     const messageId = message.id;
     message.content.forEach((partValue: unknown, contentIndex: number) => {
       const part = asRecord(partValue);
-      if (!part || part.type !== "toolCall" || typeof part.id !== "string" || typeof part.name !== "string") {
+      if (
+        !part ||
+        part.type !== "toolCall" ||
+        typeof part.id !== "string" ||
+        typeof part.name !== "string"
+      ) {
         return;
       }
       const ack = results.get(JSON.stringify([part.id, part.name]));
       if (!ack || ack.index <= index || (!ack.native && !ack.custom)) return;
-      poses.push(occurrenceKey({ messageId, contentIndex, toolCallId: part.id, toolName: part.name }));
+      poses.push(
+        occurrenceKey({ messageId, contentIndex, toolCallId: part.id, toolName: part.name })
+      );
     });
   });
   return poses;
@@ -281,7 +293,8 @@ export function getDrawingPadToolDefinitions(): DrawingPadAnthropicToolDefinitio
           topic: { type: "string", description: "Optional topic tag." },
           referenceSvg: {
             type: "string",
-            description: "Optional starter or reference SVG markup displayed beneath the ink layer.",
+            description:
+              "Optional starter or reference SVG markup displayed beneath the ink layer.",
           },
           referenceWidth: {
             type: "number",
@@ -293,7 +306,8 @@ export function getDrawingPadToolDefinitions(): DrawingPadAnthropicToolDefinitio
           },
           expectedConcepts: {
             type: "array",
-            description: "Key visual elements or relationships to check when reviewing the drawing.",
+            description:
+              "Key visual elements or relationships to check when reviewing the drawing.",
             items: { type: "string" },
           },
         },

@@ -57,10 +57,10 @@ test("RoadmapTopicInspector removes notes and proof-of-work and renders topic ov
   assert.doesNotMatch(markup, /Proof of work/);
   assert.doesNotMatch(markup, /roadmap-topic-proof-input/);
 
-  // Overview + Free Resources + Ask Sara must render
+  // The Ask Sara block was removed on purpose (f7ef83ee); overview + Free Resources render
+  assert.doesNotMatch(markup, /data-testid="roadmap-topic-tutor"/);
   assert.match(markup, /data-testid="roadmap-topic-overview"/);
   assert.match(markup, /strict ACID compliance and rich indexing/);
-  assert.match(markup, /data-testid="roadmap-topic-tutor"/);
   assert.match(markup, /data-testid="roadmap-free-resources"/);
   assert.match(markup, />Free Resources</);
   assert.match(markup, />Roadmap</);

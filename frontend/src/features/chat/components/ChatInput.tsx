@@ -243,6 +243,8 @@ interface ChatInputProps {
   notesMetadata?: SessionNotesMetadata | undefined;
   drawMetadata?: DrawingPadMetadata | undefined;
   onExitTeachingPracticeMode?: (() => void) | undefined;
+  /** /practice after a conclusion: request the next problem. */
+  onNextPracticeProblem?: (() => void) | undefined;
   onExitFlashcardsMode?: (() => void) | undefined;
   onExitCodingMode?: (() => void) | undefined;
   onExitNotesMode?: (() => void) | undefined;
@@ -403,6 +405,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   notesMetadata,
   drawMetadata,
   onExitTeachingPracticeMode,
+  onNextPracticeProblem,
   onExitFlashcardsMode,
   onExitCodingMode,
   onExitNotesMode,
@@ -2668,6 +2671,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                           : flashcardsMetadata
                             ? onExitFlashcardsMode
                             : onExitTeachingPracticeMode
+                  }
+                  onNextProblem={
+                    !drawMetadata && !notesMetadata && !codingMetadata && !flashcardsMetadata
+                      ? onNextPracticeProblem
+                      : undefined
                   }
                 />
               </div>

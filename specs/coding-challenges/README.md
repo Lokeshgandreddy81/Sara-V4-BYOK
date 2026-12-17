@@ -9,6 +9,7 @@
 ## 1. Architecture Overview
 
 When a user invokes `/coding [topic]` in Sara's chat composer:
+
 1. **Challenge Contract & Problem Posing** defines a structured coding challenge (`title`, `prompt`, `language`, `starterCode`, `testCases`, `hints`, `referenceSolution`) without leaking `referenceSolution` before submission/reveal.
 2. **Isolated Test Runner & Grading Engine** executes user code against public & hidden test cases with timeout/memory guards, producing structured `TestCaseResult[]` and `Diagnostic[]` (line/column/message).
 3. **Slash Command & Tool Integration** wires `/coding` into `slashCommands.ts` and `chat.service.ts` with `pose_coding_challenge` and `grade_coding_submission` tools.
@@ -19,6 +20,7 @@ When a user invokes `/coding [topic]` in Sara's chat composer:
 ## 2. Parallel Task Decomposition (Atomic, Disjoint Scopes)
 
 ### Wave 1 — Contracts & Safe Runner Core (Run in Parallel)
+
 - **`T1` — Coding Challenge Contracts & Schemas**
   - **Scope:** `packages/contracts/src/types/codingChallenges.ts`, `packages/contracts/src/schemas/codingChallenges.ts`, `packages/contracts/src/schemas/codingChallenges.test.ts`, `packages/contracts/src/browser.ts`, `packages/contracts/src/schemas/index.ts`
   - **Work:** Port `CodingChallenge`, `CodingTestCase`, `CodingSubmission`, `CodingTestResult`, `CodingDiagnostic`, `CodingGradeResult`, and `/coding` slash command metadata schemas from `../learnharness/plugins/coding-questions/src/contract.ts`.
@@ -30,6 +32,7 @@ When a user invokes `/coding [topic]` in Sara's chat composer:
   - **DoD:** Unit tests verify passing/failing assertions, runtime errors, and timeout handling.
 
 ### Wave 2 — Backend Tools, Slash Integration & Frontend UI (Run in Parallel after `T1`)
+
 - **`T3` — Coding Challenge Store & Tools**
   - **Scope:** `backend/src/domains/chat/application/codingChallengesTools.ts` (+ unit tests)
   - **Work:** Implement `pose_coding_challenge` (stores `referenceSolution` server-side, returns sanitized challenge) and `grade_coding_submission` (runs `codingRunner.ts`, returns structured grade + diagnostics).
@@ -51,6 +54,7 @@ When a user invokes `/coding [topic]` in Sara's chat composer:
   - **DoD:** Component tests verify hint disclosure, code editing, test result rendering, and solution reveal gating.
 
 ### Wave 3 — Full-Stack Verification & Quality Gates (Sequential after Wave 2)
+
 - **`T7` — Full-Stack Verification**
   - **Scope:** Repo-wide verification (no feature edits)
   - **Work:** Run `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, `npm run check:feature-boundaries`, `npm run check:backend-domain-boundaries`.

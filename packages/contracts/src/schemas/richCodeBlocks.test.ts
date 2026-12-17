@@ -60,13 +60,11 @@ describe("richCodeBlocks contracts & schemas", () => {
   });
 
   it("parses strict family toggle changes", () => {
-    assert.deepEqual(
-      parseRichCodeBlockChange({ family: "technicalDiagrams", enabled: true }),
-      { family: "technicalDiagrams", enabled: true }
-    );
-    assert.throws(() =>
-      parseRichCodeBlockChange({ family: "unknown", enabled: true })
-    );
+    assert.deepEqual(parseRichCodeBlockChange({ family: "technicalDiagrams", enabled: true }), {
+      family: "technicalDiagrams",
+      enabled: true,
+    });
+    assert.throws(() => parseRichCodeBlockChange({ family: "unknown", enabled: true }));
     assert.throws(() =>
       parseRichCodeBlockChange({ family: "technicalDiagrams", enabled: true, extra: 1 })
     );
@@ -103,7 +101,9 @@ describe("richCodeBlocks contracts & schemas", () => {
     assert.throws(() =>
       checkRichCodeBlockSource("smiles", "C".repeat(RICH_CODE_BLOCK_SOURCE_LIMITS.smiles + 1))
     );
-    assert.doesNotThrow(() => checkRichCodeBlockSource("tikz", "\\begin{document}x\\end{document}"));
+    assert.doesNotThrow(() =>
+      checkRichCodeBlockSource("tikz", "\\begin{document}x\\end{document}")
+    );
     assert.throws(() => checkRichCodeBlockSvgSize("a".repeat(RICH_CODE_BLOCK_SVG_LIMIT + 1)));
     assert.doesNotThrow(() => checkRichCodeBlockSvgSize("<svg></svg>"));
   });

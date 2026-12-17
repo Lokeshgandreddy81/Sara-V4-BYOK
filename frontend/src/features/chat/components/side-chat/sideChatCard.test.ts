@@ -58,9 +58,7 @@ describe("SideChatCard", () => {
     );
 
     assert.ok(html.includes('aria-expanded="true"'));
-    assert.ok(
-      html.includes("Dynamic programming reuses solutions to overlapping subproblems.")
-    );
+    assert.ok(html.includes("Dynamic programming reuses solutions to overlapping subproblems."));
     assert.ok(html.includes("the same smaller subproblem is solved repeatedly."));
     assert.ok(html.includes('data-role="user"'));
     assert.ok(html.includes('data-role="assistant"'));

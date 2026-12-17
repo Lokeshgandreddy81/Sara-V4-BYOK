@@ -6326,6 +6326,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           notesMetadata={composerModeMetadata.notes}
                           drawMetadata={composerModeMetadata.draw}
                           onExitTeachingPracticeMode={handleExitTeachingPracticeMode}
+                          onNextPracticeProblem={() =>
+                            void handleSendMessage("Next problem", selectedModel, selectedEffort)
+                          }
                           onExitFlashcardsMode={handleExitTeachingPracticeMode}
                           onExitCodingMode={handleExitTeachingPracticeMode}
                           onExitNotesMode={handleExitTeachingPracticeMode}

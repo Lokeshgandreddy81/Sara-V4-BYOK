@@ -16,6 +16,8 @@ export interface TeachingPracticeModePillProps {
     | SessionNotesMetadata
     | DrawingPadMetadata;
   onExit?: (() => void) | undefined;
+  /** /practice, after a conclusion: ask for the next problem (LearnHarness's "Next problem"). */
+  onNextProblem?: (() => void) | undefined;
 }
 
 /**
@@ -26,6 +28,7 @@ export interface TeachingPracticeModePillProps {
 export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> = ({
   metadata,
   onExit,
+  onNextProblem,
 }) => {
   if (metadata.mode === "default") {
     return null;
@@ -158,14 +161,24 @@ export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> =
             {dueCount} due
           </span>
         )}
-        {showPausedBadge && (
-          <span
-            data-testid="practice-paused-badge"
-            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-muted,#737373)]"
-          >
-            Paused — Next Problem
-          </span>
-        )}
+        {showPausedBadge &&
+          (onNextProblem ? (
+            <button
+              type="button"
+              data-testid="next-problem-button"
+              onClick={onNextProblem}
+              className="cursor-pointer rounded-full border-0 bg-[var(--text-strong,#161616)] px-2.5 py-0.5 text-[11px] font-medium text-white hover:opacity-90"
+            >
+              Next problem
+            </button>
+          ) : (
+            <span
+              data-testid="practice-paused-badge"
+              className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-muted,#737373)]"
+            >
+              Paused — Next Problem
+            </span>
+          ))}
         {onExit && (
           <button
             type="button"

@@ -153,4 +153,16 @@ describe("TeachingPracticeModePill & slash command autocomplete", () => {
     assert.ok(notesHtml.includes("2 highlights"));
     assert.ok(notesHtml.includes('data-testid="teaching-practice-mode-exit"'));
   });
+
+  it("offers Next problem after a practice conclusion", () => {
+    const metadata = { mode: "practice" as const, concludePaused: true };
+    const withAction = renderToStaticMarkup(
+      React.createElement(TeachingPracticeModePill, { metadata, onNextProblem: () => undefined })
+    );
+    assert.ok(withAction.includes('data-testid="next-problem-button"'));
+    const withoutAction = renderToStaticMarkup(
+      React.createElement(TeachingPracticeModePill, { metadata })
+    );
+    assert.ok(withoutAction.includes('data-testid="practice-paused-badge"'));
+  });
 });
