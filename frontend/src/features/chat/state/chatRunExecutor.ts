@@ -100,6 +100,8 @@ export interface ChatRunExecutionRequest extends ChatRunExecutionContext {
   questionAnswer?: QuestionAnswerSubmission;
   /** Structured attempt on the active /practice problem, formatted server-side. */
   practiceAttempt?: PracticeAttemptSubmission;
+  /** /coding: the learner just submitted code for this challenge (graded server-side). */
+  codingSubmission?: { challengeId: string };
   /** Sticky slash-command mode for this message; "default" leaves the mode (the pill's exit). */
   chatMode?: ChatRequest["chatMode"];
   teamPresetId?: string;
@@ -1394,6 +1396,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       ...(request.sideExchanges?.length ? { sideExchanges: request.sideExchanges } : {}),
       ...(request.questionAnswer ? { questionAnswer: request.questionAnswer } : {}),
       ...(request.practiceAttempt ? { practiceAttempt: request.practiceAttempt } : {}),
+      ...(request.codingSubmission ? { codingSubmission: request.codingSubmission } : {}),
       ...(request.chatMode ? { chatMode: request.chatMode } : {}),
       ...(isGoalDirective ? { goalMode: true } : {}),
       ...(teamPresetId ? { teamPresetId } : {}),

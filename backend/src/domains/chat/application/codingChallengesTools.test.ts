@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { CodingChallengeMetadataSchema } from "@charan-interiors/contracts";
 import {
   CODING_CHALLENGE_SYSTEM_PROMPT,
   CodingChallengeStore,
@@ -54,6 +55,14 @@ test("pose_coding_challenge hides referenceSolution and hidden test assertions u
   assert.equal(posed.challenge.testCases[1]?.assertionCode, undefined);
   assert.doesNotMatch(posed.content, /a \+ b/);
   assert.doesNotMatch(posed.content, /referenceSolution/);
+
+  // Metadata sent to the client must also strip referenceSolution and hidden assertions
+  const meta = store.getActiveMetadataForConversation("conv-1");
+  const serializedMeta = JSON.stringify(meta);
+  assert.doesNotMatch(serializedMeta, /a \+ b/);
+  assert.doesNotMatch(serializedMeta, /referenceSolution/);
+  assert.doesNotMatch(serializedMeta, /assertEqual\(sum\(\[-2, 5\]\), 3\)/);
+  assert.equal(CodingChallengeMetadataSchema.safeParse(meta).success, true);
 
   // Failing submission keeps referenceSolution hidden and masks hidden test error details
   const failed = await executeCodingChallengeTool(
@@ -121,4 +130,50 @@ test("grade_coding_submission supports explicit revealSolution on failing attemp
   assert.equal(revealed.grade?.passed, false);
   assert.equal(revealed.grade?.solutionRevealed, true);
   assert.match(revealed.grade?.referenceSolution ?? "", /n \* 2/);
+});
+
+test("exportConversationSnapshot and restoreConversationSnapshot survive a restart without clobbering others", async () => {
+  const storeA = new CodingChallengeStore();
+  await executeCodingChallengeTool(
+    "pose_coding_challenge",
+    {
+      id: "chal-a",
+      title: "Challenge A",
+      prompt: "Return x + 1",
+      language: "javascript",
+      testCases: [
+        { id: "p1", name: "public", assertionCode: "assertEqual(f(1), 2);" },
+        { id: "h1", name: "hidden", assertionCode: "assertEqual(f(9), 10);", hidden: true },
+      ],
+      hints: ["Add one"],
+      referenceSolution: "function f(x) { return x + 1; }",
+    },
+    { store: storeA, conversationId: "conv-a", ownerId: "u1" }
+  );
+
+  const snapshot = storeA.exportConversationSnapshot("u1", "conv-a");
+  assert.ok(snapshot);
+
+  const storeB = new CodingChallengeStore();
+  await executeCodingChallengeTool(
+    "pose_coding_challenge",
+    {
+      id: "chal-b",
+      title: "Other Challenge",
+      prompt: "Return x",
+      language: "javascript",
+      testCases: [{ id: "o1", name: "public", assertionCode: "assertEqual(f(1), 1);" }],
+      hints: [],
+      referenceSolution: "function f(x) { return x; }",
+    },
+    { store: storeB, conversationId: "conv-b", ownerId: "u2" }
+  );
+
+  storeB.restoreConversationSnapshot(snapshot);
+  assert.equal(storeB.getSanitizedChallenge("chal-b")?.title, "Other Challenge");
+  const restored = storeB.getRecord("chal-a");
+  assert.ok(restored);
+  assert.equal(restored.challenge.referenceSolution, "function f(x) { return x + 1; }");
+  assert.equal(restored.challenge.testCases[1]?.assertionCode, "assertEqual(f(9), 10);");
+  assert.equal(storeB.getSanitizedChallenge("chal-a")?.referenceSolution, undefined);
 });

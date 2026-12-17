@@ -7,3 +7,4 @@ export {
   resolveDisplayedSolution,
   type CodingChallengeCardProps,
 } from "./CodingChallengeCard";
+export { CodingChallengeSession, type CodingChallengeSessionProps } from "./CodingChallengeSession";

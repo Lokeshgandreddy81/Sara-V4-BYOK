@@ -3,6 +3,7 @@ import {
   GradeCodingSubmissionInputSchema,
   PoseCodingChallengeInputSchema,
   type CodingChallenge,
+  type CodingChallengeConversationSnapshot,
   type CodingChallengeMetadata,
   type CodingGradeResult,
   type CodingTestCase,
@@ -51,11 +52,14 @@ export const CODING_CHALLENGE_SYSTEM_PROMPT = [
 
 interface StoredChallengeRecord {
   challenge: CodingChallenge;
+  ownerId?: string | undefined;
+  conversationId?: string | undefined;
   attempts: number;
   passed: boolean;
   passedCount: number;
   totalCount: number;
   solutionRevealed: boolean;
+  lastGrade?: CodingGradeResult | undefined;
 }
 
 function sanitizeTestCase(tc: CodingTestCase, revealHidden: boolean): CodingTestCase {
@@ -78,9 +82,15 @@ export class CodingChallengeStore {
   private readonly records = new Map<string, StoredChallengeRecord>();
   private readonly latestByConversation = new Map<string, string>();
 
-  saveChallenge(challenge: CodingChallenge, conversationId?: string): SanitizedCodingChallenge {
+  saveChallenge(
+    challenge: CodingChallenge,
+    conversationId?: string,
+    ownerId?: string
+  ): SanitizedCodingChallenge {
     const record: StoredChallengeRecord = {
       challenge: structuredClone(challenge),
+      ...(ownerId ? { ownerId } : {}),
+      ...(conversationId ? { conversationId } : {}),
       attempts: 0,
       passed: false,
       passedCount: 0,
@@ -129,6 +139,8 @@ export class CodingChallengeStore {
       passedCount: record.passedCount,
       totalCount: record.totalCount,
       solutionRevealed: record.solutionRevealed,
+      challenge: this.toSanitized(record),
+      ...(record.lastGrade ? { lastGrade: structuredClone(record.lastGrade) } : {}),
       ...(topic ? { topic } : {}),
     };
   }
@@ -171,6 +183,77 @@ export class CodingChallengeStore {
       ...(record.solutionRevealed ? { referenceSolution: record.challenge.referenceSolution } : {}),
       challenge: record.challenge,
     };
+  }
+
+  saveLastGrade(challengeId: string, grade: CodingGradeResult): void {
+    const record = this.records.get(challengeId);
+    if (!record) return;
+    record.lastGrade = structuredClone(grade);
+  }
+
+  exportConversationSnapshot(
+    ownerId: string,
+    conversationId: string
+  ): CodingChallengeConversationSnapshot | null {
+    const records: CodingChallengeConversationSnapshot["records"] = [];
+    for (const record of this.records.values()) {
+      if (record.conversationId !== conversationId) continue;
+      if (record.ownerId && record.ownerId !== ownerId) continue;
+      records.push({
+        challenge: structuredClone(record.challenge),
+        ownerId,
+        conversationId,
+        attempts: record.attempts,
+        passed: record.passed,
+        passedCount: record.passedCount,
+        totalCount: record.totalCount,
+        solutionRevealed: record.solutionRevealed,
+        ...(record.lastGrade ? { lastGrade: structuredClone(record.lastGrade) } : {}),
+      });
+    }
+    if (records.length === 0) return null;
+    const latestChallengeId = this.latestByConversation.get(conversationId);
+    const updatedAt = Math.max(...records.map((r) => r.challenge.createdAt), Date.now());
+    return {
+      version: 1,
+      ownerId,
+      conversationId,
+      records,
+      ...(latestChallengeId ? { latestChallengeId } : {}),
+      updatedAt,
+    };
+  }
+
+  restoreConversationSnapshot(snapshot: CodingChallengeConversationSnapshot): void {
+    for (const [id, existing] of this.records.entries()) {
+      if (
+        existing.conversationId === snapshot.conversationId &&
+        (!existing.ownerId || existing.ownerId === snapshot.ownerId)
+      ) {
+        this.records.delete(id);
+      }
+    }
+    for (const rec of snapshot.records) {
+      this.records.set(rec.challenge.id, {
+        challenge: structuredClone(rec.challenge),
+        ownerId: rec.ownerId ?? snapshot.ownerId,
+        conversationId: rec.conversationId ?? snapshot.conversationId,
+        attempts: rec.attempts,
+        passed: rec.passed,
+        passedCount: rec.passedCount,
+        totalCount: rec.totalCount,
+        solutionRevealed: rec.solutionRevealed,
+        ...(rec.lastGrade ? { lastGrade: structuredClone(rec.lastGrade) } : {}),
+      });
+    }
+    if (snapshot.latestChallengeId) {
+      this.latestByConversation.set(snapshot.conversationId, snapshot.latestChallengeId);
+    } else if (snapshot.records.length > 0) {
+      this.latestByConversation.set(
+        snapshot.conversationId,
+        snapshot.records[snapshot.records.length - 1]!.challenge.id
+      );
+    }
   }
 
   private toSanitized(record: StoredChallengeRecord): SanitizedCodingChallenge {
@@ -288,6 +371,7 @@ export function getCodingChallengeToolDefinitions(): CodingAnthropicToolDefiniti
 
 export interface CodingChallengeToolExecutionContext {
   conversationId?: string | undefined;
+  ownerId?: string | undefined;
   store?: CodingChallengeStore | undefined;
   dataDirectory?: string | undefined;
   now?: number | undefined;
@@ -335,7 +419,7 @@ export async function executeCodingChallengeTool(
       createdAt: now,
     };
 
-    const sanitized = store.saveChallenge(challenge, context.conversationId);
+    const sanitized = store.saveChallenge(challenge, context.conversationId, context.ownerId);
     return {
       challenge: sanitized,
       content: JSON.stringify({
@@ -438,6 +522,8 @@ export async function executeCodingChallengeTool(
       : {}),
     attemptNumber: attempt.attemptNumber,
   };
+
+  store.saveLastGrade(challenge.id, grade);
 
   return {
     grade,

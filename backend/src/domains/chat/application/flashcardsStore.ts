@@ -6,11 +6,40 @@ import type {
   Flashcard,
   FlashcardDeck,
   FlashcardReviewLog,
+  FlashcardsConversationSnapshot,
+  FlashcardsMetadata,
   FsrsSettings,
+  LearnerFlashcard,
   PracticeQueueCard,
   ReviewRating,
 } from "@charan-interiors/contracts";
-import { computeDeckStats, createSchedule, isDue, rate } from "./flashcardsScheduler.js";
+import {
+  computeDeckStats,
+  createSchedule,
+  isDue,
+  previewIntervals,
+  rate,
+} from "./flashcardsScheduler.js";
+
+/**
+ * Learner-safe projection of a flashcard. Explicitly copies allowed fields so
+ * `back` can never leak into metadata or pre-reveal client payloads.
+ */
+export function toLearnerFlashcard(card: Flashcard): LearnerFlashcard {
+  return {
+    id: card.id,
+    deckId: card.deckId,
+    front: card.front,
+    ...(card.hint !== undefined ? { hint: card.hint } : {}),
+    tags: [...card.tags],
+    ...(card.propositionName !== undefined ? { propositionName: card.propositionName } : {}),
+    schedule: structuredClone(card.schedule),
+    ...(card.latestRating !== undefined ? { latestRating: card.latestRating } : {}),
+    ...(card.archived !== undefined ? { archived: card.archived } : {}),
+    createdAt: card.createdAt,
+    updatedAt: card.updatedAt,
+  };
+}
 
 export interface UpsertFlashcardInput {
   id?: string | undefined;
@@ -469,6 +498,115 @@ export class FlashcardsStore {
     const cards = this.listCardsByDeck(deckId, { includeArchived: false });
     const reviews = this.listReviews({ deckId });
     return computeDeckStats(cards, reviews, now, this.state.settings);
+  }
+
+  /**
+   * Builds a learner-safe metadata snapshot for a conversation's active deck.
+   * Never includes `back` on `dueCard`.
+   */
+  buildFlashcardsMetadata(
+    ownerId: string,
+    conversationId: string,
+    fallbackTopic?: string,
+    now = Date.now()
+  ): FlashcardsMetadata | undefined {
+    const deck = this.findDeckByConversation(conversationId, ownerId);
+    if (!deck) return undefined;
+    const stats = this.getDeckStats(deck.id, now);
+    const dueQueue = this.getDueQueue({ deckIds: [deck.id] }, now);
+    const nextDueCard = dueQueue.dueCards[0];
+    const topic = deck.topic ?? fallbackTopic;
+    return {
+      mode: "flashcards",
+      deckId: deck.id,
+      deckTitle: deck.title,
+      ...(topic ? { topic } : {}),
+      dueCount: stats.dueNow,
+      totalCards: stats.totalCards,
+      deck,
+      stats,
+      ...(nextDueCard
+        ? {
+            dueCard: toLearnerFlashcard(nextDueCard),
+            intervalPreviews: previewIntervals(nextDueCard.schedule, now, this.state.settings),
+          }
+        : {}),
+    };
+  }
+
+  /**
+   * Exports all decks, cards, and review logs belonging to an owner + conversation
+   * so they can be persisted in `flashcards_sessions` and survive a restart.
+   */
+  exportConversationSnapshot(
+    ownerId: string,
+    conversationId: string
+  ): FlashcardsConversationSnapshot | null {
+    const decks = this.state.decks.filter(
+      (deck) => deck.ownerId === ownerId && deck.conversationId === conversationId
+    );
+    if (decks.length === 0) return null;
+    const deckIds = new Set(decks.map((d) => d.id));
+    const cards: Record<string, Flashcard> = {};
+    for (const deck of decks) {
+      for (const cardId of deck.cardIds) {
+        const card = this.state.cards[cardId];
+        if (card) cards[cardId] = structuredClone(card);
+      }
+    }
+    const reviews = this.state.reviews
+      .filter((log) => deckIds.has(log.deckId))
+      .map((log) => structuredClone(log));
+    const updatedAt = Math.max(
+      ...decks.map((d) => d.updatedAt),
+      ...Object.values(cards).map((c) => c.updatedAt),
+      ...reviews.map((r) => r.at),
+      0
+    );
+    return {
+      version: 1,
+      ownerId,
+      conversationId,
+      settings: structuredClone(this.state.settings),
+      decks: decks.map((d) => structuredClone(d)),
+      cards,
+      reviews,
+      updatedAt,
+    };
+  }
+
+  /**
+   * Restores a persisted conversation snapshot into memory without clobbering
+   * decks/cards belonging to other conversations.
+   */
+  restoreConversationSnapshot(snapshot: FlashcardsConversationSnapshot): void {
+    const replacingDeckIds = new Set(snapshot.decks.map((d) => d.id));
+    const existingForConv = this.state.decks.filter(
+      (d) =>
+        (d.ownerId === snapshot.ownerId && d.conversationId === snapshot.conversationId) ||
+        replacingDeckIds.has(d.id)
+    );
+    const oldDeckIds = new Set(existingForConv.map((d) => d.id));
+    const oldCardIds = new Set<string>();
+    for (const deck of existingForConv) {
+      for (const cardId of deck.cardIds) oldCardIds.add(cardId);
+    }
+
+    this.state.decks = [
+      ...this.state.decks.filter((d) => !oldDeckIds.has(d.id)),
+      ...snapshot.decks.map((d) => structuredClone(d)),
+    ];
+    for (const cardId of oldCardIds) {
+      delete this.state.cards[cardId];
+    }
+    for (const [cardId, card] of Object.entries(snapshot.cards)) {
+      this.state.cards[cardId] = structuredClone(card);
+    }
+    this.state.reviews = [
+      ...this.state.reviews.filter((r) => !oldDeckIds.has(r.deckId)),
+      ...snapshot.reviews.map((r) => structuredClone(r)),
+    ];
+    this.state.revision += 1;
   }
 }
 

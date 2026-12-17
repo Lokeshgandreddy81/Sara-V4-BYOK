@@ -4,8 +4,12 @@ import {
   BranchSubagentRequestSchema,
   ChapterChatRequestSchema,
   ChatRequestSchema,
+  CodingChallengeRevealRequestSchema,
+  CodingChallengeSubmitRequestSchema,
   CommentSubagentPatchRequestSchema,
   CreateTeamPresetRequestSchema,
+  FlashcardRateRequestSchema,
+  FlashcardRevealRequestSchema,
   PromptGenieRequestSchema,
   RejectSubagentPatchRequestSchema,
   RequestSubagentPatchRevisionRequestSchema,
@@ -54,6 +58,10 @@ import {
   handleGetSkills,
   handleGetRules,
   handlePromptGenieUpgrade,
+  handleRevealCodingSolution,
+  handleRevealFlashcard,
+  handleRateFlashcard,
+  handleSubmitCodingChallenge,
   handleSaveChatPreferences,
   handleSaveRules,
 } from "./chat.controller.js";
@@ -273,3 +281,27 @@ chatRouter.patch(
 );
 chatRouter.get("/chat/rules", handleGetRules);
 chatRouter.post("/chat/rules", validateBody(WorkspaceRulesRequestSchema), handleSaveRules);
+chatRouter.post(
+  "/chat/flashcards/:cardId/reveal",
+  chatRateLimiter,
+  validateBody(FlashcardRevealRequestSchema),
+  asyncHandler(handleRevealFlashcard)
+);
+chatRouter.post(
+  "/chat/flashcards/:cardId/rate",
+  chatRateLimiter,
+  validateBody(FlashcardRateRequestSchema),
+  asyncHandler(handleRateFlashcard)
+);
+chatRouter.post(
+  "/chat/coding/:challengeId/submit",
+  chatRateLimiter,
+  validateBody(CodingChallengeSubmitRequestSchema),
+  asyncHandler(handleSubmitCodingChallenge)
+);
+chatRouter.post(
+  "/chat/coding/:challengeId/reveal",
+  chatRateLimiter,
+  validateBody(CodingChallengeRevealRequestSchema),
+  asyncHandler(handleRevealCodingSolution)
+);

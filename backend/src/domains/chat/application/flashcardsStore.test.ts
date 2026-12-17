@@ -3,7 +3,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { FlashcardsStore } from "./flashcardsStore.js";
+import { LearnerFlashcardSchema } from "@charan-interiors/contracts";
+import { FlashcardsStore, toLearnerFlashcard } from "./flashcardsStore.js";
 
 test("FlashcardsStore supports deck creation, card upsert, update, and conversation lookup", () => {
   const store = new FlashcardsStore();
@@ -137,4 +138,55 @@ test("FlashcardsStore persists atomically to disk when persistDir is provided", 
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("buildFlashcardsMetadata never leaks card back and LearnerFlashcardSchema rejects back", () => {
+  const store = new FlashcardsStore();
+  const t0 = Date.UTC(2026, 9, 10, 12, 0, 0);
+  const deck = store.createDeck(
+    { ownerId: "u1", conversationId: "conv-safe", title: "Secret Deck" },
+    t0
+  );
+  const [card] = store.upsertCards(
+    deck.id,
+    [{ front: "What is 2+2?", back: "SECRET_ANSWER_4" }],
+    t0
+  );
+
+  const meta = store.buildFlashcardsMetadata("u1", "conv-safe", undefined, t0);
+  assert.ok(meta);
+  assert.ok(meta.dueCard);
+  const serialized = JSON.stringify(meta);
+  assert.ok(!serialized.includes("SECRET_ANSWER_4"), "serialized metadata must not include answer");
+  assert.ok(!serialized.includes('"back"'), "serialized metadata must not include back key");
+
+  assert.equal(LearnerFlashcardSchema.safeParse(toLearnerFlashcard(card!)).success, true);
+  assert.equal(
+    LearnerFlashcardSchema.safeParse(card).success,
+    false,
+    "strict schema must reject card containing back"
+  );
+});
+
+test("exportConversationSnapshot and restoreConversationSnapshot survive a restart without clobbering others", () => {
+  const t0 = Date.UTC(2026, 9, 10, 12, 0, 0);
+  const storeA = new FlashcardsStore();
+  const deckA = storeA.createDeck({ ownerId: "u1", conversationId: "conv-a", title: "Deck A" }, t0);
+  const [cardA] = storeA.upsertCards(deckA.id, [{ front: "Front A", back: "Back A" }], t0);
+  storeA.recordReview({ cardId: cardA!.id, rating: 3, now: t0 });
+
+  const snapshot = storeA.exportConversationSnapshot("u1", "conv-a");
+  assert.ok(snapshot);
+
+  const storeB = new FlashcardsStore();
+  const otherDeck = storeB.createDeck(
+    { ownerId: "u2", conversationId: "conv-b", title: "Other Deck" },
+    t0
+  );
+  storeB.restoreConversationSnapshot(snapshot);
+
+  assert.equal(storeB.getDeck(otherDeck.id)?.title, "Other Deck");
+  assert.equal(storeB.getDeck(deckA.id)?.title, "Deck A");
+  assert.equal(storeB.getCard(cardA!.id)?.back, "Back A");
+  assert.equal(storeB.listReviews({ deckId: deckA.id }).length, 1);
 });

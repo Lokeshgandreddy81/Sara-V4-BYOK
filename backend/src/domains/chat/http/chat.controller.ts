@@ -10,6 +10,10 @@ import type {
   ChatSwarmState,
   CommentSubagentPatchRequest,
   CreateTeamPresetRequest,
+  CodingChallengeRevealRequest,
+  CodingChallengeSubmitRequest,
+  FlashcardRateRequest,
+  FlashcardRevealRequest,
   PromptGenieRequest,
   RejectSubagentPatchRequest,
   SelectiveRerunRequest,
@@ -132,6 +136,17 @@ import {
   loadTeachingPracticeState,
   saveTeachingPracticeState,
 } from "../application/teachingPracticePersistence.js";
+import { loadFlashcardsState, saveFlashcardsState } from "../application/flashcardsPersistence.js";
+import {
+  loadCodingChallengeState,
+  saveCodingChallengeState,
+} from "../application/codingChallengePersistence.js";
+import {
+  codingChallengeStore,
+  executeCodingChallengeTool,
+} from "../application/codingChallengesTools.js";
+import { flashcardsStore, toLearnerFlashcard } from "../application/flashcardsStore.js";
+import { previewIntervals } from "../application/flashcardsScheduler.js";
 import {
   computeSelectiveRerunPlan,
   executeSelectiveRerun,
@@ -470,6 +485,8 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
     );
 
     await loadTeachingPracticeState(identity.userId, payload.conversationId);
+    await loadFlashcardsState(identity.userId, payload.conversationId);
+    await loadCodingChallengeState(identity.userId, payload.conversationId);
     if (payload.chatMode === "side" && payload.sideParentConversationId) {
       // Read only: the side thread never saves the lesson's state.
       await loadTeachingPracticeState(identity.userId, payload.sideParentConversationId);
@@ -498,6 +515,8 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
       ...(priorSwarmContext.threads.length ? { priorSwarmThreads: priorSwarmContext.threads } : {}),
     });
     await saveTeachingPracticeState(identity.userId, payload.conversationId);
+    await saveFlashcardsState(identity.userId, payload.conversationId);
+    await saveCodingChallengeState(identity.userId, payload.conversationId);
     if (abortController.signal.aborted || res.writableEnded) return;
     const sources = extractTurnSources({
       content: result.content,
@@ -952,6 +971,8 @@ export async function handleChatStream(
     const progressTaskTitles = new Map<string, string>();
 
     await loadTeachingPracticeState(identity.userId, payload.conversationId);
+    await loadFlashcardsState(identity.userId, payload.conversationId);
+    await loadCodingChallengeState(identity.userId, payload.conversationId);
     if (payload.chatMode === "side" && payload.sideParentConversationId) {
       // Read only: the side thread never saves the lesson's state.
       await loadTeachingPracticeState(identity.userId, payload.sideParentConversationId);
@@ -1042,6 +1063,8 @@ export async function handleChatStream(
     );
 
     await saveTeachingPracticeState(identity.userId, payload.conversationId);
+    await saveFlashcardsState(identity.userId, payload.conversationId);
+    await saveCodingChallengeState(identity.userId, payload.conversationId);
     if (abortController.signal.aborted) {
       decoupledRun?.markTerminal("cancelled", { lastEventSeq: lastRecordedSeq });
       return;
@@ -3283,4 +3306,154 @@ export async function handleSelectiveRerunTeam(req: Request, res: Response): Pro
       requestId: req.id,
     });
   }
+}
+
+/** Reveals the back of a single owned flashcard after explicit learner action. */
+export async function handleRevealFlashcard(req: Request, res: Response): Promise<void> {
+  const identity = getRequestIdentity(req);
+  const cardId = req.params["cardId"]?.trim() ?? "";
+  if (!isSafeRouteId(cardId)) {
+    res.status(400).json({ error: "Invalid cardId.", requestId: req.id });
+    return;
+  }
+  const body = req.body as FlashcardRevealRequest;
+  await loadFlashcardsState(identity.userId, body.conversationId);
+  const card = flashcardsStore.getCard(cardId);
+  if (!card) {
+    res.status(404).json({ error: "Flashcard not found.", requestId: req.id });
+    return;
+  }
+  const deck = flashcardsStore.getDeck(card.deckId);
+  if (!deck || deck.ownerId !== identity.userId || deck.conversationId !== body.conversationId) {
+    res.status(404).json({ error: "Flashcard not found.", requestId: req.id });
+    return;
+  }
+  res.status(200).json({
+    cardId: card.id,
+    back: card.back,
+  });
+}
+
+/** Records an FSRS rating for an owned flashcard and returns the next learner-safe due card. */
+export async function handleRateFlashcard(req: Request, res: Response): Promise<void> {
+  const identity = getRequestIdentity(req);
+  const cardId = req.params["cardId"]?.trim() ?? "";
+  if (!isSafeRouteId(cardId)) {
+    res.status(400).json({ error: "Invalid cardId.", requestId: req.id });
+    return;
+  }
+  const body = req.body as FlashcardRateRequest;
+  await loadFlashcardsState(identity.userId, body.conversationId);
+  const card = flashcardsStore.getCard(cardId);
+  if (!card) {
+    res.status(404).json({ error: "Flashcard not found.", requestId: req.id });
+    return;
+  }
+  const deck = flashcardsStore.getDeck(card.deckId);
+  if (!deck || deck.ownerId !== identity.userId || deck.conversationId !== body.conversationId) {
+    res.status(404).json({ error: "Flashcard not found.", requestId: req.id });
+    return;
+  }
+  const now = Date.now();
+  const review = flashcardsStore.recordReview({
+    cardId: card.id,
+    rating: body.rating,
+    ...(body.requestId ? { requestId: body.requestId } : {}),
+    now,
+  });
+  await saveFlashcardsState(identity.userId, body.conversationId);
+  const stats = flashcardsStore.getDeckStats(deck.id, now);
+  const dueQueue = flashcardsStore.getDueQueue({ deckIds: [deck.id] }, now);
+  const nextDueCard = dueQueue.dueCards[0];
+  res.status(200).json({
+    card: toLearnerFlashcard(review.card),
+    reviewLog: review.reviewLog,
+    deduplicated: review.deduplicated,
+    stats,
+    ...(nextDueCard
+      ? {
+          nextDueCard: toLearnerFlashcard(nextDueCard),
+          intervalPreviews: previewIntervals(
+            nextDueCard.schedule,
+            now,
+            flashcardsStore.getSettings()
+          ),
+        }
+      : {}),
+  });
+}
+
+/** Grades a learner code submission for an owned coding challenge. */
+export async function handleSubmitCodingChallenge(req: Request, res: Response): Promise<void> {
+  const identity = getRequestIdentity(req);
+  const challengeId = req.params["challengeId"]?.trim() ?? "";
+  if (!isSafeRouteId(challengeId)) {
+    res.status(400).json({ error: "Invalid challengeId.", requestId: req.id });
+    return;
+  }
+  const body = req.body as CodingChallengeSubmitRequest;
+  await loadCodingChallengeState(identity.userId, body.conversationId);
+  const record = codingChallengeStore.getRecord(challengeId);
+  if (
+    !record ||
+    !identity.userId ||
+    record.ownerId !== identity.userId ||
+    record.conversationId !== body.conversationId
+  ) {
+    res.status(404).json({ error: "Coding challenge not found.", requestId: req.id });
+    return;
+  }
+  const result = await executeCodingChallengeTool(
+    "grade_coding_submission",
+    {
+      challengeId,
+      code: body.code,
+      ...(body.thinking !== undefined ? { thinking: body.thinking } : {}),
+      ...(body.revealSolution !== undefined ? { revealSolution: body.revealSolution } : {}),
+    },
+    {
+      conversationId: body.conversationId,
+      ownerId: identity.userId,
+    }
+  );
+  if (result.isError || !result.grade) {
+    res.status(400).json({ error: result.content, requestId: req.id });
+    return;
+  }
+  await saveCodingChallengeState(identity.userId, body.conversationId);
+  const challenge = codingChallengeStore.getSanitizedChallenge(challengeId);
+  if (!challenge) {
+    res.status(404).json({ error: "Coding challenge not found.", requestId: req.id });
+    return;
+  }
+  res.status(200).json({ grade: result.grade, challenge });
+}
+
+/** Reveals the reference solution and hidden test cases for an owned coding challenge. */
+export async function handleRevealCodingSolution(req: Request, res: Response): Promise<void> {
+  const identity = getRequestIdentity(req);
+  const challengeId = req.params["challengeId"]?.trim() ?? "";
+  if (!isSafeRouteId(challengeId)) {
+    res.status(400).json({ error: "Invalid challengeId.", requestId: req.id });
+    return;
+  }
+  const body = req.body as CodingChallengeRevealRequest;
+  await loadCodingChallengeState(identity.userId, body.conversationId);
+  const record = codingChallengeStore.getRecord(challengeId);
+  if (
+    !record ||
+    !identity.userId ||
+    record.ownerId !== identity.userId ||
+    record.conversationId !== body.conversationId
+  ) {
+    res.status(404).json({ error: "Coding challenge not found.", requestId: req.id });
+    return;
+  }
+  const challenge = codingChallengeStore.revealSolution(challengeId);
+  if (!challenge) {
+    res.status(404).json({ error: "Coding challenge not found.", requestId: req.id });
+    return;
+  }
+  await saveCodingChallengeState(identity.userId, body.conversationId);
+  res.status(200).json({ challenge });
 }

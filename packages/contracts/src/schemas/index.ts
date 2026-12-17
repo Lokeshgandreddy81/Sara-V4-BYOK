@@ -172,6 +172,11 @@ export const ChatRequestSchema = z.object({
     ])
     .optional(),
   sideQuestion: z.boolean().optional(),
+  /** /coding: the learner just submitted code for this challenge; the model sees the graded result. */
+  codingSubmission: z
+    .object({ challengeId: z.string().trim().min(1).max(200) })
+    .strict()
+    .optional(),
   /** /side: the lesson conversation a side question is about. Read only. */
   sideParentConversationId: z.string().trim().min(1).max(200).optional(),
   /** Side questions asked since the teacher's last turn; the teacher sees them next. */

@@ -156,6 +156,7 @@ import {
 } from "./teachingPracticeState.js";
 import { composeTeachingPracticePrompt } from "../prompts/teaching-practice/index.js";
 import { formatSideExchangesForTeacher } from "./sideChat.js";
+import { formatCodingGradeForModel } from "./codingSubmissionForModel.js";
 import {
   executeTeachingPracticeTool,
   getTeachingPracticeToolDefinitions,
@@ -830,6 +831,9 @@ async function runAnthropicSkillsToolLoop(params: {
       if (params.codingMode && isCodingChallengeToolName(toolName)) {
         const codingResult = await executeCodingChallengeTool(toolName, toolInput, {
           conversationId: params.conversationId,
+          // The owner is recorded at pose time, so the submit/reveal endpoints can
+          // check it even before the state was saved.
+          ...(params.options.userId ? { ownerId: params.options.userId } : {}),
         });
         return {
           content: codingResult.content,
@@ -1819,6 +1823,27 @@ async function prepareTurnExecution(
         );
       }
     }
+    // A /coding submission: the model sees the stored grade (hidden tests as counts only).
+    const codingRecord = payload.codingSubmission
+      ? codingChallengeStore.getRecord(payload.codingSubmission.challengeId)
+      : null;
+    if (
+      codingTurn.active &&
+      codingRecord?.lastGrade &&
+      codingRecord.conversationId === payload.conversationId &&
+      codingRecord.ownerId === options?.userId
+    ) {
+      const gradeNote = formatCodingGradeForModel(
+        codingRecord.challenge.title,
+        codingRecord.lastGrade
+      );
+      const lastUserIndex = messages.map((m) => m.role).lastIndexOf("user");
+      if (lastUserIndex >= 0) {
+        messages = messages.map((m, index) =>
+          index === lastUserIndex ? { ...m, content: `${m.content}\n\n${gradeNote}` } : m
+        );
+      }
+    }
     // Images stay with the tool loop: the model was checked above to accept image input.
     const canRunPrimaryToolLoop =
       !sideTurn.active &&
@@ -2066,20 +2091,10 @@ export async function processChat(
     if (!flashcardsTurn.active) return flashcardsTurn.metadata;
     const ownerId = options?.userId ?? "dev-user";
     const convId = payload.conversationId ?? "ephemeral";
-    const deck = flashcardsStore.findDeckByConversation(convId, ownerId);
-    if (deck) {
-      const stats = flashcardsStore.getDeckStats(deck.id);
-      const topic = deck.topic ?? flashcardsTurn.metadata?.topic;
-      return {
-        mode: "flashcards",
-        deckId: deck.id,
-        deckTitle: deck.title,
-        ...(topic ? { topic } : {}),
-        dueCount: stats.dueNow,
-        totalCards: stats.totalCards,
-      };
-    }
-    return flashcardsTurn.metadata;
+    return (
+      flashcardsStore.buildFlashcardsMetadata(ownerId, convId, flashcardsTurn.metadata?.topic) ??
+      flashcardsTurn.metadata
+    );
   };
   const resolveUpdatedCoding = (): CodingChallengeMetadata | undefined => {
     if (!codingTurn.active) return codingTurn.metadata;
@@ -2456,20 +2471,10 @@ export async function processChatStream(
     if (!flashcardsTurn.active) return flashcardsTurn.metadata;
     const ownerId = options?.userId ?? "dev-user";
     const convId = payload.conversationId ?? "ephemeral";
-    const deck = flashcardsStore.findDeckByConversation(convId, ownerId);
-    if (deck) {
-      const stats = flashcardsStore.getDeckStats(deck.id);
-      const topic = deck.topic ?? flashcardsTurn.metadata?.topic;
-      return {
-        mode: "flashcards",
-        deckId: deck.id,
-        deckTitle: deck.title,
-        ...(topic ? { topic } : {}),
-        dueCount: stats.dueNow,
-        totalCards: stats.totalCards,
-      };
-    }
-    return flashcardsTurn.metadata;
+    return (
+      flashcardsStore.buildFlashcardsMetadata(ownerId, convId, flashcardsTurn.metadata?.topic) ??
+      flashcardsTurn.metadata
+    );
   };
   const resolveUpdatedCoding = (): CodingChallengeMetadata | undefined => {
     if (!codingTurn.active) return codingTurn.metadata;

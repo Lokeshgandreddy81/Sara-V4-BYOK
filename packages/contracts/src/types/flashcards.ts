@@ -126,6 +126,65 @@ export interface FlashcardsMetadata {
   topic?: string | undefined;
   dueCount?: number | undefined;
   totalCards?: number | undefined;
+  /** Deck overview shown once when created or updated. */
+  deck?: FlashcardDeck | undefined;
+  /** FSRS state counts and retention metrics for the active deck. */
+  stats?: DeckStats | undefined;
+  /** Learner-safe next due card (no `back` field until explicitly revealed). */
+  dueCard?: LearnerFlashcard | undefined;
+  /** Precomputed next-interval labels for rating buttons 1-4 on `dueCard`. */
+  intervalPreviews?: FsrsIntervalPreviewMap | undefined;
+}
+
+/** Learner-safe flashcard projection sent to the client before reveal (never includes `back`). */
+export interface LearnerFlashcard {
+  id: string;
+  deckId: string;
+  front: string;
+  hint?: string | undefined;
+  tags: string[];
+  propositionName?: string | undefined;
+  schedule: FsrsState;
+  latestRating?: ReviewRating | undefined;
+  archived?: boolean | undefined;
+  createdAt: number;
+  updatedAt: number;
+}
+
+export interface FlashcardsConversationSnapshot {
+  version: 1;
+  ownerId: string;
+  conversationId: string;
+  settings: Required<
+    Pick<FsrsSettings, "retention" | "learningSteps" | "relearningSteps" | "dayStart">
+  >;
+  decks: FlashcardDeck[];
+  cards: Record<string, Flashcard>;
+  reviews: FlashcardReviewLog[];
+  updatedAt: number;
+}
+
+export interface FlashcardRevealRequest {
+  conversationId: string;
+}
+
+export interface FlashcardRevealResponse {
+  cardId: string;
+  back: string;
+}
+
+export interface FlashcardRateRequest {
+  conversationId: string;
+  rating: ReviewRating;
+  requestId?: string | undefined;
+}
+
+export interface FlashcardRateResponse {
+  card: LearnerFlashcard;
+  stats: DeckStats;
+  deduplicated: boolean;
+  nextDueCard?: LearnerFlashcard | undefined;
+  intervalPreviews?: FsrsIntervalPreviewMap | undefined;
 }
 
 export interface PracticeQueueCard {

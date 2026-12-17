@@ -166,6 +166,36 @@ export const CodingChallengeMetadataSchema = z
     passedCount: z.number().int().nonnegative().optional(),
     totalCount: z.number().int().nonnegative().optional(),
     solutionRevealed: z.boolean().optional(),
+    challenge: SanitizedCodingChallengeSchema.optional(),
+    lastGrade: CodingGradeResultSchema.optional(),
+  })
+  .strict();
+
+export const CodingChallengeRevealRequestSchema = z
+  .object({
+    conversationId: z.string().trim().min(1).max(200),
+  })
+  .strict();
+
+export const CodingChallengeRevealResponseSchema = z
+  .object({
+    challenge: SanitizedCodingChallengeSchema,
+  })
+  .strict();
+
+export const CodingChallengeSubmitRequestSchema = z
+  .object({
+    conversationId: z.string().trim().min(1).max(200),
+    code: NonWhitespaceStringSchema.max(200_000),
+    thinking: z.string().max(10_000).optional(),
+    revealSolution: z.boolean().optional(),
+  })
+  .strict();
+
+export const CodingChallengeSubmitResponseSchema = z
+  .object({
+    grade: CodingGradeResultSchema,
+    challenge: SanitizedCodingChallengeSchema,
   })
   .strict();
 

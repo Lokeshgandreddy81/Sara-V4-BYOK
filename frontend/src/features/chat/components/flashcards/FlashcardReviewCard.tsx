@@ -1,14 +1,22 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { CheckCircle2, Eye, HelpCircle, Layers, RotateCcw } from "lucide-react";
-import type { Flashcard, FsrsIntervalPreviewMap, ReviewRating } from "@charan-interiors/contracts";
+import type {
+  Flashcard,
+  FsrsIntervalPreviewMap,
+  LearnerFlashcard,
+  ReviewRating,
+} from "@charan-interiors/contracts";
 import { REVIEW_RATING_LABELS, REVIEW_RATINGS } from "@charan-interiors/contracts";
 
+export type ReviewableFlashcard = Flashcard | (LearnerFlashcard & { back?: string | undefined });
+
 export interface FlashcardReviewCardProps {
-  cards: readonly Flashcard[];
+  cards: readonly ReviewableFlashcard[];
   intervalPreviewsByCardId?: Readonly<Record<string, FsrsIntervalPreviewMap>> | undefined;
   practiceMode?: boolean | undefined;
   initialFlipped?: boolean | undefined;
   initialShowHint?: boolean | undefined;
+  onReveal?: ((cardId: string) => Promise<string>) | undefined;
   onRate?: ((cardId: string, rating: ReviewRating) => void) | undefined;
   onComplete?: (() => void) | undefined;
 }
@@ -36,7 +44,7 @@ export function advanceFlashcardQueue(
 
 /**
  * Interactive Flashcard Review card matching learnharness/plugins/flashcards/src/review.js:
- * - Front/back flip ("Reveal answer")
+ * - Front/back flip ("Reveal answer"), supporting learner-safe cards without `back` via `onReveal`
  * - Optional hint toggle
  * - 4-button FSRS rating bar (Again / Hard / Good / Easy) with next-interval previews & 1-4 shortcuts
  * - Due-queue progress counter and practice-mode read-only banner
@@ -47,6 +55,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
   practiceMode = false,
   initialFlipped = false,
   initialShowHint = false,
+  onReveal,
   onRate,
   onComplete,
 }) => {
@@ -54,15 +63,40 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
   const [flipped, setFlipped] = useState(initialFlipped);
   const [showHint, setShowHint] = useState(initialShowHint);
   const [completed, setCompleted] = useState(cards.length === 0);
+  const [revealedBack, setRevealedBack] = useState<string | null>(null);
+  const [revealing, setRevealing] = useState(false);
+  const [revealError, setRevealError] = useState<string | null>(null);
 
   const currentCard = cards[currentIndex];
   const remaining = Math.max(0, cards.length - currentIndex);
   const previews = currentCard ? intervalPreviewsByCardId?.[currentCard.id] : undefined;
+  const displayedBack = currentCard?.back ?? revealedBack;
+
+  const handleReveal = useCallback(async () => {
+    if (!currentCard || flipped || revealing) return;
+    if (currentCard.back !== undefined || !onReveal) {
+      setFlipped(true);
+      return;
+    }
+    setRevealing(true);
+    setRevealError(null);
+    try {
+      const back = await onReveal(currentCard.id);
+      setRevealedBack(back);
+      setFlipped(true);
+    } catch (error) {
+      setRevealError(error instanceof Error ? error.message : "Could not reveal answer.");
+    } finally {
+      setRevealing(false);
+    }
+  }, [currentCard, flipped, revealing, onReveal]);
 
   const advance = useCallback(() => {
     const step = advanceFlashcardQueue(currentIndex, cards.length);
     setFlipped(false);
     setShowHint(false);
+    setRevealedBack(null);
+    setRevealError(null);
     if (step.completed) {
       setCompleted(true);
       onComplete?.();
@@ -96,7 +130,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
       if (event.code === "Space" || event.key === " ") {
         if (!flipped && !completed) {
           event.preventDefault();
-          setFlipped(true);
+          void handleReveal();
         } else if (practiceMode && flipped && !completed) {
           event.preventDefault();
           advance();
@@ -110,7 +144,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [flipped, completed, practiceMode, advance, handleRate]);
+  }, [flipped, completed, practiceMode, advance, handleRate, handleReveal]);
 
   if (completed || !currentCard) {
     return (
@@ -200,9 +234,15 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
               Answer
             </div>
             <div className="mt-1.5 whitespace-pre-wrap text-[14px] leading-relaxed text-[var(--text-strong,#161616)]">
-              {currentCard.back}
+              {displayedBack ?? "Answer unavailable."}
             </div>
           </div>
+        )}
+
+        {revealError && (
+          <p data-testid="flashcard-reveal-error" className="mt-2 text-xs text-rose-600">
+            {revealError}
+          </p>
         )}
 
         {currentCard.tags.length > 0 && (
@@ -224,11 +264,12 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
           <button
             type="button"
             data-testid="flashcard-reveal-btn"
-            onClick={() => setFlipped(true)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.16))] bg-[var(--surface-base,#ffffff)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-inset,#ededed)] cursor-pointer"
+            disabled={revealing}
+            onClick={() => void handleReveal()}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.16))] bg-[var(--surface-base,#ffffff)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-inset,#ededed)] disabled:opacity-60 cursor-pointer"
           >
             <Eye size={13} strokeWidth={1.9} aria-hidden="true" />
-            <span>Reveal answer</span>
+            <span>{revealing ? "Revealing..." : "Reveal answer"}</span>
             <kbd className="ml-1 rounded bg-[var(--surface-raised,#fafafa)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted,#737373)]">
               Space
             </kbd>

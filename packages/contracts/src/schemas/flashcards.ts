@@ -131,14 +131,106 @@ export const ReviewFlashcardInputSchema = z
   })
   .strict();
 
-export const FlashcardsMetadataSchema = z.object({
-  mode: z.literal("flashcards"),
-  deckId: z.string().max(200).optional(),
-  deckTitle: z.string().max(200).optional(),
-  topic: z.string().max(500).optional(),
-  dueCount: z.number().int().nonnegative().optional(),
-  totalCards: z.number().int().nonnegative().optional(),
+/** Strict learner-safe flashcard schema: rejects any object containing `back`. */
+export const LearnerFlashcardSchema = z
+  .object({
+    id: z.string().trim().min(1).max(200),
+    deckId: z.string().trim().min(1).max(200),
+    front: z.string().trim().min(1).max(8_000),
+    hint: z.string().trim().max(2_000).optional(),
+    tags: z.array(z.string().trim().min(1).max(64)).max(20).default([]),
+    propositionName: z.string().trim().min(1).max(300).optional(),
+    schedule: FsrsStateSchema,
+    latestRating: ReviewRatingSchema.optional(),
+    archived: z.boolean().optional(),
+    createdAt: z.number().int().nonnegative(),
+    updatedAt: z.number().int().nonnegative(),
+  })
+  .strict();
+
+export const FsrsIntervalPreviewSchema = z
+  .object({
+    rating: ReviewRatingSchema,
+    label: z.string().min(1).max(32),
+    due: z.number().finite(),
+    intervalMs: z.number().finite().nonnegative(),
+    intervalLabel: z.string().min(1).max(64),
+    scheduledDays: z.number().finite().nonnegative(),
+    state: FsrsStateNameSchema,
+    nextState: FsrsStateSchema,
+  })
+  .strict();
+
+export const FsrsIntervalPreviewMapSchema = z
+  .object({
+    1: FsrsIntervalPreviewSchema,
+    2: FsrsIntervalPreviewSchema,
+    3: FsrsIntervalPreviewSchema,
+    4: FsrsIntervalPreviewSchema,
+  })
+  .strict();
+
+export const FlashcardsConversationSnapshotSchema = z.object({
+  version: z.literal(1),
+  ownerId: z.string().trim().min(1).max(200),
+  conversationId: z.string().trim().min(1).max(200),
+  settings: z.object({
+    retention: z.number().gt(0).lte(1),
+    learningSteps: z.array(z.number().positive()),
+    relearningSteps: z.array(z.number().positive()),
+    dayStart: z.number().int().min(0).max(23),
+  }),
+  decks: z.array(FlashcardDeckSchema),
+  cards: z.record(z.string(), FlashcardSchema),
+  reviews: z.array(FlashcardReviewLogSchema),
+  updatedAt: z.number().int().nonnegative(),
 });
+
+export const FlashcardRevealRequestSchema = z
+  .object({
+    conversationId: z.string().trim().min(1).max(200),
+  })
+  .strict();
+
+export const FlashcardRevealResponseSchema = z
+  .object({
+    cardId: z.string().trim().min(1).max(200),
+    back: z.string().max(8_000),
+  })
+  .strict();
+
+export const FlashcardRateRequestSchema = z
+  .object({
+    conversationId: z.string().trim().min(1).max(200),
+    rating: ReviewRatingSchema,
+    requestId: z.string().trim().min(1).max(200).optional(),
+  })
+  .strict();
+
+export const FlashcardRateResponseSchema = z
+  .object({
+    card: LearnerFlashcardSchema,
+    stats: DeckStatsSchema,
+    deduplicated: z.boolean(),
+    nextDueCard: LearnerFlashcardSchema.optional(),
+    intervalPreviews: FsrsIntervalPreviewMapSchema.optional(),
+  })
+  .strict();
+
+export const FlashcardsMetadataSchema = z
+  .object({
+    mode: z.literal("flashcards"),
+    deckId: z.string().max(200).optional(),
+    deckTitle: z.string().max(200).optional(),
+    topic: z.string().max(500).optional(),
+    dueCount: z.number().int().nonnegative().optional(),
+    totalCards: z.number().int().nonnegative().optional(),
+    deck: FlashcardDeckSchema.optional(),
+    stats: DeckStatsSchema.optional(),
+    dueCard: LearnerFlashcardSchema.optional(),
+    intervalPreviews: FsrsIntervalPreviewMapSchema.optional(),
+  })
+  .strict();
 
 export type GeneratedFlashcardDraft = z.infer<typeof GeneratedFlashcardDraftSchema>;
 export type GenerateFlashcardsInput = z.infer<typeof GenerateFlashcardsInputSchema>;

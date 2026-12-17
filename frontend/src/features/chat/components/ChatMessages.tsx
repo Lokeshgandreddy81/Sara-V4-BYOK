@@ -72,6 +72,11 @@ import {
 import type {
   PracticeAttemptSubmission,
   QuestionAnswerSubmission,
+  ReviewRating,
+  FlashcardRateResponse,
+  CodingChallengeSubmitResponse,
+  CodingChallengeRevealResponse,
+  SanitizedCodingChallenge,
 } from "@charan-interiors/contracts";
 import {
   ConcludeSolutionCard,
@@ -79,6 +84,11 @@ import {
   QuizPredictCheckCard,
   TeachingPlanCard,
 } from "./teaching-practice";
+import { introducesDueFlashcard, introducesFlashcardsDeck } from "../state/flashcardsMessage";
+import { FlashcardDeckSummary } from "./flashcards/FlashcardDeckSummary";
+import { FlashcardReviewSession } from "./flashcards/FlashcardReviewSession";
+import { introducesCodingChallenge } from "../state/codingChallengeMessage";
+import { CodingChallengeSession } from "./coding-challenges/CodingChallengeSession";
 import type { PermissionDecision } from "../state/permissionGate";
 
 const MessageTimestamp: React.FC<{ timestamp?: string }> = ({ timestamp }) => {
@@ -448,6 +458,19 @@ interface ChatMessagesProps {
   onSubmitQuestionAnswer?: (text: string, answer: QuestionAnswerSubmission) => void;
   /** Sends the learner's attempt on an active /practice problem card. */
   onSubmitPracticeAttempt?: (text: string, attempt: PracticeAttemptSubmission) => void;
+  /** Reveals a single flashcard back from the backend after explicit learner action. */
+  onRevealFlashcard?: (cardId: string) => Promise<string>;
+  /** Records an FSRS rating for an owned flashcard; resolves with the next due card. */
+  onRateFlashcard?: (cardId: string, rating: ReviewRating) => Promise<FlashcardRateResponse>;
+  /** Runs learner code for an owned coding challenge and returns the grade. */
+  onSubmitCodingCode?: (
+    challengeId: string,
+    code: string
+  ) => Promise<CodingChallengeSubmitResponse>;
+  /** Reveals the model solution for an owned coding challenge. */
+  onRevealCodingSolution?: (challengeId: string) => Promise<CodingChallengeRevealResponse>;
+  /** After a coding submission is graded: sends it to Sara so she responds. */
+  onCodingGraded?: (challenge: SanitizedCodingChallenge, code: string) => void;
   onSaveRecommendationAsTask?: (
     recommendation: NonNullable<ComparisonTablePayload["recommendation"]>
   ) => void;
@@ -572,6 +595,11 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     onSelectActionChip,
     onSubmitQuestionAnswer,
     onSubmitPracticeAttempt,
+    onRevealFlashcard,
+    onRateFlashcard,
+    onSubmitCodingCode,
+    onRevealCodingSolution,
+    onCodingGraded,
     onSaveRecommendationAsTask,
     onContinueFromSelection,
     onAddToNotes,
@@ -1715,6 +1743,48 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                 paused: Boolean(message.teachingPractice.concludePaused),
                               }}
                               onNextProblem={() => onSelectActionChip?.("Next problem", message.id)}
+                            />
+                          </div>
+                        )}
+                      {message.flashcards?.deck &&
+                        message.flashcards.stats &&
+                        !message.isStreaming &&
+                        introducesFlashcardsDeck(messages, messageIndex) && (
+                          <div className="mt-3" data-testid="flashcards-deck-summary">
+                            <FlashcardDeckSummary
+                              deck={message.flashcards.deck}
+                              stats={message.flashcards.stats}
+                            />
+                          </div>
+                        )}
+                      {message.flashcards?.dueCard &&
+                        !message.isStreaming &&
+                        onRevealFlashcard &&
+                        onRateFlashcard &&
+                        introducesDueFlashcard(messages, messageIndex) && (
+                          <div className="mt-3" data-testid="flashcards-due-card">
+                            <FlashcardReviewSession
+                              key={message.flashcards.dueCard.id}
+                              dueCard={message.flashcards.dueCard}
+                              intervalPreviews={message.flashcards.intervalPreviews}
+                              onReveal={onRevealFlashcard}
+                              onRate={onRateFlashcard}
+                            />
+                          </div>
+                        )}
+                      {message.coding?.challenge &&
+                        !message.isStreaming &&
+                        onSubmitCodingCode &&
+                        onRevealCodingSolution &&
+                        introducesCodingChallenge(messages, messageIndex) && (
+                          <div className="mt-3" data-testid="coding-challenge-block">
+                            <CodingChallengeSession
+                              key={message.coding.challenge.id}
+                              challenge={message.coding.challenge}
+                              grade={message.coding.lastGrade ?? null}
+                              onSubmit={onSubmitCodingCode}
+                              onReveal={onRevealCodingSolution}
+                              onGraded={(challenge, code) => onCodingGraded?.(challenge, code)}
                             />
                           </div>
                         )}

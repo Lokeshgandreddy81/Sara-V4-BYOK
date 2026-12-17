@@ -192,6 +192,13 @@ import { chatRunUiStore } from "../state/chatRunUiStore";
 import { appendConversationNote, isOpenNotesCommand } from "../state/conversationNotesApi";
 import { ConversationNotesPanel } from "./session-notes";
 import {
+  formatCodingSubmissionMessage,
+  rateFlashcard,
+  revealCodingSolution,
+  revealFlashcard,
+  submitCodingChallenge,
+} from "../state/learningCardsApi";
+import {
   collectSideExchanges,
   lessonMessagesForSideThread,
   parseSideCommand,
@@ -220,6 +227,8 @@ import type {
   PromptGenieMissFeedback,
   PromptGeniePreferences,
   QuestionAnswerSubmission,
+  ReviewRating,
+  SanitizedCodingChallenge,
 } from "@charan-interiors/contracts";
 import {
   loadPersistedSessionMeta,
@@ -1801,7 +1810,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       priorVersions?: ResponseVersion[],
       quotes?: ChatQuote[],
       questionAnswer?: QuestionAnswerSubmission,
-      practiceAttempt?: PracticeAttemptSubmission
+      practiceAttempt?: PracticeAttemptSubmission,
+      codingSubmission?: { challengeId: string }
     ) => {
       if (isOpenNotesCommand(text)) {
         if (isTemporaryChat || !activeConversation || !user?.uid) {
@@ -1867,6 +1877,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           ...(activeTeamPresetId ? { teamPresetId: activeTeamPresetId } : {}),
           ...(questionAnswer ? { questionAnswer } : {}),
           ...(practiceAttempt ? { practiceAttempt } : {}),
+          ...(codingSubmission ? { codingSubmission } : {}),
           ...(sideExchanges.length > 0 ? { sideExchanges } : {}),
           sandboxPolicy,
           activeConversation,
@@ -1958,6 +1969,63 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         undefined,
         undefined,
         attempt
+      );
+    },
+    [handleSendMessage, selectedEffort, selectedModel]
+  );
+
+  // /flashcards review and /coding runs act on this conversation's cards.
+  const learningConversationId = isTemporaryChat ? undefined : activeConversation?.id;
+  const handleRevealFlashcard = useCallback(
+    (cardId: string) => {
+      if (!learningConversationId) {
+        return Promise.reject(new Error("Flashcards need a saved conversation."));
+      }
+      return revealFlashcard(learningConversationId, cardId, user?.uid);
+    },
+    [learningConversationId, user?.uid]
+  );
+  const handleRateFlashcard = useCallback(
+    (cardId: string, rating: ReviewRating) => {
+      if (!learningConversationId) {
+        return Promise.reject(new Error("Flashcards need a saved conversation."));
+      }
+      return rateFlashcard(learningConversationId, cardId, rating, user?.uid);
+    },
+    [learningConversationId, user?.uid]
+  );
+  const handleSubmitCodingCode = useCallback(
+    (challengeId: string, code: string) => {
+      if (!learningConversationId) {
+        return Promise.reject(new Error("Coding challenges need a saved conversation."));
+      }
+      return submitCodingChallenge(learningConversationId, challengeId, code, user?.uid);
+    },
+    [learningConversationId, user?.uid]
+  );
+  const handleRevealCodingSolution = useCallback(
+    (challengeId: string) => {
+      if (!learningConversationId) {
+        return Promise.reject(new Error("Coding challenges need a saved conversation."));
+      }
+      return revealCodingSolution(learningConversationId, challengeId, user?.uid);
+    },
+    [learningConversationId, user?.uid]
+  );
+  const handleCodingGraded = useCallback(
+    (challenge: SanitizedCodingChallenge, code: string) => {
+      void handleSendMessage(
+        formatCodingSubmissionMessage(challenge.title, challenge.language, code),
+        selectedModel,
+        selectedEffort,
+        undefined,
+        [],
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        { challengeId: challenge.id }
       );
     },
     [handleSendMessage, selectedEffort, selectedModel]
@@ -5964,6 +6032,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onSelectActionChip={handleSelectActionChip}
                       onSubmitQuestionAnswer={handleSubmitQuestionAnswer}
                       onSubmitPracticeAttempt={handleSubmitPracticeAttempt}
+                      onRevealFlashcard={handleRevealFlashcard}
+                      onRateFlashcard={handleRateFlashcard}
+                      onSubmitCodingCode={handleSubmitCodingCode}
+                      onRevealCodingSolution={handleRevealCodingSolution}
+                      onCodingGraded={handleCodingGraded}
                       onEditMessage={handleEditMessage}
                       userBranchMeta={userBranchMeta}
                       onSelectUserBranch={handleSelectUserBranch}
