@@ -375,8 +375,8 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
           }
           className={
             isVirtualized
-              ? "max-h-[384px] overflow-y-auto cool-scrollbar"
-              : "space-y-1 rounded-xl border-0 bg-[var(--surface-raised)] p-1.5"
+              ? "max-h-[384px] overflow-y-auto rounded-xl border border-[var(--theme-picker-border)] bg-[var(--theme-picker-bg)] p-1.5 cool-scrollbar"
+              : "space-y-1 rounded-xl border border-[var(--theme-picker-border)] bg-[var(--theme-picker-bg)] p-1.5"
           }
         >
           {visibleThemes.length === 0 ? (
@@ -525,7 +525,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
         <aside
           aria-label="Live theme preview"
           data-preview-theme={activeThemeDefinition.id}
-          className="rounded-xl border-0 bg-[var(--surface-raised)] p-4 space-y-4"
+          className="rounded-xl border border-[var(--theme-picker-border)] bg-[var(--theme-picker-bg)] p-4 space-y-4"
         >
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">

@@ -160,8 +160,8 @@ test("Per-theme settings persist independently and reset cleanly", () => {
   });
 });
 
-test("Catalog contains all 12 Antigravity appearances with distinct palettes and exact screenshot tokens", () => {
-  assert.equal(COLOR_THEMES.length, 12);
+test("Catalog contains all 21 Antigravity appearances with distinct palettes and exact tokens", () => {
+  assert.equal(COLOR_THEMES.length, 21);
   assert.deepEqual(
     COLOR_THEMES.map((t) => t.id),
     [
@@ -177,6 +177,15 @@ test("Catalog contains all 12 Antigravity appearances with distinct palettes and
       "dark-plus",
       "tokyo-night-light",
       "kimbie-dark",
+      "dark-visual-studio",
+      "abyss",
+      "red",
+      "tomorrow-night-blue",
+      "quiet-light",
+      "solarized-light",
+      "dark-high-contrast",
+      "light-high-contrast",
+      "tokyo-night-storm",
     ]
   );
 
@@ -257,25 +266,136 @@ test("Catalog contains all 12 Antigravity appearances with distinct palettes and
   assert.equal(kimbieDark.tokens["--surface-base"], "#221a0f");
   assert.equal(kimbieDark.tokens["--accent-brand"], "#dc9656");
 
-  // All 12 appearances have distinct canvas colors
-  const canvases = new Set(COLOR_THEMES.map((t) => t.tokens["--theme-bg-canvas"]));
-  assert.equal(canvases.size, 12);
+  const darkVs = resolveColorTheme("dark-visual-studio");
+  assert.equal(darkVs.name, "Dark (Visual Studio)");
+  assert.equal(darkVs.description, "Visual Studio Dark");
+  assert.equal(darkVs.scheme, "dark");
+  assert.equal(darkVs.tokens["--theme-bg-canvas"], "#232325");
+  assert.equal(darkVs.tokens["--surface-base"], "#1e1e1e");
+  assert.equal(darkVs.tokens["--accent-brand"], "#0078d4");
+  assert.equal(darkVs.tokens["--theme-picker-row-selected-bg"], "#005a9e");
 
-  // Each screenshot appearance reproduces the measured reference picker & accent values
-  for (const theme of [vsLight, lightModern, lightPlus]) {
-    assert.equal(theme.tokens["--theme-picker-bg"], "#f8f8f8");
-    assert.equal(theme.tokens["--surface-base"], "#ffffff");
-    assert.equal(theme.tokens["--theme-picker-row-selected-bg"], "#e8e8e8");
-    assert.equal(theme.tokens["--accent-brand"], "#275eb2");
-    assert.equal(theme.tokens["--theme-focus-ring"], "#275eb2");
-    assert.equal(theme.tokens["--theme-picker-row-name"], "#3b3b3b");
-    assert.equal(theme.tokens["--theme-picker-row-description"], "#616161");
-    assert.equal(theme.tokens["--theme-picker-row-meta"], "#8d949d");
-    assert.equal(theme.tokens["--theme-picker-gear"], "#bdbdbd");
-    assert.equal(theme.tokens["--theme-picker-gear-selected"], "#000000");
-    assert.equal(theme.tokens["--theme-picker-row-selected-name"], "#000000");
-    assert.equal(theme.tokens["--theme-picker-row-selected-description"], "#2e2e2e");
-  }
+  const abyss = resolveColorTheme("abyss");
+  assert.equal(abyss.name, "Abyss");
+  assert.equal(abyss.description, "Abyss");
+  assert.equal(abyss.scheme, "dark");
+  assert.equal(abyss.tokens["--theme-bg-canvas"], "#060621");
+  assert.equal(abyss.tokens["--surface-base"], "#000c18");
+  assert.equal(abyss.tokens["--accent-brand"], "#2277ff");
+  assert.equal(abyss.tokens["--theme-picker-row-selected-bg"], "#08286b");
+
+  const red = resolveColorTheme("red");
+  assert.equal(red.name, "Red");
+  assert.equal(red.description, "Red");
+  assert.equal(red.scheme, "dark");
+  assert.equal(red.tokens["--theme-bg-canvas"], "#330000");
+  assert.equal(red.tokens["--surface-base"], "#390000");
+  assert.equal(red.tokens["--accent-brand"], "#ffd0aa");
+  assert.equal(red.tokens["--theme-picker-row-selected-bg"], "#880000");
+
+  const tomorrowNightBlue = resolveColorTheme("tomorrow-night-blue");
+  assert.equal(tomorrowNightBlue.name, "Tomorrow Night Blue");
+  assert.equal(tomorrowNightBlue.description, "Tomorrow Night Blue");
+  assert.equal(tomorrowNightBlue.scheme, "dark");
+  assert.equal(tomorrowNightBlue.tokens["--theme-bg-canvas"], "#001c40");
+  assert.equal(tomorrowNightBlue.tokens["--surface-base"], "#002451");
+  assert.equal(tomorrowNightBlue.tokens["--accent-brand"], "#80baff");
+  assert.equal(tomorrowNightBlue.tokens["--theme-picker-row-selected-bg"], "#003f8e");
+
+  const quietLight = resolveColorTheme("quiet-light");
+  assert.equal(quietLight.name, "Quiet Light");
+  assert.equal(quietLight.description, "Quiet Light");
+  assert.equal(quietLight.scheme, "light");
+  assert.equal(quietLight.tokens["--theme-bg-canvas"], "#ededf5");
+  assert.equal(quietLight.tokens["--surface-base"], "#f5f5f5");
+  assert.equal(quietLight.tokens["--accent-brand"], "#705697");
+  assert.equal(quietLight.tokens["--theme-picker-row-selected-bg"], "#c4d9b1");
+
+  const solarizedLight = resolveColorTheme("solarized-light");
+  assert.equal(solarizedLight.name, "Solarized Light");
+  assert.equal(solarizedLight.description, "Solarized Light");
+  assert.equal(solarizedLight.scheme, "light");
+  assert.equal(solarizedLight.tokens["--theme-bg-canvas"], "#eee8d5");
+  assert.equal(solarizedLight.tokens["--surface-base"], "#fdf6e3");
+  assert.equal(solarizedLight.tokens["--accent-brand"], "#b58900");
+  assert.equal(solarizedLight.tokens["--theme-picker-row-selected-bg"], "#dfca88");
+
+  const darkHighContrast = resolveColorTheme("dark-high-contrast");
+  assert.equal(darkHighContrast.name, "Dark High Contrast");
+  assert.equal(darkHighContrast.description, "Default High Contrast");
+  assert.equal(darkHighContrast.scheme, "dark");
+  assert.equal(darkHighContrast.highContrast, true);
+  assert.equal(darkHighContrast.tokens["--theme-bg-canvas"], "#000000");
+  assert.equal(darkHighContrast.tokens["--surface-base"], "#000000");
+  assert.equal(darkHighContrast.tokens["--accent-brand"], "#6fc3df");
+  assert.equal(darkHighContrast.tokens["--theme-focus-ring"], "#f38518");
+  assert.equal(darkHighContrast.tokens["--theme-picker-row-selected-bg"], "#383a49");
+
+  const lightHighContrast = resolveColorTheme("light-high-contrast");
+  assert.equal(lightHighContrast.name, "Light High Contrast");
+  assert.equal(lightHighContrast.description, "Default High Contrast Light");
+  assert.equal(lightHighContrast.scheme, "light");
+  assert.equal(lightHighContrast.highContrast, true);
+  assert.equal(lightHighContrast.tokens["--theme-bg-canvas"], "#ffffff");
+  assert.equal(lightHighContrast.tokens["--surface-base"], "#fefefe");
+  assert.equal(lightHighContrast.tokens["--accent-brand"], "#0f4a85");
+  assert.equal(lightHighContrast.tokens["--theme-focus-ring"], "#b5200d");
+  assert.equal(lightHighContrast.tokens["--theme-picker-row-selected-bg"], "#e7edf3");
+
+  const tokyoNightStorm = resolveColorTheme("tokyo-night-storm");
+  assert.equal(tokyoNightStorm.name, "Tokyo Night Storm");
+  assert.equal(tokyoNightStorm.description, "Tokyo Night Storm");
+  assert.equal(tokyoNightStorm.scheme, "dark");
+  assert.equal(tokyoNightStorm.tokens["--theme-bg-canvas"], "#1f2335");
+  assert.equal(tokyoNightStorm.tokens["--surface-base"], "#24283b");
+  assert.equal(tokyoNightStorm.tokens["--accent-brand"], "#7aa2f7");
+  assert.equal(tokyoNightStorm.tokens["--theme-picker-row-selected-bg"], "#2c324a");
+
+  // All built-in appearances have distinct canvas colors
+  const canvases = new Set(COLOR_THEMES.map((t) => t.tokens["--theme-bg-canvas"]));
+  assert.equal(canvases.size, COLOR_THEMES.length);
+
+  // Light themes (Total Default, Light Visual Studio, Light Modern, Light+, Tokyo Night Light, Quiet Light, Solarized Light, Light High Contrast)
+  // each have distinct base surfaces, accents, and picker treatments matching Antigravity IDE / VS Code.
+  const lightThemes = [
+    totalDefault,
+    vsLight,
+    lightModern,
+    lightPlus,
+    tokyoNightLight,
+    quietLight,
+    solarizedLight,
+    lightHighContrast,
+  ];
+  assert.equal(
+    new Set(lightThemes.map((t) => t.tokens["--surface-base"])).size,
+    lightThemes.length
+  );
+  assert.equal(
+    new Set(lightThemes.map((t) => t.tokens["--theme-picker-bg"])).size,
+    lightThemes.length
+  );
+  assert.equal(
+    new Set(lightThemes.map((t) => t.tokens["--theme-picker-row-selected-bg"])).size,
+    lightThemes.length
+  );
+  assert.equal(
+    new Set(lightThemes.map((t) => t.tokens["--accent-brand"])).size,
+    lightThemes.length
+  );
+
+  assert.equal(totalDefault.tokens["--surface-base"], "#ffffff");
+  assert.equal(totalDefault.tokens["--accent-brand"], "#3b5cf6");
+  assert.equal(vsLight.tokens["--surface-base"], "#f7f7f9");
+  assert.equal(vsLight.tokens["--accent-brand"], "#007acc");
+  assert.equal(vsLight.tokens["--theme-picker-row-selected-bg"], "#0060c0");
+  assert.equal(vsLight.tokens["--theme-picker-row-selected-name"], "#ffffff");
+  assert.equal(lightModern.tokens["--surface-base"], "#f9fafc");
+  assert.equal(lightModern.tokens["--accent-brand"], "#005fb8");
+  assert.equal(lightModern.tokens["--theme-picker-row-selected-bg"], "#e4e6f1");
+  assert.equal(lightPlus.tokens["--surface-base"], "#faf8f4");
+  assert.equal(lightPlus.tokens["--accent-brand"], "#0066b8");
+  assert.equal(lightPlus.tokens["--theme-picker-row-selected-bg"], "#e5ddc9");
 
   // Verify switch -> reload -> revert for newly added screenshot appearances
   const storage = createMemoryStorage();
@@ -300,6 +420,24 @@ test("Catalog contains all 12 Antigravity appearances with distinct palettes and
   assert.equal(initializeColorTheme(storage).id, "tokyo-night-light");
   setActiveColorTheme("kimbie-dark", storage);
   assert.equal(initializeColorTheme(storage).id, "kimbie-dark");
+  setActiveColorTheme("dark-visual-studio", storage);
+  assert.equal(initializeColorTheme(storage).id, "dark-visual-studio");
+  setActiveColorTheme("abyss", storage);
+  assert.equal(initializeColorTheme(storage).id, "abyss");
+  setActiveColorTheme("red", storage);
+  assert.equal(initializeColorTheme(storage).id, "red");
+  setActiveColorTheme("tomorrow-night-blue", storage);
+  assert.equal(initializeColorTheme(storage).id, "tomorrow-night-blue");
+  setActiveColorTheme("quiet-light", storage);
+  assert.equal(initializeColorTheme(storage).id, "quiet-light");
+  setActiveColorTheme("solarized-light", storage);
+  assert.equal(initializeColorTheme(storage).id, "solarized-light");
+  setActiveColorTheme("dark-high-contrast", storage);
+  assert.equal(initializeColorTheme(storage).id, "dark-high-contrast");
+  setActiveColorTheme("light-high-contrast", storage);
+  assert.equal(initializeColorTheme(storage).id, "light-high-contrast");
+  setActiveColorTheme("tokyo-night-storm", storage);
+  assert.equal(initializeColorTheme(storage).id, "tokyo-night-storm");
   assert.equal(setActiveColorTheme("dark-modern", storage).id, "dark-modern");
 });
 
@@ -378,5 +516,67 @@ test("every theme keeps secondary and muted text readable (WCAG AA 4.5:1)", () =
         `${theme.id}: --text-weak on ${surface}`
       );
     }
+    assert.ok(
+      contrastRatio(t["--theme-picker-row-name"], t["--theme-picker-bg"]) >= 4.5,
+      `${theme.id}: --theme-picker-row-name on --theme-picker-bg`
+    );
+    assert.ok(
+      contrastRatio(t["--theme-picker-row-description"], t["--theme-picker-bg"]) >= 4.5,
+      `${theme.id}: --theme-picker-row-description on --theme-picker-bg`
+    );
+    assert.ok(
+      contrastRatio(t["--theme-picker-row-selected-name"], t["--theme-picker-row-selected-bg"]) >=
+        4.5,
+      `${theme.id}: --theme-picker-row-selected-name on --theme-picker-row-selected-bg`
+    );
+    assert.ok(
+      contrastRatio(
+        t["--theme-picker-row-selected-description"],
+        t["--theme-picker-row-selected-bg"]
+      ) >= 4.5,
+      `${theme.id}: --theme-picker-row-selected-description on --theme-picker-row-selected-bg`
+    );
+  }
+});
+
+test("index.css preview swatches and selection rules stay in sync with all built-in themes", () => {
+  const css = fs.readFileSync(new URL("../../index.css", import.meta.url), "utf8");
+
+  for (const theme of COLOR_THEMES) {
+    const swatchRe = new RegExp(
+      `\\[data-preview-theme="${theme.id}"\\]\\s*\\{([\\s\\S]*?)\\}`,
+      "m"
+    );
+    const swatchBlock = swatchRe.exec(css)?.[1];
+    assert.ok(swatchBlock, `index.css must define [data-preview-theme="${theme.id}"]`);
+
+    const extract = (prop: string) =>
+      new RegExp(`${prop}:\\s*([^;]+);`).exec(swatchBlock)?.[1]?.trim();
+
+    assert.equal(
+      extract("--swatch-canvas"),
+      theme.tokens["--theme-bg-canvas"],
+      `${theme.id} --swatch-canvas must match --theme-bg-canvas`
+    );
+    assert.equal(
+      extract("--swatch-base"),
+      theme.tokens["--surface-base"],
+      `${theme.id} --swatch-base must match --surface-base`
+    );
+    assert.equal(
+      extract("--swatch-raised"),
+      theme.tokens["--surface-raised"],
+      `${theme.id} --swatch-raised must match --surface-raised`
+    );
+    assert.equal(
+      extract("--swatch-accent"),
+      theme.tokens["--accent-brand"],
+      `${theme.id} --swatch-accent must match --accent-brand`
+    );
+
+    assert.ok(
+      css.includes(`[data-color-theme="${theme.id}"] ::selection`),
+      `index.css must define [data-color-theme="${theme.id}"] ::selection`
+    );
   }
 });

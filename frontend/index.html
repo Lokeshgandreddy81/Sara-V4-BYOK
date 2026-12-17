@@ -104,10 +104,13 @@
           var id = window.localStorage.getItem("sara_color_theme_v1") || "total-default";
           var lightIds = {
             "total-default": "#fbfcfe",
-            "light-visual-studio": "#ffffff",
+            "light-visual-studio": "#eeeeef",
             "light-modern": "#f3f5f8",
-            "light-plus": "#f4f1ea",
+            "light-plus": "#f0ebe1",
             "tokyo-night-light": "#e6e7ed",
+            "quiet-light": "#ededf5",
+            "solarized-light": "#eee8d5",
+            "light-high-contrast": "#ffffff",
           };
           var darkIds = {
             "dark-modern": "#181818",
@@ -117,6 +120,12 @@
             monokai: "#1e1f1c",
             "dark-plus": "#252526",
             "kimbie-dark": "#362712",
+            "dark-visual-studio": "#232325",
+            abyss: "#060621",
+            red: "#330000",
+            "tomorrow-night-blue": "#001c40",
+            "dark-high-contrast": "#000000",
+            "tokyo-night-storm": "#1f2335",
           };
           var isLight = Object.prototype.hasOwnProperty.call(lightIds, id);
           var isDark = Object.prototype.hasOwnProperty.call(darkIds, id);

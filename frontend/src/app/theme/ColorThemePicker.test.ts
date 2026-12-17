@@ -151,6 +151,36 @@ test("ColorThemePicker renders all 5 appearances including right-aligned light t
 
   assert.match(html, /data-testid="color-theme-row-kimbie-dark"/);
   assert.match(html, />Kimbie Dark<\/span>/);
+
+  assert.match(html, /data-testid="color-theme-row-dark-visual-studio"/);
+  assert.match(html, />Dark \(Visual Studio\)<\/span>/);
+  assert.match(html, />Visual Studio Dark<\/span>/);
+
+  assert.match(html, /data-testid="color-theme-row-abyss"/);
+  assert.match(html, />Abyss<\/span>/);
+
+  assert.match(html, /data-testid="color-theme-row-red"/);
+  assert.match(html, />Red<\/span>/);
+
+  assert.match(html, /data-testid="color-theme-row-tomorrow-night-blue"/);
+  assert.match(html, />Tomorrow Night Blue<\/span>/);
+
+  assert.match(html, /data-testid="color-theme-row-quiet-light"/);
+  assert.match(html, />Quiet Light<\/span>/);
+
+  assert.match(html, /data-testid="color-theme-row-solarized-light"/);
+  assert.match(html, />Solarized Light<\/span>/);
+
+  assert.match(html, /data-testid="color-theme-row-dark-high-contrast"/);
+  assert.match(html, />Dark High Contrast<\/span>/);
+  assert.match(html, />Default High Contrast<\/span>/);
+
+  assert.match(html, /data-testid="color-theme-row-light-high-contrast"/);
+  assert.match(html, />Light High Contrast<\/span>/);
+  assert.match(html, />Default High Contrast Light<\/span>/);
+
+  assert.match(html, /data-testid="color-theme-row-tokyo-night-storm"/);
+  assert.match(html, />Tokyo Night Storm<\/span>/);
 });
 
 test("keyboard navigation helpers handle ArrowDown, ArrowUp, Home, End, and type-ahead", () => {
@@ -167,6 +197,15 @@ test("keyboard navigation helpers handle ArrowDown, ArrowUp, Home, End, and type
   assert.equal(findTypeaheadMatchIndex(COLOR_THEMES, "light (visual", 0), 2);
   assert.equal(findTypeaheadMatchIndex(COLOR_THEMES, "light modern", 0), 3);
   assert.equal(findTypeaheadMatchIndex(COLOR_THEMES, "light+", 0), 4);
+  assert.equal(findTypeaheadMatchIndex(COLOR_THEMES, "dark (visual", 0), 12);
+  assert.equal(findTypeaheadMatchIndex(COLOR_THEMES, "abyss", 0), 13);
+  assert.equal(findTypeaheadMatchIndex(COLOR_THEMES, "red", 0), 14);
+  assert.equal(findTypeaheadMatchIndex(COLOR_THEMES, "tomorrow", 0), 15);
+  assert.equal(findTypeaheadMatchIndex(COLOR_THEMES, "quiet", 0), 16);
+  assert.equal(findTypeaheadMatchIndex(COLOR_THEMES, "solarized light", 0), 17);
+  assert.equal(findTypeaheadMatchIndex(COLOR_THEMES, "dark high", 0), 18);
+  assert.equal(findTypeaheadMatchIndex(COLOR_THEMES, "light high", 0), 19);
+  assert.equal(findTypeaheadMatchIndex(COLOR_THEMES, "tokyo night storm", 0), 20);
   assert.equal(findTypeaheadMatchIndex(COLOR_THEMES, "zzzzz", 0), -1);
 });
 
