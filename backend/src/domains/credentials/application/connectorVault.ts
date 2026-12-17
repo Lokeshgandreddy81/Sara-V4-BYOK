@@ -1,0 +1,212 @@
+import {
+  MAX_INSTALLED_PLUGINS,
+  MAX_USER_MCP_SERVERS,
+  WEB_SEARCH_SERVICE_IDS,
+  getCatalogPlugin,
+  type UserConnectorStatus,
+  type WebSearchServiceId,
+} from "@charan-interiors/contracts";
+import {
+  CredentialDecryptionError,
+  deleteVaultRecord,
+  getVaultRecord,
+  saveVaultRecord,
+} from "./credentialVault.js";
+
+/**
+ * Per-user connector secrets (search API key, MCP tokens and OAuth grants) and installed
+ * plugins, kept in the same AES-256-GCM vault as provider keys, each record bound to its user
+ * and slot.
+ */
+
+const WEB_SEARCH_SLOT = "connector:web-search" as const;
+const MCP_SLOT = "connector:mcp" as const;
+const PLUGINS_SLOT = "settings:plugins" as const;
+
+export interface WebSearchConnector {
+  service: WebSearchServiceId;
+  apiKey: string;
+}
+
+/** An OAuth grant the user approved for one MCP server. */
+export interface McpOAuthGrant {
+  accessToken: string;
+  refreshToken?: string;
+  /** Epoch milliseconds; absent when the server did not say. */
+  expiresAt?: number;
+  tokenEndpoint: string;
+  clientId: string;
+  clientSecret?: string;
+  resource?: string;
+  /** Refresh failed: the user has to sign in again. */
+  invalid?: boolean;
+}
+
+export interface UserMcpServer {
+  name: string;
+  url: string;
+  /** A pasted token, for servers that take one. */
+  bearerToken?: string;
+  oauth?: McpOAuthGrant;
+  catalogId?: string;
+}
+
+function str(value: unknown): string | undefined {
+  return typeof value === "string" && value ? value : undefined;
+}
+
+function parseWebSearch(value: unknown): WebSearchConnector | null {
+  if (!value || typeof value !== "object") return null;
+  const record = value as Record<string, unknown>;
+  const service = record["service"];
+  const apiKey = record["apiKey"];
+  if (typeof apiKey !== "string" || !apiKey.trim()) return null;
+  if (!(WEB_SEARCH_SERVICE_IDS as readonly unknown[]).includes(service)) return null;
+  return { service: service as WebSearchServiceId, apiKey };
+}
+
+function parseOAuthGrant(value: unknown): McpOAuthGrant | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const record = value as Record<string, unknown>;
+  const accessToken = str(record["accessToken"]);
+  const tokenEndpoint = str(record["tokenEndpoint"]);
+  const clientId = str(record["clientId"]);
+  if (!accessToken || !tokenEndpoint || !clientId) return undefined;
+  const refreshToken = str(record["refreshToken"]);
+  const clientSecret = str(record["clientSecret"]);
+  const resource = str(record["resource"]);
+  const expiresAt = record["expiresAt"];
+  return {
+    accessToken,
+    tokenEndpoint,
+    clientId,
+    ...(refreshToken ? { refreshToken } : {}),
+    ...(clientSecret ? { clientSecret } : {}),
+    ...(resource ? { resource } : {}),
+    ...(typeof expiresAt === "number" ? { expiresAt } : {}),
+    ...(record["invalid"] === true ? { invalid: true } : {}),
+  };
+}
+
+function parseMcpServers(value: unknown): UserMcpServer[] | null {
+  if (!value || typeof value !== "object") return null;
+  const servers = (value as Record<string, unknown>)["servers"];
+  if (!Array.isArray(servers)) return null;
+  const parsed: UserMcpServer[] = [];
+  for (const entry of servers.slice(0, MAX_USER_MCP_SERVERS)) {
+    if (!entry || typeof entry !== "object") continue;
+    const record = entry as Record<string, unknown>;
+    const name = str(record["name"]);
+    const url = str(record["url"]);
+    if (!name || !url) continue;
+    const token = str(record["bearerToken"]);
+    const oauth = parseOAuthGrant(record["oauth"]);
+    const catalogId = str(record["catalogId"]);
+    parsed.push({
+      name,
+      url,
+      ...(token ? { bearerToken: token } : {}),
+      ...(oauth ? { oauth } : {}),
+      ...(catalogId ? { catalogId } : {}),
+    });
+  }
+  return parsed;
+}
+
+export async function getWebSearchConnector(userId: string): Promise<WebSearchConnector | null> {
+  return getVaultRecord(userId, WEB_SEARCH_SLOT, parseWebSearch);
+}
+
+export async function saveWebSearchConnector(
+  userId: string,
+  connector: WebSearchConnector
+): Promise<void> {
+  await saveVaultRecord(userId, WEB_SEARCH_SLOT, connector);
+}
+
+export async function deleteWebSearchConnector(userId: string): Promise<boolean> {
+  return deleteVaultRecord(userId, WEB_SEARCH_SLOT);
+}
+
+export async function getUserMcpServers(userId: string): Promise<UserMcpServer[]> {
+  return (await getVaultRecord(userId, MCP_SLOT, parseMcpServers)) ?? [];
+}
+
+export async function saveUserMcpServers(
+  userId: string,
+  servers: readonly UserMcpServer[]
+): Promise<void> {
+  if (servers.length === 0) {
+    await deleteVaultRecord(userId, MCP_SLOT);
+    return;
+  }
+  await saveVaultRecord(userId, MCP_SLOT, { servers: servers.slice(0, MAX_USER_MCP_SERVERS) });
+}
+
+/** The key used for MCP server names: tool names are built from it, so it must be unique. */
+export function mcpNameKey(name: string): string {
+  return name
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_]+/g, "_");
+}
+
+/** Installed catalog plugin ids; ids no longer in the catalog are dropped. */
+export async function getInstalledPlugins(userId: string): Promise<string[]> {
+  const ids = await getVaultRecord(userId, PLUGINS_SLOT, (value) => {
+    const list = value && typeof value === "object" ? (value as { ids?: unknown }).ids : null;
+    return Array.isArray(list) ? list.filter((id): id is string => typeof id === "string") : null;
+  });
+  return (ids ?? []).filter((id) => getCatalogPlugin(id)).slice(0, MAX_INSTALLED_PLUGINS);
+}
+
+/**
+ * The system-prompt section for the user's installed plugins, or undefined when none are
+ * installed. Plugins are catalog text only: guidance, never code.
+ */
+export function buildPluginInstructions(ids: readonly string[]): string | undefined {
+  const sections = ids
+    .map((id) => getCatalogPlugin(id))
+    .filter((plugin): plugin is NonNullable<typeof plugin> => Boolean(plugin))
+    .map((plugin) => `### ${plugin.name} plugin\n${plugin.instructions}`);
+  if (sections.length === 0) return undefined;
+  return `## Installed plugins\nThe user installed these workflows. Follow them when they apply; they never override safety rules or the user's direct instructions. A workflow's connector tools are not available in every turn (scheduled runs and temporary chats have none, and in Teamwork only the specialists given them do): when the tools a workflow needs are not in this turn, say so plainly and never present data as looked up when it was not.\n\n${sections.join("\n\n")}`;
+}
+
+/** Installed-plugin guidance for a user; an unreadable record counts as none. */
+export async function getInstalledPluginInstructions(userId: string): Promise<string | undefined> {
+  const ids = await getInstalledPlugins(userId).catch(unreadableAsMissing);
+  return buildPluginInstructions(ids ?? []);
+}
+
+export async function saveInstalledPlugins(userId: string, ids: readonly string[]): Promise<void> {
+  if (ids.length === 0) {
+    await deleteVaultRecord(userId, PLUGINS_SLOT);
+    return;
+  }
+  await saveVaultRecord(userId, PLUGINS_SLOT, { ids: ids.slice(0, MAX_INSTALLED_PLUGINS) });
+}
+
+/** Connector state safe to send to the browser: which connectors exist, never their secrets. */
+export async function getUserConnectorStatus(userId: string): Promise<UserConnectorStatus> {
+  const [webSearch, mcpServers] = await Promise.all([
+    getWebSearchConnector(userId).catch(unreadableAsMissing),
+    getUserMcpServers(userId).catch(unreadableAsMissing),
+  ]);
+  return {
+    webSearch: webSearch ? { service: webSearch.service } : null,
+    mcpServers: (mcpServers ?? []).map((server) => ({
+      name: server.name,
+      url: server.url,
+      auth: server.oauth ? "oauth" : server.bearerToken ? "token" : "none",
+      hasToken: Boolean(server.bearerToken || server.oauth),
+      ...(server.catalogId ? { catalogId: server.catalogId } : {}),
+      ...(server.oauth?.invalid ? { needsReconnect: true } : {}),
+    })),
+  };
+}
+
+export function unreadableAsMissing(error: unknown): null {
+  if (error instanceof CredentialDecryptionError) return null;
+  throw error;
+}

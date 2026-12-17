@@ -25,7 +25,9 @@ import { useChatAuth } from "../../../app/auth/useChatAuth";
 import { ColorThemePicker } from "../../../app/theme/ColorThemePicker";
 
 import { CustomizeSkillsTab } from "../../skills";
+import { CustomizePluginsTab } from "../../plugins";
 import { CustomizeIntroModal } from "../components/CustomizeIntroModal";
+import { ConnectorsPanel } from "../components/ConnectorsPanel";
 import { useFeatureIntroModal } from "../../../app/hooks/useFeatureIntroModal";
 
 export type CustomizeCategory = "Skills" | "Connectors" | "Plugins" | "Providers" | "Themes";
@@ -93,7 +95,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
   initialCategory = "Providers",
 }) => {
   const { isOpen: isIntroOpen, closeIntro: handleCloseIntro } = useFeatureIntroModal("customize");
-  const { user } = useChatAuth();
+  const { user, signIn } = useChatAuth();
   const userId = user?.uid;
   const currentUserIdRef = useRef<string | undefined>(userId);
   currentUserIdRef.current = userId;
@@ -107,7 +109,6 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
   const [isAddMenuOpen, setIsAddMenuOpen] = useState(false);
 
   const {
-    keys,
     baseUrls,
     customModelId,
     customModelProvider,
@@ -192,7 +193,10 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
   const skillFileInputRef = useRef<HTMLInputElement>(null);
 
   // Plugins synchronization
-  const pluginsInstalledCount = 0;
+  const [pluginsInstalledCount, setPluginsInstalledCount] = useState(0);
+  const handlePluginsCountChange = useCallback((installed: number) => {
+    setPluginsInstalledCount(installed);
+  }, []);
 
   // Filter menu state
   const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false);
@@ -255,11 +259,26 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
   const handleSaveProvider = async (providerId: ProviderId) => {
     const requestUserId = userId ?? null;
     if (currentUserIdRef.current !== userId || draftOwnerId !== requestUserId) return;
-    const rawKey = visibleDraftKeys[providerId] ?? keys[providerId] ?? "";
+    const rawKey = visibleDraftKeys[providerId] ?? "";
     const rawUrl = visibleDraftUrls[providerId] ?? baseUrls[providerId];
     // An emptied endpoint field is an explicit clear (`""`), not a no-op.
     const endpointOnlyUpdate = !rawKey.trim() && hasKey(providerId) && rawUrl !== undefined;
     if (!rawKey.trim() && !endpointOnlyUpdate) return;
+    // Moving a saved key to a new endpoint needs the key typed again; resetting does not.
+    const withoutSlash = (url: string) => url.trim().replace(/\/+$/, "");
+    const { name: providerName, defaultBaseUrl } = PROVIDER_CATALOG[providerId];
+    if (
+      endpointOnlyUpdate &&
+      withoutSlash(rawUrl ?? "") &&
+      withoutSlash(rawUrl ?? "") !== withoutSlash(defaultBaseUrl) &&
+      withoutSlash(rawUrl ?? "") !== withoutSlash(baseUrls[providerId] ?? "")
+    ) {
+      setSaveErrorMap((prev) => ({
+        ...prev,
+        [providerId]: `Enter your ${providerName} API key again to change the endpoint.`,
+      }));
+      return;
+    }
 
     setIsSavingMap((prev) =>
       currentUserIdRef.current === userId ? { ...prev, [providerId]: true } : prev
@@ -584,8 +603,8 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                   : activeCategory === "Themes"
                     ? "Switch workspace color themes and customize per-theme accessibility preferences."
                     : activeCategory === "Plugins"
-                      ? "Extend your chat and workspace workflows with modular extensions."
-                      : "Connect external tools, integrations, and services."}
+                      ? "Workflows that shape how Sara works, using connectors from your own accounts."
+                      : "Bring your own web search key and MCP servers. Sara uses them with your credentials."}
             </p>
           </div>
         </div>
@@ -1030,6 +1049,27 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                 when your connection is available.
               </div>
             )}
+            {!userId && (
+              <div
+                role="status"
+                className="inline-flex w-fit max-w-full items-center gap-2.5 self-start rounded-xl border border-neutral-200 bg-neutral-50 px-3.5 py-2 text-[12.5px] leading-snug text-neutral-600"
+              >
+                <KeyRound size={14} className="shrink-0 text-neutral-500" aria-hidden="true" />
+                <span>
+                  <strong className="font-medium text-neutral-900">
+                    Sign in to connect your own key.
+                  </strong>{" "}
+                  Keys need an account and are stored encrypted in your vault.
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void signIn()}
+                  className="shrink-0 cursor-pointer rounded-full border border-neutral-300 px-2.5 py-0.5 text-[12px] font-medium text-neutral-900 hover:bg-white"
+                >
+                  Sign in
+                </button>
+              </div>
+            )}
             {unavailableProviders.length > 0 && (
               <div
                 role="alert"
@@ -1103,7 +1143,8 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
               {filteredProviders.map((provider) => {
                 const isConnected = hasKey(provider.id);
                 const isAccountConnected = hasAccountKey(provider.id);
-                const savedKey = keys[provider.id] || "";
+                // Saved keys stay in the vault and are never shown again.
+                const savedKey = "";
                 const currentInput =
                   visibleDraftKeys[provider.id] !== undefined
                     ? visibleDraftKeys[provider.id]!
@@ -1776,7 +1817,8 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                   ? `${provider.name} endpoints are per account: replace ACCOUNT_ID with your own before saving. `
                                   : ""}
                                 Use a public HTTPS endpoint. Local and private network endpoints are
-                                blocked.
+                                blocked. Changing the endpoint of a saved key needs the key entered
+                                again.
                               </p>
                             </details>
                           </div>
@@ -1807,11 +1849,18 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
               })}
             </div>
           </div>
+        ) : activeCategory === "Plugins" ? (
+          <CustomizePluginsTab
+            onOpenConnectors={() => setActiveCategory("Connectors")}
+            onPluginsCountChange={handlePluginsCountChange}
+          />
+        ) : activeCategory === "Connectors" ? (
+          <ConnectorsPanel userId={userId} onSignIn={() => void signIn()} />
         ) : activeCategory === "Themes" ? (
           <div className="mt-7 w-full">
             <ColorThemePicker />
           </div>
-        ) : activeCategory === "Skills" ? (
+        ) : (
           <CustomizeSkillsTab
             subTab={subTab}
             onSubTabChange={setSubTab}
@@ -1829,15 +1878,6 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
             onSortByChange={setSkillSortBy}
             onCategoriesLoaded={setSkillCategories}
           />
-        ) : (
-          <div className="mt-7 flex min-h-[300px] flex-col items-center justify-center rounded-3xl bg-neutral-50/60 p-10 text-center border-0">
-            <h2 className="text-[17px] font-semibold text-neutral-900">
-              {activeCategory} are not available yet
-            </h2>
-            <p className="mt-2 max-w-md text-[13px] leading-relaxed text-neutral-500">
-              This workspace doesn’t have any {activeCategory.toLowerCase()} to configure yet.
-            </p>
-          </div>
         )}
       </div>
 

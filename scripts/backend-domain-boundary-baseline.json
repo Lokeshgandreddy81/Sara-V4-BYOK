@@ -169,6 +169,16 @@
       "source": "backend/src/domains/scheduled/http/scheduledTask.controller.ts",
       "target": "backend/src/domains/credentials/application/credentialVault.ts",
       "reason": "Pre-existing cross-domain dependency; replace with an owned application contract in the relevant migration slice."
+    },
+    {
+      "source": "backend/src/domains/credentials/http/connector.controller.ts",
+      "target": "backend/src/domains/chat/application/subagentExternalAdapters.ts",
+      "reason": "Adding a user's MCP connector checks it with the same MCP client chat turns use, so a saved server is known to work."
+    },
+    {
+      "source": "backend/src/domains/scheduled/application/scheduledTaskService.ts",
+      "target": "backend/src/domains/credentials/application/connectorVault.ts",
+      "reason": "Scheduled runs read the user's installed-plugin guidance from their vault, like chat turns do."
     }
   ]
 }

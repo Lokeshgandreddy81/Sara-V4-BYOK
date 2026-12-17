@@ -6,7 +6,6 @@ import { requestIdMiddleware } from "./platform/http/middleware/requestId.js";
 import { requestLogger } from "./platform/http/middleware/requestLogger.js";
 import { errorHandler } from "./platform/http/middleware/errorHandler.js";
 import { healthRouter } from "./platform/health/http/health.routes.js";
-import { authRouter } from "./domains/identity/http/auth.routes.js";
 import { analyticsRouter } from "./domains/receipts/http/analytics.routes.js";
 import { pdfRouter } from "./domains/documents/http/pdf.routes.js";
 import { chatRouter } from "./domains/chat/http/chat.routes.js";
@@ -21,10 +20,8 @@ import { createArtifactHandlers } from "./domains/artifacts/http/artifact.contro
 import { createArtifactRouter } from "./domains/artifacts/http/artifact.routes.js";
 import { ArtifactRepository } from "./domains/artifacts/repositories/artifactRepository.js";
 import { getDatabaseClient, getDatabaseDriverName } from "./platform/database/databaseClient.js";
-import {
-  credentialRouter,
-  publicCredentialRouter,
-} from "./domains/credentials/http/credential.routes.js";
+import { credentialRouter } from "./domains/credentials/http/credential.routes.js";
+import { connectorRouter, pluginRouter } from "./domains/credentials/http/connector.routes.js";
 import { projectRouter } from "./domains/projects/http/project.routes.js";
 import { scheduledTaskRouter } from "./domains/scheduled/http/scheduledTask.routes.js";
 import { skillRouter } from "./domains/skills/http/skill.routes.js";
@@ -121,7 +118,6 @@ export function createApp(): Express {
       next();
     })
   );
-  app.use("/api", authRouter);
   app.use("/api", uploadRouter);
   app.use("/api", analyticsRouter);
   app.use("/api", pdfRouter);
@@ -136,8 +132,9 @@ export function createApp(): Express {
     requireSupabaseUser,
     createArtifactRouter(createArtifactHandlers(artifacts))
   );
-  app.use("/api/public/credentials", publicCredentialRouter);
   app.use("/api/credentials", requireSupabaseUser, credentialRouter);
+  app.use("/api/connectors", requireSupabaseUser, connectorRouter);
+  app.use("/api/plugins", requireSupabaseUser, pluginRouter);
   app.use("/api/projects", requireSupabaseUser, projectRouter);
 
   // Serve built frontend (if present) for production/E2E

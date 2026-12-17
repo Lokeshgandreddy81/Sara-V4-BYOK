@@ -31,6 +31,7 @@ export default defineConfig({
     "frontend/e2e/slash-commands.spec.ts",
     "frontend/e2e/acceptance-matrix.spec.ts",
     "frontend/e2e/subagent-inline-approval.spec.ts",
+    "frontend/e2e/connectors-panel.spec.ts",
   ],
   fullyParallel: false,
   workers: 1,

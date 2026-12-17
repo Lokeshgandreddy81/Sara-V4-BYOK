@@ -1,162 +1,93 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { authenticatedChatFetch } from "../../../app/api/chatApi";
 
-export type PluginCategory = "Productivity" | "Writing" | "Developer Tools" | "Research";
+/**
+ * Installed plugins live in the signed-in account (server-side), so they follow the user across
+ * devices and reach the chat system prompt. Nothing is kept in browser storage.
+ */
 
-export type PluginId =
-  | "document-grounding"
-  | "workspace-context"
-  | "executive-directness"
-  | "code-runner"
-  | "web-research"
-  | "latex-formatter"
-  | "git-companion";
+type Fetcher = typeof authenticatedChatFetch;
 
-export interface ChatPluginDefinition {
-  id: PluginId;
-  name: string;
-  description: string;
-  category: PluginCategory;
-  featured: boolean;
-  version?: string;
-  author?: string;
-  permissions: string[];
-}
-
-export const CHAT_PLUGINS: ChatPluginDefinition[] = [
-  {
-    id: "document-grounding",
-    name: "Document Grounding",
-    description: "Find relevant supplied document chapters and include source page ranges.",
-    category: "Productivity",
-    featured: true,
-    version: "1.2.0",
-    author: "OpenedUP Core",
-    permissions: [
-      "Read chapter metadata attached to this chat",
-      "Inspect document summaries and references",
-    ],
-  },
-  {
-    id: "workspace-context",
-    name: "Workspace Context",
-    description:
-      "Apply project instructions, inspect supplied file lists, and retain session variables.",
-    category: "Productivity",
-    featured: true,
-    version: "1.1.0",
-    author: "OpenedUP Core",
-    permissions: [
-      "Read project instructions",
-      "Read attached file names",
-      "Access workspace context",
-    ],
-  },
-  {
-    id: "executive-directness",
-    name: "Executive Directness",
-    description:
-      "Prefer concise, actionable answers with the conclusion and recommendations first.",
-    category: "Writing",
-    featured: false,
-    version: "1.0.4",
-    author: "OpenedUP Core",
-    permissions: ["Set response-format guidance", "Enforce executive summary hierarchy"],
-  },
-  {
-    id: "code-runner",
-    name: "Code Sandbox",
-    description:
-      "Execute and validate JavaScript, TypeScript, and Python snippets with safe execution boundaries.",
-    category: "Developer Tools",
-    featured: true,
-    version: "1.3.1",
-    author: "OpenedUP Core",
-    permissions: [
-      "Execute scratch scripts in ephemeral environment",
-      "Capture stdout and stderr streams",
-    ],
-  },
-  {
-    id: "web-research",
-    name: "Web Research Assistant",
-    description:
-      "Perform targeted web searches and fetch live source citations for fact verification.",
-    category: "Research",
-    featured: true,
-    version: "1.0.2",
-    author: "OpenedUP Core",
-    permissions: ["Perform web searches", "Retrieve citation summaries and external references"],
-  },
-  {
-    id: "latex-formatter",
-    name: "LaTeX Math Typesetter",
-    description:
-      "Render complex formulas, math derivations, and technical proofs cleanly in KaTeX notation.",
-    category: "Writing",
-    featured: false,
-    version: "1.0.1",
-    author: "Community",
-    permissions: ["Format mathematical equations with KaTeX", "Validate LaTeX syntax"],
-  },
-  {
-    id: "git-companion",
-    name: "Git Branch Insights",
-    description:
-      "Inspect repository commit history, compare branch changes, and generate clean commit messages.",
-    category: "Developer Tools",
-    featured: false,
-    version: "1.0.0",
-    author: "Community",
-    permissions: ["Inspect repository commit history", "Generate conventional commit messages"],
-  },
-];
-
-export const PLUGIN_CATEGORIES: PluginCategory[] = [
-  "Productivity",
-  "Writing",
-  "Developer Tools",
-  "Research",
-];
-
-const STORAGE_KEY = "openedup_installed_chat_plugins_v1";
-const CHANGE_EVENT = "openedup-plugins-changed";
-
-export function getInstalledPluginIds(): PluginId[] {
+async function errorFrom(response: Response, fallback: string): Promise<Error> {
   try {
-    const value = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "[]");
-    if (!Array.isArray(value)) return [];
-    return value.filter((id): id is PluginId => CHAT_PLUGINS.some((plugin) => plugin.id === id));
+    const payload = (await response.json()) as { error?: unknown };
+    if (typeof payload.error === "string" && payload.error.trim()) return new Error(payload.error);
   } catch {
-    return [];
+    // Non-JSON error body: use the fallback.
   }
+  return new Error(fallback);
 }
 
-export function setPluginInstalled(id: PluginId, installed: boolean) {
-  const current = new Set(getInstalledPluginIds());
-  if (installed) current.add(id);
-  else current.delete(id);
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify([...current]));
-  window.dispatchEvent(new Event(CHANGE_EVENT));
+function parseIds(payload: unknown): string[] {
+  const ids = (payload as { pluginIds?: unknown } | null)?.pluginIds;
+  return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === "string") : [];
 }
 
-export function togglePluginInstalled(id: PluginId) {
-  const current = new Set(getInstalledPluginIds());
-  if (current.has(id)) current.delete(id);
-  else current.add(id);
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify([...current]));
-  window.dispatchEvent(new Event(CHANGE_EVENT));
+export async function fetchInstalledPlugins(
+  userId: string,
+  fetcher: Fetcher = authenticatedChatFetch
+): Promise<string[]> {
+  const response = await fetcher("/api/plugins", {}, userId);
+  if (!response.ok) throw await errorFrom(response, "Could not load your plugins.");
+  return parseIds(await response.json());
 }
 
-export function useInstalledPluginIds(): PluginId[] {
-  const [installed, setInstalled] = useState<PluginId[]>(getInstalledPluginIds);
+export async function saveInstalledPlugins(
+  userId: string,
+  pluginIds: readonly string[],
+  fetcher: Fetcher = authenticatedChatFetch
+): Promise<string[]> {
+  const response = await fetcher(
+    "/api/plugins",
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pluginIds }),
+    },
+    userId
+  );
+  if (!response.ok) throw await errorFrom(response, "Could not update your plugins.");
+  return parseIds(await response.json());
+}
+
+export function useInstalledPlugins(userId: string | undefined) {
+  const [installed, setInstalled] = useState<string[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+
   useEffect(() => {
-    const refresh = () => setInstalled(getInstalledPluginIds());
-    window.addEventListener(CHANGE_EVENT, refresh);
-    window.addEventListener("storage", refresh);
+    setInstalled([]);
+    setError(null);
+    if (!userId) return;
+    let cancelled = false;
+    fetchInstalledPlugins(userId)
+      .then((ids) => {
+        if (!cancelled) setInstalled(ids);
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) setError(err instanceof Error ? err.message : "Could not load plugins.");
+      });
     return () => {
-      window.removeEventListener(CHANGE_EVENT, refresh);
-      window.removeEventListener("storage", refresh);
+      cancelled = true;
     };
-  }, []);
-  return installed;
+  }, [userId]);
+
+  const setPluginInstalled = useCallback(
+    async (id: string, install: boolean) => {
+      if (!userId) return;
+      const next = install ? [...new Set([...installed, id])] : installed.filter((p) => p !== id);
+      setSaving(true);
+      setError(null);
+      try {
+        setInstalled(await saveInstalledPlugins(userId, next));
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Could not update your plugins.");
+      } finally {
+        setSaving(false);
+      }
+    },
+    [userId, installed]
+  );
+
+  return { installed, error, saving, setPluginInstalled };
 }

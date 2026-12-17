@@ -1,12 +1,11 @@
 export { default } from "./pages/CustomizePage";
 export {
   useProviderKeys,
-  getProviderKeyDrafts,
   getProviderChatRequestConfig,
   getKeyForModel,
   hasKeyForProvider,
   hasKeyForModel,
   hasAccountKeyForProvider,
-  clearMemoryKeys,
+  clearProviderSessionState,
 } from "./publicApi";
 export type { CustomizeCategory, CustomizeScreenProps } from "./pages/CustomizePage";

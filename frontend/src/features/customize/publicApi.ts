@@ -1,14 +1,14 @@
 export {
   useProviderKeys,
-  getProviderKeyDrafts,
   getProviderChatRequestConfig,
   getKeyForModel,
   getCustomModelId,
   hasKeyForProvider,
   hasKeyForModel,
   hasAccountKeyForProvider,
-  clearMemoryKeys,
+  clearProviderSessionState,
   type DiscoveredProviderModel,
   type ProviderModelsCheckResult,
 } from "./services/keyStore";
 export { useModelCatalog } from "./services/modelCatalog";
+export { fetchConnectors } from "./services/connectorStore";

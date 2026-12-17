@@ -488,28 +488,6 @@ test.describe("Sara mobile responsive route audit", () => {
     await writeFile(report, JSON.stringify(combined, null, 2));
   });
 
-  test("workspace sync dialog opens, fits, and closes across the viewport set", async ({
-    page,
-  }) => {
-    await installFixtures(page);
-    for (const width of [...widths, 667]) {
-      const viewport = width === 667 ? "landscape" : "portrait";
-      await page.setViewportSize({
-        width,
-        height: viewport === "landscape" ? 375 : portraitHeight,
-      });
-      await page.goto("/chat", { waitUntil: "domcontentloaded" });
-      await page.waitForFunction(() => Boolean(window.__SHOBOX_APP_CONTEXT_VALUE__));
-      await page.evaluate(() => window.__SHOBOX_APP_CONTEXT_VALUE__?.setIsWorkspaceModalOpen(true));
-      const dialog = page.getByRole("dialog", { name: "Google Workspace Live Sync" });
-      await expect(dialog).toBeVisible();
-      await page.waitForTimeout(500);
-      await inspect(page, "workspace-sync-dialog", width, viewport);
-      await page.getByRole("button", { name: "Close sync modal" }).click();
-      await expect(dialog).toHaveCount(0);
-    }
-  });
-
   test("provider settings inputs retain 16px mobile text", async ({ page }) => {
     await installFixtures(page);
     await page.setViewportSize({ width: 320, height: portraitHeight });
@@ -629,7 +607,7 @@ test.describe("Sara mobile responsive route audit", () => {
     await inspect(page, "chat-composer-tablet", 768, "portrait");
   });
 
-  test("chat composer and sync dialog remain reachable when the mobile keyboard reduces height", async ({
+  test("chat composer remains reachable when the mobile keyboard reduces height", async ({
     page,
   }) => {
     await installFixtures(page);
@@ -644,19 +622,6 @@ test.describe("Sara mobile responsive route audit", () => {
     const sendBox = await send.boundingBox();
     expect(sendBox).not.toBeNull();
     expect(sendBox!.y + sendBox!.height).toBeLessThanOrEqual(375);
-
-    await page.evaluate(() => window.__SHOBOX_APP_CONTEXT_VALUE__?.setIsWorkspaceModalOpen(true));
-    const dialog = page.getByRole("dialog", { name: "Google Workspace Live Sync" });
-    await expect(dialog).toBeVisible();
-    const scrollBody = dialog.locator(".overflow-y-auto").first();
-    await scrollBody.evaluate((element) => (element.scrollTop = element.scrollHeight));
-    const close = dialog.getByRole("button", { name: "Close sync modal" });
-    await expect(close).toBeVisible();
-    const closeBox = await close.boundingBox();
-    expect(closeBox).not.toBeNull();
-    expect(closeBox!.y).toBeGreaterThanOrEqual(0);
-    expect(closeBox!.y + closeBox!.height).toBeLessThanOrEqual(375);
-    await inspect(page, "keyboard-safe-sync-dialog", 375, "portrait");
   });
 
   test("mock sign-in and sign-out work without production auth", async ({ page }) => {

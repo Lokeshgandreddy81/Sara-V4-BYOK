@@ -978,7 +978,7 @@ function snapshotModalities(value: unknown): InputModality[] | undefined {
 /**
  * Turns one generated models.dev entry into catalog metadata, or drops it. Entries for
  * providers or protocols Sara does not serve are skipped, and generated models are never
- * marked free: that flag unlocks the host-owned free-tier key.
+ * marked free: only reviewed, curated entries may carry the Free label.
  */
 function fromModelsDevSnapshot(raw: Record<string, unknown>): ModelMetadata | undefined {
   const { id, name, provider, upstreamModelId, envKeyName, apiProtocol } = raw;
