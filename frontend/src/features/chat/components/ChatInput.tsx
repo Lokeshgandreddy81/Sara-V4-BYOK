@@ -42,8 +42,13 @@ import {
   type PromptGenieClarificationChip,
   type PromptGenieMissFeedback,
   type PromptGeniePreferences,
+  type CodingChallengeMetadata,
+  type DrawingPadMetadata,
   type PromptGeniePresetId,
+  type FlashcardsMetadata,
   type ProviderId,
+  type SessionNotesMetadata,
+  type TeachingPracticeMetadata,
   type TeamPreset,
 } from "@charan-interiors/contracts";
 import {
@@ -96,6 +101,7 @@ import {
   type ComposerSlashCommand,
 } from "./composerAutocomplete";
 import { ComposerAutocompleteMenu } from "./ComposerAutocompleteMenu";
+import { TeachingPracticeModePill } from "./TeachingPracticeModePill";
 import {
   SLASH_DIRECTIVE_IDS,
   buildSlashDirectivePrompt,
@@ -231,6 +237,19 @@ interface ChatInputProps {
     prompt: string;
     missFeedback: PromptGenieMissFeedback;
   } | null;
+  teachingPracticeMetadata?: TeachingPracticeMetadata | undefined;
+  flashcardsMetadata?: FlashcardsMetadata | undefined;
+  codingMetadata?: CodingChallengeMetadata | undefined;
+  notesMetadata?: SessionNotesMetadata | undefined;
+  drawMetadata?: DrawingPadMetadata | undefined;
+  onExitTeachingPracticeMode?: (() => void) | undefined;
+  onExitFlashcardsMode?: (() => void) | undefined;
+  onExitCodingMode?: (() => void) | undefined;
+  onExitNotesMode?: (() => void) | undefined;
+  onExitDrawMode?: (() => void) | undefined;
+  onSelectTeachingPracticeMode?:
+    | ((mode: "teaching" | "practice" | "flashcards" | "coding" | "notes" | "draw") => void)
+    | undefined;
 }
 
 interface EffortOption {
@@ -378,6 +397,17 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   onOpenPromptGenieSettings,
   onComparePromptOutputs,
   pendingMissRefineRequest = null,
+  teachingPracticeMetadata,
+  flashcardsMetadata,
+  codingMetadata,
+  notesMetadata,
+  drawMetadata,
+  onExitTeachingPracticeMode,
+  onExitFlashcardsMode,
+  onExitCodingMode,
+  onExitNotesMode,
+  onExitDrawMode,
+  onSelectTeachingPracticeMode,
 }) => {
   const { user } = useChatAuth();
   const userId = user?.uid ?? null;
@@ -453,7 +483,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   }, [availableModels, hasKey, selectedModel]);
   const hasGoogleKey = hasKey("google");
 
-  // Signed-out keys are checked through the public probe, so discovery works in both states.
+  // Discovery runs on the signed-in account's vault keys.
   useEffect(() => {
     if (!hasGoogleKey) {
       setGoogleModelAvailability(null);
@@ -1511,6 +1541,28 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       setDismissedTriggerKey(null);
       setMenuActiveIndex(0);
       focusComposerAt(directive.cursor, true);
+      return;
+    }
+
+    if (
+      command.id === "teaching" ||
+      command.id === "practice" ||
+      command.id === "flashcards" ||
+      command.id === "coding" ||
+      command.id === "notes" ||
+      command.id === "draw"
+    ) {
+      const { nextText, nextCursor } = replaceTriggerToken(
+        visibleText,
+        activeTrigger,
+        `/${command.id} `
+      );
+      setTextForCurrentDraft(nextText);
+      setCursorPosition(nextCursor);
+      setDismissedTriggerKey(null);
+      setMenuActiveIndex(0);
+      onSelectTeachingPracticeMode?.(command.id);
+      focusComposerAt(nextCursor, true);
       return;
     }
 
@@ -2590,6 +2642,36 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               onOpenProviders={onOpenProviders}
             />
           )}
+
+          {!chapterContextLabel &&
+            (drawMetadata ||
+              notesMetadata ||
+              codingMetadata ||
+              flashcardsMetadata ||
+              (teachingPracticeMetadata && teachingPracticeMetadata.mode !== "default")) && (
+              <div className="px-3 pt-2.5">
+                <TeachingPracticeModePill
+                  metadata={
+                    drawMetadata ??
+                    notesMetadata ??
+                    codingMetadata ??
+                    flashcardsMetadata ??
+                    teachingPracticeMetadata!
+                  }
+                  onExit={
+                    drawMetadata
+                      ? onExitDrawMode
+                      : notesMetadata
+                        ? onExitNotesMode
+                        : codingMetadata
+                          ? onExitCodingMode
+                          : flashcardsMetadata
+                            ? onExitFlashcardsMode
+                            : onExitTeachingPracticeMode
+                  }
+                />
+              </div>
+            )}
 
           {/* Text input area */}
           <textarea
@@ -4203,6 +4285,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
           selectedCustomModel={customModelId}
           selectedCustomProvider={customModelProvider}
           hasKey={hasKey}
+          signedIn={Boolean(userId)}
           hasAccessToFreeModels={hasAccessToFreeModels}
           discoveredModelsByProvider={discoveredModelsByProvider}
           googleModelAvailability={googleModelAvailability}

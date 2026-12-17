@@ -1,16 +1,31 @@
 import { z } from "zod";
 import { PROVIDER_IDS } from "../types/models.js";
+import { WEB_SEARCH_SERVICE_IDS } from "../types/connectors.js";
+import { MAX_INSTALLED_PLUGINS } from "../types/pluginCatalog.js";
 import {
   CHAT_AGENT_ARCHETYPES,
   CHAT_SWARM_LIMITS,
   TYPED_HANDOFF_LIMITS,
 } from "../types/chatProgress.js";
 import { PromptGeniePreferencesSchema } from "./promptGenie.js";
+import { ChatModeSchema, TeachingPracticeMetadataSchema } from "./teachingPractice.js";
+import { FlashcardsMetadataSchema } from "./flashcards.js";
+import { CodingChallengeMetadataSchema } from "./codingChallenges.js";
+import { SessionNotesMetadataSchema } from "./sessionNotes.js";
+import { DrawingPadMetadataSchema } from "./drawingPad.js";
+import { SideChatMetadataSchema } from "./sideChat.js";
 export * from "./intelligentUi.js";
 export * from "./chapterExtraction.js";
 export * from "./chapterCorrections.js";
 export * from "./feedback.js";
 export * from "./promptGenie.js";
+export * from "./teachingPractice.js";
+export * from "./flashcards.js";
+export * from "./codingChallenges.js";
+export * from "./sessionNotes.js";
+export * from "./drawingPad.js";
+export * from "./richCodeBlocks.js";
+export * from "./sideChat.js";
 
 export const PhotoInputSchema = z
   .object({
@@ -141,6 +156,16 @@ export const ChatRequestSchema = z.object({
   effort: z.enum(["Low", "Medium", "High", "Extra", "Max"]).optional(),
   promptTier: z.enum(["full", "voice"]).optional(),
   swarmMode: z.enum(["auto", "swarm", "off", "plan"]).optional(),
+  chatMode: z
+    .union([
+      ChatModeSchema,
+      z.literal("flashcards"),
+      z.literal("coding"),
+      z.literal("notes"),
+      z.literal("draw"),
+      z.literal("side"),
+    ])
+    .optional(),
   sideQuestion: z.boolean().optional(),
   goalMode: z.boolean().optional(),
   compactFocus: z.string().trim().min(1).max(1_000).optional(),
@@ -1084,7 +1109,7 @@ const ChatSwarmStateSchema = z.object({
         scratchFiles: z.array(z.string().max(160)).max(8).optional(),
         archetype: z.enum(CHAT_AGENT_ARCHETYPES).optional(),
         allowedCapabilities: z
-          .array(z.enum(["workspace_files"]))
+          .array(z.enum(["workspace_files", "connectors"]))
           .max(4)
           .optional(),
         decisionAxis: ChatSwarmDecisionAxisSchema.nullable().optional(),
@@ -1238,6 +1263,12 @@ export const ConversationMessageMetadataSchema = z.object({
   usage: TokenUsageSchema.optional(),
   executionTrace: ChatExecutionTraceSchema.optional(),
   swarmState: ChatSwarmStateSchema.optional(),
+  teachingPractice: TeachingPracticeMetadataSchema.optional(),
+  flashcards: FlashcardsMetadataSchema.optional(),
+  coding: CodingChallengeMetadataSchema.optional(),
+  notes: SessionNotesMetadataSchema.optional(),
+  draw: DrawingPadMetadataSchema.optional(),
+  side: SideChatMetadataSchema.optional(),
   sources: z
     .array(
       z.object({
@@ -1504,8 +1535,63 @@ export const ProviderCredentialRequestSchema = z.object({
     .optional(),
 });
 
+const ConnectorSecretSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(4096)
+  .regex(/^[\x21-\x7E]+$/, "Keys and tokens must contain only visible ASCII characters.");
+
+export const WebSearchConnectorRequestSchema = z.object({
+  service: z.enum(WEB_SEARCH_SERVICE_IDS),
+  apiKey: ConnectorSecretSchema,
+});
+
+export const McpServerRequestSchema = z.object({
+  /** Short label; it becomes part of each tool's name (`mcp_<name>_<tool>`). */
+  name: z
+    .string()
+    .trim()
+    .min(1)
+    .max(32)
+    .regex(/^[A-Za-z0-9][A-Za-z0-9 _-]*$/, "Use letters, numbers, spaces, - or _."),
+  url: z.string().trim().url().max(2048),
+  /** Omit for servers that need no token. */
+  bearerToken: ConnectorSecretSchema.optional(),
+  catalogId: z.string().trim().max(64).optional(),
+});
+
+/** Starts OAuth sign-in to an MCP server; `redirectUri` must be this app's own origin. */
+export const McpOAuthStartRequestSchema = McpServerRequestSchema.omit({ bearerToken: true }).extend(
+  {
+    redirectUri: z.string().trim().url().max(2048),
+    /** The user's own OAuth app, for servers without dynamic client registration. */
+    clientId: z.string().trim().min(1).max(512).optional(),
+    clientSecret: ConnectorSecretSchema.optional(),
+  }
+);
+
+export const McpOAuthCompleteRequestSchema = z.object({
+  code: z.string().trim().min(1).max(4096),
+  state: z.string().trim().min(1).max(8192),
+});
+
+export const InstalledPluginsRequestSchema = z.object({
+  pluginIds: z
+    .array(z.string().trim().min(1).max(64))
+    .max(MAX_INSTALLED_PLUGINS)
+    .refine((ids) => new Set(ids).size === ids.length, "Plugin IDs must be unique."),
+});
+
 export const ProviderEndpointRequestSchema = z.object({
   provider: z.enum(PROVIDER_IDS),
+  /** Required to move a saved key to a new endpoint; must match the saved key. */
+  apiKey: z
+    .string()
+    .trim()
+    .max(4096)
+    .regex(/^[\x21-\x7E]*$/, "API key must contain only visible ASCII characters.")
+    .optional(),
   /** `""` clears the saved endpoint so the provider's catalog default applies. */
   baseUrl: z
     .string()
@@ -1728,6 +1814,11 @@ export type ReplaceProjectsRequest = z.infer<typeof ReplaceProjectsRequestSchema
 export type ImportProjectsRequest = z.infer<typeof ImportProjectsRequestSchema>;
 export type ProviderCredentialRequest = z.infer<typeof ProviderCredentialRequestSchema>;
 export type ProviderEndpointRequest = z.infer<typeof ProviderEndpointRequestSchema>;
+export type WebSearchConnectorRequest = z.infer<typeof WebSearchConnectorRequestSchema>;
+export type McpServerRequest = z.infer<typeof McpServerRequestSchema>;
+export type McpOAuthStartRequest = z.infer<typeof McpOAuthStartRequestSchema>;
+export type McpOAuthCompleteRequest = z.infer<typeof McpOAuthCompleteRequestSchema>;
+export type InstalledPluginsRequest = z.infer<typeof InstalledPluginsRequestSchema>;
 export type ScheduledTaskInput = z.infer<typeof ScheduledTaskInputSchema>;
 export type UpdateScheduledTaskRequest = z.infer<typeof UpdateScheduledTaskRequestSchema>;
 export type ImportScheduledTasksRequest = z.infer<typeof ImportScheduledTasksRequestSchema>;

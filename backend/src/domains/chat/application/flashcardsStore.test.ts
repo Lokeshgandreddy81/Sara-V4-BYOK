@@ -1,0 +1,140 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { FlashcardsStore } from "./flashcardsStore.js";
+
+test("FlashcardsStore supports deck creation, card upsert, update, and conversation lookup", () => {
+  const store = new FlashcardsStore();
+  const t0 = Date.UTC(2026, 9, 10, 12, 0, 0);
+
+  const deck = store.createDeck(
+    {
+      ownerId: "user-1",
+      conversationId: "conv-1",
+      title: "HTTP Caching",
+      topic: "HTTP",
+    },
+    t0
+  );
+  assert.equal(deck.title, "HTTP Caching");
+  assert.equal(store.findDeckByConversation("conv-1", "user-1")?.id, deck.id);
+
+  const created = store.upsertCards(
+    deck.id,
+    [
+      {
+        front: "Which HTTP header allows conditional revalidation via opaque token?",
+        back: "ETag / If-None-Match",
+        hint: "Starts with E",
+        tags: ["http", "caching"],
+      },
+      {
+        front: "What status code indicates a cached representation is still fresh?",
+        back: "304 Not Modified",
+        tags: ["http"],
+      },
+    ],
+    t0
+  );
+  assert.equal(created.length, 2);
+  assert.equal(store.listCardsByDeck(deck.id).length, 2);
+
+  // Upsert existing card by ID updates content without resetting schedule
+  const updated = store.upsertCards(
+    deck.id,
+    [
+      {
+        id: created[0]!.id,
+        front: "Which HTTP response header carries a validator token for conditional GET?",
+        back: "ETag",
+      },
+    ],
+    t0 + 1_000
+  );
+  assert.equal(updated[0]!.id, created[0]!.id);
+  assert.equal(updated[0]!.back, "ETag");
+  assert.equal(store.listCardsByDeck(deck.id).length, 2);
+});
+
+test("FlashcardsStore filters due queue, builds ordered practice queue, and records idempotent reviews", () => {
+  const store = new FlashcardsStore();
+  const t0 = Date.UTC(2026, 9, 10, 12, 0, 0);
+
+  const deck = store.createDeck({ ownerId: "user-1", title: "ACID" }, t0);
+  const [c1, c2] = store.upsertCards(
+    deck.id,
+    [
+      { front: "Q1", back: "A1", propositionName: "Atomicity" },
+      { front: "Q2", back: "A2", propositionName: "Isolation" },
+    ],
+    t0
+  );
+
+  // Both new cards are due immediately
+  const initialDue = store.getDueQueue({ deckIds: [deck.id] }, t0);
+  assert.equal(initialDue.remaining, 2);
+  assert.equal(initialDue.nextDue, null);
+
+  // Practice queue returns read-only snapshot in saved order
+  const practice = store.buildPracticeQueue({ deckIds: [deck.id] });
+  assert.deepEqual(
+    practice.map((p) => p.front),
+    ["Q1", "Q2"]
+  );
+
+  // Rate c1 as Easy (4) -> moves to review state days in the future
+  const r1 = store.recordReview({
+    cardId: c1!.id,
+    rating: 4,
+    requestId: "req-abc",
+    now: t0,
+  });
+  assert.equal(r1.deduplicated, false);
+  assert.equal(r1.card.schedule.state, "review");
+  assert.equal(r1.card.latestRating, 4);
+
+  // Retry with the same requestId is idempotent
+  const r1Retry = store.recordReview({
+    cardId: c1!.id,
+    rating: 4,
+    requestId: "req-abc",
+    now: t0 + 5_000,
+  });
+  assert.equal(r1Retry.deduplicated, true);
+  assert.equal(store.listReviews({ deckId: deck.id }).length, 1);
+
+  // Only c2 remains due now; nextDue points to c1's future due timestamp
+  const afterDue = store.getDueQueue({ deckIds: [deck.id] }, t0);
+  assert.equal(afterDue.remaining, 1);
+  assert.equal(afterDue.dueCards[0]!.id, c2!.id);
+  assert.equal(afterDue.nextDue, r1.card.schedule.due);
+
+  const stats = store.getDeckStats(deck.id, t0);
+  assert.equal(stats.totalCards, 2);
+  assert.equal(stats.dueNow, 1);
+  assert.equal(stats.states.review, 1);
+  assert.equal(stats.states.new, 1);
+  assert.equal(stats.retentionRate, 1);
+});
+
+test("FlashcardsStore persists atomically to disk when persistDir is provided", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sara-flashcards-test-"));
+  try {
+    const t0 = Date.UTC(2026, 9, 10, 12, 0, 0);
+    const storeA = new FlashcardsStore({ persistDir: dir });
+    const deck = storeA.createDeck({ ownerId: "u1", title: "Disk Deck" }, t0);
+    const [card] = storeA.upsertCards(deck.id, [{ front: "F", back: "B" }], t0);
+    storeA.recordReview({ cardId: card!.id, rating: 3, now: t0 });
+
+    const storeB = new FlashcardsStore({ persistDir: dir });
+    const loadedDeck = storeB.getDeck(deck.id);
+    assert.equal(loadedDeck?.title, "Disk Deck");
+    const loadedCard = storeB.getCard(card!.id);
+    assert.equal(loadedCard?.schedule.state, "learning");
+    assert.equal(storeB.listReviews({ deckId: deck.id }).length, 1);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

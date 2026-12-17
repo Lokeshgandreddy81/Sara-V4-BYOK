@@ -7,6 +7,12 @@ import {
   type ChatRequest,
   type ChatSwarmState,
   type ChatSwarmDigest,
+  type CodingChallengeMetadata,
+  type DrawingPadMetadata,
+  type FlashcardsMetadata,
+  type PromptAgent,
+  type SessionNotesMetadata,
+  type TeachingPracticeMetadata,
   type TeamPreset,
 } from "@charan-interiors/contracts";
 import {
@@ -21,6 +27,7 @@ import {
 import {
   generateMultiProviderChat,
   generateMultiProviderChatStream,
+  resolveAllImages,
   type LlmGenerateParams,
   type LlmGenerateResult,
 } from "../providers/llm.service.js";
@@ -41,6 +48,7 @@ import {
   SKILL_TOOL_DEFINITION,
 } from "../../skills/application/skillToolHandler.js";
 import { SUBAGENT_TOOL_DEFINITION, createSubagentToolCoordinator } from "./subagentExecutor.js";
+import type { WebSearchFn } from "./subagentBuiltinTypes.js";
 import {
   verifySubagentPatchExport,
   type VerifySubagentPatchResult,
@@ -53,9 +61,9 @@ import { classifyProviderFailure } from "../providers/providerErrors.js";
 import { SubagentRunRepository } from "../repositories/subagentRunRepository.js";
 import {
   closeMcpBindings,
-  createDefaultWebSearchFn,
   discoverMcpToolBindings,
-  parseMcpServersFromEnv,
+  type McpServerConfig,
+  type McpToolBinding,
 } from "./subagentExternalAdapters.js";
 import { runProviderToolLoop } from "./providerToolLoop.js";
 import { createChatProgressDeltaHandler, stripChatProgressMetadata } from "./chatProgress.js";
@@ -72,15 +80,26 @@ import {
   type SwarmLlmDeps,
 } from "./agentSwarmOrchestrator.js";
 import { SwarmBudgetClock } from "./swarmBudgetClock.js";
-import { createSwarmToolTurnAdapter, supportsSwarmTools } from "../providers/swarmToolAdapters.js";
+import {
+  createSwarmToolTurnAdapter,
+  supportsSwarmTools,
+  supportsSwarmToolsForModel,
+} from "../providers/swarmToolAdapters.js";
 import {
   createWorkspaceFileTools,
   isWorkspaceToolsFeatureEnabled,
   SwarmToolCoalescer,
 } from "./swarmWorkspaceTools.js";
 import { createSwarmToolSession } from "./swarmToolSession.js";
-import type { SwarmToolTurnAdapter, SwarmToolTurnMessage } from "./swarmToolTurnAdapter.js";
+import {
+  attachImagesToLastUserMessage,
+  withoutImageData,
+  type SwarmToolTurnAdapter,
+  type SwarmToolTurnMessage,
+  type ToolLoopImage,
+} from "./swarmToolTurnAdapter.js";
 import type { SwarmToolDefinition } from "./swarmWorkspaceTools.js";
+import { createSwarmConnectorTools } from "./swarmConnectorTools.js";
 import { shouldBypassDynamicLead } from "./dynamicLeadOrchestrator.js";
 import {
   COMPACT_ADAPTIVE_UI_INDEX,
@@ -96,12 +115,56 @@ import type { SubagentUiPersistenceConfig } from "./subagentUiProjection.js";
 import { logger } from "../../../platform/observability/logger.js";
 import { ConversationRepository } from "../../conversations/repositories/conversationRepository.js";
 import { projectConversationContext, selectSubagentsForCompaction } from "./contextProjection.js";
+import {
+  resolveCodingTurn,
+  resolveDrawTurn,
+  resolveFlashcardsTurn,
+  resolveNotesTurn,
+  resolveSideTurn,
+  resolveTeachingPracticeTurn,
+} from "./slashCommands.js";
+import {
+  codingChallengeStore,
+  executeCodingChallengeTool,
+  isCodingChallengeToolName,
+  type CodingAnthropicToolDefinition,
+} from "./codingChallengesTools.js";
+import {
+  drawingPadStore,
+  executeDrawingPadTool,
+  isDrawingPadToolName,
+  type DrawingPadAnthropicToolDefinition,
+} from "./drawingPadTools.js";
+import { sessionNotesStore } from "./sessionNotesStore.js";
+import {
+  executeSessionNotesTool,
+  isSessionNotesToolName,
+  type SessionNotesAnthropicToolDefinition,
+} from "./sessionNotesTools.js";
+import { flashcardsStore } from "./flashcardsStore.js";
+import {
+  executeFlashcardsTool,
+  isFlashcardsToolName,
+  type FlashcardsAnthropicToolDefinition,
+} from "./flashcardsTools.js";
+import {
+  teachingPracticeSessionStore,
+  toTeachingPracticeMetadata,
+} from "./teachingPracticeState.js";
+import {
+  executeTeachingPracticeTool,
+  isTeachingPracticeToolName,
+  type TeachingPracticeAnthropicToolDefinition,
+} from "./teachingPracticeTools.js";
 
 async function buildDynamicLeadOptions(params: {
   swarmRuntime: Awaited<ReturnType<typeof createSwarmRuntime>>;
   options?: ProcessChatOptions | undefined;
 }) {
   if (!isDynamicLeadEnabled() || !params.swarmRuntime.leadAdapter) return undefined;
+  // The lead needs its tool list before its first turn, so connectors are discovered here, once
+  // per Teamwork run; specialists granted connectors reuse the same discovery.
+  const connectorTools = (await params.swarmRuntime.loadConnectorTools?.()) ?? [];
 
   return {
     dynamicLead: {
@@ -109,6 +172,13 @@ async function buildDynamicLeadOptions(params: {
       workspaceTools: [],
       coalescer: params.swarmRuntime.coalescer,
       workspaceToolsEnabled: false,
+      connectorsAvailable: params.swarmRuntime.availableCapabilities.includes("connectors"),
+      ...(connectorTools.length
+        ? {
+            connectorTools,
+            permissionCoordinator: params.swarmRuntime.getPermissionCoordinator(),
+          }
+        : {}),
       ...(params.swarmRuntime.dynamicRunAgentSession
         ? { runAgentSession: params.swarmRuntime.dynamicRunAgentSession }
         : {}),
@@ -428,12 +498,51 @@ async function runAnthropicSkillsToolLoop(params: {
   directMode?: boolean | undefined;
   /** Text of the documents attached to this turn, for document-reading specialists. */
   documents?: Array<{ name: string; content: string }> | undefined;
+  /** Images attached to this turn; the lead sees them, sub-agents get a note instead. */
+  images?: readonly ToolLoopImage[] | undefined;
+  /** Active Teaching/Practice prompt agent (prober, teacher, or practice) when in /teaching or /practice mode. */
+  teachingPracticeAgent?: PromptAgent | undefined;
+  /** Phase-scoped tool definitions for active /teaching or /practice mode. */
+  teachingPracticeTools?: TeachingPracticeAnthropicToolDefinition[] | undefined;
+  /** True when /flashcards mode is active for this turn. */
+  flashcardsMode?: boolean | undefined;
+  /** Scoped tool definitions for active /flashcards mode. */
+  flashcardsTools?: FlashcardsAnthropicToolDefinition[] | undefined;
+  /** True when /coding mode is active for this turn. */
+  codingMode?: boolean | undefined;
+  /** Scoped tool definitions for active /coding mode. */
+  codingTools?: CodingAnthropicToolDefinition[] | undefined;
+  /** True when /draw mode is active for this turn. */
+  drawMode?: boolean | undefined;
+  /** Scoped tool definitions for active /draw mode. */
+  drawTools?: DrawingPadAnthropicToolDefinition[] | undefined;
+  /** True when /notes mode is active for this turn. */
+  notesMode?: boolean | undefined;
+  /** Scoped tool definitions for active /notes mode. */
+  notesTools?: SessionNotesAnthropicToolDefinition[] | undefined;
 }) {
+  const loopMessages = attachImagesToLastUserMessage(params.messages, params.images ?? []);
   let getLiveHistory: (() => Array<{ role: "user" | "assistant"; content: unknown }>) | undefined;
-  const webSearchFn = createDefaultWebSearchFn();
-  const mcpBindings = params.planMode
-    ? []
-    : await discoverMcpToolBindings(parseMcpServersFromEnv(), params.options.signal);
+  // Strictly BYOK: web search and MCP tools come only from connectors the user brought, called
+  // with the user's own keys and tokens. Sara wires no operator-owned tool into a chat.
+  const mcpBindings =
+    params.planMode ||
+    Boolean(params.teachingPracticeAgent) ||
+    Boolean(params.flashcardsMode) ||
+    Boolean(params.codingMode) ||
+    Boolean(params.drawMode) ||
+    Boolean(params.notesMode)
+      ? []
+      : await discoverMcpToolBindings(
+          params.options.mcpServers ?? [],
+          params.options.signal,
+          undefined,
+          // A connector that asks mid-call (Gmail before sending) asks the user here.
+          {
+            confirm: (request) => permissionCoordinator.confirmServerAction(request),
+            requestForm: (request) => permissionCoordinator.requestServerForm(request),
+          }
+        );
 
   const permissionCoordinator = createChatPermissions(
     params.options.runId ?? params.conversationId,
@@ -492,18 +601,20 @@ async function runAnthropicSkillsToolLoop(params: {
       baseSubagentTools: [],
       writeTools: [],
       mcpBindings,
-      webSearchFn,
+      webSearchFn: params.options.webSearchFn,
       sandboxBaseDir: params.sandboxPaths?.baseDir,
       parentWorkspaceDir: params.sandboxPaths?.workspaceDir,
       getCoordinatorMessages: () =>
-        getLiveHistory
-          ? getLiveHistory()
-          : params.messages
-              .filter(
-                (m): m is typeof m & { role: "user" | "assistant" } =>
-                  m.role === "user" || m.role === "assistant"
-              )
-              .map(({ role, content }) => ({ role, content })),
+        withoutImageData(
+          getLiveHistory
+            ? getLiveHistory()
+            : params.messages
+                .filter(
+                  (m): m is typeof m & { role: "user" | "assistant" } =>
+                    m.role === "user" || m.role === "assistant"
+                )
+                .map(({ role, content }) => ({ role, content }))
+        ),
       runToolLoop: (loopParams) => {
         const loopProvider = loopParams.provider ?? params.effectiveProvider;
         const switchingProvider = loopProvider !== params.effectiveProvider;
@@ -634,21 +745,31 @@ async function runAnthropicSkillsToolLoop(params: {
     const availableSandboxTools = params.planMode
       ? SANDBOX_TOOLS.filter((tool) => isPlanModeToolAllowed(tool.name))
       : SANDBOX_TOOLS;
-    const allTools = params.planMode
-      ? [
-          SKILL_TOOL_DEFINITION,
-          ...availableSandboxTools,
-          ...(params.includeLoadUiSchemaTool ? [LOAD_UI_SCHEMA_TOOL_DEFINITION] : []),
-        ]
-      : [
-          SKILL_TOOL_DEFINITION,
-          ...(params.directMode ? [] : [SUBAGENT_TOOL_DEFINITION]),
-          ...coordinator.getToolDefinitions(),
-          TODO_WRITE_TOOL_DEFINITION,
-          ...availableSandboxTools,
-          ...(params.includeLoadUiSchemaTool ? [LOAD_UI_SCHEMA_TOOL_DEFINITION] : []),
-          ...mcpBindings.map((b) => b.definition),
-        ];
+    const allTools = params.drawMode
+      ? [...(params.drawTools ?? [])]
+      : params.notesMode
+        ? [...(params.notesTools ?? [])]
+        : params.codingMode
+          ? [...(params.codingTools ?? [])]
+          : params.flashcardsMode
+            ? [...(params.flashcardsTools ?? [])]
+            : params.teachingPracticeAgent
+              ? [...(params.teachingPracticeTools ?? [])]
+              : params.planMode
+                ? [
+                    SKILL_TOOL_DEFINITION,
+                    ...availableSandboxTools,
+                    ...(params.includeLoadUiSchemaTool ? [LOAD_UI_SCHEMA_TOOL_DEFINITION] : []),
+                  ]
+                : [
+                    SKILL_TOOL_DEFINITION,
+                    ...(params.directMode ? [] : [SUBAGENT_TOOL_DEFINITION]),
+                    ...coordinator.getToolDefinitions(),
+                    TODO_WRITE_TOOL_DEFINITION,
+                    ...availableSandboxTools,
+                    ...(params.includeLoadUiSchemaTool ? [LOAD_UI_SCHEMA_TOOL_DEFINITION] : []),
+                    ...mcpBindings.map((b) => b.definition),
+                  ];
     const hasTodoWriteTool = allTools.some(
       (tool) => (tool as { name?: unknown }).name === "todowrite"
     );
@@ -682,6 +803,48 @@ async function runAnthropicSkillsToolLoop(params: {
       toolInput: Record<string, unknown>,
       signal?: AbortSignal
     ): Promise<{ content: string; isError?: boolean }> => {
+      if (params.drawMode && isDrawingPadToolName(toolName)) {
+        const drawResult = await executeDrawingPadTool(toolName, toolInput, {
+          conversationId: params.conversationId,
+        });
+        return {
+          content: drawResult.content,
+          ...(drawResult.isError ? { isError: true } : {}),
+        };
+      }
+      if (params.notesMode && isSessionNotesToolName(toolName)) {
+        const notesResult = await executeSessionNotesTool(toolName, toolInput, {
+          conversationId: params.conversationId,
+        });
+        return {
+          content: notesResult.content,
+          ...(notesResult.isError ? { isError: true } : {}),
+        };
+      }
+      if (params.codingMode && isCodingChallengeToolName(toolName)) {
+        const codingResult = await executeCodingChallengeTool(toolName, toolInput, {
+          conversationId: params.conversationId,
+        });
+        return {
+          content: codingResult.content,
+          ...(codingResult.isError ? { isError: true } : {}),
+        };
+      }
+      if (params.flashcardsMode && isFlashcardsToolName(toolName)) {
+        const fcResult = executeFlashcardsTool(toolName, toolInput, {
+          ownerId: params.options.userId ?? "dev-user",
+          conversationId: params.conversationId,
+        });
+        return { content: JSON.stringify(fcResult), isError: !fcResult.ok };
+      }
+      if (params.teachingPracticeAgent && isTeachingPracticeToolName(toolName)) {
+        const tpResult = executeTeachingPracticeTool({
+          conversationId: params.conversationId,
+          toolName,
+          input: toolInput,
+        });
+        return { content: JSON.stringify(tpResult), isError: !tpResult.ok };
+      }
       if (params.planMode && !isPlanModeToolAllowed(toolName)) {
         return {
           content: "Blocked in Plan mode (read-only). Only read and planning tools are available.",
@@ -719,11 +882,17 @@ async function runAnthropicSkillsToolLoop(params: {
     };
 
     if (!primaryAdapter) {
+      // The native loop speaks Anthropic's API; another provider's key must never reach it.
+      if (params.effectiveProvider !== "anthropic") {
+        throw new Error(
+          `TOOLS_UNSUPPORTED:${params.effectiveProvider}:This model cannot run Sara's tool loop.`
+        );
+      }
       const loopResult = await runAnthropicToolLoop({
         apiKey: params.options.injectedApiKey!,
         baseUrl: params.options.injectedBaseUrl || PROVIDER_CATALOG.anthropic.defaultBaseUrl,
         model: params.upstreamModelId,
-        messages: params.messages,
+        messages: loopMessages,
         systemInstruction: effectiveSystemInstruction,
         conversationId: params.conversationId,
         userId: params.options.userId ?? "dev-user",
@@ -845,7 +1014,7 @@ async function runAnthropicSkillsToolLoop(params: {
 
     const loopResult = await runProviderToolLoop({
       adapter: primaryAdapter,
-      messages: params.messages,
+      messages: loopMessages,
       systemInstruction: effectiveSystemInstruction,
       conversationId: params.conversationId,
       tools: allTools,
@@ -892,8 +1061,13 @@ async function runAnthropicSkillsToolLoop(params: {
 
 export const CHAT_GENERATION_TIMEOUT_MS = 180_000;
 
+/**
+ * Teamwork runs the dynamic lead (a tool loop that can spawn, steer and wait on specialists and
+ * call the user's connectors itself) unless an operator sets SWARM_DYNAMIC_LEAD_ENABLED=false,
+ * which falls back to the fixed planner-plus-synthesis Teamwork.
+ */
 function isDynamicLeadEnabled(): boolean {
-  return process.env["SWARM_DYNAMIC_LEAD_ENABLED"]?.trim().toLowerCase() === "true";
+  return process.env["SWARM_DYNAMIC_LEAD_ENABLED"]?.trim().toLowerCase() !== "false";
 }
 
 function recordDynamicLeadBypassTelemetry(): void {
@@ -942,6 +1116,12 @@ export interface ProcessChatOptions {
   /** Optional total run budget in ms (defaults to CHAT_GENERATION_TIMEOUT_MS). */
   budgetMs?: number | undefined;
   injectedBaseUrl?: string | undefined;
+  /** web_search on the user's own search connector; web_search is unavailable without it. */
+  webSearchFn?: WebSearchFn | undefined;
+  /** MCP servers the user connected, called with the user's own tokens. */
+  mcpServers?: readonly McpServerConfig[] | undefined;
+  /** Workflow guidance from the user's installed plugins. */
+  pluginInstructions?: string | undefined;
   /** Test-only opt-in for local loopback provider fixtures. */
   allowLocalHttpForTests?: boolean | undefined;
   customProvider?: ChatRequest["customProvider"];
@@ -987,13 +1167,15 @@ async function createSwarmRuntime(params: {
   payload: ChatRequest;
   requestParams: Omit<LlmGenerateParams, "messages" | "systemInstruction">;
   provider: ProviderId;
-  hasImages: boolean;
   signal?: AbortSignal;
   userId?: string | null | undefined;
   runId?: string | undefined;
   steerToken?: string | undefined;
   permissionMode?: "ask" | "auto" | undefined;
   onProgress?: ((event: ChatProgressEvent) => void) | undefined;
+  /** The user's own connectors; Teamwork specialists get them only via the `connectors` capability. */
+  mcpServers?: readonly McpServerConfig[] | undefined;
+  webSearchFn?: WebSearchFn | undefined;
 }): Promise<{
   deps: SwarmLlmDeps;
   dynamicRunAgentSession?: SwarmLlmDeps["runAgentSession"];
@@ -1004,6 +1186,9 @@ async function createSwarmRuntime(params: {
   workspaceToolsEnabled: boolean;
   workspaceManifest?: string;
   workspaceFileCountBucket?: "0" | "1-5" | "6-30" | "31+";
+  /** The user's connector tools (discovered on first use), for the Teamwork lead's own calls. */
+  loadConnectorTools?: () => Promise<SwarmToolDefinition[]>;
+  getPermissionCoordinator: () => RunPermissionCoordinator;
   dispose: () => void;
 }> {
   const deps: SwarmLlmDeps = {
@@ -1013,7 +1198,7 @@ async function createSwarmRuntime(params: {
   };
   const coalescer = new SwarmToolCoalescer();
   const leadAdapter =
-    !params.hasImages && params.requestParams.injectedApiKey && supportsSwarmTools(params.provider)
+    params.requestParams.injectedApiKey && supportsSwarmTools(params.provider)
       ? createSwarmToolTurnAdapter(params.requestParams)
       : null;
 
@@ -1026,9 +1211,38 @@ async function createSwarmRuntime(params: {
     );
     return permissionCoordinator;
   };
+  // Connectors are discovered lazily, the first time a specialist granted `connectors` runs, so a
+  // turn that never reaches Teamwork pays nothing for them. Plan mode stays read-only.
+  const connectorsConfigured =
+    Boolean(leadAdapter) &&
+    params.payload.swarmMode !== "plan" &&
+    ((params.mcpServers?.length ?? 0) > 0 || Boolean(params.webSearchFn));
+  let connectorBindings: McpToolBinding[] = [];
+  let connectorToolsPromise: Promise<SwarmToolDefinition[]> | null = null;
+  const loadConnectorTools = () =>
+    (connectorToolsPromise ??= discoverMcpToolBindings(
+      params.mcpServers ?? [],
+      params.signal,
+      undefined,
+      {
+        confirm: (request) => ensurePermissionCoordinator().confirmServerAction(request),
+        requestForm: (request) => ensurePermissionCoordinator().requestServerForm(request),
+      }
+    )
+      .catch(() => [] as McpToolBinding[])
+      .then((bindings) => {
+        connectorBindings = bindings;
+        return createSwarmConnectorTools({
+          mcpBindings: bindings,
+          webSearchFn: params.webSearchFn,
+        });
+      }));
   const dispose = () => {
     permissionCoordinator?.dispose();
     permissionCoordinator = null;
+    const bindings = connectorBindings;
+    connectorBindings = [];
+    if (bindings.length) void closeMcpBindings(bindings).catch(() => undefined);
   };
 
   // Lets per-request routing (fast tier, same-provider fallback) switch catalog models while
@@ -1053,6 +1267,10 @@ async function createSwarmRuntime(params: {
         },
         runId: request.runId,
         slotIndex: request.slotIndex,
+        agentId: request.agentId,
+        ...(request.agentName ? { agentName: request.agentName } : {}),
+        // Images keep their tools: they ride on the specialist's message (vision was checked).
+        images: resolveAllImages(request.params),
         evidenceLedger: request.evidenceLedger,
         messages: request.params.messages,
         systemPrompt: request.params.systemInstruction,
@@ -1071,15 +1289,60 @@ async function createSwarmRuntime(params: {
           ? { consumeSteeringNotes: request.consumeSteeringNotes }
           : {}),
       });
-  const coordinationRunner = leadAdapter
-    ? wrapSession(
-        createSwarmToolSession({ adapter: leadAdapter, adapterForModel, tools: [], coalescer })
-      )
-    : undefined;
+  /**
+   * Runs a specialist in a tool session over `baseTools`, adding the user's connector tools when
+   * the specialist was granted `connectors`. With `plainWhenToolless`, a specialist that needs no
+   * tool keeps the plain (streaming) model call it would have had without connectors.
+   */
+  const createRunner = (
+    adapter: SwarmToolTurnAdapter,
+    baseTools: SwarmToolDefinition[],
+    options: { workspaceDir?: string; plainWhenToolless?: boolean } = {}
+  ): NonNullable<SwarmLlmDeps["runAgentSession"]> => {
+    const baseRunner = wrapSession(
+      createSwarmToolSession({ adapter, adapterForModel, tools: baseTools, coalescer }),
+      options.workspaceDir
+    );
+    let connectorRunner: Promise<NonNullable<SwarmLlmDeps["runAgentSession"]>> | null = null;
+    return async (request) => {
+      if (connectorsConfigured && request.allowedCapabilities.includes("connectors")) {
+        connectorRunner ??= loadConnectorTools().then((connectorTools) =>
+          wrapSession(
+            createSwarmToolSession({
+              adapter,
+              adapterForModel,
+              tools: [...baseTools, ...connectorTools],
+              coalescer,
+            }),
+            options.workspaceDir
+          )
+        );
+        return (await connectorRunner)(request);
+      }
+      if (options.plainWhenToolless) {
+        return request.onDelta
+          ? deps.generateChatStream(request.params, request.onDelta)
+          : deps.generateChat(request.params);
+      }
+      return baseRunner(request);
+    };
+  };
+  const coordinationRunner = leadAdapter ? createRunner(leadAdapter, []) : undefined;
+  if (leadAdapter && connectorsConfigured) {
+    deps.toolsAvailable = true;
+    deps.runAgentSession = createRunner(leadAdapter, [], { plainWhenToolless: true });
+  }
+  const connectorAccess = {
+    ...(connectorsConfigured ? { loadConnectorTools } : {}),
+    getPermissionCoordinator: ensurePermissionCoordinator,
+  };
   const emptyRuntime = {
+    ...connectorAccess,
     deps,
     ...(coordinationRunner ? { dynamicRunAgentSession: coordinationRunner } : {}),
-    availableCapabilities: [] as import("@charan-interiors/contracts").CapabilityId[],
+    availableCapabilities: (connectorsConfigured
+      ? ["connectors"]
+      : []) as import("@charan-interiors/contracts").CapabilityId[],
     leadAdapter,
     workspaceTools: [] as SwarmToolDefinition[],
     coalescer,
@@ -1100,19 +1363,17 @@ async function createSwarmRuntime(params: {
       };
     }
     const workspaceDir = path.join(getSandboxBaseDir(params.payload.conversationId), "workspace");
-    const session = createSwarmToolSession({
-      adapter: leadAdapter,
-      adapterForModel,
-      tools: workspace.tools,
-      coalescer,
-    });
-    const sessionRunner = wrapSession(session, workspaceDir);
+    const sessionRunner = createRunner(leadAdapter, workspace.tools, { workspaceDir });
     deps.toolsAvailable = true;
     deps.runAgentSession = sessionRunner;
     return {
+      ...connectorAccess,
       deps,
       dynamicRunAgentSession: sessionRunner,
-      availableCapabilities: preflight.availableCapabilities,
+      availableCapabilities: [
+        ...preflight.availableCapabilities,
+        ...(connectorsConfigured ? (["connectors"] as const) : []),
+      ],
       leadAdapter,
       workspaceTools: workspace.tools,
       coalescer,
@@ -1379,13 +1640,14 @@ async function prepareTurnExecution(
         payload,
         requestParams,
         provider: effectiveProvider,
-        hasImages,
         userId: options?.userId,
         runId: options?.runId,
         steerToken: options?.steerToken,
         permissionMode: options?.permissionMode,
         onProgress: options?.onProgress,
         ...(options?.signal ? { signal: options.signal } : {}),
+        mcpServers: options?.mcpServers,
+        webSearchFn: options?.webSearchFn,
       }),
     ]);
 
@@ -1397,12 +1659,68 @@ async function prepareTurnExecution(
   try {
     const latestUserMessage =
       [...messages].reverse().find((message) => message.role === "user")?.content ?? "";
+    const sideOriginMode =
+      payload.chatMode && payload.chatMode !== "side" ? payload.chatMode : "default";
+    const activeTeachingSnapshot = payload.conversationId
+      ? teachingPracticeSessionStore.get(payload.conversationId)
+      : undefined;
+    const sideHistory = messages
+      .filter(
+        (m): m is typeof m & { role: "user" | "assistant" } =>
+          m.role === "user" || m.role === "assistant"
+      )
+      .slice(0, -1)
+      .map((m) => ({
+        role: m.role,
+        content: m.content,
+      }));
+    const sideTurn = resolveSideTurn({
+      conversationId: payload.conversationId ?? "ephemeral",
+      latestUserMessage,
+      requestedMode: payload.chatMode,
+      originMode: sideOriginMode,
+      history: sideHistory,
+      activeSessionSnapshot: activeTeachingSnapshot,
+    });
+    const drawTurn = resolveDrawTurn({
+      conversationId: payload.conversationId ?? "ephemeral",
+      latestUserMessage,
+      requestedMode: payload.chatMode,
+    });
+    const notesTurn = resolveNotesTurn({
+      conversationId: payload.conversationId ?? "ephemeral",
+      latestUserMessage,
+      requestedMode: payload.chatMode,
+    });
+    const codingTurn = resolveCodingTurn({
+      conversationId: payload.conversationId ?? "ephemeral",
+      latestUserMessage,
+      requestedMode: payload.chatMode,
+    });
+    const flashcardsTurn = resolveFlashcardsTurn({
+      conversationId: payload.conversationId ?? "ephemeral",
+      ownerId: options?.userId ?? "dev-user",
+      latestUserMessage,
+      requestedMode: payload.chatMode,
+    });
+    const teachingPracticeTurn = resolveTeachingPracticeTurn({
+      conversationId: payload.conversationId ?? "ephemeral",
+      latestUserMessage,
+      requestedMode: payload.chatMode,
+    });
+    // Images stay with the tool loop: the model was checked above to accept image input.
     const canRunPrimaryToolLoop =
-      !hasImages &&
+      !sideTurn.active &&
       Boolean(payload.conversationId) &&
       Boolean(options?.injectedApiKey) &&
-      supportsSwarmTools(effectiveProvider) &&
-      (conversationSkills.length > 0 || isMultiagentToolsEnabled());
+      supportsSwarmToolsForModel(model, customProvider) &&
+      (conversationSkills.length > 0 ||
+        isMultiagentToolsEnabled() ||
+        teachingPracticeTurn.active ||
+        flashcardsTurn.active ||
+        codingTurn.active ||
+        notesTurn.active ||
+        drawTurn.active);
     const isPlanMode = isPlanRequest(payload, latestUserMessage);
     const isGrillMeMode = isGrillMeRequest(latestUserMessage);
     const isBrowserMode = isBrowserRequest(latestUserMessage);
@@ -1434,6 +1752,12 @@ async function prepareTurnExecution(
         (!explicitSwarmOverride &&
           (unifiedOrchestratorDefault || isReadOnlyMode || conversationSkills.length > 0)));
     const bypassedDynamicLead =
+      sideTurn.active ||
+      teachingPracticeTurn.active ||
+      flashcardsTurn.active ||
+      codingTurn.active ||
+      notesTurn.active ||
+      drawTurn.active ||
       isReadOnlyMode ||
       preferUnifiedToolLoop ||
       (isDynamicLeadEnabled() &&
@@ -1456,32 +1780,63 @@ async function prepareTurnExecution(
           ...(swarmRuntime.workspaceManifest
             ? { workspaceManifest: swarmRuntime.workspaceManifest }
             : {}),
+          connectorNames: [
+            ...(options?.webSearchFn ? ["web search"] : []),
+            ...(options?.mcpServers ?? []).map((server) => server.name),
+          ],
           promptTier,
           onProgress: options?.onProgress,
           budgetClock,
         });
     const willUsePrimaryToolLoop = swarmRoute.mode !== "swarm" && canRunPrimaryToolLoop;
-    const useProgressiveAdaptiveUi = isAdaptiveUiOn && willUsePrimaryToolLoop;
+    const useProgressiveAdaptiveUi =
+      !sideTurn.active &&
+      !teachingPracticeTurn.active &&
+      !flashcardsTurn.active &&
+      !codingTurn.active &&
+      !notesTurn.active &&
+      !drawTurn.active &&
+      isAdaptiveUiOn &&
+      willUsePrimaryToolLoop;
     const teamPresetSection = options?.teamPreset
       ? buildTeamPresetSystemInstruction(options.teamPreset, options.teamMemberRoutes)
       : null;
-    const systemInstruction = buildCompositeSystemInstruction({
-      enrichedSystemInstruction: toolTraces.enrichedSystemInstruction,
-      skillsInstructions: skills.instructions,
-      progressiveSkillsPrompt,
-      teamPresetSection,
-      customInstructionsSection,
-      promptTier,
-      adaptiveUiEnabled: isAdaptiveUiOn,
-      adaptiveUiMode: useProgressiveAdaptiveUi ? "progressive" : "full",
-      planMode: isReadOnlyMode,
-      sideQuestion: isSideQuestion,
-      goalMode: isGoalMode,
-      browserMode: isBrowserMode && !isReadOnlyMode,
-      grillMeMode: isGrillMeMode && !isSideQuestion,
-      learnMode: isLearnMode && !isSideQuestion,
-      boostMode: isBoostMode && !isReadOnlyMode,
-    });
+    const systemInstruction =
+      sideTurn.active && sideTurn.systemPrompt
+        ? sideTurn.systemPrompt
+        : drawTurn.active && drawTurn.systemPrompt
+          ? [drawTurn.systemPrompt, customInstructionsSection].filter(Boolean).join("\n\n")
+          : notesTurn.active && notesTurn.systemPrompt
+            ? [notesTurn.systemPrompt, customInstructionsSection].filter(Boolean).join("\n\n")
+            : codingTurn.active && codingTurn.systemPrompt
+              ? [codingTurn.systemPrompt, customInstructionsSection].filter(Boolean).join("\n\n")
+              : flashcardsTurn.active && flashcardsTurn.systemPrompt
+                ? [flashcardsTurn.systemPrompt, customInstructionsSection]
+                    .filter(Boolean)
+                    .join("\n\n")
+                : teachingPracticeTurn.active && teachingPracticeTurn.systemPrompt
+                  ? [teachingPracticeTurn.systemPrompt, customInstructionsSection]
+                      .filter(Boolean)
+                      .join("\n\n")
+                  : buildCompositeSystemInstruction({
+                      enrichedSystemInstruction: toolTraces.enrichedSystemInstruction,
+                      skillsInstructions: [skills.instructions, options?.pluginInstructions]
+                        .filter(Boolean)
+                        .join("\n\n"),
+                      progressiveSkillsPrompt,
+                      teamPresetSection,
+                      customInstructionsSection,
+                      promptTier,
+                      adaptiveUiEnabled: isAdaptiveUiOn,
+                      adaptiveUiMode: useProgressiveAdaptiveUi ? "progressive" : "full",
+                      planMode: isReadOnlyMode,
+                      sideQuestion: isSideQuestion,
+                      goalMode: isGoalMode,
+                      browserMode: isBrowserMode && !isReadOnlyMode,
+                      grillMeMode: isGrillMeMode && !isSideQuestion,
+                      learnMode: isLearnMode && !isSideQuestion,
+                      boostMode: isBoostMode && !isReadOnlyMode,
+                    });
 
     return {
       budgetClock,
@@ -1507,6 +1862,12 @@ async function prepareTurnExecution(
       useProgressiveAdaptiveUi,
       isPlanMode,
       systemInstruction,
+      teachingPracticeTurn,
+      flashcardsTurn,
+      codingTurn,
+      notesTurn,
+      drawTurn,
+      sideTurn,
     };
   } catch (error) {
     swarmRuntime.dispose();
@@ -1528,6 +1889,11 @@ export async function processChat(
   usage?: LlmGenerateResult["usage"] | undefined;
   executionTrace?: ChatExecutionTrace | undefined;
   swarmState?: ChatSwarmState | undefined;
+  teachingPractice?: TeachingPracticeMetadata | undefined;
+  flashcards?: FlashcardsMetadata | undefined;
+  coding?: CodingChallengeMetadata | undefined;
+  notes?: SessionNotesMetadata | undefined;
+  draw?: DrawingPadMetadata | undefined;
 }> {
   const startTime = Date.now();
   const ctx = await prepareTurnExecution(payload, options, startTime);
@@ -1555,7 +1921,58 @@ export async function processChat(
     useProgressiveAdaptiveUi,
     isPlanMode,
     systemInstruction,
+    teachingPracticeTurn,
+    flashcardsTurn,
+    codingTurn,
+    notesTurn,
+    drawTurn,
+    sideTurn,
   } = ctx;
+  const resolveUpdatedTeachingPractice = (): TeachingPracticeMetadata | undefined => {
+    if (!teachingPracticeTurn.active) return teachingPracticeTurn.metadata;
+    if (payload.conversationId) {
+      const session = teachingPracticeSessionStore.get(payload.conversationId);
+      if (session) return toTeachingPracticeMetadata(session);
+    }
+    return teachingPracticeTurn.metadata;
+  };
+  const resolveUpdatedFlashcards = (): FlashcardsMetadata | undefined => {
+    if (!flashcardsTurn.active) return flashcardsTurn.metadata;
+    const ownerId = options?.userId ?? "dev-user";
+    const convId = payload.conversationId ?? "ephemeral";
+    const deck = flashcardsStore.findDeckByConversation(convId, ownerId);
+    if (deck) {
+      const stats = flashcardsStore.getDeckStats(deck.id);
+      const topic = deck.topic ?? flashcardsTurn.metadata?.topic;
+      return {
+        mode: "flashcards",
+        deckId: deck.id,
+        deckTitle: deck.title,
+        ...(topic ? { topic } : {}),
+        dueCount: stats.dueNow,
+        totalCards: stats.totalCards,
+      };
+    }
+    return flashcardsTurn.metadata;
+  };
+  const resolveUpdatedCoding = (): CodingChallengeMetadata | undefined => {
+    if (!codingTurn.active) return codingTurn.metadata;
+    const convId = payload.conversationId ?? "ephemeral";
+    return codingChallengeStore.getActiveMetadataForConversation(
+      convId,
+      codingTurn.metadata?.topic
+    );
+  };
+  const resolveUpdatedNotes = (): SessionNotesMetadata | undefined => {
+    if (!notesTurn.active) return notesTurn.metadata;
+    const convId = payload.conversationId ?? "ephemeral";
+    return sessionNotesStore.getActiveMetadataForConversation(convId, notesTurn.metadata?.topic);
+  };
+  const resolveUpdatedDraw = (): DrawingPadMetadata | undefined => {
+    if (!drawTurn.active) return drawTurn.metadata;
+    const convId = payload.conversationId ?? "ephemeral";
+    return drawingPadStore.getActiveMetadataForConversation(convId, drawTurn.metadata?.prompt);
+  };
   try {
     if (swarmRoute.mode === "swarm") {
       const leadResources = await buildDynamicLeadOptions({
@@ -1648,7 +2065,40 @@ export async function processChat(
           !isTeamworkRequest(payload.messages.at(-1)?.content ?? "") &&
           !isBoostRequest(payload.messages.at(-1)?.content ?? ""),
         documents: attachedDocuments(payload),
+        ...(images?.length || imagePages?.length
+          ? { images: resolveAllImages({ images, imagePages }) }
+          : {}),
         ...(payload.goalMode ? { maxIterations: 40 } : {}),
+        ...(teachingPracticeTurn.active && teachingPracticeTurn.activeAgent
+          ? {
+              teachingPracticeAgent: teachingPracticeTurn.activeAgent,
+              teachingPracticeTools: teachingPracticeTurn.tools,
+            }
+          : {}),
+        ...(flashcardsTurn.active
+          ? {
+              flashcardsMode: true,
+              flashcardsTools: flashcardsTurn.tools,
+            }
+          : {}),
+        ...(codingTurn.active
+          ? {
+              codingMode: true,
+              codingTools: codingTurn.tools,
+            }
+          : {}),
+        ...(notesTurn.active
+          ? {
+              notesMode: true,
+              notesTools: notesTurn.tools,
+            }
+          : {}),
+        ...(drawTurn.active
+          ? {
+              drawMode: true,
+              drawTools: drawTurn.tools,
+            }
+          : {}),
       });
       const strippedText = stripChatProgressMetadata(loopResult.finalText);
       const skipPresentationOnClarification =
@@ -1705,6 +2155,27 @@ export async function processChat(
           modelCallsCount: loopResult.iterations,
         }),
         ...(loopResult.swarmState ? { swarmState: loopResult.swarmState } : {}),
+        ...(() => {
+          const tp = resolveUpdatedTeachingPractice();
+          return tp ? { teachingPractice: tp } : {};
+        })(),
+        ...(() => {
+          const fc = resolveUpdatedFlashcards();
+          return fc ? { flashcards: fc } : {};
+        })(),
+        ...(() => {
+          const cd = resolveUpdatedCoding();
+          return cd ? { coding: cd } : {};
+        })(),
+        ...(() => {
+          const nt = resolveUpdatedNotes();
+          return nt ? { notes: nt } : {};
+        })(),
+        ...(() => {
+          const dr = resolveUpdatedDraw();
+          return dr ? { draw: dr } : {};
+        })(),
+        ...(sideTurn.active && sideTurn.metadata ? { side: sideTurn.metadata } : {}),
       };
     }
 
@@ -1756,6 +2227,27 @@ export async function processChat(
         stepsCount: 1,
         modelCallsCount: 1,
       }),
+      ...(() => {
+        const tp = resolveUpdatedTeachingPractice();
+        return tp ? { teachingPractice: tp } : {};
+      })(),
+      ...(() => {
+        const fc = resolveUpdatedFlashcards();
+        return fc ? { flashcards: fc } : {};
+      })(),
+      ...(() => {
+        const cd = resolveUpdatedCoding();
+        return cd ? { coding: cd } : {};
+      })(),
+      ...(() => {
+        const nt = resolveUpdatedNotes();
+        return nt ? { notes: nt } : {};
+      })(),
+      ...(() => {
+        const dr = resolveUpdatedDraw();
+        return dr ? { draw: dr } : {};
+      })(),
+      ...(sideTurn.active && sideTurn.metadata ? { side: sideTurn.metadata } : {}),
     };
   } finally {
     swarmRuntime.dispose();
@@ -1778,6 +2270,11 @@ export async function processChatStream(
   usage?: LlmGenerateResult["usage"] | undefined;
   executionTrace?: ChatExecutionTrace | undefined;
   swarmState?: ChatSwarmState | undefined;
+  teachingPractice?: TeachingPracticeMetadata | undefined;
+  flashcards?: FlashcardsMetadata | undefined;
+  coding?: CodingChallengeMetadata | undefined;
+  notes?: SessionNotesMetadata | undefined;
+  draw?: DrawingPadMetadata | undefined;
 }> {
   const startTime = Date.now();
   const ctx = await prepareTurnExecution(payload, options, startTime);
@@ -1805,7 +2302,58 @@ export async function processChatStream(
     useProgressiveAdaptiveUi,
     isPlanMode,
     systemInstruction,
+    teachingPracticeTurn,
+    flashcardsTurn,
+    codingTurn,
+    notesTurn,
+    drawTurn,
+    sideTurn,
   } = ctx;
+  const resolveUpdatedTeachingPractice = (): TeachingPracticeMetadata | undefined => {
+    if (!teachingPracticeTurn.active) return teachingPracticeTurn.metadata;
+    if (payload.conversationId) {
+      const session = teachingPracticeSessionStore.get(payload.conversationId);
+      if (session) return toTeachingPracticeMetadata(session);
+    }
+    return teachingPracticeTurn.metadata;
+  };
+  const resolveUpdatedFlashcards = (): FlashcardsMetadata | undefined => {
+    if (!flashcardsTurn.active) return flashcardsTurn.metadata;
+    const ownerId = options?.userId ?? "dev-user";
+    const convId = payload.conversationId ?? "ephemeral";
+    const deck = flashcardsStore.findDeckByConversation(convId, ownerId);
+    if (deck) {
+      const stats = flashcardsStore.getDeckStats(deck.id);
+      const topic = deck.topic ?? flashcardsTurn.metadata?.topic;
+      return {
+        mode: "flashcards",
+        deckId: deck.id,
+        deckTitle: deck.title,
+        ...(topic ? { topic } : {}),
+        dueCount: stats.dueNow,
+        totalCards: stats.totalCards,
+      };
+    }
+    return flashcardsTurn.metadata;
+  };
+  const resolveUpdatedCoding = (): CodingChallengeMetadata | undefined => {
+    if (!codingTurn.active) return codingTurn.metadata;
+    const convId = payload.conversationId ?? "ephemeral";
+    return codingChallengeStore.getActiveMetadataForConversation(
+      convId,
+      codingTurn.metadata?.topic
+    );
+  };
+  const resolveUpdatedNotes = (): SessionNotesMetadata | undefined => {
+    if (!notesTurn.active) return notesTurn.metadata;
+    const convId = payload.conversationId ?? "ephemeral";
+    return sessionNotesStore.getActiveMetadataForConversation(convId, notesTurn.metadata?.topic);
+  };
+  const resolveUpdatedDraw = (): DrawingPadMetadata | undefined => {
+    if (!drawTurn.active) return drawTurn.metadata;
+    const convId = payload.conversationId ?? "ephemeral";
+    return drawingPadStore.getActiveMetadataForConversation(convId, drawTurn.metadata?.prompt);
+  };
   try {
     const progressHandler = createChatProgressDeltaHandler(onDelta, options?.onProgress);
     if (swarmRoute.mode === "swarm") {
@@ -1902,7 +2450,40 @@ export async function processChatStream(
           !isTeamworkRequest(payload.messages.at(-1)?.content ?? "") &&
           !isBoostRequest(payload.messages.at(-1)?.content ?? ""),
         documents: attachedDocuments(payload),
+        ...(images?.length || imagePages?.length
+          ? { images: resolveAllImages({ images, imagePages }) }
+          : {}),
         ...(payload.goalMode ? { maxIterations: 40 } : {}),
+        ...(teachingPracticeTurn.active && teachingPracticeTurn.activeAgent
+          ? {
+              teachingPracticeAgent: teachingPracticeTurn.activeAgent,
+              teachingPracticeTools: teachingPracticeTurn.tools,
+            }
+          : {}),
+        ...(flashcardsTurn.active
+          ? {
+              flashcardsMode: true,
+              flashcardsTools: flashcardsTurn.tools,
+            }
+          : {}),
+        ...(codingTurn.active
+          ? {
+              codingMode: true,
+              codingTools: codingTurn.tools,
+            }
+          : {}),
+        ...(notesTurn.active
+          ? {
+              notesMode: true,
+              notesTools: notesTurn.tools,
+            }
+          : {}),
+        ...(drawTurn.active
+          ? {
+              drawMode: true,
+              drawTools: drawTurn.tools,
+            }
+          : {}),
       });
       if (!("streamedDelta" in loopResult && loopResult.streamedDelta) && loopResult.finalText) {
         progressHandler.push(loopResult.finalText);
@@ -1974,6 +2555,27 @@ export async function processChatStream(
           modelCallsCount: loopResult.iterations,
         }),
         ...(loopResult.swarmState ? { swarmState: loopResult.swarmState } : {}),
+        ...(() => {
+          const tp = resolveUpdatedTeachingPractice();
+          return tp ? { teachingPractice: tp } : {};
+        })(),
+        ...(() => {
+          const fc = resolveUpdatedFlashcards();
+          return fc ? { flashcards: fc } : {};
+        })(),
+        ...(() => {
+          const cd = resolveUpdatedCoding();
+          return cd ? { coding: cd } : {};
+        })(),
+        ...(() => {
+          const nt = resolveUpdatedNotes();
+          return nt ? { notes: nt } : {};
+        })(),
+        ...(() => {
+          const dr = resolveUpdatedDraw();
+          return dr ? { draw: dr } : {};
+        })(),
+        ...(sideTurn.active && sideTurn.metadata ? { side: sideTurn.metadata } : {}),
       };
     }
 
@@ -2039,6 +2641,27 @@ export async function processChatStream(
         stepsCount: 1,
         modelCallsCount: 1,
       }),
+      ...(() => {
+        const tp = resolveUpdatedTeachingPractice();
+        return tp ? { teachingPractice: tp } : {};
+      })(),
+      ...(() => {
+        const fc = resolveUpdatedFlashcards();
+        return fc ? { flashcards: fc } : {};
+      })(),
+      ...(() => {
+        const cd = resolveUpdatedCoding();
+        return cd ? { coding: cd } : {};
+      })(),
+      ...(() => {
+        const nt = resolveUpdatedNotes();
+        return nt ? { notes: nt } : {};
+      })(),
+      ...(() => {
+        const dr = resolveUpdatedDraw();
+        return dr ? { draw: dr } : {};
+      })(),
+      ...(sideTurn.active && sideTurn.metadata ? { side: sideTurn.metadata } : {}),
     };
   } finally {
     swarmRuntime.dispose();

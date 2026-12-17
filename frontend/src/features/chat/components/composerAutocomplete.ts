@@ -41,6 +41,13 @@ export type ComposerSlashCommandId =
   | "plan"
   | "grill-me"
   | "schedule"
+  | "teaching"
+  | "practice"
+  | "flashcards"
+  | "coding"
+  | "notes"
+  | "draw"
+  | "side"
   | "clear";
 
 export interface ComposerSlashCommand {
@@ -470,6 +477,58 @@ export function buildSlashCommands(options: BuildSlashCommandsOptions): Composer
       keywords: ["cron", "automation", "timer", "recurring", "one-time"],
     });
   }
+
+  commands.push(
+    {
+      id: "teaching",
+      command: "/teaching",
+      label: "teaching",
+      description: "Start a two-phase diagnostic + guided teaching session.",
+      keywords: ["teach", "tutor", "probe", "quiz", "learn", "lesson"],
+    },
+    {
+      id: "practice",
+      command: "/practice",
+      label: "practice",
+      description: "Start a deliberate practice session with committed solutions.",
+      keywords: ["drill", "problem", "exercise", "retrieval", "test"],
+    },
+    {
+      id: "flashcards",
+      command: "/flashcards",
+      label: "flashcards",
+      description: "Generate and review spaced-repetition flashcards with FSRS.",
+      keywords: ["cards", "deck", "fsrs", "spaced", "repetition", "anki", "memorize"],
+    },
+    {
+      id: "coding",
+      command: "/coding",
+      label: "coding",
+      description: "Start an interactive coding challenge with sandboxed tests.",
+      keywords: ["code", "challenge", "algorithm", "kata", "sandbox", "tests"],
+    },
+    {
+      id: "notes",
+      command: "/notes",
+      label: "notes",
+      description: "Capture and edit structured session notes with highlights.",
+      keywords: ["note", "notes", "summary", "takeaways", "highlights", "markdown"],
+    },
+    {
+      id: "draw",
+      command: "/draw",
+      label: "draw",
+      description: "Open an interactive drawing pad exercise for sketching and diagramming.",
+      keywords: ["drawing", "sketch", "diagram", "canvas", "whiteboard", "draw"],
+    },
+    {
+      id: "side",
+      command: "/side",
+      label: "side",
+      description: "Ask an isolated side question without mutating your active session.",
+      keywords: ["side", "aside", "clarify", "question", "thread", "quick"],
+    }
+  );
 
   commands.push({
     id: "clear",

@@ -1,9 +1,11 @@
 import React, { useEffect, useRef } from "react";
 import {
   BarChart3,
+  BookOpen,
   Bookmark,
   Boxes,
   CalendarClock,
+  Code2,
   Cpu,
   Download,
   FileCheck2,
@@ -21,12 +23,15 @@ import {
   MoveRight,
   Network,
   Paperclip,
+  Pen,
   Plug,
   Puzzle,
   Route,
   Search,
   SlidersHorizontal,
   SquarePen,
+  StickyNote,
+  Target,
   Timer,
   Trash2,
   Zap,
@@ -121,6 +126,20 @@ function renderSlashIcon(commandId: ComposerSlashCommandId, disabled?: boolean) 
       return <MessageSquareQuote {...props} />;
     case "schedule":
       return <CalendarClock {...props} />;
+    case "teaching":
+      return <BookOpen {...props} />;
+    case "practice":
+      return <Target {...props} />;
+    case "flashcards":
+      return <Layers {...props} />;
+    case "coding":
+      return <Code2 {...props} />;
+    case "notes":
+      return <StickyNote {...props} />;
+    case "draw":
+      return <Pen {...props} />;
+    case "side":
+      return <MessageSquarePlus {...props} />;
     case "clear":
       return <Trash2 {...props} />;
   }
