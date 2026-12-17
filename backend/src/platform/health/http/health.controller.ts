@@ -1,7 +1,6 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import type { Request, Response } from "express";
-import { resolveApiKey } from "../../config/index.js";
 import {
   verifyVaultHealth,
   getVaultAttestationFingerprint,
@@ -54,7 +53,6 @@ export async function getReadyz(_req: Request, res: Response): Promise<void> {
     pythonAvailable = false;
   }
 
-  const geminiConfigured = Boolean(resolveApiKey());
   const vaultHealth = verifyVaultHealth();
   const vaultAttestation = getVaultAttestationFingerprint();
   let persistentStorageReady = false;
@@ -71,7 +69,6 @@ export async function getReadyz(_req: Request, res: Response): Promise<void> {
   const ready = vaultHealth.healthy && persistentStorageReady;
   res.status(ready ? 200 : 503).json({
     status: ready ? "ready" : "degraded",
-    geminiConfigured,
     pythonAvailable,
     vaultHealthy: vaultHealth.healthy,
     vaultAttestation: vaultAttestation.status,

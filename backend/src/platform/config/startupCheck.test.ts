@@ -261,3 +261,28 @@ test("assertProductionConfig rejects SQLite in a Vercel container without NODE_E
     else process.env["ALLOW_DEV_HEADER_AUTH"] = oldHeaderAuth;
   }
 });
+
+test("readDevEnvJson never reads dev config files in a production runtime", async () => {
+  const { readDevEnvJson } = await import("./index.js");
+  const fs = await import("node:fs");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "dev-env-"));
+  const originalCwd = process.cwd();
+  const originalEnv = process.env["NODE_ENV"];
+  try {
+    fs.writeFileSync(
+      path.join(dir, ".dev.env.json"),
+      JSON.stringify({ SUPABASE_URL: "https://x.example" })
+    );
+    process.chdir(dir);
+    process.env["NODE_ENV"] = "development";
+    assert.equal(readDevEnvJson()["SUPABASE_URL"], "https://x.example");
+    process.env["NODE_ENV"] = "production";
+    assert.deepEqual(readDevEnvJson(), {});
+  } finally {
+    process.chdir(originalCwd);
+    process.env["NODE_ENV"] = originalEnv;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

@@ -33,30 +33,21 @@ function makeRequest(headers: Record<string, string>, uid?: string): Request {
   return { headers, ...(uid ? { principal: { uid } } : {}) } as unknown as Request;
 }
 
-test("free-tier host key ignores x-provider-base-url and is pinned to OpenRouter", async () => {
+test("free catalog models get no server-owned key, even when OPENROUTER_FREE_API_KEY is set", async () => {
   const cleanup = setupIsolatedEnv();
   try {
-    const credential = await resolveRequestProviderCredential(
+    const anonymous = await resolveRequestProviderCredential(
       makeRequest({ "x-provider-base-url": EVIL_URL }),
       { model: FREE_MODEL }
     );
-    assert.equal(credential.apiKey, HOST_FREE_KEY);
-    assert.equal(credential.baseUrl, PROVIDER_CATALOG.custom.defaultBaseUrl);
-  } finally {
-    cleanup();
-  }
-});
+    assert.equal(anonymous.apiKey, undefined);
 
-test("free-tier host key ignores a saved vault baseUrl that has no saved key", async () => {
-  const cleanup = setupIsolatedEnv();
-  try {
-    const userId = "free-tier-saved-endpoint-user";
+    const userId = "free-model-no-key-user";
     await saveProviderCredential(userId, "custom", { apiKey: "", baseUrl: EVIL_URL });
-    const credential = await resolveRequestProviderCredential(makeRequest({}, userId), {
+    const signedIn = await resolveRequestProviderCredential(makeRequest({}, userId), {
       model: FREE_MODEL,
     });
-    assert.equal(credential.apiKey, HOST_FREE_KEY);
-    assert.equal(credential.baseUrl, PROVIDER_CATALOG.custom.defaultBaseUrl);
+    assert.equal(signedIn.apiKey, undefined);
   } finally {
     cleanup();
   }
@@ -97,7 +88,7 @@ test("saved vault key keeps its saved custom baseUrl", async () => {
   }
 });
 
-test("paid models never receive the host free-tier key", async () => {
+test("paid models never receive a server-owned key", async () => {
   const cleanup = setupIsolatedEnv();
   try {
     const credential = await resolveRequestProviderCredential(makeRequest({}), {
@@ -168,13 +159,12 @@ test("the shared OpenRouter key never crosses to or from a non-OpenRouter endpoi
       { model: "custom-model", customModel: "vendor/model" }
     );
     assert.notEqual(redirected.apiKey, "sk-or-v1-catalog");
-    // With no usable user key, the host free-tier key is still pinned to OpenRouter.
+    // With no usable user key, a free model gets no key at all: Sara is strictly BYOK.
     const free = await resolveRequestProviderCredential(
       makeRequest({ "x-provider-base-url": EVIL_URL }, catalogUser),
       { model: FREE_MODEL }
     );
-    assert.equal(free.apiKey, HOST_FREE_KEY);
-    assert.equal(free.baseUrl, PROVIDER_CATALOG.custom.defaultBaseUrl);
+    assert.equal(free.apiKey, undefined);
   } finally {
     cleanup();
   }
@@ -216,6 +206,32 @@ test("cross-provider failover requires per-request approval of the exact saved d
       ChatRequestSchema.safeParse({ ...base, approvedFallbacks: Array(4).fill(approval) }).success,
       false
     );
+  } finally {
+    cleanup();
+  }
+});
+
+test("a saved vault key never follows a caller-chosen x-provider-base-url", async () => {
+  const cleanup = setupIsolatedEnv();
+  try {
+    const userId = "vault-redirect-user";
+    await saveProviderCredential(userId, "anthropic", { apiKey: "sk-ant-saved-key" });
+    const redirected = await resolveRequestProviderCredential(
+      makeRequest({ "x-provider-base-url": EVIL_URL }, userId),
+      { model: "claude-sonnet-5.5" }
+    );
+    assert.equal(redirected.apiKey, "sk-ant-saved-key");
+    assert.equal(redirected.baseUrl, undefined);
+
+    await saveProviderCredential(userId, "anthropic", {
+      apiKey: "sk-ant-saved-key",
+      baseUrl: "https://gateway.user.example/v1",
+    });
+    const withSavedEndpoint = await resolveRequestProviderCredential(
+      makeRequest({ "x-provider-base-url": EVIL_URL }, userId),
+      { model: "claude-sonnet-5.5" }
+    );
+    assert.equal(withSavedEndpoint.baseUrl, "https://gateway.user.example/v1");
   } finally {
     cleanup();
   }

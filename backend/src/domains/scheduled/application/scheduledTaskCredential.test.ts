@@ -6,6 +6,7 @@ import {
   getProviderCredential,
   saveProviderCredential,
 } from "../../credentials/application/credentialVault.js";
+import { saveInstalledPlugins } from "../../credentials/application/connectorVault.js";
 import { closeChatDatabase } from "../../../platform/database/chatDatabase.js";
 import { resetDatabaseClientForTests } from "../../../platform/database/databaseClient.js";
 import { ScheduledTaskService } from "./scheduledTaskService.js";
@@ -31,7 +32,6 @@ test.beforeEach(() => {
   delete process.env["DATABASE_URL"];
   process.env["CHAT_DB_PATH"] = ":memory:";
   process.env["BYOK_ENCRYPTION_KEY"] = randomBytes(32).toString("base64");
-  process.env["OPENROUTER_FREE_API_KEY"] = "test-host-key";
 });
 
 test.afterEach(() => {
@@ -86,3 +86,40 @@ for (const [provider, sibling, model] of [
     await assert.rejects(service.runNow(userId, task.id, { apiKey }), /Customize/);
   });
 }
+
+test("scheduled runs follow the owner's installed plugins and get no connector tools", async () => {
+  const userId = "plugin-owner";
+  await saveProviderCredential(userId, "openrouter", { apiKey: "test-saved-openrouter-key" });
+  await saveInstalledPlugins(userId, ["executive-brief"]);
+  const seen: Array<Record<string, unknown> | undefined> = [];
+  const service = new ScheduledTaskService(undefined, undefined, async (_payload, options) => {
+    seen.push(options as Record<string, unknown> | undefined);
+    return {
+      content: "Done.",
+      thinkingTime: "1s",
+      stepTitle: "Complete",
+      stepDescription: "",
+      thoughtDetails: [],
+      modelUsed: taskInput.model,
+      providerUsed: "openrouter",
+    };
+  });
+  const task = await service.create(userId, taskInput);
+  await service.runNow(userId, task.id);
+  assert.equal(await service.executeNext(), true);
+  assert.match(
+    String(seen[0]?.["pluginInstructions"]),
+    /## Installed plugins[\s\S]*Executive brief/i
+  );
+  // The run has no connector tools, so the guidance tells the model not to pretend it used them.
+  assert.match(String(seen[0]?.["pluginInstructions"]), /never present data as looked up/);
+  assert.equal(seen[0]?.["mcpServers"], undefined);
+  assert.equal(seen[0]?.["webSearchFn"], undefined);
+
+  // Another owner's plugins never leak into this run.
+  await saveInstalledPlugins(userId, []);
+  await saveInstalledPlugins("someone-else", ["deep-researcher"]);
+  await service.runNow(userId, task.id);
+  assert.equal(await service.executeNext(), true);
+  assert.equal(seen[1]?.["pluginInstructions"], undefined);
+});

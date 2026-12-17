@@ -59,20 +59,9 @@ paths:
                   checks:
                     type: object
                     properties:
-                      geminiApiKeyConfigured:
-                        type: boolean
-                        example: true
                       supabaseAuthConfigured:
                         type: boolean
                         example: true
-
-  /api/workspace-config:
-    get:
-      summary: Get Workspace Configuration
-      description: Returns client configuration for Google Workspace client ID and API key status without leaking secrets.
-      responses:
-        "200":
-          description: Workspace configuration details.
 
   /api/benchmarks:
     get:

@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getStoredKeys, saveStoredKey } from "../../features/customize/services/keyStore";
+import {
+  fetchAccountProviders,
+  hasKeyForProvider,
+} from "../../features/customize/services/keyStore";
 import { endChatSession } from "./chatSignOut";
 
 function installMemoryWindow() {
@@ -23,26 +26,27 @@ function installMemoryWindow() {
   };
 }
 
-test("sign-out drops in-memory provider keys before logout, even when logout fails", async () => {
+test("sign-out drops per-account provider state before logout, even when logout fails", async () => {
   const restore = installMemoryWindow();
+  const accountFetch = (async () =>
+    Response.json({ providers: ["openai"], unavailableProviders: [], baseUrls: {} })) as never;
   try {
-    saveStoredKey("openai", "sk-session-key", undefined, null);
-    assert.equal(getStoredKeys().openai, "sk-session-key", "precondition: key held in memory");
-    let keysSeenByLogout: Record<string, string> | undefined;
+    await fetchAccountProviders("user-a", accountFetch);
+    assert.equal(hasKeyForProvider("openai", "user-a"), true, "precondition: account cached");
+    let connectedDuringLogout: boolean | undefined;
     await endChatSession(async () => {
-      keysSeenByLogout = { ...getStoredKeys() };
+      connectedDuringLogout = hasKeyForProvider("openai", "user-a");
     });
-    assert.deepEqual(keysSeenByLogout, {});
+    assert.equal(connectedDuringLogout, false);
 
-    saveStoredKey("anthropic", "sk-ant-session-key", undefined, null);
-    assert.equal(getStoredKeys().anthropic, "sk-ant-session-key");
+    await fetchAccountProviders("user-a", accountFetch);
     await assert.rejects(
       endChatSession(async () => {
         throw new Error("network down");
       }),
       /network down/
     );
-    assert.deepEqual(getStoredKeys(), {});
+    assert.equal(hasKeyForProvider("openai", "user-a"), false);
   } finally {
     restore();
   }

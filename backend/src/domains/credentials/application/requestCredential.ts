@@ -19,6 +19,15 @@ import {
   getSiblingOpenRouterKey,
 } from "./credentialVault.js";
 import { logEvent } from "../../../platform/observability/logger.js";
+import {
+  buildPluginInstructions,
+  getInstalledPlugins,
+  getUserMcpServers,
+  getWebSearchConnector,
+  saveUserMcpServers,
+} from "./connectorVault.js";
+import { grantNeedsRefresh, refreshMcpOAuthGrant, type OAuthFetch } from "./mcpOAuth.js";
+import { createUserWebSearchFn, type UserWebSearchFn } from "./webSearchClient.js";
 
 export type ProviderModelRequest = Pick<ChatRequest, "model" | "customModel" | "customProvider">;
 
@@ -39,13 +48,20 @@ export type TeamPresetCredentialResolution =
   | { ok: true; routes: ResolvedTeamMemberCredential[] }
   | { ok: false; status: 400 | 401; error: string };
 
-/**
- * Optional host-configured key restricted exclusively to verified catalog Free ($0/M) models.
- * Paid and custom models remain strictly BYOK with zero server key fallback.
- */
-export function getConfiguredFreeTierKey(): string | undefined {
-  const candidate = process.env["OPENROUTER_FREE_API_KEY"]?.trim();
-  return isValidApiKey(candidate) ? candidate : undefined;
+/** Whether `requested` is the endpoint a saved credential already uses (its own or the default). */
+export function sameEndpoint(
+  requested: string,
+  savedBaseUrl: string | undefined,
+  provider: ProviderId
+): boolean {
+  try {
+    return (
+      normalizeBaseUrl(requested) ===
+      normalizeBaseUrl(savedBaseUrl?.trim() || PROVIDER_CATALOG[provider].defaultBaseUrl)
+    );
+  } catch {
+    return false;
+  }
 }
 
 export function providerForModelRequest(payload: ProviderModelRequest): ProviderId {
@@ -84,21 +100,27 @@ export async function resolveRequestProviderCredential(
   }
 
   const callerBaseUrl = headerBaseUrl?.trim() || savedCredential?.baseUrl;
-  const userKey =
-    headerApiKey?.trim() ||
-    savedCredential?.apiKey ||
-    (req.principal?.uid
-      ? await getSiblingOpenRouterKey(req.principal.uid, provider, callerBaseUrl)
-      : undefined);
-  if (userKey) return { apiKey: userKey, baseUrl: callerBaseUrl };
+  if (headerApiKey?.trim()) return { apiKey: headerApiKey.trim(), baseUrl: callerBaseUrl };
 
-  const isCatalogFreeModel =
-    payload.model !== "custom-model" && MODEL_REGISTRY[payload.model]?.isFree === true;
-  const freeTierKey = isCatalogFreeModel ? getConfiguredFreeTierKey() : undefined;
-  // The host-owned free-tier key must only ever reach OpenRouter: caller-supplied endpoints
-  // (header or saved vault override) would otherwise exfiltrate it to an arbitrary host.
-  if (freeTierKey) return { apiKey: freeTierKey, baseUrl: PROVIDER_CATALOG.custom.defaultBaseUrl };
+  // A vault key only ever goes to the endpoint saved with it. Letting a request header choose
+  // the destination would turn any stolen session into a way to read the stored key.
+  const savedKey = savedCredential?.apiKey?.trim();
+  if (savedKey) {
+    if (headerBaseUrl?.trim() && !sameEndpoint(headerBaseUrl, savedCredential?.baseUrl, provider)) {
+      logEvent("WARN x-provider-base-url ignored for a saved vault key", {
+        userId: req.principal?.uid,
+        provider,
+      });
+    }
+    return { apiKey: savedKey, baseUrl: savedCredential?.baseUrl };
+  }
 
+  const siblingKey = req.principal?.uid
+    ? await getSiblingOpenRouterKey(req.principal.uid, provider, callerBaseUrl)
+    : undefined;
+  if (siblingKey) return { apiKey: siblingKey, baseUrl: callerBaseUrl };
+
+  // Strictly BYOK: Sara has no server-owned provider key for any model, free ones included.
   return { apiKey: undefined, baseUrl: callerBaseUrl };
 }
 
@@ -247,19 +269,8 @@ export async function resolveTeamPresetMemberCredentials(params: {
         ? undefined
         : await getSiblingOpenRouterKey(userId, provider, savedBaseUrl);
       const userKey = saved?.apiKey?.trim() || siblingKey;
-      if (userKey) {
-        apiKey = userKey;
-        baseUrl = savedBaseUrl || providerMeta.defaultBaseUrl;
-      } else {
-        const isCatalogFree = Boolean(catalogModelId && MODEL_REGISTRY[catalogModelId]?.isFree);
-        const freeTierKey = isCatalogFree ? getConfiguredFreeTierKey() : undefined;
-        if (freeTierKey) {
-          apiKey = freeTierKey;
-          baseUrl = PROVIDER_CATALOG.custom.defaultBaseUrl;
-        } else {
-          baseUrl = savedBaseUrl || providerMeta.defaultBaseUrl;
-        }
-      }
+      apiKey = userKey;
+      baseUrl = savedBaseUrl || providerMeta.defaultBaseUrl;
     }
 
     if (!isValidApiKey(apiKey)) {
@@ -285,4 +296,77 @@ export async function resolveTeamPresetMemberCredentials(params: {
   }
 
   return { ok: true, routes };
+}
+
+export interface UserConnectorTools {
+  /** web_search billed to the user's own search account; absent until they connect one. */
+  webSearchFn?: UserWebSearchFn;
+  /** MCP servers the user connected, each with the user's own token or OAuth access token. */
+  mcpServers: Array<{ name: string; url: string; bearerToken?: string }>;
+  /** Workflow guidance from the user's installed plugins, for the system prompt. */
+  pluginInstructions?: string;
+}
+
+/**
+ * The signed-in user's own connectors and plugins for this turn. OAuth access tokens about to
+ * expire are refreshed first (through `fetchImpl`, which callers bind to the SSRF-guarded
+ * fetch); a server whose sign-in cannot be refreshed is marked for reconnect and left out. An
+ * unreadable record is skipped (and logged) rather than failing the chat turn.
+ */
+export async function resolveUserConnectorTools(
+  req: Request,
+  fetchImpl?: OAuthFetch
+): Promise<UserConnectorTools> {
+  const uid = req.principal?.uid;
+  if (!uid) return { mcpServers: [] };
+  const [webSearch, storedServers, pluginIds] = await Promise.all([
+    getWebSearchConnector(uid).catch((error: unknown) => skipUnreadable(req, "web-search", error)),
+    getUserMcpServers(uid).catch((error: unknown) => skipUnreadable(req, "mcp", error)),
+    getInstalledPlugins(uid).catch((error: unknown) => skipUnreadable(req, "plugins", error)),
+  ]);
+
+  const servers = storedServers ?? [];
+  let changed = false;
+  const usable: UserConnectorTools["mcpServers"] = [];
+  for (const [index, server] of servers.entries()) {
+    if (!server.oauth) {
+      usable.push({
+        name: server.name,
+        url: server.url,
+        ...(server.bearerToken ? { bearerToken: server.bearerToken } : {}),
+      });
+      continue;
+    }
+    let grant = server.oauth;
+    if (!grant.invalid && grantNeedsRefresh(grant) && fetchImpl) {
+      try {
+        grant = await refreshMcpOAuthGrant(grant, fetchImpl);
+      } catch {
+        grant = { ...grant, invalid: true };
+        logEvent("WARN connector oauth refresh failed", { requestId: req.id, connector: "mcp" });
+      }
+      servers[index] = { ...server, oauth: grant };
+      changed = true;
+    }
+    if (!grant.invalid) {
+      usable.push({ name: server.name, url: server.url, bearerToken: grant.accessToken });
+    }
+  }
+  if (changed) await saveUserMcpServers(uid, servers);
+
+  const pluginInstructions = buildPluginInstructions(pluginIds ?? []);
+
+  return {
+    ...(webSearch
+      ? { webSearchFn: createUserWebSearchFn(webSearch.service, webSearch.apiKey) }
+      : {}),
+    mcpServers: usable,
+    ...(pluginInstructions ? { pluginInstructions } : {}),
+  };
+}
+
+function skipUnreadable(req: Request, connector: string, error: unknown): null {
+  if (!(error instanceof CredentialDecryptionError)) throw error;
+  logEvent("WARN connector record unreadable", { requestId: req.id, connector });
+  return null;
 }

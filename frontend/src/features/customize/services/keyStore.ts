@@ -96,9 +96,7 @@ export function getUrlsForUser(groups: StoredUrlGroups, userId?: string | null):
   return { ...(groups[getUrlScope(userId)] ?? {}) };
 }
 
-let memoryKeys: StoredKeysMap = {};
-const legacyKeysToImport: StoredKeysMap = {};
-
+/** Provider keys live only in the account vault; legacy browser copies are deleted on load. */
 export function purgeSensitiveKeysFromPersistentStorage(): void {
   if (typeof window === "undefined") return;
   try {
@@ -113,33 +111,12 @@ export function purgeSensitiveKeysFromPersistentStorage(): void {
   }
 }
 
-if (typeof window !== "undefined") {
-  try {
-    const raw = window.localStorage.getItem(KEYS_STORAGE_KEY);
-    if (raw) {
-      const legacy = JSON.parse(raw);
-      if (legacy && typeof legacy === "object" && !Array.isArray(legacy)) {
-        for (const [k, v] of Object.entries(legacy)) {
-          if (k in PROVIDER_CATALOG && typeof v === "string" && v.trim().length > 0) {
-            const trimmed = v.trim();
-            legacyKeysToImport[k as ProviderId] = trimmed;
-            memoryKeys[k as ProviderId] = trimmed;
-          }
-        }
-      }
-    }
-  } catch {
-    /* malformed legacy key cache */
-  }
-  // Ensure sensitive API keys are immediately purged from persistent browser storage
-  purgeSensitiveKeysFromPersistentStorage();
-}
+purgeSensitiveKeysFromPersistentStorage();
 
 let activeAccountUserId: string | undefined;
 const cachedAccountProvidersByUser = new Map<string, ProviderId[]>();
 const unavailableProvidersByUser = new Map<string, ProviderId[]>();
 const providerStatusUnavailableByUser = new Map<string, boolean>();
-const freeModelsAvailableByUser = new Map<string, boolean>();
 const discoveredModelsByUser = new Map<
   string,
   Partial<Record<ProviderId, DiscoveredProviderModel[]>>
@@ -147,14 +124,12 @@ const discoveredModelsByUser = new Map<
 const availabilityByUser = new Map<string, Partial<Record<ProviderId, Record<string, boolean>>>>();
 const pendingCredentialsFetches = new Map<string, Promise<ProviderId[]>>();
 
-/** Discovery cache scope for signed-out keys; it cannot collide with an account id. */
-const SIGNED_OUT_DISCOVERY_SCOPE = "\u0000signed-out";
-
+/** Discovery results are per account; signed-out sessions have no keys to discover with. */
 function discoveryScope(userId: string | null | undefined): string {
-  return userId || SIGNED_OUT_DISCOVERY_SCOPE;
+  return userId ?? "";
 }
 
-/** Live model discovery and catalog availability last verified for an account (or signed out). */
+/** Live model discovery and catalog availability last verified for an account. */
 export function getProviderDiscovery(userId: string | null | undefined): {
   discoveredModelsByProvider: Partial<Record<ProviderId, DiscoveredProviderModel[]>>;
   providerAvailabilityByProvider: Partial<Record<ProviderId, Record<string, boolean>>>;
@@ -202,7 +177,6 @@ function parseAccountBaseUrls(value: unknown): StoredUrlsMap | null {
   }
   return urls;
 }
-const pendingCapabilityFetches = new Map<string, Promise<boolean>>();
 
 export function fetchAccountCredentialRequest(
   userId: string,
@@ -225,46 +199,6 @@ function notifySync(includeCrossTab = true): void {
   }
 }
 
-export async function fetchFreeModelsCapability(
-  userId?: string,
-  fetchCredentials: typeof authenticatedChatFetch = authenticatedChatFetch
-): Promise<boolean> {
-  if (!userId) return false;
-  if (freeModelsAvailableByUser.has(userId)) {
-    return freeModelsAvailableByUser.get(userId) === true;
-  }
-  const pending = pendingCapabilityFetches.get(userId);
-  if (pending) return pending;
-
-  const request = (async () => {
-    try {
-      const response = await fetchAccountCredentialRequest(
-        userId,
-        "/api/credentials/capabilities",
-        {},
-        fetchCredentials
-      );
-      if (!response.ok) return false;
-      const payload = (await response.json().catch(() => null)) as {
-        freeModelsAvailable?: unknown;
-      } | null;
-      const available = payload?.freeModelsAvailable === true;
-      freeModelsAvailableByUser.set(userId, available);
-      if (activeAccountUserId === userId && typeof window !== "undefined") {
-        window.dispatchEvent(new CustomEvent(SYNC_EVENT));
-      }
-      return available;
-    } catch {
-      return false;
-    } finally {
-      pendingCapabilityFetches.delete(userId);
-    }
-  })();
-
-  pendingCapabilityFetches.set(userId, request);
-  return request;
-}
-
 export interface ProviderModelTestResult {
   modelId: string;
   ok: boolean;
@@ -272,52 +206,37 @@ export interface ProviderModelTestResult {
 }
 
 interface ModelCheckOptions {
-  userId?: string;
+  userId?: string | undefined;
   apiKey?: string;
   baseUrl?: string;
   fetchCredentials?: typeof authenticatedChatFetch;
-  /** Transport for signed-out probes; defaults to `fetch`. */
-  fetchPublic?: typeof fetch;
 }
 
-const withoutTrailingSlash = (url: string) => url.trim().replace(/\/+$/, "");
+export const SIGN_IN_TO_CONNECT_KEY = "Sign in to connect your own API key.";
 
-/**
- * Posts a live model check. Signed-in checks go to the account route, which may use the vault.
- * Signed-out checks send only the in-memory key to the public probe, which the server locks to
- * the provider's catalog endpoint; a custom endpoint is refused here before any request.
- */
+/** Posts a live model check to the account route, which may fall back to the vault key. */
 async function postModelCheck(
   provider: ProviderId,
   extraBody: Record<string, string>,
   options: ModelCheckOptions
 ): Promise<Response> {
+  if (!options.userId) throw new Error(SIGN_IN_TO_CONNECT_KEY);
   const path = `/${encodeURIComponent(provider)}/models/check`;
   const apiKey = options.apiKey?.trim();
   const baseUrl = options.baseUrl?.trim();
-  const post = (body: Record<string, string>): RequestInit => ({
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  if (options.userId) {
-    return fetchAccountCredentialRequest(
-      options.userId,
-      `/api/credentials${path}`,
-      post({ ...extraBody, ...(apiKey ? { apiKey } : {}), ...(baseUrl ? { baseUrl } : {}) }),
-      options.fetchCredentials ?? authenticatedChatFetch
-    );
-  }
-  const { name, defaultBaseUrl } = PROVIDER_CATALOG[provider];
-  const key = apiKey || memoryKeys[provider]?.trim();
-  if (!key) throw new Error(`Add your ${name} API key first.`);
-  const endpoint = baseUrl || getStoredBaseUrls(null)[provider]?.trim();
-  if (endpoint && withoutTrailingSlash(endpoint) !== withoutTrailingSlash(defaultBaseUrl)) {
-    throw new Error("Sign in to verify a key against a custom endpoint.");
-  }
-  return (options.fetchPublic ?? fetch)(
-    `/api/public/credentials${path}`,
-    post({ ...extraBody, apiKey: key })
+  return fetchAccountCredentialRequest(
+    options.userId,
+    `/api/credentials${path}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...extraBody,
+        ...(apiKey ? { apiKey } : {}),
+        ...(baseUrl ? { baseUrl } : {}),
+      }),
+    },
+    options.fetchCredentials ?? authenticatedChatFetch
   );
 }
 
@@ -452,23 +371,14 @@ export async function fetchAccountProviders(
   return request;
 }
 
-export function clearMemoryKeys(): void {
-  memoryKeys = {};
-  // Discovery verified with the cleared signed-out keys is stale too.
-  discoveredModelsByUser.delete(SIGNED_OUT_DISCOVERY_SCOPE);
-  availabilityByUser.delete(SIGNED_OUT_DISCOVERY_SCOPE);
-  for (const k of Object.keys(legacyKeysToImport)) {
-    delete legacyKeysToImport[k as ProviderId];
-  }
+/** Drops every per-account provider cache, so nothing about an account outlives its session. */
+export function clearProviderSessionState(): void {
+  cachedAccountProvidersByUser.clear();
+  unavailableProvidersByUser.clear();
+  providerStatusUnavailableByUser.clear();
+  discoveredModelsByUser.clear();
+  availabilityByUser.clear();
   notifySync(true);
-}
-
-export function getStoredKeys(): StoredKeysMap {
-  return { ...memoryKeys };
-}
-
-export function getProviderKeyDrafts(): StoredKeysMap {
-  return { ...legacyKeysToImport, ...memoryKeys };
 }
 
 function readStoredUrlGroups(): StoredUrlGroups {
@@ -557,52 +467,14 @@ export function saveCustomModelProvider(
   notifySync(true);
 }
 
-export function saveStoredKey(
-  provider: ProviderId,
-  apiKey: string,
-  baseUrl?: string,
-  userId: string | null | undefined = activeAccountUserId
-): void {
+/** Records this browser's copy of an account's saved endpoint (`""` removes it). */
+function saveStoredBaseUrl(provider: ProviderId, baseUrl: string, userId: string): void {
   if (typeof window === "undefined" || !(provider in PROVIDER_CATALOG)) return;
-  const trimmedKey = apiKey.trim();
-  const currentKeys = { ...getStoredKeys() };
-
-  if (trimmedKey) {
-    currentKeys[provider] = trimmedKey;
-    delete legacyKeysToImport[provider];
-  } else {
-    delete currentKeys[provider];
-  }
-  memoryKeys = currentKeys;
-
-  if (baseUrl !== undefined) {
-    const currentUrls = getStoredBaseUrls(userId);
-    const trimmedUrl = baseUrl.trim();
-    if (trimmedUrl) {
-      currentUrls[provider] = trimmedUrl;
-    } else {
-      delete currentUrls[provider];
-    }
-    saveStoredBaseUrls(currentUrls, userId);
-  }
-
-  notifySync(true);
-}
-
-export function removeStoredKey(
-  provider: ProviderId,
-  userId: string | null | undefined = activeAccountUserId
-): void {
-  if (typeof window === "undefined" || !(provider in PROVIDER_CATALOG)) return;
-  delete legacyKeysToImport[provider];
-  const currentKeys = { ...getStoredKeys() };
-  delete currentKeys[provider];
-  memoryKeys = currentKeys;
-
   const currentUrls = getStoredBaseUrls(userId);
-  delete currentUrls[provider];
+  const trimmedUrl = baseUrl.trim();
+  if (trimmedUrl) currentUrls[provider] = trimmedUrl;
+  else delete currentUrls[provider];
   saveStoredBaseUrls(currentUrls, userId);
-
   notifySync(true);
 }
 
@@ -638,8 +510,7 @@ export function sharedOpenRouterKeyProvider(
 }
 
 function hasOwnKeyForProvider(provider: ProviderId, userId: string | null | undefined): boolean {
-  const accountProviders = userId ? (cachedAccountProvidersByUser.get(userId) ?? []) : [];
-  return Boolean(getStoredKeys()[provider]?.trim()) || accountProviders.includes(provider);
+  return Boolean(userId && (cachedAccountProvidersByUser.get(userId) ?? []).includes(provider));
 }
 
 export function hasKeyForProvider(
@@ -654,10 +525,7 @@ export function hasKeyForProvider(
 }
 
 export function hasAccountKeyForProvider(provider: ProviderId): boolean {
-  const accountProviders = activeAccountUserId
-    ? (cachedAccountProvidersByUser.get(activeAccountUserId) ?? [])
-    : [];
-  return Boolean(getStoredKeys()[provider]?.trim()) || accountProviders.includes(provider);
+  return hasOwnKeyForProvider(provider, activeAccountUserId);
 }
 
 export function hasKeyForModel(
@@ -666,10 +534,8 @@ export function hasKeyForModel(
 ): boolean {
   const meta = getModelMeta(modelId);
   if (meta.isFree && modelId !== "custom-model") {
-    return (
-      hasKeyForProvider("custom", userId) ||
-      (userId ? freeModelsAvailableByUser.get(userId) === true : false)
-    );
+    // Free models are $0 on OpenRouter but still run on the user's own OpenRouter key.
+    return hasKeyForProvider("custom", userId);
   }
   const { provider } = getKeyForModel(modelId, userId);
   return hasKeyForProvider(provider, userId);
@@ -680,7 +546,6 @@ export function getKeyForModel(
   userId: string | null | undefined = activeAccountUserId
 ): {
   provider: ProviderId;
-  apiKey: string;
   baseUrl: string;
   modelName: string;
   providerName: string;
@@ -691,7 +556,6 @@ export function getKeyForModel(
     const provider = PROVIDER_IDS.find((id) => modelId.startsWith(id + "/")) ?? "custom";
     return {
       provider,
-      apiKey: "",
       baseUrl: "",
       modelName: modelId,
       providerName: PROVIDER_CATALOG[provider].name,
@@ -699,20 +563,11 @@ export function getKeyForModel(
   }
   const provider =
     modelId === "custom-model" ? getCustomModelProvider(userId) : getModelMeta(modelId).provider;
-  const storedKeys = getStoredKeys();
-  const keys: StoredKeysMap = storedKeys[provider]?.trim() ? storedKeys : userId ? {} : storedKeys;
   const urls = getStoredBaseUrls(userId);
   const providerMeta = PROVIDER_CATALOG[provider] ?? PROVIDER_CATALOG.custom;
-  // A sibling OpenRouter key held in memory fills in only when this provider has no key of its own
-  // (in memory or in the account vault); otherwise the header would override the saved key.
-  const sibling = sharedOpenRouterKeyProvider(provider, urls);
-  const accountProviders = userId ? (cachedAccountProvidersByUser.get(userId) ?? []) : [];
-  const siblingKey =
-    sibling && !accountProviders.includes(provider) ? storedKeys[sibling]?.trim() : undefined;
 
   return {
     provider,
-    apiKey: keys[provider]?.trim() || siblingKey || "",
     baseUrl: urls[provider]?.trim() || providerMeta.defaultBaseUrl,
     modelName:
       modelId === "custom-model"
@@ -736,11 +591,11 @@ export function getProviderChatRequestConfig(
   if (!Object.hasOwn(MODEL_REGISTRY, modelId)) {
     throw new Error("Model unavailable. Open the model catalog and select a model.");
   }
-  const { apiKey, baseUrl, provider, providerName, modelName } = getKeyForModel(modelId, userId);
+  // Keys never leave the vault: the backend loads the signed-in account's saved key itself.
+  const { baseUrl, provider, providerName, modelName } = getKeyForModel(modelId, userId);
   const baseUrls = getStoredBaseUrls(userId);
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (userId) headers["X-Expected-User-Id"] = userId;
-  if (apiKey) headers["x-provider-key"] = apiKey;
   // Let the backend apply an account's saved endpoint when no browser override exists.
   if (baseUrls[provider]?.trim()) headers["x-provider-base-url"] = baseUrl;
   if (modelId !== "custom-model")
@@ -758,8 +613,6 @@ export function getProviderChatRequestConfig(
 
 export function useProviderKeys() {
   const { user } = useChatAuth();
-  const [keys, setKeys] = useState<StoredKeysMap>(() => getProviderKeyDrafts());
-  const [keysOwnerId, setKeysOwnerId] = useState<string | undefined>(user?.uid);
   const [baseUrls, setBaseUrls] = useState<StoredUrlsMap>(() =>
     getStoredBaseUrls(user?.uid ?? null)
   );
@@ -791,11 +644,8 @@ export function useProviderKeys() {
   );
   const visibleBaseUrls =
     baseUrlsOwnerId === currentUserId ? baseUrls : getStoredBaseUrls(currentUserId ?? null);
-  const visibleKeys = keysOwnerId === currentUserId && !currentUserId ? keys : {};
 
   const refresh = useCallback(() => {
-    setKeys(getProviderKeyDrafts());
-    setKeysOwnerId(currentUserId);
     setBaseUrls(getStoredBaseUrls(currentUserId ?? null));
     setBaseUrlsOwnerId(currentUserId);
     setAccountProviders(
@@ -816,15 +666,7 @@ export function useProviderKeys() {
   useEffect(() => {
     let isCurrentAccount = true;
     if (lastUserIdRef.current !== currentUserId) {
-      if (lastUserIdRef.current || currentUserId) {
-        memoryKeys = {};
-        for (const k of Object.keys(legacyKeysToImport)) {
-          delete legacyKeysToImport[k as ProviderId];
-        }
-      }
       activeAccountUserId = currentUserId;
-      setKeys(getProviderKeyDrafts());
-      setKeysOwnerId(currentUserId);
       setAccountProviders(
         currentUserId ? (cachedAccountProvidersByUser.get(currentUserId) ?? []) : []
       );
@@ -851,7 +693,6 @@ export function useProviderKeys() {
           setProviderStatusUnavailable(Boolean(providerStatusUnavailableByUser.get(currentUserId)));
         }
       });
-      void fetchFreeModelsCapability(currentUserId);
     }
     return () => {
       isCurrentAccount = false;
@@ -900,7 +741,8 @@ export function useProviderKeys() {
   const setProviderKey = useCallback(
     async (provider: ProviderId, apiKey: string, baseUrl?: string) => {
       const trimmedKey = apiKey.trim();
-      if (user && trimmedKey) {
+      if (!user) throw new Error(SIGN_IN_TO_CONNECT_KEY);
+      if (trimmedKey) {
         const requestUserId = user.uid;
         const response = await fetchAccountCredentialRequest(requestUserId, "/api/credentials", {
           method: "PUT",
@@ -913,19 +755,14 @@ export function useProviderKeys() {
         if (currentUserIdRef.current !== requestUserId) {
           throw new Error("The signed-in account changed. Retry saving the provider key.");
         }
-        delete memoryKeys[provider];
         invalidateProviderDiscovery(requestUserId, provider);
-        saveStoredKey(provider, "", baseUrl, requestUserId);
+        if (baseUrl !== undefined) saveStoredBaseUrl(provider, baseUrl, requestUserId);
         const accountProviders = cachedAccountProvidersByUser.get(requestUserId) ?? [];
         if (!accountProviders.includes(provider)) {
           cachedAccountProvidersByUser.set(requestUserId, [...accountProviders, provider]);
         }
         notifySync(true);
-      } else {
-        saveStoredKey(provider, trimmedKey, baseUrl, null);
-        invalidateProviderDiscovery(null, provider);
       }
-      if (trimmedKey) delete legacyKeysToImport[provider];
       refresh();
     },
     [refresh, user]
@@ -949,7 +786,7 @@ export function useProviderKeys() {
       if (currentUserIdRef.current !== requestUserId) {
         throw new Error("The signed-in account changed. Retry saving the provider endpoint.");
       }
-      saveStoredKey(provider, getStoredKeys()[provider] || "", baseUrl, requestUserId);
+      saveStoredBaseUrl(provider, baseUrl, requestUserId);
       refresh();
     },
     [refresh, user]
@@ -957,7 +794,8 @@ export function useProviderKeys() {
 
   const deleteProviderKey = useCallback(
     async (provider: ProviderId) => {
-      if (user) {
+      if (!user) throw new Error(SIGN_IN_TO_CONNECT_KEY);
+      {
         const requestUserId = user.uid;
         const response = await fetchAccountCredentialRequest(
           requestUserId,
@@ -981,10 +819,8 @@ export function useProviderKeys() {
           accountProviders.filter((item) => item !== provider)
         );
         invalidateProviderDiscovery(requestUserId, provider);
-      } else {
-        invalidateProviderDiscovery(null, provider);
+        saveStoredBaseUrl(provider, "", requestUserId);
       }
-      removeStoredKey(provider, user?.uid ?? null);
       refresh();
     },
     [refresh, user]
@@ -1008,8 +844,7 @@ export function useProviderKeys() {
       if (currentUserIdRef.current !== currentUserId) return false;
       const provider =
         providerOrModel === "custom-model" ? customModelProvider : (providerOrModel as ProviderId);
-      const hasOwn = (id: ProviderId) =>
-        Boolean(memoryKeys[id]?.trim()) || visibleAccountProviders.includes(id);
+      const hasOwn = (id: ProviderId) => visibleAccountProviders.includes(id);
       if (hasOwn(provider)) return true;
       const sibling = sharedOpenRouterKeyProvider(provider, visibleBaseUrls);
       return Boolean(sibling && hasOwn(sibling));
@@ -1021,10 +856,7 @@ export function useProviderKeys() {
     (modelId: string) => {
       const meta = getModelMeta(modelId);
       if (meta.isFree && modelId !== "custom-model") {
-        return (
-          hasKey("custom") ||
-          (currentUserId ? freeModelsAvailableByUser.get(currentUserId) === true : false)
-        );
+        return hasKey("custom");
       }
       const { provider } = getKeyForModel(modelId, currentUserId ?? null);
       return hasKey(provider);
@@ -1032,16 +864,12 @@ export function useProviderKeys() {
     [currentUserId, hasKey]
   );
 
-  const freeModelsAvailable = currentUserId
-    ? freeModelsAvailableByUser.get(currentUserId) === true
-    : false;
   const { discoveredModelsByProvider, providerAvailabilityByProvider } =
     getProviderDiscovery(currentUserId);
 
   const hasAccountKey = useCallback(
     (provider: ProviderId) =>
-      currentUserIdRef.current === currentUserId &&
-      (visibleAccountProviders.includes(provider) || Boolean(memoryKeys[provider]?.trim())),
+      currentUserIdRef.current === currentUserId && visibleAccountProviders.includes(provider),
     [currentUserId, visibleAccountProviders]
   );
 
@@ -1062,7 +890,6 @@ export function useProviderKeys() {
   const connectedCount = allProviderIds.filter((id) => hasKey(id)).length;
 
   return {
-    keys: visibleKeys,
     baseUrls: visibleBaseUrls,
     customModelId,
     customModelProvider,
@@ -1071,8 +898,7 @@ export function useProviderKeys() {
     connectedCount,
     unavailableProviders,
     providerStatusUnavailable,
-    freeModelsAvailable,
-    hasAccessToFreeModels: hasKey("custom") || freeModelsAvailable,
+    hasAccessToFreeModels: hasKey("custom"),
     discoveredModelsByProvider,
     providerAvailabilityByProvider,
     verifyAndFetchModels: useCallback(

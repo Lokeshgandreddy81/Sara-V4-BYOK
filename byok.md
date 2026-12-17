@@ -6,6 +6,18 @@
 
 ---
 
+> **Update 2026-12-17 ([specs/byok-hardening/README.md](specs/byok-hardening/README.md)):** BYOK
+> now requires an account. Keys are stored only in the encrypted vault and sent only to the
+> endpoint saved with them. Changing that endpoint requires entering the key again. Signed-out
+> keys, `memoryKeys` and `/api/public/credentials` have been removed, so T20 and its notes below
+> are superseded. Sara also has no server-owned provider key of any kind: the host
+> `OPENROUTER_FREE_API_KEY` fallback, the `GEMINI_API_KEY`/`API_KEY` reader and the host
+> Tavily/Serper search keys have been removed. Notes below that describe the free-tier host key
+> are historical. Web search and MCP tools are now connectors each user adds with their own
+> credentials (Customize → Connectors, `/api/connectors`), stored in the same vault; the
+> operator-wide `SUBAGENT_MCP_SERVERS_JSON` and `SUBAGENT_WEB_SEARCH_ENDPOINT` are gone, which also
+> supersedes the T19 "Connectors not available yet" note.
+
 ## 1. Executive Summary
 
 `Sara-V4-BYOK` has a solid cryptographic foundation for signed-in users (AES-256-GCM vault with Supabase RLS, zero-buffer deletion, SSRF/DNS-pinned `fetchProvider`, and no persistent browser storage of API keys). However, there are **critical security/multi-tenancy bugs**, **widespread OpenCode UX & routing parity gaps**, **spec-to-code drift**, and **unfinished work** that must be completed before BYOK is production-complete.
@@ -467,7 +479,7 @@
 - **Invariants**: Saving a valid custom `baseUrl` and testing keys for all 8 providers continues to work.
 - **Verification Command**: `npm run typecheck && npm run build --workspace=@charan-interiors/frontend`
 
-#### `T20` — Support signed-out user key verification & model discovery in-memory — [x] Done (public probe locked to catalog endpoints; see Known Issues)
+#### `T20` — Support signed-out user key verification & model discovery in-memory — Superseded 2026-12-17 (signed-out BYOK removed)
 
 - **Priority**: P2 (OpenCode Parity) | **Dependencies**: `T14`, `T15` | **Parallelizable With**: None
 - **Allowed Write Scope**:

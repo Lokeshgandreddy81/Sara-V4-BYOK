@@ -290,3 +290,29 @@ test("ADVERSARIAL AUDIT 4: Rate-limiting and authorization guards on /api/creden
     retryAfter: Number(resBlocked.getHeader("retry-after")),
   });
 });
+
+test("secret redaction covers NVIDIA, Fireworks, Novita, Bedrock keys and the Azure api-key header", () => {
+  const secrets = [
+    "nvapi-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789",
+    "fw_3ZabcdefghijklmnopqrstuvWX",
+    "sk_abcdefghijklmnopqrstuvwxyz0123456789",
+    "ABSKQmVkcm9ja0FQSUtleS1hYmNkZWZnaGlqa2xtbm9wcXI=",
+    "0123456789abcdef0123456789abcdef",
+  ];
+  const redacted = redactSecretsString(
+    `nvidia ${secrets[0]} fireworks ${secrets[1]} novita ${secrets[2]} bedrock ${secrets[3]} api-key: ${secrets[4]}`
+  );
+  for (const secret of secrets) assert.ok(!redacted.includes(secret), secret);
+});
+
+test("secret redaction covers connector secrets: Tavily keys, Brave header, MCP session", () => {
+  const secrets = [
+    "tvly-dev-AbCdEfGhIjKlMnOpQrSt",
+    "BSAabcdefghijklmnopqrstuv012345",
+    "sess-9f8e7d6c",
+  ];
+  const redacted = redactSecretsString(
+    `tavily ${secrets[0]} X-Subscription-Token: ${secrets[1]} Mcp-Session-Id: ${secrets[2]}`
+  );
+  for (const secret of secrets) assert.ok(!redacted.includes(secret), secret);
+});

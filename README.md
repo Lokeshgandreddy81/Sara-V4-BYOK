@@ -13,7 +13,7 @@ Sara ([www.tosara.in](https://www.tosara.in)) brings document analysis, spend re
 - **Document & Spend Analysis:** Extract searchable PDF text locally, run OCR on scanned documents, and review receipts/spend.
 - **Interactive Code Execution:** Run isolated code execution and generate downloadable artifacts via Vercel Sandbox or Docker.
 - **Automated Workflows:** Schedule recurring tasks and background workers for document processing and cleanup.
-- **Google Workspace Integration:** Optional Drive and Gmail authorization flow.
+- **Connectors:** Users connect their own MCP servers, including Gmail, Drive and the other Google Workspace apps, with their own accounts or OAuth apps.
 
 ## Architecture
 
@@ -52,7 +52,6 @@ Set these values before enabling sign-in:
 
 - `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `frontend/.env`.
 - `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in `backend/.env`.
-- `GOOGLE_CLIENT_ID` in `backend/.env` (optional, for the separate Drive/Gmail authorization flow).
 
 In your Supabase dashboard:
 
@@ -66,14 +65,13 @@ For a self-hosted containerized stack:
 
 1. Copy `.env.example` to `.env` on a fresh checkout.
 2. Fill `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` from your Supabase project's **Settings → API Keys**.
-3. Set `GOOGLE_CLIENT_ID` if using Google Workspace access.
-4. Generate the BYOK encryption key and set it as `BYOK_ENCRYPTION_KEY` in `.env` (keep this key stable and backed up; losing or rotating it makes saved provider credentials unreadable):
+3. Generate the BYOK encryption key and set it as `BYOK_ENCRYPTION_KEY` in `.env` (keep this key stable and backed up; losing or rotating it makes saved provider credentials unreadable):
 
 ```bash
 openssl rand -base64 32
 ```
 
-5. Start the stack:
+4. Start the stack:
 
 ```bash
 docker compose up --build

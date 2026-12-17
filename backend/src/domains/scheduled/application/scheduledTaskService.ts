@@ -21,6 +21,7 @@ import {
   getSiblingOpenRouterKey,
   type ProviderCredential,
 } from "../../credentials/application/credentialVault.js";
+import { getInstalledPluginInstructions } from "../../credentials/application/connectorVault.js";
 import { isValidApiKey, normalizeBaseUrl } from "../../../platform/config/index.js";
 import { logEvent, redactSecretsString } from "../../../platform/observability/logger.js";
 import { AppError } from "../../../platform/errors/errors.js";
@@ -47,13 +48,15 @@ function assertValidSuppliedApiKey(apiKey: string): void {
   }
 }
 type CredentialLoader = typeof getProviderCredential;
+type PluginInstructionsLoader = typeof getInstalledPluginInstructions;
 
 export class ScheduledTaskService {
   constructor(
     private readonly tasks = new ScheduledTaskRepository(),
     private readonly conversations = new ConversationRepository(),
     private readonly generateChat: ChatGenerator = processChat,
-    private readonly loadCredential: CredentialLoader = getProviderCredential
+    private readonly loadCredential: CredentialLoader = getProviderCredential,
+    private readonly loadPluginInstructions: PluginInstructionsLoader = getInstalledPluginInstructions
   ) {}
 
   async list(userId: string): Promise<ScheduledTaskRecord[]> {
@@ -267,6 +270,9 @@ export class ScheduledTaskService {
         );
       }
 
+      // Installed plugins guide unattended runs too. Connector tools are not offered: a
+      // scheduled run has no one to approve a tool call.
+      const pluginInstructions = await this.loadPluginInstructions(task.userId);
       const response = await this.generateChat(
         {
           messages: [{ role: "user", content: task.prompt }],
@@ -279,6 +285,7 @@ export class ScheduledTaskService {
           injectedApiKey: credential.apiKey,
           injectedBaseUrl: credential.baseUrl,
           signal: timeoutSignal,
+          ...(pluginInstructions ? { pluginInstructions } : {}),
         }
       );
       let conversationId: string | null = null;

@@ -49,7 +49,6 @@ Set these in **Vercel Project Settings > Environment Variables** for the `Produc
 | `CHAT_MAX_CONCURRENT_STREAMS_PER_USER` | Max concurrent streaming responses per user          | `3`     | `3`                         | Caps parallel LLM streams opened by a single account on each instance.                                                   |
 | `USER_UPLOADS_PER_HOUR`                | Max custom skill uploads per hour                    | `3`     | `10`                        | Limits custom package uploads.                                                                                           |
 | `BYOK_FALLBACK_ENCRYPTION_KEYS`        | Secondary decryption keys for zero-downtime rotation | `unset` | `key1,key2`                 | Required only during encryption key rotation cycles.                                                                     |
-| `GEMINI_API_KEY`                       | Server-side Gemini key for document OCR fallback     | `unset` | `AIzaSy...`                 | Server PDF text extraction fallback. User chats utilize user BYOK keys.                                                  |
 | `DATABASE_SSL_CA`                      | Custom CA certificate for Postgres SSL               | `unset` | `-----BEGIN CERTIFICATE...` | Built-in Supabase Root CA is used automatically if unset.                                                                |
 
 ---

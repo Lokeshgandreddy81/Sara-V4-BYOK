@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import type { Request, Response } from "express";
 import {
   PROVIDER_CATALOG,
@@ -17,7 +18,7 @@ import {
   verifyVaultHealth,
 } from "../application/credentialVault.js";
 import { MODEL_REGISTRY } from "@charan-interiors/contracts";
-import { getConfiguredFreeTierKey } from "../application/requestCredential.js";
+import { sameEndpoint } from "../application/requestCredential.js";
 import { isValidApiKey } from "../../../platform/config/index.js";
 import {
   fetchProvider,
@@ -136,15 +137,15 @@ function getAuthenticatedUid(req: Request, res: Response): string | null {
 export function getAttestation(req: Request, res: Response): void {
   const uid = getAuthenticatedUid(req, res);
   if (!uid) return;
-  const attestation = getVaultAttestationFingerprint();
+  const { primaryKeyFingerprint, fallbackFingerprints, ...summary } =
+    getVaultAttestationFingerprint();
   const health = verifyVaultHealth();
+  // Key fingerprints describe the server's master keys, so only operators may see them.
+  const attestation =
+    req.principal?.role === "admin"
+      ? { ...summary, primaryKeyFingerprint, fallbackFingerprints }
+      : summary;
   res.json({ attestation, health });
-}
-
-export function getCapabilities(req: Request, res: Response): void {
-  const uid = getAuthenticatedUid(req, res);
-  if (!uid) return;
-  res.json({ freeModelsAvailable: Boolean(getConfiguredFreeTierKey()) });
 }
 
 export async function listCredentials(req: Request, res: Response): Promise<void> {
@@ -161,17 +162,14 @@ export async function listCredentials(req: Request, res: Response): Promise<void
   res.json({ providers, unavailableProviders, baseUrls });
 }
 
-/** Check which catalogued Gemini chat models this key's Google project exposes. */
 /**
- * Resolves the key and endpoint for a live model probe. Signed-in callers may fall back to
- * their vault key and saved endpoint. Signed-out callers (`uid` null) may only probe their
- * own draft key against the provider's catalog endpoint, so the public probe can never read
- * a vault or relay requests to an arbitrary host. Nothing is persisted either way.
+ * Resolves the key and endpoint for a live model probe: a draft key from the body, else the
+ * caller's vault key at its saved endpoint. Nothing is persisted.
  */
 async function resolveProbeCredential(
   req: Request,
   res: Response,
-  uid: string | null,
+  uid: string,
   provider: ProviderId
 ): Promise<{ apiKey: string; baseUrl: string } | null> {
   const body = req.body as { apiKey?: unknown; baseUrl?: unknown } | undefined;
@@ -179,18 +177,16 @@ async function resolveProbeCredential(
   const draftBaseUrl = typeof body?.baseUrl === "string" ? body.baseUrl.trim() : "";
   const { name: providerName, defaultBaseUrl, requiresBaseUrl } = PROVIDER_CATALOG[provider];
   let saved: Awaited<ReturnType<typeof getProviderCredential>> = null;
-  if (uid) {
-    try {
-      saved = await getProviderCredential(uid, provider);
-    } catch (err) {
-      if (!(err instanceof CredentialDecryptionError)) throw err;
-      if (!draftKey) {
-        res.status(422).json({
-          error: `Your saved ${providerName} key could not be read. Re-enter it to continue.`,
-          requestId: req.id,
-        });
-        return null;
-      }
+  try {
+    saved = await getProviderCredential(uid, provider);
+  } catch (err) {
+    if (!(err instanceof CredentialDecryptionError)) throw err;
+    if (!draftKey) {
+      res.status(422).json({
+        error: `Your saved ${providerName} key could not be read. Re-enter it to continue.`,
+        requestId: req.id,
+      });
+      return null;
     }
   }
   const apiKey = draftKey || saved?.apiKey;
@@ -208,18 +204,20 @@ async function resolveProbeCredential(
     });
     return null;
   }
+  // A saved key is only ever tested against its saved endpoint; another endpoint needs the key
+  // typed again, so a session alone can never send the stored key to a new host.
+  if (!draftKey && !sameEndpoint(baseUrl, saved?.baseUrl, provider)) {
+    res.status(400).json({
+      error: `Enter your ${providerName} API key again to verify it against a different endpoint.`,
+    });
+    return null;
+  }
   const usesCatalogEndpoint = baseUrl === normalizeBaseUrl(defaultBaseUrl);
   // Account-scoped providers publish only a URL template; probing it would always fail.
   if (requiresBaseUrl && usesCatalogEndpoint) {
     res.status(422).json({
-      error: uid
-        ? `${providerName} needs your account endpoint. Add it before verifying the key.`
-        : `${providerName} needs your account endpoint, which requires signing in.`,
+      error: `${providerName} needs your account endpoint. Add it before verifying the key.`,
     });
-    return null;
-  }
-  if (!uid && !usesCatalogEndpoint) {
-    res.status(403).json({ error: "Sign in to verify a key against a custom endpoint." });
     return null;
   }
   return { apiKey, baseUrl };
@@ -231,18 +229,7 @@ export async function checkGoogleModelAccess(req: Request, res: Response): Promi
   await probeGoogleModels(req, res, uid);
 }
 
-/** Unauthenticated draft-key probe for signed-out users; see `resolveProbeCredential`. */
-export async function checkSignedOutProviderModels(req: Request, res: Response): Promise<void> {
-  const provider = req.params["provider"] as ProviderId;
-  if (!PROVIDER_IDS.includes(provider)) {
-    res.status(400).json({ error: "Invalid provider specified.", requestId: req.id });
-    return;
-  }
-  if (provider === "google") await probeGoogleModels(req, res, null);
-  else await probeProviderModels(req, res, null, provider);
-}
-
-async function probeGoogleModels(req: Request, res: Response, uid: string | null): Promise<void> {
+async function probeGoogleModels(req: Request, res: Response, uid: string): Promise<void> {
   const credential = await resolveProbeCredential(req, res, uid, "google");
   if (!credential) return;
   const { apiKey, baseUrl } = credential;
@@ -492,7 +479,7 @@ async function probeVertexCatalog(res: Response, baseUrl: string, key: string): 
 async function probeProviderModels(
   req: Request,
   res: Response,
-  uid: string | null,
+  uid: string,
   provider: Exclude<ProviderId, "google">
 ): Promise<void> {
   const credential = await resolveProbeCredential(req, res, uid, provider);
@@ -660,7 +647,36 @@ export async function updateCredentialEndpoint(req: Request, res: Response): Pro
     });
     return;
   }
+  // Resetting to the provider's own default sends the key nowhere new, so it is a clear.
+  if (baseUrl && baseUrl === normalizeBaseUrl(PROVIDER_CATALOG[body.provider].defaultBaseUrl)) {
+    baseUrl = undefined;
+  }
   try {
+    // A new destination needs the saved key typed again: a session token alone must never be
+    // able to move a stored key to a host its holder controls.
+    if (baseUrl) {
+      const providerName = PROVIDER_CATALOG[body.provider].name;
+      const suppliedKey = body.apiKey?.trim();
+      if (!suppliedKey) {
+        res.status(400).json({
+          error: `Enter your ${providerName} API key again to change the endpoint.`,
+          requestId: req.id,
+        });
+        return;
+      }
+      const existing = await getProviderCredential(uid, body.provider);
+      if (!existing) {
+        res.status(404).json({ error: "No saved provider credential exists." });
+        return;
+      }
+      if (!sameSecret(suppliedKey, existing.apiKey.trim())) {
+        res.status(403).json({
+          error: `That key does not match your saved ${providerName} key. Save the new key with the endpoint instead.`,
+          requestId: req.id,
+        });
+        return;
+      }
+    }
     const updated = await updateProviderEndpoint(uid, body.provider, baseUrl);
     if (!updated) {
       res.status(404).json({ error: "No saved provider credential exists." });
@@ -677,6 +693,13 @@ export async function updateCredentialEndpoint(req: Request, res: Response): Pro
     }
     throw err;
   }
+}
+
+/** Constant-time comparison so response timing never reveals how much of a key matched. */
+function sameSecret(a: string, b: string): boolean {
+  const left = crypto.createHash("sha256").update(a).digest();
+  const right = crypto.createHash("sha256").update(b).digest();
+  return crypto.timingSafeEqual(left, right);
 }
 
 export async function removeCredential(req: Request, res: Response): Promise<void> {

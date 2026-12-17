@@ -1,6 +1,7 @@
 import "dotenv/config";
 import fs from "node:fs";
 import path from "node:path";
+import { isProductionRuntime } from "./startupCheck.js";
 
 export const PLACEHOLDER_API_KEYS: ReadonlySet<string> = new Set([
   "",
@@ -9,7 +10,6 @@ export const PLACEHOLDER_API_KEYS: ReadonlySet<string> = new Set([
   "YOUR_GEMINI_API_KEY",
   "YOUR_SUPABASE_PUBLISHABLE_KEY",
   "SUPABASE_PUBLISHABLE_KEY",
-  "YOUR_GOOGLE_CLIENT_ID",
   "YOUR_API_KEY",
   "TODO",
   "undefined",
@@ -91,11 +91,15 @@ export function sanitizeBaseUrl(val: unknown): string | undefined {
   }
 }
 
+/**
+ * Local-development convenience config. Production runtimes read real environment variables
+ * only, and no shared, world-writable location (such as /tmp) is ever consulted.
+ */
 export function readDevEnvJson(): Record<string, unknown> {
+  if (isProductionRuntime()) return {};
   const candidates = [
     path.join(process.cwd(), ".dev.env.json"),
     path.join(process.cwd(), "..", ".dev.env.json"),
-    "/tmp/.dev.env.json",
   ];
   for (const filePath of candidates) {
     try {
@@ -111,23 +115,6 @@ export function readDevEnvJson(): Record<string, unknown> {
     }
   }
   return {};
-}
-
-export function resolveApiKey(): string | undefined {
-  for (const candidate of [process.env["GEMINI_API_KEY"], process.env["API_KEY"]]) {
-    if (isValidApiKey(candidate)) {
-      return candidate.trim();
-    }
-  }
-
-  const devEnv = readDevEnvJson();
-  for (const candidate of [devEnv["GEMINI_API_KEY"], devEnv["API_KEY"]]) {
-    if (isValidApiKey(candidate)) {
-      return candidate.trim();
-    }
-  }
-
-  return undefined;
 }
 
 export function resolveSupabaseConfig(): {
@@ -161,20 +148,6 @@ export function resolveSupabaseConfig(): {
     url: validUrl ? url.replace(/\/+$/, "") : null,
     publishableKey: isValidApiKey(publishableKey) ? publishableKey : null,
   };
-}
-
-export function resolveGoogleClientId(): string | null {
-  const devEnv = readDevEnvJson();
-  const rawId =
-    process.env["GOOGLE_CLIENT_ID"] ||
-    process.env["VITE_GOOGLE_CLIENT_ID"] ||
-    devEnv["GOOGLE_CLIENT_ID"] ||
-    devEnv["VITE_GOOGLE_CLIENT_ID"];
-  if (typeof rawId !== "string") return null;
-  const cleanId = rawId.trim();
-  return cleanId && !PLACEHOLDER_API_KEYS.has(cleanId) && /^[\x21-\x7E]+$/.test(cleanId)
-    ? cleanId
-    : null;
 }
 
 export const envConfig = {

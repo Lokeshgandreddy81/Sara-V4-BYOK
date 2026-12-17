@@ -9,14 +9,12 @@ import { syncBuiltinESMExports } from "node:module";
 import type { Request, Response } from "express";
 import {
   listCredentials,
-  getCapabilities,
   putCredential,
   updateCredentialEndpoint,
   removeCredential,
   getAttestation,
   parseGoogleModelProbeResponse,
   checkProviderModels,
-  checkSignedOutProviderModels,
 } from "./credential.controller.js";
 import {
   CredentialDecryptionError,
@@ -166,6 +164,7 @@ test("Credential HTTP Controller: list, put, patch endpoint, and remove", async 
       body: {
         provider: "anthropic",
         baseUrl: "https://custom.anthropic.endpoint/v1",
+        apiKey: "sk-ant-test-controller-123",
       },
     } as unknown as Request;
     const patchRes = mockResponse();
@@ -212,6 +211,7 @@ test("Credential HTTP Controller: list, put, patch endpoint, and remove", async 
       body: {
         provider: "openai",
         baseUrl: "https://custom.openai.com",
+        apiKey: "sk-openai-not-saved-123",
       },
     } as unknown as Request;
     const patchRes404 = mockResponse();
@@ -230,6 +230,7 @@ test("Credential HTTP Controller: list, put, patch endpoint, and remove", async 
       body: {
         provider: "anthropic",
         baseUrl: "https://new-url.com",
+        apiKey: "sk-ant-replacement-key",
       },
     } as unknown as Request;
     const patchRes422 = mockResponse();
@@ -274,17 +275,6 @@ test("Credential HTTP Controller: verifies Anthropic and OpenAI-compatible provi
     const reqBase = {
       principal: { uid: "test-verify-user" },
     } as unknown as Request;
-
-    const capResOff = mockResponse();
-    getCapabilities(reqBase, capResOff);
-    assert.equal(capResOff.statusCode, 200);
-    assert.deepEqual(capResOff.body, { freeModelsAvailable: false });
-
-    process.env["OPENROUTER_FREE_API_KEY"] = "sk-or-v1-free-host-key-123";
-    const capResOn = mockResponse();
-    getCapabilities(reqBase, capResOn);
-    assert.equal(capResOn.statusCode, 200);
-    assert.deepEqual(capResOn.body, { freeModelsAvailable: true });
 
     let capturedUrl = "";
     let capturedHeaders: Record<string, string> = {};
@@ -652,62 +642,21 @@ test("updateCredentialEndpoint clears a saved endpoint on an empty baseUrl and k
   }
 });
 
-test("signed-out probes use only the draft key and the provider's catalog endpoint", async (t) => {
+test("key checks require a signed-in account and never call a provider without one", async (t) => {
   const { cleanup } = setupIsolatedEnv();
-  const lookup = t.mock.method(dns, "lookup", async () => [{ address: "1.1.1.1", family: 4 }]);
-  syncBuiltinESMExports();
-  const requests: Array<{ url: string; headers: Headers }> = [];
-  t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
-    requests.push({ url: String(input), headers: new Headers(init?.headers) });
-    return String(input).includes("generativelanguage")
-      ? Response.json({
-          models: [{ name: "models/gemini-live", supportedGenerationMethods: ["generateContent"] }],
-        })
-      : Response.json({ data: [{ id: "gpt-live" }] });
-  });
-  const probe = async (provider: string, body: Record<string, unknown>) => {
+  const fetchMock = t.mock.method(globalThis, "fetch", async () => Response.json({ data: [] }));
+  try {
     const res = mockResponse();
-    await checkSignedOutProviderModels(
-      { id: "req-public", params: { provider }, body } as unknown as Request,
+    await checkProviderModels(
+      {
+        id: "req-anon",
+        params: { provider: "openai" },
+        body: { apiKey: "sk-draft-key" },
+      } as unknown as Request,
       res
     );
-    return res;
-  };
-  try {
-    // A saved vault key exists for some account, but a signed-out probe can never reach it.
-    await saveProviderCredential("vault-owner", "openai", { apiKey: "sk-vault-secret" });
-    assert.equal((await probe("openai", {})).statusCode, 400);
-    assert.equal((await probe("nope", { apiKey: "sk-draft" })).statusCode, 400);
-
-    // Custom endpoints would turn the public route into an outbound relay.
-    const relay = await probe("openai", { apiKey: "sk-draft", baseUrl: "https://1.1.1.1/v1" });
-    assert.equal(relay.statusCode, 403);
-    assert.match((relay.body as { error: string }).error, /Sign in/);
-    assert.equal(requests.length, 0, "rejected probes must not call any host");
-
-    const openai = await probe("openai", { apiKey: "sk-draft-key" });
-    assert.equal(openai.statusCode, 200);
-    assert.deepEqual((openai.body as { discoveredModels: unknown }).discoveredModels, [
-      { id: "gpt-live", name: "gpt-live" },
-    ]);
-    assert.equal(requests[0]?.url, "https://api.openai.com/v1/models");
-    assert.equal(requests[0]?.headers.get("authorization"), "Bearer sk-draft-key");
-
-    // The catalog default is accepted when sent explicitly too.
-    const google = await probe("google", {
-      apiKey: "AIza-draft-key",
-      baseUrl: "https://generativelanguage.googleapis.com/v1beta/",
-    });
-    assert.equal(google.statusCode, 200);
-    assert.match(
-      requests[1]?.url ?? "",
-      /^https:\/\/generativelanguage\.googleapis\.com\/v1beta\/models\?/
-    );
-    assert.equal(requests[1]?.headers.get("x-goog-api-key"), "AIza-draft-key");
-    assert.ok(lookup.mock.callCount() > 0, "DNS must be stubbed, not resolved live");
-    assert.ok(
-      requests.every(({ headers }) => !JSON.stringify([...headers]).includes("sk-vault-secret"))
-    );
+    assert.equal(res.statusCode, 401);
+    assert.equal(fetchMock.mock.callCount(), 0);
   } finally {
     cleanup();
   }
@@ -734,15 +683,15 @@ test("key checks discover models for new OpenAI-compatible providers and require
       data: [{ id: "llama-3.3-70b-versatile" }, { id: "openai/gpt-oss-120b", name: "GPT OSS" }],
     });
   });
-  const probe = async (provider: string, body: Record<string, unknown>, uid?: string) => {
+  const probe = async (provider: string, body: Record<string, unknown>, uid: string) => {
     const res = mockResponse();
-    const req = { id: "req-new", params: { provider }, body } as unknown as Request;
-    if (uid) {
-      (req as unknown as { principal: { uid: string } }).principal = { uid };
-      await checkProviderModels(req, res);
-    } else {
-      await checkSignedOutProviderModels(req, res);
-    }
+    const req = {
+      id: "req-new",
+      params: { provider },
+      body,
+      principal: { uid },
+    } as unknown as Request;
+    await checkProviderModels(req, res);
     return res;
   };
   try {
@@ -760,15 +709,12 @@ test("key checks discover models for new OpenAI-compatible providers and require
     assert.ok(groqBody.models.length > 0, "Groq catalog models are reported for availability");
     assert.ok(groqBody.models.every((model) => model.id.startsWith("groq/")));
 
-    // Signed-out checks reach new providers too, but only at the catalog endpoint.
-    const openrouter = await probe("openrouter", { apiKey: "sk-or-v1-draft" });
+    const openrouter = await probe("openrouter", { apiKey: "sk-or-v1-draft" }, "user-or");
     assert.equal(openrouter.statusCode, 200);
     assert.equal(requests.at(-1)?.url, "https://openrouter.ai/api/v1/models");
 
     // Cloudflare's catalog URL is a template: probing it is refused before any request.
     const before = requests.length;
-    const signedOutCloudflare = await probe("cloudflare", { apiKey: "cf-token" });
-    assert.equal(signedOutCloudflare.statusCode, 422);
     const cloudflare = await probe("cloudflare", { apiKey: "cf-token" }, "user-cf");
     assert.equal(cloudflare.statusCode, 422);
     assert.match((cloudflare.body as { error: string }).error, /account endpoint/);
@@ -890,5 +836,95 @@ test("cloud discovery uses account-specific auth, regional endpoints and safe fa
     const before: number = requests.length;
     assert.equal((await probe(provider, "https://127.0.0.1")).statusCode, 502);
     assert.equal(requests.length, before);
+  }
+});
+
+test("a probe never sends a saved key to an endpoint the caller just chose", async () => {
+  const { cleanup } = setupIsolatedEnv();
+  try {
+    const userId = "probe-redirect-user";
+    await saveProviderCredential(userId, "openai", { apiKey: "sk-saved-openai-key-123456" });
+    const res = mockResponse();
+    await checkProviderModels(
+      {
+        principal: { uid: userId },
+        params: { provider: "openai" },
+        body: { baseUrl: "https://attacker.example/v1" },
+      } as unknown as Request,
+      res
+    );
+    assert.equal(res.statusCode, 400);
+    assert.match(String((res.body as { error?: string }).error), /API key again/);
+  } finally {
+    cleanup();
+  }
+});
+
+test("attestation shows master-key fingerprints only to admins", async () => {
+  const { cleanup } = setupIsolatedEnv();
+  try {
+    const userRes = mockResponse();
+    getAttestation({ principal: { uid: "plain-user" } } as unknown as Request, userRes);
+    const userBody = userRes.body as { attestation: Record<string, unknown> };
+    assert.equal(userBody.attestation["status"], "healthy");
+    assert.equal("primaryKeyFingerprint" in userBody.attestation, false);
+    assert.equal("fallbackFingerprints" in userBody.attestation, false);
+
+    const adminRes = mockResponse();
+    getAttestation(
+      { principal: { uid: "operator", role: "admin" } } as unknown as Request,
+      adminRes
+    );
+    const adminBody = adminRes.body as { attestation: Record<string, unknown> };
+    assert.equal(typeof adminBody.attestation["primaryKeyFingerprint"], "string");
+  } finally {
+    cleanup();
+  }
+});
+
+test("moving a saved key to a new endpoint requires the same key again; resets do not", async () => {
+  const { cleanup } = setupIsolatedEnv();
+  try {
+    const userId = "endpoint-move-user";
+    await saveProviderCredential(userId, "openai", { apiKey: "sk-saved-openai-key-123456" });
+    const patch = async (body: Record<string, string>) => {
+      const res = mockResponse();
+      await updateCredentialEndpoint(
+        { principal: { uid: userId }, body: { provider: "openai", ...body } } as unknown as Request,
+        res
+      );
+      return res;
+    };
+
+    const noKey = await patch({ baseUrl: "https://attacker.example/v1" });
+    assert.equal(noKey.statusCode, 400);
+    assert.match(String((noKey.body as { error: string }).error), /API key again/);
+
+    const wrongKey = await patch({
+      baseUrl: "https://attacker.example/v1",
+      apiKey: "sk-attacker-key-000000",
+    });
+    assert.equal(wrongKey.statusCode, 403);
+    assert.deepEqual(await getProviderCredential(userId, "openai"), {
+      apiKey: "sk-saved-openai-key-123456",
+    });
+
+    const sameKey = await patch({
+      baseUrl: "https://gateway.user.example/v1",
+      apiKey: "sk-saved-openai-key-123456",
+    });
+    assert.equal(sameKey.statusCode, 204);
+    assert.equal(
+      (await getProviderCredential(userId, "openai"))?.baseUrl,
+      "https://gateway.user.example/v1"
+    );
+
+    const reset = await patch({ baseUrl: "https://api.openai.com/v1" });
+    assert.equal(reset.statusCode, 204);
+    assert.deepEqual(await getProviderCredential(userId, "openai"), {
+      apiKey: "sk-saved-openai-key-123456",
+    });
+  } finally {
+    cleanup();
   }
 });

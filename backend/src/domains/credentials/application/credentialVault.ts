@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { PROVIDER_CATALOG, type ProviderId } from "@charan-interiors/contracts";
+import { PROVIDER_CATALOG, PROVIDER_IDS, type ProviderId } from "@charan-interiors/contracts";
 import { normalizeBaseUrl } from "../../../platform/config/index.js";
 import { logEvent } from "../../../platform/observability/logger.js";
 import { getDatabaseClient } from "../../../platform/database/databaseClient.js";
@@ -26,9 +26,9 @@ export class CredentialDecryptionError extends AppError {
 }
 
 /**
- * Agent 1: Secure in-memory buffer cleansing.
- * Overwrites volatile memory with cryptographically secure random bytes before zero-filling
- * to prevent plaintext data keys or secrets from persisting in process heap memory.
+ * Overwrites a Buffer with random bytes, then zeros. This only shortens how long key material
+ * held in Buffers stays in memory: decrypted API keys also live in immutable JS strings, which
+ * cannot be wiped, so this is defence in depth, not a guarantee.
  */
 export function secureWipeBuffer(buf: Buffer | Uint8Array | null | undefined): void {
   if (!buf || buf.length === 0) return;
@@ -246,6 +246,10 @@ export interface ProviderCredential {
   baseUrl?: string;
 }
 
+/** Connector secrets share the vault table with provider keys under their own slot ids. */
+export type ConnectorVaultSlot = "connector:web-search" | "connector:mcp" | "settings:plugins";
+type VaultSlot = ProviderId | ConnectorVaultSlot;
+
 /**
  * Encrypts and persists a provider credential bound to the user and provider AAD.
  */
@@ -253,6 +257,18 @@ export async function saveProviderCredential(
   userId: string,
   provider: ProviderId,
   credential: ProviderCredential
+): Promise<void> {
+  await saveVaultRecord(userId, provider, credential);
+}
+
+/**
+ * Encrypts and persists a JSON record bound to the user and slot AAD (`${userId}:${slot}`), so a
+ * ciphertext copied to another user or slot fails authentication.
+ */
+export async function saveVaultRecord(
+  userId: string,
+  provider: VaultSlot,
+  credential: object
 ): Promise<void> {
   const key = getEncryptionKey();
   const nonce = crypto.randomBytes(12);
@@ -293,8 +309,8 @@ function attemptDecrypt(
   candidateKey: Buffer,
   row: { nonce: Buffer; auth_tag: Buffer; ciphertext: Buffer },
   userId: string,
-  provider: ProviderId
-): ProviderCredential {
+  provider: VaultSlot
+): unknown {
   let decrypted: Buffer;
   try {
     const decipher = crypto.createDecipheriv("aes-256-gcm", candidateKey, row.nonce);
@@ -308,9 +324,8 @@ function attemptDecrypt(
     );
   }
 
-  let parsed: ProviderCredential;
   try {
-    parsed = JSON.parse(decrypted.toString("utf8")) as ProviderCredential;
+    return JSON.parse(decrypted.toString("utf8")) as unknown;
   } catch (cause) {
     throw new CredentialDecryptionError(
       `Failed to parse decrypted credential JSON for provider ${provider}.`,
@@ -319,13 +334,16 @@ function attemptDecrypt(
   } finally {
     secureWipeBuffer(decrypted);
   }
+}
 
-  if (!parsed || typeof parsed.apiKey !== "string") {
-    throw new CredentialDecryptionError(
-      `Decrypted credential payload for provider ${provider} is malformed.`
-    );
-  }
-  return parsed;
+function parseProviderCredential(value: unknown): ProviderCredential | null {
+  if (!value || typeof value !== "object") return null;
+  const record = value as Record<string, unknown>;
+  if (typeof record["apiKey"] !== "string") return null;
+  return {
+    apiKey: record["apiKey"],
+    ...(typeof record["baseUrl"] === "string" ? { baseUrl: record["baseUrl"] } : {}),
+  };
 }
 
 /**
@@ -337,6 +355,18 @@ export async function getProviderCredential(
   userId: string,
   provider: ProviderId
 ): Promise<ProviderCredential | null> {
+  return getVaultRecord(userId, provider, parseProviderCredential);
+}
+
+/**
+ * Decrypts the record in a slot and validates its shape with `parse`; a record that decrypts
+ * but does not parse is reported as unreadable rather than returned half-formed.
+ */
+export async function getVaultRecord<T>(
+  userId: string,
+  provider: VaultSlot,
+  parse: (value: unknown) => T | null
+): Promise<T | null> {
   const row = (await getDatabaseClient()
     .prepare(
       "SELECT nonce, auth_tag, ciphertext FROM provider_credentials WHERE user_id = ? AND provider_id = ?"
@@ -362,7 +392,7 @@ export async function getProviderCredential(
   const fallbackKeys: Buffer[] = [];
   try {
     try {
-      return attemptDecrypt(primaryKey, row, userId, provider);
+      return validRecord(attemptDecrypt(primaryKey, row, userId, provider), parse, provider);
     } catch (primaryErr) {
       // If primary key decryption fails, test fallback rotation keys
       fallbackKeys.push(...getFallbackEncryptionKeys());
@@ -372,9 +402,13 @@ export async function getProviderCredential(
 
       for (const fallbackKey of fallbackKeys) {
         try {
-          const decrypted = attemptDecrypt(fallbackKey, row, userId, provider);
+          const decrypted = validRecord(
+            attemptDecrypt(fallbackKey, row, userId, provider),
+            parse,
+            provider
+          );
           // Seamless key rotation: re-encrypt record with the active primary key!
-          await saveProviderCredential(userId, provider, decrypted);
+          await saveVaultRecord(userId, provider, decrypted as object);
           return decrypted;
         } catch {
           // Try next fallback key
@@ -390,6 +424,14 @@ export async function getProviderCredential(
       secureWipeBuffer(fbKey);
     }
   }
+}
+
+function validRecord<T>(value: unknown, parse: (value: unknown) => T | null, slot: VaultSlot): T {
+  const parsed = parse(value);
+  if (parsed === null) {
+    throw new CredentialDecryptionError(`Decrypted vault record for ${slot} is malformed.`);
+  }
+  return parsed;
 }
 
 /**
@@ -462,6 +504,8 @@ export async function listProviderCredentials(
     .all(userId)) as Array<{ provider_id: ProviderId }>;
   const usable: ProviderId[] = [];
   for (const { provider_id } of rows) {
+    // Connector records share the table; they are not model providers.
+    if (!(PROVIDER_IDS as readonly string[]).includes(provider_id)) continue;
     try {
       const credential = await getProviderCredential(userId, provider_id);
       if (credential?.apiKey.trim()) usable.push(provider_id);
@@ -477,13 +521,19 @@ export async function deleteProviderCredential(
   userId: string,
   provider: ProviderId
 ): Promise<boolean> {
+  return deleteVaultRecord(userId, provider);
+}
+
+export async function deleteVaultRecord(userId: string, provider: VaultSlot): Promise<boolean> {
   const db = getDatabaseClient();
   return db.transaction(async (tx) => {
     const zeroNonce = Buffer.alloc(12, 0);
     const zeroAuthTag = Buffer.alloc(16, 0);
     const zeroCiphertext = Buffer.alloc(0);
 
-    // Secure shredding prior to row removal
+    // Blank the ciphertext before deleting the row. On Postgres, older row versions remain until
+    // VACUUM and in WAL/backups; the real protection is that ciphertext is useless without
+    // BYOK_ENCRYPTION_KEY.
     await tx
       .prepare(
         `UPDATE provider_credentials
