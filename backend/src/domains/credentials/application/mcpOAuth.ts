@@ -202,9 +202,14 @@ export async function discoverMcpOAuth(
   const scope = offlineScope
     ? [resourceScope, "offline_access"].filter(Boolean).join(" ")
     : resourceScope;
-  const issuerHost = new URL(
-    typeof metadata["issuer"] === "string" ? metadata["issuer"] : issuer.toString()
-  ).hostname;
+  let issuerHost = issuer.hostname;
+  if (typeof metadata["issuer"] === "string") {
+    try {
+      issuerHost = new URL(metadata["issuer"]).hostname;
+    } catch {
+      // Ignore malformed issuer metadata and keep the discovered authorization server host.
+    }
+  }
   const googleOfflineAccess = issuerHost === "accounts.google.com";
   const resource =
     typeof resourceMetadata?.["resource"] === "string"

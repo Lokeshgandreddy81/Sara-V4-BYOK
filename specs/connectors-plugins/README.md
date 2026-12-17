@@ -89,13 +89,17 @@ specialist sessions.
   Sara end to end. That needs vendor accounts.
 - GitHub and Render stay token connectors: a personal token is simpler than registering an
   OAuth app. Either can still sign in through "Add any MCP server" with the user's own OAuth app.
-- Two chat turns refreshing the same OAuth grant at the same moment can race on a rotated
-  refresh token. The loser marks the server "Sign-in expired", and reconnecting fixes it.
+- Concurrent OAuth refreshes for the same user and server share one token exchange within a
+  backend process (`refreshMcpGrantSingleFlight` in `requestCredential.ts`). The refresh re-reads
+  the vault before saving, so it never drops another server's edits and never overwrites a grant
+  whose access token changed meanwhile (a newer sign-in, or a refresh by another instance). Across
+  separate serverless instances two refreshes can still both run; only a failure that lands after
+  the other instance read the vault, but before it saved, can still mark the server "Sign-in
+  expired". Reconnecting fixes it.
 - Every tool-loop turn reconnects to each MCP server (up to 8 seconds each, run in parallel).
 - A legacy SSE server that sends nothing for 5 minutes during one chat turn is disconnected by
   the HTTPS client's idle limit. That turn's later calls to it fail, and the next turn reconnects.
-- Reconnecting a server signed in with the user's own OAuth app always reuses that app. To use a
-  different app, remove the server and add it again.
+- BYO OAuth app connectors (such as Asana) now show a **Change app** action in Your MCP servers so users can supply a different client ID/secret without removing the server first.
 - Connector tools are not available to scheduled runs or swarm specialists, by design (see
   the decision above).
 - The plugin catalog is curated in code. There is no user-authored plugin format yet, by
@@ -126,6 +130,5 @@ specialist sessions.
     - The directory, status pills and filters render.
     - The own-OAuth-app form scrolls into view with focus, sends the client ID and continues
       to the vendor's sign-in.
-- Live checks: all 24 catalog URLs respond, and Sara's OAuth discovery succeeds on all 18
-  sign-in servers.
-- Not done: no real vendor account has completed sign-in from Sara.
+- Live checks (2026-12-17, Round 5): **78/78** catalog URLs respond over HTTP (0 probe errors), **67/67** OAuth connectors pass Sara's own `discoverMcpOAuth` (0 failures), **0** DCR mismatches (all 13 OAuth servers without dynamic client registration are marked `ownOAuthClient`), and all **17** plugins have **0** broken connector references.
+- Not done: no real vendor account has completed end-to-end OAuth sign-in from Sara.
