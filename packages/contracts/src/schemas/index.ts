@@ -737,6 +737,50 @@ export const WorkspaceApprovalSpendSchema = z.object({
   billedCostUsd: z.number().finite().nonnegative().optional(),
 });
 
+const ElicitationFieldBaseSchema = {
+  name: z.string().min(1).max(100),
+  title: z.string().max(200).optional(),
+  description: z.string().max(200).optional(),
+  required: z.boolean(),
+};
+
+/** A connector form field (MCP form elicitation), mirroring `ChatElicitationField`. */
+export const ChatElicitationFieldSchema = z.discriminatedUnion("kind", [
+  z.object({
+    ...ElicitationFieldBaseSchema,
+    kind: z.literal("text"),
+    format: z.enum(["email", "uri", "date", "date-time"]).optional(),
+    minLength: z.number().int().nonnegative().optional(),
+    maxLength: z.number().int().nonnegative().optional(),
+    default: z.string().optional(),
+  }),
+  z.object({
+    ...ElicitationFieldBaseSchema,
+    kind: z.literal("number"),
+    integer: z.boolean(),
+    minimum: z.number().finite().optional(),
+    maximum: z.number().finite().optional(),
+    default: z.number().finite().optional(),
+  }),
+  z.object({
+    ...ElicitationFieldBaseSchema,
+    kind: z.literal("boolean"),
+    default: z.boolean().optional(),
+  }),
+  z.object({
+    ...ElicitationFieldBaseSchema,
+    kind: z.literal("choice"),
+    options: z
+      .array(z.object({ value: z.string(), label: z.string().max(200) }))
+      .min(1)
+      .max(50),
+    multiple: z.boolean(),
+    minItems: z.number().int().nonnegative().optional(),
+    maxItems: z.number().int().nonnegative().optional(),
+    default: z.union([z.string(), z.array(z.string())]).optional(),
+  }),
+]);
+
 export const WorkspaceApprovalItemSchema = z.object({
   id: z.string().min(1),
   kind: z.enum(["permission", "patch_review"]),
@@ -760,6 +804,10 @@ export const WorkspaceApprovalItemSchema = z.object({
   spend: WorkspaceApprovalSpendSchema.optional(),
   digest: z.string().optional(),
   permissionId: z.string().optional(),
+  /** A connector's own question: answered once, so there is no "approve for run". */
+  oneTime: z.boolean().optional(),
+  /** A connector's form: approving submits these fields. */
+  form: z.object({ fields: z.array(ChatElicitationFieldSchema).min(1).max(24) }).optional(),
   verificationPassed: z.boolean().optional(),
   createdAt: z.number().nonnegative().finite(),
   deepLink: z.string(),

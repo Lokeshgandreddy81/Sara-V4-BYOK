@@ -6,6 +6,7 @@ import {
   type PromptGenieMissFeedback,
   type PromptGenieMissReason,
   type TeamPreset,
+  type ChatElicitationValue,
 } from "@charan-interiors/contracts";
 import type { SelectiveRerunClientResult } from "../../../app/api/chatApi";
 import {
@@ -470,7 +471,11 @@ interface ChatMessagesProps {
   awaitingApprovalAgentIds?: ReadonlySet<string>;
   /** The live run's pending permission request, shown on the subagent row that asked. */
   pendingPermission?: ChatPermissionRequest | null;
-  onPermissionDecision?: (decision: PermissionDecision, permissionId?: string) => void;
+  onPermissionDecision?: (
+    decision: PermissionDecision,
+    permissionId?: string,
+    formValues?: Record<string, ChatElicitationValue>
+  ) => void;
   onResizeAgentPreview?: (event: React.PointerEvent<HTMLDivElement>) => void;
   showInlineAgentPreview?: boolean;
   renderMessageSupplement?: (message: ChatMessage) => React.ReactNode;

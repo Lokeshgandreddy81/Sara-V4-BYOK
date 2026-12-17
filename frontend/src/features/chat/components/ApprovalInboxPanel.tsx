@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
-import type { WorkspaceApprovalItem } from "@charan-interiors/contracts";
+import type { ChatElicitationValue, WorkspaceApprovalItem } from "@charan-interiors/contracts";
+import { ElicitationFormPanel } from "./ElicitationFormPanel";
 import { formatApprovalDestination, formatApprovalSpend } from "../state/approvalInbox";
 import { moveFocusInContainer } from "../state/workspaceKeyboard";
 
@@ -11,7 +12,12 @@ export interface ApprovalInboxPanelProps {
   approvals: readonly WorkspaceApprovalItem[];
   busyId?: string | null | undefined;
   errorMessage?: string | null | undefined;
-  onResolvePermission?: (item: WorkspaceApprovalItem, decision: InboxPermissionDecision) => void;
+  /** `formValues` accompanies an approval only when the item carries a connector's form. */
+  onResolvePermission?: (
+    item: WorkspaceApprovalItem,
+    decision: InboxPermissionDecision,
+    formValues?: Record<string, ChatElicitationValue>
+  ) => void;
   onApplyPatch?: (item: WorkspaceApprovalItem) => void;
   onRejectPatch?: (item: WorkspaceApprovalItem) => void;
   onOpenApproval?: (item: WorkspaceApprovalItem) => void;
@@ -194,65 +200,82 @@ export const ApprovalInboxPanel: React.FC<ApprovalInboxPanelProps> = ({
                       <span className="tabular-nums">{formatApprovalSpend(item.spend)}</span>
                     </div>
 
-                    <div className="mt-2 flex flex-wrap items-center gap-1">
-                      {item.kind === "permission" ? (
-                        <>
-                          <button
-                            type="button"
-                            disabled={isBusy}
-                            onClick={() => onResolvePermission?.(item, "approve_once")}
-                            className="rounded-md bg-[var(--text-strong,#171717)] px-2 py-1 text-[11px] font-medium text-white disabled:opacity-50"
-                          >
-                            Approve once
-                          </button>
-                          <button
-                            type="button"
-                            disabled={isBusy}
-                            onClick={() => onResolvePermission?.(item, "approve_for_run")}
-                            className="rounded-md border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2 py-1 text-[11px] font-medium text-[var(--text-strong,#171717)] disabled:opacity-50"
-                          >
-                            Approve for run
-                          </button>
-                          <button
-                            type="button"
-                            disabled={isBusy}
-                            onClick={() => onResolvePermission?.(item, "deny")}
-                            className="rounded-md px-2 py-1 text-[11px] font-medium text-rose-700 hover:bg-rose-50 disabled:opacity-50"
-                          >
-                            Deny
-                          </button>
-                        </>
-                      ) : (
-                        <>
-                          <button
-                            type="button"
-                            disabled={isBusy}
-                            onClick={() => onApplyPatch?.(item)}
-                            className="rounded-md bg-[var(--text-strong,#171717)] px-2 py-1 text-[11px] font-medium text-white disabled:opacity-50"
-                          >
-                            Accept all
-                          </button>
-                          <button
-                            type="button"
-                            disabled={isBusy}
-                            onClick={() => onRejectPatch?.(item)}
-                            className="rounded-md px-2 py-1 text-[11px] font-medium text-rose-700 hover:bg-rose-50 disabled:opacity-50"
-                          >
-                            Reject
-                          </button>
-                          <a
-                            href={item.deepLink}
-                            onClick={(event) => {
-                              event.preventDefault();
-                              onOpenApproval?.(item);
-                            }}
-                            className="ml-auto text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] underline-offset-2 hover:underline"
-                          >
-                            Open
-                          </a>
-                        </>
-                      )}
-                    </div>
+                    {item.kind === "permission" && item.form ? (
+                      <div className="mt-2">
+                        <ElicitationFormPanel
+                          compact
+                          fields={item.form.fields}
+                          disabled={isBusy}
+                          onDecline={() => onResolvePermission?.(item, "deny")}
+                          onSubmit={(formValues) =>
+                            onResolvePermission?.(item, "approve_once", formValues)
+                          }
+                        />
+                      </div>
+                    ) : (
+                      <div className="mt-2 flex flex-wrap items-center gap-1">
+                        {item.kind === "permission" ? (
+                          <>
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              onClick={() => onResolvePermission?.(item, "approve_once")}
+                              className="rounded-md bg-[var(--text-strong,#171717)] px-2 py-1 text-[11px] font-medium text-white disabled:opacity-50"
+                            >
+                              Approve once
+                            </button>
+                            {/* A connector's own question is answered once and never remembered. */}
+                            {item.oneTime ? null : (
+                              <button
+                                type="button"
+                                disabled={isBusy}
+                                onClick={() => onResolvePermission?.(item, "approve_for_run")}
+                                className="rounded-md border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2 py-1 text-[11px] font-medium text-[var(--text-strong,#171717)] disabled:opacity-50"
+                              >
+                                Approve for run
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              onClick={() => onResolvePermission?.(item, "deny")}
+                              className="rounded-md px-2 py-1 text-[11px] font-medium text-rose-700 hover:bg-rose-50 disabled:opacity-50"
+                            >
+                              Deny
+                            </button>
+                          </>
+                        ) : (
+                          <>
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              onClick={() => onApplyPatch?.(item)}
+                              className="rounded-md bg-[var(--text-strong,#171717)] px-2 py-1 text-[11px] font-medium text-white disabled:opacity-50"
+                            >
+                              Accept all
+                            </button>
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              onClick={() => onRejectPatch?.(item)}
+                              className="rounded-md px-2 py-1 text-[11px] font-medium text-rose-700 hover:bg-rose-50 disabled:opacity-50"
+                            >
+                              Reject
+                            </button>
+                            <a
+                              href={item.deepLink}
+                              onClick={(event) => {
+                                event.preventDefault();
+                                onOpenApproval?.(item);
+                              }}
+                              className="ml-auto text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] underline-offset-2 hover:underline"
+                            >
+                              Open
+                            </a>
+                          </>
+                        )}
+                      </div>
+                    )}
                   </li>
                 );
               })}

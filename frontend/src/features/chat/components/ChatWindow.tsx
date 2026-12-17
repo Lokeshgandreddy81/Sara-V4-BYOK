@@ -168,6 +168,7 @@ import {
   getModelMeta,
   type ChatClarificationRequest,
   type ChatPermissionActionKind,
+  type ChatElicitationValue,
   type ChatPermissionRequest,
   type ChatSubagentNode,
   type ComputedRow,
@@ -853,6 +854,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const handleOpenProvidersTab = useCallback(() => {
     handleSelectView("customize");
     setCustomizeInitialCategory("Providers");
+  }, [handleSelectView]);
+
+  const handleOpenConnectorsTab = useCallback(() => {
+    handleSelectView("customize");
+    setCustomizeInitialCategory("Connectors");
   }, [handleSelectView]);
 
   const handleOpenSkillsTab = useCallback(() => {
@@ -2106,8 +2112,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       setIsCompacting(true);
       setCheckpointStatus("Compacting conversation…");
       try {
-        // Compaction calls the selected model, so it needs the same BYOK key and endpoint
-        // headers as a chat turn (signed-out keys exist only in browser memory).
+        // Compaction calls the selected model, so it sends the same account and endpoint
+        // headers as a chat turn; the backend loads the vault key itself.
         const providerConfig = getProviderChatRequestConfig(selectedModel, currentUserId ?? null);
         const response = await authenticatedChatFetch(
           `/api/conversations/${encodeURIComponent(activeConversationId)}/compact`,
@@ -2860,7 +2866,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   );
 
   const handleResolveWorkspacePermission = useCallback(
-    async (item: WorkspaceApprovalItem, decision: InboxPermissionDecision) => {
+    async (
+      item: WorkspaceApprovalItem,
+      decision: InboxPermissionDecision,
+      formValues?: Record<string, ChatElicitationValue>
+    ) => {
       if (!item.permissionId || !currentUserId) return;
       setApprovalBusyId(item.id);
       setApprovalError(null);
@@ -2871,6 +2881,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         ...(decision !== "deny"
           ? { rememberScope: decision === "approve_for_run" ? "session" : "once" }
           : {}),
+        ...(formValues && decision !== "deny" ? { formValues } : {}),
         expectedUserId: currentUserId,
       });
       if (!isMountedRef.current || currentUserIdRef.current !== currentUserId) return;
@@ -2886,6 +2897,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             }));
           }
         }
+      } else if (outcome === "invalid") {
+        setApprovalError("Those answers don't fit the connector's form. Check them and try again.");
       } else {
         setApprovalError("Could not deliver that permission decision. The run may have ended.");
       }
@@ -4086,7 +4099,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   }, [handleOpenBtwSideQuestion]);
 
   const resolveStreamPermission = useCallback(
-    (streamPermission: ChatPermissionRequest, decision: PermissionDecision) => {
+    (
+      streamPermission: ChatPermissionRequest,
+      decision: PermissionDecision,
+      formValues?: Record<string, ChatElicitationValue>
+    ) => {
       if (!currentRunKey) return;
       const runSnapshot = chatRunStore.getRun(currentRunKey);
       if (!runSnapshot) return;
@@ -4102,9 +4119,18 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           permissionId: streamPermission.id,
           approved: decision !== "decline",
           rememberScope: decision === "approve_thread" ? "session" : "once",
+          ...(formValues && decision !== "decline" ? { formValues } : {}),
           steerToken: runSnapshot.steerToken,
           expectedUserId,
         }).then((outcome) => {
+          if (outcome === "invalid") {
+            // The answers didn't fit the connector's form: the request is still open, so show it again.
+            chatRunStore.updateRun(targetRunKey, (run) => ({
+              ...run,
+              permissionRequest: streamPermission,
+            }));
+            return;
+          }
           if (outcome !== "unavailable") return;
           if (currentUserIdRef.current !== (expectedUserId ?? null)) return;
           const snapshot = chatConversationStore.getSnapshot();
@@ -4140,7 +4166,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   );
 
   const handlePermissionDecision = useCallback(
-    (decision: PermissionDecision, permissionId?: string) => {
+    (
+      decision: PermissionDecision,
+      permissionId?: string,
+      formValues?: Record<string, ChatElicitationValue>
+    ) => {
       if (localPermissionPrompt) {
         const { request, resolve } = localPermissionPrompt;
         if (permissionId && permissionId !== request.id) return;
@@ -4158,7 +4188,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       if (decision === "approve_thread") {
         grantThreadPermissionKind(streamPermission.actionKind);
       }
-      resolveStreamPermission(streamPermission, decision);
+      resolveStreamPermission(streamPermission, decision, formValues);
     },
     [
       currentRun?.permissionRequest,
@@ -4784,6 +4814,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onOpenSkills={handleOpenSkillsTab}
         onOpenProjects={() => handleSelectView("projects")}
         onOpenPlugins={() => handleSelectView("plugins")}
+        onOpenConnectors={handleOpenConnectorsTab}
         onOpenBenchmarks={() => handleSelectView("benchmarks")}
         onOpenArtifacts={() => handleSelectView("artifacts")}
         teamPresets={teamPresets}
@@ -5384,9 +5415,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   ) : activePermissionRequest ? (
                     <div className="chat-composer-column w-full animate-in fade-in duration-150">
                       <SessionPermissionDock
+                        key={activePermissionRequest.id}
                         request={activePermissionRequest}
                         activeEffort={selectedEffort}
-                        onDecision={handlePermissionDecision}
+                        onDecision={(decision, formValues) =>
+                          handlePermissionDecision(decision, undefined, formValues)
+                        }
                       />
                     </div>
                   ) : (
@@ -5685,9 +5719,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     ) : activePermissionRequest ? (
                       <div className="chat-composer-column w-full animate-in fade-in duration-150">
                         <SessionPermissionDock
+                          key={activePermissionRequest.id}
                           request={activePermissionRequest}
                           activeEffort={selectedEffort}
-                          onDecision={handlePermissionDecision}
+                          onDecision={(decision, formValues) =>
+                            handlePermissionDecision(decision, undefined, formValues)
+                          }
                         />
                       </div>
                     ) : (

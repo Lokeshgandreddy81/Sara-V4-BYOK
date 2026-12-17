@@ -61,6 +61,7 @@ import {
   providerForModelRequest,
   resolveCrossProviderFallbackCredentials,
   resolveRequestProviderCredential,
+  resolveUserConnectorTools,
   resolveTeamPresetMemberCredentials,
   type ResolvedTeamMemberCredential,
 } from "../../credentials/application/requestCredential.js";
@@ -134,7 +135,7 @@ import {
   formatUnsupportedSelectiveRerunError,
   SelectiveRerunError,
 } from "../application/selectiveRerun.js";
-import { generateMultiProviderChat } from "../providers/llm.service.js";
+import { fetchPublicHttpsOnce, generateMultiProviderChat } from "../providers/llm.service.js";
 import {
   formatSubagentsCheckpointBlock,
   messagesAfterCheckpoint,
@@ -454,7 +455,10 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
       baseUrl: credential.baseUrl,
     });
     if (!teamResolution.ok) return;
-    const crossProviderFallbacks = await resolveCrossProviderFallbackCredentials(req, payload);
+    const [crossProviderFallbacks, connectorTools] = await Promise.all([
+      resolveCrossProviderFallbackCredentials(req, payload),
+      resolveUserConnectorTools(req, fetchPublicHttpsOnce),
+    ]);
     const priorSwarmContext = await loadPriorSwarmContext(
       new ConversationRepository(),
       req.principal?.uid,
@@ -464,6 +468,7 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
     const result = await processChat(payload, {
       injectedApiKey: credential.apiKey,
       injectedBaseUrl: credential.baseUrl,
+      ...connectorTools,
       ...(crossProviderFallbacks.length > 0 ? { crossProviderFallbacks } : {}),
       ...(teamResolution.teamPreset ? { teamPreset: teamResolution.teamPreset } : {}),
       ...(teamResolution.teamMemberRoutes?.length
@@ -724,16 +729,23 @@ export async function handleChatStream(
   let priorSwarmContext: Awaited<ReturnType<typeof loadPriorSwarmContext>> = { threads: [] };
   let crossProviderFallbacks: Awaited<ReturnType<typeof resolveCrossProviderFallbackCredentials>> =
     [];
+  let connectorTools: Awaited<ReturnType<typeof resolveUserConnectorTools>> = { mcpServers: [] };
   try {
-    const [resolvedPayload, ownedConversation, resolvedCredential, resolvedFallbacks] =
-      await Promise.all([
-        resolveStoredChatImages(req, res, payload),
-        req.principal?.uid && payload.conversationId
-          ? new ConversationRepository().get(req.principal.uid, payload.conversationId)
-          : Promise.resolve(undefined),
-        resolveRequestProviderCredential(req, payload),
-        resolveCrossProviderFallbackCredentials(req, payload),
-      ]);
+    const [
+      resolvedPayload,
+      ownedConversation,
+      resolvedCredential,
+      resolvedFallbacks,
+      resolvedConnectorTools,
+    ] = await Promise.all([
+      resolveStoredChatImages(req, res, payload),
+      req.principal?.uid && payload.conversationId
+        ? new ConversationRepository().get(req.principal.uid, payload.conversationId)
+        : Promise.resolve(undefined),
+      resolveRequestProviderCredential(req, payload),
+      resolveCrossProviderFallbackCredentials(req, payload),
+      resolveUserConnectorTools(req, fetchPublicHttpsOnce),
+    ]);
     payload = resolvedPayload;
     if (earlyAbortController.signal.aborted) {
       cleanupEarlyDisconnectListeners();
@@ -752,6 +764,7 @@ export async function handleChatStream(
     }
     credential = resolvedCredential;
     crossProviderFallbacks = resolvedFallbacks;
+    connectorTools = resolvedConnectorTools;
   } catch (error: unknown) {
     cleanupEarlyDisconnectListeners();
     activeRun?.unregister();
@@ -932,6 +945,7 @@ export async function handleChatStream(
       {
         injectedApiKey: credential.apiKey,
         injectedBaseUrl: credential.baseUrl,
+        ...connectorTools,
         ...(crossProviderFallbacks.length > 0 ? { crossProviderFallbacks } : {}),
         ...(teamResolution.teamPreset ? { teamPreset: teamResolution.teamPreset } : {}),
         ...(teamResolution.teamMemberRoutes?.length
@@ -1335,6 +1349,7 @@ export async function handleResolvePermission(req: Request, res: Response): Prom
   ) as {
     approved?: unknown;
     rememberScope?: unknown;
+    formValues?: unknown;
   };
   if (typeof body.approved !== "boolean") {
     res.status(400).json({ ok: false, status: "invalid_approved" });
@@ -1348,6 +1363,23 @@ export async function handleResolvePermission(req: Request, res: Response): Prom
       return;
     }
     rememberScope = body.rememberScope;
+  }
+
+  // Answers to a connector's form; checked against that form when the request resolves.
+  let formValues: Record<string, unknown> | undefined;
+  if (body.formValues !== undefined) {
+    const raw = body.formValues;
+    const ok =
+      raw !== null &&
+      typeof raw === "object" &&
+      !Array.isArray(raw) &&
+      Object.keys(raw).length <= 20 &&
+      JSON.stringify(raw).length <= 40_000;
+    if (!ok) {
+      res.status(400).json({ ok: false, status: "invalid_form_values" });
+      return;
+    }
+    formValues = raw as Record<string, unknown>;
   }
 
   const identity = getRequestIdentity(req);
@@ -1379,6 +1411,7 @@ export async function handleResolvePermission(req: Request, res: Response): Prom
     permissionId,
     approved: body.approved,
     ...(rememberScope ? { rememberScope } : {}),
+    ...(formValues ? { formValues } : {}),
   });
   if (outcome === "unauthorized") {
     res.status(403).json({ ok: false, status: outcome });
@@ -1386,6 +1419,10 @@ export async function handleResolvePermission(req: Request, res: Response): Prom
   }
   if (outcome === "not_found") {
     res.status(404).json({ ok: false, status: outcome });
+    return;
+  }
+  if (outcome === "invalid_form") {
+    res.status(422).json({ ok: false, status: outcome });
     return;
   }
   res.status(200).json({ ok: true, status: "resolved", approved: body.approved });
@@ -2651,6 +2688,8 @@ export async function handleListWorkspaceApprovals(req: Request, res: Response):
         : {}),
       ...(spend ? { spend } : {}),
       permissionId: perm.permissionId,
+      ...(perm.request.oneTime ? { oneTime: true } : {}),
+      ...(perm.request.form ? { form: perm.request.form } : {}),
       createdAt: perm.createdAt,
       deepLink: activeChild
         ? buildWorkspaceDeepLink({

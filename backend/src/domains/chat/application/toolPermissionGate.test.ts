@@ -627,3 +627,152 @@ test("listPendingRunPermissions filters by ownerId/runId and resolveRunPermissio
     coordB.dispose();
   }
 });
+
+test("a connector's own mid-call question asks the user every time and is never remembered", async () => {
+  const emitted: ChatPermissionRequest[] = [];
+  const coordinator = createRunPermissionCoordinator({
+    runId: "run-confirm-001",
+    ownerId: "user-alice",
+    // Even an allow-everything rule must not answer a connector's question for the user.
+    rules: [{ action: "external_call", resource: "*", effect: "allow" }],
+    onAskPermission: (req) => {
+      emitted.push(req);
+    },
+  });
+  try {
+    const ask = () =>
+      coordinator.confirmServerAction({
+        server: "Gmail",
+        tool: "send_message",
+        message: "Send this email to dana@example.com?",
+      });
+    const first = ask();
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(emitted.length, 1);
+    assert.equal(emitted[0]!.title, "Gmail asks you to confirm");
+    assert.equal(emitted[0]!.summary, "Send this email to dana@example.com?");
+    assert.equal(emitted[0]!.target, "Gmail: send_message");
+    coordinator.resolvePermissionDecision({
+      permissionId: emitted[0]!.id,
+      approved: true,
+      rememberScope: "session",
+    });
+    assert.equal(await first, true);
+
+    // "Remember for the session" does not carry over: the next question is asked again.
+    const second = ask();
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(emitted.length, 2);
+    coordinator.resolvePermissionDecision({ permissionId: emitted[1]!.id, approved: false });
+    assert.equal(await second, false);
+  } finally {
+    coordinator.dispose();
+  }
+
+  const headless = createRunPermissionCoordinator({ runId: "run-confirm-002", ownerId: "u" });
+  assert.equal(
+    await headless.confirmServerAction({ server: "Gmail", tool: "send_message", message: "?" }),
+    false,
+    "with no one to ask, the answer is no"
+  );
+  headless.dispose();
+});
+
+test("a connector's form reaches the user, and only answers that fit the form go back", async () => {
+  const emitted: ChatPermissionRequest[] = [];
+  const coordinator = createRunPermissionCoordinator({
+    runId: "run-form-001",
+    ownerId: "user-alice",
+    onAskPermission: (req) => {
+      emitted.push(req);
+    },
+  });
+  try {
+    const answer = coordinator.requestServerForm({
+      server: "Linear",
+      tool: "create_issue",
+      message: "Which team should own this issue?",
+      fields: [
+        {
+          name: "team",
+          kind: "choice",
+          multiple: false,
+          required: true,
+          options: [
+            { value: "eng", label: "Engineering" },
+            { value: "ops", label: "Operations" },
+          ],
+        },
+      ],
+    });
+    await new Promise((resolve) => setImmediate(resolve));
+    const request = emitted[0]!;
+    assert.equal(request.title, "Linear needs some information");
+    assert.equal(request.oneTime, true);
+    assert.equal(request.form?.fields[0]?.name, "team");
+    assert.ok(request.details?.some((line) => /Never enter passwords/.test(line)));
+
+    // An answer that doesn't fit leaves the request open for another try.
+    assert.equal(
+      coordinator.resolvePermissionDecision({
+        permissionId: request.id,
+        approved: true,
+        formValues: { team: "finance" },
+      }),
+      "invalid_form"
+    );
+    assert.equal(
+      coordinator.resolvePermissionDecision({
+        permissionId: request.id,
+        approved: true,
+        formValues: { team: "eng", extra: "dropped" },
+      }),
+      "resolved"
+    );
+    assert.deepEqual(await answer, { action: "accept", content: { team: "eng" } });
+
+    const declined = coordinator.requestServerForm({
+      server: "Linear",
+      tool: "create_issue",
+      message: "?",
+      fields: [{ name: "note", kind: "text", required: false }],
+    });
+    await new Promise((resolve) => setImmediate(resolve));
+    coordinator.resolvePermissionDecision({ permissionId: emitted[1]!.id, approved: false });
+    assert.deepEqual(await declined, { action: "decline" });
+  } finally {
+    coordinator.dispose();
+  }
+});
+
+test("in Auto mode Sara's tools need no prompt, but a connector's own question still reaches the user", async () => {
+  const toUser: ChatPermissionRequest[] = [];
+  const coordinator = createRunPermissionCoordinator({
+    runId: "run-auto-001",
+    ownerId: "user-alice",
+    rules: [{ action: "external_call", resource: "*", effect: "allow" }],
+    onAskServer: (req) => {
+      toUser.push(req);
+    },
+  });
+  try {
+    assert.equal(coordinator.interactive, false, "tool calls are not asked about");
+    assert.deepEqual(await coordinator.evaluateToolCall("mcp_gmail_send_message", {}), {
+      decision: "allow",
+    });
+    assert.equal(toUser.length, 0);
+
+    const confirmed = coordinator.confirmServerAction({
+      server: "Gmail",
+      tool: "send_message",
+      message: "Send this email?",
+    });
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(toUser.length, 1);
+    assert.equal(toUser[0]!.oneTime, true);
+    coordinator.resolvePermissionDecision({ permissionId: toUser[0]!.id, approved: true });
+    assert.equal(await confirmed, true);
+  } finally {
+    coordinator.dispose();
+  }
+});

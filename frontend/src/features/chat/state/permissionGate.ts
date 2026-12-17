@@ -1,4 +1,8 @@
-import type { ChatPermissionActionKind, ChatPermissionRequest } from "@charan-interiors/contracts";
+import type {
+  ChatElicitationField,
+  ChatPermissionActionKind,
+  ChatPermissionRequest,
+} from "@charan-interiors/contracts";
 
 export type SandboxPolicyMode = "ask" | "auto";
 export type PermissionDecision = "approve_once" | "approve_thread" | "decline";
@@ -63,6 +67,9 @@ export function parseChatPermissionRequest(
     subagentId && typeof raw.subagentName === "string" && raw.subagentName.trim()
       ? raw.subagentName.replace(/\s+/g, " ").trim().slice(0, 100)
       : undefined;
+  const form = raw.form === undefined ? undefined : parseElicitationFields(raw.form);
+  // A form that doesn't parse would let "Allow" submit nothing: refuse the whole prompt.
+  if (form === null) return null;
   return {
     id,
     title: title.slice(0, 100),
@@ -74,7 +81,109 @@ export function parseChatPermissionRequest(
     ...(effort ? { effort } : {}),
     ...(subagentId ? { subagentId } : {}),
     ...(subagentName ? { subagentName } : {}),
+    ...(raw.oneTime === true ? { oneTime: true } : {}),
+    ...(form ? { form: { fields: form } } : {}),
   };
+}
+
+function text(value: unknown, max: number): string | undefined {
+  return typeof value === "string" && value.trim() ? value.trim().slice(0, max) : undefined;
+}
+
+function num(value: unknown): number | undefined {
+  return typeof value === "number" && Number.isFinite(value) ? value : undefined;
+}
+
+/**
+ * Re-checks a connector form's fields from the stream: only the shapes Sara can render, at most
+ * 24 fields and 50 options. A malformed form drops the whole form, so the prompt can't submit.
+ */
+export function parseElicitationFields(raw: unknown): ChatElicitationField[] | null {
+  if (!raw || typeof raw !== "object") return null;
+  const fields = (raw as { fields?: unknown }).fields;
+  if (!Array.isArray(fields) || fields.length === 0 || fields.length > 24) return null;
+  const parsed: ChatElicitationField[] = [];
+  for (const entry of fields) {
+    if (!entry || typeof entry !== "object") return null;
+    const f = entry as Record<string, unknown>;
+    const name = text(f.name, 100);
+    if (!name) return null;
+    const base = {
+      name,
+      required: f.required === true,
+      ...(text(f.title, 200) ? { title: text(f.title, 200)! } : {}),
+      ...(text(f.description, 200) ? { description: text(f.description, 200)! } : {}),
+    };
+    switch (f.kind) {
+      case "text": {
+        const format =
+          f.format === "email" ||
+          f.format === "uri" ||
+          f.format === "date" ||
+          f.format === "date-time"
+            ? f.format
+            : undefined;
+        parsed.push({
+          ...base,
+          kind: "text",
+          ...(format ? { format } : {}),
+          ...(num(f.minLength) !== undefined ? { minLength: num(f.minLength)! } : {}),
+          ...(num(f.maxLength) !== undefined ? { maxLength: num(f.maxLength)! } : {}),
+          ...(typeof f.default === "string" ? { default: f.default } : {}),
+        });
+        break;
+      }
+      case "number":
+        parsed.push({
+          ...base,
+          kind: "number",
+          integer: f.integer === true,
+          ...(num(f.minimum) !== undefined ? { minimum: num(f.minimum)! } : {}),
+          ...(num(f.maximum) !== undefined ? { maximum: num(f.maximum)! } : {}),
+          ...(num(f.default) !== undefined ? { default: num(f.default)! } : {}),
+        });
+        break;
+      case "boolean":
+        parsed.push({
+          ...base,
+          kind: "boolean",
+          ...(typeof f.default === "boolean" ? { default: f.default } : {}),
+        });
+        break;
+      case "choice": {
+        if (!Array.isArray(f.options) || f.options.length === 0 || f.options.length > 50) {
+          return null;
+        }
+        const options: Array<{ value: string; label: string }> = [];
+        for (const option of f.options) {
+          const o = option && typeof option === "object" ? (option as Record<string, unknown>) : {};
+          if (typeof o.value !== "string") return null;
+          options.push({ value: o.value, label: text(o.label, 200) ?? o.value });
+        }
+        const multiple = f.multiple === true;
+        const fallback = multiple
+          ? Array.isArray(f.default)
+            ? f.default.filter((v): v is string => typeof v === "string")
+            : undefined
+          : typeof f.default === "string"
+            ? f.default
+            : undefined;
+        parsed.push({
+          ...base,
+          kind: "choice",
+          multiple,
+          options,
+          ...(num(f.minItems) !== undefined ? { minItems: num(f.minItems)! } : {}),
+          ...(num(f.maxItems) !== undefined ? { maxItems: num(f.maxItems)! } : {}),
+          ...(fallback !== undefined ? { default: fallback } : {}),
+        });
+        break;
+      }
+      default:
+        return null;
+    }
+  }
+  return parsed;
 }
 
 /** Returns a concise human-readable pill label for a consequential action category. */

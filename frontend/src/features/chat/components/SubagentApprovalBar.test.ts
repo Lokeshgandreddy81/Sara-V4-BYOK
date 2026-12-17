@@ -46,3 +46,51 @@ test("each button answers the request the bar shows, so a newer request is never
     ["decline", "perm-writer-1"],
   ]);
 });
+
+test("an agent's connector form is filled in on its bar and answers that exact request", async () => {
+  const { createElement } = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const formRequest = {
+    ...request,
+    actionKind: "external_call" as const,
+    title: "Linear needs some information",
+    oneTime: true,
+    form: {
+      fields: [
+        {
+          name: "team",
+          kind: "choice" as const,
+          multiple: false,
+          required: true,
+          options: [{ value: "eng", label: "Engineering" }],
+        },
+      ],
+    },
+  };
+  const html = renderToStaticMarkup(
+    createElement(SubagentApprovalBar, { request: formRequest, onDecision: () => {} })
+  );
+  assert.match(html, /data-testid="elicitation-form-panel"/);
+  assert.match(html, /<option value="eng">Engineering<\/option>/);
+  assert.match(html, />Submit</);
+  assert.doesNotMatch(html, /Allow once/);
+
+  // The panel hands its answers to the bar's request, by id.
+  const calls: unknown[][] = [];
+  const tree = SubagentApprovalBar({
+    request: formRequest,
+    onDecision: (...args) => calls.push(args),
+  }) as ReactElement<{ children: ReactNode }>;
+  const panel = (tree.props.children as ReactNode[]).find(
+    (child) =>
+      Boolean(child) &&
+      typeof child === "object" &&
+      (child as ReactElement<{ onSubmit?: unknown }>).props?.onSubmit !== undefined
+  ) as ReactElement<{ onSubmit: (v: unknown) => void; onDecline: () => void }>;
+  panel.props.onSubmit({ team: "eng" });
+  panel.props.onDecline();
+  assert.deepEqual(calls, [
+    ["approve_once", "perm-writer-1", { team: "eng" }],
+    ["decline", "perm-writer-1"],
+  ]);
+});

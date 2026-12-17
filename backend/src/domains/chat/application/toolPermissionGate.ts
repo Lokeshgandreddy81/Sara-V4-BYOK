@@ -1,6 +1,12 @@
 import { randomUUID } from "node:crypto";
-import type { ChatPermissionActionKind, ChatPermissionRequest } from "@charan-interiors/contracts";
+import type {
+  ChatElicitationField,
+  ChatElicitationValue,
+  ChatPermissionActionKind,
+  ChatPermissionRequest,
+} from "@charan-interiors/contracts";
 import { safeSecretEquals } from "./activeRunSteering.js";
+import { validateElicitationValues } from "./elicitationForm.js";
 
 export type PermissionEffect = "allow" | "deny" | "ask";
 
@@ -34,11 +40,14 @@ export interface ClassifiedToolAction {
   summary: string;
 }
 
-export type ToolPermissionDecision = { decision: "allow" } | { decision: "deny"; reason: string };
+export type ToolPermissionDecision =
+  | { decision: "allow"; formValues?: Record<string, ChatElicitationValue> }
+  | { decision: "deny"; reason: string };
 
 export type PermissionRememberScope = "once" | "session";
 
-export type ResolvePermissionStatus = "resolved" | "not_found" | "unauthorized";
+/** `invalid_form`: the answers don't fit the form; the request stays open for another try. */
+export type ResolvePermissionStatus = "resolved" | "not_found" | "unauthorized" | "invalid_form";
 
 export interface LayeredPermissionPolicyInput {
   defaults?: readonly PermissionRule[] | undefined;
@@ -55,6 +64,12 @@ export interface CreateRunPermissionCoordinatorParams {
   defaultRules?: readonly PermissionRule[] | undefined;
   denyRules?: readonly PermissionRule[] | undefined;
   onAskPermission?: ((req: ChatPermissionRequest) => void) | undefined;
+  /**
+   * Where a connector's own questions go when tool calls are not asked about (Auto mode): the
+   * user approved Sara's tools in advance, not a connector's confirmation, so a person must still
+   * answer it. Defaults to `onAskPermission`.
+   */
+  onAskServer?: ((req: ChatPermissionRequest) => void) | undefined;
   approvalTimeoutMs?: number | undefined;
 }
 
@@ -66,6 +81,7 @@ export interface ResolveRunPermissionParams {
   permissionId: string;
   approved: boolean;
   rememberScope?: PermissionRememberScope | undefined;
+  formValues?: Record<string, unknown> | undefined;
 }
 
 export interface PendingRunPermissionRecord {
@@ -85,6 +101,7 @@ export interface CoordinatorResolveParams {
   permissionId: string;
   approved: boolean;
   rememberScope?: PermissionRememberScope | undefined;
+  formValues?: Record<string, unknown> | undefined;
 }
 
 export interface RunPermissionCoordinator {
@@ -108,6 +125,30 @@ export interface RunPermissionCoordinator {
       onApprovalStateChange?: ((state: "waiting_approval" | "running") => void) | undefined;
     }
   ) => Promise<ToolPermissionDecision>;
+  /**
+   * Asks the user to confirm one action a connector itself asked about mid-call (MCP form
+   * elicitation, for example Gmail before sending). Always asks, never remembered, and false
+   * when no one can answer.
+   */
+  confirmServerAction: (request: {
+    server: string;
+    tool: string;
+    message: string;
+    signal?: AbortSignal | undefined;
+  }) => Promise<boolean>;
+  /**
+   * Shows the user a form a connector sent mid-call (MCP form elicitation) and returns their
+   * checked answers, or `decline`. Never remembered; `decline` when no one can answer.
+   */
+  requestServerForm: (request: {
+    server: string;
+    tool: string;
+    message: string;
+    fields: ChatElicitationField[];
+    signal?: AbortSignal | undefined;
+  }) => Promise<
+    { action: "accept"; content: Record<string, ChatElicitationValue> } | { action: "decline" }
+  >;
   resolvePermissionDecision: (params: CoordinatorResolveParams) => ResolvePermissionStatus;
   getSessionRules: () => readonly PermissionRule[];
   dispose: () => void;
@@ -752,8 +793,38 @@ function buildPermissionRequest(
   };
 }
 
+/** The prompt for a connector's own mid-call question: named for the server, one time only. */
+function buildServerRequest(
+  source: { server: string; tool: string; message: string },
+  kind: "confirm" | "form"
+): ChatPermissionRequest {
+  const id = `perm-${randomUUID().replace(/-/g, "").slice(0, 16)}`;
+  const server = normalizeSingleLine(source.server, 60) || "Connector";
+  return {
+    id,
+    title: normalizeSingleLine(
+      kind === "form" ? `${server} needs some information` : `${server} asks you to confirm`,
+      100
+    ),
+    actionKind: "external_call",
+    target: normalizeSingleLine(`${server}: ${source.tool}`, 120),
+    summary:
+      normalizeSingleLine(source.message, 240) ||
+      (kind === "form"
+        ? `${server} asks for details before ${source.tool}.`
+        : `${server} wants your confirmation before ${source.tool}.`),
+    details: [
+      `Asked by ${server} itself, for this one call.`,
+      ...(kind === "form" ? ["Never enter passwords, keys or tokens here."] : []),
+    ],
+    sandboxScope: "external",
+    oneTime: true,
+  };
+}
+
 interface PendingPermissionEntry {
   request: ChatPermissionRequest;
+  form?: readonly ChatElicitationField[] | undefined;
   action: string;
   resource: string;
   target: string;
@@ -769,7 +840,8 @@ interface ActivePermissionRunEntry {
   resolvePending: (
     permissionId: string,
     approved: boolean,
-    rememberScope: PermissionRememberScope
+    rememberScope: PermissionRememberScope,
+    formValues?: Record<string, unknown>
   ) => ResolvePermissionStatus;
   disposePending: () => void;
   hasPending: () => boolean;
@@ -794,7 +866,12 @@ export function resolveRunPermission(params: ResolveRunPermissionParams): Resolv
       return "unauthorized";
     }
   }
-  return entry.resolvePending(params.permissionId, params.approved, params.rememberScope ?? "once");
+  return entry.resolvePending(
+    params.permissionId,
+    params.approved,
+    params.rememberScope ?? "once",
+    params.formValues
+  );
 }
 
 /** True while the owner's active run is waiting on a permission prompt. */
@@ -856,15 +933,26 @@ export function createRunPermissionCoordinator(
   const resolvePending = (
     permissionId: string,
     approved: boolean,
-    rememberScope: PermissionRememberScope
+    rememberScope: PermissionRememberScope,
+    formValues?: Record<string, unknown>
   ): ResolvePermissionStatus => {
     const entry = pending.get(permissionId);
     if (!entry) return "not_found";
+    let checked: Record<string, ChatElicitationValue> | undefined;
+    if (approved && entry.form) {
+      const result = validateElicitationValues(entry.form, formValues ?? {});
+      if (!result.ok) return "invalid_form";
+      checked = result.content;
+    }
     pending.delete(permissionId);
     entry.cleanup();
 
     if (approved) {
-      if (rememberScope === "session") {
+      if (checked) {
+        entry.settle({ decision: "allow", formValues: checked });
+        return "resolved";
+      }
+      if (rememberScope === "session" && !entry.request.oneTime) {
         sessionApprovals.push({
           action: entry.action,
           resource: entry.resource,
@@ -899,6 +987,95 @@ export function createRunPermissionCoordinator(
   if (previousEntry) {
     previousEntry.disposePending();
   }
+
+  /** Sends one request to the user and waits for the answer, a timeout, or an abort. */
+  const waitForUser = (
+    request: ChatPermissionRequest,
+    action: string,
+    resource: string,
+    options?: {
+      signal?: AbortSignal | undefined;
+      onApprovalStateChange?: ((state: "waiting_approval" | "running") => void) | undefined;
+      form?: readonly ChatElicitationField[] | undefined;
+    },
+    ask: ((req: ChatPermissionRequest) => void) | undefined = params.onAskPermission
+  ): Promise<ToolPermissionDecision> => {
+    return new Promise<ToolPermissionDecision>((resolve) => {
+      let settled = false;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const signal = options?.signal;
+      let markedWaiting = false;
+
+      const settle = (decision: ToolPermissionDecision): void => {
+        if (settled) return;
+        settled = true;
+        resolve(decision);
+      };
+
+      const cleanup = (): void => {
+        if (timer !== undefined) {
+          clearTimeout(timer);
+          timer = undefined;
+        }
+        if (signal) {
+          signal.removeEventListener("abort", onAbort);
+        }
+        if (markedWaiting) {
+          markedWaiting = false;
+          try {
+            options?.onApprovalStateChange?.("running");
+          } catch {
+            // Ignore state callback errors during cleanup.
+          }
+        }
+      };
+
+      const onAbort = (): void => {
+        if (!pending.delete(request.id)) return;
+        cleanup();
+        settle({
+          decision: "deny",
+          reason: "Permission request aborted.",
+        });
+      };
+
+      pending.set(request.id, {
+        request,
+        ...(options?.form ? { form: options.form } : {}),
+        action: action,
+        resource: resource,
+        target: request.target,
+        createdAt: Date.now(),
+        settle,
+        cleanup,
+      });
+
+      if (signal) {
+        signal.addEventListener("abort", onAbort, { once: true });
+      }
+
+      timer = setTimeout(() => {
+        if (!pending.delete(request.id)) return;
+        cleanup();
+        settle({
+          decision: "deny",
+          reason: `Permission request timed out waiting for approval (${request.target}).`,
+        });
+      }, timeoutMs);
+
+      try {
+        markedWaiting = true;
+        options?.onApprovalStateChange?.("waiting_approval");
+        ask?.(request);
+      } catch (err) {
+        if (pending.delete(request.id)) {
+          cleanup();
+          const message = err instanceof Error ? err.message : "Permission prompt callback failed.";
+          settle({ decision: "deny", reason: message });
+        }
+      }
+    });
+  };
 
   const registryEntry: ActivePermissionRunEntry = {
     runId: params.runId,
@@ -977,81 +1154,41 @@ export function createRunPermissionCoordinator(
         subagentName: options?.subagentName,
       });
 
-      return new Promise<ToolPermissionDecision>((resolve) => {
-        let settled = false;
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const signal = options?.signal;
-        let markedWaiting = false;
+      return waitForUser(request, classified.action, classified.resource, options);
+    },
 
-        const settle = (decision: ToolPermissionDecision): void => {
-          if (settled) return;
-          settled = true;
-          resolve(decision);
-        };
+    async confirmServerAction(confirmation): Promise<boolean> {
+      const askServer = params.onAskServer ?? params.onAskPermission;
+      if (disposed || confirmation.signal?.aborted || !askServer) return false;
+      const request = buildServerRequest(confirmation, "confirm");
+      // A resource unique to this request, so nothing can approve a later one.
+      const decision = await waitForUser(
+        request,
+        "external_call",
+        `confirmation:${request.id}`,
+        { signal: confirmation.signal },
+        askServer
+      );
+      return decision.decision === "allow";
+    },
 
-        const cleanup = (): void => {
-          if (timer !== undefined) {
-            clearTimeout(timer);
-            timer = undefined;
-          }
-          if (signal) {
-            signal.removeEventListener("abort", onAbort);
-          }
-          if (markedWaiting) {
-            markedWaiting = false;
-            try {
-              options?.onApprovalStateChange?.("running");
-            } catch {
-              // Ignore state callback errors during cleanup.
-            }
-          }
-        };
-
-        const onAbort = (): void => {
-          if (!pending.delete(request.id)) return;
-          cleanup();
-          settle({
-            decision: "deny",
-            reason: "Permission request aborted.",
-          });
-        };
-
-        pending.set(request.id, {
-          request,
-          action: classified.action,
-          resource: classified.resource,
-          target: request.target,
-          createdAt: Date.now(),
-          settle,
-          cleanup,
-        });
-
-        if (signal) {
-          signal.addEventListener("abort", onAbort, { once: true });
-        }
-
-        timer = setTimeout(() => {
-          if (!pending.delete(request.id)) return;
-          cleanup();
-          settle({
-            decision: "deny",
-            reason: `Permission request timed out waiting for approval (${request.target}).`,
-          });
-        }, timeoutMs);
-
-        try {
-          markedWaiting = true;
-          options?.onApprovalStateChange?.("waiting_approval");
-          params.onAskPermission?.(request);
-        } catch (err) {
-          if (pending.delete(request.id)) {
-            cleanup();
-            const message =
-              err instanceof Error ? err.message : "Permission prompt callback failed.";
-            settle({ decision: "deny", reason: message });
-          }
-        }
-      });
+    async requestServerForm(form) {
+      const askServer = params.onAskServer ?? params.onAskPermission;
+      if (disposed || form.signal?.aborted || !askServer) return { action: "decline" };
+      const request: ChatPermissionRequest = {
+        ...buildServerRequest(form, "form"),
+        form: { fields: form.fields },
+      };
+      const decision = await waitForUser(
+        request,
+        "external_call",
+        `form:${request.id}`,
+        { signal: form.signal, form: form.fields },
+        askServer
+      );
+      return decision.decision === "allow" && decision.formValues
+        ? { action: "accept", content: decision.formValues }
+        : { action: "decline" };
     },
 
     resolvePermissionDecision(resolveParams: CoordinatorResolveParams): ResolvePermissionStatus {
@@ -1064,7 +1201,8 @@ export function createRunPermissionCoordinator(
       return resolvePending(
         resolveParams.permissionId,
         resolveParams.approved,
-        resolveParams.rememberScope ?? "once"
+        resolveParams.rememberScope ?? "once",
+        resolveParams.formValues
       );
     },
 

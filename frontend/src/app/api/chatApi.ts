@@ -1,4 +1,5 @@
 import {
+  type ChatElicitationValue,
   SelectiveRerunResponseSchema,
   SubagentAttemptRecordSchema,
   SubagentPatchPreviewSchema,
@@ -735,11 +736,13 @@ export async function resolveActiveRunPermission(
     permissionId: string;
     approved: boolean;
     rememberScope?: "once" | "session";
+    /** Answers to a connector's form, checked by the server against that form. */
+    formValues?: Record<string, ChatElicitationValue>;
     steerToken?: string | null;
     expectedUserId?: string;
   },
   getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken
-): Promise<"resolved" | "unavailable"> {
+): Promise<"resolved" | "invalid" | "unavailable"> {
   try {
     const headers: Record<string, string> = { "Content-Type": "application/json" };
     if (params.steerToken && params.steerToken.trim()) {
@@ -756,11 +759,13 @@ export async function resolveActiveRunPermission(
         body: JSON.stringify({
           approved: params.approved,
           ...(params.rememberScope ? { rememberScope: params.rememberScope } : {}),
+          ...(params.formValues ? { formValues: params.formValues } : {}),
         }),
       },
       params.expectedUserId,
       getAccessToken
     );
+    if (response.status === 422) return "invalid";
     if (!response.ok) return "unavailable";
     const payload = (await response.json().catch(() => null)) as { status?: unknown } | null;
     return payload?.status === "resolved" ? "resolved" : "unavailable";

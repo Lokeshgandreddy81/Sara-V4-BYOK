@@ -1,6 +1,7 @@
 import React from "react";
 import { ShieldAlert } from "lucide-react";
-import type { ChatPermissionRequest } from "@charan-interiors/contracts";
+import type { ChatElicitationValue, ChatPermissionRequest } from "@charan-interiors/contracts";
+import { ElicitationFormPanel } from "./ElicitationFormPanel";
 import {
   OPENCODE_QUESTION_CONTRAST_BTN,
   OPENCODE_QUESTION_GHOST_BTN,
@@ -10,7 +11,11 @@ import { formatPermissionActionKindLabel, type PermissionDecision } from "../sta
 interface SubagentApprovalBarProps {
   request: ChatPermissionRequest;
   /** Receives the id of the request this bar shows, not whichever one is pending at click time. */
-  onDecision: (decision: PermissionDecision, permissionId?: string) => void;
+  onDecision: (
+    decision: PermissionDecision,
+    permissionId?: string,
+    formValues?: Record<string, ChatElicitationValue>
+  ) => void;
   /** Tighter spacing for the agent row in the chat; the inspector uses the roomier layout. */
   compact?: boolean;
 }
@@ -51,24 +56,33 @@ export function SubagentApprovalBar({
           </code>
         ) : null}
       </span>
-      <span className="ml-auto flex shrink-0 items-center gap-1.5">
-        <button
-          type="button"
-          data-testid="subagent-approval-deny"
-          onClick={() => onDecision("decline", request.id)}
-          className={`${OPENCODE_QUESTION_GHOST_BTN} px-2 py-1 text-[12px]`}
-        >
-          Deny
-        </button>
-        <button
-          type="button"
-          data-testid="subagent-approval-allow"
-          onClick={() => onDecision("approve_once", request.id)}
-          className={`${OPENCODE_QUESTION_CONTRAST_BTN} px-2.5 py-1 text-[12px]`}
-        >
-          Allow once
-        </button>
-      </span>
+      {request.form ? (
+        <ElicitationFormPanel
+          fields={request.form.fields}
+          compact={compact}
+          onDecline={() => onDecision("decline", request.id)}
+          onSubmit={(formValues) => onDecision("approve_once", request.id, formValues)}
+        />
+      ) : (
+        <span className="ml-auto flex shrink-0 items-center gap-1.5">
+          <button
+            type="button"
+            data-testid="subagent-approval-deny"
+            onClick={() => onDecision("decline", request.id)}
+            className={`${OPENCODE_QUESTION_GHOST_BTN} px-2 py-1 text-[12px]`}
+          >
+            Deny
+          </button>
+          <button
+            type="button"
+            data-testid="subagent-approval-allow"
+            onClick={() => onDecision("approve_once", request.id)}
+            className={`${OPENCODE_QUESTION_CONTRAST_BTN} px-2.5 py-1 text-[12px]`}
+          >
+            Allow once
+          </button>
+        </span>
+      )}
     </div>
   );
 }

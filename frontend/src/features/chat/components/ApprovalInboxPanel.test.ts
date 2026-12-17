@@ -104,3 +104,30 @@ test("ApprovalInboxPanel renders grouped permission and patch review items and h
   assert.match(html, /aria-label="Pending approvals"/);
   assert.match(html, /tabindex="0"[^>]*data-testid="approval-item-permission"/);
 });
+
+test("a connector's form is filled in from the inbox, with no 'Approve for run'", () => {
+  const formItem: WorkspaceApprovalItem = {
+    ...PERMISSION_ITEM,
+    title: "Linear needs some information",
+    oneTime: true,
+    form: {
+      fields: [{ name: "note", kind: "text", required: true, title: "Note" }],
+    },
+  };
+  const html = renderToStaticMarkup(
+    createElement(ApprovalInboxPanel, { approvals: [formItem], onResolvePermission: () => {} })
+  );
+  assert.match(html, /data-testid="elicitation-form-panel"/);
+  assert.match(html, />Note</);
+  assert.match(html, />Submit</);
+  assert.doesNotMatch(html, /Approve once|Approve for run/);
+
+  const confirmation = renderToStaticMarkup(
+    createElement(ApprovalInboxPanel, {
+      approvals: [{ ...PERMISSION_ITEM, oneTime: true }],
+      onResolvePermission: () => {},
+    })
+  );
+  assert.match(confirmation, /Approve once/);
+  assert.doesNotMatch(confirmation, /Approve for run/);
+});

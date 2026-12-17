@@ -240,3 +240,35 @@ test("parseChatPermissionRequest keeps the requesting subagent so the UI can sho
     200
   );
 });
+
+test("connector forms and one-time prompts pass through; a malformed form drops the prompt", () => {
+  const base = {
+    type: "permission",
+    id: "perm-form1",
+    title: "Linear needs some information",
+    actionKind: "external_call",
+    target: "Linear: create_issue",
+    summary: "Which team?",
+    oneTime: true,
+  };
+  const parsed = parseChatPermissionRequest({
+    ...base,
+    form: {
+      fields: [
+        {
+          name: "team",
+          kind: "choice",
+          multiple: false,
+          required: true,
+          options: [{ value: "eng", label: "Engineering" }],
+        },
+      ],
+    },
+  });
+  assert.equal(parsed?.oneTime, true);
+  assert.equal(parsed?.form?.fields[0]?.kind, "choice");
+  assert.equal(
+    parseChatPermissionRequest({ ...base, form: { fields: [{ name: "x", kind: "file" }] } }),
+    null
+  );
+});

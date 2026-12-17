@@ -64,6 +64,7 @@ export interface ChatWorkspaceScreensProps {
   onOpenSkills?: () => void;
   onOpenProjects: () => void;
   onOpenPlugins: () => void;
+  onOpenConnectors?: () => void;
   onOpenBenchmarks: () => void;
   onOpenArtifacts: () => void;
   teamPresets?: readonly TeamPreset[];
@@ -92,6 +93,7 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
   onOpenSkills,
   onOpenProjects,
   onOpenPlugins,
+  onOpenConnectors,
   onOpenBenchmarks,
   onOpenArtifacts,
   teamPresets = [],
@@ -177,7 +179,10 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
     case "plugins":
       screen = (
         <PageRoute key={activeView} name="Plugins" fallback={<ChatScreenLoading name="Plugins" />}>
-          <PluginsScreen />
+          <PluginsScreen
+            {...(onOpenConnectors ? { onOpenConnectors } : {})}
+            onUsePrompt={(prompt) => onNavigateToChat(prompt)}
+          />
         </PageRoute>
       );
       break;

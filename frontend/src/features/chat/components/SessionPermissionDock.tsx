@@ -1,6 +1,8 @@
 import React from "react";
 import { ShieldAlert } from "lucide-react";
-import type { ChatPermissionRequest } from "@charan-interiors/contracts";
+import type { ChatElicitationValue, ChatPermissionRequest } from "@charan-interiors/contracts";
+import { ElicitationFormFields } from "./ElicitationFormFields";
+import { useElicitationForm } from "../state/useElicitationForm";
 import {
   OpenCodeQuestionCard,
   OPENCODE_QUESTION_CONTRAST_BTN,
@@ -12,7 +14,11 @@ import { formatPermissionActionKindLabel, type PermissionDecision } from "../sta
 interface SessionPermissionDockProps {
   request: ChatPermissionRequest;
   activeEffort?: string;
-  onDecision: (decision: PermissionDecision) => void;
+  /** `formValues` accompanies an approval only when the request carries a connector's form. */
+  onDecision: (
+    decision: PermissionDecision,
+    formValues?: Record<string, ChatElicitationValue>
+  ) => void;
 }
 
 const SANDBOX_LABELS: Record<NonNullable<ChatPermissionRequest["sandboxScope"]>, string> = {
@@ -30,6 +36,11 @@ export const SessionPermissionDock: React.FC<SessionPermissionDockProps> = ({
   activeEffort,
   onDecision,
 }) => {
+  const form = request.form;
+  const answers = useElicitationForm(form?.fields, (formValues) =>
+    onDecision("approve_once", formValues)
+  );
+  const submitForm = answers.submit;
   const actionLabel = formatPermissionActionKindLabel(request.actionKind);
   const sandboxLabel = request.sandboxScope ? SANDBOX_LABELS[request.sandboxScope] : "Workspace";
   const effortLabel = request.effort || activeEffort;
@@ -51,10 +62,12 @@ export const SessionPermissionDock: React.FC<SessionPermissionDockProps> = ({
         if (event.key === "Escape") {
           event.preventDefault();
           onDecision("decline");
+        } else if (form) {
+          return;
         } else if (event.key === "y" || event.key === "Y") {
           event.preventDefault();
           onDecision("approve_once");
-        } else if (event.key === "a" || event.key === "A") {
+        } else if (!request.oneTime && (event.key === "a" || event.key === "A")) {
           event.preventDefault();
           onDecision("approve_thread");
         }
@@ -69,25 +82,40 @@ export const SessionPermissionDock: React.FC<SessionPermissionDockProps> = ({
               onClick={() => onDecision("decline")}
               className={OPENCODE_QUESTION_GHOST_BTN}
             >
-              Deny
+              {form ? "Decline" : "Deny"}
             </button>
             <div className="ml-auto flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                aria-keyshortcuts="a"
-                onClick={() => onDecision("approve_thread")}
-                className={OPENCODE_QUESTION_NEUTRAL_BTN}
-              >
-                Allow always
-              </button>
-              <button
-                type="button"
-                aria-keyshortcuts="y"
-                onClick={() => onDecision("approve_once")}
-                className={OPENCODE_QUESTION_CONTRAST_BTN}
-              >
-                Allow once
-              </button>
+              {form ? (
+                <button
+                  type="button"
+                  onClick={submitForm}
+                  className={OPENCODE_QUESTION_CONTRAST_BTN}
+                >
+                  Submit
+                </button>
+              ) : (
+                <>
+                  {/* A connector's own question is answered once and never remembered. */}
+                  {request.oneTime ? null : (
+                    <button
+                      type="button"
+                      aria-keyshortcuts="a"
+                      onClick={() => onDecision("approve_thread")}
+                      className={OPENCODE_QUESTION_NEUTRAL_BTN}
+                    >
+                      Allow always
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    aria-keyshortcuts="y"
+                    onClick={() => onDecision("approve_once")}
+                    className={OPENCODE_QUESTION_CONTRAST_BTN}
+                  >
+                    Allow once
+                  </button>
+                </>
+              )}
             </div>
           </>
         }
@@ -104,7 +132,9 @@ export const SessionPermissionDock: React.FC<SessionPermissionDockProps> = ({
               <span data-testid="session-permission-requester">
                 {request.subagentName
                   ? `${request.subagentName} needs permission`
-                  : "Permission required"}
+                  : request.oneTime
+                    ? "A connector is asking"
+                    : "Permission required"}
               </span>
             </div>
             {metaParts && (
@@ -131,6 +161,29 @@ export const SessionPermissionDock: React.FC<SessionPermissionDockProps> = ({
             </p>
           ) : null}
         </div>
+
+        {form ? (
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              submitForm();
+            }}
+            className="flex flex-col gap-2"
+          >
+            <ElicitationFormFields
+              fields={form.fields}
+              values={answers.values}
+              onChange={answers.setValue}
+            />
+            {answers.problem ? (
+              <p role="alert" className="text-[12.5px] font-[440] text-rose-700">
+                {answers.problem}
+              </p>
+            ) : null}
+            {/* Lets Enter in a text field submit the form. */}
+            <button type="submit" hidden aria-hidden="true" tabIndex={-1} />
+          </form>
+        ) : null}
 
         {request.details && request.details.length > 0 && (
           <div className="flex flex-col gap-1 rounded-[6px] bg-[var(--surface-raised,#fafafa)] px-2.5 py-2 text-[12px] font-[440] leading-[1.4] text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]">

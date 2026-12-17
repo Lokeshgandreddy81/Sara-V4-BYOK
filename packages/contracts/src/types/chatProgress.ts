@@ -54,7 +54,8 @@ export type ChatSubagentReviewStatus = "pending" | "completed" | "failed" | "not
 export type ClaimBasis = "tool_evidence" | "user_context" | "reasoning" | "assumption";
 export type ConfidenceLevel = "high" | "medium" | "low";
 export type EnvelopeParseStatus = "strict_json" | "repaired_json" | "prose_fallback";
-export type CapabilityId = "workspace_files";
+/** `connectors`: the user's own MCP servers and web search key, each call approval-gated. */
+export type CapabilityId = "workspace_files" | "connectors";
 
 export interface PlannedDecisionAxis {
   axisId: string;
@@ -239,6 +240,37 @@ export type ChatPermissionActionKind =
   | "external_call"
   | "sandbox_exec";
 
+/**
+ * One field of a form a connector asks the user to fill in mid-call (MCP form elicitation).
+ * Only flat primitive fields exist, as the MCP spec allows.
+ */
+export type ChatElicitationField = {
+  name: string;
+  title?: string;
+  description?: string;
+  required: boolean;
+} & (
+  | {
+      kind: "text";
+      format?: "email" | "uri" | "date" | "date-time";
+      minLength?: number;
+      maxLength?: number;
+      default?: string;
+    }
+  | { kind: "number"; integer: boolean; minimum?: number; maximum?: number; default?: number }
+  | { kind: "boolean"; default?: boolean }
+  | {
+      kind: "choice";
+      options: Array<{ value: string; label: string }>;
+      multiple: boolean;
+      minItems?: number;
+      maxItems?: number;
+      default?: string | string[];
+    }
+);
+
+export type ChatElicitationValue = string | number | boolean | string[];
+
 export interface ChatPermissionRequest {
   id: string;
   title: string;
@@ -250,6 +282,13 @@ export interface ChatPermissionRequest {
   effort?: string;
   subagentId?: string;
   subagentName?: string;
+  /**
+   * A connector's own question for this one call: answered once, never remembered, so the
+   * prompt offers no "always" choice.
+   */
+  oneTime?: boolean;
+  /** Present when the connector asks for information: approving submits these fields. */
+  form?: { fields: ChatElicitationField[] };
 }
 
 export type ChatProgressEvent =
