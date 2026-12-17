@@ -477,7 +477,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto flex flex-col gap-4 select-none pt-4">
+    <div className="w-full max-w-5xl flex flex-col gap-4 select-none pt-4">
       {/* Hidden file input for desktop skill uploads */}
       <input
         ref={activeFileInputRef}
@@ -604,7 +604,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
         <>
           {/* Header row: "For you" on left, Category dropdown on right */}
           <div className="flex items-center justify-between mt-3 mb-1">
-            <h2 className="text-[17px] font-medium text-neutral-900 tracking-tight">
+            <h2 className="font-serif text-[20px] font-normal tracking-tight text-neutral-900">
               {selectedCategory === "All" ? "For you" : selectedCategory}
             </h2>
 
@@ -689,7 +689,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
           )}
 
           {/* 2-column horizontal card grid */}
-          <div className="mx-auto flex w-full max-w-7xl flex-col gap-3.5">
+          <div className="flex w-full flex-col gap-3.5">
             {filteredDirectory.map((skill) => {
               const isAdded = libraryNames.has(skill.name);
               return (
@@ -700,10 +700,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                 >
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
                     <div className="flex min-w-0 items-center gap-3">
-                      <div
-                        style={{ backgroundColor: "#171717", color: "#ffffff" }}
-                        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg"
-                      >
+                      <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white">
                         {getSkillIcon(skill.name, 14)}
                       </div>
                       <div className="min-w-0">
@@ -760,7 +757,9 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
         /* Main Grid: Yours View */
         <>
           <div className="flex items-center justify-between mt-3 mb-1">
-            <h2 className="text-[17px] font-medium text-neutral-900 tracking-tight">My Library</h2>
+            <h2 className="font-serif text-[20px] font-normal tracking-tight text-neutral-900">
+              My Library
+            </h2>
             <div className="flex items-center gap-2">
               <span className="text-[11px] text-neutral-400">
                 Showing {filteredLibrary.length} of {visibleSkills.length} skills
@@ -804,7 +803,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
             </div>
           )}
 
-          <div className="mx-auto flex w-full max-w-7xl flex-col gap-3.5">
+          <div className="flex w-full flex-col gap-3.5">
             {filteredLibrary.map((skill) => (
               <section
                 key={skill.id}
@@ -813,10 +812,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
               >
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
                   <div className="flex min-w-0 items-center gap-3">
-                    <div
-                      style={{ backgroundColor: "#171717", color: "#ffffff" }}
-                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg"
-                    >
+                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white">
                       {getSkillIcon(skill.name, 14)}
                     </div>
                     <div className="min-w-0">

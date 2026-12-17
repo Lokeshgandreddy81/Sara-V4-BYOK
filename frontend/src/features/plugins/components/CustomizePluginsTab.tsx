@@ -10,7 +10,7 @@ import {
   type UserConnectorStatus,
 } from "@charan-interiors/contracts";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
-import { CatalogLogo, fetchConnectors } from "../../customize/publicApi";
+import { CatalogLogo, DirectoryToolbar, fetchConnectors } from "../../customize/publicApi";
 import { useInstalledPlugins } from "../state/pluginStore";
 
 interface CustomizePluginsTabProps {
@@ -23,9 +23,6 @@ interface CustomizePluginsTabProps {
 }
 
 type Filter = "All" | "Installed" | PluginCategory;
-
-const pillClass =
-  "rounded-full border border-neutral-300 px-2 py-0.5 text-[10.5px] font-medium text-neutral-600";
 
 function requirementStatus(
   plugin: CatalogPlugin,
@@ -210,44 +207,16 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
   const filters: Filter[] = ["All", "Installed", ...PLUGIN_CATEGORIES];
 
   return (
-    <div className="mt-7 flex flex-col gap-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <label className="relative w-full max-w-xs">
-          <Search
-            size={13}
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400"
-            aria-hidden="true"
-          />
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search plugins"
-            aria-label="Search plugins"
-            className="h-9 w-full rounded-lg border-0 bg-neutral-100 pl-8 pr-3 text-[12.5px] text-neutral-800 outline-none"
-          />
-        </label>
-        <div className="flex flex-wrap gap-1">
-          {filters.map((option) => (
-            <button
-              key={option}
-              type="button"
-              onClick={() => setFilter(option)}
-              aria-pressed={filter === option}
-              className={`cursor-pointer rounded-full border-0 px-3 py-1 text-[11.5px] transition-colors ${
-                filter === option
-                  ? "bg-neutral-900 font-medium text-white"
-                  : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
-              }`}
-            >
-              {option}
-            </button>
-          ))}
-        </div>
-        <span className="ml-auto text-[11.5px] tabular-nums text-neutral-500">
-          {installed.length}/{MAX_INSTALLED_PLUGINS} installed
-        </span>
-      </div>
+    <div className="mt-7 flex w-full max-w-5xl flex-col gap-4">
+      <DirectoryToolbar
+        searchLabel="Search plugins"
+        query={query}
+        onQueryChange={setQuery}
+        options={filters}
+        active={filter}
+        onSelect={setFilter}
+        count={`${installed.length}/${MAX_INSTALLED_PLUGINS} installed`}
+      />
 
       {error && (
         <div
@@ -264,7 +233,7 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
           <p className="text-[12.5px] text-neutral-500">No plugins match.</p>
         </div>
       ) : (
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-3.5">
+        <div className="flex w-full flex-col gap-3.5">
           {visible.map((plugin) => {
             const isInstalled = installed.includes(plugin.id);
             return (
@@ -282,7 +251,7 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
           })}
         </div>
       )}
-      <p className="text-[11px] text-neutral-400">
+      <p className="max-w-2xl px-4 text-[11px] leading-relaxed text-neutral-400 sm:px-5">
         Plugins add a workflow Sara follows in your chats and use connectors you connect with your
         own accounts. They never run code, and Sara still asks before any tool takes an action.
       </p>

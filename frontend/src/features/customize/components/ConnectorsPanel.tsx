@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CatalogLogo } from "./CatalogLogo";
+import { DirectoryToolbar } from "./DirectoryToolbar";
 import { ExternalLink, Globe, KeyRound, Plug, RefreshCw, Search, Trash2 } from "lucide-react";
 import {
   CONNECTOR_CATALOG,
@@ -61,7 +62,8 @@ function SectionHeading({ title, detail }: { title: string; detail?: string }) {
   );
 }
 
-function WebSearchCard({
+/** Web search lives in the directory as one more entry; it takes a search key, not an MCP URL. */
+function WebSearchRow({
   userId,
   status,
   onChanged,
@@ -72,6 +74,7 @@ function WebSearchCard({
 }) {
   const [service, setService] = useState<WebSearchServiceId>("tavily");
   const [key, setKey] = useState("");
+  const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const connected = status?.webSearch ? WEB_SEARCH_SERVICES[status.webSearch.service] : null;
@@ -82,6 +85,7 @@ function WebSearchCard({
     try {
       await action();
       await onChanged();
+      setOpen(false);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
@@ -90,35 +94,59 @@ function WebSearchCard({
   };
 
   return (
-    <section className="rounded-2xl border-0 bg-white p-5">
-      <div className="flex items-start gap-3">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-700">
-          <Globe size={18} strokeWidth={1.8} />
-        </div>
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-[14px] font-semibold text-neutral-900">Web search</h3>
-            {connected && <span className={pillClass}>Connected · {connected.name}</span>}
+    <section className="w-full rounded-2xl bg-white transition-colors hover:bg-neutral-50/50">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700">
+            <Globe size={14} strokeWidth={1.8} />
+          </span>
+          <div className="min-w-0">
+            <div className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px]">
+              Web search
+            </div>
+            <div className="truncate text-[11.5px] text-neutral-400">
+              Web search · Lets Sara search the web in chats with your own key (Tavily, Brave or
+              Serper).
+            </div>
           </div>
-          <p className="mt-0.5 text-[12.5px] leading-relaxed text-neutral-500">
-            Lets Sara search the web in chats. Searches use your own key and are billed to your
-            account with that service.
-          </p>
         </div>
-        {connected && (
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => void run(() => removeWebSearchKey(userId))}
-            className={`${quietButtonClass} hover:text-rose-600`}
-          >
-            <Trash2 size={12} /> Remove
-          </button>
-        )}
+
+        <div className="flex items-center justify-self-end gap-4 whitespace-nowrap">
+          {connected ? (
+            <>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void run(() => removeWebSearchKey(userId))}
+                className={`${quietButtonClass} hover:text-rose-600`}
+              >
+                <Trash2 size={12} /> Remove
+              </button>
+              <span className="rounded-full bg-neutral-900 px-3 py-1 text-[11px] font-medium text-white">
+                Connected · {connected.name}
+              </span>
+            </>
+          ) : (
+            <>
+              <span className="hidden text-[12px] text-neutral-500 sm:inline sm:text-[12.5px]">
+                API key
+              </span>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => setOpen((value) => !value)}
+                className={primaryButtonClass}
+              >
+                {open ? "Cancel" : "Add key"}
+              </button>
+            </>
+          )}
+        </div>
       </div>
-      {!connected && (
+
+      {open && !connected && (
         <form
-          className="mt-4 flex flex-col gap-2.5"
+          className="flex flex-col gap-2.5 border-t border-neutral-100 px-4 py-3 sm:px-5"
           onSubmit={(event) => {
             event.preventDefault();
             if (!key.trim()) return;
@@ -169,11 +197,12 @@ function WebSearchCard({
             >
               Get a {WEB_SEARCH_SERVICES[service].name} key <ExternalLink size={10} />
             </a>{" "}
-            · Saving runs one test search with your key.
+            · Saving runs one test search with your key. Searches are billed to your account with
+            that service.
           </p>
         </form>
       )}
-      {error && <p className="mt-2 text-[12px] text-rose-600">{error}</p>}
+      {error && <p className="px-4 pb-3 text-[12px] text-rose-600 sm:px-5">{error}</p>}
     </section>
   );
 }
@@ -182,36 +211,60 @@ function ConnectedServerRow({
   server,
   busy,
   onReconnect,
+  onChangeOAuthApp,
   onRemove,
 }: {
   server: UserMcpServerStatus;
   busy: boolean;
   onReconnect: () => void;
+  onChangeOAuthApp?: (() => void) | undefined;
   onRemove: () => void;
 }) {
   const catalog = server.catalogId ? getCatalogConnector(server.catalogId) : undefined;
   return (
-    <li className="flex items-center justify-between gap-3 px-3.5 py-2.5">
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[13px] font-medium text-neutral-900">{server.name}</span>
-          {server.needsReconnect ? (
-            <span className="rounded-full border border-rose-200 px-2 py-0.5 text-[10.5px] font-medium text-rose-600">
-              Sign-in expired
-            </span>
-          ) : (
-            <span className={pillClass}>
-              {server.auth === "oauth" ? "Signed in" : server.auth === "token" ? "Token" : "Public"}
-            </span>
-          )}
-          {catalog && <span className="text-[11px] text-neutral-400">{catalog.category}</span>}
+    <li className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5">
+      <div className="flex min-w-0 items-center gap-3">
+        <CatalogLogo
+          id={catalog?.id ?? "custom-mcp"}
+          name={server.name}
+          category={catalog?.category ?? "Developer tools"}
+          size={24}
+        />
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[13px] font-medium text-neutral-900">{server.name}</span>
+            {server.needsReconnect ? (
+              <span className="rounded-full border border-rose-200 px-2 py-0.5 text-[10.5px] font-medium text-rose-600">
+                Sign-in expired
+              </span>
+            ) : (
+              <span className={pillClass}>
+                {server.auth === "oauth"
+                  ? "Signed in"
+                  : server.auth === "token"
+                    ? "Token"
+                    : "Public"}
+              </span>
+            )}
+            {catalog && <span className="text-[11px] text-neutral-400">{catalog.category}</span>}
+          </div>
+          <div className="truncate font-mono text-[11.5px] text-neutral-500">{server.url}</div>
         </div>
-        <div className="truncate font-mono text-[11.5px] text-neutral-500">{server.url}</div>
       </div>
       <div className="flex shrink-0 items-center gap-1">
         {server.auth === "oauth" && (
           <button type="button" disabled={busy} onClick={onReconnect} className={quietButtonClass}>
             <RefreshCw size={12} /> Reconnect
+          </button>
+        )}
+        {server.auth === "oauth" && catalog?.ownOAuthClient && onChangeOAuthApp && (
+          <button
+            type="button"
+            disabled={busy}
+            onClick={onChangeOAuthApp}
+            className={quietButtonClass}
+          >
+            <KeyRound size={12} /> Change app
           </button>
         )}
         <button
@@ -374,7 +427,12 @@ export function ConnectorsPanel({ userId, onSignIn }: ConnectorsPanelProps) {
     oauthReturnHandled.current = true;
     window.history.replaceState(window.history.state, "", stripOAuthReturn(window.location.href));
     if (returned.error || !returned.code) {
-      setMessage({ tone: "error", text: `Sign-in was not completed: ${returned.error}` });
+      setMessage({
+        tone: "error",
+        text: returned.error
+          ? `Sign-in was not completed: ${returned.error}`
+          : "Sign-in was not completed.",
+      });
       return;
     }
     setBusy(true);
@@ -413,6 +471,20 @@ export function ConnectorsPanel({ userId, onSignIn }: ConnectorsPanelProps) {
         .includes(q);
     });
   }, [filter, query, connectedCatalogIds]);
+
+  // Web search is a directory entry too, but takes a search key instead of an MCP server.
+  const showWebSearch = useMemo(() => {
+    if (filter === "Connected" && !status?.webSearch) return false;
+    if (filter !== "All" && filter !== "Connected") return false;
+    const q = query.trim().toLowerCase();
+    return (
+      !q ||
+      "web search tavily brave serper lets sara search the web in chats".includes(q) ||
+      q.split(/\s+/).every((word) => "web search tavily brave serper sara chats".includes(word))
+    );
+  }, [filter, query, status]);
+  const directoryTotal = CONNECTOR_CATALOG.length + 1;
+  const directoryShown = visibleCatalog.length + (showWebSearch ? 1 : 0);
 
   if (!userId) {
     return (
@@ -484,8 +556,21 @@ export function ConnectorsPanel({ userId, onSignIn }: ConnectorsPanelProps) {
 
   const filters: Filter[] = ["All", "Connected", ...CONNECTOR_CATEGORIES];
 
+  const directoryToolbar = (
+    <DirectoryToolbar
+      searchLabel="Search connectors"
+      query={query}
+      onQueryChange={setQuery}
+      options={filters}
+      active={filter}
+      onSelect={setFilter}
+      count={`${directoryShown} of ${directoryTotal}`}
+    />
+  );
+
   return (
-    <div className="mt-8 flex flex-col gap-6">
+    <div className="mt-7 flex w-full max-w-5xl flex-col gap-5">
+      {servers.length === 0 && directoryToolbar}
       {message && (
         <div
           role={message.tone === "error" ? "alert" : "status"}
@@ -511,8 +596,6 @@ export function ConnectorsPanel({ userId, onSignIn }: ConnectorsPanelProps) {
         />
       )}
 
-      <WebSearchCard userId={userId} status={status} onChanged={reload} />
-
       {servers.length > 0 && (
         <section className="flex flex-col gap-3">
           <SectionHeading
@@ -532,6 +615,16 @@ export function ConnectorsPanel({ userId, onSignIn }: ConnectorsPanelProps) {
                     ...(server.catalogId ? { catalogId: server.catalogId } : {}),
                   })
                 }
+                onChangeOAuthApp={() =>
+                  setClientPrompt({
+                    server: {
+                      name: server.name,
+                      url: server.url,
+                      ...(server.catalogId ? { catalogId: server.catalogId } : {}),
+                    },
+                    redirectUri: mcpOAuthRedirectUri(),
+                  })
+                }
                 onRemove={() =>
                   void run(async () => {
                     await removeMcpServer(userId, server.name);
@@ -543,55 +636,21 @@ export function ConnectorsPanel({ userId, onSignIn }: ConnectorsPanelProps) {
         </section>
       )}
 
+      {servers.length > 0 && (
+        <>
+          <SectionHeading title="Directory" />
+          {directoryToolbar}
+        </>
+      )}
+
       <section className="flex flex-col gap-3">
-        <SectionHeading
-          title="Directory"
-          detail={`${visibleCatalog.length} of ${CONNECTOR_CATALOG.length}`}
-        />
-        <p className="-mt-1 text-[12.5px] text-neutral-500">
-          Hosted MCP servers you can use in chats with your own account. Sara checks each one before
-          saving, and asks before any tool runs.
-        </p>
-        <div className="flex flex-wrap items-center gap-2">
-          <label className="relative w-full max-w-xs">
-            <Search
-              size={13}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search connectors"
-              aria-label="Search connectors"
-              className={`${inputClass} pl-8`}
-            />
-          </label>
-          <div className="flex flex-wrap gap-1">
-            {filters.map((option) => (
-              <button
-                key={option}
-                type="button"
-                onClick={() => setFilter(option)}
-                aria-pressed={filter === option}
-                className={`cursor-pointer rounded-full border-0 px-3 py-1 text-[11.5px] transition-colors ${
-                  filter === option
-                    ? "bg-neutral-900 font-medium text-white"
-                    : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
-                }`}
-              >
-                {option}
-              </button>
-            ))}
-          </div>
-        </div>
-        {visibleCatalog.length === 0 ? (
+        {visibleCatalog.length === 0 && !showWebSearch ? (
           <p className="rounded-2xl bg-neutral-50/60 p-8 text-center text-[12.5px] text-neutral-500">
             No connectors match. Add any MCP server by URL below.
           </p>
         ) : (
-          <div className="mx-auto flex w-full max-w-7xl flex-col gap-3.5">
+          <div className="flex w-full flex-col gap-3.5">
+            {showWebSearch && <WebSearchRow userId={userId} status={status} onChanged={reload} />}
             {visibleCatalog.map((connector) => (
               <CatalogCard
                 key={connector.id}
@@ -694,6 +753,10 @@ export function ConnectorsPanel({ userId, onSignIn }: ConnectorsPanelProps) {
           )}
         </form>
       </section>
+      <p className="max-w-2xl px-4 text-[11px] leading-relaxed text-neutral-400 sm:px-5">
+        Hosted MCP servers and web search you use with your own accounts and keys. Sara checks each
+        server before saving, and asks before any tool runs.
+      </p>
     </div>
   );
 }

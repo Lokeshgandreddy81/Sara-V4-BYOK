@@ -611,7 +611,16 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
         </div>
 
         {/* Navigation & Controls Toolbar */}
-        <div className="mt-5 md:mt-6 flex flex-wrap items-center justify-between gap-3 w-full">
+        <div
+          className={`mt-5 md:mt-6 flex flex-wrap items-center justify-between gap-3 w-full ${
+            // Skills, Connectors and Plugins share one content column; the tools stay inside it.
+            activeCategory === "Skills" ||
+            activeCategory === "Connectors" ||
+            activeCategory === "Plugins"
+              ? "max-w-5xl"
+              : ""
+          }`}
+        >
           {/* Left: Category tabs & segment toggle */}
           <div className="flex flex-wrap items-center gap-2 max-w-full">
             {/* Category tabs: Skills, Connectors, Plugins, Providers, Themes */}
@@ -1866,7 +1875,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
         ) : activeCategory === "Connectors" ? (
           <ConnectorsPanel userId={userId} onSignIn={() => void signIn()} />
         ) : activeCategory === "Themes" ? (
-          <div className="mt-7 w-full">
+          <div className="mx-auto mt-7 w-full max-w-7xl">
             <ColorThemePicker />
           </div>
         ) : (
