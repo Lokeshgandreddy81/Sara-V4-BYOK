@@ -1684,9 +1684,9 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                       </div>
                     </div>
                     {readingPhase !== "idle" && (
-                      <div className="w-full px-1 mb-2 shrink-0 animate-in fade-in duration-150">
+                      <div className="w-full px-1 mb-2 shrink-0">
                         <div className="flex items-center justify-between text-[11px] font-medium text-neutral-500 mb-1">
-                          <span className="animate-pulse">Parsing chapters…</span>
+                          <span>Parsing chapters…</span>
                         </div>
                         <div className="w-full h-1 bg-neutral-100 rounded-full overflow-hidden">
                           <div className="h-full bg-neutral-900 rounded-full animate-sweep" />
@@ -2374,10 +2374,10 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
               {readingPhase !== "idle" ? (
                 <div
                   role="status"
-                  className="flex max-w-sm flex-col items-center justify-center gap-4 text-center animate-in fade-in duration-200"
+                  className="flex max-w-sm flex-col items-center justify-center gap-4 text-center"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-neutral-100">
-                    <div className="h-5 w-5 animate-spin rounded-full border-2 border-neutral-300 border-t-neutral-900" />
+                    <div className="h-5 w-5 will-change-transform animate-spin rounded-full border-2 border-neutral-300 border-t-neutral-900" />
                   </div>
                   <div className="space-y-1.5">
                     <h3 className="m-0 font-serif text-[22px] sm:text-[24px] font-medium leading-tight text-neutral-900 tracking-tight">

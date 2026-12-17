@@ -8,7 +8,7 @@ import type {
 import { formatModelProviderTag } from "../state/workspaceNavigation";
 import { formatSubagentDuration } from "./subagentDuration";
 
-const SECTION_HEADING = "font-medium text-neutral-950 dark:text-neutral-950";
+const SECTION_HEADING = "font-medium text-neutral-950";
 const PILL =
   "inline-flex shrink-0 items-center rounded-full border border-[var(--border-weak,#e5e5e5)] px-2 py-0.5 text-[11px] leading-4 text-[var(--text-weak,#5c5c5c)]";
 const ROW_LIST = "divide-y divide-neutral-100 border-y border-neutral-100";

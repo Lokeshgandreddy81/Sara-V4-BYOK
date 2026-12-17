@@ -617,7 +617,7 @@ export function AgentSwarmPanel({
                               data-review-status={agent.reviewStatus ?? "none"}
                               data-status-bucket={bucket}
                               data-component="task-tool-card"
-                              className="group flex w-full min-w-0 items-center gap-2 rounded-none border-0 bg-transparent p-0 text-left text-[13px] text-neutral-900 shadow-none dark:text-neutral-900"
+                              className="group flex w-full min-w-0 items-center gap-2 rounded-none border-0 bg-transparent p-0 text-left text-[13px] text-neutral-900 shadow-none"
                             >
                               <div
                                 data-component="task-tool-surface"

@@ -22,10 +22,10 @@ export interface FlashcardReviewCardProps {
 }
 
 const RATING_TONE_CLASSES: Readonly<Record<ReviewRating, string>> = {
-  1: "border-rose-500/40 bg-rose-500/10 text-rose-700 hover:bg-rose-500/20 dark:text-rose-300",
-  2: "border-amber-500/40 bg-amber-500/10 text-amber-700 hover:bg-amber-500/20 dark:text-amber-300",
-  3: "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300",
-  4: "border-sky-500/40 bg-sky-500/10 text-sky-700 hover:bg-sky-500/20 dark:text-sky-300",
+  1: "border-rose-500/40 bg-rose-500/10 text-rose-700 hover:bg-rose-500/20",
+  2: "border-amber-500/40 bg-amber-500/10 text-amber-700 hover:bg-amber-500/20",
+  3: "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20",
+  4: "border-sky-500/40 bg-sky-500/10 text-sky-700 hover:bg-sky-500/20",
 };
 
 /**

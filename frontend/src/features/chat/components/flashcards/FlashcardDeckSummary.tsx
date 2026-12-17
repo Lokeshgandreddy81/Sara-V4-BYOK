@@ -76,16 +76,16 @@ export const FlashcardDeckSummary: React.FC<FlashcardDeckSummaryProps> = ({
           <BarChart3 size={11} strokeWidth={1.9} aria-hidden="true" />
           <span>{stats.totalCards} cards</span>
         </span>
-        <span className="rounded-full bg-sky-500/10 px-2.5 py-0.5 text-sky-700 dark:text-sky-300">
+        <span className="rounded-full bg-sky-500/10 px-2.5 py-0.5 text-sky-700">
           New: {stats.states.new}
         </span>
-        <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-amber-700 dark:text-amber-300">
+        <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-amber-700">
           Learning: {stats.states.learning}
         </span>
-        <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-emerald-700 dark:text-emerald-300">
+        <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-emerald-700">
           Review: {stats.states.review}
         </span>
-        <span className="rounded-full bg-rose-500/10 px-2.5 py-0.5 text-rose-700 dark:text-rose-300">
+        <span className="rounded-full bg-rose-500/10 px-2.5 py-0.5 text-rose-700">
           Relearning: {stats.states.relearning}
         </span>
       </div>

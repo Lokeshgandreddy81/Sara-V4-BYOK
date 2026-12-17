@@ -498,7 +498,7 @@ export function AgentInspectorDrawer({
     <>
       {agent.handoffFrom?.length ? (
         <section aria-label="Handoff lineage">
-          <h3 className="font-medium text-neutral-950 dark:text-neutral-950">Handoff lineage</h3>
+          <h3 className="font-medium text-neutral-950">Handoff lineage</h3>
           <ul className="mt-1 list-disc pl-5">
             {agent.handoffFrom.map((agentId) => (
               <li key={agentId}>{resolveAgentDisplayName(agentId)}</li>
@@ -522,7 +522,7 @@ export function AgentInspectorDrawer({
     <>
       <section className="space-y-2.5" aria-label="Agent response" aria-live="polite">
         {(agent.status === "running" || agent.status === "waiting_approval") && !liveAction && (
-          <div className="mb-2 text-[13px] text-neutral-600 dark:text-neutral-600" role="status">
+          <div className="mb-2 text-[13px] text-neutral-600" role="status">
             {agent.status === "waiting_approval"
               ? "Waiting for your approval…"
               : "Thinking through the assignment…"}
@@ -542,7 +542,7 @@ export function AgentInspectorDrawer({
                 {result.keyPoints.map((point, index) => (
                   <li key={`${index}-${point.claim}`}>
                     {point.claim}{" "}
-                    <span className="text-xs text-neutral-500 dark:text-neutral-600">
+                    <span className="text-xs text-neutral-500">
                       {point.basis} · {point.confidence}
                     </span>
                   </li>
@@ -551,7 +551,7 @@ export function AgentInspectorDrawer({
             )}
             {result.assumptions.length > 0 && (
               <div>
-                <h3 className="font-medium text-neutral-950 dark:text-neutral-950">Assumptions</h3>
+                <h3 className="font-medium text-neutral-950">Assumptions</h3>
                 <ul className="mt-1 list-disc pl-5">
                   {result.assumptions.map((value) => (
                     <li key={value}>{value}</li>
@@ -561,9 +561,7 @@ export function AgentInspectorDrawer({
             )}
             {result.gaps.length > 0 && (
               <div>
-                <h3 className="font-medium text-neutral-950 dark:text-neutral-950">
-                  Open questions
-                </h3>
+                <h3 className="font-medium text-neutral-950">Open questions</h3>
                 <ul className="mt-1 list-disc pl-5">
                   {result.gaps.map((value) => (
                     <li key={value}>{value}</li>
@@ -605,7 +603,7 @@ export function AgentInspectorDrawer({
     <>
       {takeaways.map((item, index) => (
         <section key={`${item.title}-${index}`}>
-          <h3 className="font-medium text-neutral-950 dark:text-neutral-950">Takeaway</h3>
+          <h3 className="font-medium text-neutral-950">Takeaway</h3>
           <p className="mt-1">{item.takeaway}</p>
         </section>
       ))}
@@ -615,7 +613,7 @@ export function AgentInspectorDrawer({
     <>
       {agent.scratchFiles?.length ? (
         <section aria-label="Scratch artifacts" className="space-y-1.5">
-          <h3 className="font-medium text-neutral-950 dark:text-neutral-950">Scratch artifacts</h3>
+          <h3 className="font-medium text-neutral-950">Scratch artifacts</h3>
           <ul className="flex flex-wrap gap-1.5" role="list">
             {agent.scratchFiles.slice(0, 8).map((file) => (
               <li
@@ -654,7 +652,7 @@ export function AgentInspectorDrawer({
     <>
       {displayedToolEvents.length > 0 && (
         <section aria-label="Tool results" className="space-y-2">
-          <h3 className="font-medium text-neutral-950 dark:text-neutral-950">Recent activity</h3>
+          <h3 className="font-medium text-neutral-950">Recent activity</h3>
           <ul className="divide-y divide-neutral-100 border-y border-neutral-100">
             {activity.items.map((event) => {
               const durationLabel = formatToolDuration(event.durationMs);
@@ -705,9 +703,7 @@ export function AgentInspectorDrawer({
     <>
       {coordinationNotes.length > 0 && (
         <section aria-label="Peer and coordination notes" className="space-y-1.5">
-          <h3 className="font-medium text-neutral-950 dark:text-neutral-950">
-            Peer &amp; coordination notes
-          </h3>
+          <h3 className="font-medium text-neutral-950">Peer &amp; coordination notes</h3>
           <ul className="space-y-1.5">
             {notes.items.map((note) => (
               <li
@@ -775,7 +771,7 @@ export function AgentInspectorDrawer({
     <>
       {agreedDecisions.length > 0 && (
         <section aria-label="Agreed constraints" className="space-y-1.5">
-          <h3 className="font-medium text-neutral-950 dark:text-neutral-950">Agreed constraints</h3>
+          <h3 className="font-medium text-neutral-950">Agreed constraints</h3>
           <ul className="list-disc space-y-1 pl-5 text-[13px] leading-5 text-[var(--text-weak,#5c5c5c)]">
             {agreedDecisions.map((item) => (
               <li key={`${item.topic}-${item.decision}`}>
@@ -1019,7 +1015,7 @@ export function AgentInspectorDrawer({
         </div>
       </header>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-sm text-neutral-700 dark:text-neutral-800 sm:px-8">
+      <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-sm text-neutral-700 sm:px-8">
         {isFocus ? (
           <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-4 lg:grid-cols-[minmax(0,1fr)_300px]">
             <div data-testid="agent-focus-main" className="min-w-0 space-y-4">

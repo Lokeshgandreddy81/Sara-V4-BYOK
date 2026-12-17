@@ -2267,11 +2267,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                 key={queuedMessage.id}
                 className="relative grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2.5 gap-y-1.5 rounded-[12px] border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] px-3 py-2.5 shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-colors sm:flex sm:gap-3"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center text-neutral-500 dark:text-neutral-500">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center text-neutral-500">
                   <CornerDownRight size={17} aria-hidden="true" />
                 </span>
                 <span
-                  className="min-w-0 flex-1 truncate text-sm text-neutral-800 dark:text-neutral-800"
+                  className="min-w-0 flex-1 truncate text-sm text-neutral-800"
                   title={queuedMessage.text}
                 >
                   {queuedMessage.text}
@@ -2284,7 +2284,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                       disabled={isDispatchPending}
                       aria-label={`Steer with queued message ${index + 1}`}
                       title="Inject into the current turn without stopping in-progress work"
-                      className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2 text-sm text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-wait disabled:opacity-50 dark:text-neutral-500 dark:hover:bg-neutral-100 dark:hover:text-neutral-800"
+                      className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2 text-sm text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-wait disabled:opacity-50"
                     >
                       <CornerDownRight size={16} aria-hidden="true" />
                       {isDispatchPending ? "Starting…" : "Steer"}
@@ -2296,7 +2296,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                       onClick={() => onRemoveQueued(queuedMessage.id)}
                       aria-label={`Remove queued message ${index + 1}`}
                       title="Remove queued message"
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 dark:text-neutral-500 dark:hover:bg-neutral-100 dark:hover:text-neutral-900"
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
                     >
                       <Trash2 size={16} aria-hidden="true" />
                     </button>
@@ -2318,7 +2318,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                             current === queuedMessage.id ? null : queuedMessage.id
                           );
                         }}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 dark:text-neutral-500 dark:hover:bg-neutral-100 dark:hover:text-neutral-900"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
                       >
                         <MoreHorizontal size={17} aria-hidden="true" />
                       </button>
