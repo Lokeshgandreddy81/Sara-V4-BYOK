@@ -244,25 +244,58 @@ function CatalogCard({
   const [tokenOpen, setTokenOpen] = useState(false);
   const [token, setToken] = useState("");
   return (
-    <div className="flex flex-col rounded-2xl border border-neutral-200 bg-white p-4">
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex min-w-0 items-start gap-2.5">
-          <CatalogLogo id={connector.id} name={connector.name} category={connector.category} />
+    <section className="w-full rounded-2xl bg-white transition-colors hover:bg-neutral-50/50">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
+        <div className="flex min-w-0 items-center gap-3">
+          <CatalogLogo id={connector.id} name={connector.name} category={connector.category} size={24} />
           <div className="min-w-0">
-            <div className="text-[13.5px] font-semibold text-neutral-900">{connector.name}</div>
-            <div className="mt-0.5 text-[11px] text-neutral-400">{connector.category}</div>
+            <div className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px]">
+              {connector.name}
+            </div>
+            <div className="truncate text-[11.5px] text-neutral-400">
+              {connector.category} · {connector.description}
+            </div>
           </div>
         </div>
-        <span className={pillClass}>
-          {connector.ownOAuthClient ? "Your OAuth app" : AUTH_LABEL[connector.auth]}
-        </span>
+
+        <div className="flex items-center justify-self-end gap-4 whitespace-nowrap">
+          <a
+            href={connector.docsUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="hidden items-center gap-1 text-[12px] text-neutral-500 hover:text-neutral-900 sm:inline-flex sm:text-[12.5px]"
+          >
+            Docs <ExternalLink size={11} />
+          </a>
+          <span className="hidden text-[12px] text-neutral-500 sm:inline sm:text-[12.5px]">
+            {connected
+              ? "Connected"
+              : connector.ownOAuthClient
+                ? "Your OAuth app"
+                : AUTH_LABEL[connector.auth]}
+          </span>
+          {connected ? (
+            <span className="rounded-full bg-neutral-900 px-3 py-1 text-[11px] font-medium text-white">
+              Connected
+            </span>
+          ) : (
+            <button
+              type="button"
+              disabled={busy || atLimit}
+              onClick={() =>
+                connector.auth === "token" ? setTokenOpen((open) => !open) : onConnect()
+              }
+              className={primaryButtonClass}
+            >
+              {connector.auth === "oauth" ? "Sign in" : tokenOpen ? "Cancel" : "Connect"}
+            </button>
+          )}
+        </div>
       </div>
-      <p className="mt-2 flex-1 text-[12px] leading-relaxed text-neutral-500">
-        {connector.description}
-      </p>
-      {tokenOpen && !connected ? (
+
+      {tokenOpen && !connected && (
         <form
-          className="mt-3 flex flex-col gap-2"
+          className="flex flex-wrap items-center gap-2 border-t border-neutral-100 px-4 py-3 sm:px-5"
           onSubmit={(event) => {
             event.preventDefault();
             if (token.trim()) onConnect(token);
@@ -275,53 +308,24 @@ function CatalogCard({
             onChange={(event) => setToken(event.target.value)}
             placeholder={connector.tokenLabel ?? "Access token"}
             aria-label={connector.tokenLabel ?? `${connector.name} access token`}
-            className={`${inputClass} font-mono`}
+            className={`${inputClass} flex-1 min-w-[200px] font-mono`}
           />
-          <div className="flex items-center justify-between gap-2">
-            {connector.tokenUrl ? (
-              <a
-                href={connector.tokenUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-[11px] text-neutral-500 hover:text-neutral-900"
-              >
-                Create a token <ExternalLink size={10} />
-              </a>
-            ) : (
-              <span />
-            )}
-            <button type="submit" disabled={busy || !token.trim()} className={primaryButtonClass}>
-              {busy ? "Connecting…" : "Connect"}
-            </button>
-          </div>
-        </form>
-      ) : (
-        <div className="mt-3 flex items-center justify-between gap-2">
-          <a
-            href={connector.docsUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 text-[11px] text-neutral-400 hover:text-neutral-900"
-          >
-            Docs <ExternalLink size={10} />
-          </a>
-          {connected ? (
-            <span className="rounded-full bg-neutral-900 px-3 py-1 text-[11px] font-medium text-white">
-              Connected
-            </span>
-          ) : (
-            <button
-              type="button"
-              disabled={busy || atLimit}
-              onClick={() => (connector.auth === "token" ? setTokenOpen(true) : onConnect())}
-              className={primaryButtonClass}
+          {connector.tokenUrl && (
+            <a
+              href={connector.tokenUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-[11.5px] text-neutral-500 hover:text-neutral-900"
             >
-              {connector.auth === "oauth" ? "Sign in" : "Connect"}
-            </button>
+              Create a token <ExternalLink size={10} />
+            </a>
           )}
-        </div>
+          <button type="submit" disabled={busy || !token.trim()} className={primaryButtonClass}>
+            {busy ? "Connecting…" : "Connect"}
+          </button>
+        </form>
       )}
-    </div>
+    </section>
   );
 }
 
@@ -584,7 +588,7 @@ export function ConnectorsPanel({ userId, onSignIn }: ConnectorsPanelProps) {
             No connectors match. Add any MCP server by URL below.
           </p>
         ) : (
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mx-auto flex w-full max-w-7xl flex-col gap-3.5">
             {visibleCatalog.map((connector) => (
               <CatalogCard
                 key={connector.id}

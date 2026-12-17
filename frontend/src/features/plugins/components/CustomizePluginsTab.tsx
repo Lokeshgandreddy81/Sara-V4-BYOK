@@ -79,87 +79,62 @@ function PluginCard({
       ].join(", ")
     : missing.map((need) => need.label).join(", ");
   return (
-    <div className="flex flex-col rounded-2xl border border-neutral-200 bg-white p-4">
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex min-w-0 items-start gap-2.5">
-          <CatalogLogo id={plugin.id} name={plugin.name} category={plugin.category} />
+    <section className="w-full rounded-2xl bg-white transition-colors hover:bg-neutral-50/50">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
+        <div className="flex min-w-0 items-center gap-3">
+          <CatalogLogo id={plugin.id} name={plugin.name} category={plugin.category} size={24} />
           <div className="min-w-0">
-            <h3 className="font-serif text-[16px] font-normal tracking-tight text-neutral-900">
+            <div className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px]">
               {plugin.name}
-            </h3>
-            <div className="mt-0.5 text-[11px] text-neutral-400">{plugin.category}</div>
+            </div>
+            <div className="truncate text-[11.5px] text-neutral-400">
+              {plugin.category} · {plugin.description}
+            </div>
           </div>
         </div>
-        {installed && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-neutral-900 px-2.5 py-0.5 text-[10.5px] font-medium text-white">
-            <Check size={10} /> Installed
+
+        <div className="flex items-center justify-self-end gap-4 whitespace-nowrap">
+          <span className="hidden text-[12px] text-neutral-500 sm:inline-flex sm:items-center sm:gap-1 sm:text-[12.5px]">
+            {installed ? (
+              <span className="inline-flex items-center gap-1 text-emerald-700">
+                <Check size={12} /> Installed
+              </span>
+            ) : missing.length > 0 && onOpenConnectors ? (
+              <button
+                type="button"
+                onClick={onOpenConnectors}
+                className="cursor-pointer border-0 bg-transparent p-0 text-[12px] text-neutral-500 underline-offset-2 hover:text-neutral-900 hover:underline"
+              >
+                Connect {connectLabel}
+              </button>
+            ) : (
+              <span>{needs.length === 0 ? "No connectors needed" : "Ready"}</span>
+            )}
           </span>
-        )}
-      </div>
-      <p className="mt-2 text-[12px] leading-relaxed text-neutral-500">{plugin.description}</p>
-
-      {needs.length > 0 && (
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] text-neutral-400">{choosing ? "Uses one of" : "Uses"}</span>
-          {needs.map((need) => (
-            <span
-              key={need.label}
-              className={
-                need.connected
-                  ? pillClass
-                  : "rounded-full border border-dashed border-neutral-300 px-2 py-0.5 text-[10.5px] text-neutral-400"
-              }
-              title={need.connected ? "Connected" : "Not connected yet"}
-            >
-              {need.label}
-            </span>
-          ))}
-        </div>
-      )}
-
-      {installed && plugin.starterPrompts.length > 0 && onUsePrompt && (
-        <div className="mt-3 flex flex-col gap-1">
-          {plugin.starterPrompts.slice(0, 2).map((prompt) => (
+          {installed && plugin.starterPrompts.length > 0 && onUsePrompt && (
             <button
-              key={prompt}
               type="button"
-              onClick={() => onUsePrompt(prompt)}
-              className="cursor-pointer truncate rounded-lg bg-neutral-50 px-2.5 py-1.5 text-left text-[11.5px] text-neutral-700 hover:bg-neutral-100"
+              onClick={() => onUsePrompt(plugin.starterPrompts[0])}
+              className="cursor-pointer rounded-full border-0 bg-neutral-100 px-3 py-1 text-[11.5px] font-medium text-neutral-800 hover:bg-neutral-200"
             >
-              {prompt}
+              Use
             </button>
-          ))}
-        </div>
-      )}
-
-      <div className="mt-auto flex items-center justify-between gap-2 pt-4">
-        {missing.length > 0 && onOpenConnectors ? (
+          )}
           <button
             type="button"
-            onClick={onOpenConnectors}
-            className="cursor-pointer text-[11.5px] text-neutral-500 underline-offset-2 hover:text-neutral-900 hover:underline"
+            disabled={disabled}
+            onClick={onToggle}
+            className={
+              installed
+                ? "shrink-0 cursor-pointer rounded-full border border-neutral-300 bg-white px-3.5 py-1 text-[11.5px] font-medium text-neutral-700 hover:bg-neutral-50 disabled:opacity-50"
+                : "shrink-0 cursor-pointer rounded-full border-0 bg-neutral-900 px-3.5 py-1 text-[11.5px] font-medium text-white hover:bg-neutral-800 disabled:cursor-default disabled:opacity-50"
+            }
           >
-            Connect {connectLabel}
+            {installed ? "Uninstall" : "Install"}
           </button>
-        ) : (
-          <span className="text-[11px] text-neutral-400">
-            {needs.length === 0 ? "No connectors needed" : "Ready to use"}
-          </span>
-        )}
-        <button
-          type="button"
-          disabled={disabled}
-          onClick={onToggle}
-          className={
-            installed
-              ? "shrink-0 cursor-pointer rounded-full border border-neutral-300 bg-white px-3.5 py-1 text-[11.5px] font-medium text-neutral-700 hover:bg-neutral-50 disabled:opacity-50"
-              : "shrink-0 cursor-pointer rounded-full border-0 bg-neutral-900 px-3.5 py-1 text-[11.5px] font-medium text-white hover:bg-neutral-800 disabled:cursor-default disabled:opacity-50"
-          }
-        >
-          {installed ? "Uninstall" : "Install"}
-        </button>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -289,7 +264,7 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
           <p className="text-[12.5px] text-neutral-500">No plugins match.</p>
         </div>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-3.5">
           {visible.map((plugin) => {
             const isInstalled = installed.includes(plugin.id);
             return (

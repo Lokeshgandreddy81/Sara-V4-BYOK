@@ -689,74 +689,67 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
           )}
 
           {/* 2-column horizontal card grid */}
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mx-auto flex w-full max-w-7xl flex-col gap-3.5">
             {filteredDirectory.map((skill) => {
               const isAdded = libraryNames.has(skill.name);
               return (
-                <div
+                <section
                   key={skill.id}
                   onClick={() => setModalSkillId(skill.id)}
-                  className="p-4 rounded-2xl border border-neutral-200 bg-white hover:border-neutral-300 transition-colors flex items-start gap-3 cursor-pointer group select-none min-h-[105px]"
+                  className="w-full cursor-pointer rounded-2xl bg-white transition-colors hover:bg-neutral-50/50 select-none"
                 >
-                  {/* Left: Icon Box */}
-                  <div className="w-8 h-8 rounded-xl bg-neutral-900 text-white flex items-center justify-center shrink-0 transition-colors">
-                    {getSkillIcon(skill.name, 16)}
-                  </div>
-
-                  {/* Center & Right: Content */}
-                  <div className="flex-1 min-w-0">
-                    {/* Top line: Title & Compact Action Button */}
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-[13px] font-medium text-neutral-900 group-hover:text-neutral-950 transition-colors tracking-tight truncate flex-1 min-w-0">
-                        {formatSkillTitle(skill.name)}
-                      </h3>
-
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <button
-                          type="button"
-                          onClick={async (e) => {
-                            e.stopPropagation();
-                            if (isAdded) return;
-                            const requestUserId = userId;
-                            try {
-                              const copy = await addDirectorySkillToLibrary(
-                                skill.id,
-                                requestUserId
-                              );
-                              if (!isCurrentUser(requestUserId)) return;
-                              setSkills((prev) => [copy, ...prev]);
-                            } catch (err) {
-                              if (isCurrentUser(requestUserId)) {
-                                alert(err instanceof Error ? err.message : "Failed to add");
-                              }
-                            }
-                          }}
-                          disabled={isAdded}
-                          className={`h-6 px-2.5 rounded-full text-[11px] font-medium transition-colors border-0 ${
-                            isAdded
-                              ? "bg-neutral-200/60 text-neutral-500 cursor-default"
-                              : "bg-neutral-900 hover:bg-neutral-800 text-white cursor-pointer"
-                          }`}
-                          title={isAdded ? "Added to library" : "Add to library"}
-                        >
-                          {isAdded ? "Added" : "Add"}
-                        </button>
+                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-neutral-900 text-white">
+                        {getSkillIcon(skill.name, 14)}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px]">
+                          {formatSkillTitle(skill.name)}
+                        </div>
+                        <div className="truncate text-[11.5px] text-neutral-400">
+                          {isBuiltinSkill(skill) ? "Built-in" : skill.sourceLabel || "Community"} ·{" "}
+                          {formatSkillDescription(skill.description)}
+                        </div>
                       </div>
                     </div>
 
-                    {/* Description */}
-                    <p className="text-[11.5px] text-neutral-500 line-clamp-2 leading-relaxed mt-1">
-                      {formatSkillDescription(skill.description)}
-                    </p>
-
-                    {/* Metadata Footer */}
-                    <div className="text-[11px] text-neutral-400 mt-2 flex items-center gap-1.5">
-                      <span>
-                        {isBuiltinSkill(skill) ? "Built-in" : skill.sourceLabel || "Community"}
+                    <div className="flex items-center justify-self-end gap-4 whitespace-nowrap">
+                      <span className="hidden text-[12px] text-neutral-500 sm:inline sm:text-[12.5px]">
+                        {isAdded ? "Added" : "Available"}
                       </span>
+                      <button
+                        type="button"
+                        onClick={async (e) => {
+                          e.stopPropagation();
+                          if (isAdded) return;
+                          const requestUserId = userId;
+                          try {
+                            const copy = await addDirectorySkillToLibrary(
+                              skill.id,
+                              requestUserId
+                            );
+                            if (!isCurrentUser(requestUserId)) return;
+                            setSkills((prev) => [copy, ...prev]);
+                          } catch (err) {
+                            if (isCurrentUser(requestUserId)) {
+                              alert(err instanceof Error ? err.message : "Failed to add");
+                            }
+                          }
+                        }}
+                        disabled={isAdded}
+                        className={`rounded-full border-0 px-3.5 py-1 text-[11.5px] font-medium transition-colors ${
+                          isAdded
+                            ? "cursor-default bg-neutral-100 text-neutral-500"
+                            : "cursor-pointer bg-neutral-900 text-white hover:bg-neutral-800"
+                        }`}
+                        title={isAdded ? "Added to library" : "Add to library"}
+                      >
+                        {isAdded ? "Added" : "Add"}
+                      </button>
                     </div>
                   </div>
-                </div>
+                </section>
               );
             })}
           </div>
@@ -809,69 +802,46 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
             </div>
           )}
 
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mx-auto flex w-full max-w-7xl flex-col gap-3.5">
             {filteredLibrary.map((skill) => (
-              <div
+              <section
                 key={skill.id}
                 onClick={() => setModalSkillId(skill.id)}
-                className="p-4 rounded-2xl border border-neutral-200 bg-white hover:border-neutral-300 transition-colors flex items-start gap-3 cursor-pointer group select-none min-h-[105px]"
+                className="w-full cursor-pointer rounded-2xl bg-white transition-colors hover:bg-neutral-50/50 select-none"
               >
-                {/* Left: Icon Box */}
-                <div className="w-8 h-8 rounded-xl bg-neutral-900 text-white flex items-center justify-center shrink-0 transition-colors">
-                  {getSkillIcon(skill.name, 16)}
-                </div>
-
-                {/* Center: Content */}
-                <div className="flex-1 min-w-0">
-                  {/* Top line: Title & Badges */}
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-[13px] font-medium text-neutral-900 group-hover:text-neutral-950 transition-colors tracking-tight truncate flex-1 min-w-0">
-                      {formatSkillTitle(skill.name)}
-                    </h3>
-
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      {getScopeBadge(skill)}
-                      {skill.approvalStatus && skill.approvalStatus !== "approved" && (
-                        <span className="text-[10px] px-2 py-0.5 rounded-full font-medium bg-neutral-200 text-neutral-700 border-0">
-                          {skill.approvalStatus === "pending_review"
-                            ? "Pending"
-                            : skill.approvalStatus === "rejected"
-                              ? "Rejected"
-                              : "Draft"}
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-neutral-900 text-white">
+                      {getSkillIcon(skill.name, 14)}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px]">
+                          {formatSkillTitle(skill.name)}
                         </span>
-                      )}
-                      {!isBuiltinSkill(skill) && (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            void handleDelete(skill.id);
-                          }}
-                          className="h-6 px-2.5 rounded-full bg-neutral-200/60 hover:bg-neutral-200 text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1 text-[11px] font-medium transition-colors cursor-pointer border-0"
-                          title="Delete skill"
-                        >
-                          <Trash2 size={11} className="text-neutral-600 shrink-0" />
-                          <span className="leading-none">Delete</span>
-                        </button>
-                      )}
+                        {getScopeBadge(skill)}
+                        {skill.approvalStatus && skill.approvalStatus !== "approved" && (
+                          <span className="rounded-full border-0 bg-neutral-200 px-2 py-0.5 text-[10px] font-medium text-neutral-700">
+                            {skill.approvalStatus === "pending_review"
+                              ? "Pending"
+                              : skill.approvalStatus === "rejected"
+                                ? "Rejected"
+                                : "Draft"}
+                          </span>
+                        )}
+                      </div>
+                      <div className="truncate text-[11.5px] text-neutral-400">
+                        {isBuiltinSkill(skill)
+                          ? "Built-in"
+                          : skill.scope === "org"
+                            ? "Organization"
+                            : "Personal library"}{" "}
+                        · {formatSkillDescription(skill.description)}
+                      </div>
                     </div>
                   </div>
 
-                  {/* Description */}
-                  <p className="text-[11.5px] text-neutral-500 line-clamp-2 leading-relaxed mt-1">
-                    {formatSkillDescription(skill.description)}
-                  </p>
-
-                  {/* Metadata Footer */}
-                  <div className="text-[11px] text-neutral-400 mt-2 flex items-center justify-between">
-                    <span>
-                      {isBuiltinSkill(skill)
-                        ? "Built-in"
-                        : skill.scope === "org"
-                          ? "Organization"
-                          : "Personal library"}
-                    </span>
-
+                  <div className="flex items-center justify-self-end gap-4 whitespace-nowrap">
                     {skill.approvalStatus === "draft" || skill.approvalStatus === "rejected" ? (
                       <button
                         type="button"
@@ -879,16 +849,32 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                           e.stopPropagation();
                           void handleSubmitReview(skill.id);
                         }}
-                        className="font-medium text-neutral-900 hover:underline flex items-center gap-1 cursor-pointer border-0 text-[11px]"
+                        className="flex cursor-pointer items-center gap-1 border-0 text-[12px] font-medium text-neutral-900 hover:underline"
                       >
                         <Send size={10} /> Submit
                       </button>
                     ) : (
-                      <span className="text-[11px] text-neutral-400">Ready</span>
+                      <span className="hidden text-[12px] text-neutral-500 sm:inline sm:text-[12.5px]">
+                        Ready
+                      </span>
+                    )}
+                    {!isBuiltinSkill(skill) && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          void handleDelete(skill.id);
+                        }}
+                        className="inline-flex cursor-pointer items-center gap-1 rounded-full border-0 bg-neutral-100 px-3 py-1 text-[11.5px] font-medium text-neutral-700 transition-colors hover:bg-neutral-200 hover:text-neutral-950"
+                        title="Delete skill"
+                      >
+                        <Trash2 size={11} className="shrink-0 text-neutral-600" />
+                        <span>Delete</span>
+                      </button>
                     )}
                   </div>
                 </div>
-              </div>
+              </section>
             ))}
           </div>
         </>
