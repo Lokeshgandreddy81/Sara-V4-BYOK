@@ -3,6 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import vm from "node:vm";
+import { Worker } from "node:worker_threads";
 import {
   CODING_DEFAULT_TIMEOUT_MS,
   CODING_OUTPUT_LIMIT_BYTES,
@@ -20,6 +21,17 @@ function checkAbort(signal?: AbortSignal): void {
   if (signal?.aborted) {
     throw new DOMException("Test run aborted", "AbortError");
   }
+}
+
+const LEARNER_PROCESS_ENV_KEYS = ["PATH", "HOME", "TMPDIR", "TEMP", "TMP", "LANG", "SYSTEMROOT"];
+
+function learnerProcessEnvironment(): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = {};
+  for (const key of LEARNER_PROCESS_ENV_KEYS) {
+    const value = process.env[key];
+    if (value !== undefined) env[key] = value;
+  }
+  return env;
 }
 
 interface StreamCapture {
@@ -208,6 +220,8 @@ async function observeProcess(
       // driver exits first and descendants still hold stdout/stderr pipes.
       detached: process.platform !== "win32",
       stdio: ["pipe", "pipe", "pipe"],
+      // Learner code must not inherit server secrets (API keys, database URL).
+      env: learnerProcessEnvironment(),
     });
   } catch (error) {
     checkAbort(signal);
@@ -408,42 +422,228 @@ export async function runCodingTests({
   }
 }
 
-function deepEqual(a: unknown, b: unknown): boolean {
-  if (Object.is(a, b)) return true;
-  if (typeof a !== typeof b || a === null || b === null) return false;
-  if (Array.isArray(a) && Array.isArray(b)) {
-    if (a.length !== b.length) return false;
-    return a.every((item, idx) => deepEqual(item, b[idx]));
-  }
-  if (typeof a === "object" && typeof b === "object") {
-    const aObj = a as Record<string, unknown>;
-    const bObj = b as Record<string, unknown>;
-    const aKeys = Object.keys(aObj);
-    const bKeys = Object.keys(bObj);
+/**
+ * Learner code runs in a fresh V8 context that holds no object from the host
+ * realm: a host function or builtin would hand back the host `Function`
+ * constructor (`console.log.constructor("return process")()`) and with it the
+ * whole server. Console, assertions and the output buffers are therefore built
+ * inside the context by a bootstrap script; the host only ever receives
+ * primitive strings from it, and any context value the host must inspect (a
+ * thrown error) is described inside the context under the same timeout.
+ */
+const SANDBOX_BOOTSTRAP = `"use strict";
+(() => {
+  const stringify = JSON.stringify;
+  const toStr = String;
+  const isArray = Array.isArray;
+  const keysOf = Object.keys;
+  const hasOwn = Object.prototype.hasOwnProperty;
+  const apply = Reflect.apply;
+  const is = Object.is;
+  const freeze = Object.freeze;
+  const defineProperty = Object.defineProperty;
+  const BaseError = Error;
+  let out = "";
+  let err = "";
+  const format = (value) => {
+    if (typeof value === "string") return value;
+    try {
+      const text = stringify(value);
+      return text === undefined ? toStr(value) : text;
+    } catch {
+      return toStr(value);
+    }
+  };
+  const line = (args) => {
+    let text = "";
+    for (let i = 0; i < args.length; i += 1) text += (i === 0 ? "" : " ") + format(args[i]);
+    return text + "\\n";
+  };
+  const deepEqual = (a, b) => {
+    if (is(a, b)) return true;
+    if (typeof a !== typeof b || a === null || b === null || typeof a !== "object") return false;
+    if (isArray(a) !== isArray(b)) return false;
+    const aKeys = keysOf(a);
+    const bKeys = keysOf(b);
     if (aKeys.length !== bKeys.length) return false;
-    return aKeys.every(
-      (key) => Object.prototype.hasOwnProperty.call(bObj, key) && deepEqual(aObj[key], bObj[key])
-    );
-  }
-  return false;
-}
+    for (const key of aKeys) {
+      if (!apply(hasOwn, b, [key]) || !deepEqual(a[key], b[key])) return false;
+    }
+    return true;
+  };
+  const assertionError = (message) => {
+    const error = new BaseError(message);
+    error.name = "AssertionError";
+    return error;
+  };
+  const assertEqual = (actual, expected, message) => {
+    if (!deepEqual(actual, expected)) {
+      throw assertionError(message ?? "Expected " + format(expected) + ", received " + format(actual));
+    }
+  };
+  defineProperty(BaseError, "prepareStackTrace", { value: undefined, writable: false, configurable: false });
+  globalThis.console = freeze({
+    log: (...args) => { out += line(args); },
+    info: (...args) => { out += line(args); },
+    warn: (...args) => { err += line(args); },
+    error: (...args) => { err += line(args); },
+  });
+  globalThis.assert = (condition, message = "Assertion failed") => {
+    if (!condition) throw assertionError(message);
+  };
+  globalThis.assertEqual = assertEqual;
+  globalThis.assertDeepEqual = assertEqual;
+  const drain = () => {
+    const result = out + "\\u0000" + err;
+    out = "";
+    err = "";
+    return result;
+  };
+  const describe = (error) => {
+    if (error === null || (typeof error !== "object" && typeof error !== "function")) {
+      return toStr(error) + "\\u0000";
+    }
+    let message = "";
+    let stack = "";
+    try { const m = error.message; message = typeof m === "string" ? m : toStr(error); } catch {}
+    try { const s = error.stack; stack = typeof s === "string" ? s : ""; } catch {}
+    return message + "\\u0000" + stack;
+  };
+  return [drain, describe];
+})()`;
 
-function formatSandboxValue(value: unknown): string {
-  if (typeof value === "string") return value;
+/**
+ * Worker-thread body. Each case gets a fresh context built by the bootstrap; the
+ * worker only posts plain strings and booleans back. The main thread enforces a
+ * wall-clock deadline and terminates the worker, which also stops promise jobs
+ * that loop forever after a case, and the worker gets no environment variables
+ * and a capped heap.
+ */
+const SANDBOX_WORKER_SOURCE = `"use strict";
+const { parentPort, workerData } = require("node:worker_threads");
+const vm = require("node:vm");
+const { code, testCases, timeoutMs, bootstrap } = workerData;
+const split = (value) => {
+  if (typeof value !== "string") return ["", ""];
+  const index = value.indexOf("\\u0000");
+  return index === -1 ? [value, ""] : [value.slice(0, index), value.slice(index + 1)];
+};
+const { types } = require("node:util");
+const isTimeout = (error) => {
+  if (!types.isNativeError(error) || types.isProxy(error)) return false;
+  const descriptor = Object.getOwnPropertyDescriptor(error, "code");
+  return descriptor !== undefined && "value" in descriptor && descriptor.value === "ERR_SCRIPT_EXECUTION_TIMEOUT";
+};
+const userScript = new vm.Script(code, { filename: "answer.js" });
+const cases = [];
+for (const tc of testCases) {
+  const started = Date.now();
+  const context = vm.createContext(Object.create(null), { codeGeneration: { strings: false, wasm: false } });
+  const [drain, describe] = new vm.Script(bootstrap, { filename: "sandbox-bootstrap.js" }).runInContext(context);
+  const result = { out: "", err: "", passed: false, timedOut: false, error: "", stack: "", durationMs: 0 };
+  const flush = () => {
+    const [out, err] = split(drain());
+    result.out += out;
+    result.err += err;
+  };
   try {
-    return JSON.stringify(value);
-  } catch {
-    return String(value);
+    userScript.runInContext(context, { timeout: timeoutMs, displayErrors: false });
+    if (typeof tc.assertionCode === "string" && tc.assertionCode.trim().length > 0) {
+      const value = new vm.Script(tc.assertionCode, { filename: "test-" + tc.id + ".js" })
+        .runInContext(context, { timeout: timeoutMs, displayErrors: false });
+      flush();
+      if (value === false) {
+        result.error = 'Test case "' + tc.name + '" returned false.';
+      } else {
+        result.passed = true;
+      }
+    } else {
+      flush();
+      result.passed = true;
+    }
+  } catch (error) {
+    flush();
+    if (isTimeout(error)) {
+      result.timedOut = true;
+    } else {
+      try {
+        context.__saraDescribe = describe;
+        context.__saraError = error;
+        const [message, stack] = split(
+          new vm.Script("globalThis.__saraDescribe(globalThis.__saraError)").runInContext(context, {
+            timeout: 1000,
+            displayErrors: false,
+          })
+        );
+        result.error = message || "Execution error";
+        result.stack = stack;
+      } catch {
+        result.error = "Execution error";
+      }
+    }
   }
+  result.durationMs = Date.now() - started;
+  cases.push(result);
+}
+parentPort.postMessage(cases);
+`;
+
+interface SandboxCaseResult {
+  out: string;
+  err: string;
+  passed: boolean;
+  timedOut: boolean;
+  error: string;
+  stack: string;
+  durationMs: number;
 }
 
-function isTimeoutError(error: unknown): boolean {
-  if (error === null || typeof error !== "object") return false;
-  const record = error as { code?: unknown; message?: unknown };
-  return (
-    record.code === "ERR_SCRIPT_EXECUTION_TIMEOUT" ||
-    (typeof record.message === "string" && /Script execution timed out/i.test(record.message))
-  );
+const SANDBOX_HEAP_LIMIT_MB = 64;
+const SANDBOX_DEADLINE_SLACK_MS = 2_000;
+
+function runCasesInWorker(
+  code: string,
+  testCases: readonly CodingTestCase[],
+  timeoutMs: number
+): Promise<SandboxCaseResult[] | "timeout" | "crashed"> {
+  return new Promise((resolve) => {
+    const worker = new Worker(SANDBOX_WORKER_SOURCE, {
+      eval: true,
+      env: {},
+      workerData: {
+        code,
+        testCases: testCases.map((tc) => ({
+          id: tc.id,
+          name: tc.name,
+          ...(tc.assertionCode !== undefined ? { assertionCode: tc.assertionCode } : {}),
+        })),
+        timeoutMs,
+        bootstrap: SANDBOX_BOOTSTRAP,
+      },
+      resourceLimits: {
+        maxOldGenerationSizeMb: SANDBOX_HEAP_LIMIT_MB,
+        maxYoungGenerationSizeMb: 16,
+        stackSizeMb: 4,
+      },
+      stdout: true,
+      stderr: true,
+    });
+    let settled = false;
+    const finish = (value: SandboxCaseResult[] | "timeout" | "crashed") => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(deadline);
+      void worker.terminate();
+      resolve(value);
+    };
+    const deadline = setTimeout(
+      () => finish("timeout"),
+      timeoutMs * (testCases.length + 1) + SANDBOX_DEADLINE_SLACK_MS
+    );
+    worker.once("message", (cases: SandboxCaseResult[]) => finish(cases));
+    worker.once("error", () => finish("crashed"));
+    worker.once("exit", () => finish("crashed"));
+  });
 }
 
 /**
@@ -469,16 +669,16 @@ export interface RunCodingTestCasesOptions {
 }
 
 /**
- * Executes JS/TS learner code against structured `CodingTestCase[]` inside an
- * isolated `node:vm` context with strict timeout enforcement (no `process`,
- * `require`, `fs`, `fetch`, or host globals) and captures stdout/stderr + diagnostics.
+ * Executes JS/TS learner code against structured `CodingTestCase[]` in a worker
+ * thread, each case in a fresh `node:vm` context holding no host object, with
+ * per-case and wall-clock timeouts, and captures stdout/stderr + diagnostics.
  */
-export function runCodingTestCases({
+export async function runCodingTestCases({
   code,
   language,
   testCases,
   timeoutMs = DEFAULT_VM_TIMEOUT_MS,
-}: RunCodingTestCasesOptions): CodingTestResult {
+}: RunCodingTestCasesOptions): Promise<CodingTestResult> {
   const startedAt = Date.now();
   const normalizedCode = normalizeCodingLineEndings(code);
   const langLower = language.trim().toLowerCase();
@@ -492,79 +692,9 @@ export function runCodingTestCases({
   const diagnostics: CodingDiagnostic[] = [];
   const caseResults: CodingTestCaseResult[] = [];
 
-  const createSandbox = (caseStdout?: StreamCapture) => {
-    const writeOut = (...args: unknown[]) => {
-      const line = `${args.map(formatSandboxValue).join(" ")}\n`;
-      stdout.append(line);
-      caseStdout?.append(line);
-    };
-    const writeErr = (...args: unknown[]) => {
-      stderr.append(`${args.map(formatSandboxValue).join(" ")}\n`);
-    };
-
-    const assertEqual = (actual: unknown, expected: unknown, message?: string) => {
-      if (!deepEqual(actual, expected)) {
-        const err = new Error(
-          message ??
-            `Expected ${formatSandboxValue(expected)}, received ${formatSandboxValue(actual)}`
-        );
-        err.name = "AssertionError";
-        throw err;
-      }
-    };
-    const assert = (condition: unknown, message = "Assertion failed") => {
-      if (!condition) {
-        const err = new Error(message);
-        err.name = "AssertionError";
-        throw err;
-      }
-    };
-
-    return vm.createContext(
-      Object.assign(Object.create(null) as Record<string, unknown>, {
-        console: Object.freeze({
-          log: writeOut,
-          info: writeOut,
-          warn: writeErr,
-          error: writeErr,
-        }),
-        assert,
-        assertEqual,
-        assertDeepEqual: assertEqual,
-        JSON,
-        Math,
-        Number,
-        String,
-        Boolean,
-        Array,
-        Object,
-        Map,
-        Set,
-        WeakMap,
-        WeakSet,
-        Date,
-        RegExp,
-        Error,
-        TypeError,
-        RangeError,
-        SyntaxError,
-        BigInt,
-        Symbol,
-        parseInt,
-        parseFloat,
-        isNaN,
-        isFinite,
-      }),
-      {
-        codeGeneration: { strings: false, wasm: false },
-      }
-    );
-  };
-
   // Compile user code once first to catch syntax errors with exact line/column diagnostics.
-  let userScript: vm.Script;
   try {
-    userScript = new vm.Script(executableCode, { filename: "answer.js" });
+    void new vm.Script(executableCode, { filename: "answer.js" });
   } catch (error) {
     const message = errorMessage(error);
     stderr.append(`${message}\n`);
@@ -590,64 +720,51 @@ export function runCodingTestCases({
   }
 
   let anyTimedOut = false;
+  const outcome = await runCasesInWorker(executableCode, testCases, timeoutMs);
 
-  for (const tc of testCases) {
-    const caseStart = Date.now();
-    const caseStdout = createStreamCapture();
-    const sandbox = createSandbox(caseStdout);
-
-    try {
-      userScript.runInContext(sandbox, { timeout: timeoutMs });
-
-      if (tc.assertionCode && tc.assertionCode.trim().length > 0) {
-        const assertionScript = new vm.Script(tc.assertionCode, { filename: `test-${tc.id}.js` });
-        const result = assertionScript.runInContext(sandbox, { timeout: timeoutMs });
-        if (result === false) {
-          throw new Error(`Test case "${tc.name}" returned false.`);
-        }
-      } else if (tc.expectedOutput !== undefined) {
-        const actualOut = caseStdout.text().trim();
-        const expectedOut = tc.expectedOutput.trim();
-        if (actualOut !== expectedOut) {
-          caseResults.push({
-            id: tc.id,
-            name: tc.name,
-            passed: false,
-            ...(tc.hidden ? { hidden: true } : {}),
-            actual: actualOut,
-            expected: expectedOut,
-            error: `Expected output "${expectedOut}", received "${actualOut}"`,
-            durationMs: Math.max(0, Date.now() - caseStart),
-          });
-          continue;
-        }
-      }
-
-      caseResults.push({
-        id: tc.id,
-        name: tc.name,
-        passed: true,
-        ...(tc.hidden ? { hidden: true } : {}),
-        durationMs: Math.max(0, Date.now() - caseStart),
-      });
-    } catch (error) {
-      const timedOut = isTimeoutError(error);
-      if (timedOut) anyTimedOut = true;
-      const msg = timedOut
-        ? `Test case "${tc.name}" exceeded the ${timeoutMs}ms timeout`
-        : errorMessage(error);
+  testCases.forEach((tc, index) => {
+    const ran = Array.isArray(outcome) ? outcome[index] : undefined;
+    const base = { id: tc.id, name: tc.name, ...(tc.hidden ? { hidden: true } : {}) };
+    if (!ran) {
+      const msg =
+        outcome === "timeout"
+          ? `Test case "${tc.name}" exceeded the ${timeoutMs}ms timeout`
+          : "The sandbox stopped before this test ran (it may have run out of memory).";
+      if (outcome === "timeout") anyTimedOut = true;
       stderr.append(`${msg}\n`);
-      diagnostics.push(...extractCodingDiagnostics(error, msg));
-      caseResults.push({
-        id: tc.id,
-        name: tc.name,
-        passed: false,
-        ...(tc.hidden ? { hidden: true } : {}),
-        error: msg,
-        durationMs: Math.max(0, Date.now() - caseStart),
-      });
+      caseResults.push({ ...base, passed: false, error: msg });
+      return;
     }
-  }
+    if (ran.out) stdout.append(ran.out);
+    if (ran.err) stderr.append(ran.err);
+    const durationMs = Math.max(0, ran.durationMs);
+    if (ran.timedOut || !ran.passed) {
+      if (ran.timedOut) anyTimedOut = true;
+      const msg = ran.timedOut
+        ? `Test case "${tc.name}" exceeded the ${timeoutMs}ms timeout`
+        : ran.error || "Execution error";
+      stderr.append(`${msg}\n`);
+      diagnostics.push(...extractCodingDiagnostics(ran.stack || msg, msg));
+      caseResults.push({ ...base, passed: false, error: msg, durationMs });
+      return;
+    }
+    if (!tc.assertionCode?.trim() && tc.expectedOutput !== undefined) {
+      const actualOut = ran.out.trim();
+      const expectedOut = tc.expectedOutput.trim();
+      if (actualOut !== expectedOut) {
+        caseResults.push({
+          ...base,
+          passed: false,
+          actual: actualOut,
+          expected: expectedOut,
+          error: `Expected output "${expectedOut}", received "${actualOut}"`,
+          durationMs,
+        });
+        return;
+      }
+    }
+    caseResults.push({ ...base, passed: true, durationMs });
+  });
 
   const allPassed = caseResults.length > 0 && caseResults.every((r) => r.passed);
   const status: CodingTestResult["status"] = anyTimedOut

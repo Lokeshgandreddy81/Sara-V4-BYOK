@@ -5,8 +5,8 @@ import os from "node:os";
 import path from "node:path";
 import { extractCodingDiagnostics, runCodingTestCases, runCodingTests } from "./codingRunner.js";
 
-test("runCodingTestCases passes valid JS/TS submissions and reports per-case failures", () => {
-  const passing = runCodingTestCases({
+test("runCodingTestCases passes valid JS/TS submissions and reports per-case failures", async () => {
+  const passing = await runCodingTestCases({
     language: "javascript",
     code: "function add(a, b) { return a + b; }",
     testCases: [
@@ -27,7 +27,7 @@ test("runCodingTestCases passes valid JS/TS submissions and reports per-case fai
     true
   );
 
-  const failing = runCodingTestCases({
+  const failing = await runCodingTestCases({
     language: "javascript",
     code: "function add(a, b) { return a - b; }",
     testCases: [
@@ -40,8 +40,8 @@ test("runCodingTestCases passes valid JS/TS submissions and reports per-case fai
   assert.match(failing.caseResults?.[0]?.error ?? "", /Expected 5, received -1/);
 });
 
-test("runCodingTestCases captures syntax errors with line diagnostics and blocks host globals", () => {
-  const syntaxErr = runCodingTestCases({
+test("runCodingTestCases captures syntax errors with line diagnostics and blocks host globals", async () => {
+  const syntaxErr = await runCodingTestCases({
     language: "javascript",
     code: "function broken( {\n  return 1;\n}",
     testCases: [{ id: "t1", name: "compile", assertionCode: "true" }],
@@ -50,7 +50,7 @@ test("runCodingTestCases captures syntax errors with line diagnostics and blocks
   assert.ok((syntaxErr.diagnostics?.length ?? 0) >= 1);
   assert.equal(syntaxErr.diagnostics?.[0]?.severity, "error");
 
-  const sandboxed = runCodingTestCases({
+  const sandboxed = await runCodingTestCases({
     language: "javascript",
     code: "const hasProcess = typeof process !== 'undefined'; const hasRequire = typeof require !== 'undefined';",
     testCases: [
@@ -64,8 +64,8 @@ test("runCodingTestCases captures syntax errors with line diagnostics and blocks
   assert.equal(sandboxed.status, "passed");
 });
 
-test("runCodingTestCases enforces timeout on infinite loops", () => {
-  const result = runCodingTestCases({
+test("runCodingTestCases enforces timeout on infinite loops", async () => {
+  const result = await runCodingTestCases({
     language: "javascript",
     code: "while (true) {}",
     testCases: [{ id: "t1", name: "loop", assertionCode: "true" }],
@@ -147,4 +147,61 @@ test("extractCodingDiagnostics parses compiler and Python line/column diagnostic
   assert.equal(py.length, 1);
   assert.equal(py[0]?.line, 7);
   assert.match(py[0]?.message ?? "", /ZeroDivisionError/);
+});
+
+test("runCodingTestCases gives learner code no path to the host realm", async () => {
+  const attempts = [
+    `Object.constructor("return process")()`,
+    `console.log.constructor("return process")()`,
+    `assert.constructor("return process")()`,
+    `assertEqual.constructor("return process")()`,
+    `globalThis.constructor.constructor("return process")()`,
+    `(() => {}).constructor("return process")()`,
+    `(() => { Error.prepareStackTrace = (_e, frames) => frames.map((f) => f.getThis()); return new Error().stack; })()`,
+  ];
+  for (const attempt of attempts) {
+    const result = await runCodingTestCases({
+      language: "javascript",
+      code: `let leaked; try { leaked = ${attempt}; } catch {} console.log(typeof leaked === "object" && leaked && typeof leaked.version === "string" ? "ESCAPED" : "contained");`,
+      testCases: [{ id: "t1", name: "escape", expectedOutput: "contained" }],
+    });
+    assert.equal(result.status, "passed", `${attempt}: ${result.stdout}${result.stderr}`);
+  }
+});
+
+test("runCodingTestCases survives endless promise jobs and hostile thrown values", async () => {
+  // A promise job that never ends runs after the cases, in the worker, which is
+  // then terminated: the call still returns and the server keeps running.
+  const asyncLoop = await runCodingTestCases({
+    language: "javascript",
+    code: "Promise.resolve().then(() => { while (true) {} });",
+    testCases: [{ id: "t1", name: "async loop", assertionCode: "true" }],
+    timeoutMs: 120,
+  });
+  assert.equal(asyncLoop.caseResults?.length, 1);
+
+  const syncLoopInPromise = await runCodingTestCases({
+    language: "javascript",
+    code: "function spin() { while (true) {} }",
+    testCases: [{ id: "t1", name: "spin", assertionCode: "spin()" }],
+    timeoutMs: 120,
+  });
+  assert.equal(syncLoopInPromise.timedOut, true);
+
+  const memoryBomb = await runCodingTestCases({
+    language: "javascript",
+    code: "const hog = []; while (true) hog.push(new Array(1e6).fill(1));",
+    testCases: [{ id: "t1", name: "memory", assertionCode: "true" }],
+    timeoutMs: 5_000,
+  });
+  assert.equal(memoryBomb.caseResults?.[0]?.passed, false);
+
+  const hostileThrow = await runCodingTestCases({
+    language: "javascript",
+    code: "throw new Proxy({}, { get() { while (true) {} } });",
+    testCases: [{ id: "t1", name: "hostile throw", assertionCode: "true" }],
+    timeoutMs: 120,
+  });
+  assert.equal(hostileThrow.status, "failed");
+  assert.equal(hostileThrow.caseResults?.[0]?.passed, false);
 });

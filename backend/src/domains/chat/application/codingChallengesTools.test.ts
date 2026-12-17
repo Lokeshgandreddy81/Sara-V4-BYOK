@@ -5,6 +5,7 @@ import {
   CODING_CHALLENGE_SYSTEM_PROMPT,
   CodingChallengeStore,
   executeCodingChallengeTool,
+  getCodingChallengeSystemPrompt,
   getCodingChallengeToolDefinitions,
   isCodingChallengeToolName,
 } from "./codingChallengesTools.js";
@@ -176,4 +177,68 @@ test("exportConversationSnapshot and restoreConversationSnapshot survive a resta
   assert.equal(restored.challenge.referenceSolution, "function f(x) { return x + 1; }");
   assert.equal(restored.challenge.testCases[1]?.assertionCode, "assertEqual(f(9), 10);");
   assert.equal(storeB.getSanitizedChallenge("chal-a")?.referenceSolution, undefined);
+});
+
+test("process test recipes stay off unless the operator enables them", async () => {
+  const previous = process.env["SARA_CODING_PROCESS_RUNNER"];
+  delete process.env["SARA_CODING_PROCESS_RUNNER"];
+  try {
+    const pose = getCodingChallengeToolDefinitions().find(
+      (d) => d.name === "pose_coding_challenge"
+    );
+    assert.equal("tests" in (pose?.input_schema.properties ?? {}), false);
+    assert.doesNotMatch(getCodingChallengeSystemPrompt(), /answer\.txt/);
+
+    const posed = await executeCodingChallengeTool(
+      "pose_coding_challenge",
+      {
+        title: "Shell",
+        prompt: "p",
+        language: "python",
+        testCases: [],
+        tests: { program: "sh", args: ["-s"], code: "env" },
+        hints: [],
+        referenceSolution: "x",
+      },
+      { store: new CodingChallengeStore() }
+    );
+    assert.equal(posed.isError, true);
+    assert.match(posed.content, /disabled/);
+  } finally {
+    if (previous === undefined) delete process.env["SARA_CODING_PROCESS_RUNNER"];
+    else process.env["SARA_CODING_PROCESS_RUNNER"] = previous;
+  }
+});
+
+test("a challenge id chosen by the model never takes over another learner's challenge", async () => {
+  const store = new CodingChallengeStore();
+  const input = {
+    id: "fizzbuzz",
+    title: "FizzBuzz",
+    prompt: "p",
+    language: "javascript",
+    testCases: [{ id: "t1", name: "t", assertionCode: "true" }],
+    hints: [],
+    referenceSolution: "secret",
+  };
+  await executeCodingChallengeTool("pose_coding_challenge", input, {
+    store,
+    ownerId: "user-a",
+    conversationId: "conv-a",
+  });
+  const second = await executeCodingChallengeTool("pose_coding_challenge", input, {
+    store,
+    ownerId: "user-b",
+    conversationId: "conv-b",
+  });
+  assert.notEqual(second.challenge?.id, "fizzbuzz");
+  assert.equal(store.getRecord("fizzbuzz")?.ownerId, "user-a");
+
+  const crossGrade = await executeCodingChallengeTool(
+    "grade_coding_submission",
+    { challengeId: "fizzbuzz", code: "", revealSolution: true },
+    { store, ownerId: "user-b", conversationId: "conv-b" }
+  );
+  assert.equal(crossGrade.isError, true);
+  assert.doesNotMatch(crossGrade.content, /secret/);
 });

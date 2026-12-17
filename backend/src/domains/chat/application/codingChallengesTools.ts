@@ -41,14 +41,39 @@ export function isCodingChallengeToolName(name: string): name is CodingChallenge
 export const CODING_EXECUTION_INSTRUCTIONS =
   "On submission the exact learner code is written to answer.txt in a fresh working directory, and tests.code is sent unchanged to the standard input of tests.program with tests.args. Choose arguments that read a program from stdin, such as python3 with ['-'], node with ['-'], or a shell with ['-s']; use the test code to load answer.txt, create any small driver files, compile if needed, and actually check the answer. Exit 0 only when the supplied tests pass; a nonzero exit means tests failed. Runtimes/compilers must already be installed; never install or download runtimes, compilers, or packages, or change machine configuration. Executables are resolved through the application's PATH or an explicit path. The run has a 30-second limit and captures at most 64 KiB each of stdout and stderr. Temporary files are removed afterward. Any language is permitted; highlighting depends on the bundled catalog. After submission, review the learner's exact code, separate thinking, and recorded test outcome. Tests passed/failed are observations, not proof of correctness.";
 
-export const CODING_CHALLENGE_SYSTEM_PROMPT = [
-  "You are Sara's Coding Challenges instructor.",
-  "When posing a coding challenge, call `pose_coding_challenge` with a clear title, prompt, language, optional starterCode, progressive hints, executable testCases (and/or a LearnHarness `tests: { program, args, code }` process recipe), and a committed `referenceSolution` (Markdown with fenced solution code and optional explanation).",
-  "Author `referenceSolution` when posing the challenge — never after seeing learner submissions, and never execute or reveal `referenceSolution` in prose before the learner passes or explicitly requests a reveal.",
-  CODING_EXECUTION_INSTRUCTIONS,
-  "When the learner submits code, call `grade_coding_submission` with the `challengeId` and exact learner `code` (plus optional `thinking` and `revealSolution`).",
-  "A coding challenge accepts repeated submissions. Test results are per-submission observations, not proof of correctness. Review the learner's exact code, separate thinking, diagnostics, and test outcomes, and guide revisions without leaking the hidden reference solution prematurely.",
-].join("\n\n");
+/**
+ * The LearnHarness process recipe runs learner code as a native process on the
+ * server. That is safe for LearnHarness, a local single-user app, but not for a
+ * hosted multi-user Sara, so it is off unless an operator opts in on a machine
+ * they own. Without it, challenges are JavaScript/TypeScript with testCases run
+ * in the isolated VM sandbox.
+ */
+export function isCodingProcessRunnerEnabled(): boolean {
+  return process.env["SARA_CODING_PROCESS_RUNNER"]?.trim() === "enabled";
+}
+
+export const CODING_SANDBOX_INSTRUCTIONS =
+  "Challenges must be JavaScript or TypeScript. Grading runs the learner's exact code in an isolated sandbox for each test case, then runs that case: assertionCode may call assert(condition, message), assertEqual(actual, expected) or assertDeepEqual(actual, expected), or returns false to fail; a case with expectedOutput compares console.log output instead. The sandbox has no require, imports, timers, network or file system. Mark cases hidden to keep their code from the learner until the challenge is passed or revealed. Test results are observations, not proof of correctness.";
+
+function codingChallengeSystemPrompt(processRunner: boolean): string {
+  return [
+    "You are Sara's Coding Challenges instructor.",
+    processRunner
+      ? "When posing a coding challenge, call `pose_coding_challenge` with a clear title, prompt, language, optional starterCode, progressive hints, executable testCases (and/or a LearnHarness `tests: { program, args, code }` process recipe), and a committed `referenceSolution` (Markdown with fenced solution code and optional explanation)."
+      : "When posing a coding challenge, call `pose_coding_challenge` with a clear title, prompt, language (javascript or typescript), optional starterCode, progressive hints, executable testCases, and a committed `referenceSolution` (Markdown with fenced solution code and optional explanation).",
+    "Author `referenceSolution` when posing the challenge — never after seeing learner submissions, and never execute or reveal `referenceSolution` in prose before the learner passes or explicitly requests a reveal.",
+    processRunner ? CODING_EXECUTION_INSTRUCTIONS : CODING_SANDBOX_INSTRUCTIONS,
+    "When the learner submits code, call `grade_coding_submission` with the `challengeId` and exact learner `code` (plus optional `thinking` and `revealSolution`).",
+    "A coding challenge accepts repeated submissions. Test results are per-submission observations, not proof of correctness. Review the learner's exact code, separate thinking, diagnostics, and test outcomes, and guide revisions without leaking the hidden reference solution prematurely.",
+  ].join("\n\n");
+}
+
+export function getCodingChallengeSystemPrompt(): string {
+  return codingChallengeSystemPrompt(isCodingProcessRunnerEnabled());
+}
+
+/** The prompt with the LearnHarness process recipe, kept for parity tests. */
+export const CODING_CHALLENGE_SYSTEM_PROMPT = codingChallengeSystemPrompt(true);
 
 interface StoredChallengeRecord {
   challenge: CodingChallenge;
@@ -279,7 +304,7 @@ export class CodingChallengeStore {
 export const codingChallengeStore = new CodingChallengeStore();
 
 export function getCodingChallengeToolDefinitions(): CodingAnthropicToolDefinition[] {
-  return [
+  const definitions: CodingAnthropicToolDefinition[] = [
     {
       name: "pose_coding_challenge",
       description:
@@ -367,6 +392,20 @@ export function getCodingChallengeToolDefinitions(): CodingAnthropicToolDefiniti
       },
     },
   ];
+  if (isCodingProcessRunnerEnabled()) return definitions;
+  return definitions.map((definition) => {
+    if (definition.name !== "pose_coding_challenge") return definition;
+    const { tests: _tests, ...properties } = definition.input_schema.properties as Record<
+      string,
+      unknown
+    >;
+    return {
+      ...definition,
+      description:
+        "Pose a JavaScript or TypeScript coding challenge with problem statement, optional starterCode, progressive hints, executable testCases, and a committed Markdown referenceSolution. Stores referenceSolution server-side and returns a sanitized challenge without leaking the solution.",
+      input_schema: { ...definition.input_schema, properties },
+    };
+  });
 }
 
 export interface CodingChallengeToolExecutionContext {
@@ -405,8 +444,21 @@ export async function executeCodingChallengeTool(
     }
 
     const input = parsed.data;
+    if (input.tests !== undefined && !isCodingProcessRunnerEnabled()) {
+      return {
+        isError: true,
+        content:
+          "Process test recipes (tests: { program, args, code }) are disabled on this server. Pose a JavaScript or TypeScript challenge with testCases instead.",
+      };
+    }
+    const requestedId = input.id?.trim();
+    const existing = requestedId ? store.getRecord(requestedId) : null;
+    // A model-chosen id must never take over another learner's challenge.
+    const idTaken =
+      existing !== null &&
+      (existing.ownerId !== context.ownerId || existing.conversationId !== context.conversationId);
     const challenge: CodingChallenge = {
-      id: input.id?.trim() || `challenge-${randomUUID().slice(0, 8)}`,
+      id: requestedId && !idTaken ? requestedId : `challenge-${randomUUID()}`,
       title: input.title,
       prompt: input.prompt,
       language: input.language,
@@ -442,7 +494,11 @@ export async function executeCodingChallengeTool(
 
   const input = parsed.data;
   const stored = store.getRecord(input.challengeId);
-  if (!stored) {
+  if (
+    !stored ||
+    (context.ownerId !== undefined && stored.ownerId !== context.ownerId) ||
+    (context.conversationId !== undefined && stored.conversationId !== context.conversationId)
+  ) {
     return {
       isError: true,
       content: `Coding challenge "${input.challengeId}" was not found.`,
@@ -453,6 +509,13 @@ export async function executeCodingChallengeTool(
   let testResult: CodingTestResult;
   let caseResults: CodingTestCaseResult[];
 
+  if (challenge.tests && !isCodingProcessRunnerEnabled()) {
+    return {
+      isError: true,
+      content:
+        "This challenge uses a process test recipe, which is disabled on this server. Pose a new JavaScript or TypeScript challenge with testCases.",
+    };
+  }
   if (challenge.tests) {
     testResult = await runCodingTests({
       dataDirectory: context.dataDirectory,
@@ -474,7 +537,7 @@ export async function executeCodingChallengeTool(
       },
     ];
   } else {
-    testResult = runCodingTestCases({
+    testResult = await runCodingTestCases({
       code: input.code,
       language: challenge.language,
       testCases: challenge.testCases,

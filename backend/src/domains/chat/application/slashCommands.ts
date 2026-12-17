@@ -22,9 +22,9 @@ import type {
 import { composeTeachingPracticePrompt } from "../prompts/teaching-practice/index.js";
 import { formatPracticeAttemptForModel, gradeQuestionAnswer } from "./teachingPracticeGrading.js";
 import {
-  CODING_CHALLENGE_SYSTEM_PROMPT,
   CodingChallengeStore,
   codingChallengeStore,
+  getCodingChallengeSystemPrompt,
   getCodingChallengeToolDefinitions,
   type CodingAnthropicToolDefinition,
 } from "./codingChallengesTools.js";
@@ -446,8 +446,8 @@ export function resolveCodingTurn(params: ResolveCodingTurnParams): ResolvedCodi
   const metadata = store.getActiveMetadataForConversation(params.conversationId, topic);
 
   const systemPrompt = topic
-    ? `${CODING_CHALLENGE_SYSTEM_PROMPT}\n\nRequested topic / focus: ${topic}`
-    : CODING_CHALLENGE_SYSTEM_PROMPT;
+    ? `${getCodingChallengeSystemPrompt()}\n\nRequested topic / focus: ${topic}`
+    : getCodingChallengeSystemPrompt();
 
   return {
     active: true,
