@@ -816,6 +816,75 @@ test("key checks discover models for new OpenAI-compatible providers and require
   }
 });
 
+test("Perplexity discovery lists Agent API models at /v1/models without claiming chat support", async (t) => {
+  const { cleanup } = setupIsolatedEnv();
+  t.mock.method(dns, "lookup", async () => [{ address: "1.1.1.1", family: 4 }]);
+  syncBuiltinESMExports();
+  t.after(() => {
+    t.mock.restoreAll();
+    syncBuiltinESMExports();
+    cleanup();
+  });
+
+  const requests: Array<{ url: string; method: string; headers: Headers }> = [];
+  t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = input instanceof Request ? input.url : String(input);
+    requests.push({
+      url,
+      method: init?.method ?? "GET",
+      headers: new Headers(init?.headers),
+    });
+    if (url.endsWith("/chat/completions")) {
+      return Response.json({ choices: [{ message: { content: "OK" } }] });
+    }
+    return Response.json({
+      data: [{ id: "perplexity/sonar", name: "Sonar" }],
+    });
+  });
+
+  const res = mockResponse();
+  await checkProviderModels(
+    {
+      principal: { uid: "perplexity-agent-list-user" },
+      params: { provider: "perplexity" },
+      body: { apiKey: "pplx-test-key" },
+    } as unknown as Request,
+    res
+  );
+
+  assert.equal(res.statusCode, 200);
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0]?.url, "https://api.perplexity.ai/v1/models");
+  assert.equal(requests[0]?.method, "GET");
+  assert.equal(requests[0]?.headers.get("authorization"), "Bearer pplx-test-key");
+  assert.deepEqual(res.body, {
+    valid: true,
+    provider: "perplexity",
+    models: [],
+    discoveredModels: [{ id: "perplexity/sonar", name: "Sonar" }],
+  });
+
+  const modelTestRes = mockResponse();
+  await checkProviderModels(
+    {
+      principal: { uid: "perplexity-agent-list-user" },
+      params: { provider: "perplexity" },
+      body: { apiKey: "pplx-test-key", modelId: "perplexity/sonar" },
+    } as unknown as Request,
+    modelTestRes
+  );
+  assert.deepEqual(modelTestRes.body, {
+    test: {
+      modelId: "perplexity/sonar",
+      ok: true,
+      message: "perplexity/sonar responded cleanly.",
+    },
+  });
+  assert.equal(requests[1]?.url, "https://api.perplexity.ai/chat/completions");
+  assert.equal(requests[1]?.method, "POST");
+  assert.equal(requests[1]?.headers.get("authorization"), "Bearer pplx-test-key");
+});
+
 test("cloud discovery uses account-specific auth, regional endpoints and safe failures", async (t) => {
   const { cleanup } = setupIsolatedEnv();
   t.mock.method(dns, "lookup", async () => [{ address: "1.1.1.1", family: 4 }]);

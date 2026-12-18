@@ -179,7 +179,10 @@ export function buildModelCatalogSections({
     const catalogUpstreamIds = new Set(
       providerModels.map((model) => getModelMeta(model.id).upstreamModelId)
     );
-    const providerDiscovered = connected ? (discoveredModelsByProvider?.[providerId] ?? []) : [];
+    const providerDiscovered =
+      connected && PROVIDER_CATALOG[providerId]?.modelListKind !== "agent"
+        ? (discoveredModelsByProvider?.[providerId] ?? [])
+        : [];
     const discoveredModels = providerDiscovered.filter(
       (item) => !catalogUpstreamIds.has(item.id) && matchesDiscoveredQuery(item, providerLabel)
     );

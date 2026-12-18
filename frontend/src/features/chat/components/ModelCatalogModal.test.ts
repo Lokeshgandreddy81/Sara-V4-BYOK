@@ -65,6 +65,23 @@ test("buildModelCatalogSections omits retired provider models from chat choices"
   );
 });
 
+test("buildModelCatalogSections does not promote Perplexity Agent API listings to chat choices", () => {
+  const sections = buildModelCatalogSections({
+    hasKey: (provider) => provider === "perplexity",
+    customModel: { modelId: "my-existing-sonar-model", provider: "perplexity" },
+    discoveredModelsByProvider: {
+      perplexity: [{ id: "perplexity/sonar", name: "Sonar" }],
+    },
+    query: "",
+    filter: "all",
+  });
+  const perplexity = sections.find((section) => section.providerId === "perplexity");
+
+  assert.deepEqual(perplexity?.discoveredModels, []);
+  assert.equal(perplexity?.customModelId, "my-existing-sonar-model");
+  assert.doesNotMatch(JSON.stringify(perplexity), /perplexity\/sonar/);
+});
+
 test("buildModelCatalogSections respects connected filter and search query", () => {
   const connectedOnlyWithoutFree = buildModelCatalogSections({
     hasKey: (provider) => provider === "google",

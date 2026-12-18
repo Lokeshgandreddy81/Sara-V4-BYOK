@@ -60,6 +60,8 @@ export interface ProviderMetadata {
   authMethods?: readonly ProviderAuthMethod[];
   /** The upstream provider no longer accepts new connections; kept for legacy credential cleanup. */
   retired?: boolean;
+  /** Model list semantics are not necessarily the same as Sara's chat API support. */
+  modelListKind?: "chat" | "agent";
 }
 
 export type InputModality = "text" | "image" | "video" | "audio";
@@ -245,6 +247,7 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderMetadata> = {
     keyPlaceholder: "pplx-...",
     docsUrl: "https://www.perplexity.ai/settings/api",
     defaultBaseUrl: "https://api.perplexity.ai",
+    modelListKind: "agent",
   },
   cohere: {
     id: "cohere",

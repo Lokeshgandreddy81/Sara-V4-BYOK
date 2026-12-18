@@ -1472,6 +1472,8 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                 const verifyState = providerVerifyState[provider.id];
                                 const testState = providerModelTests[provider.id];
                                 const discovered = discoveredModelsByProvider[provider.id] ?? [];
+                                const isAgentModelList =
+                                  PROVIDER_CATALOG[provider.id].modelListKind === "agent";
                                 const probeModelId =
                                   provider.id === "custom"
                                     ? customModelId.trim() || discovered[0]?.id || ""
@@ -1497,8 +1499,12 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                           className="inline-flex h-8 items-center justify-center rounded-lg bg-neutral-100 px-3 text-[11.5px] font-medium text-neutral-800 transition-colors hover:bg-neutral-200 disabled:cursor-wait disabled:opacity-60"
                                         >
                                           {verifyState?.loading
-                                            ? "Verifying…"
-                                            : "Verify key & list models"}
+                                            ? isAgentModelList
+                                              ? "Listing…"
+                                              : "Verifying…"
+                                            : isAgentModelList
+                                              ? "List Agent API models"
+                                              : "Verify key & list models"}
                                         </button>
                                         {probeModelId && (
                                           <button
@@ -1525,13 +1531,24 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                         {verifyState.error}
                                       </p>
                                     )}
+                                    {isAgentModelList && (
+                                      <p className="m-0 text-[11.5px] leading-5 text-neutral-500">
+                                        Perplexity’s Agent API list does not confirm that a model
+                                        works with Sara’s chat-completions endpoint.
+                                        {discovered.length > 0 &&
+                                          " Use Test response to check a listed model."}
+                                      </p>
+                                    )}
                                     {verifyState?.valid && (
                                       <p
                                         role="status"
-                                        className="m-0 text-[11.5px] leading-5 text-emerald-800"
+                                        className={`m-0 text-[11.5px] leading-5 ${
+                                          isAgentModelList ? "text-neutral-700" : "text-emerald-800"
+                                        }`}
                                       >
-                                        Verified live against {provider.name} · {discovered.length}{" "}
-                                        {discovered.length === 1 ? "model" : "models"} returned.
+                                        {isAgentModelList
+                                          ? `Listed ${discovered.length} model${discovered.length === 1 ? "" : "s"} from Perplexity’s Agent API.`
+                                          : `Verified live against ${provider.name} · ${discovered.length} ${discovered.length === 1 ? "model" : "models"} returned.`}
                                       </p>
                                     )}
                                     {testState?.message && (

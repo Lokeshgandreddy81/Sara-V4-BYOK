@@ -415,6 +415,8 @@ function modelListRequest(provider: ProviderId, baseUrl: string, key: string) {
       url = endpoint.href.replace(/\/$/, "") + "/foundation-models?byOutputModality=TEXT";
     } else if (provider === "cloudflare" && baseUrl.endsWith("/ai/v1")) {
       url = baseUrl.slice(0, -3) + "/models/search?task=Text%20Generation";
+    } else if (provider === "perplexity") {
+      url = baseUrl.replace(/\/+$/, "").replace(/\/v1$/i, "") + "/v1/models";
     }
   }
   return { url, headers };
@@ -591,14 +593,18 @@ async function probeProviderModels(
       }
     }
 
-    const models = Object.values(MODEL_REGISTRY)
-      .filter(
-        (model) => model.provider === provider && model.isChatModel && model.id !== "custom-model"
-      )
-      .map((model) => ({
-        id: model.id,
-        available: discoveredMap.has(model.upstreamModelId),
-      }));
+    const models =
+      PROVIDER_CATALOG[provider].modelListKind === "agent"
+        ? []
+        : Object.values(MODEL_REGISTRY)
+            .filter(
+              (model) =>
+                model.provider === provider && model.isChatModel && model.id !== "custom-model"
+            )
+            .map((model) => ({
+              id: model.id,
+              available: discoveredMap.has(model.upstreamModelId),
+            }));
     const discoveredModels = [...discoveredMap.entries()]
       .slice(0, 250)
       .map(([id, name]) => ({ id, name }));

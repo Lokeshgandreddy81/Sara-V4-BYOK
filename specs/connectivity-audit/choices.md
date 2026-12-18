@@ -20,3 +20,9 @@
 - **Rationale:** Current Perplexity docs document `GET https://api.perplexity.ai/v1/models`; the current code requests `/models`. This endpoint is currently described for Agent API, so compatibility with Sara's chat route must be checked and represented honestly.
 - **Sources checked:** [GitHub Models retirement notice](https://docs.github.com/en/github-models), [Perplexity List Models reference](https://docs.perplexity.ai/api-reference/models-get), and [Perplexity Sonar migration guidance](https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview).
 - **Owner:** Coordinator; implemented by T3 provider audit worker
+
+## 2026-12-18 — Perplexity model discovery semantics
+
+- **Decision:** Query Perplexity's documented `/v1/models` Agent API path. Treat listed IDs as Agent API discovery only; do not add them as Sara chat choices from the list alone. The existing per-model response test checks compatibility with Sara's chat-completions route.
+- **Rationale:** The current Perplexity adapter uses the chat-completions route, while the model list describes the Agent API.
+- **Owner:** Coordinator, implemented by T3 provider audit worker
