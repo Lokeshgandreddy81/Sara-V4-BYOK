@@ -21,6 +21,14 @@ export interface SlashDirectivePromptResult {
   recommendedAutoApprove?: boolean;
 }
 
+export type SlashDirectiveSideEffects = Pick<
+  SlashDirectivePromptResult,
+  "recommendedSwarmMode" | "recommendedReasoningBoost" | "recommendedAutoApprove"
+>;
+
+export const PLAN_MODE_TEMPLATE =
+  "Create a step-by-step plan with checkpoints and wait for approval before executing:\n";
+
 const DIRECTIVE_PREFIXES: Record<Exclude<SlashDirectiveId, "btw">, string> = {
   goal: "Run autonomously and verify each step until this goal is completely finished:\n",
   browser: "Use web/browser tools to complete this task:\n",
@@ -139,4 +147,54 @@ export function buildSlashDirectivePrompt(
       };
     }
   }
+}
+
+type DirectSubmitDirectiveId = Exclude<SlashDirectiveId, "btw">;
+
+export interface DirectSubmitSlashCommand extends SlashDirectiveSideEffects {
+  id: "plan" | DirectSubmitDirectiveId;
+  /** `send` submits `text`; `prefill` puts `text` in the composer with the caret at `cursor`. */
+  action: "send" | "prefill";
+  text: string;
+  cursor: number;
+}
+
+const DIRECT_SUBMIT_PLAN_PATTERN = /^\/plan(?:\s+([\s\S]*))?$/i;
+// `/btw` is excluded: it opens the side-question panel instead of priming a prompt.
+const DIRECT_SUBMIT_DIRECTIVE_PATTERN = new RegExp(
+  `^\\/(${SLASH_DIRECTIVE_IDS.filter((id) => id !== "btw").join("|")})(?:\\s+([\\s\\S]*))?$`,
+  "i"
+);
+
+/**
+ * Parses a composer draft submitted directly (Enter / send button) rather than picked from the
+ * autocomplete menu. Returns null when the draft is not `/plan` or a prompt-priming directive.
+ */
+export function parseDirectSubmitSlashCommand(draft: string): DirectSubmitSlashCommand | null {
+  const trimmed = draft.trim();
+
+  const planMatch = trimmed.match(DIRECT_SUBMIT_PLAN_PATTERN);
+  if (planMatch) {
+    const task = planMatch[1]?.trim() ?? "";
+    const text = task || PLAN_MODE_TEMPLATE;
+    return {
+      id: "plan",
+      action: task ? "send" : "prefill",
+      text,
+      cursor: text.length,
+      recommendedSwarmMode: "plan",
+    };
+  }
+
+  const directiveMatch = trimmed.match(DIRECT_SUBMIT_DIRECTIVE_PATTERN);
+  if (!directiveMatch) {
+    return null;
+  }
+  const id = directiveMatch[1].toLowerCase() as DirectSubmitDirectiveId;
+  const remainder = directiveMatch[2]?.trim() ?? "";
+  return {
+    id,
+    action: remainder ? "send" : "prefill",
+    ...buildSlashDirectivePrompt(id, remainder),
+  };
 }

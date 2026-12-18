@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { MCP_OAUTH_RETURN_PATH } from "@charan-interiors/contracts";
-import { getEncryptionKey, secureWipeBuffer } from "./credentialVault.js";
+import { OAuthStateError, openState, sealState } from "./oauthState.js";
 import type { McpOAuthGrant } from "./connectorVault.js";
 
 /**
@@ -20,7 +20,7 @@ export class McpOAuthError extends Error {
 }
 
 const STATE_TTL_MS = 10 * 60_000;
-const STATE_AAD = Buffer.from("mcp-oauth-state:v1", "utf8");
+const STATE_PURPOSE = "mcp-oauth-state:v1";
 const REQUEST_TIMEOUT_MS = 10_000;
 const METADATA_SELF_CHECK_TIMEOUT_MS = 3_000;
 const METADATA_SELF_CHECK_CACHE_TTL_MS = 5 * 60_000;
@@ -370,17 +370,7 @@ export function buildAuthorizeUrl(params: {
  * instance can finish it and nothing about it is readable or forgeable outside Sara.
  */
 export function sealOAuthState(state: Omit<McpOAuthState, "exp">, now = Date.now()): string {
-  const key = getEncryptionKey();
-  try {
-    const nonce = crypto.randomBytes(12);
-    const cipher = crypto.createCipheriv("aes-256-gcm", key, nonce);
-    cipher.setAAD(STATE_AAD);
-    const plaintext = Buffer.from(JSON.stringify({ ...state, exp: now + STATE_TTL_MS }), "utf8");
-    const ciphertext = Buffer.concat([cipher.update(plaintext), cipher.final()]);
-    return Buffer.concat([nonce, cipher.getAuthTag(), ciphertext]).toString("base64url");
-  } finally {
-    secureWipeBuffer(key);
-  }
+  return sealState(STATE_PURPOSE, { ...state }, STATE_TTL_MS, now);
 }
 
 function isNonEmptyString(value: unknown): value is string {
@@ -388,25 +378,14 @@ function isNonEmptyString(value: unknown): value is string {
 }
 
 export function openOAuthState(sealed: string, now = Date.now()): McpOAuthState {
-  const raw = Buffer.from(sealed, "base64url");
-  if (raw.length < 29) throw new McpOAuthError("This sign-in link is invalid.");
-  const key = getEncryptionKey();
-  let parsed: unknown;
+  let record: Record<string, unknown>;
   try {
-    const decipher = crypto.createDecipheriv("aes-256-gcm", key, raw.subarray(0, 12));
-    decipher.setAAD(STATE_AAD);
-    decipher.setAuthTag(raw.subarray(12, 28));
-    const plaintext = Buffer.concat([decipher.update(raw.subarray(28)), decipher.final()]);
-    parsed = JSON.parse(plaintext.toString("utf8")) as unknown;
-  } catch {
-    throw new McpOAuthError("This sign-in link is invalid.");
-  } finally {
-    secureWipeBuffer(key);
+    record = openState(STATE_PURPOSE, sealed, now);
+  } catch (error) {
+    throw new McpOAuthError(
+      error instanceof OAuthStateError ? error.message : "This sign-in link is invalid."
+    );
   }
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-    throw new McpOAuthError("This sign-in link is invalid.");
-  }
-  const record = parsed as Record<string, unknown>;
   if (
     !isNonEmptyString(record["uid"]) ||
     !isNonEmptyString(record["name"]) ||
@@ -425,9 +404,6 @@ export function openOAuthState(sealed: string, now = Date.now()): McpOAuthState 
     httpsUrl(record["tokenEndpoint"], "token endpoint");
   } catch {
     throw new McpOAuthError("This sign-in link is invalid.");
-  }
-  if (typeof record["exp"] !== "number" || record["exp"] < now) {
-    throw new McpOAuthError("This sign-in took too long. Start it again.");
   }
   return record as unknown as McpOAuthState;
 }

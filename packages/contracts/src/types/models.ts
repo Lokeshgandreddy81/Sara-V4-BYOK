@@ -27,6 +27,15 @@ export const PROVIDER_IDS = [
 
 export type ProviderId = (typeof PROVIDER_IDS)[number];
 
+/**
+ * How a user can connect a provider: paste an API key, sign in through the provider's OAuth PKCE
+ * page, or approve a device code. Every provider supports `api_key`.
+ */
+export type ProviderAuthMethod = "api_key" | "oauth_pkce" | "oauth_device";
+
+/** Where a provider OAuth sign-in returns: the Providers tab of Customize. */
+export const PROVIDER_OAUTH_RETURN_PATH = "/chat?view=customize&category=Providers";
+
 export interface ProviderMetadata {
   id: ProviderId;
   name: string;
@@ -47,6 +56,8 @@ export interface ProviderMetadata {
    * request needs the user's saved endpoint; `defaultBaseUrl` only shows its shape.
    */
   requiresBaseUrl?: boolean;
+  /** Connection methods beyond the API key; omitted means `["api_key"]` only. */
+  authMethods?: readonly ProviderAuthMethod[];
 }
 
 export type InputModality = "text" | "image" | "video" | "audio";
@@ -176,6 +187,8 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderMetadata> = {
     docsUrl: "https://openrouter.ai/keys",
     defaultBaseUrl: "https://openrouter.ai/api/v1",
     supportsSwarmTools: true,
+    // OpenRouter's documented PKCE sign-in issues a key billed to the user's own account.
+    authMethods: ["api_key", "oauth_pkce"],
   },
   groq: {
     id: "groq",
@@ -347,6 +360,11 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderMetadata> = {
     supportsSwarmTools: true,
   },
 };
+
+/** The ways a provider can be connected, always including the API key. */
+export function providerAuthMethods(provider: ProviderId): readonly ProviderAuthMethod[] {
+  return PROVIDER_CATALOG[provider].authMethods ?? ["api_key"];
+}
 
 /** Sara-reviewed models. These always win over the generated models.dev snapshot. */
 const CURATED_MODEL_REGISTRY: Record<string, ModelMetadata> = {

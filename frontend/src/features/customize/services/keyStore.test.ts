@@ -25,6 +25,8 @@ import {
   verifyAndFetchProviderModels,
   verifyProviderModelProbe,
   clearProviderSessionState,
+  getAccountProviderConnections,
+  parseAccountConnections,
   useProviderKeys,
 } from "./keyStore";
 
@@ -478,4 +480,35 @@ test("a custom key saved for another endpoint is never shared with openrouter", 
     clearProviderSessionState();
     restore();
   }
+});
+
+test("account credential list carries sign-in connections per account, never keys", async () => {
+  const response = () =>
+    new Response(
+      JSON.stringify({
+        providers: ["openrouter", "anthropic"],
+        connections: {
+          openrouter: { method: "oauth_pkce", connectedAt: 1_765_000_000_000 },
+          anthropic: { method: "password", connectedAt: 1 },
+          "not-a-provider": { method: "oauth_pkce", connectedAt: 1 },
+        },
+      }),
+      { status: 200 }
+    );
+  await fetchAccountProviders("signin-account-a", async () => response());
+  assert.deepEqual(getAccountProviderConnections("signin-account-a"), {
+    openrouter: { method: "oauth_pkce", connectedAt: 1_765_000_000_000 },
+  });
+  assert.deepEqual(getAccountProviderConnections("signin-account-b"), {});
+  assert.deepEqual(getAccountProviderConnections(null), {});
+
+  clearProviderSessionState();
+  assert.deepEqual(getAccountProviderConnections("signin-account-a"), {});
+
+  assert.deepEqual(parseAccountConnections(undefined), {});
+  assert.deepEqual(parseAccountConnections([{ method: "oauth_pkce" }]), {});
+  assert.deepEqual(
+    parseAccountConnections({ openrouter: { method: "oauth_pkce", connectedAt: Number.NaN } }),
+    {}
+  );
 });

@@ -1710,6 +1710,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                   : {}),
                               }}
                               initialSubmitted={message.id !== lastAssistantMessageId}
+                              isSubmitting={isThinking && message.id === lastAssistantMessageId}
                               onSubmitAttempt={(submission) => {
                                 const problem = message.teachingPractice?.activeProblem;
                                 if (!problem) return;

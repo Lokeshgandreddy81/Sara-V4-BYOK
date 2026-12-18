@@ -160,3 +160,41 @@ export function latestTeachingPracticeMetadata(
   }
   return undefined;
 }
+
+/**
+ * True when the empty composer's Send button should morph into a "Next problem"
+ * button: `/practice` is concluded/paused, no other learning mode is active,
+ * the model is idle, and the learner has not typed or attached anything.
+ */
+export function shouldShowNextPracticeProblemMorph(params: {
+  isThinking: boolean;
+  isSendDisabled: boolean;
+  hasChapterContext: boolean;
+  hasOtherLearningMode: boolean;
+  teachingPracticeMetadata?: TeachingPracticeMetadata | undefined;
+  hasNextPracticeProblemHandler: boolean;
+  draftText: string;
+  attachmentCount: number;
+  quoteCount: number;
+}): boolean {
+  if (
+    params.isThinking ||
+    params.isSendDisabled ||
+    params.hasChapterContext ||
+    params.hasOtherLearningMode ||
+    !params.hasNextPracticeProblemHandler
+  ) {
+    return false;
+  }
+  if (
+    params.teachingPracticeMetadata?.mode !== "practice" ||
+    !params.teachingPracticeMetadata.concludePaused
+  ) {
+    return false;
+  }
+  return (
+    params.draftText.trim().length === 0 &&
+    params.attachmentCount === 0 &&
+    params.quoteCount === 0
+  );
+}

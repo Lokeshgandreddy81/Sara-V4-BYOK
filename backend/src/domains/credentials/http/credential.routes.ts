@@ -2,6 +2,8 @@ import { Router } from "express";
 import {
   ProviderCredentialRequestSchema,
   ProviderEndpointRequestSchema,
+  ProviderOAuthCompleteRequestSchema,
+  ProviderOAuthStartRequestSchema,
 } from "@charan-interiors/contracts";
 import { validateBody } from "../../../platform/http/middleware/validate.js";
 import { asyncHandler } from "../../../platform/http/middleware/asyncHandler.js";
@@ -15,6 +17,7 @@ import {
   checkGoogleModelAccess,
   checkProviderModels,
 } from "./credential.controller.js";
+import { completeProviderSignIn, startProviderSignIn } from "./providerOAuth.controller.js";
 
 export const credentialRouter = Router();
 
@@ -57,5 +60,17 @@ credentialRouter.patch(
   mutationRateLimiter,
   validateBody(ProviderEndpointRequestSchema),
   asyncHandler(updateCredentialEndpoint)
+);
+credentialRouter.post(
+  "/:provider/oauth/start",
+  mutationRateLimiter,
+  validateBody(ProviderOAuthStartRequestSchema),
+  asyncHandler(startProviderSignIn)
+);
+credentialRouter.post(
+  "/:provider/oauth/complete",
+  mutationRateLimiter,
+  validateBody(ProviderOAuthCompleteRequestSchema),
+  asyncHandler(completeProviderSignIn)
 );
 credentialRouter.delete("/:provider", mutationRateLimiter, asyncHandler(removeCredential));

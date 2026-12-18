@@ -155,11 +155,20 @@ export async function listCredentials(req: Request, res: Response): Promise<void
   const providers = await listProviderCredentials(uid, unavailableProviders);
   // Saved endpoint overrides sync across devices. API keys are never returned.
   const baseUrls: Partial<Record<ProviderId, string>> = {};
+  // How each credential was connected (OAuth sign-in only); the issued key itself stays sealed.
+  const connections: Partial<Record<ProviderId, { method: string; connectedAt: number }>> = {};
   for (const provider of providers) {
-    const baseUrl = (await getProviderCredential(uid, provider))?.baseUrl?.trim();
+    const credential = await getProviderCredential(uid, provider);
+    const baseUrl = credential?.baseUrl?.trim();
     if (baseUrl) baseUrls[provider] = baseUrl;
+    if (credential?.authKind === "oauth" && credential.oauth) {
+      connections[provider] = {
+        method: credential.oauth.method,
+        connectedAt: credential.oauth.connectedAt,
+      };
+    }
   }
-  res.json({ providers, unavailableProviders, baseUrls });
+  res.json({ providers, unavailableProviders, baseUrls, connections });
 }
 
 /**
@@ -656,6 +665,15 @@ export async function updateCredentialEndpoint(req: Request, res: Response): Pro
     // able to move a stored key to a host its holder controls.
     if (baseUrl) {
       const providerName = PROVIDER_CATALOG[body.provider].name;
+      const signedIn = await getProviderCredential(uid, body.provider);
+      // A key issued by a provider sign-in belongs to that provider's own endpoint only.
+      if (signedIn?.authKind === "oauth") {
+        res.status(409).json({
+          error: `This ${providerName} connection came from signing in, so it only works with ${providerName}. Disconnect it and save an API key to use another endpoint.`,
+          requestId: req.id,
+        });
+        return;
+      }
       const suppliedKey = body.apiKey?.trim();
       if (!suppliedKey) {
         res.status(400).json({

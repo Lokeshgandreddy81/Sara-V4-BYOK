@@ -16,6 +16,7 @@ import {
   PROVIDER_IDS,
   resolveLiveModelId,
   DEFAULT_MODEL_ID,
+  providerAuthMethods,
   type ProviderId,
   type ModelMetadata,
 } from "@charan-interiors/contracts";
@@ -28,6 +29,9 @@ import { CustomizeSkillsTab } from "../../skills";
 import { CustomizePluginsTab } from "../../plugins";
 import { CustomizeIntroModal } from "../components/CustomizeIntroModal";
 import { ConnectorsPanel } from "../components/ConnectorsPanel";
+import { ProviderSignInRow } from "../components/ProviderSignIn";
+import { useProviderOAuthReturn } from "../services/useProviderOAuthReturn";
+import { readProviderOAuthReturn } from "../services/providerOAuth";
 import { DIRECTORY_FILTER_SLOT_ID } from "../components/DirectoryToolbar";
 import { useFeatureIntroModal } from "../../../app/hooks/useFeatureIntroModal";
 
@@ -102,7 +106,12 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
   currentUserIdRef.current = userId;
   const [activeCategory, setActiveCategory] = useState<CustomizeCategory>(initialCategory);
   const [subTab, setSubTab] = useState<CustomizeSubTab>("Discover");
-  const [expandedProviderId, setExpandedProviderId] = useState<ProviderId | null>("anthropic");
+  // A provider sign-in return opens that provider's card, so its progress is visible.
+  const [expandedProviderId, setExpandedProviderId] = useState<ProviderId | null>(() =>
+    typeof window !== "undefined" && readProviderOAuthReturn(window.location.search)
+      ? "openrouter"
+      : "anthropic"
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [providerStatusFilter, setProviderStatusFilter] = useState<
     "all" | "connected" | "unconnected"
@@ -128,7 +137,13 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
     deleteProviderKey,
     hasKey,
     hasAccountKey,
+    providerConnections,
+    refreshAccountProviders,
   } = useProviderKeys();
+  const providerSignIn = useProviderOAuthReturn(userId, async (provider) => {
+    await refreshAccountProviders();
+    setExpandedProviderId(provider);
+  });
 
   const [draftKeys, setDraftKeys] = useState<Partial<Record<ProviderId, string>>>({});
   const [draftUrls, setDraftUrls] = useState<Partial<Record<ProviderId, string>>>({});
@@ -1279,6 +1294,23 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                       <div className="px-4 pb-4 pt-1 sm:px-5 sm:pb-5 sm:pt-2">
                         <div className="grid max-w-7xl grid-cols-1 gap-x-8 gap-y-5 lg:grid-cols-2">
                           <div className="min-w-0">
+                            {providerAuthMethods(provider.id).includes("oauth_pkce") && (
+                              <ProviderSignInRow
+                                provider={provider.id}
+                                userId={userId}
+                                connection={providerConnections[provider.id]}
+                                hasSavedKey={isAccountConnected}
+                                busy={
+                                  providerSignIn.provider === provider.id && providerSignIn.busy
+                                }
+                                notice={
+                                  providerSignIn.provider === provider.id
+                                    ? providerSignIn.notice
+                                    : null
+                                }
+                                onSignIn={() => void signIn()}
+                              />
+                            )}
                             <label
                               htmlFor={`provider-key-${provider.id}`}
                               className="mb-2 block text-[12px] font-medium text-neutral-700"

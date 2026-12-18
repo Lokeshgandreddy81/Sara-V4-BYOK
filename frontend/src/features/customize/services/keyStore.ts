@@ -30,6 +30,14 @@ export interface ProviderModelsCheckResult {
 }
 
 export type StoredKeysMap = Partial<Record<ProviderId, string>>;
+
+/** A credential that came from signing in to the provider; its key stays sealed on the server. */
+export interface ProviderConnection {
+  method: "oauth_pkce" | "oauth_device";
+  connectedAt: number;
+}
+export type ProviderConnectionsMap = Partial<Record<ProviderId, ProviderConnection>>;
+const NO_CONNECTIONS: ProviderConnectionsMap = Object.freeze({});
 export type StoredUrlsMap = Partial<Record<ProviderId, string>>;
 type StoredUrlGroups = Record<string, StoredUrlsMap>;
 
@@ -117,6 +125,7 @@ let activeAccountUserId: string | undefined;
 const cachedAccountProvidersByUser = new Map<string, ProviderId[]>();
 const unavailableProvidersByUser = new Map<string, ProviderId[]>();
 const providerStatusUnavailableByUser = new Map<string, boolean>();
+const connectionsByUser = new Map<string, ProviderConnectionsMap>();
 const discoveredModelsByUser = new Map<
   string,
   Partial<Record<ProviderId, DiscoveredProviderModel[]>>
@@ -176,6 +185,35 @@ function parseAccountBaseUrls(value: unknown): StoredUrlsMap | null {
     }
   }
   return urls;
+}
+
+/** Keep only well-formed sign-in records for known providers from the credential list. */
+export function parseAccountConnections(value: unknown): ProviderConnectionsMap {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const connections: ProviderConnectionsMap = {};
+  for (const [provider, entry] of Object.entries(value as Record<string, unknown>)) {
+    if (!(provider in PROVIDER_CATALOG) || !entry || typeof entry !== "object") continue;
+    const { method, connectedAt } = entry as { method?: unknown; connectedAt?: unknown };
+    if ((method === "oauth_pkce" || method === "oauth_device") && Number.isFinite(connectedAt)) {
+      connections[provider as ProviderId] = { method, connectedAt: connectedAt as number };
+    }
+  }
+  return connections;
+}
+
+/** How each of the account's saved providers was connected, when it was a sign-in. */
+export function getAccountProviderConnections(
+  userId: string | null | undefined
+): ProviderConnectionsMap {
+  return (userId && connectionsByUser.get(userId)) || NO_CONNECTIONS;
+}
+
+function dropAccountConnection(userId: string, provider: ProviderId): void {
+  const connections = connectionsByUser.get(userId);
+  if (!connections?.[provider]) return;
+  const next = { ...connections };
+  delete next[provider];
+  connectionsByUser.set(userId, next);
 }
 
 export function fetchAccountCredentialRequest(
@@ -335,11 +373,13 @@ export async function fetchAccountProviders(
           providers: ProviderId[];
           unavailableProviders?: ProviderId[];
           baseUrls?: unknown;
+          connections?: unknown;
         };
         const valid = (Array.isArray(accountData.providers) ? accountData.providers : []).filter(
           (p) => p in PROVIDER_CATALOG
         );
         cachedAccountProvidersByUser.set(userId, valid);
+        connectionsByUser.set(userId, parseAccountConnections(accountData.connections));
         providerStatusUnavailableByUser.set(userId, false);
         unavailableProvidersByUser.set(
           userId,
@@ -374,6 +414,7 @@ export async function fetchAccountProviders(
 /** Drops every per-account provider cache, so nothing about an account outlives its session. */
 export function clearProviderSessionState(): void {
   cachedAccountProvidersByUser.clear();
+  connectionsByUser.clear();
   unavailableProvidersByUser.clear();
   providerStatusUnavailableByUser.clear();
   discoveredModelsByUser.clear();
@@ -756,6 +797,7 @@ export function useProviderKeys() {
           throw new Error("The signed-in account changed. Retry saving the provider key.");
         }
         invalidateProviderDiscovery(requestUserId, provider);
+        dropAccountConnection(requestUserId, provider);
         if (baseUrl !== undefined) saveStoredBaseUrl(provider, baseUrl, requestUserId);
         const accountProviders = cachedAccountProvidersByUser.get(requestUserId) ?? [];
         if (!accountProviders.includes(provider)) {
@@ -819,6 +861,7 @@ export function useProviderKeys() {
           accountProviders.filter((item) => item !== provider)
         );
         invalidateProviderDiscovery(requestUserId, provider);
+        dropAccountConnection(requestUserId, provider);
         saveStoredBaseUrl(provider, "", requestUserId);
       }
       refresh();
@@ -917,6 +960,10 @@ export function useProviderKeys() {
     hasKey,
     hasKeyForModel: hasKeyForModelHook,
     hasAccountKey,
+    providerConnections:
+      accountProvidersOwnerId === currentUserId
+        ? getAccountProviderConnections(currentUserId)
+        : NO_CONNECTIONS,
     refreshAccountProviders,
   };
 }

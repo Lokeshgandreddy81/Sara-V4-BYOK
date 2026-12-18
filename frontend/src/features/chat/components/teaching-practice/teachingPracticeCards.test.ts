@@ -9,6 +9,7 @@ import type {
   QuizCardPayload,
 } from "@charan-interiors/contracts";
 import { ConcludeSolutionCard, PracticeProblemCard, QuizPredictCheckCard } from "./index";
+import { shouldShowNextPracticeProblemMorph } from "../../state/teachingPracticeMessage";
 
 describe("Teaching & Practice Interactive Cards", () => {
   it("enforces Reveal Law: predict quiz arrives open, teacher check quiz collapses behind Check your understanding", () => {
@@ -151,5 +152,131 @@ describe("Teaching & Practice Interactive Cards", () => {
     assert.ok(html.includes("h&#x27;(x) = cos(3x^2) * 6x = 6x cos(3x^2)."));
     assert.ok(html.includes('data-testid="practice-next-problem-cta"'));
     assert.ok(html.includes("Next Problem"));
+  });
+
+  it("PracticeProblemCard keeps attempt box unlocked for active follow-ups, disables while submitting, and locks historical cards", () => {
+    const problemCard: ProblemCardPayload = {
+      kind: "problem",
+      id: "prob-2",
+      statement: "Solve 2x + 3 = 11.",
+      mode: "recall",
+    };
+
+    const activeHtml = renderToStaticMarkup(
+      React.createElement(PracticeProblemCard, {
+        card: problemCard,
+        initialSubmitted: false,
+        onSubmitAttempt: () => undefined,
+      })
+    );
+    assert.ok(activeHtml.includes('data-testid="practice-attempt-input"'));
+    assert.ok(activeHtml.includes('data-testid="practice-submit-attempt-button"'));
+    assert.ok(activeHtml.includes("Submit attempt"));
+    assert.ok(!activeHtml.includes('data-testid="practice-attempt-submitted"'));
+
+    const submittingHtml = renderToStaticMarkup(
+      React.createElement(PracticeProblemCard, {
+        card: problemCard,
+        initialSubmitted: false,
+        isSubmitting: true,
+        onSubmitAttempt: () => undefined,
+      })
+    );
+    assert.ok(submittingHtml.includes("Sending…"));
+    assert.ok(submittingHtml.includes('data-testid="practice-attempt-input"'));
+    assert.ok(submittingHtml.includes("disabled"));
+
+    const historicalHtml = renderToStaticMarkup(
+      React.createElement(PracticeProblemCard, {
+        card: problemCard,
+        initialSubmitted: true,
+        onSubmitAttempt: () => undefined,
+      })
+    );
+    assert.ok(historicalHtml.includes('data-testid="practice-attempt-submitted"'));
+    assert.ok(historicalHtml.includes("Attempt submitted."));
+    assert.ok(!historicalHtml.includes('data-testid="practice-attempt-input"'));
+  });
+
+  it("shouldShowNextPracticeProblemMorph activates only when practice is concluded/paused and composer is idle and empty", () => {
+    const pausedPractice = {
+      mode: "practice" as const,
+      concludePaused: true,
+    };
+
+    assert.equal(
+      shouldShowNextPracticeProblemMorph({
+        isThinking: false,
+        isSendDisabled: false,
+        hasChapterContext: false,
+        hasOtherLearningMode: false,
+        teachingPracticeMetadata: pausedPractice,
+        hasNextPracticeProblemHandler: true,
+        draftText: "",
+        attachmentCount: 0,
+        quoteCount: 0,
+      }),
+      true
+    );
+
+    assert.equal(
+      shouldShowNextPracticeProblemMorph({
+        isThinking: false,
+        isSendDisabled: false,
+        hasChapterContext: false,
+        hasOtherLearningMode: false,
+        teachingPracticeMetadata: pausedPractice,
+        hasNextPracticeProblemHandler: true,
+        draftText: "Why did step 2 work?",
+        attachmentCount: 0,
+        quoteCount: 0,
+      }),
+      false
+    );
+
+    assert.equal(
+      shouldShowNextPracticeProblemMorph({
+        isThinking: false,
+        isSendDisabled: false,
+        hasChapterContext: false,
+        hasOtherLearningMode: false,
+        teachingPracticeMetadata: { mode: "practice", concludePaused: false },
+        hasNextPracticeProblemHandler: true,
+        draftText: "",
+        attachmentCount: 0,
+        quoteCount: 0,
+      }),
+      false
+    );
+
+    assert.equal(
+      shouldShowNextPracticeProblemMorph({
+        isThinking: true,
+        isSendDisabled: false,
+        hasChapterContext: false,
+        hasOtherLearningMode: false,
+        teachingPracticeMetadata: pausedPractice,
+        hasNextPracticeProblemHandler: true,
+        draftText: "",
+        attachmentCount: 0,
+        quoteCount: 0,
+      }),
+      false
+    );
+
+    assert.equal(
+      shouldShowNextPracticeProblemMorph({
+        isThinking: false,
+        isSendDisabled: false,
+        hasChapterContext: false,
+        hasOtherLearningMode: true,
+        teachingPracticeMetadata: pausedPractice,
+        hasNextPracticeProblemHandler: true,
+        draftText: "",
+        attachmentCount: 0,
+        quoteCount: 0,
+      }),
+      false
+    );
   });
 });

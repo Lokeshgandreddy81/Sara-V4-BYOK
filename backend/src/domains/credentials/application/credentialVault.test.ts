@@ -443,3 +443,38 @@ test("Vault never falls back to a local key file on production-like runtimes", (
     }
   }
 });
+
+test("OAuth credentials keep how they were connected; old and malformed records stay API keys", async () => {
+  const { cleanup } = setupIsolatedEnv();
+  try {
+    const uid = "vault-oauth-user";
+    await saveProviderCredential(uid, "openrouter", {
+      apiKey: "sk-or-v1-signed-in",
+      authKind: "oauth",
+      oauth: { method: "oauth_pkce", connectedAt: 1_700_000_000_000, accountId: "or-1" },
+    });
+    const saved = await getProviderCredential(uid, "openrouter");
+    assert.deepEqual(saved, {
+      apiKey: "sk-or-v1-signed-in",
+      authKind: "oauth",
+      oauth: { method: "oauth_pkce", connectedAt: 1_700_000_000_000, accountId: "or-1" },
+    });
+
+    // Changing the endpoint record must not silently turn the sign-in into a pasted key.
+    await updateProviderEndpoint(uid, "openrouter", undefined);
+    assert.equal((await getProviderCredential(uid, "openrouter"))?.authKind, "oauth");
+
+    await saveProviderCredential(uid, "anthropic", { apiKey: "sk-ant-pasted" });
+    assert.deepEqual(await getProviderCredential(uid, "anthropic"), { apiKey: "sk-ant-pasted" });
+
+    // An `oauth` kind without a valid connection record reads as a plain key.
+    await saveProviderCredential(uid, "openai", {
+      apiKey: "sk-openai",
+      authKind: "oauth",
+      oauth: { method: "password" as never, connectedAt: Number.NaN },
+    });
+    assert.deepEqual(await getProviderCredential(uid, "openai"), { apiKey: "sk-openai" });
+  } finally {
+    cleanup();
+  }
+});

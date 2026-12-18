@@ -105,9 +105,12 @@ import { ComposerAutocompleteMenu } from "./ComposerAutocompleteMenu";
 import { TeachingPracticeModePill } from "./TeachingPracticeModePill";
 import { shouldShowNextPracticeProblemMorph } from "../state/teachingPracticeMessage";
 import {
+  PLAN_MODE_TEMPLATE,
   SLASH_DIRECTIVE_IDS,
   buildSlashDirectivePrompt,
+  parseDirectSubmitSlashCommand,
   type SlashDirectiveId,
+  type SlashDirectiveSideEffects,
 } from "./slashCommandDirectives";
 import { describeModelCapabilities, ModelCatalogModal } from "./ModelCatalogModal";
 import { formatContextMeterSummary } from "../state/contextCompaction";
@@ -1494,6 +1497,18 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     });
   };
 
+  const applySlashDirectiveSideEffects = (effects: SlashDirectiveSideEffects) => {
+    if (effects.recommendedSwarmMode) {
+      onChangeSwarmMode?.(effects.recommendedSwarmMode);
+    }
+    if (effects.recommendedReasoningBoost) {
+      onChangeEffort?.("High");
+    }
+    if (effects.recommendedAutoApprove) {
+      onChangeSandboxPolicy?.("auto");
+    }
+  };
+
   const executeSlashCommand = (command: ComposerSlashCommand) => {
     if (
       command.disabled ||
@@ -1542,15 +1557,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     if ((SLASH_DIRECTIVE_IDS as readonly string[]).includes(command.id)) {
       const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText;
       const directive = buildSlashDirectivePrompt(command.id as SlashDirectiveId, stripped);
-      if (directive.recommendedSwarmMode) {
-        onChangeSwarmMode?.(directive.recommendedSwarmMode);
-      }
-      if (directive.recommendedReasoningBoost) {
-        onChangeEffort?.("High");
-      }
-      if (directive.recommendedAutoApprove) {
-        onChangeSandboxPolicy?.("auto");
-      }
+      applySlashDirectiveSideEffects(directive);
       setTextForCurrentDraft(directive.text);
       setCursorPosition(directive.cursor);
       setDismissedTriggerKey(null);
@@ -1595,12 +1602,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         focusComposerAt(nextCursor, true);
         return;
       }
-      const planTemplate =
-        "Create a step-by-step plan with checkpoints and wait for approval before executing:\n";
       const { nextText: planText, nextCursor: planCursor } = replaceTriggerToken(
         visibleText,
         activeTrigger,
-        planTemplate
+        PLAN_MODE_TEMPLATE
       );
       setTextForCurrentDraft(planText);
       setCursorPosition(planCursor);
@@ -1961,6 +1966,18 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       onCompactContext(compactFocus);
       return;
     }
+    const directSlashCommand = parseDirectSubmitSlashCommand(trimmed);
+    if (directSlashCommand) {
+      applySlashDirectiveSideEffects(directSlashCommand);
+      if (directSlashCommand.action === "prefill") {
+        setTextForCurrentDraft(directSlashCommand.text);
+        setCursorPosition(directSlashCommand.cursor);
+        setDismissedTriggerKey(null);
+        setMenuActiveIndex(0);
+        focusComposerAt(directSlashCommand.cursor, true);
+        return;
+      }
+    }
     const imageCount = attachments.filter((a) => Boolean(a.base64Data)).length;
     const fallbackText =
       quotes.length > 0 && attachments.length === 0
@@ -1975,134 +1992,13 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         transferredPreviewUrlsRef.current.add(attachment.previewUrl);
       }
     }
-    let submissionText = trimmed;
-    let submissionEffort = supportsEffort ? selectedEffort : undefined;
-    if (/^\/goal(?:\s+([\s\S]*))?$/i.test(trimmed)) {
-      const goalMatch = trimmed.match(/^\/goal(?:\s+([\s\S]*))?$/i);
-      const goalObjective = goalMatch?.[1]?.trim() ?? "";
-      const goalDirective = buildSlashDirectivePrompt("goal", goalObjective);
-      if (goalDirective.recommendedSwarmMode) {
-        onChangeSwarmMode?.(goalDirective.recommendedSwarmMode);
-      }
-      if (goalDirective.recommendedReasoningBoost) {
-        onChangeEffort?.("High");
-        if (supportsEffort) submissionEffort = "High";
-      }
-      if (goalDirective.recommendedAutoApprove) {
-        onChangeSandboxPolicy?.("auto");
-      }
-      if (!goalObjective) {
-        setTextForCurrentDraft(goalDirective.text);
-        setCursorPosition(goalDirective.cursor);
-        setDismissedTriggerKey(null);
-        setMenuActiveIndex(0);
-        focusComposerAt(goalDirective.cursor, true);
-        return;
-      }
-      submissionText = goalDirective.text;
-    } else if (/^\/browser(?:\s+([\s\S]*))?$/i.test(trimmed)) {
-      const browserMatch = trimmed.match(/^\/browser(?:\s+([\s\S]*))?$/i);
-      const browserTask = browserMatch?.[1]?.trim() ?? "";
-      const browserDirective = buildSlashDirectivePrompt("browser", browserTask);
-      if (browserDirective.recommendedSwarmMode) {
-        onChangeSwarmMode?.(browserDirective.recommendedSwarmMode);
-      }
-      if (!browserTask) {
-        setTextForCurrentDraft(browserDirective.text);
-        setCursorPosition(browserDirective.cursor);
-        setDismissedTriggerKey(null);
-        setMenuActiveIndex(0);
-        focusComposerAt(browserDirective.cursor, true);
-        return;
-      }
-      submissionText = browserDirective.text;
-    } else if (/^\/plan(?:\s+([\s\S]*))?$/i.test(trimmed)) {
-      const planMatch = trimmed.match(/^\/plan(?:\s+([\s\S]*))?$/i);
-      const planTask = planMatch?.[1]?.trim() ?? "";
-      onChangeSwarmMode?.("plan");
-      if (!planTask) {
-        const planTemplate =
-          "Create a step-by-step plan with checkpoints and wait for approval before executing:\n";
-        setTextForCurrentDraft(planTemplate);
-        setCursorPosition(planTemplate.length);
-        setDismissedTriggerKey(null);
-        setMenuActiveIndex(0);
-        focusComposerAt(planTemplate.length, true);
-        return;
-      }
-      submissionText = `Create a step-by-step plan with checkpoints and wait for approval before executing:\n${planTask}`;
-    } else if (/^\/grill-me(?:\s+([\s\S]*))?$/i.test(trimmed)) {
-      const grillMatch = trimmed.match(/^\/grill-me(?:\s+([\s\S]*))?$/i);
-      const grillTopic = grillMatch?.[1]?.trim() ?? "";
-      onChangeSwarmMode?.("plan");
-      const grillDirective = buildSlashDirectivePrompt("grill-me", grillTopic);
-      if (!grillTopic) {
-        setTextForCurrentDraft(grillDirective.text);
-        setCursorPosition(grillDirective.cursor);
-        setDismissedTriggerKey(null);
-        setMenuActiveIndex(0);
-        focusComposerAt(grillDirective.cursor, true);
-        return;
-      }
-      submissionText = grillDirective.text;
-    } else if (/^\/teamwork(?:\s+([\s\S]*))?$/i.test(trimmed)) {
-      const teamworkMatch = trimmed.match(/^\/teamwork(?:\s+([\s\S]*))?$/i);
-      const teamworkTask = teamworkMatch?.[1]?.trim() ?? "";
-      onChangeSwarmMode?.("swarm");
-      const teamworkDirective = buildSlashDirectivePrompt("teamwork", teamworkTask);
-      if (!teamworkTask) {
-        setTextForCurrentDraft(teamworkDirective.text);
-        setCursorPosition(teamworkDirective.cursor);
-        setDismissedTriggerKey(null);
-        setMenuActiveIndex(0);
-        focusComposerAt(teamworkDirective.cursor, true);
-        return;
-      }
-      submissionText = teamworkDirective.text;
-    } else if (/^\/learn(?:\s+([\s\S]*))?$/i.test(trimmed)) {
-      const learnMatch = trimmed.match(/^\/learn(?:\s+([\s\S]*))?$/i);
-      const learnLesson =
-        learnMatch?.[1]?.trim() ||
-        "Distill the key correction, pattern, or setup from this conversation into a reusable rule or skill proposal.";
-      submissionText = buildSlashDirectivePrompt("learn", learnLesson).text;
-    } else if (/^\/boost(?:\s+([\s\S]*))?$/i.test(trimmed)) {
-      const boostMatch = trimmed.match(/^\/boost(?:\s+([\s\S]*))?$/i);
-      const boostTask = boostMatch?.[1]?.trim() ?? "";
-      const boostDirective = buildSlashDirectivePrompt("boost", boostTask);
-      if (boostDirective.recommendedSwarmMode) {
-        onChangeSwarmMode?.(boostDirective.recommendedSwarmMode);
-      }
-      if (boostDirective.recommendedReasoningBoost) {
-        onChangeEffort?.("High");
-        if (supportsEffort) submissionEffort = "High";
-      }
-      if (!boostTask) {
-        setTextForCurrentDraft(boostDirective.text);
-        setCursorPosition(boostDirective.cursor);
-        setDismissedTriggerKey(null);
-        setMenuActiveIndex(0);
-        focusComposerAt(boostDirective.cursor, true);
-        return;
-      }
-      submissionText = boostDirective.text;
-    } else if (/^\/review(?:\s+([\s\S]*))?$/i.test(trimmed)) {
-      const reviewMatch = trimmed.match(/^\/review(?:\s+([\s\S]*))?$/i);
-      const reviewTarget = reviewMatch?.[1]?.trim() || "Review the recent changes in this session.";
-      const reviewDirective = buildSlashDirectivePrompt("review", reviewTarget);
-      if (reviewDirective.recommendedSwarmMode) {
-        onChangeSwarmMode?.(reviewDirective.recommendedSwarmMode);
-      }
-      submissionText = reviewDirective.text;
-    } else if (/^\/diff(?:\s+([\s\S]*))?$/i.test(trimmed)) {
-      const diffMatch = trimmed.match(/^\/diff(?:\s+([\s\S]*))?$/i);
-      const diffTarget =
-        diffMatch?.[1]?.trim() || "Inspect all recent file changes and patches in this session.";
-      const diffDirective = buildSlashDirectivePrompt("diff", diffTarget);
-      if (diffDirective.recommendedSwarmMode) {
-        onChangeSwarmMode?.(diffDirective.recommendedSwarmMode);
-      }
-      submissionText = diffDirective.text;
-    }
+    const submissionText = directSlashCommand?.text ?? trimmed;
+    // onChangeEffort only lands on the next render, so a boosting directive raises this send directly.
+    const submissionEffort = supportsEffort
+      ? directSlashCommand?.recommendedReasoningBoost
+        ? "High"
+        : selectedEffort
+      : undefined;
     const submit = queueing ? onQueueMessage! : onSendMessage;
     const didSend = submit(
       submissionText || fallbackText,

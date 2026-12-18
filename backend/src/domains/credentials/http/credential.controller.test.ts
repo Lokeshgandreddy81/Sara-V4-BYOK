@@ -129,7 +129,12 @@ test("Credential HTTP Controller: list, put, patch endpoint, and remove", async 
     const listRes1 = mockResponse();
     await listCredentials(reqBase, listRes1);
     assert.equal(listRes1.statusCode, 200);
-    assert.deepEqual(listRes1.body, { providers: [], unavailableProviders: [], baseUrls: {} });
+    assert.deepEqual(listRes1.body, {
+      providers: [],
+      unavailableProviders: [],
+      baseUrls: {},
+      connections: {},
+    });
 
     // 2. Put credential
     const putReq = {
@@ -156,6 +161,7 @@ test("Credential HTTP Controller: list, put, patch endpoint, and remove", async 
       providers: ["anthropic"],
       unavailableProviders: [],
       baseUrls: {},
+      connections: {},
     });
 
     // 4. Update endpoint successfully
@@ -251,7 +257,12 @@ test("Credential HTTP Controller: list, put, patch endpoint, and remove", async 
     // Verify it is gone
     const listRes3 = mockResponse();
     await listCredentials(reqBase, listRes3);
-    assert.deepEqual(listRes3.body, { providers: [], unavailableProviders: [], baseUrls: {} });
+    assert.deepEqual(listRes3.body, {
+      providers: [],
+      unavailableProviders: [],
+      baseUrls: {},
+      connections: {},
+    });
 
     // 8. Attestation and vault health query
     const attestRes = mockResponse();
@@ -601,6 +612,7 @@ test("listCredentials syncs saved endpoints but never returns API keys", async (
       providers: ["anthropic", "openai"],
       unavailableProviders: [],
       baseUrls: { openai: "https://gateway.example.com/v1" },
+      connections: {},
     });
     assert.doesNotMatch(JSON.stringify(res.body), /secret-value/);
   } finally {

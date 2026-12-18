@@ -241,9 +241,21 @@ export function verifyVaultHealth(): { healthy: boolean; latencyMs: number; erro
   }
 }
 
+/** How a provider credential was obtained, for display and endpoint rules. */
+export interface ProviderOAuthConnection {
+  method: "oauth_pkce" | "oauth_device";
+  connectedAt: number;
+  /** The provider's id for the signed-in account, shown to the user only. */
+  accountId?: string;
+}
+
 export interface ProviderCredential {
+  /** The bearer credential sent upstream: a pasted API key or one issued by an OAuth sign-in. */
   apiKey: string;
   baseUrl?: string;
+  /** Absent on every record written before OAuth sign-in existed, which means `api_key`. */
+  authKind?: "api_key" | "oauth";
+  oauth?: ProviderOAuthConnection;
 }
 
 /** Connector secrets share the vault table with provider keys under their own slot ids. */
@@ -336,13 +348,32 @@ function attemptDecrypt(
   }
 }
 
+function parseOAuthConnection(value: unknown): ProviderOAuthConnection | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const record = value as Record<string, unknown>;
+  const method = record["method"];
+  if (
+    (method !== "oauth_pkce" && method !== "oauth_device") ||
+    !Number.isFinite(record["connectedAt"])
+  ) {
+    return undefined;
+  }
+  return {
+    method,
+    connectedAt: record["connectedAt"] as number,
+    ...(typeof record["accountId"] === "string" ? { accountId: record["accountId"] } : {}),
+  };
+}
+
 function parseProviderCredential(value: unknown): ProviderCredential | null {
   if (!value || typeof value !== "object") return null;
   const record = value as Record<string, unknown>;
   if (typeof record["apiKey"] !== "string") return null;
+  const oauth = record["authKind"] === "oauth" ? parseOAuthConnection(record["oauth"]) : undefined;
   return {
     apiKey: record["apiKey"],
     ...(typeof record["baseUrl"] === "string" ? { baseUrl: record["baseUrl"] } : {}),
+    ...(oauth ? { authKind: "oauth" as const, oauth } : {}),
   };
 }
 
@@ -488,7 +519,8 @@ export async function updateProviderEndpoint(
 ): Promise<ProviderCredential | null> {
   const existing = await getProviderCredential(userId, provider);
   if (!existing) return null;
-  const updated: ProviderCredential = { apiKey: existing.apiKey, ...(baseUrl ? { baseUrl } : {}) };
+  const { baseUrl: _previous, ...kept } = existing;
+  const updated: ProviderCredential = { ...kept, ...(baseUrl ? { baseUrl } : {}) };
   await saveProviderCredential(userId, provider, updated);
   return updated;
 }

@@ -32,6 +32,7 @@ import {
   type UserMcpServer,
 } from "../application/connectorVault.js";
 import { CredentialDecryptionError } from "../application/credentialVault.js";
+import { appRedirectUri } from "./oauthRedirect.js";
 import {
   McpOAuthError,
   buildAuthorizeUrl,
@@ -230,35 +231,12 @@ export async function addMcpServer(req: Request, res: Response): Promise<void> {
   res.status(201).json({ name: slot.name, url: slot.url, toolCount });
 }
 
-/** The redirect target must be this app's exact Connectors OAuth return URL on the requesting origin. */
-function validRedirectUri(req: Request, redirectUri: string): string | null {
-  const origin = req.get("origin");
-  if (!origin) return null;
-  try {
-    const target = new URL(redirectUri);
-    const local = target.hostname === "localhost" || target.hostname === "127.0.0.1";
-    if (
-      target.origin !== origin ||
-      target.pathname + target.search !== MCP_OAUTH_RETURN_PATH ||
-      target.hash
-    ) {
-      return null;
-    }
-    if (target.protocol !== "https:" && !(local && process.env["NODE_ENV"] !== "production")) {
-      return null;
-    }
-    return target.toString();
-  } catch {
-    return null;
-  }
-}
-
 /** Starts OAuth sign-in: discovers the server's authorization server and returns its URL. */
 export async function startMcpOAuth(req: Request, res: Response): Promise<void> {
   const uid = requireUid(req, res);
   if (!uid) return;
   const body = req.body as McpOAuthStartRequest;
-  const redirectUri = validRedirectUri(req, body.redirectUri);
+  const redirectUri = appRedirectUri(req, body.redirectUri, MCP_OAUTH_RETURN_PATH);
   if (!redirectUri) {
     res.status(400).json({ error: "Sign-in must return to this app.", requestId: req.id });
     return;

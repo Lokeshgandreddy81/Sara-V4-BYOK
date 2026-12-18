@@ -12,10 +12,16 @@ import {
   DEFAULT_MODEL_ID,
   resolveLiveModelId,
   CURATED_MODEL_IDS,
+  PROVIDER_OAUTH_RETURN_PATH,
+  providerAuthMethods,
   type ProviderId,
 } from "../index.js";
 import modelsDevSnapshot from "./modelsDevCatalog.generated.json" with { type: "json" };
-import { CreateConversationRequestSchema } from "../schemas/index.js";
+import {
+  CreateConversationRequestSchema,
+  ProviderOAuthCompleteRequestSchema,
+  ProviderOAuthStartRequestSchema,
+} from "../schemas/index.js";
 
 test("PROVIDER_CATALOG: validates completeness and consistency across all provider IDs", () => {
   for (const id of PROVIDER_IDS) {
@@ -67,6 +73,47 @@ test("PROVIDER_CATALOG: account-specific endpoints are flagged instead of silent
       assert.equal(requiresBaseUrl, true, `${id} has a placeholder endpoint`);
     }
   }
+});
+
+test("providerAuthMethods: every provider takes an API key; only sanctioned sign-ins are listed", () => {
+  for (const id of PROVIDER_IDS) {
+    const methods = providerAuthMethods(id);
+    assert.equal(methods[0], "api_key", `${id} must keep the API-key flow first`);
+    assert.equal(new Set(methods).size, methods.length, `${id} lists a method twice`);
+  }
+  assert.deepEqual(providerAuthMethods("openrouter"), ["api_key", "oauth_pkce"]);
+  // Phase 1 enables no device flow and no consumer-subscription sign-in (see
+  // specs/subscription-oauth-connect/choices.md D-1 and D-2).
+  const signIns = PROVIDER_IDS.filter((id) => providerAuthMethods(id).length > 1);
+  assert.deepEqual(signIns, ["openrouter"]);
+  assert.equal(
+    PROVIDER_IDS.some((id) => providerAuthMethods(id).includes("oauth_device")),
+    false
+  );
+});
+
+test("provider OAuth request schemas bound their inputs and the return path targets Providers", () => {
+  assert.equal(PROVIDER_OAUTH_RETURN_PATH, "/chat?view=customize&category=Providers");
+  assert.equal(
+    ProviderOAuthStartRequestSchema.safeParse({ redirectUri: "https://sara.example/chat" }).success,
+    true
+  );
+  assert.equal(
+    ProviderOAuthStartRequestSchema.safeParse({ redirectUri: "not a url" }).success,
+    false
+  );
+  assert.equal(
+    ProviderOAuthCompleteRequestSchema.safeParse({ code: "c", state: "s" }).success,
+    true
+  );
+  assert.equal(
+    ProviderOAuthCompleteRequestSchema.safeParse({ code: "", state: "s" }).success,
+    false
+  );
+  assert.equal(
+    ProviderOAuthCompleteRequestSchema.safeParse({ code: "c", state: "x".repeat(8193) }).success,
+    false
+  );
 });
 
 test("model catalog IDs are unique and verified entries have complete model facts", () => {

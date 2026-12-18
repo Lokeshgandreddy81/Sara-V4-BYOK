@@ -1702,6 +1702,17 @@ export const InstalledPluginsRequestSchema = z.object({
     .refine((ids) => new Set(ids).size === ids.length, "Plugin IDs must be unique."),
 });
 
+/** Starts a provider's OAuth PKCE sign-in; the redirect must be this app's Providers return URL. */
+export const ProviderOAuthStartRequestSchema = z.object({
+  redirectUri: z.string().trim().url().max(2048),
+});
+
+/** Finishes a provider's OAuth PKCE sign-in with the code and the sealed state it returned. */
+export const ProviderOAuthCompleteRequestSchema = z.object({
+  code: z.string().trim().min(1).max(4096),
+  state: z.string().trim().min(1).max(8192),
+});
+
 export const ProviderEndpointRequestSchema = z.object({
   provider: z.enum(PROVIDER_IDS),
   /** Required to move a saved key to a new endpoint; must match the saved key. */
@@ -1935,6 +1946,8 @@ export type ReplaceProjectsRequest = z.infer<typeof ReplaceProjectsRequestSchema
 export type ImportProjectsRequest = z.infer<typeof ImportProjectsRequestSchema>;
 export type ProviderCredentialRequest = z.infer<typeof ProviderCredentialRequestSchema>;
 export type ProviderEndpointRequest = z.infer<typeof ProviderEndpointRequestSchema>;
+export type ProviderOAuthStartRequest = z.infer<typeof ProviderOAuthStartRequestSchema>;
+export type ProviderOAuthCompleteRequest = z.infer<typeof ProviderOAuthCompleteRequestSchema>;
 export type WebSearchConnectorRequest = z.infer<typeof WebSearchConnectorRequestSchema>;
 export type McpServerRequest = z.infer<typeof McpServerRequestSchema>;
 export type McpOAuthStartRequest = z.infer<typeof McpOAuthStartRequestSchema>;
