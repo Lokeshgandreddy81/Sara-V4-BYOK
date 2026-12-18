@@ -5,6 +5,7 @@ import {
   CLIENT_METADATA_PATH,
   buildAuthorizeUrl,
   clientMetadataDocument,
+  discoverMcpOAuth,
   exchangeMcpOAuthCode,
   metadataDocumentClientId,
   openOAuthState,
@@ -118,6 +119,33 @@ test("metadataDocumentClientId caches verified metadata documents per fetcher wi
   assert.equal(second, first);
   assert.equal(afterExpiry, first);
   assert.equal(fetches, 2);
+});
+
+test("OAuth metadata reads stop and cancel when a response exceeds the size limit", async () => {
+  let cancelled = 0;
+  let maxChunksRead = 0;
+  const fetchImpl = async (_url: string, init: RequestInit) => {
+    if (init.method === "POST") return new Response(null, { status: 401 });
+    let chunksRead = 0;
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        chunksRead += 1;
+        maxChunksRead = Math.max(maxChunksRead, chunksRead);
+        controller.enqueue(new Uint8Array(64 * 1024));
+      },
+      cancel() {
+        cancelled += 1;
+      },
+    });
+    return new Response(body, { status: 200 });
+  };
+
+  await assert.rejects(
+    discoverMcpOAuth("https://mcp.example.com/mcp", fetchImpl),
+    /doesn't publish OAuth sign-in details/
+  );
+  assert.ok(cancelled > 0, "oversized response bodies are cancelled");
+  assert.ok(maxChunksRead <= 6, `read only enough chunks to cross the limit: ${maxChunksRead}`);
 });
 
 test("openOAuthState rejects states with missing required fields or non-HTTPS token endpoints", () => {

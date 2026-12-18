@@ -72,15 +72,30 @@ function httpsUrl(raw: unknown, what: string): string {
 }
 
 async function readJson(res: Response): Promise<Record<string, unknown> | null> {
-  const text = await res.text();
-  if (text.length > MAX_JSON_BYTES) return null;
+  if (!res.body) return null;
+  const reader = res.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
   try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_JSON_BYTES) {
+        await reader.cancel().catch(() => undefined);
+        return null;
+      }
+      chunks.push(value);
+    }
+    const text = Buffer.concat(chunks, totalBytes).toString("utf8");
     const parsed = JSON.parse(text) as unknown;
     return parsed && typeof parsed === "object" && !Array.isArray(parsed)
       ? (parsed as Record<string, unknown>)
       : null;
   } catch {
     return null;
+  } finally {
+    reader.releaseLock();
   }
 }
 
