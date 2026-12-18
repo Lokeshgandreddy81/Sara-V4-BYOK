@@ -154,11 +154,17 @@ export const FLASHCARD_FILE_INSTRUCTIONS = composeGenerationInstructions(
 
 export function composeFlashcardSessionSystemPrompt(topic?: string): string {
   const topicDirective = topic?.trim()
-    ? `Active flashcards topic: "${topic.trim()}". Use generate_flashcards to create or add focused fact-recall cards for this topic, and use review_flashcard when the learner submits a 1-4 FSRS rating (1=Again, 2=Hard, 3=Good, 4=Easy).`
-    : "Use generate_flashcards to create focused fact-recall flashcards from the conversation or user-provided material, and use review_flashcard when the learner submits a 1-4 FSRS rating (1=Again, 2=Hard, 3=Good, 4=Easy).";
+    ? `Active flashcards topic: "${topic.trim()}".
+- If attached files, PDFs, or pasted notes are present in the conversation, extract atomic facts strictly from that supplied source material.
+- Otherwise, when the learner asks for flashcards on a topic without attaching a file, call \`lookup_roadmap_node\` first if relevant to anchor the concept, then generate accurate, focused fact-recall cards on "${topic.trim()}" using \`generate_flashcards\` (never refuse just because no Markdown file was pasted).
+- Use \`review_flashcard\` when the learner submits a 1-4 FSRS rating (1=Again, 2=Hard, 3=Good, 4=Easy).`
+    : `If attached files, PDFs, or pasted notes are present in the conversation, extract atomic facts from that supplied material. Otherwise, if the learner names a topic, call \`lookup_roadmap_node\` if relevant and use \`generate_flashcards\` to create accurate, focused fact-recall flashcards on that topic. Use \`review_flashcard\` when the learner submits a 1-4 FSRS rating (1=Again, 2=Hard, 3=Good, 4=Easy).`;
 
   return composeGenerationInstructions(
-    [FLASHCARD_FILE_SOURCE_INSTRUCTIONS, topicDirective].join("\n\n")
+    [
+      "Generate atomic fact-recall flashcards for LearnHarness. Each fact needs a concise name and one self-contained atomic statement.",
+      topicDirective,
+    ].join("\n\n")
   );
 }
 

@@ -27,6 +27,7 @@ export const CodingChallengeSession: React.FC<CodingChallengeSessionProps> = ({
   const [challenge, setChallenge] = useState(initialChallenge);
   const [grade, setGrade] = useState<CodingGradeResult | null>(initialGrade);
   const [submitting, setSubmitting] = useState(false);
+  const [revealing, setRevealing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const fail = (failure: unknown, fallback: string) =>
@@ -37,7 +38,7 @@ export const CodingChallengeSession: React.FC<CodingChallengeSessionProps> = ({
       <CodingChallengeCard
         challenge={challenge}
         grade={grade}
-        isSubmitting={submitting}
+        isSubmitting={submitting || revealing}
         onSubmitCode={(code) => {
           setSubmitting(true);
           setError(null);
@@ -51,10 +52,13 @@ export const CodingChallengeSession: React.FC<CodingChallengeSessionProps> = ({
             .finally(() => setSubmitting(false));
         }}
         onRequestRevealSolution={() => {
+          if (revealing) return;
+          setRevealing(true);
           setError(null);
           onReveal(challenge.id)
             .then((response) => setChallenge(response.challenge))
-            .catch((failure: unknown) => fail(failure, "Could not reveal the solution."));
+            .catch((failure: unknown) => fail(failure, "Could not reveal the solution."))
+            .finally(() => setRevealing(false));
         }}
       />
       {error && (

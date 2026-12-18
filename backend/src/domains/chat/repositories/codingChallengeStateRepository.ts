@@ -15,15 +15,37 @@ interface StateRow {
  */
 export class CodingChallengeStateRepository {
   private readonly db: DatabaseClient;
+  private tableReady: Promise<void> | null = null;
 
   constructor(db?: DatabaseClient | BetterSqliteDatabase) {
     this.db = asDatabaseClient(db);
+  }
+
+  private ensureTable(): Promise<void> {
+    if (!this.tableReady) {
+      this.tableReady = this.db
+        .run(
+          `CREATE TABLE IF NOT EXISTS coding_challenge_sessions (
+            user_id TEXT NOT NULL,
+            conversation_id TEXT NOT NULL,
+            state_json TEXT NOT NULL,
+            updated_at BIGINT NOT NULL,
+            PRIMARY KEY (user_id, conversation_id)
+          )`
+        )
+        .then(() => undefined)
+        .catch(() => {
+          this.tableReady = null;
+        });
+    }
+    return this.tableReady;
   }
 
   async get(
     userId: string,
     conversationId: string
   ): Promise<CodingChallengeConversationSnapshot | null> {
+    await this.ensureTable();
     const row = await this.db.get<StateRow>(
       `SELECT state_json FROM coding_challenge_sessions WHERE user_id = ? AND conversation_id = ?`,
       [userId, conversationId]
@@ -47,6 +69,7 @@ export class CodingChallengeStateRepository {
   }
 
   async save(userId: string, snapshot: CodingChallengeConversationSnapshot): Promise<void> {
+    await this.ensureTable();
     await this.db.run(
       `INSERT INTO coding_challenge_sessions(user_id, conversation_id, state_json, updated_at)
        VALUES (?, ?, ?, ?)

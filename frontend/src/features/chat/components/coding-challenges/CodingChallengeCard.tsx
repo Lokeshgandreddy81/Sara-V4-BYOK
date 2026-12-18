@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   CheckCircle2,
   ChevronDown,
@@ -90,6 +90,13 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
   const hints = challenge.hints ?? [];
   const totalHints = hints.length;
   const solutionAllowed = canRevealReferenceSolution(challenge, grade);
+  const prevSolutionAllowedRef = useRef<boolean>(solutionAllowed);
+  useEffect(() => {
+    if (!prevSolutionAllowedRef.current && solutionAllowed) {
+      setSolutionOpen(true);
+    }
+    prevSolutionAllowedRef.current = solutionAllowed;
+  }, [solutionAllowed]);
   const displayedSolution = resolveDisplayedSolution(challenge, grade);
   const testResult = grade?.testResult ?? null;
   const resultBadge = testResult ? getCodingResultBadge(testResult) : null;
