@@ -26,3 +26,21 @@
 - **Decision:** Query Perplexity's documented `/v1/models` Agent API path. Treat listed IDs as Agent API discovery only; do not add them as Sara chat choices from the list alone. The existing per-model response test checks compatibility with Sara's chat-completions route.
 - **Rationale:** The current Perplexity adapter uses the chat-completions route, while the model list describes the Agent API.
 - **Owner:** Coordinator, implemented by T3 provider audit worker
+
+## 2026-12-18 — Replacing a connector's own OAuth app
+
+- **Decision:** Keep an explicit “Change app” action for connected catalog connectors that require a user-owned OAuth client. Open the existing OAuth client form and submit the replacement credentials through the existing start flow; replace the saved connector only after OAuth completes successfully.
+- **Rationale:** The start endpoint intentionally reuses the saved OAuth client for normal reconnects, so reconnect alone cannot switch apps. The previous browser coverage documented a user-visible replacement flow that had disappeared from the current component.
+- **Owner:** Coordinator (T5)
+
+## 2026-12-18 — Reworking required repository gates
+
+- **Decision:** Clear the pre-existing global Prettier and React hook lint errors before closing T4, using the smallest file-scoped changes and separate write scopes.
+- **Rationale:** The repository workflow classifies a required gate failure as blocking. Formatting is isolated to the 11 failing files outside T6b; the remaining roadmap component receives only hook-order and necessary formatting changes.
+- **Owner:** Coordinator (T6a/T6b)
+
+## 2026-12-18 — Retired providers in team presets
+
+- **Decision:** Use the active-provider list for new team-preset provider choices. Preserve a retired provider on a loaded legacy preset only for display; mark it as retired and reject saving until the user selects an active provider or inherits the run provider.
+- **Rationale:** The backend already rejects GitHub Models chat routes after retirement. Team presets were a separate provider selector that could still author a custom route to that retired provider.
+- **Owner:** Coordinator, implemented by T7 provider audit worker
