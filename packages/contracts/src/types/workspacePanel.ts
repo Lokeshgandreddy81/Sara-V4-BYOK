@@ -1,9 +1,20 @@
 export type WorkspacePanelKind =
-  "roadmap_diff" | "lab_dock" | "document" | "artifact" | "connector_feed";
+  | "roadmap_diff"
+  | "lab_dock"
+  | "document"
+  | "artifact"
+  | "connector_feed"
+  | "roadmap_block"
+  | "benchmark_board";
 
 export type WorkspaceLabDockMode = "coding" | "debug" | "sql" | "draw";
 
 export type WorkspaceArtifactFormat = "mermaid" | "html" | "composite";
+
+export type KnowledgeBlockPlacement = "inline" | "panel";
+
+export type BenchmarkBoardView =
+  "overview" | "leaderboard" | "coding_agents" | "comparator" | "evaluation";
 
 export interface RoadmapDiffNodeSummary {
   id: string;
@@ -66,9 +77,32 @@ export interface ConnectorFeedWorkspacePanelPayload {
   items: ConnectorFeedItem[];
 }
 
+export interface RoadmapBlockWorkspacePanelPayload {
+  kind: "roadmap_block";
+  roadmapId: string;
+  sectionQuery?: string | undefined;
+  nodeIds?: string[] | undefined;
+  title: string;
+  placement: KnowledgeBlockPlacement;
+}
+
+export interface BenchmarkBoardWorkspacePanelPayload {
+  kind: "benchmark_board";
+  view: BenchmarkBoardView;
+  evaluationId?: string | undefined;
+  modelIds?: string[] | undefined;
+  title: string;
+  placement: KnowledgeBlockPlacement;
+}
+
+export type KnowledgeBlockPayload =
+  RoadmapBlockWorkspacePanelPayload | BenchmarkBoardWorkspacePanelPayload;
+
 export type WorkspacePanelPayload =
   | RoadmapDiffWorkspacePanelPayload
   | LabDockWorkspacePanelPayload
   | DocumentWorkspacePanelPayload
   | ArtifactWorkspacePanelPayload
-  | ConnectorFeedWorkspacePanelPayload;
+  | ConnectorFeedWorkspacePanelPayload
+  | RoadmapBlockWorkspacePanelPayload
+  | BenchmarkBoardWorkspacePanelPayload;

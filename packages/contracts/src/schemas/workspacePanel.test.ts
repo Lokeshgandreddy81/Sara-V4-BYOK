@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ConversationMessageMetadataSchema, WorkspacePanelPayloadSchema } from "./index.js";
+import {
+  ConversationMessageMetadataSchema,
+  KnowledgeBlockPayloadSchema,
+  WorkspacePanelPayloadSchema,
+} from "./index.js";
 
 describe("WorkspacePanelPayloadSchema", () => {
   it("validates roadmap_diff payloads with optional diff nodes", () => {
@@ -92,5 +96,65 @@ describe("WorkspacePanelPayloadSchema", () => {
       },
     });
     assert.equal(parsed.success, true);
+  });
+
+  it("validates roadmap_block payloads and rejects unknown keys", () => {
+    const ok = KnowledgeBlockPayloadSchema.safeParse({
+      kind: "roadmap_block",
+      roadmapId: "machine-learning",
+      sectionQuery: "Linear Algebra",
+      nodeIds: ["vectors", "matrices"],
+      title: "Linear Algebra — Machine Learning",
+      placement: "inline",
+    });
+    assert.equal(ok.success, true);
+
+    const extraKey = WorkspacePanelPayloadSchema.safeParse({
+      kind: "roadmap_block",
+      roadmapId: "machine-learning",
+      title: "Linear Algebra",
+      placement: "panel",
+      unexpected: true,
+    });
+    assert.equal(extraKey.success, false);
+  });
+
+  it("validates benchmark_board payloads across all views and rejects unknown keys", () => {
+    for (const view of [
+      "overview",
+      "leaderboard",
+      "coding_agents",
+      "comparator",
+      "evaluation",
+    ] as const) {
+      const ok = KnowledgeBlockPayloadSchema.safeParse({
+        kind: "benchmark_board",
+        view,
+        ...(view === "evaluation" ? { evaluationId: "swe-bench-verified" } : {}),
+        ...(view === "comparator" ? { modelIds: ["claude-sonnet-4-5", "gpt-5"] } : {}),
+        title: `Benchmark (${view})`,
+        placement: view === "evaluation" ? "inline" : "panel",
+      });
+      assert.equal(ok.success, true);
+    }
+
+    const extraKey = WorkspacePanelPayloadSchema.safeParse({
+      kind: "benchmark_board",
+      view: "overview",
+      title: "Sara Analysis",
+      placement: "panel",
+      extra: 123,
+    });
+    assert.equal(extraKey.success, false);
+
+    const inMeta = ConversationMessageMetadataSchema.safeParse({
+      workspacePanel: {
+        kind: "benchmark_board",
+        view: "overview",
+        title: "Sara Analysis Intelligence Index",
+        placement: "panel",
+      },
+    });
+    assert.equal(inMeta.success, true);
   });
 });

@@ -24,6 +24,16 @@ export const WorkspaceLabDockModeSchema = z.enum(["coding", "debug", "sql", "dra
 
 export const WorkspaceArtifactFormatSchema = z.enum(["mermaid", "html", "composite"]);
 
+export const KnowledgeBlockPlacementSchema = z.enum(["inline", "panel"]);
+
+export const BenchmarkBoardViewSchema = z.enum([
+  "overview",
+  "leaderboard",
+  "coding_agents",
+  "comparator",
+  "evaluation",
+]);
+
 export const RoadmapDiffNodeSummarySchema = z
   .object({
     id: z.string().trim().min(1).max(200),
@@ -99,10 +109,39 @@ export const ConnectorFeedWorkspacePanelPayloadSchema = z
   })
   .strict();
 
+export const RoadmapBlockWorkspacePanelPayloadSchema = z
+  .object({
+    kind: z.literal("roadmap_block"),
+    roadmapId: z.string().trim().min(1).max(120),
+    sectionQuery: z.string().trim().min(1).max(300).optional(),
+    nodeIds: z.array(z.string().trim().min(1).max(200)).max(200).optional(),
+    title: z.string().trim().min(1).max(300),
+    placement: KnowledgeBlockPlacementSchema,
+  })
+  .strict();
+
+export const BenchmarkBoardWorkspacePanelPayloadSchema = z
+  .object({
+    kind: z.literal("benchmark_board"),
+    view: BenchmarkBoardViewSchema,
+    evaluationId: z.string().trim().min(1).max(160).optional(),
+    modelIds: z.array(z.string().trim().min(1).max(200)).max(50).optional(),
+    title: z.string().trim().min(1).max(300),
+    placement: KnowledgeBlockPlacementSchema,
+  })
+  .strict();
+
+export const KnowledgeBlockPayloadSchema = z.discriminatedUnion("kind", [
+  RoadmapBlockWorkspacePanelPayloadSchema,
+  BenchmarkBoardWorkspacePanelPayloadSchema,
+]);
+
 export const WorkspacePanelPayloadSchema = z.discriminatedUnion("kind", [
   RoadmapDiffWorkspacePanelPayloadSchema,
   LabDockWorkspacePanelPayloadSchema,
   DocumentWorkspacePanelPayloadSchema,
   ArtifactWorkspacePanelPayloadSchema,
   ConnectorFeedWorkspacePanelPayloadSchema,
+  RoadmapBlockWorkspacePanelPayloadSchema,
+  BenchmarkBoardWorkspacePanelPayloadSchema,
 ]);
