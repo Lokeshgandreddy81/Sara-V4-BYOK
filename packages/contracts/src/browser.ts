@@ -15,6 +15,7 @@ export * from "./types/sideChat.js";
 export * from "./types/debugLab.js";
 export * from "./types/teachback.js";
 export * from "./types/sqlLab.js";
+export * from "./types/workspacePanel.js";
 export * from "./schemas/index.js";
 export * from "./utils/chapterSorting.js";
 export * from "./utils/compositePresentation.js";

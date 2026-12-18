@@ -22,6 +22,7 @@ import { SideChatMetadataSchema } from "./sideChat.js";
 import { DebugLabMetadataSchema } from "./debugLab.js";
 import { TeachbackMetadataSchema } from "./teachback.js";
 import { SqlLabMetadataSchema } from "./sqlLab.js";
+import { WorkspacePanelPayloadSchema } from "./workspacePanel.js";
 export * from "./intelligentUi.js";
 export * from "./chapterExtraction.js";
 export * from "./chapterCorrections.js";
@@ -37,6 +38,7 @@ export * from "./sideChat.js";
 export * from "./debugLab.js";
 export * from "./teachback.js";
 export * from "./sqlLab.js";
+export * from "./workspacePanel.js";
 
 export const PhotoInputSchema = z
   .object({
@@ -1410,6 +1412,7 @@ export const ConversationMessageMetadataSchema = z.object({
   debug: DebugLabMetadataSchema.optional(),
   teachback: TeachbackMetadataSchema.optional(),
   sql: SqlLabMetadataSchema.optional(),
+  workspacePanel: WorkspacePanelPayloadSchema.optional(),
   sources: z
     .array(
       z.object({
