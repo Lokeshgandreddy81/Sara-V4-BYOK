@@ -4,19 +4,14 @@ import {
   isExplicitPracticeAdvanceMessage,
   parseCodingSlashCommand,
   parseFlashcardsSlashCommand,
-  parseNotesSlashCommand,
-  parseSideSlashCommand,
   parseTeachingPracticeSlashCommand,
   resolveCodingTurn,
   resolveFlashcardsTurn,
-  resolveDrawTurn,
-  resolveNotesTurn,
   resolveSideTurn,
   resolveTeachingPracticeTurn,
 } from "./slashCommands.js";
 import { CodingChallengeStore } from "./codingChallengesTools.js";
 import { FlashcardsStore } from "./flashcardsStore.js";
-import { SessionNotesStore } from "./sessionNotesStore.js";
 import { TeachingPracticeSessionStore } from "./teachingPracticeState.js";
 import { executeTeachingPracticeTool } from "./teachingPracticeTools.js";
 
@@ -306,94 +301,16 @@ describe("slashCommands & teaching/practice/flashcards turn resolution", () => {
     assert.equal(followUp.metadata?.totalCount, 1);
     assert.equal(followUp.metadata?.solutionRevealed, false);
   });
-
-  it("parses /notes and resolves notes turn without activating teaching/practice, flashcards, or coding", async () => {
-    assert.deepEqual(parseNotesSlashCommand("/notes Raft Consensus"), {
-      command: "notes",
-      topic: "Raft Consensus",
-    });
-    assert.deepEqual(parseNotesSlashCommand("  /NOTES  "), {
-      command: "notes",
-    });
-    assert.equal(parseNotesSlashCommand("/notes-extra topic"), null);
-    assert.equal(parseNotesSlashCommand("take /notes later"), null);
-
-    const notesStore = new SessionNotesStore();
-    const codingStore = new CodingChallengeStore();
-    const fcStore = new FlashcardsStore();
-    const tpStore = new TeachingPracticeSessionStore(() => 600);
-
-    const notesTurn = resolveNotesTurn({
-      conversationId: "conv-notes-1",
-      latestUserMessage: "/notes Raft Consensus",
-      store: notesStore,
-    });
-    assert.equal(notesTurn.active, true);
-    assert.equal(notesTurn.metadata?.mode, "notes");
-    assert.equal(notesTurn.metadata?.topic, "Raft Consensus");
-    assert.deepEqual(
-      notesTurn.tools.map((t) => t.name),
-      ["upsert_session_note", "append_note_highlight"]
-    );
-    assert.ok(notesTurn.systemPrompt?.includes("Raft Consensus"));
-
-    assert.equal(
-      resolveTeachingPracticeTurn({
-        conversationId: "conv-notes-1",
-        latestUserMessage: "/notes Raft Consensus",
-        requestedMode: "notes",
-        store: tpStore,
-      }).active,
-      false
-    );
-    assert.equal(
-      resolveFlashcardsTurn({
-        conversationId: "conv-notes-1",
-        latestUserMessage: "/notes Raft Consensus",
-        requestedMode: "notes",
-        store: fcStore,
-      }).active,
-      false
-    );
-    assert.equal(
-      resolveCodingTurn({
-        conversationId: "conv-notes-1",
-        latestUserMessage: "/notes Raft Consensus",
-        requestedMode: "notes",
-        store: codingStore,
-      }).active,
-      false
-    );
-
-    const saved = await notesStore.upsertNote("conv-notes-1", {
-      title: "Raft Consensus",
-      content: "# Raft\n\n## Leader Election\n\nRandomized election timeouts.",
-      topic: "Raft Consensus",
-      highlights: [{ text: "Only one leader per term", label: "invariant" }],
-    });
-    assert.equal(saved.status, "saved");
-
-    const followUp = resolveNotesTurn({
-      conversationId: "conv-notes-1",
-      latestUserMessage: "Add a note about log replication",
-      requestedMode: "notes",
-      store: notesStore,
-    });
-    assert.equal(followUp.active, true);
-    assert.equal(followUp.metadata?.title, "Raft Consensus");
-    assert.equal(followUp.metadata?.highlightCount, 1);
-    assert.equal(followUp.metadata?.sectionCount, 2);
-  });
 });
 
-describe("/side slash command integration & isolation", () => {
-  it("parses /side [question] slash commands", () => {
-    const parsed = parseSideSlashCommand("/side Why does this recurrence run in O(n)?");
-    assert.ok(parsed);
-    assert.equal(parsed.command, "side");
-    assert.equal(parsed.mode, "side");
-    assert.equal(parsed.question, "Why does this recurrence run in O(n)?");
-    assert.equal(parseSideSlashCommand("Regular message"), null);
+describe("/side pane integration & isolation", () => {
+  it("activates only on explicit requestedMode === 'side' (not inline /side text)", () => {
+    const inlineAttempt = resolveSideTurn({
+      conversationId: "conv-inline-side",
+      latestUserMessage: "/side Why does this recurrence run in O(n)?",
+    });
+    assert.equal(inlineAttempt.active, false);
+    assert.deepEqual(inlineAttempt.modelTurns, []);
   });
 
   it("preserves active /teaching and /practice state without mutating store", () => {
@@ -411,11 +328,12 @@ describe("/side slash command integration & isolation", () => {
     const beforeSnapshot = structuredClone(tpStore.get(convId));
     assert.ok(beforeSnapshot);
 
-    // Ensure every other pipeline resolver stays inactive when /side is invoked
+    // Ensure every other pipeline resolver stays inactive when side pane mode is requested
     assert.equal(
       resolveTeachingPracticeTurn({
         conversationId: convId,
-        latestUserMessage: "/side What is a subproblem?",
+        latestUserMessage: "What is a subproblem?",
+        requestedMode: "side",
         store: tpStore,
       }).active,
       false
@@ -423,35 +341,24 @@ describe("/side slash command integration & isolation", () => {
     assert.equal(
       resolveFlashcardsTurn({
         conversationId: convId,
-        latestUserMessage: "/side What is a subproblem?",
+        latestUserMessage: "What is a subproblem?",
+        requestedMode: "side",
       }).active,
       false
     );
     assert.equal(
       resolveCodingTurn({
         conversationId: convId,
-        latestUserMessage: "/side What is a subproblem?",
-      }).active,
-      false
-    );
-    assert.equal(
-      resolveNotesTurn({
-        conversationId: convId,
-        latestUserMessage: "/side What is a subproblem?",
-      }).active,
-      false
-    );
-    assert.equal(
-      resolveDrawTurn({
-        conversationId: convId,
-        latestUserMessage: "/side What is a subproblem?",
+        latestUserMessage: "What is a subproblem?",
+        requestedMode: "side",
       }).active,
       false
     );
 
     const sideTurn = resolveSideTurn({
       conversationId: convId,
-      latestUserMessage: "/side What does overlapping subproblem mean?",
+      latestUserMessage: "What does overlapping subproblem mean?",
+      requestedMode: "side",
       originMode: "practice",
       history: [
         { role: "assistant", content: "Solve coin change. modelSolution: dp[i] = min(...)" },

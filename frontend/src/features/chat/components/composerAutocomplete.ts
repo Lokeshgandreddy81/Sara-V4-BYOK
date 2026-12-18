@@ -43,6 +43,7 @@ export type ComposerSlashCommandId =
   | "schedule"
   | "teaching"
   | "practice"
+  | "diagnose"
   | "flashcards"
   | "coding"
   | "notes"
@@ -492,6 +493,13 @@ export function buildSlashCommands(options: BuildSlashCommandsOptions): Composer
       label: "practice",
       description: "Start a deliberate practice session with committed solutions.",
       keywords: ["drill", "problem", "exercise", "retrieval", "test"],
+    },
+    {
+      id: "diagnose",
+      command: "/diagnose",
+      label: "diagnose",
+      description: "Check your readiness for a roadmap topic, then learn from the exact gap.",
+      keywords: ["readiness", "ready", "roadmap", "prerequisite", "gap", "skip", "assess"],
     },
     {
       id: "flashcards",

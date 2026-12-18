@@ -261,7 +261,9 @@ interface ChatInputProps {
   onExitNotesMode?: (() => void) | undefined;
   onExitDrawMode?: (() => void) | undefined;
   onSelectTeachingPracticeMode?:
-    | ((mode: "teaching" | "practice" | "flashcards" | "coding" | "notes" | "draw") => void)
+    | ((
+        mode: "teaching" | "practice" | "diagnose" | "flashcards" | "coding" | "notes" | "draw"
+      ) => void)
     | undefined;
 }
 
@@ -1569,6 +1571,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     if (
       command.id === "teaching" ||
       command.id === "practice" ||
+      command.id === "diagnose" ||
       command.id === "flashcards" ||
       command.id === "coding" ||
       command.id === "notes" ||

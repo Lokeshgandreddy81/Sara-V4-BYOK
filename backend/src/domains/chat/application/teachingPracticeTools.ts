@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import {
   ConcludeInputSchema,
+  DiagnoseVerdictInputSchema,
   ExplainInputSchema,
   PlanInitInputSchema,
   ProbeDoneInputSchema,
@@ -40,6 +41,7 @@ export const TEACHING_PRACTICE_TOOL_NAMES_BY_AGENT: Readonly<
   prober: ["probe", "recall", "probe_done"] as const,
   teacher: ["plan_init", "quiz", "explain"] as const,
   practice: ["problem", "conclude"] as const,
+  diagnoser: ["probe", "recall", "diagnose_verdict"] as const,
 });
 
 const ALL_TOOL_NAME_SET = new Set<string>([
@@ -51,6 +53,7 @@ const ALL_TOOL_NAME_SET = new Set<string>([
   "explain",
   "problem",
   "conclude",
+  "diagnose_verdict",
 ]);
 
 export function isTeachingPracticeToolName(name: string): name is TeachingPracticeToolName {
@@ -492,6 +495,34 @@ const TOOL_DEFINITIONS: Record<TeachingPracticeToolName, TeachingPracticeAnthrop
         required: ["outcome", "verdict", "rung", "missClass", "retest"],
       },
     },
+    diagnose_verdict: {
+      name: "diagnose_verdict",
+      description:
+        "End the /diagnose probe with a readiness verdict and hand off to teaching from the gap. Only valid once at least 2 diagnostic questions are answered and none is open. Calling it ends your turn; teaching starts immediately after.",
+      input_schema: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          verified: {
+            type: "array",
+            items: { type: "string" },
+            maxItems: 12,
+            description:
+              "Prerequisites/concepts the learner demonstrated (skip these). Empty when nothing was verified.",
+          },
+          gap: {
+            type: "string",
+            description: "The single most important missing prerequisite or sub-concept.",
+          },
+          nextStep: {
+            type: "string",
+            description:
+              "Where teaching starts: the gap, anchored in the roadmap node's stage and what it unlocks next.",
+          },
+        },
+        required: ["verified", "gap", "nextStep"],
+      },
+    },
   };
 
 /**
@@ -499,6 +530,7 @@ const TOOL_DEFINITIONS: Record<TeachingPracticeToolName, TeachingPracticeAnthrop
  * - `prober` -> probe, recall, probe_done
  * - `teacher` -> plan_init, quiz, explain
  * - `practice` -> problem, conclude
+ * - `diagnoser` -> probe, recall, diagnose_verdict (plus `lookup_roadmap_node`, added by the turn)
  */
 export function getTeachingPracticeToolDefinitions(
   agent: PromptAgent
@@ -638,6 +670,17 @@ export function executeTeachingPracticeTool(
     };
   }
 
+  /** /diagnose spends one of its question budget per probe/recall; refused once spent or before grounding. */
+  const reserveDiagnosticQuestionIfDiagnosing = (
+    tool: "probe" | "recall"
+  ): TeachingPracticeToolResult | null => {
+    if (activeAgent !== "diagnoser") return null;
+    const reserved = store.reserveDiagnosticQuestion(params.conversationId);
+    if (reserved.ok) return null;
+    const error = reserved.error ?? "Could not pose a diagnostic question.";
+    return { ok: false, tool, text: error, error };
+  };
+
   switch (params.toolName) {
     case "probe": {
       const parsed = ProbeInputSchema.safeParse(preprocessQuizLikeInput(params.input, false));
@@ -650,6 +693,8 @@ export function executeTeachingPracticeTool(
           error: err,
         };
       }
+      const refusal = reserveDiagnosticQuestionIfDiagnosing("probe");
+      if (refusal) return refusal;
       const id = makeCardId("probe");
       const card: QuizCardPayload = {
         kind: "probe",
@@ -688,6 +733,8 @@ export function executeTeachingPracticeTool(
           error: err,
         };
       }
+      const refusal = reserveDiagnosticQuestionIfDiagnosing("recall");
+      if (refusal) return refusal;
       const id = makeCardId("recall");
       const card: ExplainCardPayload = {
         kind: "recall",
@@ -965,6 +1012,31 @@ export function executeTeachingPracticeTool(
           card,
           concludePaused: true,
         },
+      };
+    }
+
+    case "diagnose_verdict": {
+      const parsed = DiagnoseVerdictInputSchema.safeParse(params.input);
+      if (!parsed.success) {
+        const err = formatZodIssues(parsed.error.issues);
+        return {
+          ok: false,
+          tool: "diagnose_verdict",
+          text: `Invalid diagnose_verdict input: ${err}`,
+          error: err,
+        };
+      }
+      const transition = store.recordReadinessVerdict(params.conversationId, parsed.data);
+      if (!transition.ok) {
+        const error = transition.error ?? "Could not record the readiness verdict.";
+        return { ok: false, tool: "diagnose_verdict", text: error, error };
+      }
+      return {
+        ok: true,
+        tool: "diagnose_verdict",
+        terminateTurn: true,
+        text: "Readiness verdict recorded. Handing off to teaching from the gap.",
+        details: { phase: "teacher", verdict: parsed.data },
       };
     }
   }

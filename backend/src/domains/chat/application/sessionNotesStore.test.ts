@@ -4,7 +4,6 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { FileNoteStorage, SessionNotesStore } from "./sessionNotesStore.js";
-import { executeSessionNotesTool, getSessionNotesToolDefinitions } from "./sessionNotesTools.js";
 
 test("FileNoteStorage enforces atomic writes, SHA-256 revision conflicts, idempotent retries, and symlink safety", async () => {
   const dir = await mkdtemp(path.join(os.tmpdir(), "sara-session-notes-test-"));
@@ -54,84 +53,73 @@ test("FileNoteStorage enforces atomic writes, SHA-256 revision conflicts, idempo
   }
 });
 
-test("SessionNotesStore and tools support upsert, append, highlight deduplication, and optimistic conflicts", async () => {
-  const dir = await mkdtemp(path.join(os.tmpdir(), "sara-session-notes-tools-"));
+test("SessionNotesStore supports upsert, append, highlight deduplication, and optimistic conflicts", async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "sara-session-notes-store-"));
   try {
-    const defs = getSessionNotesToolDefinitions();
-    assert.deepEqual(
-      defs.map((d) => d.name),
-      ["upsert_session_note", "append_note_highlight"]
-    );
-
     const store = new SessionNotesStore(dir);
-    const created = await executeSessionNotesTool(
-      "upsert_session_note",
+    const created = await store.upsertNote(
+      "conv_raft",
       {
         title: "Raft Consensus",
         topic: "Distributed Systems",
         content:
           "## Leader Election\n\nNodes use ==randomized election timeouts== to avoid split votes.",
       },
-      { conversationId: "conv_raft", store, now: 1_700_000_000_000 }
+      1_700_000_000_000
     );
-    assert.equal(created.isError, undefined);
-    assert.equal(created.note?.title, "Raft Consensus");
-    assert.equal(created.note?.highlights.length, 1);
-    assert.equal(created.note?.highlights[0]?.text, "randomized election timeouts");
-    assert.equal(created.metadata?.mode, "notes");
-    assert.equal(created.metadata?.highlightCount, 1);
-    assert.equal(created.metadata?.sectionCount, 1);
+    assert.equal(created.status, "saved");
+    assert.equal(created.note.title, "Raft Consensus");
+    assert.equal(created.note.highlights.length, 1);
+    assert.equal(created.note.highlights[0]?.text, "randomized election timeouts");
 
     // Append paragraph using LearnHarness appendNoteParagraph
-    const appended = await executeSessionNotesTool(
-      "upsert_session_note",
+    const appended = await store.upsertNote(
+      "conv_raft",
       {
         title: "Raft Consensus",
         content: "## Log Replication\n\nLeaders replicate entries via AppendEntries RPCs.",
         append: true,
-        expectedRevision: created.note?.revision,
+        expectedRevision: created.note.revision,
       },
-      { conversationId: "conv_raft", store, now: 1_700_000_005_000 }
+      1_700_000_005_000
     );
-    assert.equal(appended.isError, undefined);
-    assert.match(appended.note?.content ?? "", /randomized election timeouts[\s\S]*AppendEntries/);
-    assert.equal(appended.metadata?.sectionCount, 2);
+    assert.equal(appended.status, "saved");
+    assert.match(appended.note.content, /randomized election timeouts[\s\S]*AppendEntries/);
 
     // Stale expectedRevision returns conflict
-    const stale = await executeSessionNotesTool(
-      "upsert_session_note",
+    const stale = await store.upsertNote(
+      "conv_raft",
       {
         title: "Raft Consensus",
         content: "Stale edit",
-        expectedRevision: created.note?.revision,
+        expectedRevision: created.note.revision,
       },
-      { conversationId: "conv_raft", store, now: 1_700_000_006_000 }
+      1_700_000_006_000
     );
-    assert.equal(stale.isError, true);
-    assert.match(stale.content, /"status":"conflict"/);
+    assert.equal(stale.status, "conflict");
 
     // Append highlight and verify deduplication
-    const hl1 = await executeSessionNotesTool(
-      "append_note_highlight",
+    const hl1 = await store.appendHighlight(
+      "conv_raft",
       {
         text: "Only a candidate with an up-to-date log can win an election.",
         label: "Safety Invariant",
       },
-      { conversationId: "conv_raft", store, now: 1_700_000_010_000 }
+      1_700_000_010_000
     );
-    assert.equal(hl1.isError, undefined);
-    assert.equal(hl1.note?.highlights.length, 2);
-    assert.match(hl1.note?.content ?? "", /\*\*Safety Invariant:\*\* Only a candidate/);
+    assert.equal(hl1.deduplicated, false);
+    assert.equal(hl1.note.highlights.length, 2);
+    assert.match(hl1.note.content, /\*\*Safety Invariant:\*\* Only a candidate/);
 
-    const hlDup = await executeSessionNotesTool(
-      "append_note_highlight",
+    const hlDup = await store.appendHighlight(
+      "conv_raft",
       {
         text: "Only a candidate with an up-to-date log can win an election.",
       },
-      { conversationId: "conv_raft", store, now: 1_700_000_011_000 }
+      1_700_000_011_000
     );
-    assert.equal(hlDup.note?.highlights.length, 2);
-    assert.match(hlDup.content, /"deduplicated":true/);
+    assert.equal(hlDup.deduplicated, true);
+    assert.equal(hlDup.note.highlights.length, 2);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

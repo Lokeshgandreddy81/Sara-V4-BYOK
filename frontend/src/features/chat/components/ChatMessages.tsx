@@ -65,6 +65,7 @@ import {
   formatPracticeAttemptMessage,
   introducesActiveProblem,
   introducesConcludedProblem,
+  introducesReadinessVerdict,
   introducesTeachingPlan,
   toPracticeAttemptSubmission,
   toQuestionAnswerSubmission,
@@ -82,6 +83,7 @@ import {
   ConcludeSolutionCard,
   PracticeProblemCard,
   QuizPredictCheckCard,
+  ReadinessVerdictCard,
   TeachingPlanCard,
 } from "./teaching-practice";
 import { introducesDueFlashcard, introducesFlashcardsDeck } from "../state/flashcardsMessage";
@@ -1656,6 +1658,17 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                           />
                         </CollapsibleMessageContent>
                       </div>
+                      {message.teachingPractice?.diagnostic?.verdict &&
+                        !message.isStreaming &&
+                        introducesReadinessVerdict(messages, messageIndex) && (
+                          <div className="mt-3" data-testid="readiness-verdict">
+                            <ReadinessVerdictCard
+                              verdict={message.teachingPractice.diagnostic.verdict}
+                              anchor={message.teachingPractice.diagnostic.anchor}
+                              answered={message.teachingPractice.diagnostic.answered}
+                            />
+                          </div>
+                        )}
                       {message.teachingPractice?.plan &&
                         !message.isStreaming &&
                         introducesTeachingPlan(messages, messageIndex) && (

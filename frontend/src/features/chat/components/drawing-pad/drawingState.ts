@@ -543,6 +543,22 @@ export function setColor(state: DrawingCanvasSnapshot, color: string): DrawingCa
   return { ...state, color: normalized };
 }
 
+/** Switch canvas paper surface (e.g. light `#ffffff` vs dark `#12161f`) and optionally swap default ink. */
+export function setCanvasSurface(
+  state: DrawingCanvasSnapshot,
+  backgroundColor: string,
+  nextColor?: string
+): DrawingCanvasSnapshot {
+  const normalizedBg = backgroundColor.toLowerCase();
+  const normalizedColor = nextColor ? nextColor.toLowerCase() : state.color;
+  if (state.backgroundColor === normalizedBg && state.color === normalizedColor) return state;
+  return {
+    ...state,
+    backgroundColor: normalizedBg,
+    color: normalizedColor,
+  };
+}
+
 /** Camera movement is not a content edit and cannot invalidate a submission signature. */
 export function setPan(state: DrawingCanvasSnapshot, pan: Offset): DrawingCanvasSnapshot {
   if (state.pan.x === pan.x && state.pan.y === pan.y) return state;

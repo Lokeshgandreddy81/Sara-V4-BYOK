@@ -9,7 +9,8 @@ import { RICH_CODE_BLOCK_INSTRUCTIONS, type PromptAgent } from "@charan-interior
  *
  * Path grammar:
  * - "system-prompt.md" (shared teaching base — composed for prober & teacher, NEVER practice)
- * - "prober/<fragment>", "teacher/<fragment>", "practice/<fragment>", "shared/<fragment>"
+ * - "prober/<fragment>", "teacher/<fragment>", "practice/<fragment>", "diagnoser/<fragment>",
+ *   "shared/<fragment>"
  *   where <fragment> is numeric-prefixed + .md (e.g. 20-teaching.md).
  */
 export const FRAGMENT_RE = /^\d+-[\w.-]+\.md$/;
@@ -80,14 +81,14 @@ function resolveDefaultPromptsDir(): string {
  */
 export function isValidSegmentPath(segmentPath: string): boolean {
   if (segmentPath === "system-prompt.md") return true;
-  const match = /^(prober|teacher|practice|shared)\/([\w.-]+\.md)$/.exec(segmentPath);
+  const match = /^(prober|teacher|practice|diagnoser|shared)\/([\w.-]+\.md)$/.exec(segmentPath);
   if (!match || match[2] === undefined) return false;
   return FRAGMENT_RE.test(match[2]);
 }
 
 /**
  * List source segments for one agent in deterministic composition order:
- * - prober / teacher: system-prompt.md -> <agent>/*.md (sorted) -> shared/*.md (sorted)
+ * - prober / teacher / diagnoser: system-prompt.md -> <agent>/*.md (sorted) -> shared/*.md (sorted)
  * - practice: NO system-prompt.md -> practice/*.md (sorted) -> allowlisted shared/*.md (sorted)
  */
 export function listSourceSegments(
@@ -179,7 +180,7 @@ export function effectivePromptSegments(
  */
 export function allSegmentPaths(promptsDir?: string): string[] {
   const paths = new Set<string>();
-  for (const agent of ["prober", "teacher", "practice"] as const) {
+  for (const agent of ["prober", "teacher", "practice", "diagnoser"] as const) {
     for (const segment of listSourceSegments(agent, promptsDir)) {
       paths.add(segment.path);
     }

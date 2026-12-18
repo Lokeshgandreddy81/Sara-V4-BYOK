@@ -57,7 +57,15 @@ export function pickChatModeMetadata(message: ChatModeMetadata): ChatModeMetadat
   return parseChatModeMetadata(message as Record<string, unknown>);
 }
 
-export type StickyChatMode = "teaching" | "practice" | "flashcards" | "coding" | "notes" | "draw";
+export type StickyChatMode =
+  "teaching" | "practice" | "diagnose" | "flashcards" | "coding" | "notes" | "draw";
+
+/** The slash-command modes whose state rides on `teachingPractice` metadata. */
+export function isTeachingPracticeChatMode(
+  mode: string
+): mode is "teaching" | "practice" | "diagnose" {
+  return mode === "teaching" || mode === "practice" || mode === "diagnose";
+}
 
 /**
  * The mode the conversation is in after its latest reply that reported one. Modes are
@@ -79,7 +87,7 @@ export function latestStickyChatMode(messages: readonly ChatMessage[]): {
     const tp = metadata.teachingPractice;
     if (tp) {
       return {
-        mode: tp.mode === "teaching" || tp.mode === "practice" ? tp.mode : "default",
+        mode: isTeachingPracticeChatMode(tp.mode) ? tp.mode : "default",
         metadata,
       };
     }

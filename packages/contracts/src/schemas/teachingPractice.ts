@@ -4,6 +4,7 @@ import {
   CONCLUDE_MISS_CLASSES,
   CONCLUDE_OUTCOMES,
   CONCLUDE_RUNGS,
+  DIAGNOSE_MAX_QUESTIONS,
   PRACTICE_DEMAND_MODES,
   PROMPT_AGENTS,
   QUESTION_ROLES,
@@ -28,7 +29,7 @@ export const ConcludeMissClassSchema = z.enum(CONCLUDE_MISS_CLASSES);
 
 export const SlashCommandPayloadSchema = z.object({
   command: SlashCommandNameSchema,
-  mode: z.enum(["teaching", "practice"]),
+  mode: SlashCommandNameSchema,
   topic: z.string().trim().max(4_000).default(""),
   rawInput: z.string().max(40_000),
 });
@@ -309,6 +310,25 @@ export const ConcludeInputSchema = z
   })
   .strict();
 
+/** /diagnose verdict tool (`diagnose_verdict`): ends the probe and hands off to teaching. */
+export const DiagnoseVerdictInputSchema = z
+  .object({
+    verified: z
+      .array(z.string().trim().min(1).max(300))
+      .max(12, "List at most 12 verified concepts."),
+    gap: z
+      .string()
+      .trim()
+      .min(1, "gap is required — name the single missing prerequisite or sub-concept.")
+      .max(500),
+    nextStep: z
+      .string()
+      .trim()
+      .min(1, "nextStep is required — say where teaching starts.")
+      .max(800),
+  })
+  .strict();
+
 // ─── Tool Output & Session State Schemas ─────────────────────────────────────
 
 export const TeachingPracticeToolResultSchema = z.object({
@@ -356,6 +376,48 @@ export const ConcludedPracticeProblemSchema = z.object({
   concludedAt: z.number().int().nonnegative(),
 });
 
+export const DiagnosticRoadmapAnchorSchema = z.object({
+  roadmapId: z.string().min(1).max(200),
+  roadmapTitle: z.string().max(300).optional(),
+  nodeId: z.string().min(1).max(200),
+  nodeTitle: z.string().min(1).max(300),
+  stageContext: z.string().max(500).optional(),
+  previousNodeTitles: z.array(z.string().max(300)).max(10).optional(),
+  nextNodeTitles: z.array(z.string().max(300)).max(10).optional(),
+});
+
+export const DiagnosticCheckSchema = z.object({
+  questionId: z.string().min(1).max(200),
+  question: z.string().min(1),
+  correct: z.boolean().nullable(),
+  dontKnow: z.boolean(),
+});
+
+export const ReadinessVerdictSchema = z.object({
+  verified: z.array(z.string().min(1).max(300)).max(12),
+  gap: z.string().min(1).max(500),
+  nextStep: z.string().min(1).max(800),
+});
+
+export const DiagnosticSessionStateSchema = z.object({
+  roadmapLookedUp: z.boolean(),
+  anchor: DiagnosticRoadmapAnchorSchema.optional(),
+  posedCount: z.number().int().nonnegative(),
+  checks: z.array(DiagnosticCheckSchema).max(DIAGNOSE_MAX_QUESTIONS),
+  verdict: ReadinessVerdictSchema.optional(),
+});
+
+/** Learner-safe /diagnose progress: no questions, no answer keys. */
+export const DiagnosticProgressMetadataSchema = z
+  .object({
+    anchor: DiagnosticRoadmapAnchorSchema.optional(),
+    asked: z.number().int().nonnegative(),
+    answered: z.number().int().nonnegative(),
+    maxQuestions: z.number().int().positive(),
+    verdict: ReadinessVerdictSchema.optional(),
+  })
+  .strict();
+
 export const TeachingPracticeSessionStateSchema = z.object({
   conversationId: z.string().min(1),
   mode: ChatModeSchema,
@@ -371,6 +433,7 @@ export const TeachingPracticeSessionStateSchema = z.object({
   lastConcludedProblem: ConcludedPracticeProblemSchema.nullable(),
   hasOpenQuestion: z.boolean(),
   openQuestion: z.lazy(() => StoredQuestionCardSchema).optional(),
+  diagnostic: DiagnosticSessionStateSchema.optional(),
   updatedAt: z.number().int().nonnegative(),
 });
 
@@ -442,6 +505,7 @@ export const TeachingPracticeMetadataSchema = z.object({
   visitedPlanNodeIds: z.array(z.string().max(200)).max(500).optional(),
   activeProblem: LearnerPracticeProblemCardSchema.optional(),
   lastConcludedProblem: ConcludedPracticeProblemSchema.optional(),
+  diagnostic: DiagnosticProgressMetadataSchema.optional(),
 });
 
 export const QuestionAnswerSubmissionSchema = z.object({
@@ -470,6 +534,7 @@ export type QuizInput = z.infer<typeof QuizInputSchema>;
 export type ExplainInput = z.infer<typeof ExplainInputSchema>;
 export type ProblemInput = z.infer<typeof ProblemInputSchema>;
 export type ConcludeInput = z.infer<typeof ConcludeInputSchema>;
+export type DiagnoseVerdictInput = z.infer<typeof DiagnoseVerdictInputSchema>;
 export type TeachingPracticeToolResult = z.infer<typeof TeachingPracticeToolResultSchema>;
 export type QuestionAnswerSubmission = z.infer<typeof QuestionAnswerSubmissionSchema>;
 export type PracticeAttemptSubmission = z.infer<typeof PracticeAttemptSubmissionSchema>;

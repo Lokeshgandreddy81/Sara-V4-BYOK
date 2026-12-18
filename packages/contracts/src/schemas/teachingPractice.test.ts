@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   ChatModeSchema,
   ConcludeInputSchema,
+  DiagnoseVerdictInputSchema,
   ExplainInputSchema,
   PlanInitInputSchema,
   ProbeDoneInputSchema,
@@ -13,6 +14,8 @@ import {
   RecallInputSchema,
   SlashCommandPayloadSchema,
   TeachingPhaseSchema,
+  TeachingPracticeMetadataSchema,
+  TeachingPracticeSessionStateSchema,
   parseOptionsIfString,
   questionNeedsReveal,
   quizInputProblems,
@@ -236,4 +239,67 @@ test("questionNeedsReveal and parseOptionsIfString match learnharness rules", ()
   const parsed = parseOptionsIfString('[{"label":"A","value":"a"},{"label":"B","value":"b"}]');
   assert.equal(Array.isArray(parsed), true);
   assert.equal(parseOptionsIfString("not-json"), "not-json");
+});
+
+test("/diagnose is a chat mode and a slash command", () => {
+  assert.equal(ChatModeSchema.parse("diagnose"), "diagnose");
+  const payload = SlashCommandPayloadSchema.parse({
+    command: "diagnose",
+    mode: "diagnose",
+    topic: "React hooks",
+    rawInput: "/diagnose React hooks",
+  });
+  assert.equal(payload.mode, "diagnose");
+});
+
+test("diagnose_verdict input requires a gap and a next step and rejects extra keys", () => {
+  const valid = {
+    verified: ["JavaScript closures"],
+    gap: "useEffect dependency arrays",
+    nextStep: "Start with how React compares dependencies between renders.",
+  };
+  assert.equal(DiagnoseVerdictInputSchema.safeParse(valid).success, true);
+  assert.equal(DiagnoseVerdictInputSchema.safeParse({ ...valid, verified: [] }).success, true);
+  assert.equal(DiagnoseVerdictInputSchema.safeParse({ ...valid, gap: "  " }).success, false);
+  assert.equal(DiagnoseVerdictInputSchema.safeParse({ ...valid, nextStep: "" }).success, false);
+  assert.equal(
+    DiagnoseVerdictInputSchema.safeParse({ ...valid, correctAnswer: "leak" }).success,
+    false
+  );
+});
+
+test("diagnostic state survives a persistence round trip; metadata rejects answer keys", () => {
+  const state = {
+    conversationId: "conv-1",
+    mode: "diagnose",
+    teachingPhase: "prober",
+    probeDone: false,
+    visitedPlanNodeIds: [],
+    activeProblem: null,
+    concludePaused: false,
+    lastConcludedProblem: null,
+    hasOpenQuestion: false,
+    diagnostic: {
+      roadmapLookedUp: true,
+      anchor: { roadmapId: "react", nodeId: "hooks", nodeTitle: "Hooks", stageContext: "Core" },
+      posedCount: 2,
+      checks: [
+        { questionId: "probe-1", question: "Q1", correct: true, dontKnow: false },
+        { questionId: "recall-2", question: "Q2", correct: null, dontKnow: false },
+      ],
+    },
+    updatedAt: 1,
+  };
+  const parsed = TeachingPracticeSessionStateSchema.parse(JSON.parse(JSON.stringify(state)));
+  assert.deepEqual(parsed.diagnostic, state.diagnostic);
+
+  const metadata = { mode: "diagnose", diagnostic: { asked: 1, answered: 0, maxQuestions: 3 } };
+  assert.equal(TeachingPracticeMetadataSchema.safeParse(metadata).success, true);
+  assert.equal(
+    TeachingPracticeMetadataSchema.safeParse({
+      ...metadata,
+      diagnostic: { ...metadata.diagnostic, checks: [] },
+    }).success,
+    false
+  );
 });

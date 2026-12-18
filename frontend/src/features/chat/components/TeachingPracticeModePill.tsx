@@ -1,5 +1,5 @@
 import React from "react";
-import { BookOpen, Code2, Layers, Pen, StickyNote, Target, X } from "lucide-react";
+import { BookOpen, Code2, Layers, Pen, ScanSearch, StickyNote, Target, X } from "lucide-react";
 import type {
   CodingChallengeMetadata,
   DrawingPadMetadata,
@@ -21,7 +21,7 @@ export interface TeachingPracticeModePillProps {
 }
 
 /**
- * Displays the active `/teaching` (Prober or Teacher phase), `/practice`,
+ * Displays the active `/teaching` (Prober or Teacher phase), `/practice`, `/diagnose`,
  * `/flashcards`, `/coding`, `/notes`, or `/draw` session mode pill above the chat
  * composer with an optional exit control.
  */
@@ -39,6 +39,7 @@ export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> =
   const isCoding = metadata.mode === "coding";
   const isFlashcards = metadata.mode === "flashcards";
   const isTeaching = metadata.mode === "teaching";
+  const isDiagnose = metadata.mode === "diagnose";
   const phaseLabel = isDraw
     ? "Drawing Pad"
     : isNotes
@@ -51,7 +52,13 @@ export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> =
             ? metadata.phase === "teacher"
               ? "Teaching · Teacher"
               : "Teaching · Prober"
-            : "Practice";
+            : isDiagnose
+              ? "Diagnose"
+              : "Practice";
+  const diagnoseProgress =
+    metadata.mode === "diagnose" && metadata.diagnostic
+      ? `${metadata.diagnostic.answered}/${metadata.diagnostic.maxQuestions} checks`
+      : undefined;
 
   const showPausedBadge = metadata.mode === "practice" && Boolean(metadata.concludePaused);
   const dueCount =
@@ -101,10 +108,20 @@ export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> =
           <Layers size={12.5} strokeWidth={1.85} className="shrink-0" aria-hidden="true" />
         ) : isTeaching ? (
           <BookOpen size={12.5} strokeWidth={1.85} className="shrink-0" aria-hidden="true" />
+        ) : isDiagnose ? (
+          <ScanSearch size={12.5} strokeWidth={1.85} className="shrink-0" aria-hidden="true" />
         ) : (
           <Target size={12.5} strokeWidth={1.85} className="shrink-0" aria-hidden="true" />
         )}
         <span>{phaseLabel}</span>
+        {diagnoseProgress && (
+          <span
+            data-testid="diagnose-progress-badge"
+            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-[var(--text-muted,#737373)]"
+          >
+            {diagnoseProgress}
+          </span>
+        )}
         {drawStatus && (
           <span
             data-testid="draw-status-badge"

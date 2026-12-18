@@ -224,6 +224,7 @@ import {
   type DrawingCanvasSnapshot,
 } from "./drawing-pad";
 import {
+  isTeachingPracticeChatMode,
   latestStickyChatMode,
   resolveOutgoingChatMode,
   type ChatModeMetadata,
@@ -244,6 +245,13 @@ import {
   type ForkLineageEntry,
   type SessionRevertStack,
 } from "../state/sessionMetaStorage";
+import {
+  hydrateConversationWithSideLink,
+  loadPersistedLearningState,
+  resolveConversationSideLink,
+  savePersistedLearningState,
+  type PersistedSideLink,
+} from "../state/learningPersistence";
 import {
   loadLocalPromptGeniePreferences,
   saveLocalPromptGeniePreferences,
@@ -714,15 +722,22 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [notesOpen, setNotesOpen] = useState(false);
   const [notesRefreshKey, setNotesRefreshKey] = useState(0);
   const [notesStatus, setNotesStatus] = useState("");
-  // Drawing Pad: one sheet per conversation, kept in memory across open/close.
+  // Drawing Pad: one sheet per conversation, persisted per account for unsent ink.
   const [drawOpen, setDrawOpen] = useState(false);
-  const [drawSheets, setDrawSheets] = useState<Record<string, DrawingCanvasSnapshot>>({});
+  const [drawSheets, setDrawSheets] = useState<Record<string, DrawingCanvasSnapshot>>(
+    () => loadPersistedLearningState(currentUserId).drawSheets
+  );
   const drawSheetsRef = useRef(drawSheets);
   drawSheetsRef.current = drawSheets;
   const [drawStatus, setDrawStatus] = useState("");
-  // /side: opens a side thread (defined below); counts of side messages the teacher has seen.
+  // /side: opens a side thread (defined below); lesson links and delivered counts persist per account.
   const openSideQuestionRef = useRef<(question?: string) => void>(() => undefined);
-  const deliveredSideMessagesRef = useRef<Record<string, number>>({});
+  const [sideLinksById, setSideLinksById] = useState<Record<string, PersistedSideLink>>(
+    () => loadPersistedLearningState(currentUserId).sideLinks
+  );
+  const deliveredSideMessagesRef = useRef<Record<string, number>>(
+    loadPersistedLearningState(currentUserId).deliveredSideMessages
+  );
   const [retryActionError, setRetryActionError] = useState("");
   const [forkingMessageId, setForkingMessageId] = useState<string | null>(null);
   const [forkActionError, setForkActionError] = useState("");
@@ -771,7 +786,19 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     setSwarmModeBySession(nextMeta.swarmModeBySession);
     setDefaultSandboxPolicy(nextMeta.defaultSandboxPolicy);
     setDefaultSwarmMode(nextMeta.defaultSwarmMode);
+    const nextLearning = loadPersistedLearningState(currentUserId);
+    setDrawSheets(nextLearning.drawSheets);
+    setSideLinksById(nextLearning.sideLinks);
+    deliveredSideMessagesRef.current = nextLearning.deliveredSideMessages;
   }, [currentUserId]);
+
+  useEffect(() => {
+    savePersistedLearningState(currentUserId, {
+      drawSheets,
+      sideLinks: sideLinksById,
+      deliveredSideMessages: deliveredSideMessagesRef.current,
+    });
+  }, [currentUserId, drawSheets, sideLinksById]);
 
   useEffect(() => {
     savePersistedSessionMeta(currentUserId, {
@@ -1865,16 +1892,17 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       });
       // The teacher sees side questions asked since its last turn (LearnHarness).
       let sideExchanges: Array<{ question: string; answer: string }> = [];
-      if (
-        !isTemporaryChat &&
-        activeConversation &&
-        (currentChatMode === "teaching" || currentChatMode === "practice")
-      ) {
-        const collected = collectSideExchanges(
-          conversations.filter((item) => item.sideParentId === activeConversation.id),
-          deliveredSideMessagesRef.current
-        );
+      if (!isTemporaryChat && activeConversation && isTeachingPracticeChatMode(currentChatMode)) {
+        const linkedSideThreads = conversations
+          .map((item) => hydrateConversationWithSideLink(item, sideLinksById))
+          .filter((item) => item.sideParentId === activeConversation.id);
+        const collected = collectSideExchanges(linkedSideThreads, deliveredSideMessagesRef.current);
         deliveredSideMessagesRef.current = collected.delivered;
+        savePersistedLearningState(currentUserId, {
+          drawSheets: drawSheetsRef.current,
+          sideLinks: sideLinksById,
+          deliveredSideMessages: collected.delivered,
+        });
         sideExchanges = collected.exchanges;
       }
       const run = (finalAttachments: ChatAttachmentFile[]) =>
@@ -1941,10 +1969,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       activeTeamPresetId,
       chapters,
       conversations,
+      currentUserId,
       docTitle,
       enabledSkills,
       isTemporaryChat,
       sandboxPolicy,
+      sideLinksById,
       swarmMode,
       teachingPracticeExitSessions,
       temporaryMessages,
@@ -2114,19 +2144,76 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       effort?: EffortLevel,
       attachments: ChatAttachmentFile[] = []
     ) => {
-      if (!currentRunKey || !currentRun || currentRun.status !== "streaming") return false;
-      return (
-        chatRunStore.enqueueMessage(currentRunKey, {
-          id: crypto.randomUUID(),
-          text,
-          model,
-          ...(effort ? { effort } : {}),
-          attachments,
-          swarmMode,
-        }) === "queued"
-      );
+      if (!currentRunKey || !currentRun || currentRun.status !== "streaming" || isQueueFull) {
+        return false;
+      }
+      const sessionKey = isTemporaryChat
+        ? "__temporary__"
+        : activeConversation?.id || "__temporary__";
+      const sheet = drawSheetsRef.current[sessionKey];
+      if (!sheet || !isDrawingPending(sheet)) {
+        return (
+          chatRunStore.enqueueMessage(currentRunKey, {
+            id: crypto.randomUUID(),
+            text,
+            model,
+            ...(effort ? { effort } : {}),
+            attachments,
+            swarmMode,
+          }) === "queued"
+        );
+      }
+      const captured = captureDrawing(sheet);
+      const currentChatMode = latestStickyChatMode(
+        isTemporaryChat ? temporaryMessages : (activeConversation?.messages ?? [])
+      ).mode;
+      void rasterizeDrawing(sheet)
+        .then((image) => {
+          const status = chatRunStore.enqueueMessage(currentRunKey, {
+            id: crypto.randomUUID(),
+            text,
+            model,
+            ...(effort ? { effort } : {}),
+            attachments: [...attachments, toDrawingAttachment(image)],
+            swarmMode,
+          });
+          if (status !== "queued") {
+            chatRunUiStore.dispatch({ type: "restore_composer", prompt: text });
+            setDrawStatus("Could not queue your drawing; it has been kept on the pad.");
+            return;
+          }
+          setDrawSheets((prev) => {
+            const current = prev[sessionKey];
+            if (!current) return prev;
+            return {
+              ...prev,
+              [sessionKey]: afterDrawingSent(
+                current,
+                captured,
+                currentChatMode === "practice" ? "practice" : "other"
+              ),
+            };
+          });
+        })
+        .catch((error: unknown) => {
+          chatRunUiStore.dispatch({ type: "restore_composer", prompt: text });
+          setDrawStatus(
+            error instanceof Error
+              ? error.message
+              : "Could not attach your drawing to the queued message. It has been kept."
+          );
+        });
+      return true;
     },
-    [currentRun, currentRunKey, swarmMode]
+    [
+      activeConversation,
+      currentRun,
+      currentRunKey,
+      isQueueFull,
+      isTemporaryChat,
+      swarmMode,
+      temporaryMessages,
+    ]
   );
   const handleRemoveQueued = useCallback(
     (messageId: string) => {
@@ -2348,7 +2435,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const composerModeMetadata: ChatModeMetadata =
     isLeavingTeachingPractice || latestChatMode.mode === "default"
       ? {}
-      : latestChatMode.mode === "teaching" || latestChatMode.mode === "practice"
+      : isTeachingPracticeChatMode(latestChatMode.mode)
         ? {
             ...(latestChatMode.metadata.teachingPractice
               ? { teachingPractice: latestChatMode.metadata.teachingPractice }
@@ -4305,7 +4392,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       // On a /teaching or /practice lesson the side thread reads the lesson read-only
       // and is answered with the side-question rules (no solving the open question).
       const parentMode = latestStickyChatMode(parentMessages).mode;
-      const onLesson = !isTemporaryChat && (parentMode === "teaching" || parentMode === "practice");
+      const onLesson = !isTemporaryChat && isTeachingPracticeChatMode(parentMode);
       const label = onLesson ? "/side" : "/btw";
       const sideConv: ChatConversation = {
         id: `draft:${crypto.randomUUID()}`,
@@ -4332,6 +4419,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       setInspectedSubagents([]);
       setIsReviewPaneOpen(false);
       setConversations(nextConversations);
+      if (onLesson) {
+        setSideLinksById((prev) => ({
+          ...prev,
+          [sideConv.id]: {
+            sideParentId: parentId,
+            sideParentMessageCount: parentMessages.length,
+          },
+        }));
+      }
       setSideBranchesByParent((prev) => {
         const entry = prev[parentId] ?? { ids: [], activeId: null };
         return {
@@ -6802,18 +6898,24 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       initialText={btwComposerPrefill?.text}
                       initialTextNonce={btwComposerPrefill?.nonce}
                       onSendMessage={(msg, modelId, eff, files) => {
+                        const resolvedSideLink = resolveConversationSideLink(
+                          currentSide,
+                          sideLinksById
+                        );
+                        const isSideThread =
+                          Boolean(currentSide.isSideQuestion) || Boolean(resolvedSideLink);
                         void chatRunStore.executeRun({
                           dispatchRunKey: currentSide.id,
                           text: msg,
                           model: modelId,
                           effort: eff,
                           attachments: files,
-                          swarmMode: currentSide.isSideQuestion ? "off" : swarmMode,
-                          ...(currentSide.isSideQuestion ? { sideQuestion: true } : {}),
-                          ...(currentSide.sideParentId
-                            ? { sideParentConversationId: currentSide.sideParentId }
+                          swarmMode: isSideThread ? "off" : swarmMode,
+                          ...(isSideThread ? { sideQuestion: true } : {}),
+                          ...(resolvedSideLink
+                            ? { sideParentConversationId: resolvedSideLink.sideParentId }
                             : {}),
-                          ...(activeTeamPresetId && !currentSide.isSideQuestion
+                          ...(activeTeamPresetId && !isSideThread
                             ? { teamPresetId: activeTeamPresetId }
                             : {}),
                           sandboxPolicy,

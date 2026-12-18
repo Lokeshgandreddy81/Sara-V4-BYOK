@@ -14,6 +14,7 @@ const ORIGIN_MODE_LABELS: Record<SideChatMetadata["originMode"], string> = {
   default: "chat",
   teaching: "/teaching",
   practice: "/practice",
+  diagnose: "/diagnose",
   coding: "/coding",
   flashcards: "/flashcards",
   notes: "/notes",

@@ -103,6 +103,27 @@ export function findAnsweredQuestionReveal(
 }
 
 /**
+ * True on the first assistant message carrying a /diagnose readiness verdict, so the
+ * verdict card shows once even though later teaching replies keep it in metadata.
+ */
+export function introducesReadinessVerdict(
+  messages: readonly ChatMessage[],
+  index: number
+): boolean {
+  const verdict = messages[index]?.teachingPractice?.diagnostic?.verdict;
+  if (!verdict) return false;
+  for (let i = index - 1; i >= 0; i -= 1) {
+    const previous = messages[i];
+    if (previous?.role !== "assistant" || !previous.teachingPractice) continue;
+    return (
+      JSON.stringify(previous.teachingPractice.diagnostic?.verdict ?? null) !==
+      JSON.stringify(verdict)
+    );
+  }
+  return true;
+}
+
+/**
  * True on the assistant message where the plan was made or changed, so the plan
  * card shows once per version instead of under every teaching reply.
  */
@@ -193,8 +214,6 @@ export function shouldShowNextPracticeProblemMorph(params: {
     return false;
   }
   return (
-    params.draftText.trim().length === 0 &&
-    params.attachmentCount === 0 &&
-    params.quoteCount === 0
+    params.draftText.trim().length === 0 && params.attachmentCount === 0 && params.quoteCount === 0
   );
 }

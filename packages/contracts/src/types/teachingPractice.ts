@@ -1,4 +1,4 @@
-export const CHAT_MODES = ["default", "teaching", "practice"] as const;
+export const CHAT_MODES = ["default", "teaching", "practice", "diagnose"] as const;
 export type ChatMode = (typeof CHAT_MODES)[number];
 
 export const TEACHING_PHASES = ["prober", "teacher"] as const;
@@ -7,10 +7,10 @@ export type TeachingPhase = (typeof TEACHING_PHASES)[number];
 export const QUESTION_ROLES = ["predict", "check"] as const;
 export type QuestionRole = (typeof QUESTION_ROLES)[number];
 
-export const PROMPT_AGENTS = ["prober", "teacher", "practice"] as const;
+export const PROMPT_AGENTS = ["prober", "teacher", "practice", "diagnoser"] as const;
 export type PromptAgent = (typeof PROMPT_AGENTS)[number];
 
-export const SLASH_COMMAND_NAMES = ["teaching", "practice"] as const;
+export const SLASH_COMMAND_NAMES = ["teaching", "practice", "diagnose"] as const;
 export type SlashCommandName = (typeof SLASH_COMMAND_NAMES)[number];
 
 export const TEACHING_PRACTICE_TOOL_NAMES = [
@@ -22,6 +22,7 @@ export const TEACHING_PRACTICE_TOOL_NAMES = [
   "explain",
   "problem",
   "conclude",
+  "diagnose_verdict",
 ] as const;
 export type TeachingPracticeToolName = (typeof TEACHING_PRACTICE_TOOL_NAMES)[number];
 
@@ -59,7 +60,7 @@ export interface QuizOption {
 
 export interface ParsedSlashCommand {
   command: SlashCommandName;
-  mode: "teaching" | "practice";
+  mode: SlashCommandName;
   topic: string;
   rawInput: string;
 }
@@ -110,6 +111,62 @@ export interface ConcludedPracticeProblem {
   concludedAt: number;
 }
 
+/** /diagnose asks at least this many questions before a readiness verdict. */
+export const DIAGNOSE_MIN_QUESTIONS = 2;
+/** /diagnose never asks more than this many questions. */
+export const DIAGNOSE_MAX_QUESTIONS = 3;
+
+/** The roadmap node a /diagnose session targets, recorded by the server from `lookup_roadmap_node`. */
+export interface DiagnosticRoadmapAnchor {
+  roadmapId: string;
+  roadmapTitle?: string | undefined;
+  nodeId: string;
+  nodeTitle: string;
+  stageContext?: string | undefined;
+  /** Nodes just before the target in the roadmap: its likely prerequisites. */
+  previousNodeTitles?: string[] | undefined;
+  /** Nodes just after the target: what mastering it unlocks next. */
+  nextNodeTitles?: string[] | undefined;
+}
+
+/** One answered /diagnose question. `correct` is null when free text was left to the model. */
+export interface DiagnosticCheck {
+  questionId: string;
+  question: string;
+  correct: boolean | null;
+  dontKnow: boolean;
+}
+
+/** The readiness verdict that ends a /diagnose probe. */
+export interface ReadinessVerdict {
+  /** Prerequisites/concepts the learner already showed: skip them. */
+  verified: string[];
+  /** The single prerequisite or sub-concept that is missing. */
+  gap: string;
+  /** Where teaching starts, anchored in the roadmap stage. */
+  nextStep: string;
+}
+
+/** Server-side /diagnose record on the session. Holds no answer keys. */
+export interface DiagnosticSessionState {
+  /** True once `lookup_roadmap_node` ran in this diagnose session (found or not). */
+  roadmapLookedUp: boolean;
+  anchor?: DiagnosticRoadmapAnchor | undefined;
+  /** Questions posed so far (open one included). */
+  posedCount: number;
+  checks: DiagnosticCheck[];
+  verdict?: ReadinessVerdict | undefined;
+}
+
+/** Learner-safe /diagnose progress carried in reply metadata. */
+export interface DiagnosticProgressMetadata {
+  anchor?: DiagnosticRoadmapAnchor | undefined;
+  asked: number;
+  answered: number;
+  maxQuestions: number;
+  verdict?: ReadinessVerdict | undefined;
+}
+
 export interface TeachingPracticeSessionState {
   conversationId: string;
   mode: ChatMode;
@@ -126,6 +183,8 @@ export interface TeachingPracticeSessionState {
   hasOpenQuestion: boolean;
   /** Server-only: the full question currently awaiting the learner, including its answer. */
   openQuestion?: QuizCardPayload | ExplainCardPayload | undefined;
+  /** /diagnose progress; kept after the verdict hands off to teaching, dropped on any mode entry. */
+  diagnostic?: DiagnosticSessionState | undefined;
   updatedAt: number;
 }
 
@@ -148,6 +207,8 @@ export interface TeachingPracticeMetadata {
   activeProblem?: LearnerPracticeProblemCard | undefined;
   /** The most recently concluded practice problem, including the revealed modelSolution. */
   lastConcludedProblem?: ConcludedPracticeProblem | undefined;
+  /** /diagnose progress and, once made, the readiness verdict. */
+  diagnostic?: DiagnosticProgressMetadata | undefined;
 }
 
 export interface QuizCardPayload {

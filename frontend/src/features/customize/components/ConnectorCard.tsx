@@ -132,40 +132,42 @@ export function ConnectorCard({
 
   return (
     <section
-      className="my-4 w-full max-w-xl rounded-2xl border border-neutral-200 bg-white"
+      className="my-4 w-full max-w-xl rounded-2xl border-0 bg-neutral-50/90 shadow-sm transition-colors"
       data-testid="connector-card"
       aria-label={`Connect ${connector.name}`}
     >
-      <div className="flex items-center gap-3 px-4 py-3.5">
-        <CatalogLogo
-          id={connector.id}
-          name={connector.name}
-          category={connector.category}
-          size={28}
-        />
+      <div className="flex items-center gap-3.5 px-4 py-3.5">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-xs">
+          <CatalogLogo
+            id={connector.id}
+            name={connector.name}
+            category={connector.category}
+            size={24}
+          />
+        </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <span className="truncate text-[14px] font-medium text-neutral-900">
+            <span className="truncate text-[14px] font-semibold tracking-[-0.01em] text-neutral-900">
               {connector.name}
             </span>
             <span
-              className={`rounded-full border px-2 py-0.5 text-[10.5px] font-medium ${
+              className={`rounded-full border-0 px-2 py-0.5 text-[10.5px] font-medium ${
                 reconnect && state !== "connected"
-                  ? "border-rose-200 text-rose-600"
-                  : "border-neutral-300 text-neutral-600"
+                  ? "bg-rose-500/15 text-rose-600"
+                  : "bg-neutral-200/70 text-neutral-500"
               }`}
             >
               {state === "connected" ? "Connected" : reconnect ? "Sign-in expired" : "Connector"}
             </span>
           </div>
-          <p className="mt-0.5 text-[12px] leading-5 text-neutral-500">
+          <p className="mt-0.5 text-[12.5px] leading-5 text-neutral-500">
             {connector.needsVendorApproval && state !== "connected"
               ? `${connector.name} hasn't approved Sara for sign-in yet, so it can't be connected.`
               : payload.reason || connector.description}
           </p>
         </div>
         {connector.needsVendorApproval && state !== "connected" ? (
-          <span className="shrink-0 rounded-full border border-neutral-300 px-3 py-1 text-[11.5px] text-neutral-500">
+          <span className="shrink-0 rounded-full border-0 bg-neutral-200/70 px-3 py-1 text-[11.5px] text-neutral-500">
             Not available yet
           </span>
         ) : state === "connected" ? (

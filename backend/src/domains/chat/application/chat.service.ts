@@ -149,9 +149,7 @@ import { ConversationRepository } from "../../conversations/repositories/convers
 import { projectConversationContext, selectSubagentsForCompaction } from "./contextProjection.js";
 import {
   resolveCodingTurn,
-  resolveDrawTurn,
   resolveFlashcardsTurn,
-  resolveNotesTurn,
   resolveSideTurn,
   MODE_UNAVAILABLE_PREFIX,
   resolveTeachingPracticeTurn,
@@ -163,18 +161,6 @@ import {
   isCodingChallengeToolName,
   type CodingAnthropicToolDefinition,
 } from "./codingChallengesTools.js";
-import {
-  drawingPadStore,
-  executeDrawingPadTool,
-  isDrawingPadToolName,
-  type DrawingPadAnthropicToolDefinition,
-} from "./drawingPadTools.js";
-import { sessionNotesStore } from "./sessionNotesStore.js";
-import {
-  executeSessionNotesTool,
-  isSessionNotesToolName,
-  type SessionNotesAnthropicToolDefinition,
-} from "./sessionNotesTools.js";
 import { flashcardsStore } from "./flashcardsStore.js";
 import {
   executeFlashcardsTool,
@@ -192,8 +178,12 @@ import {
   executeTeachingPracticeTool,
   getTeachingPracticeToolDefinitions,
   isTeachingPracticeToolName,
-  type TeachingPracticeAnthropicToolDefinition,
 } from "./teachingPracticeTools.js";
+import {
+  buildDiagnoseHandoffText,
+  executeDiagnoseRoadmapLookup,
+  type TeachingPracticeLoopTool,
+} from "./diagnoseSession.js";
 
 async function buildDynamicLeadOptions(params: {
   swarmRuntime: Awaited<ReturnType<typeof createSwarmRuntime>>;
@@ -634,10 +624,10 @@ async function runAnthropicSkillsToolLoop(params: {
   documents?: Array<{ name: string; content: string }> | undefined;
   /** Images attached to this turn; the lead sees them, sub-agents get a note instead. */
   images?: readonly ToolLoopImage[] | undefined;
-  /** Active Teaching/Practice prompt agent (prober, teacher, or practice) when in /teaching or /practice mode. */
+  /** Active prompt agent (prober, teacher, practice, or diagnoser) in /teaching, /practice or /diagnose. */
   teachingPracticeAgent?: PromptAgent | undefined;
-  /** Phase-scoped tool definitions for active /teaching or /practice mode. */
-  teachingPracticeTools?: TeachingPracticeAnthropicToolDefinition[] | undefined;
+  /** Phase-scoped tool definitions for active /teaching, /practice or /diagnose mode. */
+  teachingPracticeTools?: TeachingPracticeLoopTool[] | undefined;
   /** True when /flashcards mode is active for this turn. */
   flashcardsMode?: boolean | undefined;
   /** Scoped tool definitions for active /flashcards mode. */
@@ -646,14 +636,6 @@ async function runAnthropicSkillsToolLoop(params: {
   codingMode?: boolean | undefined;
   /** Scoped tool definitions for active /coding mode. */
   codingTools?: CodingAnthropicToolDefinition[] | undefined;
-  /** True when /draw mode is active for this turn. */
-  drawMode?: boolean | undefined;
-  /** Scoped tool definitions for active /draw mode. */
-  drawTools?: DrawingPadAnthropicToolDefinition[] | undefined;
-  /** True when /notes mode is active for this turn. */
-  notesMode?: boolean | undefined;
-  /** Scoped tool definitions for active /notes mode. */
-  notesTools?: SessionNotesAnthropicToolDefinition[] | undefined;
 }) {
   const loopMessages = attachImagesToLastUserMessage(params.messages, params.images ?? []);
   let getLiveHistory: (() => Array<{ role: "user" | "assistant"; content: unknown }>) | undefined;
@@ -663,9 +645,7 @@ async function runAnthropicSkillsToolLoop(params: {
     params.planMode ||
     Boolean(params.teachingPracticeAgent) ||
     Boolean(params.flashcardsMode) ||
-    Boolean(params.codingMode) ||
-    Boolean(params.drawMode) ||
-    Boolean(params.notesMode)
+    Boolean(params.codingMode)
       ? []
       : await discoverMcpToolBindings(
           params.options.mcpServers ?? [],
@@ -886,36 +866,32 @@ async function runAnthropicSkillsToolLoop(params: {
     const availableSandboxTools = params.planMode
       ? SANDBOX_TOOLS.filter((tool) => isPlanModeToolAllowed(tool.name))
       : SANDBOX_TOOLS;
-    const allTools = params.drawMode
-      ? [...(params.drawTools ?? [])]
-      : params.notesMode
-        ? [...(params.notesTools ?? [])]
-        : params.codingMode
-          ? [...(params.codingTools ?? [])]
-          : params.flashcardsMode
-            ? [...(params.flashcardsTools ?? [])]
-            : params.teachingPracticeAgent
-              ? [...(params.teachingPracticeTools ?? [])]
-              : params.planMode
-                ? [
-                    SKILL_TOOL_DEFINITION,
-                    ...availableSandboxTools,
-                    LOOKUP_ROADMAP_NODE_TOOL_DEFINITION,
-                    LOOKUP_BENCHMARK_DATA_TOOL_DEFINITION,
-                    ...(params.includeLoadUiSchemaTool ? [LOAD_UI_SCHEMA_TOOL_DEFINITION] : []),
-                  ]
-                : [
-                    SKILL_TOOL_DEFINITION,
-                    ...(params.directMode ? [] : [SUBAGENT_TOOL_DEFINITION]),
-                    ...coordinator.getToolDefinitions(),
-                    TODO_WRITE_TOOL_DEFINITION,
-                    ...availableSandboxTools,
-                    LOOKUP_ROADMAP_NODE_TOOL_DEFINITION,
-                    LOOKUP_BENCHMARK_DATA_TOOL_DEFINITION,
-                    ...(params.includeLoadUiSchemaTool ? [LOAD_UI_SCHEMA_TOOL_DEFINITION] : []),
-                    ...mcpBindings.map((b) => b.definition),
-                    ...(suggestConnectorTool ? [suggestConnectorTool] : []),
-                  ];
+    const allTools = params.codingMode
+      ? [...(params.codingTools ?? [])]
+      : params.flashcardsMode
+        ? [...(params.flashcardsTools ?? [])]
+        : params.teachingPracticeAgent
+          ? [...(params.teachingPracticeTools ?? [])]
+          : params.planMode
+            ? [
+                SKILL_TOOL_DEFINITION,
+                ...availableSandboxTools,
+                LOOKUP_ROADMAP_NODE_TOOL_DEFINITION,
+                LOOKUP_BENCHMARK_DATA_TOOL_DEFINITION,
+                ...(params.includeLoadUiSchemaTool ? [LOAD_UI_SCHEMA_TOOL_DEFINITION] : []),
+              ]
+            : [
+                SKILL_TOOL_DEFINITION,
+                ...(params.directMode ? [] : [SUBAGENT_TOOL_DEFINITION]),
+                ...coordinator.getToolDefinitions(),
+                TODO_WRITE_TOOL_DEFINITION,
+                ...availableSandboxTools,
+                LOOKUP_ROADMAP_NODE_TOOL_DEFINITION,
+                LOOKUP_BENCHMARK_DATA_TOOL_DEFINITION,
+                ...(params.includeLoadUiSchemaTool ? [LOAD_UI_SCHEMA_TOOL_DEFINITION] : []),
+                ...mcpBindings.map((b) => b.definition),
+                ...(suggestConnectorTool ? [suggestConnectorTool] : []),
+              ];
     const toolNames = new Set(
       allTools
         .map((tool) => (tool as { name?: unknown }).name)
@@ -967,24 +943,6 @@ async function runAnthropicSkillsToolLoop(params: {
       toolInput: Record<string, unknown>,
       signal?: AbortSignal
     ): Promise<{ content: string; isError?: boolean; terminatesTurn?: boolean }> => {
-      if (params.drawMode && isDrawingPadToolName(toolName)) {
-        const drawResult = await executeDrawingPadTool(toolName, toolInput, {
-          conversationId: params.conversationId,
-        });
-        return {
-          content: drawResult.content,
-          ...(drawResult.isError ? { isError: true } : {}),
-        };
-      }
-      if (params.notesMode && isSessionNotesToolName(toolName)) {
-        const notesResult = await executeSessionNotesTool(toolName, toolInput, {
-          conversationId: params.conversationId,
-        });
-        return {
-          content: notesResult.content,
-          ...(notesResult.isError ? { isError: true } : {}),
-        };
-      }
       if (params.codingMode && isCodingChallengeToolName(toolName)) {
         const codingResult = await executeCodingChallengeTool(toolName, toolInput, {
           conversationId: params.conversationId,
@@ -1015,6 +973,13 @@ async function runAnthropicSkillsToolLoop(params: {
           isError: !tpResult.ok,
           ...(tpResult.ok && tpResult.terminateTurn ? { terminatesTurn: true } : {}),
         };
+      }
+      if (
+        params.teachingPracticeAgent === "diagnoser" &&
+        toolName === LOOKUP_ROADMAP_NODE_TOOL_NAME
+      ) {
+        // /diagnose: the lookup unlocks its questions and anchors the target node.
+        return executeDiagnoseRoadmapLookup(params.conversationId, toolInput);
       }
       if (params.planMode && !isPlanModeToolAllowed(toolName)) {
         return {
@@ -1273,19 +1238,23 @@ type SkillsToolLoopParams = Parameters<typeof runAnthropicSkillsToolLoop>[0];
 type SkillsToolLoopResult = Awaited<ReturnType<typeof runAnthropicSkillsToolLoop>>;
 
 /**
- * Runs the tool loop; when a prober turn ends with a clean `probe_done`, immediately
- * runs the teacher's planning turn in the same response, with the teacher prompt and
- * tools, so the plan follows the assessment without the learner typing anything.
+ * Runs the tool loop; when a prober turn ends with a clean `probe_done` (or a /diagnose turn
+ * with a clean `diagnose_verdict`), immediately runs the teacher's planning turn in the same
+ * response, with the teacher prompt and tools, so the plan follows the assessment without the
+ * learner typing anything. After a verdict the plan starts at the diagnosed gap.
  */
 async function runSkillsToolLoopWithTeachingHandoff(
   params: SkillsToolLoopParams,
   teachingSystemPrompt: string | undefined
 ): Promise<SkillsToolLoopResult> {
   const first = await runAnthropicSkillsToolLoop(params);
-  if (params.teachingPracticeAgent !== "prober" || !teachingSystemPrompt) return first;
+  const fromAgent = params.teachingPracticeAgent;
+  if ((fromAgent !== "prober" && fromAgent !== "diagnoser") || !teachingSystemPrompt) return first;
   if (params.options.signal?.aborted) return first;
   const session = teachingPracticeSessionStore.get(params.conversationId);
   if (session?.mode !== "teaching" || session.teachingPhase !== "teacher") return first;
+  const handoffText =
+    fromAgent === "diagnoser" ? buildDiagnoseHandoffText(session) : TEACHING_HANDOFF_TEXT;
 
   const firstText = first.finalText.trim();
   const firstStreamed = "streamedDelta" in first && Boolean(first.streamedDelta);
@@ -1301,7 +1270,7 @@ async function runSkillsToolLoopWithTeachingHandoff(
     messages: [
       ...params.messages,
       { role: "assistant", content: firstText || "Assessment recorded." },
-      { role: "user", content: TEACHING_HANDOFF_TEXT },
+      { role: "user", content: handoffText },
     ],
     teachingPracticeAgent: "teacher",
     teachingPracticeTools: getTeachingPracticeToolDefinitions("teacher"),
@@ -1952,10 +1921,20 @@ async function prepareTurnExecution(
     const activeTeachingSnapshot = sideLessonConversationId
       ? teachingPracticeSessionStore.get(sideLessonConversationId)
       : undefined;
-    const sideOriginMode =
+    const rawOriginMode =
       payload.chatMode && payload.chatMode !== "side"
         ? payload.chatMode
         : (activeTeachingSnapshot?.mode ?? "default");
+    const sideOriginMode =
+      rawOriginMode === "teaching" ||
+      rawOriginMode === "practice" ||
+      rawOriginMode === "diagnose" ||
+      rawOriginMode === "coding" ||
+      rawOriginMode === "flashcards" ||
+      rawOriginMode === "notes" ||
+      rawOriginMode === "draw"
+        ? rawOriginMode
+        : "default";
     const sideHistory = messages
       .filter(
         (m): m is typeof m & { role: "user" | "assistant" } =>
@@ -1979,16 +1958,7 @@ async function prepareTurnExecution(
       // document plus this side thread, not the main conversation as its own.
       messages = sideTurn.modelTurns.map((turn) => ({ role: turn.role, content: turn.text }));
     }
-    const drawTurn = resolveDrawTurn({
-      conversationId: payload.conversationId ?? "ephemeral",
-      latestUserMessage,
-      requestedMode: payload.chatMode,
-    });
-    const notesTurn = resolveNotesTurn({
-      conversationId: payload.conversationId ?? "ephemeral",
-      latestUserMessage,
-      requestedMode: payload.chatMode,
-    });
+
     const codingTurn = resolveCodingTurn({
       conversationId: payload.conversationId ?? "ephemeral",
       latestUserMessage,
@@ -2061,12 +2031,14 @@ async function prepareTurnExecution(
         isMultiagentToolsEnabled() ||
         teachingPracticeTurn.active ||
         flashcardsTurn.active ||
-        codingTurn.active ||
-        notesTurn.active ||
-        drawTurn.active);
+        codingTurn.active);
     if (teachingPracticeTurn.active && !canRunPrimaryToolLoop) {
       const reason = teachingPracticeUnavailableReason({
-        mode: teachingPracticeTurn.state.mode === "practice" ? "practice" : "teaching",
+        mode:
+          teachingPracticeTurn.state.mode === "practice" ||
+          teachingPracticeTurn.state.mode === "diagnose"
+            ? teachingPracticeTurn.state.mode
+            : "teaching",
         hasConversation: Boolean(payload.conversationId),
         hasApiKey: Boolean(options?.injectedApiKey),
         modelSupportsTools: supportsSwarmToolsForModel(model, customProvider),
@@ -2108,8 +2080,6 @@ async function prepareTurnExecution(
       teachingPracticeTurn.active ||
       flashcardsTurn.active ||
       codingTurn.active ||
-      notesTurn.active ||
-      drawTurn.active ||
       isReadOnlyMode ||
       preferUnifiedToolLoop ||
       (isDynamicLeadEnabled() &&
@@ -2146,8 +2116,6 @@ async function prepareTurnExecution(
       !teachingPracticeTurn.active &&
       !flashcardsTurn.active &&
       !codingTurn.active &&
-      !notesTurn.active &&
-      !drawTurn.active &&
       isAdaptiveUiOn &&
       willUsePrimaryToolLoop &&
       resolveIntelligentUiPromptMode(process.env["INTELLIGENT_UI_PROMPT_MODE"]) === "progressive";
@@ -2157,39 +2125,33 @@ async function prepareTurnExecution(
     const systemInstruction =
       sideTurn.active && sideTurn.systemPrompt
         ? sideTurn.systemPrompt
-        : drawTurn.active && drawTurn.systemPrompt
-          ? [drawTurn.systemPrompt, customInstructionsSection].filter(Boolean).join("\n\n")
-          : notesTurn.active && notesTurn.systemPrompt
-            ? [notesTurn.systemPrompt, customInstructionsSection].filter(Boolean).join("\n\n")
-            : codingTurn.active && codingTurn.systemPrompt
-              ? [codingTurn.systemPrompt, customInstructionsSection].filter(Boolean).join("\n\n")
-              : flashcardsTurn.active && flashcardsTurn.systemPrompt
-                ? [flashcardsTurn.systemPrompt, customInstructionsSection]
+        : codingTurn.active && codingTurn.systemPrompt
+          ? [codingTurn.systemPrompt, customInstructionsSection].filter(Boolean).join("\n\n")
+          : flashcardsTurn.active && flashcardsTurn.systemPrompt
+            ? [flashcardsTurn.systemPrompt, customInstructionsSection].filter(Boolean).join("\n\n")
+            : teachingPracticeTurn.active && teachingPracticeTurn.systemPrompt
+              ? [teachingPracticeTurn.systemPrompt, customInstructionsSection]
+                  .filter(Boolean)
+                  .join("\n\n")
+              : buildCompositeSystemInstruction({
+                  enrichedSystemInstruction: toolTraces.enrichedSystemInstruction,
+                  skillsInstructions: [skills.instructions, options?.pluginInstructions]
                     .filter(Boolean)
-                    .join("\n\n")
-                : teachingPracticeTurn.active && teachingPracticeTurn.systemPrompt
-                  ? [teachingPracticeTurn.systemPrompt, customInstructionsSection]
-                      .filter(Boolean)
-                      .join("\n\n")
-                  : buildCompositeSystemInstruction({
-                      enrichedSystemInstruction: toolTraces.enrichedSystemInstruction,
-                      skillsInstructions: [skills.instructions, options?.pluginInstructions]
-                        .filter(Boolean)
-                        .join("\n\n"),
-                      progressiveSkillsPrompt,
-                      teamPresetSection,
-                      customInstructionsSection,
-                      promptTier,
-                      adaptiveUiEnabled: isAdaptiveUiOn,
-                      adaptiveUiMode: useProgressiveAdaptiveUi ? "progressive" : "full",
-                      planMode: isReadOnlyMode,
-                      sideQuestion: isSideQuestion,
-                      goalMode: isGoalMode,
-                      browserMode: isBrowserMode && !isReadOnlyMode,
-                      grillMeMode: isGrillMeMode && !isSideQuestion,
-                      learnMode: isLearnMode && !isSideQuestion,
-                      boostMode: isBoostMode && !isReadOnlyMode,
-                    });
+                    .join("\n\n"),
+                  progressiveSkillsPrompt,
+                  teamPresetSection,
+                  customInstructionsSection,
+                  promptTier,
+                  adaptiveUiEnabled: isAdaptiveUiOn,
+                  adaptiveUiMode: useProgressiveAdaptiveUi ? "progressive" : "full",
+                  planMode: isReadOnlyMode,
+                  sideQuestion: isSideQuestion,
+                  goalMode: isGoalMode,
+                  browserMode: isBrowserMode && !isReadOnlyMode,
+                  grillMeMode: isGrillMeMode && !isSideQuestion,
+                  learnMode: isLearnMode && !isSideQuestion,
+                  boostMode: isBoostMode && !isReadOnlyMode,
+                });
 
     return {
       budgetClock,
@@ -2218,8 +2180,6 @@ async function prepareTurnExecution(
       teachingPracticeTurn,
       flashcardsTurn,
       codingTurn,
-      notesTurn,
-      drawTurn,
       sideTurn,
     };
   } catch (error) {
@@ -2278,8 +2238,6 @@ export async function processChat(
     teachingPracticeTurn,
     flashcardsTurn,
     codingTurn,
-    notesTurn,
-    drawTurn,
     sideTurn,
   } = ctx;
   const resolveUpdatedTeachingPractice = (): TeachingPracticeMetadata | undefined => {
@@ -2312,16 +2270,7 @@ export async function processChat(
       codingTurn.metadata?.topic
     );
   };
-  const resolveUpdatedNotes = (): SessionNotesMetadata | undefined => {
-    if (!notesTurn.active) return notesTurn.metadata;
-    const convId = payload.conversationId ?? "ephemeral";
-    return sessionNotesStore.getActiveMetadataForConversation(convId, notesTurn.metadata?.topic);
-  };
-  const resolveUpdatedDraw = (): DrawingPadMetadata | undefined => {
-    if (!drawTurn.active) return drawTurn.metadata;
-    const convId = payload.conversationId ?? "ephemeral";
-    return drawingPadStore.getActiveMetadataForConversation(convId, drawTurn.metadata?.prompt);
-  };
+
   try {
     if (swarmRoute.mode === "swarm") {
       const leadResources = await buildDynamicLeadOptions({
@@ -2439,18 +2388,6 @@ export async function processChat(
                 codingTools: codingTurn.tools,
               }
             : {}),
-          ...(notesTurn.active
-            ? {
-                notesMode: true,
-                notesTools: notesTurn.tools,
-              }
-            : {}),
-          ...(drawTurn.active
-            ? {
-                drawMode: true,
-                drawTools: drawTurn.tools,
-              }
-            : {}),
         },
         teachingPracticeTurn.active ? teachingPracticeTurn.systemPrompt : undefined
       );
@@ -2526,14 +2463,7 @@ export async function processChat(
           const cd = resolveUpdatedCoding();
           return cd ? { coding: cd } : {};
         })(),
-        ...(() => {
-          const nt = resolveUpdatedNotes();
-          return nt ? { notes: nt } : {};
-        })(),
-        ...(() => {
-          const dr = resolveUpdatedDraw();
-          return dr ? { draw: dr } : {};
-        })(),
+
         ...(sideTurn.active && sideTurn.metadata ? { side: sideTurn.metadata } : {}),
       };
     }
@@ -2600,14 +2530,7 @@ export async function processChat(
         const cd = resolveUpdatedCoding();
         return cd ? { coding: cd } : {};
       })(),
-      ...(() => {
-        const nt = resolveUpdatedNotes();
-        return nt ? { notes: nt } : {};
-      })(),
-      ...(() => {
-        const dr = resolveUpdatedDraw();
-        return dr ? { draw: dr } : {};
-      })(),
+
       ...(sideTurn.active && sideTurn.metadata ? { side: sideTurn.metadata } : {}),
     };
   } finally {
@@ -2667,8 +2590,6 @@ export async function processChatStream(
     teachingPracticeTurn,
     flashcardsTurn,
     codingTurn,
-    notesTurn,
-    drawTurn,
     sideTurn,
   } = ctx;
   const resolveUpdatedTeachingPractice = (): TeachingPracticeMetadata | undefined => {
@@ -2701,16 +2622,7 @@ export async function processChatStream(
       codingTurn.metadata?.topic
     );
   };
-  const resolveUpdatedNotes = (): SessionNotesMetadata | undefined => {
-    if (!notesTurn.active) return notesTurn.metadata;
-    const convId = payload.conversationId ?? "ephemeral";
-    return sessionNotesStore.getActiveMetadataForConversation(convId, notesTurn.metadata?.topic);
-  };
-  const resolveUpdatedDraw = (): DrawingPadMetadata | undefined => {
-    if (!drawTurn.active) return drawTurn.metadata;
-    const convId = payload.conversationId ?? "ephemeral";
-    return drawingPadStore.getActiveMetadataForConversation(convId, drawTurn.metadata?.prompt);
-  };
+
   try {
     const progressHandler = createChatProgressDeltaHandler(onDelta, options?.onProgress);
     if (swarmRoute.mode === "swarm") {
@@ -2832,18 +2744,6 @@ export async function processChatStream(
                 codingTools: codingTurn.tools,
               }
             : {}),
-          ...(notesTurn.active
-            ? {
-                notesMode: true,
-                notesTools: notesTurn.tools,
-              }
-            : {}),
-          ...(drawTurn.active
-            ? {
-                drawMode: true,
-                drawTools: drawTurn.tools,
-              }
-            : {}),
         },
         teachingPracticeTurn.active ? teachingPracticeTurn.systemPrompt : undefined
       );
@@ -2936,14 +2836,7 @@ export async function processChatStream(
           const cd = resolveUpdatedCoding();
           return cd ? { coding: cd } : {};
         })(),
-        ...(() => {
-          const nt = resolveUpdatedNotes();
-          return nt ? { notes: nt } : {};
-        })(),
-        ...(() => {
-          const dr = resolveUpdatedDraw();
-          return dr ? { draw: dr } : {};
-        })(),
+
         ...(sideTurn.active && sideTurn.metadata ? { side: sideTurn.metadata } : {}),
       };
     }
@@ -3024,14 +2917,7 @@ export async function processChatStream(
         const cd = resolveUpdatedCoding();
         return cd ? { coding: cd } : {};
       })(),
-      ...(() => {
-        const nt = resolveUpdatedNotes();
-        return nt ? { notes: nt } : {};
-      })(),
-      ...(() => {
-        const dr = resolveUpdatedDraw();
-        return dr ? { draw: dr } : {};
-      })(),
+
       ...(sideTurn.active && sideTurn.metadata ? { side: sideTurn.metadata } : {}),
     };
   } finally {

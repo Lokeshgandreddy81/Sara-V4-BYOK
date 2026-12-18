@@ -1,18 +1,13 @@
 import type {
-  ChatMode,
+  ChatRequest,
   CodingChallengeMetadata,
   CodingSlashCommandPayload,
-  DrawingPadMetadata,
-  DrawingSlashCommandPayload,
   FlashcardsMetadata,
   FlashcardsSlashCommandPayload,
   ParsedSlashCommand,
   PromptAgent,
-  SessionNotesMetadata,
-  SessionNotesSlashCommandPayload,
   SideChatMetadata,
   SideChatOriginMode,
-  SideChatSlashCommandPayload,
   TeachingPracticeMetadata,
   TeachingPracticeSessionState,
   AnsweredQuestionReveal,
@@ -30,45 +25,34 @@ import {
 } from "./codingChallengesTools.js";
 import { FlashcardsStore, flashcardsStore } from "./flashcardsStore.js";
 import {
-  DRAWING_PAD_SYSTEM_PROMPT,
-  DrawingPadStore,
-  drawingPadStore,
-  getDrawingPadToolDefinitions,
-  type DrawingPadAnthropicToolDefinition,
-} from "./drawingPadTools.js";
-import {
   composeFlashcardSessionSystemPrompt,
   getFlashcardsToolDefinitions,
   type FlashcardsAnthropicToolDefinition,
 } from "./flashcardsTools.js";
-import { SessionNotesStore, sessionNotesStore } from "./sessionNotesStore.js";
-import {
-  composeSessionNotesSystemPrompt,
-  getSessionNotesToolDefinitions,
-  type SessionNotesAnthropicToolDefinition,
-} from "./sessionNotesTools.js";
 import {
   TeachingPracticeSessionStore,
   getActivePromptAgent,
   teachingPracticeSessionStore,
   toTeachingPracticeMetadata,
 } from "./teachingPracticeState.js";
+import { getTeachingPracticeToolDefinitions } from "./teachingPracticeTools.js";
 import {
-  getTeachingPracticeToolDefinitions,
-  type TeachingPracticeAnthropicToolDefinition,
-} from "./teachingPracticeTools.js";
+  formatDiagnosticProgressForModel,
+  getDiagnoseLoopToolDefinitions,
+  type TeachingPracticeLoopTool,
+} from "./diagnoseSession.js";
 import {
   resolveSideChatTurn as resolveSideChatTurnCore,
   type SideChatHistoryInputMessage,
   type SideModelTurn,
 } from "./sideChat.js";
 
-const SLASH_COMMAND_RE = /^\/(teaching|practice)(?:\s+([\s\S]*))?$/i;
+const SLASH_COMMAND_RE = /^\/(teaching|practice|diagnose)(?:\s+([\s\S]*))?$/i;
+/** "Am I ready for X?" and close variants: start-anchored so ordinary chat never enters /diagnose. */
+const READINESS_CHECK_RE =
+  /^(?:am\s+i\s+ready\s+(?:for|to\s+(?:learn|start|tackle))|(?:can\s+you\s+)?check\s+(?:my\s+)?readiness\s+(?:for|on|in)|diagnose\s+my\s+(?:readiness|knowledge|level|understanding)\s+(?:for|of|on|in))\s+([\s\S]+?)[\s?.!]*$/i;
 const FLASHCARDS_SLASH_COMMAND_RE = /^\/flashcards(?:\s+([\s\S]*))?$/i;
 const CODING_SLASH_COMMAND_RE = /^\/coding(?:\s+([\s\S]*))?$/i;
-const NOTES_SLASH_COMMAND_RE = /^\/notes(?:\s+([\s\S]*))?$/i;
-const DRAW_SLASH_COMMAND_RE = /^\/draw(?:\s+([\s\S]*))?$/i;
-const SIDE_SLASH_COMMAND_RE = /^\/side(?:\s+([\s\S]*))?$/i;
 
 const EXPLICIT_PRACTICE_ADVANCE_PATTERNS: readonly RegExp[] = [
   /^(?:next|next\s+problem|continue|ready|proceed|go\s+on|move\s+on|keep\s+going|another|another\s+problem|one\s+more)(?:[.!?\s]*)$/i,
@@ -76,7 +60,7 @@ const EXPLICIT_PRACTICE_ADVANCE_PATTERNS: readonly RegExp[] = [
 ];
 
 /**
- * Parse `/teaching [topic]` or `/practice [topic]` from the start of a user turn.
+ * Parse `/teaching [topic]`, `/practice [topic]` or `/diagnose [topic]` from the start of a user turn.
  * Returns null if the message does not start with a supported teaching/practice slash command.
  */
 export function parseTeachingPracticeSlashCommand(input: string): ParsedSlashCommand | null {
@@ -84,7 +68,7 @@ export function parseTeachingPracticeSlashCommand(input: string): ParsedSlashCom
   const match = SLASH_COMMAND_RE.exec(trimmed);
   if (!match) return null;
   const rawCmd = match[1]?.toLowerCase();
-  if (rawCmd !== "teaching" && rawCmd !== "practice") return null;
+  if (rawCmd !== "teaching" && rawCmd !== "practice" && rawCmd !== "diagnose") return null;
   const topic = (match[2] ?? "").trim();
   return {
     command: rawCmd,
@@ -92,6 +76,17 @@ export function parseTeachingPracticeSlashCommand(input: string): ParsedSlashCom
     topic,
     rawInput: input,
   };
+}
+
+/**
+ * Parse an explicit readiness check ("Am I ready for Kubernetes?") as `/diagnose <topic>`.
+ * Returns null for anything else.
+ */
+export function parseReadinessCheckIntent(input: string): ParsedSlashCommand | null {
+  const match = READINESS_CHECK_RE.exec(input.trim());
+  const topic = match?.[1]?.trim();
+  if (!topic) return null;
+  return { command: "diagnose", mode: "diagnose", topic, rawInput: input };
 }
 
 /**
@@ -127,55 +122,6 @@ export function parseCodingSlashCommand(input: string): CodingSlashCommandPayloa
 }
 
 /**
- * Parse `/notes [topic]` from the start of a user turn.
- * Returns null if the message does not start with `/notes`.
- */
-/**
- * Parse `/draw [prompt]` from the start of a user turn.
- * Returns null if the message does not start with `/draw`.
- */
-export function parseDrawSlashCommand(input: string): DrawingSlashCommandPayload | null {
-  const trimmed = input.trim();
-  const match = DRAW_SLASH_COMMAND_RE.exec(trimmed);
-  if (!match) return null;
-  const prompt = (match[1] ?? "").trim();
-  return {
-    command: "draw",
-    mode: "draw",
-    prompt,
-    rawInput: input,
-  };
-}
-
-export function parseNotesSlashCommand(input: string): SessionNotesSlashCommandPayload | null {
-  const trimmed = input.trim();
-  const match = NOTES_SLASH_COMMAND_RE.exec(trimmed);
-  if (!match) return null;
-  const topic = (match[1] ?? "").trim();
-  return {
-    command: "notes",
-    ...(topic ? { topic } : {}),
-  };
-}
-
-/**
- * Parse `/side [question]` from the start of a user turn.
- * Returns null if the message does not start with `/side`.
- */
-export function parseSideSlashCommand(input: string): SideChatSlashCommandPayload | null {
-  const trimmed = input.trim();
-  const match = SIDE_SLASH_COMMAND_RE.exec(trimmed);
-  if (!match) return null;
-  const question = (match[1] ?? "").trim();
-  return {
-    command: "side",
-    mode: "side",
-    question,
-    rawInput: input,
-  };
-}
-
-/**
  * Detect whether the learner explicitly asked to move on from a post-`conclude`
  * pause in `/practice` mode.
  */
@@ -188,7 +134,7 @@ export function isExplicitPracticeAdvanceMessage(input: string): boolean {
 export interface ResolveTeachingPracticeTurnParams {
   conversationId: string;
   latestUserMessage: string;
-  requestedMode?: ChatMode | "flashcards" | "coding" | "notes" | "draw" | "side" | undefined;
+  requestedMode?: NonNullable<ChatRequest["chatMode"]> | undefined;
   /** Structured answer to the open question, from the learner's question card. */
   questionAnswer?: QuestionAnswerSubmission | undefined;
   /** Structured attempt on the active /practice problem, from the learner's problem card. */
@@ -202,7 +148,7 @@ export interface ResolvedTeachingPracticeTurn {
   state: TeachingPracticeSessionState;
   metadata?: TeachingPracticeMetadata | undefined;
   systemPrompt?: string | undefined;
-  tools: TeachingPracticeAnthropicToolDefinition[];
+  tools: TeachingPracticeLoopTool[];
   parsedCommand: ParsedSlashCommand | null;
   /** The graded answer to the open question, when the learner answered through its card. */
   answeredQuestion?: AnsweredQuestionReveal | undefined;
@@ -230,11 +176,11 @@ export function resolveTeachingPracticeTurn(
     params.requestedMode === "notes" ||
     params.requestedMode === "draw" ||
     params.requestedMode === "side" ||
+    params.requestedMode === "debug" ||
+    params.requestedMode === "teachback" ||
+    params.requestedMode === "sql" ||
     parseFlashcardsSlashCommand(params.latestUserMessage) !== null ||
-    parseCodingSlashCommand(params.latestUserMessage) !== null ||
-    parseNotesSlashCommand(params.latestUserMessage) !== null ||
-    parseDrawSlashCommand(params.latestUserMessage) !== null ||
-    parseSideSlashCommand(params.latestUserMessage) !== null
+    parseCodingSlashCommand(params.latestUserMessage) !== null
   ) {
     return {
       active: false,
@@ -245,19 +191,29 @@ export function resolveTeachingPracticeTurn(
     };
   }
 
-  const parsedCommand = parseTeachingPracticeSlashCommand(params.latestUserMessage);
+  const parsedCommand =
+    parseTeachingPracticeSlashCommand(params.latestUserMessage) ??
+    // A readiness question starts /diagnose only from plain chat, never mid-session.
+    (params.requestedMode === undefined &&
+    store.getOrCreate(params.conversationId).mode === "default"
+      ? parseReadinessCheckIntent(params.latestUserMessage)
+      : null);
 
   let state: TeachingPracticeSessionState;
   let graded: ReturnType<typeof gradeQuestionAnswer> | undefined;
   let practiceAttemptModelText: string | undefined;
+  let diagnosticAnswerModelText: string | undefined;
   if (parsedCommand) {
-    state =
-      parsedCommand.mode === "teaching"
-        ? store.enterTeachingMode(params.conversationId, parsedCommand.topic)
-        : store.enterPracticeMode(params.conversationId, parsedCommand.topic);
+    state = store.setMode(params.conversationId, parsedCommand.mode, parsedCommand.topic);
   } else {
     const existing = store.getOrCreate(params.conversationId);
-    if (params.requestedMode && params.requestedMode !== existing.mode) {
+    // A client that missed the verdict turn's metadata still says "diagnose"; the session
+    // already moved on to teaching from the gap, so keep it instead of restarting the diagnostic.
+    const staleDiagnose =
+      params.requestedMode === "diagnose" &&
+      existing.mode === "teaching" &&
+      Boolean(existing.diagnostic?.verdict);
+    if (params.requestedMode && params.requestedMode !== existing.mode && !staleDiagnose) {
       state = store.setMode(params.conversationId, params.requestedMode);
     } else {
       const openQuestion = existing.hasOpenQuestion ? existing.openQuestion : undefined;
@@ -265,6 +221,18 @@ export function resolveTeachingPracticeTurn(
         graded = gradeQuestionAnswer(openQuestion, params.questionAnswer);
       }
       state = store.markQuestionAnswered(params.conversationId);
+      if (state.mode === "diagnose" && openQuestion) {
+        // Any reply closes a diagnostic question: graded through the card, or typed and judged by the model.
+        state = store.recordDiagnosticCheck(params.conversationId, {
+          questionId: openQuestion.id,
+          question: openQuestion.question,
+          correct: graded?.reveal.correct ?? null,
+          dontKnow: graded?.reveal.dontKnow ?? false,
+        }).state;
+        if (state.diagnostic) {
+          diagnosticAnswerModelText = `${graded?.modelText ?? params.latestUserMessage}\n\n${formatDiagnosticProgressForModel(state.diagnostic)}`;
+        }
+      }
       if (
         state.mode === "practice" &&
         state.activeProblem &&
@@ -301,8 +269,11 @@ export function resolveTeachingPracticeTurn(
   }
 
   const systemPrompt = composeTeachingPracticePrompt(activeAgent, { notationBlocks: true });
-  const tools = getTeachingPracticeToolDefinitions(activeAgent);
-  const answerForModel = graded?.modelText ?? practiceAttemptModelText;
+  const tools: TeachingPracticeLoopTool[] =
+    activeAgent === "diagnoser"
+      ? getDiagnoseLoopToolDefinitions()
+      : getTeachingPracticeToolDefinitions(activeAgent);
+  const answerForModel = diagnosticAnswerModelText ?? graded?.modelText ?? practiceAttemptModelText;
 
   return {
     active: true,
@@ -323,7 +294,7 @@ export interface ResolveFlashcardsTurnParams {
   conversationId: string;
   ownerId?: string | undefined;
   latestUserMessage: string;
-  requestedMode?: ChatMode | "flashcards" | "coding" | "notes" | "draw" | "side" | undefined;
+  requestedMode?: NonNullable<ChatRequest["chatMode"]> | undefined;
   store?: FlashcardsStore | undefined;
   now?: number | undefined;
 }
@@ -346,13 +317,8 @@ export interface ResolvedFlashcardsTurn {
 export function resolveFlashcardsTurn(params: ResolveFlashcardsTurnParams): ResolvedFlashcardsTurn {
   if (
     params.requestedMode === "coding" ||
-    params.requestedMode === "notes" ||
-    params.requestedMode === "draw" ||
     params.requestedMode === "side" ||
-    parseSideSlashCommand(params.latestUserMessage) !== null ||
-    parseCodingSlashCommand(params.latestUserMessage) !== null ||
-    parseNotesSlashCommand(params.latestUserMessage) !== null ||
-    parseDrawSlashCommand(params.latestUserMessage) !== null
+    parseCodingSlashCommand(params.latestUserMessage) !== null
   ) {
     return {
       active: false,
@@ -396,7 +362,7 @@ export function resolveFlashcardsTurn(params: ResolveFlashcardsTurnParams): Reso
 export interface ResolveCodingTurnParams {
   conversationId: string;
   latestUserMessage: string;
-  requestedMode?: ChatMode | "flashcards" | "coding" | "notes" | "draw" | "side" | undefined;
+  requestedMode?: NonNullable<ChatRequest["chatMode"]> | undefined;
   store?: CodingChallengeStore | undefined;
 }
 
@@ -416,14 +382,7 @@ export interface ResolvedCodingTurn {
  *    `pose_coding_challenge` + `grade_coding_submission` tool definitions.
  */
 export function resolveCodingTurn(params: ResolveCodingTurnParams): ResolvedCodingTurn {
-  if (
-    params.requestedMode === "notes" ||
-    params.requestedMode === "draw" ||
-    params.requestedMode === "side" ||
-    parseNotesSlashCommand(params.latestUserMessage) !== null ||
-    parseDrawSlashCommand(params.latestUserMessage) !== null ||
-    parseSideSlashCommand(params.latestUserMessage) !== null
-  ) {
+  if (params.requestedMode === "side") {
     return {
       active: false,
       parsedCommand: null,
@@ -458,124 +417,10 @@ export function resolveCodingTurn(params: ResolveCodingTurnParams): ResolvedCodi
   };
 }
 
-export interface ResolveNotesTurnParams {
-  conversationId: string;
-  latestUserMessage: string;
-  requestedMode?: ChatMode | "flashcards" | "coding" | "notes" | "draw" | "side" | undefined;
-  store?: SessionNotesStore | undefined;
-}
-
-export interface ResolvedNotesTurn {
-  active: boolean;
-  parsedCommand: SessionNotesSlashCommandPayload | null;
-  systemPrompt?: string | undefined;
-  tools: SessionNotesAnthropicToolDefinition[];
-  metadata?: SessionNotesMetadata | undefined;
-}
-
-/**
- * Resolve the `/notes` pipeline for a chat turn:
- * 1. Detect `/notes [topic]` slash command or explicit `chatMode === "notes"`.
- * 2. Look up any active session note for the conversation to populate pill metadata.
- * 3. Compose the LearnHarness-aligned session notes system prompt and register
- *    `upsert_session_note` + `append_note_highlight` tool definitions.
- */
-export function resolveNotesTurn(params: ResolveNotesTurnParams): ResolvedNotesTurn {
-  if (
-    params.requestedMode === "draw" ||
-    params.requestedMode === "side" ||
-    parseDrawSlashCommand(params.latestUserMessage) !== null ||
-    parseSideSlashCommand(params.latestUserMessage) !== null
-  ) {
-    return {
-      active: false,
-      parsedCommand: null,
-      tools: [],
-    };
-  }
-  const parsedCommand = parseNotesSlashCommand(params.latestUserMessage);
-  const isActive = parsedCommand !== null || params.requestedMode === "notes";
-  if (!isActive) {
-    return {
-      active: false,
-      parsedCommand: null,
-      tools: [],
-    };
-  }
-
-  const store = params.store ?? sessionNotesStore;
-  const topic = parsedCommand?.topic || undefined;
-  const metadata = store.getActiveMetadataForConversation(params.conversationId, topic);
-
-  return {
-    active: true,
-    parsedCommand,
-    systemPrompt: composeSessionNotesSystemPrompt(topic),
-    tools: getSessionNotesToolDefinitions(),
-    metadata,
-  };
-}
-
-export interface ResolveDrawTurnParams {
-  conversationId: string;
-  latestUserMessage: string;
-  requestedMode?: ChatMode | "flashcards" | "coding" | "notes" | "draw" | "side" | undefined;
-  store?: DrawingPadStore | undefined;
-}
-
-export interface ResolvedDrawTurn {
-  active: boolean;
-  parsedCommand: DrawingSlashCommandPayload | null;
-  systemPrompt?: string | undefined;
-  tools: DrawingPadAnthropicToolDefinition[];
-  metadata?: DrawingPadMetadata | undefined;
-}
-
-/**
- * Resolve the `/draw` pipeline for a chat turn:
- * 1. Detect `/draw [prompt]` slash command or explicit `chatMode === "draw"`.
- * 2. Look up any active drawing pose/submissions for the conversation to populate pill metadata.
- * 3. Compose the drawing-pad system prompt and register `pose_drawing_exercise` + `submit_drawing`.
- */
-export function resolveDrawTurn(params: ResolveDrawTurnParams): ResolvedDrawTurn {
-  if (params.requestedMode === "side" || parseSideSlashCommand(params.latestUserMessage) !== null) {
-    return {
-      active: false,
-      parsedCommand: null,
-      tools: [],
-    };
-  }
-  const parsedCommand = parseDrawSlashCommand(params.latestUserMessage);
-  const isActive = parsedCommand !== null || params.requestedMode === "draw";
-  if (!isActive) {
-    return {
-      active: false,
-      parsedCommand: null,
-      tools: [],
-    };
-  }
-
-  const store = params.store ?? drawingPadStore;
-  const prompt = parsedCommand?.prompt || undefined;
-  const metadata = store.getActiveMetadataForConversation(params.conversationId, prompt);
-
-  const systemPrompt = prompt
-    ? `${DRAWING_PAD_SYSTEM_PROMPT}\n\nRequested drawing prompt / focus: ${prompt}`
-    : DRAWING_PAD_SYSTEM_PROMPT;
-
-  return {
-    active: true,
-    parsedCommand,
-    systemPrompt,
-    tools: getDrawingPadToolDefinitions(),
-    metadata,
-  };
-}
-
 export interface ResolveSideTurnParams {
   conversationId: string;
   latestUserMessage: string;
-  requestedMode?: ChatMode | "flashcards" | "coding" | "notes" | "draw" | "side" | undefined;
+  requestedMode?: NonNullable<ChatRequest["chatMode"]> | undefined;
   originMode?: SideChatOriginMode | undefined;
   history?: readonly SideChatHistoryInputMessage[] | undefined;
   quotes?: readonly string[] | undefined;
@@ -587,7 +432,6 @@ export interface ResolveSideTurnParams {
 
 export interface ResolvedSideTurn {
   active: boolean;
-  parsedCommand: SideChatSlashCommandPayload | null;
   systemPrompt?: string | undefined;
   userPrompt?: string | undefined;
   modelTurns: SideModelTurn[];
@@ -597,25 +441,22 @@ export interface ResolvedSideTurn {
 }
 
 /**
- * Resolve the isolated `/side [question]` pipeline for a chat turn.
+ * Resolve the isolated `/side` pane pipeline for a chat turn (explicit `chatMode === "side"`).
  * Strictly read-only & tool-less: NEVER mutates active `/teaching`, `/practice`,
- * `/coding`, `/flashcards`, `/notes`, or `/draw` stores, and redacts hidden
+ * `/coding`, or `/flashcards` stores, and redacts hidden
  * `modelSolution` / `referenceSolution` fields from projected context.
  */
 export function resolveSideTurn(params: ResolveSideTurnParams): ResolvedSideTurn {
-  const parsedCommand = parseSideSlashCommand(params.latestUserMessage);
-  const isActive = parsedCommand !== null || params.requestedMode === "side";
-  if (!isActive) {
+  if (params.requestedMode !== "side") {
     return {
       active: false,
-      parsedCommand: null,
       modelTurns: [],
       tools: [],
       mutatesActivePipelineState: false,
     };
   }
 
-  const question = parsedCommand?.question || params.latestUserMessage.trim();
+  const question = params.latestUserMessage.trim();
   const resolved = resolveSideChatTurnCore({
     conversationId: params.conversationId,
     question,
@@ -630,7 +471,6 @@ export function resolveSideTurn(params: ResolveSideTurnParams): ResolvedSideTurn
 
   return {
     active: true,
-    parsedCommand,
     systemPrompt: resolved.systemPrompt,
     userPrompt: resolved.userPrompt,
     modelTurns: resolved.modelTurns,
@@ -644,17 +484,18 @@ export function resolveSideTurn(params: ResolveSideTurnParams): ResolvedSideTurn
 export const MODE_UNAVAILABLE_PREFIX = "MODE_UNAVAILABLE:";
 
 /**
- * /teaching and /practice only work through tools (questions, plan, problems). Returns the
+ * /teaching, /practice and /diagnose only work through tools (questions, plan, problems). Returns the
  * reason this request cannot run them, or null when it can, so the learner gets a clear
  * message instead of a prompt that asks for tools the model was never given.
  */
 export function teachingPracticeUnavailableReason(params: {
-  mode: "teaching" | "practice";
+  mode: "teaching" | "practice" | "diagnose";
   hasConversation: boolean;
   hasApiKey: boolean;
   modelSupportsTools: boolean;
 }): string | null {
-  const name = params.mode === "teaching" ? "Teaching" : "Practice";
+  const name =
+    params.mode === "teaching" ? "Teaching" : params.mode === "diagnose" ? "Diagnose" : "Practice";
   if (!params.hasApiKey) {
     return `${name} mode needs your own API key for this provider. Add it in Customize → Providers, then send your message again.`;
   }

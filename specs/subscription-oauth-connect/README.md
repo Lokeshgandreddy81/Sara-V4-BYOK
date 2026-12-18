@@ -106,6 +106,18 @@ exp }` with AES-256-GCM under the vault key (own purpose AAD), and returns
   `components/ProviderSignIn.tsx` (the row on the card), `connections` in `services/keyStore.ts`,
   and the row wired into `pages/CustomizePage.tsx`.
 
+## Verification (2026-12-18)
+
+- After each slice: contracts tests 195/195; credentials tests 71/71 (this includes the new
+  `providerOAuth.controller.test.ts` and the vault round-trip test; the MCP sign-in tests still
+  pass with the shared state helper).
+- Customize tests pass, including the new `providerOAuth.test.ts`, `ProviderSignIn.test.ts` and
+  the connections test in `keyStore.test.ts`.
+- From the repository root: `npm run typecheck`, `npm test` (195 + 1,270 with 1 skipped + 896 +
+  14, 0 failures), `npm run build` and `npm run audit:secrets` all pass. `npm run lint` reports 0
+  errors. The feature-boundary and backend-domain-boundary checks pass, with no new cross-domain
+  edges. Prettier is clean on every file this track created or changed.
+
 ## Known Issues
 
 - `github-models` (GitHub Models) is still in `PROVIDER_CATALOG`, but the service retired on

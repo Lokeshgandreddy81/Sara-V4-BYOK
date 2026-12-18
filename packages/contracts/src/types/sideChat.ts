@@ -2,6 +2,7 @@ export const SIDE_CHAT_ORIGIN_MODES = [
   "default",
   "teaching",
   "practice",
+  "diagnose",
   "coding",
   "flashcards",
   "notes",
