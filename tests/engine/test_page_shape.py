@@ -12,7 +12,7 @@ Verifies:
 import unittest
 import fitz
 
-from chapter_engine.doc_model import DocModel
+from chapter_engine.doc_model import DocModel, EngineLine, EnginePage, NormalizedBBox, PageQuality
 from chapter_engine.headers_footers import HeaderFooterModel
 from chapter_engine.signals.page_shape import analyze_page_shape, PageShapeModel
 
@@ -98,6 +98,45 @@ class TestPageShapeSignal(unittest.TestCase):
         self.assertTrue(p0_shape.is_blank)
         self.assertEqual(p0_shape.low_text_density_top, 0.0)
         self.assertEqual(p0_shape.opener_shape_score, 0.0)
+
+
+
+    def test_cover_page_detected_on_early_styled_page(self):
+        pages = [
+            EnginePage(
+                page_index=0,
+                width=600,
+                height=800,
+                quality=PageQuality(char_count=100, non_printable_ratio=0.0),
+                lines=[
+                    EngineLine(line_id="c0", text="BUILDING RELIABLE AGENTS", font_size=24.0, is_bold=True, font_name="Helvetica-Bold", bbox=NormalizedBBox(x0=0.1, y0=0.18, x1=0.8, y1=0.22), block_order=0),
+                    EngineLine(line_id="c1", text="A Practical Field Guide", font_size=16.0, is_bold=True, font_name="Helvetica-Bold", bbox=NormalizedBBox(x0=0.1, y0=0.28, x1=0.7, y1=0.31), block_order=1),
+                ],
+            ),
+            EnginePage(
+                page_index=1,
+                width=600,
+                height=800,
+                quality=PageQuality(char_count=100, non_printable_ratio=0.0),
+                lines=[
+                    EngineLine(line_id="p1", text="Chapter 1: Intro", font_size=18.0, is_bold=True, font_name="Helvetica-Bold", bbox=NormalizedBBox(x0=0.1, y0=0.10, x1=0.5, y1=0.13), block_order=0),
+                    EngineLine(line_id="p2", text="Body text line one with enough words to count as prose.", font_size=10.5, is_bold=False, font_name="Times-Roman", bbox=NormalizedBBox(x0=0.1, y0=0.20, x1=0.9, y1=0.23), block_order=1),
+                ],
+            ),
+            EnginePage(
+                page_index=2,
+                width=600,
+                height=800,
+                quality=PageQuality(char_count=100, non_printable_ratio=0.0),
+                lines=[
+                    EngineLine(line_id="p3", text="Body continuation page.", font_size=10.5, is_bold=False, font_name="Times-Roman", bbox=NormalizedBBox(x0=0.1, y0=0.15, x1=0.9, y1=0.18), block_order=0),
+                ],
+            ),
+        ]
+        doc = DocModel(sha256="0" * 64, total_pages=len(pages), body_font_size=10.5, text_density=0.2, top_whitespace_ratio=0.1, pages=pages)
+        model = analyze_page_shape(doc)
+        self.assertTrue(model.pages[0].is_cover_page)
+        self.assertFalse(model.pages[1].is_cover_page)
 
 
 if __name__ == "__main__":

@@ -12,7 +12,7 @@ from pathlib import Path
 import unittest
 import fitz
 
-from chapter_engine.doc_model import DocModel
+from chapter_engine.doc_model import DocModel, EngineLine, EnginePage, NormalizedBBox, PageQuality
 from chapter_engine.headers_footers import HeaderFooterModel
 from chapter_engine.signals.typography import extract_typography_candidates
 
@@ -374,6 +374,76 @@ class TestTypographySignal(unittest.TestCase):
             t2 = f"TABLE {r}:"
             self.assertTrue(_is_caption(t1), f"_is_caption({t1!r}) returned False for n={n}")
             self.assertTrue(_is_caption(t2), f"_is_caption({t2!r}) returned False for n={n}")
+
+
+
+    def test_sentence_fragments_and_lowercase_continuations_rejected(self):
+        pages = [
+            EnginePage(
+                page_index=0,
+                width=600,
+                height=800,
+                quality=PageQuality(char_count=100, non_printable_ratio=0.0),
+                lines=[
+                    EngineLine(line_id="p0_l0", text="Chapter 1: Agent Loops", font_size=18.0, is_bold=True, font_name="Helvetica-Bold", bbox=NormalizedBBox(x0=0.1, y0=0.10, x1=0.6, y1=0.13), block_order=0),
+                    EngineLine(line_id="p0_l1", text="From prompt architecture and tool routing,", font_size=14.0, is_bold=True, font_name="Helvetica-Bold", bbox=NormalizedBBox(x0=0.1, y0=0.20, x1=0.7, y1=0.23), block_order=1),
+                    EngineLine(line_id="p0_l2", text="to designing the loops that recover gracefully.", font_size=14.0, is_bold=True, font_name="Helvetica-Bold", bbox=NormalizedBBox(x0=0.1, y0=0.26, x1=0.75, y1=0.29), block_order=2),
+                    EngineLine(line_id="p0_l3", text="Includes real-world case studies and failure postmortems.", font_size=14.0, is_bold=True, font_name="Helvetica-Bold", bbox=NormalizedBBox(x0=0.1, y0=0.32, x1=0.8, y1=0.35), block_order=3),
+                    EngineLine(line_id="p0_l4", text="Trailing clause with semicolon;", font_size=14.0, is_bold=True, font_name="Helvetica-Bold", bbox=NormalizedBBox(x0=0.1, y0=0.38, x1=0.6, y1=0.41), block_order=4),
+                    EngineLine(line_id="p0_l5", text="Normal body paragraph text for baseline font sizing.", font_size=10.5, is_bold=False, font_name="Times-Roman", bbox=NormalizedBBox(x0=0.1, y0=0.50, x1=0.9, y1=0.53), block_order=5),
+                ],
+            )
+        ]
+        doc = DocModel(sha256="0" * 64, total_pages=len(pages), body_font_size=10.5, text_density=0.2, top_whitespace_ratio=0.1, pages=pages)
+        cands = extract_typography_candidates(doc)
+        titles = [c.title for c in cands]
+        self.assertEqual(titles, ["Chapter 1: Agent Loops"])
+
+    def test_cover_page_cluster_collapses_and_subheadings_demoted_to_level_2(self):
+        pages = [
+            EnginePage(
+                page_index=0,
+                width=600,
+                height=800,
+                quality=PageQuality(char_count=100, non_printable_ratio=0.0),
+                lines=[
+                    EngineLine(line_id="p0_l0", text="BUILDING RELIABLE AGENTS", font_size=24.0, is_bold=True, font_name="Helvetica-Bold", bbox=NormalizedBBox(x0=0.1, y0=0.18, x1=0.8, y1=0.22), block_order=0),
+                    EngineLine(line_id="p0_l1", text="A Practical Field Guide", font_size=18.0, is_bold=True, font_name="Helvetica-Bold", bbox=NormalizedBBox(x0=0.1, y0=0.26, x1=0.7, y1=0.29), block_order=1),
+                    EngineLine(line_id="p0_l2", text="SECOND EDITION", font_size=15.0, is_bold=True, font_name="Helvetica-Bold", bbox=NormalizedBBox(x0=0.1, y0=0.50, x1=0.5, y1=0.53), block_order=2),
+                ],
+            ),
+            EnginePage(
+                page_index=1,
+                width=600,
+                height=800,
+                quality=PageQuality(char_count=100, non_printable_ratio=0.0),
+                lines=[
+                    EngineLine(line_id="p1_l0", text="Chapter 1: Architecture", font_size=20.0, is_bold=True, font_name="Helvetica-Bold", bbox=NormalizedBBox(x0=0.1, y0=0.10, x1=0.6, y1=0.13), block_order=0),
+                    EngineLine(line_id="p1_l1", text="Body paragraph explaining core agent loop invariants.", font_size=10.5, is_bold=False, font_name="Times-Roman", bbox=NormalizedBBox(x0=0.1, y0=0.18, x1=0.9, y1=0.21), block_order=1),
+                    EngineLine(line_id="p1_l2", text="Core State Machine", font_size=13.5, is_bold=True, font_name="Helvetica-Bold", bbox=NormalizedBBox(x0=0.1, y0=0.35, x1=0.5, y1=0.38), block_order=2),
+                    EngineLine(line_id="p1_l3", text="Short note on state transitions.", font_size=10.5, is_bold=False, font_name="Times-Roman", bbox=NormalizedBBox(x0=0.1, y0=0.40, x1=0.8, y1=0.43), block_order=3),
+                ],
+            ),
+            EnginePage(
+                page_index=2,
+                width=600,
+                height=800,
+                quality=PageQuality(char_count=100, non_printable_ratio=0.0),
+                lines=[
+                    EngineLine(line_id="p2_l0", text="Chapter 2: Memory", font_size=20.0, is_bold=True, font_name="Helvetica-Bold", bbox=NormalizedBBox(x0=0.1, y0=0.10, x1=0.6, y1=0.13), block_order=0),
+                    EngineLine(line_id="p2_l1", text="Body paragraph explaining memory grounding.", font_size=10.5, is_bold=False, font_name="Times-Roman", bbox=NormalizedBBox(x0=0.1, y0=0.18, x1=0.9, y1=0.21), block_order=1),
+                ],
+            ),
+        ]
+        doc = DocModel(sha256="0" * 64, total_pages=len(pages), body_font_size=10.5, text_density=0.2, top_whitespace_ratio=0.1, pages=pages)
+        cands = extract_typography_candidates(doc)
+        page0 = [c for c in cands if c.candidate_page_index == 0]
+        self.assertEqual(len(page0), 1)
+        self.assertEqual(page0[0].title, "Front Matter")
+        self.assertEqual(page0[0].y, 0.0)
+        by_title = {c.title: c for c in cands}
+        self.assertEqual(by_title["Chapter 1: Architecture"].detected_level, 1)
+        self.assertEqual(by_title["Core State Machine"].detected_level, 2)
 
 
 if __name__ == "__main__":

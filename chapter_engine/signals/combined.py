@@ -64,15 +64,16 @@ def extract_all_signals_v2(
     # 3. Printed TOC (DocModel only, 0 open calls)
     toc_candidates = extract_printed_toc(doc_model, page_map)
 
-    # 4. Typography Heading Signal (DocModel only, 0 open calls)
+    # 4. Chapter-Opener Page-Shape Signal (DocModel only, 0 open calls)
+    page_shape_model = analyze_page_shape(doc_model, header_footer_result)
+
+    # 5. Typography Heading Signal (DocModel only, 0 open calls)
     typo_candidates = extract_typography_candidates(
         doc_model,
         header_footer_result,
         config_path=typography_config_path,
+        page_shape=page_shape_model,
     )
-
-    # 5. Chapter-Opener Page-Shape Signal (DocModel only, 0 open calls)
-    page_shape_model = analyze_page_shape(doc_model, header_footer_result)
 
     # 6. Numbering Sequence Signal (Candidates only, 0 open calls)
     all_raw_cands = typo_candidates + toc_candidates + bookmark_candidates

@@ -17,6 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from chapter_engine.doc_model import DocModel, EngineLine, EnginePage
 from chapter_engine.headers_footers import HeaderFooterModel, HeaderFooterResult
+from chapter_engine.signals.page_shape import PageShapeModel, analyze_page_shape
 
 try:
     from python.src.chapter_schemas import Candidate, Evidence
@@ -138,6 +139,53 @@ def _is_toc_like(text: str) -> bool:
     return has_dots or (has_trailing_num and len(s) > 20 and not re.match(r"^(?:chapter|part)\s+\d+$", s, re.IGNORECASE))
 
 
+_EXPLICIT_END_DOT_RE = re.compile(
+    r"^(?:chapter|part|book|appendix|section|ch\.?|sec\.?)\s+(?:\d+|[ivxlcdm]+|[a-z])\.?$",
+    re.IGNORECASE,
+)
+_LOWERCASE_ROMAN_PREFIX_RE = re.compile(r"^[ivxlcdm]+[.:)\s]+")
+_EXPLICIT_TOP_MARKER_RE = re.compile(
+    r"^(?:chapter|kapitel|chapitre|capitulo|capítulo|glava|rozdział|глава|part|parte|book|buch|livre|libro|appendix|anhang|annexe|apéndice|preface|foreword|prologue|epilogue|conclusion|introduction)\b|^第\s*[0-9一二三四五六七八九十百千]+\s*[章篇部]",
+    re.IGNORECASE,
+)
+
+
+def _is_sentence_fragment(text: str) -> bool:
+    """
+    Reject sentence fragments and wrapped lowercase continuations from becoming
+    chapter headings:
+    - Lines starting with a lowercase continuation (e.g., "to designing the loops...")
+    - Lines ending in clause/sentence punctuation (',', ';', or '.' on prose lines)
+    """
+    s = text.strip()
+    if not s:
+        return True
+
+    # Lowercase continuation check: first alphabetic character must not be lowercase
+    # unless it is a lowercase roman numeral prefix (e.g. "ii. Overview").
+    first_alpha = next((ch for ch in s if ch.isalpha()), None)
+    if first_alpha is not None and first_alpha.islower():
+        if not _LOWERCASE_ROMAN_PREFIX_RE.match(s):
+            return True
+
+    # Trailing comma or semicolon is a wrapped clause, never a chapter heading.
+    if s.endswith((",", ";")):
+        return True
+
+    # Trailing period on multi-word prose sentences is not a heading, while
+    # explicit markers like "Chapter 1." or short abbreviations remain allowed.
+    if s.endswith("."):
+        if _EXPLICIT_END_DOT_RE.match(s):
+            return False
+        words = s.split()
+        if len(words) >= 3:
+            return True
+        if len(words) == 2 and not re.match(r"^(?:\d+|[ivxlcdm]+)\.?$", words[0], re.IGNORECASE):
+            return True
+
+    return False
+
+
 def _starts_with_keyword(text: str, keywords: List[str]) -> bool:
     """Return true for heading terms at the start of a line, not body mentions."""
     candidate = text.strip()
@@ -175,6 +223,7 @@ def extract_typography_candidates(
     doc_model: DocModel,
     header_footer_result: Optional[HeaderFooterResult] = None,
     config_path: Optional[str] = None,
+    page_shape: Optional[PageShapeModel] = None,
 ) -> List[Candidate]:
     """
     Extracts heading candidates across all pages of a DocModel based on typographic
@@ -189,6 +238,11 @@ def extract_typography_candidates(
 
     if header_footer_result is None:
         header_footer_result = HeaderFooterModel.analyze(doc_model)
+    if page_shape is None:
+        page_shape = analyze_page_shape(doc_model, header_footer_result)
+    cover_page_indices = {
+        p_idx for p_idx, feat in page_shape.pages.items() if feat.is_cover_page
+    }
 
     detected_header_band = header_footer_result.header_band_y if header_footer_result else 0.0
     # Top header margin floor: lines in the top 4.5% of page with body-sized or smaller font are header running matter
@@ -299,8 +353,8 @@ def extract_typography_candidates(
                 if not has_heading_marker:
                     continue
 
-                # Disqualify captions and decimal table rows
-                if caption or decimal_table:
+                # Disqualify captions, decimal table rows, and sentence fragments
+                if caption or decimal_table or _is_sentence_fragment(text_clean):
                     continue
 
                 # Text length
@@ -425,5 +479,70 @@ def extract_typography_candidates(
                         confidence=round(final_score, 4),
                     )
                     candidates.append(cand)
+
+    # Collapse cover / title-page clusters (pages 0-1) into a single Front Matter candidate
+    if cover_page_indices:
+        cover_cands = [c for c in candidates if c.candidate_page_index in cover_page_indices]
+        non_cover_cands = [c for c in candidates if c.candidate_page_index not in cover_page_indices]
+        if cover_cands:
+            cover_cands.sort(key=lambda c: (c.candidate_page_index, c.y))
+            anchor = cover_cands[0]
+            anchor_ev = anchor.signals[0] if anchor.signals else None
+            collapsed_ev = (
+                anchor_ev.model_copy(
+                    update={
+                        "details": {
+                            **(anchor_ev.details or {}),
+                            "collapsed_cover_count": len(cover_cands),
+                            "original_cover_title": anchor.title,
+                        }
+                    }
+                )
+                if anchor_ev is not None
+                else None
+            )
+            front_matter_cand = anchor.model_copy(
+                update={
+                    "title": "Front Matter",
+                    "raw_heading": anchor.raw_heading,
+                    "y": 0.0 if anchor.candidate_page_index == 0 else anchor.y,
+                    "detected_level": 1,
+                    "signals": [collapsed_ev] if collapsed_ev is not None else list(anchor.signals),
+                }
+            )
+            candidates = [front_matter_cand, *non_cover_cands]
+        else:
+            candidates = non_cover_cands
+
+    # Separate top-tier chapter font sizes / explicit Chapter/Part markers from smaller subheadings
+    non_cover_body_cands = [
+        c for c in candidates if c.candidate_page_index not in cover_page_indices
+    ]
+    explicit_top_sizes = [
+        c.font_size
+        for c in non_cover_body_cands
+        if c.font_size is not None and _EXPLICIT_TOP_MARKER_RE.match(c.title.strip())
+    ]
+    top_tier_font_size: Optional[float] = None
+    if explicit_top_sizes:
+        top_tier_font_size = min(explicit_top_sizes)
+    else:
+        sized = [c.font_size for c in non_cover_body_cands if c.font_size is not None]
+        if len(sized) >= 2 and max(sized) > min(sized) * 1.18:
+            top_tier_font_size = max(sized)
+
+    if top_tier_font_size is not None and top_tier_font_size > 0:
+        adjusted: List[Candidate] = []
+        for cand in candidates:
+            if (
+                cand.candidate_page_index not in cover_page_indices
+                and cand.font_size is not None
+                and cand.font_size < top_tier_font_size * 0.88
+                and not _EXPLICIT_TOP_MARKER_RE.match(cand.title.strip())
+            ):
+                adjusted.append(cand.model_copy(update={"detected_level": 2}))
+            else:
+                adjusted.append(cand)
+        candidates = adjusted
 
     return candidates
