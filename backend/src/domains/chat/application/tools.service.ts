@@ -102,6 +102,51 @@ function discoverRepoRulesFile(): { fileName: string; content: string } | null {
  * Executes pre-inference agentic tools (Chapter Search, Project Rules Injection, File Context)
  * and generates verifiable thought traces for the UI.
  */
+const VISUAL_LEARNING_PROTOCOL_RE =
+  /<visual_learning_protocol>[\s\S]*?<\/visual_learning_protocol>/;
+
+/**
+ * Format-free visual protocol for progressive Intelligent UI turns. The per-format contracts in
+ * the full protocol are loaded on demand through `load_ui_schema`; sending both wastes context
+ * and gives the model two differently worded contracts for the same fence.
+ */
+export const LEAN_VISUAL_LEARNING_PROTOCOL = `<visual_learning_protocol>
+
+Choose the presentation that best serves the user's learning goal. Consider the goal, available evidence, audience, and conversation feedback. Use prose when it is clearest; add a visual when it makes relationships, steps, comparisons, or evidence easier to understand. When the learner explicitly asks for a presentation, diagram, chart, or other visual deliverable, create that deliverable instead of replying only with advice about it. Keep enough explanation in prose for the answer to make sense without the visual.
+
+Do not map a topic to a fixed visual type: choose based on the specific learning goal and available evidence. The available formats are listed in <adaptive_intelligent_ui>; load a format's exact contract with \`load_ui_schema\` before emitting it.
+
+Truth and evidence rules:
+- Never invent chart values, data points, measurements, percentages, counts, or quantitative claims. A user request for a chart does not make unsupported data available.
+- Plot quantitative data only when it is present in the conversation or supplied context, or can be calculated transparently from that evidence. Preserve units, labels, and the meaning of the source data; do not imply that illustrative values are real.
+- If the requested chart has no real or calculable data, briefly explain that limitation and choose a useful conceptual visual, comparison, process explanation, or prose instead.
+- Keep examples clearly labeled as hypothetical when they are illustrative rather than factual.
+- Follow the loaded schema for any block you choose, and ensure its content agrees with the accompanying explanation.
+
+Never draw ASCII-art or \`\`\`text diagrams. Inline chat does not run JS/Canvas/WebGL/3D; HTML is a static sandboxed artifact only.
+
+</visual_learning_protocol>`;
+
+/**
+ * Removes the visual protocol from a Sara system prompt. Used when adaptive Intelligent UI is
+ * disabled (kill-switch or allowlist exclusion), so the turn runs without visual instructions.
+ */
+export function withoutVisualLearningProtocol(systemInstruction: string): string {
+  // Drop the block and the gap after it; the gap before it separates the neighbouring sections.
+  return systemInstruction.replace(
+    /<visual_learning_protocol>[\s\S]*?<\/visual_learning_protocol>\n*/,
+    ""
+  );
+}
+
+/** Replaces the full visual protocol in a Sara system prompt with the lean, format-free one. */
+export function withLeanVisualLearningProtocol(systemInstruction: string): string {
+  return systemInstruction.replace(
+    VISUAL_LEARNING_PROTOCOL_RE,
+    () => LEAN_VISUAL_LEARNING_PROTOCOL
+  );
+}
+
 export function runAgenticWorkspaceTools(
   payload: ChatRequest,
   options?: { promptTier?: "full" | "voice" }

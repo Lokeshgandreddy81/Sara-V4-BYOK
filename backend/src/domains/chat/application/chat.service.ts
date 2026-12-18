@@ -32,7 +32,11 @@ import {
   type LlmGenerateParams,
   type LlmGenerateResult,
 } from "../providers/llm.service.js";
-import { runAgenticWorkspaceTools } from "./tools.service.js";
+import {
+  runAgenticWorkspaceTools,
+  withLeanVisualLearningProtocol,
+  withoutVisualLearningProtocol,
+} from "./tools.service.js";
 import { loadUserCustomInstructionsSection } from "./chatPreferencesContext.js";
 import { executeSkills } from "./skillRegistry.js";
 import { getSkillRepository } from "../../skills/http/skill.controller.js";
@@ -73,7 +77,10 @@ import {
   PRESENTATION_REPAIR_SYSTEM,
 } from "./presentationDelivery.js";
 import { generateComparisonWorkspace, isComparisonIntent } from "./comparisonGeneration.js";
-import { isIntelligentUiAdaptiveEnabled } from "./intelligentUiAdaptiveGate.js";
+import {
+  isIntelligentUiAdaptiveEnabled,
+  resolveIntelligentUiPromptMode,
+} from "./intelligentUiAdaptiveGate.js";
 import {
   explicitlyPrefersUnifiedTools,
   resolveAgentSwarmRoute,
@@ -1572,6 +1579,18 @@ async function finalizeChatPresentation(
           }
         : {}),
       messages: params.messages,
+      onOutcome: (outcome) =>
+        logger.info({
+          event: "intelligent_ui_presentation",
+          promptMode: params.systemInstruction.includes(COMPACT_ADAPTIVE_UI_INDEX)
+            ? "progressive"
+            : params.systemInstruction.includes(ADAPTIVE_INTELLIGENT_UI_INSTRUCTION)
+              ? "full"
+              : "off",
+          modelId: params.modelId,
+          ...(params.customProvider ? { customProvider: params.customProvider } : {}),
+          ...outcome,
+        }),
     }
   );
 }
@@ -1594,14 +1613,22 @@ export function buildCompositeSystemInstruction(params: {
   boostMode?: boolean | undefined;
 }): string {
   const isVoice = params.promptTier === "voice";
+  const isProgressiveUi =
+    !isVoice && params.adaptiveUiEnabled && params.adaptiveUiMode === "progressive";
   const adaptiveUiSection =
     !isVoice && params.adaptiveUiEnabled
-      ? params.adaptiveUiMode === "progressive"
+      ? isProgressiveUi
         ? COMPACT_ADAPTIVE_UI_INDEX
         : ADAPTIVE_INTELLIGENT_UI_INSTRUCTION
       : null;
   return [
-    params.enrichedSystemInstruction,
+    // Progressive turns load format contracts on demand, so the base prompt drops its copy.
+    // With adaptive UI disabled the turn runs without visual instructions at all.
+    isProgressiveUi
+      ? withLeanVisualLearningProtocol(params.enrichedSystemInstruction)
+      : !isVoice && params.adaptiveUiEnabled === false
+        ? withoutVisualLearningProtocol(params.enrichedSystemInstruction)
+        : params.enrichedSystemInstruction,
     params.skillsInstructions,
     params.progressiveSkillsPrompt,
     !isVoice ? params.teamPresetSection : null,
@@ -1942,7 +1969,8 @@ async function prepareTurnExecution(
       !notesTurn.active &&
       !drawTurn.active &&
       isAdaptiveUiOn &&
-      willUsePrimaryToolLoop;
+      willUsePrimaryToolLoop &&
+      resolveIntelligentUiPromptMode(process.env["INTELLIGENT_UI_PROMPT_MODE"]) === "progressive";
     const teamPresetSection = options?.teamPreset
       ? buildTeamPresetSystemInstruction(options.teamPreset, options.teamMemberRoutes)
       : null;

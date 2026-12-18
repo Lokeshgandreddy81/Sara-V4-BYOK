@@ -74,3 +74,13 @@ test("custom model routing requires an explicit known provider and its exact mod
     false
   );
 });
+
+test("prompt mode defaults to progressive and only an explicit 'full' restores inline contracts", async () => {
+  const { resolveIntelligentUiPromptMode } = await import("./intelligentUiAdaptiveGate.js");
+  assert.equal(resolveIntelligentUiPromptMode(undefined), "progressive");
+  assert.equal(resolveIntelligentUiPromptMode(""), "progressive");
+  assert.equal(resolveIntelligentUiPromptMode("progressive"), "progressive");
+  assert.equal(resolveIntelligentUiPromptMode("unexpected"), "progressive");
+  assert.equal(resolveIntelligentUiPromptMode("full"), "full");
+  assert.equal(resolveIntelligentUiPromptMode(" FULL "), "full");
+});
