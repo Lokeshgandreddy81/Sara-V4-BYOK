@@ -57,6 +57,43 @@ test("TeamPresetPanel renders toggle and active badge for saved mixed-model pres
   assert.match(markup, /Release Squad/);
 });
 
+test("TeamsWorkspaceView visibly labels legacy routes that use retired providers", () => {
+  const preset: TeamPreset = {
+    id: "55555555-5555-4555-8555-555555555555",
+    ownerId: "user-1",
+    name: "Legacy team",
+    description: "Saved before GitHub Models retired",
+    projectId: null,
+    members: [
+      {
+        id: "legacy-member",
+        name: "Legacy member",
+        typeName: "research",
+        role: "Researcher",
+        objective: "Review findings",
+        providerId: "github-models",
+        modelId: "github-models/legacy-model",
+      },
+    ],
+    createdAt: 100,
+    updatedAt: 200,
+  };
+
+  const markup = renderToStaticMarkup(
+    React.createElement(TeamsWorkspaceView, {
+      presets: [preset],
+      activePresetId: preset.id,
+      onSelectPreset: noopSelect,
+      onCreatePreset: noopCreate,
+      onUpdatePreset: noopUpdate,
+      onDeletePreset: noopDelete,
+      onBack: noopSelect,
+    })
+  );
+
+  assert.match(markup, /GitHub Models \(retired\) · github-models\/legacy-model/);
+});
+
 test("TeamPresetPanel renders empty state toggle cleanly without active badge", () => {
   const markup = renderToStaticMarkup(
     React.createElement(TeamPresetPanel, {

@@ -3,8 +3,10 @@ import { createPortal } from "react-dom";
 import { ArrowLeft, Plus, Users, X } from "lucide-react";
 import { SharpSelectDropdown } from "./SharpSelectDropdown";
 import {
+  MODEL_REGISTRY,
   PROVIDER_CATALOG,
   TEAM_PRESET_MEMBER_TYPES,
+  isProviderRetired,
   type CreateTeamPresetRequest,
   type ProviderId,
   type TeamPreset,
@@ -319,6 +321,16 @@ function TeamPresetEditorModal({
               const providerModels = member.providerId
                 ? getCuratedModelsForProvider(member.providerId)
                 : [];
+              const isRetiredProvider = Boolean(
+                member.providerId && isProviderRetired(member.providerId)
+              );
+              const retiredModelId =
+                isRetiredProvider &&
+                member.modelId &&
+                member.modelId !== "custom-model" &&
+                !providerModels.some((model) => model.id === member.modelId)
+                  ? member.modelId
+                  : null;
               const otherMembers = draft.members.filter((_, idx) => idx !== index);
               return (
                 <div
@@ -423,6 +435,14 @@ function TeamPresetEditorModal({
                         value={member.providerId}
                         options={[
                           { value: "", label: "Inherit provider" },
+                          ...(isRetiredProvider && member.providerId
+                            ? [
+                                {
+                                  value: member.providerId,
+                                  label: `${PROVIDER_CATALOG[member.providerId].name} (retired)`,
+                                },
+                              ]
+                            : []),
                           ...ROUTABLE_PROVIDERS.map((providerId) => ({
                             value: providerId,
                             label: PROVIDER_CATALOG[providerId].name,
@@ -449,6 +469,14 @@ function TeamPresetEditorModal({
                             value: "",
                             label: member.providerId ? "Choose a model" : "Lead's model",
                           },
+                          ...(retiredModelId
+                            ? [
+                                {
+                                  value: retiredModelId,
+                                  label: `${MODEL_REGISTRY[retiredModelId]?.name ?? retiredModelId} (retired)`,
+                                },
+                              ]
+                            : []),
                           ...providerModels.map((model) => ({
                             value: model.id,
                             label: model.name,

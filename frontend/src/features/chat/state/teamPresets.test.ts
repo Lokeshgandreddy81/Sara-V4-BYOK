@@ -1,12 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { TeamPreset, TeamPresetMember } from "@charan-interiors/contracts";
+import {
+  ACTIVE_PROVIDER_IDS,
+  type TeamPreset,
+  type TeamPresetMember,
+} from "@charan-interiors/contracts";
 import {
   buildTeamPresetRequestFromDraft,
   computeSelectiveRerunPreview,
   createEmptyTeamPresetDraft,
   formatMemberRouteLabel,
   getCuratedModelsForProvider,
+  ROUTABLE_PROVIDERS,
   teamPresetToDraft,
 } from "./teamPresets";
 
@@ -160,6 +165,43 @@ test("formatMemberRouteLabel and getCuratedModelsForProvider summarize routes cl
     "OpenAI · my-ft-model (custom)"
   );
   assert.ok(getCuratedModelsForProvider("anthropic").length > 0);
+});
+
+test("team preset provider choices exclude retired providers", () => {
+  assert.deepEqual(ROUTABLE_PROVIDERS, ACTIVE_PROVIDER_IDS);
+  assert.equal(ROUTABLE_PROVIDERS.includes("github-models"), false);
+  assert.deepEqual(getCuratedModelsForProvider("github-models"), []);
+});
+
+test("team preset request builder rejects a legacy retired provider route", () => {
+  const legacyPreset: TeamPreset = {
+    id: "44444444-4444-4444-8444-444444444444",
+    ownerId: "user-1",
+    name: "Legacy GitHub team",
+    description: "Previously routed through GitHub Models",
+    projectId: null,
+    members: [
+      {
+        id: "legacy-member",
+        name: "Legacy member",
+        typeName: "self",
+        role: "Researcher",
+        objective: "Review existing findings",
+        providerId: "github-models",
+        modelId: "custom-model",
+        customModel: "openai/gpt-4o",
+      },
+    ],
+    createdAt: 100,
+    updatedAt: 200,
+  };
+
+  const result = buildTeamPresetRequestFromDraft(teamPresetToDraft(legacyPreset));
+  assert.equal(result.ok, false);
+  if (!result.ok) {
+    assert.match(result.error, /GitHub Models is retired/i);
+    assert.match(result.error, /active provider or inherit/i);
+  }
 });
 
 test("computeSelectiveRerunPreview computes transitive downstream closure and preserves independent siblings", () => {

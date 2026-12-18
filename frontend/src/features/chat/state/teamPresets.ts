@@ -1,10 +1,11 @@
 import {
+  ACTIVE_PROVIDER_IDS,
   CURATED_MODEL_IDS,
   CreateTeamPresetRequestSchema,
   MODEL_REGISTRY,
   PROVIDER_CATALOG,
-  PROVIDER_IDS,
   TEAM_PRESET_MEMBER_TYPES,
+  isProviderRetired,
   type CreateTeamPresetRequest,
   type ModelMetadata,
   type ProviderId,
@@ -47,7 +48,7 @@ export const TEAM_MEMBER_TYPE_LABELS: Record<TeamPresetMemberType, string> = {
   implementer: "Implementer",
 };
 
-export const ROUTABLE_PROVIDERS: readonly ProviderId[] = PROVIDER_IDS;
+export const ROUTABLE_PROVIDERS: readonly ProviderId[] = ACTIVE_PROVIDER_IDS;
 
 export function createDefaultMemberDraft(index: number): TeamPresetMemberDraft {
   const suffix = index + 1;
@@ -100,6 +101,7 @@ export function teamPresetToDraft(preset: TeamPreset): TeamPresetDraft {
 }
 
 export function getCuratedModelsForProvider(providerId: ProviderId): ModelMetadata[] {
+  if (isProviderRetired(providerId)) return [];
   const results: ModelMetadata[] = [];
   for (const id of CURATED_MODEL_IDS) {
     const model = MODEL_REGISTRY[id];
@@ -113,8 +115,10 @@ export function getCuratedModelsForProvider(providerId: ProviderId): ModelMetada
 export function formatMemberRouteLabel(
   member: Pick<TeamPresetMember, "providerId" | "modelId" | "customModel">
 ): string {
-  const providerName = member.providerId
-    ? (PROVIDER_CATALOG[member.providerId]?.name ?? member.providerId)
+  const catalogModel = member.modelId ? MODEL_REGISTRY[member.modelId] : undefined;
+  const routeProvider = member.providerId || catalogModel?.provider;
+  const providerName = routeProvider
+    ? `${PROVIDER_CATALOG[routeProvider]?.name ?? routeProvider}${isProviderRetired(routeProvider) ? " (retired)" : ""}`
     : null;
   if (member.modelId === "custom-model" && member.customModel) {
     return providerName
@@ -122,7 +126,6 @@ export function formatMemberRouteLabel(
       : `${member.customModel} (custom)`;
   }
   if (member.modelId) {
-    const catalogModel = MODEL_REGISTRY[member.modelId];
     const modelLabel = catalogModel?.name ?? member.modelId;
     const resolvedProvider =
       providerName ??
@@ -144,6 +147,19 @@ export function buildTeamPresetRequestFromDraft(
   }
   if (draft.members.length === 0) {
     return { ok: false, error: "Add at least one team member." };
+  }
+
+  const retiredProviderId = draft.members
+    .flatMap((member) => [
+      member.providerId || null,
+      member.modelId ? (MODEL_REGISTRY[member.modelId]?.provider ?? null) : null,
+    ])
+    .find((provider): provider is ProviderId => provider !== null && isProviderRetired(provider));
+  if (retiredProviderId) {
+    return {
+      ok: false,
+      error: `${PROVIDER_CATALOG[retiredProviderId].name} is retired. Choose an active provider or inherit the run provider.`,
+    };
   }
 
   const members = draft.members.map((member) => {
