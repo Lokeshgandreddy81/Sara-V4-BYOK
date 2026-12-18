@@ -5,7 +5,7 @@ import {
   COMPARE_ROADMAPS_TOOL_NAME,
   computeRoadmapDiff,
   executeCompareRoadmapsTool,
-} from "./roadmapDiffTool.ts";
+} from "./roadmapDiffTool.js";
 
 describe("roadmapDiffTool", () => {
   it("computes shared core and unique nodes between backend and devops roadmaps", () => {

@@ -1823,16 +1823,17 @@ select:focus-visible,
 .opencode-text-shimmer {
   background: linear-gradient(
     90deg,
-    #808080 0%,
-    #808080 35%,
-    #171717 50%,
-    #808080 65%,
-    #808080 100%
+    var(--text-muted, #808080) 0%,
+    var(--text-muted, #808080) 35%,
+    var(--text-strong, #171717) 50%,
+    var(--text-muted, #808080) 65%,
+    var(--text-muted, #808080) 100%
   );
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  -webkit-text-fill-color: transparent;
   animation: opencode-shimmer 1.8s linear infinite;
 }
 .opencode-spinner {
@@ -1844,7 +1845,7 @@ select:focus-visible,
   width: 4px;
   height: 4px;
   border-radius: 9999px;
-  background-color: #525252;
+  background-color: var(--text-weak, #525252);
   animation: opencode-dot-pulse 1.2s ease-in-out infinite;
 }
 .opencode-spinner > span:nth-child(2) {
@@ -1856,7 +1857,8 @@ select:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   .opencode-text-shimmer {
     background: none;
-    color: #525252;
+    color: var(--text-weak, #525252);
+    -webkit-text-fill-color: currentColor;
     animation: none;
   }
   .opencode-spinner > span {
@@ -3663,11 +3665,11 @@ select:focus-visible,
 .opencode-shimmer-text {
   background: linear-gradient(
     90deg,
-    #161616 0%,
-    #161616 42%,
-    #737373 50%,
-    #161616 58%,
-    #161616 100%
+    var(--text-strong, #161616) 0%,
+    var(--text-strong, #161616) 42%,
+    var(--text-muted, #737373) 50%,
+    var(--text-strong, #161616) 58%,
+    var(--text-strong, #161616) 100%
   );
   background-size: 200% 100%;
   background-clip: text;
@@ -4086,6 +4088,31 @@ select:focus-visible,
 [data-theme-high-contrast-borders="true"] [data-color-theme-picker-root="true"] {
   border-width: 1px;
   border-color: var(--theme-focus-ring);
+}
+
+[data-streaming-feel="instant"] .sara-streaming-token,
+[data-streaming-feel="instant"] .animate-pulse {
+  animation: none !important;
+  transition: none !important;
+}
+
+[data-code-syntax="dark"] pre:not([data-keep-theme="true"]) {
+  background-color: #0d1117 !important;
+  color: #e6edf3 !important;
+}
+
+[data-code-syntax="light"] pre:not([data-keep-theme="true"]) {
+  background-color: #f6f8fa !important;
+  color: #1f2328 !important;
+}
+
+[data-show-timestamps="true"] [data-message-timestamp="true"] {
+  opacity: 1 !important;
+}
+
+[data-zen-mode="true"] [data-testid="chat-sidebar"],
+[data-zen-mode="true"] [data-testid="composer-footer-hints"] {
+  display: none !important;
 }
 
 /* Dark-scheme scrollbars, selection, and crisp popover/modal rings */
@@ -5815,7 +5842,8 @@ select:focus-visible,
   --color-rose-950: oklch(96.9% 0.015 12.422);
 }
 
-:root[data-color-theme]:not([data-color-theme="total-default"]) :is(.openedup-home, .legal-scroll-container) {
+:root[data-color-theme]:not([data-color-theme="total-default"])
+  :is(.openedup-home, .legal-scroll-container) {
   --color-slate-50: oklch(98.4% 0.003 247.858);
   --color-slate-100: oklch(96.8% 0.007 247.896);
   --color-slate-200: oklch(92.9% 0.013 255.508);

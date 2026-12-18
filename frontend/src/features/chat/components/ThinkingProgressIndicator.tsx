@@ -39,7 +39,7 @@ export function ThinkingProgressIndicator({
           type="button"
           onClick={() => setIsExpanded((open) => !open)}
           aria-expanded={isExpanded}
-          className="inline-flex min-w-0 items-center gap-2.5 rounded-[6px] py-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd]"
+          className="inline-flex min-w-0 items-center gap-2.5 rounded-[6px] py-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring)]"
         >
           {!collapseAfterResponse && (
             <span className="opencode-spinner shrink-0" aria-hidden="true">
@@ -67,7 +67,7 @@ export function ThinkingProgressIndicator({
           <ChevronDown
             size={13}
             aria-hidden="true"
-            className={`transition-transform duration-200 motion-reduce:transition-none ${isExpanded ? "rotate-180" : ""}`}
+            className={`text-[var(--text-muted)] transition-transform duration-200 motion-reduce:transition-none ${isExpanded ? "rotate-180" : ""}`}
           />
         </button>
         <div className="chat-activity-collapse" data-open={isExpanded} aria-hidden={!isExpanded}>
@@ -187,9 +187,9 @@ export function ThinkingProgressIndicator({
                 <li
                   key={task.id}
                   aria-current={isCurrent ? "step" : undefined}
-                  className={`flex min-h-9 items-center gap-3 border-b border-black/[0.05] px-2 py-1.5 transition-colors ${
+                  className={`flex min-h-9 items-center gap-3 border-b border-[var(--border-weak)] px-2 py-1.5 transition-colors ${
                     isCurrent
-                      ? "border-l-2 border-l-[#161616] text-[var(--text-strong,#161616)] font-[530]"
+                      ? "border-l-2 border-l-[var(--text-strong)] text-[var(--text-strong,#161616)] font-[530]"
                       : isDone
                         ? "text-[var(--text-muted,#808080)] font-[440]"
                         : "text-[var(--text-weak,#5c5c5c)] font-[440]"
@@ -203,7 +203,7 @@ export function ThinkingProgressIndicator({
                       </span>
                     ) : isCurrent ? (
                       <span
-                        className="h-2 w-2 rounded-full bg-[#3b5cf6]"
+                        className="h-2 w-2 rounded-full bg-[var(--accent-brand)]"
                         aria-label="In progress"
                       />
                     ) : (
@@ -216,7 +216,7 @@ export function ThinkingProgressIndicator({
                   <span
                     className={`min-w-0 flex-1 text-[13px] leading-5 tracking-[-0.04px] ${
                       isDone
-                        ? "line-through text-[var(--text-muted,#808080)] decoration-[#c9c9c9]"
+                        ? "line-through text-[var(--text-muted,#808080)] decoration-[var(--text-muted)]"
                         : ""
                     }`}
                   >
@@ -224,7 +224,7 @@ export function ThinkingProgressIndicator({
                   </span>
 
                   {isCurrent && (
-                    <span className="shrink-0 rounded-[5px] border-0 bg-[var(--surface-raised,#fafafa)] px-2 py-0.5 text-[11px] font-[440] text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]">
+                    <span className="shrink-0 rounded-[5px] border border-[var(--border-weak)] bg-[var(--surface-raised,#fafafa)] px-2 py-0.5 text-[11px] font-[440] text-[var(--text-weak,#5c5c5c)]">
                       In progress
                     </span>
                   )}

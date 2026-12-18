@@ -2,6 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import {
+  WorkspacePanelPayloadSchema,
+  type WorkspacePanelPayload,
+} from "@charan-interiors/contracts";
+
 import type { ToolTraceSpec } from "./toolTrace.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -9,6 +14,7 @@ const __dirname = path.dirname(__filename);
 
 export const LOOKUP_ROADMAP_NODE_TOOL_NAME = "lookup_roadmap_node" as const;
 export const LOOKUP_BENCHMARK_DATA_TOOL_NAME = "lookup_benchmark_data" as const;
+export const OPEN_WORKSPACE_PANEL_TOOL_NAME = "open_workspace_panel" as const;
 
 export interface RoadmapCatalogEntry {
   id: string;
@@ -914,6 +920,286 @@ export function executeLookupBenchmarkData(
  * How the knowledge tools announce themselves in activity rows and thoughts (see toolTrace.ts).
  * Their outputs carry a `lookupTrace`, which the result trace shows as is.
  */
+export interface OpenWorkspacePanelToolResult extends KnowledgeGroundingToolResult {
+  workspacePanel?: WorkspacePanelPayload;
+}
+
+function resolveRoadmapCatalogEntry(rawIdOrName: string): RoadmapCatalogEntry | undefined {
+  const trimmed = rawIdOrName.trim();
+  if (!trimmed) return undefined;
+  const catalog = loadRoadmapCatalog();
+  const lower = trimmed.toLowerCase();
+  const normalized = normalizeText(trimmed);
+  const slug = normalized.replace(/\s+/g, "-");
+
+  return (
+    catalog.find((entry) => entry.id.toLowerCase() === lower) ??
+    catalog.find(
+      (entry) =>
+        entry.id.toLowerCase() === `skill-${slug}` ||
+        entry.id.toLowerCase() === `role-${slug}` ||
+        entry.id.toLowerCase() === `best-practice-${slug}`
+    ) ??
+    catalog.find((entry) => normalizeText(entry.title) === normalized) ??
+    catalog.find(
+      (entry) =>
+        normalizeText(entry.id) === normalized || normalizeText(entry.title).includes(normalized)
+    )
+  );
+}
+
+function resolveNodeIdInRoadmap(
+  tuples: readonly ConceptIndexTuple[],
+  rawNodeIdOrTitle: string
+): string | undefined {
+  const trimmed = rawNodeIdOrTitle.trim();
+  if (!trimmed) return undefined;
+  const lower = trimmed.toLowerCase();
+  const normalized = normalizeText(trimmed);
+  const match =
+    tuples.find(([id]) => id.toLowerCase() === lower) ??
+    tuples.find(([, title]) => normalizeText(title) === normalized);
+  return match?.[0];
+}
+
+function resolveBenchmarkModelId(
+  models: readonly BenchmarkModelRecord[],
+  rawIdOrName: string
+): string | undefined {
+  const trimmed = rawIdOrName.trim();
+  if (!trimmed) return undefined;
+  const lower = trimmed.toLowerCase();
+  const normalized = normalizeText(trimmed);
+  const exact =
+    models.find((m) => m.id.toLowerCase() === lower) ??
+    models.find((m) => normalizeText(m.name) === normalized);
+  if (exact) return exact.id;
+
+  const tokens = tokenize(trimmed);
+  let best: { id: string; score: number } | undefined;
+  for (const model of models) {
+    const score = scoreModelMatch(normalized, tokens, model);
+    if (score >= 45 && (!best || score > best.score)) {
+      best = { id: model.id, score };
+    }
+  }
+  return best?.id;
+}
+
+function resolveBenchmarkEvaluation(
+  evaluations: readonly BenchmarkEvaluationRecord[],
+  rawIdOrName: string
+): BenchmarkEvaluationRecord | undefined {
+  const trimmed = rawIdOrName.trim();
+  if (!trimmed) return undefined;
+  const lower = trimmed.toLowerCase();
+  const normalized = normalizeText(trimmed);
+  const exact =
+    evaluations.find((ev) => ev.id.toLowerCase() === lower) ??
+    evaluations.find((ev) => normalizeText(ev.name) === normalized);
+  if (exact) return exact;
+
+  const tokens = tokenize(trimmed);
+  let best: { evaluation: BenchmarkEvaluationRecord; score: number } | undefined;
+  for (const evaluation of evaluations) {
+    const score = scoreEvaluationMatch(normalized, tokens, evaluation);
+    if (score >= 45 && (!best || score > best.score)) {
+      best = { evaluation, score };
+    }
+  }
+  return best?.evaluation;
+}
+
+export function executeOpenWorkspacePanel(
+  input: Record<string, unknown>
+): OpenWorkspacePanelToolResult {
+  const kind = asTrimmedString(input.kind);
+  const customTitle = asTrimmedString(input.title);
+
+  if (kind === "roadmap") {
+    const rawRoadmapId = asTrimmedString(input.roadmapId);
+    if (!rawRoadmapId) {
+      return {
+        content: JSON.stringify({
+          error: "roadmapId is required when kind is 'roadmap'.",
+        }),
+        isError: true,
+      };
+    }
+    const entry = resolveRoadmapCatalogEntry(rawRoadmapId);
+    if (!entry) {
+      return {
+        content: JSON.stringify({
+          error: `Roadmap '${rawRoadmapId}' was not found in the Roadmaps catalog.`,
+        }),
+        isError: true,
+      };
+    }
+    const conceptIndex = loadConceptIndex();
+    const tuples = conceptIndex[entry.id] ?? [];
+    const rawFocusNodeId = asTrimmedString(input.focusNodeId);
+    const resolvedFocusNodeId = rawFocusNodeId
+      ? resolveNodeIdInRoadmap(tuples, rawFocusNodeId)
+      : undefined;
+
+    const candidate = {
+      kind: "roadmap" as const,
+      roadmapId: entry.id,
+      ...(resolvedFocusNodeId ? { focusNodeId: resolvedFocusNodeId } : {}),
+      title: customTitle ?? entry.title,
+    };
+    const parsed = WorkspacePanelPayloadSchema.safeParse(candidate);
+    if (!parsed.success) {
+      return {
+        content: JSON.stringify({ error: "Invalid roadmap workspace panel payload." }),
+        isError: true,
+      };
+    }
+    return {
+      content: JSON.stringify({
+        opened: true,
+        panel: parsed.data,
+        note: "Interactive roadmap opened in the right-side workspace panel. Keep your left-side chat reply concise and oriented around this roadmap.",
+      }),
+      workspacePanel: parsed.data,
+    };
+  }
+
+  if (kind === "roadmap_nodes") {
+    const rawRoadmapId = asTrimmedString(input.roadmapId);
+    const resolvedEntry = rawRoadmapId ? resolveRoadmapCatalogEntry(rawRoadmapId) : undefined;
+    const conceptIndex = loadConceptIndex();
+    const rawNodeIds = asStringArray(input.nodeIds);
+    const reason = asTrimmedString(input.reason);
+
+    const resolvedNodeIds: string[] = [];
+    const seen = new Set<string>();
+    let inferredRoadmapId = resolvedEntry?.id;
+
+    const searchRoadmaps: Array<[string, readonly ConceptIndexTuple[]]> = resolvedEntry
+      ? [[resolvedEntry.id, conceptIndex[resolvedEntry.id] ?? []]]
+      : Object.entries(conceptIndex);
+
+    for (const rawNode of rawNodeIds) {
+      for (const [rmId, tuples] of searchRoadmaps) {
+        const matchId = resolveNodeIdInRoadmap(tuples, rawNode);
+        if (matchId) {
+          if (!seen.has(matchId)) {
+            seen.add(matchId);
+            resolvedNodeIds.push(matchId);
+          }
+          if (!inferredRoadmapId) inferredRoadmapId = rmId;
+          break;
+        }
+      }
+      if (resolvedNodeIds.length >= 40) break;
+    }
+
+    if (resolvedNodeIds.length === 0) {
+      return {
+        content: JSON.stringify({
+          error:
+            "None of the provided nodeIds matched Sara's Roadmaps catalog. Call lookup_roadmap_node first to obtain verified nodeIds.",
+        }),
+        isError: true,
+      };
+    }
+
+    const catalogEntry = inferredRoadmapId
+      ? loadRoadmapCatalog().find((e) => e.id === inferredRoadmapId)
+      : undefined;
+    const candidate = {
+      kind: "roadmap_nodes" as const,
+      ...(inferredRoadmapId ? { roadmapId: inferredRoadmapId } : {}),
+      title:
+        customTitle ??
+        (catalogEntry ? `${catalogEntry.title} — Focused Path` : "Focused Learning Path"),
+      nodeIds: resolvedNodeIds,
+      ...(reason ? { reason } : {}),
+    };
+    const parsed = WorkspacePanelPayloadSchema.safeParse(candidate);
+    if (!parsed.success) {
+      return {
+        content: JSON.stringify({ error: "Invalid roadmap_nodes workspace panel payload." }),
+        isError: true,
+      };
+    }
+    return {
+      content: JSON.stringify({
+        opened: true,
+        panel: parsed.data,
+        note: "Focused roadmap node slice opened in the right-side workspace panel. Keep your left-side chat reply concise and avoid repeating the full node list verbatim.",
+      }),
+      workspacePanel: parsed.data,
+    };
+  }
+
+  if (kind === "benchmark") {
+    const snapshot = loadBenchmarkSnapshot();
+    const rawModelIds = asStringArray(input.modelIds);
+    const resolvedModelIds: string[] = [];
+    const seenModels = new Set<string>();
+    for (const raw of rawModelIds) {
+      const matchId = resolveBenchmarkModelId(snapshot.models, raw);
+      if (matchId && !seenModels.has(matchId)) {
+        seenModels.add(matchId);
+        resolvedModelIds.push(matchId);
+      }
+      if (resolvedModelIds.length >= 12) break;
+    }
+
+    const rawEvaluationId = asTrimmedString(input.evaluationId);
+    const resolvedEval = rawEvaluationId
+      ? resolveBenchmarkEvaluation(snapshot.evaluations, rawEvaluationId)
+      : undefined;
+
+    if (resolvedModelIds.length === 0 && !resolvedEval) {
+      return {
+        content: JSON.stringify({
+          error:
+            "Provide at least one verified modelId (in modelIds) or evaluationId. Call lookup_benchmark_data first to verify IDs.",
+        }),
+        isError: true,
+      };
+    }
+
+    const candidate = {
+      kind: "benchmark" as const,
+      ...(resolvedModelIds.length > 0 ? { modelIds: resolvedModelIds } : {}),
+      ...(resolvedEval ? { evaluationId: resolvedEval.id } : {}),
+      title:
+        customTitle ??
+        (resolvedEval
+          ? resolvedEval.name
+          : resolvedModelIds.length > 1
+            ? "Model Comparison"
+            : "Benchmark Overview"),
+    };
+    const parsed = WorkspacePanelPayloadSchema.safeParse(candidate);
+    if (!parsed.success) {
+      return {
+        content: JSON.stringify({ error: "Invalid benchmark workspace panel payload." }),
+        isError: true,
+      };
+    }
+    return {
+      content: JSON.stringify({
+        opened: true,
+        panel: parsed.data,
+        note: "Interactive benchmark view opened in the right-side workspace panel. Keep your left-side chat reply concise and highlight key trade-offs.",
+      }),
+      workspacePanel: parsed.data,
+    };
+  }
+
+  return {
+    content: JSON.stringify({
+      error: "Unsupported kind. Use 'roadmap', 'roadmap_nodes', or 'benchmark'.",
+    }),
+    isError: true,
+  };
+}
+
 export const KNOWLEDGE_GROUNDING_TOOL_TRACE_SPECS: ReadonlyArray<readonly [string, ToolTraceSpec]> =
   [
     [
@@ -931,6 +1217,15 @@ export const KNOWLEDGE_GROUNDING_TOOL_TRACE_SPECS: ReadonlyArray<readonly [strin
         domain: "Benchmarks",
         action: "Looking up",
         targetKeys: ["modelId", "evaluationId", "query", "creator", "modelIds"],
+        trusted: true,
+      },
+    ],
+    [
+      OPEN_WORKSPACE_PANEL_TOOL_NAME,
+      {
+        domain: "Workspace",
+        action: "Opening",
+        targetKeys: ["title", "roadmapId", "evaluationId", "kind"],
         trusted: true,
       },
     ],
@@ -1031,5 +1326,60 @@ export const LOOKUP_BENCHMARK_DATA_TOOL_DEFINITION = {
   },
   execute(input: Record<string, unknown>): KnowledgeGroundingToolResult {
     return executeLookupBenchmarkData(input);
+  },
+} as const;
+
+export const OPEN_WORKSPACE_PANEL_TOOL_DEFINITION = {
+  name: OPEN_WORKSPACE_PANEL_TOOL_NAME,
+  description:
+    "Open an interactive Roadmap (full roadmap or focused node slice) or AI Benchmarks view in the resizable right-side workspace panel beside the chat. Use after lookup_roadmap_node or lookup_benchmark_data with verified IDs: use kind='roadmap' when the learner wants to learn a broad skill/role or asks where to start (e.g., 'I want to learn JS, where do I start?'), kind='roadmap_nodes' when they ask what prerequisites/nodes are needed for a specific topic, and kind='benchmark' when comparing AI models or inspecting an evaluation leaderboard. Keep the left chat reply concise once opened.",
+  input_schema: {
+    type: "object",
+    properties: {
+      kind: {
+        type: "string",
+        enum: ["roadmap", "roadmap_nodes", "benchmark"],
+        description: "Workspace panel view kind to open beside the chat.",
+      },
+      roadmapId: {
+        type: "string",
+        description:
+          "Verified roadmap ID (e.g., 'skill-javascript', 'frontend', 'backend', 'ai-engineer'). Required for kind='roadmap'; optional for kind='roadmap_nodes'.",
+      },
+      focusNodeId: {
+        type: "string",
+        description: "Optional node ID to highlight/scroll to when kind='roadmap'.",
+      },
+      nodeIds: {
+        type: "array",
+        items: { type: "string" },
+        description:
+          "Verified node IDs in prerequisite -> target -> next-unlock order for kind='roadmap_nodes'.",
+      },
+      reason: {
+        type: "string",
+        description:
+          "Short explanation of why these nodes were selected (for kind='roadmap_nodes').",
+      },
+      modelIds: {
+        type: "array",
+        items: { type: "string" },
+        description: "Verified benchmark model IDs to compare side-by-side when kind='benchmark'.",
+      },
+      evaluationId: {
+        type: "string",
+        description:
+          "Verified benchmark evaluation ID to show a leaderboard slice when kind='benchmark'.",
+      },
+      title: {
+        type: "string",
+        description: "Optional concise header title for the right-side workspace panel.",
+      },
+    },
+    required: ["kind"],
+    additionalProperties: false,
+  },
+  execute(input: Record<string, unknown>): OpenWorkspacePanelToolResult {
+    return executeOpenWorkspacePanel(input);
   },
 } as const;

@@ -27,6 +27,7 @@ import {
   KeyRound,
   Loader2,
   MoreHorizontal,
+  PanelRightOpen,
   Pencil,
   RotateCcw,
   Square,
@@ -100,6 +101,13 @@ import { CodingChallengeSession } from "./coding-challenges/CodingChallengeSessi
 import { DebugLabSession } from "./debug-lab";
 import { TeachbackScorecard } from "./teachback";
 import { SqlLabSession } from "./sql-lab";
+import type { WorkspacePanelPayload } from "@charan-interiors/contracts";
+import {
+  EmbeddableRoadmapBlock,
+  type ResolvedRoadmapBlockNode,
+  type RoadmapBlockNodeAction,
+} from "../../roadmaps/publicApi";
+import { EmbeddableBenchmarkBoard } from "../../benchmarks/publicApi";
 
 function introducesDebugLabChallenge(messages: readonly ChatMessage[], index: number): boolean {
   const challengeId = messages[index]?.debug?.challenge?.id;
@@ -121,6 +129,28 @@ function introducesSqlLabChallenge(messages: readonly ChatMessage[], index: numb
     return previous.sql.challenge?.id !== challengeId;
   }
   return true;
+}
+
+function extractPanelArtifactPayload(content: string): WorkspacePanelPayload | null {
+  const mermaidMatch = /```mermaid\s*\n([\s\S]*?)```/i.exec(content);
+  if (mermaidMatch?.[1]?.trim()) {
+    return {
+      kind: "artifact",
+      format: "mermaid",
+      title: "Mermaid Diagram",
+      source: mermaidMatch[1].trim(),
+    };
+  }
+  const htmlMatch = /```html\s*\n([\s\S]*?)```/i.exec(content);
+  if (htmlMatch?.[1]?.trim()) {
+    return {
+      kind: "artifact",
+      format: "html",
+      title: "HTML Preview",
+      source: htmlMatch[1].trim(),
+    };
+  }
+  return null;
 }
 import type { PermissionDecision } from "../state/permissionGate";
 
@@ -520,6 +550,10 @@ interface ChatMessagesProps {
   onRevealSqlQuery?: (challengeId: string) => Promise<SqlLabRevealResponse>;
   /** After a SQL query is graded: sends it to Sara so she responds. */
   onSqlGraded?: (challenge: SanitizedSqlChallenge, sql: string) => void;
+  /** Opens an embeddable roadmap block or benchmark board in the right-side workspace panel. */
+  onOpenWorkspacePanel?: (payload: WorkspacePanelPayload) => void;
+  /** Handles 1-click node actions (Explain, Diagnose, Practice, Flashcards) on roadmap blocks. */
+  onRoadmapNodeAction?: (action: RoadmapBlockNodeAction, node: ResolvedRoadmapBlockNode) => void;
   onSaveRecommendationAsTask?: (
     recommendation: NonNullable<ComparisonTablePayload["recommendation"]>
   ) => void;
@@ -655,6 +689,8 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     onSubmitSqlQuery,
     onRevealSqlQuery,
     onSqlGraded,
+    onOpenWorkspacePanel,
+    onRoadmapNodeAction,
     onSaveRecommendationAsTask,
     onContinueFromSelection,
     onAddToNotes,
@@ -1310,6 +1346,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                           messageId={message.id}
                                           attachmentIndex={index}
                                           onLoad={onLoadAttachmentPreview}
+                                          onOpenWorkspacePanel={onOpenWorkspacePanel}
                                           isImage={isImg}
                                         />
                                       );
@@ -1848,6 +1885,26 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                         onRevealCodingSolution &&
                         introducesCodingChallenge(messages, messageIndex) && (
                           <div className="mt-3" data-testid="coding-challenge-block">
+                            {onOpenWorkspacePanel && (
+                              <div className="mb-1.5 flex justify-end">
+                                <button
+                                  type="button"
+                                  data-testid="dock-coding-lab-button"
+                                  onClick={() =>
+                                    onOpenWorkspacePanel({
+                                      kind: "lab_dock",
+                                      mode: "coding",
+                                      targetId: message.coding!.challenge!.id,
+                                      title: message.coding!.challenge!.title,
+                                    })
+                                  }
+                                  className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)]"
+                                >
+                                  <PanelRightOpen size={12} aria-hidden="true" />
+                                  <span>Dock right</span>
+                                </button>
+                              </div>
+                            )}
                             <CodingChallengeSession
                               key={message.coding.challenge.id}
                               challenge={message.coding.challenge}
@@ -1864,6 +1921,26 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                         onRevealDebugFix &&
                         introducesDebugLabChallenge(messages, messageIndex) && (
                           <div className="mt-3" data-testid="debug-lab-block">
+                            {onOpenWorkspacePanel && (
+                              <div className="mb-1.5 flex justify-end">
+                                <button
+                                  type="button"
+                                  data-testid="dock-debug-lab-button"
+                                  onClick={() =>
+                                    onOpenWorkspacePanel({
+                                      kind: "lab_dock",
+                                      mode: "debug",
+                                      targetId: message.debug!.challenge!.id,
+                                      title: message.debug!.challenge!.title,
+                                    })
+                                  }
+                                  className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)]"
+                                >
+                                  <PanelRightOpen size={12} aria-hidden="true" />
+                                  <span>Dock right</span>
+                                </button>
+                              </div>
+                            )}
                             <DebugLabSession
                               key={message.debug.challenge.id}
                               challenge={message.debug.challenge}
@@ -1890,6 +1967,26 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                         onRevealSqlQuery &&
                         introducesSqlLabChallenge(messages, messageIndex) && (
                           <div className="mt-3" data-testid="sql-lab-block">
+                            {onOpenWorkspacePanel && (
+                              <div className="mb-1.5 flex justify-end">
+                                <button
+                                  type="button"
+                                  data-testid="dock-sql-lab-button"
+                                  onClick={() =>
+                                    onOpenWorkspacePanel({
+                                      kind: "lab_dock",
+                                      mode: "sql",
+                                      targetId: message.sql!.challenge!.id,
+                                      title: message.sql!.challenge!.title,
+                                    })
+                                  }
+                                  className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)]"
+                                >
+                                  <PanelRightOpen size={12} aria-hidden="true" />
+                                  <span>Dock right</span>
+                                </button>
+                              </div>
+                            )}
                             <SqlLabSession
                               key={message.sql.challenge.id}
                               challenge={message.sql.challenge}
@@ -1898,6 +1995,42 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                               onReveal={onRevealSqlQuery}
                               onGraded={(challenge, sql) => onSqlGraded?.(challenge, sql)}
                             />
+                          </div>
+                        )}
+                      {message.workspacePanel?.kind === "roadmap_block" && !message.isStreaming && (
+                        <div className="mt-3" data-testid="embeddable-roadmap-block">
+                          <EmbeddableRoadmapBlock
+                            payload={message.workspacePanel}
+                            mode="inline"
+                            onNodeAction={onRoadmapNodeAction}
+                            onOpenInPanel={onOpenWorkspacePanel}
+                          />
+                        </div>
+                      )}
+                      {message.workspacePanel?.kind === "benchmark_board" &&
+                        !message.isStreaming && (
+                          <div className="mt-3" data-testid="embeddable-benchmark-board">
+                            <EmbeddableBenchmarkBoard
+                              payload={message.workspacePanel}
+                              mode="inline"
+                              onOpenInPanel={onOpenWorkspacePanel}
+                            />
+                          </div>
+                        )}
+                      {message.workspacePanel &&
+                        message.workspacePanel.kind !== "roadmap_block" &&
+                        message.workspacePanel.kind !== "benchmark_board" &&
+                        !message.isStreaming &&
+                        onOpenWorkspacePanel && (
+                          <div className="mt-2.5" data-testid="workspace-panel-reopen-bar">
+                            <button
+                              type="button"
+                              onClick={() => onOpenWorkspacePanel(message.workspacePanel!)}
+                              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-3 py-1 text-[11.5px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)]"
+                            >
+                              <PanelRightOpen size={12.5} aria-hidden="true" />
+                              <span>Open in side panel</span>
+                            </button>
                           </div>
                         )}
                       {renderMessageSupplement?.(message)}
@@ -2296,6 +2429,24 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                               Copy failed
                             </span>
                           )}
+                          {hasCompletedResponse &&
+                            !isError &&
+                            onOpenWorkspacePanel &&
+                            (() => {
+                              const artifactPayload = extractPanelArtifactPayload(message.content);
+                              if (!artifactPayload) return null;
+                              return (
+                                <button
+                                  type="button"
+                                  data-testid="open-artifact-side-panel"
+                                  onClick={() => onOpenWorkspacePanel(artifactPayload)}
+                                  className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border border-neutral-200 bg-neutral-50 px-2.5 text-[11px] font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
+                                >
+                                  <PanelRightOpen size={12} aria-hidden="true" />
+                                  <span>Open in side panel</span>
+                                </button>
+                              );
+                            })()}
                           {message.sources && message.sources.length > 0 && (
                             <button
                               type="button"
@@ -2662,6 +2813,7 @@ function ChatFileAttachment({
   messageId,
   attachmentIndex,
   onLoad,
+  onOpenWorkspacePanel,
   isImage,
 }: {
   file: NonNullable<ChatMessage["attachments"]>[number];
@@ -2670,6 +2822,7 @@ function ChatFileAttachment({
   messageId: string;
   attachmentIndex: number;
   onLoad?: ChatMessagesProps["onLoadAttachmentPreview"];
+  onOpenWorkspacePanel?: ChatMessagesProps["onOpenWorkspacePanel"];
   isImage: boolean;
 }) {
   const [loadedUrl, setLoadedUrl] = useState<string | undefined>(previewUrl);
@@ -2752,6 +2905,24 @@ function ChatFileAttachment({
           {formatFileSize(file.size)}
         </span>
         {action}
+        {!isImage && onOpenWorkspacePanel && (
+          <button
+            type="button"
+            data-testid="open-document-side-panel"
+            onClick={() =>
+              onOpenWorkspacePanel({
+                kind: "document",
+                title: file.name,
+                fileName: file.name,
+                ...(mimeType ? { mimeType } : {}),
+                ...(file.content?.trim() ? { excerpt: file.content.slice(0, 16_000) } : {}),
+              })
+            }
+            className="shrink-0 cursor-pointer border-0 bg-transparent p-0 text-neutral-700 underline underline-offset-2 hover:text-neutral-950"
+          >
+            Side panel
+          </button>
+        )}
       </div>
       {isPdf && loadedUrl && isPdfPreviewOpen && (
         <div

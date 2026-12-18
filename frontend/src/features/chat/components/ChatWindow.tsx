@@ -21,6 +21,9 @@ import {
 import { SessionReviewDrawer } from "./SessionReviewDrawer";
 import { BranchedChatSidePane } from "./BranchedChatSidePane";
 import { SourcesPanel } from "./SourcesPanel";
+import { RightWorkspacePanel } from "./RightWorkspacePanel";
+import type { WorkspacePanelPayload } from "@charan-interiors/contracts";
+import type { ResolvedRoadmapBlockNode, RoadmapBlockNodeAction } from "../../roadmaps/publicApi";
 import { ChatToastStack, type ChatToastItem } from "./ChatToastStack";
 import { ChatWindowModals } from "./ChatWindowModals";
 import { formatContextMeterSummary } from "../state/contextCompaction";
@@ -615,6 +618,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [isReviewPaneOpen, setIsReviewPaneOpen] = useState(false);
   const [reviewFocusMessageId, setReviewFocusMessageId] = useState<string | null>(null);
   const [activeSourcesMessage, setActiveSourcesMessage] = useState<ChatMessage | null>(null);
+  const [activeWorkspacePanel, setActiveWorkspacePanel] = useState<WorkspacePanelPayload | null>(
+    null
+  );
+  const lastAutoOpenedPanelMsgIdRef = useRef<string | null>(null);
   const [inspectedSubagents, setInspectedSubagents] = useState<
     Array<{
       runKey: string;
@@ -2489,6 +2496,23 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     () => (isTemporaryChat ? temporaryMessages : (activeConversation?.messages ?? [])),
     [isTemporaryChat, temporaryMessages, activeConversation?.messages]
   );
+
+  useEffect(() => {
+    const latest = [...currentMessages].reverse().find((msg) => {
+      if (msg.role !== "assistant" || msg.isStreaming || !msg.workspacePanel) return false;
+      if (
+        msg.workspacePanel.kind === "roadmap_block" ||
+        msg.workspacePanel.kind === "benchmark_board"
+      ) {
+        return msg.workspacePanel.placement === "panel";
+      }
+      return true;
+    });
+    if (!latest?.workspacePanel) return;
+    if (lastAutoOpenedPanelMsgIdRef.current === latest.id) return;
+    lastAutoOpenedPanelMsgIdRef.current = latest.id;
+    setActiveWorkspacePanel(latest.workspacePanel);
+  }, [currentMessages]);
 
   const teachingPracticeSessionKey = isTemporaryChat
     ? "__temporary__"
@@ -6097,7 +6121,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               >
                 <div
                   ref={chatPreviewMainRef}
-                  className="chat-preview-main relative flex min-h-0 min-w-0 flex-1 flex-col"
+                  className={`chat-preview-main relative flex min-h-0 min-w-0 flex-1 flex-col ${activeWorkspacePanel ? "md:min-w-[360px]" : ""}`}
                 >
                   {/* Scrollable Conversation Thread */}
                   {notesOpen && canUseNotes && activeConversation && (
@@ -6207,6 +6231,23 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onSubmitSqlQuery={handleSubmitSqlQuery}
                       onRevealSqlQuery={handleRevealSqlQuery}
                       onSqlGraded={handleSqlGraded}
+                      onOpenWorkspacePanel={(panelPayload) => setActiveWorkspacePanel(panelPayload)}
+                      onRoadmapNodeAction={(
+                        action: RoadmapBlockNodeAction,
+                        node: ResolvedRoadmapBlockNode
+                      ) => {
+                        const promptByAction: Record<RoadmapBlockNodeAction, string> = {
+                          explain: `Explain "${node.nodeTitle}" from the ${node.roadmapTitle} roadmap`,
+                          diagnose: `/diagnose ${node.nodeTitle}`,
+                          practice: `/practice ${node.nodeTitle}`,
+                          flashcards: `/flashcards ${node.nodeTitle}`,
+                        };
+                        void handleSendMessage(
+                          promptByAction[action],
+                          selectedModel,
+                          selectedEffort
+                        );
+                      }}
                       onEditMessage={handleEditMessage}
                       userBranchMeta={userBranchMeta}
                       onSelectUserBranch={handleSelectUserBranch}
@@ -6612,6 +6653,98 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     onClose={() => setActiveSourcesMessage(null)}
                   />
                 )}
+                {activeWorkspacePanel &&
+                  (() => {
+                    const latestCodingMsg = [...currentMessages]
+                      .reverse()
+                      .find((m) => m.coding?.challenge);
+                    const latestDebugMsg = [...currentMessages]
+                      .reverse()
+                      .find((m) => m.debug?.challenge);
+                    const latestSqlMsg = [...currentMessages]
+                      .reverse()
+                      .find((m) => m.sql?.challenge);
+                    return (
+                      <RightWorkspacePanel
+                        payload={activeWorkspacePanel}
+                        onClose={() => setActiveWorkspacePanel(null)}
+                        codingSession={
+                          latestCodingMsg?.coding?.challenge
+                            ? {
+                                challenge: latestCodingMsg.coding.challenge,
+                                grade: latestCodingMsg.coding.lastGrade ?? null,
+                                onSubmit: handleSubmitCodingCode,
+                                onReveal: handleRevealCodingSolution,
+                                onGraded: handleCodingGraded,
+                              }
+                            : null
+                        }
+                        debugSession={
+                          latestDebugMsg?.debug?.challenge
+                            ? {
+                                challenge: latestDebugMsg.debug.challenge,
+                                grade: latestDebugMsg.debug.lastGrade ?? null,
+                                onSubmit: handleSubmitDebugPatch,
+                                onReveal: handleRevealDebugFix,
+                                onGraded: handleDebugGraded,
+                              }
+                            : null
+                        }
+                        sqlSession={
+                          latestSqlMsg?.sql?.challenge
+                            ? {
+                                challenge: latestSqlMsg.sql.challenge,
+                                grade: latestSqlMsg.sql.lastGrade ?? null,
+                                onSubmit: handleSubmitSqlQuery,
+                                onReveal: handleRevealSqlQuery,
+                                onGraded: handleSqlGraded,
+                              }
+                            : null
+                        }
+                        drawSession={{
+                          state: currentDrawSheet,
+                          onStateChange: (next) =>
+                            setDrawSheets((prev) => ({
+                              ...prev,
+                              [teachingPracticeSessionKey]: next,
+                            })),
+                          reference: currentDrawReference,
+                        }}
+                        onAskAboutHighlight={(highlightText) => {
+                          void handleSendMessage(
+                            `Explain this passage from the document:\n\n> ${highlightText}`,
+                            selectedModel,
+                            selectedEffort
+                          );
+                        }}
+                        onCopyArtifactSource={(source) => {
+                          if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+                            void navigator.clipboard.writeText(source);
+                          }
+                        }}
+                        onSelectRoadmapNode={(_roadmapId, _nodeId, nodeTitle) => {
+                          void handleSendMessage(
+                            `Explain "${nodeTitle}" and how it connects to my learning path`,
+                            selectedModel,
+                            selectedEffort
+                          );
+                        }}
+                        onRoadmapNodeAction={(action, node) => {
+                          const promptByAction: Record<RoadmapBlockNodeAction, string> = {
+                            explain: `Explain "${node.nodeTitle}" from the ${node.roadmapTitle} roadmap`,
+                            diagnose: `/diagnose ${node.nodeTitle}`,
+                            practice: `/practice ${node.nodeTitle}`,
+                            flashcards: `/flashcards ${node.nodeTitle}`,
+                          };
+                          void handleSendMessage(
+                            promptByAction[action],
+                            selectedModel,
+                            selectedEffort
+                          );
+                        }}
+                      />
+                    );
+                  })()}
                 {isReviewPaneOpen && (
                   <SessionReviewDrawer
                     items={conversationTurnDiffs}

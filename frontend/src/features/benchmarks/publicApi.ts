@@ -7,3 +7,9 @@ export {
   type EmbeddableBenchmarkBoardProps,
   type ResolvedBenchmarkBoardData,
 } from "./components/EmbeddableBenchmarkBoard";
+export {
+  WorkspaceBenchmarkPanel,
+  resolveWorkspaceBenchmarkBoardPayload,
+  type WorkspaceBenchmarkPanelProps,
+  type WorkspaceBenchmarkTab,
+} from "./components/WorkspaceBenchmarkPanel";

@@ -44,8 +44,6 @@ const primaryButtonClass =
   "shrink-0 cursor-pointer rounded-full border-0 bg-neutral-700 px-4 py-1.5 text-[11.5px] font-medium text-white transition-colors hover:bg-neutral-800 disabled:cursor-default disabled:opacity-50";
 const quietButtonClass =
   "inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 disabled:opacity-50";
-const pillClass =
-  "rounded-full border border-neutral-300 px-2 py-0.5 text-[10.5px] font-medium text-neutral-600";
 
 type Filter = "All" | "Connected" | ConnectorCategory;
 
@@ -54,17 +52,6 @@ const AUTH_LABEL: Record<CatalogConnector["auth"], string> = {
   token: "Token",
   none: "No sign-in",
 };
-
-function SectionHeading({ title, detail }: { title: string; detail?: string }) {
-  return (
-    <div className="flex items-baseline justify-between gap-3">
-      <h2 className="font-serif text-[20px] font-normal tracking-tight text-neutral-900">
-        {title}
-      </h2>
-      {detail && <span className="text-[11.5px] tabular-nums text-neutral-500">{detail}</span>}
-    </div>
-  );
-}
 
 /** Web search lives in the directory as one more entry; it takes a search key, not an MCP URL. */
 function WebSearchRow({
@@ -210,98 +197,28 @@ function WebSearchRow({
   );
 }
 
-function ConnectedServerRow({
-  server,
-  busy,
-  onReconnect,
-  onChangeOAuthApp,
-  onRemove,
-}: {
-  server: UserMcpServerStatus;
-  busy: boolean;
-  onReconnect: () => void;
-  onChangeOAuthApp?: (() => void) | undefined;
-  onRemove: () => void;
-}) {
-  const catalog = server.catalogId ? getCatalogConnector(server.catalogId) : undefined;
-  return (
-    <li className="provider-row-header grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5">
-      <div className="flex min-w-0 items-center gap-3">
-        <CatalogLogo
-          id={catalog?.id ?? "custom-mcp"}
-          name={server.name}
-          category={catalog?.category ?? "Developer tools"}
-          size={24}
-        />
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[13px] font-medium text-neutral-900">{server.name}</span>
-            {!server.needsReconnect && (
-              <span className={pillClass}>
-                {server.auth === "oauth"
-                  ? "Signed in"
-                  : server.auth === "token"
-                    ? "Token"
-                    : "Public"}
-              </span>
-            )}
-            {catalog && <span className="text-[11px] text-neutral-400">{catalog.category}</span>}
-          </div>
-          <div className="truncate font-mono text-[11.5px] text-neutral-500">{server.url}</div>
-        </div>
-      </div>
-      <span
-        className={`provider-row-status flex items-center justify-self-end gap-2 whitespace-nowrap text-[12px] select-none sm:text-[12.5px] ${
-          server.needsReconnect ? "text-rose-600" : "text-neutral-600"
-        }`}
-      >
-        {server.needsReconnect ? "Sign-in expired" : "Connected"}
-      </span>
-      <div className="provider-row-actions col-span-2 flex shrink-0 items-center justify-end gap-1 sm:col-span-1">
-        {server.auth === "oauth" && (
-          <button type="button" disabled={busy} onClick={onReconnect} className={quietButtonClass}>
-            <RefreshCw size={12} /> Reconnect
-          </button>
-        )}
-        {server.auth === "oauth" && catalog?.ownOAuthClient && onChangeOAuthApp && (
-          <button
-            type="button"
-            disabled={busy}
-            onClick={onChangeOAuthApp}
-            className={quietButtonClass}
-          >
-            <KeyRound size={12} /> Change app
-          </button>
-        )}
-        <button
-          type="button"
-          disabled={busy}
-          onClick={onRemove}
-          aria-label={`Remove ${server.name}`}
-          className={`${quietButtonClass} hover:text-rose-600`}
-        >
-          <Trash2 size={12} /> Remove
-        </button>
-      </div>
-    </li>
-  );
-}
-
 function CatalogCard({
   connector,
   connected,
+  connectedServer,
   busy,
   atLimit,
   onConnect,
+  onReconnect,
+  onRemove,
 }: {
   connector: CatalogConnector;
   connected: boolean;
+  connectedServer?: UserMcpServerStatus | undefined;
   busy: boolean;
   atLimit: boolean;
   onConnect: (token?: string) => void;
+  onReconnect?: (() => void) | undefined;
+  onRemove?: (() => void) | undefined;
 }) {
   const [tokenOpen, setTokenOpen] = useState(false);
   const [token, setToken] = useState("");
+  const needsReconnect = Boolean(connectedServer?.needsReconnect);
   return (
     <section className="w-full rounded-2xl bg-white transition-colors hover:bg-neutral-50/50">
       <div className="provider-row-header grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
@@ -322,8 +239,12 @@ function CatalogCard({
           </div>
         </div>
 
-        <span className="provider-row-status flex items-center justify-self-end gap-2 whitespace-nowrap text-[12px] text-neutral-600 select-none sm:text-[12.5px]">
-          {connected ? "Connected" : "Not connected"}
+        <span
+          className={`provider-row-status flex items-center justify-self-end gap-2 whitespace-nowrap text-[12px] select-none sm:text-[12.5px] ${
+            needsReconnect ? "text-rose-600" : "text-neutral-600"
+          }`}
+        >
+          {connected ? (needsReconnect ? "Sign-in expired" : "Connected") : "Not connected"}
         </span>
 
         <div className="provider-row-actions col-span-2 flex shrink-0 items-center justify-end gap-4 whitespace-nowrap sm:col-span-1">
@@ -335,7 +256,31 @@ function CatalogCard({
           >
             Docs <ExternalLink size={11} />
           </a>
-          {!connected && (
+          {connected ? (
+            <>
+              {(connector.auth === "oauth" || needsReconnect) && onReconnect && (
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={onReconnect}
+                  className={quietButtonClass}
+                >
+                  <RefreshCw size={12} /> Reconnect
+                </button>
+              )}
+              {onRemove && (
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={onRemove}
+                  aria-label={`Remove ${connector.name}`}
+                  className={`${quietButtonClass} hover:text-rose-600`}
+                >
+                  <Trash2 size={12} /> Remove
+                </button>
+              )}
+            </>
+          ) : (
             <>
               <span className="hidden text-[12px] text-neutral-500 sm:inline sm:text-[12.5px]">
                 {connector.ownOAuthClient ? "Your OAuth app" : AUTH_LABEL[connector.auth]}
@@ -467,9 +412,17 @@ export function ConnectorsPanel({ userId, searchQuery = "", onSignIn }: Connecto
   }, [userId, reload]);
 
   const servers = useMemo(() => status?.mcpServers ?? [], [status]);
+  const connectedServerByCatalogId = useMemo(() => {
+    const map = new Map<string, UserMcpServerStatus>();
+    for (const server of servers) {
+      const id = catalogIdForServer(server);
+      if (id) map.set(id, server);
+    }
+    return map;
+  }, [servers]);
   const connectedCatalogIds = useMemo(
-    () => new Set(servers.map((server) => catalogIdForServer(server)).filter(Boolean)),
-    [servers]
+    () => new Set(connectedServerByCatalogId.keys()),
+    [connectedServerByCatalogId]
   );
   const atLimit = servers.length >= MAX_USER_MCP_SERVERS;
 
@@ -580,7 +533,7 @@ export function ConnectorsPanel({ userId, searchQuery = "", onSignIn }: Connecto
 
   return (
     <div className="mx-auto mt-8 flex w-full max-w-7xl flex-col gap-5">
-      {servers.length === 0 && directoryToolbar}
+      {directoryToolbar}
       {message && (
         <div
           role={message.tone === "error" ? "alert" : "status"}
@@ -606,53 +559,6 @@ export function ConnectorsPanel({ userId, searchQuery = "", onSignIn }: Connecto
         />
       )}
 
-      {servers.length > 0 && (
-        <section className="flex flex-col gap-3">
-          <SectionHeading
-            title="Your MCP servers"
-            detail={`${servers.length}/${MAX_USER_MCP_SERVERS} connected`}
-          />
-          <ul className="flex flex-col divide-y divide-neutral-100 rounded-2xl border-0 bg-white">
-            {servers.map((server) => (
-              <ConnectedServerRow
-                key={server.name}
-                server={server}
-                busy={busy}
-                onReconnect={() =>
-                  void signIn({
-                    name: server.name,
-                    url: server.url,
-                    ...(server.catalogId ? { catalogId: server.catalogId } : {}),
-                  })
-                }
-                onChangeOAuthApp={() =>
-                  setClientPrompt({
-                    server: {
-                      name: server.name,
-                      url: server.url,
-                      ...(server.catalogId ? { catalogId: server.catalogId } : {}),
-                    },
-                    redirectUri: mcpOAuthRedirectUri(),
-                  })
-                }
-                onRemove={() =>
-                  void run(async () => {
-                    await removeMcpServer(userId, server.name);
-                  })
-                }
-              />
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {servers.length > 0 && (
-        <>
-          <SectionHeading title="Directory" />
-          {directoryToolbar}
-        </>
-      )}
-
       <section className="flex flex-col gap-3">
         {visibleCatalog.length === 0 && !showWebSearch ? (
           <p className="rounded-2xl bg-neutral-50/60 p-8 text-center text-[12.5px] text-neutral-500">
@@ -661,24 +567,48 @@ export function ConnectorsPanel({ userId, searchQuery = "", onSignIn }: Connecto
         ) : (
           <div className="flex w-full flex-col gap-3.5">
             {showWebSearch && <WebSearchRow userId={userId} status={status} onChanged={reload} />}
-            {visibleCatalog.map((connector) => (
-              <CatalogCard
-                key={connector.id}
-                connector={connector}
-                connected={connectedCatalogIds.has(connector.id)}
-                busy={busy}
-                atLimit={atLimit}
-                onConnect={(token) => {
-                  const server = {
-                    name: connector.name,
-                    url: connector.url,
-                    catalogId: connector.id,
-                  };
-                  if (connector.auth === "oauth") void signIn(server);
-                  else void connect({ ...server, ...(token ? { token } : {}) });
-                }}
-              />
-            ))}
+            {visibleCatalog.map((connector) => {
+              const connectedServer = connectedServerByCatalogId.get(connector.id);
+              return (
+                <CatalogCard
+                  key={connector.id}
+                  connector={connector}
+                  connected={connectedCatalogIds.has(connector.id)}
+                  connectedServer={connectedServer}
+                  busy={busy}
+                  atLimit={atLimit}
+                  onConnect={(token) => {
+                    const server = {
+                      name: connector.name,
+                      url: connector.url,
+                      catalogId: connector.id,
+                    };
+                    if (connector.auth === "oauth") void signIn(server);
+                    else void connect({ ...server, ...(token ? { token } : {}) });
+                  }}
+                  onReconnect={
+                    connectedServer
+                      ? () =>
+                          void signIn({
+                            name: connectedServer.name,
+                            url: connectedServer.url,
+                            ...(connectedServer.catalogId
+                              ? { catalogId: connectedServer.catalogId }
+                              : {}),
+                          })
+                      : undefined
+                  }
+                  onRemove={
+                    connectedServer
+                      ? () =>
+                          void run(async () => {
+                            await removeMcpServer(userId, connectedServer.name);
+                          })
+                      : undefined
+                  }
+                />
+              );
+            })}
           </div>
         )}
       </section>

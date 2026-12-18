@@ -75,12 +75,12 @@ export function ActivityTimeline({ activities }: { activities?: LiveChatActivity
               aria-live={activity.status === "active" ? "polite" : undefined}
             >
               <span
-                className={`shrink-0 ${activity.status === "active" ? "text-[#3b5cf6]" : "text-[var(--text-muted,#808080)]"}`}
+                className={`shrink-0 ${activity.status === "active" ? "text-[var(--accent-brand)]" : "text-[var(--text-muted,#808080)]"}`}
               >
                 <ActivityIcon activity={activity} />
               </span>
               <span className="min-w-0 flex-1 truncate">
-                <span className="mr-1.5 rounded-[5px] bg-[var(--surface-raised,#fafafa)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]">
+                <span className="mr-1.5 rounded-[5px] border border-[var(--border-weak)] bg-[var(--surface-raised,#fafafa)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)]">
                   {KIND_LABELS[activity.kind]}
                 </span>
                 <span className="text-[var(--text-strong,#161616)]">{activity.summary}</span>
@@ -99,14 +99,14 @@ export function ActivityTimeline({ activities }: { activities?: LiveChatActivity
               type="button"
               onClick={() => setOpenGroups((prev) => ({ ...prev, [entry.id]: !prev[entry.id] }))}
               aria-expanded={isOpen}
-              className="flex w-full min-w-0 items-center gap-2 rounded-[8px] border-0 bg-[var(--surface-raised,#fafafa)] px-2.5 py-1.5 text-left shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd]"
+              className="flex w-full min-w-0 items-center gap-2 rounded-[8px] border border-[var(--border-weak)] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1.5 text-left transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring)]"
             >
               <span
-                className={`shrink-0 ${hasActive ? "text-[#3b5cf6]" : "text-[var(--text-muted,#808080)]"}`}
+                className={`shrink-0 ${hasActive ? "text-[var(--accent-brand)]" : "text-[var(--text-muted,#808080)]"}`}
               >
                 <Wrench size={13} aria-hidden="true" />
               </span>
-              <span className="rounded-[5px] bg-white px-1.5 py-0.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)] tabular-nums">
+              <span className="rounded-[5px] border border-[var(--border-weak)] bg-[var(--surface-base)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums">
                 Tools ({entry.items.length})
               </span>
               <span className="min-w-0 flex-1 truncate text-[var(--text-strong,#161616)]">
@@ -118,7 +118,7 @@ export function ActivityTimeline({ activities }: { activities?: LiveChatActivity
               />
             </button>
             {isOpen && (
-              <ul className="mt-1 space-y-1 rounded-[8px] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1.5 shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]">
+              <ul className="mt-1 space-y-1 rounded-[8px] border border-[var(--border-weak)] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1.5">
                 {entry.items.map((item) => (
                   <li
                     key={item.id}

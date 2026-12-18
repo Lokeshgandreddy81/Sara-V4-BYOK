@@ -5,17 +5,22 @@ import {
   LOOKUP_BENCHMARK_DATA_TOOL_NAME,
   LOOKUP_ROADMAP_NODE_TOOL_DEFINITION,
   LOOKUP_ROADMAP_NODE_TOOL_NAME,
+  OPEN_WORKSPACE_PANEL_TOOL_DEFINITION,
+  OPEN_WORKSPACE_PANEL_TOOL_NAME,
   executeLookupBenchmarkData,
   KNOWLEDGE_GROUNDING_TOOL_TRACE_SPECS,
   executeLookupRoadmapNode,
+  executeOpenWorkspacePanel,
 } from "./knowledgeGroundingTools.js";
 import { createToolTraceRegistry, describeToolStart, extractToolResultTrace } from "./toolTrace.js";
 
 test("tool definitions expose expected names and schemas", () => {
   assert.equal(LOOKUP_ROADMAP_NODE_TOOL_DEFINITION.name, LOOKUP_ROADMAP_NODE_TOOL_NAME);
   assert.equal(LOOKUP_BENCHMARK_DATA_TOOL_DEFINITION.name, LOOKUP_BENCHMARK_DATA_TOOL_NAME);
+  assert.equal(OPEN_WORKSPACE_PANEL_TOOL_DEFINITION.name, OPEN_WORKSPACE_PANEL_TOOL_NAME);
   assert.equal(LOOKUP_ROADMAP_NODE_TOOL_DEFINITION.input_schema.type, "object");
   assert.equal(LOOKUP_BENCHMARK_DATA_TOOL_DEFINITION.input_schema.type, "object");
+  assert.equal(OPEN_WORKSPACE_PANEL_TOOL_DEFINITION.input_schema.type, "object");
 });
 
 test("executeLookupRoadmapNode resolves curated roadmap nodes with stage context, neighbors, and lookupTrace", () => {
@@ -221,4 +226,48 @@ test("knowledge tool trace specs produce human-readable traces without raw JSON"
   assert.doesNotMatch(doneBenchmark, /\{|\}/);
 
   assert.equal(describeToolStart("unrelated_tool", undefined, registry), null);
+});
+
+test("executeOpenWorkspacePanel resolves roadmap aliases, node slices, and benchmark views", () => {
+  const jsRoadmap = executeOpenWorkspacePanel({
+    kind: "roadmap",
+    roadmapId: "javascript",
+  });
+  assert.notEqual(jsRoadmap.isError, true);
+  assert.equal(jsRoadmap.workspacePanel?.kind, "roadmap");
+  if (jsRoadmap.workspacePanel?.kind === "roadmap") {
+    assert.equal(jsRoadmap.workspacePanel.roadmapId, "skill-javascript");
+    assert.equal(jsRoadmap.workspacePanel.title, "JavaScript");
+  }
+
+  const nodeSlice = executeOpenWorkspacePanel({
+    kind: "roadmap_nodes",
+    roadmapId: "devops",
+    nodeIds: ["docker"],
+    reason: "Container fundamentals",
+  });
+  assert.notEqual(nodeSlice.isError, true);
+  assert.equal(nodeSlice.workspacePanel?.kind, "roadmap_nodes");
+  if (nodeSlice.workspacePanel?.kind === "roadmap_nodes") {
+    assert.equal(nodeSlice.workspacePanel.roadmapId, "devops");
+    assert.deepEqual(nodeSlice.workspacePanel.nodeIds, ["docker"]);
+    assert.equal(nodeSlice.workspacePanel.reason, "Container fundamentals");
+  }
+
+  const benchEval = executeOpenWorkspacePanel({
+    kind: "benchmark",
+    evaluationId: "swe-bench-verified",
+  });
+  assert.notEqual(benchEval.isError, true);
+  assert.equal(benchEval.workspacePanel?.kind, "benchmark");
+  if (benchEval.workspacePanel?.kind === "benchmark") {
+    assert.equal(benchEval.workspacePanel.evaluationId, "swe-bench-verified");
+  }
+
+  const unknownRoadmap = executeOpenWorkspacePanel({
+    kind: "roadmap",
+    roadmapId: "nonexistent-roadmap-xyz",
+  });
+  assert.equal(unknownRoadmap.isError, true);
+  assert.equal(unknownRoadmap.workspacePanel, undefined);
 });

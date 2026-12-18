@@ -20,7 +20,9 @@ const sampleCodingChallenge: SanitizedCodingChallenge = {
   prompt: "Return indices of two numbers that add up to target.",
   language: "JavaScript",
   starterCode: "function twoSum(nums, target) {\n  return [];\n}",
-  testCases: [{ name: "basic", input: "[2,7], 9", expected: "[0,1]", hidden: false }],
+  testCases: [
+    { id: "tc-1", name: "basic", input: "[2,7], 9", expectedOutput: "[0,1]", hidden: false },
+  ],
   hiddenTestCount: 2,
   hints: ["Use a map for O(n) lookup."],
   solutionRevealed: false,
@@ -33,7 +35,15 @@ const sampleDebugChallenge: SanitizedDebugLabChallenge = {
   symptom: "Last item is dropped on page 2.",
   language: "JavaScript",
   buggyCode: "function paginate(items, page, size) { return items.slice(page * size); }",
-  testCases: [{ name: "page 1", input: "[1,2,3], 1, 2", expected: "[1,2]", hidden: false }],
+  testCases: [
+    {
+      id: "tc-dbg-1",
+      name: "page 1",
+      input: "[1,2,3], 1, 2",
+      expectedOutput: "[1,2]",
+      hidden: false,
+    },
+  ],
   hiddenTestCount: 1,
   hints: ["Convert 1-based page index to 0-based offset."],
   solutionRevealed: false,

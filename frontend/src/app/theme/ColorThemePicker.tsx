@@ -6,7 +6,7 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import { RotateCcw, X } from "lucide-react";
+import { RotateCcw, Trash2, Upload, X } from "lucide-react";
 import {
   COLOR_THEMES,
   PICKER_ROW_HEIGHT_PX,
@@ -17,17 +17,27 @@ import {
   findTypeaheadMatchIndex,
   getColorThemeSnapshot,
   getPerThemeSettings,
+  importCustomColorTheme,
+  removeCustomColorTheme,
   resetPerThemeSettings,
   resolveNextListboxIndex,
   setActiveColorTheme,
+  setColorThemeCodeSyntaxTheme,
+  setColorThemeShowTimestamps,
+  setColorThemeSidebarMode,
+  setColorThemeStreamingFeel,
   setColorThemeSystemSync,
   setColorThemeTextScale,
+  setColorThemeZenMode,
   setColorThemeZoomScale,
   subscribeColorTheme,
   updatePerThemeSettings,
   type ColorThemeDefinition,
   type ColorThemeId,
   type PerThemeSettings,
+  type ThemeCodeSyntaxTheme,
+  type ThemeSidebarMode,
+  type ThemeStreamingFeel,
   type ThemeTextScale,
   type ThemeZoomScale,
 } from "./colorTheme";
@@ -188,13 +198,33 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
 
   const [settingsOpenThemeId, setSettingsOpenThemeId] = useState<ColorThemeId | null>(null);
   const [scrollTop, setScrollTop] = useState(0);
+  const [importError, setImportError] = useState<string | null>(null);
 
   const listboxRef = useRef<HTMLDivElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const optionRefs = useRef<Map<string, HTMLDivElement>>(new Map());
   const typeaheadBufferRef = useRef("");
   const typeaheadTimerRef = useRef<number | null>(null);
 
-  const visibleThemes = themes;
+  const visibleThemes = useMemo(
+    () => (themes === COLOR_THEMES ? [...themes, ...snapshot.customThemes] : themes),
+    [themes, snapshot.customThemes]
+  );
+
+  const handleImportFile = useCallback(async (file: File) => {
+    setImportError(null);
+    let raw: unknown;
+    try {
+      raw = JSON.parse(await file.text());
+    } catch {
+      setImportError("Not valid JSON.");
+      return;
+    }
+    const result = importCustomColorTheme(raw);
+    if (!result.ok) {
+      setImportError(result.error);
+    }
+  }, []);
 
   const initialFocusedIndex = useMemo(() => {
     const selectedIdx = visibleThemes.findIndex((t) => t.id === activeThemeId);
@@ -225,11 +255,11 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
       isVirtualized
         ? computeVirtualWindow(visibleThemes.length, scrollTop)
         : {
-          startIndex: 0,
-          endIndex: visibleThemes.length,
-          totalHeight: visibleThemes.length * PICKER_ROW_HEIGHT_PX,
-          offsetTop: 0,
-        },
+            startIndex: 0,
+            endIndex: visibleThemes.length,
+            totalHeight: visibleThemes.length * PICKER_ROW_HEIGHT_PX,
+            offsetTop: 0,
+          },
     [isVirtualized, visibleThemes.length, scrollTop]
   );
 
@@ -350,9 +380,9 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
     <section
       data-color-theme-picker-root="true"
       data-testid="color-theme-picker"
-      className="mx-auto w-full max-w-5xl border-0 bg-transparent p-0 text-[var(--text-strong)]"
+      className="w-full max-w-7xl border-0 bg-transparent p-0 text-[var(--text-strong)]"
     >
-      <div className="grid grid-cols-1 gap-6 items-start lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid grid-cols-1 gap-6 items-start lg:grid-cols-[minmax(0,1fr)_340px]">
         <div
           ref={listboxRef}
           role="listbox"
@@ -362,8 +392,8 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
           onScroll={
             isVirtualized
               ? (event) => {
-                setScrollTop(event.currentTarget.scrollTop);
-              }
+                  setScrollTop(event.currentTarget.scrollTop);
+                }
               : undefined
           }
           className={
@@ -384,18 +414,19 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
               style={
                 isVirtualized
                   ? {
-                    height: `${virtualWindow.totalHeight}px`,
-                    position: "relative",
-                  }
+                      height: `${virtualWindow.totalHeight}px`,
+                      position: "relative",
+                    }
                   : undefined
               }
             >
               <div
+                className={isVirtualized ? undefined : "grid grid-cols-1 gap-1.5 sm:grid-cols-2"}
                 style={
                   isVirtualized
                     ? {
-                      transform: `translateY(${virtualWindow.offsetTop}px)`,
-                    }
+                        transform: `translateY(${virtualWindow.offsetTop}px)`,
+                      }
                     : undefined
                 }
               >
@@ -428,10 +459,11 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                         commitSelection(theme.id);
                       }}
                       onKeyDown={(event) => handleOptionKeyDown(event, absoluteIndex, theme)}
-                      className={`group flex h-[48px] w-full items-center justify-between gap-3 rounded-[8px] border px-3 shadow-none select-none cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--theme-focus-ring)] ${isSelected
-                        ? "border-[var(--theme-picker-row-selected-border)] bg-[var(--theme-picker-row-selected-bg)]"
-                        : "border-transparent bg-transparent hover:bg-[var(--theme-picker-row-hover)]"
-                        }`}
+                      className={`group flex h-[48px] w-full items-center justify-between gap-3 rounded-[8px] border px-3 shadow-none select-none cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--theme-focus-ring)] ${
+                        isSelected
+                          ? "border-[var(--theme-picker-row-selected-border)] bg-[var(--theme-picker-row-selected-bg)]"
+                          : "border-transparent bg-transparent hover:bg-[var(--theme-picker-row-hover)]"
+                      }`}
                     >
                       <div className="min-w-0 flex-1 flex items-center overflow-hidden">
                         <div className="min-w-0 flex-1 flex items-baseline gap-2.5 overflow-hidden">
@@ -460,19 +492,74 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                         </div>
                       </div>
 
-                      {theme.metaLabel ? (
+                      {(theme.metaLabel || theme.builtin === false) && (
                         <div className="flex shrink-0 items-center gap-2">
-                          <span
-                            data-testid={`color-theme-meta-${theme.id}`}
-                            className="shrink-0 whitespace-nowrap text-[12px] font-normal leading-none text-[var(--theme-picker-row-meta)]"
-                          >
-                            {theme.metaLabel}
-                          </span>
+                          {theme.metaLabel && (
+                            <span
+                              data-testid={`color-theme-meta-${theme.id}`}
+                              className="shrink-0 whitespace-nowrap text-[12px] font-normal leading-none text-[var(--theme-picker-row-meta)]"
+                            >
+                              {theme.metaLabel}
+                            </span>
+                          )}
+                          {theme.builtin === false && (
+                            <button
+                              type="button"
+                              aria-label={`Remove ${theme.name}`}
+                              data-testid={`theme-remove-${theme.id}`}
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                removeCustomColorTheme(theme.id);
+                              }}
+                              className="inline-flex h-6 w-6 items-center justify-center rounded border-0 bg-transparent text-[var(--text-muted)] hover:text-rose-500 cursor-pointer"
+                            >
+                              <Trash2 size={13} aria-hidden="true" />
+                            </button>
+                          )}
                         </div>
-                      ) : null}
+                      )}
                     </div>
                   );
                 })}
+                {!isVirtualized && (
+                  <>
+                    <button
+                      type="button"
+                      data-testid="theme-import"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="flex h-[48px] w-full items-center justify-between gap-3 rounded-[8px] border border-dashed border-[var(--border-weak)] bg-transparent px-3 text-left text-[var(--text-muted)] transition-colors hover:border-[var(--text-muted)] hover:text-[var(--text-strong)] cursor-pointer"
+                    >
+                      <span className="inline-flex items-center gap-2 text-[13px] font-medium">
+                        <Upload size={14} aria-hidden="true" />
+                        <span>Import JSON</span>
+                      </span>
+                      {importError ? (
+                        <span
+                          data-testid="theme-import-error"
+                          className="truncate text-[11px] text-rose-500"
+                        >
+                          {importError}
+                        </span>
+                      ) : (
+                        <span className="shrink-0 text-[11px] opacity-75">
+                          name · mode · colors
+                        </span>
+                      )}
+                    </button>
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept=".json,application/json"
+                      hidden
+                      data-testid="theme-import-file"
+                      onChange={(event) => {
+                        const file = event.target.files?.[0];
+                        event.target.value = "";
+                        if (file) void handleImportFile(file);
+                      }}
+                    />
+                  </>
+                )}
               </div>
             </div>
           )}
@@ -535,6 +622,11 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                   setColorThemeSystemSync(false);
                   setColorThemeTextScale("default");
                   setColorThemeZoomScale("100");
+                  setColorThemeSidebarMode("pinned");
+                  setColorThemeCodeSyntaxTheme("auto");
+                  setColorThemeStreamingFeel("smooth");
+                  setColorThemeShowTimestamps(false);
+                  setColorThemeZenMode(false);
                 }}
                 className="inline-flex items-center gap-1 rounded-[4px] border-0 bg-transparent px-1.5 py-0.5 text-[11px] text-[var(--text-muted)] hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] cursor-pointer"
               >
@@ -557,10 +649,11 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setColorThemeTextScale(scale)}
-                      className={`rounded-[4px] border-0 px-2 py-0.5 text-[11px] font-medium capitalize cursor-pointer transition-colors ${active
-                        ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
-                        : "bg-transparent text-[var(--text-muted)] hover:text-[var(--text-strong)]"
-                        }`}
+                      className={`rounded-[4px] border-0 px-2 py-0.5 text-[11px] font-medium capitalize cursor-pointer transition-colors ${
+                        active
+                          ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
+                          : "bg-transparent text-[var(--text-muted)] hover:text-[var(--text-strong)]"
+                      }`}
                     >
                       {scale}
                     </button>
@@ -584,10 +677,11 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                       aria-pressed={active}
                       data-testid={`theme-zoom-option-${zoom}`}
                       onClick={() => setColorThemeZoomScale(zoom)}
-                      className={`rounded-[4px] border-0 px-2 py-0.5 text-[11px] font-medium tabular-nums cursor-pointer transition-colors ${active
-                        ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
-                        : "bg-transparent text-[var(--text-muted)] hover:text-[var(--text-strong)]"
-                        }`}
+                      className={`rounded-[4px] border-0 px-2 py-0.5 text-[11px] font-medium tabular-nums cursor-pointer transition-colors ${
+                        active
+                          ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
+                          : "bg-transparent text-[var(--text-muted)] hover:text-[var(--text-strong)]"
+                      }`}
                     >
                       {zoom}%
                     </button>
@@ -614,6 +708,110 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                     highContrastBorders: event.target.checked,
                   })
                 }
+                className="h-3.5 w-3.5 accent-[var(--accent-brand)] cursor-pointer"
+              />
+            </label>
+            <div className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-weak)]">
+              <span>Sidebar mode</span>
+              <div
+                role="group"
+                aria-label="Sidebar mode"
+                className="inline-flex items-center rounded-[6px] bg-[var(--surface-inset)] p-0.5"
+              >
+                {(
+                  [
+                    ["pinned", "Pinned"],
+                    ["auto-hide", "Auto-hide"],
+                  ] as readonly [ThemeSidebarMode, string][]
+                ).map(([mode, label]) => {
+                  const active = snapshot.sidebarMode === mode;
+                  return (
+                    <button
+                      key={mode}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setColorThemeSidebarMode(mode)}
+                      className={`rounded-[4px] border-0 px-2 py-0.5 text-[11px] font-medium cursor-pointer transition-colors ${
+                        active
+                          ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
+                          : "bg-transparent text-[var(--text-muted)] hover:text-[var(--text-strong)]"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-weak)]">
+              <span>Code syntax</span>
+              <div
+                role="group"
+                aria-label="Code syntax theme"
+                className="inline-flex items-center rounded-[6px] bg-[var(--surface-inset)] p-0.5"
+              >
+                {(["auto", "dark", "light"] as readonly ThemeCodeSyntaxTheme[]).map((syntax) => {
+                  const active = snapshot.codeSyntaxTheme === syntax;
+                  return (
+                    <button
+                      key={syntax}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setColorThemeCodeSyntaxTheme(syntax)}
+                      className={`rounded-[4px] border-0 px-2 py-0.5 text-[11px] font-medium capitalize cursor-pointer transition-colors ${
+                        active
+                          ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
+                          : "bg-transparent text-[var(--text-muted)] hover:text-[var(--text-strong)]"
+                      }`}
+                    >
+                      {syntax}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-weak)]">
+              <span>Streaming</span>
+              <div
+                role="group"
+                aria-label="Streaming feel"
+                className="inline-flex items-center rounded-[6px] bg-[var(--surface-inset)] p-0.5"
+              >
+                {(["smooth", "instant"] as readonly ThemeStreamingFeel[]).map((feel) => {
+                  const active = snapshot.streamingFeel === feel;
+                  return (
+                    <button
+                      key={feel}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setColorThemeStreamingFeel(feel)}
+                      className={`rounded-[4px] border-0 px-2 py-0.5 text-[11px] font-medium capitalize cursor-pointer transition-colors ${
+                        active
+                          ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
+                          : "bg-transparent text-[var(--text-muted)] hover:text-[var(--text-strong)]"
+                      }`}
+                    >
+                      {feel}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <label className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-weak)] cursor-pointer">
+              <span>Show timestamps</span>
+              <input
+                type="checkbox"
+                checked={snapshot.showTimestamps}
+                onChange={(event) => setColorThemeShowTimestamps(event.target.checked)}
+                className="h-3.5 w-3.5 accent-[var(--accent-brand)] cursor-pointer"
+              />
+            </label>
+            <label className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-weak)] cursor-pointer">
+              <span>Zen mode</span>
+              <input
+                type="checkbox"
+                checked={snapshot.zenMode}
+                onChange={(event) => setColorThemeZenMode(event.target.checked)}
                 className="h-3.5 w-3.5 accent-[var(--accent-brand)] cursor-pointer"
               />
             </label>

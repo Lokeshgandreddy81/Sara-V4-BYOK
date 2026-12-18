@@ -13,6 +13,7 @@ import type {
   TeachbackMetadata,
   TeachingPracticeMetadata,
   TokenUsage,
+  WorkspacePanelPayload,
 } from "@charan-interiors/contracts";
 
 export type ChatMessageAttachment = {
@@ -80,6 +81,7 @@ export interface ChatMessage {
   notes?: SessionNotesMetadata;
   draw?: DrawingPadMetadata;
   side?: SideChatMetadata;
+  workspacePanel?: WorkspacePanelPayload;
   actionChips?: string[];
   isThinking?: boolean;
   isStreaming?: boolean;

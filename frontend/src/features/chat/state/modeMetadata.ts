@@ -7,6 +7,7 @@ import {
   SideChatMetadataSchema,
   SqlLabMetadataSchema,
   TeachbackMetadataSchema,
+  WorkspacePanelPayloadSchema,
   type ChatRequest,
   type CodingChallengeMetadata,
   type DebugLabMetadata,
@@ -17,6 +18,7 @@ import {
   type SqlLabMetadata,
   type TeachbackMetadata,
   type TeachingPracticeMetadata,
+  type WorkspacePanelPayload,
 } from "@charan-interiors/contracts";
 import type { ChatMessage } from "../components/chatTypes";
 import { parseTeachingPracticeMetadata } from "./teachingPracticeMessage";
@@ -32,6 +34,7 @@ export interface ChatModeMetadata {
   notes?: SessionNotesMetadata;
   draw?: DrawingPadMetadata;
   side?: SideChatMetadata;
+  workspacePanel?: WorkspacePanelPayload;
 }
 
 function parseWith<T>(
@@ -54,6 +57,10 @@ export function parseChatModeMetadata(data: Record<string, unknown>): ChatModeMe
   const notes = parseWith<SessionNotesMetadata>(SessionNotesMetadataSchema, data["notes"]);
   const draw = parseWith<DrawingPadMetadata>(DrawingPadMetadataSchema, data["draw"]);
   const side = parseWith<SideChatMetadata>(SideChatMetadataSchema, data["side"]);
+  const workspacePanel = parseWith<WorkspacePanelPayload>(
+    WorkspacePanelPayloadSchema,
+    data["workspacePanel"]
+  );
   return {
     ...(teachingPractice ? { teachingPractice } : {}),
     ...(flashcards ? { flashcards } : {}),
@@ -64,6 +71,7 @@ export function parseChatModeMetadata(data: Record<string, unknown>): ChatModeMe
     ...(notes ? { notes } : {}),
     ...(draw ? { draw } : {}),
     ...(side ? { side } : {}),
+    ...(workspacePanel ? { workspacePanel } : {}),
   };
 }
 

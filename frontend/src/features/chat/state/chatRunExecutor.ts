@@ -314,7 +314,10 @@ export function createStreamTextPacer(
   const queue = (delta: string, flushNow = false) => {
     if (!delta) return;
     queuedText += delta;
-    if (flushNow || !canUseRaf) {
+    const instantMode =
+      typeof document !== "undefined" &&
+      document.documentElement?.getAttribute("data-streaming-feel") === "instant";
+    if (flushNow || instantMode || !canUseRaf) {
       flush();
     } else {
       scheduleNext();
@@ -397,7 +400,7 @@ function parseStreamSources(raw: unknown): ChatSource[] {
  * copy. Returns false when the reply is not in chat history.
  */
 const PERSISTENCE_TIMEOUT_MS = 15_000;
-const STREAM_EVENT_IDLE_TIMEOUT_MS = 90_000;
+const STREAM_EVENT_IDLE_TIMEOUT_MS = 45_000;
 const RECONNECT_CONNECT_TIMEOUT_MS = 15_000;
 /** Longest wait for the chat stream's response headers (they precede any model work). */
 const STREAM_FIRST_RESPONSE_TIMEOUT_MS = 45_000;

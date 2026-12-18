@@ -106,6 +106,7 @@ export interface ColorThemeDefinition {
   readonly metaLabel?: string;
   readonly scheme: ColorScheme;
   readonly highContrast?: boolean;
+  readonly builtin?: boolean;
   readonly tokens: Readonly<ColorThemeTokens>;
 }
 
@@ -117,24 +118,39 @@ export interface PerThemeSettings {
 
 export type ThemeTextScale = "compact" | "default" | "large";
 export type ThemeZoomScale = "75" | "85" | "100" | "110";
+export type ThemeSidebarMode = "pinned" | "auto-hide";
+export type ThemeCodeSyntaxTheme = "auto" | "dark" | "light";
+export type ThemeStreamingFeel = "smooth" | "instant";
 
 export const THEME_ZOOM_SCALES: readonly ThemeZoomScale[] = ["75", "85", "100", "110"];
 
 export interface ColorThemeSnapshot {
   readonly activeThemeId: ColorThemeId;
   readonly activeTheme: ColorThemeDefinition;
+  readonly customThemes: readonly ColorThemeDefinition[];
   readonly settingsByTheme: Readonly<Record<string, PerThemeSettings>>;
   readonly systemSync: boolean;
   readonly textScale: ThemeTextScale;
   readonly zoomScale: ThemeZoomScale;
+  readonly sidebarMode: ThemeSidebarMode;
+  readonly codeSyntaxTheme: ThemeCodeSyntaxTheme;
+  readonly streamingFeel: ThemeStreamingFeel;
+  readonly showTimestamps: boolean;
+  readonly zenMode: boolean;
 }
 
 export const DEFAULT_COLOR_THEME_ID: ColorThemeId = "total-default";
 export const COLOR_THEME_STORAGE_KEY = "sara_color_theme_v1";
+export const COLOR_THEME_CUSTOM_THEMES_KEY = "sara_color_theme_custom_v1";
 export const COLOR_THEME_SETTINGS_STORAGE_KEY = "sara_color_theme_settings_v1";
 export const COLOR_THEME_SYSTEM_SYNC_KEY = "sara_color_theme_system_sync_v1";
 export const COLOR_THEME_TEXT_SCALE_KEY = "sara_color_theme_text_scale_v1";
 export const COLOR_THEME_ZOOM_SCALE_KEY = "sara_color_theme_zoom_scale_v1";
+export const COLOR_THEME_SIDEBAR_MODE_KEY = "sara_color_theme_sidebar_mode_v1";
+export const COLOR_THEME_CODE_SYNTAX_KEY = "sara_color_theme_code_syntax_v1";
+export const COLOR_THEME_STREAMING_FEEL_KEY = "sara_color_theme_streaming_feel_v1";
+export const COLOR_THEME_SHOW_TIMESTAMPS_KEY = "sara_color_theme_show_timestamps_v1";
+export const COLOR_THEME_ZEN_MODE_KEY = "sara_color_theme_zen_mode_v1";
 
 export const DEFAULT_PER_THEME_SETTINGS: Readonly<PerThemeSettings> = {
   highContrastBorders: false,
@@ -996,15 +1012,214 @@ export const COLOR_THEME_TOKEN_KEYS: readonly (keyof ColorThemeTokens)[] = Objec
   COLOR_THEMES[0]!.tokens
 ) as (keyof ColorThemeTokens)[];
 
-export function isColorThemeId(value: unknown): value is ColorThemeId {
+const CUSTOM_THEME_BY_ID = new Map<string, ColorThemeDefinition>();
+
+export function isBuiltinColorThemeId(value: unknown): value is ColorThemeId {
   return typeof value === "string" && THEME_BY_ID.has(value as ColorThemeId);
 }
 
+export function isColorThemeId(value: unknown): value is ColorThemeId {
+  return (
+    isBuiltinColorThemeId(value) || (typeof value === "string" && CUSTOM_THEME_BY_ID.has(value))
+  );
+}
+
 export function resolveColorTheme(themeId?: string | null): ColorThemeDefinition {
-  if (isColorThemeId(themeId)) {
-    return THEME_BY_ID.get(themeId)!;
+  if (typeof themeId === "string") {
+    if (THEME_BY_ID.has(themeId as ColorThemeId)) {
+      return THEME_BY_ID.get(themeId as ColorThemeId)!;
+    }
+    if (CUSTOM_THEME_BY_ID.has(themeId)) {
+      return CUSTOM_THEME_BY_ID.get(themeId)!;
+    }
   }
   return THEME_BY_ID.get(DEFAULT_COLOR_THEME_ID)!;
+}
+
+function isHexColor(value: unknown): value is string {
+  return typeof value === "string" && /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(value.trim());
+}
+
+function themeIdFromName(name: string): string {
+  return name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .slice(0, 56)
+    .replace(/^-+|-+$/g, "");
+}
+
+export function parseImportedThemeJson(
+  raw: unknown
+): { ok: true; theme: ColorThemeDefinition } | { ok: false; error: string } {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return { ok: false, error: "Theme must be a JSON object." };
+  }
+  const r = raw as Record<string, unknown>;
+  const name = typeof r.name === "string" ? r.name.trim() : "";
+  if (!name) return { ok: false, error: "name must be a non-empty string." };
+  const slug = themeIdFromName(name);
+  if (!slug) return { ok: false, error: "name must contain a letter or digit." };
+
+  const modeRaw = r.mode ?? r.scheme;
+  if (modeRaw !== "dark" && modeRaw !== "light") {
+    return { ok: false, error: 'mode must be "dark" or "light".' };
+  }
+  const colorsRaw = r.colors ?? r.tokens;
+  if (!colorsRaw || typeof colorsRaw !== "object" || Array.isArray(colorsRaw)) {
+    return { ok: false, error: "colors must be an object." };
+  }
+
+  const baseTheme = THEME_BY_ID.get(modeRaw === "dark" ? "dark-modern" : "total-default")!;
+  const tokens: ColorThemeTokens = { ...baseTheme.tokens };
+  const colors = colorsRaw as Record<string, unknown>;
+  let validCount = 0;
+
+  for (const key of COLOR_THEME_TOKEN_KEYS) {
+    const val = colors[key];
+    if (typeof val === "string") {
+      const trimmed = val.trim();
+      if (trimmed && (trimmed.startsWith("rgba(") || isHexColor(trimmed))) {
+        tokens[key] = trimmed;
+        validCount += 1;
+      } else if (trimmed) {
+        return { ok: false, error: `colors["${key}"] must be a #hex color.` };
+      }
+    }
+  }
+
+  const pickHex = (keys: string[]): string | null => {
+    for (const k of keys) {
+      const v = colors[k];
+      if (v !== undefined) {
+        if (!isHexColor(v)) {
+          throw new Error(`colors.${k} must be a #hex color.`);
+        }
+        return v.trim();
+      }
+    }
+    return null;
+  };
+
+  try {
+    const bg = pickHex(["bg", "background", "canvas"]);
+    const surface = pickHex(["surface", "card", "panel"]);
+    const raised = pickHex(["raised", "surfaceAlt", "surface2", "elevated"]);
+    const border = pickHex(["border", "borderWeak"]);
+    const text = pickHex(["text", "fg", "foreground"]);
+    const muted = pickHex(["muted", "textMuted", "mutedForeground"]);
+    const accent = pickHex(["accent", "primary", "brand"]);
+
+    if (bg) {
+      tokens["--theme-bg-canvas"] = bg;
+      tokens["--surface-base"] = bg;
+      validCount += 1;
+    }
+    if (surface) {
+      tokens["--surface-base"] = surface;
+      tokens["--theme-picker-bg"] = surface;
+      tokens["--theme-picker-popover-bg"] = surface;
+      validCount += 1;
+    }
+    if (raised) {
+      tokens["--surface-raised"] = raised;
+      tokens["--surface-inset"] = raised;
+      tokens["--theme-code-bg"] = raised;
+      validCount += 1;
+    }
+    if (border) {
+      tokens["--border-weak"] = border;
+      tokens["--theme-code-border"] = border;
+      tokens["--theme-picker-border"] = border;
+      tokens["--theme-picker-popover-border"] = border;
+      validCount += 1;
+    }
+    if (text) {
+      tokens["--text-strong"] = text;
+      tokens["--text-weak"] = text;
+      tokens["--theme-picker-row-name"] = text;
+      validCount += 1;
+    }
+    if (muted) {
+      tokens["--text-muted"] = muted;
+      tokens["--theme-picker-row-description"] = muted;
+      tokens["--theme-picker-row-meta"] = muted;
+      validCount += 1;
+    }
+    if (accent) {
+      tokens["--accent-brand"] = accent;
+      tokens["--accent-brand-hover"] = accent;
+      tokens["--theme-focus-ring"] = accent;
+      tokens["--theme-picker-row-selected-bg"] = accent;
+      tokens["--theme-picker-row-selected-border"] = accent;
+      validCount += 1;
+    }
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : "Invalid color value." };
+  }
+
+  if (validCount === 0) {
+    return { ok: false, error: "colors must include at least one valid #hex color." };
+  }
+
+  return {
+    ok: true,
+    theme: {
+      id: `custom-${slug}` as ColorThemeId,
+      name,
+      description:
+        typeof r.description === "string" && r.description.trim()
+          ? r.description.trim()
+          : "Imported JSON",
+      metaLabel: "custom",
+      scheme: modeRaw,
+      builtin: false,
+      tokens,
+    },
+  };
+}
+
+function loadCustomThemes(
+  storage: StorageLike | null = getDefaultStorage()
+): ColorThemeDefinition[] {
+  CUSTOM_THEME_BY_ID.clear();
+  if (!storage) return [];
+  try {
+    const raw = storage.getItem(COLOR_THEME_CUSTOM_THEMES_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    if (!Array.isArray(parsed)) return [];
+    const out: ColorThemeDefinition[] = [];
+    for (const item of parsed) {
+      const res = parseImportedThemeJson(item);
+      if (res.ok) {
+        CUSTOM_THEME_BY_ID.set(res.theme.id, res.theme);
+        out.push(res.theme);
+      }
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
+function saveCustomThemes(
+  themes: readonly ColorThemeDefinition[],
+  storage: StorageLike | null = getDefaultStorage()
+): void {
+  if (!storage) return;
+  try {
+    const serializable = themes.map((t) => ({
+      name: t.name,
+      mode: t.scheme,
+      ...(t.description ? { description: t.description } : {}),
+      colors: t.tokens,
+    }));
+    storage.setItem(COLOR_THEME_CUSTOM_THEMES_KEY, JSON.stringify(serializable));
+  } catch {
+    // Ignore storage errors cleanly.
+  }
 }
 
 export interface StorageLike {
@@ -1195,6 +1410,48 @@ function saveZoomScale(
   }
 }
 
+function loadStoredEnum<T extends string>(
+  key: string,
+  allowed: readonly T[],
+  fallback: T,
+  storage: StorageLike | null = getDefaultStorage()
+): T {
+  if (!storage) return fallback;
+  try {
+    const raw = storage.getItem(key);
+    return raw && (allowed as readonly string[]).includes(raw) ? (raw as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveStoredValue(
+  key: string,
+  value: string,
+  storage: StorageLike | null = getDefaultStorage()
+): void {
+  if (!storage) return;
+  try {
+    storage.setItem(key, value);
+  } catch {
+    // Ignore storage errors cleanly.
+  }
+}
+
+function loadStoredBool(
+  key: string,
+  fallback = false,
+  storage: StorageLike | null = getDefaultStorage()
+): boolean {
+  if (!storage) return fallback;
+  try {
+    const raw = storage.getItem(key);
+    return raw === null ? fallback : raw === "true";
+  } catch {
+    return fallback;
+  }
+}
+
 function resolveZoomCssValue(scale: ThemeZoomScale): string {
   switch (scale) {
     case "75":
@@ -1222,7 +1479,14 @@ export function applyColorThemeToDocument(
   themeId: ColorThemeId,
   settings?: PerThemeSettings,
   textScale: ThemeTextScale = currentSnapshot?.textScale ?? "default",
-  zoomScale: ThemeZoomScale = currentSnapshot?.zoomScale ?? "100"
+  zoomScale: ThemeZoomScale = currentSnapshot?.zoomScale ?? "100",
+  extras?: {
+    sidebarMode?: ThemeSidebarMode;
+    codeSyntaxTheme?: ThemeCodeSyntaxTheme;
+    streamingFeel?: ThemeStreamingFeel;
+    showTimestamps?: boolean;
+    zenMode?: boolean;
+  }
 ): ColorThemeDefinition {
   const theme = resolveColorTheme(themeId);
   if (typeof document === "undefined" || !document.documentElement) {
@@ -1231,6 +1495,26 @@ export function applyColorThemeToDocument(
   applyColorThemeToElement(document.documentElement, theme.id, settings);
   document.documentElement.setAttribute("data-text-scale", textScale);
   document.documentElement.setAttribute("data-zoom-scale", zoomScale);
+  document.documentElement.setAttribute(
+    "data-sidebar-mode",
+    extras?.sidebarMode ?? currentSnapshot?.sidebarMode ?? "pinned"
+  );
+  document.documentElement.setAttribute(
+    "data-code-syntax",
+    extras?.codeSyntaxTheme ?? currentSnapshot?.codeSyntaxTheme ?? "auto"
+  );
+  document.documentElement.setAttribute(
+    "data-streaming-feel",
+    extras?.streamingFeel ?? currentSnapshot?.streamingFeel ?? "smooth"
+  );
+  document.documentElement.setAttribute(
+    "data-show-timestamps",
+    (extras?.showTimestamps ?? currentSnapshot?.showTimestamps ?? false) ? "true" : "false"
+  );
+  document.documentElement.setAttribute(
+    "data-zen-mode",
+    (extras?.zenMode ?? currentSnapshot?.zenMode ?? false) ? "true" : "false"
+  );
   document.documentElement.style.zoom = resolveZoomCssValue(zoomScale);
   const metaThemeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (metaThemeColor) {
@@ -1243,19 +1527,48 @@ type ThemeListener = () => void;
 
 const listeners = new Set<ThemeListener>();
 
-function createInitialSnapshot(): ColorThemeSnapshot {
-  const systemSync = loadSystemSync();
-  const textScale = loadTextScale();
-  const zoomScale = loadZoomScale();
-  const activeThemeId = systemSync ? resolveSystemThemeId() : loadPersistedColorThemeId();
-  const settingsByTheme = loadPersistedThemeSettings();
+function createInitialSnapshot(
+  storage: StorageLike | null = getDefaultStorage()
+): ColorThemeSnapshot {
+  const customThemes = loadCustomThemes(storage);
+  const systemSync = loadSystemSync(storage);
+  const textScale = loadTextScale(storage);
+  const zoomScale = loadZoomScale(storage);
+  const sidebarMode = loadStoredEnum<ThemeSidebarMode>(
+    COLOR_THEME_SIDEBAR_MODE_KEY,
+    ["pinned", "auto-hide"],
+    "pinned",
+    storage
+  );
+  const codeSyntaxTheme = loadStoredEnum<ThemeCodeSyntaxTheme>(
+    COLOR_THEME_CODE_SYNTAX_KEY,
+    ["auto", "dark", "light"],
+    "auto",
+    storage
+  );
+  const streamingFeel = loadStoredEnum<ThemeStreamingFeel>(
+    COLOR_THEME_STREAMING_FEEL_KEY,
+    ["smooth", "instant"],
+    "smooth",
+    storage
+  );
+  const showTimestamps = loadStoredBool(COLOR_THEME_SHOW_TIMESTAMPS_KEY, false, storage);
+  const zenMode = loadStoredBool(COLOR_THEME_ZEN_MODE_KEY, false, storage);
+  const activeThemeId = systemSync ? resolveSystemThemeId() : loadPersistedColorThemeId(storage);
+  const settingsByTheme = loadPersistedThemeSettings(storage);
   return {
     activeThemeId,
     activeTheme: resolveColorTheme(activeThemeId),
+    customThemes,
     settingsByTheme,
     systemSync,
     textScale,
     zoomScale,
+    sidebarMode,
+    codeSyntaxTheme,
+    streamingFeel,
+    showTimestamps,
+    zenMode,
   };
 }
 
@@ -1320,24 +1633,77 @@ export function getPerThemeSettings(
 export function initializeColorTheme(
   storage: StorageLike | null = getDefaultStorage()
 ): ColorThemeDefinition {
-  const systemSync = loadSystemSync(storage);
-  const textScale = loadTextScale(storage);
-  const zoomScale = loadZoomScale(storage);
-  const activeThemeId = systemSync ? resolveSystemThemeId() : loadPersistedColorThemeId(storage);
-  const settingsByTheme = loadPersistedThemeSettings(storage);
-  const activeTheme = resolveColorTheme(activeThemeId);
+  currentSnapshot = createInitialSnapshot(storage);
+  ensureSystemMediaSubscription();
+  applyColorThemeToDocument(
+    currentSnapshot.activeThemeId,
+    currentSnapshot.settingsByTheme[currentSnapshot.activeThemeId],
+    currentSnapshot.textScale,
+    currentSnapshot.zoomScale
+  );
+  notifyListeners();
+  return currentSnapshot.activeTheme;
+}
+
+export function importCustomColorTheme(
+  raw: unknown,
+  storage: StorageLike | null = getDefaultStorage()
+): { ok: true; theme: ColorThemeDefinition } | { ok: false; error: string } {
+  const parsed = parseImportedThemeJson(raw);
+  if (!parsed.ok) return parsed;
+  const theme = parsed.theme;
+  CUSTOM_THEME_BY_ID.set(theme.id, theme);
+  const nextCustom = [...currentSnapshot.customThemes.filter((t) => t.id !== theme.id), theme];
+  saveCustomThemes(nextCustom, storage);
+  savePersistedColorThemeId(theme.id as ColorThemeId, storage);
+  if (currentSnapshot.systemSync) {
+    saveSystemSync(false, storage);
+  }
   currentSnapshot = {
+    ...currentSnapshot,
+    activeThemeId: theme.id,
+    activeTheme: theme,
+    customThemes: nextCustom,
+    systemSync: false,
+  };
+  applyColorThemeToDocument(
+    theme.id as ColorThemeId,
+    currentSnapshot.settingsByTheme[theme.id],
+    currentSnapshot.textScale,
+    currentSnapshot.zoomScale
+  );
+  notifyListeners();
+  return { ok: true, theme };
+}
+
+export function removeCustomColorTheme(
+  themeId: string,
+  storage: StorageLike | null = getDefaultStorage()
+): void {
+  CUSTOM_THEME_BY_ID.delete(themeId);
+  const nextCustom = currentSnapshot.customThemes.filter((t) => t.id !== themeId);
+  saveCustomThemes(nextCustom, storage);
+  const fallbackId =
+    currentSnapshot.activeThemeId === themeId
+      ? DEFAULT_COLOR_THEME_ID
+      : currentSnapshot.activeThemeId;
+  if (currentSnapshot.activeThemeId === themeId) {
+    savePersistedColorThemeId(DEFAULT_COLOR_THEME_ID, storage);
+  }
+  const activeTheme = resolveColorTheme(fallbackId);
+  currentSnapshot = {
+    ...currentSnapshot,
     activeThemeId: activeTheme.id,
     activeTheme,
-    settingsByTheme,
-    systemSync,
-    textScale,
-    zoomScale,
+    customThemes: nextCustom,
   };
-  ensureSystemMediaSubscription();
-  applyColorThemeToDocument(activeTheme.id, settingsByTheme[activeTheme.id], textScale, zoomScale);
+  applyColorThemeToDocument(
+    activeTheme.id as ColorThemeId,
+    currentSnapshot.settingsByTheme[activeTheme.id],
+    currentSnapshot.textScale,
+    currentSnapshot.zoomScale
+  );
   notifyListeners();
-  return activeTheme;
 }
 
 export function setActiveColorTheme(
@@ -1407,6 +1773,69 @@ export function setColorThemeTextScale(
   );
   notifyListeners();
   return scale;
+}
+
+function updateAppearancePref<K extends keyof ColorThemeSnapshot>(
+  key: K,
+  storageKey: string,
+  value: ColorThemeSnapshot[K],
+  storage: StorageLike | null = getDefaultStorage()
+): ColorThemeSnapshot[K] {
+  saveStoredValue(storageKey, String(value), storage);
+  currentSnapshot = {
+    ...currentSnapshot,
+    [key]: value,
+  };
+  applyColorThemeToDocument(
+    currentSnapshot.activeThemeId,
+    currentSnapshot.settingsByTheme[currentSnapshot.activeThemeId],
+    currentSnapshot.textScale,
+    currentSnapshot.zoomScale,
+    {
+      sidebarMode: currentSnapshot.sidebarMode,
+      codeSyntaxTheme: currentSnapshot.codeSyntaxTheme,
+      streamingFeel: currentSnapshot.streamingFeel,
+      showTimestamps: currentSnapshot.showTimestamps,
+      zenMode: currentSnapshot.zenMode,
+    }
+  );
+  notifyListeners();
+  return value;
+}
+
+export function setColorThemeSidebarMode(
+  mode: ThemeSidebarMode,
+  storage: StorageLike | null = getDefaultStorage()
+): ThemeSidebarMode {
+  return updateAppearancePref("sidebarMode", COLOR_THEME_SIDEBAR_MODE_KEY, mode, storage);
+}
+
+export function setColorThemeCodeSyntaxTheme(
+  theme: ThemeCodeSyntaxTheme,
+  storage: StorageLike | null = getDefaultStorage()
+): ThemeCodeSyntaxTheme {
+  return updateAppearancePref("codeSyntaxTheme", COLOR_THEME_CODE_SYNTAX_KEY, theme, storage);
+}
+
+export function setColorThemeStreamingFeel(
+  feel: ThemeStreamingFeel,
+  storage: StorageLike | null = getDefaultStorage()
+): ThemeStreamingFeel {
+  return updateAppearancePref("streamingFeel", COLOR_THEME_STREAMING_FEEL_KEY, feel, storage);
+}
+
+export function setColorThemeShowTimestamps(
+  enabled: boolean,
+  storage: StorageLike | null = getDefaultStorage()
+): boolean {
+  return updateAppearancePref("showTimestamps", COLOR_THEME_SHOW_TIMESTAMPS_KEY, enabled, storage);
+}
+
+export function setColorThemeZenMode(
+  enabled: boolean,
+  storage: StorageLike | null = getDefaultStorage()
+): boolean {
+  return updateAppearancePref("zenMode", COLOR_THEME_ZEN_MODE_KEY, enabled, storage);
 }
 
 export function setColorThemeZoomScale(

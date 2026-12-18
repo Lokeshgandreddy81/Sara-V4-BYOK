@@ -680,7 +680,7 @@ export const TeamPresetPanel: React.FC<TeamPresetPanelProps> = ({
                         onClick={() => onSelectPreset(isActive ? null : preset.id)}
                         className={`shrink-0 cursor-pointer rounded px-1.5 py-0.5 text-[10px] font-medium ${
                           isActive
-                            ? "border-0 bg-[var(--text-strong,#171717)] text-white"
+                            ? "border-0 bg-[var(--text-strong,#171717)] text-[var(--surface-base,#ffffff)]"
                             : "border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-transparent text-[var(--text-strong,#171717)] hover:bg-[var(--surface-inset,#ededed)]"
                         }`}
                       >
@@ -790,7 +790,7 @@ export const TeamsWorkspaceView: React.FC<TeamsWorkspaceViewProps> = ({
           data-testid="team-preset-new-button"
           disabled={busy}
           onClick={editor.openCreateForm}
-          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-[var(--text-strong,#171717)] px-3.5 text-[12px] font-medium text-white transition-colors hover:bg-neutral-800 disabled:opacity-50"
+          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-[var(--text-strong,#171717)] px-3.5 text-[12px] font-medium text-[var(--surface-base,#ffffff)] transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           <Plus size={14} strokeWidth={2} aria-hidden="true" />
           <span>New team</span>
@@ -843,7 +843,7 @@ export const TeamsWorkspaceView: React.FC<TeamsWorkspaceViewProps> = ({
               type="button"
               disabled={busy}
               onClick={editor.openCreateForm}
-              className="mt-4 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-[var(--text-strong,#171717)] px-4 text-[12px] font-medium text-white transition-colors hover:bg-neutral-800 disabled:opacity-50"
+              className="mt-4 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-[var(--text-strong,#171717)] px-4 text-[12px] font-medium text-[var(--surface-base,#ffffff)] transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               <Plus size={14} strokeWidth={2} aria-hidden="true" />
               <span>Create first team</span>
@@ -889,7 +889,7 @@ export const TeamsWorkspaceView: React.FC<TeamsWorkspaceViewProps> = ({
                         onClick={() => onSelectPreset(isActive ? null : preset.id)}
                         className={`shrink-0 cursor-pointer rounded-full px-3 py-1 text-[11.5px] font-medium transition-colors disabled:opacity-50 ${
                           isActive
-                            ? "border-0 bg-[var(--text-strong,#171717)] text-white hover:bg-neutral-800"
+                            ? "border-0 bg-[var(--text-strong,#171717)] text-[var(--surface-base,#ffffff)] hover:opacity-90"
                             : "border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-transparent text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#f2f2f2)]"
                         }`}
                       >

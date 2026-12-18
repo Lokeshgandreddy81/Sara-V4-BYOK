@@ -199,7 +199,27 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
         prompt="Sketch diagrams, derivations, or architectures. Your canvas attaches to the next message."
         state={draw.state}
         onStateChange={draw.onStateChange}
-        reference={draw.reference}
+        showSubmit={false}
+        reference={
+          draw.reference ? (
+            <div
+              data-testid="docked-drawing-reference"
+              className="rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-3 py-2 text-[13px] text-[var(--text-strong,#161616)]"
+            >
+              <p className="m-0 text-[11px] uppercase tracking-wide text-[var(--text-muted,#737373)]">
+                {draw.reference.heading}
+              </p>
+              <p className="m-0 mt-0.5 whitespace-pre-wrap">{draw.reference.text}</p>
+              {draw.reference.options.length > 0 && (
+                <ol className="m-0 mt-1 list-[upper-alpha] pl-5 text-[12px]">
+                  {draw.reference.options.map((option, index) => (
+                    <li key={`${index}-${option}`}>{option}</li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          ) : null
+        }
       />
     );
   };

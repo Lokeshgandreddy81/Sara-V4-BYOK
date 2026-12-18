@@ -34,6 +34,39 @@ export const BenchmarkBoardViewSchema = z.enum([
   "evaluation",
 ]);
 
+export const RoadmapWorkspacePanelPayloadSchema = z
+  .object({
+    kind: z.literal("roadmap"),
+    roadmapId: z.string().trim().min(1).max(120),
+    focusNodeId: z.string().trim().min(1).max(200).optional(),
+    title: z.string().trim().min(1).max(300).optional(),
+  })
+  .strict();
+
+export const RoadmapNodesWorkspacePanelPayloadSchema = z
+  .object({
+    kind: z.literal("roadmap_nodes"),
+    roadmapId: z.string().trim().min(1).max(120).optional(),
+    title: z.string().trim().min(1).max(300),
+    nodeIds: z.array(z.string().trim().min(1).max(200)).min(1).max(40),
+    reason: z.string().trim().min(1).max(600).optional(),
+  })
+  .strict();
+
+const BenchmarkWorkspacePanelBaseSchema = z
+  .object({
+    kind: z.literal("benchmark"),
+    modelIds: z.array(z.string().trim().min(1).max(200)).min(1).max(12).optional(),
+    evaluationId: z.string().trim().min(1).max(160).optional(),
+    title: z.string().trim().min(1).max(300).optional(),
+  })
+  .strict();
+
+export const BenchmarkWorkspacePanelPayloadSchema = BenchmarkWorkspacePanelBaseSchema.refine(
+  (payload) => Boolean(payload.modelIds?.length || payload.evaluationId),
+  "At least one of modelIds or evaluationId is required."
+);
+
 export const RoadmapDiffNodeSummarySchema = z
   .object({
     id: z.string().trim().min(1).max(200),
@@ -136,12 +169,25 @@ export const KnowledgeBlockPayloadSchema = z.discriminatedUnion("kind", [
   BenchmarkBoardWorkspacePanelPayloadSchema,
 ]);
 
-export const WorkspacePanelPayloadSchema = z.discriminatedUnion("kind", [
-  RoadmapDiffWorkspacePanelPayloadSchema,
-  LabDockWorkspacePanelPayloadSchema,
-  DocumentWorkspacePanelPayloadSchema,
-  ArtifactWorkspacePanelPayloadSchema,
-  ConnectorFeedWorkspacePanelPayloadSchema,
-  RoadmapBlockWorkspacePanelPayloadSchema,
-  BenchmarkBoardWorkspacePanelPayloadSchema,
-]);
+export const WorkspacePanelPayloadSchema = z
+  .discriminatedUnion("kind", [
+    RoadmapWorkspacePanelPayloadSchema,
+    RoadmapNodesWorkspacePanelPayloadSchema,
+    BenchmarkWorkspacePanelBaseSchema,
+    RoadmapDiffWorkspacePanelPayloadSchema,
+    LabDockWorkspacePanelPayloadSchema,
+    DocumentWorkspacePanelPayloadSchema,
+    ArtifactWorkspacePanelPayloadSchema,
+    ConnectorFeedWorkspacePanelPayloadSchema,
+    RoadmapBlockWorkspacePanelPayloadSchema,
+    BenchmarkBoardWorkspacePanelPayloadSchema,
+  ])
+  .superRefine((payload, ctx) => {
+    if (payload.kind === "benchmark" && !payload.modelIds?.length && !payload.evaluationId) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "At least one of modelIds or evaluationId is required.",
+        path: ["modelIds"],
+      });
+    }
+  });

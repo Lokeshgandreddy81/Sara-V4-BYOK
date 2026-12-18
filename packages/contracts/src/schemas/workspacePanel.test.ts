@@ -157,4 +157,60 @@ describe("WorkspacePanelPayloadSchema", () => {
     });
     assert.equal(inMeta.success, true);
   });
+
+  it("validates roadmap, roadmap_nodes, and benchmark workspace panel variants strictly", () => {
+    const roadmapOk = WorkspacePanelPayloadSchema.safeParse({
+      kind: "roadmap",
+      roadmapId: "skill-javascript",
+      focusNodeId: "variables",
+      title: "JavaScript",
+    });
+    assert.equal(roadmapOk.success, true);
+
+    const roadmapExtra = WorkspacePanelPayloadSchema.safeParse({
+      kind: "roadmap",
+      roadmapId: "skill-javascript",
+      unexpected: true,
+    });
+    assert.equal(roadmapExtra.success, false);
+
+    const nodesOk = WorkspacePanelPayloadSchema.safeParse({
+      kind: "roadmap_nodes",
+      roadmapId: "devops",
+      title: "Container Basics",
+      nodeIds: ["linux", "docker"],
+      reason: "Prerequisites and core target",
+    });
+    assert.equal(nodesOk.success, true);
+
+    const nodesEmpty = WorkspacePanelPayloadSchema.safeParse({
+      kind: "roadmap_nodes",
+      title: "Empty",
+      nodeIds: [],
+    });
+    assert.equal(nodesEmpty.success, false);
+
+    const benchmarkOk = WorkspacePanelPayloadSchema.safeParse({
+      kind: "benchmark",
+      modelIds: ["claude-sonnet-4-5", "gpt-5"],
+      title: "Model Comparison",
+    });
+    assert.equal(benchmarkOk.success, true);
+
+    const benchmarkNeither = WorkspacePanelPayloadSchema.safeParse({
+      kind: "benchmark",
+      title: "Missing targets",
+    });
+    assert.equal(benchmarkNeither.success, false);
+
+    const metaRoundTrip = ConversationMessageMetadataSchema.safeParse({
+      workspacePanel: {
+        kind: "roadmap_nodes",
+        roadmapId: "devops",
+        title: "Docker Path",
+        nodeIds: ["docker"],
+      },
+    });
+    assert.equal(metaRoundTrip.success, true);
+  });
 });

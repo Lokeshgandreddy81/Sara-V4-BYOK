@@ -1080,7 +1080,10 @@ export async function consumeChatStream(
       if (decoded) {
         scanner.push(decoded, shouldStop);
       }
-      if (terminalEventReceived) break;
+      if (terminalEventReceived) {
+        completed = true;
+        break;
+      }
       if (done) {
         completed = true;
         scanner.flush(shouldStop);

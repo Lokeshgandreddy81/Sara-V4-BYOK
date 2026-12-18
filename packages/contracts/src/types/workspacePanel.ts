@@ -1,4 +1,7 @@
 export type WorkspacePanelKind =
+  | "roadmap"
+  | "roadmap_nodes"
+  | "benchmark"
   | "roadmap_diff"
   | "lab_dock"
   | "document"
@@ -15,6 +18,28 @@ export type KnowledgeBlockPlacement = "inline" | "panel";
 
 export type BenchmarkBoardView =
   "overview" | "leaderboard" | "coding_agents" | "comparator" | "evaluation";
+
+export interface RoadmapWorkspacePanelPayload {
+  kind: "roadmap";
+  roadmapId: string;
+  focusNodeId?: string | undefined;
+  title?: string | undefined;
+}
+
+export interface RoadmapNodesWorkspacePanelPayload {
+  kind: "roadmap_nodes";
+  roadmapId?: string | undefined;
+  title: string;
+  nodeIds: string[];
+  reason?: string | undefined;
+}
+
+export interface BenchmarkWorkspacePanelPayload {
+  kind: "benchmark";
+  modelIds?: string[] | undefined;
+  evaluationId?: string | undefined;
+  title?: string | undefined;
+}
 
 export interface RoadmapDiffNodeSummary {
   id: string;
@@ -99,6 +124,9 @@ export type KnowledgeBlockPayload =
   RoadmapBlockWorkspacePanelPayload | BenchmarkBoardWorkspacePanelPayload;
 
 export type WorkspacePanelPayload =
+  | RoadmapWorkspacePanelPayload
+  | RoadmapNodesWorkspacePanelPayload
+  | BenchmarkWorkspacePanelPayload
   | RoadmapDiffWorkspacePanelPayload
   | LabDockWorkspacePanelPayload
   | DocumentWorkspacePanelPayload
