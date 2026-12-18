@@ -160,6 +160,7 @@ const MessageTimestamp: React.FC<{ timestamp?: string }> = ({ timestamp }) => {
   const isValidDate = !Number.isNaN(date.getTime());
   return (
     <time
+      data-message-timestamp="true"
       dateTime={isValidDate ? timestamp : undefined}
       title={isValidDate ? date.toLocaleString() : undefined}
       className="ml-1 text-[11px] leading-none text-neutral-400 tabular-nums font-mono"

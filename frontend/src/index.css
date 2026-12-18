@@ -4106,8 +4106,19 @@ select:focus-visible,
   color: #1f2328 !important;
 }
 
-[data-show-timestamps="true"] [data-message-timestamp="true"] {
+[data-show-timestamps="true"] [data-message-timestamp="true"],
+[data-show-timestamps="true"] :has(> [data-message-timestamp="true"]) {
   opacity: 1 !important;
+}
+
+@media (min-width: 768px) {
+  [data-sidebar-mode="auto-hide"] [data-testid="chat-sidebar"]:not(:hover):not(:focus-within) {
+    width: 12px !important;
+    min-width: 12px !important;
+    max-width: 12px !important;
+    overflow: hidden !important;
+    opacity: 0.25;
+  }
 }
 
 [data-zen-mode="true"] [data-testid="chat-sidebar"],
