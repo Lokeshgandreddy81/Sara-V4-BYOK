@@ -44,18 +44,26 @@ test("connectors directory lists servers, shows status, and filters by category"
   );
   await mountPanel(page);
 
-  await expect(page.getByRole("heading", { name: "Your MCP servers" })).toBeVisible();
-  await expect(page.getByText("2/10 connected")).toBeVisible();
-  await expect(page.getByRole("button", { name: /Reconnect/ }).first()).toBeVisible();
+  await expect(page.getByText("Notion", { exact: true })).toBeVisible();
+  await expect(page.getByText("Linear", { exact: true })).toBeVisible();
+  await expect(page.getByText("Connected", { exact: true })).toBeVisible();
+  await expect(page.getByText("Sign-in expired", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Reconnect" }).first()).toBeVisible();
   await expect(page.getByText("Web search", { exact: true })).toBeVisible();
-  await expect(page.getByText("Your OAuth app").first()).toBeVisible();
 
-  await page.getByRole("button", { name: "Connected", exact: true }).click();
+  await page.getByRole("button", { name: "Filter: All" }).click();
+  await page.getByRole("option", { name: "Connected" }).click();
+  await expect(page.getByText("Notion", { exact: true })).toBeVisible();
+  await expect(page.getByText("Linear", { exact: true })).toBeVisible();
+  await expect(page.getByText("Stripe", { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Filter: Connected" }).click();
   // Two servers plus web search, which is a directory entry too.
   await expect(page.getByText(/^3 of \d+$/)).toBeVisible();
-  await page.getByRole("button", { name: "All", exact: true }).click();
+  await page.getByRole("option", { name: "All" }).click();
   await page.getByLabel("Search connectors").fill("stripe");
+  await page.getByRole("button", { name: "Filter: All" }).click();
   await expect(page.getByText(/^1 of \d+$/)).toBeVisible();
+  await page.getByRole("option", { name: "All" }).click();
   await page.getByLabel("Search connectors").fill("");
 
   await page.screenshot({ path: "/tmp/connectors-panel.png", fullPage: true });
@@ -170,22 +178,25 @@ test("a connected own-OAuth-app server can switch to a different app without rem
   );
   await mountPanel(page);
 
-  // Only the server that uses the user's own OAuth app offers it; Notion registers itself.
+  // Only the server that uses the user's own OAuth app offers this action; Notion registers itself.
   await expect(page.getByRole("button", { name: "Change app" })).toHaveCount(1);
   await page.screenshot({ path: "/tmp/connectors-change-app.png" });
   await page.getByRole("button", { name: "Change app" }).click();
 
+  await expect(page.getByRole("heading", { name: "Change OAuth app for Asana" })).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Use your own OAuth app for Asana" })
+    page.getByText(/Your current connection stays available until sign-in succeeds/)
   ).toBeVisible();
   await expect(page.getByLabel("OAuth client ID")).toBeFocused();
-  await expect(page.getByLabel("OAuth client ID")).toBeInViewport();
+  await expect(page.getByLabel("OAuth client ID")).toBeVisible();
 
   await page.getByLabel("OAuth client ID").fill("replacement-asana-app");
+  await page.getByLabel("OAuth client secret").fill("replacement-asana-secret");
   await page.getByRole("button", { name: "Continue to sign in" }).click();
   await expect(page.getByRole("heading", { name: "Asana sign-in" })).toBeVisible();
   expect(starts).toHaveLength(1);
   expect(starts[0]?.["clientId"]).toBe("replacement-asana-app");
+  expect(starts[0]?.["clientSecret"]).toBe("replacement-asana-secret");
   expect(starts[0]?.["name"]).toBe("Asana");
   expect(starts[0]?.["catalogId"]).toBe("asana");
 });

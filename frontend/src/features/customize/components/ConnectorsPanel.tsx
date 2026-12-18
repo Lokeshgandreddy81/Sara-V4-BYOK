@@ -205,6 +205,7 @@ function CatalogCard({
   atLimit,
   onConnect,
   onReconnect,
+  onChangeOAuthClient,
   onRemove,
 }: {
   connector: CatalogConnector;
@@ -214,6 +215,7 @@ function CatalogCard({
   atLimit: boolean;
   onConnect: (token?: string) => void;
   onReconnect?: (() => void) | undefined;
+  onChangeOAuthClient?: (() => void) | undefined;
   onRemove?: (() => void) | undefined;
 }) {
   const [tokenOpen, setTokenOpen] = useState(false);
@@ -258,6 +260,16 @@ function CatalogCard({
           </a>
           {connected ? (
             <>
+              {connector.ownOAuthClient && onChangeOAuthClient && (
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={onChangeOAuthClient}
+                  className={quietButtonClass}
+                >
+                  Change app
+                </button>
+              )}
               {(connector.auth === "oauth" || needsReconnect) && onReconnect && (
                 <button
                   type="button"
@@ -349,6 +361,7 @@ export function ConnectorsPanel({ userId, searchQuery = "", onSignIn }: Connecto
   const [clientPrompt, setClientPrompt] = useState<{
     server: { name: string; url: string; catalogId?: string };
     redirectUri: string;
+    replacingExisting?: boolean;
   } | null>(null);
   const oauthReturnHandled = useRef(false);
 
@@ -553,6 +566,7 @@ export function ConnectorsPanel({ userId, searchQuery = "", onSignIn }: Connecto
           serverName={clientPrompt.server.name}
           redirectUri={clientPrompt.redirectUri}
           catalogId={clientPrompt.server.catalogId}
+          replacingExisting={clientPrompt.replacingExisting ?? false}
           busy={busy}
           onCancel={() => setClientPrompt(null)}
           onSubmit={(client) => void signIn(clientPrompt.server, client)}
@@ -595,6 +609,22 @@ export function ConnectorsPanel({ userId, searchQuery = "", onSignIn }: Connecto
                             ...(connectedServer.catalogId
                               ? { catalogId: connectedServer.catalogId }
                               : {}),
+                          })
+                      : undefined
+                  }
+                  onChangeOAuthClient={
+                    connectedServer && connector.ownOAuthClient
+                      ? () =>
+                          setClientPrompt({
+                            server: {
+                              name: connectedServer.name,
+                              url: connectedServer.url,
+                              ...(connectedServer.catalogId
+                                ? { catalogId: connectedServer.catalogId }
+                                : {}),
+                            },
+                            redirectUri: mcpOAuthRedirectUri(),
+                            replacingExisting: true,
                           })
                       : undefined
                   }
@@ -706,6 +736,7 @@ function OAuthClientForm({
   serverName,
   redirectUri,
   catalogId,
+  replacingExisting,
   busy,
   onCancel,
   onSubmit,
@@ -713,6 +744,7 @@ function OAuthClientForm({
   serverName: string;
   redirectUri: string;
   catalogId?: string | undefined;
+  replacingExisting: boolean;
   busy: boolean;
   onCancel: () => void;
   onSubmit: (client: { clientId: string; clientSecret?: string }) => void;
@@ -735,12 +767,14 @@ function OAuthClientForm({
       className="scroll-mt-6 rounded-2xl border-0 bg-white p-5"
     >
       <h3 className="text-[14px] font-semibold text-neutral-900">
-        Use your own OAuth app for {serverName}
+        {replacingExisting
+          ? `Change OAuth app for ${serverName}`
+          : `Use your own OAuth app for ${serverName}`}
       </h3>
       <p className="mt-0.5 text-[12.5px] text-neutral-500">
-        This server doesn&rsquo;t let apps register themselves. Create an OAuth app in its developer
-        settings with this redirect URL, then enter the app&rsquo;s client ID. The secret is only
-        needed if the server issued one. Both are stored encrypted in your vault.
+        {replacingExisting
+          ? "Create or select the replacement OAuth app in the service's developer settings with this redirect URL, then enter its client ID. The secret is only needed if the service issued one. Your current connection stays available until sign-in succeeds."
+          : "This server doesn&rsquo;t let apps register themselves. Create an OAuth app in its developer settings with this redirect URL, then enter the app&rsquo;s client ID. The secret is only needed if the server issued one. Both are stored encrypted in your vault."}
       </p>
       {catalog?.oauthSetup && (
         <p className="mt-2 text-[12.5px] text-neutral-700">
