@@ -37,6 +37,10 @@ class PageShapeFeatures(BaseModel):
     no_folio: bool = Field(..., description="True if page suppresses running folio in footer band")
     is_part_divider: bool = Field(False, description="True if page is a low-density standalone Part leaf")
     is_blank: bool = Field(False, description="True if page contains zero textual lines")
+    is_cover_page: bool = Field(
+        False,
+        description="True if early page (1-2) is a styled cover/title page before body or TOC",
+    )
     opener_shape_score: float = Field(..., ge=0.0, le=1.0, description="Combined chapter opener probability score")
 
 
@@ -126,7 +130,39 @@ def analyze_page_shape(
         # Part divider detection: <= 40 words on page with large title font or explicit Part/Book title
         total_words = sum(len(l.text.split()) for l in sorted_content)
         has_part_title = bool(re.match(r"^(?:part|book|teil|livre|libro)\b", first_line.text.strip(), re.IGNORECASE))
-        is_part_div = (total_words <= 40 and no_running_head and (first_line_font_ratio >= 1.25 or first_line.font_size >= 16.0 or has_part_title))
+        has_body_opener = any(
+            re.match(
+                r"^(?:chapter|part|book|appendix|preface|foreword|prologue|table\s+of\s+contents|contents)\b",
+                l.text.strip(),
+                re.IGNORECASE,
+            )
+            for l in sorted_content
+        )
+        styled_lines = sum(
+            1 for l in sorted_content if (l.font_size / body_font) >= 1.15 or l.is_bold
+        )
+        body_prose_lines = sum(
+            1
+            for l in sorted_content
+            if (l.font_size / body_font) < 1.12 and not l.is_bold and len(l.text.split()) >= 6
+        )
+        is_cover = (
+            doc_model.total_pages > 2
+            and p_idx in (0, 1)
+            and no_running_head
+            and not has_body_opener
+            and body_prose_lines <= 2
+            and (
+                (styled_lines >= 2 and total_words <= 120)
+                or (styled_lines >= 1 and total_words <= 45 and first_line_font_ratio >= 1.35)
+            )
+        )
+        is_part_div = (
+            not is_cover
+            and total_words <= 40
+            and no_running_head
+            and (first_line_font_ratio >= 1.25 or first_line.font_size >= 16.0 or has_part_title)
+        )
 
         # Compute opener shape score:
         # High score if:
@@ -170,6 +206,7 @@ def analyze_page_shape(
             no_folio=no_folio,
             is_part_divider=is_part_div,
             is_blank=False,
+            is_cover_page=is_cover,
             opener_shape_score=round(final_shape_score, 4),
         )
 
