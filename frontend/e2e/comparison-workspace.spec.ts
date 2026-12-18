@@ -1,7 +1,25 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+
+/**
+ * Resolves a theme token to the computed value `property` takes inside `scope`, so
+ * style assertions follow the active color theme instead of pinning literal colors.
+ */
+function themeTokenValue(scope: Locator, token: `--${string}`, property: string) {
+  return scope.evaluate(
+    (element, [name, cssProperty]) => {
+      const probe = document.createElement("span");
+      probe.style.setProperty(cssProperty, `var(${name})`);
+      element.append(probe);
+      const value = getComputedStyle(probe).getPropertyValue(cssProperty);
+      probe.remove();
+      return value;
+    },
+    [token, property] as const
+  );
+}
 
 function runFullTraceFixture(scenario: "valid" | "near-miss" | "always-invalid" | "sourced") {
   const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -213,11 +231,23 @@ test.describe("comparison workspace integration", () => {
       headerBackground: getComputedStyle(element.querySelector("thead th")!).backgroundColor,
       winnerBackground: getComputedStyle(element.querySelector("tbody tr")!).backgroundColor,
     }));
-    expect(tableStyle.backgroundColor).toBe("rgba(0, 0, 0, 0)");
-    expect(["oklch(0.269 0 none)", "rgb(38, 38, 38)"]).toContain(tableStyle.color);
-    expect(tableStyle.headerBackground).toBe("rgba(0, 0, 0, 0)");
-    expect(tableStyle.winnerBackground).toBe("rgba(0, 0, 0, 0)");
+    // The sticky header and pinned columns need an opaque fill to cover scrolled cells,
+    // so the table paints the theme's base surface rather than staying transparent.
+    const surfaceBase = await themeTokenValue(
+      comparisonTable,
+      "--surface-base",
+      "background-color"
+    );
+    expect(tableStyle.backgroundColor).toBe(surfaceBase);
+    expect(tableStyle.color).toBe(await themeTokenValue(comparisonTable, "--text-strong", "color"));
+    expect(tableStyle.headerBackground).toBe(surfaceBase);
+    expect(tableStyle.winnerBackground).toBe(surfaceBase);
 
+    const quietLabelColors = await Promise.all(
+      (["--text-strong", "--text-weak", "--color-neutral-800"] as const).map((token) =>
+        themeTokenValue(comparisonTable, token, "color")
+      )
+    );
     for (const badge of [
       page.locator("tbody .comparison-workspace-best-match").first(),
       page.locator("tbody").getByText("Unsourced, estimate").first(),
@@ -229,9 +259,7 @@ test.describe("comparison workspace integration", () => {
       }));
       expect(badgeStyle.borderWidth).toBe("0px");
       expect(badgeStyle.backgroundColor).toBe("rgba(0, 0, 0, 0)");
-      expect(["oklch(0.269 0 none)", "rgb(38, 38, 38)", "rgb(64, 64, 64)"]).toContain(
-        badgeStyle.color
-      );
+      expect(quietLabelColors).toContain(badgeStyle.color);
     }
     const sortStyle = await page.getByLabel("Sort options").evaluate((element) => ({
       borderWidth: getComputedStyle(element).borderTopWidth,
@@ -591,6 +619,7 @@ test.describe("comparison workspace integration", () => {
       return {
         width: element.getBoundingClientRect().width,
         borderWidth: articleStyle.borderTopWidth,
+        borderColor: articleStyle.borderTopColor,
         opacity: articleStyle.opacity,
         parentOpacity: parentStyle.opacity,
         titleFont: headingStyle.fontFamily,
@@ -603,11 +632,20 @@ test.describe("comparison workspace integration", () => {
       };
     });
     expect(visualMetrics.width).toBeLessThanOrEqual(375);
-    expect(visualMetrics.borderWidth).toBe("0px");
+    // Composite cards are framed by a hairline in the theme's weak border token.
+    expect(visualMetrics.borderWidth).toBe("1px");
+    expect(visualMetrics.borderColor).toBe(
+      await themeTokenValue(presentation, "--border-weak", "border-top-color")
+    );
     expect(visualMetrics.titleFont.toLowerCase()).toContain("serif");
     expect(visualMetrics.titleColor).not.toBe("rgb(0, 0, 0)");
     expect(visualMetrics.calloutColor).not.toBe("rgb(0, 0, 0)");
-    expect(visualMetrics.calloutBackground).toBe("rgba(0, 0, 0, 0)");
+    // Callouts carry a faint tone tint that lets Sara's surface show through, not an opaque fill.
+    const calloutTintAlpha = Number(
+      /,\s*([\d.]+)\)$/.exec(visualMetrics.calloutBackground)?.[1] ?? Number.NaN
+    );
+    expect(calloutTintAlpha).toBeGreaterThan(0);
+    expect(calloutTintAlpha).toBeLessThanOrEqual(0.12);
     expect(visualMetrics.stepCardBackground).not.toBe("rgb(255, 255, 255)");
     expect(Math.abs(visualMetrics.stepCardLeft - visualMetrics.stepHeadingLeft)).toBeLessThan(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
@@ -660,11 +698,16 @@ test.describe("comparison workspace integration", () => {
     const metrics = await presentation.evaluate((element) => ({
       width: element.getBoundingClientRect().width,
       border: getComputedStyle(element).borderTopWidth,
+      borderColor: getComputedStyle(element).borderTopColor,
       titleFont: getComputedStyle(element.querySelector("h2")!).fontFamily,
       background: getComputedStyle(element).backgroundColor,
     }));
     expect(metrics.width).toBeLessThanOrEqual(375);
-    expect(metrics.border).toBe("0px");
+    // Same card frame as composite presentations: a hairline in the theme's weak border token.
+    expect(metrics.border).toBe("1px");
+    expect(metrics.borderColor).toBe(
+      await themeTokenValue(presentation, "--border-weak", "border-top-color")
+    );
     expect(metrics.titleFont.toLowerCase()).toContain("serif");
     expect(metrics.background).toBe("rgba(0, 0, 0, 0)");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
@@ -878,25 +921,47 @@ test.describe("comparison workspace integration", () => {
     await expect(guide.getByText("Added capacity can protect the date.")).toBeVisible();
     await checkOverflow(guide, 375);
     const continueButton = guide.getByRole("button", { name: "Continue with these answers" });
+    // Back and Continue share one footer row. Read both in one frame: the log may still be
+    // scrolling to follow the trade-offs that just rendered.
+    const [backTop, continueTop] = await guide
+      .getByRole("navigation", { name: "Decision guide steps" })
+      .evaluate((nav) =>
+        Array.from(nav.querySelectorAll("button"), (button) => button.getBoundingClientRect().top)
+      );
+    expect(continueTop).toBe(backTop);
     const messageLog = page.getByRole("log", { name: "Chat messages" });
-    await messageLog.evaluate((element) => {
-      element.scrollTop = 0;
-      element.dispatchEvent(new Event("scroll"));
-    });
     const jumpToLatest = page.getByRole("button", { name: "Jump to latest message" });
-    const hasScrollableOverflow = await messageLog.evaluate(
-      (element) => element.scrollHeight - element.clientHeight > 120
-    );
-    if (hasScrollableOverflow) {
-      await expect(jumpToLatest).toBeVisible();
-      const continueBounds = await continueButton.boundingBox();
-      const jumpBounds = await jumpToLatest.boundingBox();
-      expect(continueBounds).not.toBeNull();
-      expect(jumpBounds).not.toBeNull();
-      if (!continueBounds || !jumpBounds)
-        throw new Error("Expected visible decision-guide footer controls.");
-      expect(continueBounds.x + continueBounds.width + 4).toBeLessThanOrEqual(jumpBounds.x);
-    }
+    // The worst case below needs a log taller than the screen.
+    expect(
+      await messageLog.evaluate((element) => element.scrollHeight - element.clientHeight)
+    ).toBeGreaterThan(120);
+    // Scroll up the way a reader does: a wheel turn stops auto-follow. A bare scrollTop
+    // write is ignored when it lands while the log is still following its own growth.
+    await messageLog.hover();
+    await page.mouse.wheel(0, -2000);
+    await expect(jumpToLatest).toBeVisible();
+    await expect.poll(() => messageLog.evaluate((element) => element.scrollTop)).toBe(0);
+    // Worst case for the bottom-centered phone jump control: Continue resting on the
+    // log's bottom edge while the reader is still scrolled away from the latest message.
+    await continueButton.evaluate((button) => {
+      const log = button.closest('[role="log"]')!;
+      log.scrollTop += button.getBoundingClientRect().bottom - log.getBoundingClientRect().bottom;
+      log.dispatchEvent(new Event("scroll"));
+    });
+    await expect(jumpToLatest).toBeVisible();
+    // Continue sits right of the bottom-centered control, so no part of it is covered.
+    const continueRect = (await continueButton.boundingBox())!;
+    const jumpRect = (await jumpToLatest.boundingBox())!;
+    expect(continueRect.x).toBeGreaterThanOrEqual(jumpRect.x + jumpRect.width);
+    const tapReachesContinue = await continueButton.evaluate((button) => {
+      const bounds = button.getBoundingClientRect();
+      const hit = document.elementFromPoint(
+        bounds.left + bounds.width / 2,
+        bounds.top + bounds.height / 2
+      );
+      return hit !== null && button.contains(hit);
+    });
+    expect(tapReachesContinue).toBe(true);
     await guide.screenshot({ path: "test-results/intelligent-ui-decision-guide-mobile.png" });
     await continueButton.click();
     const mobileSubmission = page.locator('p[role="status"]');

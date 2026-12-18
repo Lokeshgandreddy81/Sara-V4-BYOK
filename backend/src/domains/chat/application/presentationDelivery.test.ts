@@ -507,3 +507,102 @@ test("keeps substantial prose comparison without error notice when an unrequeste
   assert.match(result, /Consumer Crashes & Message Loss/);
   assert.doesNotMatch(result, /Visual could not be rendered|columns: Too small/i);
 });
+
+test("reports outcome telemetry for prose, first-pass, repaired, and fallback answers", async () => {
+  const outcomes: Array<import("./presentationDelivery.js").PresentationOutcome> = [];
+  const onOutcome = (o: (typeof outcomes)[number]) => outcomes.push(o);
+  const validComposite = `\`\`\`sara-ui:composite
+{"type":"composite","title":"Queue flow","blocks":[{"kind":"text","body":"Persist before acknowledging."}]}
+\`\`\``;
+  const brokenComposite = '```sara-ui:composite\n{"type":"composite","title":"","blocks":[]}\n```';
+
+  await finalizePresentationResponse("hi", "Hello there.", async () => "", { onOutcome });
+  await finalizePresentationResponse(
+    "Make a presentation about queues.",
+    validComposite,
+    async () => "",
+    {
+      onOutcome,
+    }
+  );
+  await finalizePresentationResponse(
+    "Make a presentation about queues.",
+    brokenComposite,
+    async () => validComposite,
+    { onOutcome }
+  );
+  await finalizePresentationResponse(
+    "Make a presentation about queues.",
+    brokenComposite,
+    async () => brokenComposite,
+    { onOutcome, maxRepairAttempts: 2 }
+  );
+
+  assert.deepEqual(
+    outcomes.map((o) => [o.result, o.repairAttempts]),
+    [
+      ["prose", 0],
+      ["valid_first_pass", 0],
+      ["repaired", 1],
+      ["honest_fallback", 2],
+    ]
+  );
+  assert.deepEqual(outcomes[0]?.attemptedFormats, []);
+  assert.deepEqual(outcomes[1]?.deliveredFormats, ["composite"]);
+  assert.deepEqual(outcomes[2]?.attemptedFormats, ["composite"]);
+  assert.deepEqual(outcomes[3]?.deliveredFormats, []);
+  assert.ok(outcomes.every((o) => o.durationMs >= 0));
+});
+
+test("a throwing outcome listener does not change the delivered answer", async () => {
+  const result = await finalizePresentationResponse("hi", "Hello there.", async () => "", {
+    onOutcome: () => {
+      throw new Error("telemetry down");
+    },
+  });
+  assert.equal(result, "Hello there.");
+});
+
+test("fixes JSON syntax deterministically before any model repair call", async () => {
+  const outcomes: Array<import("./presentationDelivery.js").PresentationOutcome> = [];
+  let repairCalls = 0;
+  const broken = `\`\`\`sara-ui:chart
+{"type":"chart","chartType":"bar","title":"Latency", // percentiles
+"xAxisLabels":["P50","P99",],"series":[{"label":"ms","values":[12,84]}],}
+\`\`\``;
+  const result = await finalizePresentationResponse(
+    "Make a bar chart of latency: P50 12ms, P99 84ms.",
+    broken,
+    async () => {
+      repairCalls += 1;
+      return "";
+    },
+    { onOutcome: (o) => outcomes.push(o) }
+  );
+  assert.equal(repairCalls, 0);
+  assert.equal(outcomes[0]?.result, "pre_repaired");
+  assert.deepEqual(outcomes[0]?.preRepairFixes, ["json_syntax"]);
+  assert.deepEqual(outcomes[0]?.deliveredFormats, ["chart"]);
+  assert.match(result, /"values":\s*\[12,\s*84\]/);
+  assert.doesNotMatch(result, /percentiles/);
+});
+
+test("still calls model repair when syntax fixes leave a schema problem", async () => {
+  const outcomes: Array<import("./presentationDelivery.js").PresentationOutcome> = [];
+  let repairCalls = 0;
+  const valid = `\`\`\`sara-ui:chart
+{"type":"chart","chartType":"bar","title":"Latency","xAxisLabels":["P50","P99"],"series":[{"label":"ms","values":[12,84]}]}
+\`\`\``;
+  await finalizePresentationResponse(
+    "Make a bar chart of latency: P50 12ms, P99 84ms.",
+    '```sara-ui:chart\n{"type":"chart","title":"Latency",}\n```',
+    async () => {
+      repairCalls += 1;
+      return valid;
+    },
+    { onOutcome: (o) => outcomes.push(o) }
+  );
+  assert.equal(repairCalls, 1);
+  assert.equal(outcomes[0]?.result, "repaired");
+  assert.deepEqual(outcomes[0]?.preRepairFixes, []);
+});

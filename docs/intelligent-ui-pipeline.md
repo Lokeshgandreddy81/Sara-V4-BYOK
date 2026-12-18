@@ -21,7 +21,7 @@ This map follows a dynamic Intelligent UI response from adaptive prompting throu
 ## Request build
 
 - **Input:** user conversation, active model, adaptive gate decision (`isIntelligentUiAdaptiveEnabled`), and optional tool definitions.
-- **Output:** multi-provider chat request carrying `ADAPTIVE_INTELLIGENT_UI_INSTRUCTION` and `<visual_learning_protocol>` when adaptive Intelligent UI is enabled.
+- **Output:** multi-provider chat request. When the primary tool loop runs and `INTELLIGENT_UI_PROMPT_MODE` is not `full` (default `progressive`), it carries `COMPACT_ADAPTIVE_UI_INDEX`, the `load_ui_schema` tool, and the lean `<visual_learning_protocol>`; otherwise it carries `ADAPTIVE_INTELLIGENT_UI_INSTRUCTION` and the full `<visual_learning_protocol>`.
 - **Failure behavior:** if the adaptive gate is disabled (`false`/`0` kill-switch or cohort/allowlist exclusion), visual instructions are omitted and ordinary chat runs without visual prompting.
 - **Owner:** `backend/src/domains/chat/application/chat.service.ts` (`processChat`, `processChatStream`) and `backend/src/domains/chat/application/tools.service.ts`.
 - **Proof:** `backend/src/domains/chat/application/intelligentUiCrossStage.test.ts` and `backend/src/domains/chat/application/promptOptimization.test.ts`.

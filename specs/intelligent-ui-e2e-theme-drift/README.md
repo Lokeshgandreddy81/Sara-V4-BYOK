@@ -1,0 +1,24 @@
+# Intelligent UI e2e: style drift in comparison-workspace.spec.ts
+
+The required CI job `npx playwright test --config=playwright.intelligent-ui.config.ts` had 4 failures in `frontend/e2e/comparison-workspace.spec.ts`. All four came from intended UI changes that the spec never picked up; no component regressed. Decisions and evidence: [choices.md](choices.md).
+
+Write scope: `frontend/e2e/comparison-workspace.spec.ts` (T1–T5); T5 also `frontend/src/features/chat/components/intelligent-ui/DecisionGuideBlockView.tsx`.
+
+| Task | Failure                                                     | Cause                                                                                                                     | Fix                                                                                                                                         | Status |
+| ---- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| T1   | Comparison table background `rgb(31, 31, 31)`               | 8b24a43d: table, sticky header and rows paint `--surface-base`                                                            | Assert backgrounds equal `--surface-base`, text equals `--text-strong`                                                                      | done   |
+| T2   | Composite card border `1px`                                 | b4f4c18e (chat-ui-refinement T6): cards framed by a `--border-weak` hairline, tinted callouts                             | Assert `1px` in `--border-weak`; callout is a faint tint (alpha 0–0.12)                                                                     | done   |
+| T3   | A2UI surface border `1px`                                   | Same `PresentationFrame` as T2                                                                                            | Assert `1px` in `--border-weak`                                                                                                             | done   |
+| T4   | Decision-guide Continue overlaps the jump control           | b4f4c18e (chat-ui-refinement T3): phone jump-to-latest moved from the right edge to center                                | Assert a tap on Continue still reaches it with the jump control showing                                                                     | done   |
+| T5   | Guide footer vs the centered jump control (follow-up to T4) | `pr-12` lane in the summary footer guarded the old right-edge control; Continue now wraps under it and crosses the center | Drop the lane; keep Continue at the row's right edge, compact on phones ([C4](choices.md#c4-the-bottom-center-belongs-to-the-jump-control)) | done   |
+
+Definition of Done: all 46 tests in the config pass; `npm run typecheck`, `npm run format:check` and `npm run lint` are clean. T5 also: chosen layout screenshot-verified at 375 and 1440 in dark and light themes.
+
+## Known Issues
+
+- T5: "Record a decision" sits at the left edge with its full label, so at the worst-case scroll position the centered jump control still covers its right end on narrow phones: 8 px of padding at 390, 15 px at 375 (1 px of label), 23 px at 360 (9 px of label), 40 px at 320 (29 px of label). From 414 px up it is clear. If this matters, the fix is a shorter phone label; "Record" on its own was rejected as ambiguous (C4).
+- Noted in the unprimed T5 screenshot review, outside T5's scope: in dark themes the jump control's fill and border barely differ from the page, so only its arrow stands out (`.chat-jump-to-latest`, chat-ui-refinement T3). The ghost Back button's label sits about 10 px in from the content's left edge, while Continue and "Record a decision" sit flush with the edges.
+- T4/T5 test setup: the chat log ignores a bare `scrollTop` write while it is auto-scrolling to follow its own growth, so the old setup failed about 1 run in 20 (5 in 20 once T5 shortened the footer). The test now scrolls up with the mouse wheel, as a reader does, and reads row positions within one frame. Keyboard scrolling or a scrollbar drag in that same window would be ignored too. That was not checked in the app.
+- Not covered by T5: from 768 to 1023 px the right-edge control is inflated to 46 px by the global touch-target rule and overlaps 9 px of the right padding of a right-aligned Continue. The label stays clear. This happened before T5 too.
+- `npm run typecheck` does not cover `frontend/e2e/` (the frontend tsconfig includes only `src`).
+- `page.emulateMedia({ colorScheme: "dark" })` in the T1 test has no effect: the preview pages ignore `prefers-color-scheme` and render with the default (Dark Modern) `:root` tokens.

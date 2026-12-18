@@ -18,6 +18,7 @@
     "test:mcp-live": "tsx scripts/runMcpLiveCheck.ts",
     "byok-live:summary": "tsx scripts/summarizeByokLive.ts",
     "eval:swarm:live": "tsx scripts/runSwarmLiveEval.ts",
+    "eval:intelligent-ui:live": "tsx scripts/runIntelligentUiGoldenEval.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

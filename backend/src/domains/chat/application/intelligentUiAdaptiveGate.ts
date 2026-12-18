@@ -59,3 +59,15 @@ export function isIntelligentUiAdaptiveEnabled(input: {
 
   return true;
 }
+
+export type IntelligentUiPromptMode = "progressive" | "full";
+
+/**
+ * `INTELLIGENT_UI_PROMPT_MODE`. `progressive` (default) sends a compact format index plus the
+ * `load_ui_schema` tool and a lean visual protocol whenever the tool loop runs. `full` restores
+ * the complete inline format contracts on every turn. Turns without the tool loop always use
+ * the full contracts, because they cannot load schemas on demand.
+ */
+export function resolveIntelligentUiPromptMode(flag: string | undefined): IntelligentUiPromptMode {
+  return /^full$/i.test(flag?.trim() ?? "") ? "full" : "progressive";
+}

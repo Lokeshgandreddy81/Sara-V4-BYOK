@@ -12,6 +12,7 @@ import {
   type VisualIntentKind,
 } from "@charan-interiors/contracts";
 import { sanitizeComparisonEvidence } from "./comparisonGeneration.js";
+import { preRepairVisualContent, type PreRepairFix } from "./visualPreRepair.js";
 
 export const MAX_VISUAL_REPAIR_ATTEMPTS = 2;
 export const VISUAL_REPAIR_TIMEOUT_MS = 20_000;
@@ -36,6 +37,59 @@ export interface FinalizeVisualOptions {
   signal?: AbortSignal;
   onStatus?: (status: string) => void;
   messages?: ChatMessage[];
+  /** Called exactly once with how the presentation was delivered. Must not throw. */
+  onOutcome?: (outcome: PresentationOutcome) => void;
+}
+
+/**
+ * How a response's visual presentation ended up:
+ * - `prose`: no visual fence was attempted.
+ * - `valid_first_pass`: every attempted visual validated without repair.
+ * - `pre_repaired`: a deterministic syntax fix made it valid without a model call.
+ * - `repaired`: a repair attempt produced a valid visual.
+ * - `repaired_to_prose`: repair intentionally replaced a broken comparison with prose.
+ * - `chart_without_data`: a chart was asked for and the model honestly declined.
+ * - `stripped_to_prose`: broken comparison fence removed; existing prose kept.
+ * - `honest_fallback`: repair exhausted; broken fences removed with a notice.
+ */
+export type PresentationOutcomeResult =
+  | "prose"
+  | "valid_first_pass"
+  | "pre_repaired"
+  | "repaired"
+  | "repaired_to_prose"
+  | "chart_without_data"
+  | "stripped_to_prose"
+  | "honest_fallback";
+
+export interface PresentationOutcome {
+  result: PresentationOutcomeResult;
+  intent: VisualIntentKind;
+  /** Visual formats the first draft attempted, by fence type (e.g. "composite", "mermaid"). */
+  attemptedFormats: string[];
+  /** Visual formats in the delivered answer (empty when it fell back to prose). */
+  deliveredFormats: string[];
+  repairAttempts: number;
+  /** Deterministic syntax fixes applied before validation passed (empty otherwise). */
+  preRepairFixes: PreRepairFix[];
+  hadTruncatedFence: boolean;
+  initialIssueCount: number;
+  durationMs: number;
+}
+
+/** Visual formats present in content, by fence type (e.g. "composite", "mermaid"). */
+export function attemptedVisualFormats(content: string): string[] {
+  const formats = new Set<string>();
+  for (const fence of extractFencedBlocks(content)) {
+    const classified = classifyVisualFence(fence.language, fence.body, fence.isClosed);
+    if (classified.kind === "code") continue;
+    formats.add(
+      classified.kind === "intelligent-ui"
+        ? (classified.fenceType ?? fence.language.trim().split(/\s+/, 1)[0] ?? "unknown")
+        : classified.kind
+    );
+  }
+  return [...formats];
 }
 
 function sanitizeTableEvidenceInContent(content: string, messages?: ChatMessage[]): string {
@@ -222,19 +276,51 @@ export async function finalizePresentationResponse(
   repair: (context?: VisualRepairContext) => Promise<string>,
   options?: FinalizeVisualOptions
 ): Promise<string> {
+  const startedAt = Date.now();
   const initialNormalized = canonicalizeAll(draft);
   const initialCheck = validateVisualResponse(request, initialNormalized, {
     ...(options?.finishReason ? { finishReason: options.finishReason } : {}),
   });
+  let repairAttempts = 0;
+  let preRepairFixes: PreRepairFix[] = [];
+  const done = (
+    result: PresentationOutcomeResult,
+    content: string,
+    deliveredFormats: string[] = []
+  ): string => {
+    try {
+      options?.onOutcome?.({
+        result,
+        intent: initialCheck.intent,
+        attemptedFormats: attemptedVisualFormats(initialNormalized),
+        deliveredFormats,
+        repairAttempts,
+        preRepairFixes,
+        hadTruncatedFence: initialCheck.hasTruncatedFence,
+        initialIssueCount: initialCheck.issues.length,
+        durationMs: Date.now() - startedAt,
+      });
+    } catch {
+      // Telemetry must never change the delivered answer.
+    }
+    return content;
+  };
 
   if (initialCheck.status === "not_visual") {
-    return options?.finishReason === "STREAM_INTERRUPTED"
-      ? `${draft.trim()}\n\n_Response stream was interrupted; this answer may be incomplete. Retry to get a complete response._`
-      : draft;
+    return done(
+      "prose",
+      options?.finishReason === "STREAM_INTERRUPTED"
+        ? `${draft.trim()}\n\n_Response stream was interrupted; this answer may be incomplete. Retry to get a complete response._`
+        : draft
+    );
   }
 
   if (initialCheck.status === "valid") {
-    return sanitizeTableEvidenceInContent(initialCheck.normalizedContent, options?.messages);
+    return done(
+      "valid_first_pass",
+      sanitizeTableEvidenceInContent(initialCheck.normalizedContent, options?.messages),
+      initialCheck.validVisualTypes
+    );
   }
 
   // If the user requested a chart and the model honestly explained that no data is available
@@ -248,7 +334,26 @@ export async function finalizePresentationResponse(
       draft
     )
   ) {
-    return draft;
+    return done("chart_without_data", draft);
+  }
+
+  // Cheap syntax-only fixes first; a model repair call is only made if they are not enough.
+  const preRepaired = preRepairVisualContent(initialNormalized, {
+    finishReason: options?.finishReason,
+  });
+  if (preRepaired.fixes.length) {
+    const preRepairedNormalized = canonicalizeAll(preRepaired.content);
+    const preRepairedCheck = validateVisualResponse(request, preRepairedNormalized, {
+      ...(options?.finishReason ? { finishReason: options.finishReason } : {}),
+    });
+    if (preRepairedCheck.status === "valid") {
+      preRepairFixes = preRepaired.fixes;
+      return done(
+        "pre_repaired",
+        sanitizeTableEvidenceInContent(preRepairedCheck.normalizedContent, options?.messages),
+        preRepairedCheck.validVisualTypes
+      );
+    }
   }
 
   const maxAttempts = Math.max(
@@ -260,6 +365,7 @@ export async function finalizePresentationResponse(
 
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     if (options?.signal?.aborted) break;
+    repairAttempts = attempt;
     options?.onStatus?.(
       attempt === 1
         ? "Repairing visual formatting…"
@@ -304,7 +410,11 @@ export async function finalizePresentationResponse(
       const repairedNormalized = canonicalizeAll(repairedRaw);
       const repairedCheck = validateVisualResponse(request, repairedNormalized);
       if (repairedCheck.status === "valid") {
-        return sanitizeTableEvidenceInContent(repairedCheck.normalizedContent, options?.messages);
+        return done(
+          "repaired",
+          sanitizeTableEvidenceInContent(repairedCheck.normalizedContent, options?.messages),
+          repairedCheck.validVisualTypes
+        );
       }
       // A comparison formatter may deliberately fall back to readable prose
       // after the invalid structured block is removed. Preserve that answer
@@ -314,7 +424,7 @@ export async function finalizePresentationResponse(
         repairedCheck.status === "not_visual" &&
         repairedNormalized
       ) {
-        return repairedNormalized;
+        return done("repaired_to_prose", repairedNormalized);
       }
       lastCheck = repairedCheck;
     } catch {
@@ -336,13 +446,16 @@ export async function finalizePresentationResponse(
     (hasMarkdownTable(readableProse) ||
       (initialCheck.intent === "none" && readableProse.trim().length >= 120))
   ) {
-    return readableProse;
+    return done("stripped_to_prose", readableProse);
   }
 
-  return buildHonestVisualFallback(
-    initialNormalized,
-    initialCheck.intent,
-    initialCheck.issues,
-    initialCheck.hasTruncatedFence
+  return done(
+    "honest_fallback",
+    buildHonestVisualFallback(
+      initialNormalized,
+      initialCheck.intent,
+      initialCheck.issues,
+      initialCheck.hasTruncatedFence
+    )
   );
 }

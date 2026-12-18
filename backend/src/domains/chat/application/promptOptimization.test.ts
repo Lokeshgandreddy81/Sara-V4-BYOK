@@ -814,3 +814,63 @@ test("Scenario 20: Wellbeing - Academic burnout and overwhelming anxiety", () =>
     )
   );
 });
+
+test("progressive adaptive UI drops the inline format catalog but keeps visual truth rules", async () => {
+  const { COMPACT_ADAPTIVE_UI_INDEX } = await import("./adaptiveUiCatalogTool.js");
+  const { LEAN_VISUAL_LEARNING_PROTOCOL } = await import("./tools.service.js");
+  const base = runAgenticWorkspaceTools(makeRequest()).enrichedSystemInstruction;
+  const build = (adaptiveUiMode: "full" | "progressive", adaptiveUiEnabled = true) =>
+    buildCompositeSystemInstruction({
+      enrichedSystemInstruction: base,
+      adaptiveUiEnabled,
+      adaptiveUiMode,
+    });
+  const full = build("full");
+  const progressive = build("progressive");
+
+  // Full mode is unchanged: complete protocol plus complete adaptive contracts.
+  assert.ok(full.startsWith(base));
+  assert.ok(full.includes(ADAPTIVE_INTELLIGENT_UI_INSTRUCTION));
+  assert.match(full, /B\. CPU SCHEDULING/);
+
+  // Progressive mode: one lean protocol, the compact index, and no inline format contracts.
+  assert.equal(progressive.match(/<visual_learning_protocol>/g)?.length, 1);
+  assert.ok(progressive.includes(LEAN_VISUAL_LEARNING_PROTOCOL));
+  assert.ok(progressive.includes(COMPACT_ADAPTIVE_UI_INDEX));
+  assert.doesNotMatch(progressive, /B\. CPU SCHEDULING|COMPOSABLE PRESENTATIONS|"kind": "callout"/);
+  assert.ok(progressive.includes(PROSE_AND_VISUAL_POLICY));
+  assert.match(progressive, /Never invent chart values/);
+  assert.match(progressive, /load_ui_schema/);
+  // Sections around the protocol are kept in place.
+  assert.ok(
+    progressive.indexOf("</safety_and_wellbeing>") <
+      progressive.indexOf("<visual_learning_protocol>")
+  );
+  assert.ok(
+    progressive.indexOf("</visual_learning_protocol>") <
+      progressive.indexOf("<product_confidentiality>")
+  );
+  assert.ok(
+    full.length - progressive.length > 15_000,
+    `expected a large reduction, got ${full.length - progressive.length} chars`
+  );
+});
+
+test("disabling adaptive UI removes all visual instructions from the prompt", () => {
+  const base = runAgenticWorkspaceTools(makeRequest()).enrichedSystemInstruction;
+  for (const adaptiveUiMode of ["full", "progressive"] as const) {
+    const off = buildCompositeSystemInstruction({
+      enrichedSystemInstruction: base,
+      adaptiveUiEnabled: false,
+      adaptiveUiMode,
+    });
+    assert.doesNotMatch(off, /<visual_learning_protocol>|<adaptive_intelligent_ui>|sara-ui:/);
+    // Neighbouring sections keep the base prompt's own spacing; the task-plan contract survives.
+    const gap = /<\/safety_and_wellbeing>(\n+)<visual_learning_protocol>/.exec(base)?.[1];
+    assert.ok(gap);
+    assert.ok(off.includes(`</safety_and_wellbeing>${gap}<product_confidentiality>`));
+    assert.ok(off.includes(RESPONSE_TASK_PLAN_INSTRUCTION));
+  }
+  // Callers that do not state the flag keep the base prompt as is.
+  assert.ok(buildCompositeSystemInstruction({ enrichedSystemInstruction: base }).startsWith(base));
+});
