@@ -477,7 +477,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
   };
 
   return (
-    <div className="w-full max-w-5xl flex flex-col gap-4 select-none pt-4">
+    <div className="mx-auto mt-4 flex w-full max-w-7xl flex-col gap-4 select-none">
       {/* Hidden file input for desktop skill uploads */}
       <input
         ref={activeFileInputRef}

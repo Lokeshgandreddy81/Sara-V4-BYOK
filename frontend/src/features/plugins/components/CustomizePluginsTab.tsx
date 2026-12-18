@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Check, KeyRound, Puzzle, Search } from "lucide-react";
+import { KeyRound, Puzzle } from "lucide-react";
 import {
   MAX_INSTALLED_PLUGINS,
   PLUGIN_CATALOG,
@@ -77,7 +77,7 @@ function PluginCard({
     : missing.map((need) => need.label).join(", ");
   return (
     <section className="w-full rounded-2xl bg-white transition-colors hover:bg-neutral-50/50">
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
+      <div className="provider-row-header grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
         <div className="flex min-w-0 items-center gap-3">
           <CatalogLogo id={plugin.id} name={plugin.name} category={plugin.category} size={24} />
           <div className="min-w-0">
@@ -90,17 +90,18 @@ function PluginCard({
           </div>
         </div>
 
-        <div className="flex items-center justify-self-end gap-4 whitespace-nowrap">
-          <span className="hidden text-[12px] text-neutral-500 sm:inline-flex sm:items-center sm:gap-1 sm:text-[12.5px]">
-            {installed ? (
-              <span className="inline-flex items-center gap-1 text-emerald-700">
-                <Check size={12} /> Installed
-              </span>
-            ) : missing.length > 0 && onOpenConnectors ? (
+        <span className="provider-row-status flex items-center justify-self-end gap-2 whitespace-nowrap text-[12px] text-neutral-600 select-none sm:text-[12.5px]">
+          {installed ? "Installed" : "Not installed"}
+        </span>
+
+        <div className="provider-row-actions col-span-2 flex min-w-0 items-center justify-end gap-4 whitespace-nowrap sm:col-span-1">
+          <span className="hidden min-w-0 text-[12px] text-neutral-500 sm:block sm:truncate sm:text-[12.5px]">
+            {missing.length > 0 && onOpenConnectors ? (
               <button
                 type="button"
                 onClick={onOpenConnectors}
-                className="cursor-pointer border-0 bg-transparent p-0 text-[12px] text-neutral-500 underline-offset-2 hover:text-neutral-900 hover:underline"
+                title={`Connect ${connectLabel}`}
+                className="max-w-full cursor-pointer truncate border-0 bg-transparent p-0 text-[12px] text-neutral-500 underline-offset-2 hover:text-neutral-900 hover:underline"
               >
                 Connect {connectLabel}
               </button>
@@ -112,7 +113,7 @@ function PluginCard({
             <button
               type="button"
               onClick={() => onUsePrompt(plugin.starterPrompts[0])}
-              className="cursor-pointer rounded-full border-0 bg-neutral-100 px-3 py-1 text-[11.5px] font-medium text-neutral-800 hover:bg-neutral-200"
+              className="shrink-0 cursor-pointer rounded-full border-0 bg-neutral-100 px-3 py-1 text-[11.5px] font-medium text-neutral-800 hover:bg-neutral-200"
             >
               Use
             </button>
@@ -150,7 +151,6 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
   const { installed, error, saving, setPluginInstalled } = useInstalledPlugins(userId);
   const [connectors, setConnectors] = useState<UserConnectorStatus | null>(null);
   const [filter, setFilter] = useState<Filter>("All");
-  const [query, setQuery] = useState("");
 
   useEffect(() => {
     onPluginsCountChange?.(installed.length, PLUGIN_CATALOG.length);
@@ -171,18 +171,18 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
   }, [userId]);
 
   const visible = useMemo(() => {
-    const q = `${searchQuery} ${query}`.trim().toLowerCase();
+    const q = searchQuery.trim().toLowerCase();
     return PLUGIN_CATALOG.filter((plugin) => {
       if (filter === "Installed" && !installed.includes(plugin.id)) return false;
       if (filter !== "All" && filter !== "Installed" && plugin.category !== filter) return false;
       if (!q) return true;
       return `${plugin.name} ${plugin.description} ${plugin.category}`.toLowerCase().includes(q);
     });
-  }, [filter, query, searchQuery, installed]);
+  }, [filter, searchQuery, installed]);
 
   if (!userId) {
     return (
-      <div className="mt-7 flex flex-col items-center justify-center rounded-3xl border-0 bg-neutral-50/60 p-10 text-center">
+      <div className="mx-auto mt-8 flex w-full max-w-7xl flex-col items-center justify-center rounded-3xl border-0 bg-neutral-50/60 p-10 text-center">
         <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-neutral-100 text-neutral-600">
           <KeyRound size={22} />
         </div>
@@ -207,11 +207,8 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
   const filters: Filter[] = ["All", "Installed", ...PLUGIN_CATEGORIES];
 
   return (
-    <div className="mt-7 flex w-full max-w-5xl flex-col gap-4">
+    <div className="mx-auto mt-8 flex w-full max-w-7xl flex-col gap-4">
       <DirectoryToolbar
-        searchLabel="Search plugins"
-        query={query}
-        onQueryChange={setQuery}
         options={filters}
         active={filter}
         onSelect={setFilter}

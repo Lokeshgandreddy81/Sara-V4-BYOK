@@ -611,16 +611,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
         </div>
 
         {/* Navigation & Controls Toolbar */}
-        <div
-          className={`mt-5 md:mt-6 flex flex-wrap items-center justify-between gap-3 w-full ${
-            // Skills, Connectors and Plugins share one content column; the tools stay inside it.
-            activeCategory === "Skills" ||
-            activeCategory === "Connectors" ||
-            activeCategory === "Plugins"
-              ? "max-w-5xl"
-              : ""
-          }`}
-        >
+        <div className="mt-5 md:mt-6 flex flex-wrap items-center justify-between gap-3 w-full">
           {/* Left: Category tabs & segment toggle */}
           <div className="flex flex-wrap items-center gap-2 max-w-full">
             {/* Category tabs: Skills, Connectors, Plugins, Providers, Themes */}
@@ -633,7 +624,10 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                   <button
                     key={cat}
                     type="button"
-                    onClick={() => setActiveCategory(cat)}
+                    onClick={() => {
+                      setActiveCategory(cat);
+                      setSearchQuery("");
+                    }}
                     className={`text-[11px] sm:text-[12px] transition-colors cursor-pointer flex items-center gap-1.5 border-0 rounded-full px-3 py-1 ${
                       isActive
                         ? "bg-neutral-900 text-white font-medium"
@@ -719,7 +713,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
           </div>
 
           {/* Right: Search, Filter icon, + Add button */}
-          {(activeCategory === "Providers" || activeCategory === "Skills") && (
+          {activeCategory !== "Themes" && (
             <div className="flex min-w-0 items-center gap-2 sm:gap-2.5 w-full max-md:w-full sm:w-auto">
               {/* Search Input */}
               <div className="relative flex-1 sm:flex-initial flex items-center min-w-0 max-md:flex-1">
@@ -734,7 +728,11 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                   aria-label={
                     activeCategory === "Providers"
                       ? "Search providers, models, or tags"
-                      : "Search skills by name, description, or capabilities"
+                      : activeCategory === "Skills"
+                        ? "Search skills by name, description, or capabilities"
+                        : activeCategory === "Plugins"
+                          ? "Search plugins"
+                          : "Search connectors"
                   }
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -743,7 +741,9 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                       ? "Search providers, models, or tags"
                       : activeCategory === "Skills"
                         ? "Search skills by name, description, or capabilities"
-                        : "Search"
+                        : activeCategory === "Plugins"
+                          ? "Search plugins"
+                          : "Search connectors"
                   }
                   className="h-10 sm:h-9 pl-8 pr-7 w-full sm:w-56 md:w-72 max-md:!w-full text-[13px] text-neutral-900 placeholder-neutral-500 bg-neutral-50 rounded-xl outline-none focus:ring-2 focus:ring-neutral-900/40 transition-shadow"
                 />
@@ -759,243 +759,247 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                 )}
               </div>
 
-              {/* Filter Sliders Button with Popover */}
-              <div className="relative shrink-0" data-filter-dropdown>
-                <button
-                  type="button"
-                  aria-label="Filter"
-                  title="Filter options"
-                  onClick={() => setIsFilterMenuOpen((v) => !v)}
-                  className={`w-10 h-10 sm:w-8 sm:h-8 shrink-0 rounded-lg flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 relative ${
-                    isFilterMenuOpen || hasActiveFilters
-                      ? "bg-neutral-950 text-white shadow-xs"
-                      : "text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100/80"
-                  }`}
-                >
-                  <SlidersFilterIcon
-                    size={15}
-                    className={
-                      isFilterMenuOpen || hasActiveFilters ? "text-white" : "text-neutral-800"
-                    }
-                  />
-                  {hasActiveFilters && !isFilterMenuOpen && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-neutral-950 absolute top-1 right-1 ring-2 ring-white" />
-                  )}
-                </button>
-
-                {isFilterMenuOpen && (
-                  <div
-                    onClick={(e) => e.stopPropagation()}
-                    className="absolute right-0 top-full mt-2 w-80 rounded-2xl bg-white p-4 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.2)] ring-1 ring-neutral-200/80 z-40 animate-in fade-in zoom-in-95 duration-100 text-[13px] text-neutral-700 select-none max-h-[85vh] overflow-y-auto"
-                  >
-                    <div className="flex items-center justify-between pb-3 border-b border-neutral-100">
-                      <span className="font-semibold text-[13.5px] text-neutral-900">
-                        {activeCategory === "Skills" ? "Filter Skills" : "Filter Providers"}
-                      </span>
-                      {hasActiveFilters && (
-                        <button
-                          type="button"
-                          onClick={resetFilters}
-                          className="text-[11.5px] text-neutral-500 hover:text-neutral-900 cursor-pointer"
-                        >
-                          Reset all
-                        </button>
+              {(activeCategory === "Providers" || activeCategory === "Skills") && (
+                <>
+                  {/* Filter Sliders Button with Popover */}
+                  <div className="relative shrink-0" data-filter-dropdown>
+                    <button
+                      type="button"
+                      aria-label="Filter"
+                      title="Filter options"
+                      onClick={() => setIsFilterMenuOpen((v) => !v)}
+                      className={`w-10 h-10 sm:w-8 sm:h-8 shrink-0 rounded-lg flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 relative ${
+                        isFilterMenuOpen || hasActiveFilters
+                          ? "bg-neutral-950 text-white shadow-xs"
+                          : "text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100/80"
+                      }`}
+                    >
+                      <SlidersFilterIcon
+                        size={15}
+                        className={
+                          isFilterMenuOpen || hasActiveFilters ? "text-white" : "text-neutral-800"
+                        }
+                      />
+                      {hasActiveFilters && !isFilterMenuOpen && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-neutral-950 absolute top-1 right-1 ring-2 ring-white" />
                       )}
-                    </div>
+                    </button>
 
-                    {activeCategory === "Skills" ? (
-                      <div className="space-y-4 pt-3">
-                        {/* Category selection */}
-                        <div>
-                          <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider block mb-2">
-                            Category
-                          </span>
-                          <div className="flex flex-wrap gap-1.5">
-                            {["All", ...skillCategories.map((c) => c.name)].map((cat) => {
-                              const isSelected = selectedSkillCategory === cat;
-                              return (
-                                <button
-                                  key={cat}
-                                  type="button"
-                                  onClick={() => setSelectedSkillCategory(cat)}
-                                  className={`px-2.5 py-1 rounded-lg text-[11.5px] transition-colors cursor-pointer ${
-                                    isSelected
-                                      ? "bg-neutral-950 text-white font-medium shadow-2xs"
-                                      : "bg-neutral-100 hover:bg-neutral-200/70 text-neutral-700 font-normal"
-                                  }`}
-                                >
-                                  {cat}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-
-                        {/* Scope selection */}
-                        <div>
-                          <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider block mb-2">
-                            Source / Visibility
-                          </span>
-                          <div className="grid grid-cols-2 gap-1.5">
-                            {[
-                              { id: "all", label: "All scopes" },
-                              { id: "builtin", label: "Built-in" },
-                              { id: "org", label: "Organization" },
-                              { id: "user", label: "Personal" },
-                            ].map((item) => {
-                              const isSelected = skillScopeFilter === item.id;
-                              return (
-                                <button
-                                  key={item.id}
-                                  type="button"
-                                  onClick={() => setSkillScopeFilter(item.id)}
-                                  className={`px-2.5 py-1.5 rounded-lg text-[12px] text-left transition-colors cursor-pointer ${
-                                    isSelected
-                                      ? "bg-neutral-950 text-white font-medium"
-                                      : "bg-neutral-100 hover:bg-neutral-200/70 text-neutral-700"
-                                  }`}
-                                >
-                                  {item.label}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-
-                        {/* Sort selection */}
-                        <div>
-                          <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider block mb-2">
-                            Sort By
-                          </span>
-                          <div className="flex items-center gap-1.5 bg-neutral-100 p-0.5 rounded-lg text-[12px]">
-                            {[
-                              { id: "popular", label: "Most popular" },
-                              { id: "name", label: "Name (A–Z)" },
-                              { id: "newest", label: "Newest" },
-                            ].map((item) => {
-                              const isSelected = skillSortBy === item.id;
-                              return (
-                                <button
-                                  key={item.id}
-                                  type="button"
-                                  onClick={() =>
-                                    setSkillSortBy(item.id as "popular" | "name" | "newest")
-                                  }
-                                  className={`flex-1 py-1 px-2 rounded-md transition-colors text-center cursor-pointer ${
-                                    isSelected
-                                      ? "bg-white text-neutral-950 font-medium shadow-xs"
-                                      : "text-neutral-500 hover:text-neutral-900"
-                                  }`}
-                                >
-                                  {item.label}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      </div>
-                    ) : (
-                      /* Providers Filter */
-                      <div className="space-y-4 pt-3">
-                        <div>
-                          <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider block mb-2">
-                            Quick Presets
-                          </span>
-                          <div className="flex flex-wrap gap-1.5">
-                            {["All", "Reasoning", "Vision", "Fast", "Free"].map((tag) => (
-                              <button
-                                key={tag}
-                                type="button"
-                                onClick={() => {
-                                  setSearchQuery(tag === "All" ? "" : tag.toLowerCase());
-                                  setIsFilterMenuOpen(false);
-                                }}
-                                className="px-2.5 py-1 rounded-lg text-[11.5px] bg-neutral-100 hover:bg-neutral-200/70 text-neutral-700 cursor-pointer"
-                              >
-                                {tag}
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    <div className="pt-3 mt-4 border-t border-neutral-100 flex items-center justify-end">
-                      <button
-                        type="button"
-                        onClick={() => setIsFilterMenuOpen(false)}
-                        className="px-3.5 py-1.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white text-[12px] font-medium transition-colors cursor-pointer"
+                    {isFilterMenuOpen && (
+                      <div
+                        onClick={(e) => e.stopPropagation()}
+                        className="absolute right-0 top-full mt-2 w-80 rounded-2xl bg-white p-4 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.2)] ring-1 ring-neutral-200/80 z-40 animate-in fade-in zoom-in-95 duration-100 text-[13px] text-neutral-700 select-none max-h-[85vh] overflow-y-auto"
                       >
-                        Done
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
+                        <div className="flex items-center justify-between pb-3 border-b border-neutral-100">
+                          <span className="font-semibold text-[13.5px] text-neutral-900">
+                            {activeCategory === "Skills" ? "Filter Skills" : "Filter Providers"}
+                          </span>
+                          {hasActiveFilters && (
+                            <button
+                              type="button"
+                              onClick={resetFilters}
+                              className="text-[11.5px] text-neutral-500 hover:text-neutral-900 cursor-pointer"
+                            >
+                              Reset all
+                            </button>
+                          )}
+                        </div>
 
-              {/* Add Button with Chevron Dropdown */}
-              <div className="relative shrink-0" data-add-button>
-                <button
-                  type="button"
-                  aria-expanded={isAddMenuOpen}
-                  aria-controls="customize-add-options"
-                  onClick={() => setIsAddMenuOpen((v) => !v)}
-                  className="h-8 bg-neutral-900 text-white hover:bg-neutral-800 text-[11px] font-medium px-3 rounded-full flex items-center gap-1 transition-colors cursor-pointer border-0"
-                >
-                  <span>Add</span>
-                  <ChevronDown
-                    size={13}
-                    strokeWidth={1.75}
-                    className={`text-white/80 transition-transform ${isAddMenuOpen ? "rotate-180" : ""}`}
-                  />
-                </button>
+                        {activeCategory === "Skills" ? (
+                          <div className="space-y-4 pt-3">
+                            {/* Category selection */}
+                            <div>
+                              <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider block mb-2">
+                                Category
+                              </span>
+                              <div className="flex flex-wrap gap-1.5">
+                                {["All", ...skillCategories.map((c) => c.name)].map((cat) => {
+                                  const isSelected = selectedSkillCategory === cat;
+                                  return (
+                                    <button
+                                      key={cat}
+                                      type="button"
+                                      onClick={() => setSelectedSkillCategory(cat)}
+                                      className={`px-2.5 py-1 rounded-lg text-[11.5px] transition-colors cursor-pointer ${
+                                        isSelected
+                                          ? "bg-neutral-950 text-white font-medium shadow-2xs"
+                                          : "bg-neutral-100 hover:bg-neutral-200/70 text-neutral-700 font-normal"
+                                      }`}
+                                    >
+                                      {cat}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
 
-                {isAddMenuOpen && (
-                  <div
-                    onClick={(e) => e.stopPropagation()}
-                    id="customize-add-options"
-                    className="absolute right-0 top-full mt-2 w-52 rounded-2xl bg-white p-2 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.2)] ring-1 ring-neutral-200/80 z-40 animate-in fade-in zoom-in-95 duration-100 text-[13.5px] text-neutral-700 select-none"
-                  >
-                    {activeCategory === "Skills" ? (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setIsAddMenuOpen(false);
-                            setIsSkillCreatorOpen(true);
-                          }}
-                          className="flex min-h-[40px] w-full items-center rounded-xl px-3.5 text-left font-medium transition-colors hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-none focus-visible:bg-neutral-100"
-                        >
-                          Create custom skill
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setIsAddMenuOpen(false);
-                            skillFileInputRef.current?.click();
-                          }}
-                          className="flex min-h-[40px] w-full items-center rounded-xl px-3.5 text-left transition-colors hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-none focus-visible:bg-neutral-100"
-                        >
-                          Import skill (.md, .pdf, .zip)
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setIsAddMenuOpen(false);
-                            setActiveCategory("Providers");
-                          }}
-                          className="flex min-h-[40px] w-full items-center rounded-xl px-3.5 text-left font-medium transition-colors hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-none focus-visible:bg-neutral-100"
-                        >
-                          Connect API key
-                        </button>
-                      </>
+                            {/* Scope selection */}
+                            <div>
+                              <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider block mb-2">
+                                Source / Visibility
+                              </span>
+                              <div className="grid grid-cols-2 gap-1.5">
+                                {[
+                                  { id: "all", label: "All scopes" },
+                                  { id: "builtin", label: "Built-in" },
+                                  { id: "org", label: "Organization" },
+                                  { id: "user", label: "Personal" },
+                                ].map((item) => {
+                                  const isSelected = skillScopeFilter === item.id;
+                                  return (
+                                    <button
+                                      key={item.id}
+                                      type="button"
+                                      onClick={() => setSkillScopeFilter(item.id)}
+                                      className={`px-2.5 py-1.5 rounded-lg text-[12px] text-left transition-colors cursor-pointer ${
+                                        isSelected
+                                          ? "bg-neutral-950 text-white font-medium"
+                                          : "bg-neutral-100 hover:bg-neutral-200/70 text-neutral-700"
+                                      }`}
+                                    >
+                                      {item.label}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+
+                            {/* Sort selection */}
+                            <div>
+                              <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider block mb-2">
+                                Sort By
+                              </span>
+                              <div className="flex items-center gap-1.5 bg-neutral-100 p-0.5 rounded-lg text-[12px]">
+                                {[
+                                  { id: "popular", label: "Most popular" },
+                                  { id: "name", label: "Name (A–Z)" },
+                                  { id: "newest", label: "Newest" },
+                                ].map((item) => {
+                                  const isSelected = skillSortBy === item.id;
+                                  return (
+                                    <button
+                                      key={item.id}
+                                      type="button"
+                                      onClick={() =>
+                                        setSkillSortBy(item.id as "popular" | "name" | "newest")
+                                      }
+                                      className={`flex-1 py-1 px-2 rounded-md transition-colors text-center cursor-pointer ${
+                                        isSelected
+                                          ? "bg-white text-neutral-950 font-medium shadow-xs"
+                                          : "text-neutral-500 hover:text-neutral-900"
+                                      }`}
+                                    >
+                                      {item.label}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          </div>
+                        ) : (
+                          /* Providers Filter */
+                          <div className="space-y-4 pt-3">
+                            <div>
+                              <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider block mb-2">
+                                Quick Presets
+                              </span>
+                              <div className="flex flex-wrap gap-1.5">
+                                {["All", "Reasoning", "Vision", "Fast", "Free"].map((tag) => (
+                                  <button
+                                    key={tag}
+                                    type="button"
+                                    onClick={() => {
+                                      setSearchQuery(tag === "All" ? "" : tag.toLowerCase());
+                                      setIsFilterMenuOpen(false);
+                                    }}
+                                    className="px-2.5 py-1 rounded-lg text-[11.5px] bg-neutral-100 hover:bg-neutral-200/70 text-neutral-700 cursor-pointer"
+                                  >
+                                    {tag}
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
+                        <div className="pt-3 mt-4 border-t border-neutral-100 flex items-center justify-end">
+                          <button
+                            type="button"
+                            onClick={() => setIsFilterMenuOpen(false)}
+                            className="px-3.5 py-1.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white text-[12px] font-medium transition-colors cursor-pointer"
+                          >
+                            Done
+                          </button>
+                        </div>
+                      </div>
                     )}
                   </div>
-                )}
-              </div>
+
+                  {/* Add Button with Chevron Dropdown */}
+                  <div className="relative shrink-0" data-add-button>
+                    <button
+                      type="button"
+                      aria-expanded={isAddMenuOpen}
+                      aria-controls="customize-add-options"
+                      onClick={() => setIsAddMenuOpen((v) => !v)}
+                      className="h-8 bg-neutral-900 text-white hover:bg-neutral-800 text-[11px] font-medium px-3 rounded-full flex items-center gap-1 transition-colors cursor-pointer border-0"
+                    >
+                      <span>Add</span>
+                      <ChevronDown
+                        size={13}
+                        strokeWidth={1.75}
+                        className={`text-white/80 transition-transform ${isAddMenuOpen ? "rotate-180" : ""}`}
+                      />
+                    </button>
+
+                    {isAddMenuOpen && (
+                      <div
+                        onClick={(e) => e.stopPropagation()}
+                        id="customize-add-options"
+                        className="absolute right-0 top-full mt-2 w-52 rounded-2xl bg-white p-2 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.2)] ring-1 ring-neutral-200/80 z-40 animate-in fade-in zoom-in-95 duration-100 text-[13.5px] text-neutral-700 select-none"
+                      >
+                        {activeCategory === "Skills" ? (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setIsAddMenuOpen(false);
+                                setIsSkillCreatorOpen(true);
+                              }}
+                              className="flex min-h-[40px] w-full items-center rounded-xl px-3.5 text-left font-medium transition-colors hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-none focus-visible:bg-neutral-100"
+                            >
+                              Create custom skill
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setIsAddMenuOpen(false);
+                                skillFileInputRef.current?.click();
+                              }}
+                              className="flex min-h-[40px] w-full items-center rounded-xl px-3.5 text-left transition-colors hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-none focus-visible:bg-neutral-100"
+                            >
+                              Import skill (.md, .pdf, .zip)
+                            </button>
+                          </>
+                        ) : (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setIsAddMenuOpen(false);
+                                setActiveCategory("Providers");
+                              }}
+                              className="flex min-h-[40px] w-full items-center rounded-xl px-3.5 text-left font-medium transition-colors hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-none focus-visible:bg-neutral-100"
+                            >
+                              Connect API key
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </>
+              )}
             </div>
           )}
         </div>
@@ -1869,11 +1873,19 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
           </div>
         ) : activeCategory === "Plugins" ? (
           <CustomizePluginsTab
-            onOpenConnectors={() => setActiveCategory("Connectors")}
+            searchQuery={searchQuery}
+            onOpenConnectors={() => {
+              setActiveCategory("Connectors");
+              setSearchQuery("");
+            }}
             onPluginsCountChange={handlePluginsCountChange}
           />
         ) : activeCategory === "Connectors" ? (
-          <ConnectorsPanel userId={userId} onSignIn={() => void signIn()} />
+          <ConnectorsPanel
+            userId={userId}
+            searchQuery={searchQuery}
+            onSignIn={() => void signIn()}
+          />
         ) : activeCategory === "Themes" ? (
           <div className="mx-auto mt-7 w-full max-w-7xl">
             <ColorThemePicker />
