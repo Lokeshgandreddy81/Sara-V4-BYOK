@@ -76,7 +76,16 @@ export const hasSafetyRefusalMeasurements = (
 
 export interface ArtificialAnalysisCodingAgentResult {
   id: string;
-  agent: "Antigravity CLI" | "Claude Code" | "Codex" | "GitHub Copilot" | "Muse Code" | "ZCode";
+  agent:
+    | "Antigravity CLI"
+    | "Claude Code"
+    | "Codex"
+    | "DSH"
+    | "GitHub Copilot"
+    | "Mistral Vibe"
+    | "Muse Code"
+    | "Perplexity CLI"
+    | "ZCode";
   model: string;
   effort: "max" | "xhigh" | "high" | "medium" | "low" | "reasoning";
   indexScore: number;
@@ -88,7 +97,7 @@ export interface ArtificialAnalysisCodingAgentResult {
   tokensMillions: number;
 }
 
-/** AA v2.1 comparison page snapshot, checked Dec 14, 2026. */
+/** AA v2.1 comparison page snapshot, checked Dec 18, 2026. */
 export const ARTIFICIAL_ANALYSIS_CODING_AGENT_RESULTS: ArtificialAnalysisCodingAgentResult[] = [
   {
     id: "copilot-fusion-max-github-copilot",
@@ -102,6 +111,84 @@ export const ARTIFICIAL_ANALYSIS_CODING_AGENT_RESULTS: ArtificialAnalysisCodingA
     costUsd: 4.13,
     timeDisplay: "29.8m",
     tokensMillions: 7.73,
+  },
+  {
+    id: "perplexity-cli-gemini-4-carbon-opus-5-5-critic",
+    agent: "Perplexity CLI",
+    model: "Gemini 4 Carbon (high) + Claude Opus 5.5 critic",
+    effort: "max",
+    indexScore: 60,
+    frontierCodeAa20: 46,
+    terminalBench41: 68,
+    sweAtlasQnaAa: 67,
+    costUsd: 10.92,
+    timeDisplay: "58.7m",
+    tokensMillions: 16.8,
+  },
+  {
+    id: "mai-code-2-1-max-github-copilot",
+    agent: "GitHub Copilot",
+    model: "MAI Code 2.1",
+    effort: "max",
+    indexScore: 53,
+    frontierCodeAa20: 39,
+    terminalBench41: 54,
+    sweAtlasQnaAa: 68,
+    costUsd: 0.52,
+    timeDisplay: "37.2m",
+    tokensMillions: 10.4,
+  },
+  {
+    id: "deepseek-v4-1-flash-1214-max-dsh",
+    agent: "DSH",
+    model: "DeepSeek V4.1 Flash 1214",
+    effort: "max",
+    indexScore: 49,
+    frontierCodeAa20: 29,
+    terminalBench41: 54,
+    sweAtlasQnaAa: 63,
+    costUsd: 0.43,
+    timeDisplay: "19.4m",
+    tokensMillions: 15.7,
+  },
+  {
+    id: "mistral-5-flash-max-mistral-vibe",
+    agent: "Mistral Vibe",
+    model: "Mistral 5 Flash",
+    effort: "max",
+    indexScore: 43,
+    frontierCodeAa20: 20,
+    terminalBench41: 49,
+    sweAtlasQnaAa: 59,
+    costUsd: 0.69,
+    timeDisplay: "38.0m",
+    tokensMillions: 17.3,
+  },
+  {
+    id: "mai-code-2-github-copilot",
+    agent: "GitHub Copilot",
+    model: "MAI Code 2",
+    effort: "reasoning",
+    indexScore: 39,
+    frontierCodeAa20: 34,
+    terminalBench41: 27,
+    sweAtlasQnaAa: 56,
+    costUsd: 0.5,
+    timeDisplay: "35.3m",
+    tokensMillions: 10.9,
+  },
+  {
+    id: "mistral-5-nano-max-mistral-vibe",
+    agent: "Mistral Vibe",
+    model: "Mistral 5 Nano",
+    effort: "max",
+    indexScore: 32,
+    frontierCodeAa20: 19,
+    terminalBench41: 26,
+    sweAtlasQnaAa: 49,
+    costUsd: 0.36,
+    timeDisplay: "37.5m",
+    tokensMillions: 17.5,
   },
   {
     id: "gemini-4-neon-xhigh-antigravity-cli",

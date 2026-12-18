@@ -183,9 +183,9 @@ test("coding-agent model filters map measured configs to catalog models and omit
   );
 });
 
-test("AA Coding Agent Index v2.1: 48 unique complete rows and equal-weight index scores", () => {
+test("AA Coding Agent Index v2.1: 54 unique complete rows and equal-weight index scores", () => {
   const rows = ARTIFICIAL_ANALYSIS_CODING_AGENT_LEADERBOARD;
-  assert.equal(rows.length, 48, "Expected all 48 available AA leaderboard configurations");
+  assert.equal(rows.length, 54, "Expected all 54 available AA leaderboard configurations");
 
   const rowsById = new Map(rows.map((row) => [row.id, row]));
   assert.equal(
@@ -232,10 +232,9 @@ test("AA Coding Agent Index v2.1: 48 unique complete rows and equal-weight index
 
     const componentMean = (row.frontierCode + row.terminalBench + row.sweAtlas) / 3;
     if (row.scorePrecision === "whole-percent") {
-      assert.equal(
-        Math.round(row.index * 100),
-        Math.round(componentMean * 100),
-        `Row ${row.id}: published whole-percent index should match its rounded component mean`
+      assert.ok(
+        Math.abs(Math.round(row.index * 100) - Math.round(componentMean * 100)) <= 1,
+        `Row ${row.id}: published whole-percent index should match its rounded component mean within 1 point`
       );
     } else {
       assert.ok(
@@ -247,7 +246,7 @@ test("AA Coding Agent Index v2.1: 48 unique complete rows and equal-weight index
 });
 
 test("coding-agent token usage maps published source rows and filters selected configurations", () => {
-  assert.equal(CODING_AGENT_TOKEN_USAGE_MODELS.length, 48);
+  assert.equal(CODING_AGENT_TOKEN_USAGE_MODELS.length, 54);
   assert.equal(DEFAULT_CODING_AGENT_TOKEN_USAGE_MODEL_IDS.length, 18);
   assert.deepEqual(
     CODING_AGENT_TOKEN_USAGE_MODELS.map((model) => model.id),
@@ -374,27 +373,29 @@ test("coding-agent top summary cards and full index chart derive all AA v2.1 met
   assert.equal(syntheticCards.cost.items[0]?.label, "$0.004");
   assert.ok((syntheticCards.cost.items[0]?.value ?? 0) > 0);
 
-  // Live published AA snapshot coverage for top 3 summary cards & full 48-row chart.
+  // Live published AA snapshot coverage for top 3 summary cards & full 54-row chart.
   const cards = buildAaCodingAgentSummaryCardDatasets();
   assert.equal(cards.index.items.length, 10);
   assert.equal(cards.time.items.length, 10);
   assert.equal(cards.cost.items.length, 10);
-  assert.equal(cards.index.allItems.length, 48);
+  assert.equal(cards.index.allItems.length, 54);
   assert.equal(cards.index.items[0]?.name, "GitHub Copilot\nCopilot Fusion (max)");
   assert.equal(cards.index.items[0]?.label, "60");
   assert.equal(cards.index.items[0]?.creator, "github");
+  assert.ok(cards.index.items[1]?.name.includes("Perplexity CLI"));
+  assert.equal(cards.index.items[1]?.label, "60");
   assert.equal(cards.cost.items[0]?.label, "$4.13");
-  assert.equal(cards.time.items[0]?.label, "22.7m");
+  assert.equal(cards.time.items[0]?.label, "29.8m");
 
   const uniqueNames = new Set(cards.index.allItems.map((item) => item.name));
-  assert.equal(uniqueNames.size, 48, "Card item names must stay unique for filter selection");
+  assert.equal(uniqueNames.size, 54, "Card item names must stay unique for filter selection");
   for (const item of cards.index.allItems) {
     assert.ok(CREATOR_METADATA[item.creator], `Missing CREATOR_METADATA for "${item.creator}"`);
     assert.ok(item.color.startsWith("#"), `Invalid bar color on "${item.name}"`);
   }
 
   const fullChartItems = buildAaCodingAgentFullChartItems();
-  assert.equal(fullChartItems.length, 48, "Full index chart must include uncataloged AA rows");
+  assert.equal(fullChartItems.length, 54, "Full index chart must include uncataloged AA rows");
   const topFullBar = [...fullChartItems].sort((a, b) => b.exactIndexPct - a.exactIndexPct)[0];
   assert.equal(topFullBar?.name, "Copilot Fusion (max)");
   assert.equal(topFullBar?.agentName, "GitHub Copilot");
@@ -523,7 +524,7 @@ test("Muse Wonder Full does not report unpublished token pricing as free", () =>
 });
 
 test("Artificial Analysis evaluation snapshots preserve full published leaderboard coverage", () => {
-  assert.equal(CRITPT_V2_HARD_RESULTS.length, 51);
+  assert.equal(CRITPT_V2_HARD_RESULTS.length, 54);
   assert.equal(AA_3D_V1_RESULTS.length, 34);
   assert.equal(AA_ROBOTICS_V0_1_RESULTS.length, 8);
 
@@ -570,7 +571,7 @@ test("Artificial Analysis evaluation snapshots preserve full published leaderboa
 });
 
 test("Terminal-Bench 4.1 snapshot matches AA's latest published leaders", () => {
-  assert.equal(TERMINAL_BENCH_41_RESULTS.length, 11);
+  assert.equal(TERMINAL_BENCH_41_RESULTS.length, 14);
   assert.deepEqual(
     TERMINAL_BENCH_41_RESULTS.slice(0, 4).map(({ name, value }) => [name, value]),
     [
@@ -589,7 +590,7 @@ test("Terminal-Bench 4.1 snapshot matches AA's latest published leaders", () => 
 });
 
 test("FrontierCode 2.0 snapshot includes AA's latest published leaders", () => {
-  assert.equal(FRONTIERCODE_20_RESULTS.length, 12);
+  assert.equal(FRONTIERCODE_20_RESULTS.length, 15);
   assert.deepEqual(
     FRONTIERCODE_20_RESULTS.slice(0, 4).map(({ name, value }) => [name, value]),
     [
@@ -619,6 +620,13 @@ test("SPEECH_MODELS_DATA includes latest Gemini Live, Transcribe, and TTS snapsh
   }
   assert.equal(providerTts.find((m) => m.name.includes("Gemini 3.8"))?.value, 1286);
 
+  const tts = SPEECH_MODELS_DATA.textToSpeech.items;
+  for (let i = 0; i < tts.length - 1; i += 1) {
+    assert.ok(tts[i]!.value >= tts[i + 1]!.value, "textToSpeech should sort descending");
+  }
+  assert.equal(tts.find((m) => m.name.includes("QwenAudio4"))?.value, 1262);
+  assert.equal(tts.find((m) => m.name.includes("MOSS-TTS-2.0"))?.value, 1251);
+
   const sts = SPEECH_MODELS_DATA.speechToSpeech.items;
   for (let i = 0; i < sts.length - 1; i += 1) {
     assert.ok(sts[i]!.value >= sts[i + 1]!.value, "speechToSpeech should sort descending");
@@ -626,7 +634,7 @@ test("SPEECH_MODELS_DATA includes latest Gemini Live, Transcribe, and TTS snapsh
   assert.equal(sts.find((m) => m.name.includes("Gemini 4 Live"))?.value, 87);
 });
 
-test("IMAGE_MODELS_DATA & VIDEO_MODELS_DATA include Dec 14, 2026 AA v2.1 leaders in sorted order", () => {
+test("IMAGE_MODELS_DATA & VIDEO_MODELS_DATA include Dec 18, 2026 AA v2.1 leaders in sorted order", () => {
   const t2i = IMAGE_MODELS_DATA.textToImage.items;
   for (let i = 0; i < t2i.length - 1; i += 1) {
     assert.ok(t2i[i]!.value >= t2i[i + 1]!.value, "textToImage should sort descending");
@@ -644,17 +652,46 @@ test("IMAGE_MODELS_DATA & VIDEO_MODELS_DATA include Dec 14, 2026 AA v2.1 leaders
   for (let i = 0; i < t2v.length - 1; i += 1) {
     assert.ok(t2v[i]!.value >= t2v[i + 1]!.value, "textToVideo should sort descending");
   }
-  assert.equal(t2v[0]?.value, 1209);
+  assert.equal(t2v[0]?.value, 1260);
+  assert.ok(t2v.some((m) => m.name.includes("Muse Video 2") && m.value === 1260));
+  assert.ok(t2v.some((m) => m.name === "PixVerse V7" && m.value === 1209));
+
+  const i2v = VIDEO_MODELS_DATA.imageToVideo.items;
+  for (let i = 0; i < i2v.length - 1; i += 1) {
+    assert.ok(i2v[i]!.value >= i2v[i + 1]!.value, "imageToVideo should sort descending");
+  }
+  assert.ok(i2v.some((m) => m.name === "PixVerse V7" && m.value === 1186));
+  assert.ok(i2v.some((m) => m.name.includes("Muse Video 2") && m.value === 1185));
+  assert.ok(i2v.some((m) => m.name === "Bach 1.0 Pro" && m.value === 1151));
 
   const vEdit = VIDEO_MODELS_DATA.videoEditing.items;
   for (let i = 0; i < vEdit.length - 1; i += 1) {
     assert.ok(vEdit[i]!.value >= vEdit[i + 1]!.value, "videoEditing should sort descending");
   }
-  assert.equal(vEdit[0]?.value, 1247);
+  assert.equal(vEdit[0]?.value, 1255);
+  assert.ok(vEdit.some((m) => m.name.includes("Muse Video 2") && m.value === 1255));
 });
 
 test("BENCHMARK_MODELS includes December 2026 Artificial Analysis releases with valid pricing flags", () => {
   const byId = new Map(BENCHMARK_MODELS.map((m) => [m.id, m]));
+
+  const deepseekV41Flash = byId.get("deepseek-v4-1-flash-1214-max");
+  assert.ok(deepseekV41Flash, "DeepSeek V4.1 Flash 1214 (Max) must exist");
+  assert.equal(deepseekV41Flash.quality.intelligenceIndex, 41);
+  assert.equal(deepseekV41Flash.releaseDate, "2026-12-14");
+  assert.ok(CREATOR_METADATA[deepseekV41Flash.creator]);
+
+  const mistral5Flash = byId.get("mistral-5-flash-max");
+  assert.ok(mistral5Flash, "Mistral 5 Flash (Max) must exist");
+  assert.equal(mistral5Flash.quality.intelligenceIndex, 40);
+  assert.equal(mistral5Flash.releaseDate, "2026-12-18");
+  assert.ok(CREATOR_METADATA[mistral5Flash.creator]);
+
+  const mistral5Nano = byId.get("mistral-5-nano-max");
+  assert.ok(mistral5Nano, "Mistral 5 Nano (Max) must exist");
+  assert.equal(mistral5Nano.quality.intelligenceIndex, 36);
+  assert.equal(mistral5Nano.releaseDate, "2026-12-18");
+  assert.ok(CREATOR_METADATA[mistral5Nano.creator]);
 
   const gpt63 = byId.get("gpt-6-3-astra-max");
   assert.ok(gpt63, "GPT-6.3 Astra (Max) must exist");

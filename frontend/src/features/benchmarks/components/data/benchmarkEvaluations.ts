@@ -264,6 +264,27 @@ export const CRITPT_V2_HARD_RESULTS: readonly EvaluationResult[] = [
     modelId: "qwen3-8-max-0902",
   },
   {
+    id: "mistral-5-flash-max",
+    name: "Mistral 5 Flash (Max)",
+    creator: "mistral",
+    value: 53.5,
+    modelId: "mistral-5-flash-max",
+  },
+  {
+    id: "deepseek-v4-1-flash-1214-max",
+    name: "DeepSeek V4.1 Flash 1214 (Max)",
+    creator: "deepseek",
+    value: 42.0,
+    modelId: "deepseek-v4-1-flash-1214-max",
+  },
+  {
+    id: "mistral-5-nano-max",
+    name: "Mistral 5 Nano (Max)",
+    creator: "mistral",
+    value: 40.0,
+    modelId: "mistral-5-nano-max",
+  },
+  {
     id: "deepseek-v4-1-flash-1017",
     name: "DeepSeek V4.1 Flash 1017 (max)",
     creator: "deepseek",
@@ -638,6 +659,13 @@ export const TERMINAL_BENCH_41_RESULTS: readonly EvaluationResult[] = [
     modelId: "muse-ember-1-1-max",
   },
   {
+    id: "deepseek-v4-1-flash-1214-max-terminal-bench-41",
+    name: "DeepSeek V4.1 Flash 1214 (Max)",
+    creator: "deepseek",
+    value: 53.0,
+    modelId: "deepseek-v4-1-flash-1214-max",
+  },
+  {
     id: "glm-5-4-max-terminal-bench-41",
     name: "GLM-5.4 (max)",
     creator: "zai",
@@ -645,11 +673,25 @@ export const TERMINAL_BENCH_41_RESULTS: readonly EvaluationResult[] = [
     modelId: "glm-5-4-max",
   },
   {
+    id: "mistral-5-flash-max-terminal-bench-41",
+    name: "Mistral 5 Flash (Max)",
+    creator: "mistral",
+    value: 44.4,
+    modelId: "mistral-5-flash-max",
+  },
+  {
     id: "muse-ember-max-terminal-bench-41",
     name: "Muse Ember (max)",
     creator: "meta",
     value: 41.9,
     modelId: "muse-ember-max",
+  },
+  {
+    id: "mistral-5-nano-max-terminal-bench-41",
+    name: "Mistral 5 Nano (Max)",
+    creator: "mistral",
+    value: 32.8,
+    modelId: "mistral-5-nano-max",
   },
 ];
 
@@ -724,6 +766,13 @@ export const FRONTIERCODE_20_RESULTS: readonly EvaluationResult[] = [
     modelId: "muse-ember-1-1-max",
   },
   {
+    id: "deepseek-v4-1-flash-1214-max-frontiercode-20",
+    name: "DeepSeek V4.1 Flash 1214 (Max)",
+    creator: "deepseek",
+    value: 28.4,
+    modelId: "deepseek-v4-1-flash-1214-max",
+  },
+  {
     id: "glm-5-4-max-frontiercode-20",
     name: "GLM-5.4 (max)",
     creator: "zai",
@@ -731,11 +780,25 @@ export const FRONTIERCODE_20_RESULTS: readonly EvaluationResult[] = [
     modelId: "glm-5-4-max",
   },
   {
+    id: "mistral-5-nano-max-frontiercode-20",
+    name: "Mistral 5 Nano (Max)",
+    creator: "mistral",
+    value: 28.2,
+    modelId: "mistral-5-nano-max",
+  },
+  {
     id: "muse-ember-max-frontiercode-20",
     name: "Muse Ember (max)",
     creator: "meta",
     value: 27.0,
     modelId: "muse-ember-max",
+  },
+  {
+    id: "mistral-5-flash-max-frontiercode-20",
+    name: "Mistral 5 Flash (Max)",
+    creator: "mistral",
+    value: 24.9,
+    modelId: "mistral-5-flash-max",
   },
 ];
 

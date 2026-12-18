@@ -81,6 +81,9 @@ export const CREATOR_BRAND_COLORS: Record<string, string> = {
   heygen: "#06B6D4",
   assemblyai: "#3B82F6",
   deepgram: "#4C1D95",
+  pixverse: "#DC2626",
+  bach: "#6366F1",
+  openmoss: "#6366F1",
 };
 
 /**
@@ -166,6 +169,9 @@ export const CREATOR_DISPLAY_NAMES: Record<string, string> = {
   heygen: "HeyGen",
   assemblyai: "AssemblyAI",
   deepgram: "Deepgram",
+  pixverse: "PixVerse",
+  bach: "Bach",
+  openmoss: "OpenMOSS",
 };
 
 /**

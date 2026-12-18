@@ -672,7 +672,7 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
               </button>
               {isMetricInfoOpen && (
                 <p className="text-[12.5px] text-neutral-500 leading-relaxed mt-3 animate-in fade-in duration-150">
-                  All tabs report the Artificial Analysis Coding Agent Index v2.1 (Dec 14, 2026) and
+                  All tabs report the Artificial Analysis Coding Agent Index v2.1 (Dec 18, 2026) and
                   its three equal-weight component benchmarks: FrontierCode-AA 2.0, Terminal-Bench
                   4.1, and SWE-Atlas-QnA-AA. Each component averages pass@1 across three attempts
                   per task.

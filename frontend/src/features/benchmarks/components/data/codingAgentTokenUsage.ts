@@ -58,6 +58,9 @@ export const catalogIdsForArtificialAnalysisRow = (
   if (agent === "Devin Fusion CLI") {
     return resolveCodingAgentToModelIds("devin-fusion-opus-luna");
   }
+  if (agent === "Perplexity CLI") {
+    return ["gemini-4-carbon-high", "claude-opus-5-5-max-with-fallback"];
+  }
 
   const normalizedConfiguration = normalizedModelName(configuration);
   const exactMatches = BENCHMARK_MODELS.filter(
@@ -93,6 +96,17 @@ const AGENT_BRANDING_FALLBACKS: Record<
   { creatorName: string; modelColor: string; providerDisplay?: string }
 > = {
   "GitHub Copilot": { creatorName: "GitHub", modelColor: "#181717", providerDisplay: "[GitHub]" },
+  "Perplexity CLI": {
+    creatorName: "Perplexity",
+    modelColor: "#1B818E",
+    providerDisplay: "[Perplexity]",
+  },
+  DSH: { creatorName: "DeepSeek", modelColor: "#2243E6", providerDisplay: "(DeepSeek)" },
+  "Mistral Vibe": {
+    creatorName: "Mistral AI",
+    modelColor: "#F32E02",
+    providerDisplay: "(Mistral)",
+  },
   ZCode: { creatorName: "Z AI", modelColor: "#1C7FF8", providerDisplay: "(Z.ai)" },
 };
 
