@@ -254,6 +254,14 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
     readSavedChapterModel(userId, hasKey)
   );
   const [selectedEffort, setSelectedEffort] = useState<EffortLevel>("Medium");
+  const [composerDraftPrompt, setComposerDraftPrompt] = useState("");
+  const [composerDraftNonce, setComposerDraftNonce] = useState(0);
+  const [composerQuotes, setComposerQuotes] = useState<
+    Array<{ id: string; text: string; note?: string }>
+  >([]);
+  const [revertUndoByThread, setRevertUndoByThread] = useState<
+    Record<string, Array<{ messages: ChapterChatMessage[]; prompt: string }>>
+  >({});
   useEffect(() => {
     setSelectedModel(readSavedChapterModel(userId, hasKey));
   }, [hasKey, userId]);
@@ -1140,6 +1148,99 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
     void sendQuestion(retry.prompt, retry.model, retry.effort, previousMessages, retry.attachments);
   };
 
+  const revertThreadKey = `${activeThreadSlot}:${activeThread?.id ?? "default"}`;
+  const activeRevertUndoStack = revertUndoByThread[revertThreadKey] ?? [];
+
+  const handleRevertMessage = (messageId: string) => {
+    if (isSending) return;
+    const targetIndex = visibleHistory.findIndex((entry) => entry.id === messageId);
+    if (targetIndex < 0) return;
+    const targetMessage = visibleHistory[targetIndex];
+    if (!targetMessage || targetMessage.role !== "user") return;
+    const priorMessages = visibleHistory.slice(0, targetIndex);
+    setRevertUndoByThread((prev) => ({
+      ...prev,
+      [revertThreadKey]: [
+        ...(prev[revertThreadKey] ?? []),
+        { messages: visibleHistory, prompt: targetMessage.content },
+      ],
+    }));
+    if (!publishHistory(userId, priorMessages)) return;
+    setComposerDraftPrompt(targetMessage.content);
+    setComposerDraftNonce((n) => n + 1);
+  };
+
+  const handleUnrevert = () => {
+    if (isSending) return;
+    const stack = revertUndoByThread[revertThreadKey] ?? [];
+    const last = stack[stack.length - 1];
+    if (!last) return;
+    if (!publishHistory(userId, last.messages)) return;
+    setRevertUndoByThread((prev) => ({
+      ...prev,
+      [revertThreadKey]: stack.slice(0, -1),
+    }));
+    setComposerDraftPrompt("");
+    setComposerDraftNonce((n) => n + 1);
+  };
+
+  const handleRegenerateMessage = (messageId: string) => {
+    if (isSending) return;
+    const index = visibleHistory.findIndex((entry) => entry.id === messageId);
+    if (index < 0) return;
+    const userIndex = visibleHistory
+      .slice(0, index)
+      .map((entry, entryIndex) => ({ entry, entryIndex }))
+      .reverse()
+      .find(({ entry }) => entry.role === "user")?.entryIndex;
+    if (userIndex === undefined) return;
+    const userEntry = visibleHistory[userIndex];
+    if (!userEntry) return;
+    const previousMessages = visibleHistory.slice(0, userIndex);
+    if (!publishHistory(userId, previousMessages)) return;
+    const modelToUse = userEntry.model ?? selectedModel;
+    const effortToUse = userEntry.effort ?? selectedEffort;
+    void sendQuestion(userEntry.content, modelToUse, effortToUse, previousMessages, userEntry.attachments);
+  };
+
+  const handleForkFromMessage = (messageId: string) => {
+    if (!historyStorageReady || isSending) return;
+    const index = visibleHistory.findIndex((entry) => entry.id === messageId);
+    if (index < 0) return;
+    const forkedMessages = visibleHistory.slice(0, index + 1);
+    const created = addChapterChatThread(
+      activeThreadCollection ?? createChapterChatThreadCollection(visibleHistory)
+    );
+    const populated = updateChapterChatThreadMessages(
+      created,
+      created.activeThreadId,
+      forkedMessages
+    );
+    setThreadCollections((current) => ({ ...current, [activeThreadSlot]: populated }));
+    const newActive = activeChapterChatThread(populated);
+    if (newActive) {
+      currentOnHistoryChange(newActive.messages);
+    }
+  };
+
+  const handleMessageFeedback = (messageId: string, rating: "up" | "down" | null) => {
+    const nextHistory = visibleHistory.map((entry) =>
+      entry.id === messageId
+        ? { ...entry, ...(rating ? { feedback: rating } : { feedback: undefined }) }
+        : entry
+    );
+    publishHistory(userId, nextHistory);
+  };
+
+  const handleContinueFromSelection = (text: string) => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    setComposerQuotes((prev) => [
+      ...prev,
+      { id: crypto.randomUUID(), text: trimmed },
+    ]);
+  };
+
   const handleSaveArtifact = async (message: ChatMessage) => {
     const chapterMessage = visibleHistory.find(
       (entry) => entry.id === message.id && entry.role === "assistant"
@@ -1387,10 +1488,27 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
               }
             }}
             onEditMessage={handleEditMessage}
+            onRevertMessage={handleRevertMessage}
             onRetryMessage={handleRetryMessage}
+            onRegenerateMessage={handleRegenerateMessage}
+            onForkFromMessage={handleForkFromMessage}
+            onMessageFeedback={handleMessageFeedback}
+            onContinueFromSelection={(text) => handleContinueFromSelection(text)}
             onSaveArtifact={handleSaveArtifact}
             renderMessageSupplement={renderChapterMessageSupplement}
           />
+        )}
+        {activeRevertUndoStack.length > 0 && !isSending && (
+          <div className="mx-5 mb-2 flex items-center justify-between gap-2 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#f7f8fa)] px-3.5 py-2 text-xs text-[var(--text-weak,#52525b)]">
+            <span>Turn reverted to draft.</span>
+            <button
+              type="button"
+              onClick={handleUnrevert}
+              className="cursor-pointer rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-inset,#eef0f4)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:border-[var(--accent-brand,#3794ff)]"
+            >
+              Unrevert
+            </button>
+          </div>
         )}
         {sourceError && visibleHistory.length > 0 && (
           <p
@@ -1412,13 +1530,35 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
 
       <div className="relative z-10 shrink-0 border-t border-neutral-100 bg-white/90 px-3 pt-3 pb-4 sm:px-5">
         <ChatInput
+          draftScopeId={revertThreadKey}
+          quotes={composerQuotes}
+          onRemoveQuote={(quoteId) =>
+            setComposerQuotes((prev) => prev.filter((item) => item.id !== quoteId))
+          }
+          onUpdateQuoteNote={(quoteId, note) =>
+            setComposerQuotes((prev) =>
+              prev.map((item) => (item.id === quoteId ? { ...item, note } : item))
+            )
+          }
           onSendMessage={(message, model, effort, files) => {
             const hasImage = Boolean(files?.some((file) => file.base64Data));
             if (hasImage && !getModelMeta(model).inputModalities?.includes("image")) {
               setAttachmentError("Choose a vision-capable model to include image attachments.");
               return false;
             }
-            void sendQuestion(message, model, effort ?? selectedEffort, visibleHistory, files);
+            setRevertUndoByThread((prev) => {
+              if (!prev[revertThreadKey]) return prev;
+              const next = { ...prev };
+              delete next[revertThreadKey];
+              return next;
+            });
+            const quotePrefix = composerQuotes
+              .map((q) => (q.note?.trim() ? `> ${q.text}\n(${q.note.trim()})` : `> ${q.text}`))
+              .join("\n\n");
+            const fullQuestion = quotePrefix ? `${quotePrefix}\n\n${message}` : message;
+            setComposerQuotes([]);
+            setComposerDraftPrompt("");
+            void sendQuestion(fullQuestion, model, effort ?? selectedEffort, visibleHistory, files);
           }}
           isThinking={isSending}
           isSendDisabled={!source || isSending}
@@ -1440,6 +1580,9 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
           selectedModel={selectedModel}
           selectedEffort={selectedEffort}
           onChangeEffort={setSelectedEffort}
+          initialText={composerDraftPrompt}
+          initialTextNonce={composerDraftNonce}
+          onOpenCustomizeTab={() => onOpenProviders()}
           onChangeModel={(model) => {
             setSelectedModel(model);
             try {
