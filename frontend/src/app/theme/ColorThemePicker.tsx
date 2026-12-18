@@ -6,7 +6,7 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import { RotateCcw, Settings, X } from "lucide-react";
+import { RotateCcw, X } from "lucide-react";
 import {
   COLOR_THEMES,
   PICKER_ROW_HEIGHT_PX,
@@ -191,7 +191,6 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
 
   const listboxRef = useRef<HTMLDivElement | null>(null);
   const optionRefs = useRef<Map<string, HTMLDivElement>>(new Map());
-  const gearRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const typeaheadBufferRef = useRef("");
   const typeaheadTimerRef = useRef<number | null>(null);
 
@@ -226,11 +225,11 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
       isVirtualized
         ? computeVirtualWindow(visibleThemes.length, scrollTop)
         : {
-            startIndex: 0,
-            endIndex: visibleThemes.length,
-            totalHeight: visibleThemes.length * PICKER_ROW_HEIGHT_PX,
-            offsetTop: 0,
-          },
+          startIndex: 0,
+          endIndex: visibleThemes.length,
+          totalHeight: visibleThemes.length * PICKER_ROW_HEIGHT_PX,
+          offsetTop: 0,
+        },
     [isVirtualized, visibleThemes.length, scrollTop]
   );
 
@@ -283,7 +282,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
     setSettingsOpenThemeId(null);
     if (returningThemeId && typeof window !== "undefined") {
       window.requestAnimationFrame(() => {
-        gearRefs.current.get(returningThemeId)?.focus();
+        optionRefs.current.get(returningThemeId)?.focus();
       });
     }
   }, [settingsOpenThemeId]);
@@ -293,12 +292,6 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         commitSelection(theme.id);
-        return;
-      }
-
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        gearRefs.current.get(theme.id)?.focus();
         return;
       }
 
@@ -369,8 +362,8 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
           onScroll={
             isVirtualized
               ? (event) => {
-                  setScrollTop(event.currentTarget.scrollTop);
-                }
+                setScrollTop(event.currentTarget.scrollTop);
+              }
               : undefined
           }
           className={
@@ -391,9 +384,9 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
               style={
                 isVirtualized
                   ? {
-                      height: `${virtualWindow.totalHeight}px`,
-                      position: "relative",
-                    }
+                    height: `${virtualWindow.totalHeight}px`,
+                    position: "relative",
+                  }
                   : undefined
               }
             >
@@ -401,8 +394,8 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                 style={
                   isVirtualized
                     ? {
-                        transform: `translateY(${virtualWindow.offsetTop}px)`,
-                      }
+                      transform: `translateY(${virtualWindow.offsetTop}px)`,
+                    }
                     : undefined
                 }
               >
@@ -435,17 +428,16 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                         commitSelection(theme.id);
                       }}
                       onKeyDown={(event) => handleOptionKeyDown(event, absoluteIndex, theme)}
-                      className={`group flex h-[48px] w-full items-center justify-between gap-3 rounded-[8px] border px-3 shadow-none select-none cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--theme-focus-ring)] ${
-                        isSelected
-                          ? "border-[var(--theme-picker-row-selected-border)] bg-[var(--theme-picker-row-selected-bg)]"
-                          : "border-transparent bg-transparent hover:bg-[var(--theme-picker-row-hover)]"
-                      }`}
+                      className={`group flex h-[48px] w-full items-center justify-between gap-3 rounded-[8px] border px-3 shadow-none select-none cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--theme-focus-ring)] ${isSelected
+                        ? "border-[var(--theme-picker-row-selected-border)] bg-[var(--theme-picker-row-selected-bg)]"
+                        : "border-transparent bg-transparent hover:bg-[var(--theme-picker-row-hover)]"
+                        }`}
                     >
                       <div className="min-w-0 flex-1 flex items-center overflow-hidden">
                         <div className="min-w-0 flex-1 flex items-baseline gap-2.5 overflow-hidden">
                           <span
                             data-testid={`color-theme-name-${theme.id}`}
-                            className={`min-w-0 shrink truncate text-[15px] font-medium leading-none ${
+                            className={`min-w-0 shrink truncate text-[14px] font-medium leading-none sm:text-[14.5px] ${
                               isSelected
                                 ? "text-[var(--theme-picker-row-selected-name)]"
                                 : "text-[var(--theme-picker-row-name)]"
@@ -456,7 +448,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                           {showDescription ? (
                             <span
                               data-testid={`color-theme-description-${theme.id}`}
-                              className={`min-w-0 shrink truncate whitespace-nowrap text-[13px] font-normal leading-none ${
+                              className={`min-w-0 shrink truncate whitespace-nowrap text-[12px] font-normal leading-none ${
                                 isSelected
                                   ? "text-[var(--theme-picker-row-selected-description)]"
                                   : "text-[var(--theme-picker-row-description)]"
@@ -468,52 +460,16 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                         </div>
                       </div>
 
-                      <div className="flex shrink-0 items-center gap-2">
-                        {theme.metaLabel ? (
+                      {theme.metaLabel ? (
+                        <div className="flex shrink-0 items-center gap-2">
                           <span
                             data-testid={`color-theme-meta-${theme.id}`}
                             className="shrink-0 whitespace-nowrap text-[12px] font-normal leading-none text-[var(--theme-picker-row-meta)]"
                           >
                             {theme.metaLabel}
                           </span>
-                        ) : null}
-                        <button
-                          ref={(node) => {
-                            if (node) {
-                              gearRefs.current.set(theme.id, node);
-                            } else {
-                              gearRefs.current.delete(theme.id);
-                            }
-                          }}
-                          type="button"
-                          aria-label={`Configure ${theme.name} settings`}
-                          aria-haspopup="dialog"
-                          aria-expanded={settingsOpenThemeId === theme.id}
-                          data-testid={`color-theme-gear-${theme.id}`}
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            setSettingsOpenThemeId((prev) => (prev === theme.id ? null : theme.id));
-                          }}
-                          onKeyDown={(event) => {
-                            if (event.key === "ArrowLeft") {
-                              event.preventDefault();
-                              event.stopPropagation();
-                              optionRefs.current.get(theme.id)?.focus();
-                            } else if (event.key === "Escape" && settingsOpenThemeId) {
-                              event.preventDefault();
-                              event.stopPropagation();
-                              closeSettingsPopover();
-                            }
-                          }}
-                          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border-0 bg-transparent hover:bg-[var(--theme-picker-gear-hover-bg)] hover:text-[var(--theme-picker-gear-hover)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--theme-focus-ring)] cursor-pointer ${
-                            isSelected
-                              ? "text-[var(--theme-picker-gear-selected)]"
-                              : "text-[var(--theme-picker-gear)]"
-                          }`}
-                        >
-                          <Settings size={16} strokeWidth={1.75} aria-hidden="true" />
-                        </button>
-                      </div>
+                        </div>
+                      ) : null}
                     </div>
                   );
                 })}
@@ -601,11 +557,10 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setColorThemeTextScale(scale)}
-                      className={`rounded-[4px] border-0 px-2 py-0.5 text-[11px] font-medium capitalize cursor-pointer transition-colors ${
-                        active
-                          ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
-                          : "bg-transparent text-[var(--text-muted)] hover:text-[var(--text-strong)]"
-                      }`}
+                      className={`rounded-[4px] border-0 px-2 py-0.5 text-[11px] font-medium capitalize cursor-pointer transition-colors ${active
+                        ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
+                        : "bg-transparent text-[var(--text-muted)] hover:text-[var(--text-strong)]"
+                        }`}
                     >
                       {scale}
                     </button>
@@ -629,11 +584,10 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                       aria-pressed={active}
                       data-testid={`theme-zoom-option-${zoom}`}
                       onClick={() => setColorThemeZoomScale(zoom)}
-                      className={`rounded-[4px] border-0 px-2 py-0.5 text-[11px] font-medium tabular-nums cursor-pointer transition-colors ${
-                        active
-                          ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
-                          : "bg-transparent text-[var(--text-muted)] hover:text-[var(--text-strong)]"
-                      }`}
+                      className={`rounded-[4px] border-0 px-2 py-0.5 text-[11px] font-medium tabular-nums cursor-pointer transition-colors ${active
+                        ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
+                        : "bg-transparent text-[var(--text-muted)] hover:text-[var(--text-strong)]"
+                        }`}
                     >
                       {zoom}%
                     </button>

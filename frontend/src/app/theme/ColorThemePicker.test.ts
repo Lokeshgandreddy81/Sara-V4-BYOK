@@ -15,7 +15,7 @@ import {
 } from "./colorTheme";
 import { ColorThemePicker } from "./ColorThemePicker";
 
-test("ColorThemePicker renders Dark Modern selected row with name, muted description, and gear button", () => {
+test("ColorThemePicker renders Dark Modern selected row with name and muted description", () => {
   const html = renderToStaticMarkup(
     React.createElement(ColorThemePicker, {
       selectedThemeId: "dark-modern",
@@ -28,8 +28,7 @@ test("ColorThemePicker renders Dark Modern selected row with name, muted descrip
   assert.match(html, /aria-selected="true"/);
   assert.match(html, />Dark Modern<\/span>/);
   assert.match(html, />Default Dark Modern<\/span>/);
-  assert.match(html, /aria-label="Configure Dark Modern settings"/);
-  assert.match(html, /data-testid="color-theme-gear-dark-modern"/);
+  assert.doesNotMatch(html, /color-theme-gear-/);
 });
 
 test("ColorThemePicker handles missing description and long theme names without breaking structure", () => {
@@ -58,7 +57,7 @@ test("ColorThemePicker handles missing description and long theme names without 
   assert.doesNotMatch(html, /data-testid="color-theme-description-dark-modern"/);
   assert.match(html, /data-testid="color-theme-description-light-modern"/);
   assert.match(html, /truncate/);
-  assert.match(html, /data-testid="color-theme-gear-dark-modern"/);
+  assert.doesNotMatch(html, /color-theme-gear-/);
 });
 
 test("ColorThemePicker virtualizes lists exceeding 30 themes and exposes accurate aria-setsize", () => {

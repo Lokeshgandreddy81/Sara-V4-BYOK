@@ -636,17 +636,13 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                     }`}
                   >
                     <span>{cat}</span>
-                    {cat === "Providers" && (
+                    {cat === "Providers" && connectedCount > 0 && (
                       <span
                         className={`text-[10px] px-1.5 py-0.2 rounded-full font-semibold ${
-                          isActive
-                            ? "bg-white/20 text-white"
-                            : connectedCount > 0
-                              ? "bg-neutral-700 text-white"
-                              : "bg-neutral-200 text-neutral-700"
+                          isActive ? "bg-white/20 text-white" : "bg-neutral-700 text-white"
                         }`}
                       >
-                        {connectedCount > 0 ? connectedCount : PROVIDER_ORDER.length}
+                        {connectedCount}
                       </span>
                     )}
                     {cat === "Plugins" && pluginsInstalledCount > 0 && (

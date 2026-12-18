@@ -1,14 +1,25 @@
 import React from "react";
 import { LoaderCircle } from "lucide-react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { SaraLogoMark } from "../../features/benchmarks/publicApi";
 import { useOnboardingStatus } from "../profile/useOnboardingStatus";
 import { useChatAuth } from "./useChatAuth";
 
 const ONBOARDING_PATH = "/onboarding";
 
 const Spinner: React.FC<{ label: string }> = ({ label }) => (
-  <div className="flex min-h-screen items-center justify-center bg-white text-neutral-400">
-    <LoaderCircle aria-label={label} className="animate-spin" size={22} />
+  <div
+    role="status"
+    aria-live="polite"
+    className="flex min-h-full w-full flex-col items-center justify-center gap-3.5 bg-[var(--surface-base,#ffffff)] px-4 text-[var(--text-muted,#737373)]"
+  >
+    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--surface-raised,#f5f5f5)] text-[var(--text-strong,#171717)] shadow-xs">
+      <SaraLogoMark size={22} color="currentColor" aria-hidden="true" />
+    </div>
+    <div className="flex items-center gap-2 text-[13px] font-medium tracking-tight text-[var(--text-weak,#525252)]">
+      <LoaderCircle aria-hidden="true" className="animate-spin opacity-70" size={14} />
+      <span>{label}</span>
+    </div>
   </div>
 );
 

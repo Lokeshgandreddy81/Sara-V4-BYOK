@@ -723,7 +723,6 @@ body,
   margin: 0;
   padding: 0;
   width: 100%;
-  max-width: 100vw;
   height: 100%;
   overflow-x: hidden;
   background-color: var(--theme-bg-canvas, #181818);
@@ -5344,14 +5343,17 @@ select:focus-visible,
   background-color: var(--surface-inset);
 }
 
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-700,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-900,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-950 {
   background-color: var(--text-strong);
   color: var(--surface-base);
 }
 
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-700.text-white,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-900.text-white,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-950.text-white,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-700 .text-white,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-900 .text-white,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-950 .text-white {
   color: var(--surface-base);
@@ -6082,6 +6084,7 @@ select:focus-visible,
     [class~="bg-zinc-800"],
     [class~="bg-zinc-900"],
     [class~="bg-zinc-950"],
+    [class~="bg-neutral-700"],
     [class~="bg-neutral-800"],
     [class~="bg-neutral-900"],
     [class~="bg-neutral-950"],
@@ -6101,6 +6104,7 @@ select:focus-visible,
     [class~="bg-zinc-800"],
     [class~="bg-zinc-900"],
     [class~="bg-zinc-950"],
+    [class~="bg-neutral-700"],
     [class~="bg-neutral-800"],
     [class~="bg-neutral-900"],
     [class~="bg-neutral-950"],

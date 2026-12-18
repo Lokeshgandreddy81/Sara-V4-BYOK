@@ -91,9 +91,13 @@ const Brand: React.FC = () => (
     <img
       src="/logos/brand-logo.png"
       alt=""
-      className="h-9 w-9 shrink-0 object-contain transition-transform group-hover:scale-105"
+      className="h-9 w-9 shrink-0 object-contain transition-transform group-hover:scale-105 [[data-color-scheme='dark']_&]:invert"
     />
-    <img src="/logos/sara.png" alt="Sara" className="h-[20px] w-auto object-contain brightness-0" />
+    <img
+      src="/logos/sara.png"
+      alt="Sara"
+      className="h-[20px] w-auto object-contain brightness-0 [[data-color-scheme='dark']_&]:invert"
+    />
   </Link>
 );
 
@@ -143,10 +147,10 @@ export const AuthPage: React.FC = () => {
   };
 
   return (
-    <main className="grid min-h-screen w-full bg-white text-neutral-900 lg:min-h-dvh lg:grid-cols-[1.08fr_0.92fr]">
+    <main className="grid min-h-full w-full bg-white text-neutral-900 lg:min-h-full lg:grid-cols-[1.08fr_0.92fr]">
       <section
         aria-label="Discover Sara"
-        className="group relative isolate flex min-h-[230px] flex-col justify-end overflow-hidden bg-neutral-950 px-7 py-8 sm:min-h-[280px] sm:px-10 sm:py-10 lg:min-h-dvh lg:px-14 lg:py-14 xl:px-20 xl:py-16"
+        className="group relative isolate flex min-h-[230px] flex-col justify-end overflow-hidden bg-neutral-950 px-7 py-8 sm:min-h-[280px] sm:px-10 sm:py-10 lg:min-h-full lg:px-14 lg:py-14 xl:px-20 xl:py-16"
       >
         <video
           aria-hidden="true"
@@ -163,14 +167,17 @@ export const AuthPage: React.FC = () => {
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/35 to-black/25"
         />
-        <div className="mx-auto w-full max-w-[520px] text-center text-white lg:my-auto lg:text-left">
+        <div
+          style={{ color: "#ffffff" }}
+          className="mx-auto w-full max-w-[520px] text-center lg:my-auto lg:text-left"
+        >
           <h2 className="m-0 max-w-[500px] text-[28px] font-normal leading-[1.08] tracking-[-0.035em] sm:text-[36px] lg:text-[42px] xl:text-[48px]">
             Learn, build, and become.
           </h2>
         </div>
       </section>
 
-      <section className="feature-rise flex min-h-[520px] items-center justify-center px-6 py-12 sm:px-10 lg:min-h-dvh lg:px-12 xl:px-16">
+      <section className="feature-rise flex min-h-[520px] items-center justify-center px-6 py-12 sm:px-10 lg:min-h-full lg:px-12 xl:px-16">
         <div className="w-full max-w-[420px] text-left">
           <div className="mb-9 flex flex-col items-start">
             <Brand />
