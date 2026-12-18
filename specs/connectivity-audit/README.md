@@ -90,6 +90,16 @@ Establish whether the shipped connector, plugin, and model-provider paths work e
 - **Constraints:** Use the existing retired-provider policy; do not change provider retirement behavior or introduce new chat routes. Preserve legacy preset values for display, but prevent new saves from using a retired provider.
 - **Definition of Done:** New provider choices omit retired providers; building a request with a retained legacy retired route returns a clear error; legacy routes are visibly marked; focused team-preset tests and root typecheck pass.
 
+### T8 — Integrate the verified audit into main
+
+- **Owner:** Coordinator
+- **Status:** `in_progress`
+- **Objective:** Fast-forward local `main` to the independently verified audit branch after confirming the fetched main has no diverging commits.
+- **Allowed write scope:** Git branch reference plus this audit record.
+- **Dependencies:** T4 final verification (`PASS_WITH_KNOWN_ISSUES`).
+- **Constraints:** Preserve the verified tree and existing untracked cache directories.
+- **Definition of Done:** Local `main` points to the audit closeout commit; the working tree has no tracked changes; the final tree matches the verified commit.
+
 ## Status
 
 Audit tasks are underway on `codex/connectivity-audit`. Existing untracked `.cache/` and `backend/.cache/` entries were present before work and are preserved.

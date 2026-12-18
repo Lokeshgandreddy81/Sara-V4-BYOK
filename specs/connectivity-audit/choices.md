@@ -44,3 +44,9 @@
 - **Decision:** Use the active-provider list for new team-preset provider choices. Preserve a retired provider on a loaded legacy preset only for display; mark it as retired and reject saving until the user selects an active provider or inherits the run provider.
 - **Rationale:** The backend already rejects GitHub Models chat routes after retirement. Team presets were a separate provider selector that could still author a custom route to that retired provider.
 - **Owner:** Coordinator, implemented by T7 provider audit worker
+
+## 2026-12-18 — Integrating the verified audit branch
+
+- **Decision:** Fast-forward local `main` to the verified audit branch after fetching `origin/main` and confirming it has no diverging commits.
+- **Rationale:** The audited branch is 12 commits ahead of the fetched main and shares the same base, so a fast-forward preserves the reviewed commit sequence and exact verified tree.
+- **Owner:** Coordinator (T8)
