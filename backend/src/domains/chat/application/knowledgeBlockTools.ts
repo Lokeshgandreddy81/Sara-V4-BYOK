@@ -108,15 +108,36 @@ function resolveRoadmapEntry(
 ): RoadmapCatalogEntry | undefined {
   const lowered = roadmapIdOrQuery.trim().toLowerCase();
   const normalized = normalizeText(roadmapIdOrQuery);
-  return (
-    catalog.find((entry) => entry.id.toLowerCase() === lowered) ??
-    catalog.find((entry) => normalizeText(entry.title) === normalized) ??
-    catalog.find(
-      (entry) =>
-        normalizeText(entry.title).includes(normalized) ||
-        normalizeText(entry.id).includes(normalized)
-    )
-  );
+  const stripped = normalized
+    .replace(/\b(roadmap|learning path|path|track|guide|developer)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const candidates = stripped && stripped !== normalized ? [normalized, stripped] : [normalized];
+
+  for (const cand of candidates) {
+    const slug = cand.replace(/\s+/g, "-");
+    const match =
+      catalog.find((entry) => entry.id.toLowerCase() === lowered || entry.id.toLowerCase() === slug) ??
+      catalog.find(
+        (entry) =>
+          entry.id.toLowerCase() === `skill-${slug}` ||
+          entry.id.toLowerCase() === `role-${slug}` ||
+          entry.id.toLowerCase() === `best-practice-${slug}`
+      ) ??
+      catalog.find((entry) => normalizeText(entry.title) === cand) ??
+      catalog.find(
+        (entry) =>
+          normalizeText(entry.title).includes(cand) || normalizeText(entry.id).includes(cand)
+      );
+    if (match) return match;
+  }
+
+  return [...catalog]
+    .sort((a, b) => normalizeText(b.title).length - normalizeText(a.title).length)
+    .find((entry) => {
+      const titleNorm = normalizeText(entry.title);
+      return titleNorm.length >= 2 && normalized.includes(titleNorm);
+    });
 }
 
 function resolveRoadmapBlock(input: Record<string, unknown>): EmbedKnowledgeBlockToolResult {
@@ -186,6 +207,23 @@ function resolveRoadmapBlock(input: Record<string, unknown>): EmbedKnowledgeBloc
         const haystack = normalizeText(`${stageContext} ${nodeTitle} ${nodeId}`);
         return tokens.every((token) => haystack.includes(token));
       });
+    }
+    if (matchedTuples.length === 1 && allNodes.length > 1) {
+      const targetTuple = matchedTuples[0]!;
+      const targetStageNorm = normalizeText(targetTuple[2] || "");
+      const sameStage = targetStageNorm
+        ? allNodes.filter((t) => normalizeText(t[2] || "") === targetStageNorm)
+        : [];
+      if (sameStage.length > 1 && sameStage.length <= 24) {
+        matchedTuples = sameStage;
+      } else {
+        const idx = allNodes.findIndex((t) => t[0] === targetTuple[0]);
+        if (idx >= 0) {
+          const start = Math.max(0, idx - 4);
+          const end = Math.min(allNodes.length, idx + 5);
+          matchedTuples = allNodes.slice(start, end);
+        }
+      }
     }
     if (matchedTuples.length === 0) {
       return {
@@ -470,7 +508,7 @@ export function formatKnowledgeBlockActivitySummary(
 export const EMBED_KNOWLEDGE_BLOCK_TOOL_DEFINITION = {
   name: EMBED_KNOWLEDGE_BLOCK_TOOL_NAME,
   description:
-    "Render an interactive curated Roadmap section/block or Benchmark board inline in chat (when compact) or in Sara's right-side workspace panel (when large or full-board). Call this when the user asks to see, pull up, bring in, or open a Roadmap block/section (e.g., Linear Algebra from Machine Learning) or a Benchmark board (Sara Analysis overview, leaderboard, coding agents, comparator, or a specific evaluation chart).",
+    "Render an interactive curated Roadmap section/block or Benchmark board inline in chat (when compact) or in Sara's right-side workspace panel (when large or full-board). Call this DIRECTLY (no prior lookup needed) whenever the user asks to show, see, pull up, bring in, open, or compare a Roadmap block/section (e.g., Linear Algebra from Machine Learning) or ANY Benchmark board/graph (Sara Analysis overview, LLM leaderboard, Coding Agents leaderboard/graphs, Model Comparator, or a specific evaluation chart).",
   input_schema: {
     type: "object",
     properties: {

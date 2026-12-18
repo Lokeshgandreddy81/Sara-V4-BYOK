@@ -1925,7 +1925,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
             onSignIn={() => void signIn()}
           />
         ) : activeCategory === "Themes" ? (
-          <div className="mx-auto mt-7 w-full max-w-7xl">
+          <div className="mx-auto mt-10 w-full max-w-7xl">
             <ColorThemePicker />
           </div>
         ) : (

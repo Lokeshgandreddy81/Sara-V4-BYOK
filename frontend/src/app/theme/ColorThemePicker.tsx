@@ -382,7 +382,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
       data-testid="color-theme-picker"
       className="w-full max-w-7xl border-0 bg-transparent p-0 text-[var(--text-strong)]"
     >
-      <div className="grid grid-cols-1 gap-6 items-start lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-1 gap-8 items-start lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-10">
         <div
           ref={listboxRef}
           role="listbox"
@@ -421,7 +421,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
               }
             >
               <div
-                className={isVirtualized ? undefined : "grid grid-cols-1 gap-1.5 sm:grid-cols-2"}
+                className={isVirtualized ? undefined : "grid grid-cols-1 gap-y-1.5 gap-x-6 sm:grid-cols-2"}
                 style={
                   isVirtualized
                     ? {

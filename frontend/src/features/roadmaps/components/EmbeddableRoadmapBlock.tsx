@@ -108,6 +108,23 @@ export function resolveEmbeddableRoadmapBlockData(
         return queryTokens.every((token) => haystack.includes(token));
       });
     }
+    if (matchedNodes.length === 1 && allNodes.length > 1) {
+      const targetNode = matchedNodes[0]!;
+      const targetStageNorm = normalizeText(targetNode.stageContext);
+      const sameStage = targetStageNorm
+        ? allNodes.filter((n) => normalizeText(n.stageContext) === targetStageNorm)
+        : [];
+      if (sameStage.length > 1 && sameStage.length <= 24) {
+        matchedNodes = sameStage;
+      } else {
+        const idx = allNodes.findIndex((n) => n.nodeId === targetNode.nodeId);
+        if (idx >= 0) {
+          const start = Math.max(0, idx - 4);
+          const end = Math.min(allNodes.length, idx + 5);
+          matchedNodes = allNodes.slice(start, end);
+        }
+      }
+    }
   } else {
     matchedNodes = allNodes;
   }

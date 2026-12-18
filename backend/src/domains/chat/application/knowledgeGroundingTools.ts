@@ -930,22 +930,36 @@ function resolveRoadmapCatalogEntry(rawIdOrName: string): RoadmapCatalogEntry | 
   const catalog = loadRoadmapCatalog();
   const lower = trimmed.toLowerCase();
   const normalized = normalizeText(trimmed);
-  const slug = normalized.replace(/\s+/g, "-");
+  const stripped = normalized
+    .replace(/\b(roadmap|learning path|path|track|guide|developer)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const candidates = stripped && stripped !== normalized ? [normalized, stripped] : [normalized];
 
-  return (
-    catalog.find((entry) => entry.id.toLowerCase() === lower) ??
-    catalog.find(
-      (entry) =>
-        entry.id.toLowerCase() === `skill-${slug}` ||
-        entry.id.toLowerCase() === `role-${slug}` ||
-        entry.id.toLowerCase() === `best-practice-${slug}`
-    ) ??
-    catalog.find((entry) => normalizeText(entry.title) === normalized) ??
-    catalog.find(
-      (entry) =>
-        normalizeText(entry.id) === normalized || normalizeText(entry.title).includes(normalized)
-    )
-  );
+  for (const cand of candidates) {
+    const slug = cand.replace(/\s+/g, "-");
+    const exact =
+      catalog.find((entry) => entry.id.toLowerCase() === lower || entry.id.toLowerCase() === slug) ??
+      catalog.find(
+        (entry) =>
+          entry.id.toLowerCase() === `skill-${slug}` ||
+          entry.id.toLowerCase() === `role-${slug}` ||
+          entry.id.toLowerCase() === `best-practice-${slug}`
+      ) ??
+      catalog.find((entry) => normalizeText(entry.title) === cand) ??
+      catalog.find(
+        (entry) =>
+          normalizeText(entry.id) === cand || normalizeText(entry.title).includes(cand)
+      );
+    if (exact) return exact;
+  }
+
+  return [...catalog]
+    .sort((a, b) => normalizeText(b.title).length - normalizeText(a.title).length)
+    .find((entry) => {
+      const titleNorm = normalizeText(entry.title);
+      return titleNorm.length >= 2 && normalized.includes(titleNorm);
+    });
 }
 
 function resolveNodeIdInRoadmap(

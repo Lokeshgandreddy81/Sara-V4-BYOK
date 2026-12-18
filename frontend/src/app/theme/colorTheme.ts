@@ -1389,12 +1389,12 @@ function saveTextScale(
 }
 
 function loadZoomScale(storage: StorageLike | null = getDefaultStorage()): ThemeZoomScale {
-  if (!storage) return "100";
+  if (!storage) return "85";
   try {
     const raw = storage.getItem(COLOR_THEME_ZOOM_SCALE_KEY);
-    return raw === "75" || raw === "85" || raw === "100" || raw === "110" ? raw : "100";
+    return raw === "75" || raw === "85" || raw === "100" || raw === "110" ? raw : "85";
   } catch {
-    return "100";
+    return "85";
   }
 }
 
@@ -1479,7 +1479,7 @@ export function applyColorThemeToDocument(
   themeId: ColorThemeId,
   settings?: PerThemeSettings,
   textScale: ThemeTextScale = currentSnapshot?.textScale ?? "default",
-  zoomScale: ThemeZoomScale = currentSnapshot?.zoomScale ?? "100",
+  zoomScale: ThemeZoomScale = currentSnapshot?.zoomScale ?? "85",
   extras?: {
     sidebarMode?: ThemeSidebarMode;
     codeSyntaxTheme?: ThemeCodeSyntaxTheme;

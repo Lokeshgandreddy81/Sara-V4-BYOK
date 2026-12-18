@@ -466,10 +466,10 @@ test("index.html pre-paint bootstrap stays in sync with every built-in theme", (
   assert.equal(lightIds.size + darkIds.size, COLOR_THEMES.length, "no stale theme entries");
 });
 
-test("zoomScale defaults to 100, persists across reload, and ignores invalid values", () => {
+test("zoomScale defaults to 85, persists across reload, and ignores invalid values", () => {
   const storage = createMemoryStorage();
   initializeColorTheme(storage);
-  assert.equal(getColorThemeSnapshot().zoomScale, "100");
+  assert.equal(getColorThemeSnapshot().zoomScale, "85");
 
   for (const zoom of ["75", "85", "110", "100"] as const) {
     setColorThemeZoomScale(zoom, storage);
@@ -482,7 +482,7 @@ test("zoomScale defaults to 100, persists across reload, and ignores invalid val
 
   storage.setItem(COLOR_THEME_ZOOM_SCALE_KEY, "999");
   initializeColorTheme(storage);
-  assert.equal(getColorThemeSnapshot().zoomScale, "100");
+  assert.equal(getColorThemeSnapshot().zoomScale, "85");
 });
 
 function relativeLuminance(hex: string): number {
