@@ -89,6 +89,16 @@ CREATE TABLE IF NOT EXISTS user_chat_preferences (
   updated_at INTEGER NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS user_profiles (
+  user_id TEXT PRIMARY KEY,
+  display_name TEXT NOT NULL DEFAULT '',
+  profession TEXT NOT NULL DEFAULT '',
+  answers TEXT NOT NULL DEFAULT '{}',
+  onboarding_completed_at INTEGER,
+  onboarding_skipped INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS team_presets (
   id TEXT PRIMARY KEY,
   user_id TEXT NOT NULL,
@@ -805,9 +815,45 @@ export function openChatDatabase(databasePath = defaultDatabasePath()): ChatData
   const database = new Database(databasePath);
   database.exec("PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000; PRAGMA secure_delete = ON;");
   if (databasePath !== ":memory:") database.exec("PRAGMA journal_mode = WAL;");
+  const hadUserProfiles = tableExists(database, "user_profiles");
   database.exec(SCHEMA);
   migrateChatDatabase(database);
+  if (!hadUserProfiles) backfillExistingUserProfiles(database);
   return database;
+}
+
+function tableExists(database: ChatDatabase, name: string): boolean {
+  return Boolean(
+    database.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?").get(name)
+  );
+}
+
+/**
+ * When `user_profiles` is first created on an existing database, mark every
+ * account already known to any table as onboarded, so only accounts created
+ * afterwards see new-user onboarding (mirrors the Postgres migration backfill).
+ */
+function backfillExistingUserProfiles(database: ChatDatabase): void {
+  const tables = (
+    database
+      .prepare(
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name <> 'user_profiles'"
+      )
+      .all() as Array<{ name: string }>
+  ).filter((table) =>
+    (database.pragma(`table_info("${table.name}")`) as Array<{ name: string }>).some(
+      (column) => column.name === "user_id"
+    )
+  );
+  if (tables.length === 0) return;
+  const now = Date.now();
+  const knownUsers = tables.map((table) => `SELECT user_id FROM "${table.name}"`).join(" UNION ");
+  database
+    .prepare(
+      `INSERT OR IGNORE INTO user_profiles (user_id, onboarding_completed_at, onboarding_skipped, updated_at)
+       SELECT user_id, ?, 1, ? FROM (${knownUsers}) WHERE user_id IS NOT NULL AND user_id <> ''`
+    )
+    .run(now, now);
 }
 
 let sharedDatabase: ChatDatabase | null = null;

@@ -37,7 +37,7 @@ import {
   withLeanVisualLearningProtocol,
   withoutVisualLearningProtocol,
 } from "./tools.service.js";
-import { loadUserCustomInstructionsSection } from "./chatPreferencesContext.js";
+import { loadUserPersonalizationSection } from "./chatPreferencesContext.js";
 import { executeSkills } from "./skillRegistry.js";
 import { getSkillRepository } from "../../skills/http/skill.controller.js";
 import {
@@ -1740,7 +1740,7 @@ async function prepareTurnExecution(
             .catch(() => [] as ReturnType<typeof selectSubagentsForCompaction>)
         : Promise.resolve([] as ReturnType<typeof selectSubagentsForCompaction>),
       resolveChatSkillsContext(payload, options),
-      loadUserCustomInstructionsSection(options?.userId),
+      loadUserPersonalizationSection(options?.userId),
       createSwarmRuntime({
         payload,
         requestParams,

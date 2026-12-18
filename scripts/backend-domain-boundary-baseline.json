@@ -179,6 +179,11 @@
       "source": "backend/src/domains/scheduled/application/scheduledTaskService.ts",
       "target": "backend/src/domains/credentials/application/connectorVault.ts",
       "reason": "Scheduled runs read the user's installed-plugin guidance from their vault, like chat turns do."
+    },
+    {
+      "source": "backend/src/domains/chat/application/chatPreferencesContext.ts",
+      "target": "backend/src/domains/profile/repositories/userProfileRepository.ts",
+      "reason": "Chat reads the onboarding profile (name, profession, goals) as untrusted prompt context; owned by the profile domain."
     }
   ]
 }

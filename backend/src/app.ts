@@ -9,6 +9,7 @@ import { healthRouter } from "./platform/health/http/health.routes.js";
 import { analyticsRouter } from "./domains/receipts/http/analytics.routes.js";
 import { pdfRouter } from "./domains/documents/http/pdf.routes.js";
 import { chatRouter } from "./domains/chat/http/chat.routes.js";
+import { profileRouter } from "./domains/profile/http/profile.routes.js";
 import { benchmarksRouter } from "./domains/benchmarks/http/benchmarks.routes.js";
 import {
   attachFeedbackUser,
@@ -122,6 +123,7 @@ export function createApp(): Express {
   app.use("/api", analyticsRouter);
   app.use("/api", pdfRouter);
   app.use("/api", chatRouter);
+  app.use("/api", profileRouter);
   app.use("/api", benchmarksRouter);
   app.use("/api", skillRouter);
   app.use("/api/scheduled-tasks", scheduledTaskRouter);

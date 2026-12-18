@@ -90,6 +90,12 @@ import {
 } from "../../customize/publicApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import {
+  clearFirstChatGreeting,
+  greetingText,
+  readFirstChatGreeting,
+  type FirstChatGreeting,
+} from "../../../app/profile/firstChatGreeting";
+import {
   applyConversationPatch,
   authenticatedChatFetch,
   branchConversationSubagent,
@@ -3894,6 +3900,20 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           ? `min(max(${effectiveAgentPreviewWidth}px, 56%), 66%)`
           : undefined;
   const isEmptyChat = currentMessages.length === 0 && !isThinking;
+  // One-time personalized home after onboarding; the standard Sara home returns after the first message.
+  const [firstChatGreeting, setFirstChatGreeting] = useState<FirstChatGreeting | null>(() =>
+    readFirstChatGreeting(currentUserId)
+  );
+  useEffect(() => {
+    setFirstChatGreeting(readFirstChatGreeting(currentUserId));
+  }, [currentUserId]);
+  useEffect(() => {
+    if (!isEmptyChat && !isTemporaryChat && firstChatGreeting) {
+      clearFirstChatGreeting(currentUserId);
+      setFirstChatGreeting(null);
+    }
+  }, [currentUserId, firstChatGreeting, isEmptyChat, isTemporaryChat]);
+  const showFirstChatGreeting = Boolean(firstChatGreeting) && !isTemporaryChat;
   const handleModelChange = useCallback(
     (model: AiModelId) => {
       setSelectedModel(model);
@@ -5718,6 +5738,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       memories, and disappear when you leave.
                     </p>
                   </div>
+                ) : showFirstChatGreeting && firstChatGreeting ? (
+                  <div className="mb-6 text-center animate-landing-hero">
+                    <h1
+                      className="m-0 font-serif text-[34px] font-normal leading-tight tracking-tight text-[var(--text-strong)] md:text-[42px]"
+                      data-testid="first-chat-greeting"
+                    >
+                      {greetingText(firstChatGreeting.name)}
+                    </h1>
+                  </div>
                 ) : (
                   <div className="mb-5 text-center animate-landing-hero">
                     <h1
@@ -5878,43 +5907,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       />
                     </>
                   )}
-                  <div className="mt-3 hidden sm:flex items-center justify-center gap-4 text-[11.5px] text-[var(--text-muted,#808080)]">
-                    <button
-                      type="button"
-                      onClick={() => setIsQuickSwitcherOpen(true)}
-                      className="inline-flex items-center gap-1.5 border-0 bg-transparent p-0 text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
-                    >
-                      <kbd className="rounded border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-raised,#fafafa)] px-1 py-0.5 font-mono text-[10px]">
-                        ⌘K
-                      </kbd>
-                      <span>Switch session</span>
-                    </button>
-                    <span className="text-[var(--border-weak,rgba(0,0,0,0.2))]">·</span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <kbd className="rounded border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-raised,#fafafa)] px-1 py-0.5 font-mono text-[10px]">
-                        /
-                      </kbd>
-                      <span>Commands</span>
-                    </span>
-                    <span className="text-[var(--border-weak,rgba(0,0,0,0.2))]">·</span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <kbd className="rounded border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-raised,#fafafa)] px-1 py-0.5 font-mono text-[10px]">
-                        @
-                      </kbd>
-                      <span>Context</span>
-                    </span>
-                    <span className="text-[var(--border-weak,rgba(0,0,0,0.2))]">·</span>
-                    <button
-                      type="button"
-                      onClick={() => setIsShortcutsOpen(true)}
-                      className="inline-flex items-center gap-1.5 border-0 bg-transparent p-0 text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
-                    >
-                      <kbd className="rounded border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-raised,#fafafa)] px-1 py-0.5 font-mono text-[10px]">
-                        ⌘/
-                      </kbd>
-                      <span>Shortcuts</span>
-                    </button>
-                  </div>
                 </div>
               </div>
             </div>

@@ -558,6 +558,37 @@ export const ChatPreferencesSchema = z.object({
   promptGenie: PromptGeniePreferencesSchema.optional(),
 });
 
+export const MAX_PROFILE_NAME_LENGTH = 80;
+export const MAX_PROFILE_PROFESSION_LENGTH = 120;
+
+export const UserProfileAnswersSchema = z
+  .record(
+    z.string().min(1).max(60),
+    z.union([z.string().max(500), z.array(z.string().max(200)).max(20)])
+  )
+  .refine((value) => Object.keys(value).length <= 30, "Too many onboarding answers");
+
+export const UserProfileSchema = z.object({
+  displayName: z.string().max(MAX_PROFILE_NAME_LENGTH),
+  profession: z.string().max(MAX_PROFILE_PROFESSION_LENGTH),
+  answers: UserProfileAnswersSchema,
+  onboardingCompletedAt: z.number().int().nonnegative().nullable(),
+  onboardingSkipped: z.boolean(),
+  /** Server-decided: true for accounts that have not finished or skipped onboarding. */
+  needsOnboarding: z.boolean(),
+});
+
+export const UpdateUserProfileRequestSchema = z
+  .object({
+    displayName: z.string().trim().max(MAX_PROFILE_NAME_LENGTH).optional(),
+    profession: z.string().trim().max(MAX_PROFILE_PROFESSION_LENGTH).optional(),
+    answers: UserProfileAnswersSchema.optional(),
+    /** Finish onboarding (also used with `skipped` when the user skips). */
+    complete: z.boolean().optional(),
+    skipped: z.boolean().optional(),
+  })
+  .strict();
+
 export const UpdateChatPreferencesRequestSchema = z
   .object({
     customInstructions: z.string().max(MAX_CUSTOM_INSTRUCTIONS_LENGTH).optional(),
@@ -1849,6 +1880,8 @@ export type SubagentPatchVerificationRecord = z.infer<typeof SubagentPatchVerifi
 export type SubagentPatchComment = z.infer<typeof SubagentPatchCommentSchema>;
 export type SubagentPatchPreviewRecord = z.infer<typeof SubagentPatchPreviewSchema>;
 export type ChatPreferences = z.infer<typeof ChatPreferencesSchema>;
+export type UserProfile = z.infer<typeof UserProfileSchema>;
+export type UpdateUserProfileRequest = z.infer<typeof UpdateUserProfileRequestSchema>;
 export type UpdateChatPreferencesRequest = z.infer<typeof UpdateChatPreferencesRequestSchema>;
 export type CreateConversationRequest = z.infer<typeof CreateConversationRequestSchema>;
 export type UpdateConversationRequest = z.infer<typeof UpdateConversationRequestSchema>;

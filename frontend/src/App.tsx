@@ -85,6 +85,9 @@ const CodingAgentsPage = lazyWithRetry(() =>
 const AuthPage = lazyWithRetry(() =>
   import("./features/auth").then(({ AuthPage }) => ({ default: AuthPage }))
 );
+const OnboardingPage = lazyWithRetry(() =>
+  import("./features/onboarding").then(({ OnboardingPage }) => ({ default: OnboardingPage }))
+);
 const AuthCallbackPage = lazyWithRetry(() =>
   import("./features/auth").then(({ AuthCallbackPage }) => ({
     default: AuthCallbackPage,
@@ -230,6 +233,14 @@ export const AppShell: React.FC = () => {
           }
         />
         <Route element={<RequireAuth />}>
+          <Route
+            path="/onboarding"
+            element={
+              <PageRoute name="Onboarding" fallback={<div className="min-h-dvh bg-white" />}>
+                <OnboardingPage />
+              </PageRoute>
+            }
+          />
           <Route
             path="/insights"
             element={

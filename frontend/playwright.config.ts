@@ -28,6 +28,7 @@ export default defineConfig({
     "frontend/e2e/prompt-genie-v2.spec.ts",
     "frontend/e2e/prompt-genie-v3.spec.ts",
     "frontend/e2e/color-theme-picker.spec.ts",
+    "frontend/e2e/onboarding.spec.ts",
     "frontend/e2e/slash-commands.spec.ts",
     "frontend/e2e/acceptance-matrix.spec.ts",
     "frontend/e2e/subagent-inline-approval.spec.ts",
