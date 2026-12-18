@@ -1,0 +1,263 @@
+import React from "react";
+import { Bug, Code2, Database, Maximize2, Minimize2, Pen, X } from "lucide-react";
+import type {
+  CodingChallengeRevealResponse,
+  CodingChallengeSubmitResponse,
+  CodingGradeResult,
+  DebugLabGradeResult,
+  DebugLabRevealResponse,
+  DebugLabSubmitResponse,
+  LabDockWorkspacePanelPayload,
+  SanitizedCodingChallenge,
+  SanitizedDebugLabChallenge,
+  SanitizedSqlChallenge,
+  SqlGradeResult,
+  SqlLabRevealResponse,
+  SqlLabSubmitResponse,
+} from "@charan-interiors/contracts";
+import { CodingChallengeSession } from "../coding-challenges/CodingChallengeSession";
+import { DebugLabSession } from "../debug-lab/DebugLabSession";
+import { SqlLabSession } from "../sql-lab/SqlLabSession";
+import { DrawingPadCard } from "../drawing-pad/DrawingPadCard";
+import type { DrawingCanvasSnapshot } from "../drawing-pad/drawingState";
+import type { DrawingReference } from "../../state/drawingSubmission";
+
+export interface DockedCodingSessionBinding {
+  challenge: SanitizedCodingChallenge;
+  grade?: CodingGradeResult | null | undefined;
+  onSubmit: (challengeId: string, code: string) => Promise<CodingChallengeSubmitResponse>;
+  onReveal: (challengeId: string) => Promise<CodingChallengeRevealResponse>;
+  onGraded: (challenge: SanitizedCodingChallenge, code: string) => void;
+}
+
+export interface DockedDebugSessionBinding {
+  challenge: SanitizedDebugLabChallenge;
+  grade?: DebugLabGradeResult | null | undefined;
+  onSubmit: (
+    challengeId: string,
+    code: string,
+    hypothesis?: string
+  ) => Promise<DebugLabSubmitResponse>;
+  onReveal: (challengeId: string) => Promise<DebugLabRevealResponse>;
+  onGraded: (challenge: SanitizedDebugLabChallenge, code: string) => void;
+}
+
+export interface DockedSqlSessionBinding {
+  challenge: SanitizedSqlChallenge;
+  grade?: SqlGradeResult | null | undefined;
+  onSubmit: (challengeId: string, sql: string) => Promise<SqlLabSubmitResponse>;
+  onReveal: (challengeId: string) => Promise<SqlLabRevealResponse>;
+  onGraded: (challenge: SanitizedSqlChallenge, sql: string) => void;
+}
+
+export interface DockedDrawSessionBinding {
+  state: DrawingCanvasSnapshot;
+  onStateChange: (next: DrawingCanvasSnapshot) => void;
+  reference: DrawingReference | null;
+}
+
+export interface DockedLabPanelProps {
+  payload: LabDockWorkspacePanelPayload;
+  isDocked?: boolean | undefined;
+  onToggleDock?: (() => void) | undefined;
+  onClose?: (() => void) | undefined;
+  coding?: DockedCodingSessionBinding | null | undefined;
+  debug?: DockedDebugSessionBinding | null | undefined;
+  sql?: DockedSqlSessionBinding | null | undefined;
+  draw?: DockedDrawSessionBinding | null | undefined;
+}
+
+const MODE_LABELS: Record<LabDockWorkspacePanelPayload["mode"], string> = {
+  coding: "Coding IDE",
+  debug: "Debug Lab",
+  sql: "SQL Lab",
+  draw: "Drawing Pad",
+};
+
+function renderModeIcon(mode: LabDockWorkspacePanelPayload["mode"]): React.ReactNode {
+  switch (mode) {
+    case "coding":
+      return <Code2 size={14} strokeWidth={1.85} aria-hidden="true" />;
+    case "debug":
+      return <Bug size={14} strokeWidth={1.85} aria-hidden="true" />;
+    case "sql":
+      return <Database size={14} strokeWidth={1.85} aria-hidden="true" />;
+    case "draw":
+      return <Pen size={14} strokeWidth={1.85} aria-hidden="true" />;
+  }
+}
+
+/**
+ * Full-height right-side workspace host for interactive `/coding`, `/debug`,
+ * `/sql`, and `/draw` labs so learners can work beside the conversation.
+ */
+export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
+  payload,
+  isDocked = true,
+  onToggleDock,
+  onClose,
+  coding,
+  debug,
+  sql,
+  draw,
+}) => {
+  const modeLabel = MODE_LABELS[payload.mode];
+  const heading =
+    payload.title ||
+    (payload.mode === "coding" && coding?.challenge.title) ||
+    (payload.mode === "debug" && debug?.challenge.title) ||
+    (payload.mode === "sql" && sql?.challenge.title) ||
+    modeLabel;
+
+  const renderBody = (): React.ReactNode => {
+    if (payload.mode === "coding") {
+      if (!coding) {
+        return (
+          <div
+            data-testid="docked-lab-empty"
+            className="rounded-xl border border-dashed border-[var(--border-weak,rgba(0,0,0,0.14))] p-6 text-center text-[13px] text-[var(--text-muted,#737373)]"
+          >
+            Coding challenge <span className="font-mono">{payload.targetId}</span> is not active in
+            this thread yet.
+          </div>
+        );
+      }
+      return (
+        <CodingChallengeSession
+          key={coding.challenge.id}
+          challenge={coding.challenge}
+          grade={coding.grade ?? null}
+          onSubmit={coding.onSubmit}
+          onReveal={coding.onReveal}
+          onGraded={coding.onGraded}
+        />
+      );
+    }
+
+    if (payload.mode === "debug") {
+      if (!debug) {
+        return (
+          <div
+            data-testid="docked-lab-empty"
+            className="rounded-xl border border-dashed border-[var(--border-weak,rgba(0,0,0,0.14))] p-6 text-center text-[13px] text-[var(--text-muted,#737373)]"
+          >
+            Debug lab <span className="font-mono">{payload.targetId}</span> is not active in this
+            thread yet.
+          </div>
+        );
+      }
+      return (
+        <DebugLabSession
+          key={debug.challenge.id}
+          challenge={debug.challenge}
+          grade={debug.grade ?? null}
+          onSubmit={debug.onSubmit}
+          onReveal={debug.onReveal}
+          onGraded={debug.onGraded}
+        />
+      );
+    }
+
+    if (payload.mode === "sql") {
+      if (!sql) {
+        return (
+          <div
+            data-testid="docked-lab-empty"
+            className="rounded-xl border border-dashed border-[var(--border-weak,rgba(0,0,0,0.14))] p-6 text-center text-[13px] text-[var(--text-muted,#737373)]"
+          >
+            SQL lab <span className="font-mono">{payload.targetId}</span> is not active in this
+            thread yet.
+          </div>
+        );
+      }
+      return (
+        <SqlLabSession
+          key={sql.challenge.id}
+          challenge={sql.challenge}
+          grade={sql.grade ?? null}
+          onSubmit={sql.onSubmit}
+          onReveal={sql.onReveal}
+          onGraded={sql.onGraded}
+        />
+      );
+    }
+
+    if (!draw) {
+      return (
+        <div
+          data-testid="docked-lab-empty"
+          className="rounded-xl border border-dashed border-[var(--border-weak,rgba(0,0,0,0.14))] p-6 text-center text-[13px] text-[var(--text-muted,#737373)]"
+        >
+          Drawing pad is not active in this thread yet.
+        </div>
+      );
+    }
+
+    return (
+      <DrawingPadCard
+        title="Your working"
+        prompt="Sketch diagrams, derivations, or architectures. Your canvas attaches to the next message."
+        state={draw.state}
+        onStateChange={draw.onStateChange}
+        reference={draw.reference}
+      />
+    );
+  };
+
+  return (
+    <section
+      data-testid="docked-lab-panel"
+      data-lab-mode={payload.mode}
+      data-target-id={payload.targetId}
+      className="flex h-full min-h-0 flex-col bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)]"
+    >
+      <header className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.1))] px-4 py-3">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)]">
+            {renderModeIcon(payload.mode)}
+            <span>{modeLabel}</span>
+          </span>
+          <h2 className="m-0 truncate font-serif text-[16px] font-medium text-[var(--text-strong,#161616)]">
+            {heading}
+          </h2>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-1.5">
+          {onToggleDock && (
+            <button
+              type="button"
+              data-testid="docked-lab-toggle"
+              onClick={onToggleDock}
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-inset,#ededed)]"
+            >
+              {isDocked ? (
+                <>
+                  <Maximize2 size={11} aria-hidden="true" />
+                  <span>Pop out</span>
+                </>
+              ) : (
+                <>
+                  <Minimize2 size={11} aria-hidden="true" />
+                  <span>Dock right</span>
+                </>
+              )}
+            </button>
+          )}
+          {onClose && (
+            <button
+              type="button"
+              aria-label="Close lab panel"
+              data-testid="docked-lab-close"
+              onClick={onClose}
+              className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-[var(--text-muted,#737373)] transition-colors hover:bg-[var(--surface-raised,#f5f5f5)] hover:text-[var(--text-strong,#161616)]"
+            >
+              <X size={15} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      </header>
+
+      <div className="min-h-0 flex-1 overflow-y-auto p-4">{renderBody()}</div>
+    </section>
+  );
+};
