@@ -46,6 +46,9 @@ export type ComposerSlashCommandId =
   | "diagnose"
   | "flashcards"
   | "coding"
+  | "debug"
+  | "teachback"
+  | "sql"
   | "notes"
   | "draw"
   | "side"
@@ -514,6 +517,27 @@ export function buildSlashCommands(options: BuildSlashCommandsOptions): Composer
       label: "coding",
       description: "Start an interactive coding challenge with sandboxed tests.",
       keywords: ["code", "challenge", "algorithm", "kata", "sandbox", "tests"],
+    },
+    {
+      id: "debug",
+      command: "/debug",
+      label: "debug",
+      description: "Hunt down and patch a realistic bug against hidden regression tests.",
+      keywords: ["bug", "debug", "fix", "patch", "regression", "troubleshoot"],
+    },
+    {
+      id: "teachback",
+      command: "/teachback",
+      label: "teachback",
+      description: "Teach a concept to a curious junior engineer and earn a mastery verdict.",
+      keywords: ["feynman", "explain", "teach", "mastery", "rubric", "misconception"],
+    },
+    {
+      id: "sql",
+      command: "/sql",
+      label: "sql",
+      description: "Solve an interactive SQL query challenge against a sandboxed database.",
+      keywords: ["sql", "query", "database", "sqlite", "select", "data"],
     },
     {
       id: "notes",

@@ -4,10 +4,13 @@ import type {
   ChatProgressTask,
   ChatSwarmState,
   CodingChallengeMetadata,
+  DebugLabMetadata,
   DrawingPadMetadata,
   FlashcardsMetadata,
   SessionNotesMetadata,
   SideChatMetadata,
+  SqlLabMetadata,
+  TeachbackMetadata,
   TeachingPracticeMetadata,
   TokenUsage,
 } from "@charan-interiors/contracts";
@@ -68,9 +71,12 @@ export interface ChatMessage {
   swarmState?: ChatSwarmState;
   /** /teaching or /practice state after this turn, including the question awaiting the learner. */
   teachingPractice?: TeachingPracticeMetadata;
-  /** Slash-command mode state after this turn (/flashcards, /coding, /notes, /draw, /side). */
+  /** Slash-command mode state after this turn (/flashcards, /coding, /debug, /teachback, /sql, /notes, /draw, /side). */
   flashcards?: FlashcardsMetadata;
   coding?: CodingChallengeMetadata;
+  debug?: DebugLabMetadata;
+  teachback?: TeachbackMetadata;
+  sql?: SqlLabMetadata;
   notes?: SessionNotesMetadata;
   draw?: DrawingPadMetadata;
   side?: SideChatMetadata;

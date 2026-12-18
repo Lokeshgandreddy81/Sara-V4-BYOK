@@ -44,11 +44,14 @@ import {
   type PromptGenieMissFeedback,
   type PromptGeniePreferences,
   type CodingChallengeMetadata,
+  type DebugLabMetadata,
   type DrawingPadMetadata,
   type PromptGeniePresetId,
   type FlashcardsMetadata,
   type ProviderId,
   type SessionNotesMetadata,
+  type SqlLabMetadata,
+  type TeachbackMetadata,
   type TeachingPracticeMetadata,
   type TeamPreset,
 } from "@charan-interiors/contracts";
@@ -251,6 +254,9 @@ interface ChatInputProps {
   teachingPracticeMetadata?: TeachingPracticeMetadata | undefined;
   flashcardsMetadata?: FlashcardsMetadata | undefined;
   codingMetadata?: CodingChallengeMetadata | undefined;
+  debugMetadata?: DebugLabMetadata | undefined;
+  teachbackMetadata?: TeachbackMetadata | undefined;
+  sqlMetadata?: SqlLabMetadata | undefined;
   notesMetadata?: SessionNotesMetadata | undefined;
   drawMetadata?: DrawingPadMetadata | undefined;
   onExitTeachingPracticeMode?: (() => void) | undefined;
@@ -258,11 +264,24 @@ interface ChatInputProps {
   onNextPracticeProblem?: (() => void) | undefined;
   onExitFlashcardsMode?: (() => void) | undefined;
   onExitCodingMode?: (() => void) | undefined;
+  onExitDebugMode?: (() => void) | undefined;
+  onExitTeachbackMode?: (() => void) | undefined;
+  onExitSqlMode?: (() => void) | undefined;
   onExitNotesMode?: (() => void) | undefined;
   onExitDrawMode?: (() => void) | undefined;
   onSelectTeachingPracticeMode?:
     | ((
-        mode: "teaching" | "practice" | "diagnose" | "flashcards" | "coding" | "notes" | "draw"
+        mode:
+          | "teaching"
+          | "practice"
+          | "diagnose"
+          | "flashcards"
+          | "coding"
+          | "debug"
+          | "teachback"
+          | "sql"
+          | "notes"
+          | "draw"
       ) => void)
     | undefined;
 }
@@ -419,12 +438,18 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   teachingPracticeMetadata,
   flashcardsMetadata,
   codingMetadata,
+  debugMetadata,
+  teachbackMetadata,
+  sqlMetadata,
   notesMetadata,
   drawMetadata,
   onExitTeachingPracticeMode,
   onNextPracticeProblem,
   onExitFlashcardsMode,
   onExitCodingMode,
+  onExitDebugMode,
+  onExitTeachbackMode,
+  onExitSqlMode,
   onExitNotesMode,
   onExitDrawMode,
   onSelectTeachingPracticeMode,
@@ -1574,6 +1599,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       command.id === "diagnose" ||
       command.id === "flashcards" ||
       command.id === "coding" ||
+      command.id === "debug" ||
+      command.id === "teachback" ||
+      command.id === "sql" ||
       command.id === "notes" ||
       command.id === "draw"
     ) {
@@ -2148,7 +2176,13 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     isSendDisabled,
     hasChapterContext: Boolean(chapterContextLabel),
     hasOtherLearningMode: Boolean(
-      drawMetadata || notesMetadata || codingMetadata || flashcardsMetadata
+      drawMetadata ||
+      notesMetadata ||
+      codingMetadata ||
+      debugMetadata ||
+      teachbackMetadata ||
+      sqlMetadata ||
+      flashcardsMetadata
     ),
     teachingPracticeMetadata,
     hasNextPracticeProblemHandler: Boolean(onNextPracticeProblem),
@@ -2578,6 +2612,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
           {!chapterContextLabel &&
             (drawMetadata ||
               notesMetadata ||
+              sqlMetadata ||
+              teachbackMetadata ||
+              debugMetadata ||
               codingMetadata ||
               flashcardsMetadata ||
               (teachingPracticeMetadata && teachingPracticeMetadata.mode !== "default")) && (
@@ -2586,6 +2623,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   metadata={
                     drawMetadata ??
                     notesMetadata ??
+                    sqlMetadata ??
+                    teachbackMetadata ??
+                    debugMetadata ??
                     codingMetadata ??
                     flashcardsMetadata ??
                     teachingPracticeMetadata!
@@ -2595,14 +2635,26 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                       ? onExitDrawMode
                       : notesMetadata
                         ? onExitNotesMode
-                        : codingMetadata
-                          ? onExitCodingMode
-                          : flashcardsMetadata
-                            ? onExitFlashcardsMode
-                            : onExitTeachingPracticeMode
+                        : sqlMetadata
+                          ? onExitSqlMode
+                          : teachbackMetadata
+                            ? onExitTeachbackMode
+                            : debugMetadata
+                              ? onExitDebugMode
+                              : codingMetadata
+                                ? onExitCodingMode
+                                : flashcardsMetadata
+                                  ? onExitFlashcardsMode
+                                  : onExitTeachingPracticeMode
                   }
                   onNextProblem={
-                    !drawMetadata && !notesMetadata && !codingMetadata && !flashcardsMetadata
+                    !drawMetadata &&
+                    !notesMetadata &&
+                    !sqlMetadata &&
+                    !teachbackMetadata &&
+                    !debugMetadata &&
+                    !codingMetadata &&
+                    !flashcardsMetadata
                       ? onNextPracticeProblem
                       : undefined
                   }

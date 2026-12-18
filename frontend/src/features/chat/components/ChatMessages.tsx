@@ -78,6 +78,12 @@ import type {
   CodingChallengeSubmitResponse,
   CodingChallengeRevealResponse,
   SanitizedCodingChallenge,
+  DebugLabSubmitResponse,
+  DebugLabRevealResponse,
+  SanitizedDebugLabChallenge,
+  SqlLabSubmitResponse,
+  SqlLabRevealResponse,
+  SanitizedSqlChallenge,
 } from "@charan-interiors/contracts";
 import {
   ConcludeSolutionCard,
@@ -91,6 +97,31 @@ import { FlashcardDeckSummary } from "./flashcards/FlashcardDeckSummary";
 import { FlashcardReviewSession } from "./flashcards/FlashcardReviewSession";
 import { introducesCodingChallenge } from "../state/codingChallengeMessage";
 import { CodingChallengeSession } from "./coding-challenges/CodingChallengeSession";
+import { DebugLabSession } from "./debug-lab";
+import { TeachbackScorecard } from "./teachback";
+import { SqlLabSession } from "./sql-lab";
+
+function introducesDebugLabChallenge(messages: readonly ChatMessage[], index: number): boolean {
+  const challengeId = messages[index]?.debug?.challenge?.id;
+  if (!challengeId) return false;
+  for (let i = index - 1; i >= 0; i -= 1) {
+    const previous = messages[i];
+    if (previous?.role !== "assistant" || !previous.debug) continue;
+    return previous.debug.challenge?.id !== challengeId;
+  }
+  return true;
+}
+
+function introducesSqlLabChallenge(messages: readonly ChatMessage[], index: number): boolean {
+  const challengeId = messages[index]?.sql?.challenge?.id;
+  if (!challengeId) return false;
+  for (let i = index - 1; i >= 0; i -= 1) {
+    const previous = messages[i];
+    if (previous?.role !== "assistant" || !previous.sql) continue;
+    return previous.sql.challenge?.id !== challengeId;
+  }
+  return true;
+}
 import type { PermissionDecision } from "../state/permissionGate";
 
 const MessageTimestamp: React.FC<{ timestamp?: string }> = ({ timestamp }) => {
@@ -473,6 +504,22 @@ interface ChatMessagesProps {
   onRevealCodingSolution?: (challengeId: string) => Promise<CodingChallengeRevealResponse>;
   /** After a coding submission is graded: sends it to Sara so she responds. */
   onCodingGraded?: (challenge: SanitizedCodingChallenge, code: string) => void;
+  /** Runs learner patch for an owned /debug challenge and returns the grade. */
+  onSubmitDebugPatch?: (
+    challengeId: string,
+    code: string,
+    hypothesis?: string
+  ) => Promise<DebugLabSubmitResponse>;
+  /** Reveals the reference fix for an owned /debug challenge. */
+  onRevealDebugFix?: (challengeId: string) => Promise<DebugLabRevealResponse>;
+  /** After a debug patch is graded: sends it to Sara so she responds. */
+  onDebugGraded?: (challenge: SanitizedDebugLabChallenge, code: string) => void;
+  /** Runs learner SQL query for an owned /sql challenge and returns the grade. */
+  onSubmitSqlQuery?: (challengeId: string, sql: string) => Promise<SqlLabSubmitResponse>;
+  /** Reveals the reference SQL for an owned /sql challenge. */
+  onRevealSqlQuery?: (challengeId: string) => Promise<SqlLabRevealResponse>;
+  /** After a SQL query is graded: sends it to Sara so she responds. */
+  onSqlGraded?: (challenge: SanitizedSqlChallenge, sql: string) => void;
   onSaveRecommendationAsTask?: (
     recommendation: NonNullable<ComparisonTablePayload["recommendation"]>
   ) => void;
@@ -602,6 +649,12 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     onSubmitCodingCode,
     onRevealCodingSolution,
     onCodingGraded,
+    onSubmitDebugPatch,
+    onRevealDebugFix,
+    onDebugGraded,
+    onSubmitSqlQuery,
+    onRevealSqlQuery,
+    onSqlGraded,
     onSaveRecommendationAsTask,
     onContinueFromSelection,
     onAddToNotes,
@@ -1802,6 +1855,48 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                               onSubmit={onSubmitCodingCode}
                               onReveal={onRevealCodingSolution}
                               onGraded={(challenge, code) => onCodingGraded?.(challenge, code)}
+                            />
+                          </div>
+                        )}
+                      {message.debug?.challenge &&
+                        !message.isStreaming &&
+                        onSubmitDebugPatch &&
+                        onRevealDebugFix &&
+                        introducesDebugLabChallenge(messages, messageIndex) && (
+                          <div className="mt-3" data-testid="debug-lab-block">
+                            <DebugLabSession
+                              key={message.debug.challenge.id}
+                              challenge={message.debug.challenge}
+                              grade={message.debug.lastGrade ?? null}
+                              onSubmit={onSubmitDebugPatch}
+                              onReveal={onRevealDebugFix}
+                              onGraded={(challenge, code) => onDebugGraded?.(challenge, code)}
+                            />
+                          </div>
+                        )}
+                      {message.teachback &&
+                        !message.isStreaming &&
+                        (message.teachback.verdict || message.teachback.session) && (
+                          <div className="mt-3" data-testid="teachback-scorecard-block">
+                            <TeachbackScorecard
+                              session={message.teachback.session ?? null}
+                              verdict={message.teachback.verdict ?? null}
+                            />
+                          </div>
+                        )}
+                      {message.sql?.challenge &&
+                        !message.isStreaming &&
+                        onSubmitSqlQuery &&
+                        onRevealSqlQuery &&
+                        introducesSqlLabChallenge(messages, messageIndex) && (
+                          <div className="mt-3" data-testid="sql-lab-block">
+                            <SqlLabSession
+                              key={message.sql.challenge.id}
+                              challenge={message.sql.challenge}
+                              grade={message.sql.lastGrade ?? null}
+                              onSubmit={onSubmitSqlQuery}
+                              onReveal={onRevealSqlQuery}
+                              onGraded={(challenge, sql) => onSqlGraded?.(challenge, sql)}
                             />
                           </div>
                         )}

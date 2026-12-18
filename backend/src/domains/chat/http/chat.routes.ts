@@ -6,6 +6,10 @@ import {
   ChatRequestSchema,
   CodingChallengeRevealRequestSchema,
   CodingChallengeSubmitRequestSchema,
+  DebugLabRevealRequestSchema,
+  DebugLabSubmitRequestSchema,
+  SqlLabRevealRequestSchema,
+  SqlLabSubmitRequestSchema,
   CommentSubagentPatchRequestSchema,
   CreateTeamPresetRequestSchema,
   FlashcardRateRequestSchema,
@@ -59,9 +63,13 @@ import {
   handleGetRules,
   handlePromptGenieUpgrade,
   handleRevealCodingSolution,
+  handleRevealDebugLab,
+  handleRevealSqlLab,
   handleRevealFlashcard,
   handleRateFlashcard,
   handleSubmitCodingChallenge,
+  handleSubmitDebugLab,
+  handleSubmitSqlLab,
   handleSaveChatPreferences,
   handleSaveRules,
 } from "./chat.controller.js";
@@ -304,4 +312,28 @@ chatRouter.post(
   chatRateLimiter,
   validateBody(CodingChallengeRevealRequestSchema),
   asyncHandler(handleRevealCodingSolution)
+);
+chatRouter.post(
+  "/chat/debug-lab/:challengeId/submit",
+  chatRateLimiter,
+  validateBody(DebugLabSubmitRequestSchema),
+  asyncHandler(handleSubmitDebugLab)
+);
+chatRouter.post(
+  "/chat/debug-lab/:challengeId/reveal",
+  chatRateLimiter,
+  validateBody(DebugLabRevealRequestSchema),
+  asyncHandler(handleRevealDebugLab)
+);
+chatRouter.post(
+  "/chat/sql-lab/:challengeId/submit",
+  chatRateLimiter,
+  validateBody(SqlLabSubmitRequestSchema),
+  asyncHandler(handleSubmitSqlLab)
+);
+chatRouter.post(
+  "/chat/sql-lab/:challengeId/reveal",
+  chatRateLimiter,
+  validateBody(SqlLabRevealRequestSchema),
+  asyncHandler(handleRevealSqlLab)
 );

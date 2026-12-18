@@ -8,11 +8,14 @@ import {
   type ChatSwarmState,
   type ChatSwarmDigest,
   type CodingChallengeMetadata,
+  type DebugLabMetadata,
   type DrawingPadMetadata,
   type SideChatMetadata,
+  type SqlLabMetadata,
   type FlashcardsMetadata,
   type PromptAgent,
   type SessionNotesMetadata,
+  type TeachbackMetadata,
   type TeachingPracticeMetadata,
   type TeamPreset,
 } from "@charan-interiors/contracts";
@@ -149,8 +152,11 @@ import { ConversationRepository } from "../../conversations/repositories/convers
 import { projectConversationContext, selectSubagentsForCompaction } from "./contextProjection.js";
 import {
   resolveCodingTurn,
+  resolveDebugTurn,
   resolveFlashcardsTurn,
   resolveSideTurn,
+  resolveSqlTurn,
+  resolveTeachbackTurn,
   MODE_UNAVAILABLE_PREFIX,
   resolveTeachingPracticeTurn,
   teachingPracticeUnavailableReason,
@@ -161,6 +167,24 @@ import {
   isCodingChallengeToolName,
   type CodingAnthropicToolDefinition,
 } from "./codingChallengesTools.js";
+import {
+  debugLabStore,
+  executeDebugLabTool,
+  isDebugLabToolName,
+  type DebugLabAnthropicToolDefinition,
+} from "./debugLabTools.js";
+import {
+  teachbackSessionStore,
+  executeTeachbackTool,
+  isTeachbackToolName,
+  type TeachbackAnthropicToolDefinition,
+} from "./teachbackTools.js";
+import {
+  sqlLabStore,
+  executeSqlLabTool,
+  isSqlLabToolName,
+  type SqlLabAnthropicToolDefinition,
+} from "./sqlLabTools.js";
 import { flashcardsStore } from "./flashcardsStore.js";
 import {
   executeFlashcardsTool,
@@ -636,6 +660,18 @@ async function runAnthropicSkillsToolLoop(params: {
   codingMode?: boolean | undefined;
   /** Scoped tool definitions for active /coding mode. */
   codingTools?: CodingAnthropicToolDefinition[] | undefined;
+  /** True when /debug mode is active for this turn. */
+  debugMode?: boolean | undefined;
+  /** Scoped tool definitions for active /debug mode. */
+  debugTools?: DebugLabAnthropicToolDefinition[] | undefined;
+  /** True when /teachback mode is active for this turn. */
+  teachbackMode?: boolean | undefined;
+  /** Scoped tool definitions for active /teachback mode. */
+  teachbackTools?: TeachbackAnthropicToolDefinition[] | undefined;
+  /** True when /sql mode is active for this turn. */
+  sqlMode?: boolean | undefined;
+  /** Scoped tool definitions for active /sql mode. */
+  sqlTools?: SqlLabAnthropicToolDefinition[] | undefined;
 }) {
   const loopMessages = attachImagesToLastUserMessage(params.messages, params.images ?? []);
   let getLiveHistory: (() => Array<{ role: "user" | "assistant"; content: unknown }>) | undefined;
@@ -645,7 +681,10 @@ async function runAnthropicSkillsToolLoop(params: {
     params.planMode ||
     Boolean(params.teachingPracticeAgent) ||
     Boolean(params.flashcardsMode) ||
-    Boolean(params.codingMode)
+    Boolean(params.codingMode) ||
+    Boolean(params.debugMode) ||
+    Boolean(params.teachbackMode) ||
+    Boolean(params.sqlMode)
       ? []
       : await discoverMcpToolBindings(
           params.options.mcpServers ?? [],
@@ -866,32 +905,38 @@ async function runAnthropicSkillsToolLoop(params: {
     const availableSandboxTools = params.planMode
       ? SANDBOX_TOOLS.filter((tool) => isPlanModeToolAllowed(tool.name))
       : SANDBOX_TOOLS;
-    const allTools = params.codingMode
-      ? [...(params.codingTools ?? [])]
-      : params.flashcardsMode
-        ? [...(params.flashcardsTools ?? [])]
-        : params.teachingPracticeAgent
-          ? [...(params.teachingPracticeTools ?? [])]
-          : params.planMode
-            ? [
-                SKILL_TOOL_DEFINITION,
-                ...availableSandboxTools,
-                LOOKUP_ROADMAP_NODE_TOOL_DEFINITION,
-                LOOKUP_BENCHMARK_DATA_TOOL_DEFINITION,
-                ...(params.includeLoadUiSchemaTool ? [LOAD_UI_SCHEMA_TOOL_DEFINITION] : []),
-              ]
-            : [
-                SKILL_TOOL_DEFINITION,
-                ...(params.directMode ? [] : [SUBAGENT_TOOL_DEFINITION]),
-                ...coordinator.getToolDefinitions(),
-                TODO_WRITE_TOOL_DEFINITION,
-                ...availableSandboxTools,
-                LOOKUP_ROADMAP_NODE_TOOL_DEFINITION,
-                LOOKUP_BENCHMARK_DATA_TOOL_DEFINITION,
-                ...(params.includeLoadUiSchemaTool ? [LOAD_UI_SCHEMA_TOOL_DEFINITION] : []),
-                ...mcpBindings.map((b) => b.definition),
-                ...(suggestConnectorTool ? [suggestConnectorTool] : []),
-              ];
+    const allTools = params.debugMode
+      ? [...(params.debugTools ?? []), LOOKUP_ROADMAP_NODE_TOOL_DEFINITION]
+      : params.teachbackMode
+        ? [...(params.teachbackTools ?? []), LOOKUP_ROADMAP_NODE_TOOL_DEFINITION]
+        : params.sqlMode
+          ? [...(params.sqlTools ?? [])]
+          : params.codingMode
+            ? [...(params.codingTools ?? [])]
+            : params.flashcardsMode
+              ? [...(params.flashcardsTools ?? [])]
+              : params.teachingPracticeAgent
+                ? [...(params.teachingPracticeTools ?? [])]
+                : params.planMode
+                  ? [
+                      SKILL_TOOL_DEFINITION,
+                      ...availableSandboxTools,
+                      LOOKUP_ROADMAP_NODE_TOOL_DEFINITION,
+                      LOOKUP_BENCHMARK_DATA_TOOL_DEFINITION,
+                      ...(params.includeLoadUiSchemaTool ? [LOAD_UI_SCHEMA_TOOL_DEFINITION] : []),
+                    ]
+                  : [
+                      SKILL_TOOL_DEFINITION,
+                      ...(params.directMode ? [] : [SUBAGENT_TOOL_DEFINITION]),
+                      ...coordinator.getToolDefinitions(),
+                      TODO_WRITE_TOOL_DEFINITION,
+                      ...availableSandboxTools,
+                      LOOKUP_ROADMAP_NODE_TOOL_DEFINITION,
+                      LOOKUP_BENCHMARK_DATA_TOOL_DEFINITION,
+                      ...(params.includeLoadUiSchemaTool ? [LOAD_UI_SCHEMA_TOOL_DEFINITION] : []),
+                      ...mcpBindings.map((b) => b.definition),
+                      ...(suggestConnectorTool ? [suggestConnectorTool] : []),
+                    ];
     const toolNames = new Set(
       allTools
         .map((tool) => (tool as { name?: unknown }).name)
@@ -943,6 +988,35 @@ async function runAnthropicSkillsToolLoop(params: {
       toolInput: Record<string, unknown>,
       signal?: AbortSignal
     ): Promise<{ content: string; isError?: boolean; terminatesTurn?: boolean }> => {
+      if (params.debugMode && isDebugLabToolName(toolName)) {
+        const debugResult = await executeDebugLabTool(toolName, toolInput, {
+          conversationId: params.conversationId,
+          ...(params.options.userId ? { ownerId: params.options.userId } : {}),
+        });
+        return {
+          content: debugResult.content,
+          ...(debugResult.isError ? { isError: true } : {}),
+        };
+      }
+      if (params.teachbackMode && isTeachbackToolName(toolName)) {
+        const tbResult = executeTeachbackTool(toolName, toolInput, {
+          conversationId: params.conversationId,
+        });
+        return {
+          content: tbResult.content,
+          ...(tbResult.isError ? { isError: true } : {}),
+        };
+      }
+      if (params.sqlMode && isSqlLabToolName(toolName)) {
+        const sqlResult = executeSqlLabTool(toolName, toolInput, {
+          conversationId: params.conversationId,
+          ...(params.options.userId ? { ownerId: params.options.userId } : {}),
+        });
+        return {
+          content: sqlResult.content,
+          ...(sqlResult.isError ? { isError: true } : {}),
+        };
+      }
       if (params.codingMode && isCodingChallengeToolName(toolName)) {
         const codingResult = await executeCodingChallengeTool(toolName, toolInput, {
           conversationId: params.conversationId,
@@ -1959,6 +2033,21 @@ async function prepareTurnExecution(
       messages = sideTurn.modelTurns.map((turn) => ({ role: turn.role, content: turn.text }));
     }
 
+    const debugTurn = resolveDebugTurn({
+      conversationId: payload.conversationId ?? "ephemeral",
+      latestUserMessage,
+      requestedMode: payload.chatMode,
+    });
+    const teachbackTurn = resolveTeachbackTurn({
+      conversationId: payload.conversationId ?? "ephemeral",
+      latestUserMessage,
+      requestedMode: payload.chatMode,
+    });
+    const sqlTurn = resolveSqlTurn({
+      conversationId: payload.conversationId ?? "ephemeral",
+      latestUserMessage,
+      requestedMode: payload.chatMode,
+    });
     const codingTurn = resolveCodingTurn({
       conversationId: payload.conversationId ?? "ephemeral",
       latestUserMessage,
@@ -2031,7 +2120,10 @@ async function prepareTurnExecution(
         isMultiagentToolsEnabled() ||
         teachingPracticeTurn.active ||
         flashcardsTurn.active ||
-        codingTurn.active);
+        codingTurn.active ||
+        debugTurn.active ||
+        teachbackTurn.active ||
+        sqlTurn.active);
     if (teachingPracticeTurn.active && !canRunPrimaryToolLoop) {
       const reason = teachingPracticeUnavailableReason({
         mode:
@@ -2080,6 +2172,9 @@ async function prepareTurnExecution(
       teachingPracticeTurn.active ||
       flashcardsTurn.active ||
       codingTurn.active ||
+      debugTurn.active ||
+      teachbackTurn.active ||
+      sqlTurn.active ||
       isReadOnlyMode ||
       preferUnifiedToolLoop ||
       (isDynamicLeadEnabled() &&
@@ -2116,6 +2211,9 @@ async function prepareTurnExecution(
       !teachingPracticeTurn.active &&
       !flashcardsTurn.active &&
       !codingTurn.active &&
+      !debugTurn.active &&
+      !teachbackTurn.active &&
+      !sqlTurn.active &&
       isAdaptiveUiOn &&
       willUsePrimaryToolLoop &&
       resolveIntelligentUiPromptMode(process.env["INTELLIGENT_UI_PROMPT_MODE"]) === "progressive";
@@ -2125,33 +2223,41 @@ async function prepareTurnExecution(
     const systemInstruction =
       sideTurn.active && sideTurn.systemPrompt
         ? sideTurn.systemPrompt
-        : codingTurn.active && codingTurn.systemPrompt
-          ? [codingTurn.systemPrompt, customInstructionsSection].filter(Boolean).join("\n\n")
-          : flashcardsTurn.active && flashcardsTurn.systemPrompt
-            ? [flashcardsTurn.systemPrompt, customInstructionsSection].filter(Boolean).join("\n\n")
-            : teachingPracticeTurn.active && teachingPracticeTurn.systemPrompt
-              ? [teachingPracticeTurn.systemPrompt, customInstructionsSection]
-                  .filter(Boolean)
-                  .join("\n\n")
-              : buildCompositeSystemInstruction({
-                  enrichedSystemInstruction: toolTraces.enrichedSystemInstruction,
-                  skillsInstructions: [skills.instructions, options?.pluginInstructions]
-                    .filter(Boolean)
-                    .join("\n\n"),
-                  progressiveSkillsPrompt,
-                  teamPresetSection,
-                  customInstructionsSection,
-                  promptTier,
-                  adaptiveUiEnabled: isAdaptiveUiOn,
-                  adaptiveUiMode: useProgressiveAdaptiveUi ? "progressive" : "full",
-                  planMode: isReadOnlyMode,
-                  sideQuestion: isSideQuestion,
-                  goalMode: isGoalMode,
-                  browserMode: isBrowserMode && !isReadOnlyMode,
-                  grillMeMode: isGrillMeMode && !isSideQuestion,
-                  learnMode: isLearnMode && !isSideQuestion,
-                  boostMode: isBoostMode && !isReadOnlyMode,
-                });
+        : debugTurn.active && debugTurn.systemPrompt
+          ? [debugTurn.systemPrompt, customInstructionsSection].filter(Boolean).join("\n\n")
+          : teachbackTurn.active && teachbackTurn.systemPrompt
+            ? [teachbackTurn.systemPrompt, customInstructionsSection].filter(Boolean).join("\n\n")
+            : sqlTurn.active && sqlTurn.systemPrompt
+              ? [sqlTurn.systemPrompt, customInstructionsSection].filter(Boolean).join("\n\n")
+              : codingTurn.active && codingTurn.systemPrompt
+                ? [codingTurn.systemPrompt, customInstructionsSection].filter(Boolean).join("\n\n")
+                : flashcardsTurn.active && flashcardsTurn.systemPrompt
+                  ? [flashcardsTurn.systemPrompt, customInstructionsSection]
+                      .filter(Boolean)
+                      .join("\n\n")
+                  : teachingPracticeTurn.active && teachingPracticeTurn.systemPrompt
+                    ? [teachingPracticeTurn.systemPrompt, customInstructionsSection]
+                        .filter(Boolean)
+                        .join("\n\n")
+                    : buildCompositeSystemInstruction({
+                        enrichedSystemInstruction: toolTraces.enrichedSystemInstruction,
+                        skillsInstructions: [skills.instructions, options?.pluginInstructions]
+                          .filter(Boolean)
+                          .join("\n\n"),
+                        progressiveSkillsPrompt,
+                        teamPresetSection,
+                        customInstructionsSection,
+                        promptTier,
+                        adaptiveUiEnabled: isAdaptiveUiOn,
+                        adaptiveUiMode: useProgressiveAdaptiveUi ? "progressive" : "full",
+                        planMode: isReadOnlyMode,
+                        sideQuestion: isSideQuestion,
+                        goalMode: isGoalMode,
+                        browserMode: isBrowserMode && !isReadOnlyMode,
+                        grillMeMode: isGrillMeMode && !isSideQuestion,
+                        learnMode: isLearnMode && !isSideQuestion,
+                        boostMode: isBoostMode && !isReadOnlyMode,
+                      });
 
     return {
       budgetClock,
@@ -2180,6 +2286,9 @@ async function prepareTurnExecution(
       teachingPracticeTurn,
       flashcardsTurn,
       codingTurn,
+      debugTurn,
+      teachbackTurn,
+      sqlTurn,
       sideTurn,
     };
   } catch (error) {
@@ -2205,6 +2314,9 @@ export async function processChat(
   teachingPractice?: TeachingPracticeMetadata | undefined;
   flashcards?: FlashcardsMetadata | undefined;
   coding?: CodingChallengeMetadata | undefined;
+  debug?: DebugLabMetadata | undefined;
+  teachback?: TeachbackMetadata | undefined;
+  sql?: SqlLabMetadata | undefined;
   notes?: SessionNotesMetadata | undefined;
   draw?: DrawingPadMetadata | undefined;
   side?: SideChatMetadata | undefined;
@@ -2238,6 +2350,9 @@ export async function processChat(
     teachingPracticeTurn,
     flashcardsTurn,
     codingTurn,
+    debugTurn,
+    teachbackTurn,
+    sqlTurn,
     sideTurn,
   } = ctx;
   const resolveUpdatedTeachingPractice = (): TeachingPracticeMetadata | undefined => {
@@ -2269,6 +2384,24 @@ export async function processChat(
       convId,
       codingTurn.metadata?.topic
     );
+  };
+  const resolveUpdatedDebug = (): DebugLabMetadata | undefined => {
+    if (!debugTurn.active) return debugTurn.metadata;
+    const convId = payload.conversationId ?? "ephemeral";
+    return debugLabStore.getActiveMetadataForConversation(convId, debugTurn.metadata?.topic);
+  };
+  const resolveUpdatedTeachback = (): TeachbackMetadata | undefined => {
+    if (!teachbackTurn.active) return teachbackTurn.metadata;
+    const convId = payload.conversationId ?? "ephemeral";
+    return teachbackSessionStore.getActiveMetadataForConversation(
+      convId,
+      teachbackTurn.metadata?.topic
+    );
+  };
+  const resolveUpdatedSql = (): SqlLabMetadata | undefined => {
+    if (!sqlTurn.active) return sqlTurn.metadata;
+    const convId = payload.conversationId ?? "ephemeral";
+    return sqlLabStore.getActiveMetadataForConversation(convId, sqlTurn.metadata?.topic);
   };
 
   try {
@@ -2388,6 +2521,24 @@ export async function processChat(
                 codingTools: codingTurn.tools,
               }
             : {}),
+          ...(debugTurn.active
+            ? {
+                debugMode: true,
+                debugTools: debugTurn.tools,
+              }
+            : {}),
+          ...(teachbackTurn.active
+            ? {
+                teachbackMode: true,
+                teachbackTools: teachbackTurn.tools,
+              }
+            : {}),
+          ...(sqlTurn.active
+            ? {
+                sqlMode: true,
+                sqlTools: sqlTurn.tools,
+              }
+            : {}),
         },
         teachingPracticeTurn.active ? teachingPracticeTurn.systemPrompt : undefined
       );
@@ -2463,6 +2614,18 @@ export async function processChat(
           const cd = resolveUpdatedCoding();
           return cd ? { coding: cd } : {};
         })(),
+        ...(() => {
+          const db = resolveUpdatedDebug();
+          return db ? { debug: db } : {};
+        })(),
+        ...(() => {
+          const tb = resolveUpdatedTeachback();
+          return tb ? { teachback: tb } : {};
+        })(),
+        ...(() => {
+          const sq = resolveUpdatedSql();
+          return sq ? { sql: sq } : {};
+        })(),
 
         ...(sideTurn.active && sideTurn.metadata ? { side: sideTurn.metadata } : {}),
       };
@@ -2530,6 +2693,18 @@ export async function processChat(
         const cd = resolveUpdatedCoding();
         return cd ? { coding: cd } : {};
       })(),
+      ...(() => {
+        const db = resolveUpdatedDebug();
+        return db ? { debug: db } : {};
+      })(),
+      ...(() => {
+        const tb = resolveUpdatedTeachback();
+        return tb ? { teachback: tb } : {};
+      })(),
+      ...(() => {
+        const sq = resolveUpdatedSql();
+        return sq ? { sql: sq } : {};
+      })(),
 
       ...(sideTurn.active && sideTurn.metadata ? { side: sideTurn.metadata } : {}),
     };
@@ -2557,6 +2732,9 @@ export async function processChatStream(
   teachingPractice?: TeachingPracticeMetadata | undefined;
   flashcards?: FlashcardsMetadata | undefined;
   coding?: CodingChallengeMetadata | undefined;
+  debug?: DebugLabMetadata | undefined;
+  teachback?: TeachbackMetadata | undefined;
+  sql?: SqlLabMetadata | undefined;
   notes?: SessionNotesMetadata | undefined;
   draw?: DrawingPadMetadata | undefined;
   side?: SideChatMetadata | undefined;
@@ -2590,6 +2768,9 @@ export async function processChatStream(
     teachingPracticeTurn,
     flashcardsTurn,
     codingTurn,
+    debugTurn,
+    teachbackTurn,
+    sqlTurn,
     sideTurn,
   } = ctx;
   const resolveUpdatedTeachingPractice = (): TeachingPracticeMetadata | undefined => {
@@ -2621,6 +2802,24 @@ export async function processChatStream(
       convId,
       codingTurn.metadata?.topic
     );
+  };
+  const resolveUpdatedDebug = (): DebugLabMetadata | undefined => {
+    if (!debugTurn.active) return debugTurn.metadata;
+    const convId = payload.conversationId ?? "ephemeral";
+    return debugLabStore.getActiveMetadataForConversation(convId, debugTurn.metadata?.topic);
+  };
+  const resolveUpdatedTeachback = (): TeachbackMetadata | undefined => {
+    if (!teachbackTurn.active) return teachbackTurn.metadata;
+    const convId = payload.conversationId ?? "ephemeral";
+    return teachbackSessionStore.getActiveMetadataForConversation(
+      convId,
+      teachbackTurn.metadata?.topic
+    );
+  };
+  const resolveUpdatedSql = (): SqlLabMetadata | undefined => {
+    if (!sqlTurn.active) return sqlTurn.metadata;
+    const convId = payload.conversationId ?? "ephemeral";
+    return sqlLabStore.getActiveMetadataForConversation(convId, sqlTurn.metadata?.topic);
   };
 
   try {
@@ -2744,6 +2943,24 @@ export async function processChatStream(
                 codingTools: codingTurn.tools,
               }
             : {}),
+          ...(debugTurn.active
+            ? {
+                debugMode: true,
+                debugTools: debugTurn.tools,
+              }
+            : {}),
+          ...(teachbackTurn.active
+            ? {
+                teachbackMode: true,
+                teachbackTools: teachbackTurn.tools,
+              }
+            : {}),
+          ...(sqlTurn.active
+            ? {
+                sqlMode: true,
+                sqlTools: sqlTurn.tools,
+              }
+            : {}),
         },
         teachingPracticeTurn.active ? teachingPracticeTurn.systemPrompt : undefined
       );
@@ -2836,6 +3053,18 @@ export async function processChatStream(
           const cd = resolveUpdatedCoding();
           return cd ? { coding: cd } : {};
         })(),
+        ...(() => {
+          const db = resolveUpdatedDebug();
+          return db ? { debug: db } : {};
+        })(),
+        ...(() => {
+          const tb = resolveUpdatedTeachback();
+          return tb ? { teachback: tb } : {};
+        })(),
+        ...(() => {
+          const sq = resolveUpdatedSql();
+          return sq ? { sql: sq } : {};
+        })(),
 
         ...(sideTurn.active && sideTurn.metadata ? { side: sideTurn.metadata } : {}),
       };
@@ -2916,6 +3145,18 @@ export async function processChatStream(
       ...(() => {
         const cd = resolveUpdatedCoding();
         return cd ? { coding: cd } : {};
+      })(),
+      ...(() => {
+        const db = resolveUpdatedDebug();
+        return db ? { debug: db } : {};
+      })(),
+      ...(() => {
+        const tb = resolveUpdatedTeachback();
+        return tb ? { teachback: tb } : {};
+      })(),
+      ...(() => {
+        const sq = resolveUpdatedSql();
+        return sq ? { sql: sq } : {};
       })(),
 
       ...(sideTurn.active && sideTurn.metadata ? { side: sideTurn.metadata } : {}),

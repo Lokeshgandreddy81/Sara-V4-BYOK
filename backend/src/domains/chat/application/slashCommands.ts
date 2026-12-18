@@ -2,12 +2,18 @@ import type {
   ChatRequest,
   CodingChallengeMetadata,
   CodingSlashCommandPayload,
+  DebugLabMetadata,
+  DebugLabSlashCommandPayload,
   FlashcardsMetadata,
   FlashcardsSlashCommandPayload,
   ParsedSlashCommand,
   PromptAgent,
   SideChatMetadata,
   SideChatOriginMode,
+  SqlLabMetadata,
+  SqlSlashCommandPayload,
+  TeachbackMetadata,
+  TeachbackSlashCommandPayload,
   TeachingPracticeMetadata,
   TeachingPracticeSessionState,
   AnsweredQuestionReveal,
@@ -23,6 +29,27 @@ import {
   getCodingChallengeToolDefinitions,
   type CodingAnthropicToolDefinition,
 } from "./codingChallengesTools.js";
+import {
+  DebugLabStore,
+  debugLabStore,
+  getDebugLabSystemPrompt,
+  getDebugLabToolDefinitions,
+  type DebugLabAnthropicToolDefinition,
+} from "./debugLabTools.js";
+import {
+  TeachbackSessionStore,
+  teachbackSessionStore,
+  getTeachbackSystemPrompt,
+  getTeachbackToolDefinitions,
+  type TeachbackAnthropicToolDefinition,
+} from "./teachbackTools.js";
+import {
+  SqlLabStore,
+  sqlLabStore,
+  getSqlLabSystemPrompt,
+  getSqlLabToolDefinitions,
+  type SqlLabAnthropicToolDefinition,
+} from "./sqlLabTools.js";
 import { FlashcardsStore, flashcardsStore } from "./flashcardsStore.js";
 import {
   composeFlashcardSessionSystemPrompt,
@@ -53,6 +80,9 @@ const READINESS_CHECK_RE =
   /^(?:am\s+i\s+ready\s+(?:for|to\s+(?:learn|start|tackle))|(?:can\s+you\s+)?check\s+(?:my\s+)?readiness\s+(?:for|on|in)|diagnose\s+my\s+(?:readiness|knowledge|level|understanding)\s+(?:for|of|on|in))\s+([\s\S]+?)[\s?.!]*$/i;
 const FLASHCARDS_SLASH_COMMAND_RE = /^\/flashcards(?:\s+([\s\S]*))?$/i;
 const CODING_SLASH_COMMAND_RE = /^\/coding(?:\s+([\s\S]*))?$/i;
+const DEBUG_SLASH_COMMAND_RE = /^\/debug(?:\s+([\s\S]*))?$/i;
+const TEACHBACK_SLASH_COMMAND_RE = /^\/teachback(?:\s+([\s\S]*))?$/i;
+const SQL_SLASH_COMMAND_RE = /^\/sql(?:\s+([\s\S]*))?$/i;
 
 const EXPLICIT_PRACTICE_ADVANCE_PATTERNS: readonly RegExp[] = [
   /^(?:next|next\s+problem|continue|ready|proceed|go\s+on|move\s+on|keep\s+going|another|another\s+problem|one\s+more)(?:[.!?\s]*)$/i,
@@ -122,6 +152,51 @@ export function parseCodingSlashCommand(input: string): CodingSlashCommandPayloa
 }
 
 /**
+ * Parse `/debug [topic]` from the start of a user turn.
+ * Returns null if the message does not start with `/debug`.
+ */
+export function parseDebugSlashCommand(input: string): DebugLabSlashCommandPayload | null {
+  const trimmed = input.trim();
+  const match = DEBUG_SLASH_COMMAND_RE.exec(trimmed);
+  if (!match) return null;
+  const topic = (match[1] ?? "").trim();
+  return {
+    command: "debug",
+    ...(topic ? { topic } : {}),
+  };
+}
+
+/**
+ * Parse `/teachback [topic]` from the start of a user turn.
+ * Returns null if the message does not start with `/teachback`.
+ */
+export function parseTeachbackSlashCommand(input: string): TeachbackSlashCommandPayload | null {
+  const trimmed = input.trim();
+  const match = TEACHBACK_SLASH_COMMAND_RE.exec(trimmed);
+  if (!match) return null;
+  const topic = (match[1] ?? "").trim();
+  return {
+    command: "teachback",
+    ...(topic ? { topic } : {}),
+  };
+}
+
+/**
+ * Parse `/sql [topic]` from the start of a user turn.
+ * Returns null if the message does not start with `/sql`.
+ */
+export function parseSqlSlashCommand(input: string): SqlSlashCommandPayload | null {
+  const trimmed = input.trim();
+  const match = SQL_SLASH_COMMAND_RE.exec(trimmed);
+  if (!match) return null;
+  const topic = (match[1] ?? "").trim();
+  return {
+    command: "sql",
+    ...(topic ? { topic } : {}),
+  };
+}
+
+/**
  * Detect whether the learner explicitly asked to move on from a post-`conclude`
  * pause in `/practice` mode.
  */
@@ -180,7 +255,10 @@ export function resolveTeachingPracticeTurn(
     params.requestedMode === "teachback" ||
     params.requestedMode === "sql" ||
     parseFlashcardsSlashCommand(params.latestUserMessage) !== null ||
-    parseCodingSlashCommand(params.latestUserMessage) !== null
+    parseCodingSlashCommand(params.latestUserMessage) !== null ||
+    parseDebugSlashCommand(params.latestUserMessage) !== null ||
+    parseTeachbackSlashCommand(params.latestUserMessage) !== null ||
+    parseSqlSlashCommand(params.latestUserMessage) !== null
   ) {
     return {
       active: false,
@@ -317,8 +395,14 @@ export interface ResolvedFlashcardsTurn {
 export function resolveFlashcardsTurn(params: ResolveFlashcardsTurnParams): ResolvedFlashcardsTurn {
   if (
     params.requestedMode === "coding" ||
+    params.requestedMode === "debug" ||
+    params.requestedMode === "teachback" ||
+    params.requestedMode === "sql" ||
     params.requestedMode === "side" ||
-    parseCodingSlashCommand(params.latestUserMessage) !== null
+    parseCodingSlashCommand(params.latestUserMessage) !== null ||
+    parseDebugSlashCommand(params.latestUserMessage) !== null ||
+    parseTeachbackSlashCommand(params.latestUserMessage) !== null ||
+    parseSqlSlashCommand(params.latestUserMessage) !== null
   ) {
     return {
       active: false,
@@ -382,7 +466,15 @@ export interface ResolvedCodingTurn {
  *    `pose_coding_challenge` + `grade_coding_submission` tool definitions.
  */
 export function resolveCodingTurn(params: ResolveCodingTurnParams): ResolvedCodingTurn {
-  if (params.requestedMode === "side") {
+  if (
+    params.requestedMode === "side" ||
+    params.requestedMode === "debug" ||
+    params.requestedMode === "teachback" ||
+    params.requestedMode === "sql" ||
+    parseDebugSlashCommand(params.latestUserMessage) !== null ||
+    parseTeachbackSlashCommand(params.latestUserMessage) !== null ||
+    parseSqlSlashCommand(params.latestUserMessage) !== null
+  ) {
     return {
       active: false,
       parsedCommand: null,
@@ -413,6 +505,133 @@ export function resolveCodingTurn(params: ResolveCodingTurnParams): ResolvedCodi
     parsedCommand,
     systemPrompt,
     tools: getCodingChallengeToolDefinitions(),
+    metadata,
+  };
+}
+
+export interface ResolveDebugTurnParams {
+  conversationId: string;
+  latestUserMessage: string;
+  requestedMode?: NonNullable<ChatRequest["chatMode"]> | undefined;
+  store?: DebugLabStore | undefined;
+}
+
+export interface ResolvedDebugTurn {
+  active: boolean;
+  parsedCommand: DebugLabSlashCommandPayload | null;
+  systemPrompt?: string | undefined;
+  tools: DebugLabAnthropicToolDefinition[];
+  metadata?: DebugLabMetadata | undefined;
+}
+
+/**
+ * Resolve the `/debug` pipeline for a chat turn:
+ * 1. Detect `/debug [topic]` slash command or explicit `chatMode === "debug"`.
+ * 2. Look up any active debug lab challenge for the conversation.
+ * 3. Compose the debug lab system prompt and register debug lab tool definitions.
+ */
+export function resolveDebugTurn(params: ResolveDebugTurnParams): ResolvedDebugTurn {
+  if (params.requestedMode === "side") {
+    return { active: false, parsedCommand: null, tools: [] };
+  }
+  const parsedCommand = parseDebugSlashCommand(params.latestUserMessage);
+  const isActive = parsedCommand !== null || params.requestedMode === "debug";
+  if (!isActive) {
+    return { active: false, parsedCommand: null, tools: [] };
+  }
+  const store = params.store ?? debugLabStore;
+  const topic = parsedCommand?.topic || undefined;
+  const metadata = store.getActiveMetadataForConversation(params.conversationId, topic);
+  return {
+    active: true,
+    parsedCommand,
+    systemPrompt: getDebugLabSystemPrompt(topic),
+    tools: getDebugLabToolDefinitions(),
+    metadata,
+  };
+}
+
+export interface ResolveTeachbackTurnParams {
+  conversationId: string;
+  latestUserMessage: string;
+  requestedMode?: NonNullable<ChatRequest["chatMode"]> | undefined;
+  store?: TeachbackSessionStore | undefined;
+}
+
+export interface ResolvedTeachbackTurn {
+  active: boolean;
+  parsedCommand: TeachbackSlashCommandPayload | null;
+  systemPrompt?: string | undefined;
+  tools: TeachbackAnthropicToolDefinition[];
+  metadata?: TeachbackMetadata | undefined;
+}
+
+/**
+ * Resolve the `/teachback` pipeline for a chat turn:
+ * 1. Detect `/teachback [topic]` slash command or explicit `chatMode === "teachback"`.
+ * 2. Look up any active teach-back session state for the conversation.
+ * 3. Compose the Feynman teach-back system prompt and register teach-back tool definitions.
+ */
+export function resolveTeachbackTurn(params: ResolveTeachbackTurnParams): ResolvedTeachbackTurn {
+  if (params.requestedMode === "side") {
+    return { active: false, parsedCommand: null, tools: [] };
+  }
+  const parsedCommand = parseTeachbackSlashCommand(params.latestUserMessage);
+  const isActive = parsedCommand !== null || params.requestedMode === "teachback";
+  if (!isActive) {
+    return { active: false, parsedCommand: null, tools: [] };
+  }
+  const store = params.store ?? teachbackSessionStore;
+  const topic = parsedCommand?.topic || undefined;
+  const state = store.getByConversation(params.conversationId);
+  const metadata = store.getActiveMetadataForConversation(params.conversationId, topic);
+  return {
+    active: true,
+    parsedCommand,
+    systemPrompt: getTeachbackSystemPrompt(state, topic),
+    tools: getTeachbackToolDefinitions(),
+    metadata,
+  };
+}
+
+export interface ResolveSqlTurnParams {
+  conversationId: string;
+  latestUserMessage: string;
+  requestedMode?: NonNullable<ChatRequest["chatMode"]> | undefined;
+  store?: SqlLabStore | undefined;
+}
+
+export interface ResolvedSqlTurn {
+  active: boolean;
+  parsedCommand: SqlSlashCommandPayload | null;
+  systemPrompt?: string | undefined;
+  tools: SqlLabAnthropicToolDefinition[];
+  metadata?: SqlLabMetadata | undefined;
+}
+
+/**
+ * Resolve the `/sql` pipeline for a chat turn:
+ * 1. Detect `/sql [topic]` slash command or explicit `chatMode === "sql"`.
+ * 2. Look up any active SQL lab challenge for the conversation.
+ * 3. Compose the SQL lab system prompt and register SQL lab tool definitions.
+ */
+export function resolveSqlTurn(params: ResolveSqlTurnParams): ResolvedSqlTurn {
+  if (params.requestedMode === "side") {
+    return { active: false, parsedCommand: null, tools: [] };
+  }
+  const parsedCommand = parseSqlSlashCommand(params.latestUserMessage);
+  const isActive = parsedCommand !== null || params.requestedMode === "sql";
+  if (!isActive) {
+    return { active: false, parsedCommand: null, tools: [] };
+  }
+  const store = params.store ?? sqlLabStore;
+  const topic = parsedCommand?.topic || undefined;
+  const metadata = store.getActiveMetadataForConversation(params.conversationId, topic);
+  return {
+    active: true,
+    parsedCommand,
+    systemPrompt: getSqlLabSystemPrompt(topic),
+    tools: getSqlLabToolDefinitions(),
     metadata,
   };
 }

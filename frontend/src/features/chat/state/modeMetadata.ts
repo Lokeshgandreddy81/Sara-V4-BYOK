@@ -1,15 +1,21 @@
 import {
   CodingChallengeMetadataSchema,
+  DebugLabMetadataSchema,
   DrawingPadMetadataSchema,
   FlashcardsMetadataSchema,
   SessionNotesMetadataSchema,
   SideChatMetadataSchema,
+  SqlLabMetadataSchema,
+  TeachbackMetadataSchema,
   type ChatRequest,
   type CodingChallengeMetadata,
+  type DebugLabMetadata,
   type DrawingPadMetadata,
   type FlashcardsMetadata,
   type SessionNotesMetadata,
   type SideChatMetadata,
+  type SqlLabMetadata,
+  type TeachbackMetadata,
   type TeachingPracticeMetadata,
 } from "@charan-interiors/contracts";
 import type { ChatMessage } from "../components/chatTypes";
@@ -20,6 +26,9 @@ export interface ChatModeMetadata {
   teachingPractice?: TeachingPracticeMetadata;
   flashcards?: FlashcardsMetadata;
   coding?: CodingChallengeMetadata;
+  debug?: DebugLabMetadata;
+  teachback?: TeachbackMetadata;
+  sql?: SqlLabMetadata;
   notes?: SessionNotesMetadata;
   draw?: DrawingPadMetadata;
   side?: SideChatMetadata;
@@ -39,6 +48,9 @@ export function parseChatModeMetadata(data: Record<string, unknown>): ChatModeMe
   const teachingPractice = parseTeachingPracticeMetadata(data["teachingPractice"]);
   const flashcards = parseWith<FlashcardsMetadata>(FlashcardsMetadataSchema, data["flashcards"]);
   const coding = parseWith<CodingChallengeMetadata>(CodingChallengeMetadataSchema, data["coding"]);
+  const debug = parseWith<DebugLabMetadata>(DebugLabMetadataSchema, data["debug"]);
+  const teachback = parseWith<TeachbackMetadata>(TeachbackMetadataSchema, data["teachback"]);
+  const sql = parseWith<SqlLabMetadata>(SqlLabMetadataSchema, data["sql"]);
   const notes = parseWith<SessionNotesMetadata>(SessionNotesMetadataSchema, data["notes"]);
   const draw = parseWith<DrawingPadMetadata>(DrawingPadMetadataSchema, data["draw"]);
   const side = parseWith<SideChatMetadata>(SideChatMetadataSchema, data["side"]);
@@ -46,6 +58,9 @@ export function parseChatModeMetadata(data: Record<string, unknown>): ChatModeMe
     ...(teachingPractice ? { teachingPractice } : {}),
     ...(flashcards ? { flashcards } : {}),
     ...(coding ? { coding } : {}),
+    ...(debug ? { debug } : {}),
+    ...(teachback ? { teachback } : {}),
+    ...(sql ? { sql } : {}),
     ...(notes ? { notes } : {}),
     ...(draw ? { draw } : {}),
     ...(side ? { side } : {}),
@@ -58,7 +73,16 @@ export function pickChatModeMetadata(message: ChatModeMetadata): ChatModeMetadat
 }
 
 export type StickyChatMode =
-  "teaching" | "practice" | "diagnose" | "flashcards" | "coding" | "notes" | "draw";
+  | "teaching"
+  | "practice"
+  | "diagnose"
+  | "flashcards"
+  | "coding"
+  | "debug"
+  | "teachback"
+  | "sql"
+  | "notes"
+  | "draw";
 
 /** The slash-command modes whose state rides on `teachingPractice` metadata. */
 export function isTeachingPracticeChatMode(
@@ -82,6 +106,9 @@ export function latestStickyChatMode(messages: readonly ChatMessage[]): {
     const metadata = pickChatModeMetadata(message);
     if (metadata.draw) return { mode: "draw", metadata };
     if (metadata.notes) return { mode: "notes", metadata };
+    if (metadata.sql) return { mode: "sql", metadata };
+    if (metadata.teachback) return { mode: "teachback", metadata };
+    if (metadata.debug) return { mode: "debug", metadata };
     if (metadata.coding) return { mode: "coding", metadata };
     if (metadata.flashcards) return { mode: "flashcards", metadata };
     const tp = metadata.teachingPractice;

@@ -12,6 +12,10 @@ import type {
   CreateTeamPresetRequest,
   CodingChallengeRevealRequest,
   CodingChallengeSubmitRequest,
+  DebugLabRevealRequest,
+  DebugLabSubmitRequest,
+  SqlLabRevealRequest,
+  SqlLabSubmitRequest,
   FlashcardRateRequest,
   FlashcardRevealRequest,
   PromptGenieRequest,
@@ -145,6 +149,13 @@ import {
   codingChallengeStore,
   executeCodingChallengeTool,
 } from "../application/codingChallengesTools.js";
+import {
+  debugLabStore,
+  executeDebugLabTool,
+  loadDebugLabState,
+  saveDebugLabState,
+} from "../application/debugLabTools.js";
+import { sqlLabStore, executeSqlLabTool } from "../application/sqlLabTools.js";
 import { flashcardsStore, toLearnerFlashcard } from "../application/flashcardsStore.js";
 import { previewIntervals } from "../application/flashcardsScheduler.js";
 import {
@@ -487,6 +498,7 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
     await loadTeachingPracticeState(identity.userId, payload.conversationId);
     await loadFlashcardsState(identity.userId, payload.conversationId);
     await loadCodingChallengeState(identity.userId, payload.conversationId);
+    await loadDebugLabState(identity.userId, payload.conversationId);
     if (payload.chatMode === "side" && payload.sideParentConversationId) {
       // Read only: the side thread never saves the lesson's state.
       await loadTeachingPracticeState(identity.userId, payload.sideParentConversationId);
@@ -517,6 +529,7 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
     await saveTeachingPracticeState(identity.userId, payload.conversationId);
     await saveFlashcardsState(identity.userId, payload.conversationId);
     await saveCodingChallengeState(identity.userId, payload.conversationId);
+    await saveDebugLabState(identity.userId, payload.conversationId);
     if (abortController.signal.aborted || res.writableEnded) return;
     const sources = extractTurnSources({
       content: result.content,
@@ -973,6 +986,7 @@ export async function handleChatStream(
     await loadTeachingPracticeState(identity.userId, payload.conversationId);
     await loadFlashcardsState(identity.userId, payload.conversationId);
     await loadCodingChallengeState(identity.userId, payload.conversationId);
+    await loadDebugLabState(identity.userId, payload.conversationId);
     if (payload.chatMode === "side" && payload.sideParentConversationId) {
       // Read only: the side thread never saves the lesson's state.
       await loadTeachingPracticeState(identity.userId, payload.sideParentConversationId);
@@ -1065,6 +1079,7 @@ export async function handleChatStream(
     await saveTeachingPracticeState(identity.userId, payload.conversationId);
     await saveFlashcardsState(identity.userId, payload.conversationId);
     await saveCodingChallengeState(identity.userId, payload.conversationId);
+    await saveDebugLabState(identity.userId, payload.conversationId);
     if (abortController.signal.aborted) {
       decoupledRun?.markTerminal("cancelled", { lastEventSeq: lastRecordedSeq });
       return;
@@ -1090,6 +1105,9 @@ export async function handleChatStream(
       ...(result.teachingPractice ? { teachingPractice: result.teachingPractice } : {}),
       ...(result.flashcards ? { flashcards: result.flashcards } : {}),
       ...(result.coding ? { coding: result.coding } : {}),
+      ...(result.debug ? { debug: result.debug } : {}),
+      ...(result.teachback ? { teachback: result.teachback } : {}),
+      ...(result.sql ? { sql: result.sql } : {}),
       ...(result.notes ? { notes: result.notes } : {}),
       ...(result.draw ? { draw: result.draw } : {}),
       ...(result.side ? { side: result.side } : {}),
@@ -3455,5 +3473,150 @@ export async function handleRevealCodingSolution(req: Request, res: Response): P
     return;
   }
   await saveCodingChallengeState(identity.userId, body.conversationId);
+  res.status(200).json({ challenge });
+}
+
+/** Grades a learner patch submission for an owned debug-lab challenge. */
+export async function handleSubmitDebugLab(req: Request, res: Response): Promise<void> {
+  const identity = getRequestIdentity(req);
+  const challengeId = req.params["challengeId"]?.trim() ?? "";
+  if (!isSafeRouteId(challengeId)) {
+    res.status(400).json({ error: "Invalid challengeId.", requestId: req.id });
+    return;
+  }
+  const body = req.body as DebugLabSubmitRequest;
+  await loadDebugLabState(identity.userId, body.conversationId);
+  const record = debugLabStore.getRecord(challengeId);
+  if (
+    !record ||
+    !identity.userId ||
+    record.ownerId !== identity.userId ||
+    record.conversationId !== body.conversationId
+  ) {
+    res.status(404).json({ error: "Debug lab challenge not found.", requestId: req.id });
+    return;
+  }
+  const result = await executeDebugLabTool(
+    "grade_debug_patch",
+    {
+      challengeId,
+      code: body.code,
+      ...(body.hypothesis !== undefined ? { hypothesis: body.hypothesis } : {}),
+      ...(body.revealSolution !== undefined ? { revealSolution: body.revealSolution } : {}),
+    },
+    {
+      conversationId: body.conversationId,
+      ownerId: identity.userId,
+    }
+  );
+  if (result.isError || !result.grade) {
+    res.status(400).json({ error: result.content, requestId: req.id });
+    return;
+  }
+  await saveDebugLabState(identity.userId, body.conversationId);
+  const challenge = debugLabStore.getSanitizedChallenge(challengeId);
+  if (!challenge) {
+    res.status(404).json({ error: "Debug lab challenge not found.", requestId: req.id });
+    return;
+  }
+  res.status(200).json({ grade: result.grade, challenge });
+}
+
+/** Reveals the reference fix and hidden regression tests for an owned debug-lab challenge. */
+export async function handleRevealDebugLab(req: Request, res: Response): Promise<void> {
+  const identity = getRequestIdentity(req);
+  const challengeId = req.params["challengeId"]?.trim() ?? "";
+  if (!isSafeRouteId(challengeId)) {
+    res.status(400).json({ error: "Invalid challengeId.", requestId: req.id });
+    return;
+  }
+  const body = req.body as DebugLabRevealRequest;
+  await loadDebugLabState(identity.userId, body.conversationId);
+  const record = debugLabStore.getRecord(challengeId);
+  if (
+    !record ||
+    !identity.userId ||
+    record.ownerId !== identity.userId ||
+    record.conversationId !== body.conversationId
+  ) {
+    res.status(404).json({ error: "Debug lab challenge not found.", requestId: req.id });
+    return;
+  }
+  const challenge = debugLabStore.revealSolution(challengeId);
+  if (!challenge) {
+    res.status(404).json({ error: "Debug lab challenge not found.", requestId: req.id });
+    return;
+  }
+  await saveDebugLabState(identity.userId, body.conversationId);
+  res.status(200).json({ challenge });
+}
+
+/** Grades a learner SQL query submission for an owned SQL lab challenge. */
+export async function handleSubmitSqlLab(req: Request, res: Response): Promise<void> {
+  const identity = getRequestIdentity(req);
+  const challengeId = req.params["challengeId"]?.trim() ?? "";
+  if (!isSafeRouteId(challengeId)) {
+    res.status(400).json({ error: "Invalid challengeId.", requestId: req.id });
+    return;
+  }
+  const body = req.body as SqlLabSubmitRequest;
+  const record = sqlLabStore.getRecord(challengeId);
+  if (
+    !record ||
+    !identity.userId ||
+    record.ownerId !== identity.userId ||
+    record.conversationId !== body.conversationId
+  ) {
+    res.status(404).json({ error: "SQL lab challenge not found.", requestId: req.id });
+    return;
+  }
+  const result = executeSqlLabTool(
+    "grade_sql_query",
+    {
+      challengeId,
+      sql: body.sql,
+      ...(body.revealSolution !== undefined ? { revealSolution: body.revealSolution } : {}),
+    },
+    {
+      conversationId: body.conversationId,
+      ownerId: identity.userId,
+    }
+  );
+  if (result.isError || !result.grade) {
+    res.status(400).json({ error: result.content, requestId: req.id });
+    return;
+  }
+  const challenge = sqlLabStore.getSanitizedChallenge(challengeId);
+  if (!challenge) {
+    res.status(404).json({ error: "SQL lab challenge not found.", requestId: req.id });
+    return;
+  }
+  res.status(200).json({ grade: result.grade, challenge });
+}
+
+/** Reveals the reference SQL and expected output for an owned SQL lab challenge. */
+export async function handleRevealSqlLab(req: Request, res: Response): Promise<void> {
+  const identity = getRequestIdentity(req);
+  const challengeId = req.params["challengeId"]?.trim() ?? "";
+  if (!isSafeRouteId(challengeId)) {
+    res.status(400).json({ error: "Invalid challengeId.", requestId: req.id });
+    return;
+  }
+  const body = req.body as SqlLabRevealRequest;
+  const record = sqlLabStore.getRecord(challengeId);
+  if (
+    !record ||
+    !identity.userId ||
+    record.ownerId !== identity.userId ||
+    record.conversationId !== body.conversationId
+  ) {
+    res.status(404).json({ error: "SQL lab challenge not found.", requestId: req.id });
+    return;
+  }
+  const challenge = sqlLabStore.revealSolution(challengeId);
+  if (!challenge) {
+    res.status(404).json({ error: "SQL lab challenge not found.", requestId: req.id });
+    return;
+  }
   res.status(200).json({ challenge });
 }

@@ -1,10 +1,25 @@
 import React from "react";
-import { BookOpen, Code2, Layers, Pen, ScanSearch, StickyNote, Target, X } from "lucide-react";
+import {
+  BookOpen,
+  Bug,
+  Code2,
+  Database,
+  GraduationCap,
+  Layers,
+  Pen,
+  ScanSearch,
+  StickyNote,
+  Target,
+  X,
+} from "lucide-react";
 import type {
   CodingChallengeMetadata,
+  DebugLabMetadata,
   DrawingPadMetadata,
   FlashcardsMetadata,
   SessionNotesMetadata,
+  SqlLabMetadata,
+  TeachbackMetadata,
   TeachingPracticeMetadata,
 } from "@charan-interiors/contracts";
 
@@ -13,6 +28,9 @@ export interface TeachingPracticeModePillProps {
     | TeachingPracticeMetadata
     | FlashcardsMetadata
     | CodingChallengeMetadata
+    | DebugLabMetadata
+    | TeachbackMetadata
+    | SqlLabMetadata
     | SessionNotesMetadata
     | DrawingPadMetadata;
   onExit?: (() => void) | undefined;
@@ -22,8 +40,8 @@ export interface TeachingPracticeModePillProps {
 
 /**
  * Displays the active `/teaching` (Prober or Teacher phase), `/practice`, `/diagnose`,
- * `/flashcards`, `/coding`, `/notes`, or `/draw` session mode pill above the chat
- * composer with an optional exit control.
+ * `/flashcards`, `/coding`, `/debug`, `/teachback`, `/sql`, `/notes`, or `/draw` session
+ * mode pill above the chat composer with an optional exit control.
  */
 export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> = ({
   metadata,
@@ -37,6 +55,9 @@ export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> =
   const isDraw = metadata.mode === "draw";
   const isNotes = metadata.mode === "notes";
   const isCoding = metadata.mode === "coding";
+  const isDebug = metadata.mode === "debug";
+  const isTeachback = metadata.mode === "teachback";
+  const isSql = metadata.mode === "sql";
   const isFlashcards = metadata.mode === "flashcards";
   const isTeaching = metadata.mode === "teaching";
   const isDiagnose = metadata.mode === "diagnose";
@@ -44,17 +65,23 @@ export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> =
     ? "Drawing Pad"
     : isNotes
       ? "Notes"
-      : isCoding
-        ? "Coding"
-        : isFlashcards
-          ? "Flashcards"
-          : isTeaching
-            ? metadata.phase === "teacher"
-              ? "Teaching · Teacher"
-              : "Teaching · Prober"
-            : isDiagnose
-              ? "Diagnose"
-              : "Practice";
+      : isSql
+        ? "SQL Lab"
+        : isTeachback
+          ? "Teach-Back"
+          : isDebug
+            ? "Debug Lab"
+            : isCoding
+              ? "Coding"
+              : isFlashcards
+                ? "Flashcards"
+                : isTeaching
+                  ? metadata.phase === "teacher"
+                    ? "Teaching · Teacher"
+                    : "Teaching · Prober"
+                  : isDiagnose
+                    ? "Diagnose"
+                    : "Practice";
   const diagnoseProgress =
     metadata.mode === "diagnose" && metadata.diagnostic
       ? `${metadata.diagnostic.answered}/${metadata.diagnostic.maxQuestions} checks`
@@ -74,6 +101,29 @@ export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> =
       : undefined;
   const codingLanguage =
     metadata.mode === "coding" && metadata.language ? metadata.language : undefined;
+  const debugProgress =
+    metadata.mode === "debug" &&
+    typeof metadata.passedCount === "number" &&
+    typeof metadata.totalCount === "number" &&
+    metadata.totalCount > 0
+      ? `${metadata.passedCount}/${metadata.totalCount} tests`
+      : undefined;
+  const debugLanguage =
+    metadata.mode === "debug" && metadata.language ? metadata.language : undefined;
+  const teachbackProgress =
+    metadata.mode === "teachback"
+      ? metadata.verdict
+        ? metadata.verdict.level
+        : `${metadata.turnCount}/${metadata.maxTurns} turns`
+      : undefined;
+  const sqlBadge =
+    metadata.mode === "sql"
+      ? metadata.passed
+        ? "Passed"
+        : metadata.lastGrade
+          ? `${metadata.lastGrade.attemptNumber} ${metadata.lastGrade.attemptNumber === 1 ? "attempt" : "attempts"}`
+          : undefined
+      : undefined;
   const notesHighlights =
     metadata.mode === "notes" && typeof metadata.highlightCount === "number"
       ? metadata.highlightCount
@@ -102,6 +152,12 @@ export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> =
           <Pen size={12.5} strokeWidth={1.85} className="shrink-0" aria-hidden="true" />
         ) : isNotes ? (
           <StickyNote size={12.5} strokeWidth={1.85} className="shrink-0" aria-hidden="true" />
+        ) : isSql ? (
+          <Database size={12.5} strokeWidth={1.85} className="shrink-0" aria-hidden="true" />
+        ) : isTeachback ? (
+          <GraduationCap size={12.5} strokeWidth={1.85} className="shrink-0" aria-hidden="true" />
+        ) : isDebug ? (
+          <Bug size={12.5} strokeWidth={1.85} className="shrink-0" aria-hidden="true" />
         ) : isCoding ? (
           <Code2 size={12.5} strokeWidth={1.85} className="shrink-0" aria-hidden="true" />
         ) : isFlashcards ? (
@@ -168,6 +224,38 @@ export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> =
             className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-[var(--text-muted,#737373)]"
           >
             {codingProgress}
+          </span>
+        )}
+        {debugLanguage && (
+          <span
+            data-testid="debug-language-badge"
+            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-muted,#737373)]"
+          >
+            {debugLanguage}
+          </span>
+        )}
+        {debugProgress && (
+          <span
+            data-testid="debug-progress-badge"
+            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-[var(--text-muted,#737373)]"
+          >
+            {debugProgress}
+          </span>
+        )}
+        {teachbackProgress && (
+          <span
+            data-testid="teachback-progress-badge"
+            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-[var(--text-muted,#737373)]"
+          >
+            {teachbackProgress}
+          </span>
+        )}
+        {sqlBadge && (
+          <span
+            data-testid="sql-progress-badge"
+            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-[var(--text-muted,#737373)]"
+          >
+            {sqlBadge}
           </span>
         )}
         {dueCount !== undefined && (

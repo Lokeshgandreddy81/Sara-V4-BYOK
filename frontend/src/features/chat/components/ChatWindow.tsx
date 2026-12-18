@@ -199,10 +199,16 @@ import { appendConversationNote, isOpenNotesCommand } from "../state/conversatio
 import { ConversationNotesPanel } from "./session-notes";
 import {
   formatCodingSubmissionMessage,
+  formatDebugSubmissionMessage,
+  formatSqlSubmissionMessage,
   rateFlashcard,
   revealCodingSolution,
+  revealDebugLabFix,
   revealFlashcard,
+  revealSqlLabQuery,
   submitCodingChallenge,
+  submitDebugLabPatch,
+  submitSqlLabQuery,
 } from "../state/learningCardsApi";
 import {
   collectSideExchanges,
@@ -236,6 +242,8 @@ import type {
   QuestionAnswerSubmission,
   ReviewRating,
   SanitizedCodingChallenge,
+  SanitizedDebugLabChallenge,
+  SanitizedSqlChallenge,
 } from "@charan-interiors/contracts";
 import {
   loadPersistedSessionMeta,
@@ -2070,6 +2078,62 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         undefined,
         undefined,
         { challengeId: challenge.id }
+      );
+    },
+    [handleSendMessage, selectedEffort, selectedModel]
+  );
+  const handleSubmitDebugPatch = useCallback(
+    (challengeId: string, code: string, hypothesis?: string) => {
+      if (!learningConversationId) {
+        return Promise.reject(new Error("Debug labs need a saved conversation."));
+      }
+      return submitDebugLabPatch(learningConversationId, challengeId, code, hypothesis, user?.uid);
+    },
+    [learningConversationId, user?.uid]
+  );
+  const handleRevealDebugFix = useCallback(
+    (challengeId: string) => {
+      if (!learningConversationId) {
+        return Promise.reject(new Error("Debug labs need a saved conversation."));
+      }
+      return revealDebugLabFix(learningConversationId, challengeId, user?.uid);
+    },
+    [learningConversationId, user?.uid]
+  );
+  const handleDebugGraded = useCallback(
+    (challenge: SanitizedDebugLabChallenge, code: string) => {
+      void handleSendMessage(
+        formatDebugSubmissionMessage(challenge.title, challenge.language, code),
+        selectedModel,
+        selectedEffort
+      );
+    },
+    [handleSendMessage, selectedEffort, selectedModel]
+  );
+  const handleSubmitSqlQuery = useCallback(
+    (challengeId: string, sql: string) => {
+      if (!learningConversationId) {
+        return Promise.reject(new Error("SQL labs need a saved conversation."));
+      }
+      return submitSqlLabQuery(learningConversationId, challengeId, sql, user?.uid);
+    },
+    [learningConversationId, user?.uid]
+  );
+  const handleRevealSqlQuery = useCallback(
+    (challengeId: string) => {
+      if (!learningConversationId) {
+        return Promise.reject(new Error("SQL labs need a saved conversation."));
+      }
+      return revealSqlLabQuery(learningConversationId, challengeId, user?.uid);
+    },
+    [learningConversationId, user?.uid]
+  );
+  const handleSqlGraded = useCallback(
+    (challenge: SanitizedSqlChallenge, sql: string) => {
+      void handleSendMessage(
+        formatSqlSubmissionMessage(challenge.title, sql),
+        selectedModel,
+        selectedEffort
       );
     },
     [handleSendMessage, selectedEffort, selectedModel]
@@ -6137,6 +6201,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onSubmitCodingCode={handleSubmitCodingCode}
                       onRevealCodingSolution={handleRevealCodingSolution}
                       onCodingGraded={handleCodingGraded}
+                      onSubmitDebugPatch={handleSubmitDebugPatch}
+                      onRevealDebugFix={handleRevealDebugFix}
+                      onDebugGraded={handleDebugGraded}
+                      onSubmitSqlQuery={handleSubmitSqlQuery}
+                      onRevealSqlQuery={handleRevealSqlQuery}
+                      onSqlGraded={handleSqlGraded}
                       onEditMessage={handleEditMessage}
                       userBranchMeta={userBranchMeta}
                       onSelectUserBranch={handleSelectUserBranch}
@@ -6423,6 +6493,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           teachingPracticeMetadata={composerModeMetadata.teachingPractice}
                           flashcardsMetadata={composerModeMetadata.flashcards}
                           codingMetadata={composerModeMetadata.coding}
+                          debugMetadata={composerModeMetadata.debug}
+                          teachbackMetadata={composerModeMetadata.teachback}
+                          sqlMetadata={composerModeMetadata.sql}
                           notesMetadata={composerModeMetadata.notes}
                           drawMetadata={composerModeMetadata.draw}
                           onExitTeachingPracticeMode={handleExitTeachingPracticeMode}
@@ -6431,6 +6504,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           }
                           onExitFlashcardsMode={handleExitTeachingPracticeMode}
                           onExitCodingMode={handleExitTeachingPracticeMode}
+                          onExitDebugMode={handleExitTeachingPracticeMode}
+                          onExitTeachbackMode={handleExitTeachingPracticeMode}
+                          onExitSqlMode={handleExitTeachingPracticeMode}
                           onExitNotesMode={handleExitTeachingPracticeMode}
                           onExitDrawMode={handleExitTeachingPracticeMode}
                           queuedMessages={queuedMessages}
