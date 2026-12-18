@@ -1,0 +1,2677 @@
+{
+  "relational-concepts-rdbms": {
+    "description": "A relational database management system stores data as tables of rows and enforces relationships between them through keys, letting you query any combination of data declaratively with SQL. The engine, not your application, guarantees integrity rules and transactional consistency, which is why most business data still lives in an RDBMS.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Tutorial: Concepts",
+        "url": "https://www.postgresql.org/docs/current/tutorial-concepts.html"
+      },
+      {
+        "kind": "article",
+        "title": "Relational database (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Relational_database"
+      }
+    ]
+  },
+  "popular-rdbms-engines": {
+    "description": "PostgreSQL, MySQL, SQLite, SQL Server and Oracle all speak standard SQL but differ in dialect details such as LIMIT vs TOP vs FETCH FIRST, upsert syntax, and how strictly they enforce types. Knowing which engine you target matters because a query that runs in one may fail or behave differently in another.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "DB-Engines ranking of relational DBMS",
+        "url": "https://db-engines.com/en/ranking/relational+dbms"
+      }
+    ]
+  },
+  "postgresql": {
+    "description": "PostgreSQL is an open-source, standards-focused RDBMS known for rich types (JSONB, arrays, ranges), extensibility, MVCC concurrency and features like DISTINCT ON, RETURNING and partial indexes. It defaults to Read Committed isolation and is a common default choice for new backend projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "What Is PostgreSQL?",
+        "url": "https://www.postgresql.org/docs/current/intro-whatis.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Tutorial: Getting Started",
+        "url": "https://www.postgresql.org/docs/current/tutorial-start.html"
+      }
+    ]
+  },
+  "mysql": {
+    "description": "MySQL is a widely deployed open-source RDBMS whose default InnoDB storage engine provides transactions, row-level locking and clustered primary-key indexes. Its defaults differ from PostgreSQL in notable ways: Repeatable Read is the default isolation level, and upserts use INSERT ... ON DUPLICATE KEY UPDATE.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MySQL (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/MySQL"
+      },
+      {
+        "kind": "article",
+        "title": "MariaDB KB: INSERT ON DUPLICATE KEY UPDATE",
+        "url": "https://mariadb.com/kb/en/insert-on-duplicate-key-update/"
+      }
+    ]
+  },
+  "sqlite": {
+    "description": "SQLite is an embedded, serverless database: the whole database is a single file accessed through a library linked into your app, with no separate server process. It uses flexible type affinity rather than strict column types unless you declare STRICT tables, and it allows only one writer at a time, which suits local and mobile storage more than high-concurrency servers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Appropriate Uses For SQLite",
+        "url": "https://www.sqlite.org/whentouse.html"
+      },
+      {
+        "kind": "docs",
+        "title": "SQLite Is Serverless",
+        "url": "https://www.sqlite.org/serverless.html"
+      }
+    ]
+  },
+  "microsoft-sql-server": {
+    "description": "Microsoft SQL Server is a commercial RDBMS whose dialect, T-SQL, adds procedural features and syntax such as TOP, CROSS APPLY, OUTPUT and MERGE. It is common in .NET and enterprise shops, and it uses locking-based Read Committed by default unless READ_COMMITTED_SNAPSHOT is enabled.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "What is SQL Server?",
+        "url": "https://learn.microsoft.com/en-us/sql/sql-server/what-is-sql-server"
+      },
+      {
+        "kind": "docs",
+        "title": "Transact-SQL reference",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-reference"
+      }
+    ]
+  },
+  "oracle-database": {
+    "description": "Oracle Database is a commercial enterprise RDBMS with its own SQL and PL/SQL dialect, including features like CONNECT BY hierarchical queries, the DUAL table and MINUS for set difference. Historically it treats an empty string as NULL, a quirk that surprises developers coming from other engines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to Oracle Database",
+        "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/introduction-to-oracle-database.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Oracle Database Free",
+        "url": "https://www.oracle.com/database/free/"
+      }
+    ]
+  },
+  "core-relational-architecture": {
+    "description": "The core architecture of a relational schema is tables connected by keys: primary keys identify rows, foreign keys reference them, and constraints keep the data valid. Getting keys right early matters because they drive joins, indexes and how easily the schema can evolve.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Constraints",
+        "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+      },
+      {
+        "kind": "article",
+        "title": "Database normalization (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Database_normalization"
+      }
+    ]
+  },
+  "relational-data-model": {
+    "description": "Codd's relational model treats data as relations: unordered sets of tuples with typed attributes, manipulated by set-based operations like selection, projection and join. Because relations have no inherent order, SQL results have no guaranteed order unless you write ORDER BY.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Relational model (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Relational_model"
+      },
+      {
+        "kind": "article",
+        "title": "Relational algebra (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Relational_algebra"
+      }
+    ]
+  },
+  "tables-rows-columns": {
+    "description": "A table is a named collection of rows that all share the same columns, and each column has a name and a data type. Rows have no meaningful physical order, and good table design gives each column a single atomic meaning rather than packing lists or multiple facts into one field.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Table Basics",
+        "url": "https://www.postgresql.org/docs/current/ddl-basics.html"
+      },
+      {
+        "kind": "course",
+        "title": "SQLBolt: Creating tables",
+        "url": "https://sqlbolt.com/lesson/creating_tables"
+      }
+    ]
+  },
+  "primary-keys": {
+    "description": "A primary key is the column or set of columns that uniquely identifies each row; it implies UNIQUE and NOT NULL and a table can have only one. Teams often choose between a surrogate key (an identity or UUID column) and a natural key such as an email, trading stability against meaning.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Primary Keys",
+        "url": "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS"
+      },
+      {
+        "kind": "article",
+        "title": "Surrogate key (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Surrogate_key"
+      }
+    ]
+  },
+  "foreign-keys": {
+    "description": "A foreign key declares that values in one table's column must exist in a referenced key of another table, so the database rejects orphaned rows. Note that the referencing column is not indexed automatically in PostgreSQL, so joins and cascading deletes on it can be slow until you add an index.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Foreign Keys",
+        "url": "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Tutorial: Foreign Keys",
+        "url": "https://www.postgresql.org/docs/current/tutorial-fk.html"
+      }
+    ]
+  },
+  "unique-candidate-keys": {
+    "description": "A candidate key is any minimal set of columns that could uniquely identify a row; one is chosen as the primary key and the others are usually enforced with UNIQUE constraints. Declaring these alternate keys prevents duplicate business identifiers like usernames even when rows use a surrogate ID.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Candidate key (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Candidate_key"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Unique Constraints",
+        "url": "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS"
+      }
+    ]
+  },
+  "composite-keys": {
+    "description": "A composite key is a key made of two or more columns, such as (order_id, line_number) or (user_id, role_id) in a junction table. Only the combination must be unique, and column order matters for the index backing it, since it helps queries filtering on the leading column.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Composite key (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Composite_key"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Multicolumn Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes-multicolumn.html"
+      }
+    ]
+  },
+  "data-types-constraints": {
+    "description": "Every column has a data type that limits what values it can hold, and constraints add further rules such as NOT NULL, UNIQUE, CHECK and foreign keys. Pushing these rules into the schema means invalid data is rejected no matter which application or script writes it.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Data Types",
+        "url": "https://www.postgresql.org/docs/current/datatype.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Constraints",
+        "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+      }
+    ]
+  },
+  "standard-sql-data-types": {
+    "description": "The SQL standard defines families of types: exact numerics (INTEGER, NUMERIC), approximate numerics (REAL, DOUBLE PRECISION), character strings, dates and times, booleans and binary data. Engines add extras and differ in detail, for example SQLite uses type affinity and Oracle uses NUMBER and VARCHAR2.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Data Types overview",
+        "url": "https://www.postgresql.org/docs/current/datatype.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Oracle SQL Data Types",
+        "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Data-Types.html"
+      },
+      {
+        "kind": "docs",
+        "title": "SQLite: Datatypes",
+        "url": "https://www.sqlite.org/datatype3.html"
+      }
+    ]
+  },
+  "numeric-int-bigint-numeric-float": {
+    "description": "INTEGER and BIGINT store whole numbers in 4 and 8 bytes, NUMERIC(p,s) stores exact decimals, and REAL or DOUBLE PRECISION store approximate binary floating point. Use NUMERIC for money because floats cannot represent values like 0.1 exactly, and prefer BIGINT for IDs that may outgrow about 2.1 billion.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Numeric Types",
+        "url": "https://www.postgresql.org/docs/current/datatype-numeric.html"
+      }
+    ]
+  },
+  "strings-varchar-char-text": {
+    "description": "CHAR(n) is fixed-length and blank-padded, VARCHAR(n) enforces a maximum length, and TEXT (in PostgreSQL) has no declared limit. In PostgreSQL all three perform about the same, so the choice is about validation; CHAR's padding often causes surprising comparison results.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Character Types",
+        "url": "https://www.postgresql.org/docs/current/datatype-character.html"
+      },
+      {
+        "kind": "article",
+        "title": "PostgreSQL wiki: Don't Do This (char(n), varchar(n))",
+        "url": "https://wiki.postgresql.org/wiki/Don%27t_Do_This"
+      }
+    ]
+  },
+  "date-time-date-time-timestamp": {
+    "description": "DATE stores a calendar day, TIME a time of day, and TIMESTAMP a date plus time; PostgreSQL's TIMESTAMPTZ converts input to UTC and displays it in the session time zone. Storing event times as timestamp with time zone avoids ambiguity when servers or users span time zones.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Date/Time Types",
+        "url": "https://www.postgresql.org/docs/current/datatype-datetime.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Date/Time Functions",
+        "url": "https://www.postgresql.org/docs/current/functions-datetime.html"
+      }
+    ]
+  },
+  "boolean-binary-data-blob": {
+    "description": "BOOLEAN holds TRUE, FALSE or NULL, though some engines emulate it with BIT or TINYINT. Binary data goes in BLOB (or BYTEA in PostgreSQL, VARBINARY in SQL Server); large files are usually better kept in object storage with only a reference in the database.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Boolean Type",
+        "url": "https://www.postgresql.org/docs/current/datatype-boolean.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Binary Data Types",
+        "url": "https://www.postgresql.org/docs/current/datatype-binary.html"
+      }
+    ]
+  },
+  "json-jsonb-data-types": {
+    "description": "PostgreSQL's JSON type stores the input text verbatim, while JSONB stores a parsed binary form that drops duplicate keys and whitespace but supports indexing and fast operators like @> and ->>. JSONB is usually the right choice; keep frequently filtered fields as real columns when you can.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: JSON Types",
+        "url": "https://www.postgresql.org/docs/current/datatype-json.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: JSON Functions and Operators",
+        "url": "https://www.postgresql.org/docs/current/functions-json.html"
+      }
+    ]
+  },
+  "integrity-constraints": {
+    "description": "Integrity constraints are declarative rules the database checks on every insert and update: entity integrity via primary keys, referential integrity via foreign keys, and domain integrity via types, NOT NULL and CHECK. A violating statement fails with an error and its changes are rolled back.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Oracle Concepts: Data Integrity",
+        "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/data-integrity.html"
+      },
+      {
+        "kind": "article",
+        "title": "Referential integrity (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Referential_integrity"
+      }
+    ]
+  },
+  "not-null-constraint": {
+    "description": "NOT NULL forbids missing values in a column, and columns are nullable by default unless you declare it. Making required fields NOT NULL simplifies queries because you no longer need to handle NULL in comparisons and aggregates; adding it to an existing column fails if any NULLs remain.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Not-Null Constraints",
+        "url": "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-NOT-NULL"
+      }
+    ]
+  },
+  "unique-constraint": {
+    "description": "A UNIQUE constraint ensures no two rows share the same value in a column or column combination and is enforced by a unique index. By default multiple NULLs are allowed because NULL is not equal to NULL; PostgreSQL 15+ offers UNIQUE NULLS NOT DISTINCT to change that.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Unique Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes-unique.html"
+      },
+      {
+        "kind": "docs",
+        "title": "SQL Server: Unique and Check Constraints",
+        "url": "https://learn.microsoft.com/en-us/sql/relational-databases/tables/unique-constraints-and-check-constraints"
+      }
+    ]
+  },
+  "check-constraints": {
+    "description": "A CHECK constraint enforces a Boolean expression on each row, such as CHECK (price > 0) or CHECK (end_date >= start_date). A check passes when the expression is true or NULL, so pair it with NOT NULL when the value is required; checks cannot reference other tables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Check Constraints",
+        "url": "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-CHECK-CONSTRAINTS"
+      },
+      {
+        "kind": "article",
+        "title": "Check constraint (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Check_constraint"
+      }
+    ]
+  },
+  "default-values": {
+    "description": "A DEFAULT clause supplies a column's value when an INSERT omits it, for example DEFAULT now() or DEFAULT 'pending'. Defaults apply only when the column is left out or the DEFAULT keyword is used; explicitly inserting NULL stores NULL instead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Default Values",
+        "url": "https://www.postgresql.org/docs/current/ddl-default.html"
+      }
+    ]
+  },
+  "foreign-key-on-delete-update-cascade-restrict-set-null": {
+    "description": "Referential actions decide what happens to child rows when a referenced parent row is deleted or its key updated: CASCADE propagates the change, SET NULL or SET DEFAULT clears the reference, and RESTRICT or NO ACTION reject it. CASCADE is convenient but can silently delete large amounts of related data.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Foreign Keys and referential actions",
+        "url": "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK"
+      },
+      {
+        "kind": "docs",
+        "title": "SQLite: Foreign Key Actions",
+        "url": "https://www.sqlite.org/foreignkeys.html"
+      }
+    ]
+  },
+  "basic-retrieval-filtering": {
+    "description": "Basic retrieval is the SELECT ... FROM ... WHERE pattern: pick columns, name the source table, and keep only rows matching a condition. Logically FROM and WHERE run before SELECT, which is why a column alias defined in SELECT cannot be used in WHERE.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt: SELECT queries",
+        "url": "https://sqlbolt.com/lesson/select_queries_introduction"
+      },
+      {
+        "kind": "article",
+        "title": "SQL queries don't start with SELECT",
+        "url": "https://jvns.ca/blog/2019/10/03/sql-queries-don-t-start-with-select/"
+      }
+    ]
+  },
+  "projection-conditions": {
+    "description": "Projection chooses which columns or expressions appear in the output, while conditions (selection) choose which rows survive. Projecting only needed columns reduces I/O and network transfer and can allow index-only scans; conditions should be written so indexes can be used.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Select Lists",
+        "url": "https://www.postgresql.org/docs/current/queries-select-lists.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Tutorial: Querying a Table",
+        "url": "https://www.postgresql.org/docs/current/tutorial-select.html"
+      }
+    ]
+  },
+  "select-select": {
+    "description": "SELECT col1, col2 returns named columns, while SELECT * returns every column in table order. Star is handy for exploration but brittle in application code: it fetches unneeded data, prevents index-only scans, and breaks consumers when columns are added or reordered.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt Lesson 1: SELECT queries",
+        "url": "https://sqlbolt.com/lesson/select_queries_introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Mode: SQL SELECT",
+        "url": "https://mode.com/sql-tutorial/sql-select-statement"
+      }
+    ]
+  },
+  "column-table-aliases-as": {
+    "description": "AS renames an output column (SELECT price * qty AS total) or gives a table a short name (FROM orders AS o) used to qualify columns. Table aliases are required for self joins, and in standard SQL a column alias can be referenced in ORDER BY but not in WHERE or GROUP BY.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Column Labels",
+        "url": "https://www.postgresql.org/docs/current/queries-select-lists.html#QUERIES-COLUMN-LABELS"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Table and Column Aliases",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-TABLE-ALIASES"
+      }
+    ]
+  },
+  "where-filtering": {
+    "description": "The WHERE clause keeps only rows for which its condition evaluates to TRUE; rows where it is FALSE or UNKNOWN (because of NULL) are dropped. It runs before grouping, so it cannot contain aggregate functions, which belong in HAVING.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: The WHERE Clause",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-WHERE"
+      },
+      {
+        "kind": "course",
+        "title": "Mode: SQL WHERE",
+        "url": "https://mode.com/sql-tutorial/sql-where"
+      }
+    ]
+  },
+  "comparison-operators": {
+    "description": "Comparison operators =, <> (or !=), <, >, <= and >= compare values and return TRUE, FALSE or NULL. Any comparison with NULL yields NULL, so WHERE col = NULL never matches; use IS NULL or IS DISTINCT FROM. Comparing strings follows the column's collation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Comparison Operators",
+        "url": "https://www.postgresql.org/docs/current/functions-comparison.html"
+      },
+      {
+        "kind": "course",
+        "title": "SQLBolt: Queries with constraints",
+        "url": "https://sqlbolt.com/lesson/select_queries_with_constraints"
+      }
+    ]
+  },
+  "logical-operators-and-or-not": {
+    "description": "AND, OR and NOT combine conditions using three-valued logic where NULL means unknown: TRUE AND NULL is NULL, but FALSE AND NULL is FALSE. AND binds tighter than OR, so a OR b AND c means a OR (b AND c); add parentheses to avoid accidentally widening filters.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Logical Operators",
+        "url": "https://www.postgresql.org/docs/current/functions-logical.html"
+      },
+      {
+        "kind": "course",
+        "title": "Mode: SQL logical operators",
+        "url": "https://mode.com/sql-tutorial/sql-logical-operators"
+      }
+    ]
+  },
+  "conditional-pattern-matching": {
+    "description": "Beyond basic comparisons, SQL provides predicates for ranges (BETWEEN), set membership (IN), text patterns (LIKE), missing values (IS NULL) and inline branching with CASE. Each has NULL-related edge cases worth learning, such as NOT IN returning nothing if its list contains NULL.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Comparison Functions and Operators",
+        "url": "https://www.postgresql.org/docs/current/functions-comparison.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Conditional Expressions",
+        "url": "https://www.postgresql.org/docs/current/functions-conditional.html"
+      }
+    ]
+  },
+  "between-and": {
+    "description": "x BETWEEN a AND b is shorthand for x >= a AND x <= b, inclusive at both ends, and a must be the lower bound. For timestamps, BETWEEN '2024-01-01' AND '2024-01-31' misses most of Jan 31, so prefer a half-open range like ts >= start AND ts < next_start.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode: SQL BETWEEN",
+        "url": "https://mode.com/sql-tutorial/sql-between"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Comparison Predicates",
+        "url": "https://www.postgresql.org/docs/current/functions-comparison.html"
+      }
+    ]
+  },
+  "in-and-not-in-operators": {
+    "description": "x IN (a, b, c) tests membership in a list or subquery result. The classic trap is NOT IN: if the list or subquery contains a NULL, x NOT IN (...) is never true, so prefer NOT EXISTS when the subquery column may be nullable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode: SQL IN",
+        "url": "https://mode.com/sql-tutorial/sql-in-operator"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: IN and NOT IN subquery expressions",
+        "url": "https://www.postgresql.org/docs/current/functions-subquery.html"
+      }
+    ]
+  },
+  "pattern-matching-like-ilike-wildcards-and": {
+    "description": "LIKE matches strings against patterns where % matches any sequence of characters and _ matches exactly one; ILIKE is PostgreSQL's case-insensitive variant. To match a literal % or _ use ESCAPE, and remember that a leading % prevents ordinary B-tree index use.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Pattern Matching",
+        "url": "https://www.postgresql.org/docs/current/functions-matching.html"
+      },
+      {
+        "kind": "course",
+        "title": "Mode: SQL LIKE",
+        "url": "https://mode.com/sql-tutorial/sql-like"
+      }
+    ]
+  },
+  "null-checks-is-null-is-not-null": {
+    "description": "NULL means unknown, so it is never equal to anything, including another NULL; test for it with IS NULL or IS NOT NULL. PostgreSQL also offers IS DISTINCT FROM, a null-safe comparison that treats two NULLs as equal.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode: SQL IS NULL",
+        "url": "https://mode.com/sql-tutorial/sql-is-null"
+      },
+      {
+        "kind": "article",
+        "title": "Null (SQL) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Null_(SQL)"
+      }
+    ]
+  },
+  "case-when-then-else-end": {
+    "description": "CASE evaluates WHEN conditions in order and returns the first matching THEN value, or the ELSE value, or NULL if there is no ELSE. It works anywhere an expression is allowed, including inside aggregates like SUM(CASE WHEN status = 'paid' THEN amount END) for conditional totals.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: CASE",
+        "url": "https://www.postgresql.org/docs/current/functions-conditional.html#FUNCTIONS-CASE"
+      },
+      {
+        "kind": "course",
+        "title": "Mode: SQL CASE",
+        "url": "https://mode.com/sql-tutorial/sql-case"
+      }
+    ]
+  },
+  "sorting-paging-uniqueness": {
+    "description": "Result ordering, pagination and duplicate removal are all applied late in query processing, after filtering and grouping. Because SQL tables are unordered, any paging scheme needs a deterministic ORDER BY, ideally ending in a unique column, or pages can overlap or skip rows.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Sorting Rows",
+        "url": "https://www.postgresql.org/docs/current/queries-order.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: LIMIT and OFFSET",
+        "url": "https://www.postgresql.org/docs/current/queries-limit.html"
+      }
+    ]
+  },
+  "order-by-asc-desc": {
+    "description": "ORDER BY sorts the result by one or more expressions, ascending by default or descending with DESC. You can sort by a column alias or by output position (ORDER BY 2), and without ORDER BY the database may return rows in any order, even between two runs of the same query.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Sorting Rows (ORDER BY)",
+        "url": "https://www.postgresql.org/docs/current/queries-order.html"
+      },
+      {
+        "kind": "course",
+        "title": "SQLBolt: Filtering and sorting results",
+        "url": "https://sqlbolt.com/lesson/filtering_sorting_query_results"
+      }
+    ]
+  },
+  "multi-column-sorting": {
+    "description": "With ORDER BY a, b DESC, rows are sorted by a first and b only breaks ties within equal values of a, and each column gets its own direction. An index on (a, b DESC) can return rows already in that order and avoid a sort step.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode: SQL ORDER BY",
+        "url": "https://mode.com/sql-tutorial/sql-order-by"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: Indexing ORDER BY",
+        "url": "https://use-the-index-luke.com/sql/sorting-grouping/indexed-order-by"
+      }
+    ]
+  },
+  "nulls-first-nulls-last": {
+    "description": "NULLS FIRST and NULLS LAST control where NULLs appear in a sort. PostgreSQL and Oracle treat NULL as larger than any value (last in ASC), while MySQL and SQL Server put them first, so specify the placement explicitly when it matters for portability or for matching an index.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: ORDER BY with NULLS FIRST/LAST",
+        "url": "https://www.postgresql.org/docs/current/queries-order.html"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: ASC, DESC and NULLS LAST",
+        "url": "https://use-the-index-luke.com/sql/sorting-grouping/order-by-asc-desc-nulls-last"
+      }
+    ]
+  },
+  "limit-and-offset": {
+    "description": "LIMIT n returns at most n rows and OFFSET m skips the first m, used for simple page-based pagination in PostgreSQL, MySQL and SQLite. Large offsets are slow because the database still reads and discards all skipped rows; keyset (seek) pagination using WHERE id > last_seen scales better.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: LIMIT and OFFSET",
+        "url": "https://www.postgresql.org/docs/current/queries-limit.html"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: Paging Through Results",
+        "url": "https://use-the-index-luke.com/sql/partial-results/fetch-next-page"
+      }
+    ]
+  },
+  "fetch-first-n-rows-only": {
+    "description": "FETCH FIRST n ROWS ONLY is the SQL-standard way to limit results, supported by PostgreSQL, Oracle 12c+, Db2 and SQL Server (with OFFSET). Its WITH TIES option also returns rows that tie with the last row on the ORDER BY value, something plain LIMIT cannot do.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: SELECT LIMIT/FETCH clause",
+        "url": "https://www.postgresql.org/docs/current/sql-select.html#SQL-LIMIT"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: Top-N queries",
+        "url": "https://use-the-index-luke.com/sql/partial-results/top-n-queries"
+      }
+    ]
+  },
+  "deduplication-null-utilities": {
+    "description": "This group covers removing duplicate rows (DISTINCT, DISTINCT ON), copying query results into new tables (SELECT INTO), and functions for substituting or creating NULLs (COALESCE, NULLIF). They are small tools you reach for constantly when cleaning query output.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: DISTINCT",
+        "url": "https://www.postgresql.org/docs/current/queries-select-lists.html#QUERIES-DISTINCT"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: COALESCE and NULLIF",
+        "url": "https://www.postgresql.org/docs/current/functions-conditional.html"
+      }
+    ]
+  },
+  "distinct-keyword": {
+    "description": "SELECT DISTINCT removes duplicate rows from the result, comparing the whole selected row and treating NULLs as equal for this purpose. It typically requires a sort or hash, and a DISTINCT added to hide duplicate rows from a bad join is a common sign the join condition is wrong.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode: SQL DISTINCT",
+        "url": "https://mode.com/sql-tutorial/sql-distinct"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: DISTINCT",
+        "url": "https://www.postgresql.org/docs/current/queries-select-lists.html#QUERIES-DISTINCT"
+      }
+    ]
+  },
+  "distinct-on-expressions": {
+    "description": "DISTINCT ON (expr) is a PostgreSQL extension that keeps only the first row for each distinct value of expr, as determined by ORDER BY. SELECT DISTINCT ON (user_id) * FROM logins ORDER BY user_id, created_at DESC returns each user's latest login; the ORDER BY must start with the DISTINCT ON expressions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: SELECT DISTINCT ON",
+        "url": "https://www.postgresql.org/docs/current/sql-select.html#SQL-DISTINCT"
+      }
+    ]
+  },
+  "select-into-new-table": {
+    "description": "SELECT ... INTO new_table creates a new table from a query result; it is the SQL Server idiom, while PostgreSQL also supports it but recommends CREATE TABLE ... AS. The new table copies column names and types but not indexes, constraints or defaults.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: SELECT INTO",
+        "url": "https://www.postgresql.org/docs/current/sql-selectinto.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: CREATE TABLE AS",
+        "url": "https://www.postgresql.org/docs/current/sql-createtableas.html"
+      },
+      {
+        "kind": "docs",
+        "title": "SQL Server: SELECT INTO clause",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-into-clause-transact-sql"
+      }
+    ]
+  },
+  "coalesce-and-nullif-functions": {
+    "description": "COALESCE(a, b, c) returns the first non-NULL argument, useful for defaults like COALESCE(nickname, name). NULLIF(a, b) returns NULL when a equals b, and a common idiom is x / NULLIF(y, 0) to avoid division-by-zero errors.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: COALESCE and NULLIF",
+        "url": "https://www.postgresql.org/docs/current/functions-conditional.html#FUNCTIONS-COALESCE-NVL-IFNULL"
+      },
+      {
+        "kind": "docs",
+        "title": "SQL Server: COALESCE",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/coalesce-transact-sql"
+      }
+    ]
+  },
+  "relational-joins": {
+    "description": "Joins combine rows from two or more tables based on a related column, typically a foreign key matching a primary key. Choosing the join type decides what happens to rows without a match: inner joins drop them, outer joins keep them with NULLs filled in.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Tutorial: Joins Between Tables",
+        "url": "https://www.postgresql.org/docs/current/tutorial-join.html"
+      },
+      {
+        "kind": "article",
+        "title": "Join (SQL) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Join_(SQL)"
+      }
+    ]
+  },
+  "standard-outer-inner-joins": {
+    "description": "INNER JOIN returns only matching pairs, while LEFT, RIGHT and FULL OUTER JOIN also preserve unmatched rows from one or both sides. A frequent bug is putting a filter on the outer table's columns in WHERE, which discards the NULL-extended rows and turns an outer join into an inner one.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Joined Tables",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN"
+      },
+      {
+        "kind": "course",
+        "title": "Mode: Filtering in the ON clause vs WHERE",
+        "url": "https://mode.com/sql-tutorial/sql-joins-where-vs-on"
+      }
+    ]
+  },
+  "inner-join": {
+    "description": "INNER JOIN (or just JOIN) returns one output row for each pair of rows whose ON condition is true, so rows without a match on either side disappear. If the join key is not unique on one side, the other side's rows are duplicated, which can inflate SUMs and COUNTs.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode: SQL INNER JOIN",
+        "url": "https://mode.com/sql-tutorial/sql-inner-join"
+      },
+      {
+        "kind": "course",
+        "title": "SQLBolt: Multi-table queries with JOINs",
+        "url": "https://sqlbolt.com/lesson/select_queries_with_joins"
+      }
+    ]
+  },
+  "left-outer-join": {
+    "description": "LEFT JOIN keeps every row from the left table and fills the right table's columns with NULL when there is no match. Combined with WHERE right.id IS NULL it becomes an anti-join that finds rows with no related record, such as customers without orders.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode: SQL LEFT JOIN",
+        "url": "https://mode.com/sql-tutorial/sql-left-join"
+      },
+      {
+        "kind": "course",
+        "title": "SQLBolt: OUTER JOINs",
+        "url": "https://sqlbolt.com/lesson/select_queries_with_outer_joins"
+      }
+    ]
+  },
+  "right-outer-join": {
+    "description": "RIGHT JOIN is the mirror of LEFT JOIN: all rows from the right table are kept and unmatched left-side columns become NULL. Any right join can be rewritten as a left join by swapping table order, and most teams do so for readability.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode: SQL RIGHT JOIN",
+        "url": "https://mode.com/sql-tutorial/sql-right-join"
+      }
+    ]
+  },
+  "full-outer-join": {
+    "description": "FULL OUTER JOIN returns matched pairs plus unmatched rows from both sides, with NULLs filling the missing side. It is useful for reconciling two datasets, for example comparing yesterday's and today's snapshots; MySQL lacks it and needs a UNION of left and right joins instead.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode: SQL FULL OUTER JOIN",
+        "url": "https://mode.com/sql-tutorial/sql-full-outer-join"
+      },
+      {
+        "kind": "course",
+        "title": "Mode: SQL outer joins",
+        "url": "https://mode.com/sql-tutorial/sql-outer-joins"
+      }
+    ]
+  },
+  "specialized-lateral-joins": {
+    "description": "Beyond the standard inner and outer joins, SQL offers cross joins for every combination, self joins for comparing rows within one table, natural joins that match on same-named columns, and LATERAL joins whose right side can reference columns from the left. Each solves a specific shape of problem.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Joined Tables",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-FROM"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: LATERAL Subqueries",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL"
+      }
+    ]
+  },
+  "cross-join-cartesian-product": {
+    "description": "CROSS JOIN pairs every row of one table with every row of the other, producing rows equal to the product of both counts. It is intentional for generating combinations like every size times every color or a date spine, but an accidental Cartesian product from a missing join condition can explode result sizes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cartesian product (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Cartesian_product"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Join Types",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN"
+      }
+    ]
+  },
+  "self-joins-hierarchical-references": {
+    "description": "A self join joins a table to itself using two aliases, as in employees e JOIN employees m ON e.manager_id = m.id to show each employee with their manager. It handles one level of a hierarchy per join; arbitrary depth needs a recursive CTE.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode: SQL self joins",
+        "url": "https://mode.com/sql-tutorial/sql-self-joins"
+      }
+    ]
+  },
+  "natural-joins": {
+    "description": "NATURAL JOIN automatically joins on all columns with the same name in both tables and outputs each shared column once. It is fragile in practice: adding an unrelated column like created_at to both tables silently changes the join condition, so explicit ON or USING is preferred.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: NATURAL and USING joins",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN"
+      },
+      {
+        "kind": "docs",
+        "title": "Oracle SQL: Joins",
+        "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Joins.html"
+      }
+    ]
+  },
+  "lateral-joins-cross-apply": {
+    "description": "A LATERAL subquery (CROSS APPLY or OUTER APPLY in SQL Server) is evaluated once per row of the preceding table and may reference that row's columns. It is the clean way to get top-N per group, such as each customer's three most recent orders, or to call a set-returning function per row.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: LATERAL Subqueries",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL"
+      },
+      {
+        "kind": "docs",
+        "title": "SQL Server: FROM clause with APPLY",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql"
+      }
+    ]
+  },
+  "set-operations": {
+    "description": "Set operations stack the results of two queries vertically rather than joining them side by side: UNION combines, INTERSECT keeps common rows, and EXCEPT subtracts. Both queries must return the same number of columns with compatible types.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Combining Queries",
+        "url": "https://www.postgresql.org/docs/current/queries-union.html"
+      },
+      {
+        "kind": "article",
+        "title": "Set operations (SQL) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Set_operations_(SQL)"
+      }
+    ]
+  },
+  "combining-result-sets": {
+    "description": "Combining result sets with UNION or UNION ALL appends rows from compatible queries into one result, for example merging current and archived orders. ORDER BY and LIMIT apply to the combined result, so put them once at the end or wrap individual branches in parentheses.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode: SQL UNION",
+        "url": "https://mode.com/sql-tutorial/sql-union"
+      },
+      {
+        "kind": "docs",
+        "title": "SQL Server: UNION",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/set-operators-union-transact-sql"
+      }
+    ]
+  },
+  "union-deduplicated-rows": {
+    "description": "UNION concatenates two result sets and then removes duplicate rows, which requires a sort or hash over the whole combined output. Use it only when duplicates are genuinely possible and unwanted; otherwise you pay for deduplication you do not need.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: UNION",
+        "url": "https://www.postgresql.org/docs/current/queries-union.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: SELECT UNION clause",
+        "url": "https://www.postgresql.org/docs/current/sql-select.html#SQL-UNION"
+      }
+    ]
+  },
+  "union-all-preserves-duplicates": {
+    "description": "UNION ALL appends rows without deduplication, so it is cheaper than UNION and can stream results immediately. It is the right default when the branches cannot overlap, such as rows partitioned by year, and it is what recursive CTEs typically use.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Combining Queries (UNION ALL)",
+        "url": "https://www.postgresql.org/docs/current/queries-union.html"
+      },
+      {
+        "kind": "course",
+        "title": "Mode: SQL UNION and UNION ALL",
+        "url": "https://mode.com/sql-tutorial/sql-union"
+      }
+    ]
+  },
+  "difference-intersection": {
+    "description": "Set difference (EXCEPT, or MINUS in Oracle) and intersection (INTERSECT) compare entire rows across two queries. They are handy for data reconciliation, such as finding IDs present in staging but not in production, and like UNION they deduplicate unless you add ALL.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SQL Server: EXCEPT and INTERSECT",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/set-operators-except-and-intersect-transact-sql"
+      }
+    ]
+  },
+  "intersect-common-rows": {
+    "description": "INTERSECT returns the distinct rows that appear in both query results, comparing every column. Unlike an equality join it treats NULLs as equal, and it binds more tightly than UNION and EXCEPT when operators are mixed without parentheses.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: INTERSECT clause",
+        "url": "https://www.postgresql.org/docs/current/sql-select.html#SQL-INTERSECT"
+      },
+      {
+        "kind": "docs",
+        "title": "SQL Server: EXCEPT and INTERSECT",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/set-operators-except-and-intersect-transact-sql"
+      }
+    ]
+  },
+  "except-minus-row-difference": {
+    "description": "EXCEPT (MINUS in Oracle) returns distinct rows from the first query that do not appear in the second, so order matters: A EXCEPT B differs from B EXCEPT A. It is a concise alternative to a NOT EXISTS anti-join when you are comparing whole rows.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: EXCEPT clause",
+        "url": "https://www.postgresql.org/docs/current/sql-select.html#SQL-EXCEPT"
+      },
+      {
+        "kind": "docs",
+        "title": "Oracle: UNION, INTERSECT, MINUS operators",
+        "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/The-UNION-ALL-INTERSECT-MINUS-Operators.html"
+      }
+    ]
+  },
+  "schema-compatibility-rules-in-set-operations": {
+    "description": "Queries combined with set operators must return the same number of columns, and corresponding columns must have compatible types. Matching is by position, not name, and the output column names come from the first query, so a swapped column order silently produces wrong data.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: UNION, CASE and related type resolution",
+        "url": "https://www.postgresql.org/docs/current/typeconv-union-case.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Combining Queries",
+        "url": "https://www.postgresql.org/docs/current/queries-union.html"
+      }
+    ]
+  },
+  "aggregate-functions-grouping": {
+    "description": "Aggregate functions collapse many rows into one value, and GROUP BY makes them compute one value per group instead of one for the whole table. Every non-aggregated column in the SELECT list must appear in GROUP BY (or be functionally dependent on it).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Tutorial: Aggregate Functions",
+        "url": "https://www.postgresql.org/docs/current/tutorial-agg.html"
+      },
+      {
+        "kind": "course",
+        "title": "SQLBolt: Queries with aggregates",
+        "url": "https://sqlbolt.com/lesson/select_queries_with_aggregates"
+      }
+    ]
+  },
+  "built-in-aggregations": {
+    "description": "Standard aggregates include COUNT, SUM, AVG, MIN and MAX, and engines add others like STRING_AGG, ARRAY_AGG, BOOL_AND and statistical functions. All except COUNT(*) ignore NULL inputs, and you can restrict input rows per aggregate with FILTER (WHERE ...) in PostgreSQL.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Aggregate Functions",
+        "url": "https://www.postgresql.org/docs/current/functions-aggregate.html"
+      },
+      {
+        "kind": "article",
+        "title": "Modern SQL: FILTER clause",
+        "url": "https://modern-sql.com/feature/filter"
+      }
+    ]
+  },
+  "count-vs-count-column": {
+    "description": "COUNT(*) counts rows, while COUNT(column) counts only rows where that column is not NULL, and COUNT(DISTINCT column) counts distinct non-NULL values. This difference matters after LEFT JOINs: count a column from the right table to get zero for unmatched rows instead of one.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode: SQL COUNT",
+        "url": "https://mode.com/sql-tutorial/sql-count"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Aggregate Functions",
+        "url": "https://www.postgresql.org/docs/current/functions-aggregate.html#FUNCTIONS-AGGREGATE-TABLE"
+      }
+    ]
+  },
+  "sum-and-avg": {
+    "description": "SUM adds numeric values and AVG computes their mean, both ignoring NULLs, so AVG divides by the count of non-NULL values. Over zero rows SUM returns NULL rather than 0; wrap it in COALESCE if you need zero, and watch for integer averages being truncated in some engines.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode: SQL SUM",
+        "url": "https://mode.com/sql-tutorial/sql-sum"
+      },
+      {
+        "kind": "course",
+        "title": "Mode: SQL AVG",
+        "url": "https://mode.com/sql-tutorial/sql-avg"
+      }
+    ]
+  },
+  "min-and-max": {
+    "description": "MIN and MAX return the smallest and largest non-NULL value and work on numbers, strings (by collation) and dates. With a B-tree index on the column the database can often answer them by reading just one end of the index instead of scanning the table.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode: SQL MIN and MAX",
+        "url": "https://mode.com/sql-tutorial/sql-min-max"
+      }
+    ]
+  },
+  "string-agg-group-concat": {
+    "description": "STRING_AGG(expr, delimiter) in PostgreSQL and SQL Server, GROUP_CONCAT in MySQL and SQLite, and LISTAGG in Oracle concatenate values from a group into one string. Add ORDER BY inside the aggregate for a deterministic order, and note MySQL truncates GROUP_CONCAT at group_concat_max_len.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SQL Server: STRING_AGG",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/string-agg-transact-sql"
+      },
+      {
+        "kind": "docs",
+        "title": "MariaDB: GROUP_CONCAT",
+        "url": "https://mariadb.com/kb/en/group_concat/"
+      },
+      {
+        "kind": "article",
+        "title": "Modern SQL: LISTAGG",
+        "url": "https://modern-sql.com/feature/listagg"
+      }
+    ]
+  },
+  "array-agg-postgresql": {
+    "description": "ARRAY_AGG collects a group's values into a PostgreSQL array, preserving NULLs and supporting ORDER BY inside the call, for example ARRAY_AGG(tag ORDER BY tag). It is useful for returning one row per parent with its children as an array, which you can later expand again with unnest.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Aggregate Functions (array_agg)",
+        "url": "https://www.postgresql.org/docs/current/functions-aggregate.html#FUNCTIONS-AGGREGATE-TABLE"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Arrays",
+        "url": "https://www.postgresql.org/docs/current/arrays.html"
+      }
+    ]
+  },
+  "multi-dimensional-grouping": {
+    "description": "Multi-dimensional grouping produces subtotals across several column combinations in one query using GROUPING SETS, ROLLUP and CUBE. Rows for higher-level totals show NULL in the rolled-up columns, and the GROUPING() function tells those apart from real NULLs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: GROUPING SETS, CUBE, ROLLUP",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUPING-SETS"
+      }
+    ]
+  },
+  "group-by-clause": {
+    "description": "GROUP BY collapses rows with equal values in the listed columns into one group so aggregates run per group. PostgreSQL allows ungrouped columns only if they depend on a grouped primary key, while older MySQL modes allowed arbitrary picks, a source of nondeterministic results.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: GROUP BY and HAVING",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUP"
+      },
+      {
+        "kind": "course",
+        "title": "Mode: SQL GROUP BY",
+        "url": "https://mode.com/sql-tutorial/sql-group-by"
+      }
+    ]
+  },
+  "having-clause-filter-aggregated-groups": {
+    "description": "HAVING filters groups after aggregation, so it can reference aggregates like HAVING COUNT(*) > 5. Conditions that do not need aggregates should go in WHERE instead, because filtering rows before grouping means less work.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode: SQL HAVING",
+        "url": "https://mode.com/sql-tutorial/sql-having"
+      },
+      {
+        "kind": "course",
+        "title": "SQLBolt: Queries with aggregates pt. 2",
+        "url": "https://sqlbolt.com/lesson/select_queries_with_aggregates_pt_2"
+      }
+    ]
+  },
+  "difference-between-where-and-having": {
+    "description": "WHERE filters individual rows before GROUP BY, and HAVING filters the resulting groups after aggregates are computed. That ordering is why WHERE cannot use COUNT or SUM, and why moving a non-aggregate condition from HAVING to WHERE often speeds a query up.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Tutorial: Aggregates, WHERE vs HAVING",
+        "url": "https://www.postgresql.org/docs/current/tutorial-agg.html"
+      },
+      {
+        "kind": "course",
+        "title": "SQLBolt: Order of execution of a query",
+        "url": "https://sqlbolt.com/lesson/select_queries_order_of_execution"
+      }
+    ]
+  },
+  "grouping-sets": {
+    "description": "GROUPING SETS ((region, product), (region), ()) computes several groupings in one pass and unions the results, here per product, per region, and a grand total. ROLLUP and CUBE are shorthands for common sets, and GROUPING(col) returns 1 on rows where col was aggregated away.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: GROUPING SETS, CUBE, and ROLLUP",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUPING-SETS"
+      },
+      {
+        "kind": "docs",
+        "title": "SQL Server: GROUP BY with GROUPING SETS",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-group-by-transact-sql"
+      }
+    ]
+  },
+  "subqueries-predicates": {
+    "description": "A subquery is a SELECT nested inside another statement, used as a single value, a list for IN, a derived table in FROM, or a test with EXISTS. Knowing which form returns a scalar versus a set tells you where it may legally appear and how NULLs and empty results behave.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Subquery Expressions",
+        "url": "https://www.postgresql.org/docs/current/functions-subquery.html"
+      },
+      {
+        "kind": "course",
+        "title": "Mode: SQL subqueries",
+        "url": "https://mode.com/sql-tutorial/sql-sub-queries"
+      }
+    ]
+  },
+  "subquery-types": {
+    "description": "Subqueries are classified by what they return (a scalar, a single column list, or a full table) and by whether they reference the outer query (correlated) or not (uncorrelated). An uncorrelated subquery can be computed once, while a correlated one is logically re-evaluated per outer row.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode: SQL subqueries",
+        "url": "https://mode.com/sql-tutorial/sql-sub-queries"
+      },
+      {
+        "kind": "article",
+        "title": "Correlated subquery (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Correlated_subquery"
+      }
+    ]
+  },
+  "scalar-subqueries": {
+    "description": "A scalar subquery is a parenthesized SELECT returning exactly one column and at most one row, usable anywhere a single value is allowed. If it returns no rows the value is NULL, and if it returns more than one row the statement fails with an error at runtime.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Scalar Subqueries",
+        "url": "https://www.postgresql.org/docs/current/sql-expressions.html#SQL-SYNTAX-SCALAR-SUBQUERIES"
+      }
+    ]
+  },
+  "subqueries-in-select-clause": {
+    "description": "A subquery in the SELECT list computes one extra value per output row, such as (SELECT COUNT(*) FROM orders o WHERE o.customer_id = c.id) AS order_count. It must be scalar, and because it is usually correlated it can be slower than an equivalent join with GROUP BY on large tables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Scalar Subqueries",
+        "url": "https://www.postgresql.org/docs/current/sql-expressions.html#SQL-SYNTAX-SCALAR-SUBQUERIES"
+      },
+      {
+        "kind": "docs",
+        "title": "SQL Server: SELECT clause",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-transact-sql"
+      }
+    ]
+  },
+  "subqueries-in-from-clause-derived-tables": {
+    "description": "A subquery in FROM acts as a temporary inline table, often called a derived table, and most engines require it to have an alias. It lets you aggregate first and then join or filter the aggregated result, a pattern CTEs express more readably.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Subqueries in FROM",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-SUBQUERIES"
+      }
+    ]
+  },
+  "subqueries-in-where-having": {
+    "description": "Subqueries in WHERE or HAVING drive filtering, for example WHERE price > (SELECT AVG(price) FROM products) or WHERE id IN (SELECT ...). In HAVING they let you compare a group's aggregate against a value computed from the whole table.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Subquery Expressions",
+        "url": "https://www.postgresql.org/docs/current/functions-subquery.html"
+      },
+      {
+        "kind": "course",
+        "title": "Mode: Using subqueries in conditional logic",
+        "url": "https://mode.com/sql-tutorial/sql-sub-queries"
+      }
+    ]
+  },
+  "correlated-queries-predicates": {
+    "description": "Correlated queries reference columns from the outer query, so their result depends on the current outer row; EXISTS, NOT EXISTS, ANY and ALL are the predicates most often paired with them. Modern optimizers frequently rewrite them into semi-joins or anti-joins rather than literally looping.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: EXISTS, ANY, ALL",
+        "url": "https://www.postgresql.org/docs/current/functions-subquery.html"
+      },
+      {
+        "kind": "article",
+        "title": "Correlated subquery (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Correlated_subquery"
+      }
+    ]
+  },
+  "correlated-subqueries": {
+    "description": "A correlated subquery references a column of the outer row, as in WHERE salary > (SELECT AVG(salary) FROM emp e2 WHERE e2.dept = e1.dept). Conceptually it runs once per outer row, so it can be slow without a supporting index; window functions or joins are often faster alternatives.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Correlated subquery (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Correlated_subquery"
+      }
+    ]
+  },
+  "exists-not-exists": {
+    "description": "EXISTS (subquery) is true if the subquery returns at least one row, and the database can stop at the first match; the select list inside is irrelevant, so SELECT 1 is customary. NOT EXISTS is the NULL-safe way to find rows with no related record, unlike NOT IN.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: EXISTS",
+        "url": "https://www.postgresql.org/docs/current/functions-subquery.html#FUNCTIONS-SUBQUERY-EXISTS"
+      },
+      {
+        "kind": "docs",
+        "title": "SQL Server: EXISTS",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/exists-transact-sql"
+      }
+    ]
+  },
+  "in-vs-exists-performance": {
+    "description": "For positive membership tests, modern optimizers usually turn both IN and EXISTS into the same semi-join, so performance is often identical. The real difference is NOT IN versus NOT EXISTS: NOT IN returns no rows if the subquery yields a NULL and can block anti-join optimizations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "PostgreSQL wiki: Don't Do This (NOT IN)",
+        "url": "https://wiki.postgresql.org/wiki/Don%27t_Do_This"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: IN and NOT IN",
+        "url": "https://www.postgresql.org/docs/current/functions-subquery.html#FUNCTIONS-SUBQUERY-NOTIN"
+      }
+    ]
+  },
+  "any-some-all-predicates": {
+    "description": "x > ANY (subquery) is true if the comparison holds for at least one value (SOME is a synonym), and x > ALL (subquery) requires it for every value. = ANY is equivalent to IN, and ALL over an empty set is true, which can surprise you.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: ANY/SOME and ALL",
+        "url": "https://www.postgresql.org/docs/current/functions-subquery.html#FUNCTIONS-SUBQUERY-ANY-SOME"
+      },
+      {
+        "kind": "docs",
+        "title": "SQL Server: ALL",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/all-transact-sql"
+      }
+    ]
+  },
+  "common-table-expressions-ctes": {
+    "description": "A common table expression is a named temporary result defined with WITH name AS (SELECT ...) and referenced by the main query like a table. CTEs exist only for that one statement and enable both readable step-by-step queries and recursion.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: WITH Queries (CTEs)",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html"
+      },
+      {
+        "kind": "article",
+        "title": "Modern SQL: WITH clause",
+        "url": "https://modern-sql.com/feature/with"
+      }
+    ]
+  },
+  "standard-ctes": {
+    "description": "Non-recursive CTEs name intermediate results so a complex query reads as a sequence of steps. In PostgreSQL a CTE can even contain INSERT, UPDATE or DELETE with RETURNING, letting one statement move rows between tables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: SELECT in WITH",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-SELECT"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Data-Modifying Statements in WITH",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-MODIFYING"
+      }
+    ]
+  },
+  "with-clause-syntax": {
+    "description": "The syntax is WITH cte_name (optional_columns) AS (query) followed by the main statement. Multiple CTEs are separated by commas under a single WITH, and SQL Server requires the preceding statement to end with a semicolon, hence the common ;WITH idiom.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SQL Server: WITH common_table_expression",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql"
+      },
+      {
+        "kind": "docs",
+        "title": "SQLite: WITH clause",
+        "url": "https://www.sqlite.org/lang_with.html"
+      }
+    ]
+  },
+  "chaining-multiple-ctes": {
+    "description": "Several CTEs can be defined in one WITH, and each can reference the ones declared before it, forming a pipeline like filtered, then aggregated, then ranked. Only earlier CTEs are visible to later ones, so order matters, and unused CTEs are typically skipped by the planner.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: WITH Queries",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html"
+      },
+      {
+        "kind": "article",
+        "title": "Modern SQL: WITH clause",
+        "url": "https://modern-sql.com/feature/with"
+      }
+    ]
+  },
+  "readable-query-structuring-with-ctes": {
+    "description": "Breaking a long query into well-named CTEs, each doing one transformation, makes it easier to review, debug (run each step alone) and modify. Name CTEs for what they contain, such as active_users or monthly_revenue, rather than t1 and t2.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Modern SQL: Literate SQL with WITH",
+        "url": "https://modern-sql.com/feature/with"
+      }
+    ]
+  },
+  "cte-vs-subquery-readability": {
+    "description": "CTEs and derived-table subqueries can express the same logic, but CTEs read top-down and can be referenced more than once, while nested subqueries read inside-out. Since PostgreSQL 12 a simple single-use CTE is inlined like a subquery, so the choice is usually about readability, not speed.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: WITH Queries and inlining",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-CTE-MATERIALIZATION"
+      },
+      {
+        "kind": "article",
+        "title": "Modern SQL: WITH clause performance",
+        "url": "https://modern-sql.com/feature/with/performance"
+      }
+    ]
+  },
+  "recursive-advanced-ctes": {
+    "description": "Advanced CTE features include WITH RECURSIVE for walking hierarchies and graphs, and explicit control over whether a CTE is computed once and stored or inlined into the main query. These turn SQL from a flat query language into one that can traverse trees of unknown depth.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Recursive Queries",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-RECURSIVE"
+      },
+      {
+        "kind": "article",
+        "title": "Hierarchical and recursive queries in SQL (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hierarchical_and_recursive_queries_in_SQL"
+      }
+    ]
+  },
+  "recursive-ctes-with-recursive": {
+    "description": "WITH RECURSIVE lets a CTE reference itself: it starts from a base query and repeatedly applies a recursive step to the previous iteration's rows until no new rows appear. SQL Server omits the RECURSIVE keyword, and a missing termination condition causes infinite loops or hits a recursion limit.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Recursive Queries",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-RECURSIVE"
+      },
+      {
+        "kind": "docs",
+        "title": "SQLite: Recursive Common Table Expressions",
+        "url": "https://www.sqlite.org/lang_with.html"
+      }
+    ]
+  },
+  "anchor-member-recursive-union": {
+    "description": "A recursive CTE has an anchor member (the non-recursive starting query) joined by UNION or UNION ALL to a recursive member that references the CTE itself. Using UNION instead of UNION ALL discards duplicate rows each iteration, which can stop cycles but costs extra work.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SQL Server: Guidelines for recursive CTEs",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Recursive query evaluation",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-RECURSIVE"
+      }
+    ]
+  },
+  "hierarchical-data-org-charts-file-trees": {
+    "description": "Hierarchies such as org charts, categories and folder trees are commonly stored as an adjacency list, where each row has a parent_id. A recursive CTE can then find all descendants or the full path to the root; alternatives like nested sets, closure tables or PostgreSQL's ltree trade write complexity for faster reads.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hierarchical and recursive queries in SQL (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hierarchical_and_recursive_queries_in_SQL"
+      },
+      {
+        "kind": "docs",
+        "title": "Oracle: Hierarchical Queries (CONNECT BY)",
+        "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Hierarchical-Queries.html"
+      }
+    ]
+  },
+  "graph-traversal-in-sql": {
+    "description": "Graphs stored as an edges table (from_id, to_id) can be traversed with a recursive CTE that follows edges and tracks the path or depth. Unlike trees, graphs can contain cycles, so you need cycle detection via a visited-path array or PostgreSQL 14's CYCLE clause, plus a depth limit.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Cycle Detection in recursive queries",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-CYCLE"
+      },
+      {
+        "kind": "docs",
+        "title": "SQLite: Recursive CTE examples",
+        "url": "https://www.sqlite.org/lang_with.html#recursive_query_examples"
+      }
+    ]
+  },
+  "materialized-vs-non-materialized-ctes": {
+    "description": "A materialized CTE is computed once and stored, acting as an optimization fence, while a non-materialized one is inlined so outer filters can push into it. PostgreSQL 12+ inlines single-reference, side-effect-free CTEs by default and lets you force either behavior with AS MATERIALIZED or AS NOT MATERIALIZED.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: CTE Materialization",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-CTE-MATERIALIZATION"
+      },
+      {
+        "kind": "article",
+        "title": "Modern SQL: WITH clause performance",
+        "url": "https://modern-sql.com/feature/with/performance"
+      }
+    ]
+  },
+  "ranking-value-functions": {
+    "description": "Window functions compute a value for each row from a set of related rows without collapsing them like GROUP BY does. Ranking functions number rows within a partition, and value functions such as LAG and LEAD reach into neighboring rows.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Window Functions",
+        "url": "https://www.postgresql.org/docs/current/functions-window.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Tutorial: Window Functions",
+        "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+      }
+    ]
+  },
+  "ranking-functions": {
+    "description": "ROW_NUMBER, RANK, DENSE_RANK and NTILE assign positions to rows according to the window's ORDER BY. They differ only in tie handling: unique sequential numbers, ranks with gaps, ranks without gaps, or bucket numbers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: General-Purpose Window Functions",
+        "url": "https://www.postgresql.org/docs/current/functions-window.html"
+      },
+      {
+        "kind": "docs",
+        "title": "SQL Server: Ranking Functions",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/rank-transact-sql"
+      }
+    ]
+  },
+  "row-number": {
+    "description": "ROW_NUMBER() assigns 1, 2, 3 and so on within each partition in ORDER BY order, with ties broken arbitrarily. Filtering on ROW_NUMBER() = 1 in an outer query is the standard way to pick the latest or top row per group; add a unique tiebreaker column to keep results deterministic.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SQL Server: ROW_NUMBER",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/row-number-transact-sql"
+      },
+      {
+        "kind": "docs",
+        "title": "Oracle: ROW_NUMBER",
+        "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/ROW_NUMBER.html"
+      }
+    ]
+  },
+  "rank": {
+    "description": "RANK() gives tied rows the same rank and then skips numbers, so scores 100, 90, 90, 80 rank 1, 2, 2, 4. It mirrors competition rankings and is the right choice when the gap after a tie should be visible.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SQL Server: RANK",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/rank-transact-sql"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: rank()",
+        "url": "https://www.postgresql.org/docs/current/functions-window.html#FUNCTIONS-WINDOW-TABLE"
+      }
+    ]
+  },
+  "dense-rank": {
+    "description": "DENSE_RANK() gives tied rows the same rank without leaving gaps, so 100, 90, 90, 80 rank 1, 2, 2, 3. It is the usual choice for questions like the second-highest distinct salary, where you want consecutive rank values.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SQL Server: DENSE_RANK",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/dense-rank-transact-sql"
+      }
+    ]
+  },
+  "ntile-n-percentile-bucketing": {
+    "description": "NTILE(n) splits the ordered rows of each partition into n buckets of as-equal-as-possible size and returns the bucket number, such as NTILE(4) for quartiles. Buckets are based on row counts, not value ranges, so tied values can land in different buckets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SQL Server: NTILE",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/ntile-transact-sql"
+      },
+      {
+        "kind": "docs",
+        "title": "Oracle: NTILE",
+        "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/NTILE.html"
+      }
+    ]
+  },
+  "value-navigation-functions": {
+    "description": "Value (offset) functions read a column from another row in the window: LAG and LEAD look backward or forward by an offset, while FIRST_VALUE, LAST_VALUE and NTH_VALUE pick a position within the frame. They replace awkward self joins for row-to-row comparisons.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Window Functions",
+        "url": "https://www.postgresql.org/docs/current/functions-window.html#FUNCTIONS-WINDOW-TABLE"
+      },
+      {
+        "kind": "docs",
+        "title": "Oracle: Analytic Functions",
+        "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Analytic-Functions.html"
+      }
+    ]
+  },
+  "lag-column-offset": {
+    "description": "LAG(col, n, default) returns col from the row n positions before the current row in window order, or default (NULL if omitted) when no such row exists. It is the go-to for period-over-period changes such as revenue - LAG(revenue) OVER (ORDER BY month).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SQL Server: LAG",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/lag-transact-sql"
+      }
+    ]
+  },
+  "lead-column-offset": {
+    "description": "LEAD(col, n, default) returns col from the row n positions after the current row, making it easy to compute time until the next event or detect gaps in sequences. Like LAG it ignores the window frame and works only on partition order.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SQL Server: LEAD",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/lead-transact-sql"
+      }
+    ]
+  },
+  "first-value-last-value": {
+    "description": "FIRST_VALUE and LAST_VALUE return a value from the first or last row of the window frame. With an ORDER BY, the default frame ends at the current row, so LAST_VALUE just returns the current row unless you specify ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SQL Server: FIRST_VALUE",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/first-value-transact-sql"
+      },
+      {
+        "kind": "docs",
+        "title": "SQL Server: LAST_VALUE",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/last-value-transact-sql"
+      }
+    ]
+  },
+  "nth-value": {
+    "description": "NTH_VALUE(col, n) returns the value from the nth row of the window frame, or NULL if the frame has fewer rows. It is subject to the same frame pitfall as LAST_VALUE, so widen the frame to the whole partition when you want, say, the second-highest value in every row.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Oracle: NTH_VALUE",
+        "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/NTH_VALUE.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: nth_value",
+        "url": "https://www.postgresql.org/docs/current/functions-window.html#FUNCTIONS-WINDOW-TABLE"
+      }
+    ]
+  },
+  "window-framing-running-calculations": {
+    "description": "A window definition has three parts: PARTITION BY splits rows into groups, ORDER BY orders each group, and the frame clause picks which neighboring rows an aggregate sees. Framing is what turns SUM or AVG into running totals and moving averages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Window Function Calls",
+        "url": "https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS"
+      },
+      {
+        "kind": "article",
+        "title": "Window function (SQL) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Window_function_(SQL)"
+      }
+    ]
+  },
+  "window-definitions": {
+    "description": "A window definition specifies which rows a window function sees for each current row, via PARTITION BY, ORDER BY and an optional frame. Window functions are evaluated after WHERE, GROUP BY and HAVING, so you cannot filter on their result in WHERE; wrap the query and filter outside.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Tutorial: Window Functions",
+        "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+      },
+      {
+        "kind": "course",
+        "title": "Mode: SQL window functions",
+        "url": "https://mode.com/sql-tutorial/sql-window-functions"
+      }
+    ]
+  },
+  "over-clause": {
+    "description": "The OVER clause is what makes a function a window function: SUM(amount) OVER () returns the grand total on every row, while OVER (PARTITION BY ...) narrows it. Any ordinary aggregate can be used with OVER, keeping all detail rows instead of collapsing them.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SQL Server: SELECT OVER clause",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Window Function Calls",
+        "url": "https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS"
+      }
+    ]
+  },
+  "partition-by-sub-window-grouping": {
+    "description": "PARTITION BY divides rows into independent groups for the window function, like GROUP BY but without merging rows: RANK() OVER (PARTITION BY dept ORDER BY salary DESC) ranks within each department. Without PARTITION BY the whole result set is one partition.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode: Window functions with PARTITION BY",
+        "url": "https://mode.com/sql-tutorial/sql-window-functions"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Tutorial: Window Functions",
+        "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+      }
+    ]
+  },
+  "order-by-inside-over-clause": {
+    "description": "ORDER BY inside OVER sets the row order the window function uses and is independent of the query's final ORDER BY. Adding it to an aggregate also changes the default frame to RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW, which is why SUM() OVER (ORDER BY day) becomes a running total.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Window Function Calls (ordering and frames)",
+        "url": "https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: Window functions",
+        "url": "https://use-the-index-luke.com/sql/partial-results/window-functions"
+      }
+    ]
+  },
+  "named-window-specifications": {
+    "description": "The WINDOW clause defines a reusable window, as in WINDOW w AS (PARTITION BY dept ORDER BY hired_at), which multiple functions then reference with OVER w. It removes repetition and guarantees several functions use the same definition; SQL Server added support in 2022.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: SELECT WINDOW clause",
+        "url": "https://www.postgresql.org/docs/current/sql-select.html#SQL-WINDOW"
+      },
+      {
+        "kind": "docs",
+        "title": "SQL Server: WINDOW clause",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-window-transact-sql"
+      }
+    ]
+  },
+  "framing-running-totals": {
+    "description": "The frame clause (ROWS, RANGE or GROUPS BETWEEN start AND end) restricts which rows within the partition an aggregate window function considers. Running totals use a frame from the partition start to the current row, while moving calculations use a sliding frame of fixed size.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Window frame clause",
+        "url": "https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS"
+      },
+      {
+        "kind": "docs",
+        "title": "SQLite: Window Functions (frames)",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      }
+    ]
+  },
+  "running-totals-cumulative-sums": {
+    "description": "A running total is SUM(amount) OVER (PARTITION BY account ORDER BY ts ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW). Specifying ROWS matters when ts has duplicates, because the default RANGE frame includes all peer rows and makes tied rows show the same cumulative value.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode: Running totals with window functions",
+        "url": "https://mode.com/sql-tutorial/sql-window-functions"
+      },
+      {
+        "kind": "docs",
+        "title": "SQLite: Window Functions",
+        "url": "https://www.sqlite.org/windowfunctions.html"
+      }
+    ]
+  },
+  "moving-averages": {
+    "description": "A moving average uses a sliding frame such as AVG(price) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) for a 7-row average. Rows-based frames count rows, so missing days distort it; a RANGE frame with an interval offset averages by time instead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SQLite: Window frame specifications",
+        "url": "https://www.sqlite.org/windowfunctions.html#frame_specifications"
+      },
+      {
+        "kind": "course",
+        "title": "Mode: SQL window functions",
+        "url": "https://mode.com/sql-tutorial/sql-window-functions"
+      }
+    ]
+  },
+  "rows-between-frame-specification": {
+    "description": "ROWS BETWEEN defines the frame by physical row offsets, like ROWS BETWEEN 2 PRECEDING AND 2 FOLLOWING for a five-row window centered on the current row. Each row is counted individually even when ORDER BY values tie, which makes results predictable but sensitive to tie order.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SQL Server: OVER clause ROWS and RANGE",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql"
+      },
+      {
+        "kind": "docs",
+        "title": "Oracle: Analytic Functions windowing clause",
+        "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Analytic-Functions.html"
+      }
+    ]
+  },
+  "range-between-frame-specification": {
+    "description": "RANGE BETWEEN defines the frame by values of the ORDER BY column rather than row counts, so all peer rows with equal values are included together. With offsets, as in RANGE BETWEEN INTERVAL '7 days' PRECEDING AND CURRENT ROW, it needs a single numeric or date ORDER BY column.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: RANGE frame mode",
+        "url": "https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS"
+      },
+      {
+        "kind": "docs",
+        "title": "SQLite: RANGE frames",
+        "url": "https://www.sqlite.org/windowfunctions.html#frame_type"
+      }
+    ]
+  },
+  "unbounded-preceding-to-current-row": {
+    "description": "UNBOUNDED PRECEDING marks the first row of the partition and CURRENT ROW the row being computed, so this frame covers everything so far, which is the basis of cumulative sums. It is also the default when ORDER BY is present, though in RANGE mode, so peers of the current row are included.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Window frame defaults",
+        "url": "https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS"
+      },
+      {
+        "kind": "docs",
+        "title": "SQL Server: OVER clause",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql"
+      }
+    ]
+  },
+  "data-definition-manipulation": {
+    "description": "SQL statements split into DDL, which defines structure (CREATE, ALTER, DROP), and DML, which reads and changes data (SELECT, INSERT, UPDATE, DELETE). In PostgreSQL even DDL is transactional and can be rolled back, while MySQL and Oracle implicitly commit around most DDL.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Data definition language (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Data_definition_language"
+      },
+      {
+        "kind": "article",
+        "title": "Data manipulation language (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Data_manipulation_language"
+      }
+    ]
+  },
+  "data-definition-language-ddl": {
+    "description": "DDL statements create and change database objects: tables, views, indexes, schemas and constraints. Some changes rewrite or lock the whole table, so on large production tables you must check what lock an ALTER takes and prefer online-friendly variants such as CREATE INDEX CONCURRENTLY.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Data Definition",
+        "url": "https://www.postgresql.org/docs/current/ddl.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Modifying Tables",
+        "url": "https://www.postgresql.org/docs/current/ddl-alter.html"
+      }
+    ]
+  },
+  "create-table-view-materialized-view": {
+    "description": "CREATE TABLE defines stored data, CREATE VIEW saves a query that is re-run each time it is referenced, and CREATE MATERIALIZED VIEW stores a query's result physically. Materialized views read fast but go stale until REFRESH MATERIALIZED VIEW runs, and plain refreshes block readers unless you use CONCURRENTLY with a unique index.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: CREATE TABLE",
+        "url": "https://www.postgresql.org/docs/current/sql-createtable.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: CREATE VIEW",
+        "url": "https://www.postgresql.org/docs/current/sql-createview.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Materialized Views",
+        "url": "https://www.postgresql.org/docs/current/rules-materializedviews.html"
+      }
+    ]
+  },
+  "alter-table-add-drop-rename-column": {
+    "description": "ALTER TABLE changes an existing table, for example ADD COLUMN, DROP COLUMN, RENAME COLUMN or ALTER COLUMN TYPE. In PostgreSQL 11+ adding a column with a constant default is instant, but changing a column's type usually rewrites the table under an exclusive lock.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: ALTER TABLE",
+        "url": "https://www.postgresql.org/docs/current/sql-altertable.html"
+      },
+      {
+        "kind": "course",
+        "title": "SQLBolt: Altering tables",
+        "url": "https://sqlbolt.com/lesson/altering_tables"
+      }
+    ]
+  },
+  "drop-vs-truncate-vs-delete": {
+    "description": "DELETE removes selected rows one by one, fires triggers and can be filtered with WHERE; TRUNCATE quickly empties a whole table without scanning it; DROP removes the table and its definition entirely. TRUNCATE is transactional in PostgreSQL but not in MySQL or Oracle, where it cannot be rolled back.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: TRUNCATE",
+        "url": "https://www.postgresql.org/docs/current/sql-truncate.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: DROP TABLE",
+        "url": "https://www.postgresql.org/docs/current/sql-droptable.html"
+      },
+      {
+        "kind": "article",
+        "title": "Truncate (SQL) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Truncate_(SQL)"
+      }
+    ]
+  },
+  "create-schema-search-paths": {
+    "description": "A schema is a namespace inside a database that groups tables and other objects, created with CREATE SCHEMA and referenced as schema.table. PostgreSQL resolves unqualified names through search_path, which defaults to the user's schema then public, so ambiguous names can resolve unexpectedly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Schemas and the search path",
+        "url": "https://www.postgresql.org/docs/current/ddl-schemas.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: CREATE SCHEMA",
+        "url": "https://www.postgresql.org/docs/current/sql-createschema.html"
+      }
+    ]
+  },
+  "data-manipulation-language-dml": {
+    "description": "DML statements INSERT, UPDATE, DELETE and MERGE change table contents and run within transactions, so their effects are invisible to other sessions until commit. Always test the WHERE clause of an UPDATE or DELETE with a SELECT first, since omitting it affects every row.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Data Manipulation",
+        "url": "https://www.postgresql.org/docs/current/dml.html"
+      },
+      {
+        "kind": "course",
+        "title": "SQLBolt: Inserting rows",
+        "url": "https://sqlbolt.com/lesson/inserting_rows"
+      }
+    ]
+  },
+  "insert-into-single-multi-row": {
+    "description": "INSERT INTO t (a, b) VALUES (1, 'x') adds one row, and listing several tuples after VALUES inserts many in one statement, which is far faster than separate round trips. INSERT INTO t SELECT ... copies rows from a query; always name the target columns so schema changes do not break inserts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Inserting Data",
+        "url": "https://www.postgresql.org/docs/current/dml-insert.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: INSERT",
+        "url": "https://www.postgresql.org/docs/current/sql-insert.html"
+      }
+    ]
+  },
+  "update-with-join-where": {
+    "description": "UPDATE changes column values in rows matching WHERE; updating from another table uses UPDATE ... FROM other WHERE join_condition in PostgreSQL, or UPDATE t JOIN other ON ... SET in MySQL. If the join matches several source rows per target, the outcome is unpredictable, so ensure the join is one-to-one.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: UPDATE (with FROM)",
+        "url": "https://www.postgresql.org/docs/current/sql-update.html"
+      },
+      {
+        "kind": "course",
+        "title": "SQLBolt: Updating rows",
+        "url": "https://sqlbolt.com/lesson/updating_rows"
+      }
+    ]
+  },
+  "delete-with-cascading-implications": {
+    "description": "A DELETE on a parent row may trigger foreign key actions: ON DELETE CASCADE removes children, SET NULL orphans them, and the default NO ACTION makes the delete fail. Large deletes also leave dead rows to vacuum and hold locks, so batching them is common in production.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: DELETE",
+        "url": "https://www.postgresql.org/docs/current/sql-delete.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Foreign key ON DELETE actions",
+        "url": "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK"
+      }
+    ]
+  },
+  "upsert-merge-on-conflict-do-update": {
+    "description": "An upsert inserts a row or updates it if a conflicting key exists: INSERT ... ON CONFLICT (key) DO UPDATE in PostgreSQL and SQLite, ON DUPLICATE KEY UPDATE in MySQL, or the standard MERGE statement. ON CONFLICT is atomic and needs a unique index on the conflict target, while MERGE handles richer matched and not-matched logic.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: INSERT ON CONFLICT",
+        "url": "https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: MERGE",
+        "url": "https://www.postgresql.org/docs/current/sql-merge.html"
+      },
+      {
+        "kind": "docs",
+        "title": "SQLite: UPSERT",
+        "url": "https://www.sqlite.org/lang_upsert.html"
+      }
+    ]
+  },
+  "returning-clause-insert-update-returning": {
+    "description": "RETURNING lets INSERT, UPDATE and DELETE return columns from the affected rows, such as a generated id, avoiding a second query. PostgreSQL and SQLite support it, SQL Server uses the OUTPUT clause, and MySQL lacks it.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Returning Data from Modified Rows",
+        "url": "https://www.postgresql.org/docs/current/dml-returning.html"
+      },
+      {
+        "kind": "docs",
+        "title": "SQLite: RETURNING",
+        "url": "https://www.sqlite.org/lang_returning.html"
+      },
+      {
+        "kind": "docs",
+        "title": "SQL Server: OUTPUT clause",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql"
+      }
+    ]
+  },
+  "transactions-concurrency-control": {
+    "description": "A transaction groups statements into one all-or-nothing unit, and concurrency control decides what concurrent transactions can see and when they must wait. Most engines use MVCC so readers do not block writers, combined with locks for conflicting writes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Concurrency Control",
+        "url": "https://www.postgresql.org/docs/current/mvcc.html"
+      },
+      {
+        "kind": "article",
+        "title": "Database transaction (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Database_transaction"
+      }
+    ]
+  },
+  "acid-transaction-commands": {
+    "description": "ACID describes what a transaction guarantees, and the commands BEGIN, COMMIT, ROLLBACK and SAVEPOINT are how you mark its boundaries. Without an explicit BEGIN most clients run in autocommit mode, where each statement is its own transaction.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Tutorial: Transactions",
+        "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+      },
+      {
+        "kind": "docs",
+        "title": "SQLite: Transactions",
+        "url": "https://www.sqlite.org/lang_transaction.html"
+      }
+    ]
+  },
+  "acid-properties-atomicity-consistency-isolation-durability": {
+    "description": "Atomicity means all of a transaction's changes apply or none do; consistency means constraints hold before and after; isolation means concurrent transactions do not see each other's partial work; durability means committed data survives crashes, usually via a write-ahead log. Isolation is the property engines weaken most for performance.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "ACID (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/ACID"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Write-Ahead Logging",
+        "url": "https://www.postgresql.org/docs/current/wal-intro.html"
+      }
+    ]
+  },
+  "begin-start-transaction": {
+    "description": "BEGIN (or START TRANSACTION in standard SQL) opens an explicit transaction so later statements commit or roll back together. You can set options at the start, such as BEGIN ISOLATION LEVEL SERIALIZABLE or READ ONLY; keep transactions short because they hold locks and block cleanup.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: BEGIN",
+        "url": "https://www.postgresql.org/docs/current/sql-begin.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: START TRANSACTION",
+        "url": "https://www.postgresql.org/docs/current/sql-start-transaction.html"
+      }
+    ]
+  },
+  "commit-rollback": {
+    "description": "COMMIT makes a transaction's changes permanent and visible to others, while ROLLBACK discards everything since BEGIN. In PostgreSQL an error aborts the transaction and further statements fail until you roll back, whereas some engines let you continue after a failed statement.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: COMMIT",
+        "url": "https://www.postgresql.org/docs/current/sql-commit.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: ROLLBACK",
+        "url": "https://www.postgresql.org/docs/current/sql-rollback.html"
+      }
+    ]
+  },
+  "savepoint-rollback-to-savepoint": {
+    "description": "SAVEPOINT name marks a point inside a transaction, and ROLLBACK TO SAVEPOINT name undoes only the work done after it while keeping the transaction open. ORMs use savepoints for nested transactions, and in PostgreSQL they are the way to recover from an error without losing the whole transaction.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: SAVEPOINT",
+        "url": "https://www.postgresql.org/docs/current/sql-savepoint.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: ROLLBACK TO SAVEPOINT",
+        "url": "https://www.postgresql.org/docs/current/sql-rollback-to.html"
+      },
+      {
+        "kind": "docs",
+        "title": "SQLite: SAVEPOINT",
+        "url": "https://www.sqlite.org/lang_savepoint.html"
+      }
+    ]
+  },
+  "isolation-levels-locks": {
+    "description": "The SQL standard defines four isolation levels by which anomalies they allow: Read Uncommitted, Read Committed, Repeatable Read and Serializable. Engines implement them differently, with snapshots (MVCC) or locks, so the same level name can behave differently across PostgreSQL, MySQL and SQL Server.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Transaction Isolation",
+        "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+      },
+      {
+        "kind": "article",
+        "title": "Isolation (database systems) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Isolation_(database_systems)"
+      }
+    ]
+  },
+  "read-uncommitted": {
+    "description": "Read Uncommitted is the weakest level and permits dirty reads of other transactions' uncommitted changes, which may later be rolled back. SQL Server offers it (also via the NOLOCK hint), but PostgreSQL silently treats it as Read Committed, so dirty reads never happen there.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SQL Server: SET TRANSACTION ISOLATION LEVEL",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Transaction Isolation",
+        "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+      }
+    ]
+  },
+  "read-committed-default-in-postgres": {
+    "description": "Under Read Committed, PostgreSQL's default, each statement sees a snapshot of data committed before that statement began, so two SELECTs in one transaction can return different results. Concurrent updates to the same row wait and then re-check the WHERE condition, which can cause lost-update patterns in read-then-write code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Read Committed Isolation Level",
+        "url": "https://www.postgresql.org/docs/current/transaction-iso.html#XACT-READ-COMMITTED"
+      }
+    ]
+  },
+  "repeatable-read": {
+    "description": "Repeatable Read guarantees that rows you have read do not change if read again in the same transaction. PostgreSQL implements it as snapshot isolation taken at the first statement and aborts with a serialization error on conflicting updates, while MySQL InnoDB (where it is the default) uses consistent reads plus gap locks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Repeatable Read Isolation Level",
+        "url": "https://www.postgresql.org/docs/current/transaction-iso.html#XACT-REPEATABLE-READ"
+      },
+      {
+        "kind": "article",
+        "title": "Snapshot isolation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Snapshot_isolation"
+      }
+    ]
+  },
+  "serializable-highest-isolation": {
+    "description": "Serializable guarantees the outcome equals some one-at-a-time ordering of transactions, eliminating anomalies like write skew. PostgreSQL uses Serializable Snapshot Isolation, which avoids extra blocking but aborts conflicting transactions with SQLSTATE 40001, so applications must be ready to retry.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Serializable Isolation Level",
+        "url": "https://www.postgresql.org/docs/current/transaction-iso.html#XACT-SERIALIZABLE"
+      },
+      {
+        "kind": "article",
+        "title": "PostgreSQL wiki: Serializable Snapshot Isolation",
+        "url": "https://wiki.postgresql.org/wiki/SSI"
+      }
+    ]
+  },
+  "concurrency-phenomena-dirty-reads-non-repeatable-reads-phantom-reads": {
+    "description": "A dirty read sees another transaction's uncommitted data; a non-repeatable read sees a row change between two reads; a phantom read sees new rows appear in a repeated range query. Each stronger isolation level rules out more of these, and anomalies like write skew are prevented only by Serializable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Transaction Isolation phenomena",
+        "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+      },
+      {
+        "kind": "article",
+        "title": "Isolation (database systems) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Isolation_(database_systems)"
+      }
+    ]
+  },
+  "row-level-locking-select-for-update": {
+    "description": "SELECT ... FOR UPDATE locks the returned rows until the transaction ends, so other transactions trying to update or lock them wait. Variants include FOR SHARE, NOWAIT to fail immediately, and SKIP LOCKED to skip locked rows, the standard pattern for job queues.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Row-Level Locks",
+        "url": "https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: SELECT locking clause",
+        "url": "https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE"
+      }
+    ]
+  },
+  "deadlock-detection-resolution": {
+    "description": "A deadlock occurs when two transactions each hold a lock the other needs; the database detects the cycle (PostgreSQL checks after deadlock_timeout) and aborts one victim with an error. Prevent it by acquiring locks in a consistent order, such as updating rows sorted by id, and by keeping transactions short.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Deadlocks",
+        "url": "https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-DEADLOCKS"
+      },
+      {
+        "kind": "docs",
+        "title": "SQL Server: Deadlocks guide",
+        "url": "https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-deadlocks-guide"
+      }
+    ]
+  },
+  "indexes-storage-engines": {
+    "description": "An index is a separate data structure that lets the database find rows without scanning the whole table, at the cost of extra storage and slower writes. Which index types exist depends on the engine; PostgreSQL offers B-tree, Hash, GIN, GiST, SP-GiST and BRIN.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes.html"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: Anatomy of an Index",
+        "url": "https://use-the-index-luke.com/sql/anatomy"
+      }
+    ]
+  },
+  "index-data-structures": {
+    "description": "Different index structures suit different queries: B-trees for equality, ranges and sorting; hash for pure equality; GIN for values containing many elements like arrays and JSONB; GiST for geometric and range overlaps; BRIN for huge naturally ordered tables. Picking the wrong type means the planner simply ignores the index.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Index Types",
+        "url": "https://www.postgresql.org/docs/current/indexes-types.html"
+      },
+      {
+        "kind": "article",
+        "title": "Database index (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Database_index"
+      }
+    ]
+  },
+  "b-tree-indexes-default-most-common": {
+    "description": "The B-tree is the default index type: a balanced tree with sorted, linked leaf pages that supports =, <, >, BETWEEN, prefix LIKE and ORDER BY. Lookups cost logarithmic time, and since entries are sorted it can return rows in order and avoid a separate sort.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: B-Tree Indexes",
+        "url": "https://www.postgresql.org/docs/current/btree.html"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: The B-Tree",
+        "url": "https://use-the-index-luke.com/sql/anatomy/the-tree"
+      }
+    ]
+  },
+  "hash-indexes": {
+    "description": "A hash index stores hash codes of the key and supports only equality lookups, not ranges or ordering. In PostgreSQL hash indexes are crash-safe only since version 10 and rarely beat B-trees, though they can be smaller for long keys like URLs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Hash Indexes",
+        "url": "https://www.postgresql.org/docs/current/hash-index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Index Types",
+        "url": "https://www.postgresql.org/docs/current/indexes-types.html#INDEXES-TYPES-HASH"
+      }
+    ]
+  },
+  "gin-gist-indexes-full-text-arrays-jsonb": {
+    "description": "GIN is an inverted index mapping each element (array item, JSONB key, text lexeme) to the rows containing it, ideal for @>, ? and full-text @@ queries but slower to update. GiST is a balanced framework for overlap and nearest-neighbor searches on ranges, geometry and also full text, with smaller but lossier indexes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: GIN Indexes",
+        "url": "https://www.postgresql.org/docs/current/gin.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: GiST Indexes",
+        "url": "https://www.postgresql.org/docs/current/gist.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Preferred Index Types for Text Search",
+        "url": "https://www.postgresql.org/docs/current/textsearch-indexes.html"
+      }
+    ]
+  },
+  "brin-indexes-block-range": {
+    "description": "A BRIN index stores only summary values such as min and max for each range of table blocks, so it is tiny even on billions of rows. It works well only when column values correlate with physical row order, such as an append-only created_at column, and is useless on randomly ordered data.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: BRIN Indexes",
+        "url": "https://www.postgresql.org/docs/current/brin.html"
+      },
+      {
+        "kind": "article",
+        "title": "Block Range Index (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Block_Range_Index"
+      }
+    ]
+  },
+  "index-design-strategy": {
+    "description": "Good index design starts from actual query patterns: which columns appear in WHERE, JOIN and ORDER BY, and how selective they are. One well-chosen multi-column index often beats several single-column ones, and every extra index slows writes, so drop unused ones.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes.html"
+      },
+      {
+        "kind": "docs",
+        "title": "SQL Server: Index architecture and design guide",
+        "url": "https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-index-design-guide"
+      }
+    ]
+  },
+  "composite-multi-column-indexes": {
+    "description": "A composite index covers several columns in a defined order, sorted by the first column, then the second within it, and so on. An index on (customer_id, created_at) serves WHERE customer_id = ? ORDER BY created_at perfectly, but put equality-filtered columns before range-filtered ones.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Multicolumn Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes-multicolumn.html"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: Concatenated Indexes",
+        "url": "https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys"
+      }
+    ]
+  },
+  "leftmost-prefix-rule": {
+    "description": "A B-tree composite index on (a, b, c) can be searched efficiently by a, by a and b, or by all three, but not by b or c alone because entries are sorted by a first. This is why column order in a composite index is a design decision driven by which filters your queries always include.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: Concatenated Keys",
+        "url": "https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Multicolumn Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes-multicolumn.html"
+      }
+    ]
+  },
+  "partial-filtered-indexes-where-condition": {
+    "description": "A partial index (filtered index in SQL Server) indexes only rows matching a WHERE predicate, such as CREATE INDEX ON orders (created_at) WHERE status = 'pending'. It is smaller and cheaper to maintain, and a partial unique index can enforce rules like one active subscription per user.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Partial Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes-partial.html"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: Partial Indexes",
+        "url": "https://use-the-index-luke.com/sql/where-clause/partial-and-filtered-indexes"
+      },
+      {
+        "kind": "docs",
+        "title": "SQL Server: Create filtered indexes",
+        "url": "https://learn.microsoft.com/en-us/sql/relational-databases/indexes/create-filtered-indexes"
+      }
+    ]
+  },
+  "covering-indexes-index-only-scans": {
+    "description": "A covering index contains every column a query needs, so the database can answer from the index without visiting the table; PostgreSQL and SQL Server let you add non-key payload columns with INCLUDE. In PostgreSQL index-only scans also depend on the visibility map, so recently modified pages still require heap visits.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Index-Only Scans and Covering Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes-index-only-scans.html"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: Index-Only Scan",
+        "url": "https://use-the-index-luke.com/sql/clustering/index-only-scan-covering-index"
+      }
+    ]
+  },
+  "write-overhead-index-bloat": {
+    "description": "Every index must be updated on INSERT and on DELETE or UPDATE of indexed columns, so each extra index slows writes and adds WAL. In PostgreSQL MVCC leaves dead index entries that VACUUM cleans up, but heavy churn can still bloat indexes; REINDEX CONCURRENTLY rebuilds them without blocking writes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Routine Reindexing",
+        "url": "https://www.postgresql.org/docs/current/routine-reindex.html"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: Insert performance",
+        "url": "https://use-the-index-luke.com/sql/dml/insert"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: REINDEX",
+        "url": "https://www.postgresql.org/docs/current/sql-reindex.html"
+      }
+    ]
+  },
+  "query-optimization-execution-plans": {
+    "description": "The query planner turns declarative SQL into an execution plan, choosing scan methods, join order and join algorithms by estimating costs from table statistics. Optimization means reading those plans, spotting where estimates are wrong or work is wasted, and fixing the query, indexes or statistics.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Planner/Optimizer",
+        "url": "https://www.postgresql.org/docs/current/planner-optimizer.html"
+      },
+      {
+        "kind": "article",
+        "title": "Query optimization (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Query_optimization"
+      }
+    ]
+  },
+  "execution-plans-profiling": {
+    "description": "An execution plan is a tree of operators (scans, joins, sorts, aggregates) the engine runs to produce a result, and profiling means measuring where time and I/O actually go. Tools include EXPLAIN, pg_stat_statements for finding the most expensive queries, and graphical plan viewers in SQL Server.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Using EXPLAIN",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: pg_stat_statements",
+        "url": "https://www.postgresql.org/docs/current/pgstatstatements.html"
+      }
+    ]
+  },
+  "explain-explain-analyze": {
+    "description": "EXPLAIN shows the planner's chosen plan with estimated costs and row counts without running the query, while EXPLAIN ANALYZE actually executes it and adds real timings and row counts. Because ANALYZE runs the statement, wrap data-modifying queries in a transaction you roll back; add BUFFERS to see I/O.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: EXPLAIN",
+        "url": "https://www.postgresql.org/docs/current/sql-explain.html"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: Getting a PostgreSQL execution plan",
+        "url": "https://use-the-index-luke.com/sql/explain-plan/postgresql/getting-an-execution-plan"
+      }
+    ]
+  },
+  "estimated-cost-vs-actual-timing": {
+    "description": "EXPLAIN costs are unitless planner estimates (startup and total), not milliseconds, while EXPLAIN ANALYZE reports actual time and rows per node. A large gap between estimated and actual rows is the key red flag: it means stale or insufficient statistics, and running ANALYZE or raising statistics targets often fixes bad plans.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Using EXPLAIN (EXPLAIN ANALYZE)",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html#USING-EXPLAIN-ANALYZE"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Statistics Used by the Planner",
+        "url": "https://www.postgresql.org/docs/current/planner-stats.html"
+      }
+    ]
+  },
+  "sequential-scan-seq-scan-table-scan": {
+    "description": "A sequential scan reads every page of a table in order and checks each row against the filter. It is not always bad: for small tables or queries returning a large fraction of rows it beats an index, but on a large table with a selective filter it usually signals a missing or unusable index.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: PostgreSQL plan operations",
+        "url": "https://use-the-index-luke.com/sql/explain-plan/postgresql/operations"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: EXPLAIN Basics",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html#USING-EXPLAIN-BASICS"
+      }
+    ]
+  },
+  "index-scan-vs-index-only-scan-vs-bitmap-scan": {
+    "description": "An index scan walks the index and fetches each matching table row; an index-only scan answers from the index alone; a bitmap scan first collects matching row locations from one or more indexes, then reads table pages in physical order. Bitmap scans suit medium selectivity and let PostgreSQL combine indexes with AND or OR.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Combining Multiple Indexes (bitmap scans)",
+        "url": "https://www.postgresql.org/docs/current/indexes-bitmap-scans.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Index-Only Scans",
+        "url": "https://www.postgresql.org/docs/current/indexes-index-only-scans.html"
+      }
+    ]
+  },
+  "optimization-techniques": {
+    "description": "Practical SQL optimization includes writing index-friendly predicates, fetching only needed columns and rows, avoiding N+1 query loops, pooling connections, and partitioning very large tables. Measure with EXPLAIN ANALYZE before and after each change rather than guessing.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Mode: SQL performance tuning",
+        "url": "https://mode.com/sql-tutorial/sql-performance-tuning"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: Functions in WHERE",
+        "url": "https://use-the-index-luke.com/sql/where-clause/functions"
+      }
+    ]
+  },
+  "join-algorithms-nested-loop-hash-join-merge-join": {
+    "description": "A nested loop join probes the inner side once per outer row and is fast when the outer side is small and the inner is indexed; a hash join builds a hash table on the smaller input for equality joins on large sets; a merge join walks two inputs sorted on the join key. The planner picks one per join based on estimated row counts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: Nested Loops",
+        "url": "https://use-the-index-luke.com/sql/join/nested-loops-join-n1-problem"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: Hash Join",
+        "url": "https://use-the-index-luke.com/sql/join/hash-join-partial-objects"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: Sort-Merge Join",
+        "url": "https://use-the-index-luke.com/sql/join/sort-merge-join"
+      }
+    ]
+  },
+  "sargable-queries-writing-index-friendly-where-clauses": {
+    "description": "A SARGable (Search ARGument-able) predicate lets the engine seek an index, like created_at >= '2024-01-01'. Wrapping the indexed column in a function or expression, such as WHERE YEAR(created_at) = 2024 or WHERE price * 1.1 > 100, hides it from the index; rewrite as a range or create an expression index.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Sargable (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Sargable"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: Obfuscated conditions",
+        "url": "https://use-the-index-luke.com/sql/where-clause/obfuscation"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Indexes on Expressions",
+        "url": "https://www.postgresql.org/docs/current/indexes-expressional.html"
+      }
+    ]
+  },
+  "avoiding-wildcard-leading-like-text": {
+    "description": "A B-tree index can serve LIKE 'abc%' because the prefix maps to a contiguous key range, but LIKE '%abc' cannot narrow the search and falls back to a full scan. For substring or suffix search in PostgreSQL use a trigram GIN index (pg_trgm) or full-text search instead.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: LIKE performance",
+        "url": "https://use-the-index-luke.com/sql/where-clause/searching-for-ranges/like-performance-tuning"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: pg_trgm",
+        "url": "https://www.postgresql.org/docs/current/pgtrgm.html"
+      }
+    ]
+  },
+  "connection-pooling-pgbouncer-hikaricp": {
+    "description": "Opening a database connection is expensive, and PostgreSQL forks a process per connection, so apps reuse a small pool of connections. HikariCP pools inside a JVM application, while PgBouncer sits between apps and the server; its transaction pooling mode allows thousands of clients but breaks session state like SET and some prepared statement setups.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PgBouncer: Features and pooling modes",
+        "url": "https://www.pgbouncer.org/features.html"
+      },
+      {
+        "kind": "article",
+        "title": "HikariCP wiki: About Pool Sizing",
+        "url": "https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing"
+      },
+      {
+        "kind": "article",
+        "title": "PostgreSQL wiki: Number of Database Connections",
+        "url": "https://wiki.postgresql.org/wiki/Number_Of_Database_Connections"
+      }
+    ]
+  },
+  "table-partitioning-range-list-hash": {
+    "description": "Partitioning splits one logical table into child tables by a key: RANGE (for example by month), LIST (by region code) or HASH (to spread rows evenly). Queries that filter on the key touch only relevant partitions via pruning, and old data can be dropped instantly with DROP or DETACH PARTITION instead of a huge DELETE.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL: Table Partitioning",
+        "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html"
+      },
+      {
+        "kind": "docs",
+        "title": "SQL Server: Partitioned tables and indexes",
+        "url": "https://learn.microsoft.com/en-us/sql/relational-databases/partitions/partitioned-tables-and-indexes"
+      }
+    ]
+  },
+  "ordering-pagination": {
+    "description": "SQL tables have no inherent row order, so deterministic paging requires an ORDER BY clause with a unique tie-breaker column and explicit NULLS FIRST or NULLS LAST behavior. LIMIT and OFFSET work for small datasets, while keyset pagination (WHERE (created_at, id) < ($1, $2) LIMIT 20) stays fast on deep pages and prevents skipped or duplicate rows during concurrent inserts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL: Sorting Rows (ORDER BY)",
+        "url": "https://www.postgresql.org/docs/current/queries-order.html"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: Paging Through Results",
+        "url": "https://use-the-index-luke.com/sql/partial-results/fetch-next-page"
+      }
+    ]
+  },
+  "rollup-and-cube": {
+    "description": "ROLLUP and CUBE extend GROUP BY to compute subtotals and grand totals in a single table scan instead of chaining UNION ALL queries. ROLLUP produces hierarchical subtotals from left to right (such as year, quarter, then overall), whereas CUBE computes every possible subset of the listed columns; use GROUPING() to distinguish subtotal NULLs from real NULL values.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL: Table Expressions (GROUPING SETS, CUBE, and ROLLUP)",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+      }
+    ]
+  }
+}

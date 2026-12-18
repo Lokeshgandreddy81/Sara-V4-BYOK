@@ -1,0 +1,1812 @@
+{
+  "learn-the-basics": {
+    "description": "Every web API rests on networking and web protocol fundamentals: how HTTP requests and responses carry structured data, how URLs identify resources, and how TCP/IP and DNS move packets reliably between clients and servers. Mastering these layers prevents subtle bugs around headers, caching, status codes, and browser security boundaries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: An overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: How the web works",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+      }
+    ]
+  },
+  "http": {
+    "description": "Hypertext Transfer Protocol is the stateless request-response application protocol powering most web APIs. A client sends a method, target URI, headers, and optional body; the server replies with a status code, response headers, and representation. Because HTTP is stateless, each request must carry all authentication and context needed to process it.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: An overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 9110: HTTP Semantics",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9110"
+      }
+    ]
+  },
+  "http-versions": {
+    "description": "HTTP evolved from text-based HTTP/1.1 with one request per TCP connection (or fragile pipelining) to binary HTTP/2 with multiplexed streams and header compression, and HTTP/3 over QUIC/UDP to eliminate TCP head-of-line blocking. APIs rarely change application logic across versions, but HTTP/2 and HTTP/3 dramatically lower latency for chatty clients and streaming RPCs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Evolution of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Evolution_of_HTTP"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 9114: HTTP/3",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9114"
+      }
+    ]
+  },
+  "http-methods": {
+    "description": "HTTP methods declare the intended action on a resource: GET retrieves safely without side effects, POST creates or triggers processing, PUT replaces an entire resource idempotently, PATCH applies partial updates, and DELETE removes it. Respecting safety and idempotency semantics lets browsers, proxies, and retry logic behave predictably.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTTP request methods",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 9110 Section 9: Methods",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9110#section-9"
+      }
+    ]
+  },
+  "http-status-codes": {
+    "description": "Three-digit status codes communicate request outcomes across five classes: 2xx for success (200 OK, 201 Created, 204 No Content), 3xx for redirects, 4xx for client errors (400, 401, 403, 404, 409, 422, 429), and 5xx for server failures. Returning 200 OK for every error breaks HTTP caching, monitoring alerts, and automated client retry behavior.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTTP response status codes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 9110 Section 15: Status Codes",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9110#section-15"
+      }
+    ]
+  },
+  "http-headers": {
+    "description": "Headers carry key-value metadata alongside HTTP requests and responses, controlling media types (Content-Type, Accept), credentials (Authorization), caching (Cache-Control, ETag), compression, and tracing (X-Request-Id or traceparent). Keep custom headers minimal and prefer standard IETF headers so gateways and CDNs understand them automatically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTTP headers",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers"
+      }
+    ]
+  },
+  "cookies": {
+    "description": "Cookies are small server-issued key-value pairs stored by browsers via Set-Cookie and sent back automatically on matching requests. When used for browser API sessions, always set HttpOnly to block JavaScript theft, Secure to require HTTPS, and SameSite=Lax or Strict to defend against cross-site request forgery.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using HTTP cookies",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 6265: HTTP State Management Mechanism",
+        "url": "https://datatracker.ietf.org/doc/html/rfc6265"
+      }
+    ]
+  },
+  "cors": {
+    "description": "Cross-Origin Resource Sharing is a browser security mechanism that lets servers declare which external origins, HTTP methods, and headers may read responses via Access-Control-Allow-Origin and preflight OPTIONS checks. Never pair Access-Control-Allow-Credentials: true with a wildcard origin, and remember CORS protects browsers rather than non-browser API clients.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Cross-Origin Resource Sharing (CORS)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+      }
+    ]
+  },
+  "http-caching": {
+    "description": "HTTP caching lets browsers and shared proxies reuse responses without hitting the origin server, governed by Cache-Control directives such as max-age, s-maxage, private, and no-store. Conditional requests using ETag with If-None-Match or Last-Modified with If-Modified-Since return lightweight 304 Not Modified responses when data is unchanged.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTTP caching",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 9111: HTTP Caching",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9111"
+      }
+    ]
+  },
+  "core-concepts": {
+    "description": "Core API design concepts bridge raw transport mechanics and developer-facing contracts: what an API boundary exposes, how parameters are structured in URLs, how clients and servers negotiate payload formats, and how DNS and TCP/IP route traffic. Solid command of these basics ensures clean, interoperable endpoints from day one.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google API Improvement Proposals: General",
+        "url": "https://google.aip.dev/general"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "what-are-apis": {
+    "description": "An Application Programming Interface is a formal contract defining how two software components exchange data and invoke operations without exposing internal implementation details. Over a network, web APIs decouple mobile apps, browsers, and backend services so teams can evolve internal code independently while keeping the external interface stable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: API Glossary",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/API"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: API",
+        "url": "https://en.wikipedia.org/wiki/API"
+      }
+    ]
+  },
+  "url-query-path-parameters": {
+    "description": "Path parameters identify a specific resource in a hierarchy, such as /orders/42/items, whereas query parameters modify how a collection or resource is retrieved, such as ?status=open&limit=20. Avoid putting secrets, tokens, or personally identifiable information in URLs because proxies, browsers, and server access logs record them in plaintext.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Identifying resources on the Web",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/URI"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 3986: Uniform Resource Identifier (URI)",
+        "url": "https://datatracker.ietf.org/doc/html/rfc3986"
+      }
+    ]
+  },
+  "content-negotiation": {
+    "description": "Content negotiation allows clients and servers to agree on the best representation of a resource using request headers like Accept, Accept-Encoding, and Accept-Language. A server responds with matching Content-Type and Vary headers so caches store separate variants, or returns 406 Not Acceptable when no requested format is supported.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Content negotiation",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Content_negotiation"
+      }
+    ]
+  },
+  "understand-tcp-ip": {
+    "description": "TCP/IP provides the underlying packet routing (IP) and reliable, ordered byte-stream delivery (TCP) beneath HTTP/1.1, HTTP/2, and gRPC. Understanding three-way handshakes, TLS negotiation, keep-alive connection pooling, and congestion control explains why opening a new connection per API call ruins tail latency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Glossary: TCP",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/TCP"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: Internet protocol suite",
+        "url": "https://en.wikipedia.org/wiki/Internet_protocol_suite"
+      }
+    ]
+  },
+  "basics-of-dns": {
+    "description": "The Domain Name System translates human-readable API hostnames like api.example.com into IP addresses through recursive resolvers and authoritative A, AAAA, and CNAME records. Time-to-live (TTL) settings govern how long resolvers cache records, which directly affects zero-downtime API failovers and blue-green traffic shifts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: What is a domain name?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Glossary: DNS",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/DNS"
+      }
+    ]
+  },
+  "different-api-styles": {
+    "description": "API architectural styles trade off simplicity, schema strictness, bandwidth efficiency, and tooling ecosystems. Comparing REST, pragmatic JSON-over-HTTP, SOAP, gRPC, and GraphQL alongside design-first modeling helps you pick the right paradigm for public developer platforms, mobile clients, or internal microservices.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Azure: Web API design best practices",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+      }
+    ]
+  },
+  "architectural-styles": {
+    "description": "Choosing an API architectural style determines how clients discover endpoints, serialize payloads, and evolve over time. Resource-oriented REST leverages standard HTTP caching, GraphQL empowers clients to query exact fields, gRPC optimizes low-latency binary RPCs, and SOAP provides strict XML enterprise contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Azure: Web API design best practices",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+      },
+      {
+        "kind": "article",
+        "title": "AWS: The difference between gRPC and REST",
+        "url": "https://aws.amazon.com/compare/the-difference-between-grpc-and-rest/"
+      }
+    ]
+  },
+  "restful-apis": {
+    "description": "RESTful APIs model domain entities as addressable resources manipulated through uniform HTTP methods, stateless requests, and cacheable representations. Rather than exposing RPC-style verbs in URLs, REST maps actions to nouns and status codes so intermediaries, browsers, and HTTP libraries work out of the box.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: REST glossary",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/REST"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: Representational state transfer",
+        "url": "https://en.wikipedia.org/wiki/Representational_state_transfer"
+      }
+    ]
+  },
+  "simple-json-apis": {
+    "description": "Pragmatic JSON-over-HTTP APIs (including JSON-RPC and RPC-style POST endpoints) prioritize straightforward request/response payloads without strict hypermedia or pure resource modeling. They work well for action-heavy internal workflows like /actions/refund where forcing every command into CRUD nouns feels awkward, though they sacrifice standard GET caching.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "JSON-RPC 2.0 Specification",
+        "url": "https://www.jsonrpc.org/specification"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8259"
+      }
+    ]
+  },
+  "soap-apis": {
+    "description": "Simple Object Access Protocol is a formal XML messaging standard governed by WSDL service contracts and WS-* extensions for message-level security, signatures, and distributed transactions. While verbose compared to JSON APIs, SOAP remains common in banking, healthcare, and legacy enterprise integrations that require strict schema validation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AWS: SOAP vs REST",
+        "url": "https://aws.amazon.com/compare/the-difference-between-soap-rest/"
+      },
+      {
+        "kind": "official",
+        "title": "W3C: SOAP Version 1.2 Primer",
+        "url": "https://www.w3.org/TR/soap12-part0/"
+      }
+    ]
+  },
+  "grpc-apis": {
+    "description": "gRPC is a high-performance RPC framework using Protocol Buffers for compact binary serialization and HTTP/2 for multiplexed bidirectional streaming. Defining .proto contracts enables automatic client and server code generation across languages, making gRPC ideal for internal microservices, though browsers require gRPC-Web or an HTTP transcoding proxy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "gRPC: Introduction to gRPC",
+        "url": "https://grpc.io/docs/what-is-grpc/introduction/"
+      },
+      {
+        "kind": "official",
+        "title": "Protocol Buffers Overview",
+        "url": "https://protobuf.dev/overview/"
+      }
+    ]
+  },
+  "graphql-apis": {
+    "description": "GraphQL exposes a strongly typed schema over a single endpoint, letting clients request the exact nested fields they need via queries, mutations, and subscriptions. It eliminates over-fetching and multi-round-trip waterfalls for complex UIs, but requires careful query depth limits, persisted queries, and DataLoader batching to avoid N+1 database spikes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL: Introduction to GraphQL",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL: Queries and Mutations",
+        "url": "https://graphql.org/learn/queries/"
+      }
+    ]
+  },
+  "design-first": {
+    "description": "Design-first API development authors a machine-readable contract (such as an OpenAPI or Protobuf specification) before writing server implementation code. Stakeholders review endpoints, error schemas, and naming early, while mock servers and generated SDKs let frontend and backend teams work in parallel without integration surprises.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Initiative: Learn OpenAPI",
+        "url": "https://learn.openapis.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Cloud API Design Guide: Resource-oriented design",
+        "url": "https://cloud.google.com/apis/design/resources"
+      }
+    ]
+  },
+  "rest-principles": {
+    "description": "Roy Fielding defined six REST constraints: client-server separation, statelessness, cacheability, a uniform interface, a layered system, and optional code-on-demand. Treating these as architectural trade-offs rather than dogma clarifies why statelessness eases horizontal scaling and why uniform semantics simplify gateway tooling.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Representational state transfer",
+        "url": "https://en.wikipedia.org/wiki/Representational_state_transfer"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Azure: Web API design best practices",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+      }
+    ]
+  },
+  "uri-design": {
+    "description": "Clean URIs use plural nouns for collections (/users/123/invoices), avoid verbs like /getUsers, keep nesting shallow (rarely deeper than two levels), and treat URLs as opaque, stable identifiers. Prefer lowercase kebab-case path segments and avoid trailing slashes or file extensions like .json in favor of Accept headers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Cloud API Design Guide: Resource names",
+        "url": "https://cloud.google.com/apis/design/resource_names"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Azure: Define RESTful Web API URIs",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design#organize-the-api-design-around-resources"
+      }
+    ]
+  },
+  "resource-modeling": {
+    "description": "Resource modeling translates business concepts into cohesive API resources, sub-resources, and relationships without leaking raw database tables directly to clients. Good models keep payloads focused, separate independent lifecycles into top-level collections, and model non-CRUD state transitions cleanly as sub-resources like /orders/{id}/cancellations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Cloud API Design Guide: Resource-oriented design",
+        "url": "https://cloud.google.com/apis/design/resources"
+      },
+      {
+        "kind": "docs",
+        "title": "Google AIP-121: Resource-oriented design",
+        "url": "https://google.aip.dev/121"
+      }
+    ]
+  },
+  "naming-conventions": {
+    "description": "Consistent naming reduces cognitive load across an entire API surface: pick one JSON field casing (camelCase or snake_case) and apply it everywhere, use ISO 8601 timestamps in UTC, represent booleans clearly (isActive or archived), and avoid cryptic abbreviations. Enforce naming rules automatically with an OpenAPI linter like Spectral.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Cloud API Design Guide: Naming conventions",
+        "url": "https://google.aip.dev/122"
+      },
+      {
+        "kind": "docs",
+        "title": "Google AIP-140: Field names",
+        "url": "https://google.aip.dev/140"
+      }
+    ]
+  },
+  "building-json-restful-apis": {
+    "description": "Moving from basic endpoints to production JSON REST APIs requires consistent conventions for versioning, CRUD operations, filtering, pagination, idempotency, rate limiting, and structured error envelopes. Getting these cross-cutting mechanics right early prevents painful breaking changes once external consumers adopt your API.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      },
+      {
+        "kind": "official",
+        "title": "JSON:API Specification",
+        "url": "https://jsonapi.org/format/"
+      }
+    ]
+  },
+  "api-architecture": {
+    "description": "API architecture defines structural decisions that span every endpoint, including how breaking changes are versioned, whether responses embed hypermedia links, and how shared cross-cutting concerns are layered. Well-defined architectural conventions let multiple backend teams ship endpoints that feel like a single unified product.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Azure: Web API design best practices",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+      },
+      {
+        "kind": "docs",
+        "title": "Google AIP-185: API versioning",
+        "url": "https://google.aip.dev/185"
+      }
+    ]
+  },
+  "versioning-strategies": {
+    "description": "APIs version breaking changes via URI paths (/v1/orders), custom headers (API-Version: 2026-01), media-type content negotiation, or query parameters. URI path versioning is the most visible and easiest to route and cache, while date-based header versions suit platforms that ship frequent incremental changes; always prefer backward-compatible additive changes first.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Cloud API Design Guide: Versioning",
+        "url": "https://cloud.google.com/apis/design/versioning"
+      },
+      {
+        "kind": "docs",
+        "title": "Google AIP-185: Versioning",
+        "url": "https://google.aip.dev/185"
+      }
+    ]
+  },
+  "hateoas": {
+    "description": "Hypermedia as the Engine of Application State embeds actionable links (such as next page, cancel, or related resource URLs) inside API responses using formats like HAL or Siren. It decouples clients from hardcoding URL templates and communicates valid state transitions dynamically, though many JSON APIs adopt it selectively for pagination and workflow links.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: HATEOAS",
+        "url": "https://en.wikipedia.org/wiki/HATEOAS"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler: Richardson Maturity Model",
+        "url": "https://martinfowler.com/articles/richardsonMaturityModel.html"
+      }
+    ]
+  },
+  "handling-data-requests": {
+    "description": "Data-heavy endpoints need predictable conventions for creating, reading, updating, and deleting records, querying collections with filters and sorting, paginating large result sets safely, and making retries idempotent. Designing these behaviors uniformly across resources saves clients from writing one-off integration code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Cloud API Design Guide: Standard methods",
+        "url": "https://cloud.google.com/apis/design/standard_methods"
+      },
+      {
+        "kind": "official",
+        "title": "JSON:API: Fetching Data",
+        "url": "https://jsonapi.org/format/#fetching"
+      }
+    ]
+  },
+  "crud-operations": {
+    "description": "CRUD maps Create to POST (returning 201 Created and a Location header), Read to GET (200 OK), full Update to PUT, partial Update to PATCH (such as JSON Merge Patch RFC 7396), and Delete to DELETE (204 No Content or 200 OK). Distinguish between missing fields and explicit null values in PATCH payloads so clients can clear optional attributes reliably.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Cloud API Design Guide: Standard methods",
+        "url": "https://cloud.google.com/apis/design/standard_methods"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 7396: JSON Merge Patch",
+        "url": "https://datatracker.ietf.org/doc/html/rfc7396"
+      }
+    ]
+  },
+  "filtering-sorting-search": {
+    "description": "Collection endpoints accept structured query parameters for filtering (status=paid&created_after=2026-01-01), multi-field sorting (sort=-created_at,id), and full-text search (q=invoice). Whitelist filterable and sortable fields backed by database indexes so arbitrary user queries cannot trigger full table scans or injection vulnerabilities.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google AIP-160: Filtering",
+        "url": "https://google.aip.dev/160"
+      },
+      {
+        "kind": "docs",
+        "title": "Google AIP-132: Standard methods: List",
+        "url": "https://google.aip.dev/132"
+      }
+    ]
+  },
+  "pagination": {
+    "description": "Pagination bounds response payload size and database load on list endpoints. Offset pagination (?limit=20&offset=40) is simple and supports jumping to arbitrary pages, but skips or duplicates rows when data changes and degrades on deep offsets; cursor/keyset pagination (?cursor=opaque_token&limit=20) stays fast and consistent on live feeds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google AIP-158: Pagination",
+        "url": "https://google.aip.dev/158"
+      },
+      {
+        "kind": "docs",
+        "title": "GraphQL: Pagination",
+        "url": "https://graphql.org/learn/pagination/"
+      }
+    ]
+  },
+  "idempotency": {
+    "description": "An operation is idempotent if repeating the exact same request produces the same server state as executing it once. GET, PUT, and DELETE are naturally idempotent, while POST is not; for payment or order creation, accept an Idempotency-Key header and cache the resulting response so network retries never charge a customer twice.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Idempotent",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent"
+      },
+      {
+        "kind": "docs",
+        "title": "Google AIP-155: Request identification",
+        "url": "https://google.aip.dev/155"
+      }
+    ]
+  },
+  "traffic-control-error-handling": {
+    "description": "Production APIs must protect backend capacity from abusive or runaway clients while returning clear, machine-parseable diagnostics when requests fail. Combining rate limits, retry hints, and standardized error payloads keeps integrations resilient under load and simplifies debugging.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Cloud API Design Guide: Errors",
+        "url": "https://cloud.google.com/apis/design/errors"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 9457: Problem Details for HTTP APIs",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9457"
+      }
+    ]
+  },
+  "rate-limiting": {
+    "description": "Rate limiting caps how many requests a client, API key, or IP address can send within a time window using algorithms like token bucket, leaky bucket, or sliding window counters. When a limit is exceeded, return 429 Too Many Requests with Retry-After and RateLimit headers so well-behaved clients back off gracefully.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: 429 Too Many Requests",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Retry-After header",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After"
+      }
+    ]
+  },
+  "error-handling": {
+    "description": "Consistent error handling pairs accurate HTTP status codes with a predictable JSON body containing a stable machine-readable error code, a human-readable message, field-level validation details, and a correlation ID. Never leak stack traces, SQL queries, or internal hostnames in production error responses.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Cloud API Design Guide: Errors",
+        "url": "https://cloud.google.com/apis/design/errors"
+      },
+      {
+        "kind": "docs",
+        "title": "Google AIP-193: Errors",
+        "url": "https://google.aip.dev/193"
+      }
+    ]
+  },
+  "rfc-7807-problem-details": {
+    "description": "RFC 7807 (now obsoleted and updated by RFC 9457) defines the standard application/problem+json error payload format with fields for type, title, status, detail, and instance, plus optional custom extension members. Adopting Problem Details avoids inventing bespoke error envelopes and lets client SDKs parse errors uniformly across services.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 7807: Problem Details for HTTP APIs",
+        "url": "https://datatracker.ietf.org/doc/html/rfc7807"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 9457: Problem Details for HTTP APIs (Updated)",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9457"
+      }
+    ]
+  },
+  "real-time-apis": {
+    "description": "Standard request-response HTTP forces clients to poll for updates, which wastes bandwidth or adds latency. Real-time APIs push events as they occur using full-duplex WebSockets, unidirectional Server-Sent Events, or chunked HTTP streaming, each with distinct scaling and proxy-compatibility trade-offs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: The WebSocket API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      },
+      {
+        "kind": "article",
+        "title": "Ably: WebSockets vs long polling vs SSE",
+        "url": "https://ably.com/blog/websockets-vs-long-polling"
+      }
+    ]
+  },
+  "real-time-communication": {
+    "description": "Designing real-time communication requires choosing between bidirectional messaging, server-to-client push streams, and long-lived HTTP responses while accounting for reconnection, backpressure, heartbeats, and sticky load balancing. Match the transport to the traffic direction rather than defaulting to WebSockets for simple live feeds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using server-sent events",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 6202: Known issues with long polling and streaming",
+        "url": "https://datatracker.ietf.org/doc/html/rfc6202"
+      }
+    ]
+  },
+  "web-sockets": {
+    "description": "WebSockets upgrade an HTTP connection into a persistent, full-duplex TCP channel where client and server exchange low-overhead frames simultaneously. They excel for chat, collaborative editing, and live trading tickers, but require explicit heartbeat pings, reconnection with backoff, and pub/sub fan-out across stateful backend nodes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: The WebSocket API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 6455: The WebSocket Protocol",
+        "url": "https://datatracker.ietf.org/doc/html/rfc6455"
+      }
+    ]
+  },
+  "server-sent-events": {
+    "description": "Server-Sent Events stream UTF-8 text events from server to client over a plain HTTP response with Content-Type: text/event-stream. Browsers handle automatic reconnection and Last-Event-ID resumption natively via EventSource, making SSE simpler and more proxy-friendly than WebSockets for notifications, dashboards, and LLM token streaming.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using server-sent events",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+      },
+      {
+        "kind": "official",
+        "title": "WHATWG HTML Standard: Server-sent events",
+        "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html"
+      }
+    ]
+  },
+  "streaming-responses": {
+    "description": "HTTP streaming sends response chunks progressively (via HTTP/1.1 chunked transfer encoding or HTTP/2 DATA frames) as records are produced, using formats like NDJSON or incremental JSON. Streaming cuts time-to-first-byte and bounds server memory on large exports or AI completions, though mid-stream errors cannot change the already-sent 200 status code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Streams API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Transfer-Encoding header",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Transfer-Encoding"
+      }
+    ]
+  },
+  "authentication-methods": {
+    "description": "API authentication verifies who is calling an endpoint before any business logic runs. Depending on whether the caller is a browser user, a third-party app, or a backend service, APIs rely on Basic Auth, bearer tokens, JWTs, OAuth 2.0, OpenID Connect, or server-side sessions—always over TLS.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTTP authentication",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication"
+      },
+      {
+        "kind": "article",
+        "title": "OWASP: Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "api-authentication": {
+    "description": "API authentication establishes caller identity on every request and returns 401 Unauthorized (with a WWW-Authenticate header) when credentials are missing, expired, or invalid. Separate authentication (who you are) cleanly from authorization (what you may do, returning 403 Forbidden), and enforce HTTPS so credentials are never exposed in transit.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTTP authentication",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication"
+      },
+      {
+        "kind": "article",
+        "title": "OWASP: REST Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "basic-auth": {
+    "description": "HTTP Basic Authentication sends a Base64-encoded username:password pair in the Authorization: Basic header on every request. Because Base64 is encoding rather than encryption, Basic Auth must only be used over HTTPS and is best limited to simple internal tooling or server-to-server API keys rather than interactive user logins.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 7617: The Basic HTTP Authentication Scheme",
+        "url": "https://datatracker.ietf.org/doc/html/rfc7617"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTTP authentication (Basic scheme)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication#basic_authentication_scheme"
+      }
+    ]
+  },
+  "token-based-auth": {
+    "description": "Token-based authentication exchanges credentials once for a bearer token sent in Authorization: Bearer <token> on subsequent requests. Tokens can be opaque random strings validated via a central store or introspection endpoint, or self-contained signed tokens; keep access tokens short-lived and pair them with rotating refresh tokens.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 6750: Bearer Token Usage",
+        "url": "https://datatracker.ietf.org/doc/html/rfc6750"
+      },
+      {
+        "kind": "article",
+        "title": "Auth0: What are refresh tokens?",
+        "url": "https://auth0.com/blog/refresh-tokens-what-are-they-and-when-to-use-them/"
+      }
+    ]
+  },
+  "jwt": {
+    "description": "JSON Web Tokens encode a JSON header, claims payload (such as sub, iss, aud, exp), and cryptographic signature in a compact dot-separated string, letting APIs verify identity statelessly. Always validate the expected algorithm, issuer, audience, and expiration, never store secrets in the readable payload, and plan for revocation since signed JWTs remain valid until expiry.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 7519: JSON Web Token (JWT)",
+        "url": "https://datatracker.ietf.org/doc/html/rfc7519"
+      },
+      {
+        "kind": "article",
+        "title": "OWASP: JSON Web Token Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "oauth-2-0": {
+    "description": "OAuth 2.0 is a delegated authorization framework that lets third-party applications obtain scoped access tokens on a user's behalf without handling the user's password. Modern web and mobile apps use the Authorization Code flow with PKCE, while machine-to-machine services use the Client Credentials grant; the legacy Implicit flow is deprecated.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OAuth 2.0 Official Portal",
+        "url": "https://oauth.net/2/"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 6749: The OAuth 2.0 Authorization Framework",
+        "url": "https://datatracker.ietf.org/doc/html/rfc6749"
+      }
+    ]
+  },
+  "oidc": {
+    "description": "OpenID Connect layers an identity protocol on top of OAuth 2.0 by introducing a signed ID Token (JWT) and a standard UserInfo endpoint. While OAuth 2.0 delegates API access, OIDC verifies who the user is, enabling single sign-on across web and mobile apps via standard discovery metadata at /.well-known/openid-configuration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenID Foundation: How OpenID Connect Works",
+        "url": "https://openid.net/developers/how-connect-works/"
+      },
+      {
+        "kind": "official",
+        "title": "OpenID Connect Core 1.0 Specification",
+        "url": "https://openid.net/specs/openid-connect-core-1_0.html"
+      }
+    ]
+  },
+  "session-based-auth": {
+    "description": "Session-based authentication stores login state on the server (typically in Redis or a database) and gives the browser an opaque session ID inside an HttpOnly, Secure cookie. Unlike stateless JWTs, server-side sessions support instant revocation on logout or account compromise, at the cost of a fast session-store lookup per request.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OWASP: Session Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Using HTTP cookies",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+      }
+    ]
+  },
+  "authorization-methods": {
+    "description": "Authorization determines whether an authenticated caller is permitted to perform a specific action on a specific resource. Evaluating access control models—from role-based and attribute-based to relationship-based policies—helps prevent broken object-level and function-level authorization flaws.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OWASP: Authorization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP API Security Top 10",
+        "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+      }
+    ]
+  },
+  "authorization-models": {
+    "description": "Access control models formalize how permission decisions are expressed and enforced across APIs. Choosing between coarse roles, dynamic attributes, centralized policies, or graph relationships depends on how fine-grained your multi-tenant sharing rules are and how often permissions change.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OWASP: Authorization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: Access control",
+        "url": "https://en.wikipedia.org/wiki/Access_control"
+      }
+    ]
+  },
+  "rbac": {
+    "description": "Role-Based Access Control assigns permissions to named roles (such as admin, editor, viewer) and maps users to those roles rather than granting rights individually. RBAC is easy to audit and implement for organizational hierarchies, but suffers from role explosion when permissions depend on per-record ownership or contextual attributes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NIST: Role Based Access Control (RBAC)",
+        "url": "https://csrc.nist.gov/projects/role-based-access-control"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: Role-based access control",
+        "url": "https://en.wikipedia.org/wiki/Role-based_access_control"
+      }
+    ]
+  },
+  "abac": {
+    "description": "Attribute-Based Access Control evaluates policies against dynamic attributes of the user (department, clearance), resource (owner, classification), action, and environment (time of day, IP range). ABAC handles nuanced rules like allowing managers to approve expenses under a threshold in their own region, though policy testing is more complex than RBAC.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NIST: Attribute Based Access Control (ABAC)",
+        "url": "https://csrc.nist.gov/projects/attribute-based-access-control"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: Attribute-based access control",
+        "url": "https://en.wikipedia.org/wiki/Attribute-based_access_control"
+      }
+    ]
+  },
+  "pbac": {
+    "description": "Policy-Based Access Control externalizes authorization logic into declarative, centrally managed policies—often written in engines like Open Policy Agent (Rego) or Cedar—that combine roles, attributes, and compliance rules. Decoupling policy from application code lets security teams audit and update access rules consistently across microservices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Open Policy Agent Documentation",
+        "url": "https://www.openpolicyagent.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Cedar Policy Language Documentation",
+        "url": "https://docs.cedarpolicy.com/"
+      }
+    ]
+  },
+  "dac": {
+    "description": "Discretionary Access Control lets the owner of a resource decide who else can access it, typically through per-object access control lists (ACLs) like Unix file permissions or shared document settings. DAC is intuitive for collaborative apps, but can lead to unintended permission sprawl if owners share sensitive data too broadly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Discretionary access control",
+        "url": "https://en.wikipedia.org/wiki/Discretionary_access_control"
+      }
+    ]
+  },
+  "mac": {
+    "description": "Mandatory Access Control enforces centrally defined security labels and clearances (such as Confidential or Secret) that neither users nor resource owners can override. Common in government, defense, and SELinux environments, MAC guarantees strict information-flow boundaries at the cost of administrative rigidity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Mandatory access control",
+        "url": "https://en.wikipedia.org/wiki/Mandatory_access_control"
+      }
+    ]
+  },
+  "rebac": {
+    "description": "Relationship-Based Access Control derives permissions from a graph of relationships between users and resources—for example, a user can edit a document because they belong to a team that owns its parent folder. Modeled after Google Zanzibar and implemented by tools like OpenFGA, ReBAC scales cleanly for nested document and workspace sharing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenFGA: Concepts",
+        "url": "https://openfga.dev/docs/concepts"
+      },
+      {
+        "kind": "article",
+        "title": "Google Research: Zanzibar Authorization System",
+        "url": "https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/"
+      }
+    ]
+  },
+  "api-keys-management": {
+    "description": "API keys identify calling applications for usage tracking, quotas, and service-to-service access. Managing them securely requires high-entropy generation, hashed storage, least-privilege scoping, and zero-downtime key rotation so leaked credentials can be revoked without breaking healthy integrations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OWASP: REST Security Cheat Sheet - API Keys",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html#api-keys"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Cloud: Why and when to use API keys",
+        "url": "https://cloud.google.com/endpoints/docs/openapi/when-why-api-key"
+      }
+    ]
+  },
+  "api-key-security": {
+    "description": "Treat API keys like passwords: transmit them in request headers rather than query strings, store only cryptographic hashes (such as SHA-256) server-side, and restrict each key by IP allowlist, HTTP referrer, or environment. Never embed privileged API keys in client-side JavaScript or mobile binaries where users can extract them.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OWASP: Secrets Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "OWASP: REST Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "key-generation-rotation": {
+    "description": "Generate API keys using a cryptographically secure random number generator with a distinctive prefix (like sk_live_) so secret scanners can detect accidental Git leaks immediately. Support overlapping active keys with expiration windows during rotation so callers can switch to a new key before the old one is revoked.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OWASP: Secrets Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: About secret scanning",
+        "url": "https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning"
+      }
+    ]
+  },
+  "scopes-permissions": {
+    "description": "Scopes constrain what an API key or OAuth access token can do, such as read:invoices or write:webhooks, enforcing the principle of least privilege. Always verify required scopes on the server for every endpoint rather than trusting client-declared capabilities, so a compromised read-only key cannot mutate data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OAuth 2.0 Scope",
+        "url": "https://oauth.net/2/scope/"
+      },
+      {
+        "kind": "article",
+        "title": "OWASP: Authorization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "api-documentation-tools": {
+    "description": "Great API documentation turns a specification into an interactive onboarding experience with runnable examples, clear authentication steps, and schema references. Modern tooling generates live docs directly from OpenAPI definitions so documentation stays synchronized with deployed endpoints instead of drifting out of date.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Initiative: Learn OpenAPI",
+        "url": "https://learn.openapis.org/"
+      },
+      {
+        "kind": "official",
+        "title": "OpenAPI Specification",
+        "url": "https://spec.openapis.org/oas/latest.html"
+      }
+    ]
+  },
+  "documentation-tools": {
+    "description": "API documentation platforms span open-source renderers like Swagger UI and Redoc, collaborative workspaces like Postman, and hosted developer portals like ReadMe and Stoplight. Choose tools that ingest your OpenAPI or AsyncAPI spec in CI so endpoint schemas, request samples, and changelogs publish automatically on every release.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Swagger UI Documentation",
+        "url": "https://swagger.io/docs/open-source-tools/swagger-ui/usage/installation/"
+      },
+      {
+        "kind": "official",
+        "title": "AsyncAPI Documentation",
+        "url": "https://www.asyncapi.com/docs"
+      }
+    ]
+  },
+  "swagger-open-api": {
+    "description": "OpenAPI (formerly Swagger) is the standard YAML/JSON specification format for describing HTTP APIs—paths, parameters, request/response schemas, security schemes, and error models. The Swagger ecosystem (Swagger UI, Swagger Editor) renders interactive Try-It-Out consoles and powers SDK generators, mock servers, and contract validators.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAPI Specification",
+        "url": "https://spec.openapis.org/oas/latest.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Swagger: OpenAPI 3.0 Guide",
+        "url": "https://swagger.io/docs/specification/v3_0/about/"
+      }
+    ]
+  },
+  "postman": {
+    "description": "Postman is a collaborative API client and testing platform organized around shareable Collections, environment variables, pre-request scripts, and automated assertion suites. Teams publish live documentation from collections, run Newman or Postman CLI checks in CI pipelines, and share runnable request templates with external developers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Postman Learning Center",
+        "url": "https://learning.postman.com/docs/introduction/overview/"
+      }
+    ]
+  },
+  "readme-com": {
+    "description": "ReadMe is a hosted developer hub platform that combines OpenAPI-generated API reference pages with Markdown conceptual guides, interactive request explorers, changelogs, and personalized API key injection. It focuses on lowering time-to-first-call for external developers integrating with public SaaS APIs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ReadMe Documentation",
+        "url": "https://docs.readme.com/main/docs"
+      }
+    ]
+  },
+  "stoplight": {
+    "description": "Stoplight provides design-first API modeling, OpenAPI visual editing, mock servers (Prism), and automated governance linting (Spectral). Engineering organizations use it to review API contracts in Git workflows and enforce consistent naming, security, and error-schema rules before backend code is written.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Stoplight Documentation",
+        "url": "https://github.com/stoplightio/spectral"
+      }
+    ]
+  },
+  "api-security": {
+    "description": "API security defends exposed endpoints against unauthorized data access, injection, abuse, and misconfiguration. Because APIs expose fine-grained business logic and structured payloads directly, attackers target object-level authorization, mass assignment, and unbounded resource consumption far more than traditional HTML flaws.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP API Security Project",
+        "url": "https://owasp.org/www-project-api-security/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP API Security Top 10 (2023)",
+        "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+      }
+    ]
+  },
+  "security-foundations": {
+    "description": "Foundational API security applies defense-in-depth across transport encryption (TLS), strict input validation against schemas, least-privilege access checks on every object, and complete API inventory tracking. Treat every client-supplied identifier, header, and JSON field as untrusted until validated server-side.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OWASP: REST Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "OWASP: Input Validation Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "best-practices": {
+    "description": "Core API security best practices include enforcing TLS everywhere, validating content types and request schemas strictly, authorizing every resource lookup against the caller's identity, rate-limiting expensive endpoints, and returning minimal response fields rather than serializing entire database models. Maintain an up-to-date inventory to retire shadow and zombie endpoints.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OWASP: REST Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "OWASP: Mass Assignment Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "common-vulnerabilities": {
+    "description": "The OWASP API Security Top 10 highlights recurring API flaws: Broken Object Level Authorization (BOLA), Broken Authentication, Broken Object Property Level Authorization (mass assignment and excessive data exposure), Unrestricted Resource Consumption, Broken Function Level Authorization, and Server-Side Request Forgery (SSRF). Test specifically for cross-tenant ID swapping on every endpoint.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP API Security Top 10 (2023)",
+        "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP API1:2023 Broken Object Level Authorization",
+        "url": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/"
+      }
+    ]
+  },
+  "api-performance": {
+    "description": "API performance engineering keeps latency low, throughput predictable, and error rates minimal as traffic scales. It combines clear percentile targets, multi-layer caching, load balancing, throttling, profiling, load testing, and resilient retry policies so backends remain responsive under sudden demand spikes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTTP caching",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+      }
+    ]
+  },
+  "performance-engineering": {
+    "description": "Systematic performance engineering starts by measuring real baselines—tail latency, throughput, and saturation—before optimizing database queries, serialization, connection pools, or caching layers. Guessing bottlenecks without profiling often adds complexity while leaving the slowest critical path untouched.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: Service Level Objectives",
+        "url": "https://sre.google/sre-book/service-level-objectives/"
+      }
+    ]
+  },
+  "performance-metrics": {
+    "description": "Track the Four Golden Signals for APIs: latency percentiles (p50, p95, p99 rather than misleading averages), traffic (requests per second), error rate (4xx vs 5xx), and resource saturation (CPU, memory, DB pool utilization). Tail latency matters most because a single slow downstream call can degrade every composite user request.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: The Four Golden Signals",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/#xref_monitoring_golden-signals"
+      },
+      {
+        "kind": "docs",
+        "title": "Prometheus: Histograms and Summaries",
+        "url": "https://prometheus.io/docs/practices/histograms/"
+      }
+    ]
+  },
+  "caching-strategies": {
+    "description": "APIs layer caching across clients, CDNs, reverse proxies, and in-memory stores like Redis using patterns such as cache-aside, write-through, and stale-while-revalidate. Always design explicit invalidation or bounded TTLs, include authorization context in cache keys to prevent cross-user leaks, and guard against cache stampedes on hot keys.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AWS: Caching overview",
+        "url": "https://aws.amazon.com/caching/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Azure: Cache-Aside pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+      }
+    ]
+  },
+  "load-balancing": {
+    "description": "Load balancers distribute incoming API traffic across healthy backend instances at Layer 4 (TCP/UDP) or Layer 7 (HTTP path, header, and TLS-aware routing) using algorithms like round-robin, least connections, or consistent hashing. Pairing load balancers with active health checks automatically drains failing nodes before clients notice.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AWS: What is load balancing?",
+        "url": "https://aws.amazon.com/what-is/load-balancing/"
+      },
+      {
+        "kind": "docs",
+        "title": "NGINX: HTTP Load Balancing",
+        "url": "https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/"
+      }
+    ]
+  },
+  "rate-limiting-throttling": {
+    "description": "Rate limiting rejects excess requests immediately with 429 Too Many Requests, whereas throttling slows or queues traffic to smooth bursts and protect downstream databases. Apply tiered quotas by tenant or endpoint cost—putting tighter limits on expensive search or login routes than on cached reads.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Azure: Throttling pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/throttling"
+      },
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: Handling Overload",
+        "url": "https://sre.google/sre-book/handling-overload/"
+      }
+    ]
+  },
+  "profiling-and-monitoring": {
+    "description": "Continuous monitoring tracks live latency, error budgets, and dependency health across environments, while CPU, memory, and SQL query profiling pinpoint exact hot functions and N+1 queries. Combining APM traces with production-safe sampling profilers reveals why p99 latency spikes under specific payloads.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry: Observability Primer",
+        "url": "https://opentelemetry.io/docs/concepts/observability-primer/"
+      },
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "performance-testing": {
+    "description": "Performance testing validates how an API behaves under expected load (load testing), beyond capacity (stress testing), during sudden bursts (spike testing), and over hours (soak testing to catch memory leaks). Run tests with realistic data distributions and payload sizes so cache hit rates match production.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Grafana k6: Test types",
+        "url": "https://grafana.com/docs/k6/latest/testing-guides/test-types/"
+      }
+    ]
+  },
+  "error-handling-retries": {
+    "description": "Transient network blips and 503/429 responses should be retried with exponential backoff plus randomized jitter to avoid thundering herds, capped by a strict retry budget. Never automatically retry non-idempotent POST requests without an idempotency key, and wrap flaky dependencies in circuit breakers and timeouts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library: Timeouts, retries and backoff with jitter",
+        "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Azure: Retry pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/retry"
+      }
+    ]
+  },
+  "guidelines": {
+    "description": "Performance guidelines codify repeatable design habits—bounding response sizes, enabling compression, keeping payloads lean, and enforcing timeouts—so teams avoid regressions without reinventing benchmarks on every new endpoint.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Azure: Web API design best practices",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+      },
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: Addressing Cascading Failures",
+        "url": "https://sre.google/sre-book/addressing-cascading-failures/"
+      }
+    ]
+  },
+  "api-performance-best-practices": {
+    "description": "High-throughput APIs enable gzip or Brotli response compression, reuse HTTP and database connections via pooling, enforce pagination on every collection, offload slow side effects to background queues, and set explicit upstream timeouts. Supporting sparse fieldsets or projection parameters also cuts serialization overhead on wide resources.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Compression in HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression"
+      },
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: Addressing Cascading Failures",
+        "url": "https://sre.google/sre-book/addressing-cascading-failures/"
+      }
+    ]
+  },
+  "api-integration-patterns": {
+    "description": "Integration patterns define how APIs connect across distributed systems—combining synchronous HTTP calls with asynchronous events, API gateways, backend-for-frontend aggregators, webhooks, and message brokers so services stay loosely coupled and resilient to partial outages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Azure: Cloud Design Patterns",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/"
+      },
+      {
+        "kind": "article",
+        "title": "Enterprise Integration Patterns",
+        "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/"
+      }
+    ]
+  },
+  "integration-architecture": {
+    "description": "Integration architecture balances coupling, latency, and operational complexity when multiple clients and microservices exchange data. Selecting the right combination of gateways, synchronous RPCs, webhooks, and event streams prevents brittle point-to-point spaghetti integrations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Azure: Cloud Design Patterns",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler: Microservices",
+        "url": "https://martinfowler.com/articles/microservices.html"
+      }
+    ]
+  },
+  "synchronous-vs-asynchronous-apis": {
+    "description": "Synchronous APIs block the caller until the server completes work and returns a result, simplifying error handling for fast reads and immediate user actions. Asynchronous APIs accept work immediately (often returning 202 Accepted with a status URL or publishing to a queue) so long-running jobs like video encoding or report generation do not time out.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Azure: Asynchronous Request-Reply pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: 202 Accepted",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/202"
+      }
+    ]
+  },
+  "event-driven-architecture": {
+    "description": "Event-driven architecture decouples producers from consumers by publishing immutable domain events (such as OrderPaid) to a broker where any number of subscribers react independently. It improves resilience and extensibility, but introduces eventual consistency, duplicate-delivery handling, and harder end-to-end debugging.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Azure: Event-driven architecture style",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler: What do you mean by Event-Driven?",
+        "url": "https://martinfowler.com/articles/201701-event-driven.html"
+      }
+    ]
+  },
+  "api-gateways": {
+    "description": "An API gateway sits as a single entry point in front of backend services to centralize TLS termination, routing, authentication, rate limiting, request transformation, and telemetry. Avoid putting heavy domain business logic inside the gateway so it does not become a brittle, hard-to-test monolith.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Azure: Gateway Routing pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-routing"
+      },
+      {
+        "kind": "article",
+        "title": "Microservices.io: Pattern: API Gateway",
+        "url": "https://microservices.io/patterns/apigateway.html"
+      }
+    ]
+  },
+  "microservices-architecture": {
+    "description": "Microservices decompose an application into independently deployable services aligned around business capabilities, each owning its private data store and communicating over well-defined APIs. Clear API contracts, backward compatibility, and fault isolation are mandatory so one slow service cannot cascade across the whole system.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler: Microservices",
+        "url": "https://martinfowler.com/articles/microservices.html"
+      },
+      {
+        "kind": "article",
+        "title": "AWS: SOA vs microservices",
+        "url": "https://aws.amazon.com/compare/the-difference-between-soa-microservices/"
+      }
+    ]
+  },
+  "webhooks-vs-polling": {
+    "description": "Polling asks clients to repeatedly call an endpoint on a schedule to check for changes, which is simple behind firewalls but wastes requests when nothing changed. Webhooks push HTTP POST callbacks from the provider to a subscriber's URL as soon as an event occurs; always sign webhook payloads with HMAC, verify timestamps against replay attacks, and handle duplicate deliveries idempotently.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Standard Webhooks Specification",
+        "url": "https://www.standardwebhooks.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Best practices for using webhooks",
+        "url": "https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks"
+      }
+    ]
+  },
+  "bff-pattern": {
+    "description": "Backend for Frontend creates dedicated API aggregation layers tailored to specific client experiences—such as one BFF for mobile apps and another for web dashboards. Each BFF shapes payloads, combines multiple downstream calls, and handles client-specific auth without bloating a single general-purpose API.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Azure: Backends for Frontends pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends"
+      },
+      {
+        "kind": "article",
+        "title": "Sam Newman: Pattern: Backends For Frontends",
+        "url": "https://samnewman.io/patterns/architectural/bff/"
+      }
+    ]
+  },
+  "batch-processing": {
+    "description": "Batch endpoints accept or process multiple records in a single API request (such as bulk upserts or batch reads) to amortize HTTP round-trips and TLS overhead. Design batch APIs with strict item-count limits, clear partial-failure reporting (returning per-item statuses rather than a single all-or-nothing error), and async job IDs for large imports.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google AIP-231: Batch methods: Get",
+        "url": "https://google.aip.dev/231"
+      },
+      {
+        "kind": "docs",
+        "title": "Google AIP-233: Batch methods: Create",
+        "url": "https://google.aip.dev/233"
+      }
+    ]
+  },
+  "asynchronous-messaging": {
+    "description": "Asynchronous messaging decouples API services through durable brokers that buffer spikes, route messages, and retry failed consumers independently of the caller's HTTP lifecycle. Understanding delivery guarantees (at-least-once vs exactly-once), dead-letter queues, and schema evolution is critical for reliable messaging pipelines.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Enterprise Integration Patterns: Messaging",
+        "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/"
+      },
+      {
+        "kind": "official",
+        "title": "AsyncAPI Documentation",
+        "url": "https://www.asyncapi.com/docs"
+      }
+    ]
+  },
+  "messaging-queues": {
+    "description": "Message queues implement point-to-point work distribution where each message is processed by one competing consumer, smoothing traffic bursts and isolating slow downstream workers. Configure visibility timeouts, idempotent consumers, and dead-letter queues (DLQs) so poison messages do not block healthy traffic.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AWS: What is a message queue?",
+        "url": "https://aws.amazon.com/message-queue/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Azure: Queue-Based Load Leveling pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling"
+      }
+    ]
+  },
+  "kafka": {
+    "description": "Apache Kafka is a distributed, partitioned append-only event log designed for high-throughput streaming and durable event replay across multiple independent consumer groups. Unlike traditional queues that delete messages once consumed, Kafka retains records by time or size so new services can replay historical state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation: Introduction",
+        "url": "https://kafka.apache.org/documentation/#introduction"
+      }
+    ]
+  },
+  "rabbit-mq": {
+    "description": "RabbitMQ is a versatile message broker supporting AMQP routing patterns through exchanges (direct, topic, fanout, headers), queues, acknowledgments, and per-message TTLs. It excels at task queues, RPC-style background jobs, and flexible routing rules where messages are discarded once acknowledged by consumers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RabbitMQ: Tutorials and Getting Started",
+        "url": "https://www.rabbitmq.com/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ: AMQP 0-9-1 Model Explained",
+        "url": "https://www.rabbitmq.com/tutorials/amqp-concepts"
+      }
+    ]
+  },
+  "api-testing": {
+    "description": "API testing verifies correctness, schema conformance, resilience, and scalability across multiple layers—from fast unit tests of handlers and mocked dependencies to live integration, contract, and load tests. Strong automated test suites let teams refactor internals and ship frequent releases without breaking consumers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler: The Practical Test Pyramid",
+        "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Postman: Writing tests",
+        "url": "https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts/"
+      }
+    ]
+  },
+  "testing-strategies": {
+    "description": "A balanced API testing strategy pairs abundant fast unit tests with focused integration tests against real databases, consumer-driven contract tests across service boundaries, and targeted load tests. Relying only on slow end-to-end suites creates flaky pipelines, while relying only on unit mocks misses serialization and SQL bugs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler: The Practical Test Pyramid",
+        "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+      }
+    ]
+  },
+  "unit-testing": {
+    "description": "Unit tests exercise individual API components—validators, serializers, auth helpers, and domain services—in isolation with in-memory fakes for external I/O. Running in milliseconds, they provide immediate feedback on edge cases like malformed inputs, boundary math, and permission checks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler: Unit Test",
+        "url": "https://martinfowler.com/bliki/UnitTest.html"
+      }
+    ]
+  },
+  "integration-testing": {
+    "description": "Integration tests boot the API HTTP layer together with real middleware, serialization, and ephemeral dependencies (such as containerized databases via Testcontainers) to verify that routing, auth, transactions, and status codes work end to end. They catch configuration, migration, and query bugs that mocked unit tests hide.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Testcontainers Documentation",
+        "url": "https://testcontainers.com/getting-started/"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler: Integration Test",
+        "url": "https://martinfowler.com/bliki/IntegrationTest.html"
+      }
+    ]
+  },
+  "functional-testing": {
+    "description": "Functional API testing validates external endpoint behavior against business requirements—checking status codes, JSON schemas, pagination links, error payloads, and multi-step workflows (like create, update, then delete) from a client's perspective without inspecting internal implementation details.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Postman: Writing test scripts",
+        "url": "https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Playwright: API testing",
+        "url": "https://playwright.dev/docs/api-testing"
+      }
+    ]
+  },
+  "load-testing": {
+    "description": "Load testing simulates concurrent virtual users hitting realistic endpoint mixes with tools like Grafana k6 or Locust to measure throughput, p95/p99 latency, and error rates before launch. Always assert SLO thresholds in CI or staging and monitor backend CPU, GC pauses, and database connection pools during runs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Grafana k6 Documentation",
+        "url": "https://grafana.com/docs/k6/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "Locust Documentation",
+        "url": "https://docs.locust.io/en/stable/"
+      }
+    ]
+  },
+  "mocking-apis": {
+    "description": "API mocking replaces live upstream services with deterministic stub servers (like Prism from OpenAPI specs, WireMock, or MSW) so frontend and backend teams can develop and test failure modes—like 429s, timeouts, and malformed responses—independently. Keep mocks generated from or validated against real contracts so they never drift.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "WireMock Documentation",
+        "url": "https://wiremock.org/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Stoplight Prism on GitHub",
+        "url": "https://github.com/stoplightio/prism"
+      }
+    ]
+  },
+  "contract-testing": {
+    "description": "Contract testing verifies that an API provider and its consumers agree on request and response shapes without spinning up every service simultaneously. Consumer-driven tools like Pact capture each consumer's expectations as a contract and replay them against the provider in CI, catching breaking field removals before deployment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pact Documentation: Introduction",
+        "url": "https://docs.pact.io/"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler: Contract Test",
+        "url": "https://martinfowler.com/bliki/ContractTest.html"
+      }
+    ]
+  },
+  "observability": {
+    "description": "Observability lets engineers understand an API's internal state purely from its external telemetry—metrics, structured logs, and distributed traces. Strong observability turns vague user reports of slowness into exact database queries, failing upstream calls, or misbehaving client versions within minutes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry: Observability Primer",
+        "url": "https://opentelemetry.io/docs/concepts/observability-primer/"
+      },
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "monitoring-telemetry": {
+    "description": "Monitoring and telemetry instrument API services to emit standardized signals (such as OpenTelemetry metrics, logs, and spans) into dashboards and alerting rules. Focus alerts on user-facing symptoms like error-budget burn rate and tail latency rather than noisy low-level host metrics.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry: Signals",
+        "url": "https://opentelemetry.io/docs/concepts/signals/"
+      },
+      {
+        "kind": "docs",
+        "title": "Google SRE Workbook: Alerting on SLOs",
+        "url": "https://sre.google/workbook/alerting-on-slos/"
+      }
+    ]
+  },
+  "distributed-tracing": {
+    "description": "Distributed tracing propagates a trace context (such as the W3C traceparent header) across HTTP calls and message queues so every service records timed spans linked to a single end-to-end request. Flame graphs of traces immediately expose fan-out bottlenecks, serial waterfalls, and which downstream microservice caused a timeout.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry: Traces",
+        "url": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      },
+      {
+        "kind": "official",
+        "title": "W3C Trace Context Specification",
+        "url": "https://www.w3.org/TR/trace-context/"
+      }
+    ]
+  },
+  "structured-logging": {
+    "description": "Structured logging emits machine-parseable records (typically JSON) with consistent keys such as timestamp, level, trace_id, route, status_code, and latency_ms instead of free-form text strings. It enables fast filtering and aggregation in log backends; always scrub secrets, tokens, and PII before logs leave the process.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry: Logs",
+        "url": "https://opentelemetry.io/docs/concepts/signals/logs/"
+      },
+      {
+        "kind": "article",
+        "title": "OWASP: Logging Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "api-metrics-telemetry": {
+    "description": "API metrics aggregate counters, gauges, and histograms (like http_server_request_duration_seconds) partitioned by low-cardinality labels such as route template, method, and status class. Never put unbounded values like user_id or raw URL paths with IDs into metric labels, which causes cardinality explosions in time-series databases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry: HTTP Metrics Semantic Conventions",
+        "url": "https://opentelemetry.io/docs/specs/semconv/http/http-metrics/"
+      },
+      {
+        "kind": "docs",
+        "title": "Prometheus: Metric and label naming",
+        "url": "https://prometheus.io/docs/practices/naming/"
+      }
+    ]
+  },
+  "health-checks-alerts": {
+    "description": "Health endpoints separate liveness probes (is the process alive or deadlocked?) from readiness probes (can it serve traffic and reach critical dependencies?) so orchestrators restart or drain pods accurately. Avoid making liveness checks fail when a downstream database blips, which can trigger cascading restart loops across the entire fleet.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kubernetes: Configure Liveness, Readiness and Startup Probes",
+        "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Azure: Health Endpoint Monitoring pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring"
+      }
+    ]
+  },
+  "api-lifecycle-management": {
+    "description": "API lifecycle management governs an API from initial design and prototyping through release, evolution, deprecation, and retirement. Treating APIs as long-lived products—with clear style guides, developer portals, and safe migration paths—preserves consumer trust as organizations scale.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      },
+      {
+        "kind": "docs",
+        "title": "Google AIP-180: Backwards compatibility",
+        "url": "https://google.aip.dev/180"
+      }
+    ]
+  },
+  "lifecycle-governance": {
+    "description": "Lifecycle governance pairs lightweight design reviews and automated spec linting with clear deprecation policies and ownership metadata. Effective governance catches breaking changes and inconsistent patterns in pull requests rather than acting as a slow manual approval bottleneck.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google AIP-180: Backwards compatibility",
+        "url": "https://google.aip.dev/180"
+      },
+      {
+        "kind": "docs",
+        "title": "Zalando RESTful API and Event Guidelines",
+        "url": "https://opensource.zalando.com/restful-api-guidelines/"
+      }
+    ]
+  },
+  "api-versioning-deprecation": {
+    "description": "Safe deprecation communicates upcoming removals well in advance using HTTP Deprecation and Sunset headers (RFC 8594), changelog notices, and per-client usage telemetry. Track which consumers still call deprecated endpoints so you can assist migrations before finally turning off old versions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 8594: The Sunset HTTP Header Field",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8594"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Cloud API Design Guide: Versioning",
+        "url": "https://cloud.google.com/apis/design/versioning"
+      }
+    ]
+  },
+  "breaking-changes-migration": {
+    "description": "Breaking changes include removing or renaming fields, tightening validation rules, changing data types, or altering status codes, whereas adding optional fields or new endpoints is generally safe. Use the expand-and-contract pattern—serving both old and new fields during a dual-support window—and automate diff checks with tools like oasdiff in CI.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google AIP-180: Backwards compatibility",
+        "url": "https://google.aip.dev/180"
+      },
+      {
+        "kind": "docs",
+        "title": "oasdiff: OpenAPI Diff and Breaking Change Detection",
+        "url": "https://github.com/oasdiff/oasdiff"
+      }
+    ]
+  },
+  "developer-portal-dx": {
+    "description": "Developer Experience (DX) measures how quickly a new engineer can authenticate, make a successful first API call, and handle errors without contacting support. A strong developer portal offers self-service sandbox keys, copy-pasteable SDK snippets, clear rate-limit and error docs, and a live status page.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Initiative: Learn OpenAPI",
+        "url": "https://learn.openapis.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "Backstage: Open Platform for Developer Portals",
+        "url": "https://backstage.io/docs/overview/what-is-backstage/"
+      }
+    ]
+  },
+  "api-governance-style-guides": {
+    "description": "An API style guide documents organizational standards for URIs, pagination, error schemas, auth, and versioning—exemplified by public guides like Google's AIPs and Zalando's RESTful API Guidelines. Codify those rules into automated Spectral or Buf linters so compliance is checked continuously on every pull request.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Zalando RESTful API and Event Guidelines",
+        "url": "https://opensource.zalando.com/restful-api-guidelines/"
+      },
+      {
+        "kind": "docs",
+        "title": "Google API Improvement Proposals (AIP)",
+        "url": "https://google.aip.dev/general"
+      }
+    ]
+  },
+  "standards-and-compliance": {
+    "description": "APIs that collect, store, or transmit personal, payment, or healthcare data must satisfy regional privacy laws and industry security standards. Baking data minimization, encryption, audit logging, and deletion endpoints into the API design avoids costly retrofits during security audits.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP: Top 10 Privacy Risks Project",
+        "url": "https://owasp.org/www-project-top-10-privacy-risks/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia: Information Privacy & Data Protection",
+        "url": "https://en.wikipedia.org/wiki/Information_privacy"
+      }
+    ]
+  },
+  "regulatory-compliance": {
+    "description": "Regulatory compliance translates legal obligations—such as consent tracking, data residency, retention limits, breach notification, and access audits—into concrete API controls. Map which endpoints touch regulated fields early so encryption, logging redaction, and retention policies are enforced consistently.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia: Information Privacy & Data Protection",
+        "url": "https://en.wikipedia.org/wiki/Information_privacy"
+      }
+    ]
+  },
+  "gdpr": {
+    "description": "The European Union's General Data Protection Regulation governs personal data of EU residents, requiring lawful basis for processing, data minimization, and user rights to access, export, and erase their records. For APIs, this means returning only necessary personal fields, supporting automated data-export and deletion workflows, and enforcing regional data-transfer controls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "European Commission: Data protection under GDPR",
+        "url": "https://commission.europa.eu/law/law-topic/data-protection/eu-data-protection-rules_en"
+      },
+      {
+        "kind": "article",
+        "title": "GDPR-Info: General Data Protection Regulation",
+        "url": "https://gdpr-info.eu/"
+      }
+    ]
+  },
+  "ccpa": {
+    "description": "The California Consumer Privacy Act (expanded by CPRA) grants California residents rights to know what personal information is collected, request deletion or correction, and opt out of data sales or sharing. APIs serving California users must honor opt-out signals (including Global Privacy Control) and propagate deletion requests across downstream services.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "California Office of the Attorney General: CCPA",
+        "url": "https://oag.ca.gov/privacy/ccpa"
+      }
+    ]
+  },
+  "pii": {
+    "description": "Personally Identifiable Information includes any data that can identify an individual directly or in combination, such as names, email addresses, phone numbers, government IDs, or IP addresses. Keep PII out of URL query parameters and error messages, redact it from structured logs, and encrypt it in transit and at rest.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-122: Guide to Protecting the Confidentiality of PII",
+        "url": "https://csrc.nist.gov/pubs/sp/800/122/final"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: Personal data",
+        "url": "https://en.wikipedia.org/wiki/Personal_data"
+      }
+    ]
+  },
+  "pci-dss": {
+    "description": "The Payment Card Industry Data Security Standard sets strict technical controls for systems that store, process, or transmit credit card data, including strong TLS, network segmentation, key management, and audit trails. Most API teams minimize PCI-DSS scope by tokenizing card details directly through a PCI-compliant payment processor so raw card numbers never touch their servers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PCI Security Standards Council: Document Library",
+        "url": "https://www.pcisecuritystandards.org/document_library/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: Payment Card Industry Data Security Standard",
+        "url": "https://en.wikipedia.org/wiki/Payment_Card_Industry_Data_Security_Standard"
+      }
+    ]
+  },
+  "hipaa": {
+    "description": "The US Health Insurance Portability and Accountability Act regulates Protected Health Information (PHI) handled by covered entities and their business associates. Healthcare APIs must enforce strong authentication, end-to-end encryption, immutable access audit logs, minimum-necessary payload scopes, and signed Business Associate Agreements (BAAs) with cloud vendors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "HHS: Summary of the HIPAA Security Rule",
+        "url": "https://en.wikipedia.org/wiki/Health_Insurance_Portability_and_Accountability_Act"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2777 @@
+{
+  "osi-tcp-ip-reference-models": {
+    "description": "Network reference models divide communication into stacked layers so hardware, protocols, and applications can evolve independently. Comparing the conceptual seven-layer OSI model with the practical four-layer TCP/IP suite helps engineers isolate where packets fail during troubleshooting.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OSI Model Overview",
+        "url": "https://en.wikipedia.org/wiki/OSI_model"
+      },
+      {
+        "kind": "article",
+        "title": "Internet Protocol Suite",
+        "url": "https://en.wikipedia.org/wiki/Internet_protocol_suite"
+      }
+    ]
+  },
+  "7-layer-osi-model": {
+    "description": "The seven-layer OSI model organizes network communication from physical signaling at Layer 1 up to application protocols at Layer 7. Each layer serves the layer above it and relies on the layer below, giving network engineers a shared vocabulary for classifying devices and faults.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OSI Model - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/OSI_model"
+      },
+      {
+        "kind": "article",
+        "title": "OSI Model Explained Simply",
+        "url": "https://simple.wikipedia.org/wiki/OSI_model"
+      }
+    ]
+  },
+  "layer-7-application-http-dns-ssh": {
+    "description": "Layer 7 encompasses the network protocols that user-facing software invokes directly, including HTTP for web requests, DNS for name resolution, and SSH for encrypted remote shells. Diagnosing Layer 7 problems means inspecting protocol status codes, headers, and service payloads rather than link reachability.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OSI Model - Application Layer",
+        "url": "https://en.wikipedia.org/wiki/OSI_model"
+      },
+      {
+        "kind": "article",
+        "title": "Domain Name System Overview",
+        "url": "https://en.wikipedia.org/wiki/Domain_Name_System"
+      }
+    ]
+  },
+  "layer-6-presentation-tls-ssl-formatting": {
+    "description": "The Presentation layer handles data translation, character encoding, compression, and cryptographic protection so communicating endpoints interpret bytes identically. In modern TCP/IP stacks these responsibilities appear in TLS encryption, JSON or Protobuf serialization, and MIME content formatting.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OSI Model - Presentation Layer",
+        "url": "https://simple.wikipedia.org/wiki/OSI_model"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 8446: TLS 1.3 Specification",
+        "url": "https://www.rfc-editor.org/info/rfc8446/"
+      }
+    ]
+  },
+  "layer-5-session-rpc-netbios": {
+    "description": "Layer 5 establishes, synchronizes, and tears down logical dialogues between communicating applications, managing checkpoints and recovery across long-lived exchanges. Classic examples include RPC frameworks, NetBIOS sessions, and SIP call control, though modern web stacks often fold session state into Layer 7.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OSI Model - Session Layer",
+        "url": "https://simple.wikipedia.org/wiki/OSI_model"
+      }
+    ]
+  },
+  "layer-4-transport-tcp-udp": {
+    "description": "The Transport layer delivers process-to-process communication using 16-bit port numbers to multiplex connections on a host. TCP guarantees ordered, retransmitted byte streams with flow and congestion control, whereas UDP sends lightweight datagrams without connection setup overhead.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Transmission Control Protocol",
+        "url": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol"
+      },
+      {
+        "kind": "article",
+        "title": "User Datagram Protocol",
+        "url": "https://en.wikipedia.org/wiki/User_Datagram_Protocol"
+      }
+    ]
+  },
+  "layer-3-network-ip-icmp-routing": {
+    "description": "Layer 3 provides logical addressing and packet forwarding across interconnected networks so datagrams can traverse multiple hops from source to destination. IP handles packet addressing and fragmentation, routing protocols compute best paths, and ICMP reports delivery errors and diagnostic replies.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IPv4 Protocol Overview",
+        "url": "https://en.wikipedia.org/wiki/IPv4"
+      },
+      {
+        "kind": "article",
+        "title": "ICMP Protocol Reference",
+        "url": "https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol"
+      }
+    ]
+  },
+  "layer-2-data-link-ethernet-mac-frames": {
+    "description": "The Data Link layer frames packets for delivery across a single local network segment using 48-bit MAC addresses and cyclic redundancy checks for error detection. Ethernet switches operate here, learning source MAC addresses per port and forwarding frames within a broadcast domain.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Ethernet Overview",
+        "url": "https://en.wikipedia.org/wiki/Ethernet"
+      },
+      {
+        "kind": "article",
+        "title": "OSI Model - Data Link Layer",
+        "url": "https://simple.wikipedia.org/wiki/OSI_model"
+      }
+    ]
+  },
+  "layer-1-physical-bits-cables-rf": {
+    "description": "Layer 1 defines the electrical voltages, optical light pulses, and radio-frequency waveforms that carry raw binary bits across copper twisted pair, fiber optics, and wireless airwaves. Faults here manifest as CRC errors, link flaps, duplex mismatches, or optical power loss on transceivers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OSI Model - Physical Layer",
+        "url": "https://simple.wikipedia.org/wiki/OSI_model"
+      },
+      {
+        "kind": "article",
+        "title": "Ethernet Physical Media",
+        "url": "https://en.wikipedia.org/wiki/Ethernet"
+      }
+    ]
+  },
+  "tcp-ip-encapsulation": {
+    "description": "As application data moves down the TCP/IP stack, each layer wraps the payload with its own control header before handing it to the layer below. Receiving hosts reverse the process through decapsulation, stripping Ethernet, IP, and TCP headers in order to deliver clean bytes to the socket.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Internet Protocol Suite",
+        "url": "https://en.wikipedia.org/wiki/Internet_protocol_suite"
+      }
+    ]
+  },
+  "tcp-ip-4-layer-architecture": {
+    "description": "The TCP/IP architecture condenses networking into four practical layers: Link, Internet, Transport, and Application. Maintained by the IETF through RFC standards, it maps directly to how operating system kernels and routers implement IPv4, IPv6, TCP, UDP, and application protocols.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Internet Protocol Suite - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Internet_protocol_suite"
+      }
+    ]
+  },
+  "data-encapsulation-pdu-formats": {
+    "description": "Each layer names its protocol data unit differently to reflect its scope: applications produce data, TCP builds segments, UDP builds datagrams, IP builds packets, and Ethernet builds frames. Tracking PDU boundaries explains header overhead and why nested tunnels reduce effective payload size.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OSI Model and Data Units",
+        "url": "https://en.wikipedia.org/wiki/OSI_model"
+      }
+    ]
+  },
+  "headers-payload-breakdown": {
+    "description": "Every network packet carries structured metadata headers—such as 14-byte Ethernet, 20-byte IPv4, and 20-byte TCP headers—ahead of the upper-layer payload. Reading header offsets for source addresses, flags, TTL, and checksums is essential when analyzing captures in Wireshark or tcpdump.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IPv4 Packet Header Breakdown",
+        "url": "https://en.wikipedia.org/wiki/IPv4"
+      },
+      {
+        "kind": "article",
+        "title": "TCP Header Format",
+        "url": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol"
+      }
+    ]
+  },
+  "mtu-maximum-transmission-unit-mss": {
+    "description": "MTU specifies the largest Layer 3 packet an interface can transmit without fragmentation, typically 1500 bytes on standard Ethernet, while MSS advertises the maximum TCP payload per segment (usually 1460 bytes over IPv4). Misconfigured MTU across VPN or VXLAN tunnels causes black-holed traffic when Path MTU Discovery ICMP messages are blocked.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Transmission Control Protocol - MSS",
+        "url": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 792: ICMP Fragmentation Needed",
+        "url": "https://www.rfc-editor.org/info/rfc792/"
+      }
+    ]
+  },
+  "transport-core-application-protocols": {
+    "description": "Reliable networks depend on Layer 4 transport protocols paired with core infrastructure services like DNS, DHCP, NTP, ICMP, and ARP. Mastering how these protocols interact lets engineers diagnose slow connections, name resolution delays, and silent packet drops end to end.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Internet Protocol Suite",
+        "url": "https://en.wikipedia.org/wiki/Internet_protocol_suite"
+      }
+    ]
+  },
+  "transport-layer-l4": {
+    "description": "Layer 4 bridges end-to-end host routing and individual application sockets by adding port multiplexing, optional reliability, and congestion awareness. Choosing between TCP, UDP, and QUIC directly affects connection latency, head-of-line blocking, and firewall state tracking.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Transmission Control Protocol",
+        "url": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol"
+      },
+      {
+        "kind": "article",
+        "title": "User Datagram Protocol",
+        "url": "https://en.wikipedia.org/wiki/User_Datagram_Protocol"
+      }
+    ]
+  },
+  "tcp-three-way-handshake-syn-syn-ack-ack": {
+    "description": "TCP establishes a bidirectional session through a three-way handshake: the client sends SYN with an initial sequence number, the server replies with SYN-ACK, and the client confirms with ACK. Analyzing handshake RTT and missing SYN-ACK packets immediately reveals firewall drops, asymmetric routing, or exhausted server listen queues.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "TCP Connection Establishment",
+        "url": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol"
+      }
+    ]
+  },
+  "tcp-flow-control-sliding-window": {
+    "description": "TCP flow control prevents a fast sender from overwhelming a slower receiver by advertising a receive window (rwnd) in every segment header. Using a sliding window and RFC 7323 window scaling, endpoints keep high-bandwidth links full while pausing transmission if the receiver advertises a zero window.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "TCP Flow Control and Window Scaling",
+        "url": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol"
+      }
+    ]
+  },
+  "congestion-control-cubic-bbr": {
+    "description": "TCP congestion control regulates the congestion window (cwnd) to avoid saturating intermediate router buffers. Loss-based algorithms like CUBIC back off when packets drop, whereas BBR models bottleneck bandwidth and round-trip propagation delay to sustain high throughput with lower bufferbloat.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Internet Protocol Suite - Congestion Control",
+        "url": "https://en.wikipedia.org/wiki/Internet_protocol_suite"
+      }
+    ]
+  },
+  "udp-datagrams-low-latency-use-cases": {
+    "description": "UDP wraps payloads in a minimal 8-byte header with source port, destination port, length, and checksum, skipping handshakes, ordering, and retransmissions. Real-time voice, video conferencing, DNS queries, and online games rely on UDP because stale retransmitted packets hurt more than occasional loss.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "User Datagram Protocol - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/User_Datagram_Protocol"
+      },
+      {
+        "kind": "article",
+        "title": "UDP Overview",
+        "url": "https://simple.wikipedia.org/wiki/User_Datagram_Protocol"
+      }
+    ]
+  },
+  "quic-http-3-over-udp": {
+    "description": "QUIC builds a multiplexed, always-encrypted transport directly on UDP, merging transport setup with TLS 1.3 to achieve 1-RTT or 0-RTT handshakes. Because each HTTP/3 stream recovers independently from packet loss and survives IP changes via connection IDs, QUIC eliminates TCP head-of-line blocking on mobile networks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "QUIC Protocol - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/QUIC"
+      },
+      {
+        "kind": "article",
+        "title": "QUIC Protocol Explained",
+        "url": "https://www.geeksforgeeks.org/javascript/quic-protocol/"
+      }
+    ]
+  },
+  "core-network-services": {
+    "description": "Core infrastructure services—DNS, DHCP, NTP, ICMP, and ARP—automate host onboarding, name resolution, clock accuracy, and link-layer discovery. Outages in any of these foundational services often masquerade as broad application failures across an enterprise.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Domain Name System",
+        "url": "https://en.wikipedia.org/wiki/Domain_Name_System"
+      },
+      {
+        "kind": "article",
+        "title": "Dynamic Host Configuration Protocol",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol"
+      }
+    ]
+  },
+  "dns-a-aaaa-cname-mx-recursive-resolvers": {
+    "description": "DNS translates human-readable hostnames into IPv4 addresses (A), IPv6 addresses (AAAA), aliases (CNAME), and mail exchangers (MX) across a delegated global hierarchy. Recursive resolvers walk from root to TLD to authoritative servers and cache answers according to each record's TTL.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Domain Name System - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Domain_Name_System"
+      }
+    ]
+  },
+  "dhcp-dora-process-option-43-60-relays": {
+    "description": "DHCP dynamically leases IP addresses, subnet masks, gateways, and DNS servers via the four-step Discover, Offer, Request, Acknowledge (DORA) exchange. Because Discover messages are Layer 2 broadcasts, routers use DHCP relay agents (ip helper-address) to forward them across subnets, while Options 43 and 60 provision vendor gear like wireless APs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "DHCP Operation and Options",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol"
+      }
+    ]
+  },
+  "ntp-time-synchronization-stratum": {
+    "description": "NTP synchronizes device clocks to within milliseconds of UTC over UDP port 123 using a hierarchical stratum model from Stratum 0 reference clocks down to Stratum 15. Accurate time across routers, firewalls, and servers is critical for correlating syslog incidents, validating TLS certificates, and maintaining Kerberos authentication.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Network Time Protocol - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Network_Time_Protocol"
+      }
+    ]
+  },
+  "icmp-echo-destination-unreachable-ttl-expired": {
+    "description": "ICMP carries diagnostic and error signals inside IP packets, including Echo Request/Reply for ping, Time Exceeded (TTL expired) for traceroute, and Destination Unreachable codes for routing or Path MTU failures. Overly aggressive firewall rules that block all ICMP break Path MTU Discovery and complicate outage triage.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Internet Control Message Protocol",
+        "url": "https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 792: ICMP Specification",
+        "url": "https://www.rfc-editor.org/info/rfc792/"
+      }
+    ]
+  },
+  "arp-gratuitous-arp": {
+    "description": "ARP resolves an IPv4 address on a local Ethernet segment into its 48-bit MAC address by broadcasting a request and caching the unicast reply. Hosts and failover gateways send Gratuitous ARP frames to detect IP conflicts and immediately update switch MAC tables and neighbor caches after a virtual IP moves.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 826: Ethernet ARP Specification",
+        "url": "https://www.rfc-editor.org/info/rfc826/"
+      }
+    ]
+  },
+  "management-protocols": {
+    "description": "Management protocols let engineers configure, monitor, and audit routers and switches securely over out-of-band or in-band control planes. Replacing plaintext Telnet and SNMPv2c with SSH, TLS 1.3, and SNMPv3 prevents credential sniffing and unauthorized device changes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SSH Protocol Overview",
+        "url": "https://en.wikipedia.org/wiki/SSH"
+      },
+      {
+        "kind": "article",
+        "title": "SNMP Management Overview",
+        "url": "https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol"
+      }
+    ]
+  },
+  "ssh-telnet-remote-access": {
+    "description": "SSH provides encrypted remote CLI access over TCP port 22 with host-key verification and public-key or password authentication, replacing legacy Telnet (TCP port 23), which transmits credentials and commands in cleartext. Hardening network gear disables Telnet and enforces SSHv2 with strong ciphers and management ACLs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Secure Shell (SSH) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/SSH"
+      }
+    ]
+  },
+  "tls-1-3-encryption-handshakes": {
+    "description": "TLS 1.3 secures web APIs, management portals, and VPN tunnels in a single round trip by mandating ephemeral Diffie-Hellman key exchange for forward secrecy and removing legacy RSA key transport and weak ciphers. Most handshake messages, including server certificates, are encrypted to limit passive traffic inspection.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 8446: TLS 1.3 Specification",
+        "url": "https://www.rfc-editor.org/info/rfc8446/"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 9846: Updated TLS 1.3 Spec",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9846"
+      }
+    ]
+  },
+  "snmp-v2c-vs-v3-authentication": {
+    "description": "SNMPv2c authenticates polling and traps using plaintext community strings that anyone sniffing the management VLAN can capture. SNMPv3 introduces the User-based Security Model with SHA authentication and AES encryption (authPriv), protecting device telemetry and write operations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SNMP Protocol and Security Models",
+        "url": "https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol"
+      }
+    ]
+  },
+  "ipv4-architecture-subnetting": {
+    "description": "IPv4 addressing and subnetting govern how 32-bit address blocks are partitioned across campus VLANs, point-to-point router links, and cloud VPCs. Clean hierarchical allocation conserves scarce address space and keeps routing tables compact through route summarization.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IPv4 Architecture - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/IPv4"
+      },
+      {
+        "kind": "article",
+        "title": "IP Subnetting Reference",
+        "url": "https://en.wikipedia.org/wiki/Subnet"
+      }
+    ]
+  },
+  "ipv4-foundations": {
+    "description": "IPv4 foundations cover the 32-bit binary layout, historical address classes, private RFC 1918 blocks, and special-purpose ranges like loopback and link-local addresses. Recognizing these ranges on sight speeds up firewall rule audits and routing table verification.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IPv4 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/IPv4"
+      }
+    ]
+  },
+  "32-bit-dotted-decimal-structure": {
+    "description": "An IPv4 address is a 32-bit integer divided into four 8-bit octets written in dotted-decimal form from 0.0.0.0 to 255.255.255.255. Routers evaluate addresses in binary using bitwise AND against the subnet mask to separate the network prefix from the host identifier.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IPv4 Address Structure",
+        "url": "https://en.wikipedia.org/wiki/IPv4"
+      }
+    ]
+  },
+  "classes-a-b-c-d-multicast-e": {
+    "description": "Original classful IPv4 divided unicast space into Class A (/8), Class B (/16), and Class C (/24), while reserving Class D (224.0.0.0/4) for multicast and Class E (240.0.0.0/4) for experimental use. Although CIDR replaced classful unicast routing in 1993, multicast addressing and legacy documentation still reference these boundaries.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IPv4 Address Classes",
+        "url": "https://en.wikipedia.org/wiki/IPv4"
+      }
+    ]
+  },
+  "rfc-1918-private-ranges-10-x-172-16-x-192-168-x": {
+    "description": "RFC 1918 reserves three non-routable IPv4 blocks for internal networks: 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16. Enterprises reuse these ranges internally behind NAT gateways, though overlapping RFC 1918 space must be planned carefully before connecting offices, clouds, or acquired companies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 1918: Private Internet Addresses",
+        "url": "https://www.rfc-editor.org/info/rfc1918/"
+      },
+      {
+        "kind": "article",
+        "title": "Private Network Ranges",
+        "url": "https://en.wikipedia.org/wiki/Private_network"
+      }
+    ]
+  },
+  "loopback-127-0-0-1-apipa-169-254-x-x": {
+    "description": "The 127.0.0.0/8 loopback block (commonly 127.0.0.1) tests a host's local TCP/IP stack without sending packets onto the wire. When a host cannot reach a DHCP server, RFC 3927 APIPA assigns a link-local 169.254.0.0/16 address that signals a local DHCP or VLAN failure.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Private and Link-Local Addresses",
+        "url": "https://en.wikipedia.org/wiki/Private_network"
+      }
+    ]
+  },
+  "subnet-math-vlsm": {
+    "description": "Subnet math and Variable Length Subnet Masking let engineers carve a single IPv4 block into right-sized subnets—such as /30 or /31 for point-to-point links and /24 for user VLANs—without wasting addresses. Mastering binary boundaries prevents overlapping prefixes and broken default gateways.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Subnetting and CIDR - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Subnet"
+      }
+    ]
+  },
+  "cidr-notation-8-to-32": {
+    "description": "CIDR notation appends a slash and prefix length (/8 through /32) to an IP address to indicate how many leading bits define the network portion. It replaced rigid classful boundaries, allowing arbitrary prefix sizes for both host allocation and internet BGP aggregation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Subnet and CIDR Notation",
+        "url": "https://en.wikipedia.org/wiki/Subnet"
+      }
+    ]
+  },
+  "binary-to-decimal-subnet-masks": {
+    "description": "A subnet mask is a contiguous string of binary 1s followed by 0s—such as /26 mapping to 255.255.255.192—where each octet sums powers of two from 128 down to 1. Quickly converting between prefix length, binary mask, and block size (256 minus the interesting octet) makes manual subnetting fast and error-free.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Subnet Masks Explained",
+        "url": "https://en.wikipedia.org/wiki/Subnet"
+      }
+    ]
+  },
+  "variable-length-subnet-masking-vlsm": {
+    "description": "VLSM allocates different prefix lengths from the same parent block by assigning the largest subnet requirements first and subdividing remaining space for smaller segments. Without VLSM, every link would consume the same mask size, rapidly exhausting private or public IPv4 pools.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Subnetting and VLSM",
+        "url": "https://en.wikipedia.org/wiki/Subnet"
+      }
+    ]
+  },
+  "network-broadcast-usable-host-calculation": {
+    "description": "In a standard IPv4 subnet with h host bits, the all-zeros host address is the network ID, the all-ones address is the directed broadcast address, and 2^h - 2 addresses remain for usable hosts. Point-to-point router links can use RFC 3021 /31 subnets to reclaim both addresses without a broadcast address.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Subnet Host Count Calculation",
+        "url": "https://en.wikipedia.org/wiki/Subnet"
+      }
+    ]
+  },
+  "supernetting-route-summarization": {
+    "description": "Supernetting combines contiguous smaller subnets that share common leading bits into a single shorter prefix, such as summarizing four /24 networks into one /22. Route summarization shrinks router RIB/FIB tables, reduces OSPF and BGP churn, and contains link flaps within a region.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CIDR and Route Aggregation",
+        "url": "https://en.wikipedia.org/wiki/Private_network"
+      }
+    ]
+  },
+  "nat-pat": {
+    "description": "Network Address Translation rewrites IP headers at a boundary router or firewall so private internal hosts can reach public internet destinations. Understanding static NAT, dynamic pools, and PAT overload is vital when troubleshooting inbound port forwarding, VoIP helpers, and connection-table exhaustion.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Network Address Translation",
+        "url": "https://en.wikipedia.org/wiki/Network_address_translation"
+      }
+    ]
+  },
+  "static-nat-dynamic-nat": {
+    "description": "Static NAT creates a permanent one-to-one mapping between a private server address and a public IP so external clients can initiate inbound connections reliably. Dynamic NAT leases public addresses on demand from a pool for outbound sessions, failing if concurrent hosts exceed the pool size.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Basic and Dynamic NAT",
+        "url": "https://en.wikipedia.org/wiki/Network_address_translation"
+      }
+    ]
+  },
+  "pat-port-address-translation-nat-overload": {
+    "description": "PAT (NAT overload) maps thousands of private hosts onto a single public IPv4 address by rewriting both the source IP and source TCP/UDP port and tracking each flow in a translation table. Because port space is finite per public IP, high-traffic egress gateways must monitor port exhaustion.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Port Address Translation (PAT)",
+        "url": "https://en.wikipedia.org/wiki/Network_address_translation"
+      }
+    ]
+  },
+  "carrier-grade-nat-cgnat": {
+    "description": "Carrier-Grade NAT lets ISPs share a small pool of public IPv4 addresses across thousands of subscribers by assigning customers shared private space from RFC 6598 (100.64.0.0/10). Because CGNAT introduces double NAT, subscribers cannot host unsolicited inbound services without IPv6 or port control protocols.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Carrier-Grade NAT Overview",
+        "url": "https://en.wikipedia.org/wiki/Network_address_translation"
+      },
+      {
+        "kind": "article",
+        "title": "Shared Address Space (100.64.0.0/10)",
+        "url": "https://en.wikipedia.org/wiki/Private_network"
+      }
+    ]
+  },
+  "ipv6-architecture-transition": {
+    "description": "IPv6 solves IPv4 address exhaustion with a 128-bit address space, streamlined 40-byte fixed headers, and built-in neighbor discovery without broadcast storms. Transitioning production networks requires planning /64 subnetting, dual-stack routing, and firewall parity alongside IPv4.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IPv6 Overview - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/IPv6"
+      }
+    ]
+  },
+  "ipv6-addressing": {
+    "description": "IPv6 assigns multiple scoped addresses to a single interface simultaneously, including a mandatory link-local address and one or more global or unique local unicast addresses. Replacing broadcast with targeted multicast groups cuts unnecessary host interrupts across large LANs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IPv6 Addressing Architecture",
+        "url": "https://en.wikipedia.org/wiki/IPv6"
+      }
+    ]
+  },
+  "128-bit-hexadecimal-format": {
+    "description": "IPv6 addresses are written as eight 16-bit hexadecimal groups separated by colons and shortened by dropping leading zeros in each group and compressing one contiguous run of all-zero groups with a double colon (::). Mastering canonical RFC 5952 notation prevents mismatched ACL entries and log search misses.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IPv6 Address Representation",
+        "url": "https://en.wikipedia.org/wiki/IPv6"
+      }
+    ]
+  },
+  "global-unicast-addresses-2000-3": {
+    "description": "Global Unicast Addresses in 2000::/3 are publicly routable IPv6 addresses structured into a global routing prefix (typically /48 per site), a 16-bit subnet ID, and a 64-bit interface identifier. Giving every endpoint a global address restores end-to-end reachability without requiring NAT.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IPv6 Global Addressing",
+        "url": "https://en.wikipedia.org/wiki/IPv6"
+      }
+    ]
+  },
+  "link-local-addresses-fe80-10": {
+    "description": "Every IPv6-enabled interface automatically generates a link-local address in fe80::/10 that is valid only on its attached Layer 2 segment and never forwarded by routers. Neighbor Discovery, SLAAC router advertisements, and OSPFv3 or BGP next-hop exchanges rely on link-local addresses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 4862: Link-Local Creation",
+        "url": "https://www.rfc-editor.org/info/rfc4862/"
+      }
+    ]
+  },
+  "unique-local-fc00-7-multicast-ff00-8": {
+    "description": "Unique Local Addresses (ULA, fc00::/7, with fd00::/8 locally generated via a random 40-bit global ID) serve private internal routing without colliding during mergers. IPv6 multicast addresses in ff00::/8 replace IPv4 broadcast, using groups like ff02::1 (all nodes) and ff02::2 (all routers).",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Private IPv6 Addresses",
+        "url": "https://en.wikipedia.org/wiki/Private_network"
+      },
+      {
+        "kind": "article",
+        "title": "IPv6 Multicast and Scopes",
+        "url": "https://en.wikipedia.org/wiki/IPv6"
+      }
+    ]
+  },
+  "subnetting-ipv6-64-standard-prefix": {
+    "description": "Standard IPv6 LANs always use a /64 prefix so SLAAC and privacy extensions function properly, leaving a 16-bit subnet field between a /48 site allocation and /64 subnets for 65,536 networks. Subnetting happens on clean 4-bit hexadecimal nibble boundaries rather than awkward binary splits.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IPv6 Subnetting Basics",
+        "url": "https://en.wikipedia.org/wiki/IPv6"
+      }
+    ]
+  },
+  "configuration-migration": {
+    "description": "Deploying IPv6 in an existing IPv4 enterprise combines host autoconfiguration via SLAAC or DHCPv6 with coexistence strategies like dual-stack and tunneling. Planning DNS AAAA records, firewall policies, and router advertisements together avoids broken client fallback delays.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 4862: IPv6 Autoconfiguration",
+        "url": "https://www.rfc-editor.org/info/rfc4862/"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 4861: IPv6 Neighbor Discovery",
+        "url": "https://www.rfc-editor.org/info/rfc4861/"
+      }
+    ]
+  },
+  "slaac-stateless-address-autoconfiguration": {
+    "description": "SLAAC lets an IPv6 host build its own global address by combining the /64 prefix received in a Router Advertisement with a locally generated 64-bit interface ID, followed by Duplicate Address Detection. Because no central lease database is required, SLAAC scales effortlessly for mobile and IoT clients.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 4862: SLAAC Specification",
+        "url": "https://www.rfc-editor.org/info/rfc4862/"
+      }
+    ]
+  },
+  "neighbor-discovery-protocol-ndp-rs-ra": {
+    "description": "NDP runs over ICMPv6 to replace IPv4 ARP, router discovery, and redirects using five message types: Router Solicitation (RS), Router Advertisement (RA), Neighbor Solicitation (NS), Neighbor Advertisement (NA), and Redirect. Hosts send RS at boot and routers reply with RA containing prefix, gateway, MTU, and M/O DHCPv6 flags.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 4861: Neighbor Discovery for IPv6",
+        "url": "https://www.rfc-editor.org/info/rfc4861/"
+      }
+    ]
+  },
+  "stateful-vs-stateless-dhcpv6": {
+    "description": "In stateless DHCPv6 (O flag set in RA), hosts form addresses via SLAAC and query DHCPv6 only for extra options like DNS servers or search domains. Stateful DHCPv6 (M flag set) assigns managed addresses and tracks leases centrally, though hosts still learn their default gateway from Router Advertisements.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "DHCPv6 Operation",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 4861: RA M and O Flags",
+        "url": "https://www.rfc-editor.org/info/rfc4861/"
+      }
+    ]
+  },
+  "dual-stack-implementation": {
+    "description": "Dual-stack runs IPv4 and IPv6 simultaneously on every router interface, switch SVI, and host, allowing applications to prefer IPv6 via Happy Eyeballs while falling back seamlessly to IPv4. It is the cleanest migration path, requiring parallel routing tables, DNS records, and firewall rules.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 4862: IPv6 Host Configuration",
+        "url": "https://www.rfc-editor.org/info/rfc4862/"
+      }
+    ]
+  },
+  "ipv6-tunneling-6to4-teredo-gre": {
+    "description": "Tunneling encapsulates IPv6 packets inside IPv4 headers so isolated IPv6 islands can traverse IPv4-only transit networks. While GRE tunnels remain useful for controlled site-to-site links, automatic mechanisms like 6to4 and Teredo are largely deprecated due to asymmetric routing and security pitfalls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 4861: IPv6 Link and MTU Handling",
+        "url": "https://www.rfc-editor.org/info/rfc4861/"
+      }
+    ]
+  },
+  "ethernet-switching-vlans": {
+    "description": "Ethernet switches forward frames at wire speed using hardware ASICs and partition physical infrastructure into isolated virtual LANs. Understanding MAC learning, 802.1Q trunks, and Layer 3 SVIs underpins every enterprise campus and data center access layer.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Ethernet Switching Overview",
+        "url": "https://en.wikipedia.org/wiki/Ethernet"
+      },
+      {
+        "kind": "article",
+        "title": "VLAN Architecture - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/VLAN"
+      }
+    ]
+  },
+  "switch-fundamentals": {
+    "description": "Layer 2 switches inspect the 14-byte Ethernet header of incoming frames to learn source MAC addresses and make per-port forwarding decisions in hardware CAM tables. Unlike legacy hubs, each switch port forms an independent collision domain running full-duplex Ethernet.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Switched Ethernet - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ethernet"
+      }
+    ]
+  },
+  "mac-address-table-learning-aging": {
+    "description": "When a frame arrives on a switch port, the switch records the source MAC address, VLAN, and ingress port in its MAC address table (CAM table) and refreshes its aging timer, typically 300 seconds. Idle entries age out automatically to prevent stale paths and reclaim table capacity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Ethernet Frame Forwarding",
+        "url": "https://en.wikipedia.org/wiki/Ethernet"
+      }
+    ]
+  },
+  "frame-forwarding-unicast-unknown-unicast-broadcast": {
+    "description": "A switch forwards known unicast frames strictly out the single port matching the destination MAC in its CAM table. Broadcast frames (ff:ff:ff:ff:ff:ff) and unknown unicast frames whose destination is not yet learned are flooded out every other port in the same VLAN.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Ethernet Switching Behavior",
+        "url": "https://en.wikipedia.org/wiki/Ethernet"
+      }
+    ]
+  },
+  "collision-domains-vs-broadcast-domains": {
+    "description": "A collision domain is a shared physical medium where simultaneous transmissions collide, which modern full-duplex switch ports narrow to a single link. A broadcast domain is the set of devices that receive Layer 2 broadcasts, bounded by VLANs and Layer 3 routers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "VLAN Broadcast Domain Segmentation",
+        "url": "https://en.wikipedia.org/wiki/VLAN"
+      }
+    ]
+  },
+  "full-duplex-vs-half-duplex-csma-cd": {
+    "description": "Half-duplex Ethernet shares a single transmit/receive medium using CSMA/CD to detect and back off from collisions, whereas full-duplex links send and receive simultaneously over dedicated wire pairs with collisions eliminated. Speed or duplex mismatches between auto-negotiated and hard-coded ports cause late collisions and severely degraded throughput.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CSMA/CD — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Carrier-sense_multiple_access_with_collision_detection"
+      }
+    ]
+  },
+  "vlans-segmentation": {
+    "description": "VLANs logically separate hosts on the same physical switch into distinct Layer 2 broadcast domains, isolating departments, voice traffic, management interfaces, and guest Wi-Fi. Segmenting with VLANs shrinks broadcast overhead and enforces firewall or ACL policy boundaries between tiers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "VLAN - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/VLAN"
+      }
+    ]
+  },
+  "ieee-802-1q-vlan-tagging": {
+    "description": "IEEE 802.1Q inserts a 4-byte tag into Ethernet frames containing a 16-bit TPID (0x8100), 3-bit priority code point, 1-bit drop eligible indicator, and 12-bit VLAN ID supporting up to 4,094 usable VLANs. Switches add and strip this tag on trunk links so multiple VLANs share a single physical cable cleanly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IEEE 802.1Q Frame Tagging",
+        "url": "https://en.wikipedia.org/wiki/IEEE_802.1Q"
+      }
+    ]
+  },
+  "access-ports-vs-trunk-ports": {
+    "description": "Access ports connect end devices like workstations or printers to a single untagged VLAN and drop tagged frames unless voice VLAN is configured. Trunk ports connect switches, routers, or hypervisors, carrying multiple 802.1Q-tagged VLANs simultaneously with an explicit allowed-VLAN list.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "VLAN Membership and Trunking",
+        "url": "https://en.wikipedia.org/wiki/VLAN"
+      },
+      {
+        "kind": "article",
+        "title": "IEEE 802.1Q Standard",
+        "url": "https://en.wikipedia.org/wiki/IEEE_802.1Q"
+      }
+    ]
+  },
+  "native-vlan-security-considerations": {
+    "description": "On an 802.1Q trunk, frames belonging to the native VLAN travel untagged; leaving it on default VLAN 1 exposes switches to VLAN hopping via double-tagging attacks. Hardening trunks moves the native VLAN to an unused, unrouted ID, tags native frames where supported, and disables Dynamic Trunking Protocol (DTP).",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IEEE 802.1Q Double Tagging",
+        "url": "https://en.wikipedia.org/wiki/IEEE_802.1Q"
+      }
+    ]
+  },
+  "inter-vlan-routing-router-on-a-stick": {
+    "description": "Router-on-a-stick routes traffic between isolated VLANs by terminating an 802.1Q trunk on a single physical router interface divided into logical subinterfaces, each acting as a VLAN's default gateway. It suits small branches but bottlenecks at the single link's bandwidth as east-west traffic grows.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "VLAN Inter-Segment Routing",
+        "url": "https://en.wikipedia.org/wiki/VLAN"
+      }
+    ]
+  },
+  "layer-3-switches-svi-switch-virtual-interface": {
+    "description": "A Layer 3 multilayer switch performs inter-VLAN routing directly in hardware ASICs at wire speed using Switch Virtual Interfaces (SVIs) assigned an IP address per VLAN. Moving routing from a router-on-a-stick onto distribution SVIs eliminates uplink hairpins and reduces campus latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "VLAN and Multilayer Switching",
+        "url": "https://en.wikipedia.org/wiki/VLAN"
+      }
+    ]
+  },
+  "private-vlans-promiscuous-community-isolated": {
+    "description": "Private VLANs subdivide a primary VLAN into secondary isolated or community VLANs so hosts sharing one IP subnet cannot talk directly to one another at Layer 2. Isolated ports communicate only with promiscuous gateway ports, while community ports can reach peers in their own community plus promiscuous ports.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IEEE 802.1Q Bridged Networks",
+        "url": "https://en.wikipedia.org/wiki/IEEE_802.1Q"
+      }
+    ]
+  },
+  "spanning-tree-high-availability": {
+    "description": "Spanning Tree Protocol prevents Layer 2 broadcast storms by blocking redundant switch links into a loop-free logical tree while keeping backup paths ready for failover. Configuring root bridge priority, RSTP, and port guards ensures rapid convergence without accidental topology loops.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wireshark Wiki: Spanning Tree Protocol (STP)",
+        "url": "https://wiki.wireshark.org/STP"
+      }
+    ]
+  },
+  "spanning-tree-protocol-stp": {
+    "description": "Spanning Tree Protocol prevents Layer 2 switching loops across redundant Ethernet topologies by exchanging BPDUs to compute a loop-free logical tree and placing redundant ports into a blocking state. When an active link fails, STP recalculates and unblocks a backup path automatically.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Spanning Tree Protocol - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Spanning_Tree_Protocol"
+      }
+    ]
+  },
+  "layer-2-broadcast-storms-loops": {
+    "description": "Because Ethernet headers lack a Time-To-Live field, any redundant loop between switches causes broadcast and unknown unicast frames to circulate endlessly and multiply until switch CPUs and links saturate. MAC table flapping and sudden 100% link utilization are classic symptoms of a Layer 2 loop.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Spanning Tree Loop Prevention",
+        "url": "https://en.wikipedia.org/wiki/Spanning_Tree_Protocol"
+      }
+    ]
+  },
+  "stp-802-1d-root-bridge-election": {
+    "description": "In IEEE 802.1D STP, switches elect a single Root Bridge by comparing 8-byte Bridge IDs—lowest configurable priority first, then lowest base MAC address as tiebreaker. Every non-root switch then chooses one Root Port with the lowest cumulative path cost toward the root, so engineers explicitly set low priority on core switches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "STP Root Bridge Election",
+        "url": "https://en.wikipedia.org/wiki/Spanning_Tree_Protocol"
+      }
+    ]
+  },
+  "port-states-blocking-listening-learning-forwarding": {
+    "description": "Classic 802.1D STP transitions ports through Blocking, Listening, Learning, and Forwarding states using a 20-second Max Age and two 15-second Forward Delay timers, resulting in 30–50 second convergence. Only Learning populates the MAC table, and only Forwarding passes user frames.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "STP Port States Explained",
+        "url": "https://en.wikipedia.org/wiki/Spanning_Tree_Protocol"
+      }
+    ]
+  },
+  "rapid-stp-rstp-802-1w": {
+    "description": "Rapid Spanning Tree Protocol (IEEE 802.1w) compresses STP convergence from tens of seconds down to sub-second failover by simplifying states to Discarding, Learning, and Forwarding and pre-computing Alternate and Backup ports. Proposal-and-agreement handshakes on point-to-point links replace passive timer waits.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Rapid Spanning Tree Protocol",
+        "url": "https://en.wikipedia.org/wiki/Spanning_Tree_Protocol"
+      }
+    ]
+  },
+  "multiple-stp-mstp-802-1s": {
+    "description": "Multiple Spanning Tree Protocol (IEEE 802.1s) maps groups of VLANs onto a small number of independent spanning-tree instances inside an MST region. This provides per-instance load balancing across redundant uplinks without running a separate STP process for every single VLAN.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IEEE 802.1Q and MSTP",
+        "url": "https://en.wikipedia.org/wiki/IEEE_802.1Q"
+      }
+    ]
+  },
+  "bpdu-guard-root-guard-loop-guard": {
+    "description": "STP hardening features protect topology stability against miswired or rogue switches: BPDU Guard err-disables edge ports that receive unexpected BPDUs, Root Guard blocks superior BPDUs from hijacking the Root Bridge role, and Loop Guard prevents unidirectional link failures from turning a blocked port into forwarding.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Spanning Tree BPDUs and Protection",
+        "url": "https://en.wikipedia.org/wiki/Spanning_Tree_Protocol"
+      }
+    ]
+  },
+  "link-aggregation-fhrp": {
+    "description": "Link aggregation bundles parallel physical cables into a single logical interface for higher aggregate bandwidth and link resilience, while First Hop Redundancy Protocols protect the default gateway IP if a distribution router fails. Together they eliminate single points of failure at the access-to-distribution boundary.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Virtual Router Redundancy Protocol",
+        "url": "https://en.wikipedia.org/wiki/Virtual_Router_Redundancy_Protocol"
+      }
+    ]
+  },
+  "lacp-802-3ad-static-etherchannel": {
+    "description": "LACP (IEEE 802.3ad / 802.1AX) dynamically negotiates link aggregation bundles using active and passive modes, verifying cabling and duplex consistency before adding member ports. Unlike static EtherChannel, LACP detects miswired or unidirectional links and removes faulty members automatically.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Link Aggregation (LACP) — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Link_aggregation"
+      }
+    ]
+  },
+  "multi-chassis-etherchannel-vpc-mlag": {
+    "description": "Multi-Chassis Link Aggregation (Cisco vPC, Arista MLAG) lets a downstream switch or server terminate a single LACP port-channel across two independent upstream switches. By presenting one logical peer to Spanning Tree, MLAG uses all uplinks active-active without blocked ports.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Link Aggregation — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Link_aggregation"
+      }
+    ]
+  },
+  "hsrp-hot-standby-router-protocol": {
+    "description": "HSRP is Cisco's First Hop Redundancy Protocol that groups two or more routers to share a virtual gateway IP and virtual MAC address, electing one Active router by highest priority and one Standby router to take over seamlessly if hello timers expire.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "First Hop Redundancy Protocols",
+        "url": "https://en.wikipedia.org/wiki/Virtual_Router_Redundancy_Protocol"
+      }
+    ]
+  },
+  "vrrp-virtual-router-redundancy-protocol": {
+    "description": "VRRP (RFC 9568) is the open IETF standard for default gateway redundancy across multi-vendor routers, electing a Master router (priority 1–254, or 255 for the IP owner) that answers ARP for the shared virtual IP using MAC 00:00:5e:00:01:XX. Backup routers monitor multicast 224.0.0.18 advertisements and assume forwarding immediately on master failure.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "VRRP - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Virtual_Router_Redundancy_Protocol"
+      }
+    ]
+  },
+  "glbp-gateway-load-balancing-protocol": {
+    "description": "Gateway Load Balancing Protocol provides first-hop redundancy while actively distributing outbound host traffic across up to four routers in a subnet. An elected Active Virtual Gateway responds to ARP requests with distinct virtual MAC addresses so every redundant uplink carries traffic.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gateway Load Balancing Protocol — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Gateway_Load_Balancing_Protocol"
+      }
+    ]
+  },
+  "routing-fundamentals-ospf": {
+    "description": "Layer 3 routing determines how packets traverse interconnected subnets using longest-prefix lookups, administrative distance, and dynamic interior gateway protocols like OSPF. Designing clean area hierarchies and summarization keeps enterprise convergence fast and predictable.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Open Shortest Path First",
+        "url": "https://en.wikipedia.org/wiki/Open_Shortest_Path_First"
+      }
+    ]
+  },
+  "routing-foundations": {
+    "description": "Routing foundations explain how routers populate the Routing Information Base (RIB) from connected interfaces, static entries, and dynamic protocols, then compile the Forwarding Information Base (FIB) for line-rate packet switching.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Open Shortest Path First - Simple",
+        "url": "https://simple.wikipedia.org/wiki/Open_Shortest_Path_First"
+      }
+    ]
+  },
+  "routing-table-lookup-longest-prefix-match": {
+    "description": "When forwarding a packet, a router compares the destination IP against every route in its table and always selects the most specific matching prefix—meaning a /28 beats a /24 and a /24 beats 0.0.0.0/0—regardless of metric or administrative distance.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Longest Prefix Match — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Longest_prefix_match"
+      }
+    ]
+  },
+  "administrative-distance-ad-metric": {
+    "description": "Administrative Distance ranks trustworthiness when two different routing sources advertise the exact same prefix (for example, static AD 1 beats OSPF AD 110 and iBGP AD 200). Metric breaks ties strictly among competing paths learned from the same routing protocol.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Administrative Distance — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Administrative_distance"
+      }
+    ]
+  },
+  "static-routes-floating-static-routes": {
+    "description": "Static routes manually pin a destination prefix to a next-hop IP or exit interface with zero protocol overhead, ideal for stub networks and deterministic security paths. A floating static route assigns a higher administrative distance than a dynamic protocol so it enters the routing table only when the primary dynamic route disappears.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Static Routing — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Static_routing"
+      }
+    ]
+  },
+  "default-gateway-0-0-0-0-0-quads": {
+    "description": "The default route 0.0.0.0/0 (and ::/0 in IPv6) matches every destination that lacks a more specific prefix in the routing table, acting as the gateway of last resort toward upstream routers or internet firewalls. Originating a default route dynamically in OSPF or BGP keeps branch routing tables minimal.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Default Route — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Default_route"
+      }
+    ]
+  },
+  "distance-vector-vs-link-state-routing": {
+    "description": "Distance-vector protocols advertise only destination-and-cost summaries to direct neighbors, relying on split horizon and hold-down timers to avoid loops. Link-state protocols like OSPF and IS-IS flood full link topology to every router in an area so each node independently computes a loop-free shortest-path tree.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Distance-Vector Routing Protocol — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Distance-vector_routing_protocol"
+      }
+    ]
+  },
+  "ospf-interior-gateway": {
+    "description": "OSPF is an open-standard link-state Interior Gateway Protocol running directly over IP protocol 89 that builds a synchronized Link-State Database across routers in an autonomous system. It supports fast convergence, equal-cost multipath (ECMP), and hierarchical multi-area scaling.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Open Shortest Path First - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Open_Shortest_Path_First"
+      }
+    ]
+  },
+  "ospfv2-ipv4-ospfv3-ipv6": {
+    "description": "OSPFv2 (RFC 2328) routes IPv4 prefixes and uses built-in MD5/SHA authentication, while OSPFv3 (RFC 5340) operates per-link using IPv6 link-local addresses and supports multiple address families for both IPv6 and IPv4. OSPFv3 delegates authentication to IPsec or trailer authentication rather than legacy header fields.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OSPFv2 and OSPFv3 Comparison",
+        "url": "https://en.wikipedia.org/wiki/Open_Shortest_Path_First"
+      }
+    ]
+  },
+  "single-area-vs-multi-area-architecture-area-0": {
+    "description": "Single-area OSPF places every router in Area 0, which is simple for small networks but forces every router to run SPF on every link flap. Multi-area OSPF connects non-backbone areas through Area Border Routers to backbone Area 0, isolating LSA flooding and enabling inter-area route summarization.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OSPF Area Architecture",
+        "url": "https://en.wikipedia.org/wiki/Open_Shortest_Path_First"
+      }
+    ]
+  },
+  "router-ids-hello-dead-timers-dr-bdr-election": {
+    "description": "Every OSPF router requires a unique 32-bit Router ID and matching Hello/Dead intervals (typically 10s/40s on broadcast links) to form adjacencies. On multi-access Ethernet segments, routers elect a Designated Router (DR) and Backup Designated Router (BDR) so neighbors exchange LSAs with 224.0.0.6 rather than forming an N-squared full mesh.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OSPF Neighbor States and DR/BDR",
+        "url": "https://en.wikipedia.org/wiki/Open_Shortest_Path_First"
+      }
+    ]
+  },
+  "lsa-types-1-2-3-4-5-7": {
+    "description": "OSPF floods specialized Link-State Advertisements to describe topology: Type 1 (Router) and Type 2 (Network) stay inside an area, Type 3 (Summary) and Type 4 (ASBR Summary) cross ABRs, Type 5 carries external redistributed routes, and Type 7 carries external routes inside Not-So-Stubby Areas before ABR translation to Type 5.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OSPF LSAs and Router Types",
+        "url": "https://en.wikipedia.org/wiki/Open_Shortest_Path_First"
+      }
+    ]
+  },
+  "stub-totally-stubby-nssa-areas": {
+    "description": "Stub areas block Type 5 external LSAs and inject a default route from the ABR to shrink edge router memory; Totally Stubby areas additionally filter Type 3 inter-area summaries. Not-So-Stubby Areas (NSSA) block external Type 5 LSAs from entering while permitting a local ASBR to redistribute external prefixes as Type 7 LSAs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 2328: OSPF Version 2",
+        "url": "https://www.rfc-editor.org/rfc/rfc2328.html"
+      }
+    ]
+  },
+  "dijkstra-shortest-path-first-spf-algorithm": {
+    "description": "Each OSPF router runs Dijkstra's SPF algorithm over its area Link-State Database, placing itself as root and summing cumulative interface costs (reference bandwidth divided by link bandwidth) to find the lowest-cost loop-free path to every destination. Tuning the reference bandwidth above 100 Mbps is essential so 1G, 10G, and 100G links receive distinct costs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 2328: OSPF Version 2",
+        "url": "https://www.rfc-editor.org/rfc/rfc2328.html"
+      }
+    ]
+  },
+  "other-igps": {
+    "description": "Beyond OSPF, enterprise and carrier networks also deploy EIGRP and IS-IS as interior gateway protocols depending on vendor standardization and scalability goals. Knowing how their metrics, convergence models, and transport layers differ helps when integrating acquired or service-provider networks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "EIGRP Overview - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Enhanced_Interior_Gateway_Routing_Protocol"
+      }
+    ]
+  },
+  "eigrp-dual-algorithm-feasible-successors": {
+    "description": "EIGRP uses the Diffusing Update Algorithm (DUAL) with a composite metric based on bandwidth and delay to compute loop-free paths and pre-install backup Feasible Successors that satisfy the feasibility condition. When a primary successor fails, EIGRP switches immediately to a feasible successor without querying neighbors.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Enhanced Interior Gateway Routing Protocol",
+        "url": "https://en.wikipedia.org/wiki/Enhanced_Interior_Gateway_Routing_Protocol"
+      }
+    ]
+  },
+  "is-is-protocol-for-service-providers": {
+    "description": "IS-IS is a link-state IGP favored by large ISPs and cloud backbones because it runs directly over Layer 2 using extensible TLV encodings, making dual-stack IPv4/IPv6 and Segment Routing additions straightforward. It organizes routers into Level 1 intra-area and Level 2 backbone hierarchies rather than OSPF's Area 0 model.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IS-IS Routing Protocol — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/IS-IS"
+      }
+    ]
+  },
+  "border-gateway-protocol-bgp": {
+    "description": "BGP-4 (RFC 4271) is the path-vector routing protocol that glues autonomous systems together across the global internet and underpins modern EVPN data center fabrics. Rather than optimizing raw link speed, BGP enforces business and traffic-engineering policies via path attributes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Border Gateway Protocol - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Border_Gateway_Protocol"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 4271: BGP-4 Specification",
+        "url": "https://www.rfc-editor.org/info/rfc4271/"
+      }
+    ]
+  },
+  "bgp-architecture": {
+    "description": "BGP operates over TCP port 179 between explicitly configured peers, maintaining Adj-RIB-In, Loc-RIB, and Adj-RIB-Out tables to separate inbound policy, best-path selection, and outbound advertisements. Designing clean AS boundaries and iBGP topologies prevents routing black holes and loops.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "BGP Architecture and RIBs",
+        "url": "https://en.wikipedia.org/wiki/Border_Gateway_Protocol"
+      }
+    ]
+  },
+  "autonomous-systems-as-asn-16-32-bit": {
+    "description": "An Autonomous System is a collection of IP prefixes operated under a single routing policy and identified globally by a 16-bit (1–65535) or 32-bit (RFC 6793) Autonomous System Number assigned by regional registries like ARIN or RIPE. Private ASNs (64512–65534 and 4200000000–4294967294) are used inside private WANs and cloud interconnects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 4271: Autonomous Systems",
+        "url": "https://www.rfc-editor.org/info/rfc4271/"
+      },
+      {
+        "kind": "article",
+        "title": "BGP-4 and 4-Byte ASNs",
+        "url": "https://www.ipinfusion.com/technology/bgp/"
+      }
+    ]
+  },
+  "external-bgp-ebgp-vs-internal-bgp-ibgp": {
+    "description": "External BGP (eBGP) peers routers in different Autonomous Systems, prepending the local AS to AS_PATH and rewriting next-hop by default with TTL 1. Internal BGP (iBGP) peers routers inside the same AS, preserving next-hop and enforcing a split-horizon rule that forbids re-advertising iBGP-learned routes to other iBGP peers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "iBGP vs eBGP Peering",
+        "url": "https://en.wikipedia.org/wiki/Border_Gateway_Protocol"
+      }
+    ]
+  },
+  "bgp-neighbor-states-peering-establishment": {
+    "description": "A BGP session progresses through six Finite State Machine states—Idle, Connect, Active, OpenSent, OpenConfirm, and Established—over TCP port 179. A neighbor stuck toggling between Active and Idle typically indicates a mismatched AS number, blocked TCP port 179, unreachable update-source IP, or missing eBGP multihop.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "BGP Finite State Machine",
+        "url": "https://en.wikipedia.org/wiki/Border_Gateway_Protocol"
+      }
+    ]
+  },
+  "full-mesh-ibgp-vs-route-reflectors": {
+    "description": "Because iBGP split horizon prevents transit re-advertisement, naive iBGP requires N*(N-1)/2 peering sessions across an AS. Route Reflectors relax this rule by reflecting client routes to other clients and non-clients while stamping ORIGINATOR_ID and CLUSTER_LIST attributes to prevent routing loops.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "BGP Route Reflectors",
+        "url": "https://www.ipinfusion.com/technology/bgp/"
+      }
+    ]
+  },
+  "bgp-confederation": {
+    "description": "BGP confederations scale large iBGP networks by subdividing one public AS into multiple private member sub-ASes connected via confederation-eBGP while presenting a single unified AS to external peers. Inside each sub-AS, standard iBGP full-mesh or route reflection still applies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 4271: BGP-4 Architecture",
+        "url": "https://www.rfc-editor.org/info/rfc4271/"
+      }
+    ]
+  },
+  "path-attributes-advanced-routing": {
+    "description": "BGP attaches well-known and optional path attributes to every prefix update, giving engineers granular control over outbound egress, inbound traffic steering, and multi-tenant VPN signaling across MPLS and VRF boundaries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 4271: BGP Path Attributes",
+        "url": "https://www.rfc-editor.org/info/rfc4271/"
+      }
+    ]
+  },
+  "path-selection-algorithm-weight-local-pref-as-path-med": {
+    "description": "BGP evaluates competing routes deterministically using a strict tiebreaker sequence: highest Weight (local to router), highest Local Preference (for outbound AS exit), shortest AS_PATH, lowest Origin code, and lowest MED (hinting inbound preference to neighboring ASes) before eBGP-over-iBGP and lowest router ID.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "BGP Best Path Selection",
+        "url": "https://en.wikipedia.org/wiki/Border_Gateway_Protocol"
+      }
+    ]
+  },
+  "route-filtering-prefix-lists-route-maps": {
+    "description": "Prefix lists match IP networks and exact mask length ranges (such as /24 through /28), while route maps combine match clauses with set actions to modify Local_Pref, prepend AS_PATH, or tag communities. Applying strict inbound and outbound prefix filters prevents accidental route leaks and BGP hijacks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "BGP Policy and Filtering",
+        "url": "https://www.ipinfusion.com/technology/bgp/"
+      }
+    ]
+  },
+  "bgp-communities": {
+    "description": "BGP communities are transitive 32-bit tags (written ASN:value, plus large 96-bit communities) attached to prefixes so upstream ISPs or internal routers can apply uniform policies—such as NO_EXPORT, blackhole DDoS mitigation, or regional Local Preference adjustments—without maintaining brittle per-prefix lists.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "BGP Policy and Communities",
+        "url": "https://www.ipinfusion.com/technology/bgp/"
+      }
+    ]
+  },
+  "mpls-multiprotocol-label-switching": {
+    "description": "MPLS forwards packets across a service provider backbone using fixed 32-bit labels pushed at ingress Label Edge Routers (LERs), swapped at core Label Switch Routers (LSRs), and popped at egress. Because core routers inspect only the top label rather than full IP tables, MPLS supports traffic engineering and isolated L2/L3 VPNs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Multiprotocol Label Switching - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Multiprotocol_Label_Switching"
+      }
+    ]
+  },
+  "vrf-virtual-routing-and-forwarding": {
+    "description": "VRF virtualizes a physical router's Layer 3 routing and forwarding tables into isolated per-tenant instances—the Layer 3 counterpart to VLANs. Organizations use VRF-Lite inside campuses and MPLS L3VPN VRFs across WANs to carry overlapping IP subnets safely on shared hardware.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Virtual Routing and Forwarding",
+        "url": "https://en.wikipedia.org/wiki/Virtual_routing_and_forwarding"
+      }
+    ]
+  },
+  "route-redistribution-mutual-redistribution": {
+    "description": "Route redistribution injects prefixes learned from one routing domain (such as OSPF) into another (such as BGP or EIGRP), requiring explicit seed metrics because protocol metrics are incompatible. Mutual redistribution across multiple border routers must tag routes and filter with route maps to prevent suboptimal routing and feedback loops.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Virtual Routing and Forwarding",
+        "url": "https://en.wikipedia.org/wiki/Virtual_routing_and_forwarding"
+      }
+    ]
+  },
+  "firewalls-access-control": {
+    "description": "Network edge and campus access defenses enforce least-privilege traffic policies across Layers 2 through 7, combining stateless ACLs, stateful next-generation firewalls, switch port hardening, and centralized AAA authentication.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Firewall (computing) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Firewall_(computing)"
+      }
+    ]
+  },
+  "firewall-systems": {
+    "description": "Firewall systems inspect traffic crossing trust boundaries—such as internet edges, DMZs, and internal server zones—applying ordered permit/deny rules, connection state tracking, and threat signatures to block unauthorized flows.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Firewall Types and Rules",
+        "url": "https://en.wikipedia.org/wiki/Firewall_(computing)"
+      }
+    ]
+  },
+  "standard-vs-extended-access-control-lists-acls": {
+    "description": "Standard ACLs filter IPv4 traffic strictly by source IP address and are typically applied close to the destination or on VTY management lines. Extended ACLs match source and destination IPs, protocol, and TCP/UDP ports, allowing precise filtering close to the traffic source before unwanted packets traverse the network.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Packet Filter Firewalls and ACLs",
+        "url": "https://en.wikipedia.org/wiki/Firewall_(computing)"
+      }
+    ]
+  },
+  "stateful-packet-inspection-vs-stateless-filtering": {
+    "description": "Stateless packet filters evaluate every packet independently against static rules, requiring explicit return-traffic rules for ephemeral ports. Stateful firewalls maintain a connection-tracking table of active TCP/UDP sessions, automatically permitting valid return packets while rejecting spoofed or out-of-state segments.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Stateful Connection Tracking",
+        "url": "https://en.wikipedia.org/wiki/Firewall_(computing)"
+      }
+    ]
+  },
+  "next-gen-firewalls-palo-alto-fortinet-cisco-secure": {
+    "description": "Next-Generation Firewalls from vendors like Palo Alto Networks, Fortinet, and Cisco Secure extend stateful L3/L4 filtering with Layer 7 application identification, user-identity mapping, TLS decryption, integrated IPS, and threat intelligence feeds.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Firewall Architecture Overview",
+        "url": "https://en.wikipedia.org/wiki/Firewall_(computing)"
+      }
+    ]
+  },
+  "deep-packet-inspection-dpi-application-id": {
+    "description": "Deep Packet Inspection examines packet payloads beyond IP headers and port numbers to identify actual application protocols (such as SSH tunneled over TCP 443 or specific SaaS tenants) and enforce granular policy even when applications use non-standard ports.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Firewall Inspection Mechanisms",
+        "url": "https://en.wikipedia.org/wiki/Firewall_(computing)"
+      }
+    ]
+  },
+  "intrusion-detection-prevention-ids-ips": {
+    "description": "An Intrusion Detection System (IDS) passively analyzes mirrored traffic for known exploit signatures and protocol anomalies to raise alerts, while an Intrusion Prevention System (IPS) sits inline to drop malicious packets or reset hostile TCP sessions in real time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Intrusion Detection System — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Intrusion_detection_system"
+      }
+    ]
+  },
+  "switch-access-hardening": {
+    "description": "Access-layer switch hardening defends against rogue devices plugged into wall jacks by restricting MAC addresses, validating DHCP and ARP bindings, disabling unused ports, and authenticating endpoints before granting VLAN access.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IEEE 802.1X Port-Based Access Control",
+        "url": "https://en.wikipedia.org/wiki/IEEE_802.1X"
+      }
+    ]
+  },
+  "port-security-sticky-mac-violation-modes": {
+    "description": "Switch port security caps the number of learned MAC addresses per access port and can persist learned addresses as sticky MACs in the running configuration. When an unauthorized MAC appears, violation modes either silently drop frames (protect), drop and log (restrict), or err-disable the interface (shutdown).",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IEEE 802.1X and Switch Access Control",
+        "url": "https://en.wikipedia.org/wiki/IEEE_802.1X"
+      }
+    ]
+  },
+  "dhcp-snooping-dynamic-arp-inspection-dai": {
+    "description": "DHCP Snooping designates uplink ports as trusted and access ports as untrusted so rogue DHCP servers cannot hand out malicious gateways, building a binding table of IP-to-MAC leases. Dynamic ARP Inspection (DAI) validates incoming ARP packets against that binding table to block ARP spoofing and man-in-the-middle attacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 2131: DHCP Protocol",
+        "url": "https://www.rfc-editor.org/info/rfc2131/"
+      }
+    ]
+  },
+  "ip-source-guard": {
+    "description": "IP Source Guard builds on the DHCP Snooping binding table (or static IP bindings) to automatically install per-port Layer 2 filters that drop any ingress IPv4 packet whose source IP or MAC address does not match the lease assigned to that switch port.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 2131: DHCP Binding Concepts",
+        "url": "https://www.rfc-editor.org/info/rfc2131/"
+      }
+    ]
+  },
+  "aaa-framework-authentication-authorization-accounting": {
+    "description": "The AAA security framework separates verifying who a user or device is (Authentication), enforcing what commands or network segments they may access (Authorization), and logging session actions for audit trails (Accounting) via centralized servers instead of local device passwords.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "TACACS and AAA Framework",
+        "url": "https://en.wikipedia.org/wiki/TACACS"
+      }
+    ]
+  },
+  "radius-tacacs-servers": {
+    "description": "RADIUS (UDP 1812/1813) encrypts only the password field and combines authentication and authorization, making it the standard for end-user Wi-Fi and 802.1X VPN access. TACACS+ (TCP 49) encrypts the entire packet body and separates AAA stages to support per-command authorization for network administrators.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "TACACS+ vs RADIUS Comparison",
+        "url": "https://en.wikipedia.org/wiki/TACACS"
+      }
+    ]
+  },
+  "ieee-802-1x-port-based-network-access-control": {
+    "description": "IEEE 802.1X locks switch ports and Wi-Fi SSIDs in an unauthorized state that passes only EAPOL frames until the client (supplicant) authenticates through the switch or AP (authenticator) against a backend RADIUS authentication server, dynamically assigning the user's VLAN or ACL.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IEEE 802.1X - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/IEEE_802.1X"
+      }
+    ]
+  },
+  "vpns-zero-trust-architecture": {
+    "description": "Encrypted VPN tunnels and Zero Trust architectures protect corporate traffic across untrusted internet links and remote endpoints. While IPsec and WireGuard secure site-to-site and remote tunnels, Zero Trust replaces implicit perimeter trust with continuous identity and device verification per session.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-207: Zero Trust Architecture",
+        "url": "https://www.nist.gov/publications/zero-trust-architecture"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 6071: IPsec Document Roadmap",
+        "url": "https://www.rfc-editor.org/info/rfc6071/"
+      }
+    ]
+  },
+  "virtual-private-networks": {
+    "description": "Virtual Private Networks encapsulate and encrypt private IP traffic across public infrastructure so branch offices and remote users operate as if attached to the corporate LAN. Engineers choose between IPsec, SSL/TLS, and WireGuard depending on client OS support, NAT traversal, and throughput needs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 6071: IPsec and IKE Roadmap",
+        "url": "https://www.rfc-editor.org/info/rfc6071/"
+      }
+    ]
+  },
+  "ipsec-architecture-ah-vs-esp": {
+    "description": "IPsec protects Layer 3 packets using Authentication Header (AH, IP protocol 51), which authenticates headers and payload without encryption and breaks through NAT, or Encapsulating Security Payload (ESP, IP protocol 50), which provides AES encryption, integrity, and NAT traversal via UDP 4500. Tunnel mode wraps the entire original IP packet for gateways, while transport mode protects only the payload.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 6071: IPsec Architecture",
+        "url": "https://www.rfc-editor.org/info/rfc6071/"
+      }
+    ]
+  },
+  "ikev1-vs-ikev2-phase-1-phase-2": {
+    "description": "Internet Key Exchange authenticates VPN peers and negotiates IPsec Security Associations. Legacy IKEv1 separates Phase 1 (ISAKMP SA) and Phase 2 (IPsec Quick Mode) across 6–9 messages, whereas IKEv2 (RFC 7296) establishes both in four messages with built-in NAT traversal, dead-peer detection, and MOBIKE mobility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 7296: IKEv2 Specification",
+        "url": "https://www.rfc-editor.org/info/rfc7296/"
+      }
+    ]
+  },
+  "site-to-site-ipsec-vpn-tunnels": {
+    "description": "Site-to-site IPsec tunnels link branch gateways or cloud virtual gateways across the public internet using either policy-based crypto maps or route-based Virtual Tunnel Interfaces (VTIs). Route-based tunnels simplify running BGP or OSPF dynamically over redundant paths with automatic failover.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 7296: Gateway-to-Gateway IPsec",
+        "url": "https://www.rfc-editor.org/info/rfc7296/"
+      }
+    ]
+  },
+  "remote-access-ssl-tls-vpns-anyconnect-openvpn": {
+    "description": "Remote-access SSL/TLS VPNs such as Cisco AnyConnect and OpenVPN terminate individual user sessions over TCP or UDP port 443 using TLS certificates and MFA, traversing restrictive hotel and guest firewalls easily. Split-tunnel policies decide whether internet-bound traffic exits locally or backhauls through headquarters.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenVPN Community Documentation",
+        "url": "https://openvpn.net/community-docs/"
+      }
+    ]
+  },
+  "wireguard-vpn-protocol": {
+    "description": "WireGuard is a lean, kernel-resident Layer 3 VPN protocol that pairs virtual wg interfaces with fixed modern cryptography (Curve25519, ChaCha20-Poly1305, BLAKE2s) and Cryptokey Routing. Its tiny codebase, silent UDP handshake, and seamless IP roaming deliver higher throughput and faster reconnection than legacy IPsec or OpenVPN stacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WireGuard Official Overview",
+        "url": "https://www.wireguard.com/"
+      }
+    ]
+  },
+  "dmvpn-dynamic-multipoint-vpn": {
+    "description": "Dynamic Multipoint VPN combines multipoint GRE (mGRE), Next Hop Resolution Protocol (NHRP), and IPsec so remote branch spokes register with a hub and dynamically build direct spoke-to-spoke encrypted tunnels on demand without maintaining N-squared static configurations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 6071: IPsec Tunneling Standards",
+        "url": "https://www.rfc-editor.org/info/rfc6071/"
+      }
+    ]
+  },
+  "modern-zero-trust": {
+    "description": "Modern Zero Trust eliminates flat corporate LAN trust by requiring explicit identity authentication, device posture checks, and least-privilege per-application authorization for every request regardless of whether the user sits in headquarters or at a coffee shop.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-207: Zero Trust Architecture",
+        "url": "https://www.nist.gov/publications/zero-trust-architecture"
+      }
+    ]
+  },
+  "zero-trust-network-access-ztna": {
+    "description": "ZTNA replaces broad subnet-level remote VPN access with identity-aware brokers that connect verified users and compliant endpoints strictly to named internal applications over outbound-only connectors, hiding internal IP ranges from lateral scanning.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST Zero Trust Architecture",
+        "url": "https://www.nist.gov/publications/zero-trust-architecture"
+      }
+    ]
+  },
+  "micro-segmentation-policies": {
+    "description": "Micro-segmentation divides data center and cloud workloads into fine-grained security zones enforced at host firewalls, hypervisor vSwitches, or eBPF agents rather than solely at perimeter firewalls. Even if one server is compromised, strict east-west policies block lateral movement between tiers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST Zero Trust Deployment Models",
+        "url": "https://www.nist.gov/publications/zero-trust-architecture"
+      }
+    ]
+  },
+  "sase-secure-access-service-edge": {
+    "description": "SASE converges SD-WAN connectivity with cloud-delivered security services—SWG, CASB, FWaaS, and ZTNA—at distributed global points of presence. Routing branch and remote users to the nearest SASE PoP inspects SaaS and internet traffic without backhauling everything to a central data center.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-207: Zero Trust Architecture",
+        "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-207.pdf"
+      }
+    ]
+  },
+  "software-defined-perimeter-sdp": {
+    "description": "A Software-Defined Perimeter authenticates and authorizes endpoints against a controller before revealing any application ports, often using Single Packet Authorization so protected gateways remain completely dark to unauthenticated port scans.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-207: SDP and ZTA",
+        "url": "https://www.nist.gov/publications/zero-trust-architecture"
+      }
+    ]
+  },
+  "rf-fundamentals-802-11-standards": {
+    "description": "Reliable enterprise Wi-Fi depends on radio-frequency physics—propagation, attenuation, noise floor, and channel planning—combined with modern IEEE 802.11ax and 802.11be airtime scheduling features that maximize capacity in dense offices.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IEEE 802.11 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/IEEE_802.11"
+      }
+    ]
+  },
+  "rf-physics": {
+    "description": "RF physics governs how electromagnetic waves travel through air, reflect off metal, diffract around corners, and attenuate through concrete or glass. Measuring signal strength in dBm and understanding logarithmic 3 dB (double/half power) and 10 dB (10x power) rules are essential for wireless design.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wi-Fi Propagation and Range",
+        "url": "https://en.wikipedia.org/wiki/Wi-Fi"
+      }
+    ]
+  },
+  "radio-frequency-rf-propagation-attenuation": {
+    "description": "Free-space path loss reduces RF signal strength rapidly with distance and higher frequency, while building materials like concrete walls, elevator shafts, and tinted glass absorb or reflect energy. Multipath reflections cause phase cancellation unless modern MIMO spatial processing separates arriving streams.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wi-Fi Signal Propagation",
+        "url": "https://en.wikipedia.org/wiki/Wi-Fi"
+      }
+    ]
+  },
+  "frequency-bands-2-4-ghz-5-ghz-6-ghz": {
+    "description": "Wi-Fi operates across three unlicensed bands: 2.4 GHz penetrates walls farthest but offers only three non-overlapping 20 MHz channels amid heavy interference; 5 GHz provides wider spectrum with DFS radar channels; and 6 GHz (Wi-Fi 6E/7) opens up to 1,200 MHz of clean, legacy-free spectrum with shorter cell range.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IEEE 802.11 Channels and Frequencies",
+        "url": "https://en.wikipedia.org/wiki/IEEE_802.11"
+      }
+    ]
+  },
+  "channel-widths-20-40-80-160-mhz": {
+    "description": "Bonding adjacent 20 MHz Wi-Fi channels into 40, 80, or 160 MHz widths roughly doubles peak throughput per step, but each doubling raises the thermal noise floor by 3 dB and cuts the number of non-overlapping channels in half. High-density enterprise 5 GHz designs therefore typically standardize on 20 MHz or 40 MHz channels.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IEEE 802.11 Channel Bandwidths",
+        "url": "https://en.wikipedia.org/wiki/IEEE_802.11"
+      }
+    ]
+  },
+  "non-overlapping-channels-1-6-11-on-2-4ghz": {
+    "description": "In the 2.4 GHz band, channels are spaced only 5 MHz apart while each 802.11g/n/ax signal occupies 20 MHz, leaving only channels 1, 6, and 11 fully non-overlapping in most regions. Assigning intermediate channels like 3 or 8 causes adjacent-channel interference that degrades airtime far worse than coordinated co-channel contention.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IEEE 802.11 2.4 GHz Channel Spacing",
+        "url": "https://en.wikipedia.org/wiki/IEEE_802.11"
+      }
+    ]
+  },
+  "rssi-snr-noise-floor": {
+    "description": "RSSI measures received signal strength in dBm (for example, -65 dBm is strong for voice while -80 dBm is weak), and the noise floor captures background RF energy (typically around -95 dBm). Signal-to-Noise Ratio (SNR = RSSI minus noise floor) determines which MCS data rates a client can reliably demodulate—25 dB or higher is targeted for enterprise voice and data.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wi-Fi Signal Strength and RSSI",
+        "url": "https://en.wikipedia.org/wiki/Wi-Fi"
+      }
+    ]
+  },
+  "antennas-omni-directional-vs-directional": {
+    "description": "Omni-directional antennas radiate energy in a 360-degree horizontal donut pattern suited for ceiling-mounted office coverage, whereas directional antennas (patch, Yagi, or parabolic dish) focus gain into a narrow beamwidth for high-ceiling warehouses, long hallways, stadiums, and outdoor point-to-point bridges.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wi-Fi Antenna Characteristics",
+        "url": "https://en.wikipedia.org/wiki/Wi-Fi"
+      }
+    ]
+  },
+  "wi-fi-standards": {
+    "description": "Successive IEEE 802.11 amendments have progressed from single-user contention toward dense multi-user scheduling, higher QAM orders, wider channels, and multi-band aggregation across Wi-Fi 5 (802.11ac), Wi-Fi 6/6E (802.11ax), and Wi-Fi 7 (802.11be).",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IEEE 802.11 Generations",
+        "url": "https://en.wikipedia.org/wiki/IEEE_802.11"
+      }
+    ]
+  },
+  "802-11ac-wi-fi-5-256-qam": {
+    "description": "IEEE 802.11ac (Wi-Fi 5) operates exclusively in the 5 GHz band, introducing 256-QAM modulation (8 bits per symbol), 80 MHz and 160 MHz channel bonding, and downlink MU-MIMO in Wave 2 to push single-client and multi-client gigabit throughput.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "IEEE 802.11ac Overview",
+        "url": "https://en.wikipedia.org/wiki/IEEE_802.11"
+      }
+    ]
+  },
+  "802-11ax-wi-fi-6-6e-1024-qam": {
+    "description": "IEEE 802.11ax (Wi-Fi 6) prioritizes multi-user efficiency over raw peak speed across both 2.4 GHz and 5 GHz using OFDMA, 1024-QAM (10 bits per symbol), uplink and downlink MU-MIMO, BSS Coloring, and Target Wake Time. Wi-Fi 6E extends 802.11ax into the clean 6 GHz band with mandatory WPA3.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wi-Fi 6 (IEEE 802.11ax) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Wi-Fi_6"
+      }
+    ]
+  },
+  "802-11be-wi-fi-7-4096-qam-320-mhz": {
+    "description": "IEEE 802.11be (Wi-Fi 7) delivers ultra-high throughput and deterministic low latency with 320 MHz channels in 6 GHz, 4096-QAM (12 bits per symbol), preamble puncturing to route around narrowband interference, and Multi-Link Operation (MLO) that aggregates multiple bands simultaneously.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wi-Fi 7 (IEEE 802.11be) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Wi-Fi_7"
+      }
+    ]
+  },
+  "ofdma-orthogonal-frequency-division-multiple-access": {
+    "description": "OFDMA subdivides a single Wi-Fi channel into smaller frequency-time Resource Units (26 to 996 subcarriers) so an access point can transmit to or receive from multiple clients concurrently inside one TXOP, slashing contention overhead for small voice and IoT frames.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OFDMA - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Orthogonal_frequency-division_multiple_access"
+      },
+      {
+        "kind": "article",
+        "title": "OFDMA in Wi-Fi 6",
+        "url": "https://en.wikipedia.org/wiki/Wi-Fi_6"
+      }
+    ]
+  },
+  "mu-mimo-multi-user-mimo-beamforming": {
+    "description": "Explicit transmit beamforming shapes radio waves using channel sounding feedback to focus signal energy toward a client, while MU-MIMO transmits independent spatial streams to multiple spatially separated clients on the same frequency at the same time to boost cell capacity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MU-MIMO in Wi-Fi 6",
+        "url": "https://en.wikipedia.org/wiki/Wi-Fi_6"
+      }
+    ]
+  },
+  "bss-color-target-wake-time-twt": {
+    "description": "BSS Coloring tags Wi-Fi 6 frames with a 6-bit identifier so stations distinguish co-channel traffic from neighboring APs and reuse the medium spatially when interference is below threshold. Target Wake Time (TWT) negotiates scheduled wake windows between AP and client, dramatically reducing battery drain on phones and IoT sensors.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wi-Fi 6 BSS Coloring and TWT",
+        "url": "https://en.wikipedia.org/wiki/Wi-Fi_6"
+      }
+    ]
+  },
+  "enterprise-wireless-architecture": {
+    "description": "Enterprise wireless architectures centralize RF management, seamless roaming, 802.1X authentication, and guest isolation across hundreds of access points using on-premises controllers or cloud dashboards backed by thorough RF site surveys.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 5415: CAPWAP Architecture",
+        "url": "https://www.rfc-editor.org/info/rfc5415/"
+      }
+    ]
+  },
+  "wireless-architecture": {
+    "description": "Choosing a wireless architecture balances control-plane centralization, data-plane forwarding (local breakout vs tunneled back to a controller), survivability during WAN outages, and lifecycle management across branch offices and large campuses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 5415: Centralized AP Control",
+        "url": "https://www.rfc-editor.org/info/rfc5415/"
+      }
+    ]
+  },
+  "autonomous-aps-vs-controller-based-aps": {
+    "description": "Autonomous APs store their own configuration and switch client traffic locally, making them practical only for tiny sites. Controller-based lightweight APs pull firmware, SSIDs, channel plans, and transmit power centrally from a WLC or cloud manager, enabling automated radio resource management and fast roaming.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 5415: Split-MAC and CAPWAP",
+        "url": "https://www.rfc-editor.org/info/rfc5415/"
+      }
+    ]
+  },
+  "wireless-lan-controllers-wlc-capwap": {
+    "description": "A Wireless LAN Controller manages fleets of lightweight APs over CAPWAP (RFC 5415), establishing a DTLS-encrypted control tunnel on UDP port 5246 and an optional data tunnel on UDP port 5247 to centralize policy, roaming state, and rogue AP containment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 5415: CAPWAP Protocol Specification",
+        "url": "https://www.rfc-editor.org/info/rfc5415/"
+      }
+    ]
+  },
+  "cloud-managed-wi-fi-cisco-meraki-aruba-central": {
+    "description": "Cloud-managed platforms such as Cisco Meraki and HPE Aruba Central move the wireless control and management planes to a multi-tenant cloud portal while keeping user data forwarding local on the branch LAN, enabling zero-touch AP provisioning and unified visibility across distributed sites.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wi-Fi Enterprise Management",
+        "url": "https://en.wikipedia.org/wiki/Wi-Fi"
+      }
+    ]
+  },
+  "roaming-standards-802-11r-802-11k-802-11v": {
+    "description": "Seamless enterprise roaming combines three IEEE amendments: 802.11k supplies clients with neighbor AP channel reports to shorten scans, 802.11v lets APs suggest better roaming targets for load balancing, and 802.11r (Fast BSS Transition) pre-negotiates encryption keys to keep voice handoffs under 50 ms.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wi-Fi Multi-AP Roaming",
+        "url": "https://en.wikipedia.org/wiki/Wi-Fi"
+      }
+    ]
+  },
+  "security-site-surveys": {
+    "description": "Securing and validating a wireless LAN pairs strong WPA3/802.1X authentication and isolated guest portals with pre- and post-deployment RF site surveys so coverage, capacity, and security align with physical building layouts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wi-Fi Protected Access (WPA2/WPA3)",
+        "url": "https://en.wikipedia.org/wiki/Wi-Fi_Protected_Access"
+      }
+    ]
+  },
+  "wpa2-vs-wpa3-personal-enterprise-sae-192-bit": {
+    "description": "WPA3-Personal replaces WPA2's vulnerable four-way PSK handshake with Simultaneous Authentication of Equals (SAE / Dragonfly), blocking offline dictionary attacks and adding forward secrecy. WPA3-Enterprise mandates Protected Management Frames (802.11w) and offers an optional 192-bit CNSA cryptographic suite for high-security environments.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wi-Fi Protected Access - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Wi-Fi_Protected_Access"
+      }
+    ]
+  },
+  "eap-types-eap-tls-peap-eap-fast": {
+    "description": "802.1X wireless networks rely on Extensible Authentication Protocol methods carried over RADIUS: EAP-TLS provides the strongest security using mutual X.509 client and server certificates, whereas PEAP and EAP-FAST protect password-based inner credentials inside an outer TLS tunnel when client PKI is unavailable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 2865: RADIUS Authentication",
+        "url": "https://www.rfc-editor.org/info/rfc2865/"
+      },
+      {
+        "kind": "docs",
+        "title": "FreeRADIUS EAP & RADIUS RFC Index",
+        "url": "https://www.freeradius.org/rfc/"
+      }
+    ]
+  },
+  "guest-wi-fi-captive-portals": {
+    "description": "Guest Wi-Fi isolates visitors on a dedicated VLAN or anchor tunnel with client-to-client isolation and firewall rules blocking RFC 1918 internal subnets. A captive portal intercepts initial HTTP/HTTPS requests to present an acceptable-use agreement or sponsor login before releasing internet access.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wi-Fi Protected Access and Guest Networks",
+        "url": "https://en.wikipedia.org/wiki/Wi-Fi_Protected_Access"
+      }
+    ]
+  },
+  "rf-site-surveys-passive-active-predictive": {
+    "description": "Predictive RF surveys model floor plans and wall attenuation in software before cabling; passive surveys walk the site listening to beacons and noise across channels; and active surveys associate to APs to measure live throughput, retries, and roaming behavior.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wi-Fi Coverage and Site Planning",
+        "url": "https://en.wikipedia.org/wiki/Wi-Fi_7"
+      }
+    ]
+  },
+  "survey-tools-ekahau-netspot": {
+    "description": "Professional survey suites like Ekahau (paired with Sidekick spectrum analyzers) and NetSpot generate calibrated heatmaps of RSSI, SNR, co-channel interference, and secondary coverage, turning subjective Wi-Fi complaints into actionable AP placement and power adjustments.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wireless Site Survey — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Wireless_site_survey"
+      }
+    ]
+  },
+  "packet-capture-protocol-analysis": {
+    "description": "Packet capture and protocol analysis give network engineers ground truth when logs and dashboards disagree. Inspecting raw frames in Wireshark or tcpdump combined with structured troubleshooting pinpoints whether latency stems from the LAN, WAN, firewall, or application server.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wireshark Official Documentation",
+        "url": "https://www.wireshark.org/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Learn Wireshark",
+        "url": "https://www.wireshark.org/learn"
+      }
+    ]
+  },
+  "wireshark-deep-packet-inspection": {
+    "description": "Wireshark decodes hundreds of network protocols into interactive tree views, expert info warnings, TCP stream graphs, and I/O charts. Using profiles, custom columns (such as delta time and TCP stream index), and Follow Stream accelerates root-cause analysis on multi-megabyte captures.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wireshark Official Documentation",
+        "url": "https://www.wireshark.org/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Learning Resources",
+        "url": "https://www.wireshark.org/learn"
+      }
+    ]
+  },
+  "wireshark-capture-filters-bpf-syntax": {
+    "description": "Capture filters use Berkeley Packet Filter (BPF) syntax—such as host 10.0.1.5 and tcp port 443—to discard irrelevant packets in the kernel before writing to disk. Filtering at capture time prevents ring-buffer drops on busy 10G links and keeps pcap files manageable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wireshark Learn: First Capture & Filters",
+        "url": "https://www.wireshark.org/learn"
+      },
+      {
+        "kind": "article",
+        "title": "Tcpdump - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tcpdump"
+      }
+    ]
+  },
+  "wireshark-display-filters": {
+    "description": "Wireshark display filters narrow down an already captured trace non-destructively using rich protocol-field expressions like tcp.analysis.retransmission, dns.flags.rcode != 0, or tls.handshake.type == 1. Mastering logical operators and field negation isolates subtle anomalies in seconds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wireshark DisplayFilters Wiki",
+        "url": "https://wiki.wireshark.org/DisplayFilters"
+      },
+      {
+        "kind": "docs",
+        "title": "Building Display Filter Expressions",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html"
+      }
+    ]
+  },
+  "tcpdump-on-linux-cli": {
+    "description": "tcpdump captures and filters packets directly from headless Linux servers, firewalls, and routers over SSH using flags like -i eth0, -nn (skip DNS/port resolution), -s 0 (full packet snaplen), and -w file.pcap for offline analysis in Wireshark.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Tcpdump - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tcpdump"
+      }
+    ]
+  },
+  "analyzing-tcp-retransmissions-zero-windows": {
+    "description": "In Wireshark, duplicate ACKs and fast retransmissions point to packet loss along the network path, whereas TCP ZeroWindow and WindowFull flags indicate a receiving application cannot drain its socket buffer fast enough. Comparing RTT during the handshake against application response delta cleanly separates network delay from server slowness.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wireshark DisplayFilters Examples",
+        "url": "https://wiki.wireshark.org/DisplayFilters"
+      }
+    ]
+  },
+  "dns-tls-handshake-inspection": {
+    "description": "Inspecting DNS query-to-response latency and NXDOMAIN/SERVFAIL codes alongside TLS ClientHello SNI, cipher suite negotiation, and certificate alerts exposes misconfigured resolvers, expired certificates, and middlebox TLS interception failures immediately.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wireshark Display Filter Reference",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html"
+      }
+    ]
+  },
+  "span-port-mirroring-rspan": {
+    "description": "Switched Port Analyzer (SPAN) copies ingress and egress frames from selected switch ports or VLANs to a local monitor port attached to a packet capture probe. Remote SPAN (RSPAN) and ERSPAN transport mirrored frames across a dedicated VLAN or GRE tunnel to a centralized analyzer.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wireshark Documentation",
+        "url": "https://www.wireshark.org/docs/"
+      }
+    ]
+  },
+  "troubleshooting-methodology": {
+    "description": "Disciplined troubleshooting replaces guesswork with repeatable hypothesis testing: define the symptom and scope, isolate the failing layer, test one change at a time, verify end-to-end recovery, and document the root cause to prevent recurrence.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wireshark Troubleshooting Guides",
+        "url": "https://www.wireshark.org/learn"
+      }
+    ]
+  },
+  "structured-troubleshooting-top-down-bottom-up-divide-conquer": {
+    "description": "Engineers navigate the OSI stack systematically using bottom-up (start at physical cabling and link lights), top-down (start at application errors and move down), or divide-and-conquer (test Layer 3 reachability with ping first to immediately eliminate half the stack).",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OSI Reference Model",
+        "url": "https://en.wikipedia.org/wiki/OSI_model"
+      }
+    ]
+  },
+  "icmp-diagnostics-ping-traceroute-tracert-mtr": {
+    "description": "Ping verifies round-trip reachability and packet loss via ICMP Echo; traceroute/tracert increments IP TTL hop by hop to expose routing paths and loops; and MTR combines both continuously to distinguish harmless control-plane ICMP rate-limiting on an intermediate router from real transit packet loss.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "ICMP Diagnostics - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol"
+      }
+    ]
+  },
+  "iperf3-bandwidth-throughput-testing": {
+    "description": "iPerf3 runs active client-server TCP and UDP memory-to-memory tests to measure true achievable throughput, TCP retransmits, UDP jitter, and packet loss across WAN links or Wi-Fi cells, helping verify whether a circuit meets its contracted SLA.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "iPerf3 on GitHub (ESnet)",
+        "url": "https://github.com/esnet/iperf"
+      }
+    ]
+  },
+  "cisco-ios-verification-commands-show-ip-route-show-int": {
+    "description": "Core CLI verification commands such as show ip interface brief, show interfaces (checking CRC, input errors, and duplex), show ip route, show cdp/lldp neighbors, and show ip ospf/bgp summary let engineers rapidly validate physical, Layer 2, and Layer 3 state on production routers and switches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cisco IOS — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cisco_IOS"
+      }
+    ]
+  },
+  "cable-testers-tdr-transceiver-diagnostics": {
+    "description": "Copper cable certifiers and Time-Domain Reflectometers (TDR) locate exact meter distances to opens, shorts, and split pairs, while Digital Optical Monitoring (DOM / show interfaces transceiver detail) checks SFP/QSFP transmit and receive optical power in dBm to catch dirty fiber connectors or failing lasers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Time-Domain Reflectometer — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Time-domain_reflectometer"
+      }
+    ]
+  },
+  "network-telemetry-observability": {
+    "description": "Network observability combines device health polling, flow records, centralized logs, and streaming time-series metrics so operations teams detect interface saturation, BGP flaps, and packet loss proactively before users open tickets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Prometheus Monitoring Overview",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "docs",
+        "title": "Grafana Technical Documentation",
+        "url": "https://grafana.com/docs/"
+      }
+    ]
+  },
+  "telemetry-protocols": {
+    "description": "Modern networks emit telemetry through complementary protocols: SNMP for interface counters and MIB states, NetFlow/IPFIX and sFlow for traffic-matrix visibility, and Syslog for event-driven operational and security logs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "NetFlow - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/NetFlow"
+      },
+      {
+        "kind": "article",
+        "title": "Syslog - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Syslog"
+      }
+    ]
+  },
+  "snmp-v2c-v3-polling-traps": {
+    "description": "Network Management Systems periodically poll device OIDs from MIBs over UDP port 161 to graph interface utilization, CPU, and memory, while devices push asynchronous SNMP Traps or acknowledged Informs to UDP port 162 on link-down or hardware-fault events. Production networks use SNMPv3 authPriv to encrypt and authenticate both.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SNMP Polling and Traps",
+        "url": "https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol"
+      }
+    ]
+  },
+  "netflow-v5-v9-ipfix": {
+    "description": "NetFlow aggregates packets sharing a 7-tuple flow key into summary records exported to a collector to reveal top talkers, applications, and DDoS spikes. While NetFlow v5 uses a fixed IPv4 record format, NetFlow v9 and the IETF IPFIX standard (RFC 7011) use extensible templates supporting IPv6, MPLS, and VXLAN.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "NetFlow Overview - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/NetFlow"
+      }
+    ]
+  },
+  "sflow-sampled-flow-tracking": {
+    "description": "sFlow achieves line-rate visibility on high-speed 100G/400G data center switches by statistically sampling 1-in-N raw packet headers and interface counters in hardware ASICs rather than maintaining stateful flow caches in switch memory, exporting datagrams over UDP 6343.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Sampled Flow Monitoring Concepts",
+        "url": "https://en.wikipedia.org/wiki/NetFlow"
+      }
+    ]
+  },
+  "streaming-telemetry-gnmi-grpc": {
+    "description": "Model-driven streaming telemetry uses gNMI over gRPC to push structured operational counters from routers and switches at sub-second intervals instead of polling SNMP tables. Subscribing to OpenConfig paths reduces device CPU overhead and delivers fresher visibility into microbursts and interface flaps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenConfig gNMI on GitHub",
+        "url": "https://github.com/openconfig/gnmi"
+      }
+    ]
+  },
+  "syslog-centralization-severity-levels": {
+    "description": "Syslog (RFC 5424) forwards timestamped device events—classified by facility and eight severity levels from 0 (Emergency) to 7 (Debug)—to centralized collectors over UDP 514 or TLS-encrypted TCP 6514. Centralizing logs preserves forensic history if a router reboots or is compromised.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Syslog Protocol - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Syslog"
+      },
+      {
+        "kind": "article",
+        "title": "Syslog-ng Log Management",
+        "url": "https://en.wikipedia.org/wiki/Syslog-ng"
+      }
+    ]
+  },
+  "nms-monitoring-platforms": {
+    "description": "Network Management Systems aggregate SNMP, flow, syslog, and synthetic probe data into topology maps, threshold alerts, and capacity reports, ranging from open-source stacks like Zabbix and Prometheus to commercial SaaS suites like PRTG and Datadog.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Zabbix User Manual",
+        "url": "https://www.zabbix.com/documentation/current/en/manual"
+      }
+    ]
+  },
+  "zabbix-nagios": {
+    "description": "Zabbix provides an all-in-one open-source NMS with built-in SNMP low-level discovery, templates, distributed proxies, and graphing, while Nagios pioneered lightweight plugin-based host and service state checks for availability alerting across Linux and network gear.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Zabbix Documentation",
+        "url": "https://www.zabbix.com/documentation/current/en/start"
+      },
+      {
+        "kind": "article",
+        "title": "Nagios - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Nagios"
+      }
+    ]
+  },
+  "prtg-network-monitor": {
+    "description": "PRTG Network Monitor uses sensor-based licensing to monitor routers, switches, firewalls, SNMP counters, NetFlow, and ping latency out of the box with minimal setup, making it popular in mid-sized Windows-centric IT environments.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Zabbix Network Device Monitoring",
+        "url": "https://www.zabbix.com/documentation/current/en/manual"
+      }
+    ]
+  },
+  "solarwinds-npm": {
+    "description": "SolarWinds Network Performance Monitor polls enterprise routers, switches, and firewalls via SNMP, NetFlow, and synthetic probes to surface latency, packet loss, and interface saturation. Visualizing hop-by-hop path performance helps operations teams isolate faulty links across hybrid networks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SolarWinds NPM Documentation",
+        "url": "https://documentation.solarwinds.com/en/success_center/npm/content/npm_documentation.htm"
+      }
+    ]
+  },
+  "datadog-network-performance-monitoring": {
+    "description": "Datadog Network Monitoring correlates eBPF-captured cloud service flows with SNMP and NetFlow telemetry from physical routers and switches, giving teams hop-by-hop visibility across Kubernetes pods, AWS VPCs, and on-premises data centers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Datadog Network Monitoring",
+        "url": "https://www.datadoghq.com/product/network-monitoring/"
+      }
+    ]
+  },
+  "prometheus-grafana-for-network-metrics": {
+    "description": "Pairing Prometheus (with snmp_exporter or gNMI collectors) and Grafana brings cloud-native PromQL querying, flexible label-based alerting, and high-resolution dashboards to network interface throughput, BGP peer states, and optical transceiver health.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Prometheus Overview",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "docs",
+        "title": "Grafana Documentation",
+        "url": "https://grafana.com/docs/"
+      }
+    ]
+  },
+  "python-scripting-network-libraries": {
+    "description": "Network automation with Python eliminates repetitive CLI changes by connecting to routers and switches programmatically over SSH or APIs, parsing operational state into structured data, and validating intent across hundreds of devices consistently.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Python for Network Automation (Netmiko)",
+        "url": "https://python-automation-book.readthedocs.io/en/1.0/12_netmiko/01_netmiko.html"
+      }
+    ]
+  },
+  "python-for-networking": {
+    "description": "Python dominates network engineering because its readable syntax, rich standard library (ipaddress, re, json, concurrent.futures), and mature vendor libraries let engineers automate audits, backups, and compliance checks rapidly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Python Tutorial",
+        "url": "https://docs.python.org/3/tutorial/index.html"
+      }
+    ]
+  },
+  "python-fundamentals-data-types-loops-functions": {
+    "description": "Solid Python fundamentals—strings, lists, dictionaries, loops, functions, and exception handling—let network engineers model inventories, iterate over device interfaces, and handle SSH timeouts cleanly without crashing mid-change.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Python Official Tutorial",
+        "url": "https://docs.python.org/3/tutorial/index.html"
+      }
+    ]
+  },
+  "regular-expressions-re-module-for-cli-parsing": {
+    "description": "Python's re module extracts structured fields like IP addresses, VLAN IDs, BGP neighbor states, and interface error counters from unstructured CLI show output when legacy devices lack JSON or NETCONF APIs. Using raw strings and named capture groups keeps parsing patterns maintainable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Python re Module Reference",
+        "url": "https://docs.python.org/3/library/re.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Python Regular Expression HOWTO",
+        "url": "https://docs.python.org/3/howto/regex.html"
+      }
+    ]
+  },
+  "netmiko-multi-vendor-ssh-automation": {
+    "description": "Netmiko wraps Paramiko with vendor-aware device drivers for Cisco IOS, NX-OS, Arista EOS, Juniper Junos, and dozens of other NOS platforms, automatically handling pagination, privilege mode prompts, and configuration commits via send_command and send_config_set.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Netmiko API Documentation",
+        "url": "https://ktbyers.github.io/netmiko/docs/netmiko/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "What is Netmiko?",
+        "url": "https://python-automation-book.readthedocs.io/en/1.0/12_netmiko/01_netmiko.html"
+      }
+    ]
+  },
+  "paramiko-low-level-ssh": {
+    "description": "Paramiko is a pure-Python implementation of the SSHv2 protocol providing low-level SSHClient and SFTPClient classes. While Netmiko simplifies network CLI prompts, Paramiko is useful for direct Linux server automation, SFTP firmware transfers, and custom SSH channels.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Paramiko Official Documentation",
+        "url": "https://docs.paramiko.org/"
+      }
+    ]
+  },
+  "scrapli-high-speed-screen-scraper": {
+    "description": "Scrapli is a high-performance CLI and NETCONF automation library built for speed, type safety, and native asyncio concurrency, supporting system OpenSSH, Paramiko, and libssh2 transports across major network operating systems.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Scrapli Documentation",
+        "url": "https://carlmontanari.github.io/scrapli/"
+      }
+    ]
+  },
+  "nornir-pythonic-automation-framework": {
+    "description": "Nornir is a pure-Python automation framework that manages device inventories, multi-threaded task execution, and result aggregation while letting engineers write standard Python code with Netmiko, Scrapli, or NAPALM plugins instead of YAML DSLs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Netmiko Multi-Vendor Automation",
+        "url": "https://ktbyers.github.io/netmiko/docs/netmiko/index.html"
+      }
+    ]
+  },
+  "data-models-apis": {
+    "description": "Model-driven network management replaces brittle screen-scraping with structured serialization formats (JSON, YAML, XML) and YANG-backed APIs (NETCONF and RESTCONF) that validate configurations against formal schemas before applying them.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "IETF NETCONF Working Group",
+        "url": "https://datatracker.ietf.org/group/netconf/about/"
+      }
+    ]
+  },
+  "json-yaml-serialization": {
+    "description": "JSON provides a strict, machine-friendly key-value format used by RESTCONF and cloud networking APIs, while YAML adds human-readable indentation and comments ideal for Ansible inventories, NetBox variables, and desired-state intent files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "YAML Specification Index",
+        "url": "https://yaml.org/spec/"
+      }
+    ]
+  },
+  "xml-data-representation": {
+    "description": "XML represents hierarchical configuration trees with explicit opening/closing tags, attributes, and XML namespaces, serving as the native encoding for NETCONF RPC payloads and Juniper Junos configurations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "NETCONF XML Content Layer",
+        "url": "https://en.wikipedia.org/wiki/NETCONF"
+      }
+    ]
+  },
+  "yang-data-modeling-language-rfc-6020": {
+    "description": "YANG is a hierarchical data modeling language defined in RFC 6020 that describes network device configuration, operational state, and RPCs in a vendor-neutral schema. Protocols like NETCONF, RESTCONF, and gNMI validate payloads against YANG models to automate reliable multi-vendor provisioning.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 6020: YANG Data Modeling Language",
+        "url": "https://www.rfc-editor.org/info/rfc6020/"
+      }
+    ]
+  },
+  "restconf-http-rest-for-network-config": {
+    "description": "RESTCONF (RFC 8040) exposes YANG-modeled device configuration and operational state over HTTPS using standard HTTP methods (GET, POST, PUT, PATCH, DELETE) and JSON or XML payloads, making network devices consumable by standard web and CI/CD tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 8040: RESTCONF Protocol",
+        "url": "https://www.rfc-editor.org/info/rfc8040/"
+      }
+    ]
+  },
+  "netconf-ssh-xml-network-management": {
+    "description": "NETCONF (RFC 6241) manages network devices over SSH (typically TCP port 830) using XML-encoded RPCs and YANG data models, offering transactional candidate datastores, datastore locking, syntax validation, and atomic commit/rollback semantics.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "NETCONF - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/NETCONF"
+      },
+      {
+        "kind": "docs",
+        "title": "IETF NETCONF & YANG Standards",
+        "url": "https://datatracker.ietf.org/group/netconf/about/"
+      }
+    ]
+  },
+  "infrastructure-as-code-linux": {
+    "description": "Infrastructure as Code and Linux networking skills unite declarative provisioning (Ansible, Terraform) with deep kernel-level fluency in iproute2, nftables, namespaces, and DNS so engineers can build and debug both physical fabrics and cloud/container networks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ansible Community Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "Terraform Documentation",
+        "url": "https://developer.hashicorp.com/terraform/docs"
+      }
+    ]
+  },
+  "config-management-iac": {
+    "description": "Configuration management and Infrastructure as Code store network topologies, VLANs, BGP policies, and cloud VPCs in Git repositories so changes pass peer review, automated linting, and idempotent rollout pipelines instead of ad-hoc manual edits.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ansible Network Automation",
+        "url": "https://www.redhat.com/en/technologies/management/ansible/network-automation"
+      }
+    ]
+  },
+  "ansible-core-network-collections-cisco-ios-arista-eos": {
+    "description": "Ansible automates multi-vendor routers and switches agentlessly using dedicated network resource modules in collections like cisco.ios, arista.eos, and junipernetworks.junos, enforcing idempotent interface, VLAN, and BGP state over network_cli or httpapi connections.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ansible Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Network Getting Started",
+        "url": "https://devdocs.io/ansible/"
+      }
+    ]
+  },
+  "ansible-playbooks-jinja2-templates": {
+    "description": "Ansible playbooks combine host/group YAML variables with Jinja2 templates to render clean, consistent device configurations from a single source of truth, supporting loops, conditionals, and check-mode diffs before pushing changes to production.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ansible Playbooks Reference",
+        "url": "https://devdocs.io/ansible/"
+      },
+      {
+        "kind": "official",
+        "title": "YAML Configuration Syntax",
+        "url": "https://yaml.org/spec/"
+      }
+    ]
+  },
+  "terraform-for-cloud-virtual-networks": {
+    "description": "Terraform declaratively provisions and tracks cloud networking resources—AWS VPCs, subnets, Transit Gateways, Azure VNets, and firewall rules—using HCL modules and state files so multi-region topologies can be planned, reviewed, and reproduced cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Terraform Official Documentation",
+        "url": "https://developer.hashicorp.com/terraform/docs"
+      }
+    ]
+  },
+  "git-for-network-configurations-gitops": {
+    "description": "Managing router and switch configurations in Git establishes a versioned source of truth where every topology or ACL change goes through pull requests, peer review, and audit history. GitOps workflows reconcile live devices against the repository so drift is detected and rolled back cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Argo CD: GitOps Core Concepts",
+        "url": "https://argo-cd.readthedocs.io/en/stable/core_concepts/"
+      }
+    ]
+  },
+  "ci-cd-pipelines-for-network-changes": {
+    "description": "Network CI/CD pipelines lint configuration templates, spin up virtualized topologies in tools like Containerlab, and run reachability or routing assertions before touching production hardware. Automating pre-flight validation catches typoed BGP policies and broken ACLs before an outage occurs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Containerlab Documentation",
+        "url": "https://containerlab.dev/manual/dev/doc/"
+      }
+    ]
+  },
+  "linux-networking-essentials": {
+    "description": "Because modern routers, load balancers, firewalls, and Kubernetes nodes run Linux kernels, mastering Linux interfaces, routing tables, packet filtering, and namespaces is essential for diagnosing host-to-network connectivity issues.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ip(8) Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man8/ip.8.html"
+      }
+    ]
+  },
+  "iproute2-ip-addr-ip-route-ip-link": {
+    "description": "The iproute2 suite replaces deprecated ifconfig/route tools with unified netlink commands: ip link manages interface state and VLANs, ip addr assigns IPv4/IPv6 addresses, ip route inspects policy routing tables, and ip neigh displays ARP/NDP caches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ip(8) Manual Page - man7.org",
+        "url": "https://man7.org/linux/man-pages/man8/ip.8.html"
+      }
+    ]
+  },
+  "iptables-nftables-firewalling": {
+    "description": "Linux Netfilter enforces host firewalling and NAT through legacy iptables chains (INPUT, FORWARD, OUTPUT) and its modern successor nftables, which unifies IPv4, IPv6, and bridge filtering into atomic rulesets with fast hash-set lookups and conntrack state.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "nftables Official Wiki",
+        "url": "https://wiki.nftables.org/"
+      }
+    ]
+  },
+  "network-namespaces-virtual-ethernet-veth": {
+    "description": "Linux network namespaces isolate complete network stacks—interfaces, routing tables, and firewall rules—per container or VRF-like sandbox, connected across namespace boundaries by paired virtual Ethernet (veth) cables acting as a software patch cord.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ip-netns(8) Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man8/ip-netns.8.html"
+      },
+      {
+        "kind": "docs",
+        "title": "network_namespaces(7) Overview",
+        "url": "https://man7.org/linux/man-pages/man7/network_namespaces.7.html"
+      }
+    ]
+  },
+  "linux-bridge-bonding-interfaces": {
+    "description": "A Linux bridge acts as a software Layer 2 switch connecting VMs, containers, or physical NICs on a host, while bonding (or teaming) aggregates multiple physical NICs into a single logical interface using modes like active-backup or 802.3ad LACP for redundancy and throughput.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ip(8) Link and Bridge Management",
+        "url": "https://man7.org/linux/man-pages/man8/ip.8.html"
+      }
+    ]
+  },
+  "dns-resolver-configuration-systemd-resolved": {
+    "description": "Modern Linux distributions manage per-interface DNS servers, split-DNS routing domains, local stub caching on 127.0.0.53, and DNS-over-TLS via systemd-resolved, inspected and debugged with resolvectl status and /etc/resolv.conf symlinks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Domain Name System Resolution",
+        "url": "https://en.wikipedia.org/wiki/Domain_Name_System"
+      }
+    ]
+  },
+  "public-cloud-virtual-networks": {
+    "description": "Public cloud virtual networks abstract physical switches and routers into software-defined VPCs and VNets where CIDR planning, route tables, stateful security groups, and regional transit hubs replace traditional rack wiring.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon VPC Documentation",
+        "url": "https://docs.aws.amazon.com/vpc/"
+      },
+      {
+        "kind": "docs",
+        "title": "Azure Virtual Network Overview",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
+      }
+    ]
+  },
+  "aws-cloud-networking": {
+    "description": "AWS cloud networking centers on regional Virtual Private Clouds partitioned across Availability Zone subnets, using Internet Gateways, NAT Gateways, VPC endpoints, and Transit Gateway to connect workloads securely at scale.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon VPC Documentation",
+        "url": "https://docs.aws.amazon.com/vpc/"
+      }
+    ]
+  },
+  "aws-vpc-virtual-private-cloud": {
+    "description": "An Amazon VPC is a logically isolated virtual network within an AWS Region assigned one or more IPv4/IPv6 CIDR blocks, giving engineers full control over subnet segmentation, route propagation, flow logging, and private service connectivity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon Virtual Private Cloud Docs",
+        "url": "https://docs.aws.amazon.com/vpc/"
+      }
+    ]
+  },
+  "public-vs-private-subnets": {
+    "description": "In cloud VPCs, a public subnet has a route table sending 0.0.0.0/0 directly to an Internet Gateway for load balancers or bastion hosts, whereas a private subnet lacks direct inbound internet routing and reaches external endpoints outbound through a NAT Gateway or private VPC endpoints.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon VPC User Guide",
+        "url": "https://docs.aws.amazon.com/vpc/"
+      }
+    ]
+  },
+  "internet-gateways-igw-nat-gateways": {
+    "description": "An Internet Gateway attaches to a cloud VPC to enable bidirectional routing for public subnets with public IP addresses, while a NAT Gateway lets private-subnet instances initiate outbound internet connections without exposing them to unsolicited inbound traffic. Pairing both with explicit route tables enforces clean network segmentation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS VPC: NAT Gateways Guide",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+      }
+    ]
+  },
+  "route-tables-vpc-peering": {
+    "description": "VPC route tables control where subnet traffic is forwarded using longest-prefix matching across local routes, gateways, and peering links. VPC Peering connects two VPCs privately over the cloud backbone without single points of failure, though peering is strictly non-transitive.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon VPC Peering & Routing",
+        "url": "https://docs.aws.amazon.com/vpc/"
+      }
+    ]
+  },
+  "security-groups-vs-network-acls-nacls": {
+    "description": "AWS Security Groups act as stateful, allow-only virtual firewalls attached to elastic network interfaces that automatically permit return traffic. Network ACLs are stateless subnet-level filters with numbered allow/deny rules evaluated in order, requiring explicit inbound and outbound ephemeral port rules.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AWS Security Groups Explained",
+        "url": "https://www.geeksforgeeks.org/devops/what-is-security-group-in-aws-and-how-to-create-it/"
+      }
+    ]
+  },
+  "aws-transit-gateway": {
+    "description": "AWS Transit Gateway acts as a regional cloud router that connects thousands of VPCs, Site-to-Site VPNs, and Direct Connect gateways in a hub-and-spoke topology, replacing complex full-mesh VPC peering with centralized route tables and cross-region peering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Transit Gateway Whitepaper",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/transit-gateway.html"
+      }
+    ]
+  },
+  "azure-multi-cloud": {
+    "description": "Multi-cloud network engineers translate architectural patterns across AWS, Microsoft Azure, and Google Cloud, accounting for key differences such as Azure regional VNets versus GCP global VPCs and each provider's native firewall and transit constructs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Azure Virtual Network Overview",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud VPC",
+        "url": "https://cloud.google.com/vpc"
+      }
+    ]
+  },
+  "azure-virtual-network-vnet": {
+    "description": "Azure Virtual Network (VNet) is the regional private network boundary in Microsoft Azure, supporting custom RFC 1918 address spaces, Availability Zone-spanning subnets, Service Endpoints, Private Link, and Azure Route Server BGP integration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn: Azure Virtual Network Overview",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
+      }
+    ]
+  },
+  "vnet-peering-subnets": {
+    "description": "Azure VNet Peering links VNets within the same region or globally over Microsoft's private backbone with low latency and no gateway bandwidth bottleneck, while subnets partition a VNet's CIDR space to isolate workloads and apply custom user-defined routes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Azure Virtual Network Peering",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
+      }
+    ]
+  },
+  "network-security-groups-nsgs": {
+    "description": "Azure Network Security Groups filter inbound and outbound traffic on subnets or VM network interfaces using prioritized allow/deny rules (100–4096) that match 5-tuple criteria, Azure Service Tags, or Application Security Groups with stateful return-flow tracking.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Azure Network Security Groups Overview",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"
+      }
+    ]
+  },
+  "azure-virtual-wan": {
+    "description": "Azure Virtual WAN is a managed global networking service that deploys Microsoft-managed regional virtual hubs in a full mesh, automating branch IPsec VPN, ExpressRoute, Point-to-Site user VPN, and hub-to-hub transit routing across Azure regions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Azure Virtual WAN Overview",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about"
+      }
+    ]
+  },
+  "gcp-vpc-network-global-vpcs": {
+    "description": "Unlike regional AWS VPCs and Azure VNets, a Google Cloud VPC is a global resource spanning all regions with regional subnets, allowing VMs in different continents to communicate privately over Google's fiber backbone without peering gateways or VPNs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Cloud VPC Overview",
+        "url": "https://cloud.google.com/vpc"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud VPC Guide",
+        "url": "https://www.geeksforgeeks.org/devops/google-cloud-vpc-virtual-private-cloud/"
+      }
+    ]
+  },
+  "hybrid-connectivity-sd-wan": {
+    "description": "Hybrid connectivity links on-premises data centers and branch offices to public clouds using dedicated private circuits, redundant IPsec tunnels, BGP dynamic routing, and application-aware SD-WAN overlays.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SD-WAN - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/SD-WAN"
+      }
+    ]
+  },
+  "hybrid-interconnects": {
+    "description": "Dedicated cloud interconnects bypass the public internet through colocation meet-me rooms and carrier partners, delivering predictable latency, higher throughput, and lower data-egress costs than standard internet VPNs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Direct Connect",
+        "url": "https://aws.amazon.com/directconnect/"
+      },
+      {
+        "kind": "docs",
+        "title": "Azure ExpressRoute Documentation",
+        "url": "https://learn.microsoft.com/en-us/azure/expressroute/"
+      }
+    ]
+  },
+  "aws-direct-connect-dx": {
+    "description": "AWS Direct Connect establishes a dedicated 1G to 400G fiber connection from an on-premises network or colocation cage into AWS, using 802.1Q VLANs and Private, Public, or Transit Virtual Interfaces (VIFs) to reach VPCs and AWS services consistently.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Direct Connect Overview",
+        "url": "https://aws.amazon.com/directconnect/"
+      }
+    ]
+  },
+  "azure-expressroute": {
+    "description": "Azure ExpressRoute extends on-premises networks into Microsoft's global cloud over private Layer 2/Layer 3 circuits through connectivity providers, featuring built-in dual-router redundancy and separate Private Peering (for VNets) and Microsoft Peering (for Microsoft 365 and PaaS).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Azure ExpressRoute Documentation",
+        "url": "https://learn.microsoft.com/en-us/azure/expressroute/"
+      }
+    ]
+  },
+  "cloud-to-on-premises-ipsec-vpn": {
+    "description": "Cloud-to-on-premises Site-to-Site IPsec VPNs provide rapid, low-cost encrypted connectivity over the public internet using dual redundant tunnels for high availability, either as the primary link for small branches or as an automated failover backup for Direct Connect and ExpressRoute.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Hybrid Connectivity & VPN",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/transit-gateway.html"
+      }
+    ]
+  },
+  "bgp-over-direct-connect-expressroute": {
+    "description": "Running eBGP over Direct Connect VIFs and ExpressRoute peerings automates prefix exchange between enterprise data centers and cloud hubs, using AS_PATH prepending, Local Preference, and BGP communities to steer active/passive failover and prevent asymmetric routing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Direct Connect",
+        "url": "https://aws.amazon.com/directconnect/"
+      },
+      {
+        "kind": "docs",
+        "title": "Azure ExpressRoute Documentation",
+        "url": "https://learn.microsoft.com/en-us/azure/expressroute/"
+      }
+    ]
+  },
+  "sd-wan-modern-overlays": {
+    "description": "Software-Defined WAN decouples WAN control from underlying transport circuits—MPLS, broadband internet, and 5G—building encrypted overlays that steer applications dynamically across the healthiest path while simplifying branch provisioning.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SD-WAN - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/SD-WAN"
+      }
+    ]
+  },
+  "sd-wan-architecture-control-data-orchestration-planes": {
+    "description": "SD-WAN separates the network into four logical planes: the orchestration plane authenticates and bootstraps edges, the management plane pushes centralized templates, the control plane distributes routes and IPsec keys, and the data plane forwards encrypted application traffic across transports.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SD-WAN Components and Architecture",
+        "url": "https://en.wikipedia.org/wiki/SD-WAN"
+      }
+    ]
+  },
+  "cisco-catalyst-sd-wan-viptela": {
+    "description": "Cisco Catalyst SD-WAN (formerly Viptela) pairs vManage (management), vBond (orchestration), and vSmart (control via Overlay Management Protocol) with Catalyst edge routers to enforce centralized application-aware routing, zero-touch provisioning, and multi-cloud on-ramps.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SD-WAN - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/SD-WAN"
+      }
+    ]
+  },
+  "vmware-sd-wan-velocloud": {
+    "description": "VMware SD-WAN (VeloCloud) uses Dynamic Multipath Optimization (DMPO) with per-packet link steering, forward error correction, and cloud-hosted gateways to keep voice and SaaS sessions resilient even over jittery consumer broadband links.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SD-WAN Features and Resilience",
+        "url": "https://en.wikipedia.org/wiki/SD-WAN"
+      }
+    ]
+  },
+  "fortinet-secure-sd-wan": {
+    "description": "Fortinet Secure SD-WAN integrates application-aware WAN path steering directly into FortiGate next-generation firewalls using purpose-built security ASICs, consolidating branch routing, IPsec overlays, and NGFW threat inspection in one appliance.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SD-WAN Security Integration",
+        "url": "https://en.wikipedia.org/wiki/SD-WAN"
+      }
+    ]
+  },
+  "overlay-networks-vxlan-evpn": {
+    "description": "VXLAN (RFC 7348) encapsulates Layer 2 Ethernet frames inside UDP packets with a 24-bit VNI supporting 16 million isolated segments over a Layer 3 leaf-spine underlay. Pairing VXLAN with BGP EVPN adds a standards-based control plane for MAC/IP learning, active-active multi-homing, and distributed anycast gateways.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 7348: VXLAN Framework",
+        "url": "https://www.rfc-editor.org/info/rfc7348/"
+      }
+    ]
+  }
+}

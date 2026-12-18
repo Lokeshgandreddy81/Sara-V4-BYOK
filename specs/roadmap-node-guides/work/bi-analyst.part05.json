@@ -1,0 +1,455 @@
+{
+  "visual-perception-ux-principles": {
+    "description": "Data visualization works through preattentive processing: position, length, color and motion are decoded before conscious thought, while angles and areas are slower and less precise. Designing for perception means choosing visual channels deliberately and giving every screen a clear reading order.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data visualization",
+        "url": "https://en.wikipedia.org/wiki/Data_visualization"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Visual perception",
+        "url": "https://en.wikipedia.org/wiki/Visual_perception"
+      }
+    ]
+  },
+  "design-fundamentals": {
+    "description": "Dashboard design borrows layout and typography rules: align elements to a grid, use whitespace to separate groups, keep to a couple of fonts, and reserve saturated color for what needs attention. Consistent scales and axis formats matter as much as aesthetics when numbers are compared.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Visual design elements and principles",
+        "url": "https://en.wikipedia.org/wiki/Visual_design_elements_and_principles"
+      }
+    ]
+  },
+  "gestalt-principles-of-grouping": {
+    "description": "Gestalt principles explain how the eye groups marks: proximity, similarity, enclosure, continuity and common region. Dashboards use proximity and spacing to signal that related KPIs belong together, and accidental grouping, such as an even gap between unrelated cards, makes readers misread the layout.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Principles of grouping",
+        "url": "https://en.wikipedia.org/wiki/Principles_of_grouping"
+      },
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — Gestalt proximity",
+        "url": "https://www.nngroup.com/articles/gestalt-proximity/"
+      }
+    ]
+  },
+  "5-second-rule-for-kpi-comprehension": {
+    "description": "The five-second rule asks whether a viewer can state the main takeaway within five seconds of seeing a dashboard. Achieve it with a conclusion-style title, one dominant KPI or chart, and everything else visually subordinate; test it by showing the page briefly and asking what the message was.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — Usability testing 101",
+        "url": "https://www.nngroup.com/articles/usability-testing-101/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Visual hierarchy",
+        "url": "https://en.wikipedia.org/wiki/Visual_hierarchy"
+      }
+    ]
+  },
+  "reducing-cognitive-load-chartjunk": {
+    "description": "Chartjunk is decoration that competes with data: 3D effects, gradients, heavy gridlines, clip-art and redundant labels. Edward Tufte's data-ink ratio suggests maximizing ink that encodes information; in practice, strip borders and legends where direct labels or clear titles can carry the meaning.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Chartjunk",
+        "url": "https://en.wikipedia.org/wiki/Chartjunk"
+      },
+      {
+        "kind": "article",
+        "title": "Edward Tufte — The Work of Edward Tufte",
+        "url": "https://www.edwardtufte.com/tufte/"
+      }
+    ]
+  },
+  "chart-selection-guide": {
+    "description": "Chart selection starts from the question: trend over time wants a line, comparison across categories wants bars, part-to-whole wants stacked or sorted bars, and relationship wants a scatter. Encode magnitude with position or length before angle, area or color, because people judge those less accurately.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Data-to-Viz — Find the chart for your data",
+        "url": "https://www.data-to-viz.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Data Viz Project — Chart catalogue",
+        "url": "https://datavizproject.com/"
+      }
+    ]
+  },
+  "time-series-trends-line-area": {
+    "description": "Line charts plot a continuous measure against time on the horizontal axis, and area charts fill below the line, which suits stacked totals or volume. Limit series to what the eye can distinguish, start value axes at zero when area is used, and label lines directly instead of relying on long legends.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Line chart",
+        "url": "https://en.wikipedia.org/wiki/Line_chart"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Area chart",
+        "url": "https://en.wikipedia.org/wiki/Area_chart"
+      }
+    ]
+  },
+  "part-to-whole-bar-waterfall-vs-donut": {
+    "description": "For part-to-whole, a sorted bar chart usually beats a pie or donut, which only compare well with a few slices. A waterfall chart explains additive change from opening to closing value, and stacked bars show composition across categories but make middle segments hard to compare.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Pie chart",
+        "url": "https://en.wikipedia.org/wiki/Pie_chart"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Waterfall chart",
+        "url": "https://en.wikipedia.org/wiki/Waterfall_chart"
+      }
+    ]
+  },
+  "distribution-histograms-boxplots": {
+    "description": "Histograms bin a continuous variable and reveal shape, skew and gaps, but bin width changes the story, so try several. Boxplots summarize median, quartiles and outliers with less detail; use them to compare many groups and avoid them when readers need to see individual observations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Histogram",
+        "url": "https://en.wikipedia.org/wiki/Histogram"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Box plot",
+        "url": "https://en.wikipedia.org/wiki/Box_plot"
+      }
+    ]
+  },
+  "correlation-scatter-plots-heatmaps": {
+    "description": "Scatter plots show the relationship between two measures and expose clusters, non-linearity and outliers that a correlation coefficient hides. Heatmaps fit many pairwise correlations or matrix values into one view, but color limits precision, so label values and remember correlation does not establish causation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Scatter plot",
+        "url": "https://en.wikipedia.org/wiki/Scatter_plot"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Heatmap",
+        "url": "https://en.wikipedia.org/wiki/Heatmap"
+      }
+    ]
+  },
+  "geospatial-choropleth-maps": {
+    "description": "Choropleth maps color regions by a value, so normalize to rates or per-capita figures rather than counts that just follow population. Choose sensible class breaks, note that large sparse areas draw more attention than dense ones, and prefer equal-area projections or dot maps for event locations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Choropleth map",
+        "url": "https://en.wikipedia.org/wiki/Choropleth_map"
+      }
+    ]
+  },
+  "executive-storytelling-interactivity": {
+    "description": "Executive storytelling leads with the recommendation and the evidence that supports it, then offers the next decision, not a tour of every chart prepared. Keep one message per screen, push methodology to an appendix, and phrase titles as conclusions so the story survives when the author is not in the room.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Storytelling with Data — Blog",
+        "url": "https://www.storytellingwithdata.com/blog"
+      }
+    ]
+  },
+  "data-storytelling": {
+    "description": "Data storytelling structures an analysis as context, tension and resolution: the audience, what changed or is at stake, and the action that follows. Annotations, a narrative title and a deliberate sequence of views carry the argument; charts are supporting evidence rather than the story itself.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data storytelling",
+        "url": "https://en.wikipedia.org/wiki/Data_storytelling"
+      }
+    ]
+  },
+  "executive-summary-first-what-why-next": {
+    "description": "An executive summary front-loads the answer: what happened, why it happened, and what to do next, ideally in one sentence with the supporting number. Follow the pyramid principle by grouping evidence beneath the conclusion, so readers who stop after the first line still get the decision.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Executive summary",
+        "url": "https://en.wikipedia.org/wiki/Executive_summary"
+      },
+      {
+        "kind": "article",
+        "title": "Untools — Minto Pyramid",
+        "url": "https://untools.co/minto-pyramid/"
+      }
+    ]
+  },
+  "contextual-benchmarking-targets": {
+    "description": "A number means little without context, so pair each KPI with a target, prior period, rolling average or peer benchmark. Show variance to plan and direction of change, and state which baseline is used, because switching comparison periods mid-conversation is a common way to make results look better.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Benchmarking",
+        "url": "https://en.wikipedia.org/wiki/Benchmarking"
+      }
+    ]
+  },
+  "annotating-anomalies-inflection-points": {
+    "description": "Annotate anomalies with the date, what happened and the expected effect, so future readers do not re-investigate the same spike. Store annotations in a table keyed by metric and date and join them into the dashboard, since notes added to a visualization often disappear on the next refresh.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Change point detection",
+        "url": "https://en.wikipedia.org/wiki/Change_point_detection"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Anomaly detection",
+        "url": "https://en.wikipedia.org/wiki/Anomaly_detection"
+      }
+    ]
+  },
+  "action-oriented-insights-over-raw-metrics": {
+    "description": "An action-oriented insight names the observation, its magnitude, the recommended action, an owner and the expected impact. Rank insights by value at stake, and separate confirmed findings from hypotheses needing more analysis, so readers know what they can act on today.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Decision support system",
+        "url": "https://en.wikipedia.org/wiki/Decision_support_system"
+      }
+    ]
+  },
+  "interactive-experience": {
+    "description": "Interactivity lets users answer follow-up questions through filters, drill paths and tooltips, but it serves exploration; broadcast reports should still work as static exports. Budget performance, keep a meaningful default state so the dashboard tells a story before any click, and show active filters clearly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Interactive data visualization",
+        "url": "https://en.wikipedia.org/wiki/Interactive_data_visualization"
+      }
+    ]
+  },
+  "drill-down-drill-through-hierarchies": {
+    "description": "Drill-down moves through a hierarchy within one visual, such as year to quarter to month, while drill-through passes the selected context to a separate detail page. Define drill paths in the data model, enable drill-through on the detail page, and limit which fields can be passed so pages stay fast.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Use drillthrough in Power BI reports",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-drillthrough"
+      },
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Actions",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/actions.htm"
+      }
+    ]
+  },
+  "cross-filtering-dynamic-highlighting": {
+    "description": "Cross-filtering lets a selection in one visual filter or highlight the others, turning a dashboard into a linked exploration. Set filter direction deliberately, especially across pages and visuals with different grains, and prefer highlight over filter when users need to keep overall context.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Filter actions",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/actions_filter.htm"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Slicers in Power BI",
+        "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-slicers"
+      }
+    ]
+  },
+  "dynamic-parameters-scenario-modeling": {
+    "description": "Parameters let viewers change what a report shows without editing it: Power BI field parameters swap measures or dimensions in a visual, and what-if parameters generate a numeric series used in scenario measures. Each extra parameter combination multiplies queries, so test refresh and interaction cost.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Dynamic field parameters",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — What-if parameters",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-what-if"
+      }
+    ]
+  },
+  "automated-anomaly-alerts-push-reports": {
+    "description": "Alerts and subscriptions push a metric to email or a collaboration tool when a threshold is crossed or a schedule fires. Tune thresholds from historical variation and route each alert to an owner, because noisy alerts get muted and a muted alert is the same as no alert.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Set data alerts in the Power BI service",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-set-data-alerts"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Subscribe to reports in Power BI",
+        "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-report-subscribe"
+      }
+    ]
+  },
+  "mobile-responsive-layouts": {
+    "description": "Mobile report layouts reflow a Power BI report into a portrait phone view where you choose and arrange visuals rather than shrinking the desktop canvas. Put the headline KPI and one trend first, keep touch targets large, and hide dense tables that are unusable on small screens.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Create phone report layouts in Power BI Desktop",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-create-phone-report"
+      }
+    ]
+  },
+  "kpi-frameworks-metrics-trees": {
+    "description": "KPI frameworks and metric trees connect everyday measures to strategy: a handful of top-level outcomes decomposed into drivers that teams can influence. The pattern keeps dashboards from listing dozens of unranked numbers and shows which lever moves which result.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Performance indicator",
+        "url": "https://en.wikipedia.org/wiki/Performance_indicator"
+      },
+      { "kind": "article", "title": "Wikipedia — OKR", "url": "https://en.wikipedia.org/wiki/OKR" }
+    ]
+  },
+  "kpi-frameworks": {
+    "description": "A KPI framework defines what to measure and how: SMART criteria for each indicator, the Balanced Scorecard's financial, customer, internal process and learning perspectives, and leading or lagging classifications. It forces explicit targets and owners so indicators guide decisions instead of decorating reports.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Key performance indicator",
+        "url": "https://en.wikipedia.org/wiki/Key_performance_indicator"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Balanced scorecard",
+        "url": "https://en.wikipedia.org/wiki/Balanced_scorecard"
+      }
+    ]
+  },
+  "north-star-metric-selection": {
+    "description": "A North Star metric captures the core value customers get from the product, such as nights booked or weekly active teams, and predicts long-term revenue. Pair it with guardrail metrics so growth in the headline number does not come at the cost of churn, quality or margin.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Amplitude — What is a North Star Metric?",
+        "url": "https://amplitude.com/blog/north-star-metric"
+      }
+    ]
+  },
+  "okr-alignment-objectives-key-results": {
+    "description": "OKRs pair a qualitative objective with a few measurable key results, reviewed on a regular cadence and often set quarterly. Stretch targets around seventy percent attainment are typical, and OKRs align teams only when they are not tied directly to individual performance reviews.",
+    "resources": [
+      { "kind": "article", "title": "Wikipedia — OKR", "url": "https://en.wikipedia.org/wiki/OKR" },
+      { "kind": "article", "title": "What Matters — OKRs", "url": "https://www.whatmatters.com/" }
+    ]
+  },
+  "leading-vs-lagging-indicators": {
+    "description": "Lagging indicators confirm results after the fact, such as revenue, churn or incidents, while leading indicators predict them and can still be changed, such as pipeline coverage, activation or backlog age. Dashboards need both: leading measures for steering, lagging measures for proving outcomes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Economic indicator",
+        "url": "https://en.wikipedia.org/wiki/Economic_indicator"
+      }
+    ]
+  },
+  "metric-decomposition-trees": {
+    "description": "Metric decomposition breaks an outcome into multiplicative or additive components, such as revenue equals visitors times conversion times average order value, so changes can be attributed to a driver. Check that components are independent enough to avoid double counting, and align each branch with a team that can act on it.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — MECE principle",
+        "url": "https://en.wikipedia.org/wiki/MECE_principle"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Performance indicator",
+        "url": "https://en.wikipedia.org/wiki/Performance_indicator"
+      }
+    ]
+  },
+  "core-business-metrics": {
+    "description": "Core business metrics are the standard set every function tracks, such as revenue, margin, retention, acquisition cost and customer satisfaction. Define each once with an owner and formula, and distinguish health metrics from diagnostic ones so the top of the dashboard stays small.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Contribution margin",
+        "url": "https://en.wikipedia.org/wiki/Contribution_margin"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Performance indicator",
+        "url": "https://en.wikipedia.org/wiki/Performance_indicator"
+      }
+    ]
+  },
+  "revenue-metrics-arr-mrr-gmv-arpu": {
+    "description": "Revenue metrics need precise scope: ARR and MRR annualize recurring subscription fees and exclude one-time charges, GMV measures transaction value on marketplaces where revenue is only the take rate, and ARPU divides revenue by the chosen user base. State which user population and period each uses.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Annual recurring revenue",
+        "url": "https://en.wikipedia.org/wiki/Annual_recurring_revenue"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Gross merchandise value",
+        "url": "https://en.wikipedia.org/wiki/Gross_merchandise_value"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Average revenue per user",
+        "url": "https://en.wikipedia.org/wiki/Average_revenue_per_user"
+      }
+    ]
+  },
+  "growth-acquisition-cac-payback-roi": {
+    "description": "Acquisition metrics compare what it costs to win a customer with what that customer returns: CAC as sales and marketing spend divided by new customers, payback months as CAC over monthly gross margin per customer, and lifetime value to CAC ratio. Blended CAC hides channel differences, so split paid and organic.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Customer acquisition cost",
+        "url": "https://en.wikipedia.org/wiki/Customer_acquisition_cost"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Payback period",
+        "url": "https://en.wikipedia.org/wiki/Payback_period"
+      }
+    ]
+  },
+  "engagement-retention-dau-mau-churn-nrr": {
+    "description": "Engagement and retention metrics describe how often customers return and how much value they keep: DAU over MAU as a stickiness ratio, logo versus revenue churn, and net revenue retention including expansion and contraction. Fix the active definition and churn window before comparing cohorts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Churn rate",
+        "url": "https://en.wikipedia.org/wiki/Churn_rate"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Retention rate",
+        "url": "https://en.wikipedia.org/wiki/Retention_rate"
+      }
+    ]
+  },
+  "operational-efficiency-fulfillment-sla-csat": {
+    "description": "Operational metrics measure whether service is delivered reliably and cheaply: on-time fulfillment against promise, SLA attainment, first response and resolution times, cost per order and CSAT. Report distributions and percentiles as well as averages, because a few severe delays hide behind a healthy mean.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Service-level agreement",
+        "url": "https://en.wikipedia.org/wiki/Service-level_agreement"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Customer satisfaction",
+        "url": "https://en.wikipedia.org/wiki/Customer_satisfaction"
+      }
+    ]
+  }
+}

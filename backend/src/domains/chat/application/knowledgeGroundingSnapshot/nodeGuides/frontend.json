@@ -1,0 +1,1842 @@
+{
+  "internet": {
+    "description": "The internet is a global network of networks that exchange data as packets using the TCP/IP protocol suite. Frontend developers need a working model of how a browser request travels through DNS, TCP/TLS connections and HTTP to a server and back, because nearly every performance and security issue traces back to that path.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: How does the Internet work?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Glossary: Internet",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Internet"
+      }
+    ]
+  },
+  "how-does-the-internet-work": {
+    "description": "Data is split into packets that routers forward hop by hop using IP addresses, while TCP reassembles them in order and retransmits losses. Understanding the layers (IP routing, TCP or QUIC transport, TLS encryption, HTTP on top) explains why latency, not bandwidth, usually dominates page load time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: How does the Internet work?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: How the web works",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+      }
+    ]
+  },
+  "what-is-http": {
+    "description": "HTTP is the request/response protocol browsers use to fetch documents and call APIs: a request carries a method (GET, POST, etc.), a URL, headers and an optional body, and the response returns a status code, headers and a body. Learn status code classes, caching headers like Cache-Control and ETag, and how HTTP/2 and HTTP/3 multiplex requests over one connection.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: An overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTTP response status codes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+      }
+    ]
+  },
+  "what-is-domain-name": {
+    "description": "A domain name is the human-readable address (like example.com) that maps to server IP addresses through DNS. Names are hierarchical: a top-level domain (.com, .org), the registered second-level name bought from a registrar, and any subdomains you create yourself such as api.example.com.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: What is a domain name?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Glossary: Domain name",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Domain_name"
+      }
+    ]
+  },
+  "what-is-hosting": {
+    "description": "Web hosting means running your site's files or server code on machines that are reachable from the internet. Static hosts and CDNs serve prebuilt HTML, CSS and JS cheaply from edge locations, while server or serverless hosting is needed when pages are rendered or APIs run per request.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: What is a web server?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Publishing your website",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website"
+      }
+    ]
+  },
+  "dns-and-how-it-works": {
+    "description": "DNS translates domain names into IP addresses. A browser asks a recursive resolver, which walks from the root servers to the TLD servers to the domain's authoritative nameserver, then caches the answer for the record's TTL. Know the common record types: A/AAAA for addresses, CNAME for aliases, MX for mail and TXT for verification.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AWS: What is DNS?",
+        "url": "https://aws.amazon.com/route53/what-is-dns/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Glossary: DNS",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/DNS"
+      }
+    ]
+  },
+  "html": {
+    "description": "HTML is the markup language that defines a page's structure and meaning. Prefer semantic elements such as header, nav, main, article, button and label over generic divs: they give you keyboard behavior, accessibility tree roles and better SEO for free. Also learn forms, since native validation and input types save a lot of JavaScript.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTML basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTML elements reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev: Learn HTML",
+        "url": "https://web.dev/learn/html"
+      }
+    ]
+  },
+  "css": {
+    "description": "CSS controls how HTML is laid out and styled through selectors, the cascade and specificity. The core skills are the box model, Flexbox for one-dimensional layout, Grid for two-dimensional layout, and responsive design with media and container queries. Custom properties (CSS variables) make theming like dark mode straightforward.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "web.dev: Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: CSS grid layout",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Basic concepts of flexbox",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox"
+      }
+    ]
+  },
+  "javascript": {
+    "description": "JavaScript is the browser's programming language, used to manipulate the DOM, handle events and fetch data. Key concepts are closures, the event loop with its microtask and task queues, Promises and async/await, and ES modules. Most bugs in frontend apps come from misunderstanding asynchronous ordering or mutable shared state.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Using promises",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+      }
+    ]
+  },
+  "version-control": {
+    "description": "Version control systems record every change to your code as a history of snapshots, so you can review diffs, revert mistakes and work in parallel on branches. Distributed systems like Git give each developer a full copy of the repository, which is why you can commit and branch offline and sync later.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pro Git: About Version Control",
+        "url": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control"
+      },
+      {
+        "kind": "article",
+        "title": "Atlassian: What is version control?",
+        "url": "https://www.atlassian.com/git/tutorials/what-is-version-control"
+      }
+    ]
+  },
+  "git": {
+    "description": "Git is the dominant distributed version control tool. Learn the staging area (git add), commits, branches, merging versus rebasing, and resolving conflicts. A good habit is small, focused commits with clear messages, and using git log, git diff and git stash to understand and park work in progress.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pro Git book",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "article",
+        "title": "Atlassian: Merging vs. rebasing",
+        "url": "https://www.atlassian.com/git/tutorials/merging-vs-rebasing"
+      }
+    ]
+  },
+  "vcs-hosting": {
+    "description": "VCS hosting services store your Git repositories remotely and add collaboration on top: pull or merge requests with code review, issue tracking, access control and built-in CI/CD. Choosing between GitHub, GitLab or Bitbucket mostly comes down to ecosystem, self-hosting needs and which CI system your team uses.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Atlassian: Git remote repositories",
+        "url": "https://www.atlassian.com/git/tutorials/syncing"
+      },
+      {
+        "kind": "docs",
+        "title": "Pro Git: Working with Remotes",
+        "url": "https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes"
+      }
+    ]
+  },
+  "github": {
+    "description": "GitHub is the most widely used Git hosting platform and home of most open-source projects. Beyond hosting repos, learn the pull request review flow, GitHub Actions for CI/CD workflows defined in YAML under .github/workflows, and GitHub Pages for deploying static sites straight from a repository.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Hello World",
+        "url": "https://docs.github.com/en/get-started/start-your-journey/hello-world"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: About pull requests",
+        "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Actions quickstart",
+        "url": "https://docs.github.com/en/actions/writing-workflows/quickstart"
+      }
+    ]
+  },
+  "gitlab": {
+    "description": "GitLab is a Git hosting platform that bundles merge requests, issues, a container registry and a tightly integrated CI/CD system configured with a .gitlab-ci.yml file. Unlike GitHub, its open-core edition can be self-hosted, which is why many companies with strict data requirements run their own instance.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitLab Docs: Get started with GitLab CI/CD",
+        "url": "https://docs.gitlab.com/ci/quick_start/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitLab Docs: Merge requests",
+        "url": "https://docs.gitlab.com/user/project/merge_requests/"
+      }
+    ]
+  },
+  "package-managers": {
+    "description": "Package managers download third-party libraries from a registry, resolve version ranges declared in package.json, and record exact versions in a lockfile so every install is reproducible. Always commit the lockfile, understand semver ranges like ^1.2.0, and remember that every dependency adds to your bundle size and supply-chain risk.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "npm Docs: About package.json",
+        "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json"
+      },
+      {
+        "kind": "docs",
+        "title": "npm Docs: About semantic versioning",
+        "url": "https://docs.npmjs.com/about-semantic-versioning"
+      }
+    ]
+  },
+  "npm": {
+    "description": "npm is the default package manager bundled with Node.js and also the name of the public registry. Learn npm install versus npm ci (which installs strictly from package-lock.json, ideal for CI), the scripts field for running tasks with npm run, and npx for executing package binaries without a global install.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "npm Docs: npm install",
+        "url": "https://docs.npmjs.com/cli/v10/commands/npm-install"
+      },
+      {
+        "kind": "docs",
+        "title": "npm Docs: npm ci",
+        "url": "https://docs.npmjs.com/cli/v10/commands/npm-ci"
+      },
+      {
+        "kind": "docs",
+        "title": "npm Docs: npm run-script",
+        "url": "https://docs.npmjs.com/cli/v10/commands/npm-run-script"
+      }
+    ]
+  },
+  "pnpm": {
+    "description": "pnpm is a fast, disk-efficient alternative to npm that stores each package version once in a global content-addressable store and links it into projects. Its strict node_modules layout prevents code from importing dependencies it did not declare, and its workspace support makes it a popular choice for monorepos.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "pnpm: Motivation",
+        "url": "https://pnpm.io/motivation"
+      },
+      {
+        "kind": "docs",
+        "title": "pnpm: Workspaces",
+        "url": "https://pnpm.io/workspaces"
+      }
+    ]
+  },
+  "yarn": {
+    "description": "Yarn is a package manager created by Facebook to fix early npm problems with speed and determinism. Modern Yarn (Berry, v2+) adds Plug'n'Play, which replaces node_modules with a single resolution map, and zero-installs; Yarn Classic (v1) still exists in many older codebases, so check which one a project uses.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Yarn: Getting started",
+        "url": "https://yarnpkg.com/getting-started"
+      },
+      {
+        "kind": "docs",
+        "title": "Yarn: Plug'n'Play",
+        "url": "https://yarnpkg.com/features/pnp"
+      }
+    ]
+  },
+  "bun": {
+    "description": "Bun is an all-in-one JavaScript runtime written in Zig that also ships a package manager, bundler and test runner. As a package manager, bun install is a drop-in replacement for npm install and is notably fast; it reads package.json and writes its own bun.lock lockfile.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Bun Docs: bun install",
+        "url": "https://bun.sh/docs/cli/install"
+      },
+      {
+        "kind": "docs",
+        "title": "Bun Docs: Installation",
+        "url": "https://bun.sh/docs/installation"
+      }
+    ]
+  },
+  "css-frameworks": {
+    "description": "CSS frameworks give you prebuilt styling so you do not hand-write every rule. Utility-first frameworks like Tailwind CSS compose small classes directly in markup, while component frameworks like Bootstrap ship ready-made components with their own look. The trade-off is speed of building versus a generic look and extra CSS if unused styles are not purged.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tailwind CSS: Styling with utility classes",
+        "url": "https://tailwindcss.com/docs/styling-with-utility-classes"
+      },
+      {
+        "kind": "docs",
+        "title": "Bootstrap: Get started",
+        "url": "https://getbootstrap.com/docs/5.3/getting-started/introduction/"
+      }
+    ]
+  },
+  "react": {
+    "description": "React is a library for building UIs from components: functions that take props and return JSX describing what should render. State lives in hooks such as useState and useEffect, and React re-renders a component when its state or props change. Learn to keep state minimal, lift it up when siblings share it, and avoid effects for things you can compute during render.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React: Quick Start",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "docs",
+        "title": "React: Thinking in React",
+        "url": "https://react.dev/learn/thinking-in-react"
+      },
+      {
+        "kind": "docs",
+        "title": "React: You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      }
+    ]
+  },
+  "vue-js": {
+    "description": "Vue.js is a progressive framework built around single-file components that combine template, script and style. Its reactivity system tracks dependencies automatically: ref and reactive values update the DOM when they change, and computed values cache derived state. The Composition API with script setup is the recommended style for new code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js: Introduction",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Vue.js: Reactivity Fundamentals",
+        "url": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html"
+      }
+    ]
+  },
+  "svelte": {
+    "description": "Svelte is a component framework that does most of its work at compile time, turning components into small imperative DOM updates instead of shipping a virtual DOM runtime. In Svelte 5, reactivity is declared with runes such as $state, $derived and $effect, which replaced the older implicit let-based reactivity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Svelte: Overview",
+        "url": "https://svelte.dev/docs/svelte/overview"
+      },
+      {
+        "kind": "course",
+        "title": "Svelte interactive tutorial",
+        "url": "https://svelte.dev/tutorial/svelte/welcome-to-svelte"
+      },
+      {
+        "kind": "docs",
+        "title": "Svelte: $state rune",
+        "url": "https://svelte.dev/docs/svelte/$state"
+      }
+    ]
+  },
+  "learn-the-basics": {
+    "description": "This stage covers how large language models fit into everyday development: what they are good at (boilerplate, explanations, test scaffolding) and where they fail (hallucinated APIs, subtle logic errors, outdated library knowledge). The core habit is treating AI output as a draft from a fast but unreliable collaborator that you must read and verify.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "GitHub Blog: How to use GitHub Copilot: prompts, tips and use cases",
+        "url": "https://github.blog/developer-skills/github/how-to-write-better-prompts-for-github-copilot/"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic: Prompt engineering overview",
+        "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "ai-vs-traditional-coding": {
+    "description": "Traditional coding means you write every line from your own understanding; AI-assisted coding shifts effort toward specifying intent, reviewing generated code and testing it. The speed gain is real for familiar patterns, but the risk is accepting code you do not understand, so strong fundamentals matter more, not less, when you lean on AI.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "GitHub Blog: Research quantifying Copilot's impact on developer productivity",
+        "url": "https://github.blog/news-insights/research/research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/"
+      }
+    ]
+  },
+  "applications": {
+    "description": "In frontend work AI tools are commonly used to scaffold components from a description, convert designs or screenshots into markup, write unit tests, explain unfamiliar code, generate regexes and migrate code between frameworks or versions. They are weakest at project-specific architecture decisions and at subtle accessibility and performance concerns.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: GitHub Copilot use cases",
+        "url": "https://docs.github.com/en/copilot/tutorials/copilot-chat-cookbook"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic: Claude Code common workflows",
+        "url": "https://docs.claude.com/en/docs/claude-code/common-workflows"
+      }
+    ]
+  },
+  "code-reviews": {
+    "description": "AI can act as a first-pass reviewer on a pull request, flagging likely bugs, missing error handling, inconsistent naming or untested branches before a human looks. Treat its comments as suggestions: it lacks product context and can be confidently wrong, so a human reviewer still owns the decision to merge.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Using Copilot code review",
+        "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review"
+      },
+      {
+        "kind": "article",
+        "title": "Google Engineering Practices: What to look for in a code review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html"
+      }
+    ]
+  },
+  "refactoring": {
+    "description": "Refactoring changes code structure without changing behavior, for example extracting a component, renaming for clarity or replacing class components with hooks. AI tools are good at mechanical, repetitive refactors across many files, but you should have tests in place first so you can prove behavior did not change.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Refactoring.com (Martin Fowler)",
+        "url": "https://refactoring.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Refactoring Guru: What is refactoring",
+        "url": "https://refactoring.guru/refactoring/what-is-refactoring"
+      }
+    ]
+  },
+  "docs-generation": {
+    "description": "AI can draft README files, JSDoc or TSDoc comments, component usage examples and changelogs from existing code. The output is only as good as what it can see, so review it for invented parameters or behavior and keep generated docs focused on why and how to use code rather than restating each line.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TSDoc: What is TSDoc?",
+        "url": "https://tsdoc.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "JSDoc: Getting started",
+        "url": "https://jsdoc.app/about-getting-started"
+      }
+    ]
+  },
+  "ai-assisted-coding": {
+    "description": "AI-assisted coding ranges from inline autocomplete in the editor, to chat panels that answer questions about your codebase, to agentic tools that edit many files and run commands on their own. The more autonomy you give the tool, the more you rely on version control, tests and careful diff review to keep changes safe.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: What is GitHub Copilot?",
+        "url": "https://docs.github.com/en/copilot/get-started/what-is-github-copilot"
+      },
+      {
+        "kind": "docs",
+        "title": "Claude Code overview",
+        "url": "https://docs.claude.com/en/docs/claude-code/overview"
+      }
+    ]
+  },
+  "claude-code": {
+    "description": "Claude Code is Anthropic's agentic coding tool that runs in the terminal (and IDE integrations), reads your repository, edits files and runs commands with your permission. Project conventions go in a CLAUDE.md file it loads automatically, and features like slash commands, hooks, subagents and MCP servers let you extend what it can do.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Claude Code overview",
+        "url": "https://docs.claude.com/en/docs/claude-code/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Claude Code: Common workflows",
+        "url": "https://docs.claude.com/en/docs/claude-code/common-workflows"
+      },
+      {
+        "kind": "docs",
+        "title": "Claude Code: Memory (CLAUDE.md)",
+        "url": "https://docs.claude.com/en/docs/claude-code/memory"
+      }
+    ]
+  },
+  "cursor": {
+    "description": "Cursor is a code editor forked from VS Code with AI built in: tab completion that predicts multi-line edits, a chat that can reference files and docs with @ mentions, and an agent mode that edits across the codebase. Project rules files let you give the model persistent instructions about your stack and conventions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cursor Docs",
+        "url": "https://docs.cursor.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "Cursor Docs: Rules",
+        "url": "https://docs.cursor.com/context/rules"
+      }
+    ]
+  },
+  "copilot": {
+    "description": "GitHub Copilot is GitHub's AI assistant, available as inline completions and chat in VS Code, JetBrains IDEs and other editors, plus a coding agent that can take a GitHub issue and open a pull request. Custom instructions in .github/copilot-instructions.md tell it about your repository's conventions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Docs: What is GitHub Copilot?",
+        "url": "https://docs.github.com/en/copilot/get-started/what-is-github-copilot"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Adding repository custom instructions",
+        "url": "https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions"
+      }
+    ]
+  },
+  "antigravity": {
+    "description": "Google Antigravity is an agent-first development environment from Google, built around Gemini models, where you hand tasks to agents that plan, edit code, run the terminal and use a browser to test the result. It emphasizes reviewing the agents' artifacts, such as plans and screenshots, rather than watching every keystroke.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Antigravity",
+        "url": "https://antigravity.google/"
+      },
+      {
+        "kind": "article",
+        "title": "Google Developers Blog: Build with Google Antigravity",
+        "url": "https://developers.googleblog.com/en/build-with-google-antigravity-our-new-agentic-development-platform/"
+      }
+    ]
+  },
+  "prompting-techniques": {
+    "description": "Prompting techniques are ways of phrasing requests so a model produces useful output: give clear context and constraints, show examples of the desired format (few-shot), ask for step-by-step reasoning on hard problems, and break big tasks into smaller prompts. For code, pasting the relevant types, errors and existing patterns beats vague descriptions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic: Prompt engineering overview",
+        "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenAI: Prompt engineering guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "course",
+        "title": "Prompt Engineering Guide",
+        "url": "https://www.promptingguide.ai/"
+      }
+    ]
+  },
+  "ai-agents-roadmap": {
+    "description": "This points to roadmap.sh's separate AI Agents roadmap, which goes deeper into how agents are built: the loop of model reasoning, tool calls and observations, memory, planning patterns like ReAct, and evaluation. Follow it if you want to build agentic features yourself rather than only use AI coding tools.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "roadmap.sh: AI Agents Roadmap",
+        "url": "https://roadmap.sh/ai-agents"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic: Building effective agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "agents": {
+    "description": "An AI agent is a model running in a loop: it decides on an action, calls a tool (read a file, run tests, search), observes the result and continues until the goal is reached. Coding agents are powerful for multi-step tasks but can wander, so give them clear goals, constrained permissions and a way to verify success such as a test suite.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic: Building effective agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenAI: Agents guide",
+        "url": "https://platform.openai.com/docs/guides/agents"
+      }
+    ]
+  },
+  "mcp": {
+    "description": "The Model Context Protocol (MCP) is an open standard from Anthropic for connecting AI applications to external tools and data. An MCP server exposes tools, resources and prompts over a JSON-RPC interface, and any compatible client (Claude, Cursor, VS Code and others) can use it, so one integration works across many AI tools.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Model Context Protocol: Introduction",
+        "url": "https://modelcontextprotocol.io/docs/getting-started/intro"
+      },
+      {
+        "kind": "docs",
+        "title": "Claude Code: Connect to tools via MCP",
+        "url": "https://docs.claude.com/en/docs/claude-code/mcp"
+      }
+    ]
+  },
+  "skills": {
+    "description": "Agent Skills are folders containing a SKILL.md file with instructions, plus optional scripts and reference files, that an AI agent loads only when a task matches the skill's description. They package repeatable know-how, like your team's testing or release process, without bloating every prompt, since only the short description is always in context.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic: Agent Skills overview",
+        "url": "https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Claude Code: Agent Skills",
+        "url": "https://docs.claude.com/en/docs/claude-code/skills"
+      }
+    ]
+  },
+  "implementing-ai": {
+    "description": "Implementing AI means calling model APIs from your own product, for example a chat assistant, summarization or smart search. On the frontend the key concerns are streaming tokens to the UI as they arrive, never exposing API keys in browser code (call providers from your server), and handling latency, errors and rate limits gracefully.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vercel AI SDK: Introduction",
+        "url": "https://ai-sdk.dev/docs/introduction"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Using readable streams",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_readable_streams"
+      }
+    ]
+  },
+  "gemini": {
+    "description": "Gemini is Google's family of multimodal models, available to developers through the Gemini API and Google AI Studio, with official SDKs such as @google/genai for JavaScript. Gemini models accept text, images, audio and video, and offer very long context windows, which is useful for feeding in large documents.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gemini API: Quickstart",
+        "url": "https://ai.google.dev/gemini-api/docs/quickstart"
+      },
+      {
+        "kind": "docs",
+        "title": "Gemini API: Text generation",
+        "url": "https://ai.google.dev/gemini-api/docs/text-generation"
+      }
+    ]
+  },
+  "openai": {
+    "description": "OpenAI provides the GPT model family through its API, with an official openai npm package. The Responses API is its current primary interface for text generation, tool calling and structured outputs that conform to a JSON schema, which is handy when the UI needs predictable data rather than free text.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAI: Developer quickstart",
+        "url": "https://platform.openai.com/docs/quickstart"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenAI: Structured outputs",
+        "url": "https://platform.openai.com/docs/guides/structured-outputs"
+      }
+    ]
+  },
+  "anthropic": {
+    "description": "Anthropic builds the Claude models, accessed through the Messages API with official SDKs such as @anthropic-ai/sdk. Requests send a list of user and assistant messages plus an optional system prompt; features worth learning are streaming, tool use for letting Claude call your functions, and prompt caching to cut cost on repeated context.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Claude Docs: Get started",
+        "url": "https://docs.claude.com/en/docs/get-started"
+      },
+      {
+        "kind": "docs",
+        "title": "Claude Docs: Tool use overview",
+        "url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Claude Docs: Streaming messages",
+        "url": "https://docs.claude.com/en/docs/build-with-claude/streaming"
+      }
+    ]
+  },
+  "linters-formatters": {
+    "description": "Linters analyze code for likely bugs and bad patterns (unused variables, missing hook dependencies), while formatters only rewrite whitespace and layout so style is consistent. Use both, let the formatter own formatting, and run them in the editor on save and in CI so style debates never reach code review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ESLint: Getting started",
+        "url": "https://eslint.org/docs/latest/use/getting-started"
+      },
+      {
+        "kind": "docs",
+        "title": "Prettier: Prettier vs. Linters",
+        "url": "https://prettier.io/docs/comparison"
+      }
+    ]
+  },
+  "prettier": {
+    "description": "Prettier is an opinionated code formatter for JavaScript, TypeScript, CSS, HTML, JSON and Markdown that reprints your code from its syntax tree. It deliberately has few options, which ends style arguments; run prettier --check in CI and disable conflicting ESLint style rules with eslint-config-prettier.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Prettier: Install",
+        "url": "https://prettier.io/docs/install"
+      },
+      {
+        "kind": "docs",
+        "title": "Prettier: Options",
+        "url": "https://prettier.io/docs/options"
+      },
+      {
+        "kind": "docs",
+        "title": "Prettier: Integrating with linters",
+        "url": "https://prettier.io/docs/integrating-with-linters"
+      }
+    ]
+  },
+  "eslint": {
+    "description": "ESLint is the standard pluggable linter for JavaScript and TypeScript. Modern versions use a flat config file (eslint.config.js) that composes rule sets from plugins such as typescript-eslint and eslint-plugin-react-hooks; many rules can autofix with --fix, and rules catch real bugs like missing effect dependencies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint: Getting started",
+        "url": "https://eslint.org/docs/latest/use/getting-started"
+      },
+      {
+        "kind": "docs",
+        "title": "ESLint: Configuration files",
+        "url": "https://eslint.org/docs/latest/use/configure/configuration-files"
+      },
+      {
+        "kind": "docs",
+        "title": "typescript-eslint: Getting started",
+        "url": "https://typescript-eslint.io/getting-started/"
+      }
+    ]
+  },
+  "biome": {
+    "description": "Biome is a single Rust-based toolchain that both formats and lints JavaScript, TypeScript, JSON and CSS, configured in one biome.json file. It is far faster than running ESLint plus Prettier and its formatter is highly Prettier-compatible, though it has fewer rules and no plugin ecosystem as large as ESLint's.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Biome: Getting started",
+        "url": "https://biomejs.dev/guides/getting-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Biome: Linter",
+        "url": "https://biomejs.dev/linter/"
+      }
+    ]
+  },
+  "module-bundlers": {
+    "description": "Module bundlers follow import statements from your entry files to build a dependency graph and output optimized files for the browser. They handle transpiling TypeScript and JSX, tree-shaking unused exports, code-splitting with dynamic import(), minifying and adding content hashes to filenames for long-term caching.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: JavaScript modules",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+      },
+      {
+        "kind": "docs",
+        "title": "Rollup: Introduction",
+        "url": "https://rollupjs.org/introduction/"
+      }
+    ]
+  },
+  "vite": {
+    "description": "Vite is a build tool with a dev server that serves source files as native ES modules, so startup is near instant and hot module replacement stays fast as projects grow. For production it bundles with Rollup (and Rolldown in newer versions); it is the default tooling behind many React, Vue and Svelte setups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vite: Getting started",
+        "url": "https://vite.dev/guide/"
+      },
+      {
+        "kind": "docs",
+        "title": "Vite: Why Vite",
+        "url": "https://vite.dev/guide/why.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Vite: Env variables and modes",
+        "url": "https://vite.dev/guide/env-and-mode.html"
+      }
+    ]
+  },
+  "esbuild": {
+    "description": "esbuild is an extremely fast JavaScript and TypeScript bundler and minifier written in Go. It strips TypeScript types without type-checking them, so you still run tsc separately; it is often used inside other tools (Vite used it for dependency pre-bundling) or directly for libraries and simple apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "esbuild: Getting started",
+        "url": "https://esbuild.github.io/getting-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "esbuild: API",
+        "url": "https://esbuild.github.io/api/"
+      }
+    ]
+  },
+  "swc": {
+    "description": "SWC (Speedy Web Compiler) is a Rust-based compiler that transforms TypeScript and modern JavaScript, a much faster replacement for Babel. Next.js uses it to compile code, and it powers plugins like @vitejs/plugin-react-swc; like esbuild it removes types rather than type-checking them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SWC: Getting started",
+        "url": "https://swc.rs/docs/getting-started"
+      },
+      {
+        "kind": "docs",
+        "title": "SWC: Configuring SWC",
+        "url": "https://swc.rs/docs/configuration/swcrc"
+      }
+    ]
+  },
+  "rollup": {
+    "description": "Rollup is an ES-module-first bundler known for producing clean, efficiently tree-shaken output, which makes it a favorite for publishing libraries in multiple formats (ESM, CommonJS). Its plugin API is the basis of Vite's plugin system, so learning Rollup plugins carries over directly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Rollup: Introduction",
+        "url": "https://rollupjs.org/introduction/"
+      },
+      {
+        "kind": "docs",
+        "title": "Rollup: Plugin development",
+        "url": "https://rollupjs.org/plugin-development/"
+      }
+    ]
+  },
+  "parcel": {
+    "description": "Parcel is a zero-configuration bundler: point it at an HTML file and it discovers scripts, styles and assets, then transpiles and bundles them automatically. It is a quick way to start small projects without config files, at the cost of less fine-grained control than Vite or webpack.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Parcel: Getting started",
+        "url": "https://parceljs.org/getting-started/webapp/"
+      }
+    ]
+  },
+  "rolldown": {
+    "description": "Rolldown is a Rust port of Rollup built by the Vite team, aiming to keep Rollup's plugin API while matching esbuild-level speed. It is designed to replace both esbuild and Rollup inside Vite so dev and production builds use one bundler and behave consistently.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Rolldown: Introduction",
+        "url": "https://rolldown.rs/guide/introduction"
+      },
+      {
+        "kind": "docs",
+        "title": "Vite: Rolldown integration",
+        "url": "https://vite.dev/guide/rolldown"
+      }
+    ]
+  },
+  "testing": {
+    "description": "Frontend testing usually layers unit tests for pure logic, component tests that render UI and assert on what users see, and end-to-end tests that drive a real browser through key flows. Test behavior rather than implementation details, query elements by role or label, and keep slow end-to-end tests for the most important paths.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Testing Library: Guiding principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      },
+      {
+        "kind": "article",
+        "title": "Kent C. Dodds: The Testing Trophy",
+        "url": "https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications"
+      }
+    ]
+  },
+  "vitest": {
+    "description": "Vitest is a Vite-native test runner with a Jest-compatible API (describe, it, expect, vi.fn for mocks). Because it reuses your Vite config and transforms, TypeScript and JSX work without extra setup, and watch mode reruns only affected tests; pair it with jsdom or happy-dom plus Testing Library for component tests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest: Getting started",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "docs",
+        "title": "Vitest: Mocking",
+        "url": "https://vitest.dev/guide/mocking"
+      }
+    ]
+  },
+  "playwright": {
+    "description": "Playwright is Microsoft's end-to-end testing framework that drives Chromium, Firefox and WebKit through one API. Its locators auto-wait for elements to be actionable, which removes most flaky sleeps, and the trace viewer records each step with DOM snapshots so failed CI runs are easy to debug.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Playwright: Installation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "docs",
+        "title": "Playwright: Locators",
+        "url": "https://playwright.dev/docs/locators"
+      },
+      {
+        "kind": "docs",
+        "title": "Playwright: Trace viewer",
+        "url": "https://playwright.dev/docs/trace-viewer"
+      }
+    ]
+  },
+  "jest": {
+    "description": "Jest is a long-established JavaScript test runner from Meta with built-in assertions, mocking and snapshot testing. It runs tests in isolated Node environments (jsdom for DOM code) and needs Babel or ts-jest to handle TypeScript and ESM, which is one reason many Vite projects choose Vitest instead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Jest: Getting started",
+        "url": "https://jestjs.io/docs/getting-started"
+      },
+      {
+        "kind": "docs",
+        "title": "Jest: Mock functions",
+        "url": "https://jestjs.io/docs/mock-functions"
+      }
+    ]
+  },
+  "cypress": {
+    "description": "Cypress is an end-to-end and component testing tool that runs tests inside the browser alongside your app, with an interactive runner that shows each command and DOM snapshot. Commands are queued and retried automatically, and cy.intercept lets you stub network requests; historically it supports fewer browsers than Playwright.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cypress: Why Cypress?",
+        "url": "https://docs.cypress.io/app/get-started/why-cypress"
+      },
+      {
+        "kind": "docs",
+        "title": "Cypress: Best practices",
+        "url": "https://docs.cypress.io/app/core-concepts/best-practices"
+      }
+    ]
+  },
+  "web-apis": {
+    "description": "Web APIs are the interfaces browsers expose to JavaScript beyond the language itself: the DOM, fetch, Web Storage, IntersectionObserver, History, Clipboard, Geolocation and many more. Check support on MDN or caniuse before using newer APIs, and remember many require a secure (HTTPS) context or user permission.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Web APIs index",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Using the Fetch API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Intersection Observer API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API"
+      }
+    ]
+  },
+  "web-security": {
+    "description": "Web security for frontend developers centers on keeping attackers from running code in your pages or acting as your users. The main threats are cross-site scripting (XSS), cross-site request forgery (CSRF) and leaking tokens; defenses include escaping output, a Content Security Policy, HttpOnly SameSite cookies and HTTPS everywhere.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Web security",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev: Safe and secure",
+        "url": "https://web.dev/explore/secure"
+      }
+    ]
+  },
+  "cors": {
+    "description": "CORS (Cross-Origin Resource Sharing) is how a server tells the browser which other origins may read its responses. Non-simple requests trigger a preflight OPTIONS request, and the server must reply with headers like Access-Control-Allow-Origin; CORS errors are fixed on the server, not in frontend code, and they do not protect the server from non-browser clients.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Cross-Origin Resource Sharing (CORS)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Same-origin policy",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy"
+      }
+    ]
+  },
+  "https": {
+    "description": "HTTPS is HTTP over TLS, which encrypts traffic and lets the browser verify the server's identity through a certificate signed by a trusted authority. Many browser features (service workers, geolocation, clipboard) require it, free certificates are available from Let's Encrypt, and the Strict-Transport-Security header stops downgrade to plain HTTP.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Strict-Transport-Security",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev: Why HTTPS matters",
+        "url": "https://web.dev/articles/why-https-matters"
+      },
+      {
+        "kind": "docs",
+        "title": "Let's Encrypt: How it works",
+        "url": "https://letsencrypt.org/how-it-works/"
+      }
+    ]
+  },
+  "csp": {
+    "description": "Content Security Policy is a response header that tells the browser which sources of scripts, styles, images and connections are allowed, which sharply limits the damage of an XSS bug. A strict policy uses nonces or hashes instead of 'unsafe-inline'; roll it out with Content-Security-Policy-Report-Only first to catch breakage.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Content Security Policy (CSP)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev: Mitigate XSS with a strict CSP",
+        "url": "https://web.dev/articles/strict-csp"
+      }
+    ]
+  },
+  "owasp-risks": {
+    "description": "The OWASP Top 10 is a widely used list of the most critical web application security risks, such as broken access control, injection (including XSS), cryptographic failures and vulnerable dependencies. Frontend developers should know which risks the client can mitigate and remember that any check done only in the browser can be bypassed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet: Cross Site Scripting Prevention",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "nuxt-js": {
+    "description": "Nuxt is the full-stack meta-framework for Vue, adding file-based routing from the pages directory, server-side rendering, static generation and server API routes powered by its Nitro engine. Composables like useFetch and useAsyncData fetch data on the server and hydrate it on the client without duplicate requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Nuxt: Introduction",
+        "url": "https://nuxt.com/docs/getting-started/introduction"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt: Data fetching",
+        "url": "https://nuxt.com/docs/getting-started/data-fetching"
+      }
+    ]
+  },
+  "sveltekit": {
+    "description": "SvelteKit is the official application framework for Svelte, using filesystem routes where +page.svelte renders a page and +page.js or +page.server.js load its data. Adapters let the same app deploy to Node, Vercel, Netlify, Cloudflare or as a fully static site, and form actions handle progressive-enhancement form posts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SvelteKit: Introduction",
+        "url": "https://svelte.dev/docs/kit/introduction"
+      },
+      {
+        "kind": "docs",
+        "title": "SvelteKit: Loading data",
+        "url": "https://svelte.dev/docs/kit/load"
+      },
+      {
+        "kind": "docs",
+        "title": "SvelteKit: Adapters",
+        "url": "https://svelte.dev/docs/kit/adapters"
+      }
+    ]
+  },
+  "next-js": {
+    "description": "Next.js is Vercel's React framework. Its App Router uses React Server Components by default, so components render on the server and only parts marked 'use client' ship JavaScript to the browser; it also provides file-based routing, layouts, server actions, caching and image optimization.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Next.js Docs",
+        "url": "https://nextjs.org/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "Next.js: Server and Client Components",
+        "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components"
+      },
+      {
+        "kind": "course",
+        "title": "Next.js Learn course",
+        "url": "https://nextjs.org/learn"
+      }
+    ]
+  },
+  "tanstack-start": {
+    "description": "TanStack Start is a full-stack React framework built on TanStack Router, giving fully type-safe routes, search params and loaders. It adds server-side rendering, streaming and server functions (createServerFn) that let you call server code from components with typed inputs, and it builds on Vite.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TanStack Start: Overview",
+        "url": "https://tanstack.com/start/latest/docs/framework/react/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "TanStack Router: Overview",
+        "url": "https://tanstack.com/router/latest/docs/framework/react/overview"
+      }
+    ]
+  },
+  "astro": {
+    "description": "Astro is a content-focused framework that renders pages to static HTML and ships zero JavaScript by default. Interactive parts are islands: components from React, Vue, Svelte and others hydrate individually with client directives such as client:load or client:visible, which makes it ideal for blogs, docs and marketing sites.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Astro: Getting started",
+        "url": "https://docs.astro.build/en/getting-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Astro: Islands architecture",
+        "url": "https://docs.astro.build/en/concepts/islands/"
+      }
+    ]
+  },
+  "react-router": {
+    "description": "React Router is the most widely used routing library for React, mapping URLs to nested route components with shared layouts via Outlet. Version 7 merged in Remix, so it can run as a simple client-side library or in framework mode with loaders, actions and server rendering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Router: Home",
+        "url": "https://reactrouter.com/home"
+      },
+      {
+        "kind": "docs",
+        "title": "React Router: Picking a mode",
+        "url": "https://reactrouter.com/start/modes"
+      }
+    ]
+  },
+  "ssr": {
+    "description": "Server-side rendering generates a page's HTML on the server for each request, so users see content before JavaScript loads and crawlers get full markup. The client then hydrates that HTML to make it interactive; the trade-offs are server cost, time to first byte and hydration mismatch bugs when server and client output differ.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "web.dev: Rendering on the Web",
+        "url": "https://web.dev/articles/rendering-on-the-web"
+      },
+      {
+        "kind": "docs",
+        "title": "React: hydrateRoot",
+        "url": "https://react.dev/reference/react-dom/client/hydrateRoot"
+      }
+    ]
+  },
+  "ssg": {
+    "description": "Static site generation renders pages to HTML at build time, so they can be served from a CDN with no server work per request. It suits content that changes rarely, like docs and blogs; for frequently updated data, frameworks offer incremental regeneration or a mix of static and server-rendered routes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Glossary: SSG",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/SSG"
+      },
+      {
+        "kind": "docs",
+        "title": "Next.js: Static exports",
+        "url": "https://nextjs.org/docs/app/guides/static-exports"
+      }
+    ]
+  },
+  "eleventy": {
+    "description": "Eleventy (11ty) is a simple static site generator written in JavaScript that turns templates in Markdown, Nunjucks, Liquid and other languages into plain HTML with no client-side framework. Its data cascade merges global, directory and front-matter data, and collections make it easy to build blogs and listings.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Eleventy: Get started",
+        "url": "https://www.11ty.dev/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Eleventy: Data cascade",
+        "url": "https://www.11ty.dev/docs/data-cascade/"
+      }
+    ]
+  },
+  "vuepress": {
+    "description": "VuePress is a Vue-powered static site generator designed for documentation: you write Markdown, which can embed Vue components, and it builds a prerendered site that becomes a single-page app after load. The Vue team now recommends its successor VitePress for new documentation sites.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "VuePress: Introduction",
+        "url": "https://vuepress.vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "VitePress: What is VitePress?",
+        "url": "https://vitepress.dev/guide/what-is-vitepress"
+      }
+    ]
+  },
+  "type-checkers": {
+    "description": "Type checkers analyze code before it runs to catch mistakes like calling a function with the wrong arguments or reading a property that may be undefined. In the JavaScript world TypeScript has effectively won over alternatives like Flow, and type checking is usually run as a separate step (tsc --noEmit) from bundling.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TypeScript for JavaScript programmers",
+        "url": "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html"
+      },
+      {
+        "kind": "docs",
+        "title": "TypeScript: JS projects utilizing TypeScript",
+        "url": "https://www.typescriptlang.org/docs/handbook/intro-to-js-ts.html"
+      }
+    ]
+  },
+  "typescript": {
+    "description": "TypeScript is a typed superset of JavaScript that compiles to plain JavaScript. Learn interfaces and type aliases, union types with narrowing, generics and utility types like Partial and Pick, and turn on strict mode in tsconfig.json; types are erased at runtime, so validate external data such as API responses separately.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TypeScript Handbook",
+        "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+      },
+      {
+        "kind": "docs",
+        "title": "TypeScript: Narrowing",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+      },
+      {
+        "kind": "docs",
+        "title": "TSConfig reference: strict",
+        "url": "https://www.typescriptlang.org/tsconfig/#strict"
+      }
+    ]
+  },
+  "deployment": {
+    "description": "Deployment is getting your built app onto infrastructure where users can reach it, ideally automatically from every push to the main branch. Learn the difference between static hosting and server or serverless hosting, preview deployments per pull request, environment variables that are baked in at build time versus read at runtime, and rolling back a bad release.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Publishing your website",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website"
+      },
+      {
+        "kind": "docs",
+        "title": "Vite: Deploying a static site",
+        "url": "https://vite.dev/guide/static-deploy.html"
+      }
+    ]
+  },
+  "github-pages": {
+    "description": "GitHub Pages hosts static sites for free directly from a GitHub repository, either from a branch or via a GitHub Actions workflow that builds and uploads your output. It serves only static files, so single-page apps need a base path matching the repo name and a 404.html workaround for client-side routes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Docs: What is GitHub Pages?",
+        "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Using custom workflows with GitHub Pages",
+        "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages"
+      }
+    ]
+  },
+  "cloudflare": {
+    "description": "Cloudflare offers a global network for hosting frontends and running code at the edge. Cloudflare Pages and Workers serve static assets and run JavaScript close to users, with storage options like KV, D1 and R2; Workers use a V8 isolate runtime rather than full Node.js, so some Node APIs need compatibility flags.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Workers: Overview",
+        "url": "https://developers.cloudflare.com/workers/"
+      },
+      {
+        "kind": "docs",
+        "title": "Cloudflare Pages: Get started",
+        "url": "https://developers.cloudflare.com/pages/get-started/"
+      }
+    ]
+  },
+  "vercel": {
+    "description": "Vercel is a hosting platform made by the creators of Next.js that deploys from Git with automatic preview URLs for every branch or pull request. It runs server code as serverless or edge functions and serves static assets from its CDN, with first-class support for Next.js features like ISR and image optimization.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vercel Docs: Getting started",
+        "url": "https://vercel.com/docs/getting-started-with-vercel"
+      },
+      {
+        "kind": "docs",
+        "title": "Vercel: Environment variables",
+        "url": "https://vercel.com/docs/environment-variables"
+      }
+    ]
+  },
+  "netlify": {
+    "description": "Netlify is a platform for deploying static sites and frontend apps from Git, with deploy previews, instant rollbacks, serverless functions and edge functions. Its netlify.toml file configures build commands, redirects and headers, and features like Netlify Forms work without writing backend code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Netlify Docs: Get started",
+        "url": "https://docs.netlify.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Netlify: Redirects and rewrites",
+        "url": "https://docs.netlify.com/manage/routing/redirects/overview/"
+      }
+    ]
+  },
+  "railway": {
+    "description": "Railway is a platform for deploying full applications, not just static frontends: it builds from your repo or a Dockerfile and runs long-lived services, databases like Postgres and Redis, and cron jobs. It suits apps that need a persistent server or database alongside the frontend, billed by actual resource usage.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Railway Docs: Quick start",
+        "url": "https://docs.railway.com/quick-start"
+      }
+    ]
+  },
+  "render": {
+    "description": "Render is a cloud platform that hosts static sites, web services, background workers, cron jobs and managed Postgres from a Git repository. Static sites are served from a CDN for free, while web services run as containers; an infrastructure-as-code render.yaml blueprint can define a whole stack.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Render Docs: Static sites",
+        "url": "https://render.com/docs/static-sites"
+      },
+      {
+        "kind": "docs",
+        "title": "Render Docs: Web services",
+        "url": "https://render.com/docs/web-services"
+      }
+    ]
+  },
+  "performance": {
+    "description": "Web performance is measured with Core Web Vitals: Largest Contentful Paint for loading, Interaction to Next Paint for responsiveness and Cumulative Layout Shift for visual stability. Common wins are shipping less JavaScript, code-splitting routes, compressing and sizing images, caching aggressively and reserving space for late-loading content.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "web.dev: Web Vitals",
+        "url": "https://web.dev/articles/vitals"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev: Learn Performance",
+        "url": "https://web.dev/learn/performance"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Web performance",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance"
+      }
+    ]
+  },
+  "devtools-usage": {
+    "description": "Browser DevTools are the main instruments for performance work: the Performance panel records a timeline of scripting, layout and paint to find long tasks, the Network panel shows request waterfalls and caching, and Lighthouse audits a page. Throttle CPU and network to approximate real mobile devices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Chrome DevTools: Analyze runtime performance",
+        "url": "https://developer.chrome.com/docs/devtools/performance"
+      },
+      {
+        "kind": "docs",
+        "title": "Chrome DevTools: Network features reference",
+        "url": "https://developer.chrome.com/docs/devtools/network/reference"
+      },
+      {
+        "kind": "docs",
+        "title": "Lighthouse overview",
+        "url": "https://developer.chrome.com/docs/lighthouse/overview"
+      }
+    ]
+  },
+  "service-workers": {
+    "description": "A service worker is a script that runs in the background, separate from the page, and can intercept network requests with a fetch event handler. It enables offline support and fine-grained caching strategies (cache-first, network-first, stale-while-revalidate) via the Cache API; it requires HTTPS and has its own install and activate lifecycle that can surprise you during updates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using Service Workers",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev: Service workers",
+        "url": "https://web.dev/learn/pwa/service-workers"
+      },
+      {
+        "kind": "docs",
+        "title": "Chrome Developers: Workbox",
+        "url": "https://developer.chrome.com/docs/workbox"
+      }
+    ]
+  },
+  "streamed-responses": {
+    "description": "Streaming sends a response in chunks as it becomes ready instead of waiting for the whole thing. Browsers can render streamed HTML progressively, frameworks stream server-rendered sections behind React Suspense boundaries, and fetch exposes response.body as a ReadableStream you can read incrementally, which is how AI chat UIs display tokens as they arrive.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using readable streams",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_readable_streams"
+      },
+      {
+        "kind": "docs",
+        "title": "Next.js: Loading UI and streaming",
+        "url": "https://nextjs.org/docs/app/api-reference/file-conventions/loading"
+      },
+      {
+        "kind": "docs",
+        "title": "React: Suspense",
+        "url": "https://react.dev/reference/react/Suspense"
+      }
+    ]
+  },
+  "web-components": {
+    "description": "Web Components are a set of native browser standards for building reusable, encapsulated elements that work in any framework or none: custom elements, shadow DOM and HTML templates. They are well suited to design systems shared across teams with different stacks, though server rendering and form integration take extra work.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Web Components",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components"
+      },
+      {
+        "kind": "docs",
+        "title": "Lit: Introduction",
+        "url": "https://lit.dev/docs/"
+      }
+    ]
+  },
+  "html-templates": {
+    "description": "The template element holds inert HTML that is parsed but not rendered, and its scripts and images do not load until you clone it with template.content.cloneNode(true). Combined with slot elements it defines the markup of a web component, and declarative shadow DOM uses template shadowrootmode to render shadow roots from server HTML.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using templates and slots",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: The template element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template"
+      }
+    ]
+  },
+  "custom-elements": {
+    "description": "Custom elements let you define your own HTML tags by extending HTMLElement and registering them with customElements.define; names must contain a hyphen. Lifecycle callbacks like connectedCallback, disconnectedCallback and attributeChangedCallback (with observedAttributes) let the element react to being added to the page or having its attributes changed.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using custom elements",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: CustomElementRegistry.define()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry/define"
+      }
+    ]
+  },
+  "shadow-dom": {
+    "description": "Shadow DOM attaches a hidden, encapsulated DOM tree to an element with attachShadow, so its styles do not leak out and outside styles do not leak in. Styling across the boundary is deliberate: CSS custom properties inherit through, ::part exposes chosen internals, and slots project light DOM children into the shadow tree.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using shadow DOM",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: ::part()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::part"
+      }
+    ]
+  },
+  "graphql": {
+    "description": "GraphQL is a query language for APIs where the client asks for exactly the fields it needs from a typed schema, usually through a single endpoint. It avoids over- and under-fetching common with REST, but brings its own concerns: caching is harder than with HTTP GETs, and naive resolvers can cause N+1 database queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL: Introduction",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "GraphQL: Queries",
+        "url": "https://graphql.org/learn/queries/"
+      }
+    ]
+  },
+  "apollo": {
+    "description": "Apollo Client is a popular GraphQL client for React and other frameworks. Its useQuery and useMutation hooks fetch data, and its normalized InMemoryCache stores objects by type and id so an update in one place refreshes every component showing that object; understanding cache policies like cache-first is key to avoiding stale data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo Client: Introduction",
+        "url": "https://www.apollographql.com/docs/react"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo Client: Caching overview",
+        "url": "https://www.apollographql.com/docs/react/caching/overview"
+      }
+    ]
+  },
+  "relay-modern": {
+    "description": "Relay is Meta's GraphQL client for React, built for large apps. Each component declares its data needs as a GraphQL fragment colocated with it, and the Relay compiler combines fragments into efficient queries at build time; it is more opinionated than Apollo, expecting server conventions like global object IDs and connection-based pagination.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Relay: Introduction",
+        "url": "https://relay.dev/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Relay: Fragments",
+        "url": "https://relay.dev/docs/guided-tour/rendering/fragments/"
+      }
+    ]
+  },
+  "pwas": {
+    "description": "Progressive Web Apps are websites that can be installed and behave like native apps. The requirements are HTTPS, a web app manifest describing name, icons and display mode, and usually a service worker for offline support; capabilities like push notifications vary by platform, with iOS historically supporting fewer features.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "web.dev: Learn PWA",
+        "url": "https://web.dev/learn/pwa"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Progressive web apps",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Web app manifest",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest"
+      }
+    ]
+  },
+  "mobile-apps": {
+    "description": "Frontend skills can target mobile apps through cross-platform frameworks instead of writing separate Swift and Kotlin code. The main approaches differ in rendering: React Native drives real native views from JavaScript, Flutter draws its own widgets with a rendering engine, and Ionic or Capacitor wrap a web app in a native WebView.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "React Native: Introduction",
+        "url": "https://reactnative.dev/docs/getting-started"
+      },
+      {
+        "kind": "docs",
+        "title": "Capacitor: Introduction",
+        "url": "https://capacitorjs.com/docs"
+      }
+    ]
+  },
+  "react-native": {
+    "description": "React Native lets you build iOS and Android apps with React, rendering components like View and Text to real native UI elements rather than a WebView. Expo is the recommended way to start, providing tooling, native modules and builds; styling uses a Flexbox-based subset of CSS written as JavaScript objects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Native: Introduction",
+        "url": "https://reactnative.dev/docs/getting-started"
+      },
+      {
+        "kind": "docs",
+        "title": "Expo: Get started",
+        "url": "https://docs.expo.dev/get-started/introduction/"
+      }
+    ]
+  },
+  "flutter": {
+    "description": "Flutter is Google's UI toolkit for building mobile, web and desktop apps from one Dart codebase. Everything is a widget, composed into trees, and Flutter paints its own pixels with its rendering engine instead of using platform controls, giving consistent visuals across platforms and fast stateful hot reload.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter: Get started",
+        "url": "https://docs.flutter.dev/get-started"
+      },
+      {
+        "kind": "docs",
+        "title": "Flutter: Introduction to widgets",
+        "url": "https://docs.flutter.dev/ui"
+      }
+    ]
+  },
+  "ionic": {
+    "description": "Ionic is a UI toolkit of mobile-styled web components that works with Angular, React or Vue, typically paired with Capacitor to package the web app as a native iOS or Android app with access to device APIs. Because the UI runs in a WebView, it reuses web skills fully but can feel less native than React Native or Flutter in demanding apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ionic Framework: Overview",
+        "url": "https://ionicframework.com/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "Capacitor: Introduction",
+        "url": "https://capacitorjs.com/docs"
+      }
+    ]
+  },
+  "desktop-apps": {
+    "description": "Web technologies can also ship desktop apps for Windows, macOS and Linux. The main options are Electron, which bundles Chromium and Node.js into each app, and Tauri, which uses the operating system's native webview with a Rust backend; the trade-off is Electron's consistency and ecosystem against Tauri's much smaller binaries and memory use.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Electron: Introduction",
+        "url": "https://www.electronjs.org/docs/latest"
+      },
+      {
+        "kind": "docs",
+        "title": "Tauri: What is Tauri?",
+        "url": "https://v2.tauri.app/start/"
+      }
+    ]
+  },
+  "electron": {
+    "description": "Electron builds desktop apps by combining Chromium for rendering with Node.js for system access; VS Code, Slack and Discord are built with it. Apps have a main process that manages windows and renderer processes for each page, communicating over IPC, and security guidance says to keep contextIsolation on and expose only narrow APIs through a preload script.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Electron: Introduction",
+        "url": "https://www.electronjs.org/docs/latest"
+      },
+      {
+        "kind": "docs",
+        "title": "Electron: Process model",
+        "url": "https://www.electronjs.org/docs/latest/tutorial/process-model"
+      },
+      {
+        "kind": "docs",
+        "title": "Electron: Security",
+        "url": "https://www.electronjs.org/docs/latest/tutorial/security"
+      }
+    ]
+  },
+  "tauri": {
+    "description": "Tauri builds desktop and mobile apps with any web frontend plus a Rust core, using the system webview (WebView2, WKWebView, WebKitGTK) instead of bundling a browser, so apps are often only a few megabytes. Frontend code calls Rust functions through commands, and a capability-based permission system restricts which APIs each window can use.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tauri: What is Tauri?",
+        "url": "https://v2.tauri.app/start/"
+      },
+      {
+        "kind": "docs",
+        "title": "Tauri: Calling Rust from the frontend",
+        "url": "https://v2.tauri.app/develop/calling-rust/"
+      }
+    ]
+  },
+  "browsers-and-how-they-work": {
+    "description": "A browser turns a URL into interactive pixels by downloading HTML, building the DOM and CSSOM trees, running JavaScript on the main thread, and executing layout, paint, and compositing passes. Knowing which DOM mutations trigger reflows and how defer or async scripts affect parsing directly improves perceived page speed.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: How browsers work",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+      },
+      {
+        "kind": "article",
+        "title": "Chrome Developers: Inside look at modern web browser",
+        "url": "https://developer.chrome.com/blog/inside-browser-part1"
+      }
+    ]
+  },
+  "tailwind": {
+    "description": "Tailwind CSS is a utility-first styling framework where spacing, typography, flexbox, and responsive breakpoints are composed directly via classes in markup. At build time it scans your templates and emits only the classes you actually reference, eliminating unused CSS while enforcing consistent design tokens from a shared theme.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tailwind CSS: Styling with utility classes",
+        "url": "https://tailwindcss.com/docs/styling-with-utility-classes"
+      },
+      {
+        "kind": "official",
+        "title": "Tailwind CSS: Responsive design",
+        "url": "https://tailwindcss.com/docs/responsive-design"
+      }
+    ]
+  },
+  "learn-a-framework": {
+    "description": "Modern frontend frameworks replace manual DOM updates with declarative component trees, reactive state management, and routing. Whether you pick React, Vue, Angular, or Solid, focus on mastering component composition, unidirectional data flow, and effect lifecycles—skills that transfer cleanly across ecosystems.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Understanding client-side JavaScript frameworks",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/Introduction"
+      },
+      {
+        "kind": "official",
+        "title": "React: Quick Start",
+        "url": "https://react.dev/learn"
+      }
+    ]
+  },
+  "angular": {
+    "description": "Angular is a batteries-included TypeScript web framework maintained by Google, providing standalone components, reactive Signals for fine-grained change detection, built-in routing, HTTP client, forms, and hierarchical dependency injection. Teams adopt it for large enterprise apps that value opinionated architecture and long-term upgrade tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Angular: Essentials",
+        "url": "https://angular.dev/essentials"
+      },
+      {
+        "kind": "official",
+        "title": "Angular: Signals",
+        "url": "https://angular.dev/guide/signals"
+      }
+    ]
+  },
+  "solid-js": {
+    "description": "SolidJS uses familiar JSX syntax without a Virtual DOM, compiling templates into targeted DOM operations subscribed to fine-grained reactive signals. Component functions execute only once during setup rather than re-running on every state change, giving near-vanilla performance as long as you avoid destructuring reactive props prematurely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SolidJS: Welcome to Solid",
+        "url": "https://docs.solidjs.com/"
+      },
+      {
+        "kind": "official",
+        "title": "SolidJS: Fine-grained reactivity",
+        "url": "https://docs.solidjs.com/concepts/reactivity"
+      }
+    ]
+  },
+  "how-llms-work": {
+    "description": "Large language models generate text one token at a time from a prompt within a bounded context window, which means responses stream incrementally and can vary across identical inputs. Frontend engineers design around these traits using Server-Sent Events or ReadableStream parsers, optimistic loading states, and abort buttons.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hugging Face: How LLMs generate text",
+        "url": "https://huggingface.co/blog/how-to-generate"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Using readable streams",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_readable_streams"
+      }
+    ]
+  },
+  "prompt-engineering": {
+    "description": "Prompt engineering structures system instructions, context, few-shot examples, and output schemas so language models return reliable, machine-parseable results for UI features. Defining strict JSON schemas and separating untrusted user input from system instructions prevents malformed renders and prompt injection.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic Docs: Prompt engineering overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Prompt Engineering Guide",
+        "url": "https://www.promptingguide.ai/"
+      }
+    ]
+  },
+  "auth-strategies": {
+    "description": "Frontend authentication chooses between server-managed HttpOnly session cookies, OAuth 2.0/OIDC authorization code flow with PKCE, and short-lived access tokens kept in memory. Storing bearer tokens in localStorage exposes them to any XSS script, whereas HttpOnly SameSite cookies pair with CSRF defenses to protect browser sessions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP: Session Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "OAuth 2.0: PKCE",
+        "url": "https://oauth.net/2/pkce/"
+      }
+    ]
+  },
+  "design-systems": {
+    "description": "A design system pairs reusable, accessible UI components with shared design tokens (color, spacing, typography) and usage documentation so multiple product teams ship a cohesive interface. Tooling like Storybook lets engineers develop and visually test component states in isolation while preventing one-off CSS drift.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Storybook: What is Storybook?",
+        "url": "https://storybook.js.org/docs"
+      },
+      {
+        "kind": "official",
+        "title": "W3C: ARIA Authoring Practices Guide",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/"
+      }
+    ]
+  },
+  "lighthouse": {
+    "description": "Lighthouse is an open-source auditing tool built into Chrome DevTools and available as a CLI or CI gate that evaluates performance, accessibility, best practices, and SEO. It runs simulated throttled loads to surface render-blocking resources, oversized images, and layout shifts, complementing real-user field telemetry.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Chrome Developers: Overview of Lighthouse",
+        "url": "https://developer.chrome.com/docs/lighthouse/overview"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev: Core Web Vitals",
+        "url": "https://web.dev/articles/vitals"
+      }
+    ]
+  },
+  "cache-control": {
+    "description": "The HTTP Cache-Control header tells browsers and CDNs how long to reuse responses and when to revalidate with the origin. Frontend apps typically serve content-hashed JS and CSS with max-age=31536000, immutable while giving HTML documents no-cache or short lifetimes so users always load the latest asset manifest.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Cache-Control header",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTTP caching",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+      }
+    ]
+  },
+  "accessibility": {
+    "description": "Web accessibility ensures interfaces work with screen readers, keyboard-only navigation, zoom, and high-contrast modes. Start with semantic HTML elements, visible focus indicators, descriptive alt text, and 4.5:1 text contrast per WCAG AA, reaching for ARIA attributes only when native elements cannot express a custom widget.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Accessibility",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+      },
+      {
+        "kind": "official",
+        "title": "W3C: WCAG 2.1 Quick Reference",
+        "url": "https://www.w3.org/WAI/WCAG21/quickref/"
+      }
+    ]
+  }
+}

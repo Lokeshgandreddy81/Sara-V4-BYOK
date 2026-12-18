@@ -1,0 +1,152 @@
+{
+  "internet-web-protocols": {
+    "description": "Web applications rely on a layered stack of protocols: DNS resolves hostnames, TCP or QUIC transports packets reliably, TLS encrypts traffic, and HTTP or WebSockets structure application messages. Tracing a request across these layers lets full-stack developers separate network, certificate, proxy, and application failures quickly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: How does the Internet work?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: An overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+      }
+    ]
+  },
+  "dns-domain-names": {
+    "description": "DNS maps human-readable domain names to IP addresses through cached lookups across recursive resolvers and authoritative nameservers. Full-stack teams configure A, AAAA, and CNAME records to route traffic to CDNs or servers, TXT records for domain verification and SPF/DKIM email auth, and TTLs to control how fast DNS changes propagate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: What is a domain name?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Glossary: DNS",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/DNS"
+      }
+    ]
+  },
+  "websockets-sse": {
+    "description": "WebSockets open a persistent, full-duplex TCP channel for bidirectional real-time apps like chat or collaborative editors, whereas Server-Sent Events (SSE) stream server-to-client updates over plain HTTP with built-in automatic reconnection. Choose SSE for live notifications and LLM token streaming when the client only needs standard HTTP POSTs to send data.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: The WebSocket API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Using server-sent events",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+      }
+    ]
+  },
+  "seo-basics-meta-tags": {
+    "description": "Search engines and social link previews rely on clean document structure, unique title and meta description tags, canonical URLs to prevent duplicate indexing, Open Graph tags, robots.txt, and XML sitemaps. Server-rendered or statically generated HTML ensures crawlers see complete metadata immediately without waiting for client-side JavaScript.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Search Central: SEO Starter Guide",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: What's in the head? Metadata in HTML",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata"
+      }
+    ]
+  },
+  "eslint-prettier": {
+    "description": "ESLint statically analyzes JavaScript and TypeScript to flag real bugs—like missing React hook dependencies, unreachable code, and unsafe types—while Prettier deterministically formats whitespace, quotes, and line wrapping. Disable ESLint's stylistic rules with eslint-config-prettier so both tools run smoothly in editors and CI without conflicting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint: Getting Started",
+        "url": "https://eslint.org/docs/latest/use/getting-started"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier: Integrating with Linters",
+        "url": "https://prettier.io/docs/integrating-with-linters"
+      }
+    ]
+  },
+  "graphql-queries-mutations": {
+    "description": "GraphQL schemas expose Queries for read operations and Mutations for writes, allowing clients to request exact nested fields in a single round trip. On the server, resolvers fetch each field and batch database calls with DataLoader to avoid N+1 queries, while strict input types and query depth limits guard against abuse.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL: Queries and Mutations",
+        "url": "https://graphql.org/learn/queries/"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL: Schemas and Types",
+        "url": "https://graphql.org/learn/schema/"
+      }
+    ]
+  },
+  "websockets-grpc": {
+    "description": "When request-response REST is not enough, WebSockets provide low-latency bidirectional messaging between browsers and servers, while gRPC uses Protocol Buffers over HTTP/2 for strongly typed, high-throughput service-to-service RPCs. Many full-stack systems terminate WebSockets at the edge and use gRPC behind the gateway for internal microservices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "gRPC: Core concepts, architecture and lifecycle",
+        "url": "https://grpc.io/docs/what-is-grpc/core-concepts/"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 6455: The WebSocket Protocol",
+        "url": "https://datatracker.ietf.org/doc/html/rfc6455"
+      }
+    ]
+  },
+  "ci-cd-automation": {
+    "description": "CI/CD pipelines automatically run linting, type-checking, unit and E2E tests, container builds, and database migrations on every pull request and merge. Automating deployment with health checks and rollback triggers lets full-stack teams ship small, frequent releases instead of risky manual cutovers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Docs: Understanding GitHub Actions",
+        "url": "https://docs.github.com/en/actions/get-started/understand-github-actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler: Continuous Delivery",
+        "url": "https://martinfowler.com/bliki/ContinuousDelivery.html"
+      }
+    ]
+  },
+  "reverse-proxies-nginx-load-balancing": {
+    "description": "A reverse proxy such as Nginx sits in front of application servers to terminate TLS, compress responses, serve static files, and shield app processes from slow clients. Its upstream blocks distribute traffic across multiple backend replicas using round-robin or least-connections balancing while routing around unhealthy instances.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX: Using nginx as HTTP load balancer",
+        "url": "https://nginx.org/en/docs/http/load_balancing.html"
+      },
+      {
+        "kind": "official",
+        "title": "NGINX: Reverse Proxy module",
+        "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+      }
+    ]
+  },
+  "message-queues-rabbitmq-bullmq": {
+    "description": "Message queues decouple HTTP request latency from slow or flaky work such as sending emails, processing uploads, or calling third-party webhooks. RabbitMQ offers durable AMQP routing and exchanges for multi-service architectures, while BullMQ provides Redis-backed job queues with retries, backoff, and rate limiting for Node.js apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RabbitMQ: Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "BullMQ: Introduction",
+        "url": "https://docs.bullmq.io/"
+      }
+    ]
+  }
+}

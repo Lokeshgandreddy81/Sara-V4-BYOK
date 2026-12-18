@@ -29,7 +29,9 @@
     "check:backend-domain-boundaries": "node scripts/check-backend-domain-boundaries.mjs",
     "audit:secrets": "node scripts/audit-secrets.mjs",
     "verify:intelligent-ui": "node scripts/verify-intelligent-ui.mjs",
-    "sync:models-dev": "node scripts/sync-models-dev.mjs"
+    "sync:models-dev": "node scripts/sync-models-dev.mjs",
+    "sync:knowledge-grounding": "tsx scripts/sync-knowledge-grounding-data.ts",
+    "check:knowledge-grounding": "tsx scripts/sync-knowledge-grounding-data.ts --check"
   },
   "devDependencies": {
     "@eslint/js": "^9.21.0",

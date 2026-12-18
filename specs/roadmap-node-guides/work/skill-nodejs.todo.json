@@ -1,0 +1,646 @@
+{
+  "roadmapId": "skill-nodejs",
+  "roadmapTitle": "Node.js",
+  "nodes": [
+    {
+      "id": "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps",
+      "title": "Find the detailed version of this roadmap along with other similar roadmaps",
+      "section": "Phase 1 — Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "what-is-node-js",
+      "title": "What is Node.js?",
+      "section": "Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "javascript-roadmap",
+      "title": "JavaScript Roadmap",
+      "section": "Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "commonjs",
+      "title": "CommonJS",
+      "section": "Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "introduction-to-node-js",
+      "title": "Introduction to Node.js",
+      "section": "Phase 1 — Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "why-use-node-js",
+      "title": "Why use Node.js?",
+      "section": "Introduction to Node.js"
+    },
+    {
+      "id": "history-of-node-js",
+      "title": "History of Node.js",
+      "section": "Introduction to Node.js"
+    },
+    {
+      "id": "node-js-vs-browser",
+      "title": "Node.js vs Browser",
+      "section": "Introduction to Node.js"
+    },
+    {
+      "id": "running-node-js-code",
+      "title": "Running Node.js Code",
+      "section": "Introduction to Node.js"
+    },
+    {
+      "id": "npx",
+      "title": "npx",
+      "section": "Introduction to Node.js"
+    },
+    {
+      "id": "global-installation",
+      "title": "Global Installation",
+      "section": "Introduction to Node.js"
+    },
+    {
+      "id": "esm",
+      "title": "ESM",
+      "section": "Introduction to Node.js"
+    },
+    {
+      "id": "creating-importing",
+      "title": "Creating & Importing",
+      "section": "Introduction to Node.js"
+    },
+    {
+      "id": "global-keyword",
+      "title": "[global] keyword",
+      "section": "Introduction to Node.js"
+    },
+    {
+      "id": "modules",
+      "title": "Modules",
+      "section": "Introduction to Node.js"
+    },
+    {
+      "id": "npm",
+      "title": "npm",
+      "section": "Modules"
+    },
+    {
+      "id": "local-installation",
+      "title": "Local Installation",
+      "section": "npm"
+    },
+    {
+      "id": "semantic-versioning",
+      "title": "Semantic Versioning",
+      "section": "npm"
+    },
+    {
+      "id": "installing-packages",
+      "title": "Installing Packages",
+      "section": "npm"
+    },
+    {
+      "id": "updating-packages",
+      "title": "Updating Packages",
+      "section": "npm"
+    },
+    {
+      "id": "promises",
+      "title": "Promises",
+      "section": "npm"
+    },
+    {
+      "id": "running-scripts",
+      "title": "Running Scripts",
+      "section": "npm"
+    },
+    {
+      "id": "async-await",
+      "title": "async/await",
+      "section": "npm"
+    },
+    {
+      "id": "system-errors",
+      "title": "System Errors",
+      "section": "npm"
+    },
+    {
+      "id": "event-emitter",
+      "title": "Event Emitter",
+      "section": "npm"
+    },
+    {
+      "id": "user-specified-errors",
+      "title": "User Specified Errors",
+      "section": "npm"
+    },
+    {
+      "id": "event-loop",
+      "title": "Event Loop",
+      "section": "npm"
+    },
+    {
+      "id": "assertion-errors",
+      "title": "Assertion Errors",
+      "section": "npm"
+    },
+    {
+      "id": "error-handling",
+      "title": "Error Handling",
+      "section": "npm"
+    },
+    {
+      "id": "async-programming",
+      "title": "Async Programming",
+      "section": "Phase 2 — Async Programming"
+    },
+    {
+      "id": "npm-workspaces",
+      "title": "npm workspaces",
+      "section": "Async Programming"
+    },
+    {
+      "id": "callbacks",
+      "title": "Callbacks",
+      "section": "Async Programming"
+    },
+    {
+      "id": "creating-packages",
+      "title": "Creating Packages",
+      "section": "Async Programming"
+    },
+    {
+      "id": "settimeout",
+      "title": "setTimeout",
+      "section": "Async Programming"
+    },
+    {
+      "id": "setinterval",
+      "title": "setInterval",
+      "section": "Async Programming"
+    },
+    {
+      "id": "process-env",
+      "title": "process.env",
+      "section": "Async Programming"
+    },
+    {
+      "id": "setimmediate",
+      "title": "setImmediate",
+      "section": "Async Programming"
+    },
+    {
+      "id": "dotenv-package",
+      "title": "dotenv package",
+      "section": "Async Programming"
+    },
+    {
+      "id": "process-nexttick",
+      "title": "process.nextTick",
+      "section": "Async Programming"
+    },
+    {
+      "id": "javascript-errors",
+      "title": "JavaScript Errors",
+      "section": "Async Programming"
+    },
+    {
+      "id": "types-of-errors",
+      "title": "Types of Errors",
+      "section": "Async Programming"
+    },
+    {
+      "id": "uncaught-exceptions",
+      "title": "Uncaught Exceptions",
+      "section": "Async Programming"
+    },
+    {
+      "id": "handling-async-errors",
+      "title": "Handling Async Errors",
+      "section": "Async Programming"
+    },
+    {
+      "id": "callstack-stack-trace",
+      "title": "Callstack / Stack Trace",
+      "section": "Async Programming"
+    },
+    {
+      "id": "dirname",
+      "title": "__dirname",
+      "section": "Async Programming"
+    },
+    {
+      "id": "command-line-apps",
+      "title": "Command Line Apps",
+      "section": "Phase 2 — Async Programming"
+    },
+    {
+      "id": "environment-variables",
+      "title": "Environment Variables",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "writing-async-code",
+      "title": "Writing Async Code",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "process-stdin",
+      "title": "process.stdin",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "exitting-exit-codes",
+      "title": "Exitting / Exit Codes",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "inquirer-package",
+      "title": "Inquirer Package",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "prompts-package",
+      "title": "prompts package",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "taking-input",
+      "title": "Taking Input",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "stdout-stderr",
+      "title": "stdout / stderr",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "chalk-package",
+      "title": "chalk package",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "using-debugger",
+      "title": "Using Debugger",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "filename",
+      "title": "__filename",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "process-cwd",
+      "title": "process.cwd()",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "path-module",
+      "title": "path module",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "fs-module",
+      "title": "fs module",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "glob",
+      "title": "glob",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "globby",
+      "title": "globby",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "jsonwebtoken",
+      "title": "jsonwebtoken",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "fs-extra",
+      "title": "fs-extra",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "chokidar",
+      "title": "chokidar",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "passport-js",
+      "title": "passport.js",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "opensource-packages",
+      "title": "Opensource Packages",
+      "section": "Command Line Apps"
+    },
+    {
+      "id": "working-with-files",
+      "title": "Working with Files",
+      "section": "Phase 2 — Async Programming"
+    },
+    {
+      "id": "building-consuming-apis",
+      "title": "Building & Consuming APIs",
+      "section": "Phase 2 — Async Programming"
+    },
+    {
+      "id": "figlet-package",
+      "title": "figlet package",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "cli-progress",
+      "title": "cli-progress",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "printing-output",
+      "title": "Printing Output",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "process-argv",
+      "title": "process.argv",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "commander",
+      "title": "commander",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "command-line-args",
+      "title": "Command line args",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "authentication",
+      "title": "Authentication",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "http-module",
+      "title": "http module",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "express-js",
+      "title": "Express.js",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "axios",
+      "title": "axios",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "ky",
+      "title": "ky",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "fastify",
+      "title": "fastify",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "watch",
+      "title": "--watch",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "nestjs",
+      "title": "NestJS",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "fetch",
+      "title": "fetch",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "nodemon",
+      "title": "nodemon",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "hono",
+      "title": "Hono",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "got-package",
+      "title": "got package",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "ejs",
+      "title": "ejs",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "frameworks",
+      "title": "Frameworks",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "making-api-calls",
+      "title": "Making API Calls",
+      "section": "Building & Consuming APIs"
+    },
+    {
+      "id": "monitor-changes-dev",
+      "title": "Monitor Changes (Dev)",
+      "section": "Phase 2 — Async Programming"
+    },
+    {
+      "id": "mongoose",
+      "title": "Mongoose",
+      "section": "Monitor Changes (Dev)"
+    },
+    {
+      "id": "prisma",
+      "title": "Prisma",
+      "section": "Monitor Changes (Dev)"
+    },
+    {
+      "id": "pug",
+      "title": "pug",
+      "section": "Monitor Changes (Dev)"
+    },
+    {
+      "id": "vitest",
+      "title": "Vitest",
+      "section": "Monitor Changes (Dev)"
+    },
+    {
+      "id": "jest",
+      "title": "Jest",
+      "section": "Monitor Changes (Dev)"
+    },
+    {
+      "id": "marko",
+      "title": "marko",
+      "section": "Monitor Changes (Dev)"
+    },
+    {
+      "id": "template-engines",
+      "title": "Template Engines",
+      "section": "Phase 3 — Template Engines"
+    },
+    {
+      "id": "native-drivers",
+      "title": "Native Drivers",
+      "section": "Template Engines"
+    },
+    {
+      "id": "nosql-dbs",
+      "title": "NoSQL DBs",
+      "section": "Template Engines"
+    },
+    {
+      "id": "pm2",
+      "title": "pm2",
+      "section": "Template Engines"
+    },
+    {
+      "id": "node-test",
+      "title": "node:test",
+      "section": "Template Engines"
+    },
+    {
+      "id": "cypress",
+      "title": "Cypress",
+      "section": "Template Engines"
+    },
+    {
+      "id": "playwright",
+      "title": "Playwright",
+      "section": "Template Engines"
+    },
+    {
+      "id": "working-with-databases",
+      "title": "Working with Databases",
+      "section": "Phase 3 — Template Engines"
+    },
+    {
+      "id": "drizzle",
+      "title": "Drizzle",
+      "section": "Working with Databases"
+    },
+    {
+      "id": "typeorm",
+      "title": "TypeORM",
+      "section": "Working with Databases"
+    },
+    {
+      "id": "knex",
+      "title": "Knex",
+      "section": "Working with Databases"
+    },
+    {
+      "id": "winston",
+      "title": "Winston",
+      "section": "Working with Databases"
+    },
+    {
+      "id": "morgan",
+      "title": "Morgan",
+      "section": "Working with Databases"
+    },
+    {
+      "id": "testing",
+      "title": "Testing",
+      "section": "Working with Databases"
+    },
+    {
+      "id": "logging",
+      "title": "Logging",
+      "section": "Testing"
+    },
+    {
+      "id": "sequelize",
+      "title": "Sequelize",
+      "section": "Logging"
+    },
+    {
+      "id": "keep-app-running",
+      "title": "Keep app Running",
+      "section": "Logging"
+    },
+    {
+      "id": "garbage-collection",
+      "title": "Garbage Collection",
+      "section": "Logging"
+    },
+    {
+      "id": "threads",
+      "title": "Threads",
+      "section": "Keep app Running"
+    },
+    {
+      "id": "child-process",
+      "title": "Child Process",
+      "section": "Threads"
+    },
+    {
+      "id": "relational",
+      "title": "Relational",
+      "section": "Threads"
+    },
+    {
+      "id": "cluster",
+      "title": "Cluster",
+      "section": "Threads"
+    },
+    {
+      "id": "worker-threads",
+      "title": "Worker Threads",
+      "section": "Threads"
+    },
+    {
+      "id": "memory-leaks",
+      "title": "Memory Leaks",
+      "section": "Threads"
+    },
+    {
+      "id": "node-inspect",
+      "title": "node --inspect",
+      "section": "Threads"
+    },
+    {
+      "id": "using-apm",
+      "title": "Using APM",
+      "section": "Threads"
+    },
+    {
+      "id": "streams",
+      "title": "Streams",
+      "section": "Threads"
+    },
+    {
+      "id": "debugging",
+      "title": "Debugging",
+      "section": "Streams"
+    },
+    {
+      "id": "continue-learning-with-following-roadmap",
+      "title": "Continue learning with following roadmap",
+      "section": "Debugging"
+    },
+    {
+      "id": "visit-backend-roadmap",
+      "title": "Visit Backend Roadmap",
+      "section": "Debugging"
+    },
+    {
+      "id": "common-built-in-modules",
+      "title": "Common Built-in Modules",
+      "section": "Debugging"
+    }
+  ]
+}

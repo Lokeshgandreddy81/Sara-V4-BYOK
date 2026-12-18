@@ -1,0 +1,921 @@
+{
+  "roadmapId": "skill-c-programming",
+  "roadmapTitle": "C Programming",
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "getting-started",
+      "title": "Getting Started",
+      "section": "Introduction"
+    },
+    {
+      "id": "installing-c-gcc-clang",
+      "title": "Installing C (GCC / Clang)",
+      "section": "Introduction"
+    },
+    {
+      "id": "running-your-first-program",
+      "title": "Running your First Program",
+      "section": "Introduction"
+    },
+    {
+      "id": "why-learn-c",
+      "title": "Why Learn C?",
+      "section": "Introduction"
+    },
+    {
+      "id": "applications",
+      "title": "Applications",
+      "section": "Introduction"
+    },
+    {
+      "id": "c-vs-assembly",
+      "title": "C vs Assembly",
+      "section": "Introduction"
+    },
+    {
+      "id": "c-vs-c",
+      "title": "C vs C++",
+      "section": "Introduction"
+    },
+    {
+      "id": "setting-up",
+      "title": "Setting up",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "code-editors-ides",
+      "title": "Code Editors / IDEs",
+      "section": "Setting up"
+    },
+    {
+      "id": "vscode",
+      "title": "VSCode",
+      "section": "Setting up"
+    },
+    {
+      "id": "vim-nvim",
+      "title": "vim / nvim",
+      "section": "Setting up"
+    },
+    {
+      "id": "clion",
+      "title": "CLion",
+      "section": "Setting up"
+    },
+    {
+      "id": "compilers",
+      "title": "Compilers",
+      "section": "Setting up"
+    },
+    {
+      "id": "gcc-clang",
+      "title": "GCC / Clang",
+      "section": "Setting up"
+    },
+    {
+      "id": "tinycc",
+      "title": "TinyCC",
+      "section": "Setting up"
+    },
+    {
+      "id": "msvc",
+      "title": "MSVC",
+      "section": "Setting up"
+    },
+    {
+      "id": "variables",
+      "title": "Variables",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "basic-types",
+      "title": "Basic Types",
+      "section": "Variables"
+    },
+    {
+      "id": "integers-int-short-long",
+      "title": "integers (int, short, long)",
+      "section": "Variables"
+    },
+    {
+      "id": "float",
+      "title": "float",
+      "section": "Variables"
+    },
+    {
+      "id": "double",
+      "title": "double",
+      "section": "Variables"
+    },
+    {
+      "id": "char",
+      "title": "char",
+      "section": "Variables"
+    },
+    {
+      "id": "booleans-stdbool-h",
+      "title": "booleans (stdbool.h)",
+      "section": "Variables"
+    },
+    {
+      "id": "variable-lifecycle",
+      "title": "Variable Lifecycle",
+      "section": "Variables"
+    },
+    {
+      "id": "declaration-vs-definition",
+      "title": "Declaration vs Definition",
+      "section": "Variables"
+    },
+    {
+      "id": "initialization",
+      "title": "Initialization",
+      "section": "Variables"
+    },
+    {
+      "id": "printing-variables-printf-scanf",
+      "title": "Printing Variables (printf / scanf)",
+      "section": "Variables"
+    },
+    {
+      "id": "data-types",
+      "title": "Data Types",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "width-representation",
+      "title": "Width & Representation",
+      "section": "Data Types"
+    },
+    {
+      "id": "fixed-width-integers-stdint-h",
+      "title": "Fixed-width integers (stdint.h)",
+      "section": "Data Types"
+    },
+    {
+      "id": "extended-types-size-t-ptrdiff-t",
+      "title": "Extended Types (size_t, ptrdiff_t)",
+      "section": "Data Types"
+    },
+    {
+      "id": "type-qualifiers",
+      "title": "Type Qualifiers",
+      "section": "Data Types"
+    },
+    {
+      "id": "const",
+      "title": "const",
+      "section": "Data Types"
+    },
+    {
+      "id": "volatile",
+      "title": "volatile",
+      "section": "Data Types"
+    },
+    {
+      "id": "restrict",
+      "title": "restrict",
+      "section": "Data Types"
+    },
+    {
+      "id": "atomic",
+      "title": "_Atomic",
+      "section": "Data Types"
+    },
+    {
+      "id": "type-conversion",
+      "title": "Type Conversion",
+      "section": "Data Types"
+    },
+    {
+      "id": "implicit-type-conversion",
+      "title": "Implicit Type Conversion",
+      "section": "Data Types"
+    },
+    {
+      "id": "explicit-casting",
+      "title": "Explicit Casting",
+      "section": "Data Types"
+    },
+    {
+      "id": "operators",
+      "title": "Operators",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "operator-categories",
+      "title": "Operator Categories",
+      "section": "Operators"
+    },
+    {
+      "id": "arithmetic",
+      "title": "Arithmetic (+, -, *, /, %)",
+      "section": "Operators"
+    },
+    {
+      "id": "comparison",
+      "title": "Comparison (==, !=, <, >)",
+      "section": "Operators"
+    },
+    {
+      "id": "logical",
+      "title": "Logical (&&, ||, !)",
+      "section": "Operators"
+    },
+    {
+      "id": "bitwise",
+      "title": "Bitwise (&, |, ^, ~, <<, >>)",
+      "section": "Operators"
+    },
+    {
+      "id": "ternary",
+      "title": "Ternary (? :)",
+      "section": "Operators"
+    },
+    {
+      "id": "control-flow",
+      "title": "Control Flow",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "conditionals-branching",
+      "title": "Conditionals & Branching",
+      "section": "Control Flow"
+    },
+    {
+      "id": "if-else-switch",
+      "title": "if else / switch",
+      "section": "Control Flow"
+    },
+    {
+      "id": "for-while-do-while-loops",
+      "title": "for / while / do while loops",
+      "section": "Control Flow"
+    },
+    {
+      "id": "break-continue",
+      "title": "break / continue",
+      "section": "Control Flow"
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "function-primitives",
+      "title": "Function Primitives",
+      "section": "Functions"
+    },
+    {
+      "id": "main-function",
+      "title": "main Function",
+      "section": "Functions"
+    },
+    {
+      "id": "recursive-functions",
+      "title": "Recursive Functions",
+      "section": "Functions"
+    },
+    {
+      "id": "variable-scopes",
+      "title": "Variable Scopes",
+      "section": "Functions"
+    },
+    {
+      "id": "variadic-functions-stdarg-h",
+      "title": "Variadic Functions (stdarg.h)",
+      "section": "Functions"
+    },
+    {
+      "id": "command-line-arguments-argc-argv",
+      "title": "Command-Line Arguments (argc, argv)",
+      "section": "Functions"
+    },
+    {
+      "id": "pointers-memory",
+      "title": "Pointers & Memory",
+      "section": "Core C"
+    },
+    {
+      "id": "pointer-mechanics",
+      "title": "Pointer Mechanics",
+      "section": "Pointers & Memory"
+    },
+    {
+      "id": "pointer-basics-syntax",
+      "title": "Pointer Basics & Syntax (&, *)",
+      "section": "Pointers & Memory"
+    },
+    {
+      "id": "null-pointers-null",
+      "title": "Null Pointers (NULL)",
+      "section": "Pointers & Memory"
+    },
+    {
+      "id": "void-pointers-void",
+      "title": "void Pointers (void*)",
+      "section": "Pointers & Memory"
+    },
+    {
+      "id": "pointer-arithmetic",
+      "title": "Pointer Arithmetic",
+      "section": "Pointers & Memory"
+    },
+    {
+      "id": "memory",
+      "title": "Memory",
+      "section": "Pointers & Memory"
+    },
+    {
+      "id": "memory-model",
+      "title": "Memory Model",
+      "section": "Pointers & Memory"
+    },
+    {
+      "id": "stack-vs-heap",
+      "title": "Stack vs Heap",
+      "section": "Pointers & Memory"
+    },
+    {
+      "id": "lifetime-of-objects",
+      "title": "Lifetime of Objects",
+      "section": "Pointers & Memory"
+    },
+    {
+      "id": "arrays",
+      "title": "Arrays",
+      "section": "Core C"
+    },
+    {
+      "id": "array-fundamentals",
+      "title": "Array Fundamentals",
+      "section": "Arrays"
+    },
+    {
+      "id": "single-multi-dimensional-arrays",
+      "title": "Single & Multi-dimensional Arrays",
+      "section": "Arrays"
+    },
+    {
+      "id": "array-decay-to-pointer",
+      "title": "Array Decay to Pointer",
+      "section": "Arrays"
+    },
+    {
+      "id": "memory-layout-bounds",
+      "title": "Memory Layout & Bounds",
+      "section": "Arrays"
+    },
+    {
+      "id": "strings",
+      "title": "Strings",
+      "section": "Core C"
+    },
+    {
+      "id": "c-strings",
+      "title": "C Strings",
+      "section": "Strings"
+    },
+    {
+      "id": "null-terminated-char-arrays-0",
+      "title": "Null-terminated char Arrays (\\0)",
+      "section": "Strings"
+    },
+    {
+      "id": "string-h-utilities-strlen-strcpy-strcmp",
+      "title": "string.h Utilities (strlen, strcpy, strcmp)",
+      "section": "Strings"
+    },
+    {
+      "id": "buffer-safety-strncpy-snprintf",
+      "title": "Buffer Safety (strncpy, snprintf)",
+      "section": "Strings"
+    },
+    {
+      "id": "user-defined-types",
+      "title": "User-Defined Types",
+      "section": "Core C"
+    },
+    {
+      "id": "compound-types",
+      "title": "Compound Types",
+      "section": "User-Defined Types"
+    },
+    {
+      "id": "structs",
+      "title": "Structs",
+      "section": "User-Defined Types"
+    },
+    {
+      "id": "typedef",
+      "title": "Typedef",
+      "section": "User-Defined Types"
+    },
+    {
+      "id": "unions",
+      "title": "Unions",
+      "section": "User-Defined Types"
+    },
+    {
+      "id": "enums",
+      "title": "Enums",
+      "section": "User-Defined Types"
+    },
+    {
+      "id": "common-data-structures",
+      "title": "Common Data Structures",
+      "section": "Core C"
+    },
+    {
+      "id": "data-structures",
+      "title": "Data Structures",
+      "section": "Common Data Structures"
+    },
+    {
+      "id": "dynamic-arrays",
+      "title": "Dynamic Arrays",
+      "section": "Common Data Structures"
+    },
+    {
+      "id": "linked-lists-singly-doubly",
+      "title": "Linked Lists (Singly & Doubly)",
+      "section": "Common Data Structures"
+    },
+    {
+      "id": "ring-buffers-fifo-queues",
+      "title": "Ring Buffers / FIFO Queues",
+      "section": "Common Data Structures"
+    },
+    {
+      "id": "hash-maps",
+      "title": "Hash Maps",
+      "section": "Common Data Structures"
+    },
+    {
+      "id": "dynamic-allocation",
+      "title": "Dynamic Allocation",
+      "section": "Common Data Structures"
+    },
+    {
+      "id": "malloc",
+      "title": "malloc",
+      "section": "Common Data Structures"
+    },
+    {
+      "id": "calloc",
+      "title": "calloc",
+      "section": "Common Data Structures"
+    },
+    {
+      "id": "realloc",
+      "title": "realloc",
+      "section": "Common Data Structures"
+    },
+    {
+      "id": "free",
+      "title": "free",
+      "section": "Common Data Structures"
+    },
+    {
+      "id": "memory-pitfalls",
+      "title": "Memory Pitfalls",
+      "section": "Common Data Structures"
+    },
+    {
+      "id": "memory-leakage",
+      "title": "Memory Leakage",
+      "section": "Common Data Structures"
+    },
+    {
+      "id": "dangling-pointers",
+      "title": "Dangling Pointers",
+      "section": "Common Data Structures"
+    },
+    {
+      "id": "structuring-codebase",
+      "title": "Structuring Codebase",
+      "section": "Core C"
+    },
+    {
+      "id": "modularity-scope",
+      "title": "Modularity & Scope",
+      "section": "Structuring Codebase"
+    },
+    {
+      "id": "header-files-h-c-separation",
+      "title": "Header Files (.h / .c separation)",
+      "section": "Structuring Codebase"
+    },
+    {
+      "id": "linkage-internal-vs-external",
+      "title": "Linkage (Internal vs External)",
+      "section": "Structuring Codebase"
+    },
+    {
+      "id": "static-keyword",
+      "title": "static Keyword",
+      "section": "Structuring Codebase"
+    },
+    {
+      "id": "extern-keyword",
+      "title": "extern Keyword",
+      "section": "Structuring Codebase"
+    },
+    {
+      "id": "safety-pitfalls",
+      "title": "Safety & Pitfalls",
+      "section": "Structuring Codebase"
+    },
+    {
+      "id": "undefined-behavior-ub",
+      "title": "Undefined Behavior (UB)",
+      "section": "Structuring Codebase"
+    },
+    {
+      "id": "buffer-overflow",
+      "title": "Buffer Overflow",
+      "section": "Structuring Codebase"
+    },
+    {
+      "id": "error-handling",
+      "title": "Error Handling",
+      "section": "Core C"
+    },
+    {
+      "id": "error-strategies",
+      "title": "Error Strategies",
+      "section": "Error Handling"
+    },
+    {
+      "id": "errno-strerror",
+      "title": "errno & strerror",
+      "section": "Error Handling"
+    },
+    {
+      "id": "exit-codes-exit-success-exit-failure",
+      "title": "Exit Codes (EXIT_SUCCESS, EXIT_FAILURE)",
+      "section": "Error Handling"
+    },
+    {
+      "id": "setjmp-longjmp",
+      "title": "setjmp / longjmp",
+      "section": "Error Handling"
+    },
+    {
+      "id": "file-i-o",
+      "title": "File I/O",
+      "section": "Core C"
+    },
+    {
+      "id": "i-o-operations",
+      "title": "I/O Operations",
+      "section": "File I/O"
+    },
+    {
+      "id": "streams-stdin-stdout-stderr",
+      "title": "Streams (stdin, stdout, stderr)",
+      "section": "File I/O"
+    },
+    {
+      "id": "file-pointers-file-fopen-fclose",
+      "title": "File Pointers (FILE*, fopen, fclose)",
+      "section": "File I/O"
+    },
+    {
+      "id": "binary-vs-text-mode-fread-fwrite",
+      "title": "Binary vs Text Mode (fread, fwrite)",
+      "section": "File I/O"
+    },
+    {
+      "id": "standard-library",
+      "title": "Standard Library",
+      "section": "Core C"
+    },
+    {
+      "id": "c-standard-library-libc",
+      "title": "C Standard Library (libc)",
+      "section": "Standard Library"
+    },
+    {
+      "id": "input-output-stdio-h",
+      "title": "Input / Output (stdio.h)",
+      "section": "Standard Library"
+    },
+    {
+      "id": "data-utilities-stdlib-h",
+      "title": "Data Utilities (stdlib.h)",
+      "section": "Standard Library"
+    },
+    {
+      "id": "text-processing-string-h-ctype-h",
+      "title": "Text Processing (string.h, ctype.h)",
+      "section": "Standard Library"
+    },
+    {
+      "id": "math-time-math-h-time-h",
+      "title": "Math & Time (math.h, time.h)",
+      "section": "Standard Library"
+    },
+    {
+      "id": "diagnostics-limits-assert-h-limits-h",
+      "title": "Diagnostics & Limits (assert.h, limits.h)",
+      "section": "Standard Library"
+    },
+    {
+      "id": "os-signal-interfaces-signal-h",
+      "title": "OS & Signal Interfaces (signal.h)",
+      "section": "Standard Library"
+    },
+    {
+      "id": "build-compilation",
+      "title": "Build & Compilation",
+      "section": "Core C"
+    },
+    {
+      "id": "preprocessors",
+      "title": "Preprocessors",
+      "section": "Build & Compilation"
+    },
+    {
+      "id": "macros-define-undef",
+      "title": "Macros (#define, #undef)",
+      "section": "Build & Compilation"
+    },
+    {
+      "id": "conditional-compilation-ifdef-ifndef",
+      "title": "Conditional Compilation (#ifdef, #ifndef)",
+      "section": "Build & Compilation"
+    },
+    {
+      "id": "predefined-macros-file-line",
+      "title": "Predefined Macros (__FILE__, __LINE__)",
+      "section": "Build & Compilation"
+    },
+    {
+      "id": "compiler-stages",
+      "title": "Compiler Stages",
+      "section": "Build & Compilation"
+    },
+    {
+      "id": "optimization-levels-o0-o2-o3",
+      "title": "Optimization Levels (-O0, -O2, -O3)",
+      "section": "Build & Compilation"
+    },
+    {
+      "id": "symbol-tables-stripping",
+      "title": "Symbol Tables & Stripping",
+      "section": "Build & Compilation"
+    },
+    {
+      "id": "debugging",
+      "title": "Debugging",
+      "section": "Core C"
+    },
+    {
+      "id": "debuggers",
+      "title": "Debuggers",
+      "section": "Debugging"
+    },
+    {
+      "id": "gdb",
+      "title": "GDB",
+      "section": "Debugging"
+    },
+    {
+      "id": "lldb",
+      "title": "LLDB",
+      "section": "Debugging"
+    },
+    {
+      "id": "windbg",
+      "title": "WinDbg",
+      "section": "Debugging"
+    },
+    {
+      "id": "sanitizers-profilers",
+      "title": "Sanitizers & Profilers",
+      "section": "Debugging"
+    },
+    {
+      "id": "valgrind-memcheck",
+      "title": "Valgrind (Memcheck)",
+      "section": "Debugging"
+    },
+    {
+      "id": "strace",
+      "title": "strace",
+      "section": "Debugging"
+    },
+    {
+      "id": "asan-lsan-address-leak-sanitizers",
+      "title": "ASan & LSan (Address / Leak Sanitizers)",
+      "section": "Debugging"
+    },
+    {
+      "id": "testing",
+      "title": "Testing",
+      "section": "Core C"
+    },
+    {
+      "id": "unit-testing-frameworks",
+      "title": "Unit Testing Frameworks",
+      "section": "Testing"
+    },
+    {
+      "id": "assert-h",
+      "title": "assert.h",
+      "section": "Testing"
+    },
+    {
+      "id": "unity",
+      "title": "Unity",
+      "section": "Testing"
+    },
+    {
+      "id": "cmocka",
+      "title": "CMocka",
+      "section": "Testing"
+    },
+    {
+      "id": "check",
+      "title": "Check",
+      "section": "Testing"
+    },
+    {
+      "id": "idioms-design-patterns",
+      "title": "Idioms & Design Patterns",
+      "section": "Advanced C"
+    },
+    {
+      "id": "linking-abi",
+      "title": "Linking & ABI",
+      "section": "Idioms & Design Patterns"
+    },
+    {
+      "id": "linking-static-vs-dynamic-a-so-dll",
+      "title": "Linking (Static vs Dynamic, .a / .so / .dll)",
+      "section": "Idioms & Design Patterns"
+    },
+    {
+      "id": "application-binary-interface-abi",
+      "title": "Application Binary Interface (ABI)",
+      "section": "Idioms & Design Patterns"
+    },
+    {
+      "id": "build-systems",
+      "title": "Build Systems",
+      "section": "Idioms & Design Patterns"
+    },
+    {
+      "id": "gnu-make",
+      "title": "GNU Make",
+      "section": "Idioms & Design Patterns"
+    },
+    {
+      "id": "cmake",
+      "title": "CMake",
+      "section": "Idioms & Design Patterns"
+    },
+    {
+      "id": "ninja",
+      "title": "Ninja",
+      "section": "Idioms & Design Patterns"
+    },
+    {
+      "id": "meson",
+      "title": "Meson",
+      "section": "Idioms & Design Patterns"
+    },
+    {
+      "id": "c-idioms-patterns",
+      "title": "C Idioms & Patterns",
+      "section": "Idioms & Design Patterns"
+    },
+    {
+      "id": "function-pointers-callbacks",
+      "title": "Function pointers & Callbacks",
+      "section": "Idioms & Design Patterns"
+    },
+    {
+      "id": "opaque-pointers-encapsulation",
+      "title": "Opaque Pointers (Encapsulation)",
+      "section": "Idioms & Design Patterns"
+    },
+    {
+      "id": "object-oriented-c-vtables-struct-embedding",
+      "title": "Object-Oriented C (Vtables & Struct Embedding)",
+      "section": "Idioms & Design Patterns"
+    },
+    {
+      "id": "raii-simulated-cleanup-attribute-cleanup",
+      "title": "RAII-Simulated Cleanup (__attribute__((cleanup)))",
+      "section": "Idioms & Design Patterns"
+    },
+    {
+      "id": "concurrency",
+      "title": "Concurrency",
+      "section": "Advanced C"
+    },
+    {
+      "id": "package-managers",
+      "title": "Package Managers",
+      "section": "Concurrency"
+    },
+    {
+      "id": "vcpkg",
+      "title": "vcpkg",
+      "section": "Concurrency"
+    },
+    {
+      "id": "conan",
+      "title": "Conan",
+      "section": "Concurrency"
+    },
+    {
+      "id": "threading-synchronization",
+      "title": "Threading & Synchronization",
+      "section": "Concurrency"
+    },
+    {
+      "id": "posix-threads-pthread-create-pthread-join",
+      "title": "POSIX Threads (pthread_create, pthread_join)",
+      "section": "Concurrency"
+    },
+    {
+      "id": "mutexes-condition-variables",
+      "title": "Mutexes & Condition Variables",
+      "section": "Concurrency"
+    },
+    {
+      "id": "inter-process-communication-ipc",
+      "title": "Inter-Process Communication (IPC)",
+      "section": "Concurrency"
+    },
+    {
+      "id": "process-management",
+      "title": "Process Management",
+      "section": "Advanced C"
+    },
+    {
+      "id": "posix-system-calls",
+      "title": "POSIX System Calls",
+      "section": "Process Management"
+    },
+    {
+      "id": "fork-exec-waitpid",
+      "title": "fork / exec / waitpid",
+      "section": "Process Management"
+    },
+    {
+      "id": "signals-signal-handling",
+      "title": "Signals & Signal Handling",
+      "section": "Process Management"
+    },
+    {
+      "id": "unix-domain-sockets-pipes",
+      "title": "UNIX Domain Sockets & Pipes",
+      "section": "Process Management"
+    },
+    {
+      "id": "c-standards",
+      "title": "C Standards",
+      "section": "Advanced C"
+    },
+    {
+      "id": "language-evolution",
+      "title": "Language Evolution",
+      "section": "C Standards"
+    },
+    {
+      "id": "c89-c90-ansi-c",
+      "title": "C89 / C90 (ANSI C)",
+      "section": "C Standards"
+    },
+    {
+      "id": "c99-vlas-inline-stdint-h",
+      "title": "C99 (VLAs, inline, stdint.h)",
+      "section": "C Standards"
+    },
+    {
+      "id": "c11-threads-generics-static-assert",
+      "title": "C11 (Threads, generics, _Static_assert)",
+      "section": "C Standards"
+    },
+    {
+      "id": "c17-bug-fixes-clarifications",
+      "title": "C17 (Bug fixes & clarifications)",
+      "section": "C Standards"
+    },
+    {
+      "id": "c23-constexpr-typeof-auto-nullptr",
+      "title": "C23 (constexpr, typeof, auto, nullptr)",
+      "section": "C Standards"
+    }
+  ]
+}

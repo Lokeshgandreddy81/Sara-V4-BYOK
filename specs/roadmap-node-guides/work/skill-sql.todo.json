@@ -1,0 +1,16 @@
+{
+  "roadmapId": "skill-sql",
+  "roadmapTitle": "SQL",
+  "nodes": [
+    {
+      "id": "ordering-pagination",
+      "title": "Ordering & Pagination",
+      "section": "Sorting, Paging & Uniqueness"
+    },
+    {
+      "id": "rollup-and-cube",
+      "title": "ROLLUP and CUBE",
+      "section": "Aggregate Functions & Grouping"
+    }
+  ]
+}

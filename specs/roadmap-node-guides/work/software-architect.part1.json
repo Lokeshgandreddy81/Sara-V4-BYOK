@@ -1,0 +1,687 @@
+{
+  "understand-the-basics": {
+    "description": "Foundational software architecture clarifies how high-level structural decisions shape scalability, reliability, security, and team velocity over years of system evolution. Distinguishing architectural boundaries from local implementation details lets engineers invest rigor where reversing choices later is most expensive.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Software Architecture Guide - Martin Fowler",
+        "url": "https://martinfowler.com/architecture/"
+      }
+    ]
+  },
+  "what-is-software-architecture": {
+    "description": "Software architecture defines the fundamental structure of a system: its major deployable components, their communication contracts, data ownership boundaries, and the quality attributes—such as availability, latency, and modifiability—they must satisfy. It focuses on the design decisions that are costly to change once code is in production.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Software Architecture Guide - Martin Fowler",
+        "url": "https://martinfowler.com/architecture/"
+      }
+    ]
+  },
+  "what-is-a-software-architect": {
+    "description": "A software architect bridges business strategy and engineering execution by evaluating technical trade-offs, defining cross-team standards, guiding system decomposition, and mitigating operational risk. Effective architects stay close to production code and metrics rather than issuing disconnected ivory-tower diagrams.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Software Architecture Guide - Martin Fowler",
+        "url": "https://martinfowler.com/architecture/"
+      }
+    ]
+  },
+  "levels-of-architecture": {
+    "description": "Architecture operates across nested scopes—from application architecture inside a single product, through solution architecture spanning multiple integrated services for a business problem, up to enterprise architecture aligning technology portfolios across the entire organization. Clarifying which level a decision belongs to prevents over-engineering local changes or under-governing shared platforms.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The TOGAF Standard - The Open Group",
+        "url": "https://www.opengroup.org/togaf"
+      }
+    ]
+  },
+  "application-architecture": {
+    "description": "Application architecture focuses on the internal structure of a single software product or service—its module boundaries, layering, data access patterns, API contracts, and runtime dependencies. Strong application architecture keeps business logic decoupled from frameworks so teams can test, evolve, and deploy features safely.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The C4 Model for Visualizing Software Architecture",
+        "url": "https://c4model.com/"
+      }
+    ]
+  },
+  "solution-architecture": {
+    "description": "Solution architecture translates a specific business initiative into an end-to-end technical blueprint spanning existing applications, cloud infrastructure, third-party SaaS integrations, security controls, and cost estimates. Solution architects align product stakeholders and delivery teams around a feasible, verifiable path to launch.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://aws.amazon.com/architecture/well-architected/"
+      }
+    ]
+  },
+  "enterprise-architecture": {
+    "description": "Enterprise architecture aligns an organization's long-term business capabilities, data governance, compliance posture, and technology portfolio across dozens of teams and legacy estates. Frameworks like TOGAF guide portfolio rationalization, shared platform standards, and multi-year modernization roadmaps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The TOGAF Standard - The Open Group",
+        "url": "https://www.opengroup.org/togaf"
+      }
+    ]
+  },
+  "software-architecture": {
+    "description": "Approaching software architecture systematically means balancing competing non-functional requirements—throughput, consistency, cost, security, and maintainability—because no design optimizes every attribute simultaneously. Architects make those trade-offs explicit so stakeholders know what each design gains and what it sacrifices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://aws.amazon.com/architecture/well-architected/"
+      }
+    ]
+  },
+  "describes-how-an-application-is-built-including-its-components-how-they-interact-with-each-other-environment-in-which-they-operate-and-so-on": {
+    "description": "An architectural description captures three essentials together: the static decomposition into components or containers, the runtime protocols and data flows connecting them, and the deployment environment—cloud regions, networks, and identity boundaries—where the system operates. Viewing all three together exposes hidden coupling and failure modes early.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The C4 Model for Visualizing Software Architecture",
+        "url": "https://c4model.com/"
+      }
+    ]
+  },
+  "software-architect": {
+    "description": "Practicing as a software architect demands combining broad technical depth across storage, networking, and security with strong facilitation and written communication. Rather than owning every line of code, the architect multiplies team effectiveness by removing ambiguity, surfacing edge cases, and keeping systems evolvable.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Software Architecture Guide - Martin Fowler",
+        "url": "https://martinfowler.com/architecture/"
+      }
+    ]
+  },
+  "a-software-expert-who-makes-high-level-software-design-choices-including-technical-standards-tools-design-principles-platforms-to-be-used-etc": {
+    "description": "High-level design ownership covers selecting core platforms, language ecosystems, integration protocols, security baselines, and architectural principles that outlive individual sprints. Grounding these choices in Architecture Decision Records (ADRs) and concrete prototypes ensures standards earn team buy-in instead of creating bureaucracy.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Architectural Decision Records (ADRs)",
+        "url": "https://adr.github.io/"
+      }
+    ]
+  },
+  "responsibilities": {
+    "description": "A software architect's day-to-day responsibilities span eliciting non-functional requirements, steering platform and design choices, authoring concise architecture records, coaching engineers, and auditing production resilience. Balancing strategic roadmap work with hands-on delivery feedback keeps architectural guidance grounded in reality.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://aws.amazon.com/architecture/well-architected/"
+      }
+    ]
+  },
+  "tech-decisions": {
+    "description": "Evaluating databases, messaging brokers, cloud services, and frameworks requires weighing operational maturity, team familiarity, licensing, total cost of ownership, and exit paths—not just benchmark peaks. Documenting rejected alternatives alongside chosen options prevents teams from relitigating settled debates months later.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Architectural Decision Records (ADRs)",
+        "url": "https://adr.github.io/"
+      }
+    ]
+  },
+  "design-architecture-decisions": {
+    "description": "Architecture decisions determine service boundaries, consistency guarantees, failure isolation, and data partitioning where mistakes compound over time. Capturing each decision's context, constraints, and consequences in versioned ADRs builds an auditable institutional memory alongside the codebase.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ADR Templates",
+        "url": "https://adr.github.io/adr-templates/"
+      }
+    ]
+  },
+  "requirements-elicitation": {
+    "description": "Requirements elicitation uncovers both functional user journeys and concrete quality attributes—target p99 latency, recovery time objectives (RTO/RPO), data residency laws, and peak traffic bursts. Turning vague stakeholder wishes like 'make it fast and scalable' into measurable SLOs drives sound architectural trade-offs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "BABOK Guide - IIBA",
+        "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/"
+      }
+    ]
+  },
+  "resp-documentation": {
+    "description": "Architectural documentation should stay lightweight, version-controlled, and tailored to its audience: C4 context and container diagrams for system orientation, ADRs for rationale, and OpenAPI/AsyncAPI specs for contracts. Living docs stored next to code avoid the staleness of sprawling word-processor binders.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The C4 Model for Visualizing Software Architecture",
+        "url": "https://c4model.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "ADR Templates",
+        "url": "https://adr.github.io/adr-templates/"
+      }
+    ]
+  },
+  "enforcing-standards": {
+    "description": "Sustainable architectural governance automates standards through CI/CD fitness functions—linters, OpenAPI schema validators, dependency-boundary checks, infrastructure-as-code policies, and security scanners—rather than manual review bottlenecks. Paved-road service templates make the compliant choice the fastest path for developers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Continuous Integration - Martin Fowler",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "collaborate-with-others": {
+    "description": "Architecture succeeds through cross-functional alignment with product managers, security engineers, SREs, data engineers, and legal/compliance leads. Running collaborative RFC reviews and event-storming workshops surfaces conflicting constraints early before expensive implementation begins.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Architectural Decision Records (ADRs)",
+        "url": "https://adr.github.io/"
+      }
+    ]
+  },
+  "consult-coach-developers": {
+    "description": "Consulting and coaching developers raises the entire organization's design judgment by pairing on tricky refactors, walking through trade-off matrices in design reviews, and explaining the 'why' behind constraints. Empowering teams to make sound local decisions scales far better than centralizing every approval.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Software Architecture Guide - Martin Fowler",
+        "url": "https://martinfowler.com/architecture/"
+      }
+    ]
+  },
+  "important-skills-to-learn": {
+    "description": "Beyond technical breadth, senior architects cultivate structured decision-making, radical simplification, clear technical writing, stakeholder negotiation, and realistic effort estimation. Technical brilliance fails if an architect cannot build alignment or balance idealism against delivery deadlines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://aws.amazon.com/architecture/well-architected/"
+      }
+    ]
+  },
+  "design-architecture": {
+    "description": "Core design fluency means decomposing complex domains into cohesive modules with clear interfaces, explicit failure handling, and clean dependency direction. Practicing iterative design reviews and studying real production postmortems sharpens your ability to spot fragile coupling before it ships.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "A Pattern Language for Microservices",
+        "url": "https://microservices.io/patterns/"
+      }
+    ]
+  },
+  "decision-making": {
+    "description": "Architectural decision-making treats uncertainty explicitly: distinguish reversible two-way doors from costly one-way commitments, run time-boxed spikes to validate risky assumptions, and compare candidates against weighted quality criteria. Deferring irreversible choices until the last responsible moment preserves optionality.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ADR Templates",
+        "url": "https://adr.github.io/adr-templates/"
+      }
+    ]
+  },
+  "simplifying-things": {
+    "description": "Simplification strips away accidental complexity—redundant queues, premature microservices, or speculative abstractions—so systems remain easy to reason about, debug, and operate at 3 a.m. Every added moving part carries permanent operational, cognitive, and failure-mode tax.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Monolithic Architecture Pattern",
+        "url": "https://microservices.io/patterns/monolithic.html"
+      }
+    ]
+  },
+  "how-to-code": {
+    "description": "Staying hands-on with production code—building proof-of-concept spikes, reviewing critical pull requests, and debugging live incidents—keeps an architect's mental model calibrated to real framework ergonomics and deployment friction. Architects who stop coding quickly lose credibility and miss practical maintenance costs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Git Book - Getting Started",
+        "url": "https://git-scm.com/book/en/v2"
+      }
+    ]
+  },
+  "skills-documentation": {
+    "description": "Effective technical writing distills sprawling system designs into crisp one-page RFCs, unambiguous sequence diagrams, and scannable C4 views tailored to executives versus implementers. Clear writing exposes fuzzy thinking before a single service is provisioned.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C4 Model Overview",
+        "url": "https://c4model.info/"
+      }
+    ]
+  },
+  "communication": {
+    "description": "Strong architectural communication adapts framing to the room: translating latency, technical debt, and resiliency investments into revenue risk, customer impact, and delivery velocity for executives, while giving engineers exact contracts and invariants. Active listening uncovers unstated constraints faster than presenting slides.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Atlassian Voice and Tone Guidelines",
+        "url": "https://atlassian.design/foundations/content/voice-tone"
+      }
+    ]
+  },
+  "estimate-and-evaluate": {
+    "description": "Architects estimate both engineering delivery complexity and cloud runtime economics—modeling request volumes, storage growth, egress fees, and failure blast radius before greenlighting a design. Evaluating proofs of concept against realistic load tests replaces guesswork with empirical data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://aws.amazon.com/architecture/well-architected/"
+      }
+    ]
+  },
+  "balance": {
+    "description": "Architectural balance weighs short-term time-to-market against long-term evolvability, security rigor, and operational simplicity. Knowing when to accept deliberate, tracked technical debt to validate a product—and when to insist on strict data integrity—separates pragmatic architects from perfectionists.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Feature Toggles - Martin Fowler",
+        "url": "https://martinfowler.com/articles/feature-toggles.html"
+      }
+    ]
+  },
+  "consult-coach": {
+    "description": "Coaching rather than dictating builds autonomous engineering teams: ask probing questions about failure modes, edge cases, and operability during design sessions so developers internalize architectural reasoning. Psychological safety encourages teams to surface risks early instead of hiding them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Manifesto for Agile Software Development",
+        "url": "https://agilemanifesto.org/"
+      }
+    ]
+  },
+  "marketing-skills": {
+    "description": "Internal advocacy and storytelling help architects secure executive sponsorship for platform migrations, security hardening, and reliability investments that lack visible UI features. Presenting crisp before-and-after metrics and business outcomes turns dry infrastructure proposals into funded initiatives.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PMBOK Guide - PMI",
+        "url": "https://www.pmi.org/standards/pmbok"
+      }
+    ]
+  },
+  "technical-skills": {
+    "description": "A T-shaped technical foundation combines deep mastery in at least one runtime ecosystem with working fluency across polyglot languages, version control, collaboration tools, databases, networking, and cloud operations. Breadth enables an architect to compare ecosystems objectively rather than forcing every problem into one familiar stack.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloud Service Comparison (AWS, Azure, GCP)",
+        "url": "https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison"
+      }
+    ]
+  },
+  "programming-languages": {
+    "description": "Selecting programming languages at the architectural level weighs concurrency models, memory footprint, static type safety, ecosystem libraries, startup latency, and hiring availability. Standardizing on a small, deliberate set of supported languages keeps shared tooling, observability, and on-call rotations manageable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python 3 Documentation",
+        "url": "https://docs.python.org/3/"
+      },
+      {
+        "kind": "official",
+        "title": "Go Concurrency Pipelines",
+        "url": "https://go.dev/blog/pipelines"
+      }
+    ]
+  },
+  "java-kotlin-scala-swift": {
+    "description": "JVM languages (Java, Kotlin, Scala) power high-throughput enterprise backends, Kafka/Spark data pipelines, and Android apps with mature JIT profiling and strong static typing, while Swift dominates Apple platform engineering with ARC memory safety and structured concurrency. Architects evaluate JVM memory overhead versus ecosystem maturity when choosing runtimes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Standard Library API",
+        "url": "https://kotlinlang.org/api/core/kotlin-stdlib/"
+      }
+    ]
+  },
+  "python": {
+    "description": "Python dominates data engineering, machine learning, automation, and rapid backend API development thanks to its readable syntax and unmatched scientific ecosystem. Architects account for its Global Interpreter Lock (GIL) on CPU-bound workloads by offloading heavy math to C/Rust extensions or multi-process workers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python 3 Documentation",
+        "url": "https://docs.python.org/3/"
+      },
+      {
+        "kind": "official",
+        "title": "Python GIL FAQ",
+        "url": "https://docs.python.org/3/faq/library.html#can-t-we-get-rid-of-the-global-interpreter-lock"
+      }
+    ]
+  },
+  "ruby": {
+    "description": "Ruby—most famously paired with Ruby on Rails—prioritizes developer happiness, convention over configuration, and rapid CRUD product iteration. At scale, architects plan around process-based concurrency, background job queues, and query profiling to sustain high throughput cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/"
+      }
+    ]
+  },
+  "go": {
+    "description": "Go compiles to small, statically linked binaries with fast startup, low memory overhead, and lightweight goroutines communicating over channels—making it a premier choice for cloud infrastructure, Kubernetes operators, proxies, and high-concurrency microservices. Its strict simplicity accelerates onboarding across large platform teams.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Go Concurrency Pipelines",
+        "url": "https://go.dev/blog/pipelines"
+      },
+      {
+        "kind": "official",
+        "title": "gRPC Go Basics",
+        "url": "https://grpc.io/docs/languages/go/basics/"
+      }
+    ]
+  },
+  "javascript-typescript": {
+    "description": "JavaScript and TypeScript unify browser UIs, edge workers, and Node.js BFF/API services under one language, letting teams share domain types and validation schemas end to end. Enforcing strict TypeScript compiler checks turns dynamic runtime surprises into build-time contract verification.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TypeScript Handbook",
+        "url": "https://www.typescriptlang.org/docs/handbook/"
+      }
+    ]
+  },
+  "net-framework-based": {
+    "description": "Modern cross-platform .NET (C# and ASP.NET Core) delivers high-performance Kestrel web servers, strong static typing, mature gRPC and cloud-native tooling, and seamless integration across enterprise Windows and Linux container workloads. Architects migrating legacy .NET Framework estates plan incremental strangler moves onto .NET LTS.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "gRPC on ASP.NET Core - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/grpc/"
+      }
+    ]
+  },
+  "tools": {
+    "description": "Architects rely on version control, pull-request platforms, issue trackers, and team communication tools to keep design reviews transparent and traceable from RFC to production deployment. Selecting cohesive, scriptable tooling minimizes context switching across distributed engineering groups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Git Book",
+        "url": "https://git-scm.com/book/en/v2"
+      }
+    ]
+  },
+  "git": {
+    "description": "Git's distributed commit graph enables trunk-based development, short-lived feature branches, bisectable regressions, and versioned infrastructure-as-code alongside application source. Defining clean branching and release-tagging conventions keeps continuous integration fast and rollbacks predictable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Git Book - Getting Started",
+        "url": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control"
+      }
+    ]
+  },
+  "github": {
+    "description": "GitHub centralizes repository hosting, pull-request code reviews, CODEOWNERS architectural approvals, Actions CI/CD pipelines, and supply-chain security scanning. Configuring branch protection rules and required status checks enforces quality gates automatically before code merges.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/actions"
+      },
+      {
+        "kind": "official",
+        "title": "GitHub CLI Manual",
+        "url": "https://cli.github.com/manual/"
+      }
+    ]
+  },
+  "slack": {
+    "description": "Slack connects engineering teams for rapid incident war rooms, automated CI/CD and alert notifications, and cross-team architecture Q&A channels. Disciplined teams summarize important Slack threads into permanent ADRs or tickets so critical design rationale is never lost in ephemeral chat scrollback.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Slack Workspace Support",
+        "url": "https://slack.com/intl/en-in/trial/chat/new"
+      }
+    ]
+  },
+  "trello": {
+    "description": "Trello organizes lightweight Kanban boards of lists, cards, checklists, and labels to visualize work in progress for small squads, architecture spike backlogs, or personal roadmap tracking. Its visual simplicity makes bottlenecked columns and upcoming milestones immediately obvious without heavy workflow configuration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Using Trello - Atlassian Support",
+        "url": "https://support.atlassian.com/trello/docs/using-trello/"
+      }
+    ]
+  },
+  "atlassian-tools": {
+    "description": "Atlassian's suite—notably Jira for agile issue tracking and Confluence for structured team wikis—links epics, architectural RFCs, sprint boards, and incident postmortems across large enterprises. Integrating Jira workflows with Git commits and CI deployments gives stakeholders end-to-end delivery traceability.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Jira Software Documentation",
+        "url": "https://confluence.atlassian.com/jirasoftware/jira-software-documentation-774242447.html"
+      }
+    ]
+  },
+  "patterns-design-principles": {
+    "description": "Design principles and architectural patterns give teams a shared vocabulary for solving recurring structural challenges—state separation, concurrency isolation, consistency trade-offs, and domain modeling. Apply patterns deliberately to address a concrete force rather than layering abstractions speculatively.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "A Pattern Language for Microservices",
+        "url": "https://microservices.io/patterns/"
+      }
+    ]
+  },
+  "mvc-mvp-mvvm": {
+    "description": "MVC, MVP, and MVVM separate presentation views from domain models to keep UI logic testable and maintainable: MVC routes user actions through a Controller, MVP decouples passive views via a Presenter, and MVVM binds reactive views declaratively to ViewModel state. Choosing among them depends on platform binding support and UI state complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Angular Dependency Injection & Architecture",
+        "url": "https://angular.io/guide/dependency-injection"
+      }
+    ]
+  },
+  "cqrs-eventual-consistency": {
+    "description": "Command Query Responsibility Segregation (CQRS) splits write models optimized for transactional invariants from read models denormalized for fast queries, often synchronized asynchronously via domain events. Accepting eventual consistency between writes and read projections unlocks independent scaling at the cost of handling stale reads gracefully in the UI.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What do you mean by Event-Driven? - Martin Fowler",
+        "url": "https://martinfowler.com/articles/201701-event-driven.html"
+      }
+    ]
+  },
+  "oop": {
+    "description": "Object-Oriented Programming organizes software around encapsulated domain objects combining state and behavior, favoring composition and explicit interfaces over deep inheritance hierarchies. At the architectural scale, clean encapsulation prevents internal data structures from leaking across module boundaries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TypeScript Classes Handbook",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+      }
+    ]
+  },
+  "actors": {
+    "description": "The Actor model isolates concurrent state inside lightweight actors that process asynchronous messages sequentially from private mailboxes without shared mutable memory or locks. Frameworks like Akka, Orleans, and Erlang/OTP leverage actor supervision trees to build fault-tolerant, self-healing distributed systems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What do you mean by Event-Driven? - Martin Fowler",
+        "url": "https://martinfowler.com/articles/201701-event-driven.html"
+      }
+    ]
+  },
+  "acid-cap-theorem": {
+    "description": "ACID transactions guarantee Atomicity, Consistency, Isolation, and Durability within a database, while the CAP theorem states that during a network partition a distributed data store must choose between linearizable Consistency (CP) and Availability (AP). Architects match each subsystem's consistency tier to real business risk—strict ACID for ledgers, AP for caches and feeds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Saga Pattern - Microservices.io",
+        "url": "https://microservices.io/patterns/data/saga.html"
+      }
+    ]
+  },
+  "solid": {
+    "description": "The five SOLID principles—Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion—guide modular code that absorbs changing requirements with minimal ripple effects. Dependency Inversion is especially vital at architectural boundaries so core domain logic never depends directly on database or HTTP frameworks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Software Architecture Guide - Martin Fowler",
+        "url": "https://martinfowler.com/architecture/"
+      }
+    ]
+  },
+  "tdd": {
+    "description": "Test-Driven Development (Red-Green-Refactor) writes a failing automated test before implementing production code, driving smaller, loosely coupled interfaces and immediate regression safety nets. At the architectural level, combining unit TDD with consumer-driven contract tests verifies cross-service boundaries continuously.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Continuous Integration - Martin Fowler",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "ddd": {
+    "description": "Domain-Driven Design aligns software modules with business language (Ubiquitous Language) and splits complex domains into Bounded Contexts with explicit context maps, aggregates, and domain events. DDD's strategic boundaries provide the cleanest blueprint for deciding where modular monolith packages or microservice splits belong.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "A Pattern Language for Microservices",
+        "url": "https://microservices.io/patterns/"
+      }
+    ]
+  },
+  "architecture": {
+    "description": "Choosing an architectural style—layered monolith, client-server, service-oriented, microservices, or serverless—shapes deployment independence, latency budgets, data consistency, and operational overhead. Most teams succeed fastest by starting with a well-modularized monolith and extracting distributed services only when organizational or scaling boundaries justify the tax.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microservices Patterns Index",
+        "url": "https://microservices.io/patterns/index.html"
+      }
+    ]
+  },
+  "microservices": {
+    "description": "Microservices decompose an application into independently deployable, loosely coupled services aligned to business capabilities, each owning its private datastore and communicating via APIs or events. While enabling autonomous team releases and targeted scaling, microservices demand strong observability, distributed tracing, contract testing, and saga-based coordination.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microservices Patterns Index",
+        "url": "https://microservices.io/patterns/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "API Gateway Pattern",
+        "url": "https://microservices.io/patterns/apigateway.html"
+      }
+    ]
+  },
+  "serverless": {
+    "description": "Serverless architectures run stateless functions (FaaS) and managed event-driven services that scale automatically from zero to peak load with pay-per-invocation billing. Architects weigh eliminated server patching and burst elasticity against cold-start latency, execution time limits, vendor lock-in, and distributed debugging complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS API Gateway Overview",
+        "url": "https://aws.amazon.com/api-gateway/"
+      }
+    ]
+  },
+  "client-server": {
+    "description": "The client-server architectural style partitions presentation and user interaction on client devices from centralized business logic, authentication, and persistent storage on backend servers over request-response networks. Scaling client-server systems introduces stateless application tiers, reverse proxies, CDNs, and caching layers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "API Glossary - MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/API"
+      }
+    ]
+  },
+  "layered": {
+    "description": "Layered (n-tier) architecture organizes code into horizontal strata—typically presentation, application/service, domain, and data-access layers—with strict downward dependency rules. Its familiarity makes small and medium systems easy to onboard onto, though architects must guard against 'sinkhole' pass-through layers and database-driven coupling.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Monolithic Architecture Pattern",
+        "url": "https://microservices.io/patterns/monolithic.html"
+      }
+    ]
+  },
+  "distributed-systems": {
+    "description": "Distributed systems coordinate independent networked nodes that experience partial failures, unbounded latency, clock skew, and duplicate or out-of-order messages. Designing reliable distributed architectures requires idempotent operations, bounded retries with jitter, circuit breakers, consensus protocols, and automated chaos testing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Chaos Mesh Network Chaos Simulation",
+        "url": "https://chaos-mesh.org/docs/simulate-network-chaos-on-kubernetes/"
+      },
+      {
+        "kind": "docs",
+        "title": "Saga Pattern - Microservices.io",
+        "url": "https://microservices.io/patterns/data/saga.html"
+      }
+    ]
+  },
+  "service-oriented": {
+    "description": "Service-Oriented Architecture (SOA) structures enterprise capabilities as coarse-grained, reusable services shared across multiple business units, historically integrated through enterprise service buses (ESBs), SOAP/XML contracts, and centralized governance. Modern cloud-native microservices evolved from SOA by decentralizing data ownership and replacing smart ESBs with dumb pipes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microservices Patterns Index",
+        "url": "https://microservices.io/patterns/index.html"
+      }
+    ]
+  },
+  "security": {
+    "description": "Security architecture embeds defense-in-depth from initial threat modeling through deployment: least-privilege identity, encryption in transit and at rest, input validation, secrets rotation, and continuous vulnerability scanning. Treating security as a core quality attribute prevents costly bolted-on fixes after an incident.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Application Security Verification Standard (ASVS)",
+        "url": "https://asvs.owasp.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Attack Surface Analysis Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "hashing-algorithms": {
+    "description": "Cryptographic hashing maps arbitrary data to fixed-size digests for integrity checks (SHA-256/SHA-3), message authentication (HMAC), and password storage. For passwords, architects mandate slow, memory-hard, salted key-derivation functions—Argon2id, scrypt, or bcrypt—never fast unsalted hashes like MD5 or plain SHA-256.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Password Storage Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "pki": {
+    "description": "Public Key Infrastructure (PKI) binds cryptographic public keys to verified identities using X.509 certificates signed by trusted Certificate Authorities (CAs), underpinning HTTPS/TLS, code signing, and service-to-service mutual TLS (mTLS). Automated short-lived certificate rotation eliminates outage risks from expired certs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Istio Service Mesh Security & Architecture",
+        "url": "https://istio.io/latest/about/service-mesh/"
+      }
+    ]
+  },
+  "owasp": {
+    "description": "The Open Worldwide Application Security Project (OWASP) publishes vendor-neutral security standards—including the OWASP Top 10, API Security Top 10, ASVS, and Cheat Sheet Series—that architects use to structure threat models, code-review checklists, and SAST/DAST gates in CI/CD pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Foundation",
+        "url": "https://owasp.org/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,676 @@
+{
+  "roadmapId": "blockchain",
+  "roadmapTitle": "Blockchain",
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": "Blockchain Foundations"
+    },
+    {
+      "id": "what-is-blockchain",
+      "title": "What is Blockchain",
+      "section": "Introduction"
+    },
+    {
+      "id": "why-it-matters",
+      "title": "Why it matters?",
+      "section": "Introduction"
+    },
+    {
+      "id": "applications-and-uses",
+      "title": "Applications and Uses",
+      "section": "Introduction"
+    },
+    {
+      "id": "blockchain-structure",
+      "title": "Blockchain Structure",
+      "section": "Introduction"
+    },
+    {
+      "id": "cryptography-hashing",
+      "title": "Cryptography & Hashing",
+      "section": "Introduction"
+    },
+    {
+      "id": "decentralization",
+      "title": "Decentralization",
+      "section": "Introduction"
+    },
+    {
+      "id": "decentralization-vs-trust",
+      "title": "Decentralization vs Trust",
+      "section": "Introduction"
+    },
+    {
+      "id": "blockchain-networks",
+      "title": "Blockchain Networks",
+      "section": "Introduction"
+    },
+    {
+      "id": "understanding-blockchain",
+      "title": "Understanding Blockchain",
+      "section": "Blockchain Foundations"
+    },
+    {
+      "id": "evm-based",
+      "title": "EVM-Based",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "ethereum",
+      "title": "Ethereum",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "polygon",
+      "title": "Polygon",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "bnb-chain",
+      "title": "BNB Chain",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "gnosis-chain",
+      "title": "Gnosis Chain",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "avalanche",
+      "title": "Avalanche",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "fantom",
+      "title": "Fantom",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "moonbeam-moonriver",
+      "title": "Moonbeam / Moonriver",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "consensus-protocols",
+      "title": "Consensus Protocols",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "pow",
+      "title": "PoW",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "pos",
+      "title": "PoS",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "poh",
+      "title": "PoH",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "bft",
+      "title": "BFT",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "basic-blockchain-operations",
+      "title": "Basic Blockchain Operations",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "blockchain-interoperability",
+      "title": "Blockchain Interoperability",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "storage",
+      "title": "Storage",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "blockchain-forking",
+      "title": "Blockchain Forking",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "cryptocurrencies",
+      "title": "Cryptocurrencies",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "cryptowallets",
+      "title": "Cryptowallets",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "mining-incentive-models",
+      "title": "Mining & Incentive Models",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "environmental-considerations",
+      "title": "Environmental Considerations",
+      "section": "Understanding Blockchain"
+    },
+    {
+      "id": "types-of-blockchains",
+      "title": "Types of Blockchains",
+      "section": "Blockchain Foundations"
+    },
+    {
+      "id": "utxo-based",
+      "title": "UTXO-Based",
+      "section": "Types of Blockchains"
+    },
+    {
+      "id": "bitcoin",
+      "title": "Bitcoin",
+      "section": "Types of Blockchains"
+    },
+    {
+      "id": "cardano",
+      "title": "Cardano",
+      "section": "Types of Blockchains"
+    },
+    {
+      "id": "tvm-based",
+      "title": "TVM-Based",
+      "section": "Types of Blockchains"
+    },
+    {
+      "id": "everscale",
+      "title": "Everscale",
+      "section": "Types of Blockchains"
+    },
+    {
+      "id": "gosh",
+      "title": "Gosh",
+      "section": "Types of Blockchains"
+    },
+    {
+      "id": "venom",
+      "title": "Venom",
+      "section": "Types of Blockchains"
+    },
+    {
+      "id": "ton",
+      "title": "TON",
+      "section": "Types of Blockchains"
+    },
+    {
+      "id": "l2-blockchains",
+      "title": "L2 Blockchains",
+      "section": "Types of Blockchains"
+    },
+    {
+      "id": "arbitrum",
+      "title": "Arbitrum",
+      "section": "Types of Blockchains"
+    },
+    {
+      "id": "optimism",
+      "title": "Optimism",
+      "section": "Types of Blockchains"
+    },
+    {
+      "id": "base",
+      "title": "Base",
+      "section": "Types of Blockchains"
+    },
+    {
+      "id": "starknet",
+      "title": "Starknet",
+      "section": "Types of Blockchains"
+    },
+    {
+      "id": "solana",
+      "title": "Solana",
+      "section": "Types of Blockchains"
+    },
+    {
+      "id": "smart-contracts",
+      "title": "Smart Contracts",
+      "section": "Smart Contracts & Security"
+    },
+    {
+      "id": "sc-testing-parent",
+      "title": "Testing",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "unit-tests",
+      "title": "Unit Tests",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "integration-tests",
+      "title": "Integration Tests",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "code-coverage",
+      "title": "Code Coverage",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "sc-deployment",
+      "title": "Deployment",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "monitoring",
+      "title": "Monitoring",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "upgrades",
+      "title": "Upgrades",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "erc-tokens",
+      "title": "ERC Tokens",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "programming-languages",
+      "title": "Programming Languages",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "solidity",
+      "title": "Solidity",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "vyper",
+      "title": "Vyper",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "rust",
+      "title": "Rust",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "go",
+      "title": "Go",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "ides",
+      "title": "IDEs",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "remix",
+      "title": "Remix",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "vs-code",
+      "title": "VS Code",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "smart-contract-frameworks",
+      "title": "Smart Contract Frameworks",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "foundry",
+      "title": "Foundry",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "hardhat",
+      "title": "Hardhat",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "truffle",
+      "title": "Truffle",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "brownie",
+      "title": "Brownie",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "management-platform",
+      "title": "Management Platform",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "openzeppelin",
+      "title": "OpenZeppelin",
+      "section": "Smart Contracts"
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "section": "Smart Contracts & Security"
+    },
+    {
+      "id": "crypto-wallets",
+      "title": "Crypto Wallets",
+      "section": "Security"
+    },
+    {
+      "id": "crypto-faucets",
+      "title": "Crypto Faucets",
+      "section": "Security"
+    },
+    {
+      "id": "decentralized-storage",
+      "title": "Decentralized Storage",
+      "section": "Security"
+    },
+    {
+      "id": "practices",
+      "title": "Practices",
+      "section": "Security"
+    },
+    {
+      "id": "fuzz-testing-static-analysis",
+      "title": "Fuzz Testing & Static Analysis",
+      "section": "Security"
+    },
+    {
+      "id": "common-threat-vectors",
+      "title": "Common Threat Vectors",
+      "section": "Security"
+    },
+    {
+      "id": "source-of-randomness-attacks",
+      "title": "Source of Randomness Attacks",
+      "section": "Security"
+    },
+    {
+      "id": "version-control",
+      "title": "Version Control",
+      "section": "Security"
+    },
+    {
+      "id": "git",
+      "title": "Git",
+      "section": "Security"
+    },
+    {
+      "id": "repo-hosting-services",
+      "title": "Repo Hosting Services",
+      "section": "Security"
+    },
+    {
+      "id": "github",
+      "title": "GitHub",
+      "section": "Security"
+    },
+    {
+      "id": "gitlab",
+      "title": "GitLab",
+      "section": "Security"
+    },
+    {
+      "id": "bitbucket",
+      "title": "Bitbucket",
+      "section": "Security"
+    },
+    {
+      "id": "security-tools",
+      "title": "Security Tools",
+      "section": "Security"
+    },
+    {
+      "id": "slither",
+      "title": "Slither",
+      "section": "Security"
+    },
+    {
+      "id": "echidna",
+      "title": "Echidna",
+      "section": "Security"
+    },
+    {
+      "id": "diligent-fuzzing",
+      "title": "Diligent Fuzzing",
+      "section": "Security"
+    },
+    {
+      "id": "oracles",
+      "title": "Oracles",
+      "section": "Oracles & Decentralized Applications"
+    },
+    {
+      "id": "hybrid-smart-contracts",
+      "title": "Hybrid Smart Contracts",
+      "section": "Oracles"
+    },
+    {
+      "id": "chainlink",
+      "title": "Chainlink",
+      "section": "Oracles"
+    },
+    {
+      "id": "oracle-networks",
+      "title": "Oracle Networks",
+      "section": "Oracles"
+    },
+    {
+      "id": "dapps",
+      "title": "dApps",
+      "section": "Oracles & Decentralized Applications"
+    },
+    {
+      "id": "supporting-languages",
+      "title": "Supporting Languages",
+      "section": "dApps"
+    },
+    {
+      "id": "javascript",
+      "title": "JavaScript",
+      "section": "dApps"
+    },
+    {
+      "id": "python",
+      "title": "Python",
+      "section": "dApps"
+    },
+    {
+      "id": "frontend-frameworks",
+      "title": "Frontend Frameworks",
+      "section": "dApps"
+    },
+    {
+      "id": "react",
+      "title": "React",
+      "section": "dApps"
+    },
+    {
+      "id": "angular",
+      "title": "Angular",
+      "section": "dApps"
+    },
+    {
+      "id": "vue",
+      "title": "Vue",
+      "section": "dApps"
+    },
+    {
+      "id": "client-libraries",
+      "title": "Client Libraries",
+      "section": "dApps"
+    },
+    {
+      "id": "ethers-js",
+      "title": "ethers.js",
+      "section": "dApps"
+    },
+    {
+      "id": "web3-js",
+      "title": "web3.js",
+      "section": "dApps"
+    },
+    {
+      "id": "moralis",
+      "title": "Moralis",
+      "section": "dApps"
+    },
+    {
+      "id": "architecture",
+      "title": "Architecture",
+      "section": "dApps"
+    },
+    {
+      "id": "dapp-testing",
+      "title": "Testing",
+      "section": "dApps"
+    },
+    {
+      "id": "dapp-security",
+      "title": "Security",
+      "section": "dApps"
+    },
+    {
+      "id": "dapp-deployment",
+      "title": "Deployment",
+      "section": "dApps"
+    },
+    {
+      "id": "maintenance",
+      "title": "Maintenance",
+      "section": "dApps"
+    },
+    {
+      "id": "building-for-scale",
+      "title": "Building for Scale",
+      "section": "Scaling & Ecosystem"
+    },
+    {
+      "id": "client-nodes",
+      "title": "Client Nodes",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "geth",
+      "title": "Geth",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "besu",
+      "title": "Besu",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "nethermind",
+      "title": "Nethermind",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "substrate",
+      "title": "Substrate",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "node-as-a-service",
+      "title": "Node as a Service",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "alchemy",
+      "title": "Alchemy",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "infura",
+      "title": "Infura",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "pokt-network",
+      "title": "Pokt Network",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "quicknode",
+      "title": "Quicknode",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "applicability",
+      "title": "Applicability",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "defi",
+      "title": "Defi",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "daos",
+      "title": "DAOs",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "nfts",
+      "title": "NFTs",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "insurance",
+      "title": "Insurance",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "state-payment-channels",
+      "title": "State & Payment Channels",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "optimistic-rollups-fraud-proofs",
+      "title": "Optimistic Rollups & Fraud Proofs",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "zk-rollups-zero-knowledge-proof",
+      "title": "Zk Rollups & Zero Knowledge Proof",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "validium",
+      "title": "Validium",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "plasma",
+      "title": "Plasma",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "sidechains",
+      "title": "Sidechains",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "ethereum-2-0",
+      "title": "Ethereum 2.0",
+      "section": "Building for Scale"
+    },
+    {
+      "id": "on-chain-scaling",
+      "title": "On-Chain Scaling",
+      "section": "Building for Scale"
+    }
+  ]
+}

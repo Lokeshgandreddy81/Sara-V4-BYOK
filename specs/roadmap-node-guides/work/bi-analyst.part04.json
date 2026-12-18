@@ -1,0 +1,407 @@
+{
+  "enterprise-bi-tools": {
+    "description": "Enterprise BI platforms pair a governed semantic model with drag-and-drop visuals, scheduled refresh and permissioned sharing. Power BI fits Microsoft-centric estates, Tableau favours visual exploration, and Looker pushes modeling into the warehouse; choose by governance needs, data sources and existing licences.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Business intelligence",
+        "url": "https://en.wikipedia.org/wiki/Business_intelligence"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — What is Power BI?",
+        "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview"
+      }
+    ]
+  },
+  "microsoft-power-bi": {
+    "description": "Power BI combines Desktop authoring with the cloud Service for publishing, scheduling refresh and sharing apps. Models import data by default, with DirectQuery sending queries to the source and Direct Lake reading Delta tables in OneLake; pick per table based on volume and freshness.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — What is Power BI?",
+        "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — What is Power BI Desktop?",
+        "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-what-is-desktop"
+      }
+    ]
+  },
+  "power-bi-desktop-service": {
+    "description": "Desktop is where you shape data, write measures and design report pages into a .pbix file; the Service hosts workspaces, supports scheduled refresh through gateways and distributes reports as apps. Model size limits, refresh windows and licence tiers decide whether a large model stays in Import mode.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — What is Power BI Desktop?",
+        "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-what-is-desktop"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Get started with the Power BI service",
+        "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/service-get-started"
+      }
+    ]
+  },
+  "dax-data-analysis-expressions": {
+    "description": "DAX is Power BI's formula language: calculated columns evaluate row by row at refresh, while measures evaluate at query time in filter context. CALCULATE modifies that filter context and underpins time intelligence, and iterators such as SUMX scan rows, so avoid calling measures per row on large tables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — DAX overview",
+        "url": "https://learn.microsoft.com/en-us/dax/dax-overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — CALCULATE function (DAX)",
+        "url": "https://learn.microsoft.com/en-us/dax/calculate-function-dax"
+      }
+    ]
+  },
+  "power-query-m-language": {
+    "description": "Power Query's M language shapes data before it reaches the model: each query is a series of applied steps evaluated lazily and typed explicitly. Query folding pushes steps back to the source, so keeping the first steps foldable is the difference between a fast refresh and a huge download.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Power Query M language specification",
+        "url": "https://learn.microsoft.com/en-us/powerquery-m/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — What is Power Query?",
+        "url": "https://learn.microsoft.com/en-us/power-query/power-query-what-is-power-query"
+      }
+    ]
+  },
+  "row-level-security-rls-in-power-bi": {
+    "description": "Row-level security defines roles with a DAX filter such as [Region] = USERPRINCIPALNAME(), so each viewer sees only their slice of the model. RLS applies to viewers of published reports, not to workspace editors, so test with View as role and enforce it on the underlying dataset as well.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Row-level security (RLS) with Power BI",
+        "url": "https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-rls"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Row-level security in Fabric",
+        "url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security"
+      }
+    ]
+  },
+  "power-bi-dataflows-datamarts": {
+    "description": "Dataflows let teams define reusable Power Query transformations in the Service and land them in OneLake for many datasets to consume. Datamarts offer a managed database with a relational engine, stored procedures and automatic dataset generation, useful for departmental marts without a separate warehouse.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Introduction to dataflows",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/dataflows/dataflows-introduction-self-service"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Datamarts overview",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/datamarts/datamarts-overview"
+      }
+    ]
+  },
+  "tableau": {
+    "description": "Tableau is a visual analytics tool built on VizQL, which turns drag-and-drop shelves into queries rather than chart wizards. Workbooks connect live to sources or to extracted hyper files, and Tableau Public hosts shared galleries; performance usually depends on extract design and filter order.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Get started with Tableau Desktop",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/gettingstarted_overview.htm"
+      }
+    ]
+  },
+  "tableau-desktop-cloud": {
+    "description": "Tableau Desktop authors workbooks saved as .twb or packaged .twbx and publishes them to Tableau Cloud or Server for governed sharing. Projects and permission levels control access, extract refresh schedules keep data current, and workbook downloads can be locked to protect definitions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Get started with Tableau Desktop",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/gettingstarted_overview.htm"
+      },
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Publish a workbook",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_howto.htm"
+      }
+    ]
+  },
+  "lod-expressions-fixed-include-exclude": {
+    "description": "Level of Detail expressions compute at a declared granularity: FIXED ignores most filters in the view, INCLUDE adds a dimension, and EXCLUDE removes one. Because FIXED runs before dimension filters, combining it with a filtered view is a common source of totals that do not match.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Create Level of Detail expressions",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_lod.htm"
+      }
+    ]
+  },
+  "calculated-fields-table-calculations": {
+    "description": "Calculated fields run as row-level or aggregate expressions in the data source, while table calculations run on the returned result using the current viz layout, partitioning and direction. That makes table calcs fast but sensitive to filters and layout; prefer row-level formulas when the number must be reusable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Create calculated fields",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_formulas.htm"
+      },
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Table calculations",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/calculations_tablecalculations.htm"
+      }
+    ]
+  },
+  "tableau-prep-builder": {
+    "description": "Tableau Prep builds data-cleaning flows as ordered steps: input, clean, pivot, join or union, aggregate, then output to a file, database or Tableau source. Flows run on Desktop or through Prep Conductor in Tableau Server and Cloud, and step-level profiles surface data issues early.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Get started with Tableau Prep",
+        "url": "https://help.tableau.com/current/prep/en-us/prep_get_started.htm"
+      }
+    ]
+  },
+  "google-looker": {
+    "description": "Looker is a BI platform whose semantic model, LookML, lives in a git repository and generates SQL against the warehouse at query time. Analysts compose Looks and dashboards from Explores rather than writing joins, which keeps metric logic consistent across the organization.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Looker — Introduction to Looker",
+        "url": "https://cloud.google.com/looker/docs/intro"
+      }
+    ]
+  },
+  "lookml-modeling-views-explores-models": {
+    "description": "LookML defines views over tables with dimensions and measures, explores that join them, and models that tie projects and connections together. Projects are edited in an IDE with validation and version control, and reusable extends, refinements and searchable fields keep large models maintainable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Looker — LookML project files",
+        "url": "https://cloud.google.com/looker/docs/lookml-project-files"
+      },
+      {
+        "kind": "docs",
+        "title": "Looker — LookML terms and concepts",
+        "url": "https://cloud.google.com/looker/docs/lookml-terms-and-concepts"
+      }
+    ]
+  },
+  "liquid-templating-looker-filters": {
+    "description": "Liquid templating adds logic to LookML and dashboards: {% parameter %} injects user input, {% date_start %} and {% date_end %} pick date filters, and {% if %} varies SQL or HTML. It powers flexible derived tables and conditional filters, but unescaped values can create SQL errors or injection risks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Looker — Liquid variable reference",
+        "url": "https://cloud.google.com/looker/docs/liquid-variable-reference"
+      }
+    ]
+  },
+  "looker-dashboards-looks": {
+    "description": "A Look is a saved query with a chosen visualization, and a dashboard arranges tiles from Looks and text in a shared layout. Dashboard filters can be mapped to tiles, and schedules, alerts and downloads let consumers act without reopening Looker.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Looker — Build dashboards",
+        "url": "https://cloud.google.com/looker/docs/building-dashboards"
+      }
+    ]
+  },
+  "looker-content-governance": {
+    "description": "Looker governance spans LookML validation, version control and deployment, folder permissions and access levels, plus content validator checks that flag broken fields after model changes. Because definitions live in code, merge request review is the main control against metric drift.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Looker — LookML validation",
+        "url": "https://cloud.google.com/looker/docs/lookml-validation"
+      },
+      {
+        "kind": "docs",
+        "title": "Looker — Access control and permission management",
+        "url": "https://cloud.google.com/looker/docs/access-control-and-permission-management"
+      },
+      {
+        "kind": "docs",
+        "title": "Looker — Version control and deploying changes",
+        "url": "https://cloud.google.com/looker/docs/version-control-and-deploying-changes"
+      }
+    ]
+  },
+  "open-source-code-first-bi": {
+    "description": "Code-first BI keeps dashboards and models as versioned files or SQL, while open-source platforms are self-hosted for cost or data-control reasons. Both reduce licence lock-in but shift reliability, upgrades, authentication and backups onto your team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Metabase on GitHub",
+        "url": "https://github.com/metabase/metabase"
+      },
+      {
+        "kind": "official",
+        "title": "Apache Superset on GitHub",
+        "url": "https://github.com/apache/superset"
+      }
+    ]
+  },
+  "metabase": {
+    "description": "Metabase is an open-source BI tool focused on simple setup: questions via a query builder or native SQL, models for curated tables, dashboards, permissions and embedding. It ships as a JAR, Docker image or managed cloud service, and suits operational teams wanting quick self-serve answers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Metabase — Documentation",
+        "url": "https://www.metabase.com/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Metabase on GitHub",
+        "url": "https://github.com/metabase/metabase"
+      }
+    ]
+  },
+  "apache-superset": {
+    "description": "Superset is an open-source BI platform with SQL Lab, a chart builder, dashboards and role-based access. It connects through SQLAlchemy drivers, stores metadata in a database and stays thin on semantic modeling, so curated warehouse or dbt tables usually supply the business logic.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Superset — Introduction",
+        "url": "https://superset.apache.org/docs/intro"
+      },
+      {
+        "kind": "official",
+        "title": "Apache Superset on GitHub",
+        "url": "https://github.com/apache/superset"
+      }
+    ]
+  },
+  "hex-collaborative-notebooks": {
+    "description": "Hex combines SQL, Python and markdown in collaborative notebook projects that can be published as interactive apps with inputs and filters. Its connection layer lets one project combine warehouse queries, Python dataframes and chart cells, with version history and sharing for review.",
+    "resources": [
+      { "kind": "docs", "title": "Hex — Documentation", "url": "https://learn.hex.tech/docs" }
+    ]
+  },
+  "evidence-dev-code-based-bi": {
+    "description": "Evidence is a code-based BI framework where markdown pages mix SQL queries with components, and the build compiles them into a static site. Everything lives in git, charts render from build-time warehouse queries, and deployment is static hosting, which suits engineering teams but limits live ad hoc interaction.",
+    "resources": [
+      { "kind": "docs", "title": "Evidence — Documentation", "url": "https://docs.evidence.dev/" },
+      {
+        "kind": "official",
+        "title": "Evidence on GitHub",
+        "url": "https://github.com/evidence-dev/evidence"
+      }
+    ]
+  },
+  "semantic-layers-headless-bi": {
+    "description": "A semantic layer is a headless service or code repository that defines entities, joins and metrics once, then exposes them through APIs or SQL to any BI tool. Headless BI separates metric definitions from dashboards, so a change propagates everywhere instead of being edited in each visualization.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Semantic models",
+        "url": "https://docs.getdbt.com/docs/build/semantic-models"
+      },
+      { "kind": "docs", "title": "Cube — Documentation", "url": "https://cube.dev/docs" }
+    ]
+  },
+  "semantic-layer-concepts": {
+    "description": "Semantic modeling names entities such as customers and orders, dimensions for slicing, measures for aggregation and the joins between them. A query interface resolves those names into SQL, handling fan-out and aggregation rules so tools request metrics rather than raw tables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Semantic models",
+        "url": "https://docs.getdbt.com/docs/build/semantic-models"
+      },
+      { "kind": "docs", "title": "Cube — Documentation", "url": "https://cube.dev/docs" },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Semantic layer",
+        "url": "https://en.wikipedia.org/wiki/Semantic_layer"
+      }
+    ]
+  },
+  "single-source-of-metric-truth": {
+    "description": "A single source of truth for a metric means one governed definition with a named owner, formula, filters and tests, referenced everywhere it appears. Without it, revenue means three things across finance, sales and executive dashboards, and meetings turn into arguments about whose number is right.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Metrics overview",
+        "url": "https://docs.getdbt.com/docs/build/metrics-overview"
+      }
+    ]
+  },
+  "consistent-kpi-calculation-across-tools": {
+    "description": "Keeping KPIs consistent across tools means defining them in one layer and exposing it through APIs, JDBC or SQL to Power BI, Tableau, spreadsheets and notebooks. Caching and pre-aggregation keep responses fast, and any tool that reimplements the formula locally will drift.",
+    "resources": [
+      { "kind": "docs", "title": "Cube — Documentation", "url": "https://cube.dev/docs" },
+      { "kind": "docs", "title": "Lightdash — Documentation", "url": "https://docs.lightdash.com/" }
+    ]
+  },
+  "decoupling-metrics-from-dashboards": {
+    "description": "Decoupling means dashboards become thin views over a metric layer stored in code and reviewed like software. A definition change is made once in the repository, tested, and every consumer picks it up, instead of hunting through dozens of workbook formulas.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — About MetricFlow",
+        "url": "https://docs.getdbt.com/docs/build/about-metricflow"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Metrics overview",
+        "url": "https://docs.getdbt.com/docs/build/metrics-overview"
+      }
+    ]
+  },
+  "modern-semantic-tools": {
+    "description": "Modern semantic tools differ by center of gravity: dbt Semantic Layer compiles metrics in the dbt platform, Cube is an open-source API-first server, Looker models in LookML, and Omni and Lightdash put modeling close to exploration or dbt. Compare them on deployment, API access and how metrics are authored.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lightdash — Documentation",
+        "url": "https://docs.lightdash.com/"
+      },
+      { "kind": "docs", "title": "Omni — Documentation", "url": "https://docs.omni.co/" }
+    ]
+  },
+  "dbt-semantic-layer-metricflow": {
+    "description": "MetricFlow defines semantic models and metrics in YAML beside dbt models, then resolves requests such as revenue by region into SQL with correct joins and aggregations. Queries use MetricFlow syntax or the semantic layer APIs, and the layer can export metrics to BI tools and spreadsheets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — About MetricFlow",
+        "url": "https://docs.getdbt.com/docs/build/about-metricflow"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Metrics overview",
+        "url": "https://docs.getdbt.com/docs/build/metrics-overview"
+      }
+    ]
+  },
+  "cube-js-headless-bi": {
+    "description": "Cube is an open-source headless BI server: you describe cubes in JavaScript with measures, dimensions and joins, then query them via REST, GraphQL or SQL. Pre-aggregations cache rollups in the warehouse so dashboards avoid rescanning large fact tables.",
+    "resources": [
+      { "kind": "docs", "title": "Cube — Documentation", "url": "https://cube.dev/docs" }
+    ]
+  },
+  "looker-modeler-bi-engine": {
+    "description": "LookML acts as Looker's semantic layer, while BigQuery BI Engine adds an in-memory acceleration layer that answers dashboard queries without rescanning BigQuery. Modeling in Looker keeps joins and metrics versioned, and BI Engine is configured through BigQuery reservations or project settings.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Looker — LookML project files",
+        "url": "https://cloud.google.com/looker/docs/lookml-project-files"
+      },
+      {
+        "kind": "docs",
+        "title": "BigQuery — BI Engine introduction",
+        "url": "https://cloud.google.com/bigquery/docs/bi-engine-intro"
+      }
+    ]
+  },
+  "omni-lightdash": {
+    "description": "Omni is a BI platform whose spreadsheet-like exploration runs on a modeled semantic layer, letting analysts extend joins and measures from the UI. Lightdash is dbt-native: it reads dbt models and metrics directly and exposes them as explores, so the dbt project is the single modeling source.",
+    "resources": [
+      { "kind": "docs", "title": "Omni — Documentation", "url": "https://docs.omni.co/" },
+      { "kind": "docs", "title": "Lightdash — Documentation", "url": "https://docs.lightdash.com/" }
+    ]
+  }
+}

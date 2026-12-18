@@ -1,0 +1,631 @@
+{
+  "roadmapId": "skill-leetcode",
+  "roadmapTitle": "LeetCode",
+  "nodes": [
+    {
+      "id": "what-is-leetcode",
+      "title": "What is LeetCode",
+      "section": "Phase 1 — What is LeetCode"
+    },
+    {
+      "id": "interview-preparation-tips",
+      "title": "Interview Preparation Tips",
+      "section": "What is LeetCode"
+    },
+    {
+      "id": "related-roadmaps",
+      "title": "Related Roadmaps",
+      "section": "What is LeetCode"
+    },
+    {
+      "id": "python",
+      "title": "Python",
+      "section": "What is LeetCode"
+    },
+    {
+      "id": "javascript",
+      "title": "JavaScript",
+      "section": "What is LeetCode"
+    },
+    {
+      "id": "java",
+      "title": "Java",
+      "section": "What is LeetCode"
+    },
+    {
+      "id": "ruby",
+      "title": "Ruby",
+      "section": "What is LeetCode"
+    },
+    {
+      "id": "c",
+      "title": "C",
+      "section": "What is LeetCode"
+    },
+    {
+      "id": "c-plus-plus",
+      "title": "C++",
+      "section": "What is LeetCode"
+    },
+    {
+      "id": "go",
+      "title": "Go",
+      "section": "What is LeetCode"
+    },
+    {
+      "id": "rust",
+      "title": "Rust",
+      "section": "What is LeetCode"
+    },
+    {
+      "id": "two-sum",
+      "title": "Two Sum",
+      "section": "What is LeetCode"
+    },
+    {
+      "id": "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps",
+      "title": "Find the detailed version of this roadmap along with other similar roadmaps",
+      "section": "What is LeetCode"
+    },
+    {
+      "id": "what-are-coding-patterns",
+      "title": "What are coding patterns?",
+      "section": "Phase 1 — What is LeetCode"
+    },
+    {
+      "id": "valid-anagram",
+      "title": "Valid Anagram",
+      "section": "What are coding patterns?"
+    },
+    {
+      "id": "pick-a-language",
+      "title": "Pick a language",
+      "section": "Phase 1 — What is LeetCode"
+    },
+    {
+      "id": "valid-palindrome",
+      "title": "Valid Palindrome",
+      "section": "Pick a language"
+    },
+    {
+      "id": "contains-duplicate",
+      "title": "Contains Duplicate",
+      "section": "Pick a language"
+    },
+    {
+      "id": "arrays-hashing",
+      "title": "Arrays & Hashing",
+      "section": "Pick a language"
+    },
+    {
+      "id": "3sum",
+      "title": "3Sum",
+      "section": "Arrays & Hashing"
+    },
+    {
+      "id": "container-with-most-water",
+      "title": "Container With Most Water",
+      "section": "Arrays & Hashing"
+    },
+    {
+      "id": "trapping-rain-water",
+      "title": "Trapping Rain Water",
+      "section": "Arrays & Hashing"
+    },
+    {
+      "id": "group-anagrams",
+      "title": "Group Anagrams",
+      "section": "Arrays & Hashing"
+    },
+    {
+      "id": "top-k-frequent-elements",
+      "title": "Top K Frequent Elements",
+      "section": "Arrays & Hashing"
+    },
+    {
+      "id": "more-exercises",
+      "title": "More Exercises",
+      "section": "Arrays & Hashing"
+    },
+    {
+      "id": "two-pointers",
+      "title": "Two Pointers",
+      "section": "Arrays & Hashing"
+    },
+    {
+      "id": "two-sum-ii",
+      "title": "Two Sum II",
+      "section": "Two Pointers"
+    },
+    {
+      "id": "binary-search",
+      "title": "Binary Search",
+      "section": "Two Pointers"
+    },
+    {
+      "id": "valid-parentheses",
+      "title": "Valid Parentheses",
+      "section": "Two Pointers"
+    },
+    {
+      "id": "min-stack",
+      "title": "Min Stack",
+      "section": "Two Pointers"
+    },
+    {
+      "id": "daily-temperatures",
+      "title": "Daily Temperatures",
+      "section": "Two Pointers"
+    },
+    {
+      "id": "stacks",
+      "title": "Stacks",
+      "section": "Two Pointers"
+    },
+    {
+      "id": "search-in-rotated-array",
+      "title": "Search in Rotated Array",
+      "section": "Stacks"
+    },
+    {
+      "id": "minimum-in-rotated-array",
+      "title": "Minimum in Rotated Array",
+      "section": "Stacks"
+    },
+    {
+      "id": "koko-eating-bananas",
+      "title": "Koko Eating Bananas",
+      "section": "Stacks"
+    },
+    {
+      "id": "generate-parentheses",
+      "title": "Generate Parentheses",
+      "section": "Stacks"
+    },
+    {
+      "id": "largest-rectangle-in-hist",
+      "title": "Largest Rectangle in Hist.",
+      "section": "Stacks"
+    },
+    {
+      "id": "median-of-two-arrays",
+      "title": "Median of Two Arrays",
+      "section": "Binary Search"
+    },
+    {
+      "id": "reverse-linked-list",
+      "title": "Reverse Linked List",
+      "section": "Binary Search"
+    },
+    {
+      "id": "best-time-to-buy-and-sell",
+      "title": "Best Time to Buy and Sell",
+      "section": "Binary Search"
+    },
+    {
+      "id": "substring-without-repetition",
+      "title": "Substring Without Repetition",
+      "section": "Binary Search"
+    },
+    {
+      "id": "minimum-window-substring",
+      "title": "Minimum Window Substring",
+      "section": "Binary Search"
+    },
+    {
+      "id": "sliding-window",
+      "title": "Sliding Window",
+      "section": "Binary Search"
+    },
+    {
+      "id": "merge-two-sorted-lists",
+      "title": "Merge Two Sorted Lists",
+      "section": "Sliding Window"
+    },
+    {
+      "id": "linked-list-cycle",
+      "title": "Linked List Cycle",
+      "section": "Sliding Window"
+    },
+    {
+      "id": "reorder-list",
+      "title": "Reorder List",
+      "section": "Sliding Window"
+    },
+    {
+      "id": "character-replacement",
+      "title": "Character Replacement",
+      "section": "Sliding Window"
+    },
+    {
+      "id": "sliding-window-maximum",
+      "title": "Sliding Window Maximum",
+      "section": "Sliding Window"
+    },
+    {
+      "id": "linked-list",
+      "title": "Linked List",
+      "section": "Sliding Window"
+    },
+    {
+      "id": "merge-k-sorted-lists",
+      "title": "Merge K Sorted Lists",
+      "section": "Linked List"
+    },
+    {
+      "id": "kth-largest-element-in-an-array",
+      "title": "Kth Largest Element in an Array",
+      "section": "Linked List"
+    },
+    {
+      "id": "binary-tree-level-order",
+      "title": "Binary Tree Level Order",
+      "section": "Linked List"
+    },
+    {
+      "id": "maximum-depth-of-binary-tree",
+      "title": "Maximum Depth of Binary Tree",
+      "section": "Linked List"
+    },
+    {
+      "id": "lowest-common-ancestor",
+      "title": "Lowest Common Ancestor",
+      "section": "Linked List"
+    },
+    {
+      "id": "trees",
+      "title": "Trees",
+      "section": "Linked List"
+    },
+    {
+      "id": "k-closest-points-to-origin",
+      "title": "K Closest Points to Origin",
+      "section": "Trees"
+    },
+    {
+      "id": "task-scheduler",
+      "title": "Task Scheduler",
+      "section": "Trees"
+    },
+    {
+      "id": "find-median-from-data-stream",
+      "title": "Find Median from Data Stream",
+      "section": "Trees"
+    },
+    {
+      "id": "binary-tree-maximum-path-sum",
+      "title": "Binary Tree Maximum Path Sum",
+      "section": "Trees"
+    },
+    {
+      "id": "serialize-and-deserialize",
+      "title": "Serialize and Deserialize",
+      "section": "Trees"
+    },
+    {
+      "id": "heap-priority-queue",
+      "title": "Heap / Priority Queue",
+      "section": "Trees"
+    },
+    {
+      "id": "implement-trie",
+      "title": "Implement Trie",
+      "section": "Heap / Priority Queue"
+    },
+    {
+      "id": "subsets",
+      "title": "Subsets",
+      "section": "Heap / Priority Queue"
+    },
+    {
+      "id": "combination-sum",
+      "title": "Combination Sum",
+      "section": "Heap / Priority Queue"
+    },
+    {
+      "id": "permutations",
+      "title": "Permutations",
+      "section": "Heap / Priority Queue"
+    },
+    {
+      "id": "backtracking",
+      "title": "Backtracking",
+      "section": "Heap / Priority Queue"
+    },
+    {
+      "id": "design-add-and-search-words",
+      "title": "Design Add and Search Words",
+      "section": "Backtracking"
+    },
+    {
+      "id": "word-search-ii",
+      "title": "Word Search II",
+      "section": "Backtracking"
+    },
+    {
+      "id": "longest-common-prefix",
+      "title": "Longest Common Prefix",
+      "section": "Backtracking"
+    },
+    {
+      "id": "word-search",
+      "title": "Word Search",
+      "section": "Backtracking"
+    },
+    {
+      "id": "n-queens",
+      "title": "N-Queens",
+      "section": "Backtracking"
+    },
+    {
+      "id": "tries",
+      "title": "Tries",
+      "section": "Backtracking"
+    },
+    {
+      "id": "replace-words",
+      "title": "Replace Words",
+      "section": "Tries"
+    },
+    {
+      "id": "network-delay-time",
+      "title": "Network Delay Time",
+      "section": "Tries"
+    },
+    {
+      "id": "number-of-islands",
+      "title": "Number of Islands",
+      "section": "Tries"
+    },
+    {
+      "id": "clone-graph",
+      "title": "Clone Graph",
+      "section": "Tries"
+    },
+    {
+      "id": "pacific-atlantic-water-flow",
+      "title": "Pacific Atlantic Water Flow",
+      "section": "Tries"
+    },
+    {
+      "id": "graphs",
+      "title": "Graphs",
+      "section": "Tries"
+    },
+    {
+      "id": "min-cost-to-connect-all-points",
+      "title": "Min Cost to Connect All Points",
+      "section": "Graphs"
+    },
+    {
+      "id": "cheapest-flights-within-k-stops",
+      "title": "Cheapest Flights Within K Stops",
+      "section": "Graphs"
+    },
+    {
+      "id": "swim-in-rising-water",
+      "title": "Swim in Rising Water",
+      "section": "Graphs"
+    },
+    {
+      "id": "course-schedule",
+      "title": "Course Schedule",
+      "section": "Graphs"
+    },
+    {
+      "id": "word-ladder",
+      "title": "Word Ladder",
+      "section": "Graphs"
+    },
+    {
+      "id": "advanced-graphs",
+      "title": "Advanced Graphs",
+      "section": "Graphs"
+    },
+    {
+      "id": "reconstruct-itinerary",
+      "title": "Reconstruct Itinerary",
+      "section": "Advanced Graphs"
+    },
+    {
+      "id": "unique-paths",
+      "title": "Unique Paths",
+      "section": "Advanced Graphs"
+    },
+    {
+      "id": "1-d-dynamic-programming",
+      "title": "1-D Dynamic Programming",
+      "section": "Advanced Graphs"
+    },
+    {
+      "id": "climbing-stairs",
+      "title": "Climbing Stairs",
+      "section": "Advanced Graphs"
+    },
+    {
+      "id": "house-robber",
+      "title": "House Robber",
+      "section": "Advanced Graphs"
+    },
+    {
+      "id": "coin-change",
+      "title": "Coin Change",
+      "section": "Advanced Graphs"
+    },
+    {
+      "id": "longest-common-subsequence",
+      "title": "Longest Common Subsequence",
+      "section": "1-D Dynamic Programming"
+    },
+    {
+      "id": "edit-distance",
+      "title": "Edit Distance",
+      "section": "1-D Dynamic Programming"
+    },
+    {
+      "id": "burst-balloons",
+      "title": "Burst Balloons",
+      "section": "1-D Dynamic Programming"
+    },
+    {
+      "id": "2-d-dynamic-programming",
+      "title": "2-D Dynamic Programming",
+      "section": "1-D Dynamic Programming"
+    },
+    {
+      "id": "longest-increasing-subsequ",
+      "title": "Longest Increasing Subsequ.",
+      "section": "1-D Dynamic Programming"
+    },
+    {
+      "id": "word-break",
+      "title": "Word Break",
+      "section": "1-D Dynamic Programming"
+    },
+    {
+      "id": "regular-expression-matching",
+      "title": "Regular Expression Matching",
+      "section": "2-D Dynamic Programming"
+    },
+    {
+      "id": "merge-intervals",
+      "title": "Merge Intervals",
+      "section": "2-D Dynamic Programming"
+    },
+    {
+      "id": "jump-game",
+      "title": "Jump Game",
+      "section": "2-D Dynamic Programming"
+    },
+    {
+      "id": "jump-game-ii",
+      "title": "Jump Game II",
+      "section": "2-D Dynamic Programming"
+    },
+    {
+      "id": "gas-station",
+      "title": "Gas Station",
+      "section": "2-D Dynamic Programming"
+    },
+    {
+      "id": "greedy",
+      "title": "Greedy",
+      "section": "2-D Dynamic Programming"
+    },
+    {
+      "id": "insert-interval",
+      "title": "Insert Interval",
+      "section": "Greedy"
+    },
+    {
+      "id": "non-overlapping-intervals",
+      "title": "Non-overlapping Intervals",
+      "section": "Greedy"
+    },
+    {
+      "id": "meeting-rooms",
+      "title": "Meeting Rooms",
+      "section": "Greedy"
+    },
+    {
+      "id": "partition-labels",
+      "title": "Partition Labels",
+      "section": "Greedy"
+    },
+    {
+      "id": "intervals",
+      "title": "Intervals",
+      "section": "Greedy"
+    },
+    {
+      "id": "min-interval-to-include-query",
+      "title": "Min. Interval to Include Query",
+      "section": "Intervals"
+    },
+    {
+      "id": "rotate-image",
+      "title": "Rotate Image",
+      "section": "Intervals"
+    },
+    {
+      "id": "single-number",
+      "title": "Single Number",
+      "section": "Intervals"
+    },
+    {
+      "id": "number-of-1-bits",
+      "title": "Number of 1 Bits",
+      "section": "Intervals"
+    },
+    {
+      "id": "counting-bits",
+      "title": "Counting Bits",
+      "section": "Intervals"
+    },
+    {
+      "id": "bit-manipulation",
+      "title": "Bit Manipulation",
+      "section": "Intervals"
+    },
+    {
+      "id": "spiral-matrix",
+      "title": "Spiral Matrix",
+      "section": "Bit Manipulation"
+    },
+    {
+      "id": "set-matrix-zeroes",
+      "title": "Set Matrix Zeroes",
+      "section": "Bit Manipulation"
+    },
+    {
+      "id": "happy-number",
+      "title": "Happy Number",
+      "section": "Bit Manipulation"
+    },
+    {
+      "id": "reverse-bits",
+      "title": "Reverse Bits",
+      "section": "Bit Manipulation"
+    },
+    {
+      "id": "sum-of-two-integers",
+      "title": "Sum of Two Integers",
+      "section": "Bit Manipulation"
+    },
+    {
+      "id": "math-geometry",
+      "title": "Math & Geometry",
+      "section": "Bit Manipulation"
+    },
+    {
+      "id": "pow-x-n",
+      "title": "Pow(x, n)",
+      "section": "Math & Geometry"
+    },
+    {
+      "id": "continue-learning-with-following-relevant-tracks",
+      "title": "Continue Learning with following relevant tracks",
+      "section": "Math & Geometry"
+    },
+    {
+      "id": "dsa",
+      "title": "DSA",
+      "section": "Continue Learning with following relevant tracks"
+    },
+    {
+      "id": "computer-science",
+      "title": "Computer Science",
+      "section": "Continue Learning with following relevant tracks"
+    },
+    {
+      "id": "backend",
+      "title": "Backend",
+      "section": "Continue Learning with following relevant tracks"
+    },
+    {
+      "id": "frontend",
+      "title": "Frontend",
+      "section": "Continue Learning with following relevant tracks"
+    }
+  ]
+}

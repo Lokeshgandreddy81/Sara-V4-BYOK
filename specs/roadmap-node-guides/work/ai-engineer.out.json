@@ -1,0 +1,122 @@
+{
+  "introduction": {
+    "description": "AI Engineering focuses on shipping reliable software powered by foundation models rather than pre-training models from scratch. The core loop spans model selection, prompt design, retrieval-augmented generation, structured tool calling, observability, and automated evaluation harnesses that measure quality in production.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic: Building effective agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Claude Platform Docs: Define success criteria and build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      }
+    ]
+  },
+  "fine-tuning": {
+    "description": "Fine-tuning adjusts a pre-trained model's weights on curated domain examples—either all parameters or lightweight LoRA/QLoRA adapters—to lock in output formats, specialized jargon, or lower latency on smaller models. Exhaust prompt engineering and RAG first, because fine-tuning is costly to maintain as base models evolve and does not reliably inject frequently changing facts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hugging Face Transformers: Parameter-efficient fine-tuning",
+        "url": "https://huggingface.co/docs/transformers/peft"
+      },
+      {
+        "kind": "official",
+        "title": "Hugging Face PEFT: LoRA Reference",
+        "url": "https://huggingface.co/docs/peft/en/package_reference/lora"
+      }
+    ]
+  },
+  "prompt-caching": {
+    "description": "Prompt caching stores the computed key-value attention states for static prompt prefixes—such as long system instructions, tool schemas, or reference documents—so subsequent requests skip recomputing them. Placing unchanging context first and dynamic user messages last maximizes cache hits, cutting input token costs and time-to-first-token latency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Claude Platform Docs: Prompt caching",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+      },
+      {
+        "kind": "official",
+        "title": "LangChain Reference: Anthropic Prompt Caching Middleware",
+        "url": "https://reference.langchain.com/javascript/langchain/index/anthropicPromptCachingMiddleware"
+      }
+    ]
+  },
+  "hugging-face-inference-sdk": {
+    "description": "The Hugging Face InferenceClient (available in huggingface_hub for Python and @huggingface/inference for JavaScript) calls hosted open-weight models for chat completions, embeddings, classification, and image generation through one consistent API. It lets AI engineers prototype and route across inference providers without provisioning GPU clusters upfront.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hugging Face Hub: InferenceClient Reference",
+        "url": "https://huggingface.co/docs/huggingface_hub/en/package_reference/inference_client"
+      }
+    ]
+  },
+  "posthog": {
+    "description": "PostHog is an open-source product analytics and AI observability suite that captures LLM generation traces, token counts, latency, and cost alongside user funnels, session replays, and feature flags. Linking LLM traces directly to product events helps teams measure whether a prompt or model swap actually improves user retention.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostHog Docs: AI Observability",
+        "url": "https://posthog.com/docs/ai-observability"
+      }
+    ]
+  },
+  "data-classification": {
+    "description": "Data classification assigns text, support tickets, or documents to predefined categories for routing, moderation, or extraction pipelines. Teams start with zero-shot or few-shot LLM structured outputs for fast iteration, then distill high-volume workloads into lightweight fine-tuned encoder models like DeBERTa to slash latency and inference cost.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hugging Face Transformers: Text classification",
+        "url": "https://huggingface.co/docs/transformers/en/tasks/sequence_classification"
+      },
+      {
+        "kind": "official",
+        "title": "Hugging Face Tasks: What is Text Classification?",
+        "url": "https://huggingface.co/tasks/text-classification"
+      }
+    ]
+  },
+  "mongodb-atlas": {
+    "description": "MongoDB Atlas Vector Search indexes dense embeddings right alongside operational JSON documents in the same collection, using HNSW approximate nearest-neighbor indexes and pre-filtering. Keeping vectors and metadata together avoids dual-write sync bugs between a primary database and a separate vector store.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Docs: MongoDB Vector Search Overview",
+        "url": "https://www.mongodb.com/docs/vector-search/"
+      }
+    ]
+  },
+  "indexing-embeddings": {
+    "description": "Brute-force vector similarity slows down linearly as collections grow, so retrieval systems organize embeddings into approximate nearest-neighbor (ANN) indexes such as HNSW graphs or IVF-PQ clusters. Tuning index parameters trades recall against memory footprint and query latency, and hybrid setups combine vector indexes with BM25 lexical search.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Faiss: Guidelines to choose an index",
+        "url": "https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index"
+      },
+      {
+        "kind": "official",
+        "title": "pgvector: Vector similarity search for Postgres",
+        "url": "https://github.com/pgvector/pgvector"
+      }
+    ]
+  },
+  "regression-testing": {
+    "description": "AI regression testing runs a versioned golden dataset of prompts, edge cases, and past production failures through CI whenever prompts, retrieval settings, or model versions change. Combining deterministic assertions (valid JSON, tool arguments) with calibrated LLM-as-a-judge rubrics catches silent quality drops before users see them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Claude Platform Docs: Define success criteria and build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic: Evaluate prompts in the developer console",
+        "url": "https://claude.com/resources/articles/evaluate-prompts"
+      }
+    ]
+  }
+}

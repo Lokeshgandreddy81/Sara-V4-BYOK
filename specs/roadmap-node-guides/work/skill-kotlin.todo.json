@@ -1,0 +1,821 @@
+{
+  "roadmapId": "skill-kotlin",
+  "roadmapTitle": "Kotlin",
+  "nodes": [
+    {
+      "id": "introduction-to-kotlin",
+      "title": "Introduction to Kotlin",
+      "section": "Phase 1 — Introduction to Kotlin"
+    },
+    {
+      "id": "collection-specific-operations",
+      "title": "Collection-specific Operations",
+      "section": "Introduction to Kotlin"
+    },
+    {
+      "id": "language-basics",
+      "title": "Language Basics",
+      "section": "Introduction to Kotlin"
+    },
+    {
+      "id": "setting-up-the-environment",
+      "title": "Setting up the Environment",
+      "section": "Introduction to Kotlin"
+    },
+    {
+      "id": "type-checks-casts",
+      "title": "Type Checks & Casts",
+      "section": "Introduction to Kotlin"
+    },
+    {
+      "id": "type-inference",
+      "title": "Type Inference",
+      "section": "Introduction to Kotlin"
+    },
+    {
+      "id": "related-roadmaps",
+      "title": "Related Roadmaps",
+      "section": "Introduction to Kotlin"
+    },
+    {
+      "id": "history-of-kotlin",
+      "title": "History of Kotlin",
+      "section": "Introduction to Kotlin"
+    },
+    {
+      "id": "why-use-kotlin",
+      "title": "Why use Kotlin",
+      "section": "Introduction to Kotlin"
+    },
+    {
+      "id": "java-interoperability",
+      "title": "Java Interoperability",
+      "section": "Introduction to Kotlin"
+    },
+    {
+      "id": "basic-types",
+      "title": "Basic Types",
+      "section": "Introduction to Kotlin"
+    },
+    {
+      "id": "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps",
+      "title": "Find the detailed version of this roadmap along with other similar roadmaps",
+      "section": "Introduction to Kotlin"
+    },
+    {
+      "id": "code-organization",
+      "title": "Code Organization",
+      "section": "Phase 1 — Introduction to Kotlin"
+    },
+    {
+      "id": "val-vs-var",
+      "title": "val vs var",
+      "section": "Code Organization"
+    },
+    {
+      "id": "integers",
+      "title": "Integers",
+      "section": "Code Organization"
+    },
+    {
+      "id": "floats",
+      "title": "Floats",
+      "section": "Code Organization"
+    },
+    {
+      "id": "unsigned-integers",
+      "title": "Unsigned Integers",
+      "section": "Code Organization"
+    },
+    {
+      "id": "characters",
+      "title": "Characters",
+      "section": "Code Organization"
+    },
+    {
+      "id": "strings",
+      "title": "Strings",
+      "section": "Code Organization"
+    },
+    {
+      "id": "booleans",
+      "title": "Booleans",
+      "section": "Code Organization"
+    },
+    {
+      "id": "arrays",
+      "title": "Arrays",
+      "section": "Code Organization"
+    },
+    {
+      "id": "main-function",
+      "title": "main Function",
+      "section": "Phase 1 — Introduction to Kotlin"
+    },
+    {
+      "id": "variables",
+      "title": "Variables",
+      "section": "Phase 1 — Introduction to Kotlin"
+    },
+    {
+      "id": "data-types",
+      "title": "Data types",
+      "section": "Variables"
+    },
+    {
+      "id": "lists",
+      "title": "Lists",
+      "section": "Variables"
+    },
+    {
+      "id": "sets",
+      "title": "Sets",
+      "section": "Variables"
+    },
+    {
+      "id": "maps",
+      "title": "Maps",
+      "section": "Variables"
+    },
+    {
+      "id": "comments",
+      "title": "Comments",
+      "section": "Data types"
+    },
+    {
+      "id": "print-println",
+      "title": "print & println",
+      "section": "Comments"
+    },
+    {
+      "id": "string-templates",
+      "title": "String Templates",
+      "section": "Comments"
+    },
+    {
+      "id": "collections",
+      "title": "Collections",
+      "section": "Comments"
+    },
+    {
+      "id": "read-only-vs-mutable",
+      "title": "read-only vs mutable",
+      "section": "Comments"
+    },
+    {
+      "id": "iterators",
+      "title": "Iterators",
+      "section": "Comments"
+    },
+    {
+      "id": "label-loops",
+      "title": "Label Loops",
+      "section": "Collections"
+    },
+    {
+      "id": "ranges",
+      "title": "Ranges",
+      "section": "Phase 1 — Introduction to Kotlin"
+    },
+    {
+      "id": "break-continue",
+      "title": "break & continue",
+      "section": "Ranges"
+    },
+    {
+      "id": "progressions",
+      "title": "Progressions",
+      "section": "Phase 1 — Introduction to Kotlin"
+    },
+    {
+      "id": "if",
+      "title": "if",
+      "section": "Progressions"
+    },
+    {
+      "id": "when",
+      "title": "when",
+      "section": "Progressions"
+    },
+    {
+      "id": "for",
+      "title": "for",
+      "section": "Progressions"
+    },
+    {
+      "id": "while",
+      "title": "while",
+      "section": "Progressions"
+    },
+    {
+      "id": "printing-data",
+      "title": "Printing data",
+      "section": "Phase 1 — Introduction to Kotlin"
+    },
+    {
+      "id": "control-flow",
+      "title": "Control Flow",
+      "section": "Printing data"
+    },
+    {
+      "id": "sequences",
+      "title": "Sequences",
+      "section": "Phase 1 — Introduction to Kotlin"
+    },
+    {
+      "id": "conditional-expressions",
+      "title": "Conditional Expressions",
+      "section": "Phase 1 — Introduction to Kotlin"
+    },
+    {
+      "id": "parameters",
+      "title": "parameters",
+      "section": "Conditional Expressions"
+    },
+    {
+      "id": "throwing-exceptions",
+      "title": "Throwing Exceptions",
+      "section": "Conditional Expressions"
+    },
+    {
+      "id": "loops",
+      "title": "Loops",
+      "section": "Conditional Expressions"
+    },
+    {
+      "id": "exceptions",
+      "title": "Exceptions",
+      "section": "Loops"
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "section": "Phase 2 — Functions"
+    },
+    {
+      "id": "return",
+      "title": "return",
+      "section": "Functions"
+    },
+    {
+      "id": "varargs",
+      "title": "varargs",
+      "section": "Functions"
+    },
+    {
+      "id": "standard-functions",
+      "title": "Standard functions",
+      "section": "Functions"
+    },
+    {
+      "id": "catching-exceptions",
+      "title": "Catching Exceptions",
+      "section": "Functions"
+    },
+    {
+      "id": "higher-order-functions",
+      "title": "Higher-order Functions﻿",
+      "section": "Standard functions"
+    },
+    {
+      "id": "lambda-functions",
+      "title": "Lambda Functions",
+      "section": "Standard functions"
+    },
+    {
+      "id": "local-functions",
+      "title": "Local Functions",
+      "section": "Phase 2 — Functions"
+    },
+    {
+      "id": "transformations",
+      "title": "Transformations",
+      "section": "Local Functions"
+    },
+    {
+      "id": "anonymous-functions",
+      "title": "Anonymous Functions",
+      "section": "Local Functions"
+    },
+    {
+      "id": "member-functions",
+      "title": "Member Functions",
+      "section": "Phase 2 — Functions"
+    },
+    {
+      "id": "filtering",
+      "title": "Filtering",
+      "section": "Member Functions"
+    },
+    {
+      "id": "tail-recursive-functions",
+      "title": "Tail-recursive Functions",
+      "section": "Phase 2 — Functions"
+    },
+    {
+      "id": "plus-minus-operators",
+      "title": "plus & minus Operators",
+      "section": "Tail-recursive Functions"
+    },
+    {
+      "id": "function-types",
+      "title": "Function Types",
+      "section": "Phase 2 — Functions"
+    },
+    {
+      "id": "grouping",
+      "title": "Grouping",
+      "section": "Function Types"
+    },
+    {
+      "id": "classes-objects",
+      "title": "Classes & Objects",
+      "section": "Function Types"
+    },
+    {
+      "id": "extension-functions",
+      "title": "Extension Functions",
+      "section": "Phase 2 — Functions"
+    },
+    {
+      "id": "retrieving-collection-parts",
+      "title": "Retrieving Collection Parts",
+      "section": "Extension Functions"
+    },
+    {
+      "id": "collection-operations",
+      "title": "Collection Operations",
+      "section": "Extension Functions"
+    },
+    {
+      "id": "retrieving-single-elements",
+      "title": "Retrieving single elements",
+      "section": "Collection Operations"
+    },
+    {
+      "id": "ordering",
+      "title": "Ordering",
+      "section": "Collection Operations"
+    },
+    {
+      "id": "aggregate-operations",
+      "title": "Aggregate Operations",
+      "section": "Collection Operations"
+    },
+    {
+      "id": "defining-classess",
+      "title": "Defining Classess",
+      "section": "Phase 2 — Functions"
+    },
+    {
+      "id": "properties",
+      "title": "Properties",
+      "section": "Defining Classess"
+    },
+    {
+      "id": "constructors",
+      "title": "Constructors",
+      "section": "Defining Classess"
+    },
+    {
+      "id": "what-is-null-safety",
+      "title": "What is Null Safety?",
+      "section": "Defining Classess"
+    },
+    {
+      "id": "nested-inner-classes",
+      "title": "Nested & Inner Classes",
+      "section": "Defining Classess"
+    },
+    {
+      "id": "nullable-vs-non-nullable",
+      "title": "Nullable vs Non-nullable",
+      "section": "Defining Classess"
+    },
+    {
+      "id": "object-declarations",
+      "title": "Object Declarations",
+      "section": "Defining Classess"
+    },
+    {
+      "id": "methods",
+      "title": "Methods",
+      "section": "Defining Classess"
+    },
+    {
+      "id": "creating-instances",
+      "title": "Creating Instances",
+      "section": "Phase 2 — Functions"
+    },
+    {
+      "id": "nullability-check-operators",
+      "title": "Nullability Check Operators",
+      "section": "Creating Instances"
+    },
+    {
+      "id": "class-members",
+      "title": "Class Members",
+      "section": "Phase 2 — Functions"
+    },
+    {
+      "id": "safe-casts",
+      "title": "Safe Casts",
+      "section": "Class Members"
+    },
+    {
+      "id": "visibility-modifiers",
+      "title": "Visibility Modifiers",
+      "section": "Phase 2 — Functions"
+    },
+    {
+      "id": "more-on-classes-objects",
+      "title": "More on Classes & Objects",
+      "section": "Visibility Modifiers"
+    },
+    {
+      "id": "abstract-class",
+      "title": "Abstract Class",
+      "section": "Visibility Modifiers"
+    },
+    {
+      "id": "interfaces",
+      "title": "Interfaces",
+      "section": "Visibility Modifiers"
+    },
+    {
+      "id": "null-safety",
+      "title": "Null Safety",
+      "section": "Phase 3 — Null Safety"
+    },
+    {
+      "id": "async-programming",
+      "title": "Async Programming",
+      "section": "Null Safety"
+    },
+    {
+      "id": "property-delegates",
+      "title": "Property Delegates",
+      "section": "Phase 3 — Null Safety"
+    },
+    {
+      "id": "data-classes",
+      "title": "Data Classes",
+      "section": "Property Delegates"
+    },
+    {
+      "id": "sealed-class",
+      "title": "Sealed Class",
+      "section": "Property Delegates"
+    },
+    {
+      "id": "coroutines",
+      "title": "Coroutines",
+      "section": "Async Programming"
+    },
+    {
+      "id": "enum-class",
+      "title": "Enum Class",
+      "section": "Async Programming"
+    },
+    {
+      "id": "inline-class",
+      "title": "Inline Class",
+      "section": "Async Programming"
+    },
+    {
+      "id": "class-generics",
+      "title": "Class Generics",
+      "section": "Async Programming"
+    },
+    {
+      "id": "type-aliases",
+      "title": "Type Aliases",
+      "section": "Async Programming"
+    },
+    {
+      "id": "coroutines-behavior",
+      "title": "Coroutines Behavior",
+      "section": "Phase 3 — Null Safety"
+    },
+    {
+      "id": "test-library",
+      "title": "Test Library",
+      "section": "Coroutines Behavior"
+    },
+    {
+      "id": "asynchronous-flow",
+      "title": "Asynchronous Flow",
+      "section": "Phase 3 — Null Safety"
+    },
+    {
+      "id": "packages-ecosystem",
+      "title": "Packages & Ecosystem",
+      "section": "Phase 3 — Null Safety"
+    },
+    {
+      "id": "serialization",
+      "title": "Serialization",
+      "section": "Packages & Ecosystem"
+    },
+    {
+      "id": "understanding-packages",
+      "title": "Understanding Packages",
+      "section": "Packages & Ecosystem"
+    },
+    {
+      "id": "default-imports",
+      "title": "Default Imports",
+      "section": "Packages & Ecosystem"
+    },
+    {
+      "id": "importing-packages",
+      "title": "Importing Packages",
+      "section": "Packages & Ecosystem"
+    },
+    {
+      "id": "coroutines-best-practices",
+      "title": "Coroutines Best practices",
+      "section": "Phase 3 — Null Safety"
+    },
+    {
+      "id": "kdoc",
+      "title": "KDoc",
+      "section": "Coroutines Best practices"
+    },
+    {
+      "id": "kotlin-libraries",
+      "title": "Kotlin Libraries",
+      "section": "Phase 3 — Null Safety"
+    },
+    {
+      "id": "i-o-library",
+      "title": "I/O Library",
+      "section": "Kotlin Libraries"
+    },
+    {
+      "id": "date-time",
+      "title": "Date & Time",
+      "section": "Kotlin Libraries"
+    },
+    {
+      "id": "documentation",
+      "title": "Documentation",
+      "section": "Kotlin Libraries"
+    },
+    {
+      "id": "opt-in-requirements",
+      "title": "Opt-in Requirements",
+      "section": "Kotlin Libraries"
+    },
+    {
+      "id": "dokka",
+      "title": "Dokka",
+      "section": "Kotlin Libraries"
+    },
+    {
+      "id": "teamcity",
+      "title": "TeamCity",
+      "section": "Kotlin Libraries"
+    },
+    {
+      "id": "standard-library",
+      "title": "Standard Library",
+      "section": "Phase 3 — Null Safety"
+    },
+    {
+      "id": "jvm-metadata",
+      "title": "JVM Metadata",
+      "section": "Documentation"
+    },
+    {
+      "id": "gradle-pluggins",
+      "title": "Gradle Pluggins",
+      "section": "Documentation"
+    },
+    {
+      "id": "gradle",
+      "title": "Gradle",
+      "section": "Documentation"
+    },
+    {
+      "id": "build-tools",
+      "title": "Build Tools",
+      "section": "Documentation"
+    },
+    {
+      "id": "maven",
+      "title": "Maven",
+      "section": "Documentation"
+    },
+    {
+      "id": "build-tool-api",
+      "title": "Build Tool API",
+      "section": "Build Tools"
+    },
+    {
+      "id": "creating-files",
+      "title": "Creating Files",
+      "section": "Build Tools"
+    },
+    {
+      "id": "writing-reading-files",
+      "title": "Writing & Reading Files",
+      "section": "Build Tools"
+    },
+    {
+      "id": "ci-cd-tools",
+      "title": "CI/CD Tools",
+      "section": "Build Tools"
+    },
+    {
+      "id": "ides",
+      "title": "IDEs",
+      "section": "CI/CD Tools"
+    },
+    {
+      "id": "i-o",
+      "title": "I/O",
+      "section": "Phase 3 — Null Safety"
+    },
+    {
+      "id": "buffered-streams",
+      "title": "Buffered Streams",
+      "section": "I/O"
+    },
+    {
+      "id": "kotlin-platforms",
+      "title": "Kotlin Platforms",
+      "section": "I/O"
+    },
+    {
+      "id": "intellij-idea",
+      "title": "IntelliJ IDEA",
+      "section": "I/O"
+    },
+    {
+      "id": "android-studio",
+      "title": "Android Studio",
+      "section": "I/O"
+    },
+    {
+      "id": "kotline-notebook",
+      "title": "Kotline Notebook",
+      "section": "I/O"
+    },
+    {
+      "id": "compose-multiplatform",
+      "title": "Compose Multiplatform",
+      "section": "Kotlin Platforms"
+    },
+    {
+      "id": "kotlin-multiplatform",
+      "title": "Kotlin Multiplatform",
+      "section": "Kotlin Platforms"
+    },
+    {
+      "id": "c-interoperability",
+      "title": "C Interoperability",
+      "section": "Kotlin Platforms"
+    },
+    {
+      "id": "swift-objective-c-interop",
+      "title": "Swift/Objective-C Interop.",
+      "section": "Kotlin Platforms"
+    },
+    {
+      "id": "java-from-kotlin",
+      "title": "Java from Kotlin",
+      "section": "Kotlin Multiplatform"
+    },
+    {
+      "id": "kotlin-from-java",
+      "title": "Kotlin from Java",
+      "section": "Kotlin Multiplatform"
+    },
+    {
+      "id": "kotlin-java",
+      "title": "Kotlin/Java",
+      "section": "Kotlin Multiplatform"
+    },
+    {
+      "id": "spring-boot",
+      "title": "Spring Boot",
+      "section": "Kotlin/Java"
+    },
+    {
+      "id": "kotlin-native",
+      "title": "Kotlin/Native",
+      "section": "Kotlin/Java"
+    },
+    {
+      "id": "kotlin-wasm",
+      "title": "Kotlin/WASM",
+      "section": "Phase 4 — IDEs"
+    },
+    {
+      "id": "android-jetpack",
+      "title": "Android Jetpack",
+      "section": "Kotlin/WASM"
+    },
+    {
+      "id": "kotlin-javascript",
+      "title": "Kotlin/JavaScript",
+      "section": "Phase 4 — IDEs"
+    },
+    {
+      "id": "android-development",
+      "title": "Android Development",
+      "section": "Kotlin/JavaScript"
+    },
+    {
+      "id": "ktor",
+      "title": "Ktor",
+      "section": "Kotlin/JavaScript"
+    },
+    {
+      "id": "spring",
+      "title": "Spring",
+      "section": "Kotlin/JavaScript"
+    },
+    {
+      "id": "kotlin-applications",
+      "title": "Kotlin Applications",
+      "section": "Phase 4 — IDEs"
+    },
+    {
+      "id": "android-sdk",
+      "title": "Android SDK",
+      "section": "Kotlin Applications"
+    },
+    {
+      "id": "quarkus",
+      "title": "Quarkus",
+      "section": "Kotlin Applications"
+    },
+    {
+      "id": "vert-x",
+      "title": "Vert.x",
+      "section": "Kotlin Applications"
+    },
+    {
+      "id": "kotlin-scripting",
+      "title": "Kotlin Scripting",
+      "section": "Phase 4 — IDEs"
+    },
+    {
+      "id": "server-side-apps",
+      "title": "Server-side Apps",
+      "section": "Phase 4 — IDEs"
+    },
+    {
+      "id": "kotlin-notebooks",
+      "title": "Kotlin Notebooks",
+      "section": "Server-side Apps"
+    },
+    {
+      "id": "kotlin-dataframe",
+      "title": "Kotlin DataFrame",
+      "section": "Server-side Apps"
+    },
+    {
+      "id": "kandy",
+      "title": "Kandy",
+      "section": "Server-side Apps"
+    },
+    {
+      "id": "popular-frameworks",
+      "title": "Popular Frameworks",
+      "section": "Server-side Apps"
+    },
+    {
+      "id": "koog",
+      "title": "Koog",
+      "section": "Server-side Apps"
+    },
+    {
+      "id": "ai-development",
+      "title": "AI Development",
+      "section": "Phase 4 — IDEs"
+    },
+    {
+      "id": "android",
+      "title": "Android",
+      "section": "AI Development"
+    },
+    {
+      "id": "java",
+      "title": "Java",
+      "section": "AI Development"
+    },
+    {
+      "id": "visit-the-following-roadmaps-to-keep-learning",
+      "title": "Visit the following roadmaps to keep learning",
+      "section": "AI Development"
+    },
+    {
+      "id": "full-stack",
+      "title": "Full Stack",
+      "section": "AI Development"
+    }
+  ]
+}

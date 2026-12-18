@@ -1,0 +1,671 @@
+{
+  "roadmapId": "skill-aws",
+  "roadmapTitle": "AWS",
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": "Step 1 — Essentials"
+    },
+    {
+      "id": "cloud-fundamentals",
+      "title": "Cloud Fundamentals",
+      "section": "Introduction"
+    },
+    {
+      "id": "what-is-cloud-computing",
+      "title": "What is Cloud Computing?",
+      "section": "Introduction"
+    },
+    {
+      "id": "iaas-vs-paas-vs-saas",
+      "title": "IaaS vs PaaS vs SaaS",
+      "section": "Introduction"
+    },
+    {
+      "id": "public-vs-private-vs-hybrid-cloud",
+      "title": "Public vs Private vs Hybrid Cloud",
+      "section": "Introduction"
+    },
+    {
+      "id": "getting-started-with-aws",
+      "title": "Getting Started with AWS",
+      "section": "Introduction"
+    },
+    {
+      "id": "introduction-to-aws",
+      "title": "Introduction to AWS",
+      "section": "Introduction"
+    },
+    {
+      "id": "aws-free-tier-budgets",
+      "title": "AWS Free Tier & Budgets",
+      "section": "Introduction"
+    },
+    {
+      "id": "aws-management-console-cli",
+      "title": "AWS Management Console & CLI",
+      "section": "Introduction"
+    },
+    {
+      "id": "aws-architecture-fundamentals",
+      "title": "AWS Architecture & Fundamentals",
+      "section": "Step 1 — Essentials"
+    },
+    {
+      "id": "global-infrastructure",
+      "title": "Global Infrastructure",
+      "section": "AWS Architecture & Fundamentals"
+    },
+    {
+      "id": "aws-global-infrastructure",
+      "title": "AWS Global Infrastructure",
+      "section": "AWS Architecture & Fundamentals"
+    },
+    {
+      "id": "regions-availability-zones",
+      "title": "Regions & Availability Zones",
+      "section": "AWS Architecture & Fundamentals"
+    },
+    {
+      "id": "edge-locations",
+      "title": "Edge Locations",
+      "section": "AWS Architecture & Fundamentals"
+    },
+    {
+      "id": "security-architecture-pillars",
+      "title": "Security & Architecture Pillars",
+      "section": "AWS Architecture & Fundamentals"
+    },
+    {
+      "id": "shared-responsibility-model",
+      "title": "Shared Responsibility Model",
+      "section": "AWS Architecture & Fundamentals"
+    },
+    {
+      "id": "well-architected-framework",
+      "title": "Well Architected Framework",
+      "section": "AWS Architecture & Fundamentals"
+    },
+    {
+      "id": "security-and-compliance-overview",
+      "title": "Security and Compliance Overview",
+      "section": "AWS Architecture & Fundamentals"
+    },
+    {
+      "id": "ec2",
+      "title": "EC2",
+      "section": "Step 2 — Learn These Next"
+    },
+    {
+      "id": "instance-sizing-storage",
+      "title": "Instance Sizing & Storage",
+      "section": "EC2"
+    },
+    {
+      "id": "instance-types",
+      "title": "Instance Types",
+      "section": "EC2"
+    },
+    {
+      "id": "cpu-credits",
+      "title": "CPU Credits",
+      "section": "EC2"
+    },
+    {
+      "id": "storage-volumes",
+      "title": "Storage / Volumes",
+      "section": "EC2"
+    },
+    {
+      "id": "keypairs",
+      "title": "Keypairs",
+      "section": "EC2"
+    },
+    {
+      "id": "configuration-pricing",
+      "title": "Configuration & Pricing",
+      "section": "EC2"
+    },
+    {
+      "id": "elastic-ip",
+      "title": "Elastic IP",
+      "section": "EC2"
+    },
+    {
+      "id": "user-data-scripts",
+      "title": "User Data Scripts",
+      "section": "EC2"
+    },
+    {
+      "id": "purchasing-options",
+      "title": "Purchasing Options",
+      "section": "EC2"
+    },
+    {
+      "id": "vpc",
+      "title": "VPC",
+      "section": "Step 2 — Learn These Next"
+    },
+    {
+      "id": "ip-addressing-subnets",
+      "title": "IP Addressing & Subnets",
+      "section": "VPC"
+    },
+    {
+      "id": "cidr-blocks",
+      "title": "CIDR Blocks",
+      "section": "VPC"
+    },
+    {
+      "id": "public-subnet",
+      "title": "Public Subnet",
+      "section": "VPC"
+    },
+    {
+      "id": "private-subnet",
+      "title": "Private Subnet",
+      "section": "VPC"
+    },
+    {
+      "id": "subnets",
+      "title": "Subnets",
+      "section": "VPC"
+    },
+    {
+      "id": "gateways-routing",
+      "title": "Gateways & Routing",
+      "section": "VPC"
+    },
+    {
+      "id": "route-tables",
+      "title": "Route Tables",
+      "section": "VPC"
+    },
+    {
+      "id": "internet-gateway",
+      "title": "Internet Gateway",
+      "section": "VPC"
+    },
+    {
+      "id": "nat-gateway",
+      "title": "NAT Gateway",
+      "section": "VPC"
+    },
+    {
+      "id": "security-groups",
+      "title": "Security Groups",
+      "section": "VPC"
+    },
+    {
+      "id": "iam",
+      "title": "IAM",
+      "section": "Step 2 — Learn These Next"
+    },
+    {
+      "id": "policies",
+      "title": "Policies",
+      "section": "IAM"
+    },
+    {
+      "id": "identity-based",
+      "title": "Identity-based",
+      "section": "IAM"
+    },
+    {
+      "id": "resource-based",
+      "title": "Resource-based",
+      "section": "IAM"
+    },
+    {
+      "id": "access-management",
+      "title": "Access Management",
+      "section": "IAM"
+    },
+    {
+      "id": "users-user-groups",
+      "title": "Users / User Groups",
+      "section": "IAM"
+    },
+    {
+      "id": "roles",
+      "title": "Roles",
+      "section": "IAM"
+    },
+    {
+      "id": "instance-profiles",
+      "title": "Instance Profiles",
+      "section": "IAM"
+    },
+    {
+      "id": "assuming-roles",
+      "title": "Assuming Roles",
+      "section": "IAM"
+    },
+    {
+      "id": "auto-scaling",
+      "title": "Auto-Scaling",
+      "section": "Step 3 — Pick These After"
+    },
+    {
+      "id": "templates-groups",
+      "title": "Templates & Groups",
+      "section": "Auto-Scaling"
+    },
+    {
+      "id": "amis",
+      "title": "AMIs",
+      "section": "Auto-Scaling"
+    },
+    {
+      "id": "launch-templates",
+      "title": "Launch Templates",
+      "section": "Auto-Scaling"
+    },
+    {
+      "id": "auto-scaling-groups",
+      "title": "Auto-Scaling Groups",
+      "section": "Auto-Scaling"
+    },
+    {
+      "id": "load-balancing-policies",
+      "title": "Load Balancing & Policies",
+      "section": "Auto-Scaling"
+    },
+    {
+      "id": "scaling-policies",
+      "title": "Scaling Policies",
+      "section": "Auto-Scaling"
+    },
+    {
+      "id": "elastic-load-balancers",
+      "title": "Elastic Load Balancers",
+      "section": "Auto-Scaling"
+    },
+    {
+      "id": "s3",
+      "title": "S3",
+      "section": "Step 3 — Pick These After"
+    },
+    {
+      "id": "object-storage",
+      "title": "Object Storage",
+      "section": "S3"
+    },
+    {
+      "id": "buckets-objects",
+      "title": "Buckets / Objects",
+      "section": "S3"
+    },
+    {
+      "id": "bucket-object-lifecycle",
+      "title": "Bucket / Object Lifecycle",
+      "section": "S3"
+    },
+    {
+      "id": "storage-types",
+      "title": "Storage Types",
+      "section": "S3"
+    },
+    {
+      "id": "standard",
+      "title": "Standard",
+      "section": "S3"
+    },
+    {
+      "id": "s3-ia",
+      "title": "S3-IA",
+      "section": "S3"
+    },
+    {
+      "id": "glacier",
+      "title": "Glacier",
+      "section": "S3"
+    },
+    {
+      "id": "route53",
+      "title": "Route53",
+      "section": "Step 3 — Pick These After"
+    },
+    {
+      "id": "dns-traffic-routing",
+      "title": "DNS & Traffic Routing",
+      "section": "Route53"
+    },
+    {
+      "id": "hosted-zones",
+      "title": "Hosted Zones",
+      "section": "Route53"
+    },
+    {
+      "id": "routing-policies",
+      "title": "Routing Policies",
+      "section": "Route53"
+    },
+    {
+      "id": "health-checks",
+      "title": "Health Checks",
+      "section": "Route53"
+    },
+    {
+      "id": "cloudwatch",
+      "title": "Cloudwatch",
+      "section": "Route53"
+    },
+    {
+      "id": "metrics",
+      "title": "Metrics",
+      "section": "Route53"
+    },
+    {
+      "id": "events",
+      "title": "Events",
+      "section": "Route53"
+    },
+    {
+      "id": "logs",
+      "title": "Logs",
+      "section": "Route53"
+    },
+    {
+      "id": "ses",
+      "title": "SES",
+      "section": "Step 3 — Pick These After"
+    },
+    {
+      "id": "verification-configuration",
+      "title": "Verification & Configuration",
+      "section": "SES"
+    },
+    {
+      "id": "sandbox-sending-limits",
+      "title": "Sandbox / Sending Limits",
+      "section": "SES"
+    },
+    {
+      "id": "identity-verification",
+      "title": "Identity Verification",
+      "section": "SES"
+    },
+    {
+      "id": "dkim-setup",
+      "title": "DKIM Setup",
+      "section": "SES"
+    },
+    {
+      "id": "reputation-delivery",
+      "title": "Reputation & Delivery",
+      "section": "SES"
+    },
+    {
+      "id": "feedback-handling",
+      "title": "Feedback Handling",
+      "section": "SES"
+    },
+    {
+      "id": "configuration-sets",
+      "title": "Configuration Sets",
+      "section": "SES"
+    },
+    {
+      "id": "sender-reputation",
+      "title": "Sender Reputation",
+      "section": "SES"
+    },
+    {
+      "id": "dedicated-ip",
+      "title": "Dedicated IP",
+      "section": "SES"
+    },
+    {
+      "id": "rds",
+      "title": "RDS",
+      "section": "Step 3 — Pick These After"
+    },
+    {
+      "id": "database-management",
+      "title": "Database Management",
+      "section": "RDS"
+    },
+    {
+      "id": "db-instances",
+      "title": "DB Instances",
+      "section": "RDS"
+    },
+    {
+      "id": "backup-restore",
+      "title": "Backup / Restore",
+      "section": "RDS"
+    },
+    {
+      "id": "general-purpose",
+      "title": "General Purpose",
+      "section": "RDS"
+    },
+    {
+      "id": "provisioned-iops",
+      "title": "Provisioned IOPS",
+      "section": "RDS"
+    },
+    {
+      "id": "magnetic",
+      "title": "Magnetic",
+      "section": "RDS"
+    },
+    {
+      "id": "dynamodb",
+      "title": "DynamoDB",
+      "section": "Step 3 — Pick These After"
+    },
+    {
+      "id": "schema-query-design",
+      "title": "Schema & Query Design",
+      "section": "DynamoDB"
+    },
+    {
+      "id": "tables-items-attributes",
+      "title": "Tables / Items / Attributes",
+      "section": "DynamoDB"
+    },
+    {
+      "id": "primary-keys-secondary-indexes",
+      "title": "Primary Keys / Secondary Indexes",
+      "section": "DynamoDB"
+    },
+    {
+      "id": "data-modeling",
+      "title": "Data Modeling",
+      "section": "DynamoDB"
+    },
+    {
+      "id": "operations-performance",
+      "title": "Operations & Performance",
+      "section": "DynamoDB"
+    },
+    {
+      "id": "streams",
+      "title": "Streams",
+      "section": "DynamoDB"
+    },
+    {
+      "id": "capacity-settings",
+      "title": "Capacity Settings",
+      "section": "DynamoDB"
+    },
+    {
+      "id": "limits",
+      "title": "Limits",
+      "section": "DynamoDB"
+    },
+    {
+      "id": "dynamodb-local",
+      "title": "DynamoDB Local",
+      "section": "DynamoDB"
+    },
+    {
+      "id": "elasticache-cloudfront",
+      "title": "ElastiCache & Cloudfront",
+      "section": "Step 3 — Pick These After"
+    },
+    {
+      "id": "elasticache",
+      "title": "ElastiCache",
+      "section": "ElastiCache & Cloudfront"
+    },
+    {
+      "id": "quotas",
+      "title": "Quotas",
+      "section": "ElastiCache & Cloudfront"
+    },
+    {
+      "id": "cloudfront",
+      "title": "Cloudfront",
+      "section": "ElastiCache & Cloudfront"
+    },
+    {
+      "id": "distributions",
+      "title": "Distributions",
+      "section": "ElastiCache & Cloudfront"
+    },
+    {
+      "id": "invalidations",
+      "title": "Invalidations",
+      "section": "ElastiCache & Cloudfront"
+    },
+    {
+      "id": "ecs-ecr",
+      "title": "ECS & ECR",
+      "section": "Step 4 — Containers & Serverless"
+    },
+    {
+      "id": "ecs-architecture",
+      "title": "ECS Architecture",
+      "section": "ECS & ECR"
+    },
+    {
+      "id": "clusters-ecs-container-agents",
+      "title": "Clusters / ECS Container Agents",
+      "section": "ECS & ECR"
+    },
+    {
+      "id": "tasks",
+      "title": "Tasks",
+      "section": "ECS & ECR"
+    },
+    {
+      "id": "services",
+      "title": "Services",
+      "section": "ECS & ECR"
+    },
+    {
+      "id": "container-registries-fargate",
+      "title": "Container Registries & Fargate",
+      "section": "ECS & ECR"
+    },
+    {
+      "id": "launch-config-autoscaling-groups",
+      "title": "Launch Config / Autoscaling Groups",
+      "section": "ECS & ECR"
+    },
+    {
+      "id": "fargate",
+      "title": "Fargate",
+      "section": "ECS & ECR"
+    },
+    {
+      "id": "ecr",
+      "title": "ECR",
+      "section": "ECS & ECR"
+    },
+    {
+      "id": "eks",
+      "title": "EKS",
+      "section": "Step 4 — Containers & Serverless"
+    },
+    {
+      "id": "managed-kubernetes",
+      "title": "Managed Kubernetes",
+      "section": "EKS"
+    },
+    {
+      "id": "control-plane-node-groups",
+      "title": "Control Plane & Node Groups",
+      "section": "EKS"
+    },
+    {
+      "id": "fargate-on-eks",
+      "title": "Fargate on EKS",
+      "section": "EKS"
+    },
+    {
+      "id": "related-tracks",
+      "title": "Related Tracks",
+      "section": "EKS"
+    },
+    {
+      "id": "kubernetes-roadmap",
+      "title": "Kubernetes Roadmap",
+      "section": "EKS"
+    },
+    {
+      "id": "devops-roadmap",
+      "title": "DevOps Roadmap",
+      "section": "EKS"
+    },
+    {
+      "id": "lambda",
+      "title": "Lambda",
+      "section": "Step 4 — Containers & Serverless"
+    },
+    {
+      "id": "function-development",
+      "title": "Function Development",
+      "section": "Lambda"
+    },
+    {
+      "id": "creating-invoking-functions",
+      "title": "Creating / Invoking Functions",
+      "section": "Lambda"
+    },
+    {
+      "id": "layers",
+      "title": "Layers",
+      "section": "Lambda"
+    },
+    {
+      "id": "custom-runtimes",
+      "title": "Custom Runtimes",
+      "section": "Lambda"
+    },
+    {
+      "id": "versioning-aliases",
+      "title": "Versioning / Aliases",
+      "section": "Lambda"
+    },
+    {
+      "id": "event-triggers-edge-execution",
+      "title": "Event Triggers & Edge Execution",
+      "section": "Lambda"
+    },
+    {
+      "id": "event-bridge-scheduled-execution",
+      "title": "Event Bridge / Scheduled Execution",
+      "section": "Lambda"
+    },
+    {
+      "id": "cold-start-and-limitations",
+      "title": "Cold Start and Limitations",
+      "section": "Lambda"
+    },
+    {
+      "id": "api-gateway",
+      "title": "API Gateway",
+      "section": "Lambda"
+    },
+    {
+      "id": "lambda-edge",
+      "title": "Lambda@Edge",
+      "section": "Lambda"
+    }
+  ]
+}

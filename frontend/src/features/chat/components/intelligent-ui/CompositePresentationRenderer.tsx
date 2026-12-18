@@ -162,7 +162,7 @@ const PresentationFrame: React.FC<{
   children: React.ReactNode;
 }> = ({ title, subtitle, children }) => (
   <article
-    className="my-5 overflow-hidden rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-transparent shadow-none"
+    className="my-5 overflow-hidden rounded-2xl border-0 bg-transparent shadow-none"
     aria-label={title}
   >
     <header className="border-b border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-4 py-4 sm:px-6 sm:py-5">
@@ -230,9 +230,9 @@ const PresentationBody: React.FC<{ body: string; className?: string }> = ({ body
 );
 
 const CALLOUT_TONE_CLASSES: Record<"insight" | "example" | "caution", string> = {
-  insight: "border-[#3b5cf6] bg-[rgba(59,92,246,0.06)]",
-  example: "border-[var(--text-muted,#a3a3a3)] bg-[rgba(127,127,127,0.06)]",
-  caution: "border-[#d97706] bg-[rgba(217,119,6,0.08)]",
+  insight: "border-[#3b5cf6] bg-transparent",
+  example: "border-[var(--text-muted,#a3a3a3)] bg-transparent",
+  caution: "border-[#d97706] bg-transparent",
 };
 
 const PresentationBlockView: React.FC<{

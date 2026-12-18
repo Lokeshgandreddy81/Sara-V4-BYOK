@@ -1261,7 +1261,11 @@ export function createSubagentToolCoordinator(
     string,
     { approved: true } | { approved: false; reason: string }
   >();
-  const approveBrowserOrigin: BrowserOriginApprover = async ({ origin }, signal) => {
+  const createBrowserOriginApprover = (routing?: {
+    subagentId?: string;
+    subagentName?: string;
+    onApprovalStateChange?: (state: "waiting_approval" | "running") => void;
+  }): BrowserOriginApprover => async ({ origin }, signal) => {
     const known = browserOriginDecisions.get(origin);
     if (known) return known;
     if (!params.permissionCoordinator?.interactive) {
@@ -1274,7 +1278,15 @@ export function createSubagentToolCoordinator(
     const decision = await params.permissionCoordinator.evaluateToolCall(
       "browser_navigate",
       { [BROWSER_ORIGIN_APPROVAL_KEY]: origin },
-      { signal, alwaysAsk: true }
+      {
+        signal,
+        alwaysAsk: true,
+        ...(routing?.subagentId ? { subagentId: routing.subagentId } : {}),
+        ...(routing?.subagentName ? { subagentName: routing.subagentName } : {}),
+        ...(routing?.onApprovalStateChange
+          ? { onApprovalStateChange: routing.onApprovalStateChange }
+          : {}),
+      }
     );
     const result =
       decision.decision === "allow"
@@ -1758,7 +1770,30 @@ export function createSubagentToolCoordinator(
         imageGeneratorFn: params.imageGeneratorFn,
         googleImageCredential,
         documents: params.documents,
-        approveBrowserOrigin,
+        approveBrowserOrigin: createBrowserOriginApprover({
+          subagentId: inst.record.conversationId,
+          subagentName: inst.record.role,
+          ...(inst.record.parentAgentId === null && !inst.suppressParentWakeup
+            ? {
+                onApprovalStateChange: (approvalState) => {
+                  if (inst.record.status === "killed" || disposed) return;
+                  uiProjector.upsertAgent({
+                    id: inst.record.conversationId,
+                    name: inst.record.role,
+                    role: inst.record.typeName,
+                    objective: inst.record.role,
+                    status: approvalState,
+                    ...agentAccountingPayload(inst.record),
+                    startedAt: inst.record.startedAt,
+                    currentAction:
+                      approvalState === "waiting_approval"
+                        ? "Waiting for approval: browser_navigate"
+                        : "Running browser_navigate",
+                  });
+                },
+              }
+            : {}),
+        }),
       });
     if (keepPersistentToolkit && !inst.persistentToolkit) {
       inst.persistentToolkit = builtinToolkit;
@@ -2673,6 +2708,7 @@ export function createSubagentToolCoordinator(
         repo: params.skillRepo,
         signal: subagentSignal,
         workspaceDir: parentWorkspaceDir,
+        skipLoopPermissionCheck: true,
         executeCustomTool: async (toolName, toolInput, _toolSignal, toolContext) => {
           if (!isSpecialistCoordinationTool(toolName)) {
             return {
@@ -2716,7 +2752,11 @@ export function createSubagentToolCoordinator(
                 signal: subagentSignal,
               });
             },
-            { toolContext }
+            {
+              toolContext,
+              subagentId: agentId,
+              subagentName: role,
+            }
           );
         },
       });
@@ -3936,6 +3976,7 @@ export function createSubagentToolCoordinator(
         repo: params.skillRepo,
         signal,
         workspaceDir: member.workspaceDir,
+        skipLoopPermissionCheck: true,
         onToolEvent: (event) =>
           uiProjector.recordToolEvent({
             ...event,
@@ -3965,7 +4006,27 @@ export function createSubagentToolCoordinator(
                 workspaceDir: member.workspaceDir,
                 conversationId: member.conversationId,
               }),
-            { toolContext }
+            {
+              toolContext,
+              subagentId: member.conversationId,
+              subagentName: member.name,
+              onApprovalStateChange: (approvalState) => {
+                if (disposed || member.state === "killed") return;
+                uiProjector.upsertAgent({
+                  id: member.conversationId,
+                  name: member.name,
+                  role: member.model,
+                  objective: member.brief,
+                  status: approvalState,
+                  modelId: member.model,
+                  startedAt: member.startedAt,
+                  currentAction:
+                    approvalState === "waiting_approval"
+                      ? `Waiting for approval: ${toolName}`
+                      : `Running ${toolName}`,
+                });
+              },
+            }
           );
         },
       });

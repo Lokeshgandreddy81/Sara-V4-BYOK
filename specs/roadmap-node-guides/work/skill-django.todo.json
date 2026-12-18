@@ -1,0 +1,1296 @@
+{
+  "roadmap": "skill-django",
+  "count": 258,
+  "nodes": [
+    {
+      "id": "prerequisites-environment",
+      "title": "Prerequisites & Environment",
+      "section": "Django Basics & Architecture"
+    },
+    {
+      "id": "python-tooling",
+      "title": "Python & Tooling",
+      "section": "Prerequisites & Environment"
+    },
+    {
+      "id": "python-fundamentals-oop",
+      "title": "Python Fundamentals & OOP",
+      "section": "Prerequisites & Environment"
+    },
+    {
+      "id": "virtual-environments-venv-uv-poetry",
+      "title": "Virtual Environments (venv / uv / poetry)",
+      "section": "Prerequisites & Environment"
+    },
+    {
+      "id": "pip-requirements-txt-pyproject-toml",
+      "title": "pip & requirements.txt / pyproject.toml",
+      "section": "Prerequisites & Environment"
+    },
+    {
+      "id": "relational-database-basics",
+      "title": "Relational Database Basics",
+      "section": "Prerequisites & Environment"
+    },
+    {
+      "id": "web-fundamentals",
+      "title": "Web Fundamentals",
+      "section": "Prerequisites & Environment"
+    },
+    {
+      "id": "http-protocol-methods-get-post-put-delete",
+      "title": "HTTP Protocol & Methods (GET, POST, PUT, DELETE)",
+      "section": "Prerequisites & Environment"
+    },
+    {
+      "id": "client-server-architecture",
+      "title": "Client-Server Architecture",
+      "section": "Prerequisites & Environment"
+    },
+    {
+      "id": "command-line-terminal-basics",
+      "title": "Command Line & Terminal Basics",
+      "section": "Prerequisites & Environment"
+    },
+    {
+      "id": "mvt-pattern-project-architecture",
+      "title": "MVT Pattern & Project Architecture",
+      "section": "Django Basics & Architecture"
+    },
+    {
+      "id": "django-architectural-paradigm",
+      "title": "Django Architectural Paradigm",
+      "section": "MVT Pattern & Project Architecture"
+    },
+    {
+      "id": "model-view-template-mvt-vs-mvc",
+      "title": "Model-View-Template (MVT) vs MVC",
+      "section": "MVT Pattern & Project Architecture"
+    },
+    {
+      "id": "django-admin-startproject-manage-py",
+      "title": "django-admin startproject & manage.py",
+      "section": "MVT Pattern & Project Architecture"
+    },
+    {
+      "id": "modular-apps-python-manage-py-startapp",
+      "title": "Modular Apps (python manage.py startapp)",
+      "section": "MVT Pattern & Project Architecture"
+    },
+    {
+      "id": "installed-apps-configuration",
+      "title": "INSTALLED_APPS Configuration",
+      "section": "MVT Pattern & Project Architecture"
+    },
+    {
+      "id": "configuration-environments",
+      "title": "Configuration & Environments",
+      "section": "MVT Pattern & Project Architecture"
+    },
+    {
+      "id": "settings-py-organization",
+      "title": "settings.py Organization",
+      "section": "MVT Pattern & Project Architecture"
+    },
+    {
+      "id": "django-environ-python-decouple-for-secrets",
+      "title": "django-environ / python-decouple for Secrets",
+      "section": "MVT Pattern & Project Architecture"
+    },
+    {
+      "id": "splitting-settings-base-local-production",
+      "title": "Splitting Settings (base, local, production)",
+      "section": "MVT Pattern & Project Architecture"
+    },
+    {
+      "id": "django-system-check-framework",
+      "title": "Django System Check Framework",
+      "section": "MVT Pattern & Project Architecture"
+    },
+    {
+      "id": "url-routing-request-lifecycle",
+      "title": "URL Routing & Request Lifecycle",
+      "section": "Django Basics & Architecture"
+    },
+    {
+      "id": "url-dispatcher",
+      "title": "URL Dispatcher",
+      "section": "URL Routing & Request Lifecycle"
+    },
+    {
+      "id": "urls-py-path-function",
+      "title": "urls.py & path() function",
+      "section": "URL Routing & Request Lifecycle"
+    },
+    {
+      "id": "path-converters-str-int-slug-uuid",
+      "title": "Path Converters (str, int, slug, uuid)",
+      "section": "URL Routing & Request Lifecycle"
+    },
+    {
+      "id": "re-path-for-regex-patterns",
+      "title": "re_path() for Regex Patterns",
+      "section": "URL Routing & Request Lifecycle"
+    },
+    {
+      "id": "url-namespacing-app-name-with-reverse",
+      "title": "URL Namespacing & app_name with reverse()",
+      "section": "URL Routing & Request Lifecycle"
+    },
+    {
+      "id": "request-response-lifecycle",
+      "title": "Request / Response Lifecycle",
+      "section": "URL Routing & Request Lifecycle"
+    },
+    {
+      "id": "httprequest-httpresponse-objects",
+      "title": "HttpRequest & HttpResponse Objects",
+      "section": "URL Routing & Request Lifecycle"
+    },
+    {
+      "id": "wsgi-wsgi-py-asgi-asgi-py-handlers",
+      "title": "WSGI (wsgi.py) & ASGI (asgi.py) Handlers",
+      "section": "URL Routing & Request Lifecycle"
+    },
+    {
+      "id": "middleware-pipeline-architecture",
+      "title": "Middleware Pipeline Architecture",
+      "section": "URL Routing & Request Lifecycle"
+    },
+    {
+      "id": "custom-middleware-creation-call-process-view",
+      "title": "Custom Middleware Creation (__call__, process_view)",
+      "section": "URL Routing & Request Lifecycle"
+    },
+    {
+      "id": "model-fields-schema-definition",
+      "title": "Model Fields & Schema Definition",
+      "section": "Models & Django ORM"
+    },
+    {
+      "id": "core-model-fields",
+      "title": "Core Model Fields",
+      "section": "Model Fields & Schema Definition"
+    },
+    {
+      "id": "charfield-textfield-slugfield",
+      "title": "CharField, TextField & SlugField",
+      "section": "Model Fields & Schema Definition"
+    },
+    {
+      "id": "integerfield-decimalfield-floatfield",
+      "title": "IntegerField, DecimalField & FloatField",
+      "section": "Model Fields & Schema Definition"
+    },
+    {
+      "id": "datetimefield-auto-now-auto-now-add",
+      "title": "DateTimeField & auto_now / auto_now_add",
+      "section": "Model Fields & Schema Definition"
+    },
+    {
+      "id": "booleanfield-emailfield-uuidfield",
+      "title": "BooleanField, EmailField & UUIDField",
+      "section": "Model Fields & Schema Definition"
+    },
+    {
+      "id": "jsonfield-postgresql-sqlite",
+      "title": "JSONField (PostgreSQL & SQLite)",
+      "section": "Model Fields & Schema Definition"
+    },
+    {
+      "id": "field-attributes-model-meta",
+      "title": "Field Attributes & Model Meta",
+      "section": "Model Fields & Schema Definition"
+    },
+    {
+      "id": "field-options-null-blank-default-choices",
+      "title": "Field Options (null, blank, default, choices)",
+      "section": "Model Fields & Schema Definition"
+    },
+    {
+      "id": "primary-keys-db-index-true",
+      "title": "Primary Keys & db_index=True",
+      "section": "Model Fields & Schema Definition"
+    },
+    {
+      "id": "unique-true-uniqueconstraint",
+      "title": "unique=True & UniqueConstraint",
+      "section": "Model Fields & Schema Definition"
+    },
+    {
+      "id": "model-meta-options-ordering-verbose-name-db-table",
+      "title": "Model Meta Options (ordering, verbose_name, db_table)",
+      "section": "Model Fields & Schema Definition"
+    },
+    {
+      "id": "str-method-representation",
+      "title": "__str__ Method & Representation",
+      "section": "Model Fields & Schema Definition"
+    },
+    {
+      "id": "database-relationships",
+      "title": "Database Relationships",
+      "section": "Models & Django ORM"
+    },
+    {
+      "id": "hierarchical-relations",
+      "title": "Hierarchical Relations",
+      "section": "Database Relationships"
+    },
+    {
+      "id": "one-to-many-foreignkey-with-related-name",
+      "title": "One-to-Many: ForeignKey with related_name",
+      "section": "Database Relationships"
+    },
+    {
+      "id": "on-delete-behaviors-cascade-protect-set-null",
+      "title": "on_delete Behaviors (CASCADE, PROTECT, SET_NULL)",
+      "section": "Database Relationships"
+    },
+    {
+      "id": "one-to-one-onetoonefield-user-profiles",
+      "title": "One-to-One: OneToOneField (User Profiles)",
+      "section": "Database Relationships"
+    },
+    {
+      "id": "self-referential-relationships-tree-structures",
+      "title": "Self-Referential Relationships (Tree structures)",
+      "section": "Database Relationships"
+    },
+    {
+      "id": "many-to-many-polymorphic",
+      "title": "Many-to-Many & Polymorphic",
+      "section": "Database Relationships"
+    },
+    {
+      "id": "many-to-many-manytomanyfield",
+      "title": "Many-to-Many: ManyToManyField",
+      "section": "Database Relationships"
+    },
+    {
+      "id": "intermediary-through-table-models",
+      "title": "Intermediary 'through' Table Models",
+      "section": "Database Relationships"
+    },
+    {
+      "id": "forward-reverse-relation-queries",
+      "title": "Forward & Reverse Relation Queries",
+      "section": "Database Relationships"
+    },
+    {
+      "id": "generic-foreign-keys-with-contenttypes",
+      "title": "Generic Foreign Keys with ContentTypes",
+      "section": "Database Relationships"
+    },
+    {
+      "id": "database-migrations",
+      "title": "Database Migrations",
+      "section": "Models & Django ORM"
+    },
+    {
+      "id": "migration-workflow",
+      "title": "Migration Workflow",
+      "section": "Database Migrations"
+    },
+    {
+      "id": "python-manage-py-makemigrations",
+      "title": "python manage.py makemigrations",
+      "section": "Database Migrations"
+    },
+    {
+      "id": "python-manage-py-migrate",
+      "title": "python manage.py migrate",
+      "section": "Database Migrations"
+    },
+    {
+      "id": "showmigrations-sqlmigrate-inspection",
+      "title": "showmigrations & sqlmigrate inspection",
+      "section": "Database Migrations"
+    },
+    {
+      "id": "reversible-migrations-rollbacks",
+      "title": "Reversible Migrations & Rollbacks",
+      "section": "Database Migrations"
+    },
+    {
+      "id": "advanced-migrations",
+      "title": "Advanced Migrations",
+      "section": "Database Migrations"
+    },
+    {
+      "id": "data-migrations-with-runpython-runsql",
+      "title": "Data Migrations with RunPython & RunSQL",
+      "section": "Database Migrations"
+    },
+    {
+      "id": "squashing-migrations-for-clean-histories",
+      "title": "Squashing Migrations for Clean Histories",
+      "section": "Database Migrations"
+    },
+    {
+      "id": "handling-non-nullable-field-additions",
+      "title": "Handling Non-Nullable Field Additions",
+      "section": "Database Migrations"
+    },
+    {
+      "id": "zero-downtime-migration-strategies",
+      "title": "Zero-Downtime Migration Strategies",
+      "section": "Database Migrations"
+    },
+    {
+      "id": "querysets-managers-advanced-queries",
+      "title": "QuerySets, Managers & Advanced Queries",
+      "section": "Models & Django ORM"
+    },
+    {
+      "id": "queryset-basics-managers",
+      "title": "QuerySet Basics & Managers",
+      "section": "QuerySets, Managers & Advanced Queries"
+    },
+    {
+      "id": "lazy-evaluation-of-querysets",
+      "title": "Lazy Evaluation of QuerySets",
+      "section": "QuerySets, Managers & Advanced Queries"
+    },
+    {
+      "id": "filter-exclude-get-order-by",
+      "title": "filter(), exclude(), get() & order_by()",
+      "section": "QuerySets, Managers & Advanced Queries"
+    },
+    {
+      "id": "field-lookups-exact-icontains-in-gt",
+      "title": "Field Lookups (__exact, __icontains, __in, __gt)",
+      "section": "QuerySets, Managers & Advanced Queries"
+    },
+    {
+      "id": "values-values-list-flat-true",
+      "title": "values() & values_list(flat=True)",
+      "section": "QuerySets, Managers & Advanced Queries"
+    },
+    {
+      "id": "custom-models-manager-queryset-methods",
+      "title": "Custom models.Manager & QuerySet Methods",
+      "section": "QuerySets, Managers & Advanced Queries"
+    },
+    {
+      "id": "advanced-orm-expressions",
+      "title": "Advanced ORM Expressions",
+      "section": "QuerySets, Managers & Advanced Queries"
+    },
+    {
+      "id": "q-objects-for-or-and-not-queries",
+      "title": "Q Objects for OR / AND / NOT Queries",
+      "section": "QuerySets, Managers & Advanced Queries"
+    },
+    {
+      "id": "f-expressions-for-atomic-field-updates",
+      "title": "F Expressions for Atomic Field Updates",
+      "section": "QuerySets, Managers & Advanced Queries"
+    },
+    {
+      "id": "annotate-aggregate-with-count-sum-avg",
+      "title": "annotate() & aggregate() with Count/Sum/Avg",
+      "section": "QuerySets, Managers & Advanced Queries"
+    },
+    {
+      "id": "subquery-exists-outerref-expressions",
+      "title": "Subquery & Exists OuterRef Expressions",
+      "section": "QuerySets, Managers & Advanced Queries"
+    },
+    {
+      "id": "raw-sql-cursor-execute-fallback",
+      "title": "Raw SQL & cursor.execute() fallback",
+      "section": "QuerySets, Managers & Advanced Queries"
+    },
+    {
+      "id": "function-based-views-fbvs-class-based-views-cbvs",
+      "title": "Function-Based Views (FBVs) & Class-Based Views (CBVs)",
+      "section": "Views & Templates"
+    },
+    {
+      "id": "function-based-views",
+      "title": "Function-Based Views",
+      "section": "Function-Based Views (FBVs) & Class-Based Views (CBVs)"
+    },
+    {
+      "id": "function-based-views-fbvs",
+      "title": "Function-Based Views (FBVs)",
+      "section": "Function-Based Views (FBVs) & Class-Based Views (CBVs)"
+    },
+    {
+      "id": "render-redirect-get-object-or-404",
+      "title": "render(), redirect() & get_object_or_404()",
+      "section": "Function-Based Views (FBVs) & Class-Based Views (CBVs)"
+    },
+    {
+      "id": "view-decorators-login-required-require-http-methods",
+      "title": "View Decorators (@login_required, @require_http_methods)",
+      "section": "Function-Based Views (FBVs) & Class-Based Views (CBVs)"
+    },
+    {
+      "id": "jsonresponse-handling-ajax-requests",
+      "title": "JsonResponse & Handling AJAX Requests",
+      "section": "Function-Based Views (FBVs) & Class-Based Views (CBVs)"
+    },
+    {
+      "id": "class-based-views",
+      "title": "Class-Based Views",
+      "section": "Function-Based Views (FBVs) & Class-Based Views (CBVs)"
+    },
+    {
+      "id": "class-based-views-view-templateview",
+      "title": "Class-Based Views (View, TemplateView)",
+      "section": "Function-Based Views (FBVs) & Class-Based Views (CBVs)"
+    },
+    {
+      "id": "generic-cbvs-listview-detailview",
+      "title": "Generic CBVs: ListView & DetailView",
+      "section": "Function-Based Views (FBVs) & Class-Based Views (CBVs)"
+    },
+    {
+      "id": "editing-cbvs-createview-updateview-deleteview",
+      "title": "Editing CBVs: CreateView, UpdateView, DeleteView",
+      "section": "Function-Based Views (FBVs) & Class-Based Views (CBVs)"
+    },
+    {
+      "id": "cbv-mixins-loginrequiredmixin-userpassestestmixin",
+      "title": "CBV Mixins (LoginRequiredMixin, UserPassesTestMixin)",
+      "section": "Function-Based Views (FBVs) & Class-Based Views (CBVs)"
+    },
+    {
+      "id": "overriding-get-queryset-get-context-data",
+      "title": "Overriding get_queryset() & get_context_data()",
+      "section": "Function-Based Views (FBVs) & Class-Based Views (CBVs)"
+    },
+    {
+      "id": "django-template-language-dtl",
+      "title": "Django Template Language (DTL)",
+      "section": "Views & Templates"
+    },
+    {
+      "id": "template-structure-inheritance",
+      "title": "Template Structure & Inheritance",
+      "section": "Django Template Language (DTL)"
+    },
+    {
+      "id": "template-inheritance-extends-block",
+      "title": "Template Inheritance ({% extends %}, {% block %})",
+      "section": "Django Template Language (DTL)"
+    },
+    {
+      "id": "including-partials-include",
+      "title": "Including Partials ({% include %})",
+      "section": "Django Template Language (DTL)"
+    },
+    {
+      "id": "template-variables-context-dictionaries",
+      "title": "Template Variables & Context Dictionaries",
+      "section": "Django Template Language (DTL)"
+    },
+    {
+      "id": "control-flow-if-for-empty",
+      "title": "Control Flow ({% if %}, {% for %}, {% empty %})",
+      "section": "Django Template Language (DTL)"
+    },
+    {
+      "id": "filters-tags-processors",
+      "title": "Filters, Tags & Processors",
+      "section": "Django Template Language (DTL)"
+    },
+    {
+      "id": "built-in-filters-date-truncatewords-default",
+      "title": "Built-in Filters (date, truncatewords, default)",
+      "section": "Django Template Language (DTL)"
+    },
+    {
+      "id": "custom-template-filters-register-filter",
+      "title": "Custom Template Filters (@register.filter)",
+      "section": "Django Template Language (DTL)"
+    },
+    {
+      "id": "custom-simple-inclusion-tags-register-inclusion-tag",
+      "title": "Custom Simple & Inclusion Tags (@register.inclusion_tag)",
+      "section": "Django Template Language (DTL)"
+    },
+    {
+      "id": "context-processors-making-globals-available-across-views",
+      "title": "Context Processors (Making globals available across views)",
+      "section": "Django Template Language (DTL)"
+    },
+    {
+      "id": "static-media-file-management",
+      "title": "Static & Media File Management",
+      "section": "Views & Templates"
+    },
+    {
+      "id": "static-assets-css-js-fonts",
+      "title": "Static Assets (CSS, JS, Fonts)",
+      "section": "Static & Media File Management"
+    },
+    {
+      "id": "static-url-staticfiles-dirs",
+      "title": "STATIC_URL & STATICFILES_DIRS",
+      "section": "Static & Media File Management"
+    },
+    {
+      "id": "static-root-python-manage-py-collectstatic",
+      "title": "STATIC_ROOT & python manage.py collectstatic",
+      "section": "Static & Media File Management"
+    },
+    {
+      "id": "serving-static-in-development-vs-production",
+      "title": "Serving Static in Development vs Production",
+      "section": "Static & Media File Management"
+    },
+    {
+      "id": "whitenoise-for-pure-python-static-serving",
+      "title": "WhiteNoise for Pure Python Static Serving",
+      "section": "Static & Media File Management"
+    },
+    {
+      "id": "user-uploaded-media-files",
+      "title": "User Uploaded Media Files",
+      "section": "Static & Media File Management"
+    },
+    {
+      "id": "media-url-media-root",
+      "title": "MEDIA_URL & MEDIA_ROOT",
+      "section": "Static & Media File Management"
+    },
+    {
+      "id": "filefield-imagefield-with-pillow",
+      "title": "FileField & ImageField with Pillow",
+      "section": "Static & Media File Management"
+    },
+    {
+      "id": "file-upload-handlers-custom-storage",
+      "title": "File Upload Handlers & Custom Storage",
+      "section": "Static & Media File Management"
+    },
+    {
+      "id": "cloud-storage-with-django-storages-aws-s3-gcs",
+      "title": "Cloud Storage with django-storages (AWS S3 / GCS)",
+      "section": "Static & Media File Management"
+    },
+    {
+      "id": "forms-modelforms-validation",
+      "title": "Forms, ModelForms & Validation",
+      "section": "Views & Templates"
+    },
+    {
+      "id": "form-definitions",
+      "title": "Form Definitions",
+      "section": "Forms, ModelForms & Validation"
+    },
+    {
+      "id": "django-forms-forms-form",
+      "title": "Django Forms (forms.Form)",
+      "section": "Forms, ModelForms & Validation"
+    },
+    {
+      "id": "modelforms-forms-modelform",
+      "title": "ModelForms (forms.ModelForm)",
+      "section": "Forms, ModelForms & Validation"
+    },
+    {
+      "id": "html-widget-customization-css-classes",
+      "title": "HTML Widget Customization & CSS Classes",
+      "section": "Forms, ModelForms & Validation"
+    },
+    {
+      "id": "form-rendering-csrf-token-form-as-p",
+      "title": "Form Rendering ({% csrf_token %}, {{ form.as_p }})",
+      "section": "Forms, ModelForms & Validation"
+    },
+    {
+      "id": "validation-formsets",
+      "title": "Validation & Formsets",
+      "section": "Forms, ModelForms & Validation"
+    },
+    {
+      "id": "form-validation-is-valid-cleaned-data",
+      "title": "Form Validation: is_valid() & cleaned_data",
+      "section": "Forms, ModelForms & Validation"
+    },
+    {
+      "id": "custom-field-validation-clean-fieldname",
+      "title": "Custom Field Validation (clean_<fieldname>)",
+      "section": "Forms, ModelForms & Validation"
+    },
+    {
+      "id": "form-level-validation-clean-method",
+      "title": "Form-Level Validation (clean() method)",
+      "section": "Forms, ModelForms & Validation"
+    },
+    {
+      "id": "formsets-inline-formsets-for-multi-row-forms",
+      "title": "Formsets & Inline Formsets for Multi-Row Forms",
+      "section": "Forms, ModelForms & Validation"
+    },
+    {
+      "id": "django-authentication-system",
+      "title": "Django Authentication System",
+      "section": "Authentication & Security"
+    },
+    {
+      "id": "user-model-architecture",
+      "title": "User Model Architecture",
+      "section": "Django Authentication System"
+    },
+    {
+      "id": "django-contrib-auth-module",
+      "title": "django.contrib.auth Module",
+      "section": "Django Authentication System"
+    },
+    {
+      "id": "default-user-model-limitations",
+      "title": "Default User Model & Limitations",
+      "section": "Django Authentication System"
+    },
+    {
+      "id": "custom-user-model-abstractuser-vs-abstractbaseuser",
+      "title": "Custom User Model (AbstractUser vs AbstractBaseUser)",
+      "section": "Django Authentication System"
+    },
+    {
+      "id": "auth-user-model-setting-configuration",
+      "title": "AUTH_USER_MODEL Setting Configuration",
+      "section": "Django Authentication System"
+    },
+    {
+      "id": "auth-flows-password-security",
+      "title": "Auth Flows & Password Security",
+      "section": "Django Authentication System"
+    },
+    {
+      "id": "authenticate-login-logout",
+      "title": "authenticate(), login() & logout()",
+      "section": "Django Authentication System"
+    },
+    {
+      "id": "password-hashing-pbkdf2-argon2-bcrypt",
+      "title": "Password Hashing (PBKDF2, Argon2, BCrypt)",
+      "section": "Django Authentication System"
+    },
+    {
+      "id": "password-reset-verification-email-flows",
+      "title": "Password Reset & Verification Email Flows",
+      "section": "Django Authentication System"
+    },
+    {
+      "id": "session-backends-database-cached-redis",
+      "title": "Session Backends (Database, Cached, Redis)",
+      "section": "Django Authentication System"
+    },
+    {
+      "id": "authorization-permissions-groups",
+      "title": "Authorization, Permissions & Groups",
+      "section": "Authentication & Security"
+    },
+    {
+      "id": "rbac-permissions",
+      "title": "RBAC & Permissions",
+      "section": "Authorization, Permissions & Groups"
+    },
+    {
+      "id": "default-permissions-add-change-delete-view",
+      "title": "Default Permissions (add, change, delete, view)",
+      "section": "Authorization, Permissions & Groups"
+    },
+    {
+      "id": "custom-permissions-via-meta-permissions",
+      "title": "Custom Permissions via Meta.permissions",
+      "section": "Authorization, Permissions & Groups"
+    },
+    {
+      "id": "user-has-perm-groups-management",
+      "title": "User.has_perm() & Groups Management",
+      "section": "Authorization, Permissions & Groups"
+    },
+    {
+      "id": "permission-required-user-passes-test-decorators",
+      "title": "@permission_required & @user_passes_test Decorators",
+      "section": "Authorization, Permissions & Groups"
+    },
+    {
+      "id": "django-admin-management",
+      "title": "Django Admin Management",
+      "section": "Authorization, Permissions & Groups"
+    },
+    {
+      "id": "django-admin-panel-django-contrib-admin",
+      "title": "Django Admin Panel (django.contrib.admin)",
+      "section": "Authorization, Permissions & Groups"
+    },
+    {
+      "id": "modeladmin-customization-list-display-search-fields",
+      "title": "ModelAdmin Customization (list_display, search_fields)",
+      "section": "Authorization, Permissions & Groups"
+    },
+    {
+      "id": "admin-inlines-tabularinline-stackedinline",
+      "title": "Admin Inlines (TabularInline, StackedInline)",
+      "section": "Authorization, Permissions & Groups"
+    },
+    {
+      "id": "custom-admin-actions-filter-specifiers",
+      "title": "Custom Admin Actions & Filter Specifiers",
+      "section": "Authorization, Permissions & Groups"
+    },
+    {
+      "id": "web-security-protections",
+      "title": "Web Security Protections",
+      "section": "Authentication & Security"
+    },
+    {
+      "id": "core-vulnerability-defenses",
+      "title": "Core Vulnerability Defenses",
+      "section": "Web Security Protections"
+    },
+    {
+      "id": "csrf-defense-with-csrfviewmiddleware",
+      "title": "CSRF Defense with CsrfViewMiddleware",
+      "section": "Web Security Protections"
+    },
+    {
+      "id": "xss-protection-via-template-auto-escaping",
+      "title": "XSS Protection via Template Auto-Escaping",
+      "section": "Web Security Protections"
+    },
+    {
+      "id": "sql-injection-prevention-via-orm-parameterization",
+      "title": "SQL Injection Prevention via ORM Parameterization",
+      "section": "Web Security Protections"
+    },
+    {
+      "id": "clickjacking-mitigation-with-x-frame-options",
+      "title": "Clickjacking Mitigation with X-Frame-Options",
+      "section": "Web Security Protections"
+    },
+    {
+      "id": "hardening-production-security",
+      "title": "Hardening & Production Security",
+      "section": "Web Security Protections"
+    },
+    {
+      "id": "secret-key-protection-environment-injection",
+      "title": "SECRET_KEY Protection & Environment Injection",
+      "section": "Web Security Protections"
+    },
+    {
+      "id": "secure-ssl-redirect-strict-transport-security",
+      "title": "SECURE_SSL_REDIRECT & Strict-Transport-Security",
+      "section": "Web Security Protections"
+    },
+    {
+      "id": "session-cookie-secure-csrf-cookie-httponly",
+      "title": "SESSION_COOKIE_SECURE & CSRF_COOKIE_HTTPONLY",
+      "section": "Web Security Protections"
+    },
+    {
+      "id": "content-security-policy-csp-via-django-csp",
+      "title": "Content Security Policy (CSP) via django-csp",
+      "section": "Web Security Protections"
+    },
+    {
+      "id": "python-manage-py-check-deploy-audit",
+      "title": "python manage.py check --deploy Audit",
+      "section": "Web Security Protections"
+    },
+    {
+      "id": "serializers-validation",
+      "title": "Serializers & Validation",
+      "section": "Django REST Framework (DRF)"
+    },
+    {
+      "id": "serializer-architecture",
+      "title": "Serializer Architecture",
+      "section": "Serializers & Validation"
+    },
+    {
+      "id": "serializers-serializer-vs-modelserializer",
+      "title": "serializers.Serializer vs ModelSerializer",
+      "section": "Serializers & Validation"
+    },
+    {
+      "id": "hyperlinkedmodelserializer",
+      "title": "HyperlinkedModelSerializer",
+      "section": "Serializers & Validation"
+    },
+    {
+      "id": "nested-relational-serialization",
+      "title": "Nested & Relational Serialization",
+      "section": "Serializers & Validation"
+    },
+    {
+      "id": "serializermethodfield-for-computed-fields",
+      "title": "SerializerMethodField for Computed Fields",
+      "section": "Serializers & Validation"
+    },
+    {
+      "id": "validation-serialization-overrides",
+      "title": "Validation & Serialization Overrides",
+      "section": "Serializers & Validation"
+    },
+    {
+      "id": "is-valid-serializer-errors",
+      "title": "is_valid() & serializer.errors",
+      "section": "Serializers & Validation"
+    },
+    {
+      "id": "field-level-validation-validate-field",
+      "title": "Field-level Validation (validate_<field>)",
+      "section": "Serializers & Validation"
+    },
+    {
+      "id": "object-level-validation-validate-method",
+      "title": "Object-level Validation (validate() method)",
+      "section": "Serializers & Validation"
+    },
+    {
+      "id": "to-representation-to-internal-value-overrides",
+      "title": "to_representation() & to_internal_value() overrides",
+      "section": "Serializers & Validation"
+    },
+    {
+      "id": "views-viewsets-routing",
+      "title": "Views, ViewSets & Routing",
+      "section": "Django REST Framework (DRF)"
+    },
+    {
+      "id": "drf-view-architecture",
+      "title": "DRF View Architecture",
+      "section": "Views, ViewSets & Routing"
+    },
+    {
+      "id": "apiview-with-get-post-put-delete",
+      "title": "APIView with get(), post(), put(), delete()",
+      "section": "Views, ViewSets & Routing"
+    },
+    {
+      "id": "generic-api-views-listcreateapiview-retrievedestroyapiview",
+      "title": "Generic API Views (ListCreateAPIView, RetrieveDestroyAPIView)",
+      "section": "Views, ViewSets & Routing"
+    },
+    {
+      "id": "modelviewset-readonlymodelviewset",
+      "title": "ModelViewSet & ReadOnlyModelViewSet",
+      "section": "Views, ViewSets & Routing"
+    },
+    {
+      "id": "custom-action-decorators-action",
+      "title": "Custom Action Decorators (@action)",
+      "section": "Views, ViewSets & Routing"
+    },
+    {
+      "id": "routers-endpoints",
+      "title": "Routers & Endpoints",
+      "section": "Views, ViewSets & Routing"
+    },
+    {
+      "id": "defaultrouter-simplerouter",
+      "title": "DefaultRouter & SimpleRouter",
+      "section": "Views, ViewSets & Routing"
+    },
+    {
+      "id": "automatic-restful-endpoint-generation",
+      "title": "Automatic RESTful Endpoint Generation",
+      "section": "Views, ViewSets & Routing"
+    },
+    {
+      "id": "url-names-reversing-in-drf",
+      "title": "URL Names & Reversing in DRF",
+      "section": "Views, ViewSets & Routing"
+    },
+    {
+      "id": "handling-dynamic-querysets-in-get-queryset",
+      "title": "Handling Dynamic QuerySets in get_queryset()",
+      "section": "Views, ViewSets & Routing"
+    },
+    {
+      "id": "api-authentication-permissions",
+      "title": "API Authentication & Permissions",
+      "section": "Django REST Framework (DRF)"
+    },
+    {
+      "id": "api-authentication",
+      "title": "API Authentication",
+      "section": "API Authentication & Permissions"
+    },
+    {
+      "id": "sessionauthentication-basicauthentication",
+      "title": "SessionAuthentication & BasicAuthentication",
+      "section": "API Authentication & Permissions"
+    },
+    {
+      "id": "tokenauthentication-django-rest-knox",
+      "title": "TokenAuthentication (django-rest-knox)",
+      "section": "API Authentication & Permissions"
+    },
+    {
+      "id": "jwt-auth-with-djangorestframework-simplejwt",
+      "title": "JWT Auth with djangorestframework-simplejwt",
+      "section": "API Authentication & Permissions"
+    },
+    {
+      "id": "access-refresh-token-rotation",
+      "title": "Access & Refresh Token Rotation",
+      "section": "API Authentication & Permissions"
+    },
+    {
+      "id": "permission-classes",
+      "title": "Permission Classes",
+      "section": "API Authentication & Permissions"
+    },
+    {
+      "id": "isauthenticated-isadminuser",
+      "title": "IsAuthenticated & IsAdminUser",
+      "section": "API Authentication & Permissions"
+    },
+    {
+      "id": "allowany-isauthenticatedorreadonly",
+      "title": "AllowAny & IsAuthenticatedOrReadOnly",
+      "section": "API Authentication & Permissions"
+    },
+    {
+      "id": "custom-permissions-basepermission-with-has-permission-has-object-permission",
+      "title": "Custom Permissions (BasePermission with has_permission / has_object_permission)",
+      "section": "API Authentication & Permissions"
+    },
+    {
+      "id": "object-level-authorization-rules",
+      "title": "Object-level Authorization Rules",
+      "section": "API Authentication & Permissions"
+    },
+    {
+      "id": "filtering-pagination-documentation",
+      "title": "Filtering, Pagination & Documentation",
+      "section": "Django REST Framework (DRF)"
+    },
+    {
+      "id": "filtering-pagination",
+      "title": "Filtering & Pagination",
+      "section": "Filtering, Pagination & Documentation"
+    },
+    {
+      "id": "pagenumberpagination-limitoffsetpagination",
+      "title": "PageNumberPagination & LimitOffsetPagination",
+      "section": "Filtering, Pagination & Documentation"
+    },
+    {
+      "id": "django-filter-djangofilterbackend",
+      "title": "django-filter (DjangoFilterBackend)",
+      "section": "Filtering, Pagination & Documentation"
+    },
+    {
+      "id": "searchfilter-orderingfilter",
+      "title": "SearchFilter & OrderingFilter",
+      "section": "Filtering, Pagination & Documentation"
+    },
+    {
+      "id": "api-throttling-rate-limiting-anonratethrottle-userratethrottle",
+      "title": "API Throttling & Rate Limiting (AnonRateThrottle, UserRateThrottle)",
+      "section": "Filtering, Pagination & Documentation"
+    },
+    {
+      "id": "openapi-schemas-errors",
+      "title": "OpenAPI Schemas & Errors",
+      "section": "Filtering, Pagination & Documentation"
+    },
+    {
+      "id": "openapi-3-0-generation-via-drf-spectacular",
+      "title": "OpenAPI 3.0 Generation via drf-spectacular",
+      "section": "Filtering, Pagination & Documentation"
+    },
+    {
+      "id": "interactive-swagger-ui-redoc-documentation",
+      "title": "Interactive Swagger UI & ReDoc Documentation",
+      "section": "Filtering, Pagination & Documentation"
+    },
+    {
+      "id": "api-versioning-urlpathversioning-namespaceversioning",
+      "title": "API Versioning (URLPathVersioning, NamespaceVersioning)",
+      "section": "Filtering, Pagination & Documentation"
+    },
+    {
+      "id": "custom-exception-handlers",
+      "title": "Custom Exception Handlers",
+      "section": "Filtering, Pagination & Documentation"
+    },
+    {
+      "id": "database-optimization-query-profiling",
+      "title": "Database Optimization & Query Profiling",
+      "section": "Performance, Async & Deployment"
+    },
+    {
+      "id": "orm-query-optimization",
+      "title": "ORM Query Optimization",
+      "section": "Database Optimization & Query Profiling"
+    },
+    {
+      "id": "avoiding-n-1-query-problems",
+      "title": "Avoiding N+1 Query Problems",
+      "section": "Database Optimization & Query Profiling"
+    },
+    {
+      "id": "select-related-for-foreignkey-onetoone-sql-join",
+      "title": "select_related for ForeignKey & OneToOne (SQL JOIN)",
+      "section": "Database Optimization & Query Profiling"
+    },
+    {
+      "id": "prefetch-related-for-manytomany-reverse-fk",
+      "title": "prefetch_related for ManyToMany & Reverse FK",
+      "section": "Database Optimization & Query Profiling"
+    },
+    {
+      "id": "only-defer-to-limit-selected-columns",
+      "title": "only() & defer() to Limit Selected Columns",
+      "section": "Database Optimization & Query Profiling"
+    },
+    {
+      "id": "profiling-database-tuning",
+      "title": "Profiling & Database Tuning",
+      "section": "Database Optimization & Query Profiling"
+    },
+    {
+      "id": "django-debug-toolbar-for-sql-profiling",
+      "title": "django-debug-toolbar for SQL Profiling",
+      "section": "Database Optimization & Query Profiling"
+    },
+    {
+      "id": "database-indexing-index-btree-ginindex-for-json",
+      "title": "Database Indexing (Index, BTree, GinIndex for JSON)",
+      "section": "Database Optimization & Query Profiling"
+    },
+    {
+      "id": "connection-pooling-with-pgbouncer",
+      "title": "Connection Pooling with PgBouncer",
+      "section": "Database Optimization & Query Profiling"
+    },
+    {
+      "id": "read-replicas-multi-database-routing",
+      "title": "Read Replicas & Multi-Database Routing",
+      "section": "Database Optimization & Query Profiling"
+    },
+    {
+      "id": "caching-strategies",
+      "title": "Caching Strategies",
+      "section": "Performance, Async & Deployment"
+    },
+    {
+      "id": "cache-backends-scopes",
+      "title": "Cache Backends & Scopes",
+      "section": "Caching Strategies"
+    },
+    {
+      "id": "redis-cache-backend-django-redis",
+      "title": "Redis Cache Backend (django-redis)",
+      "section": "Caching Strategies"
+    },
+    {
+      "id": "memcached-cache-backend",
+      "title": "Memcached Cache Backend",
+      "section": "Caching Strategies"
+    },
+    {
+      "id": "per-view-caching-cache-page",
+      "title": "Per-View Caching (@cache_page)",
+      "section": "Caching Strategies"
+    },
+    {
+      "id": "template-fragment-caching-cache",
+      "title": "Template Fragment Caching ({% cache %})",
+      "section": "Caching Strategies"
+    },
+    {
+      "id": "granular-caching",
+      "title": "Granular Caching",
+      "section": "Caching Strategies"
+    },
+    {
+      "id": "low-level-cache-api-cache-get-cache-set",
+      "title": "Low-Level Cache API (cache.get, cache.set)",
+      "section": "Caching Strategies"
+    },
+    {
+      "id": "cache-invalidation-strategies-signals",
+      "title": "Cache Invalidation Strategies & Signals",
+      "section": "Caching Strategies"
+    },
+    {
+      "id": "http-caching-headers-cache-control-etag-last-modified",
+      "title": "HTTP Caching Headers (Cache-Control, ETag, Last-Modified)",
+      "section": "Caching Strategies"
+    },
+    {
+      "id": "session-storage-in-redis-cache",
+      "title": "Session Storage in Redis Cache",
+      "section": "Caching Strategies"
+    },
+    {
+      "id": "background-tasks-message-queues",
+      "title": "Background Tasks & Message Queues",
+      "section": "Performance, Async & Deployment"
+    },
+    {
+      "id": "celery-workers",
+      "title": "Celery Workers",
+      "section": "Background Tasks & Message Queues"
+    },
+    {
+      "id": "celery-distributed-task-queue",
+      "title": "Celery Distributed Task Queue",
+      "section": "Background Tasks & Message Queues"
+    },
+    {
+      "id": "redis-rabbitmq-as-message-broker",
+      "title": "Redis / RabbitMQ as Message Broker",
+      "section": "Background Tasks & Message Queues"
+    },
+    {
+      "id": "shared-task-decorator-asynchronous-execution",
+      "title": "@shared_task Decorator & Asynchronous Execution",
+      "section": "Background Tasks & Message Queues"
+    },
+    {
+      "id": "task-retries-with-exponential-backoff",
+      "title": "Task Retries with Exponential Backoff",
+      "section": "Background Tasks & Message Queues"
+    },
+    {
+      "id": "scheduled-tasks-monitoring",
+      "title": "Scheduled Tasks & Monitoring",
+      "section": "Background Tasks & Message Queues"
+    },
+    {
+      "id": "celery-beat-for-periodic-scheduled-cron-tasks",
+      "title": "Celery Beat for Periodic Scheduled Cron Tasks",
+      "section": "Background Tasks & Message Queues"
+    },
+    {
+      "id": "django-q2-lightweight-python-native-alternative",
+      "title": "Django-Q2 (Lightweight Python-native alternative)",
+      "section": "Background Tasks & Message Queues"
+    },
+    {
+      "id": "flower-dashboard-for-task-monitoring",
+      "title": "Flower Dashboard for Task Monitoring",
+      "section": "Background Tasks & Message Queues"
+    },
+    {
+      "id": "long-running-reports-emails-image-processing",
+      "title": "Long-running Reports, Emails & Image Processing",
+      "section": "Background Tasks & Message Queues"
+    },
+    {
+      "id": "async-django-real-time-websockets",
+      "title": "Async Django & Real-Time WebSockets",
+      "section": "Performance, Async & Deployment"
+    },
+    {
+      "id": "asynchronous-django",
+      "title": "Asynchronous Django",
+      "section": "Async Django & Real-Time WebSockets"
+    },
+    {
+      "id": "asgi-architecture-asgiref",
+      "title": "ASGI Architecture & asgiref",
+      "section": "Async Django & Real-Time WebSockets"
+    },
+    {
+      "id": "async-views-async-def-view-request",
+      "title": "Async Views (async def view(request))",
+      "section": "Async Django & Real-Time WebSockets"
+    },
+    {
+      "id": "sync-to-async-async-to-sync-adapters",
+      "title": "sync_to_async & async_to_sync Adapters",
+      "section": "Async Django & Real-Time WebSockets"
+    },
+    {
+      "id": "async-orm-queries-aall-aget-afilter",
+      "title": "Async ORM Queries (aall, aget, afilter)",
+      "section": "Async Django & Real-Time WebSockets"
+    },
+    {
+      "id": "channels-real-time",
+      "title": "Channels & Real-Time",
+      "section": "Async Django & Real-Time WebSockets"
+    },
+    {
+      "id": "django-channels-for-websockets",
+      "title": "Django Channels for WebSockets",
+      "section": "Async Django & Real-Time WebSockets"
+    },
+    {
+      "id": "channel-layers-with-redis-channels-redis",
+      "title": "Channel Layers with Redis (channels_redis)",
+      "section": "Async Django & Real-Time WebSockets"
+    },
+    {
+      "id": "websocketconsumer-asyncwebsocketconsumer",
+      "title": "WebsocketConsumer & AsyncWebsocketConsumer",
+      "section": "Async Django & Real-Time WebSockets"
+    },
+    {
+      "id": "real-time-chat-notifications-live-updates",
+      "title": "Real-Time Chat, Notifications & Live Updates",
+      "section": "Async Django & Real-Time WebSockets"
+    },
+    {
+      "id": "production-deployment-containerization",
+      "title": "Production Deployment & Containerization",
+      "section": "Performance, Async & Deployment"
+    },
+    {
+      "id": "containerization-app-servers",
+      "title": "Containerization & App Servers",
+      "section": "Production Deployment & Containerization"
+    },
+    {
+      "id": "docker-multi-stage-dockerfiles",
+      "title": "Docker & Multi-Stage Dockerfiles",
+      "section": "Production Deployment & Containerization"
+    },
+    {
+      "id": "docker-compose-django-postgres-redis-celery",
+      "title": "Docker Compose (Django, Postgres, Redis, Celery)",
+      "section": "Production Deployment & Containerization"
+    },
+    {
+      "id": "gunicorn-wsgi-server",
+      "title": "Gunicorn (WSGI Server)",
+      "section": "Production Deployment & Containerization"
+    },
+    {
+      "id": "uvicorn-daphne-asgi-server",
+      "title": "Uvicorn / Daphne (ASGI Server)",
+      "section": "Production Deployment & Containerization"
+    },
+    {
+      "id": "reverse-proxy-operations",
+      "title": "Reverse Proxy & Operations",
+      "section": "Production Deployment & Containerization"
+    },
+    {
+      "id": "nginx-reverse-proxy-ssl-termination",
+      "title": "Nginx Reverse Proxy & SSL Termination",
+      "section": "Production Deployment & Containerization"
+    },
+    {
+      "id": "postgresql-configuration-pgbouncer",
+      "title": "PostgreSQL Configuration & PgBouncer",
+      "section": "Production Deployment & Containerization"
+    },
+    {
+      "id": "error-tracking-with-sentry",
+      "title": "Error Tracking with Sentry",
+      "section": "Production Deployment & Containerization"
+    },
+    {
+      "id": "ci-cd-deployments-github-actions-railway-aws-ecs",
+      "title": "CI/CD Deployments (GitHub Actions, Railway, AWS ECS)",
+      "section": "Production Deployment & Containerization"
+    }
+  ]
+}

@@ -1,0 +1,881 @@
+{
+  "roadmapId": "skill-html",
+  "roadmapTitle": "HTML",
+  "nodes": [
+    {
+      "id": "document-structure-elements",
+      "title": "Document Structure & Elements",
+      "section": "HTML Fundamentals"
+    },
+    {
+      "id": "document-skeleton",
+      "title": "Document Skeleton",
+      "section": "Document Structure & Elements"
+    },
+    {
+      "id": "doctype-html-declaration",
+      "title": "<!DOCTYPE html> Declaration",
+      "section": "Document Structure & Elements"
+    },
+    {
+      "id": "html-lang-en-root-element",
+      "title": "<html lang=\"en\"> Root Element",
+      "section": "Document Structure & Elements"
+    },
+    {
+      "id": "head-vs-body-architecture",
+      "title": "<head> vs <body> Architecture",
+      "section": "Document Structure & Elements"
+    },
+    {
+      "id": "meta-charset-utf-8-encoding",
+      "title": "<meta charset=\"UTF-8\"> Encoding",
+      "section": "Document Structure & Elements"
+    },
+    {
+      "id": "viewport-meta-tag-for-responsive-design",
+      "title": "Viewport Meta Tag for Responsive Design",
+      "section": "Document Structure & Elements"
+    },
+    {
+      "id": "elements-attributes",
+      "title": "Elements & Attributes",
+      "section": "Document Structure & Elements"
+    },
+    {
+      "id": "elements-tags-void-elements-br-hr-img",
+      "title": "Elements, Tags & Void Elements (<br>, <hr>, <img>)",
+      "section": "Document Structure & Elements"
+    },
+    {
+      "id": "global-attributes-id-class-title-hidden",
+      "title": "Global Attributes (id, class, title, hidden)",
+      "section": "Document Structure & Elements"
+    },
+    {
+      "id": "data-attributes-data-for-custom-state",
+      "title": "Data Attributes (data-*) for Custom State",
+      "section": "Document Structure & Elements"
+    },
+    {
+      "id": "tabindex-0-1-positive-values",
+      "title": "tabindex (0, -1, positive values)",
+      "section": "Document Structure & Elements"
+    },
+    {
+      "id": "contenteditable-spellcheck",
+      "title": "contenteditable & spellcheck",
+      "section": "Document Structure & Elements"
+    },
+    {
+      "id": "text-formatting-links-lists",
+      "title": "Text Formatting, Links & Lists",
+      "section": "HTML Fundamentals"
+    },
+    {
+      "id": "text-formatting",
+      "title": "Text & Formatting",
+      "section": "Text Formatting, Links & Lists"
+    },
+    {
+      "id": "heading-hierarchy-h1-through-h6",
+      "title": "Heading Hierarchy <h1> through <h6>",
+      "section": "Text Formatting, Links & Lists"
+    },
+    {
+      "id": "p-br-hr-structural-separators",
+      "title": "<p>, <br>, <hr> Structural Separators",
+      "section": "Text Formatting, Links & Lists"
+    },
+    {
+      "id": "strong-vs-b-semantic-vs-visual",
+      "title": "<strong> vs <b> (Semantic vs Visual)",
+      "section": "Text Formatting, Links & Lists"
+    },
+    {
+      "id": "em-vs-i-stress-emphasis-vs-voice",
+      "title": "<em> vs <i> (Stress Emphasis vs Voice)",
+      "section": "Text Formatting, Links & Lists"
+    },
+    {
+      "id": "code-pre-kbd-samp-for-code",
+      "title": "<code>, <pre>, <kbd>, <samp> for Code",
+      "section": "Text Formatting, Links & Lists"
+    },
+    {
+      "id": "time-with-datetime-attribute",
+      "title": "<time> with datetime Attribute",
+      "section": "Text Formatting, Links & Lists"
+    },
+    {
+      "id": "links-lists",
+      "title": "Links & Lists",
+      "section": "Text Formatting, Links & Lists"
+    },
+    {
+      "id": "a-anchor-tag-href-attribute",
+      "title": "<a> Anchor Tag & href Attribute",
+      "section": "Text Formatting, Links & Lists"
+    },
+    {
+      "id": "relative-vs-absolute-urls",
+      "title": "Relative vs Absolute URLs",
+      "section": "Text Formatting, Links & Lists"
+    },
+    {
+      "id": "target-blank-rel-noopener-noreferrer",
+      "title": "target=\"_blank\" & rel=\"noopener noreferrer\"",
+      "section": "Text Formatting, Links & Lists"
+    },
+    {
+      "id": "anchor-jump-links-section-id",
+      "title": "Anchor Jump Links (#section-id)",
+      "section": "Text Formatting, Links & Lists"
+    },
+    {
+      "id": "unordered-ul-ordered-ol-and-list-items-li",
+      "title": "Unordered <ul>, Ordered <ol>, and List Items <li>",
+      "section": "Text Formatting, Links & Lists"
+    },
+    {
+      "id": "description-lists-dl-dt-dd",
+      "title": "Description Lists (<dl>, <dt>, <dd>)",
+      "section": "Text Formatting, Links & Lists"
+    },
+    {
+      "id": "tables-tabular-data",
+      "title": "Tables & Tabular Data",
+      "section": "HTML Fundamentals"
+    },
+    {
+      "id": "table-architecture",
+      "title": "Table Architecture",
+      "section": "Tables & Tabular Data"
+    },
+    {
+      "id": "table-tr-th-td-core-structure",
+      "title": "<table>, <tr>, <th>, <td> Core Structure",
+      "section": "Tables & Tabular Data"
+    },
+    {
+      "id": "thead-tbody-tfoot-semantic-grouping",
+      "title": "<thead>, <tbody>, <tfoot> Semantic Grouping",
+      "section": "Tables & Tabular Data"
+    },
+    {
+      "id": "scope-attribute-on-header-cells-col-row",
+      "title": "scope Attribute on Header Cells (col, row)",
+      "section": "Tables & Tabular Data"
+    },
+    {
+      "id": "advanced-tabular-data",
+      "title": "Advanced Tabular Data",
+      "section": "Tables & Tabular Data"
+    },
+    {
+      "id": "colspan-rowspan-grid-cell-spanning",
+      "title": "colspan & rowspan Grid Cell Spanning",
+      "section": "Tables & Tabular Data"
+    },
+    {
+      "id": "caption-element-for-accessible-summaries",
+      "title": "<caption> Element for Accessible Summaries",
+      "section": "Tables & Tabular Data"
+    },
+    {
+      "id": "colgroup-and-col-column-styling",
+      "title": "<colgroup> and <col> Column Styling",
+      "section": "Tables & Tabular Data"
+    },
+    {
+      "id": "responsive-table-scroll-wrappers",
+      "title": "Responsive Table Scroll Wrappers",
+      "section": "Tables & Tabular Data"
+    },
+    {
+      "id": "structural-landmark-elements",
+      "title": "Structural Landmark Elements",
+      "section": "Semantic HTML5"
+    },
+    {
+      "id": "page-landmarks",
+      "title": "Page Landmarks",
+      "section": "Structural Landmark Elements"
+    },
+    {
+      "id": "header-element-for-introductory-content",
+      "title": "<header> Element for Introductory Content",
+      "section": "Structural Landmark Elements"
+    },
+    {
+      "id": "nav-element-for-major-navigation-links",
+      "title": "<nav> Element for Major Navigation Links",
+      "section": "Structural Landmark Elements"
+    },
+    {
+      "id": "main-element-single-instance-per-page",
+      "title": "<main> Element (Single instance per page)",
+      "section": "Structural Landmark Elements"
+    },
+    {
+      "id": "footer-element-for-author-copyright-information",
+      "title": "<footer> Element for Author/Copyright Information",
+      "section": "Structural Landmark Elements"
+    },
+    {
+      "id": "content-sections",
+      "title": "Content Sections",
+      "section": "Structural Landmark Elements"
+    },
+    {
+      "id": "aside-for-sidebars-and-tangential-content",
+      "title": "<aside> for Sidebars and Tangential Content",
+      "section": "Structural Landmark Elements"
+    },
+    {
+      "id": "article-for-self-contained-compositions",
+      "title": "<article> for Self-Contained Compositions",
+      "section": "Structural Landmark Elements"
+    },
+    {
+      "id": "section-for-thematic-grouping-of-content",
+      "title": "<section> for Thematic Grouping of Content",
+      "section": "Structural Landmark Elements"
+    },
+    {
+      "id": "address-for-contact-information",
+      "title": "<address> for Contact Information",
+      "section": "Structural Landmark Elements"
+    },
+    {
+      "id": "interactive-grouping-semantics",
+      "title": "Interactive & Grouping Semantics",
+      "section": "Semantic HTML5"
+    },
+    {
+      "id": "interactive-semantic-tags",
+      "title": "Interactive Semantic Tags",
+      "section": "Interactive & Grouping Semantics"
+    },
+    {
+      "id": "figure-and-figcaption-media-pair",
+      "title": "<figure> and <figcaption> Media Pair",
+      "section": "Interactive & Grouping Semantics"
+    },
+    {
+      "id": "details-summary-native-accordion",
+      "title": "<details> & <summary> Native Accordion",
+      "section": "Interactive & Grouping Semantics"
+    },
+    {
+      "id": "dialog-native-modal-element-showmodal",
+      "title": "<dialog> Native Modal Element & showModal()",
+      "section": "Interactive & Grouping Semantics"
+    },
+    {
+      "id": "search-landmark-for-search-interfaces-html-2023",
+      "title": "<search> Landmark for Search Interfaces (HTML 2023+)",
+      "section": "Interactive & Grouping Semantics"
+    },
+    {
+      "id": "outline-validation",
+      "title": "Outline & Validation",
+      "section": "Interactive & Grouping Semantics"
+    },
+    {
+      "id": "document-outline-algorithm-rules",
+      "title": "Document Outline Algorithm & Rules",
+      "section": "Interactive & Grouping Semantics"
+    },
+    {
+      "id": "single-h1-per-page-best-practice",
+      "title": "Single <h1> per Page Best Practice",
+      "section": "Interactive & Grouping Semantics"
+    },
+    {
+      "id": "avoiding-div-soup-anti-pattern",
+      "title": "Avoiding <div> Soup Anti-pattern",
+      "section": "Interactive & Grouping Semantics"
+    },
+    {
+      "id": "html-validator-w3c-nu-html-checker",
+      "title": "HTML Validator (W3C Nu HTML Checker)",
+      "section": "Interactive & Grouping Semantics"
+    },
+    {
+      "id": "form-elements-controls",
+      "title": "Form Elements & Controls",
+      "section": "Forms & Input Validation"
+    },
+    {
+      "id": "form-container-labels",
+      "title": "Form Container & Labels",
+      "section": "Form Elements & Controls"
+    },
+    {
+      "id": "form-tag-action-method-enctype",
+      "title": "<form> Tag (action, method, enctype)",
+      "section": "Form Elements & Controls"
+    },
+    {
+      "id": "label-with-for-attribute-wrapped-input",
+      "title": "<label> with for Attribute / Wrapped Input",
+      "section": "Form Elements & Controls"
+    },
+    {
+      "id": "fieldset-legend-for-form-sections",
+      "title": "<fieldset> & <legend> for Form Sections",
+      "section": "Form Elements & Controls"
+    },
+    {
+      "id": "button-type-submit-button-reset",
+      "title": "<button type=\"submit | button | reset\">",
+      "section": "Form Elements & Controls"
+    },
+    {
+      "id": "form-controls-choice-inputs",
+      "title": "Form Controls & Choice Inputs",
+      "section": "Form Elements & Controls"
+    },
+    {
+      "id": "select-optgroup-option-dropdowns",
+      "title": "<select>, <optgroup> & <option> Dropdowns",
+      "section": "Form Elements & Controls"
+    },
+    {
+      "id": "textarea-for-multi-line-text-input",
+      "title": "<textarea> for Multi-line Text Input",
+      "section": "Form Elements & Controls"
+    },
+    {
+      "id": "datalist-for-autocomplete-input-suggestions",
+      "title": "<datalist> for Autocomplete Input Suggestions",
+      "section": "Form Elements & Controls"
+    },
+    {
+      "id": "output-element-for-calculation-results",
+      "title": "<output> Element for Calculation Results",
+      "section": "Form Elements & Controls"
+    },
+    {
+      "id": "progress-and-meter-elements",
+      "title": "<progress> and <meter> Elements",
+      "section": "Form Elements & Controls"
+    },
+    {
+      "id": "modern-input-types",
+      "title": "Modern Input Types",
+      "section": "Forms & Input Validation"
+    },
+    {
+      "id": "textual-numeric-types",
+      "title": "Textual & Numeric Types",
+      "section": "Modern Input Types"
+    },
+    {
+      "id": "text-password-hidden-inputs",
+      "title": "text, password, hidden Inputs",
+      "section": "Modern Input Types"
+    },
+    {
+      "id": "email-tel-url-inputs-triggers-mobile-keyboards",
+      "title": "email, tel, url Inputs (Triggers mobile keyboards)",
+      "section": "Modern Input Types"
+    },
+    {
+      "id": "number-input-min-max-step",
+      "title": "number Input (min, max, step)",
+      "section": "Modern Input Types"
+    },
+    {
+      "id": "search-input-with-native-clear-icon",
+      "title": "search Input with Native Clear Icon",
+      "section": "Modern Input Types"
+    },
+    {
+      "id": "specialized-input-types",
+      "title": "Specialized Input Types",
+      "section": "Modern Input Types"
+    },
+    {
+      "id": "checkbox-radio-grouped-by-name",
+      "title": "checkbox & radio (grouped by name)",
+      "section": "Modern Input Types"
+    },
+    {
+      "id": "date-time-datetime-local-pickers",
+      "title": "date, time, datetime-local Pickers",
+      "section": "Modern Input Types"
+    },
+    {
+      "id": "color-picker-type-color",
+      "title": "color Picker (type=\"color\")",
+      "section": "Modern Input Types"
+    },
+    {
+      "id": "range-slider-type-range",
+      "title": "range Slider (type=\"range\")",
+      "section": "Modern Input Types"
+    },
+    {
+      "id": "file-input-accept-multiple-capture",
+      "title": "file Input (accept, multiple, capture)",
+      "section": "Modern Input Types"
+    },
+    {
+      "id": "native-validation-constraints",
+      "title": "Native Validation & Constraints",
+      "section": "Forms & Input Validation"
+    },
+    {
+      "id": "validation-attributes",
+      "title": "Validation Attributes",
+      "section": "Native Validation & Constraints"
+    },
+    {
+      "id": "required-attribute",
+      "title": "required Attribute",
+      "section": "Native Validation & Constraints"
+    },
+    {
+      "id": "pattern-attribute-regex-matching",
+      "title": "pattern Attribute (Regex matching)",
+      "section": "Native Validation & Constraints"
+    },
+    {
+      "id": "minlength-maxlength-attributes",
+      "title": "minlength & maxlength Attributes",
+      "section": "Native Validation & Constraints"
+    },
+    {
+      "id": "min-max-step-constraints",
+      "title": "min, max & step Constraints",
+      "section": "Native Validation & Constraints"
+    },
+    {
+      "id": "novalidate-attribute-to-bypass-native-ui",
+      "title": "novalidate Attribute to Bypass Native UI",
+      "section": "Native Validation & Constraints"
+    },
+    {
+      "id": "validation-styling-js-api",
+      "title": "Validation Styling & JS API",
+      "section": "Native Validation & Constraints"
+    },
+    {
+      "id": "valid-and-invalid-css-pseudo-classes",
+      "title": ":valid and :invalid CSS Pseudo-classes",
+      "section": "Native Validation & Constraints"
+    },
+    {
+      "id": "user-valid-user-invalid-pseudo-classes",
+      "title": ":user-valid & :user-invalid Pseudo-classes",
+      "section": "Native Validation & Constraints"
+    },
+    {
+      "id": "constraint-validation-api-checkvalidity",
+      "title": "Constraint Validation API (checkValidity())",
+      "section": "Native Validation & Constraints"
+    },
+    {
+      "id": "setcustomvalidity-for-custom-error-messages",
+      "title": "setCustomValidity() for Custom Error Messages",
+      "section": "Native Validation & Constraints"
+    },
+    {
+      "id": "responsive-images-modern-formats",
+      "title": "Responsive Images & Modern Formats",
+      "section": "Multimedia & Graphics"
+    },
+    {
+      "id": "core-image-optimization",
+      "title": "Core Image Optimization",
+      "section": "Responsive Images & Modern Formats"
+    },
+    {
+      "id": "img-element-required-alt-attribute",
+      "title": "<img> Element & Required alt Attribute",
+      "section": "Responsive Images & Modern Formats"
+    },
+    {
+      "id": "explicit-width-height-to-prevent-cumulative-layout-shift-cls",
+      "title": "Explicit width & height to Prevent Cumulative Layout Shift (CLS)",
+      "section": "Responsive Images & Modern Formats"
+    },
+    {
+      "id": "loading-lazy-for-native-lazy-loading",
+      "title": "loading=\"lazy\" for Native Lazy Loading",
+      "section": "Responsive Images & Modern Formats"
+    },
+    {
+      "id": "decoding-async-fetchpriority-high",
+      "title": "decoding=\"async\" & fetchpriority=\"high\"",
+      "section": "Responsive Images & Modern Formats"
+    },
+    {
+      "id": "responsive-imagery",
+      "title": "Responsive Imagery",
+      "section": "Responsive Images & Modern Formats"
+    },
+    {
+      "id": "picture-element-art-direction-format-switching",
+      "title": "<picture> Element Art Direction & Format Switching",
+      "section": "Responsive Images & Modern Formats"
+    },
+    {
+      "id": "srcset-and-sizes-attributes-for-resolution-switching",
+      "title": "srcset and sizes Attributes for Resolution Switching",
+      "section": "Responsive Images & Modern Formats"
+    },
+    {
+      "id": "source-type-image-avif-and-image-webp-fallbacks",
+      "title": "<source type=\"image/avif\"> and image/webp Fallbacks",
+      "section": "Responsive Images & Modern Formats"
+    },
+    {
+      "id": "modern-formats-avif-webp-svg",
+      "title": "Modern Formats: AVIF, WebP, SVG",
+      "section": "Responsive Images & Modern Formats"
+    },
+    {
+      "id": "audio-video-media-tracks",
+      "title": "Audio, Video & Media Tracks",
+      "section": "Multimedia & Graphics"
+    },
+    {
+      "id": "media-playback",
+      "title": "Media Playback",
+      "section": "Audio, Video & Media Tracks"
+    },
+    {
+      "id": "video-element-multiple-source-formats",
+      "title": "<video> Element & Multiple <source> Formats",
+      "section": "Audio, Video & Media Tracks"
+    },
+    {
+      "id": "video-attributes-controls-autoplay-muted-loop-playsinline",
+      "title": "Video Attributes (controls, autoplay, muted, loop, playsinline)",
+      "section": "Audio, Video & Media Tracks"
+    },
+    {
+      "id": "poster-attribute-for-video-thumbnail-previews",
+      "title": "poster Attribute for Video Thumbnail Previews",
+      "section": "Audio, Video & Media Tracks"
+    },
+    {
+      "id": "audio-element-for-podcasts-sound",
+      "title": "<audio> Element for Podcasts & Sound",
+      "section": "Audio, Video & Media Tracks"
+    },
+    {
+      "id": "accessibility-subtitles",
+      "title": "Accessibility & Subtitles",
+      "section": "Audio, Video & Media Tracks"
+    },
+    {
+      "id": "track-element-for-subtitles-captions",
+      "title": "<track> Element for Subtitles & Captions",
+      "section": "Audio, Video & Media Tracks"
+    },
+    {
+      "id": "kind-subtitles-vs-kind-captions",
+      "title": "kind=\"subtitles\" vs kind=\"captions\"",
+      "section": "Audio, Video & Media Tracks"
+    },
+    {
+      "id": "webvtt-vtt-format-syntax",
+      "title": "WebVTT (.vtt) Format Syntax",
+      "section": "Audio, Video & Media Tracks"
+    },
+    {
+      "id": "srclang-label-attributes",
+      "title": "srclang & label Attributes",
+      "section": "Audio, Video & Media Tracks"
+    },
+    {
+      "id": "svg-canvas",
+      "title": "SVG & Canvas",
+      "section": "Multimedia & Graphics"
+    },
+    {
+      "id": "scalable-vector-graphics-svg",
+      "title": "Scalable Vector Graphics (SVG)",
+      "section": "SVG & Canvas"
+    },
+    {
+      "id": "inline-svg-vs-img-embedded-svg",
+      "title": "Inline <svg> vs <img> Embedded SVG",
+      "section": "SVG & Canvas"
+    },
+    {
+      "id": "viewbox-coordinate-system",
+      "title": "viewBox Coordinate System",
+      "section": "SVG & Canvas"
+    },
+    {
+      "id": "path-circle-rect-polygon",
+      "title": "<path>, <circle>, <rect>, <polygon>",
+      "section": "SVG & Canvas"
+    },
+    {
+      "id": "styling-svg-with-css-fill-stroke-currentcolor",
+      "title": "Styling SVG with CSS (fill, stroke, currentColor)",
+      "section": "SVG & Canvas"
+    },
+    {
+      "id": "svg-accessibility-role-img-title-desc",
+      "title": "SVG Accessibility (role=\"img\", <title>, <desc>)",
+      "section": "SVG & Canvas"
+    },
+    {
+      "id": "html5-canvas",
+      "title": "HTML5 Canvas",
+      "section": "SVG & Canvas"
+    },
+    {
+      "id": "canvas-element-coordinate-space",
+      "title": "<canvas> Element & Coordinate Space",
+      "section": "SVG & Canvas"
+    },
+    {
+      "id": "2d-context-canvas-getcontext-2d",
+      "title": "2D Context (canvas.getContext('2d'))",
+      "section": "SVG & Canvas"
+    },
+    {
+      "id": "requestanimationframe-animation-loop",
+      "title": "requestAnimationFrame Animation Loop",
+      "section": "SVG & Canvas"
+    },
+    {
+      "id": "webgl-3d-graphics-canvas-integration",
+      "title": "WebGL & 3D Graphics Canvas Integration",
+      "section": "SVG & Canvas"
+    },
+    {
+      "id": "web-accessibility-a11y-aria",
+      "title": "Web Accessibility (a11y) & ARIA",
+      "section": "Accessibility & SEO"
+    },
+    {
+      "id": "accessibility-fundamentals",
+      "title": "Accessibility Fundamentals",
+      "section": "Web Accessibility (a11y) & ARIA"
+    },
+    {
+      "id": "wcag-2-2-principles-pour-perceivable-operable-understandable-robust",
+      "title": "WCAG 2.2 Principles (POUR: Perceivable, Operable, Understandable, Robust)",
+      "section": "Web Accessibility (a11y) & ARIA"
+    },
+    {
+      "id": "keyboard-navigation-focus-trapping-skip-to-content-links",
+      "title": "Keyboard Navigation & Focus Trapping (skip-to-content links)",
+      "section": "Web Accessibility (a11y) & ARIA"
+    },
+    {
+      "id": "descriptive-alt-text-guidelines-for-images",
+      "title": "Descriptive alt Text Guidelines for Images",
+      "section": "Web Accessibility (a11y) & ARIA"
+    },
+    {
+      "id": "color-contrast-ratios-aa-aaa-standards",
+      "title": "Color Contrast Ratios (AA & AAA Standards)",
+      "section": "Web Accessibility (a11y) & ARIA"
+    },
+    {
+      "id": "wai-aria-essentials",
+      "title": "WAI-ARIA Essentials",
+      "section": "Web Accessibility (a11y) & ARIA"
+    },
+    {
+      "id": "wai-aria-roles-role-alert-role-dialog-role-region",
+      "title": "WAI-ARIA Roles (role=\"alert\", role=\"dialog\", role=\"region\")",
+      "section": "Web Accessibility (a11y) & ARIA"
+    },
+    {
+      "id": "aria-labels-aria-label-aria-labelledby-aria-describedby",
+      "title": "ARIA Labels (aria-label, aria-labelledby, aria-describedby)",
+      "section": "Web Accessibility (a11y) & ARIA"
+    },
+    {
+      "id": "aria-states-aria-expanded-aria-hidden-aria-disabled",
+      "title": "ARIA States (aria-expanded, aria-hidden, aria-disabled)",
+      "section": "Web Accessibility (a11y) & ARIA"
+    },
+    {
+      "id": "aria-live-regions-polite-vs-assertive",
+      "title": "aria-live Regions (polite vs assertive)",
+      "section": "Web Accessibility (a11y) & ARIA"
+    },
+    {
+      "id": "first-rule-of-aria-don-t-use-aria-when-semantic-html-exists",
+      "title": "First Rule of ARIA: Don't use ARIA when semantic HTML exists",
+      "section": "Web Accessibility (a11y) & ARIA"
+    },
+    {
+      "id": "seo-meta-tags-social-sharing",
+      "title": "SEO, Meta Tags & Social Sharing",
+      "section": "Accessibility & SEO"
+    },
+    {
+      "id": "search-engine-optimization",
+      "title": "Search Engine Optimization",
+      "section": "SEO, Meta Tags & Social Sharing"
+    },
+    {
+      "id": "title-tag-best-practices-50-60-characters",
+      "title": "<title> Tag Best Practices (50-60 characters)",
+      "section": "SEO, Meta Tags & Social Sharing"
+    },
+    {
+      "id": "meta-name-description-150-160-characters",
+      "title": "<meta name=\"description\"> (150-160 characters)",
+      "section": "SEO, Meta Tags & Social Sharing"
+    },
+    {
+      "id": "link-rel-canonical-to-prevent-duplicate-content",
+      "title": "<link rel=\"canonical\"> to Prevent Duplicate Content",
+      "section": "SEO, Meta Tags & Social Sharing"
+    },
+    {
+      "id": "meta-name-robots-content-index-follow",
+      "title": "<meta name=\"robots\" content=\"index, follow\">",
+      "section": "SEO, Meta Tags & Social Sharing"
+    },
+    {
+      "id": "sitemap-xml-and-robots-txt-integration",
+      "title": "sitemap.xml and robots.txt Integration",
+      "section": "SEO, Meta Tags & Social Sharing"
+    },
+    {
+      "id": "social-media-rich-snippets",
+      "title": "Social Media & Rich Snippets",
+      "section": "SEO, Meta Tags & Social Sharing"
+    },
+    {
+      "id": "open-graph-protocol-og-title-og-image-og-description-og-url",
+      "title": "Open Graph Protocol (og:title, og:image, og:description, og:url)",
+      "section": "SEO, Meta Tags & Social Sharing"
+    },
+    {
+      "id": "twitter-card-meta-tags-twitter-card-twitter-image",
+      "title": "Twitter Card Meta Tags (twitter:card, twitter:image)",
+      "section": "SEO, Meta Tags & Social Sharing"
+    },
+    {
+      "id": "structured-data-json-ld-script-type-application-ld-json",
+      "title": "Structured Data JSON-LD (<script type=\"application/ld+json\">)",
+      "section": "SEO, Meta Tags & Social Sharing"
+    },
+    {
+      "id": "schema-org-types-article-product-breadcrumblist-faqpage",
+      "title": "Schema.org Types (Article, Product, BreadcrumbList, FAQPage)",
+      "section": "SEO, Meta Tags & Social Sharing"
+    },
+    {
+      "id": "web-components-standards",
+      "title": "Web Components Standards",
+      "section": "Web Components & Modern APIs"
+    },
+    {
+      "id": "custom-elements-templates",
+      "title": "Custom Elements & Templates",
+      "section": "Web Components Standards"
+    },
+    {
+      "id": "template-and-slot-elements",
+      "title": "<template> and <slot> Elements",
+      "section": "Web Components Standards"
+    },
+    {
+      "id": "custom-elements-customelements-define",
+      "title": "Custom Elements (customElements.define())",
+      "section": "Web Components Standards"
+    },
+    {
+      "id": "lifecycle-callbacks-connectedcallback-disconnectedcallback",
+      "title": "Lifecycle Callbacks (connectedCallback, disconnectedCallback)",
+      "section": "Web Components Standards"
+    },
+    {
+      "id": "observedattributes-attributechangedcallback",
+      "title": "observedAttributes & attributeChangedCallback",
+      "section": "Web Components Standards"
+    },
+    {
+      "id": "shadow-dom-encapsulation",
+      "title": "Shadow DOM Encapsulation",
+      "section": "Web Components Standards"
+    },
+    {
+      "id": "shadow-dom-element-attachshadow-mode-open",
+      "title": "Shadow DOM (element.attachShadow({ mode: 'open' }))",
+      "section": "Web Components Standards"
+    },
+    {
+      "id": "scoped-styles-inside-shadow-root",
+      "title": "Scoped Styles inside Shadow Root",
+      "section": "Web Components Standards"
+    },
+    {
+      "id": "css-part-slotted-selectors",
+      "title": "CSS ::part() & ::slotted() Selectors",
+      "section": "Web Components Standards"
+    },
+    {
+      "id": "declarative-shadow-dom-template-shadowrootmode-open",
+      "title": "Declarative Shadow DOM (<template shadowrootmode=\"open\">)",
+      "section": "Web Components Standards"
+    },
+    {
+      "id": "storage-native-web-apis",
+      "title": "Storage & Native Web APIs",
+      "section": "Web Components & Modern APIs"
+    },
+    {
+      "id": "browser-storage",
+      "title": "Browser Storage",
+      "section": "Storage & Native Web APIs"
+    },
+    {
+      "id": "localstorage-sessionstorage-5mb-synchronous",
+      "title": "localStorage & sessionStorage (5MB synchronous)",
+      "section": "Storage & Native Web APIs"
+    },
+    {
+      "id": "indexeddb-for-large-structured-datastores",
+      "title": "IndexedDB for Large Structured Datastores",
+      "section": "Storage & Native Web APIs"
+    },
+    {
+      "id": "cookies-httponly-secure-samesite-vs-storage",
+      "title": "Cookies (HttpOnly, Secure, SameSite) vs Storage",
+      "section": "Storage & Native Web APIs"
+    },
+    {
+      "id": "modern-browser-capabilities",
+      "title": "Modern Browser Capabilities",
+      "section": "Storage & Native Web APIs"
+    },
+    {
+      "id": "progressive-web-app-manifest-manifest-webmanifest",
+      "title": "Progressive Web App Manifest (manifest.webmanifest)",
+      "section": "Storage & Native Web APIs"
+    },
+    {
+      "id": "service-worker-registration-offline-caching",
+      "title": "Service Worker Registration & Offline Caching",
+      "section": "Storage & Native Web APIs"
+    },
+    {
+      "id": "intersection-observer-api-for-viewport-detection",
+      "title": "Intersection Observer API for Viewport Detection",
+      "section": "Storage & Native Web APIs"
+    },
+    {
+      "id": "navigator-apis-clipboard-share-geolocation",
+      "title": "Navigator APIs (Clipboard, Share, Geolocation)",
+      "section": "Storage & Native Web APIs"
+    }
+  ]
+}

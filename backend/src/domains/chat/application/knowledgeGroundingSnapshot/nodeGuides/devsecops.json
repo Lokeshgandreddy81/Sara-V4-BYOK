@@ -1,0 +1,1087 @@
+{
+  "introduction": {
+    "description": "DevSecOps integrates security practices directly into every phase of the software delivery lifecycle rather than treating security as a late-stage audit gate. Teams share responsibility for threat modeling, automated security testing, hardened infrastructure, and rapid incident response.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/projects/devsecops-guideline"
+      },
+      {
+        "kind": "article",
+        "title": "What is DevSecOps?",
+        "url": "https://aws.amazon.com/what-is/devsecops/"
+      }
+    ]
+  },
+  "devsecops-vs-devops": {
+    "description": "DevOps accelerates delivery by unifying development and operations around CI/CD automation and shared reliability goals, whereas DevSecOps embeds security controls and compliance checks into those same pipelines from day one. Shifting security left reduces remediation costs compared to discovering flaws after deployment.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What is DevSecOps?",
+        "url": "https://www.redhat.com/en/topics/devops/what-is-devsecops"
+      },
+      {
+        "kind": "article",
+        "title": "What is DevSecOps?",
+        "url": "https://aws.amazon.com/what-is/devsecops/"
+      }
+    ]
+  },
+  "learn-a-programming-language": {
+    "description": "Fluency in at least one general-purpose programming language lets DevSecOps engineers read application code during security reviews, write custom policy checks, and automate API integrations across cloud and CI/CD platforms.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Python Documentation",
+        "url": "https://docs.python.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "Go Documentation",
+        "url": "https://go.dev/doc/"
+      }
+    ]
+  },
+  "python": {
+    "description": "Python is widely used in security automation for parsing logs, querying cloud and scanner APIs, writing proof-of-concept exploits, and building custom compliance checks. Its concise standard library and rich security ecosystem make rapid prototyping straightforward.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Python Documentation",
+        "url": "https://docs.python.org/"
+      }
+    ]
+  },
+  "ruby": {
+    "description": "Ruby powers legacy security and automation frameworks including Metasploit modules, Chef cookbooks, and numerous web applications. Knowing Ruby syntax helps security engineers audit Ruby on Rails codebases and customize offensive or infrastructure tooling.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ruby Documentation",
+        "url": "https://www.ruby-lang.org/en/documentation/"
+      }
+    ]
+  },
+  "rust": {
+    "description": "Rust eliminates entire classes of memory-safety vulnerabilities such as buffer overflows and use-after-free bugs through compile-time ownership and borrowing checks. Security teams increasingly adopt Rust for high-performance scanners, proxies, and system daemons.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Rust Programming Language Documentation",
+        "url": "https://doc.rust-lang.org/"
+      }
+    ]
+  },
+  "go": {
+    "description": "Go produces static single-binary executables with built-in concurrency and strong standard-library cryptography and networking packages. Because Kubernetes, Docker, Trivy, and many cloud-native security tools are written in Go, reading and writing Go unlocks direct tool customization.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Go Documentation",
+        "url": "https://go.dev/doc/"
+      }
+    ]
+  },
+  "javascript-node-js": {
+    "description": "JavaScript and Node.js run across modern browsers, APIs, serverless functions, and CI build tooling. Understanding Node.js module resolution, package ecosystems, and browser execution helps engineers audit XSS, prototype pollution, and dependency supply-chain risks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Learn Node.js",
+        "url": "https://nodejs.org/learn"
+      }
+    ]
+  },
+  "scripting-knowledge": {
+    "description": "Shell scripting automates repetitive operational and security tasks such as log triage, CI pipeline checks, host hardening, and container entrypoint validation. Mastering quoting, exit codes, and pipelines prevents subtle command-injection and automation failures.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GNU Bash Manual",
+        "url": "https://www.gnu.org/software/bash/manual/"
+      },
+      {
+        "kind": "docs",
+        "title": "PowerShell Documentation",
+        "url": "https://learn.microsoft.com/en-us/powershell/"
+      }
+    ]
+  },
+  "bash": {
+    "description": "Bash is the default interactive and scripting shell across most Linux servers and CI runners. DevSecOps engineers rely on Bash with tools like grep, awk, sed, and jq to inspect running hosts, orchestrate scanner jobs, and enforce strict error handling with set -euo pipefail.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GNU Bash Manual",
+        "url": "https://www.gnu.org/software/bash/manual/"
+      }
+    ]
+  },
+  "powershell": {
+    "description": "PowerShell is an object-oriented shell and automation language used to administer Windows hosts, Active Directory, and Microsoft cloud environments. Security engineers use it both to automate fleet auditing and to detect malicious PowerShell activity in telemetry.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PowerShell Documentation",
+        "url": "https://learn.microsoft.com/en-us/powershell/"
+      }
+    ]
+  },
+  "editors": {
+    "description": "Comfort with terminal and GUI code editors speeds up reviewing policies, editing Kubernetes manifests, and inspecting configuration files over SSH sessions where full IDEs are unavailable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GNU nano Documentation",
+        "url": "https://www.nano-editor.org/docs.php"
+      },
+      {
+        "kind": "docs",
+        "title": "GNU Emacs Documentation",
+        "url": "https://www.gnu.org/software/emacs/documentation.html"
+      }
+    ]
+  },
+  "vim-nano-emacs": {
+    "description": "Terminal editors such as Vim, nano, and Emacs let engineers inspect logs and modify server configurations directly over remote shells. Knowing at least one modal or lightweight editor ensures you can troubleshoot hardened hosts and minimal containers efficiently.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GNU nano Documentation",
+        "url": "https://www.nano-editor.org/docs.php"
+      },
+      {
+        "kind": "docs",
+        "title": "GNU Emacs Documentation",
+        "url": "https://www.gnu.org/software/emacs/documentation.html"
+      }
+    ]
+  },
+  "cia-triad": {
+    "description": "The CIA triad—Confidentiality, Integrity, and Availability—defines the three core security properties every system design balances. Security controls such as encryption, cryptographic signing, and redundancy map directly to protecting one or more of these properties.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CIA triad - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/CIA_triad"
+      }
+    ]
+  },
+  "authentication": {
+    "description": "Authentication verifies the claimed identity of a user, workload, or device before granting access to protected systems. Strong implementations combine phishing-resistant multi-factor authentication, salted password hashing, rate limiting, and short-lived tokens.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "authorization": {
+    "description": "Authorization determines what actions an authenticated principal is permitted to perform on specific resources. Enforcing server-side object-level and function-level checks on every request prevents privilege escalation and broken access control.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Access control - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Access_control"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Top 10 Cheat Sheet Index",
+        "url": "https://cheatsheetseries.owasp.org/IndexTopTen.html"
+      }
+    ]
+  },
+  "owasp-top-10": {
+    "description": "The OWASP Top 10 catalogs the most critical web application security risks, including broken access control, cryptographic failures, injection, and vulnerable components. Teams use it as a baseline checklist for secure coding standards, code review, and automated testing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top Ten",
+        "url": "https://owasp.org/projects/top-ten"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Top 10 Cheat Sheet Index",
+        "url": "https://cheatsheetseries.owasp.org/IndexTopTen.html"
+      }
+    ]
+  },
+  "encryption": {
+    "description": "Encryption transforms readable plaintext into ciphertext using cryptographic algorithms and keys to protect data in transit and at rest. Choosing authenticated cipher modes and managing key rotation properly are just as critical as picking a modern algorithm.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Symmetric-key algorithm - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Symmetric-key_algorithm"
+      },
+      {
+        "kind": "article",
+        "title": "Public-key cryptography - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Public-key_cryptography"
+      }
+    ]
+  },
+  "symmetric": {
+    "description": "Symmetric encryption uses the same secret key to both encrypt and decrypt data, offering high throughput for bulk storage and network traffic with algorithms like AES-GCM and ChaCha20-Poly1305. Because both parties share the key, secure key distribution and rotation are essential.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Symmetric-key algorithm - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Symmetric-key_algorithm"
+      }
+    ]
+  },
+  "asymmetric": {
+    "description": "Asymmetric (public-key) cryptography uses mathematically linked public and private key pairs, enabling secure key exchange, TLS handshakes, and digital signatures with algorithms like RSA, ECDSA, and Ed25519 without sharing a secret beforehand.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Public-key cryptography - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Public-key_cryptography"
+      }
+    ]
+  },
+  "networking-basics": {
+    "description": "Understanding IP addressing, CIDR subnets, TCP/UDP ports, routing, and packet encapsulation lets security engineers diagnose exposed services, configure least-privilege network policies, and interpret packet captures during investigations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "An overview of HTTP - MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+      }
+    ]
+  },
+  "firewalls": {
+    "description": "Firewalls filter inbound and outbound network traffic based on IP addresses, ports, protocols, connection state, or application-layer signatures. Combining cloud security groups, host firewalls, and web application firewalls restricts unintended exposure.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Firewall (computing) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Firewall_(computing)"
+      }
+    ]
+  },
+  "vlans": {
+    "description": "Virtual Local Area Networks (VLANs) logically partition a physical Layer 2 switch fabric into separate broadcast domains tagged with IEEE 802.1Q headers. Separating management, user, and server VLANs limits lateral movement and broadcast sniffing.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "VLAN - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/VLAN"
+      }
+    ]
+  },
+  "acls": {
+    "description": "Access Control Lists (ACLs) define ordered permit or deny rules controlling which traffic or principals can reach specific network subnets or system objects. Network ACLs typically operate statelessly at subnet boundaries, complementing stateful firewall rules.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Access-control list - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Access-control_list"
+      }
+    ]
+  },
+  "network-segmentation": {
+    "description": "Network segmentation divides infrastructure into isolated zones—such as public ingress, application tiers, and private database subnets—with explicit filtering between them. Proper segmentation shrinks blast radius and blocks attackers from pivoting freely after an initial compromise.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Network segmentation - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Network_segmentation"
+      }
+    ]
+  },
+  "dns": {
+    "description": "The Domain Name System translates human-readable hostnames into IP addresses and service records across a hierarchical distributed directory. Securing DNS involves protecting registrar accounts, enabling DNSSEC where appropriate, and monitoring for DNS tunneling or subdomain takeovers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Domain Name System - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Domain_Name_System"
+      }
+    ]
+  },
+  "http": {
+    "description": "HTTP is the stateless request-response protocol underlying web applications and REST APIs. Security engineers inspect methods, status codes, cookies, CORS headers, and security headers like Content-Security-Policy and Strict-Transport-Security to harden web surfaces.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "An overview of HTTP - MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+      }
+    ]
+  },
+  "tls": {
+    "description": "Transport Layer Security (TLS) provides confidentiality, integrity, and server (or mutual) authentication for network connections over untrusted networks. Modern deployments enforce TLS 1.2 or 1.3 with strong forward-secret cipher suites and automated certificate renewal.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Transport Layer Security (TLS) - MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security"
+      }
+    ]
+  },
+  "secure-coding": {
+    "description": "Secure coding practices prevent vulnerabilities at authoring time by validating inputs, encoding outputs, using parameterized queries, managing secrets safely, and avoiding unsafe deserialization. Integrating linters and SAST checks into pull requests reinforces these habits automatically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Top 10 Cheat Sheet Index",
+        "url": "https://cheatsheetseries.owasp.org/IndexTopTen.html"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Developer Guide: Top Ten",
+        "url": "https://devguide.owasp.org/en/07-training-education/05-top-ten/"
+      }
+    ]
+  },
+  "sql-injection-prevention": {
+    "description": "SQL injection occurs when untrusted input is concatenated into database queries, allowing attackers to read, alter, or delete data. Preventing it reliably requires parameterized queries (prepared statements), strict allow-listing for dynamic identifiers, and least-privilege database roles.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP SQL Injection Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "xss-prevention": {
+    "description": "Cross-Site Scripting (XSS) allows attackers to execute arbitrary JavaScript in a victim's browser when untrusted data is rendered without proper context-aware escaping. Defenses combine auto-escaping template frameworks, strict HTML sanitization, HttpOnly cookies, and a strong Content Security Policy.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Cross Site Scripting Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "input-validation-patterns": {
+    "description": "Input validation enforces strict schema, type, length, range, and allow-list constraints on all untrusted data at server boundaries before processing. Validation reduces malformed-data bugs and complements context-specific output encoding and parameterized APIs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Input Validation Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "monitoring": {
+    "description": "Continuous security monitoring collects telemetry from applications, hosts, containers, and cloud audit logs to detect anomalous behavior and policy drift in near real time. Effective monitoring pairs structured logging with actionable detection rules and low-noise alerting.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Security information and event management - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Security_information_and_event_management"
+      }
+    ]
+  },
+  "devsecops-tools": {
+    "description": "The DevSecOps toolchain spans SAST, DAST, SCA, secret scanners, IaC linters, container scanners, and runtime telemetry platforms wired into CI/CD pipelines. Selecting tools with high signal-to-noise ratios keeps developer friction low while catching real risks early.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/projects/devsecops-guideline"
+      }
+    ]
+  },
+  "burp-suite": {
+    "description": "Burp Suite is an intercepting web proxy and application security testing toolkit used to inspect, modify, and replay HTTP/HTTPS traffic. Security engineers use its proxy, Repeater, and scanner workflows to verify authentication, authorization, and injection flaws manually and automatically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Burp Suite Documentation",
+        "url": "https://portswigger.net/burp/documentation"
+      }
+    ]
+  },
+  "nmap-basics": {
+    "description": "Nmap discovers live hosts, open TCP/UDP ports, running service versions, and operating system fingerprints across networks. Learning basic host discovery and port-scan flags helps engineers validate firewall rules and audit exposed attack surfaces.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Nmap Documentation",
+        "url": "https://nmap.org/docs.html"
+      }
+    ]
+  },
+  "wireshark-basics": {
+    "description": "Wireshark captures and decodes live or recorded network packets down to individual protocol headers and payloads. Display filters let engineers verify TLS handshakes, spot cleartext credentials, and investigate suspicious network connections.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wireshark Documentation",
+        "url": "https://www.wireshark.org/docs/"
+      }
+    ]
+  },
+  "siem": {
+    "description": "A Security Information and Event Management (SIEM) platform aggregates, normalizes, indexes, and correlates logs from endpoints, firewalls, identity providers, and cloud services. Analysts use SIEM queries and correlation rules to detect multi-stage intrusions and retain audit trails.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Security information and event management - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Security_information_and_event_management"
+      }
+    ]
+  },
+  "alert-types": {
+    "description": "Security alerts range from static signature and threshold triggers to behavioral anomaly detections and threat-intelligence indicator matches. Tuning severity tiers and deduplication rules prevents alert fatigue so responders focus on high-confidence incidents.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Security information and event management - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Security_information_and_event_management"
+      }
+    ]
+  },
+  "log-analysis": {
+    "description": "Log analysis reconstructs timelines of user, process, and network activity from structured authentication, application, and system logs. Correlating timestamps, source IPs, request IDs, and error patterns reveals reconnaissance, credential stuffing, and lateral movement.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Security information and event management - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Security_information_and_event_management"
+      }
+    ]
+  },
+  "identity-basics": {
+    "description": "Identity serves as the primary security perimeter in modern cloud environments, covering human users, service accounts, and machine workloads. Strong identity hygiene relies on centralized federation, short-lived credentials, and automatic offboarding.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Identity and Access Management Documentation",
+        "url": "https://docs.aws.amazon.com/iam/"
+      }
+    ]
+  },
+  "iam": {
+    "description": "Identity and Access Management (IAM) systems govern authentication, authorization policies, role assumption, and credential lifecycles across cloud resources and applications. Managing IAM policies as version-controlled code enables peer review and automated drift detection.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Identity and Access Management Documentation",
+        "url": "https://docs.aws.amazon.com/iam/"
+      }
+    ]
+  },
+  "least-privilege": {
+    "description": "The principle of least privilege restricts every user, service account, and process to the minimum permissions strictly required to perform its intended task. Scoping IAM actions, resource ARNs, and session durations minimizes damage if credentials are compromised.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Principle of least privilege - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Principle_of_least_privilege"
+      }
+    ]
+  },
+  "role-based-access": {
+    "description": "Role-Based Access Control (RBAC) assigns permissions to named job roles rather than individual user accounts, simplifying onboarding, audits, and privilege revocation. Periodic access reviews prevent role bloat and lingering administrative grants.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Role-based access control - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Role-based_access_control"
+      }
+    ]
+  },
+  "threat-modeling": {
+    "description": "Threat modeling is a structured design exercise that maps system components, data flows, and trust boundaries to uncover potential threats before code is written. Documenting mitigations alongside architecture decisions prevents costly security redesigns later.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Threat Modeling Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "stride": {
+    "description": "STRIDE is a mnemonic framework categorizing threats into Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege. Teams apply STRIDE systematically to each element of a data-flow diagram to enumerate concrete attack scenarios.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "STRIDE model - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/STRIDE_model"
+      }
+    ]
+  },
+  "pasta": {
+    "description": "PASTA (Process for Attack Simulation and Threat Analysis) is a seven-stage, risk-centric threat modeling methodology that aligns technical attack trees and vulnerability analysis with business impact objectives so teams prioritize mitigations by real organizational risk.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Threat Modeling Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "threat-modeling-workflows": {
+    "description": "Integrating lightweight threat modeling into sprint planning and design reviews keeps security assessments synchronized with rapid feature delivery. Treating threat models as living version-controlled artifacts lets teams track unresolved risks and validate mitigations over time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Threat Modeling Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "attack-surface-mapping": {
+    "description": "Attack surface mapping inventories every entry point, API endpoint, network port, third-party integration, and data store reachable by external or internal actors. Reducing unnecessary endpoints and legacy interfaces directly lowers an application's exposure.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Attack Surface Analysis Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "cloud-security": {
+    "description": "Cloud security operates under a shared responsibility model where the provider secures underlying physical and hypervisor infrastructure while customers secure identities, network rules, data encryption, and workload configurations across accounts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Identity and Access Management Documentation",
+        "url": "https://docs.aws.amazon.com/iam/"
+      }
+    ]
+  },
+  "cspm": {
+    "description": "Cloud Security Posture Management (CSPM) continuously audits cloud accounts against security benchmarks to detect misconfigurations such as public storage buckets, overly permissive IAM roles, unencrypted volumes, and open security groups.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Identity and Access Management Documentation",
+        "url": "https://docs.aws.amazon.com/iam/"
+      }
+    ]
+  },
+  "key-management-service": {
+    "description": "A Key Management Service (KMS) generates, stores, rotates, and audits cryptographic keys inside hardware security modules without exposing raw key material to applications. Envelope encryption with KMS protects secrets, databases, and object storage at scale.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Key Management Service Documentation",
+        "url": "https://docs.aws.amazon.com/kms/"
+      }
+    ]
+  },
+  "container-security": {
+    "description": "Container security protects workloads across build, registry, and runtime stages through minimal base images, non-root execution, read-only root filesystems, dropped Linux capabilities, and continuous vulnerability scanning.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Docker Engine Security",
+        "url": "https://docs.docker.com/engine/security/"
+      },
+      {
+        "kind": "docs",
+        "title": "Kubernetes Security Concepts",
+        "url": "https://kubernetes.io/docs/concepts/security/"
+      }
+    ]
+  },
+  "docker": {
+    "description": "Securing Docker workloads involves pinning image digests, using multi-stage builds with distroless or minimal bases, running containers as non-root users, applying seccomp/AppArmor profiles, and avoiding mounting the Docker daemon socket inside containers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Docker Engine Security",
+        "url": "https://docs.docker.com/engine/security/"
+      },
+      {
+        "kind": "docs",
+        "title": "Docker Hardened Images Security Concepts",
+        "url": "https://docs.docker.com/dhi/explore/security-concepts/"
+      }
+    ]
+  },
+  "kubernetes": {
+    "description": "Kubernetes security spans cluster control-plane hardening, RBAC least privilege, Pod Security Standards, NetworkPolicies, encrypted secrets at rest, and admission controllers that block non-compliant manifests before pods start.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kubernetes Security Concepts",
+        "url": "https://kubernetes.io/docs/concepts/security/"
+      },
+      {
+        "kind": "docs",
+        "title": "Securing a Kubernetes Cluster",
+        "url": "https://kubernetes.io/docs/tasks/administer-cluster/securing-a-cluster/"
+      }
+    ]
+  },
+  "image-scanning": {
+    "description": "Container image scanning inspects OS packages, language dependencies, and embedded misconfigurations inside built images against CVE databases before pushing to production registries. Running scans both in CI and periodically in registries catches newly disclosed vulnerabilities.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Trivy Vulnerability Scanner",
+        "url": "https://github.com/aquasecurity/trivy"
+      }
+    ]
+  },
+  "automating-security": {
+    "description": "Automating security embeds policy-as-code, secret detection, dependency scanning, and infrastructure checks directly into version control hooks and CI/CD pipelines. Consistent automation enforces guardrails on every commit without creating manual review bottlenecks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/projects/devsecops-guideline"
+      }
+    ]
+  },
+  "soar-concepts": {
+    "description": "Security Orchestration, Automation, and Response (SOAR) connects SIEM alerts, threat intelligence feeds, ticketing systems, and cloud APIs into repeatable playbooks that enrich incidents and execute approved containment steps automatically.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Security orchestration - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Security_orchestration"
+      }
+    ]
+  },
+  "automated-patching": {
+    "description": "Automated patching pipelines rebuild base images, update OS packages, and open dependency upgrade pull requests automatically when security advisories land. Pairing automated updates with regression test suites and staged rollouts shrinks exposure windows safely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/projects/devsecops-guideline"
+      }
+    ]
+  },
+  "vulnerability-scanning-tools": {
+    "description": "Vulnerability scanners systematically probe hosts, networks, containers, and dependencies to detect known CVEs, weak configurations, and missing patches. Prioritizing findings by exploitability and asset exposure prevents teams from drowning in low-impact alerts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Trivy Vulnerability Scanner",
+        "url": "https://github.com/aquasecurity/trivy"
+      },
+      {
+        "kind": "official",
+        "title": "OpenVAS Vulnerability Scanner",
+        "url": "https://www.openvas.org/"
+      }
+    ]
+  },
+  "nessus": {
+    "description": "Tenable Nessus is a widely deployed vulnerability assessment scanner offering credentialed and uncredentialed checks for OS patches, network services, compliance benchmarks, and misconfigurations across enterprise infrastructure.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tenable Nessus Documentation",
+        "url": "https://docs.tenable.com/Nessus.htm"
+      }
+    ]
+  },
+  "nmap": {
+    "description": "Beyond basic port sweeps, Nmap's Scripting Engine (NSE), service version detection, and timing templates support targeted vulnerability verification, TLS cipher auditing, and automated asset inventory across internal and external ranges.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Nmap Reference Guide",
+        "url": "https://nmap.org/book/man.html"
+      }
+    ]
+  },
+  "openvas": {
+    "description": "OpenVAS (Open Vulnerability Assessment Scanner) is the open-source scanning engine within Greenbone's community edition, maintained with daily vulnerability test feeds for auditing network hosts, services, and common misconfigurations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenVAS Official Site",
+        "url": "https://www.openvas.org/"
+      }
+    ]
+  },
+  "qualys": {
+    "description": "Qualys provides cloud-based vulnerability management, continuous asset discovery, policy compliance, and lightweight endpoint agents used by enterprise teams to track remediation SLAs across hybrid and multi-cloud fleets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Qualys Documentation",
+        "url": "https://www.qualys.com/documentation"
+      }
+    ]
+  },
+  "incident-response": {
+    "description": "Incident response establishes coordinated technical and communication procedures for detecting, triaging, containing, eradicating, and recovering from security breaches. Regular tabletop exercises and clear on-call runbooks reduce mean time to contain under pressure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-61 Rev. 3 Incident Response Recommendations",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+      }
+    ]
+  },
+  "defense-in-depth-concepts": {
+    "description": "Defense in depth layers independent preventive, detective, and responsive controls across network, identity, application, and data boundaries so that bypassing any single safeguard does not result in total system compromise.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Defense in depth (computing) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Defense_in_depth_(computing)"
+      }
+    ]
+  },
+  "zero-trust-concepts": {
+    "description": "Zero Trust architecture eliminates implicit trust based on network location, requiring explicit per-request authentication, device and workload attestation, least-privilege authorization, and encrypted service-to-service communication everywhere.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-207: Zero Trust Architecture",
+        "url": "https://www.nist.gov/publications/zero-trust-architecture"
+      }
+    ]
+  },
+  "secure-api-design": {
+    "description": "Secure API design enforces object-level authorization, strict schema validation, rate limiting, short-lived scoped tokens, and minimal response payloads to counter OWASP API Security risks like BOLA, mass assignment, and excessive data exposure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP API Security Project",
+        "url": "https://api-security.owasp.org/"
+      }
+    ]
+  },
+  "multi-region-security-planning": {
+    "description": "Multi-region security planning ensures consistent IAM guardrails, KMS key replication, centralized log aggregation, DDoS protection, and data-residency compliance across geographically distributed cloud regions without creating configuration drift during failover.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-207: Zero Trust Architecture",
+        "url": "https://www.nist.gov/publications/zero-trust-architecture"
+      }
+    ]
+  },
+  "large-scale-identity-strategy": {
+    "description": "Enterprise identity strategy standardizes single sign-on (SAML/OIDC), workload identity federation (SPIFFE/OIDC tokens instead of static secrets), hierarchical account guardrails, and automated lifecycle provisioning across thousands of users and services.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Identity and Access Management Documentation",
+        "url": "https://docs.aws.amazon.com/iam/"
+      },
+      {
+        "kind": "article",
+        "title": "Role-based access control - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Role-based_access_control"
+      }
+    ]
+  },
+  "ids": {
+    "description": "An Intrusion Detection System (IDS) passively inspects network traffic or host activity against known attack signatures and behavioral baselines, raising alerts when suspicious patterns appear without directly blocking packets inline.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Intrusion detection system - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Intrusion_detection_system"
+      }
+    ]
+  },
+  "ips": {
+    "description": "An Intrusion Prevention System (IPS) sits inline in the traffic path to automatically drop malicious packets, reset connections, or quarantine sources when exploit signatures or protocol anomalies match active prevention policies.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Intrusion detection system - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Intrusion_detection_system"
+      }
+    ]
+  },
+  "ddos-miligation-strategy": {
+    "description": "DDoS mitigation protects service availability against volumetric, protocol, and application-layer floods using anycast edge scrubbing, CDN caching, rate limiting, SYN cookies, and autoscaling policies that absorb traffic spikes without exhausting origin capacity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Denial-of-service attack - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Denial-of-service_attack"
+      }
+    ]
+  },
+  "secure-network-zoning": {
+    "description": "Secure network zoning groups workloads by trust level and regulatory sensitivity—separating DMZ ingress, internal microservices, management planes, and restricted data zones—with explicit firewall inspection and egress filtering at every zone boundary.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Network segmentation - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Network_segmentation"
+      }
+    ]
+  },
+  "supply-chain-security": {
+    "description": "Software supply-chain security protects source repositories, third-party dependencies, build systems, and release artifacts against tampering. Frameworks like SLSA prescribe hermetic builds, provenance attestations, and cryptographic artifact signing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SLSA (Supply-chain Levels for Software Artifacts)",
+        "url": "https://slsa.dev/"
+      }
+    ]
+  },
+  "sboms": {
+    "description": "A Software Bill of Materials (SBOM) is a machine-readable inventory (typically in CycloneDX or SPDX format) listing all direct and transitive components inside a build artifact, enabling rapid impact assessment whenever new library vulnerabilities emerge.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CISA Software Bill of Materials (SBOM)",
+        "url": "https://www.cisa.gov/topics/information-communications-technology-supply-chain-security/sbom"
+      }
+    ]
+  },
+  "build-pipeline-hardening": {
+    "description": "Hardening CI/CD build pipelines uses ephemeral isolated runners, pinned action and dependency digests, short-lived OIDC deployment credentials, signed build provenance, and strict branch protection to stop attackers from injecting malicious code at build time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SLSA (Supply-chain Levels for Software Artifacts)",
+        "url": "https://slsa.dev/"
+      }
+    ]
+  },
+  "dependency-risk-management": {
+    "description": "Dependency risk management continuously inventories open-source packages, evaluates maintainer health and license obligations, locks cryptographic hashes, and prioritizes patching reachable high-severity vulnerabilities through Software Composition Analysis.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SLSA (Supply-chain Levels for Software Artifacts)",
+        "url": "https://slsa.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Trivy Vulnerability Scanner",
+        "url": "https://github.com/aquasecurity/trivy"
+      }
+    ]
+  },
+  "ir-lifecycle": {
+    "description": "The incident response lifecycle organizes security operations into preparation, detection and analysis, containment, eradication, recovery, and post-incident lessons learned so teams handle breaches methodically rather than ad hoc.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-61 Rev. 3 Incident Response Recommendations",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+      }
+    ]
+  },
+  "forensics": {
+    "description": "Digital forensics preserves volatile memory, disk snapshots, container states, and immutable cloud audit logs using sound chain-of-custody practices so investigators can determine initial access vectors, persistence mechanisms, and scope of data exposure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-61 Rev. 3 Incident Response Recommendations",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+      }
+    ]
+  },
+  "containment": {
+    "description": "Containment stops an active incident from spreading by isolating compromised hosts or network segments, revoking leaked sessions and credentials, and blocking malicious indicators while preserving forensic evidence for investigation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-61 Rev. 3 Incident Response Recommendations",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+      }
+    ]
+  },
+  "root-cause-analysis": {
+    "description": "Post-incident root-cause analysis traces both the technical vulnerability and the systemic process gaps that allowed an incident to occur, producing concrete engineering fixes, detection improvements, and blameless postmortems.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-61 Rev. 3 Incident Response Recommendations",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+      }
+    ]
+  },
+  "enterprise-operations": {
+    "description": "Enterprise security operations coordinate 24/7 detection engineering, vulnerability remediation SLAs, cryptographic infrastructure, and cross-team incident drills across large fleets of cloud accounts, endpoints, and business units.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      }
+    ]
+  },
+  "advanced-crypto": {
+    "description": "Applied enterprise cryptography goes beyond basic cipher selection to cover key derivation functions, authenticated encryption, hardware security modules, zero-downtime key rotation, and planning cryptographic agility for post-quantum transitions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Public-key cryptography - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Public-key_cryptography"
+      },
+      {
+        "kind": "article",
+        "title": "SHA-2 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/SHA-2"
+      }
+    ]
+  },
+  "sha-256": {
+    "description": "SHA-256 is a 256-bit cryptographic hash function in the SHA-2 family widely used for artifact integrity verification, TLS certificate signatures, HMAC message authentication, and content-addressed storage. Because it is intentionally fast, never use raw SHA-256 alone for password storage.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SHA-2 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/SHA-2"
+      }
+    ]
+  },
+  "bcrypt": {
+    "description": "bcrypt is an adaptive password-hashing function built on the Blowfish cipher that embeds a unique random salt and a configurable work factor (cost) to slow down offline brute-force cracking even as hardware speeds increase.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "bcrypt - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bcrypt"
+      }
+    ]
+  },
+  "cryptographic-hashing": {
+    "description": "Cryptographic hash functions deterministically map arbitrary-length inputs to fixed-size digests with preimage and collision resistance. Engineers use fast hashes like SHA-256 for integrity checks and slow memory-hard functions like Argon2id or bcrypt for passwords.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cryptographic hash function - Wikipedia",
+        "url": "https://simple.wikipedia.org/wiki/Cryptographic_hash_function"
+      },
+      {
+        "kind": "article",
+        "title": "SHA-2 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/SHA-2"
+      }
+    ]
+  },
+  "pki-design-and-failover": {
+    "description": "Public Key Infrastructure (PKI) architecture separates offline root Certificate Authorities from redundant online issuing intermediates, backed by HSMs and resilient CRL/OCSP distribution so certificate issuance and validation survive regional outages.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Public key infrastructure - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Public_key_infrastructure"
+      }
+    ]
+  },
+  "certificate-lifecycle": {
+    "description": "Certificate lifecycle management automates enrollment, short-lived issuance, zero-downtime renewal, expiration monitoring, and emergency revocation using protocols like ACME so expired TLS certificates never trigger production outages.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Public key infrastructure - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Public_key_infrastructure"
+      }
+    ]
+  },
+  "soar-automation": {
+    "description": "Production SOAR automation translates high-frequency alert triage, IOC enrichment, compromised-credential revocation, and endpoint isolation into tested, idempotent workflows with human-in-the-loop approval gates for destructive actions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Security orchestration - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Security_orchestration"
+      }
+    ]
+  },
+  "endpoint-detection": {
+    "description": "Endpoint Detection and Response (EDR) agents continuously monitor process execution, file modifications, registry changes, and network sockets on workstations and servers to detect post-exploitation behavior and enable remote host isolation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Endpoint detection and response - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Endpoint_detection_and_response"
+      }
+    ]
+  },
+  "response-strategy": {
+    "description": "An organizational response strategy defines severity classification, escalation paths, legal and customer notification thresholds, communication channels, and recovery time objectives so technical containment aligns with business continuity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-61 Rev. 3 Incident Response Recommendations",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+      }
+    ]
+  },
+  "governance": {
+    "description": "Security governance aligns technical controls, policies, risk tolerance, and executive accountability with business goals and regulatory mandates. In DevSecOps, governance shifts toward automated continuous compliance evidence rather than manual point-in-time spreadsheets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      }
+    ]
+  },
+  "audit-compliance-mapping": {
+    "description": "Compliance mapping links automated technical controls—such as MFA enforcement, encrypted backups, and pull-request approvals—across multiple overlapping standards (SOC 2, ISO 27001, PCI-DSS) so teams collect evidence once and satisfy many audits.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      }
+    ]
+  },
+  "risk-quantification": {
+    "description": "Cyber risk quantification estimates probable financial and operational loss exposure using threat frequency, vulnerability likelihood, and asset value models rather than arbitrary red-yellow-green ratings, helping leadership allocate security budgets objectively.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      }
+    ]
+  },
+  "cybersecurity-frameworks": {
+    "description": "Cybersecurity frameworks provide structured catalogs of controls, maturity tiers, and governance processes that organizations adopt to benchmark security posture, guide roadmap investments, and demonstrate due diligence to customers and regulators.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "article",
+        "title": "ISO/IEC 27001 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ISO/IEC_27001"
+      }
+    ]
+  },
+  "soc-2": {
+    "description": "SOC 2 is an AICPA auditing standard evaluating service organizations against Trust Services Criteria—Security, Availability, Processing Integrity, Confidentiality, and Privacy—through Type I (design) and Type II (operating effectiveness over time) attestation reports.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "System and Organization Controls - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/System_and_organization_controls"
+      }
+    ]
+  },
+  "iso-27001": {
+    "description": "ISO/IEC 27001 is the international standard for establishing, operating, and continually improving an Information Security Management System (ISMS), verified through independent certification audits covering risk management and Annex A controls.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "ISO/IEC 27001 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ISO/IEC_27001"
+      }
+    ]
+  },
+  "nist": {
+    "description": "The NIST Cybersecurity Framework (CSF 2.0) organizes security outcomes across Govern, Identify, Protect, Detect, Respond, and Recover functions, giving engineering and risk teams a vendor-neutral vocabulary for measuring and improving cyber resilience.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      }
+    ]
+  }
+}

@@ -1,0 +1,556 @@
+{
+  "roadmapId": "developer-relations",
+  "roadmapTitle": "Developer Relations",
+  "nodes": [
+    {
+      "id": "what-is-developer-relations",
+      "title": "What is Developer Relations?",
+      "section": "Foundations & The DevRel Landscape"
+    },
+    {
+      "id": "the-3-pillars-of-devrel",
+      "title": "The 3 Pillars of DevRel",
+      "section": "What is Developer Relations?"
+    },
+    {
+      "id": "community-connecting-nurturing-developers",
+      "title": "Community: Connecting & nurturing developers",
+      "section": "What is Developer Relations?"
+    },
+    {
+      "id": "content-educating-enabling-builders",
+      "title": "Content: Educating & enabling builders",
+      "section": "What is Developer Relations?"
+    },
+    {
+      "id": "product-code-sdks-samples-feedback-loops",
+      "title": "Product & Code: SDKs, samples & feedback loops",
+      "section": "What is Developer Relations?"
+    },
+    {
+      "id": "advocacy-vs-evangelism-vs-developer-marketing",
+      "title": "Advocacy vs Evangelism vs Developer Marketing",
+      "section": "What is Developer Relations?"
+    },
+    {
+      "id": "devrel-personas-roles",
+      "title": "DevRel Personas & Roles",
+      "section": "What is Developer Relations?"
+    },
+    {
+      "id": "developer-advocate-da",
+      "title": "Developer Advocate (DA)",
+      "section": "What is Developer Relations?"
+    },
+    {
+      "id": "developer-experience-dx-engineer",
+      "title": "Developer Experience (DX) Engineer",
+      "section": "What is Developer Relations?"
+    },
+    {
+      "id": "developer-community-manager",
+      "title": "Developer Community Manager",
+      "section": "What is Developer Relations?"
+    },
+    {
+      "id": "developer-marketer-technical-growth",
+      "title": "Developer Marketer & Technical Growth",
+      "section": "What is Developer Relations?"
+    },
+    {
+      "id": "developer-experience-dx-onboarding",
+      "title": "Developer Experience (DX) & Onboarding",
+      "section": "Developer Experience (DX) & Product Evangelism"
+    },
+    {
+      "id": "frictionless-onboarding",
+      "title": "Frictionless Onboarding",
+      "section": "Developer Experience (DX) & Onboarding"
+    },
+    {
+      "id": "time-to-first-hello-world-ttfhw-optimization",
+      "title": "Time to First 'Hello World' (TTFHW) optimization",
+      "section": "Developer Experience (DX) & Onboarding"
+    },
+    {
+      "id": "conducting-developer-friction-audits",
+      "title": "Conducting Developer Friction Audits",
+      "section": "Developer Experience (DX) & Onboarding"
+    },
+    {
+      "id": "interactive-sandboxes-web-playgrounds-stackblitz-codesandbox",
+      "title": "Interactive sandboxes & Web playgrounds (StackBlitz/CodeSandbox)",
+      "section": "Developer Experience (DX) & Onboarding"
+    },
+    {
+      "id": "instant-sign-up-zero-friction-api-key-provisioning",
+      "title": "Instant sign-up & zero-friction API key provisioning",
+      "section": "Developer Experience (DX) & Onboarding"
+    },
+    {
+      "id": "api-sdk-ergonomics",
+      "title": "API & SDK Ergonomics",
+      "section": "Developer Experience (DX) & Onboarding"
+    },
+    {
+      "id": "idempotency-clear-http-status-codes-intuitive-error-messages",
+      "title": "Idempotency, clear HTTP status codes & intuitive error messages",
+      "section": "Developer Experience (DX) & Onboarding"
+    },
+    {
+      "id": "multi-language-sdk-generation-openapi-fern-speakeasy",
+      "title": "Multi-language SDK generation (OpenAPI, Fern, Speakeasy)",
+      "section": "Developer Experience (DX) & Onboarding"
+    },
+    {
+      "id": "copy-pasteable-quickstarts-snippet-testing",
+      "title": "Copy-pasteable quickstarts & snippet testing",
+      "section": "Developer Experience (DX) & Onboarding"
+    },
+    {
+      "id": "cli-tools-modern-terminal-user-experience",
+      "title": "CLI tools & modern terminal user experience",
+      "section": "Developer Experience (DX) & Onboarding"
+    },
+    {
+      "id": "developer-advocacy-internal-feedback-loops",
+      "title": "Developer Advocacy & Internal Feedback Loops",
+      "section": "Developer Experience (DX) & Product Evangelism"
+    },
+    {
+      "id": "voice-of-the-developer",
+      "title": "Voice of the Developer",
+      "section": "Developer Advocacy & Internal Feedback Loops"
+    },
+    {
+      "id": "synthesizing-external-developer-feedback-for-product",
+      "title": "Synthesizing external developer feedback for Product",
+      "section": "Developer Advocacy & Internal Feedback Loops"
+    },
+    {
+      "id": "structuring-voice-of-developer-vod-reports",
+      "title": "Structuring Voice of Developer (VoD) reports",
+      "section": "Developer Advocacy & Internal Feedback Loops"
+    },
+    {
+      "id": "filing-detailed-actionable-bug-reports-with-repros",
+      "title": "Filing detailed, actionable bug reports with repros",
+      "section": "Developer Advocacy & Internal Feedback Loops"
+    },
+    {
+      "id": "prioritizing-community-feature-requests-with-engineering",
+      "title": "Prioritizing community feature requests with Engineering",
+      "section": "Developer Advocacy & Internal Feedback Loops"
+    },
+    {
+      "id": "customer-zero-early-access",
+      "title": "Customer Zero & Early Access",
+      "section": "Developer Advocacy & Internal Feedback Loops"
+    },
+    {
+      "id": "being-customer-zero-for-internal-releases",
+      "title": "Being 'Customer Zero' for internal releases",
+      "section": "Developer Advocacy & Internal Feedback Loops"
+    },
+    {
+      "id": "running-developer-alpha-beta-early-access-programs",
+      "title": "Running developer alpha/beta early access programs",
+      "section": "Developer Advocacy & Internal Feedback Loops"
+    },
+    {
+      "id": "developer-advisory-boards-technical-councils",
+      "title": "Developer Advisory Boards & Technical Councils",
+      "section": "Developer Advocacy & Internal Feedback Loops"
+    },
+    {
+      "id": "dogfooding-upcoming-sdks-apis-breaking-changes",
+      "title": "Dogfooding upcoming SDKs, APIs & breaking changes",
+      "section": "Developer Advocacy & Internal Feedback Loops"
+    },
+    {
+      "id": "written-content-documentation",
+      "title": "Written Content & Documentation",
+      "section": "Technical Content Creation & Education"
+    },
+    {
+      "id": "technical-writing",
+      "title": "Technical Writing",
+      "section": "Written Content & Documentation"
+    },
+    {
+      "id": "step-by-step-tutorials-how-to-guides-cookbooks",
+      "title": "Step-by-step tutorials, how-to guides & cookbooks",
+      "section": "Written Content & Documentation"
+    },
+    {
+      "id": "architectural-deep-dives-real-world-patterns",
+      "title": "Architectural deep dives & real-world patterns",
+      "section": "Written Content & Documentation"
+    },
+    {
+      "id": "living-documentation-automated-snippet-ci-verification",
+      "title": "Living documentation & automated snippet CI verification",
+      "section": "Written Content & Documentation"
+    },
+    {
+      "id": "technical-seo-keyword-intent-for-developer-queries",
+      "title": "Technical SEO & keyword intent for developer queries",
+      "section": "Written Content & Documentation"
+    },
+    {
+      "id": "code-repositories-sample-apps",
+      "title": "Code Repositories & Sample Apps",
+      "section": "Written Content & Documentation"
+    },
+    {
+      "id": "production-ready-starter-kits-templates",
+      "title": "Production-ready starter kits & templates",
+      "section": "Written Content & Documentation"
+    },
+    {
+      "id": "clean-well-commented-reference-architectures",
+      "title": "Clean, well-commented reference architectures",
+      "section": "Written Content & Documentation"
+    },
+    {
+      "id": "github-repository-hygiene-readme-license-ci-checks",
+      "title": "GitHub repository hygiene (README, LICENSE, CI checks)",
+      "section": "Written Content & Documentation"
+    },
+    {
+      "id": "interactive-notebooks-runnable-full-stack-demos",
+      "title": "Interactive notebooks & runnable full-stack demos",
+      "section": "Written Content & Documentation"
+    },
+    {
+      "id": "multimedia-video-live-streaming",
+      "title": "Multimedia, Video & Live Streaming",
+      "section": "Technical Content Creation & Education"
+    },
+    {
+      "id": "video-production",
+      "title": "Video Production",
+      "section": "Multimedia, Video & Live Streaming"
+    },
+    {
+      "id": "short-form-developer-video-walkthroughs",
+      "title": "Short-form developer video walkthroughs",
+      "section": "Multimedia, Video & Live Streaming"
+    },
+    {
+      "id": "high-production-youtube-tutorials-courses",
+      "title": "High-production YouTube tutorials & courses",
+      "section": "Multimedia, Video & Live Streaming"
+    },
+    {
+      "id": "audio-quality-screencasting-best-practices",
+      "title": "Audio quality & screencasting best practices",
+      "section": "Multimedia, Video & Live Streaming"
+    },
+    {
+      "id": "byte-sized-social-code-tips-animated-diagrams",
+      "title": "Byte-sized social code tips & animated diagrams",
+      "section": "Multimedia, Video & Live Streaming"
+    },
+    {
+      "id": "interactive-streaming",
+      "title": "Interactive Streaming",
+      "section": "Multimedia, Video & Live Streaming"
+    },
+    {
+      "id": "live-coding-pair-programming-streams-youtube-twitch",
+      "title": "Live coding & pair programming streams (YouTube / Twitch)",
+      "section": "Multimedia, Video & Live Streaming"
+    },
+    {
+      "id": "hosting-technical-podcast-interviews-with-builders",
+      "title": "Hosting technical podcast interviews with builders",
+      "section": "Multimedia, Video & Live Streaming"
+    },
+    {
+      "id": "live-amas-ask-me-anything-office-hours",
+      "title": "Live AMAs (Ask Me Anything) & office hours",
+      "section": "Multimedia, Video & Live Streaming"
+    },
+    {
+      "id": "gracefully-handling-unexpected-bugs-during-live-demos",
+      "title": "Gracefully handling unexpected bugs during live demos",
+      "section": "Multimedia, Video & Live Streaming"
+    },
+    {
+      "id": "developer-communities-programs",
+      "title": "Developer Communities & Programs",
+      "section": "Community Building & Engagement"
+    },
+    {
+      "id": "community-platforms-moderation",
+      "title": "Community Platforms & Moderation",
+      "section": "Developer Communities & Programs"
+    },
+    {
+      "id": "discord-vs-slack-vs-discourse-forums-architecture",
+      "title": "Discord vs Slack vs Discourse Forums architecture",
+      "section": "Developer Communities & Programs"
+    },
+    {
+      "id": "enforcing-code-of-conduct-coc-anti-harassment",
+      "title": "Enforcing Code of Conduct (CoC) & anti-harassment",
+      "section": "Developer Communities & Programs"
+    },
+    {
+      "id": "automated-welcoming-bots-role-based-access",
+      "title": "Automated welcoming bots & role-based access",
+      "section": "Developer Communities & Programs"
+    },
+    {
+      "id": "community-support-slas-technical-escalation-paths",
+      "title": "Community support SLAs & technical escalation paths",
+      "section": "Developer Communities & Programs"
+    },
+    {
+      "id": "advocacy-champion-programs",
+      "title": "Advocacy & Champion Programs",
+      "section": "Developer Communities & Programs"
+    },
+    {
+      "id": "ambassador-champions-programs-e-g-github-stars",
+      "title": "Ambassador & Champions programs (e.g. GitHub Stars)",
+      "section": "Developer Communities & Programs"
+    },
+    {
+      "id": "developer-swag-strategy-rewarding-contributions",
+      "title": "Developer swag strategy & rewarding contributions",
+      "section": "Developer Communities & Programs"
+    },
+    {
+      "id": "community-member-spotlights-showcase-builds",
+      "title": "Community member spotlights & showcase builds",
+      "section": "Developer Communities & Programs"
+    },
+    {
+      "id": "student-hackathon-academic-developer-outreach",
+      "title": "Student, hackathon & academic developer outreach",
+      "section": "Developer Communities & Programs"
+    },
+    {
+      "id": "hackathons-developer-events",
+      "title": "Hackathons & Developer Events",
+      "section": "Community Building & Engagement"
+    },
+    {
+      "id": "hackathon-management",
+      "title": "Hackathon Management",
+      "section": "Hackathons & Developer Events"
+    },
+    {
+      "id": "organizing-virtual-in-person-hackathons",
+      "title": "Organizing virtual & in-person hackathons",
+      "section": "Hackathons & Developer Events"
+    },
+    {
+      "id": "designing-meaningful-hackathon-bounties-judging-rubrics",
+      "title": "Designing meaningful hackathon bounties & judging rubrics",
+      "section": "Hackathons & Developer Events"
+    },
+    {
+      "id": "mentoring-participants-real-time-troubleshooting",
+      "title": "Mentoring participants & real-time troubleshooting",
+      "section": "Hackathons & Developer Events"
+    },
+    {
+      "id": "project-showcases-transparent-prize-distributions",
+      "title": "Project showcases & transparent prize distributions",
+      "section": "Hackathons & Developer Events"
+    },
+    {
+      "id": "meetups-user-groups",
+      "title": "Meetups & User Groups",
+      "section": "Hackathons & Developer Events"
+    },
+    {
+      "id": "sponsoring-organizing-local-tech-meetups",
+      "title": "Sponsoring & organizing local tech meetups",
+      "section": "Hackathons & Developer Events"
+    },
+    {
+      "id": "venue-logistics-local-community-co-hosting",
+      "title": "Venue logistics & local community co-hosting",
+      "section": "Hackathons & Developer Events"
+    },
+    {
+      "id": "hands-on-coding-workshops-lab-exercises",
+      "title": "Hands-on coding workshops & lab exercises",
+      "section": "Hackathons & Developer Events"
+    },
+    {
+      "id": "fostering-organic-local-developer-networks",
+      "title": "Fostering organic local developer networks",
+      "section": "Hackathons & Developer Events"
+    },
+    {
+      "id": "conferences-workshops",
+      "title": "Conferences & Workshops",
+      "section": "Public Speaking & Event Evangelism"
+    },
+    {
+      "id": "cfps-talk-preparation",
+      "title": "CFPs & Talk Preparation",
+      "section": "Conferences & Workshops"
+    },
+    {
+      "id": "writing-compelling-call-for-proposals-cfps",
+      "title": "Writing compelling Call for Proposals (CFPs)",
+      "section": "Conferences & Workshops"
+    },
+    {
+      "id": "technical-keynote-storytelling-arcs-narrative-tension",
+      "title": "Technical keynote storytelling arcs & narrative tension",
+      "section": "Conferences & Workshops"
+    },
+    {
+      "id": "slide-design-high-visual-impact-low-text-clutter",
+      "title": "Slide design: high visual impact, low text clutter",
+      "section": "Conferences & Workshops"
+    },
+    {
+      "id": "rehearsing-timing-contingency-plans-for-live-demos",
+      "title": "Rehearsing timing & contingency plans for live demos",
+      "section": "Conferences & Workshops"
+    },
+    {
+      "id": "event-presence-hallway-track",
+      "title": "Event Presence & Hallway Track",
+      "section": "Conferences & Workshops"
+    },
+    {
+      "id": "engaging-non-salesy-interactive-booth-demos",
+      "title": "Engaging, non-salesy interactive booth demos",
+      "section": "Conferences & Workshops"
+    },
+    {
+      "id": "hallway-track-networking-building-peer-trust",
+      "title": "Hallway track networking & building peer trust",
+      "section": "Conferences & Workshops"
+    },
+    {
+      "id": "live-conference-coverage-social-engagement",
+      "title": "Live conference coverage & social engagement",
+      "section": "Conferences & Workshops"
+    },
+    {
+      "id": "post-event-community-follow-up-relationship-tracking",
+      "title": "Post-event community follow-up & relationship tracking",
+      "section": "Conferences & Workshops"
+    },
+    {
+      "id": "measuring-impact-community-roi",
+      "title": "Measuring Impact & Community ROI",
+      "section": "DevRel Metrics, Analytics & Business Value"
+    },
+    {
+      "id": "the-orbit-model",
+      "title": "The Orbit Model",
+      "section": "Measuring Impact & Community ROI"
+    },
+    {
+      "id": "the-orbit-model-love-reach-gravity-presence",
+      "title": "The Orbit Model: Love, Reach, Gravity, Presence",
+      "section": "Measuring Impact & Community ROI"
+    },
+    {
+      "id": "orbit-levels-l1-observers-to-l4-insiders",
+      "title": "Orbit levels (L1 Observers to L4 Insiders)",
+      "section": "Measuring Impact & Community ROI"
+    },
+    {
+      "id": "tracking-member-journeys-progression",
+      "title": "Tracking member journeys & progression",
+      "section": "Measuring Impact & Community ROI"
+    },
+    {
+      "id": "community-health-vs-vanity-subscriber-counts",
+      "title": "Community health vs vanity subscriber counts",
+      "section": "Measuring Impact & Community ROI"
+    },
+    {
+      "id": "funnel-business-metrics",
+      "title": "Funnel & Business Metrics",
+      "section": "Measuring Impact & Community ROI"
+    },
+    {
+      "id": "community-qualified-leads-cqls-vs-mqls",
+      "title": "Community Qualified Leads (CQLs) vs MQLs",
+      "section": "Measuring Impact & Community ROI"
+    },
+    {
+      "id": "developer-activation-rates-30-day-retention",
+      "title": "Developer activation rates & 30-day retention",
+      "section": "Measuring Impact & Community ROI"
+    },
+    {
+      "id": "api-consumption-sdk-package-download-trends",
+      "title": "API consumption & SDK package download trends",
+      "section": "Measuring Impact & Community ROI"
+    },
+    {
+      "id": "demonstrating-devrel-roi-business-impact-to-leadership",
+      "title": "Demonstrating DevRel ROI & business impact to leadership",
+      "section": "Measuring Impact & Community ROI"
+    },
+    {
+      "id": "open-source-ecosystem-partnerships",
+      "title": "Open Source & Ecosystem Partnerships",
+      "section": "Open Source Strategy & Ecosystem Expansion"
+    },
+    {
+      "id": "open-source-governance",
+      "title": "Open Source Governance",
+      "section": "Open Source & Ecosystem Partnerships"
+    },
+    {
+      "id": "open-source-licensing-mit-apache-2-0-bsd",
+      "title": "Open source licensing (MIT, Apache 2.0, BSD)",
+      "section": "Open Source & Ecosystem Partnerships"
+    },
+    {
+      "id": "contributor-license-agreements-clas-dco",
+      "title": "Contributor License Agreements (CLAs) & DCO",
+      "section": "Open Source & Ecosystem Partnerships"
+    },
+    {
+      "id": "writing-contributing-md-issue-templates-triage-workflows",
+      "title": "Writing CONTRIBUTING.md, issue templates & triage workflows",
+      "section": "Open Source & Ecosystem Partnerships"
+    },
+    {
+      "id": "nurturing-and-recognizing-external-oss-maintainers",
+      "title": "Nurturing and recognizing external OSS maintainers",
+      "section": "Open Source & Ecosystem Partnerships"
+    },
+    {
+      "id": "ecosystem-partnerships",
+      "title": "Ecosystem Partnerships",
+      "section": "Open Source & Ecosystem Partnerships"
+    },
+    {
+      "id": "partner-integrations-developer-marketplace-extensions",
+      "title": "Partner integrations & developer marketplace extensions",
+      "section": "Open Source & Ecosystem Partnerships"
+    },
+    {
+      "id": "developer-grant-programs-venture-ecosystem-grants",
+      "title": "Developer grant programs & venture ecosystem grants",
+      "section": "Open Source & Ecosystem Partnerships"
+    },
+    {
+      "id": "participation-in-industry-working-groups-w3c-cncf-linux-foundation",
+      "title": "Participation in industry working groups (W3C, CNCF, Linux Foundation)",
+      "section": "Open Source & Ecosystem Partnerships"
+    },
+    {
+      "id": "ecosystem-interoperability-open-standard-evangelism",
+      "title": "Ecosystem interoperability & open standard evangelism",
+      "section": "Open Source & Ecosystem Partnerships"
+    }
+  ]
+}

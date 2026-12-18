@@ -1,0 +1,1372 @@
+{
+  "introduction": {
+    "description": "Product design blends user research, interaction design, visual craft, and business strategy to shape software that solves real customer problems sustainably. Rather than handing off isolated screens, product designers stay involved from problem framing through launch metrics and post-release iteration.",
+    "resources": [
+      {
+        "title": "UX Basics Study Guide - NN/G",
+        "url": "https://www.nngroup.com/articles/ux-basics-study-guide/",
+        "kind": "article"
+      },
+      {
+        "title": "Material Design 3 Foundations",
+        "url": "https://m3.material.io/foundations",
+        "kind": "docs"
+      }
+    ]
+  },
+  "product-design-vs-ux": {
+    "description": "UX design focuses primarily on how users interact with a system, optimizing usability, accessibility, and task satisfaction. Product design extends that scope to include commercial viability, retention, roadmap trade-offs, and cross-functional ownership across the entire product lifecycle.",
+    "resources": [
+      {
+        "title": "UX Basics Study Guide - NN/G",
+        "url": "https://www.nngroup.com/articles/ux-basics-study-guide/",
+        "kind": "article"
+      },
+      {
+        "title": "Vision vs. Strategy - SVPG",
+        "url": "https://www.svpg.com/vision-vs-strategy/",
+        "kind": "article"
+      }
+    ]
+  },
+  "product-design-vs-ui": {
+    "description": "UI design concentrates on the visual and interactive surface\u2014typography, color, spacing, layout, and component polish\u2014while product design determines what problem is worth solving, how flows work end to end, and whether the shipped interface moves user and business outcomes.",
+    "resources": [
+      {
+        "title": "Material Design 3 Foundations",
+        "url": "https://m3.material.io/foundations",
+        "kind": "docs"
+      },
+      {
+        "title": "Visual Hierarchy in UX - NN/G",
+        "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/",
+        "kind": "article"
+      }
+    ]
+  },
+  "defining-success": {
+    "description": "Before sketching interfaces, teams define what success looks like in concrete user behaviors and measurable business outcomes. Clear success criteria anchor critiques, prevent scope creep, and let teams verify after launch whether a release actually solved the underlying problem.",
+    "resources": [
+      {
+        "title": "OKR Guide & Template - Atlassian",
+        "url": "https://www.atlassian.com/team-playbook/plays/okrs",
+        "kind": "article"
+      }
+    ]
+  },
+  "goal-setting": {
+    "description": "Effective product goal setting translates broad organizational ambitions into specific, time-bound outcomes that a cross-functional squad can directly influence. Framing goals around customer behavior changes rather than shipped feature checklists keeps discovery open to better solutions.",
+    "resources": [
+      {
+        "title": "OKR Guide & Template - Atlassian",
+        "url": "https://www.atlassian.com/team-playbook/plays/okrs",
+        "kind": "article"
+      }
+    ]
+  },
+  "product-vision": {
+    "description": "A product vision articulates the long-term future a product aims to create for its customers over a multi-year horizon. Being stubborn on the vision while staying flexible on execution details aligns squads around a shared north star without micromanaging quarterly solutions.",
+    "resources": [
+      {
+        "title": "Vision vs. Strategy - SVPG",
+        "url": "https://www.svpg.com/vision-vs-strategy/",
+        "kind": "article"
+      }
+    ]
+  },
+  "value-proposition": {
+    "description": "A value proposition states clearly who a product serves, what painful job or unmet need it resolves, and why it is meaningfully better than existing alternatives. Strong value propositions guide both landing-page messaging and core onboarding flows so users feel value immediately.",
+    "resources": [
+      {
+        "title": "Personas vs. Jobs-to-be-Done - NN/G",
+        "url": "https://www.nngroup.com/articles/personas-jobs-be-done/",
+        "kind": "article"
+      }
+    ]
+  },
+  "product-market-fit": {
+    "description": "Product-market fit occurs when a target market consistently adopts, retains, and recommends a product because it solves a high-frequency or high-stakes need. Designers contribute to fit by running rapid discovery experiments, cutting onboarding friction, and focusing polish on core value loops.",
+    "resources": [
+      {
+        "title": "The Four Big Risks - SVPG",
+        "url": "https://www.svpg.com/four-big-risks/",
+        "kind": "article"
+      }
+    ]
+  },
+  "success-metrics": {
+    "description": "Success metrics pair leading behavioral indicators (activation, task completion, time to value) with lagging business results (retention, revenue, churn) plus guardrail metrics that catch regressions. Defining baselines and target thresholds before launch prevents post-hoc rationalization.",
+    "resources": [
+      {
+        "title": "Google's HEART Framework - IxDF",
+        "url": "https://ixdf.org/literature/article/google-s-heart-framework-for-measuring-ux",
+        "kind": "article"
+      }
+    ]
+  },
+  "design-principles": {
+    "description": "Design principles are opinionated, product-specific heuristics that help teams resolve trade-offs consistently without escalating every decision. Unlike generic truisms such as 'make it intuitive,' good principles explicitly state what the team chooses to prioritize over competing virtues.",
+    "resources": [
+      {
+        "title": "Apple Human Interface Guidelines",
+        "url": "https://developer.apple.com/design/",
+        "kind": "official"
+      },
+      {
+        "title": "Material Design 3 Foundations",
+        "url": "https://m3.material.io/foundations",
+        "kind": "docs"
+      }
+    ]
+  },
+  "user-centered-design": {
+    "description": "User-centered design grounds every stage of product creation in direct observation of real people's goals, mental models, and environmental constraints. Involving users early through contextual research and iterative prototype testing surfaces usability breakdowns while changes are still inexpensive.",
+    "resources": [
+      {
+        "title": "UX Basics Study Guide - NN/G",
+        "url": "https://www.nngroup.com/articles/ux-basics-study-guide/",
+        "kind": "article"
+      }
+    ]
+  },
+  "functionality-over-polish": {
+    "description": "Prioritizing functionality over premature visual polish ensures a workflow actually solves the user's task reliably before investing cycles in micro-animations or decorative styling. Validating core utility and edge cases with low-fidelity prototypes avoids polishing the wrong solution.",
+    "resources": [
+      {
+        "title": "How to Draw a Wireframe - NN/G",
+        "url": "https://www.nngroup.com/articles/draw-wireframe-even-if-you-cant-draw/",
+        "kind": "article"
+      }
+    ]
+  },
+  "consistency-coherence": {
+    "description": "Consistency means repeating familiar interaction patterns, labels, and component behaviors so users transfer knowledge across screens without relearning. Coherence goes a step further by ensuring distinct features still feel unified under one conceptual model and visual language.",
+    "resources": [
+      {
+        "title": "Material Design 3 Foundations",
+        "url": "https://m3.material.io/foundations",
+        "kind": "docs"
+      },
+      {
+        "title": "Apple Human Interface Guidelines",
+        "url": "https://developer.apple.com/design/",
+        "kind": "official"
+      }
+    ]
+  },
+  "collaboration-by-design": {
+    "description": "Treating design as a collaborative sport brings engineers, product managers, researchers, and support specialists into problem framing and sketching early rather than throwing finished specs over a wall. Shared ownership uncovers technical shortcuts and domain edge cases weeks sooner.",
+    "resources": [
+      {
+        "title": "Design Critiques - NN/G",
+        "url": "https://www.nngroup.com/articles/design-critiques/",
+        "kind": "article"
+      },
+      {
+        "title": "UX in Design Sprints - NN/G",
+        "url": "https://www.nngroup.com/videos/design-sprints/",
+        "kind": "video"
+      }
+    ]
+  },
+  "iteration-over-perfection": {
+    "description": "Shipping small, testable increments and learning from real usage outperforms spending months chasing a flawless first release in isolation. Tight feedback loops reduce sunk-cost bias and let real behavioral evidence steer each refinement cycle.",
+    "resources": [
+      {
+        "title": "Usability Testing 101 - NN/G",
+        "url": "https://www.nngroup.com/articles/usability-testing-101/",
+        "kind": "article"
+      }
+    ]
+  },
+  "gathering-information": {
+    "description": "Discovery research combines qualitative methods\u2014interviews, contextual inquiry, and support ticket analysis\u2014to understand why users struggle with quantitative telemetry such as funnels, heatmaps, and surveys to measure how widely an issue occurs.",
+    "resources": [
+      {
+        "title": "Contextual Inquiry - NN/G",
+        "url": "https://www.nngroup.com/articles/contextual-inquiry/",
+        "kind": "article"
+      },
+      {
+        "title": "Nielsen Norman Group Articles",
+        "url": "https://www.nngroup.com/articles/",
+        "kind": "article"
+      }
+    ]
+  },
+  "contextual-inquiry": {
+    "description": "Contextual inquiry pairs direct observation with real-time interviewing while participants perform actual tasks in their natural workspace. Watching real workarounds, interruptions, and external tools reveals tacit behaviors that users rarely remember to mention in conference-room interviews.",
+    "resources": [
+      {
+        "title": "Contextual Inquiry - NN/G",
+        "url": "https://www.nngroup.com/articles/contextual-inquiry/",
+        "kind": "article"
+      }
+    ]
+  },
+  "surveys": {
+    "description": "Surveys collect structured attitudinal and demographic feedback from large user samples to quantify prevalence, segment needs, or track satisfaction over time. Writing neutral, single-barreled questions and piloting instruments with a few respondents prevents leading-question bias.",
+    "resources": [
+      {
+        "title": "Nielsen Norman Group Articles",
+        "url": "https://www.nngroup.com/articles/",
+        "kind": "article"
+      },
+      {
+        "title": "UX Basics Study Guide - NN/G",
+        "url": "https://www.nngroup.com/articles/ux-basics-study-guide/",
+        "kind": "article"
+      }
+    ]
+  },
+  "heatmaps": {
+    "description": "Click, move, and scroll heatmaps aggregate cursor and tap activity across many sessions to visualize which page regions draw attention, where rage clicks happen, and how far down visitors read. Pair heatmaps with qualitative follow-up because visual density shows where users clicked but not why.",
+    "resources": [
+      {
+        "title": "Nielsen Norman Group Articles",
+        "url": "https://www.nngroup.com/articles/",
+        "kind": "article"
+      }
+    ]
+  },
+  "session-recordings": {
+    "description": "Session recordings replay anonymized real user visits\u2014clicks, scrolls, form hesitations, and navigation loops\u2014exposing broken layouts, confusing microcopy, and drop-off triggers in production. Filtering recordings by specific funnel drop-offs or error events makes review high-signal while respecting PII masking.",
+    "resources": [
+      {
+        "title": "Usability Testing 101 - NN/G",
+        "url": "https://www.nngroup.com/articles/usability-testing-101/",
+        "kind": "article"
+      }
+    ]
+  },
+  "mapping-context": {
+    "description": "UX mapping visualizes the broader ecosystem around an interface\u2014channels, actors, mental models, and chronological touchpoints\u2014so teams see upstream causes and downstream consequences instead of optimizing isolated screens in a vacuum.",
+    "resources": [
+      {
+        "title": "UX Mapping Methods Cheat Sheet - NN/G",
+        "url": "https://www.nngroup.com/articles/ux-mapping-cheat-sheet/",
+        "kind": "article"
+      }
+    ]
+  },
+  "journey-mapping": {
+    "description": "A customer journey map plots the end-to-end chronological stages a persona goes through to accomplish a goal, capturing actions, thoughts, emotional highs and lows, touchpoints, and internal ownership gaps. Grounding maps in real research rather than assumptions turns them into actionable alignment tools.",
+    "resources": [
+      {
+        "title": "Journey Mapping 101 - NN/G",
+        "url": "https://www.nngroup.com/articles/journey-mapping-101/",
+        "kind": "article"
+      },
+      {
+        "title": "UX Mapping Methods Cheat Sheet - NN/G",
+        "url": "https://www.nngroup.com/articles/ux-mapping-cheat-sheet/",
+        "kind": "article"
+      }
+    ]
+  },
+  "task-analysis": {
+    "description": "Task analysis decomposes a user's goal into every discrete step, precondition, decision branch, and external input required to complete it. Mapping current tasks highlights redundant data entry, cognitive bottlenecks, and automation opportunities before designing new screens.",
+    "resources": [
+      {
+        "title": "UX Mapping Methods Cheat Sheet - NN/G",
+        "url": "https://www.nngroup.com/articles/ux-mapping-cheat-sheet/",
+        "kind": "article"
+      },
+      {
+        "title": "Contextual Inquiry - NN/G",
+        "url": "https://www.nngroup.com/articles/contextual-inquiry/",
+        "kind": "article"
+      }
+    ]
+  },
+  "organizing-research": {
+    "description": "Raw interview transcripts, survey exports, and usability clips lose value quickly unless teams structure, tag, and distill them into searchable insights. Consistent research organization prevents repeating the same studies every quarter and makes customer evidence accessible to every squad.",
+    "resources": [
+      {
+        "title": "Research Repositories 101 - NN/G",
+        "url": "https://www.nngroup.com/articles/research-repositories/",
+        "kind": "article"
+      }
+    ]
+  },
+  "synthesizing-research": {
+    "description": "Research synthesis transforms raw observations into clustered patterns, root-cause themes, and prioritized opportunities through affinity diagramming and cross-participant comparison. Traceable synthesis links every theme back to concrete evidence so stakeholders can distinguish verified findings from opinions.",
+    "resources": [
+      {
+        "title": "Empathy Mapping - NN/G",
+        "url": "https://www.nngroup.com/articles/empathy-mapping/",
+        "kind": "article"
+      },
+      {
+        "title": "Research Repositories 101 - NN/G",
+        "url": "https://www.nngroup.com/articles/research-repositories/",
+        "kind": "article"
+      }
+    ]
+  },
+  "research-repository": {
+    "description": "A research repository is a shared, searchable knowledge base storing atomic insights, full reports, screeners, and study recordings tagged by product area, persona, and date. Starting with a lightweight taxonomy and clear ownership keeps repositories fresh instead of turning into write-only archives.",
+    "resources": [
+      {
+        "title": "Research Repositories 101 - NN/G",
+        "url": "https://www.nngroup.com/articles/research-repositories/",
+        "kind": "article"
+      }
+    ]
+  },
+  "framing-the-problem": {
+    "description": "Problem framing distills messy discovery findings into a sharp, shared definition of who is struggling, what blocks them, and why solving it matters\u2014deliberately excluding premature solutions so teams explore the full design space.",
+    "resources": [
+      {
+        "title": "Problem Statements in UX Discovery - NN/G",
+        "url": "https://www.nngroup.com/articles/problem-statements/",
+        "kind": "article"
+      }
+    ]
+  },
+  "personas": {
+    "description": "Research-backed personas synthesize recurring behavioral patterns, goals, contexts, and constraints across real users into memorable archetypes. Focusing on behaviors and decision drivers rather than fictional demographics keeps personas useful during prioritization and critique.",
+    "resources": [
+      {
+        "title": "Personas vs. Jobs-to-be-Done - NN/G",
+        "url": "https://www.nngroup.com/articles/personas-jobs-be-done/",
+        "kind": "article"
+      }
+    ]
+  },
+  "empathy-maps": {
+    "description": "An empathy map organizes qualitative evidence about a single user segment into four quadrants\u2014Says, Thinks, Does, and Feels\u2014to surface contradictions between stated preferences and observed behavior. Building empathy maps collaboratively aligns teams around a shared mental model of the user.",
+    "resources": [
+      {
+        "title": "Empathy Mapping - NN/G",
+        "url": "https://www.nngroup.com/articles/empathy-mapping/",
+        "kind": "article"
+      }
+    ]
+  },
+  "jobs-to-be-done": {
+    "description": "Jobs-to-be-Done (JTBD) frames user motivation around the situational progress a person is trying to make\u2014functional, emotional, and social\u2014regardless of which specific product or workaround they currently hire. JTBD complements personas by highlighting cross-segment triggers and switching forces.",
+    "resources": [
+      {
+        "title": "Personas vs. Jobs-to-be-Done - NN/G",
+        "url": "https://www.nngroup.com/articles/personas-jobs-be-done/",
+        "kind": "article"
+      }
+    ]
+  },
+  "problem-statements": {
+    "description": "A well-crafted problem statement concisely names the affected user group, the specific pain point or obstacle, and its measurable user and business impact without prescribing a UI solution. It acts as a scoping guardrail throughout ideation and stakeholder reviews.",
+    "resources": [
+      {
+        "title": "Problem Statements in UX Discovery - NN/G",
+        "url": "https://www.nngroup.com/articles/problem-statements/",
+        "kind": "article"
+      }
+    ]
+  },
+  "how-might-we-questions": {
+    "description": "How Might We (HMW) questions reframe validated user pain points into open-ended creative prompts that invite multiple distinct solutions. Calibrating scope\u2014neither too broad to act on nor so narrow that only one feature fits\u2014unlocks productive ideation workshops.",
+    "resources": [
+      {
+        "title": "Problem Statements in UX Discovery - NN/G",
+        "url": "https://www.nngroup.com/articles/problem-statements/",
+        "kind": "article"
+      },
+      {
+        "title": "UX in Design Sprints - NN/G",
+        "url": "https://www.nngroup.com/videos/design-sprints/",
+        "kind": "video"
+      }
+    ]
+  },
+  "prioritizing-opportunities": {
+    "description": "Because teams always uncover more user problems than engineering capacity can address, opportunity prioritization weighs problem frequency, severity, strategic alignment, and business leverage before committing to solution design.",
+    "resources": [
+      {
+        "title": "Opportunity Solution Trees - Product Talk",
+        "url": "https://www.producttalk.org/opportunity-solution-trees/",
+        "kind": "article"
+      },
+      {
+        "title": "Prioritizing Ideas Handbook - Atlassian",
+        "url": "https://www.atlassian.com/software/jira/product-discovery/resources/handbook/prioritization",
+        "kind": "article"
+      }
+    ]
+  },
+  "product-sense": {
+    "description": "Product sense is the practiced judgment to recognize why certain experiences feel effortless and resonate with users while others create friction or fail commercially. Designers build product sense by critiquing real products deeply, studying behavioral metrics, and observing users regularly.",
+    "resources": [
+      {
+        "title": "Vision vs. Strategy - SVPG",
+        "url": "https://www.svpg.com/vision-vs-strategy/",
+        "kind": "article"
+      }
+    ]
+  },
+  "business-user-needs": {
+    "description": "Sustainable product design operates at the intersection of user desirability and business viability\u2014solving genuine customer friction in ways that also strengthen acquisition, retention, or unit economics. Making trade-offs explicit prevents dark patterns that boost short-term metrics at the expense of trust.",
+    "resources": [
+      {
+        "title": "Opportunity Solution Trees - Product Talk",
+        "url": "https://www.producttalk.org/opportunity-solution-trees/",
+        "kind": "article"
+      },
+      {
+        "title": "The Four Big Risks - SVPG",
+        "url": "https://www.svpg.com/four-big-risks/",
+        "kind": "article"
+      }
+    ]
+  },
+  "opportunity-solution-trees": {
+    "description": "Created by Teresa Torres, an Opportunity Solution Tree visually maps a desired product outcome at the root down to customer opportunities (needs and pain points), candidate solutions, and rapid assumption tests. The structure keeps product trios focused on comparing alternatives for one target opportunity at a time.",
+    "resources": [
+      {
+        "title": "Opportunity Solution Trees - Product Talk",
+        "url": "https://www.producttalk.org/opportunity-solution-trees/",
+        "kind": "article"
+      }
+    ]
+  },
+  "prioritization-frameworks": {
+    "description": "Structured prioritization methods\u2014such as RICE, MoSCoW, Impact-Effort matrices, and Atlassian's RUF (Reliability, Usability, Features) balance\u2014make trade-offs transparent rather than letting the loudest stakeholder decide. Frameworks work best as conversation starters grounded in discovery evidence, not rigid math.",
+    "resources": [
+      {
+        "title": "Prioritizing Ideas Handbook - Atlassian",
+        "url": "https://www.atlassian.com/software/jira/product-discovery/resources/handbook/prioritization",
+        "kind": "article"
+      }
+    ]
+  },
+  "business-alignment": {
+    "description": "Aligning design work with business priorities requires understanding how the company acquires customers, generates revenue, controls support costs, and differentiates from competitors. Framing design proposals in terms of shared company outcomes builds credibility with executive stakeholders.",
+    "resources": [
+      {
+        "title": "Vision vs. Strategy - SVPG",
+        "url": "https://www.svpg.com/vision-vs-strategy/",
+        "kind": "article"
+      },
+      {
+        "title": "OKR Guide & Template - Atlassian",
+        "url": "https://www.atlassian.com/team-playbook/plays/okrs",
+        "kind": "article"
+      }
+    ]
+  },
+  "business-understanding": {
+    "description": "Understanding unit economics, customer acquisition cost, lifetime value, churn drivers, and sales cycles helps designers spot high-leverage UX opportunities. Designers who speak the language of the business can advocate effectively for usability debt and accessibility investments.",
+    "resources": [
+      {
+        "title": "Prioritizing Ideas Handbook - Atlassian",
+        "url": "https://www.atlassian.com/software/jira/product-discovery/resources/handbook/prioritization",
+        "kind": "article"
+      }
+    ]
+  },
+  "product-strategy": {
+    "description": "Product strategy is the deliberate set of choices about which customer segments, problems, and differentiators to focus on\u2014and equally important, what to say no to\u2014to move toward the product vision. Clear strategy lets design squads make autonomous day-to-day trade-offs.",
+    "resources": [
+      {
+        "title": "Vision vs. Strategy - SVPG",
+        "url": "https://www.svpg.com/vision-vs-strategy/",
+        "kind": "article"
+      }
+    ]
+  },
+  "business-metrics-okrs": {
+    "description": "Objectives and Key Results (OKRs) pair an inspiring qualitative objective with measurable, outcome-oriented key results reviewed on a regular cadence. Connecting UX quality metrics to team OKRs ensures design improvements are tracked alongside commercial targets.",
+    "resources": [
+      {
+        "title": "OKR Guide & Template - Atlassian",
+        "url": "https://www.atlassian.com/team-playbook/plays/okrs",
+        "kind": "article"
+      }
+    ]
+  },
+  "aligning-teams": {
+    "description": "Cross-functional alignment keeps product managers, engineers, designers, and go-to-market teams moving toward the same user outcome through shared discovery artifacts, transparent prioritization, and regular asynchronous and live checkpoints.",
+    "resources": [
+      {
+        "title": "DesignOps 101 - NN/G",
+        "url": "https://www.nngroup.com/articles/design-operations-101/",
+        "kind": "article"
+      }
+    ]
+  },
+  "stakeholder-alignment": {
+    "description": "Securing stakeholder buy-in starts by mapping decision-makers early, surfacing constraints and hidden goals before presenting high-fidelity mockups, and anchoring recommendations in user evidence and business metrics rather than personal taste.",
+    "resources": [
+      {
+        "title": "Design Critiques - NN/G",
+        "url": "https://www.nngroup.com/articles/design-critiques/",
+        "kind": "article"
+      },
+      {
+        "title": "Prioritizing Ideas Handbook - Atlassian",
+        "url": "https://www.atlassian.com/software/jira/product-discovery/resources/handbook/prioritization",
+        "kind": "article"
+      }
+    ]
+  },
+  "agile-ux-lean-ux": {
+    "description": "Agile UX and Lean UX integrate continuous discovery and rapid experimentation into iterative delivery sprints, replacing heavy upfront specification documents with shared hypotheses, lightweight prototypes, and weekly customer feedback loops.",
+    "resources": [
+      {
+        "title": "UX in Design Sprints - NN/G",
+        "url": "https://www.nngroup.com/videos/design-sprints/",
+        "kind": "video"
+      },
+      {
+        "title": "Opportunity Solution Trees - Product Talk",
+        "url": "https://www.producttalk.org/opportunity-solution-trees/",
+        "kind": "article"
+      }
+    ]
+  },
+  "design-workshops-sprints": {
+    "description": "Structured workshops and time-boxed design sprints bring cross-functional teams together to map a problem, diverge on sketches, decide on a testable direction, build a realistic prototype, and validate it with users in days rather than months.",
+    "resources": [
+      {
+        "title": "UX in Design Sprints - NN/G",
+        "url": "https://www.nngroup.com/videos/design-sprints/",
+        "kind": "video"
+      }
+    ]
+  },
+  "managing-risk": {
+    "description": "Product risk management systematically exposes and tests the riskiest beliefs behind a new feature\u2014whether users want it, can use it, engineers can build it, and the business can support it\u2014before committing full engineering investment.",
+    "resources": [
+      {
+        "title": "The Four Big Risks - SVPG",
+        "url": "https://www.svpg.com/four-big-risks/",
+        "kind": "article"
+      }
+    ]
+  },
+  "assumption-mapping": {
+    "description": "Assumption mapping lists every implicit desirability, usability, feasibility, and viability assumption underlying a solution and plots each by importance and existing evidence. Teams then design fast, low-cost experiments targeting the high-importance, low-evidence quadrant first.",
+    "resources": [
+      {
+        "title": "Opportunity Solution Trees - Product Talk",
+        "url": "https://www.producttalk.org/opportunity-solution-trees/",
+        "kind": "article"
+      },
+      {
+        "title": "The Four Big Risks - SVPG",
+        "url": "https://www.svpg.com/four-big-risks/",
+        "kind": "article"
+      }
+    ]
+  },
+  "risk-identification": {
+    "description": "Marty Cagan's four product risks\u2014value risk (will customers choose it), usability risk (can they figure it out), feasibility risk (can engineering build it), and business viability risk (does it work for legal, sales, and margins)\u2014give product trios a shared checklist for early discovery.",
+    "resources": [
+      {
+        "title": "The Four Big Risks - SVPG",
+        "url": "https://www.svpg.com/four-big-risks/",
+        "kind": "article"
+      }
+    ]
+  },
+  "ux-design": {
+    "description": "UX design translates validated user needs into coherent structures, workflows, and interactive behaviors so people can accomplish their goals accurately and confidently with minimal cognitive friction.",
+    "resources": [
+      {
+        "title": "UX Basics Study Guide - NN/G",
+        "url": "https://www.nngroup.com/articles/ux-basics-study-guide/",
+        "kind": "article"
+      }
+    ]
+  },
+  "information-architecture": {
+    "description": "Information architecture (IA) organizes, categorizes, and labels content and functionality so users can build an accurate mental model of where things live and navigate confidently. Card sorting and tree testing validate whether a taxonomy matches user expectations rather than internal org charts.",
+    "resources": [
+      {
+        "title": "Information Architecture vs. Sitemaps - NN/G",
+        "url": "https://www.nngroup.com/articles/information-architecture-sitemaps/",
+        "kind": "article"
+      }
+    ]
+  },
+  "site-maps": {
+    "description": "A sitemap diagrams the hierarchical structure of pages, sections, and parent-child relationships across a website or application. Designers use sitemaps during IA planning to spot overly deep nesting, orphaned screens, and duplicated content before wireframing individual views.",
+    "resources": [
+      {
+        "title": "Information Architecture vs. Sitemaps - NN/G",
+        "url": "https://www.nngroup.com/articles/information-architecture-sitemaps/",
+        "kind": "article"
+      }
+    ]
+  },
+  "navigation": {
+    "description": "Navigation design combines global menus, local sub-navigation, breadcrumbs, search, and contextual links so users always know where they are, where they have been, and where they can go next. Adapting navigation density cleanly across desktop and mobile viewports preserves findability.",
+    "resources": [
+      {
+        "title": "Information Architecture vs. Sitemaps - NN/G",
+        "url": "https://www.nngroup.com/articles/information-architecture-sitemaps/",
+        "kind": "article"
+      },
+      {
+        "title": "Layout Overview - Material Design 3",
+        "url": "https://m3.material.io/foundations/layout/layout-overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "content-organization": {
+    "description": "Content organization groups information logically using clear hierarchies, progressive disclosure, scannable headings, and consistent labeling. Conducting content inventories and audits before a redesign removes redundant or stale copy that clutters navigation.",
+    "resources": [
+      {
+        "title": "Information Architecture vs. Sitemaps - NN/G",
+        "url": "https://www.nngroup.com/articles/information-architecture-sitemaps/",
+        "kind": "article"
+      },
+      {
+        "title": "Content Design - Material Design 3",
+        "url": "https://m3.material.io/foundations/content-design/overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "user-flows": {
+    "description": "User flows chart the branching paths different user segments take through an application\u2014including entry points, decision nodes, conditional states, and error recovery loops\u2014to complete a goal. Reviewing user flows with engineers surfaces missing permissions, redirects, and empty states early.",
+    "resources": [
+      {
+        "title": "UX Mapping Methods Cheat Sheet - NN/G",
+        "url": "https://www.nngroup.com/articles/ux-mapping-cheat-sheet/",
+        "kind": "article"
+      }
+    ]
+  },
+  "task-flows": {
+    "description": "Task flows depict a single linear sequence of steps every user follows to finish a specific task, such as resetting a password or publishing an invoice, without branching by persona. They provide a clean baseline for spotting unnecessary clicks or form fields.",
+    "resources": [
+      {
+        "title": "UX Mapping Methods Cheat Sheet - NN/G",
+        "url": "https://www.nngroup.com/articles/ux-mapping-cheat-sheet/",
+        "kind": "article"
+      }
+    ]
+  },
+  "ideation": {
+    "description": "Ideation deliberately separates divergent exploration\u2014generating many varied concepts without premature criticism\u2014from convergent selection, where the team evaluates candidates against user evidence and technical constraints.",
+    "resources": [
+      {
+        "title": "UX in Design Sprints - NN/G",
+        "url": "https://www.nngroup.com/videos/design-sprints/",
+        "kind": "video"
+      }
+    ]
+  },
+  "brainstorming": {
+    "description": "Effective brainstorming uses silent individual idea generation (such as Crazy 8s or silent sticky-note rounds) before group sharing to prevent vocal participants from anchoring the room. Grouping and dot-voting afterward turns raw volume into focused concepts worth sketching.",
+    "resources": [
+      {
+        "title": "Empathy Mapping (Silent Generation) - NN/G",
+        "url": "https://www.nngroup.com/articles/empathy-mapping/",
+        "kind": "article"
+      }
+    ]
+  },
+  "mind-maps": {
+    "description": "Mind maps radiate outward from a central problem or concept into branching associations, edge cases, and related workflows. They help designers unpack complex domains quickly during early exploration and uncover non-obvious relationships before locking into a hierarchy.",
+    "resources": [
+      {
+        "title": "UX Mapping Methods Cheat Sheet - NN/G",
+        "url": "https://www.nngroup.com/articles/ux-mapping-cheat-sheet/",
+        "kind": "article"
+      }
+    ]
+  },
+  "sketching": {
+    "description": "Rapid pen-and-paper or whiteboard sketching lets designers test five layout ideas in ten minutes without getting bogged down in alignment, colors, or component libraries. Low visual fidelity encourages honest feedback on flow and concept rather than cosmetic nitpicking.",
+    "resources": [
+      {
+        "title": "How to Draw a Wireframe - NN/G",
+        "url": "https://www.nngroup.com/articles/draw-wireframe-even-if-you-cant-draw/",
+        "kind": "article"
+      }
+    ]
+  },
+  "wireframing": {
+    "description": "Wireframes are low- to mid-fidelity structural blueprints showing layout regions, content priority, navigation, and core interactive controls without final visual styling. Using realistic copy instead of lorem ipsum exposes truncation, wrapping, and hierarchy issues early.",
+    "resources": [
+      {
+        "title": "How to Draw a Wireframe - NN/G",
+        "url": "https://www.nngroup.com/articles/draw-wireframe-even-if-you-cant-draw/",
+        "kind": "article"
+      }
+    ]
+  },
+  "prototyping": {
+    "description": "Prototypes simulate interactive behavior\u2014from clickable Figma wireframes to coded HTML or AI-built prototypes\u2014at just enough fidelity to answer a specific usability or value question. Matching prototype fidelity to the risk being tested maximizes learning per hour invested.",
+    "resources": [
+      {
+        "title": "Interactive Components in Figma",
+        "url": "https://help.figma.com/hc/en-us/articles/360061175334-Create-interactive-components-with-variants",
+        "kind": "docs"
+      },
+      {
+        "title": "Usability Testing 101 - NN/G",
+        "url": "https://www.nngroup.com/articles/usability-testing-101/",
+        "kind": "article"
+      }
+    ]
+  },
+  "testing-designs": {
+    "description": "Validating designs with representative users and accessibility checks before engineering builds them catches mental-model mismatches, confusing labels, and broken keyboard flows while fixes take minutes in a prototype instead of sprints in production code.",
+    "resources": [
+      {
+        "title": "Usability Testing 101 - NN/G",
+        "url": "https://www.nngroup.com/articles/usability-testing-101/",
+        "kind": "article"
+      },
+      {
+        "title": "Evaluating Web Accessibility - W3C WAI",
+        "url": "https://www.w3.org/WAI/test-evaluate/",
+        "kind": "official"
+      }
+    ]
+  },
+  "usability-testing": {
+    "description": "Usability testing observes representative users attempting realistic tasks on a prototype or live product while a facilitator stays neutral and records where participants hesitate, err, or succeed. Even five moderated qualitative sessions per iteration uncover the majority of severe usability issues.",
+    "resources": [
+      {
+        "title": "Usability Testing 101 - NN/G",
+        "url": "https://www.nngroup.com/articles/usability-testing-101/",
+        "kind": "article"
+      }
+    ]
+  },
+  "accessibility-testing": {
+    "description": "Accessibility testing verifies conformance to WCAG guidelines by combining automated contrast and markup audits with manual keyboard-only navigation, focus-order checks, zoom testing, and screen-reader walkthroughs. Catching accessibility barriers in design reviews prevents costly retrofits.",
+    "resources": [
+      {
+        "title": "Evaluating Web Accessibility - W3C WAI",
+        "url": "https://www.w3.org/WAI/test-evaluate/",
+        "kind": "official"
+      },
+      {
+        "title": "WAI-ARIA Authoring Practices Guide",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "kind": "official"
+      }
+    ]
+  },
+  "measuring-quality": {
+    "description": "Measuring UX quality objectively combines quantitative usability benchmarks (task success rate, time on task, error rate, SUS scores) with structured expert reviews so teams can track whether redesigns genuinely improve experience over time.",
+    "resources": [
+      {
+        "title": "Google's HEART Framework - IxDF",
+        "url": "https://ixdf.org/literature/article/google-s-heart-framework-for-measuring-ux",
+        "kind": "article"
+      },
+      {
+        "title": "Heuristic Evaluations Guide - NN/G",
+        "url": "https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/",
+        "kind": "article"
+      }
+    ]
+  },
+  "ux-benchmarking": {
+    "description": "UX benchmarking runs standardized, quantitative usability tasks across a larger sample of users to establish repeatable baselines for success rate, efficiency, and satisfaction. Comparing benchmarks release over release\u2014or against competitors\u2014proves the ROI of UX investments.",
+    "resources": [
+      {
+        "title": "Google's HEART Framework - IxDF",
+        "url": "https://ixdf.org/literature/article/google-s-heart-framework-for-measuring-ux",
+        "kind": "article"
+      },
+      {
+        "title": "Usability Testing 101 - NN/G",
+        "url": "https://www.nngroup.com/articles/usability-testing-101/",
+        "kind": "article"
+      }
+    ]
+  },
+  "expert-review": {
+    "description": "An expert review\u2014most commonly a heuristic evaluation against Jakob Nielsen's 10 usability heuristics\u2014has experienced practitioners independently inspect an interface to flag clarity, consistency, error-prevention, and feedback issues before spending recruitment budget on user testing.",
+    "resources": [
+      {
+        "title": "Heuristic Evaluations: How to Conduct - NN/G",
+        "url": "https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/",
+        "kind": "article"
+      }
+    ]
+  },
+  "improving-designs": {
+    "description": "Iterative design refinement synthesizes usability observations, peer critiques, and telemetry findings into targeted revisions, re-testing high-risk changes to confirm fixes resolved the original issue without introducing new friction.",
+    "resources": [
+      {
+        "title": "Design Critiques - NN/G",
+        "url": "https://www.nngroup.com/articles/design-critiques/",
+        "kind": "article"
+      }
+    ]
+  },
+  "critiques-reviews": {
+    "description": "Design critiques are structured group conversations that evaluate whether a solution meets agreed-upon user and business objectives\u2014never personal taste judgments. Presenters frame context, goals, and specific feedback questions upfront so reviewers offer actionable perspectives.",
+    "resources": [
+      {
+        "title": "Design Critiques - NN/G",
+        "url": "https://www.nngroup.com/articles/design-critiques/",
+        "kind": "article"
+      }
+    ]
+  },
+  "visual-foundations": {
+    "description": "Visual foundations\u2014color systems, typographic scale, spatial grids, iconography, and visual hierarchy\u2014guide attention effortlessly, communicate brand identity, and make dense interfaces comfortable to scan across screen sizes and lighting conditions.",
+    "resources": [
+      {
+        "title": "Visual Hierarchy in UX - NN/G",
+        "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/",
+        "kind": "article"
+      },
+      {
+        "title": "Material Design 3 Foundations",
+        "url": "https://m3.material.io/foundations",
+        "kind": "docs"
+      }
+    ]
+  },
+  "color": {
+    "description": "A systematic UI color palette assigns semantic roles\u2014primary actions, surfaces, borders, and status feedback\u2014with verified WCAG contrast ratios across light, dark, and high-contrast themes. Never rely on color alone to convey errors or state changes for color-blind users.",
+    "resources": [
+      {
+        "title": "Color System - Material Design 3",
+        "url": "https://m3.material.io/styles/color/system/overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "layout-grid": {
+    "description": "Responsive grids, spacing scales, margins, and breakpoints organize interface elements into predictable columns and panes that adapt cleanly from compact phones to wide desktop monitors. Consistent spatial rhythm reduces visual clutter and accelerates front-end implementation.",
+    "resources": [
+      {
+        "title": "Layout Overview - Material Design 3",
+        "url": "https://m3.material.io/foundations/layout/layout-overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "icons": {
+    "description": "Icons provide compact visual cues for frequent actions and navigation categories when drawn on a consistent grid with uniform stroke weight and optical balance. Pair unfamiliar or abstract icons with clear text labels so users do not have to guess their meaning.",
+    "resources": [
+      {
+        "title": "Icons & Material Symbols - Material Design 3",
+        "url": "https://m3.material.io/styles/icons",
+        "kind": "docs"
+      }
+    ]
+  },
+  "visual-hierarchy": {
+    "description": "Visual hierarchy uses deliberate contrast in scale, weight, color saturation, proximity, and alignment to signal what matters most on a screen. Limiting type scales and primary emphasis points prevents competing focal elements from overwhelming the user.",
+    "resources": [
+      {
+        "title": "Visual Hierarchy in UX - NN/G",
+        "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/",
+        "kind": "article"
+      }
+    ]
+  },
+  "interface-design": {
+    "description": "Interface design turns structural flows into concrete, interactive screens built from reusable components, established UI patterns, semantic tokens, and complete state coverage so engineering can implement pixel-accurate, accessible products.",
+    "resources": [
+      {
+        "title": "WAI-ARIA Authoring Practices Patterns",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/",
+        "kind": "official"
+      },
+      {
+        "title": "Interactive Components in Figma",
+        "url": "https://help.figma.com/hc/en-us/articles/360061175334-Create-interactive-components-with-variants",
+        "kind": "docs"
+      }
+    ]
+  },
+  "components": {
+    "description": "UI components are modular, reusable building blocks\u2014buttons, inputs, dialogs, tables, and cards\u2014configured with explicit variants, sizes, slots, and accessibility semantics. Designing components with auto-layout and clear API props keeps Figma libraries synchronized with production code.",
+    "resources": [
+      {
+        "title": "Create Interactive Components with Variants - Figma",
+        "url": "https://help.figma.com/hc/en-us/articles/360061175334-Create-interactive-components-with-variants",
+        "kind": "docs"
+      },
+      {
+        "title": "WAI-ARIA Authoring Practices Patterns",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/",
+        "kind": "official"
+      }
+    ]
+  },
+  "ui-patterns": {
+    "description": "UI patterns are proven interaction solutions for recurring problems such as faceted search, inline editing, pagination, command palettes, and multi-step wizards. Reusing established accessible patterns lowers cognitive load and avoids reinventing keyboard and screen-reader behavior.",
+    "resources": [
+      {
+        "title": "WAI-ARIA Authoring Practices Patterns",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/",
+        "kind": "official"
+      }
+    ]
+  },
+  "design-tokens": {
+    "description": "Design tokens store visual decisions\u2014colors, spacing, elevation, typography, radii, and motion curves\u2014as platform-agnostic named variables shared between design tools and codebases. Separating reference tokens from semantic tokens makes theming, dark mode, and rebranding systematic.",
+    "resources": [
+      {
+        "title": "Design Tokens - Material Design 3",
+        "url": "https://m3.material.io/foundations/design-tokens",
+        "kind": "docs"
+      }
+    ]
+  },
+  "interface-states": {
+    "description": "Interactive elements require explicit visual and assistive-tech states\u2014enabled, hover, focus-visible, pressed, selected, disabled, loading, and error\u2014so users receive immediate feedback on every input method. Distinct focus indicators are mandatory for keyboard accessibility.",
+    "resources": [
+      {
+        "title": "Interaction States - Material Design 3",
+        "url": "https://m3.material.io/foundations/interaction/states",
+        "kind": "docs"
+      }
+    ]
+  },
+  "motion-interaction": {
+    "description": "Purposeful motion guides spatial orientation between views, clarifies cause and effect, and makes interfaces feel responsive rather than abrupt. Good interaction motion respects reduced-motion system preferences and never delays users from completing rapid repetitive tasks.",
+    "resources": [
+      {
+        "title": "Motion Physics System - Material Design 3",
+        "url": "https://m3.material.io/styles/motion/overview/how-it-works",
+        "kind": "docs"
+      },
+      {
+        "title": "Microinteractions in UX - NN/G",
+        "url": "https://www.nngroup.com/articles/microinteractions/",
+        "kind": "article"
+      }
+    ]
+  },
+  "micro-interactions": {
+    "description": "Micro-interactions are single-purpose trigger-feedback loops\u2014like a toggle switch snapping on, inline password validation, or pull-to-refresh\u2014that communicate system status, prevent errors, and confirm user actions instantaneously.",
+    "resources": [
+      {
+        "title": "Microinteractions in User Experience - NN/G",
+        "url": "https://www.nngroup.com/articles/microinteractions/",
+        "kind": "article"
+      }
+    ]
+  },
+  "motion-principles": {
+    "description": "Motion principles govern spring physics, easing curves, duration tokens, and choreography so spatial transitions move naturally while opacity and color changes resolve crisply without overshoot. Consistent motion tokens ensure animations feel unified across web and native platforms.",
+    "resources": [
+      {
+        "title": "Motion Physics System - Material Design 3",
+        "url": "https://m3.material.io/styles/motion/overview/how-it-works",
+        "kind": "docs"
+      }
+    ]
+  },
+  "content-design": {
+    "description": "Content design treats words, structure, and information timing as core interface material rather than filler added at the end. Clear headings, actionable error recovery, and concise labels often solve usability problems more effectively than extra UI chrome.",
+    "resources": [
+      {
+        "title": "Content Design - Material Design 3",
+        "url": "https://m3.material.io/foundations/content-design/overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ux-writing": {
+    "description": "UX writing crafts clear, concise, user-focused interface copy for buttons, onboarding flows, empty states, and dialogs so people immediately understand what will happen next. Front-loading verbs and avoiding internal jargon speeds comprehension and lowers support tickets.",
+    "resources": [
+      {
+        "title": "Content Design - Material Design 3",
+        "url": "https://m3.material.io/foundations/content-design/overview",
+        "kind": "docs"
+      },
+      {
+        "title": "The Four Dimensions of Tone of Voice - NN/G",
+        "url": "https://www.nngroup.com/articles/tone-of-voice-dimensions/",
+        "kind": "article"
+      }
+    ]
+  },
+  "voice-tone": {
+    "description": "A product's voice reflects its consistent brand personality, while tone flexes appropriately to the user's emotional context across four dimensions: formality, humor, respectfulness, and enthusiasm. An error blocking payment calls for calm clarity, whereas a milestone celebration can feel warmer.",
+    "resources": [
+      {
+        "title": "The Four Dimensions of Tone of Voice - NN/G",
+        "url": "https://www.nngroup.com/articles/tone-of-voice-dimensions/",
+        "kind": "article"
+      }
+    ]
+  },
+  "microcopy": {
+    "description": "Microcopy comprises the tiny snippets of interface text\u2014field hints, validation errors, confirmation labels, and privacy reassurances\u2014that resolve hesitation right at the moment of interaction. Specific, constructive microcopy prevents user errors better than generic warnings.",
+    "resources": [
+      {
+        "title": "Content Design - Material Design 3",
+        "url": "https://m3.material.io/foundations/content-design/overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "designing-responsibly": {
+    "description": "Responsible product design anticipates who might be excluded, misled, or harmed by an interface\u2014evaluating accessibility, privacy, algorithmic bias, and unintended misuse before launch rather than treating ethics as an afterthought.",
+    "resources": [
+      {
+        "title": "Microsoft Inclusive Design",
+        "url": "https://inclusive.microsoft.design/",
+        "kind": "official"
+      },
+      {
+        "title": "Evaluating Web Accessibility - W3C WAI",
+        "url": "https://www.w3.org/WAI/test-evaluate/",
+        "kind": "official"
+      }
+    ]
+  },
+  "inclusive-design": {
+    "description": "Inclusive design actively recognizes mismatches between people and interfaces across permanent, temporary, and situational abilities, cognitive styles, languages, and devices. Solving thoughtfully for one edge case\u2014such as captions or one-handed navigation\u2014regularly improves usability for everyone.",
+    "resources": [
+      {
+        "title": "Microsoft Inclusive Design",
+        "url": "https://inclusive.microsoft.design/",
+        "kind": "official"
+      }
+    ]
+  },
+  "ethical-design": {
+    "description": "Ethical design respects user autonomy, privacy, and attention by avoiding deceptive patterns like hidden fees, confirmshaming, or hard-to-find cancellation flows. Transparent defaults and clear consent build durable trust and reduce regulatory risk.",
+    "resources": [
+      {
+        "title": "Microsoft Inclusive Design",
+        "url": "https://inclusive.microsoft.design/",
+        "kind": "official"
+      },
+      {
+        "title": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/",
+        "kind": "article"
+      }
+    ]
+  },
+  "ai-assisted-design": {
+    "description": "AI-assisted design uses generative tools to accelerate research synthesis, realistic mock data creation, copy exploration, and rapid interactive prototyping while keeping human designers responsible for problem framing, accessibility, and design-system coherence.",
+    "resources": [
+      {
+        "title": "Nielsen Norman Group (AI for UX)",
+        "url": "https://www.nngroup.com/",
+        "kind": "article"
+      }
+    ]
+  },
+  "ai-product-builders": {
+    "description": "AI product builders and code-generation environments let designers turn specs and component libraries directly into live browser prototypes for faster usability testing and engineering alignment. Writing clear behavioral specs and constraints prevents generic or inaccessible generated layouts.",
+    "resources": [
+      {
+        "title": "Nielsen Norman Group (AI Prototyping)",
+        "url": "https://www.nngroup.com/",
+        "kind": "article"
+      }
+    ]
+  },
+  "technical-constraints": {
+    "description": "Understanding engineering constraints\u2014browser rendering, native platform conventions, API latency, and legacy data models\u2014lets designers craft ambitious experiences that are realistic to ship and maintain rather than requiring painful descoping mid-sprint.",
+    "resources": [
+      {
+        "title": "Learn Performance - web.dev",
+        "url": "https://web.dev/learn/performance",
+        "kind": "docs"
+      },
+      {
+        "title": "Apple Human Interface Guidelines",
+        "url": "https://developer.apple.com/design/",
+        "kind": "official"
+      }
+    ]
+  },
+  "stack-platform-constraints": {
+    "description": "Web, iOS, Android, and desktop frameworks each carry distinct navigation conventions, input modalities, safe areas, and native component capabilities. Aligning designs with the target stack's strengths avoids expensive custom controls that feel foreign to platform users.",
+    "resources": [
+      {
+        "title": "Apple Human Interface Guidelines",
+        "url": "https://developer.apple.com/design/",
+        "kind": "official"
+      },
+      {
+        "title": "Layout Overview - Material Design 3",
+        "url": "https://m3.material.io/foundations/layout/layout-overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "api-data-limitations": {
+    "description": "Backend APIs dictate what data is available synchronously, how pagination and search filter large datasets, and where rate limits or eventual consistency occur. Checking API contracts early lets designers plan realistic loading skeletons, optimistic updates, and graceful fallbacks.",
+    "resources": [
+      {
+        "title": "Learn Performance - web.dev",
+        "url": "https://web.dev/learn/performance",
+        "kind": "docs"
+      }
+    ]
+  },
+  "performance-constraints": {
+    "description": "Perceived and actual speed directly shape conversion and user trust: heavy web fonts, unoptimized media, layout shifts, and bloated animations degrade Core Web Vitals on mid-range mobile devices. Designing lightweight assets and responsive loading feedback keeps experiences snappy.",
+    "resources": [
+      {
+        "title": "Learn Performance - web.dev",
+        "url": "https://web.dev/learn/performance",
+        "kind": "docs"
+      }
+    ]
+  },
+  "feasibility-assessment": {
+    "description": "Early feasibility reviews with engineers evaluate technical complexity, third-party dependencies, data migrations, and maintenance cost while concepts are still fluid. Exploring 80/20 alternatives together often delivers the same user value in a fraction of the build time.",
+    "resources": [
+      {
+        "title": "The Four Big Risks - SVPG",
+        "url": "https://www.svpg.com/four-big-risks/",
+        "kind": "article"
+      }
+    ]
+  },
+  "design-handoff": {
+    "description": "Design handoff is a continuous dialogue culminating in well-organized files, clear interaction specs, tokenized measurements, and walkthroughs so engineers can implement flows accurately without guessing spacing, breakpoints, or edge-case behavior.",
+    "resources": [
+      {
+        "title": "Guide to Dev Mode in Figma",
+        "url": "https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode-in-Figma",
+        "kind": "docs"
+      }
+    ]
+  },
+  "specs": {
+    "description": "Design specifications document component anatomy, responsive breakpoint rules, interaction transitions, accessibility attributes (focus order, ARIA labels), and copy rules alongside visual frames. Concise, annotated specs reduce back-and-forth during implementation and QA.",
+    "resources": [
+      {
+        "title": "Guide to Dev Mode in Figma",
+        "url": "https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode-in-Figma",
+        "kind": "docs"
+      },
+      {
+        "title": "WAI-ARIA Authoring Practices Guide",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "kind": "official"
+      }
+    ]
+  },
+  "edge-cases-states": {
+    "description": "Production interfaces spend much of their life outside the ideal happy path: empty states, first-run onboarding, slow-network loading, partial permissions, long localized strings, and network failures. Designing these states upfront prevents ad-hoc engineering patches before launch.",
+    "resources": [
+      {
+        "title": "Interaction States - Material Design 3",
+        "url": "https://m3.material.io/foundations/interaction/states",
+        "kind": "docs"
+      }
+    ]
+  },
+  "handoff-tools": {
+    "description": "Modern handoff tools expose CSS/iOS/Android token values, inspectable spacing, downloadable vector assets, and version comparisons directly from design files. Choosing tools that link components to live code repositories eliminates drift between mockups and production.",
+    "resources": [
+      {
+        "title": "Guide to Dev Mode in Figma",
+        "url": "https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode-in-Figma",
+        "kind": "docs"
+      }
+    ]
+  },
+  "figma-dev-mode": {
+    "description": "Figma Dev Mode gives engineers a dedicated inspection workspace to view ready-for-dev sections, compare frame revisions, copy semantic token variables and layout code snippets, and jump straight to linked Storybook or GitHub components.",
+    "resources": [
+      {
+        "title": "Guide to Dev Mode in Figma",
+        "url": "https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode-in-Figma",
+        "kind": "docs"
+      }
+    ]
+  },
+  "zeplin": {
+    "description": "Zeplin is a dedicated design-delivery workspace that publishes locked screen versions from Figma, Sketch, or Adobe XD into structured flows, styleguides, and ticket-linked specs\u2014useful for larger teams that want a clean separation between work-in-progress canvases and approved engineering specs.",
+    "resources": [
+      {
+        "title": "Guide to Dev Mode in Figma",
+        "url": "https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode-in-Figma",
+        "kind": "docs"
+      }
+    ]
+  },
+  "launch-readiness": {
+    "description": "Launch readiness pairs design QA on staging builds\u2014verifying responsive layouts, states, copy, analytics events, and accessibility\u2014with rollout plans, help documentation, and customer-support briefings so new features land smoothly.",
+    "resources": [
+      {
+        "title": "Evaluating Web Accessibility - W3C WAI",
+        "url": "https://www.w3.org/WAI/test-evaluate/",
+        "kind": "official"
+      },
+      {
+        "title": "Feature Toggles - Martin Fowler",
+        "url": "https://martinfowler.com/articles/feature-toggles.html",
+        "kind": "article"
+      }
+    ]
+  },
+  "developer-collaboration": {
+    "description": "High-trust designer-developer collaboration happens throughout the cycle: co-attending user interviews, pairing on complex responsive or motion behaviors in browser DevTools, and reviewing pull requests together instead of filing long late-stage bug lists.",
+    "resources": [
+      {
+        "title": "Guide to Dev Mode in Figma",
+        "url": "https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode-in-Figma",
+        "kind": "docs"
+      }
+    ]
+  },
+  "design-systems": {
+    "description": "Design systems unify design tokens, accessible UI component libraries, usage documentation, and governance workflows so multiple product squads can ship cohesive interfaces rapidly without rebuilding foundational controls.",
+    "resources": [
+      {
+        "title": "Design Tokens - Material Design 3",
+        "url": "https://m3.material.io/foundations/design-tokens",
+        "kind": "docs"
+      },
+      {
+        "title": "DesignOps 101 - NN/G",
+        "url": "https://www.nngroup.com/articles/design-operations-101/",
+        "kind": "article"
+      }
+    ]
+  },
+  "design-system": {
+    "description": "Treating an organization's design system as an internal product\u2014with clear contribution models, semantic versioning, Figma-to-code parity, and adoption metrics\u2014prevents libraries from stagnating or fragmenting into one-off overrides.",
+    "resources": [
+      {
+        "title": "Design Tokens - Material Design 3",
+        "url": "https://m3.material.io/foundations/design-tokens",
+        "kind": "docs"
+      },
+      {
+        "title": "Create Interactive Components with Variants - Figma",
+        "url": "https://help.figma.com/hc/en-us/articles/360061175334-Create-interactive-components-with-variants",
+        "kind": "docs"
+      }
+    ]
+  },
+  "operating-at-scale": {
+    "description": "As product organizations grow across dozens of squads, maintaining UX coherence requires shared rituals, lightweight governance, accessible research repositories, and clear decision frameworks so speed does not erode quality.",
+    "resources": [
+      {
+        "title": "DesignOps 101 - NN/G",
+        "url": "https://www.nngroup.com/articles/design-operations-101/",
+        "kind": "article"
+      }
+    ]
+  },
+  "designops": {
+    "description": "DesignOps orchestrates people, processes, tooling, and craft standards across a design organization\u2014streamlining research recruitment, tool ecosystems, onboarding, critique rituals, and quality metrics so designers spend more time solving customer problems.",
+    "resources": [
+      {
+        "title": "DesignOps 101 - NN/G",
+        "url": "https://www.nngroup.com/articles/design-operations-101/",
+        "kind": "article"
+      }
+    ]
+  },
+  "multi-platform-design": {
+    "description": "Multi-platform design balances brand consistency and shared conceptual models with native conventions across web, iOS, Android, and desktop\u2014adapting navigation bars, gestures, typography, and layout scaffolds so the product feels at home on every device.",
+    "resources": [
+      {
+        "title": "Apple Human Interface Guidelines",
+        "url": "https://developer.apple.com/design/",
+        "kind": "official"
+      },
+      {
+        "title": "Layout Overview - Material Design 3",
+        "url": "https://m3.material.io/foundations/layout/layout-overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "product-performance": {
+    "description": "Post-launch performance tracking evaluates how real users adopt, complete, and return to shipped features by combining behavioral analytics, funnel diagnostics, and qualitative feedback to guide the next iteration.",
+    "resources": [
+      {
+        "title": "Google's HEART Framework - IxDF",
+        "url": "https://ixdf.org/literature/article/google-s-heart-framework-for-measuring-ux",
+        "kind": "article"
+      }
+    ]
+  },
+  "product-analytics": {
+    "description": "Product analytics instruments user events to analyze activation funnels, retention cohorts, feature adoption, and segment differences rather than relying on misleading top-line averages. Defining clean event schemas during design handoff ensures launches are measurable on day one.",
+    "resources": [
+      {
+        "title": "Google's HEART Framework - IxDF",
+        "url": "https://ixdf.org/literature/article/google-s-heart-framework-for-measuring-ux",
+        "kind": "article"
+      },
+      {
+        "title": "A/B Testing 101 - NN/G",
+        "url": "https://www.nngroup.com/articles/ab-testing/",
+        "kind": "article"
+      }
+    ]
+  },
+  "heart-framework": {
+    "description": "Google's HEART framework organizes UX measurement across five dimensions\u2014Happiness, Engagement, Adoption, Retention, and Task Success\u2014linked to concrete Goals, Signals, and Metrics so teams pick actionable indicators tailored to each feature.",
+    "resources": [
+      {
+        "title": "Google's HEART Framework for Measuring UX - IxDF",
+        "url": "https://ixdf.org/literature/article/google-s-heart-framework-for-measuring-ux",
+        "kind": "article"
+      }
+    ]
+  },
+  "experimentation": {
+    "description": "Product experimentation tests hypotheses in production using controlled rollouts, A/B splits, and holdout groups to isolate whether a design change actually caused a lift in user outcomes rather than seasonal noise.",
+    "resources": [
+      {
+        "title": "A/B Testing 101 - NN/G",
+        "url": "https://www.nngroup.com/articles/ab-testing/",
+        "kind": "article"
+      },
+      {
+        "title": "Feature Toggles - Martin Fowler",
+        "url": "https://martinfowler.com/articles/feature-toggles.html",
+        "kind": "article"
+      }
+    ]
+  },
+  "a-b-testing": {
+    "description": "A/B testing randomly splits live traffic between a control experience and one or more design variants to measure statistically significant impact on a primary metric and guardrails. Pre-registering hypotheses and sample sizes avoids peeking bias and false positives.",
+    "resources": [
+      {
+        "title": "A/B Testing 101 - NN/G",
+        "url": "https://www.nngroup.com/articles/ab-testing/",
+        "kind": "article"
+      }
+    ]
+  },
+  "feature-flags": {
+    "description": "Feature flags (toggles) decouple code deployment from user-facing release, allowing teams to roll out redesigned experiences incrementally to internal testers, beta cohorts, or percentage ramps and roll back instantly if metrics or usability regress.",
+    "resources": [
+      {
+        "title": "Feature Toggles (aka Feature Flags) - Martin Fowler",
+        "url": "https://martinfowler.com/articles/feature-toggles.html",
+        "kind": "article"
+      }
+    ]
+  },
+  "continuous-improvement": {
+    "description": "Continuous improvement treats every launch as the start of a learning loop\u2014combining live telemetry, support feedback, and periodic usability checks to refine workflows, retire unused complexity, and compound product quality over time.",
+    "resources": [
+      {
+        "title": "Opportunity Solution Trees - Product Talk",
+        "url": "https://www.producttalk.org/opportunity-solution-trees/",
+        "kind": "article"
+      },
+      {
+        "title": "Prioritizing Ideas Handbook - Atlassian",
+        "url": "https://www.atlassian.com/software/jira/product-discovery/resources/handbook/prioritization",
+        "kind": "article"
+      }
+    ]
+  }
+}

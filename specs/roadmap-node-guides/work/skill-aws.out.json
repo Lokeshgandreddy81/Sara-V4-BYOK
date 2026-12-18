@@ -1,0 +1,1437 @@
+{
+  "introduction": {
+    "description": "Amazon Web Services provides on-demand cloud infrastructure and managed services across global data centers. Learning cloud fundamentals, billing controls, and core interfaces establishes the foundation for deploying reliable workloads on AWS.",
+    "resources": [
+      {
+        "title": "What is Cloud Computing? (AWS)",
+        "url": "https://aws.amazon.com/what-is-cloud-computing/",
+        "kind": "official"
+      },
+      {
+        "title": "AWS Documentation",
+        "url": "https://docs.aws.amazon.com/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "cloud-fundamentals": {
+    "description": "Cloud computing replaces upfront hardware capital expenditures with metered, elastic access to compute, storage, and networking over the internet. Understanding delivery and deployment models guides architectural decisions before provisioning AWS resources.",
+    "resources": [
+      {
+        "title": "What is Cloud Computing? (AWS)",
+        "url": "https://aws.amazon.com/what-is-cloud-computing/",
+        "kind": "official"
+      }
+    ]
+  },
+  "what-is-cloud-computing": {
+    "description": "Cloud computing delivers virtualized servers, databases, analytics, and networking on demand with pay-as-you-go pricing. Organizations gain rapid elasticity, global reach, and faster experimentation without operating physical data centers.",
+    "resources": [
+      {
+        "title": "What is Cloud Computing? (AWS)",
+        "url": "https://aws.amazon.com/what-is-cloud-computing/",
+        "kind": "official"
+      }
+    ]
+  },
+  "iaas-vs-paas-vs-saas": {
+    "description": "Infrastructure as a Service exposes virtual machines and networks, Platform as a Service abstracts runtime and OS management, and Software as a Service delivers complete applications. Selecting the right layer balances operational control against maintenance overhead.",
+    "resources": [
+      {
+        "title": "What is Cloud Computing? (AWS)",
+        "url": "https://aws.amazon.com/what-is-cloud-computing/",
+        "kind": "official"
+      }
+    ]
+  },
+  "public-vs-private-vs-hybrid-cloud": {
+    "description": "Public clouds run workloads on shared provider infrastructure, private clouds dedicate hardware to one organization, and hybrid clouds bridge on-premises systems with cloud services. Compliance, latency, and legacy investments determine the appropriate topology.",
+    "resources": [
+      {
+        "title": "What is Cloud Computing? (AWS)",
+        "url": "https://aws.amazon.com/what-is-cloud-computing/",
+        "kind": "official"
+      }
+    ]
+  },
+  "getting-started-with-aws": {
+    "description": "Setting up an AWS account involves securing the root user, configuring billing alarms, and choosing between the web console and command-line tooling. Early cost and identity hygiene prevents surprise bills and accidental exposure.",
+    "resources": [
+      {
+        "title": "AWS Documentation",
+        "url": "https://docs.aws.amazon.com/",
+        "kind": "docs"
+      },
+      {
+        "title": "Explore AWS Services with AWS Free Tier",
+        "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "introduction-to-aws": {
+    "description": "AWS organizes more than two hundred cloud services under unified IAM permissions, regional endpoints, and metered billing. Navigating service documentation and API conventions lets engineers combine compute, storage, and networking primitives effectively.",
+    "resources": [
+      {
+        "title": "AWS Documentation",
+        "url": "https://docs.aws.amazon.com/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "aws-free-tier-budgets": {
+    "description": "AWS Free Tier offers credits and always-free monthly allowances so new users can prototype services without upfront cost. Pairing Free Tier usage with AWS Budgets alerts catches unexpected spend before resources accrue large charges.",
+    "resources": [
+      {
+        "title": "Explore AWS Services with AWS Free Tier",
+        "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Managing Costs with AWS Budgets",
+        "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "aws-management-console-cli": {
+    "description": "The AWS Management Console provides a browser interface for visual exploration and one-off tasks, while the AWS CLI automates repeatable operations from scripts and terminals. Using named profiles and short-lived SSO credentials keeps CLI sessions secure.",
+    "resources": [
+      {
+        "title": "AWS Command Line Interface Documentation",
+        "url": "https://docs.aws.amazon.com/cli/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "aws-architecture-fundamentals": {
+    "description": "Resilient AWS architectures combine geographically distributed infrastructure with proven operational and security design principles. Mastering global topology and the Well-Architected Framework helps teams design fault-tolerant, cost-effective cloud systems.",
+    "resources": [
+      {
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "global-infrastructure": {
+    "description": "AWS operates a worldwide footprint of Regions, isolated Availability Zones, and edge points of presence interconnected over a private fiber backbone. Placing workloads across these tiers optimizes latency, data residency, and fault isolation.",
+    "resources": [
+      {
+        "title": "AWS Regions and Availability Zones",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "aws-global-infrastructure": {
+    "description": "Every AWS service is scoped as either global, regional, or zonal depending on how it replicates state and handles failures. Knowing a service's failure domain prevents single-region outages from cascading across an entire application.",
+    "resources": [
+      {
+        "title": "AWS Regions and Availability Zones",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "regions-availability-zones": {
+    "description": "An AWS Region is a physical geographic area containing multiple isolated Availability Zones backed by independent power, cooling, and networking. Spreading instances and databases across at least two Availability Zones protects against single-facility failures.",
+    "resources": [
+      {
+        "title": "AWS Regions and Availability Zones",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "edge-locations": {
+    "description": "Edge locations are globally distributed points of presence used by CloudFront, Route 53, and AWS Shield to terminate TLS and cache content close to end users. Serving requests from the edge cuts round-trip latency and absorbs volumetric traffic spikes.",
+    "resources": [
+      {
+        "title": "Amazon CloudFront Documentation",
+        "url": "https://docs.aws.amazon.com/cloudfront/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "security-architecture-pillars": {
+    "description": "Cloud governance relies on clear boundaries between provider and customer security duties alongside systematic architectural reviews. Evaluating workloads against operational, reliability, performance, cost, security, and sustainability pillars surfaces hidden risks early.",
+    "resources": [
+      {
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+        "kind": "official"
+      },
+      {
+        "title": "Shared Responsibility Model (AWS)",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "kind": "official"
+      }
+    ]
+  },
+  "shared-responsibility-model": {
+    "description": "AWS secures the underlying hardware, facilities, hypervisors, and managed service layers (security of the cloud), while customers secure guest operating systems, IAM policies, network rules, and data encryption (security in the cloud). Responsibility shifts further toward AWS when adopting managed or serverless services.",
+    "resources": [
+      {
+        "title": "Shared Responsibility Model (AWS)",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "kind": "official"
+      },
+      {
+        "title": "The Shared Responsibility Model for Security",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/sec-shared-responsibility.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "well-architected-framework": {
+    "description": "The AWS Well-Architected Framework organizes cloud design best practices across six pillars: operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability. Teams use its review questions to identify high-risk architectural issues before production launches.",
+    "resources": [
+      {
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "security-and-compliance-overview": {
+    "description": "AWS compliance programs provide third-party attestations such as SOC 2, ISO 27001, and HIPAA eligibility for underlying infrastructure controls. Customers combine inherited provider controls with CloudTrail auditing, encryption, and least-privilege IAM to meet regulatory obligations.",
+    "resources": [
+      {
+        "title": "The Shared Responsibility Model for Security",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/sec-shared-responsibility.html",
+        "kind": "docs"
+      },
+      {
+        "title": "AWS CloudTrail Documentation",
+        "url": "https://docs.aws.amazon.com/cloudtrail/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ec2": {
+    "description": "Amazon Elastic Compute Cloud provides resizable virtual servers with full operating system control across diverse hardware families. Configuring instance sizing, attached volumes, networking, and purchasing options lets teams run virtually any Linux or Windows workload.",
+    "resources": [
+      {
+        "title": "What is Amazon EC2?",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "instance-sizing-storage": {
+    "description": "Right-sizing EC2 workloads requires matching vCPU, memory, network bandwidth, and block storage throughput to actual application demand. Pairing instance families with appropriately provisioned EBS volumes avoids both resource starvation and wasted spend.",
+    "resources": [
+      {
+        "title": "Amazon EC2 Instance Types",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Amazon EBS Volumes",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "instance-types": {
+    "description": "EC2 groups instance families by workload profile, including general-purpose (M, T), compute-optimized (C), memory-optimized (R, X), storage-optimized (I, D), and accelerated GPU (P, G) families. Choosing Graviton ARM instances can also deliver better price-performance for compatible workloads.",
+    "resources": [
+      {
+        "title": "Amazon EC2 Instance Types",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "cpu-credits": {
+    "description": "Burstable T-series EC2 instances earn CPU credits when running below baseline utilization and spend them to burst above baseline during traffic spikes. Monitoring credit balance or enabling Unlimited mode prevents sudden throttling on sustained CPU loads.",
+    "resources": [
+      {
+        "title": "Amazon EC2 Instance Types",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "storage-volumes": {
+    "description": "Amazon EBS provides persistent network-attached block volumes (gp3, io2, st1, sc1) that survive instance stops and support snapshots, while Instance Store offers ephemeral NVMe disks for high-speed scratch data. Selecting the right volume type balances IOPS, throughput, and durability.",
+    "resources": [
+      {
+        "title": "Amazon EBS Volumes",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "keypairs": {
+    "description": "EC2 key pairs consist of a public key injected into the instance at launch and a private key kept securely by the operator to authenticate SSH or decrypt Windows administrator passwords. For production fleets, AWS Systems Manager Session Manager removes the need to distribute SSH keys or open port 22.",
+    "resources": [
+      {
+        "title": "Create a Key Pair for Your Amazon EC2 Instance",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "configuration-pricing": {
+    "description": "Automating EC2 bootstrap configuration and choosing optimal commitment models drastically reduce operational toil and compute bills. Combining Elastic IPs, user data scripts, and Savings Plans or Spot capacity tailors instances to production reliability and budget targets.",
+    "resources": [
+      {
+        "title": "What is Amazon EC2?",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "kind": "docs"
+      },
+      {
+        "title": "AWS Savings Plans Overview",
+        "url": "https://aws.amazon.com/savingsplans/",
+        "kind": "official"
+      }
+    ]
+  },
+  "elastic-ip": {
+    "description": "An Elastic IP address is a static public IPv4 address allocated to your AWS account that you can rapidly remap from one EC2 instance or network interface to another during failover. Unassociated Elastic IPs and public IPv4 addresses incur hourly charges, so unused allocations should be released promptly.",
+    "resources": [
+      {
+        "title": "Elastic IP Addresses (Amazon EC2)",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "user-data-scripts": {
+    "description": "EC2 user data passes shell scripts or cloud-init directives to an instance at first boot so it can install packages, fetch configuration, and start services automatically. Keep secrets out of plain user data scripts and retrieve them at runtime from AWS Secrets Manager or Parameter Store.",
+    "resources": [
+      {
+        "title": "Run Commands When You Launch an EC2 Instance with User Data",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "purchasing-options": {
+    "description": "EC2 offers On-Demand pricing for flexible workloads, Savings Plans and Reserved Instances for steady-state discounts up to 72%, Spot Instances for fault-tolerant batch jobs at steep discounts, and Dedicated Hosts for strict licensing or isolation rules. Blending these models aligns compute spend with workload predictability.",
+    "resources": [
+      {
+        "title": "AWS Savings Plans Overview",
+        "url": "https://aws.amazon.com/savingsplans/",
+        "kind": "official"
+      },
+      {
+        "title": "Amazon EC2 Instance Types",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "vpc": {
+    "description": "Amazon Virtual Private Cloud gives you an isolated virtual network where you control IP ranges, subnet segmentation, route tables, gateways, and stateful firewalls. Properly designed VPCs separate internet-facing load balancers from private application and database tiers.",
+    "resources": [
+      {
+        "title": "How Amazon VPC Works",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ip-addressing-subnets": {
+    "description": "Designing VPC IP addressing starts with selecting a non-overlapping RFC 1918 CIDR range and carving it into zonal public and private subnets. Planning room for future VPC peering, Transit Gateway links, and container IP density avoids painful network renumbering later.",
+    "resources": [
+      {
+        "title": "AWS VPC CIDR Blocks",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "cidr-blocks": {
+    "description": "Classless Inter-Domain Routing (CIDR) notation defines the IPv4 or IPv6 address pool allocated to a VPC (between /16 and /28 for IPv4) and its subnets. AWS reserves five IP addresses in every subnet CIDR block for network, router, DNS, future use, and broadcast.",
+    "resources": [
+      {
+        "title": "AWS VPC CIDR Blocks",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "public-subnet": {
+    "description": "A public subnet has a route table entry pointing default outbound traffic (0.0.0.0/0) directly to an Internet Gateway, enabling resources with public IPv4 addresses to communicate with the internet. Production architectures typically restrict public subnets to load balancers, NAT gateways, and bastion hosts.",
+    "resources": [
+      {
+        "title": "How Amazon VPC Works",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Configure Route Tables (Amazon VPC)",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "private-subnet": {
+    "description": "A private subnet has no direct route to an Internet Gateway, shielding application servers and databases from unsolicited inbound internet traffic. Workloads in private subnets reach external endpoints outbound via a NAT Gateway or connect privately to AWS services through VPC endpoints.",
+    "resources": [
+      {
+        "title": "How Amazon VPC Works",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html",
+        "kind": "docs"
+      },
+      {
+        "title": "NAT Gateways (Amazon VPC)",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "subnets": {
+    "description": "Each VPC subnet spans a single Availability Zone and partitions the VPC's CIDR range into distinct network tiers. Deploying paired public and private subnets across multiple Availability Zones provides both network isolation and zonal high availability.",
+    "resources": [
+      {
+        "title": "Amazon VPC Documentation",
+        "url": "https://docs.aws.amazon.com/vpc/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "gateways-routing": {
+    "description": "VPC routing and gateways direct packets between subnets, the public internet, AWS services, and on-premises networks while security groups enforce fine-grained traffic filtering. Understanding how route tables evaluate longest-prefix match prevents asymmetric routing and connectivity black holes.",
+    "resources": [
+      {
+        "title": "Configure Route Tables (Amazon VPC)",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "route-tables": {
+    "description": "A VPC route table contains destination CIDR and target rules that determine where subnet or gateway traffic is forwarded, always prioritizing the most specific prefix match. Every subnet must be associated with either the VPC's main route table or a custom route table tailored to its tier.",
+    "resources": [
+      {
+        "title": "Route Table Concepts (Amazon VPC)",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/RouteTables.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "internet-gateway": {
+    "description": "An Internet Gateway is a horizontally scaled, redundant VPC component that performs 1-to-1 NAT for instances with public IPv4 addresses and enables IPv6 internet connectivity. Attaching an Internet Gateway to a VPC only enables internet access once a subnet's route table directs traffic to it.",
+    "resources": [
+      {
+        "title": "How Amazon VPC Works",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "nat-gateway": {
+    "description": "A NAT Gateway sits in a public subnet with an Elastic IP and translates outbound traffic from private-subnet instances so they can download patches or call external APIs without accepting inbound internet connections. Deploy one NAT Gateway per Availability Zone to avoid cross-AZ data transfer fees and zonal single points of failure.",
+    "resources": [
+      {
+        "title": "NAT Gateways (Amazon VPC)",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "security-groups": {
+    "description": "Security groups act as stateful virtual firewalls attached to elastic network interfaces, allowing only explicitly permitted inbound and outbound protocols, ports, and sources. Referencing another security group ID as a source lets dynamically scaled tiers communicate securely without hardcoding IP addresses.",
+    "resources": [
+      {
+        "title": "Control Traffic to Your AWS Resources Using Security Groups",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "iam": {
+    "description": "AWS Identity and Access Management controls who can authenticate to your AWS accounts and which API actions they can perform on specific resources. Enforcing least-privilege policies, MFA, and temporary role credentials forms the primary security perimeter in AWS.",
+    "resources": [
+      {
+        "title": "AWS IAM Documentation",
+        "url": "https://docs.aws.amazon.com/iam/",
+        "kind": "docs"
+      },
+      {
+        "title": "IAM Security Best Practices",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "policies": {
+    "description": "IAM policies are JSON documents declaring Allow or Deny statements over specific actions, resources, and condition keys. AWS evaluates all applicable policies by starting with an implicit deny, checking for any explicit deny, and requiring at least one explicit allow.",
+    "resources": [
+      {
+        "title": "IAM Policy Evaluation Logic",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "identity-based": {
+    "description": "Identity-based policies attach directly to IAM users, user groups, or roles to define what actions those principals may execute across AWS resources. AWS managed, customer managed, and inline policies offer different trade-offs between reusability and tight coupling.",
+    "resources": [
+      {
+        "title": "IAM Policy Evaluation Logic",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "resource-based": {
+    "description": "Resource-based policies attach directly to services such as S3 buckets, KMS keys, SQS queues, and Lambda functions, specifying a Principal element to control who can access that resource. They simplify cross-account sharing without requiring the caller to assume a role in the target account.",
+    "resources": [
+      {
+        "title": "IAM Policy Evaluation Logic",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "access-management": {
+    "description": "Effective AWS access management avoids long-lived static access keys in favor of federated identities, IAM roles, and short-lived STS tokens. Grouping permissions by job function and auditing unused privileges reduces the blast radius of compromised credentials.",
+    "resources": [
+      {
+        "title": "IAM Security Best Practices",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "users-user-groups": {
+    "description": "IAM users represent long-term identities within a single AWS account, and IAM user groups let administrators assign shared policies to collections of users instead of managing per-user permissions. For human workforce access, AWS recommends IAM Identity Center federation over static IAM users.",
+    "resources": [
+      {
+        "title": "IAM User Groups",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "roles": {
+    "description": "An IAM role is an identity without permanent credentials that trusted principals—such as AWS services, federated users, or another AWS account—can assume to receive temporary security tokens. Every role pairs a trust policy defining who may assume it with permissions policies defining what it can do.",
+    "resources": [
+      {
+        "title": "IAM Roles",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "instance-profiles": {
+    "description": "An instance profile is a container that attaches a single IAM role to an EC2 instance so applications running on the host automatically fetch rotating temporary credentials via the Instance Metadata Service (IMDSv2). This eliminates hardcoding AWS access keys inside configuration files or AMIs.",
+    "resources": [
+      {
+        "title": "IAM Roles",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Configure EC2 Instance Metadata Service (IMDSv2)",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "assuming-roles": {
+    "description": "Calling AWS Security Token Service (STS) AssumeRole, AssumeRoleWithWebIdentity, or AssumeRoleWithSAML exchanges an authenticated identity for short-lived access key, secret key, and session token credentials. Role assumption enables secure cross-account administration, CI/CD OIDC deployments, and privilege elevation.",
+    "resources": [
+      {
+        "title": "IAM Roles",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "auto-scaling": {
+    "description": "Amazon EC2 Auto Scaling automatically adds or removes compute capacity in response to traffic demand and replaces unhealthy instances without manual intervention. Combining golden AMIs, launch templates, scaling policies, and load balancers keeps services resilient and cost-efficient.",
+    "resources": [
+      {
+        "title": "Auto Scaling Launch Templates",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "templates-groups": {
+    "description": "Standardizing EC2 fleet provisioning starts by baking reusable images into AMIs, capturing instance parameters in versioned launch templates, and orchestrating fleet lifecycles through Auto Scaling groups. This declarative setup ensures every newly launched instance matches production configuration.",
+    "resources": [
+      {
+        "title": "Auto Scaling Launch Templates",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "amis": {
+    "description": "An Amazon Machine Image packages the operating system, root volume snapshot, launch permissions, and block device mappings required to launch identical EC2 instances. Pre-baking application dependencies into golden AMIs cuts instance boot time during rapid scale-out events.",
+    "resources": [
+      {
+        "title": "What is Amazon EC2?",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "launch-templates": {
+    "description": "Launch templates store versioned EC2 launch specifications—including AMI ID, instance type, security groups, IAM profile, and user data—replacing legacy launch configurations. They support mixed instance types and Spot/On-Demand allocation strategies within a single Auto Scaling group.",
+    "resources": [
+      {
+        "title": "Create a Launch Template for an Auto Scaling Group",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-launch-template.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "auto-scaling-groups": {
+    "description": "An Auto Scaling group maintains a specified minimum, desired, and maximum number of EC2 instances distributed across Availability Zones. It continuously checks EC2 and Elastic Load Balancing health signals, terminating failed hosts and launching healthy replacements automatically.",
+    "resources": [
+      {
+        "title": "Auto Scaling Launch Templates",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "load-balancing-policies": {
+    "description": "Pairing Elastic Load Balancers with dynamic scaling policies distributes incoming traffic evenly across healthy targets while adjusting fleet size automatically. Proper cooldown and warmup periods prevent flapping when newly launched instances initialize.",
+    "resources": [
+      {
+        "title": "What is an Application Load Balancer?",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "scaling-policies": {
+    "description": "EC2 Auto Scaling supports target tracking policies (maintaining a metric like average CPU or ALB request count per target), step and simple policies for threshold-based adjustments, scheduled scaling for known peaks, and predictive scaling driven by historical traffic forecasts.",
+    "resources": [
+      {
+        "title": "Auto Scaling Launch Templates",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "elastic-load-balancers": {
+    "description": "Elastic Load Balancing distributes traffic across EC2 instances, containers, and IPs using Application Load Balancers for Layer 7 HTTP/HTTPS routing, Network Load Balancers for ultra-low-latency TCP/UDP traffic, and Gateway Load Balancers for network security appliances.",
+    "resources": [
+      {
+        "title": "What is an Application Load Balancer?",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "s3": {
+    "description": "Amazon Simple Storage Service provides virtually unlimited, eleven-nines durable object storage accessible over HTTPS for static assets, backups, data lakes, and logs. Mastering bucket security, lifecycle automation, and storage classes keeps large datasets durable and economical.",
+    "resources": [
+      {
+        "title": "What is Amazon S3?",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "object-storage": {
+    "description": "Unlike block or file systems, object storage stores immutable blobs alongside key names and arbitrary metadata in a flat namespace accessed through REST APIs. S3 scales throughput automatically across key prefixes without pre-provisioning capacity.",
+    "resources": [
+      {
+        "title": "What is Amazon S3?",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "buckets-objects": {
+    "description": "An S3 bucket is a globally uniquely named regional container holding objects identified by a key, value, version ID, and metadata. Enabling Block Public Access, default SSE encryption, and versioning safeguards critical objects against accidental leaks or overwrites.",
+    "resources": [
+      {
+        "title": "What is Amazon S3?",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "bucket-object-lifecycle": {
+    "description": "S3 Lifecycle configurations define automated rules that transition aging objects to cheaper storage classes or expire old versions and incomplete multipart uploads after a set number of days. Automating lifecycle policies prevents unbounded storage bill growth in log and backup buckets.",
+    "resources": [
+      {
+        "title": "Managing the Lifecycle of Objects (Amazon S3)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "storage-types": {
+    "description": "S3 offers tiered storage classes tailored to different access frequencies, retrieval latencies, and redundancy levels, from millisecond-access hot tiers to long-term cold archives. Choosing S3 Intelligent-Tiering automatically moves objects with unpredictable access patterns across tiers.",
+    "resources": [
+      {
+        "title": "Understanding and Managing Amazon S3 Storage Classes",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Object Storage Classes – Amazon S3",
+        "url": "https://aws.amazon.com/s3/storage-classes/",
+        "kind": "official"
+      }
+    ]
+  },
+  "standard": {
+    "description": "S3 Standard is the default storage class for frequently accessed data, delivering low latency, high throughput, and automatic replication across at least three Availability Zones. It carries no minimum storage duration or per-GB retrieval fee, making it ideal for active web assets and analytics.",
+    "resources": [
+      {
+        "title": "Object Storage Classes – Amazon S3",
+        "url": "https://aws.amazon.com/s3/storage-classes/",
+        "kind": "official"
+      }
+    ]
+  },
+  "s3-ia": {
+    "description": "S3 Standard-Infrequent Access and One Zone-IA offer the same millisecond retrieval speed as S3 Standard at a lower per-GB storage price, paired with a per-GB retrieval fee and a 30-day minimum storage duration. They suit long-lived backups, disaster recovery files, and infrequently queried datasets.",
+    "resources": [
+      {
+        "title": "Object Storage Classes – Amazon S3",
+        "url": "https://aws.amazon.com/s3/storage-classes/",
+        "kind": "official"
+      }
+    ]
+  },
+  "glacier": {
+    "description": "The S3 Glacier family—Instant Retrieval, Flexible Retrieval, and Deep Archive—provides ultra-low-cost archival storage for compliance records and cold backups. Retrieval times range from milliseconds for Instant Retrieval to minutes or hours for Flexible Retrieval and Deep Archive.",
+    "resources": [
+      {
+        "title": "Understanding and Managing Amazon S3 Storage Classes",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "route53": {
+    "description": "Amazon Route 53 is a highly available global DNS web service that handles domain registration, authoritative DNS routing, and endpoint health monitoring. Its native Alias records map zone apex domains directly to CloudFront distributions, S3 websites, and Elastic Load Balancers.",
+    "resources": [
+      {
+        "title": "What is Amazon Route 53?",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "dns-traffic-routing": {
+    "description": "Route 53 combines authoritative DNS resolution with intelligent traffic policies and active health checks to steer users to the fastest healthy endpoint. Both public internet domains and private VPC-internal hostnames can be managed consistently.",
+    "resources": [
+      {
+        "title": "Amazon Route 53 Documentation",
+        "url": "https://aws.amazon.com/documentation-overview/route53/",
+        "kind": "official"
+      }
+    ]
+  },
+  "hosted-zones": {
+    "description": "A hosted zone is a container of DNS records (A, AAAA, CNAME, MX, TXT, Alias) for a specific domain name. Public hosted zones answer queries from the internet, while private hosted zones resolve internal service names solely within associated Amazon VPCs.",
+    "resources": [
+      {
+        "title": "What is Amazon Route 53?",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "routing-policies": {
+    "description": "Route 53 supports Simple, Weighted, Latency-based, Failover, Geolocation, Geoproximity, IP-based, and Multivalue Answer routing policies. Combining weighted records for canary rollouts or failover records for multi-region disaster recovery controls traffic at the DNS layer.",
+    "resources": [
+      {
+        "title": "Amazon Route 53 Documentation",
+        "url": "https://aws.amazon.com/documentation-overview/route53/",
+        "kind": "official"
+      }
+    ]
+  },
+  "health-checks": {
+    "description": "Route 53 health checks probe public HTTP/HTTPS or TCP endpoints, aggregate child health checks, or watch CloudWatch alarms from multiple global regions. When a primary endpoint fails its check threshold, Route 53 automatically stops returning its record and routes traffic to a healthy failover target.",
+    "resources": [
+      {
+        "title": "Amazon Route 53 Documentation",
+        "url": "https://aws.amazon.com/documentation-overview/route53/",
+        "kind": "official"
+      }
+    ]
+  },
+  "cloudwatch": {
+    "description": "Amazon CloudWatch is AWS's native observability platform for collecting operational metrics, centralizing structured logs, triggering alarms, and visualizing system health on dashboards. Virtually every AWS service publishes default telemetry to CloudWatch out of the box.",
+    "resources": [
+      {
+        "title": "Amazon CloudWatch Documentation",
+        "url": "https://docs.aws.amazon.com/cloudwatch/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "metrics": {
+    "description": "CloudWatch Metrics stores time-series numeric data points organized by namespace, metric name, and dimensions at standard 1-minute or high-resolution 1-second granularity. Teams evaluate metric math and percentile statistics to drive alarms and Auto Scaling policies.",
+    "resources": [
+      {
+        "title": "Amazon CloudWatch Documentation",
+        "url": "https://aws.amazon.com/documentation-overview/cloudwatch/",
+        "kind": "official"
+      }
+    ]
+  },
+  "events": {
+    "description": "Originally launched as CloudWatch Events and now evolved into Amazon EventBridge, event rules match real-time AWS service state changes and cron schedules to invoke targets such as Lambda, SNS, or Step Functions. Event-driven rules enable automated remediation and decoupled workflows.",
+    "resources": [
+      {
+        "title": "Amazon EventBridge Documentation",
+        "url": "https://docs.aws.amazon.com/eventbridge/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "logs": {
+    "description": "CloudWatch Logs aggregates application, OS, VPC Flow, and Lambda log streams into retention-controlled log groups searchable via CloudWatch Logs Insights. Setting explicit retention policies and exporting cold logs to S3 prevents indefinite log storage costs.",
+    "resources": [
+      {
+        "title": "What is Amazon CloudWatch Logs?",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ses": {
+    "description": "Amazon Simple Email Service is a scalable cloud email platform for sending transactional notifications, marketing campaigns, and processing inbound mail via SMTP or HTTPS APIs. Proper domain authentication and bounce handling are required to achieve high inbox placement.",
+    "resources": [
+      {
+        "title": "Production Access and Sending Limits in Amazon SES",
+        "url": "https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "verification-configuration": {
+    "description": "Before sending production email through SES, operators must verify ownership of sender domains or addresses, configure cryptographic signing with DKIM and SPF, and request removal from the default account sandbox. Each AWS Region maintains its own independent SES configuration.",
+    "resources": [
+      {
+        "title": "Authenticating Email with DKIM in Amazon SES",
+        "url": "https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dkim.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "sandbox-sending-limits": {
+    "description": "New AWS accounts begin in the Amazon SES sandbox, which restricts sending to verified recipient addresses and enforces low daily volume and rate caps. Moving to production requires submitting a use-case review demonstrating bounce, complaint, and opt-out handling.",
+    "resources": [
+      {
+        "title": "Production Access and Sending Limits in Amazon SES",
+        "url": "https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "identity-verification": {
+    "description": "Verifying an email address or entire domain in SES proves you own the sender identity and prevents unauthorized spoofing. Domain verification via DNS TXT or CNAME records authorizes any address under that domain and supports Easy DKIM automatically.",
+    "resources": [
+      {
+        "title": "Sending Test Emails in Amazon SES",
+        "url": "https://docs.aws.amazon.com/ses/latest/dg/send-an-email-from-console.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "dkim-setup": {
+    "description": "DomainKeys Identified Mail (DKIM) cryptographically signs outgoing email headers so receiving mail servers can verify that messages were authorized by your domain and not altered in transit. SES Easy DKIM generates CNAME records to publish in DNS and handles key rotation automatically.",
+    "resources": [
+      {
+        "title": "Authenticating Email with DKIM in Amazon SES",
+        "url": "https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dkim.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "reputation-delivery": {
+    "description": "Sustaining strong SES deliverability requires tracking bounces, spam complaints, and engagement events while isolating sending streams. Proactive suppression lists and reputation alarms protect your account from ISP throttling or AWS sending pauses.",
+    "resources": [
+      {
+        "title": "Creating Configuration Sets in SES",
+        "url": "https://docs.aws.amazon.com/ses/latest/dg/creating-configuration-sets.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "feedback-handling": {
+    "description": "SES publishes hard bounces, soft bounces, and recipient spam complaints to Amazon SNS, EventBridge, or CloudWatch so applications can suppress invalid addresses automatically. Ignoring hard bounces quickly degrades sender reputation and risks account suspension.",
+    "resources": [
+      {
+        "title": "Creating Configuration Sets in SES",
+        "url": "https://docs.aws.amazon.com/ses/latest/dg/creating-configuration-sets.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "configuration-sets": {
+    "description": "SES configuration sets are reusable rule collections applied to outbound messages to publish delivery, open, click, bounce, and complaint events to destinations like CloudWatch, SNS, or Firehose. They also control TLS requirements, suppression lists, and dedicated IP pool assignment.",
+    "resources": [
+      {
+        "title": "Creating Configuration Sets in SES",
+        "url": "https://docs.aws.amazon.com/ses/latest/dg/creating-configuration-sets.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "sender-reputation": {
+    "description": "Mailbox providers score sender reputation from bounce rates, complaint rates, authentication alignment, and recipient engagement. SES exposes reputation metrics and CloudWatch alarms so teams can pause degraded campaigns before bounce rates approach AWS enforcement thresholds.",
+    "resources": [
+      {
+        "title": "Production Access and Sending Limits in Amazon SES",
+        "url": "https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "dedicated-ip": {
+    "description": "Dedicated IP addresses in SES isolate your sender reputation from other AWS customers and let you separate transactional email from marketing traffic across distinct IP pools. New dedicated IPs require gradual warmup so ISPs build trust in their sending volume.",
+    "resources": [
+      {
+        "title": "Creating Configuration Sets in SES",
+        "url": "https://docs.aws.amazon.com/ses/latest/dg/creating-configuration-sets.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "rds": {
+    "description": "Amazon Relational Database Service automates provisioning, OS patching, backups, Multi-AZ failover, and read scaling for PostgreSQL, MySQL, MariaDB, Oracle, SQL Server, and Aurora. Offloading routine database administration lets engineering teams focus on schema and query optimization.",
+    "resources": [
+      {
+        "title": "What is Amazon RDS?",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "database-management": {
+    "description": "Operating RDS in production involves selecting compute and storage tiers, configuring automated point-in-time recovery, and tuning parameter groups and maintenance windows. Multi-AZ deployments provide synchronous standby replication for rapid failover during zone disruptions.",
+    "resources": [
+      {
+        "title": "What is Amazon RDS?",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "db-instances": {
+    "description": "An RDS DB instance is an isolated database environment running a chosen engine, instance class, and storage allocation inside your VPC's private subnets. Teams scale vertically by modifying the instance class or horizontally for read-heavy workloads by attaching asynchronous read replicas.",
+    "resources": [
+      {
+        "title": "Amazon RDS Instance Types",
+        "url": "https://aws.amazon.com/rds/instance-types/",
+        "kind": "official"
+      }
+    ]
+  },
+  "backup-restore": {
+    "description": "RDS automated backups combine daily snapshots with continuous transaction log archiving to S3, enabling point-in-time recovery down to the second within the retention window. Manual snapshots persist until explicitly deleted and can be copied across Regions for disaster recovery.",
+    "resources": [
+      {
+        "title": "Introduction to Backups (Amazon RDS)",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "general-purpose": {
+    "description": "General Purpose SSD (gp3 and legacy gp2) storage delivers cost-effective performance for most transactional RDS workloads. With gp3 volumes, baseline IOPS and throughput scale independently of allocated storage size without paying for extra unused capacity.",
+    "resources": [
+      {
+        "title": "Amazon RDS DB Instance Storage",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "provisioned-iops": {
+    "description": "Provisioned IOPS SSD (io1 and io2 Block Express) storage is built for I/O-intensive relational databases that require consistent sub-millisecond latency and high guaranteed IOPS. Operators explicitly provision the exact IOPS target needed to sustain heavy OLTP concurrency.",
+    "resources": [
+      {
+        "title": "Amazon RDS DB Instance Storage",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "magnetic": {
+    "description": "Magnetic storage in RDS is a legacy HDD-backed option retained only for backward compatibility with older workloads. It lacks storage autoscaling and elastic IOPS scaling, so AWS recommends General Purpose SSD (gp3) for all new deployments.",
+    "resources": [
+      {
+        "title": "Amazon RDS DB Instance Storage",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "dynamodb": {
+    "description": "Amazon DynamoDB is a fully managed, serverless key-value and document NoSQL database engineered for single-digit millisecond latency at virtually any scale. Designing tables around known access patterns rather than relational joins unlocks predictable performance.",
+    "resources": [
+      {
+        "title": "What is Amazon DynamoDB?",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "schema-query-design": {
+    "description": "DynamoDB is schemaless outside its primary key attributes, so efficient applications start by enumerating every read and write access pattern upfront. Choosing high-cardinality partition keys and well-structured sort keys avoids hot partitions and expensive full-table scans.",
+    "resources": [
+      {
+        "title": "What is Amazon DynamoDB?",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "tables-items-attributes": {
+    "description": "A DynamoDB table stores a collection of items, where each item is a uniquely identified group of typed key-value attributes up to 400 KB in size. Unlike relational tables, items in the same DynamoDB table do not need to share identical non-key attributes.",
+    "resources": [
+      {
+        "title": "What is Amazon DynamoDB?",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "primary-keys-secondary-indexes": {
+    "description": "Every DynamoDB item is uniquely addressed by either a simple partition key or a composite partition-plus-sort key. Local Secondary Indexes (LSIs) and Global Secondary Indexes (GSIs) project alternate key structures so applications can query items along additional dimensions efficiently.",
+    "resources": [
+      {
+        "title": "What is Amazon DynamoDB?",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "data-modeling": {
+    "description": "DynamoDB data modeling favors denormalization, composite sort keys, and single-table or few-table designs to retrieve related entities in a single Query call. Modeling around Query and GetItem operations rather than ad-hoc Scans keeps latency flat as data grows.",
+    "resources": [
+      {
+        "title": "What is Amazon DynamoDB?",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "operations-performance": {
+    "description": "Running DynamoDB smoothly in production requires balancing capacity modes, handling item-size and throughput quotas, capturing change events with Streams, and testing queries locally. Tuning read consistency and projection expressions directly lowers consumed capacity units.",
+    "resources": [
+      {
+        "title": "Change Data Capture for DynamoDB Streams",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "streams": {
+    "description": "DynamoDB Streams captures a time-ordered sequence of item-level inserts, updates, and deletes for 24 hours. Attaching AWS Lambda or Kinesis consumers to a stream powers event-driven search indexing, audit trails, cross-service replication, and materialized views.",
+    "resources": [
+      {
+        "title": "Change Data Capture for DynamoDB Streams",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "capacity-settings": {
+    "description": "DynamoDB supports On-Demand mode for unpredictable or spiky workloads billed per request, and Provisioned mode where you specify Read and Write Capacity Units (RCUs/WCUs) backed by Auto Scaling for predictable traffic. Switching between modes lets teams optimize cost as traffic patterns mature.",
+    "resources": [
+      {
+        "title": "Change Data Capture for DynamoDB Streams",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "limits": {
+    "description": "Key DynamoDB service quotas include a 400 KB maximum item size, 1 MB response pagination limit per Query or Scan, and per-partition throughput ceilings (1,000 WCUs and 3,000 RCUs). Designing around these boundaries—for example offloading large blobs to S3—prevents throttling and runtime errors.",
+    "resources": [
+      {
+        "title": "What is Amazon DynamoDB?",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "dynamodb-local": {
+    "description": "DynamoDB Local is a downloadable client-side emulator (available as a JAR or Docker image) that implements the DynamoDB API on a developer workstation or CI runner. It enables fast integration testing of key schemas, queries, and transactions without incurring AWS charges or network latency.",
+    "resources": [
+      {
+        "title": "Change Data Capture for DynamoDB Streams",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "elasticache-cloudfront": {
+    "description": "Caching layers dramatically reduce application latency and origin database load at both the backend data tier and the global network edge. Combining ElastiCache for sub-millisecond in-memory reads with CloudFront for edge content delivery scales web applications globally.",
+    "resources": [
+      {
+        "title": "Amazon ElastiCache Documentation",
+        "url": "https://docs.aws.amazon.com/elasticache/",
+        "kind": "docs"
+      },
+      {
+        "title": "Amazon CloudFront Documentation",
+        "url": "https://docs.aws.amazon.com/cloudfront/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "elasticache": {
+    "description": "Amazon ElastiCache provides managed, in-memory Valkey, Redis OSS, and Memcached clusters or serverless caches inside your VPC. Applications use ElastiCache for session stores, leaderboards, rate limiters, and cache-aside query acceleration in front of relational or NoSQL databases.",
+    "resources": [
+      {
+        "title": "Amazon ElastiCache Documentation",
+        "url": "https://docs.aws.amazon.com/elasticache/",
+        "kind": "docs"
+      },
+      {
+        "title": "Amazon ElastiCache Resources",
+        "url": "https://aws.amazon.com/elasticache/resources/",
+        "kind": "official"
+      }
+    ]
+  },
+  "quotas": {
+    "description": "ElastiCache enforces regional quotas on node counts, clusters, parameter groups, snapshots, and memory per node type, alongside engine limits such as maximum client connections. Planning memory headroom and eviction policies prevents out-of-memory errors and unexpected cache thrashing.",
+    "resources": [
+      {
+        "title": "Amazon ElastiCache Documentation",
+        "url": "https://docs.aws.amazon.com/elasticache/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "cloudfront": {
+    "description": "Amazon CloudFront is a global content delivery network that caches static assets, media streams, and dynamic API responses across hundreds of edge locations. Integrating CloudFront with Origin Access Control, ACM TLS certificates, and AWS WAF secures and accelerates S3 and ALB origins.",
+    "resources": [
+      {
+        "title": "Amazon CloudFront Documentation",
+        "url": "https://docs.aws.amazon.com/cloudfront/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "distributions": {
+    "description": "A CloudFront distribution maps one or more origins (such as S3 buckets or ALBs) to path-based cache behaviors, TLS settings, custom domain aliases, and geographic restrictions. Cache policies control which headers, cookies, and query strings form the cache key to maximize cache hit ratios.",
+    "resources": [
+      {
+        "title": "Configure Distributions (Amazon CloudFront)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-working-with.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "invalidations": {
+    "description": "CloudFront invalidations purge cached objects from edge locations before their TTL expires so users receive updated content immediately. For frequent deployments, content-hashed filenames (versioned object URLs) avoid invalidation latency and per-path charges.",
+    "resources": [
+      {
+        "title": "Configure Distributions (Amazon CloudFront)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-working-with.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ecs-ecr": {
+    "description": "Amazon Elastic Container Service (ECS) orchestrates Docker containers natively with AWS IAM, VPC networking, and load balancers, while Amazon Elastic Container Registry (ECR) stores and scans private container images. Together they offer a streamlined path to running production containers without managing Kubernetes control planes.",
+    "resources": [
+      {
+        "title": "What is Amazon ECS?",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+        "kind": "docs"
+      },
+      {
+        "title": "What is Amazon ECR?",
+        "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ecs-architecture": {
+    "description": "ECS organizes containerized workloads into clusters, declarative task definitions, running tasks, and long-lived services integrated with Application Load Balancers and CloudWatch. Separating the task execution role from the application task role enforces least-privilege access per container.",
+    "resources": [
+      {
+        "title": "What is Amazon ECS?",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "clusters-ecs-container-agents": {
+    "description": "An ECS cluster is a logical grouping of tasks and services backed by Fargate serverless capacity, EC2 container instances, or both. When using the EC2 launch type, the open-source ECS container agent runs on each host to register capacity and report task health to the ECS control plane.",
+    "resources": [
+      {
+        "title": "What is Amazon ECS?",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "tasks": {
+    "description": "An ECS task is a running instantiation of a task definition, which specifies container images, CPU and memory limits, port mappings, log drivers, and IAM roles. Standalone tasks suit one-off batch jobs or migrations, while tasks managed by a service stay continuously available.",
+    "resources": [
+      {
+        "title": "What is Amazon ECS?",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "services": {
+    "description": "An ECS service maintains a target number of healthy task replicas across Availability Zones, registers them with load balancer target groups, and orchestrates rolling or blue/green deployments. Service Auto Scaling adjusts task counts dynamically based on CPU, memory, or ALB request metrics.",
+    "resources": [
+      {
+        "title": "What is Amazon ECS?",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "container-registries-fargate": {
+    "description": "Choosing how container images are stored and where compute runs determines operational overhead in ECS. Pairing ECR image repositories with AWS Fargate removes EC2 patching and cluster bin-packing, whereas EC2 capacity providers give fine-grained control over GPU or custom host configurations.",
+    "resources": [
+      {
+        "title": "What is Amazon ECR?",
+        "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "launch-config-autoscaling-groups": {
+    "description": "For ECS clusters using the EC2 launch type, capacity providers link the cluster to an Auto Scaling group backed by a launch template running an ECS-optimized AMI. ECS automatically scales the underlying EC2 fleet out when pending tasks lack CPU or memory and scales in when hosts become idle.",
+    "resources": [
+      {
+        "title": "Create a Launch Template for an Auto Scaling Group",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-launch-template.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "fargate": {
+    "description": "AWS Fargate is a serverless compute engine for ECS and EKS that provisions isolated microVM capacity sized to each task or pod's CPU and memory request. Teams pay strictly for running container resources without patching AMIs or managing EC2 cluster utilization.",
+    "resources": [
+      {
+        "title": "What is Amazon ECS?",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ecr": {
+    "description": "Amazon Elastic Container Registry is a managed OCI-compliant registry supporting private and public repositories, image immutability tags, lifecycle cleanup rules, and automated vulnerability scanning via Amazon Inspector. IAM policies and VPC endpoints allow ECS, EKS, and Lambda to pull images privately.",
+    "resources": [
+      {
+        "title": "What is Amazon ECR?",
+        "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Amazon ECR Documentation",
+        "url": "https://docs.aws.amazon.com/ecr/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "eks": {
+    "description": "Amazon Elastic Kubernetes Service runs upstream-conformant Kubernetes on AWS with a managed, multi-AZ control plane and native integrations for IAM, VPC CNI networking, and Elastic Load Balancing. Organizations adopt EKS when they need portable Kubernetes APIs and ecosystem tooling.",
+    "resources": [
+      {
+        "title": "What is Amazon EKS?",
+        "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "managed-kubernetes": {
+    "description": "With managed Kubernetes on EKS, AWS operates etcd persistence, API server availability, and control-plane security patching across Availability Zones. Platform teams still manage worker node upgrades, cluster add-ons, RBAC, and pod-level resource governance.",
+    "resources": [
+      {
+        "title": "What is Amazon EKS?",
+        "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "control-plane-node-groups": {
+    "description": "EKS separates the AWS-managed Kubernetes control plane from data-plane compute supplied by Managed Node Groups, self-managed EC2 nodes, Karpenter, or EKS Auto Mode. Node groups automate EC2 provisioning, graceful draining, and rolling AMI updates across subnets.",
+    "resources": [
+      {
+        "title": "What is Amazon EKS?",
+        "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "fargate-on-eks": {
+    "description": "EKS Fargate profiles match Kubernetes pods by namespace and label selectors to run them on serverless, single-tenant Fargate compute instead of EC2 worker nodes. This eliminates node management for stateless microservices, though DaemonSets and privileged containers still require EC2 nodes.",
+    "resources": [
+      {
+        "title": "What is Amazon EKS?",
+        "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "related-tracks": {
+    "description": "Production AWS work intersects deeply with container orchestration and infrastructure automation disciplines. Expanding into Kubernetes and DevOps practices complements cloud service fluency with CI/CD pipelines, Infrastructure as Code, and observability.",
+    "resources": [
+      {
+        "title": "AWS CDK Developer Guide",
+        "url": "https://docs.aws.amazon.com/cdk/v2/guide/home.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "kubernetes-roadmap": {
+    "description": "Deepening Kubernetes mastery beyond EKS covers pod scheduling, Deployments, Ingress, Helm charts, network policies, and GitOps controllers. Strong upstream Kubernetes fundamentals make troubleshooting EKS clusters and designing portable workloads straightforward.",
+    "resources": [
+      {
+        "title": "What is Amazon EKS?",
+        "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "devops-roadmap": {
+    "description": "DevOps practices on AWS pair Infrastructure as Code tools like CloudFormation and AWS CDK with automated CI/CD pipelines, telemetry, and resilience testing. Automating environment provisioning and deployments eliminates configuration drift across accounts.",
+    "resources": [
+      {
+        "title": "What is AWS CloudFormation?",
+        "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+        "kind": "docs"
+      },
+      {
+        "title": "AWS CDK Developer Guide",
+        "url": "https://docs.aws.amazon.com/cdk/v2/guide/home.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "lambda": {
+    "description": "AWS Lambda executes event-driven code in ephemeral, automatically scaled compute environments billed per request and millisecond of duration. Developers upload ZIP packages or container images without provisioning servers, patching operating systems, or paying for idle capacity.",
+    "resources": [
+      {
+        "title": "What is AWS Lambda?",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "function-development": {
+    "description": "Authoring reliable Lambda functions involves writing stateless handlers, initializing SDK clients outside the handler for warm reuse, packaging shared dependencies cleanly, and promoting immutable versions through aliases.",
+    "resources": [
+      {
+        "title": "AWS Lambda Best Practices",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "creating-invoking-functions": {
+    "description": "Lambda functions are invoked synchronously (returning responses directly, as with API Gateway), asynchronously (queuing retries and dead-letter destinations, as with S3 or SNS), or via event source mappings that poll streams and queues like SQS, Kinesis, and DynamoDB Streams.",
+    "resources": [
+      {
+        "title": "What is AWS Lambda?",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "layers": {
+    "description": "Lambda layers package shared libraries, binaries, or configuration into versioned ZIP archives mounted under /opt at runtime across up to five layers per function. Layers keep individual deployment packages small and let platform teams distribute common SDKs or observability agents centrally.",
+    "resources": [
+      {
+        "title": "Managing Lambda Dependencies with Layers",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "custom-runtimes": {
+    "description": "When a workload uses a language or version not natively managed by AWS, a custom runtime implements the Lambda Runtime HTTP API inside a bootstrap executable packaged in a layer, ZIP archive, or container image. This supports Rust, C++, Go, or specialized runtime builds on Lambda.",
+    "resources": [
+      {
+        "title": "Managing Lambda Dependencies with Layers",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "versioning-aliases": {
+    "description": "Publishing a Lambda version freezes its code and configuration into an immutable numbered snapshot, while an alias provides a mutable pointer (such as prod or staging) to a specific version. Weighted aliases split traffic between two versions for safe canary rollouts and instant rollbacks.",
+    "resources": [
+      {
+        "title": "AWS Lambda Best Practices",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "event-triggers-edge-execution": {
+    "description": "Serverless architectures connect Lambda functions to HTTP APIs, scheduled event buses, and CDN edge hooks to run compute wherever events originate. Understanding invocation latency, concurrency ceilings, and execution timeouts ensures event pipelines remain resilient under bursts.",
+    "resources": [
+      {
+        "title": "What is AWS Lambda?",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "event-bridge-scheduled-execution": {
+    "description": "Amazon EventBridge routes real-time events from AWS services, SaaS partners, and custom apps using declarative content-filtering rules, while EventBridge Scheduler triggers one-time or recurring cron and rate expressions at scale. Both invoke Lambda targets cleanly without maintaining cron servers.",
+    "resources": [
+      {
+        "title": "Amazon EventBridge Documentation",
+        "url": "https://docs.aws.amazon.com/eventbridge/",
+        "kind": "docs"
+      },
+      {
+        "title": "Amazon EventBridge Overview",
+        "url": "https://aws.amazon.com/documentation-overview/eventbridge/",
+        "kind": "official"
+      }
+    ]
+  },
+  "cold-start-and-limitations": {
+    "description": "A Lambda cold start occurs when AWS provisions a new execution environment and runs initialization code before invoking the handler, adding tail latency especially for large runtimes. Managing package size, memory allocation, Provisioned Concurrency, and the 15-minute execution timeout prevents performance surprises.",
+    "resources": [
+      {
+        "title": "AWS Lambda Best Practices",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "api-gateway": {
+    "description": "Amazon API Gateway is a fully managed front door for publishing REST, HTTP, and WebSocket APIs backed by Lambda functions, ECS services, or private VPC integrations. It handles request throttling, JWT/IAM authorization, caching, custom domains, and usage plans at scale.",
+    "resources": [
+      {
+        "title": "Amazon API Gateway Documentation",
+        "url": "https://docs.aws.amazon.com/apigateway/",
+        "kind": "docs"
+      },
+      {
+        "title": "Amazon API Gateway Overview",
+        "url": "https://aws.amazon.com/documentation-overview/api-gateway/",
+        "kind": "official"
+      }
+    ]
+  },
+  "lambda-edge": {
+    "description": "Lambda@Edge runs Node.js or Python functions at CloudFront edge locations in response to viewer or origin request and response events. Teams use it for A/B routing, header manipulation, authentication checks, and dynamic origin selection close to end users.",
+    "resources": [
+      {
+        "title": "Customize at the Edge with Lambda@Edge",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-at-the-edge.html",
+        "kind": "docs"
+      }
+    ]
+  }
+}

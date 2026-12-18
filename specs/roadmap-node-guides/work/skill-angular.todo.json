@@ -1,0 +1,906 @@
+{
+  "roadmapId": "skill-angular",
+  "roadmapTitle": "Angular",
+  "nodes": [
+    {
+      "id": "introduction-to-angular",
+      "title": "Introduction to Angular",
+      "section": ""
+    },
+    {
+      "id": "prerequisites",
+      "title": "Prerequisites",
+      "section": "Introduction to Angular"
+    },
+    {
+      "id": "javascript-roadmap",
+      "title": "JavaScript Roadmap",
+      "section": "Introduction to Angular"
+    },
+    {
+      "id": "typescript-basics",
+      "title": "TypeScript Basics",
+      "section": "Introduction to Angular"
+    },
+    {
+      "id": "getting-started",
+      "title": "Getting Started",
+      "section": "Introduction to Angular"
+    },
+    {
+      "id": "angular-and-history",
+      "title": "Angular and History",
+      "section": "Introduction to Angular"
+    },
+    {
+      "id": "angular-architecture",
+      "title": "Angular Architecture",
+      "section": "Introduction to Angular"
+    },
+    {
+      "id": "setting-up-a-new-project",
+      "title": "Setting up a New Project",
+      "section": "Introduction to Angular"
+    },
+    {
+      "id": "components",
+      "title": "Components",
+      "section": ""
+    },
+    {
+      "id": "component-anatomy",
+      "title": "Component Anatomy",
+      "section": "Components"
+    },
+    {
+      "id": "creating-components",
+      "title": "Creating Components",
+      "section": "Components"
+    },
+    {
+      "id": "metadata",
+      "title": "Metadata",
+      "section": "Components"
+    },
+    {
+      "id": "selector",
+      "title": "Selector",
+      "section": "Components"
+    },
+    {
+      "id": "template",
+      "title": "Template",
+      "section": "Components"
+    },
+    {
+      "id": "styles",
+      "title": "Styles",
+      "section": "Components"
+    },
+    {
+      "id": "standalone",
+      "title": "Standalone",
+      "section": "Components"
+    },
+    {
+      "id": "imports",
+      "title": "Imports",
+      "section": "Components"
+    },
+    {
+      "id": "provider",
+      "title": "Provider",
+      "section": "Components"
+    },
+    {
+      "id": "viewprovider",
+      "title": "viewProvider",
+      "section": "Components"
+    },
+    {
+      "id": "encapsulation",
+      "title": "Encapsulation",
+      "section": "Components"
+    },
+    {
+      "id": "changedetection",
+      "title": "changeDetection",
+      "section": "Components"
+    },
+    {
+      "id": "communication-lifecycle",
+      "title": "Communication & Lifecycle",
+      "section": "Components"
+    },
+    {
+      "id": "parent-child-interaction",
+      "title": "Parent-Child Interaction",
+      "section": "Components"
+    },
+    {
+      "id": "viewchild",
+      "title": "ViewChild",
+      "section": "Components"
+    },
+    {
+      "id": "contentchild",
+      "title": "ContentChild",
+      "section": "Components"
+    },
+    {
+      "id": "component-lifecycle",
+      "title": "Component Lifecycle",
+      "section": "Components"
+    },
+    {
+      "id": "dynamic-components",
+      "title": "Dynamic Components",
+      "section": "Components"
+    },
+    {
+      "id": "modules",
+      "title": "Modules",
+      "section": ""
+    },
+    {
+      "id": "ngmodules-legacy-interop",
+      "title": "NgModules (Legacy & Interop)",
+      "section": "Modules"
+    },
+    {
+      "id": "module-architecture",
+      "title": "Module Architecture",
+      "section": "Modules"
+    },
+    {
+      "id": "creating-modules",
+      "title": "Creating Modules",
+      "section": "Modules"
+    },
+    {
+      "id": "feature-modules",
+      "title": "Feature Modules",
+      "section": "Modules"
+    },
+    {
+      "id": "lazy-loading-modules",
+      "title": "Lazy Loading Modules",
+      "section": "Modules"
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependencies",
+      "section": "Modules"
+    },
+    {
+      "id": "templates-data-binding",
+      "title": "Templates & Data Binding",
+      "section": "Templates & Navigation"
+    },
+    {
+      "id": "understand-binding",
+      "title": "Understand Binding",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "interpolation",
+      "title": "Interpolation",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "template-statements",
+      "title": "Template Statements",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "data-binding",
+      "title": "Data Binding",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "property-binding",
+      "title": "Property Binding",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "attribute-binding",
+      "title": "Attribute Binding",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "event-binding",
+      "title": "Event Binding",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "two-way-binding",
+      "title": "Two-way Binding",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "template-syntax-control-flow",
+      "title": "Template Syntax & Control Flow",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "control-flow",
+      "title": "Control Flow",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "if",
+      "title": "@if",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "else",
+      "title": "@else",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "else-if",
+      "title": "@else if",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "switch",
+      "title": "@switch",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "case",
+      "title": "@case",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "default",
+      "title": "@default",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "for",
+      "title": "@for",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "defer",
+      "title": "@defer",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "let",
+      "title": "@let",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "template-ref-vars",
+      "title": "Template Ref Vars",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "input-output",
+      "title": "@Input & @Output",
+      "section": "Templates & Data Binding"
+    },
+    {
+      "id": "pipes-directives",
+      "title": "Pipes & Directives",
+      "section": "Templates & Navigation"
+    },
+    {
+      "id": "pipes",
+      "title": "Pipes",
+      "section": "Pipes & Directives"
+    },
+    {
+      "id": "common-pipes",
+      "title": "Common Pipes",
+      "section": "Pipes & Directives"
+    },
+    {
+      "id": "custom-pipes",
+      "title": "Custom Pipes",
+      "section": "Pipes & Directives"
+    },
+    {
+      "id": "pipes-precedence",
+      "title": "Pipes Precedence",
+      "section": "Pipes & Directives"
+    },
+    {
+      "id": "change-detection",
+      "title": "Change Detection",
+      "section": "Pipes & Directives"
+    },
+    {
+      "id": "directives",
+      "title": "Directives",
+      "section": "Pipes & Directives"
+    },
+    {
+      "id": "structural-directives",
+      "title": "Structural Directives",
+      "section": "Pipes & Directives"
+    },
+    {
+      "id": "attribute-directives",
+      "title": "Attribute Directives",
+      "section": "Pipes & Directives"
+    },
+    {
+      "id": "custom-directives",
+      "title": "Custom Directives",
+      "section": "Pipes & Directives"
+    },
+    {
+      "id": "routing",
+      "title": "Routing",
+      "section": "Templates & Navigation"
+    },
+    {
+      "id": "navigation-guards",
+      "title": "Navigation & Guards",
+      "section": "Routing"
+    },
+    {
+      "id": "configuration",
+      "title": "Configuration",
+      "section": "Routing"
+    },
+    {
+      "id": "router-links",
+      "title": "Router Links",
+      "section": "Routing"
+    },
+    {
+      "id": "router-outlets",
+      "title": "Router Outlets",
+      "section": "Routing"
+    },
+    {
+      "id": "router-events",
+      "title": "Router Events",
+      "section": "Routing"
+    },
+    {
+      "id": "lazy-loading",
+      "title": "Lazy Loading",
+      "section": "Routing"
+    },
+    {
+      "id": "guards",
+      "title": "Guards",
+      "section": "Routing"
+    },
+    {
+      "id": "services-remote-data",
+      "title": "Services & Remote Data",
+      "section": "Data Architecture & State"
+    },
+    {
+      "id": "dependency-injection",
+      "title": "Dependency Injection",
+      "section": "Services & Remote Data"
+    },
+    {
+      "id": "http-client",
+      "title": "HTTP Client",
+      "section": "Services & Remote Data"
+    },
+    {
+      "id": "setting-up-the-client",
+      "title": "Setting Up the Client",
+      "section": "Services & Remote Data"
+    },
+    {
+      "id": "making-requests",
+      "title": "Making Requests",
+      "section": "Services & Remote Data"
+    },
+    {
+      "id": "writing-interceptors",
+      "title": "Writing Interceptors",
+      "section": "Services & Remote Data"
+    },
+    {
+      "id": "forms",
+      "title": "Forms",
+      "section": "Data Architecture & State"
+    },
+    {
+      "id": "form-models",
+      "title": "Form Models",
+      "section": "Forms"
+    },
+    {
+      "id": "reactive-forms",
+      "title": "Reactive Forms",
+      "section": "Forms"
+    },
+    {
+      "id": "typed-forms",
+      "title": "Typed Forms",
+      "section": "Forms"
+    },
+    {
+      "id": "template-driven-forms",
+      "title": "Template-driven Forms",
+      "section": "Forms"
+    },
+    {
+      "id": "dynamic-forms",
+      "title": "Dynamic Forms",
+      "section": "Forms"
+    },
+    {
+      "id": "validation-custom-controls",
+      "title": "Validation & Custom Controls",
+      "section": "Forms"
+    },
+    {
+      "id": "custom-validators",
+      "title": "Custom Validators",
+      "section": "Forms"
+    },
+    {
+      "id": "control-value-accessor",
+      "title": "Control Value Accessor",
+      "section": "Forms"
+    },
+    {
+      "id": "reactivity-rxjs-signals",
+      "title": "Reactivity: RxJS & Signals",
+      "section": "Data Architecture & State"
+    },
+    {
+      "id": "signals",
+      "title": "Signals",
+      "section": "Reactivity: RxJS & Signals"
+    },
+    {
+      "id": "inputs-as-signals",
+      "title": "Inputs as Signals",
+      "section": "Reactivity: RxJS & Signals"
+    },
+    {
+      "id": "queries-as-signals",
+      "title": "Queries as Signals",
+      "section": "Reactivity: RxJS & Signals"
+    },
+    {
+      "id": "model-inputs",
+      "title": "Model Inputs",
+      "section": "Reactivity: RxJS & Signals"
+    },
+    {
+      "id": "rxjs-interop",
+      "title": "RxJS Interop",
+      "section": "Reactivity: RxJS & Signals"
+    },
+    {
+      "id": "rxjs-basics",
+      "title": "RxJS Basics",
+      "section": "Reactivity: RxJS & Signals"
+    },
+    {
+      "id": "observable-pattern",
+      "title": "Observable Pattern",
+      "section": "Reactivity: RxJS & Signals"
+    },
+    {
+      "id": "observable-lifecycle",
+      "title": "Observable Lifecycle",
+      "section": "Reactivity: RxJS & Signals"
+    },
+    {
+      "id": "rxjs-vs-promises",
+      "title": "RxJS vs Promises",
+      "section": "Reactivity: RxJS & Signals"
+    },
+    {
+      "id": "operators",
+      "title": "Operators",
+      "section": "Reactivity: RxJS & Signals"
+    },
+    {
+      "id": "filtering",
+      "title": "Filtering",
+      "section": "Reactivity: RxJS & Signals"
+    },
+    {
+      "id": "rate-limiting",
+      "title": "Rate Limiting",
+      "section": "Reactivity: RxJS & Signals"
+    },
+    {
+      "id": "transformation",
+      "title": "Transformation",
+      "section": "Reactivity: RxJS & Signals"
+    },
+    {
+      "id": "combination",
+      "title": "Combination",
+      "section": "Reactivity: RxJS & Signals"
+    },
+    {
+      "id": "state-management-zones",
+      "title": "State Management & Zones",
+      "section": "Data Architecture & State"
+    },
+    {
+      "id": "state-management",
+      "title": "State Management",
+      "section": "State Management & Zones"
+    },
+    {
+      "id": "ngrx",
+      "title": "NgRx",
+      "section": "State Management & Zones"
+    },
+    {
+      "id": "ngxs",
+      "title": "NGXS",
+      "section": "State Management & Zones"
+    },
+    {
+      "id": "zones-change-detection",
+      "title": "Zones & Change Detection",
+      "section": "State Management & Zones"
+    },
+    {
+      "id": "zoneless-applications",
+      "title": "Zoneless Applications",
+      "section": "State Management & Zones"
+    },
+    {
+      "id": "developer-tools",
+      "title": "Developer Tools",
+      "section": "Tooling & Rendering"
+    },
+    {
+      "id": "cli-build-tooling",
+      "title": "CLI & Build Tooling",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "angular-cli",
+      "title": "Angular CLI",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "local-setup",
+      "title": "Local Setup",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "deployment",
+      "title": "Deployment",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "schematics",
+      "title": "Schematics",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "build-environments",
+      "title": "Build Environments",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "cli-builders",
+      "title": "CLI Builders",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "aot-compilation",
+      "title": "AoT Compilation",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "devtools-libraries",
+      "title": "DevTools & Libraries",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "devtools",
+      "title": "DevTools",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "language-service",
+      "title": "Language Service",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "libraries",
+      "title": "Libraries",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "using-libraries",
+      "title": "Using Libraries",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "creating-libraries",
+      "title": "Creating Libraries",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "ssr-ssg",
+      "title": "SSR & SSG",
+      "section": "Tooling & Rendering"
+    },
+    {
+      "id": "rendering-modes",
+      "title": "Rendering Modes",
+      "section": "SSR & SSG"
+    },
+    {
+      "id": "ssr",
+      "title": "SSR",
+      "section": "SSR & SSG"
+    },
+    {
+      "id": "ssg",
+      "title": "SSG",
+      "section": "SSR & SSG"
+    },
+    {
+      "id": "full-stack-angular",
+      "title": "Full-Stack Angular",
+      "section": "SSR & SSG"
+    },
+    {
+      "id": "analogjs",
+      "title": "AnalogJS",
+      "section": "SSR & SSG"
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "section": "Security, Quality & Performance"
+    },
+    {
+      "id": "cross-site-scripting-xss",
+      "title": "Cross-Site Scripting (XSS)",
+      "section": "Security"
+    },
+    {
+      "id": "cross-site-scripting",
+      "title": "Cross-site Scripting",
+      "section": "Security"
+    },
+    {
+      "id": "sanitization",
+      "title": "Sanitization",
+      "section": "Security"
+    },
+    {
+      "id": "trusting-safe-values",
+      "title": "Trusting Safe Values",
+      "section": "Security"
+    },
+    {
+      "id": "enforce-trusted-types",
+      "title": "Enforce Trusted Types",
+      "section": "Security"
+    },
+    {
+      "id": "network-vulnerabilities",
+      "title": "Network Vulnerabilities",
+      "section": "Security"
+    },
+    {
+      "id": "http-vulnerabilities",
+      "title": "HTTP Vulnerabilities",
+      "section": "Security"
+    },
+    {
+      "id": "cross-site-request-forgery",
+      "title": "Cross-site Request Forgery",
+      "section": "Security"
+    },
+    {
+      "id": "httpclient-csrf",
+      "title": "HttpClient CSRF",
+      "section": "Security"
+    },
+    {
+      "id": "xsrf-protection",
+      "title": "XSRF protection",
+      "section": "Security"
+    },
+    {
+      "id": "cross-site-script-inclusion",
+      "title": "Cross-site Script Inclusion",
+      "section": "Security"
+    },
+    {
+      "id": "accessibility",
+      "title": "Accessibility",
+      "section": "Security, Quality & Performance"
+    },
+    {
+      "id": "accessibility-a11y",
+      "title": "Accessibility (a11y)",
+      "section": "Accessibility"
+    },
+    {
+      "id": "attributes",
+      "title": "Attributes",
+      "section": "Accessibility"
+    },
+    {
+      "id": "ui-components",
+      "title": "UI Components",
+      "section": "Accessibility"
+    },
+    {
+      "id": "containers",
+      "title": "Containers",
+      "section": "Accessibility"
+    },
+    {
+      "id": "link-identification",
+      "title": "Link Identification",
+      "section": "Accessibility"
+    },
+    {
+      "id": "performance",
+      "title": "Performance",
+      "section": "Security, Quality & Performance"
+    },
+    {
+      "id": "performance-optimizations",
+      "title": "Performance Optimizations",
+      "section": "Performance"
+    },
+    {
+      "id": "deferrable-views",
+      "title": "Deferrable Views",
+      "section": "Performance"
+    },
+    {
+      "id": "image-optimization",
+      "title": "Image Optimization",
+      "section": "Performance"
+    },
+    {
+      "id": "zone-pollution",
+      "title": "Zone Pollution",
+      "section": "Performance"
+    },
+    {
+      "id": "slow-computations",
+      "title": "Slow Computations",
+      "section": "Performance"
+    },
+    {
+      "id": "hydration",
+      "title": "Hydration",
+      "section": "Performance"
+    },
+    {
+      "id": "testing",
+      "title": "Testing",
+      "section": "Security, Quality & Performance"
+    },
+    {
+      "id": "unit-integration-testing",
+      "title": "Unit & Integration Testing",
+      "section": "Testing"
+    },
+    {
+      "id": "testing-services",
+      "title": "Testing Services",
+      "section": "Testing"
+    },
+    {
+      "id": "testing-pipes",
+      "title": "Testing Pipes",
+      "section": "Testing"
+    },
+    {
+      "id": "testing-requests",
+      "title": "Testing Requests",
+      "section": "Testing"
+    },
+    {
+      "id": "testing-directives",
+      "title": "Testing Directives",
+      "section": "Testing"
+    },
+    {
+      "id": "services-with-dependencies",
+      "title": "Services with Dependencies",
+      "section": "Testing"
+    },
+    {
+      "id": "component-e2e-testing",
+      "title": "Component & E2E Testing",
+      "section": "Testing"
+    },
+    {
+      "id": "component-bindings",
+      "title": "Component Bindings",
+      "section": "Testing"
+    },
+    {
+      "id": "component-templates",
+      "title": "Component Templates",
+      "section": "Testing"
+    },
+    {
+      "id": "debugging-tests",
+      "title": "Debugging Tests",
+      "section": "Testing"
+    },
+    {
+      "id": "code-coverage",
+      "title": "Code Coverage",
+      "section": "Testing"
+    },
+    {
+      "id": "end-to-end-testing",
+      "title": "End-to-End Testing",
+      "section": "Testing"
+    },
+    {
+      "id": "internationalization-animation",
+      "title": "Internationalization & Animation",
+      "section": "Security, Quality & Performance"
+    },
+    {
+      "id": "internationalization-i18n",
+      "title": "Internationalization (i18n)",
+      "section": "Internationalization & Animation"
+    },
+    {
+      "id": "localize-package",
+      "title": "Localize Package",
+      "section": "Internationalization & Animation"
+    },
+    {
+      "id": "locales-by-id",
+      "title": "Locales by ID",
+      "section": "Internationalization & Animation"
+    },
+    {
+      "id": "translation-files",
+      "title": "Translation Files",
+      "section": "Internationalization & Animation"
+    },
+    {
+      "id": "multiple-locales",
+      "title": "Multiple Locales",
+      "section": "Internationalization & Animation"
+    },
+    {
+      "id": "animations",
+      "title": "Animations",
+      "section": "Internationalization & Animation"
+    },
+    {
+      "id": "transitions-triggers",
+      "title": "Transitions & Triggers",
+      "section": "Internationalization & Animation"
+    },
+    {
+      "id": "complex-sequences",
+      "title": "Complex Sequences",
+      "section": "Internationalization & Animation"
+    },
+    {
+      "id": "reusable-animations",
+      "title": "Reusable Animations",
+      "section": "Internationalization & Animation"
+    },
+    {
+      "id": "route-transitions",
+      "title": "Route Transitions",
+      "section": "Internationalization & Animation"
+    }
+  ]
+}

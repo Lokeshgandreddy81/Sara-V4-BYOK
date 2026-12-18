@@ -1,0 +1,381 @@
+{
+  "roadmapId": "skill-prompt-engineering",
+  "roadmapTitle": "Prompt Engineering",
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": "Phase 1 — Introduction"
+    },
+    {
+      "id": "common-terminology",
+      "title": "Common Terminology",
+      "section": "Introduction"
+    },
+    {
+      "id": "llm",
+      "title": "LLM",
+      "section": "Introduction"
+    },
+    {
+      "id": "tokens",
+      "title": "Tokens",
+      "section": "Introduction"
+    },
+    {
+      "id": "context-window",
+      "title": "Context Window",
+      "section": "Introduction"
+    },
+    {
+      "id": "hallucination",
+      "title": "Hallucination",
+      "section": "Introduction"
+    },
+    {
+      "id": "agents",
+      "title": "Agents",
+      "section": "Introduction"
+    },
+    {
+      "id": "related-roadmaps",
+      "title": "Related Roadmaps",
+      "section": "Introduction"
+    },
+    {
+      "id": "llms-and-how-they-work",
+      "title": "LLMs and how they work?",
+      "section": "Introduction"
+    },
+    {
+      "id": "what-is-a-prompt",
+      "title": "What is a Prompt?",
+      "section": "Introduction"
+    },
+    {
+      "id": "what-is-prompt-engineering",
+      "title": "What is Prompt Engineering?",
+      "section": "Introduction"
+    },
+    {
+      "id": "models-offered-by",
+      "title": "Models offered by ____",
+      "section": "Introduction"
+    },
+    {
+      "id": "openai",
+      "title": "OpenAI",
+      "section": "Introduction"
+    },
+    {
+      "id": "google",
+      "title": "Google",
+      "section": "Introduction"
+    },
+    {
+      "id": "anthropic",
+      "title": "Anthropic",
+      "section": "Introduction"
+    },
+    {
+      "id": "meta",
+      "title": "Meta",
+      "section": "Introduction"
+    },
+    {
+      "id": "llm-configuration",
+      "title": "LLM Configuration",
+      "section": "Introduction"
+    },
+    {
+      "id": "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps",
+      "title": "Find the detailed version of this roadmap along with other similar roadmaps",
+      "section": "Introduction"
+    },
+    {
+      "id": "prompt-injection",
+      "title": "Prompt Injection",
+      "section": "LLM Configuration"
+    },
+    {
+      "id": "model-weights-parameters",
+      "title": "Model Weights / Parameters",
+      "section": "LLM Configuration"
+    },
+    {
+      "id": "fine-tuning-vs-prompt-engg",
+      "title": "Fine-Tuning vs Prompt Engg.",
+      "section": "LLM Configuration"
+    },
+    {
+      "id": "xai",
+      "title": "xAI",
+      "section": "LLM Configuration"
+    },
+    {
+      "id": "temperature",
+      "title": "Temperature",
+      "section": "LLM Configuration"
+    },
+    {
+      "id": "sampling-parameters",
+      "title": "Sampling Parameters",
+      "section": "LLM Configuration"
+    },
+    {
+      "id": "ai-vs-agi",
+      "title": "AI vs AGI",
+      "section": "Sampling Parameters"
+    },
+    {
+      "id": "rag",
+      "title": "RAG",
+      "section": "Sampling Parameters"
+    },
+    {
+      "id": "top-k",
+      "title": "Top-K",
+      "section": "Sampling Parameters"
+    },
+    {
+      "id": "top-p",
+      "title": "Top-P",
+      "section": "Sampling Parameters"
+    },
+    {
+      "id": "max-tokens",
+      "title": "Max Tokens",
+      "section": "Sampling Parameters"
+    },
+    {
+      "id": "output-control",
+      "title": "Output Control",
+      "section": "Phase 2 — Output Control"
+    },
+    {
+      "id": "prompting-techniques",
+      "title": "Prompting Techniques",
+      "section": "Output Control"
+    },
+    {
+      "id": "stop-sequences",
+      "title": "Stop Sequences",
+      "section": "Output Control"
+    },
+    {
+      "id": "structured-outputs",
+      "title": "Structured Outputs",
+      "section": "Phase 2 — Output Control"
+    },
+    {
+      "id": "step-back-prompting",
+      "title": "Step-back Prompting",
+      "section": "Structured Outputs"
+    },
+    {
+      "id": "zero-shot-prompting",
+      "title": "Zero-Shot Prompting",
+      "section": "Structured Outputs"
+    },
+    {
+      "id": "frequency-penalty",
+      "title": "Frequency Penalty",
+      "section": "Structured Outputs"
+    },
+    {
+      "id": "presence-penalty",
+      "title": "Presence Penalty",
+      "section": "Structured Outputs"
+    },
+    {
+      "id": "repetition-penalties",
+      "title": "Repetition Penalties",
+      "section": "Phase 2 — Output Control"
+    },
+    {
+      "id": "automatic-prompt-engineering",
+      "title": "Automatic Prompt Engineering",
+      "section": "Phase 3 — Automatic Prompt Engineering"
+    },
+    {
+      "id": "chain-of-thought-cot-prompting",
+      "title": "Chain of Thought (CoT) Prompting",
+      "section": "Automatic Prompt Engineering"
+    },
+    {
+      "id": "one-shot-few-shot-prompting",
+      "title": "One-Shot / Few-Shot Prompting",
+      "section": "Automatic Prompt Engineering"
+    },
+    {
+      "id": "self-consistency-prompting",
+      "title": "Self-Consistency Prompting",
+      "section": "Automatic Prompt Engineering"
+    },
+    {
+      "id": "system-role-contextual",
+      "title": "System / Role / Contextual",
+      "section": "Automatic Prompt Engineering"
+    },
+    {
+      "id": "system-prompting",
+      "title": "System Prompting",
+      "section": "Automatic Prompt Engineering"
+    },
+    {
+      "id": "tree-of-thoughts-tot-prompting",
+      "title": "Tree of Thoughts (ToT) Prompting",
+      "section": "Automatic Prompt Engineering"
+    },
+    {
+      "id": "role-prompting",
+      "title": "Role Prompting",
+      "section": "Automatic Prompt Engineering"
+    },
+    {
+      "id": "react-prompting",
+      "title": "ReAct Prompting",
+      "section": "Automatic Prompt Engineering"
+    },
+    {
+      "id": "contextual-prompting",
+      "title": "Contextual Prompting",
+      "section": "Automatic Prompt Engineering"
+    },
+    {
+      "id": "prompt-tuning",
+      "title": "Prompt Tuning",
+      "section": "Automatic Prompt Engineering"
+    },
+    {
+      "id": "use-llm-to-generate-prompts",
+      "title": "Use LLM to generate Prompts",
+      "section": "Automatic Prompt Engineering"
+    },
+    {
+      "id": "prompting-best-practices",
+      "title": "Prompting Best Practices",
+      "section": "Phase 3 — Automatic Prompt Engineering"
+    },
+    {
+      "id": "provide-few-shot-examples-for-structure-or-output-style-you-need",
+      "title": "— Provide few-shot examples for structure or output style you need",
+      "section": "Prompting Best Practices"
+    },
+    {
+      "id": "keep-your-prompts-short-and-concise",
+      "title": "— Keep your prompts short and concise",
+      "section": "Prompting Best Practices"
+    },
+    {
+      "id": "ask-for-structured-output-if-it-helps-e-g-json-xml-markdown-csv-etc",
+      "title": "— Ask for structured output if it helps e.g. JSON, XML, Markdown, CSV etc",
+      "section": "Prompting Best Practices"
+    },
+    {
+      "id": "use-variables-placeholders-in-your-prompts-for-easier-configuration",
+      "title": "— Use variables / placeholders in your prompts for easier configuration",
+      "section": "Prompting Best Practices"
+    },
+    {
+      "id": "prioritize-giving-clearer-instructions-over-adding-constraints",
+      "title": "— Prioritize giving clearer instructions over adding constraints",
+      "section": "Prompting Best Practices"
+    },
+    {
+      "id": "control-the-maximum-output-length",
+      "title": "— Control the maximum output length",
+      "section": "Prompting Best Practices"
+    },
+    {
+      "id": "ai-red-teaming-roadmap",
+      "title": "AI Red Teaming Roadmap",
+      "section": "Prompting Best Practices"
+    },
+    {
+      "id": "improving-reliability",
+      "title": "Improving Reliability",
+      "section": "Prompting Best Practices"
+    },
+    {
+      "id": "ai-red-teaming",
+      "title": "AI Red Teaming",
+      "section": "Phase 3 — Automatic Prompt Engineering"
+    },
+    {
+      "id": "continue-learning-with-following-roadmaps",
+      "title": "Continue learning with following roadmaps",
+      "section": "Phase 4 — Continue learning with following roadmaps"
+    },
+    {
+      "id": "optimize-for-latency-cost-in-production-pipelines",
+      "title": "— Optimize for latency & cost in production pipelines",
+      "section": "Continue learning with following roadmaps"
+    },
+    {
+      "id": "document-decisions-failures-and-learnings-for-future-devs",
+      "title": "— Document decisions, failures, and learnings for future devs",
+      "section": "Continue learning with following roadmaps"
+    },
+    {
+      "id": "delimit-different-sections-with-triple-backticks-or-xml-tags",
+      "title": "— Delimit different sections with triple backticks or XML tags",
+      "section": "Continue learning with following roadmaps"
+    },
+    {
+      "id": "ai-engineer-roadmap",
+      "title": "AI Engineer Roadmap",
+      "section": "Continue learning with following roadmaps"
+    },
+    {
+      "id": "experiment-with-input-formats-and-writing-styles",
+      "title": "— Experiment with input formats and writing styles",
+      "section": "Continue learning with following roadmaps"
+    },
+    {
+      "id": "tune-sampling-temperature-top-k-top-p-for-determinism-vs-creativity",
+      "title": "— Tune sampling (temperature, top-k, top-p) for determinism vs creativity",
+      "section": "Continue learning with following roadmaps"
+    },
+    {
+      "id": "guard-against-prompt-injection-sanitize-user-text",
+      "title": "— Guard against prompt injection; sanitize user text",
+      "section": "Continue learning with following roadmaps"
+    },
+    {
+      "id": "automate-evaluation-integrate-unit-tests-for-outputs",
+      "title": "— Automate evaluation; integrate unit tests for outputs",
+      "section": "Continue learning with following roadmaps"
+    },
+    {
+      "id": "document-and-track-prompt-versions",
+      "title": "— Document and track prompt versions",
+      "section": "Continue learning with following roadmaps"
+    },
+    {
+      "id": "calibrating-llms",
+      "title": "Calibrating LLMs",
+      "section": "Continue learning with following roadmaps"
+    },
+    {
+      "id": "ai-agents-roadmap",
+      "title": "AI Agents Roadmap",
+      "section": "Continue learning with following roadmaps"
+    },
+    {
+      "id": "prompt-debiasing",
+      "title": "Prompt Debiasing",
+      "section": "Continue learning with following roadmaps"
+    },
+    {
+      "id": "prompt-ensembling",
+      "title": "Prompt Ensembling",
+      "section": "Continue learning with following roadmaps"
+    },
+    {
+      "id": "llm-self-evaluation",
+      "title": "LLM Self Evaluation",
+      "section": "Continue learning with following roadmaps"
+    }
+  ]
+}

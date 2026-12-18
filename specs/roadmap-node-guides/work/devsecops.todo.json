@@ -1,0 +1,501 @@
+{
+  "roadmapId": "devsecops",
+  "roadmapTitle": "DevSecOps",
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": "Learn the Foundations"
+    },
+    {
+      "id": "devsecops-vs-devops",
+      "title": "DevSecOps vs DevOps",
+      "section": "Introduction"
+    },
+    {
+      "id": "learn-a-programming-language",
+      "title": "Learn a Programming Language",
+      "section": "Learn the Foundations"
+    },
+    {
+      "id": "python",
+      "title": "Python",
+      "section": "Learn a Programming Language"
+    },
+    {
+      "id": "ruby",
+      "title": "Ruby",
+      "section": "Learn a Programming Language"
+    },
+    {
+      "id": "rust",
+      "title": "Rust",
+      "section": "Learn a Programming Language"
+    },
+    {
+      "id": "go",
+      "title": "Go",
+      "section": "Learn a Programming Language"
+    },
+    {
+      "id": "javascript-node-js",
+      "title": "JavaScript / Node.js",
+      "section": "Learn a Programming Language"
+    },
+    {
+      "id": "scripting-knowledge",
+      "title": "Scripting Knowledge",
+      "section": "Learn the Foundations"
+    },
+    {
+      "id": "bash",
+      "title": "Bash",
+      "section": "Scripting Knowledge"
+    },
+    {
+      "id": "powershell",
+      "title": "PowerShell",
+      "section": "Scripting Knowledge"
+    },
+    {
+      "id": "editors",
+      "title": "Editors",
+      "section": "Scripting Knowledge"
+    },
+    {
+      "id": "vim-nano-emacs",
+      "title": "Vim / Nano / Emacs",
+      "section": "Scripting Knowledge"
+    },
+    {
+      "id": "cia-triad",
+      "title": "CIA Triad",
+      "section": "Learn the Foundations"
+    },
+    {
+      "id": "authentication",
+      "title": "Authentication",
+      "section": "Learn the Foundations"
+    },
+    {
+      "id": "authorization",
+      "title": "Authorization",
+      "section": "Learn the Foundations"
+    },
+    {
+      "id": "owasp-top-10",
+      "title": "OWASP Top 10",
+      "section": "Learn the Foundations"
+    },
+    {
+      "id": "encryption",
+      "title": "Encryption",
+      "section": "Learn the Foundations"
+    },
+    {
+      "id": "symmetric",
+      "title": "Symmetric",
+      "section": "Encryption"
+    },
+    {
+      "id": "asymmetric",
+      "title": "Asymmetric",
+      "section": "Encryption"
+    },
+    {
+      "id": "networking-basics",
+      "title": "Networking Basics",
+      "section": "Managing Threats & Risks"
+    },
+    {
+      "id": "firewalls",
+      "title": "Firewalls",
+      "section": "Networking Basics"
+    },
+    {
+      "id": "vlans",
+      "title": "VLANs",
+      "section": "Networking Basics"
+    },
+    {
+      "id": "acls",
+      "title": "ACLs",
+      "section": "Networking Basics"
+    },
+    {
+      "id": "network-segmentation",
+      "title": "Network Segmentation",
+      "section": "Networking Basics"
+    },
+    {
+      "id": "dns",
+      "title": "DNS",
+      "section": "Networking Basics"
+    },
+    {
+      "id": "http",
+      "title": "HTTP",
+      "section": "Networking Basics"
+    },
+    {
+      "id": "tls",
+      "title": "TLS",
+      "section": "Networking Basics"
+    },
+    {
+      "id": "secure-coding",
+      "title": "Secure Coding",
+      "section": "Managing Threats & Risks"
+    },
+    {
+      "id": "sql-injection-prevention",
+      "title": "SQL Injection Prevention",
+      "section": "Secure Coding"
+    },
+    {
+      "id": "xss-prevention",
+      "title": "XSS Prevention",
+      "section": "Secure Coding"
+    },
+    {
+      "id": "input-validation-patterns",
+      "title": "Input Validation Patterns",
+      "section": "Secure Coding"
+    },
+    {
+      "id": "monitoring",
+      "title": "Monitoring",
+      "section": "Managing Threats & Risks"
+    },
+    {
+      "id": "devsecops-tools",
+      "title": "DevSecOps Tools",
+      "section": "Monitoring"
+    },
+    {
+      "id": "burp-suite",
+      "title": "Burp Suite",
+      "section": "Monitoring"
+    },
+    {
+      "id": "nmap-basics",
+      "title": "Nmap basics",
+      "section": "Monitoring"
+    },
+    {
+      "id": "wireshark-basics",
+      "title": "Wireshark basics",
+      "section": "Monitoring"
+    },
+    {
+      "id": "siem",
+      "title": "SIEM",
+      "section": "Monitoring"
+    },
+    {
+      "id": "alert-types",
+      "title": "Alert Types",
+      "section": "Monitoring"
+    },
+    {
+      "id": "log-analysis",
+      "title": "Log Analysis",
+      "section": "Monitoring"
+    },
+    {
+      "id": "identity-basics",
+      "title": "Identity Basics",
+      "section": "Managing Threats & Risks"
+    },
+    {
+      "id": "iam",
+      "title": "IAM",
+      "section": "Identity Basics"
+    },
+    {
+      "id": "least-privilege",
+      "title": "Least Privilege",
+      "section": "Identity Basics"
+    },
+    {
+      "id": "role-based-access",
+      "title": "Role Based Access",
+      "section": "Identity Basics"
+    },
+    {
+      "id": "threat-modeling",
+      "title": "Threat Modeling",
+      "section": "Managing Threats & Risks"
+    },
+    {
+      "id": "stride",
+      "title": "STRIDE",
+      "section": "Threat Modeling"
+    },
+    {
+      "id": "pasta",
+      "title": "PASTA",
+      "section": "Threat Modeling"
+    },
+    {
+      "id": "threat-modeling-workflows",
+      "title": "Threat Modeling Workflows",
+      "section": "Threat Modeling"
+    },
+    {
+      "id": "attack-surface-mapping",
+      "title": "Attack Surface Mapping",
+      "section": "Threat Modeling"
+    },
+    {
+      "id": "cloud-security",
+      "title": "Cloud Security",
+      "section": "Managing Threats & Risks"
+    },
+    {
+      "id": "cspm",
+      "title": "CSPM",
+      "section": "Cloud Security"
+    },
+    {
+      "id": "key-management-service",
+      "title": "Key Management Service",
+      "section": "Cloud Security"
+    },
+    {
+      "id": "container-security",
+      "title": "Container Security",
+      "section": "Managing Threats & Risks"
+    },
+    {
+      "id": "docker",
+      "title": "Docker",
+      "section": "Container Security"
+    },
+    {
+      "id": "kubernetes",
+      "title": "Kubernetes",
+      "section": "Container Security"
+    },
+    {
+      "id": "image-scanning",
+      "title": "Image Scanning",
+      "section": "Container Security"
+    },
+    {
+      "id": "automating-security",
+      "title": "Automating Security",
+      "section": "Container Security"
+    },
+    {
+      "id": "soar-concepts",
+      "title": "SOAR Concepts",
+      "section": "Container Security"
+    },
+    {
+      "id": "automated-patching",
+      "title": "Automated Patching",
+      "section": "Container Security"
+    },
+    {
+      "id": "vulnerability-scanning-tools",
+      "title": "Vulnerability Scanning Tools",
+      "section": "Container Security"
+    },
+    {
+      "id": "nessus",
+      "title": "Nessus",
+      "section": "Container Security"
+    },
+    {
+      "id": "nmap",
+      "title": "Nmap",
+      "section": "Container Security"
+    },
+    {
+      "id": "openvas",
+      "title": "OpenVAS",
+      "section": "Container Security"
+    },
+    {
+      "id": "qualys",
+      "title": "Qualys",
+      "section": "Container Security"
+    },
+    {
+      "id": "incident-response",
+      "title": "Incident Response",
+      "section": "Secure Architecture"
+    },
+    {
+      "id": "defense-in-depth-concepts",
+      "title": "Defense in Depth Concepts",
+      "section": "Incident Response"
+    },
+    {
+      "id": "zero-trust-concepts",
+      "title": "Zero Trust Concepts",
+      "section": "Incident Response"
+    },
+    {
+      "id": "secure-api-design",
+      "title": "Secure API Design",
+      "section": "Incident Response"
+    },
+    {
+      "id": "multi-region-security-planning",
+      "title": "Multi Region Security Planning",
+      "section": "Incident Response"
+    },
+    {
+      "id": "large-scale-identity-strategy",
+      "title": "Large Scale Identity Strategy",
+      "section": "Incident Response"
+    },
+    {
+      "id": "ids",
+      "title": "IDS",
+      "section": "Incident Response"
+    },
+    {
+      "id": "ips",
+      "title": "IPS",
+      "section": "Incident Response"
+    },
+    {
+      "id": "ddos-miligation-strategy",
+      "title": "DDoS Miligation Strategy",
+      "section": "Incident Response"
+    },
+    {
+      "id": "secure-network-zoning",
+      "title": "Secure Network Zoning",
+      "section": "Incident Response"
+    },
+    {
+      "id": "supply-chain-security",
+      "title": "Supply Chain Security",
+      "section": "Incident Response"
+    },
+    {
+      "id": "sboms",
+      "title": "SBOMS",
+      "section": "Incident Response"
+    },
+    {
+      "id": "build-pipeline-hardening",
+      "title": "Build Pipeline Hardening",
+      "section": "Incident Response"
+    },
+    {
+      "id": "dependency-risk-management",
+      "title": "Dependency Risk Management",
+      "section": "Incident Response"
+    },
+    {
+      "id": "ir-lifecycle",
+      "title": "IR Lifecycle",
+      "section": "Incident Response"
+    },
+    {
+      "id": "forensics",
+      "title": "Forensics",
+      "section": "Incident Response"
+    },
+    {
+      "id": "containment",
+      "title": "Containment",
+      "section": "Incident Response"
+    },
+    {
+      "id": "root-cause-analysis",
+      "title": "Root Cause Analysis",
+      "section": "Incident Response"
+    },
+    {
+      "id": "enterprise-operations",
+      "title": "Enterprise Operations",
+      "section": "Secure Architecture"
+    },
+    {
+      "id": "advanced-crypto",
+      "title": "Advanced Crypto.",
+      "section": "Enterprise Operations"
+    },
+    {
+      "id": "sha-256",
+      "title": "SHA 256",
+      "section": "Enterprise Operations"
+    },
+    {
+      "id": "bcrypt",
+      "title": "bcrypt",
+      "section": "Enterprise Operations"
+    },
+    {
+      "id": "cryptographic-hashing",
+      "title": "Cryptographic Hashing",
+      "section": "Enterprise Operations"
+    },
+    {
+      "id": "pki-design-and-failover",
+      "title": "PKI Design and Failover",
+      "section": "Enterprise Operations"
+    },
+    {
+      "id": "certificate-lifecycle",
+      "title": "Certificate Lifecycle",
+      "section": "Enterprise Operations"
+    },
+    {
+      "id": "soar-automation",
+      "title": "SOAR Automation",
+      "section": "Enterprise Operations"
+    },
+    {
+      "id": "endpoint-detection",
+      "title": "Endpoint Detection",
+      "section": "Enterprise Operations"
+    },
+    {
+      "id": "response-strategy",
+      "title": "Response Strategy",
+      "section": "Enterprise Operations"
+    },
+    {
+      "id": "governance",
+      "title": "Governance",
+      "section": ""
+    },
+    {
+      "id": "audit-compliance-mapping",
+      "title": "Audit & Compliance Mapping",
+      "section": "Governance"
+    },
+    {
+      "id": "risk-quantification",
+      "title": "Risk Quantification",
+      "section": "Governance"
+    },
+    {
+      "id": "cybersecurity-frameworks",
+      "title": "Cybersecurity Frameworks",
+      "section": "Governance"
+    },
+    {
+      "id": "soc-2",
+      "title": "SOC 2",
+      "section": "Governance"
+    },
+    {
+      "id": "iso-27001",
+      "title": "ISO 27001",
+      "section": "Governance"
+    },
+    {
+      "id": "nist",
+      "title": "NIST",
+      "section": "Governance"
+    }
+  ]
+}

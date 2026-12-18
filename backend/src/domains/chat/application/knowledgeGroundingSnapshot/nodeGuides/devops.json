@@ -1,0 +1,3177 @@
+{
+  "pick-a-language": {
+    "description": "DevOps engineers need one general-purpose language beyond shell for automation, tooling and glue code. Python dominates scripting and cloud SDK work, while Go is the language most cloud-native tools (Docker, Kubernetes, Terraform) are written in, so pick based on whether you mostly script or build long-running tools.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Python Tutorial",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "A Tour of Go",
+        "url": "https://go.dev/tour/"
+      }
+    ]
+  },
+  "basic-syntax-data-structures": {
+    "description": "Covers variables, control flow, functions and the built-in collections you will reach for constantly: lists, dicts, sets and tuples in Python. Knowing that dict lookups are O(1) while list membership checks are O(n) matters when you parse large log files or inventories.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Python Tutorial: Data Structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Python Tutorial: More Control Flow Tools",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html"
+      }
+    ]
+  },
+  "oop-functional-concepts": {
+    "description": "Object-oriented ideas (classes, inheritance, composition) and functional ones (pure functions, map/filter, comprehensions, immutability) shape how you structure automation code. Small composable functions make scripts testable, while classes help when you model things like a deployment target with state and behaviour.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Python Tutorial: Classes",
+        "url": "https://docs.python.org/3/tutorial/classes.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Functional Programming HOWTO",
+        "url": "https://docs.python.org/3/howto/functional.html"
+      }
+    ]
+  },
+  "cli-tools-scripting": {
+    "description": "Turning scripts into proper command-line tools means parsing arguments, reading environment variables, returning meaningful exit codes and writing to stdout versus stderr correctly. Python's argparse and subprocess modules cover most needs; always pass argument lists to subprocess instead of shell=True to avoid injection bugs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "argparse Tutorial",
+        "url": "https://docs.python.org/3/howto/argparse.html"
+      },
+      {
+        "kind": "docs",
+        "title": "subprocess module",
+        "url": "https://docs.python.org/3/library/subprocess.html"
+      }
+    ]
+  },
+  "libraries-requests-click-boto3": {
+    "description": "Three Python libraries show up in most ops tooling: Requests for HTTP APIs, Click for building nested CLI commands with decorators, and Boto3 for scripting AWS. With Boto3, learn the difference between low-level clients and higher-level resources, and use paginators so list calls do not silently stop at the first page.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Requests Quickstart",
+        "url": "https://requests.readthedocs.io/en/latest/user/quickstart/"
+      },
+      {
+        "kind": "docs",
+        "title": "Click Documentation",
+        "url": "https://click.palletsprojects.com/en/stable/"
+      },
+      {
+        "kind": "docs",
+        "title": "Boto3 Quickstart",
+        "url": "https://boto3.amazonaws.com/v1/documentation/api/latest/guide/quickstart.html"
+      }
+    ]
+  },
+  "ruby": {
+    "description": "Ruby matters to DevOps mostly through the tools written in it: Chef recipes, Vagrantfiles, Puppet's older DSL tooling and many Rake-based build scripts. You rarely need deep Ruby, but reading blocks, symbols and hashes lets you debug cookbooks and Vagrant configs confidently.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ruby in Twenty Minutes",
+        "url": "https://www.ruby-lang.org/en/documentation/quickstart/"
+      },
+      {
+        "kind": "docs",
+        "title": "Ruby Documentation",
+        "url": "https://www.ruby-lang.org/en/documentation/"
+      }
+    ]
+  },
+  "go": {
+    "description": "Go compiles to a single static binary with no runtime dependencies, which is why it became the language of Docker, Kubernetes, Prometheus and Terraform. Learning it lets you write fast CLIs, Kubernetes operators and exporters, and read the source of the tools you operate every day.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "A Tour of Go",
+        "url": "https://go.dev/tour/"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "course",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "syntax-types-interfaces": {
+    "description": "Go is statically typed with structs instead of classes, and interfaces are satisfied implicitly: any type with the right methods implements them, no declaration needed. Errors are ordinary return values checked with if err != nil, which feels verbose but makes failure paths explicit.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Effective Go: Interfaces",
+        "url": "https://go.dev/doc/effective_go#interfaces"
+      },
+      {
+        "kind": "docs",
+        "title": "A Tour of Go: Methods and Interfaces",
+        "url": "https://go.dev/tour/methods/1"
+      }
+    ]
+  },
+  "concurrency-goroutines-channels": {
+    "description": "Goroutines are lightweight threads scheduled by the Go runtime, and channels pass values between them so you share memory by communicating. Patterns like worker pools, select with timeouts and sync.WaitGroup let you, for example, health-check hundreds of hosts in parallel; forgetting to stop goroutines causes leaks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "A Tour of Go: Concurrency",
+        "url": "https://go.dev/tour/concurrency/1"
+      },
+      {
+        "kind": "article",
+        "title": "Go Concurrency Patterns: Pipelines and cancellation",
+        "url": "https://go.dev/blog/pipelines"
+      }
+    ]
+  },
+  "standard-library-net-http-os": {
+    "description": "Go's standard library is strong enough that many ops tools need no third-party packages: net/http provides a production-capable HTTP client and server, os and os/exec handle files, env vars and child processes. Always set timeouts on http.Client, because the default client has none and can hang forever.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "net/http package",
+        "url": "https://pkg.go.dev/net/http"
+      },
+      {
+        "kind": "docs",
+        "title": "os package",
+        "url": "https://pkg.go.dev/os"
+      }
+    ]
+  },
+  "building-cli-utilities-operators": {
+    "description": "Go is the usual choice for both CLIs (often built with Cobra, as kubectl and Hugo are) and Kubernetes operators, which run a reconcile loop that drives cluster state toward a custom resource's spec. Kubebuilder and controller-runtime scaffold the CRDs, controllers and RBAC for you.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cobra CLI framework",
+        "url": "https://cobra.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "The Kubebuilder Book",
+        "url": "https://book.kubebuilder.io/"
+      },
+      {
+        "kind": "docs",
+        "title": "Kubernetes Operator pattern",
+        "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/operator/"
+      }
+    ]
+  },
+  "c-c": {
+    "description": "C and C++ are rarely used to write DevOps tooling, but the Linux kernel, Nginx, Redis and most system libraries are written in C. Understanding pointers, manual memory management and how compiled binaries link against shared libraries helps when debugging segfaults, core dumps and missing .so errors.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "cppreference: C language",
+        "url": "https://en.cppreference.com/w/c/language"
+      },
+      {
+        "kind": "course",
+        "title": "Learn C (learn-c.org)",
+        "url": "https://www.learn-c.org/"
+      }
+    ]
+  },
+  "understand-os-concepts": {
+    "description": "Operating system concepts explain what your containers and servers are really doing: processes and scheduling, virtual memory, file systems, system calls and device I/O. Containers are just Linux processes isolated with namespaces and limited with cgroups, so OS knowledge transfers directly to debugging them.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Operating Systems: Three Easy Pieces (free book)",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+      },
+      {
+        "kind": "docs",
+        "title": "Linux namespaces(7) man page",
+        "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html"
+      }
+    ]
+  },
+  "process-management": {
+    "description": "A process is a running program with its own PID, memory space and file descriptors, created on Linux via fork and exec. Knowing process states, signals (SIGTERM versus SIGKILL), zombie processes and why PID 1 inside a container must reap children explains many graceful-shutdown bugs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "signal(7) man page",
+        "url": "https://man7.org/linux/man-pages/man7/signal.7.html"
+      },
+      {
+        "kind": "course",
+        "title": "OSTEP: Process API chapter",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-api.pdf"
+      }
+    ]
+  },
+  "threads-and-concurrency": {
+    "description": "Threads share their process's memory, which makes them cheap to create but exposes race conditions, deadlocks and the need for locks or atomic operations. When sizing services, remember that CPU-bound work is limited by cores, while I/O-bound work benefits from many threads or async event loops.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "OSTEP: Concurrency and Threads",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf"
+      },
+      {
+        "kind": "docs",
+        "title": "pthreads(7) man page",
+        "url": "https://man7.org/linux/man-pages/man7/pthreads.7.html"
+      }
+    ]
+  },
+  "sockets-ipc": {
+    "description": "Inter-process communication lets processes exchange data through pipes, shared memory, signals and sockets. TCP and UDP sockets connect across machines, while Unix domain sockets (like /var/run/docker.sock) connect local processes efficiently, and file permissions on that socket control who can use it.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "socket(7) man page",
+        "url": "https://man7.org/linux/man-pages/man7/socket.7.html"
+      },
+      {
+        "kind": "docs",
+        "title": "unix(7) man page",
+        "url": "https://man7.org/linux/man-pages/man7/unix.7.html"
+      },
+      {
+        "kind": "article",
+        "title": "Beej's Guide to Network Programming",
+        "url": "https://beej.us/guide/bgnet/"
+      }
+    ]
+  },
+  "posix-standards": {
+    "description": "POSIX is the IEEE standard defining a common API, shell and utility set for Unix-like systems, which is why a POSIX sh script runs on Linux, macOS and BSD. Bash adds non-POSIX features like arrays and [[ ]], so scripts that must run under Alpine's ash or dash should stick to POSIX sh.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "POSIX Shell Command Language (The Open Group)",
+        "url": "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html"
+      },
+      {
+        "kind": "official",
+        "title": "The Open Group Base Specifications",
+        "url": "https://pubs.opengroup.org/onlinepubs/9699919799/"
+      }
+    ]
+  },
+  "memory-storage-management": {
+    "description": "The kernel gives each process virtual memory backed by physical RAM, swap and the page cache, so free memory on Linux often looks low simply because it is caching files. When a container exceeds its cgroup memory limit, the OOM killer terminates it, which shows up in Kubernetes as OOMKilled.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "OSTEP: Address Spaces",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf"
+      },
+      {
+        "kind": "docs",
+        "title": "Linux kernel docs: Memory Management",
+        "url": "https://docs.kernel.org/admin-guide/mm/index.html"
+      }
+    ]
+  },
+  "file-systems-permissions": {
+    "description": "Linux file systems like ext4 and XFS store files as inodes, and everything from devices to /proc is exposed as a file. Permissions use owner/group/other read-write-execute bits set with chmod and chown, plus special bits like setuid and sticky; running out of inodes can fill a disk even when df shows free space.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "chmod(1) man page",
+        "url": "https://man7.org/linux/man-pages/man1/chmod.1.html"
+      },
+      {
+        "kind": "docs",
+        "title": "inode(7) man page",
+        "url": "https://man7.org/linux/man-pages/man7/inode.7.html"
+      }
+    ]
+  },
+  "i-o-management": {
+    "description": "I/O management covers how the kernel moves data between processes and disks or networks, using buffering, the page cache and I/O schedulers. Blocking I/O stalls a thread, while non-blocking models like epoll let servers such as Nginx handle thousands of connections; high iowait usually points to a saturated disk.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "epoll(7) man page",
+        "url": "https://man7.org/linux/man-pages/man7/epoll.7.html"
+      },
+      {
+        "kind": "course",
+        "title": "OSTEP: I/O Devices",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf"
+      }
+    ]
+  },
+  "virtualization-fundamentals": {
+    "description": "Virtualization runs multiple operating systems on one machine through a hypervisor: type 1 (KVM, ESXi, Xen) runs on bare metal, type 2 (VirtualBox) runs on a host OS. Unlike containers, VMs each have their own kernel, giving stronger isolation at the cost of heavier boot time and memory overhead.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Red Hat: What is virtualization?",
+        "url": "https://www.redhat.com/en/topics/virtualization/what-is-virtualization"
+      },
+      {
+        "kind": "official",
+        "title": "KVM documentation",
+        "url": "https://linux-kvm.org/page/Documents"
+      }
+    ]
+  },
+  "managing-servers-linux": {
+    "description": "Day-to-day Linux server management means managing users and sudo, installing packages, controlling services with systemd, reading logs with journalctl and keeping systems patched. Being comfortable over SSH on a headless box is the baseline skill every other DevOps topic builds on.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "systemctl(1) man page",
+        "url": "https://man7.org/linux/man-pages/man1/systemctl.1.html"
+      },
+      {
+        "kind": "docs",
+        "title": "journalctl(1) man page",
+        "url": "https://man7.org/linux/man-pages/man1/journalctl.1.html"
+      }
+    ]
+  },
+  "linux-distributions": {
+    "description": "A distribution packages the Linux kernel with a package manager, init system and defaults. The main families are Debian/Ubuntu (apt, .deb), Red Hat/Fedora/Rocky (dnf, .rpm) and minimal ones like Alpine (apk); choose by support lifecycle, ecosystem and what your cloud images and vendors certify.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "DistroWatch: Major distributions",
+        "url": "https://distrowatch.com/dwres.php?resource=major"
+      },
+      {
+        "kind": "docs",
+        "title": "Ubuntu Server: Package management",
+        "url": "https://ubuntu.com/server/docs/how-to/software/package-management"
+      }
+    ]
+  },
+  "ubuntu": {
+    "description": "Ubuntu is a Debian-based distribution from Canonical and the most common OS for cloud VMs. Use the LTS releases, supported for five years by default, for servers; know apt, unattended-upgrades for security patches and cloud-init, which configures Ubuntu cloud images on first boot.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ubuntu Server documentation",
+        "url": "https://ubuntu.com/server/docs"
+      },
+      {
+        "kind": "official",
+        "title": "Ubuntu release cycle",
+        "url": "https://ubuntu.com/about/release-cycle"
+      }
+    ]
+  },
+  "debian": {
+    "description": "Debian is a community-run distribution known for stability and the base for Ubuntu and many official Docker images (the debian:bookworm-slim variants). It has stable, testing and unstable branches; stable gets conservative package versions and long-tested security updates, which suits servers that should change rarely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Debian Administrator's Handbook",
+        "url": "https://debian-handbook.info/browse/stable/"
+      },
+      {
+        "kind": "official",
+        "title": "Debian Releases",
+        "url": "https://www.debian.org/releases/"
+      }
+    ]
+  },
+  "alpine-linux": {
+    "description": "Alpine is a tiny distribution built on musl libc and BusyBox, with a base image around 5 MB, which made it popular for containers. The catch is musl: some prebuilt binaries and Python wheels expect glibc, so builds can be slower or behave differently than on Debian-based images.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Alpine Linux User Handbook",
+        "url": "https://docs.alpinelinux.org/user-handbook/0.1a/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Official alpine image on Docker Hub",
+        "url": "https://hub.docker.com/_/alpine"
+      }
+    ]
+  },
+  "rhel-rocky-linux": {
+    "description": "Red Hat Enterprise Linux is the commercially supported enterprise standard, and Rocky Linux and AlmaLinux are free rebuilds compatible with it after CentOS Linux ended. Key differences from Debian-land are dnf/rpm packaging, firewalld and SELinux enabled in enforcing mode by default.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Rocky Linux Documentation",
+        "url": "https://docs.rockylinux.org/"
+      },
+      {
+        "kind": "official",
+        "title": "Red Hat Enterprise Linux overview",
+        "url": "https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux"
+      }
+    ]
+  },
+  "unix-freebsd-openbsd": {
+    "description": "FreeBSD and OpenBSD are complete Unix operating systems rather than Linux distributions, with the kernel and userland developed together. FreeBSD is used for high-performance networking and storage (ZFS, jails), and OpenBSD is security-focused and the origin of OpenSSH and the pf firewall.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "FreeBSD Handbook",
+        "url": "https://docs.freebsd.org/en/books/handbook/"
+      },
+      {
+        "kind": "official",
+        "title": "OpenBSD FAQ",
+        "url": "https://www.openbsd.org/faq/"
+      }
+    ]
+  },
+  "windows-server-powershell": {
+    "description": "Many enterprises still run Windows Server for Active Directory, IIS and .NET workloads. PowerShell is the automation shell for it and differs from Bash by piping structured .NET objects instead of text, so you filter with Where-Object on properties rather than grepping strings; PowerShell 7 also runs on Linux.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PowerShell documentation",
+        "url": "https://learn.microsoft.com/en-us/powershell/scripting/overview"
+      },
+      {
+        "kind": "official",
+        "title": "Windows Server documentation",
+        "url": "https://learn.microsoft.com/en-us/windows-server/"
+      }
+    ]
+  },
+  "bash-terminal-mastery": {
+    "description": "Fluency in Bash means redirection (>, 2>&1), pipes, job control, history search (Ctrl-R), globbing and environment variables. Knowing the difference between single and double quotes and when variables word-split saves hours, and shortcuts like !! or brace expansion make interactive work much faster.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Bash Reference Manual",
+        "url": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "kind": "course",
+        "title": "The Missing Semester: Shell Tools",
+        "url": "https://missing.csail.mit.edu/2020/shell-tools/"
+      }
+    ]
+  },
+  "shell-scripting-fundamentals": {
+    "description": "Shell scripts glue commands together with variables, conditionals, loops and functions. Start scripts with set -euo pipefail so they stop on errors and unset variables, always quote \"$var\", and run ShellCheck, which catches most of the classic quoting and word-splitting bugs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Greg's Wiki: Bash Guide",
+        "url": "https://mywiki.wooledge.org/BashGuide"
+      },
+      {
+        "kind": "official",
+        "title": "ShellCheck",
+        "url": "https://www.shellcheck.net/"
+      },
+      {
+        "kind": "article",
+        "title": "Greg's Wiki: Bash Pitfalls",
+        "url": "https://mywiki.wooledge.org/BashPitfalls"
+      }
+    ]
+  },
+  "text-tools-sed-awk-grep-cut": {
+    "description": "These four tools handle most log and config processing: grep filters lines by regex, cut extracts fixed fields, sed edits streams (sed -i for in-place substitution) and awk processes columns with a small programming language, for example summing a field per key. Note that GNU and BSD sed differ on -i syntax.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Awk User's Guide",
+        "url": "https://www.gnu.org/software/gawk/manual/gawk.html"
+      },
+      {
+        "kind": "official",
+        "title": "GNU sed manual",
+        "url": "https://www.gnu.org/software/sed/manual/sed.html"
+      },
+      {
+        "kind": "course",
+        "title": "The Missing Semester: Data Wrangling",
+        "url": "https://missing.csail.mit.edu/2020/data-wrangling/"
+      }
+    ]
+  },
+  "cli-tools-curl-jq-find-xargs-tmux": {
+    "description": "curl tests HTTP endpoints and APIs (-v for headers, -w for timings), jq slices and transforms JSON from those APIs, find locates files by name, age or size, and xargs turns lists into command arguments, with -0 to handle spaces safely. tmux keeps sessions alive across SSH disconnects and splits panes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "jq Manual",
+        "url": "https://jqlang.org/manual/"
+      },
+      {
+        "kind": "official",
+        "title": "Everything curl",
+        "url": "https://everything.curl.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "tmux Getting Started",
+        "url": "https://github.com/tmux/tmux/wiki/Getting-Started"
+      }
+    ]
+  },
+  "compiling-from-source-gcc-make": {
+    "description": "Building software from source usually follows ./configure, make, make install: configure detects dependencies, make reads a Makefile of targets and rebuilds only what changed, and gcc compiles and links. It is useful when a package is too old in your distro, and Makefiles are also widely used as simple task runners in repos.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU make manual",
+        "url": "https://www.gnu.org/software/make/manual/make.html"
+      },
+      {
+        "kind": "official",
+        "title": "GCC online documentation",
+        "url": "https://gcc.gnu.org/onlinedocs/"
+      },
+      {
+        "kind": "article",
+        "title": "Makefile Tutorial",
+        "url": "https://makefiletutorial.com/"
+      }
+    ]
+  },
+  "system-performance-diagnostics": {
+    "description": "Performance diagnosis is a method, not a tool list: Brendan Gregg's USE method checks Utilization, Saturation and Errors for every resource (CPU, memory, disk, network). Start broad with load average and resource summaries, then drill into the specific process or device before reaching for profilers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The USE Method (Brendan Gregg)",
+        "url": "https://www.brendangregg.com/usemethod.html"
+      },
+      {
+        "kind": "article",
+        "title": "Linux Performance (Brendan Gregg)",
+        "url": "https://www.brendangregg.com/linuxperf.html"
+      }
+    ]
+  },
+  "top-htop-vmstat-iostat": {
+    "description": "top and htop show live per-process CPU and memory usage, vmstat summarises run queue, memory, swap and CPU states over time, and iostat -x shows per-disk utilisation and await latency. A high wa (iowait) in vmstat with a disk near 100% util in iostat points to storage, not CPU, as the bottleneck.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "vmstat(8) man page",
+        "url": "https://man7.org/linux/man-pages/man8/vmstat.8.html"
+      },
+      {
+        "kind": "docs",
+        "title": "top(1) man page",
+        "url": "https://man7.org/linux/man-pages/man1/top.1.html"
+      },
+      {
+        "kind": "official",
+        "title": "htop",
+        "url": "https://htop.dev/"
+      }
+    ]
+  },
+  "netstat-ss-lsof-strace-free-df": {
+    "description": "ss (the modern netstat) lists sockets and listening ports, lsof shows which process holds a file or port open, strace traces a process's system calls to reveal what it is stuck on, free shows memory including cache, and df shows disk usage per mount. Deleted-but-open files explain df/du mismatches, and lsof +L1 finds them.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ss(8) man page",
+        "url": "https://man7.org/linux/man-pages/man8/ss.8.html"
+      },
+      {
+        "kind": "docs",
+        "title": "strace(1) man page",
+        "url": "https://man7.org/linux/man-pages/man1/strace.1.html"
+      },
+      {
+        "kind": "docs",
+        "title": "lsof(8) man page",
+        "url": "https://man7.org/linux/man-pages/man8/lsof.8.html"
+      }
+    ]
+  },
+  "networking-security-protocols": {
+    "description": "This stage covers how traffic moves and is secured: the layered network models, IP addressing and subnetting, HTTP and TLS, SSH access and proxies. Most production incidents eventually touch networking, so being able to trace a request from DNS lookup to TCP handshake to TLS to HTTP response is the goal.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MDN: How the web works",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+      },
+      {
+        "kind": "article",
+        "title": "AWS: What is the OSI model?",
+        "url": "https://aws.amazon.com/what-is/osi-model/"
+      }
+    ]
+  },
+  "core-protocols": {
+    "description": "The handful of protocols you debug daily: DNS (name to IP, cached by TTL), TCP (reliable ordered streams with a three-way handshake), UDP (connectionless, used by DNS and QUIC), DHCP for address assignment and HTTP on top. Tools like dig, nc and tcpdump let you observe each one directly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Glossary: DNS",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/DNS"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Glossary: TCP",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/TCP"
+      },
+      {
+        "kind": "docs",
+        "title": "dig(1) manual",
+        "url": "https://man.openbsd.org/dig"
+      }
+    ]
+  },
+  "osi-tcp-ip-4-layer-models": {
+    "description": "The OSI model splits networking into seven layers, while the practical TCP/IP model uses four: link, internet (IP), transport (TCP/UDP) and application. Engineers use the layer numbers as shorthand, so an L4 load balancer routes on IP and port while an L7 one can route on HTTP paths and headers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AWS: What is the OSI model?",
+        "url": "https://aws.amazon.com/what-is/osi-model/"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 1122: Requirements for Internet Hosts",
+        "url": "https://datatracker.ietf.org/doc/html/rfc1122"
+      }
+    ]
+  },
+  "http-https-http-2-http-3": {
+    "description": "HTTP/1.1 sends one request at a time per connection, HTTP/2 multiplexes many streams over a single TCP connection with header compression, and HTTP/3 runs over QUIC on UDP to avoid TCP head-of-line blocking. HTTPS is HTTP inside TLS; know status code classes and headers like Cache-Control and Host.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: An overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Evolution of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Evolution_of_HTTP"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 9114: HTTP/3",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9114"
+      }
+    ]
+  },
+  "ssl-tls-certificates": {
+    "description": "TLS encrypts and authenticates connections using X.509 certificates signed by a chain of certificate authorities. You need to know how to serve the full chain, check expiry with openssl s_client, and automate renewal with ACME clients like certbot or cert-manager, since expired certificates remain a leading cause of outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Let's Encrypt: How It Works",
+        "url": "https://letsencrypt.org/how-it-works/"
+      },
+      {
+        "kind": "article",
+        "title": "The Illustrated TLS 1.3 Connection",
+        "url": "https://tls13.xargs.org/"
+      },
+      {
+        "kind": "official",
+        "title": "Mozilla SSL Configuration Generator",
+        "url": "https://ssl-config.mozilla.org/"
+      }
+    ]
+  },
+  "security-access-control": {
+    "description": "Access control decides who can reach which systems and with what rights. Core ideas are least privilege, separating authentication from authorization, role-based access control, network firewalls and security groups, and auditing; on hosts this extends to sudo rules, disabled root login and mandatory access control like SELinux or AppArmor.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OWASP Authorization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Ubuntu Server: Security",
+        "url": "https://ubuntu.com/server/docs/explanation/security/"
+      }
+    ]
+  },
+  "ssh-key-pairs-bastion-hosts": {
+    "description": "SSH authenticates with a key pair: the private key stays on your machine, the public key goes in the server's authorized_keys. Disable password logins, prefer ed25519 keys, and reach private servers through a bastion host using ProxyJump (ssh -J), or replace bastions entirely with tools like AWS Systems Manager Session Manager.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenSSH manual pages",
+        "url": "https://www.openssh.com/manual.html"
+      },
+      {
+        "kind": "docs",
+        "title": "ssh_config(5) man page",
+        "url": "https://man7.org/linux/man-pages/man5/ssh_config.5.html"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub: Generating a new SSH key",
+        "url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent"
+      }
+    ]
+  },
+  "ip-addressing-subnets-cidr-nat": {
+    "description": "CIDR notation like 10.0.0.0/16 says how many leading bits are the network, so a /24 holds 256 addresses. Private ranges (10/8, 172.16/12, 192.168/16) are not routable on the internet, so NAT translates them to a public IP for outbound traffic; planning non-overlapping CIDRs early avoids painful VPC peering conflicts later.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 1918: Address Allocation for Private Internets",
+        "url": "https://datatracker.ietf.org/doc/html/rfc1918"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS: VPC CIDR blocks",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: Classless Inter-Domain Routing",
+        "url": "https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing"
+      }
+    ]
+  },
+  "reverse-proxy-forward-proxy": {
+    "description": "A forward proxy sits in front of clients and makes requests on their behalf, often for egress filtering or caching. A reverse proxy sits in front of servers, terminating TLS, load balancing, caching and hiding backends; Nginx, HAProxy and cloud load balancers are reverse proxies, and they pass the real client IP via X-Forwarded-For.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "F5 Glossary: Reverse proxy",
+        "url": "https://www.f5.com/glossary/reverse-proxy"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: X-Forwarded-For",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Forwarded-For"
+      }
+    ]
+  },
+  "web-proxy-servers": {
+    "description": "Web and proxy servers terminate client connections and either serve files or forward requests to applications. The main choices trade off differently: Nginx and Apache are general-purpose, HAProxy specialises in load balancing, Caddy automates HTTPS, and Traefik and Envoy are built for dynamic, service-discovered environments.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NGINX Beginner's Guide",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "article",
+        "title": "AWS: What is load balancing?",
+        "url": "https://aws.amazon.com/what-is/load-balancing/"
+      }
+    ]
+  },
+  "nginx": {
+    "description": "Nginx is an event-driven web server and reverse proxy that handles many concurrent connections with few worker processes. Configuration is nested server and location blocks; learn proxy_pass, upstream pools, TLS settings and that nginx -t validates config before a reload, and watch the trailing-slash behaviour of proxy_pass.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NGINX Beginner's Guide",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "ngx_http_proxy_module",
+        "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+      }
+    ]
+  },
+  "apache": {
+    "description": "Apache httpd is the long-standing modular web server, configured with VirtualHost blocks and extended through modules like mod_rewrite, mod_ssl and mod_proxy. Its Multi-Processing Modules (prefork, worker, event) determine concurrency, and per-directory .htaccess files offer flexibility at a performance cost.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache HTTP Server 2.4 Documentation",
+        "url": "https://httpd.apache.org/docs/2.4/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apache Virtual Host documentation",
+        "url": "https://httpd.apache.org/docs/2.4/vhosts/"
+      }
+    ]
+  },
+  "caddy": {
+    "description": "Caddy is a Go web server whose headline feature is automatic HTTPS: it obtains and renews certificates from Let's Encrypt or ZeroSSL with no extra setup. A Caddyfile reverse proxy can be two lines, and its JSON config API allows live reconfiguration, which makes it popular for small deployments and internal tools.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Caddy: Automatic HTTPS",
+        "url": "https://caddyserver.com/docs/automatic-https"
+      },
+      {
+        "kind": "official",
+        "title": "Caddyfile concepts",
+        "url": "https://caddyserver.com/docs/caddyfile/concepts"
+      }
+    ]
+  },
+  "haproxy": {
+    "description": "HAProxy is a high-performance TCP and HTTP load balancer configured with frontends (what clients connect to) and backends (server pools). It offers rich health checks, balancing algorithms like roundrobin and leastconn, stick tables for rate limiting, and a detailed stats page for observing traffic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "HAProxy Documentation",
+        "url": "https://docs.haproxy.org/"
+      },
+      {
+        "kind": "article",
+        "title": "The Four Essential Sections of an HAProxy Configuration",
+        "url": "https://www.haproxy.com/blog/the-four-essential-sections-of-an-haproxy-configuration"
+      }
+    ]
+  },
+  "traefik": {
+    "description": "Traefik is a cloud-native reverse proxy that discovers routes automatically from providers like Docker labels, Kubernetes Ingress or its own CRDs, so adding a container updates routing without editing config files. Its model is entrypoints, routers, middlewares and services, with built-in Let's Encrypt support.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Traefik Proxy Documentation",
+        "url": "https://doc.traefik.io/traefik/"
+      },
+      {
+        "kind": "docs",
+        "title": "Traefik Docker provider",
+        "url": "https://doc.traefik.io/traefik/providers/docker/"
+      }
+    ]
+  },
+  "envoy": {
+    "description": "Envoy is a high-performance L4/L7 proxy from Lyft, built around listeners, filter chains, routes and clusters. What sets it apart is the xDS API, which lets a control plane reconfigure it dynamically, plus first-class retries, circuit breaking and observability; it is the data plane behind Istio and many API gateways.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "What is Envoy",
+        "url": "https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy"
+      },
+      {
+        "kind": "docs",
+        "title": "Envoy architecture overview",
+        "url": "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/arch_overview"
+      }
+    ]
+  },
+  "version-control-systems": {
+    "description": "Version control tracks every change to code and configuration, and for DevOps it is the source of truth that drives CI/CD and GitOps. Git, a distributed system where every clone has full history, is the de facto standard; the important skills are collaboration workflows, safe history editing and keeping secrets out of repos.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git book",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "official",
+        "title": "Pro Git: About Version Control",
+        "url": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control"
+      }
+    ]
+  },
+  "git-essentials": {
+    "description": "Git stores snapshots as commits, and understanding the working tree, staging area (index) and repository explains most commands. Learn clone, add, commit, log, diff, branch, switch, fetch, pull and push, use .gitignore, and know git reflog can recover commits you thought were lost.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git: Git Basics",
+        "url": "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (interactive)",
+        "url": "https://learngitbranching.js.org/"
+      }
+    ]
+  },
+  "branching-strategies-trunk-based-gitflow": {
+    "description": "Trunk-based development has everyone merge small changes to main at least daily, using feature flags for unfinished work, and suits continuous deployment. GitFlow uses long-lived develop, release and hotfix branches and fits scheduled versioned releases, but long-lived branches tend to cause painful merges.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Trunk Based Development",
+        "url": "https://trunkbaseddevelopment.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Atlassian: Comparing Git workflows",
+        "url": "https://www.atlassian.com/git/tutorials/comparing-workflows"
+      }
+    ]
+  },
+  "rebasing-merging-cherry-picking": {
+    "description": "Merging joins branches with a merge commit and preserves history, rebasing replays your commits on a new base for a linear history, and cherry-pick copies a single commit, handy for backporting a fix to a release branch. Never rebase commits others have already pulled, because it rewrites their hashes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git: Rebasing",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Rebasing"
+      },
+      {
+        "kind": "docs",
+        "title": "git-cherry-pick documentation",
+        "url": "https://git-scm.com/docs/git-cherry-pick"
+      },
+      {
+        "kind": "article",
+        "title": "Atlassian: Merging vs. Rebasing",
+        "url": "https://www.atlassian.com/git/tutorials/merging-vs-rebasing"
+      }
+    ]
+  },
+  "commit-hygiene-semantic-commits": {
+    "description": "Good commits are small, focused and explain why a change was made, which makes git bisect and reverts practical. Conventional Commits adds a structured prefix like feat:, fix: or a BREAKING CHANGE footer, so tools can generate changelogs and pick semantic version bumps automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Conventional Commits specification",
+        "url": "https://www.conventionalcommits.org/en/v1.0.0/"
+      },
+      {
+        "kind": "article",
+        "title": "How to Write a Git Commit Message",
+        "url": "https://cbea.ms/git-commit/"
+      },
+      {
+        "kind": "official",
+        "title": "Semantic Versioning",
+        "url": "https://semver.org/"
+      }
+    ]
+  },
+  "signed-commits-gpg": {
+    "description": "Git commit authorship is just a configurable string, so anyone can claim to be you; signing commits with a GPG, SSH or S/MIME key proves who made them. Platforms show a Verified badge and branch protection can require signed commits, while Sigstore's gitsign offers keyless signing tied to an OIDC identity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub: About commit signature verification",
+        "url": "https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification"
+      },
+      {
+        "kind": "official",
+        "title": "Pro Git: Signing Your Work",
+        "url": "https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work"
+      }
+    ]
+  },
+  "github": {
+    "description": "GitHub hosts Git repositories with pull requests, code review, Issues, Actions for CI/CD, Packages and GHCR for artifacts, plus security features like Dependabot and secret scanning. For DevOps, branch protection rules, CODEOWNERS and required status checks are what turn a repo into a safe delivery pipeline.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: About protected branches",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: About code owners",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"
+      }
+    ]
+  },
+  "gitlab": {
+    "description": "GitLab is a single DevOps platform covering repositories, merge requests, built-in CI/CD, container and package registries and security scanning. It is available as SaaS or self-managed, which is why it is common in organisations that must host everything on-premises; runners execute pipeline jobs on your own infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitLab Documentation",
+        "url": "https://docs.gitlab.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitLab: Merge requests",
+        "url": "https://docs.gitlab.com/user/project/merge_requests/"
+      }
+    ]
+  },
+  "bitbucket": {
+    "description": "Bitbucket is Atlassian's Git hosting service, chosen mostly by teams already using Jira and Confluence because of tight issue and deployment integration. Bitbucket Pipelines provides YAML-defined CI/CD in bitbucket-pipelines.yml, running each step in a Docker container.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Bitbucket Cloud documentation",
+        "url": "https://support.atlassian.com/bitbucket-cloud/"
+      },
+      {
+        "kind": "docs",
+        "title": "Get started with Bitbucket Pipelines",
+        "url": "https://support.atlassian.com/bitbucket-cloud/docs/get-started-with-bitbucket-pipelines/"
+      }
+    ]
+  },
+  "containers": {
+    "description": "A container packages an application with its dependencies into an image that runs as an isolated process on a shared kernel, using Linux namespaces for isolation and cgroups for resource limits. The OCI standards define the image format and runtime, so images built with Docker run on containerd, CRI-O or Podman alike.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: What is a container?",
+        "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"
+      },
+      {
+        "kind": "official",
+        "title": "Open Container Initiative",
+        "url": "https://opencontainers.org/"
+      }
+    ]
+  },
+  "docker": {
+    "description": "Docker is the toolchain that popularised containers: the CLI and daemon build images from Dockerfiles, run containers and push images to registries. Learn the image versus container distinction, layers and caching, docker run flags for ports, volumes and env vars, and that containers are ephemeral, so state belongs in volumes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Get Started",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "docker container run reference",
+        "url": "https://docs.docker.com/reference/cli/docker/container/run/"
+      }
+    ]
+  },
+  "dockerfile-best-practices": {
+    "description": "A good Dockerfile uses a small, pinned base image, orders instructions from least to most frequently changing to maximise layer cache hits, combines apt-get update and install in one RUN, uses a .dockerignore, and runs as a non-root USER. Prefer COPY over ADD and exec-form CMD so signals reach your process.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Building best practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile reference",
+        "url": "https://docs.docker.com/reference/dockerfile/"
+      }
+    ]
+  },
+  "multi-stage-builds": {
+    "description": "Multi-stage builds use several FROM statements in one Dockerfile: compile in a full SDK image, then COPY --from=build only the artifact into a slim runtime image. This drops compilers and source from the final image, often shrinking it by hundreds of megabytes and reducing the attack surface.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Multi-stage builds",
+        "url": "https://docs.docker.com/build/building/multi-stage/"
+      }
+    ]
+  },
+  "docker-compose": {
+    "description": "Docker Compose defines a multi-container application in a compose.yaml file, with services, networks and volumes, and starts it with docker compose up. It is ideal for local development and simple single-host deployments; note that depends_on only orders startup, so use healthcheck conditions to wait for a database to be ready.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Compose overview",
+        "url": "https://docs.docker.com/compose/"
+      },
+      {
+        "kind": "docs",
+        "title": "Compose: Control startup order",
+        "url": "https://docs.docker.com/compose/how-tos/startup-order/"
+      }
+    ]
+  },
+  "docker-networking-volumes": {
+    "description": "Docker networks connect containers: the default bridge, user-defined bridges that provide DNS by container name, host networking and overlay networks across hosts. Persistent data goes in named volumes managed by Docker or bind mounts from the host; anything written only to the container's writable layer is lost when it is removed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Networking overview",
+        "url": "https://docs.docker.com/engine/network/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker: Volumes",
+        "url": "https://docs.docker.com/engine/storage/volumes/"
+      }
+    ]
+  },
+  "distroless-minimal-images": {
+    "description": "Distroless images, from Google, contain only your app and its runtime dependencies, with no shell or package manager, which shrinks size and CVE count. The trade-off is debuggability, since you cannot exec a shell; use debug variants or ephemeral containers instead. Alternatives include scratch for static Go binaries and Chainguard images.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GoogleContainerTools/distroless",
+        "url": "https://github.com/GoogleContainerTools/distroless"
+      },
+      {
+        "kind": "docs",
+        "title": "Kubernetes: Debugging with ephemeral containers",
+        "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/#ephemeral-container"
+      }
+    ]
+  },
+  "container-runtimes": {
+    "description": "A container runtime actually creates and runs containers. High-level runtimes like containerd and CRI-O manage images and lifecycle, then call a low-level OCI runtime such as runc or crun to set up namespaces and cgroups. Kubernetes talks to them through the Container Runtime Interface, which is why it dropped dockershim in v1.24.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kubernetes: Container Runtimes",
+        "url": "https://kubernetes.io/docs/setup/production-environment/container-runtimes/"
+      },
+      {
+        "kind": "official",
+        "title": "opencontainers/runc",
+        "url": "https://github.com/opencontainers/runc"
+      }
+    ]
+  },
+  "containerd": {
+    "description": "containerd is a CNCF graduated container runtime that handles image pulls, storage, snapshots and container execution via runc. Docker itself uses containerd internally, and it is the default runtime on most managed Kubernetes services; you inspect it with ctr or the Kubernetes-oriented crictl rather than the docker CLI.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "containerd: Getting started",
+        "url": "https://github.com/containerd/containerd/blob/main/docs/getting-started.md"
+      },
+      {
+        "kind": "official",
+        "title": "containerd.io",
+        "url": "https://containerd.io/"
+      }
+    ]
+  },
+  "podman": {
+    "description": "Podman is a daemonless, Docker-compatible container engine from Red Hat: each container runs as a child of your command rather than of a root daemon, and rootless mode is first-class. It supports pods like Kubernetes, can generate Kubernetes YAML, and integrates with systemd through Quadlet unit files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Podman Documentation",
+        "url": "https://docs.podman.io/en/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Podman: Getting Started",
+        "url": "https://podman.io/docs"
+      }
+    ]
+  },
+  "cri-o": {
+    "description": "CRI-O is a lightweight runtime built only to implement the Kubernetes Container Runtime Interface, with nothing extra for standalone use. Its versions track Kubernetes minor releases, and it is the default runtime in Red Hat OpenShift; you debug it on nodes with crictl.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CRI-O",
+        "url": "https://cri-o.io/"
+      },
+      {
+        "kind": "official",
+        "title": "cri-o/cri-o on GitHub",
+        "url": "https://github.com/cri-o/cri-o"
+      }
+    ]
+  },
+  "lxc-lxd": {
+    "description": "LXC creates system containers that boot a full init system and behave like lightweight VMs, unlike application containers that run a single process. LXD (and its community fork Incus) adds a REST API, image management and clustering on top, and can also manage real VMs, useful for running many full Linux environments densely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linux Containers: LXC introduction",
+        "url": "https://linuxcontainers.org/lxc/introduction/"
+      },
+      {
+        "kind": "official",
+        "title": "Canonical LXD documentation",
+        "url": "https://documentation.ubuntu.com/lxd/en/latest/"
+      }
+    ]
+  },
+  "configuration-management": {
+    "description": "Configuration management tools declare the desired state of servers (packages, files, services, users) and enforce it repeatedly, so fleets do not drift into unique snowflakes. Tools differ in push versus pull (Ansible pushes over SSH, Puppet and Chef agents pull) and in whether you write a DSL, Ruby or YAML; idempotence is the key property.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Red Hat: What is configuration management?",
+        "url": "https://www.redhat.com/en/topics/automation/what-is-configuration-management"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible: Introduction",
+        "url": "https://docs.ansible.com/ansible/latest/getting_started/introduction.html"
+      }
+    ]
+  },
+  "ansible": {
+    "description": "Ansible is an agentless automation tool that connects over SSH (or WinRM) and runs modules written in Python on target hosts. You describe desired state in YAML playbooks run against an inventory; because modules are idempotent, rerunning a playbook only changes what has drifted, and --check previews changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ansible: Getting started",
+        "url": "https://docs.ansible.com/ansible/latest/getting_started/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible: Module index",
+        "url": "https://docs.ansible.com/ansible/latest/collections/index_module.html"
+      }
+    ]
+  },
+  "playbooks-tasks": {
+    "description": "A playbook is a list of plays, each mapping a group of hosts to ordered tasks that call modules like apt, copy, template and service. Handlers run once at the end when notified, for example to restart Nginx only if its config changed, and variables, loops and conditionals with when make tasks reusable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ansible: Intro to playbooks",
+        "url": "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible: Handlers",
+        "url": "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_handlers.html"
+      }
+    ]
+  },
+  "roles-collections": {
+    "description": "Roles package tasks, handlers, templates, defaults and variables in a standard directory layout so they can be reused across playbooks. Collections are the distribution format bundling roles, modules and plugins under a namespace like community.general, installed from Ansible Galaxy with a requirements.yml file.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ansible: Roles",
+        "url": "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_reuse_roles.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible: Using collections",
+        "url": "https://docs.ansible.com/ansible/latest/collections_guide/index.html"
+      }
+    ]
+  },
+  "inventory-management": {
+    "description": "The inventory lists the hosts Ansible manages, organised into groups with host and group variables, in INI or YAML. Static files suit small fleets, while dynamic inventory plugins query AWS, Azure or GCP at runtime so autoscaled instances are picked up automatically by tag.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ansible: How to build your inventory",
+        "url": "https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible: Working with dynamic inventory",
+        "url": "https://docs.ansible.com/ansible/latest/inventory_guide/intro_dynamic_inventory.html"
+      }
+    ]
+  },
+  "ansible-vault-for-secrets": {
+    "description": "Ansible Vault encrypts variables or whole files with AES-256 so secrets like passwords can be committed alongside playbooks. You create and edit them with ansible-vault, decrypt at runtime with --ask-vault-pass or a password file, and can use vault IDs to separate dev and prod passwords.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ansible Vault guide",
+        "url": "https://docs.ansible.com/ansible/latest/vault_guide/index.html"
+      }
+    ]
+  },
+  "puppet": {
+    "description": "Puppet is a declarative, model-driven configuration management tool where agents on each node periodically pull a compiled catalog from a Puppet server and enforce it. You write manifests in Puppet's DSL describing resources like package, file and service, and Hiera separates data from code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Puppet documentation",
+        "url": "https://www.puppet.com/docs/puppet/latest/puppet_index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenVox (community Puppet) docs",
+        "url": "https://voxpupuli.org/openvox/"
+      }
+    ]
+  },
+  "chef": {
+    "description": "Chef uses Ruby-based recipes grouped into cookbooks to describe system configuration, with chef-client agents converging nodes against a Chef server. Because it is real Ruby, it is very flexible but has a steeper learning curve than YAML tools; Test Kitchen and InSpec support testing cookbooks and compliance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Chef platform overview",
+        "url": "https://docs.chef.io/platform_overview/"
+      },
+      {
+        "kind": "docs",
+        "title": "Chef: About Recipes",
+        "url": "https://docs.chef.io/recipes/"
+      }
+    ]
+  },
+  "saltstack": {
+    "description": "Salt (SaltStack) combines configuration management with fast remote execution: a master sends commands to minions over a ZeroMQ message bus, so running a command on thousands of hosts is near-instant. Desired state is written in YAML+Jinja state files, and its event-driven reactor can trigger automation in response to events.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Salt Project documentation",
+        "url": "https://docs.saltproject.io/en/latest/contents.html"
+      },
+      {
+        "kind": "course",
+        "title": "Salt in 10 minutes",
+        "url": "https://docs.saltproject.io/en/latest/topics/tutorials/walkthrough.html"
+      }
+    ]
+  },
+  "infrastructure-as-code-iac": {
+    "description": "Infrastructure as Code defines cloud resources like networks, databases and clusters in versioned files instead of console clicks, so environments are reproducible and changes are reviewed like code. Declarative tools compute a plan from desired state; the recurring challenges are state management, drift and splitting code into safe blast radiuses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform: What is Infrastructure as Code?",
+        "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler: Infrastructure As Code",
+        "url": "https://martinfowler.com/bliki/InfrastructureAsCode.html"
+      }
+    ]
+  },
+  "terraform": {
+    "description": "Terraform describes infrastructure in HCL, and its core loop is init, plan, apply: plan diffs your code against a state file and the real world, then apply makes the changes. State should live in a remote backend with locking, such as S3 or HCP Terraform, because concurrent applies or lost state cause serious damage.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform: Get Started (AWS)",
+        "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started"
+      },
+      {
+        "kind": "docs",
+        "title": "Terraform: State",
+        "url": "https://developer.hashicorp.com/terraform/language/state"
+      }
+    ]
+  },
+  "modules-reusability": {
+    "description": "A Terraform module is a directory of .tf files with input variables and outputs that you call from other configurations, so a VPC or service pattern is written once and reused. Pin module versions from a registry or Git tag, keep interfaces small, and avoid deeply nested modules that make plans hard to read.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform: Modules",
+        "url": "https://developer.hashicorp.com/terraform/language/modules"
+      },
+      {
+        "kind": "docs",
+        "title": "Terraform: Module development",
+        "url": "https://developer.hashicorp.com/terraform/language/modules/develop"
+      }
+    ]
+  },
+  "workspaces-environments": {
+    "description": "Terraform CLI workspaces keep separate state files for the same configuration, letting one codebase deploy dev and prod. Many teams instead use separate directories or root modules per environment, because workspaces share backend and credentials and make it easy to apply to the wrong environment by mistake.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform: Workspaces",
+        "url": "https://developer.hashicorp.com/terraform/language/state/workspaces"
+      },
+      {
+        "kind": "docs",
+        "title": "Terraform CLI: Managing workspaces",
+        "url": "https://developer.hashicorp.com/terraform/cli/workspaces"
+      }
+    ]
+  },
+  "providers-resources": {
+    "description": "Providers are plugins that translate Terraform resources into API calls for AWS, Kubernetes, GitHub and hundreds of other platforms; pin their versions in required_providers and commit the lock file. Resources declare managed objects, data sources read existing ones, and references between them build the dependency graph.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform: Providers",
+        "url": "https://developer.hashicorp.com/terraform/language/providers"
+      },
+      {
+        "kind": "docs",
+        "title": "Terraform: Resources",
+        "url": "https://developer.hashicorp.com/terraform/language/resources"
+      },
+      {
+        "kind": "docs",
+        "title": "Terraform Registry",
+        "url": "https://registry.terraform.io/browse/providers"
+      }
+    ]
+  },
+  "opentofu": {
+    "description": "OpenTofu is the open-source fork of Terraform, created after HashiCorp moved Terraform to the Business Source License in 2023, and now hosted by the Linux Foundation. It is a drop-in replacement for most configurations using the tofu CLI, and has added features such as built-in client-side state encryption.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTofu documentation",
+        "url": "https://opentofu.org/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenTofu: Migrating from Terraform",
+        "url": "https://opentofu.org/docs/intro/migration/"
+      }
+    ]
+  },
+  "pulumi": {
+    "description": "Pulumi defines infrastructure in general-purpose languages like TypeScript, Python, Go or C#, so you get loops, functions, packages and unit tests instead of a DSL. Like Terraform it keeps state and previews changes with pulumi preview; stacks represent environments, and secrets in config are encrypted.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pulumi: Get started",
+        "url": "https://www.pulumi.com/docs/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Pulumi: Concepts",
+        "url": "https://www.pulumi.com/docs/iac/concepts/"
+      }
+    ]
+  },
+  "cloud-native-iac": {
+    "description": "Each major cloud ships its own IaC tooling: CloudFormation and CDK on AWS, Bicep and ARM on Azure, and Deployment Manager (now succeeded by Infrastructure Manager) on Google Cloud. They get day-one support for new services and need no separate state file, but lock you to one cloud, unlike Terraform or Pulumi.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "What is AWS CloudFormation?",
+        "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      },
+      {
+        "kind": "docs",
+        "title": "What is Bicep?",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview"
+      }
+    ]
+  },
+  "aws-cloudformation-aws-cdk": {
+    "description": "CloudFormation provisions AWS resources from JSON or YAML templates as stacks, with AWS tracking state and rolling back failed updates; change sets preview modifications. The AWS CDK lets you write TypeScript, Python or other languages using high-level constructs, and synthesises them into CloudFormation templates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "What is AWS CloudFormation?",
+        "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "AWS CDK Developer Guide",
+        "url": "https://docs.aws.amazon.com/cdk/v2/guide/home.html"
+      }
+    ]
+  },
+  "azure-bicep-arm-templates": {
+    "description": "ARM templates are Azure's native JSON format for declaring resources, deployed to a resource group, subscription or tenant scope. Bicep is a cleaner domain-specific language that compiles to ARM JSON, with modules and type checking; what-if deployments preview changes before they are applied.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "What is Bicep?",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "ARM templates overview",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Bicep what-if operation",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deploy-what-if"
+      }
+    ]
+  },
+  "google-cloud-deployment-manager": {
+    "description": "Google Cloud Deployment Manager deploys GCP resources from YAML configs with Jinja or Python templates. Google has announced its deprecation in favour of Infrastructure Manager, which runs Terraform configurations as a managed service, so new projects should generally use Terraform for GCP.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloud Deployment Manager documentation",
+        "url": "https://cloud.google.com/deployment-manager/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "Infrastructure Manager overview",
+        "url": "https://cloud.google.com/infrastructure-manager/docs/overview"
+      }
+    ]
+  },
+  "continuous-integration-delivery": {
+    "description": "Continuous integration builds and tests every change merged to the main branch, while continuous delivery keeps that branch always releasable and continuous deployment ships it to production automatically. Fast, reliable pipelines matter most; the DORA metrics (deployment frequency, lead time, change failure rate and recovery time) measure how well it works.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler: Continuous Integration",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      },
+      {
+        "kind": "official",
+        "title": "DORA: Capabilities",
+        "url": "https://dora.dev/capabilities/"
+      }
+    ]
+  },
+  "ci-cd-platforms": {
+    "description": "CI/CD platforms run pipeline jobs on runners in response to pushes, pull requests and schedules. Hosted options like GitHub Actions, GitLab CI and CircleCI live next to your code with YAML config, while Jenkins is self-hosted and plugin-driven; compare on runner model, caching, secrets handling and how they fit your Git host.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Actions: Understanding GitHub Actions",
+        "url": "https://docs.github.com/en/actions/about-github-actions/understanding-github-actions"
+      },
+      {
+        "kind": "docs",
+        "title": "GitLab CI/CD",
+        "url": "https://docs.gitlab.com/ci/"
+      }
+    ]
+  },
+  "github-actions": {
+    "description": "GitHub Actions runs workflows defined in .github/workflows/*.yml, triggered by events, with jobs on GitHub-hosted or self-hosted runners and reusable steps from the Marketplace. Use OIDC to get short-lived cloud credentials instead of stored keys, pin third-party actions to a commit SHA, and restrict the GITHUB_TOKEN permissions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "docs",
+        "title": "Security hardening for GitHub Actions",
+        "url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions"
+      }
+    ]
+  },
+  "gitlab-ci": {
+    "description": "GitLab CI pipelines are defined in .gitlab-ci.yml as jobs grouped into stages, executed by GitLab Runners using executors like Docker, shell or Kubernetes. Features worth knowing are rules for conditional jobs, needs for DAG-style ordering, include for shared templates, and protected variables for deployment credentials.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitLab CI/CD YAML syntax reference",
+        "url": "https://docs.gitlab.com/ci/yaml/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitLab Runner",
+        "url": "https://docs.gitlab.com/runner/"
+      }
+    ]
+  },
+  "jenkins": {
+    "description": "Jenkins is the veteran self-hosted automation server, extended by a large plugin ecosystem. Modern pipelines are written as a Jenkinsfile in declarative or scripted Groovy syntax and run on agents; it is extremely flexible but the controller, plugin upgrades and security patches are yours to maintain.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Jenkins: Pipeline",
+        "url": "https://www.jenkins.io/doc/book/pipeline/"
+      },
+      {
+        "kind": "docs",
+        "title": "Jenkins: Using a Jenkinsfile",
+        "url": "https://www.jenkins.io/doc/book/pipeline/jenkinsfile/"
+      }
+    ]
+  },
+  "circleci": {
+    "description": "CircleCI is a hosted CI/CD service configured with .circleci/config.yml, organised into jobs and workflows. Orbs package reusable config, and it offers Docker, machine, macOS and ARM executors with dependency caching, test splitting across parallel containers and SSH into failed jobs for debugging.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CircleCI: Configuration introduction",
+        "url": "https://circleci.com/docs/config-intro/"
+      },
+      {
+        "kind": "docs",
+        "title": "CircleCI: Orbs concepts",
+        "url": "https://circleci.com/docs/orb-concepts/"
+      }
+    ]
+  },
+  "argo-workflows": {
+    "description": "Argo Workflows is a Kubernetes-native engine where each workflow step runs as a pod, defined as a CRD with steps or a DAG. It is well suited to CI jobs, data processing and ML pipelines that want cluster resources and parallelism, and is a separate project from Argo CD, which handles GitOps deployment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Argo Workflows documentation",
+        "url": "https://argo-workflows.readthedocs.io/en/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo Workflows: Core concepts",
+        "url": "https://argo-workflows.readthedocs.io/en/latest/workflow-concepts/"
+      }
+    ]
+  },
+  "pipeline-capabilities-artifacts": {
+    "description": "Beyond running scripts, pipelines need caching of dependencies, artifacts passed between jobs, matrix builds, environments with approvals and secrets. The build-once principle matters: produce a single immutable, versioned artifact or image and promote that same artifact through staging to production rather than rebuilding it.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Actions: Storing workflow data as artifacts",
+        "url": "https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow"
+      },
+      {
+        "kind": "docs",
+        "title": "GitLab: Job artifacts",
+        "url": "https://docs.gitlab.com/ci/jobs/job_artifacts/"
+      }
+    ]
+  },
+  "artifact-repositories-nexus-artifactory": {
+    "description": "Artifact repositories like Sonatype Nexus and JFrog Artifactory store build outputs (JARs, npm packages, Python wheels, Helm charts) and proxy public registries. Proxying and caching upstream packages makes builds faster and resilient to outages, and gives one place to enforce retention and block vulnerable dependencies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sonatype Nexus Repository documentation",
+        "url": "https://help.sonatype.com/en/sonatype-nexus-repository.html"
+      },
+      {
+        "kind": "official",
+        "title": "JFrog Artifactory documentation",
+        "url": "https://jfrog.com/help/r/jfrog-artifactory-documentation"
+      }
+    ]
+  },
+  "container-registries-ghcr-ecr-gar-docker-hub": {
+    "description": "Container registries store and serve OCI images: Docker Hub is the public default with pull rate limits, while GHCR, Amazon ECR and Google Artifact Registry integrate with their platforms' IAM. Tag images immutably (commit SHA, not just latest), enable vulnerability scanning and set lifecycle policies to prune old images.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Working with the GitHub Container registry",
+        "url": "https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry"
+      },
+      {
+        "kind": "docs",
+        "title": "What is Amazon ECR?",
+        "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Artifact Registry overview",
+        "url": "https://cloud.google.com/artifact-registry/docs/overview"
+      }
+    ]
+  },
+  "container-orchestration": {
+    "description": "Orchestrators schedule containers across a cluster of machines and keep them running: placing workloads by resource requests, restarting failures, rolling out updates, wiring service discovery and scaling. Kubernetes is the dominant choice, with Nomad and ECS as simpler alternatives when you do not need its full ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes: Overview",
+        "url": "https://kubernetes.io/docs/concepts/overview/"
+      },
+      {
+        "kind": "course",
+        "title": "Kubernetes Basics tutorial",
+        "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/"
+      }
+    ]
+  },
+  "kubernetes-architecture-workloads": {
+    "description": "A Kubernetes cluster has a control plane (API server, etcd, scheduler, controller manager) and worker nodes running kubelet and a container runtime. Everything is a declarative object stored in etcd, and controllers continuously reconcile actual state toward it; workload types include Deployments, StatefulSets, DaemonSets, Jobs and CronJobs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Components",
+        "url": "https://kubernetes.io/docs/concepts/overview/components/"
+      },
+      {
+        "kind": "docs",
+        "title": "Kubernetes: Workloads",
+        "url": "https://kubernetes.io/docs/concepts/workloads/"
+      }
+    ]
+  },
+  "pods-deployments-replicasets": {
+    "description": "A Pod is the smallest deployable unit: one or more containers sharing a network namespace and volumes. A ReplicaSet keeps a set number of identical pods running, and a Deployment manages ReplicaSets to do rolling updates and rollbacks; you almost always create Deployments rather than bare pods or ReplicaSets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes: Pods",
+        "url": "https://kubernetes.io/docs/concepts/workloads/pods/"
+      },
+      {
+        "kind": "official",
+        "title": "Kubernetes: Deployments",
+        "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "kind": "docs",
+        "title": "Kubernetes: ReplicaSet",
+        "url": "https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/"
+      }
+    ]
+  },
+  "services-ingress-controllers": {
+    "description": "A Service gives a changing set of pods a stable virtual IP and DNS name, with types ClusterIP, NodePort and LoadBalancer. Ingress defines HTTP host and path routing to Services but does nothing without an Ingress controller such as ingress-nginx or Traefik; the newer Gateway API is the more expressive successor.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes: Service",
+        "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "kind": "official",
+        "title": "Kubernetes: Ingress",
+        "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+      },
+      {
+        "kind": "docs",
+        "title": "Kubernetes: Gateway API",
+        "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/"
+      }
+    ]
+  },
+  "configmaps-secrets": {
+    "description": "ConfigMaps hold non-sensitive configuration and Secrets hold credentials, both injected into pods as environment variables or mounted files. Secrets are only base64-encoded by default, so enable encryption at rest and RBAC restrictions, and note that env vars do not update when the object changes while mounted files eventually do.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes: ConfigMaps",
+        "url": "https://kubernetes.io/docs/concepts/configuration/configmap/"
+      },
+      {
+        "kind": "official",
+        "title": "Kubernetes: Secrets",
+        "url": "https://kubernetes.io/docs/concepts/configuration/secret/"
+      },
+      {
+        "kind": "docs",
+        "title": "Good practices for Kubernetes Secrets",
+        "url": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/"
+      }
+    ]
+  },
+  "persistentvolumes-pvcs": {
+    "description": "A PersistentVolume is a piece of cluster storage, and a PersistentVolumeClaim is a pod's request for storage of a given size and access mode. StorageClasses provision volumes dynamically through CSI drivers like the AWS EBS driver; watch the reclaim policy and that ReadWriteOnce volumes attach to only one node at a time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes: Persistent Volumes",
+        "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+      },
+      {
+        "kind": "docs",
+        "title": "Kubernetes: Storage Classes",
+        "url": "https://kubernetes.io/docs/concepts/storage/storage-classes/"
+      }
+    ]
+  },
+  "horizontal-pod-autoscaling-hpa": {
+    "description": "The HorizontalPodAutoscaler adjusts a Deployment's replica count based on metrics like CPU utilisation relative to resource requests, memory, or custom metrics. It needs metrics-server installed and requests set on containers; for event-driven scaling, including to zero, teams often add KEDA, and cluster autoscalers add nodes when pods cannot be scheduled.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes: Horizontal Pod Autoscaling",
+        "url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/"
+      },
+      {
+        "kind": "docs",
+        "title": "HPA walkthrough",
+        "url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/"
+      },
+      {
+        "kind": "official",
+        "title": "KEDA",
+        "url": "https://keda.sh/docs/latest/concepts/"
+      }
+    ]
+  },
+  "helm-charts-packaging": {
+    "description": "Helm is the Kubernetes package manager: a chart bundles templated manifests with default values, and helm install creates a versioned release you can upgrade or roll back. Charts let you install complex software like Prometheus with one command, though overly configurable charts can become hard to reason about.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Helm: Quickstart Guide",
+        "url": "https://helm.sh/docs/intro/quickstart/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm: Charts",
+        "url": "https://helm.sh/docs/topics/charts/"
+      }
+    ]
+  },
+  "chart-templates-values": {
+    "description": "Helm templates are Go templates with Sprig functions that render Kubernetes manifests from values.yaml, overridden per environment with -f files or --set. Use named templates in _helpers.tpl, and run helm template or helm lint to inspect output, since whitespace and indentation errors are the most common bugs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Helm: Chart Template Guide",
+        "url": "https://helm.sh/docs/chart_template_guide/getting_started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm: Values files",
+        "url": "https://helm.sh/docs/chart_template_guide/values_files/"
+      }
+    ]
+  },
+  "helm-repositories-dependencies": {
+    "description": "Charts are distributed via HTTP chart repositories with an index.yaml or, increasingly, as OCI artifacts in container registries. A chart declares subcharts in the dependencies section of Chart.yaml, fetched with helm dependency update and pinned in Chart.lock; Artifact Hub is the place to discover public charts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Helm: Chart Repository Guide",
+        "url": "https://helm.sh/docs/topics/chart_repository/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm: Use OCI-based registries",
+        "url": "https://helm.sh/docs/topics/registries/"
+      },
+      {
+        "kind": "docs",
+        "title": "Artifact Hub",
+        "url": "https://artifacthub.io/"
+      }
+    ]
+  },
+  "kustomize": {
+    "description": "Kustomize customises plain Kubernetes YAML without templates: a base directory holds common manifests and overlays per environment apply patches, name prefixes, labels and image tags. It is built into kubectl (kubectl apply -k), and configMapGenerator appends content hashes so pods restart when config changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes: Declarative management using Kustomize",
+        "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/"
+      },
+      {
+        "kind": "official",
+        "title": "Kustomize documentation",
+        "url": "https://kubectl.docs.kubernetes.io/references/kustomize/"
+      }
+    ]
+  },
+  "managed-k8s-aws-eks-google-gke-azure-aks": {
+    "description": "Managed Kubernetes services run the control plane for you: Amazon EKS, Google GKE and Azure AKS. You still own node groups, upgrades, add-ons and networking choices; each integrates with its cloud's IAM (EKS Pod Identity, GKE Workload Identity, AKS Workload Identity), and GKE Autopilot even manages nodes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "What is Amazon EKS?",
+        "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+      },
+      {
+        "kind": "official",
+        "title": "GKE overview",
+        "url": "https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview"
+      },
+      {
+        "kind": "official",
+        "title": "What is Azure Kubernetes Service?",
+        "url": "https://learn.microsoft.com/en-us/azure/aks/what-is-aks"
+      }
+    ]
+  },
+  "local-clusters-k3s-kind-minikube": {
+    "description": "Local clusters let you test manifests and charts on a laptop or in CI. kind runs Kubernetes nodes as Docker containers and is ideal for CI, minikube offers addons and multiple drivers for learning, and k3s is a lightweight certified distribution packaged as a single binary that also suits edge and small production setups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "kind Quick Start",
+        "url": "https://kind.sigs.k8s.io/docs/user/quick-start/"
+      },
+      {
+        "kind": "official",
+        "title": "minikube start",
+        "url": "https://minikube.sigs.k8s.io/docs/start/"
+      },
+      {
+        "kind": "official",
+        "title": "K3s documentation",
+        "url": "https://docs.k3s.io/"
+      }
+    ]
+  },
+  "hashicorp-nomad": {
+    "description": "Nomad is HashiCorp's workload orchestrator, a single binary that schedules containers, plain executables, Java apps and VMs using job specs in HCL. It is much simpler to operate than Kubernetes and pairs with Consul for service discovery and Vault for secrets, making it attractive for smaller teams or mixed workloads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Nomad: Introduction",
+        "url": "https://developer.hashicorp.com/nomad/intro"
+      },
+      {
+        "kind": "docs",
+        "title": "Nomad: Job specification",
+        "url": "https://developer.hashicorp.com/nomad/docs/job-specification"
+      }
+    ]
+  },
+  "gitops-delivery-strategies": {
+    "description": "GitOps makes a Git repository the single source of truth for deployed state, with an in-cluster agent pulling and continuously reconciling changes rather than CI pushing them. Combined with progressive delivery techniques, this gives audited, revertible deployments where a rollback is a git revert.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenGitOps Principles",
+        "url": "https://opengitops.dev/"
+      },
+      {
+        "kind": "article",
+        "title": "Flux: Core concepts",
+        "url": "https://fluxcd.io/flux/concepts/"
+      }
+    ]
+  },
+  "gitops-engines": {
+    "description": "GitOps engines are the controllers that watch Git (or OCI artifacts) and apply manifests to the cluster, reporting drift and sync status. Argo CD and Flux are the two CNCF-graduated options: Argo CD emphasises a rich UI and Application objects, Flux a composable set of controllers driven entirely by CRDs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenGitOps Principles",
+        "url": "https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD: Core concepts",
+        "url": "https://argo-cd.readthedocs.io/en/stable/core_concepts/"
+      }
+    ]
+  },
+  "argocd": {
+    "description": "Argo CD is a declarative GitOps tool for Kubernetes where an Application resource points at a repo path (plain YAML, Helm or Kustomize) and a destination cluster. It shows sync and health status in a web UI, can auto-sync and self-heal drift, and ApplicationSets generate many Applications for multi-cluster setups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Argo CD: Getting Started",
+        "url": "https://argo-cd.readthedocs.io/en/stable/getting_started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD: ApplicationSet",
+        "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/application-set/"
+      }
+    ]
+  },
+  "flux-cd": {
+    "description": "Flux is a set of Kubernetes controllers: source-controller fetches Git, Helm or OCI sources, kustomize-controller and helm-controller apply them, and image automation can commit new image tags back to Git. It is bootstrapped with flux bootstrap and managed entirely through CRDs, with no built-in UI.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flux: Get Started",
+        "url": "https://fluxcd.io/flux/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Flux: Components",
+        "url": "https://fluxcd.io/flux/components/"
+      }
+    ]
+  },
+  "progressive-delivery": {
+    "description": "Progressive delivery releases a new version to a small slice of traffic or users first, watches metrics such as error rate and latency, and only then widens the rollout, rolling back automatically if checks fail. It builds on canary, blue-green and feature flag techniques to limit the blast radius of bad releases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Argo Rollouts: Concepts",
+        "url": "https://argoproj.github.io/argo-rollouts/concepts/"
+      },
+      {
+        "kind": "official",
+        "title": "Flagger: Deployment strategies",
+        "url": "https://docs.flagger.app/usage/deployment-strategies"
+      }
+    ]
+  },
+  "blue-green-deployments": {
+    "description": "Blue-green deployment runs two identical environments, sends all traffic to blue, deploys the new version to green, tests it, then switches the router or load balancer over. Rollback is just switching back, but you need double capacity briefly and must handle database schema changes that both versions can tolerate.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler: BlueGreenDeployment",
+        "url": "https://martinfowler.com/bliki/BlueGreenDeployment.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo Rollouts: BlueGreen strategy",
+        "url": "https://argoproj.github.io/argo-rollouts/features/bluegreen/"
+      }
+    ]
+  },
+  "canary-deployments": {
+    "description": "A canary release sends a small percentage of real traffic, say 5%, to the new version while the rest stays on the old one, then increases the weight in steps as metrics stay healthy. Precise traffic splitting typically needs a service mesh or smart ingress, since plain Kubernetes can only approximate it with replica ratios.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler: CanaryRelease",
+        "url": "https://martinfowler.com/bliki/CanaryRelease.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo Rollouts: Canary strategy",
+        "url": "https://argoproj.github.io/argo-rollouts/features/canary/"
+      }
+    ]
+  },
+  "flagger-argo-rollouts": {
+    "description": "Flagger and Argo Rollouts automate canary and blue-green releases on Kubernetes. Argo Rollouts replaces Deployments with a Rollout CRD and AnalysisTemplates that query Prometheus, while Flagger wraps existing Deployments and drives traffic through meshes or ingresses, pairing naturally with Flux.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Argo Rollouts documentation",
+        "url": "https://argoproj.github.io/argo-rollouts/"
+      },
+      {
+        "kind": "official",
+        "title": "Flagger documentation",
+        "url": "https://docs.flagger.app/"
+      }
+    ]
+  },
+  "feature-flags-rollbacks": {
+    "description": "Feature flags decouple deploying code from releasing features: code ships dark and is enabled per user, percentage or environment at runtime, giving an instant kill switch without redeploying. Flags add complexity and must be cleaned up; OpenFeature provides a vendor-neutral API, and rollbacks of deployments should be rehearsed too.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler: Feature Toggles",
+        "url": "https://martinfowler.com/articles/feature-toggles.html"
+      },
+      {
+        "kind": "official",
+        "title": "OpenFeature documentation",
+        "url": "https://openfeature.dev/docs/reference/intro"
+      }
+    ]
+  },
+  "service-mesh": {
+    "description": "A service mesh moves service-to-service concerns such as mutual TLS, retries, timeouts, traffic splitting and telemetry out of application code into proxies managed by a control plane. It pays off with many microservices and strict security needs, but adds latency, resource cost and operational complexity, so small systems often do not need one.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Istio: The Istio service mesh",
+        "url": "https://istio.io/latest/about/service-mesh/"
+      },
+      {
+        "kind": "official",
+        "title": "Linkerd: What is a service mesh?",
+        "url": "https://linkerd.io/what-is-a-service-mesh/"
+      }
+    ]
+  },
+  "service-mesh-engines": {
+    "description": "The main mesh implementations differ in proxy and philosophy: Istio uses Envoy and is the most feature-rich, Linkerd uses a lightweight Rust proxy and emphasises simplicity, Consul spans Kubernetes and VMs, and Cilium implements mesh features with eBPF. Compare on operational burden, resource overhead and the features you actually need.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linkerd: Overview",
+        "url": "https://linkerd.io/2/overview/"
+      },
+      {
+        "kind": "official",
+        "title": "Cilium Service Mesh",
+        "url": "https://docs.cilium.io/en/stable/network/servicemesh/"
+      }
+    ]
+  },
+  "istio": {
+    "description": "Istio is a service mesh whose control plane, istiod, configures Envoy proxies either as per-pod sidecars or, in ambient mode, through per-node ztunnels plus optional waypoint proxies. Traffic is shaped with VirtualService and DestinationRule resources, and PeerAuthentication enforces mTLS across namespaces.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Istio: Getting Started",
+        "url": "https://istio.io/latest/docs/setup/getting-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Istio: Traffic Management concepts",
+        "url": "https://istio.io/latest/docs/concepts/traffic-management/"
+      },
+      {
+        "kind": "docs",
+        "title": "Istio: Ambient mode overview",
+        "url": "https://istio.io/latest/docs/ambient/overview/"
+      }
+    ]
+  },
+  "linkerd": {
+    "description": "Linkerd is a CNCF graduated service mesh known for being lightweight and easy to run: its sidecar micro-proxy is written in Rust rather than using Envoy. Installing it gives automatic mTLS, golden metrics (success rate, request rate, latency) per route, and retries and timeouts with minimal configuration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linkerd: Getting Started",
+        "url": "https://linkerd.io/2/getting-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Linkerd: Architecture",
+        "url": "https://linkerd.io/2/reference/architecture/"
+      }
+    ]
+  },
+  "data-plane-architecture": {
+    "description": "A mesh splits into a data plane, the proxies that actually carry every request, and a control plane that pushes configuration, certificates and service discovery to them. Data planes are deployed as sidecars per pod or, in newer sidecarless designs, as node-level proxies, trading isolation for lower resource use.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Istio: Architecture",
+        "url": "https://istio.io/latest/docs/ops/deployment/architecture/"
+      },
+      {
+        "kind": "docs",
+        "title": "Envoy: xDS configuration API overview",
+        "url": "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/operations/dynamic_configuration"
+      }
+    ]
+  },
+  "envoy-proxy": {
+    "description": "In a mesh, Envoy is the sidecar or gateway proxy that enforces whatever the control plane pushes to it through the xDS APIs. Understanding its listeners, clusters and admin endpoint, for example dumping live config from localhost:15000 in Istio, is the fastest way to debug why traffic is not routing as expected.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Envoy: Administration interface",
+        "url": "https://www.envoyproxy.io/docs/envoy/latest/operations/admin"
+      },
+      {
+        "kind": "docs",
+        "title": "Istio: Debugging Envoy and istiod",
+        "url": "https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/"
+      }
+    ]
+  },
+  "consul-connect": {
+    "description": "Consul service mesh (formerly Consul Connect) adds identity-based mTLS and authorisation to HashiCorp Consul's service discovery, using Envoy sidecars. Intentions define which services may talk to each other, and it works across Kubernetes, VMs and Nomad, which suits hybrid environments that are not all on Kubernetes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Consul service mesh overview",
+        "url": "https://developer.hashicorp.com/consul/docs/connect"
+      },
+      {
+        "kind": "docs",
+        "title": "Consul: Service intentions",
+        "url": "https://developer.hashicorp.com/consul/docs/connect/intentions"
+      }
+    ]
+  },
+  "capabilities-mtls-traffic-routing-circuit-breaking": {
+    "description": "These are the core mesh features. Mutual TLS gives every workload a certificate-based identity and encrypts traffic between services; traffic routing splits requests by weight or header for canaries; circuit breaking and outlier detection stop sending requests to failing instances so one slow dependency does not cascade.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Istio: Mutual TLS migration",
+        "url": "https://istio.io/latest/docs/tasks/security/authentication/mtls-migration/"
+      },
+      {
+        "kind": "docs",
+        "title": "Istio: Circuit breaking",
+        "url": "https://istio.io/latest/docs/tasks/traffic-management/circuit-breaking/"
+      },
+      {
+        "kind": "docs",
+        "title": "Istio: Traffic shifting",
+        "url": "https://istio.io/latest/docs/tasks/traffic-management/traffic-shifting/"
+      }
+    ]
+  },
+  "cloud-providers": {
+    "description": "Public clouds rent compute, storage, networking and managed services on demand. AWS, Azure and GCP offer equivalent core building blocks under different names, so learn one deeply first; the transferable skills are identity and access management, network design, regions and availability zones, and reading the pricing model.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Cloud: Compare AWS and Azure services",
+        "url": "https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison"
+      }
+    ]
+  },
+  "amazon-web-services-aws": {
+    "description": "AWS is the largest cloud provider, organised into regions each containing multiple isolated availability zones. Start with IAM, VPC, EC2, S3 and CloudWatch, use AWS Organizations with separate accounts per environment, and enable billing alarms early since mistakes like a forgotten NAT gateway cost real money.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Documentation",
+        "url": "https://docs.aws.amazon.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS: Regions and Availability Zones",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/get-started-documentdb/aws-regions-and-availability-zones.html"
+      }
+    ]
+  },
+  "iam-roles-policies-least-privilege": {
+    "description": "AWS IAM controls who can do what: JSON policies allow or deny actions on resources, and roles provide temporary credentials to services, workloads and federated users instead of long-lived access keys. Explicit denies always win; start from least privilege and use IAM Access Analyzer to trim unused permissions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "IAM: Security best practices",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      },
+      {
+        "kind": "docs",
+        "title": "IAM: Policy evaluation logic",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      },
+      {
+        "kind": "docs",
+        "title": "IAM roles",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+      }
+    ]
+  },
+  "compute-ec2-lambda-ecs-eks": {
+    "description": "AWS offers a spectrum of compute: EC2 virtual machines with full control, Lambda functions billed per invocation with a 15-minute limit, ECS for running containers with AWS's simpler orchestrator (optionally serverless via Fargate), and EKS for managed Kubernetes. Choose by how much infrastructure you want to manage versus control.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "What is Amazon EC2?",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+      },
+      {
+        "kind": "docs",
+        "title": "What is AWS Lambda?",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+      },
+      {
+        "kind": "docs",
+        "title": "What is Amazon ECS?",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+      }
+    ]
+  },
+  "storage-s3-ebs-efs": {
+    "description": "S3 is object storage accessed over HTTP, virtually unlimited and cheap, with storage classes and lifecycle rules; EBS provides block volumes attached to a single EC2 instance in one availability zone; EFS is a managed NFS file system shareable across instances and zones. Block public access on S3 buckets by default.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "What is Amazon S3?",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Amazon EBS volumes",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
+      },
+      {
+        "kind": "docs",
+        "title": "What is Amazon EFS?",
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+      }
+    ]
+  },
+  "networking-vpc-subnets-route-53-alb": {
+    "description": "A VPC is your private network in AWS, split into public subnets routed to an internet gateway and private subnets that reach out through NAT gateways. Security groups are stateful instance firewalls, Route 53 provides DNS and health-checked routing, and an Application Load Balancer routes HTTP traffic by host and path to target groups.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "How Amazon VPC works",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html"
+      },
+      {
+        "kind": "docs",
+        "title": "What is an Application Load Balancer?",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "What is Amazon Route 53?",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+      }
+    ]
+  },
+  "database-rds-aurora-dynamodb": {
+    "description": "RDS runs managed relational engines such as PostgreSQL and MySQL with backups, patching and Multi-AZ failover; Aurora is AWS's re-engineered MySQL/PostgreSQL-compatible engine with shared distributed storage and fast replicas. DynamoDB is a serverless key-value database where designing partition keys around access patterns is critical.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "What is Amazon RDS?",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      },
+      {
+        "kind": "docs",
+        "title": "What is Amazon Aurora?",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"
+      },
+      {
+        "kind": "docs",
+        "title": "What is Amazon DynamoDB?",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      }
+    ]
+  },
+  "google-cloud-platform-gcp": {
+    "description": "Google Cloud organises resources into projects under folders and an organisation, with IAM granted at any level. It is strong in Kubernetes (GKE originated there), data analytics with BigQuery, and global networking where a VPC spans all regions; Cloud Run is a popular way to run containers serverlessly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Cloud overview",
+        "url": "https://cloud.google.com/docs/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Resource hierarchy",
+        "url": "https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy"
+      },
+      {
+        "kind": "docs",
+        "title": "What is Cloud Run",
+        "url": "https://cloud.google.com/run/docs/overview/what-is-cloud-run"
+      }
+    ]
+  },
+  "microsoft-azure": {
+    "description": "Azure groups resources into resource groups within subscriptions, managed through Azure Resource Manager, with identity provided by Microsoft Entra ID. It is the natural choice for organisations invested in Microsoft and Windows workloads; key services include Virtual Machines, AKS, App Service, Azure Functions and Blob Storage.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Azure documentation",
+        "url": "https://learn.microsoft.com/en-us/azure/"
+      },
+      {
+        "kind": "docs",
+        "title": "What is Azure Resource Manager?",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview"
+      },
+      {
+        "kind": "course",
+        "title": "Azure Fundamentals learning path",
+        "url": "https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/"
+      }
+    ]
+  },
+  "cloud-architecture-reliability": {
+    "description": "Reliable cloud architecture assumes components fail: spread across availability zones, put stateless services behind load balancers with health checks, use managed databases with replicas, and design for graceful degradation. The Well-Architected frameworks from AWS, Azure and Google give checklists across reliability, security, cost and performance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected: Reliability Pillar",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      }
+    ]
+  },
+  "disaster-recovery-rpo-rto": {
+    "description": "Recovery Point Objective is how much data loss is acceptable (time since last good copy) and Recovery Time Objective is how long restoring service may take. They drive the strategy, from cheap backup-and-restore through pilot light and warm standby to costly multi-site active-active, and backups only count once restores are tested.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS: Disaster recovery options in the cloud",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Cloud: Disaster recovery planning guide",
+        "url": "https://cloud.google.com/architecture/dr-scenarios-planning-guide"
+      }
+    ]
+  },
+  "cloud-cost-optimization-finops": {
+    "description": "FinOps is the practice of making cloud spending visible and owned by engineering teams. Practical levers include tagging everything for cost allocation, rightsizing idle instances, autoscaling, Savings Plans or reserved capacity for steady load, spot instances for interruptible work, and storage lifecycle policies; data transfer and NAT costs often surprise teams.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "FinOps Foundation: What is FinOps?",
+        "url": "https://www.finops.org/introduction/what-is-finops/"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS Well-Architected: Cost Optimization Pillar",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html"
+      }
+    ]
+  },
+  "serverless-patterns": {
+    "description": "Serverless architectures compose managed services and functions that scale to zero and bill per use, typically event-driven: API Gateway to Lambda, S3 or queue events triggering processing, and Step Functions for workflows. Watch for cold starts, execution time limits, idempotency with at-least-once delivery, and costs at sustained high load.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Serverless Land: Patterns",
+        "url": "https://serverlessland.com/patterns"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS Lambda: Best practices",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
+      }
+    ]
+  },
+  "alternative-cloud-digitalocean-hetzner-linode": {
+    "description": "Smaller providers like DigitalOcean, Hetzner and Akamai's Linode offer VMs, managed Kubernetes, databases and object storage with much simpler pricing and generous bandwidth, often far cheaper than hyperscalers for steady workloads. The trade-off is fewer managed services, regions and enterprise compliance features.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DigitalOcean documentation",
+        "url": "https://docs.digitalocean.com/"
+      },
+      {
+        "kind": "official",
+        "title": "Hetzner Cloud documentation",
+        "url": "https://docs.hetzner.com/cloud/"
+      },
+      {
+        "kind": "official",
+        "title": "Akamai Cloud Computing (Linode) docs",
+        "url": "https://techdocs.akamai.com/cloud-computing/docs"
+      }
+    ]
+  },
+  "observability-monitoring": {
+    "description": "Monitoring tells you when known things break; observability lets you ask new questions about unknown failures using three signal types: metrics, logs and traces. Alert on user-facing symptoms like error rate and latency against SLOs rather than on every CPU spike, and use the RED and USE methods to choose what to measure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google SRE Book: Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry: Observability primer",
+        "url": "https://opentelemetry.io/docs/concepts/observability-primer/"
+      }
+    ]
+  },
+  "prometheus": {
+    "description": "Prometheus is a CNCF time-series monitoring system that pulls (scrapes) metrics over HTTP from /metrics endpoints at intervals, discovering targets via Kubernetes and other service discovery. It stores data locally, evaluates alerting and recording rules, and is often paired with Thanos or Mimir for long-term, highly available storage.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Prometheus: Overview",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "docs",
+        "title": "Prometheus: Getting started",
+        "url": "https://prometheus.io/docs/prometheus/latest/getting_started/"
+      }
+    ]
+  },
+  "promql-metric-types": {
+    "description": "Prometheus has four metric types: counters only go up, gauges go up and down, and histograms and summaries track distributions like request latency. PromQL queries them with selectors and functions; for example, apply rate() to counters, and histogram_quantile() to histogram buckets to get a p99. Avoid high-cardinality labels such as user IDs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Prometheus: Metric types",
+        "url": "https://prometheus.io/docs/concepts/metric_types/"
+      },
+      {
+        "kind": "docs",
+        "title": "Querying Prometheus (PromQL basics)",
+        "url": "https://prometheus.io/docs/prometheus/latest/querying/basics/"
+      }
+    ]
+  },
+  "alertmanager-routing": {
+    "description": "Alertmanager receives alerts fired by Prometheus rules and handles grouping, deduplication, silencing and inhibition before routing them to receivers like PagerDuty, Slack or email. Its routing tree matches labels such as severity and team, and good grouping turns a hundred related alerts into one page.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Prometheus: Alertmanager",
+        "url": "https://prometheus.io/docs/alerting/latest/alertmanager/"
+      },
+      {
+        "kind": "docs",
+        "title": "Alertmanager configuration",
+        "url": "https://prometheus.io/docs/alerting/latest/configuration/"
+      }
+    ]
+  },
+  "exporters-node-exporter-kube-state-metrics": {
+    "description": "Exporters translate systems that do not speak Prometheus into /metrics endpoints. node_exporter exposes host CPU, memory, disk and network stats, while kube-state-metrics exposes the state of Kubernetes objects, like desired versus available replicas or pod restarts, which is different from the resource usage reported by cAdvisor.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Prometheus: Monitoring Linux host metrics with Node Exporter",
+        "url": "https://prometheus.io/docs/guides/node-exporter/"
+      },
+      {
+        "kind": "official",
+        "title": "kube-state-metrics",
+        "url": "https://github.com/kubernetes/kube-state-metrics"
+      },
+      {
+        "kind": "docs",
+        "title": "Prometheus: Exporters and integrations",
+        "url": "https://prometheus.io/docs/instrumenting/exporters/"
+      }
+    ]
+  },
+  "grafana-dashboards": {
+    "description": "Grafana visualises metrics, logs and traces from many data sources, including Prometheus, Loki and Elasticsearch, in panels on dashboards. Use template variables for reusable dashboards, keep them in Git as JSON or via provisioning, and design them around questions such as RED metrics per service rather than walls of graphs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Grafana: Dashboards",
+        "url": "https://grafana.com/docs/grafana/latest/dashboards/"
+      },
+      {
+        "kind": "docs",
+        "title": "Grafana: Dashboard best practices",
+        "url": "https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/best-practices/"
+      }
+    ]
+  },
+  "datadog": {
+    "description": "Datadog is a commercial SaaS observability platform that combines infrastructure metrics, APM traces, logs, synthetics and security in one product, collected by the Datadog Agent and hundreds of integrations. It is fast to adopt, but pricing per host, custom metric and indexed log volume can grow quickly without governance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Datadog: Getting started",
+        "url": "https://docs.datadoghq.com/getting_started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Datadog Agent",
+        "url": "https://docs.datadoghq.com/agent/"
+      }
+    ]
+  },
+  "zabbix-nagios": {
+    "description": "Zabbix and Nagios are traditional open-source monitoring systems built for static servers and network devices. Nagios runs check plugins that return OK, WARNING or CRITICAL; Zabbix adds agents, templates, SNMP and a built-in database and UI. They remain common in on-premises and network environments, though less suited to ephemeral containers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Zabbix documentation",
+        "url": "https://www.zabbix.com/documentation/current/en/manual"
+      },
+      {
+        "kind": "official",
+        "title": "Nagios Core documentation",
+        "url": "https://www.nagios.org/documentation/"
+      }
+    ]
+  },
+  "distributed-tracing-apm": {
+    "description": "Distributed tracing follows a single request across services: each operation is a span with timing and attributes, linked into a trace by IDs propagated in headers like W3C traceparent. Application Performance Monitoring tools use traces to show where latency comes from; sampling keeps the data volume and cost manageable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry: Traces",
+        "url": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      },
+      {
+        "kind": "official",
+        "title": "W3C Trace Context",
+        "url": "https://www.w3.org/TR/trace-context/"
+      }
+    ]
+  },
+  "opentelemetry": {
+    "description": "OpenTelemetry is the CNCF standard for generating and exporting traces, metrics and logs: language SDKs and auto-instrumentation produce telemetry, and the OpenTelemetry Collector receives, processes and exports it via OTLP to any backend. It decouples instrumentation from vendors, so you can switch from Jaeger to Datadog without touching code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry: What is OpenTelemetry?",
+        "url": "https://opentelemetry.io/docs/what-is-opentelemetry/"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry Collector",
+        "url": "https://opentelemetry.io/docs/collector/"
+      }
+    ]
+  },
+  "jaeger": {
+    "description": "Jaeger is a CNCF graduated, open-source distributed tracing backend originally from Uber, used to store, search and visualise traces as timelines. Recent versions are built on the OpenTelemetry Collector and accept OTLP natively, and production setups store traces in Elasticsearch, OpenSearch or Cassandra.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Jaeger: Getting Started",
+        "url": "https://www.jaegertracing.io/docs/latest/getting-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Jaeger: Architecture",
+        "url": "https://www.jaegertracing.io/docs/latest/architecture/"
+      }
+    ]
+  },
+  "zipkin": {
+    "description": "Zipkin is one of the earliest open-source tracing systems, created at Twitter and inspired by Google's Dapper paper. It collects spans via HTTP or Kafka, stores them in memory, Cassandra or Elasticsearch, and provides a simple UI; its B3 propagation headers are still widely supported alongside W3C Trace Context.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Zipkin: Quickstart",
+        "url": "https://zipkin.io/pages/quickstart.html"
+      },
+      {
+        "kind": "official",
+        "title": "Zipkin: Architecture",
+        "url": "https://zipkin.io/pages/architecture.html"
+      }
+    ]
+  },
+  "elastic-stack-elk-efk": {
+    "description": "The ELK stack is Elasticsearch for storage and search, Logstash for ingest and transformation, and Kibana for visualisation; EFK swaps in Fluentd or Fluent Bit as the lighter collector common on Kubernetes. It enables full-text search over logs but is resource-hungry, so index lifecycle management is essential to control storage.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Elastic Stack documentation",
+        "url": "https://www.elastic.co/guide/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Elasticsearch: Index lifecycle management",
+        "url": "https://www.elastic.co/guide/en/elasticsearch/reference/current/index-lifecycle-management.html"
+      }
+    ]
+  },
+  "elasticsearch-opensearch": {
+    "description": "Elasticsearch is a distributed search engine built on Apache Lucene that stores JSON documents in indices split into shards and replicas. OpenSearch is the Apache 2.0 fork created by AWS after Elastic's 2021 licence change; both need careful shard sizing, mappings and heap configuration to stay healthy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "What is Elasticsearch?",
+        "url": "https://www.elastic.co/guide/en/elasticsearch/reference/current/elasticsearch-intro.html"
+      },
+      {
+        "kind": "official",
+        "title": "OpenSearch documentation",
+        "url": "https://docs.opensearch.org/latest/"
+      }
+    ]
+  },
+  "logstash-fluent-bit-fluentd": {
+    "description": "These are log shippers and processors. Logstash is a JVM pipeline of inputs, filters such as grok parsing, and outputs; Fluentd is a Ruby/C, plugin-rich CNCF aggregator; Fluent Bit is a tiny C agent typically run as a Kubernetes DaemonSet to tail container logs and forward them, often to Fluentd or directly to a backend.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Fluent Bit documentation",
+        "url": "https://docs.fluentbit.io/manual"
+      },
+      {
+        "kind": "official",
+        "title": "Fluentd documentation",
+        "url": "https://docs.fluentd.org/"
+      },
+      {
+        "kind": "official",
+        "title": "Logstash introduction",
+        "url": "https://www.elastic.co/guide/en/logstash/current/introduction.html"
+      }
+    ]
+  },
+  "kibana": {
+    "description": "Kibana is the web UI for Elasticsearch: Discover searches raw logs with KQL, Lens and dashboards build visualisations, and it also manages index patterns (data views), alerting rules and Elastic's observability and security apps. OpenSearch Dashboards is the equivalent fork for OpenSearch.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kibana Guide",
+        "url": "https://www.elastic.co/guide/en/kibana/current/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Kibana Query Language (KQL)",
+        "url": "https://www.elastic.co/guide/en/kibana/current/kuery-query.html"
+      }
+    ]
+  },
+  "grafana-loki": {
+    "description": "Grafana Loki is a log aggregation system that indexes only a small set of labels, not the full log text, storing compressed chunks in object storage, which makes it much cheaper to run than Elasticsearch. You query with LogQL in Grafana; keep labels low-cardinality and filter content at query time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Grafana Loki documentation",
+        "url": "https://grafana.com/docs/loki/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "LogQL: Log query language",
+        "url": "https://grafana.com/docs/loki/latest/query/"
+      },
+      {
+        "kind": "docs",
+        "title": "Loki: Label best practices",
+        "url": "https://grafana.com/docs/loki/latest/get-started/labels/bp-labels/"
+      }
+    ]
+  },
+  "vector": {
+    "description": "Vector, from Datadog, is a high-performance observability pipeline written in Rust that collects, transforms and routes logs and metrics from sources through transforms to sinks. Its Vector Remap Language parses and reshapes events safely, and it can run as a per-node agent or a central aggregator, replacing Logstash or Fluentd.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vector documentation",
+        "url": "https://vector.dev/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Vector Remap Language (VRL)",
+        "url": "https://vector.dev/docs/reference/vrl/"
+      }
+    ]
+  },
+  "cloud-native-logs-cloudwatch-google-cloud-logging": {
+    "description": "Each cloud has a built-in logging service: Amazon CloudWatch Logs organises log groups and streams with Logs Insights for queries, and Google Cloud Logging collects logs automatically from GKE and Cloud Run with a log router for sinks. They need no infrastructure, but set retention periods, since keeping logs forever by default adds up.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "What is Amazon CloudWatch Logs?",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Cloud Logging overview",
+        "url": "https://cloud.google.com/logging/docs/overview"
+      }
+    ]
+  },
+  "devsecops-secrets-management": {
+    "description": "DevSecOps builds security into every stage of delivery instead of a final gate: scanning code, dependencies and images in CI, enforcing policies at deploy time and managing secrets centrally. Shifting checks left makes problems cheaper to fix, but tune them so noisy false positives do not teach developers to ignore results.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "official",
+        "title": "SLSA: Supply-chain Levels for Software Artifacts",
+        "url": "https://slsa.dev/"
+      }
+    ]
+  },
+  "secrets-management": {
+    "description": "Secrets management keeps credentials, API keys and certificates out of code, images and logs, stores them encrypted with access control and audit trails, and rotates them. Prefer short-lived dynamic credentials or workload identity over static keys, and run secret scanners like gitleaks in CI, because anything committed to Git must be considered leaked.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OWASP Secrets Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "gitleaks",
+        "url": "https://github.com/gitleaks/gitleaks"
+      }
+    ]
+  },
+  "hashicorp-vault": {
+    "description": "HashiCorp Vault centrally stores and controls access to secrets through pluggable secrets engines and auth methods such as Kubernetes, OIDC and AppRole. Its standout feature is dynamic secrets, like database credentials generated on demand with a lease that expires; it also offers encryption as a service through the transit engine.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "What is Vault?",
+        "url": "https://developer.hashicorp.com/vault/docs/what-is-vault"
+      },
+      {
+        "kind": "docs",
+        "title": "Vault: Dynamic secrets tutorial",
+        "url": "https://developer.hashicorp.com/vault/tutorials/db-credentials/database-secrets"
+      }
+    ]
+  },
+  "cloud-secret-managers-aws-azure-gcp": {
+    "description": "AWS Secrets Manager, Azure Key Vault and Google Secret Manager are managed secret stores integrated with their cloud's IAM, audit logging and KMS encryption. They support versioning, and AWS Secrets Manager can rotate database credentials automatically; they are simpler than running Vault when you live in one cloud.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "What is AWS Secrets Manager?",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      },
+      {
+        "kind": "docs",
+        "title": "About Azure Key Vault",
+        "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Secret Manager overview",
+        "url": "https://cloud.google.com/secret-manager/docs/overview"
+      }
+    ]
+  },
+  "sops-secrets-operations": {
+    "description": "SOPS encrypts only the values in YAML, JSON, ENV or INI files while leaving keys readable, so encrypted secrets can live in Git with meaningful diffs. It uses age, PGP or cloud KMS keys configured in .sops.yaml, and integrates with Flux and Helm plugins to decrypt at deploy time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SOPS documentation",
+        "url": "https://getsops.io/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Flux: Manage Kubernetes secrets with SOPS",
+        "url": "https://fluxcd.io/flux/guides/mozilla-sops/"
+      }
+    ]
+  },
+  "sealed-secrets-external-secrets-operator": {
+    "description": "Both solve secrets in GitOps. Sealed Secrets encrypts a Secret with the cluster controller's public key into a SealedSecret safe to commit, decryptable only in that cluster. External Secrets Operator instead syncs values from Vault or cloud secret managers into Kubernetes Secrets, keeping the source of truth outside Git.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sealed Secrets",
+        "url": "https://github.com/bitnami-labs/sealed-secrets"
+      },
+      {
+        "kind": "official",
+        "title": "External Secrets Operator",
+        "url": "https://external-secrets.io/latest/"
+      }
+    ]
+  },
+  "security-scanning-policy": {
+    "description": "Automated security checks cover different layers: SAST analyses your source code, SCA checks third-party dependencies for known CVEs, image scanners inspect container layers, and IaC scanners catch misconfigurations. Policy-as-code then enforces rules at admission or deploy time, and SBOMs record exactly what shipped.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OWASP: Source Code Analysis Tools",
+        "url": "https://owasp.org/www-community/Source_Code_Analysis_Tools"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub: About code scanning",
+        "url": "https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning"
+      }
+    ]
+  },
+  "container-security-trivy-grype": {
+    "description": "Trivy and Grype scan container images, filesystems and SBOMs for known vulnerabilities in OS packages and language dependencies; Trivy also checks IaC misconfigurations and secrets. Run them in CI with a severity threshold such as failing on unfixed-critical findings, and rescan regularly since new CVEs appear for old images.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Trivy documentation",
+        "url": "https://trivy.dev/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Grype",
+        "url": "https://github.com/anchore/grype"
+      }
+    ]
+  },
+  "static-code-sast-sonarqube-semgrep": {
+    "description": "Static Application Security Testing analyses source code without running it, finding issues like SQL injection or hardcoded credentials. SonarQube combines quality gates, bugs, code smells and security hotspots, while Semgrep uses lightweight pattern rules that look like code, making custom rules easy to write; tune rules to limit false positives.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Semgrep documentation",
+        "url": "https://semgrep.dev/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "SonarQube documentation",
+        "url": "https://docs.sonarsource.com/sonarqube-server/latest/"
+      }
+    ]
+  },
+  "dependency-sca-snyk-owasp-dependency-check": {
+    "description": "Software Composition Analysis inventories open-source dependencies, including transitive ones, and matches them against vulnerability databases and licence rules. Snyk is a commercial tool with a free tier and fix pull requests, OWASP Dependency-Check is a free tool that matches against the NVD, and Dependabot or Renovate keep versions current.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Dependency-Check",
+        "url": "https://owasp.org/www-project-dependency-check/"
+      },
+      {
+        "kind": "official",
+        "title": "Snyk Open Source documentation",
+        "url": "https://docs.snyk.io/scan-with-snyk/snyk-open-source"
+      },
+      {
+        "kind": "docs",
+        "title": "About Dependabot alerts",
+        "url": "https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts"
+      }
+    ]
+  },
+  "policy-as-code-open-policy-agent-opa-kyverno": {
+    "description": "Policy as code expresses rules like no privileged pods or all images from our registry as versioned code. Open Policy Agent uses the Rego language and works beyond Kubernetes, enforced in clusters via Gatekeeper and in CI via Conftest; Kyverno is Kubernetes-native, writes policies in YAML, and can mutate and generate resources too.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Open Policy Agent documentation",
+        "url": "https://www.openpolicyagent.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Kyverno: Introduction",
+        "url": "https://kyverno.io/docs/introduction/"
+      },
+      {
+        "kind": "docs",
+        "title": "OPA Gatekeeper",
+        "url": "https://open-policy-agent.github.io/gatekeeper/website/docs/"
+      }
+    ]
+  },
+  "chaos-engineering-reliability": {
+    "description": "Chaos engineering runs controlled experiments that inject failures, such as killing instances or adding latency, to test a hypothesis about how the system holds up. Start with a defined steady state, a small blast radius and an abort plan, ideally in staging first, then build confidence before running in production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Principles of Chaos Engineering",
+        "url": "https://principlesofchaos.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS Well-Architected: Use fault injection to test reliability",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_failure_injection_resiliency.html"
+      }
+    ]
+  },
+  "chaos-mesh": {
+    "description": "Chaos Mesh is a CNCF chaos engineering platform for Kubernetes that defines faults as CRDs: PodChaos kills pods, NetworkChaos adds latency or partitions, StressChaos burns CPU or memory, and IOChaos and TimeChaos inject disk and clock faults. Workflows chain experiments, and a dashboard manages and schedules them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Chaos Mesh documentation",
+        "url": "https://chaos-mesh.org/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Chaos Mesh: Simulate network faults",
+        "url": "https://chaos-mesh.org/docs/simulate-network-chaos-on-kubernetes/"
+      }
+    ]
+  },
+  "litmuschaos": {
+    "description": "LitmusChaos is a CNCF chaos engineering framework for Kubernetes with a ChaosCenter UI and a public ChaosHub of ready-made experiments. Its experiments include probes that check steady-state conditions during the fault, producing a resilience score, which makes it suited to running chaos as part of CI/CD pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "LitmusChaos documentation",
+        "url": "https://docs.litmuschaos.io/"
+      },
+      {
+        "kind": "official",
+        "title": "litmuschaos/litmus on GitHub",
+        "url": "https://github.com/litmuschaos/litmus"
+      }
+    ]
+  },
+  "gremlin": {
+    "description": "Gremlin is a commercial chaos engineering SaaS that runs agents on hosts and Kubernetes to inject resource, network and state attacks with safety controls and a halt button. It adds reliability scoring, prebuilt scenarios and team workflows, trading open-source flexibility for a guided, managed experience.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gremlin documentation",
+        "url": "https://www.gremlin.com/docs"
+      },
+      {
+        "kind": "article",
+        "title": "Gremlin: Chaos Engineering guide",
+        "url": "https://www.gremlin.com/chaos-engineering"
+      }
+    ]
+  },
+  "fault-injection-testing-gamedays": {
+    "description": "Fault injection testing deliberately introduces errors, latency or outages to verify retries, timeouts and failovers really work. A GameDay is a scheduled team exercise that runs such a scenario, like losing an availability zone, to practise incident response and uncover gaps in runbooks and alerts; AWS FIS offers managed fault injection.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "What is AWS Fault Injection Service?",
+        "url": "https://docs.aws.amazon.com/fis/latest/userguide/what-is.html"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS Well-Architected: Conduct game days regularly",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_testing_resiliency_game_days_resiliency.html"
+      }
+    ]
+  },
+  "chaos-monkey": {
+    "description": "Chaos Monkey is Netflix's original chaos tool, which randomly terminates production instances during business hours so engineers must build services that survive instance loss. It inspired the wider Simian Army and the discipline itself; the current open-source version integrates with the Spinnaker deployment platform.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Netflix Chaos Monkey",
+        "url": "https://netflix.github.io/chaosmonkey/"
+      },
+      {
+        "kind": "official",
+        "title": "Netflix/chaosmonkey on GitHub",
+        "url": "https://github.com/Netflix/chaosmonkey"
+      }
+    ]
+  },
+  "python": {
+    "description": "Python is a staple scripting language for DevOps automation, cloud SDK workflows (such as boto3), Ansible custom modules, and CI glue. Its clear syntax, standard library, and cross-platform packaging make complex operational scripts far easier to test and maintain than sprawling Bash pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Documentation: Library Reference",
+        "url": "https://docs.python.org/3/library/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "Boto3 Documentation",
+        "url": "https://boto3.amazonaws.com/v1/documentation/api/latest/index.html"
+      }
+    ]
+  },
+  "rust": {
+    "description": "Rust is increasingly used in infrastructure tooling—from CLI utilities and log collectors to Kubernetes operators and WebAssembly edge proxies—because it compiles to small static binaries with no runtime dependencies and predictable memory usage. Teams choose it when Go's garbage collector or Python's interpreter overhead becomes a bottleneck.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "official",
+        "title": "Command Line Applications in Rust",
+        "url": "https://rust-cli.github.io/book/index.html"
+      }
+    ]
+  },
+  "node-js": {
+    "description": "Node.js is widely used in DevOps for writing custom GitHub Actions, AWS CDK or Pulumi infrastructure-as-code stacks, and build release tooling in TypeScript. Its non-blocking I/O handles parallel cloud API calls cleanly, and teams already shipping JavaScript apps can share tooling without adding another runtime.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Node.js: Command-line API",
+        "url": "https://nodejs.org/api/cli.html"
+      },
+      {
+        "kind": "official",
+        "title": "AWS CDK: Getting started",
+        "url": "https://docs.aws.amazon.com/cdk/v2/guide/getting_started.html"
+      }
+    ]
+  },
+  "dns-domain-resolution": {
+    "description": "DNS translates hostnames to IP addresses through a hierarchy of recursive resolvers, root servers, TLD servers, and authoritative zones. Operations engineers manage A, AAAA, CNAME, TXT, and SRV records, tune TTLs ahead of cutovers, and debug resolution or DNSSEC failures with dig.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 1034: Domain Names - Concepts and Facilities",
+        "url": "https://datatracker.ietf.org/doc/html/rfc1034"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: What is a domain name?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
+      }
+    ]
+  },
+  "websockets": {
+    "description": "WebSockets establish a persistent, full-duplex TCP connection upgraded from an initial HTTP/1.1 handshake so servers and clients can push frames at any time. In production infrastructure, reverse proxies and load balancers must forward Upgrade and Connection headers, tune idle timeouts, and pair horizontal scaling with a pub/sub backplane.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 6455: The WebSocket Protocol",
+        "url": "https://datatracker.ietf.org/doc/html/rfc6455"
+      },
+      {
+        "kind": "official",
+        "title": "NGINX: WebSocket proxying",
+        "url": "https://nginx.org/en/docs/http/websocket.html"
+      }
+    ]
+  },
+  "firewalls-iptables-ufw-nftables": {
+    "description": "Linux host firewalls filter packets in the kernel's Netfilter framework to restrict ingress, egress, and NAT traffic. ufw wraps rules in a friendly CLI for simple server hardening, iptables is the legacy table/chain interface still common on older hosts, and nftables is the modern replacement offering atomic rule updates and unified IPv4/IPv6 syntax.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "nftables Wiki",
+        "url": "https://wiki.nftables.org/wiki-nftables/index.php/Main_Page"
+      },
+      {
+        "kind": "official",
+        "title": "Ubuntu: UFW Firewall",
+        "url": "https://documentation.ubuntu.com/server/how-to/security/firewalls/"
+      }
+    ]
+  },
+  "vcs-hosting-platforms": {
+    "description": "Version control hosting platforms like GitHub, GitLab, and Bitbucket wrap Git repositories with pull or merge requests, protected branches, CODEOWNERS approvals, webhooks, and integrated CI runners and package registries. Configuring branch rules and signed commits turns the repository into an auditable gate for infrastructure and application releases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Docs: About protected branches",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+      },
+      {
+        "kind": "official",
+        "title": "GitLab Docs: Protected branches",
+        "url": "https://docs.gitlab.com/user/project/repository/branches/protected/"
+      }
+    ]
+  },
+  "idempotency-best-practices": {
+    "description": "An idempotent automation playbook or script produces the exact same system state whether run once or repeatedly, without duplicating config lines or restarting healthy services unnecessarily. Favor declarative configuration modules over raw shell commands, guard imperative steps with creates/when checks, and verify convergence with dry-run modes like ansible-playbook --check.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ansible Docs: Check mode (dry run)",
+        "url": "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_checkmode.html"
+      },
+      {
+        "kind": "official",
+        "title": "Ansible Docs: Best practices and playbooks",
+        "url": "https://docs.ansible.com/ansible/latest/tips_tricks/ansible_tips_tricks.html"
+      }
+    ]
+  },
+  "state-management-remote-backends": {
+    "description": "Declarative IaC tools like Terraform and OpenTofu track real-world cloud resources in a state file so they can compute diffs. Storing state in an encrypted remote backend (such as S3 or GCS) with state locking prevents teammates and CI jobs from corrupting infrastructure with concurrent applies and keeps sensitive resource attributes out of Git.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Docs: State Overview",
+        "url": "https://developer.hashicorp.com/terraform/language/state"
+      },
+      {
+        "kind": "official",
+        "title": "Terraform Docs: S3 Backend",
+        "url": "https://developer.hashicorp.com/terraform/language/backend/s3"
+      }
+    ]
+  },
+  "automated-testing-linting": {
+    "description": "Automated CI checks validate code style, static security rules, infrastructure templates (such as terraform validate, tflint, and hadolint), and unit or integration tests on every pull request. Enforcing these fast gates before building release artifacts catches misconfigurations and regressions while changes are still small.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Docs: About status checks",
+        "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks"
+      },
+      {
+        "kind": "official",
+        "title": "Terraform Docs: Validate command",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/validate"
+      }
+    ]
+  },
+  "ephemeral-runners-caching": {
+    "description": "Ephemeral CI runners spin up a fresh VM or container for each job and destroy it immediately afterward, eliminating leftover credentials, disk bloat, and cross-build contamination. Pairing ephemeral environments with content-hashed dependency caches and remote Docker Buildx layer caches keeps builds both reproducible and fast.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Docs: Caching dependencies to speed up workflows",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      },
+      {
+        "kind": "official",
+        "title": "Docker Docs: GitHub Actions cache backend",
+        "url": "https://docs.docker.com/build/cache/backends/gha/"
+      }
+    ]
+  },
+  "namespaces-rbac-serviceaccounts": {
+    "description": "Kubernetes uses Namespaces to isolate workloads and quotas within a cluster, ServiceAccounts to give pods verifiable API identities, and RBAC (Roles, ClusterRoles, RoleBindings) to grant least-privilege access to specific verbs and resources. Avoid mounting default ServiceAccount tokens when pods do not call the Kubernetes API.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Docs: Namespaces",
+        "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/"
+      },
+      {
+        "kind": "official",
+        "title": "Kubernetes Docs: Using RBAC Authorization",
+        "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+      }
+    ]
+  },
+  "high-availability-multi-az": {
+    "description": "Multi-AZ architectures spread stateless servers, load balancers, and synchronously replicated databases across multiple independent availability zones within a cloud region. If one datacenter loses power or fiber connectivity, health checks route traffic to surviving zones automatically, trading modest cross-AZ data transfer costs for resilience against single-zone outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected: Reliability Pillar",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "AWS: Regions and Availability Zones",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html"
+      }
+    ]
+  }
+}

@@ -1,0 +1,597 @@
+{
+  "introduction-toolchain": {
+    "description": "This stage covers the working environment every Rust project needs: installing a toolchain with rustup, compiling directly with rustc, building and running through Cargo, and wiring rust-analyzer into an editor. It also frames the language's design goals so the borrow checker and type system make sense later.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Book)",
+        "url": "https://doc.rust-lang.org/book/ch01-00-getting-started.html"
+      },
+      {
+        "kind": "official",
+        "title": "Rust — Learn",
+        "url": "https://www.rust-lang.org/learn"
+      },
+      {
+        "kind": "official",
+        "title": "rustup — The Rust toolchain installer",
+        "url": "https://rustup.rs/"
+      }
+    ]
+  },
+  "toolchain-setup": {
+    "description": "A Rust toolchain is a matched set of rustc, cargo, rustdoc, rustfmt and clippy for one target triple, identified by a channel such as stable, beta or nightly. Pinning the channel and target in rust-toolchain.toml keeps a whole team on the same compiler instead of drifting across releases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Installation",
+        "url": "https://doc.rust-lang.org/book/ch01-01-installation.html"
+      },
+      {
+        "kind": "official",
+        "title": "rustup — Install Rust",
+        "url": "https://rustup.rs/"
+      },
+      {
+        "kind": "docs",
+        "title": "rustc — Platform Support",
+        "url": "https://doc.rust-lang.org/rustc/platform-support.html"
+      }
+    ]
+  },
+  "rustup-toolchain-installer": {
+    "description": "rustup installs and switches toolchains, and it is what actually puts rustc and cargo on your PATH. It adds cross-compilation targets with rustup target add, pins a project via rust-toolchain.toml, and installs components such as rustfmt, clippy and rust-src for a given channel.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "rustup — The Rust toolchain installer",
+        "url": "https://rustup.rs/"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Installation",
+        "url": "https://doc.rust-lang.org/book/ch01-01-installation.html"
+      },
+      {
+        "kind": "docs",
+        "title": "rustc — Platform Support",
+        "url": "https://doc.rust-lang.org/rustc/platform-support.html"
+      }
+    ]
+  },
+  "rustc-the-rust-compiler": {
+    "description": "rustc compiles a crate, and it is also the program that runs the borrow checker, expands macros and enforces lints. Useful flags include --emit for inspecting intermediate output, -O for optimizations, --edition to pick a language edition, and --explain to read the long form of an error code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "rustc — Command-line Arguments",
+        "url": "https://doc.rust-lang.org/rustc/command-line-arguments.html"
+      },
+      {
+        "kind": "docs",
+        "title": "rustc — Lints",
+        "url": "https://doc.rust-lang.org/rustc/lints/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "rustc — Codegen Options",
+        "url": "https://doc.rust-lang.org/rustc/codegen-options/index.html"
+      }
+    ]
+  },
+  "cargo-build-system-package-manager": {
+    "description": "Cargo resolves dependencies, invokes rustc with the right flags, runs tests and benchmarks, and publishes crates. Day-to-day work is cargo build, run, test, check and clippy, where cargo check is much faster than build because it stops after type-checking instead of generating code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cargo Book — Getting Started",
+        "url": "https://doc.rust-lang.org/cargo/guide/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Hello, Cargo!",
+        "url": "https://doc.rust-lang.org/book/ch01-03-hello-cargo.html"
+      },
+      {
+        "kind": "official",
+        "title": "The Cargo Book",
+        "url": "https://doc.rust-lang.org/cargo/"
+      }
+    ]
+  },
+  "rust-analyzer-language-server-for-ides": {
+    "description": "rust-analyzer is the language server behind Rust support in VS Code, Neovim, Emacs and others. It offers type on hover, go-to-definition, rename, inlay hints and macro expansion, plus code actions that apply clippy-style fixes, and it checks code incrementally so edits do not need a full cargo build.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "rust-analyzer — User Manual",
+        "url": "https://rust-analyzer.github.io/manual.html"
+      },
+      {
+        "kind": "official",
+        "title": "rust-analyzer on GitHub",
+        "url": "https://github.com/rust-lang/rust-analyzer"
+      },
+      {
+        "kind": "docs",
+        "title": "Book — Useful Development Tools",
+        "url": "https://doc.rust-lang.org/book/appendix-04-useful-development-tools.html"
+      }
+    ]
+  },
+  "rust-philosophy": {
+    "description": "Rust pushes correctness into the compiler: ownership replaces a garbage collector, exhaustive match replaces null checks, and traits replace inheritance. The cost is up-front friction with the borrow checker, repaid by fewer production crashes and data races.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Introduction",
+        "url": "https://doc.rust-lang.org/book/ch00-00-introduction.html"
+      },
+      {
+        "kind": "official",
+        "title": "Rust — Learn",
+        "url": "https://www.rust-lang.org/learn"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Rust (programming language)",
+        "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)"
+      }
+    ]
+  },
+  "memory-safety-without-gc": {
+    "description": "Rust prevents use-after-free, double free and buffer overruns at compile time by tying each heap allocation to one owner whose scope decides when the value is dropped. There is no tracing garbage collector, so there are no pause times, but reference cycles need explicit handling with weak pointers or arena designs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — What Is Ownership?",
+        "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Memory safety",
+        "url": "https://en.wikipedia.org/wiki/Memory_safety"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Ownership",
+        "url": "https://doc.rust-lang.org/nomicon/ownership.html"
+      }
+    ]
+  },
+  "zero-cost-abstractions": {
+    "description": "Iterator chains, closures and generics compile to roughly the machine code a hand-written loop would produce, because generic code is monomorphized and iterator adapters are inlined. The abstraction costs nothing at run time but still costs compile time, and heavy instantiation can bloat the binary.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Processing a Series of Items with Iterators",
+        "url": "https://doc.rust-lang.org/book/ch13-02-iterators.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Compile time",
+        "url": "https://en.wikipedia.org/wiki/Compile_time"
+      },
+      {
+        "kind": "docs",
+        "title": "Book — Generic Data Types",
+        "url": "https://doc.rust-lang.org/book/ch10-01-syntax.html"
+      }
+    ]
+  },
+  "fearless-concurrency": {
+    "description": "The Send and Sync marker traits let the compiler reject moving or sharing a non-thread-safe value across threads, turning data races into compile errors instead of intermittent bugs. Deadlocks and lock ordering are still your responsibility, because the type system cannot see them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Extensible Concurrency with Send and Sync",
+        "url": "https://doc.rust-lang.org/book/ch16-04-extensible-concurrency-sync-and-send.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Send and Sync",
+        "url": "https://doc.rust-lang.org/nomicon/send-and-sync.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Thread (computing)",
+        "url": "https://en.wikipedia.org/wiki/Thread_(computing)"
+      }
+    ]
+  },
+  "rich-type-system-modern-tooling": {
+    "description": "Enums with payloads, traits, generics and lifetimes let you encode invariants so invalid states cannot be constructed, and pattern matching then forces every variant to be handled. Around the language, cargo, rustfmt and clippy provide one canonical build, format and lint story.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Enums and Pattern Matching",
+        "url": "https://doc.rust-lang.org/book/ch06-00-enums.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Book — Useful Development Tools",
+        "url": "https://doc.rust-lang.org/book/appendix-04-useful-development-tools.html"
+      },
+      {
+        "kind": "article",
+        "title": "Rust API Guidelines",
+        "url": "https://github.com/rust-lang/api-guidelines"
+      }
+    ]
+  },
+  "variables-mutability": {
+    "description": "This section covers how Rust binds values to names: immutable-by-default let bindings, opt-in mut, compile-time constants, shadowing, and the scalar and compound types those bindings can hold.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Variables and Mutability",
+        "url": "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Variables",
+        "url": "https://doc.rust-lang.org/reference/variables.html"
+      }
+    ]
+  },
+  "bindings-mutability": {
+    "description": "A let binding introduces a name, and unlike most languages the value behind it cannot be reassigned unless the binding is declared mut. The compiler points at the exact line where an immutable binding is mutated, which is why so many first errors read cannot assign twice to immutable variable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Variables and Mutability",
+        "url": "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Keyword let",
+        "url": "https://doc.rust-lang.org/std/keyword.let.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Variables",
+        "url": "https://doc.rust-lang.org/reference/variables.html"
+      }
+    ]
+  },
+  "immutable-by-default-let-x-5": {
+    "description": "let x = 5; creates a binding that can be read but not reassigned, so a later x = 6 is a compile error rather than a runtime surprise. Immutability by default makes shared references easy to reason about, and you opt out per binding with let mut x = 5;.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Variables and Mutability",
+        "url": "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Keyword let",
+        "url": "https://doc.rust-lang.org/std/keyword.let.html"
+      }
+    ]
+  },
+  "mutable-variables-let-mut-x-5": {
+    "description": "Adding mut to a binding allows reassignment and, more importantly, allows taking a &mut reference to the value. Mutability is a property of the binding rather than the type, so the same value moved into a plain let becomes read-only again.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Variables and Mutability",
+        "url": "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Variables",
+        "url": "https://doc.rust-lang.org/reference/variables.html"
+      }
+    ]
+  },
+  "constants-const-max-points-u32-100-000": {
+    "description": "const items are inlined at every use site, must carry an explicit type, and may be declared inside functions as well as at module level. They cannot be mut and cannot hold types that need Drop, but being evaluated at compile time makes them usable for array lengths and const generic arguments.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Keyword const",
+        "url": "https://doc.rust-lang.org/std/keyword.const.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Variables",
+        "url": "https://doc.rust-lang.org/reference/variables.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Variables and Mutability",
+        "url": "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html"
+      }
+    ]
+  },
+  "variable-shadowing-let-x-x-1": {
+    "description": "A second let x = ...; creates a brand-new binding that hides the previous one, so you can change the type or drop mutability without inventing x2. Shadowing is scoped to the enclosing block, and the old value stays alive until the block ends if something still borrows it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Variables and Mutability",
+        "url": "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Scope (computer science)",
+        "url": "https://en.wikipedia.org/wiki/Scope_(computer_science)"
+      }
+    ]
+  },
+  "primitive-data-types": {
+    "description": "Rust's primitives split into scalars (integers, floats, bool, char) and compounds (tuples and arrays), all with sizes fixed at compile time. That fixed sizing is what lets the compiler lay values out on the stack and compute an exact memory footprint for every type.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Data Types",
+        "url": "https://doc.rust-lang.org/book/ch03-02-data-types.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Primitives",
+        "url": "https://doc.rust-lang.org/rust-by-example/primitives.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Types",
+        "url": "https://doc.rust-lang.org/reference/types.html"
+      }
+    ]
+  },
+  "scalar-types-i8-i128-u8-u128-isize-usize": {
+    "description": "Integer types are named by signedness and bit width, from i8 to i128 and u8 to u128, plus isize and usize which match pointer width and are used for lengths and indices. Overflow panics in debug builds and wraps in release, so use checked_add, wrapping_add or saturating_add when it matters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Data Types",
+        "url": "https://doc.rust-lang.org/book/ch03-02-data-types.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Primitive i32",
+        "url": "https://doc.rust-lang.org/std/primitive.i32.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Types",
+        "url": "https://doc.rust-lang.org/reference/types.html"
+      }
+    ]
+  },
+  "floating-point-f32-f64": {
+    "description": "f32 and f64 are IEEE-754 binary floating point, with f64 as the default for unsuffixed literals. They implement PartialEq but not Eq because NaN compares unequal to itself, so they cannot be HashMap keys or Ord-sorted without a wrapper type.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Primitive f64",
+        "url": "https://doc.rust-lang.org/std/primitive.f64.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Data Types",
+        "url": "https://doc.rust-lang.org/book/ch03-02-data-types.html"
+      }
+    ]
+  },
+  "boolean-bool-true-false": {
+    "description": "bool is a one-byte type with exactly two values, true and false, and it is what conditions in if, while and match guards must produce. Rust has no implicit truthiness, so integers and pointers cannot stand in for a condition the way they can in C.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Primitive bool",
+        "url": "https://doc.rust-lang.org/std/primitive.bool.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Data Types",
+        "url": "https://doc.rust-lang.org/book/ch03-02-data-types.html"
+      }
+    ]
+  },
+  "character-char-4-bytes-unicode": {
+    "description": "char is one Unicode scalar value stored in four bytes and written with single quotes, so 'e' and a crab emoji are both valid. It is neither a byte nor a UTF-8 sequence, and conversions go through encode_utf8, from_u32 or a string's chars() iterator.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Primitive char",
+        "url": "https://doc.rust-lang.org/std/primitive.char.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Data Types",
+        "url": "https://doc.rust-lang.org/book/ch03-02-data-types.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Primitive str",
+        "url": "https://doc.rust-lang.org/std/primitive.str.html"
+      }
+    ]
+  },
+  "compound-types-tuples-fixed-arrays-t-n": {
+    "description": "Tuples group values of different types and are read with .0, .1, while arrays hold exactly N values of one type and carry that length in the type, as in [u8; 4]. Arrays live inline where they are declared, copy when their element type is Copy, and coerce to slices when passed to functions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Primitive tuple",
+        "url": "https://doc.rust-lang.org/std/primitive.tuple.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Primitive array",
+        "url": "https://doc.rust-lang.org/std/primitive.array.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Data Types",
+        "url": "https://doc.rust-lang.org/book/ch03-02-data-types.html"
+      }
+    ]
+  },
+  "functions-control-flow": {
+    "description": "Functions, closures and the four control-flow constructs if, loop, while and for are covered here, along with the habit that makes Rust click: almost everything is an expression that yields a value.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Functions",
+        "url": "https://doc.rust-lang.org/book/ch03-03-how-functions-work.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Expressions",
+        "url": "https://doc.rust-lang.org/reference/expressions.html"
+      }
+    ]
+  },
+  "functions-closures": {
+    "description": "Free functions are declared with fn and have fixed signatures, while closures are anonymous and capture variables from their environment. A closure implements Fn, FnMut or FnOnce depending on how it uses those captures, which is what lets iterator adapters accept it generically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Closures",
+        "url": "https://doc.rust-lang.org/book/ch13-01-closures.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Closures",
+        "url": "https://doc.rust-lang.org/rust-by-example/fn/closures.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Book — Functions",
+        "url": "https://doc.rust-lang.org/book/ch03-03-how-functions-work.html"
+      }
+    ]
+  },
+  "function-signatures-fn-name-x-i32-i32": {
+    "description": "A signature names each parameter with its type and puts the return type after ->; the final expression of the body is the return value when it has no semicolon. Every parameter must be typed, overloading does not exist, and a function with no return type returns the unit value ().",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Reference — Functions",
+        "url": "https://doc.rust-lang.org/reference/items/functions.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Functions",
+        "url": "https://doc.rust-lang.org/book/ch03-03-how-functions-work.html"
+      }
+    ]
+  },
+  "expressions-vs-statements-implicit-returns": {
+    "description": "Blocks, if, match and loop all produce values, so a function's last expression becomes its return value if it lacks a trailing semicolon. Adding that semicolon turns the expression into a statement returning (), which is the usual source of mismatched types: expected i32, found ().",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Reference — Expressions",
+        "url": "https://doc.rust-lang.org/reference/expressions.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Functions",
+        "url": "https://doc.rust-lang.org/book/ch03-03-how-functions-work.html"
+      }
+    ]
+  },
+  "closures-x-x-1-with-move-semantics": {
+    "description": "The move keyword makes a closure take ownership of the variables it captures, which is required when the closure outlives the enclosing frame, as with a spawned thread or an async task. After a move capture the original binding is gone unless the captured type is Copy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Closures",
+        "url": "https://doc.rust-lang.org/book/ch13-01-closures.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Closures",
+        "url": "https://doc.rust-lang.org/rust-by-example/fn/closures.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — thread::spawn",
+        "url": "https://doc.rust-lang.org/std/thread/fn.spawn.html"
+      }
+    ]
+  },
+  "control-flow": {
+    "description": "Rust offers if/else, three loop forms (loop, while, for) and match, with the compiler checking that loop bodies are reachable and match arms exhaustive. for is preferred for collections because it goes through IntoIterator instead of manual indexing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Control Flow",
+        "url": "https://doc.rust-lang.org/book/ch03-05-control-flow.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Expressions",
+        "url": "https://doc.rust-lang.org/reference/expressions.html"
+      }
+    ]
+  },
+  "if-else-as-expressions-let-num-if-c-1-else-2": {
+    "description": "if is an expression, so let num = if c { 1 } else { 2 }; is legal as long as both branches have the same type. The condition must be a bool, and an if without an else branch evaluates to (), which usually fails to type-check inside a let.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Control Flow",
+        "url": "https://doc.rust-lang.org/book/ch03-05-control-flow.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Expressions",
+        "url": "https://doc.rust-lang.org/reference/expressions.html"
+      }
+    ]
+  },
+  "loop-with-break-value-returning": {
+    "description": "loop repeats until a break, and break can carry a value out, which makes loop the idiomatic way to return a result from an unbounded search. Labels such as 'outer: let you break or continue an outer loop from inside a nested one.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Keyword loop",
+        "url": "https://doc.rust-lang.org/std/keyword.loop.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Control Flow",
+        "url": "https://doc.rust-lang.org/book/ch03-05-control-flow.html"
+      }
+    ]
+  },
+  "while-conditional-loop": {
+    "description": "while re-checks a bool condition before each pass and is the right choice when the exit test is not tied to an iterator. continue jumps back to the condition check, break exits at once, and unlike loop, while produces no value.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Keyword while",
+        "url": "https://doc.rust-lang.org/std/keyword.while.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Control Flow",
+        "url": "https://doc.rust-lang.org/book/ch03-05-control-flow.html"
+      }
+    ]
+  },
+  "for-in-collection-iterator": {
+    "description": "for x in collection consumes the collection through IntoIterator, so for x in vec moves the Vec while for x in &vec borrows it and yields references. Reach for for (i, item) in items.iter().enumerate() when you need the index rather than indexing by hand.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Keyword for",
+        "url": "https://doc.rust-lang.org/std/keyword.for.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Control Flow",
+        "url": "https://doc.rust-lang.org/book/ch03-05-control-flow.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — std::iter",
+        "url": "https://doc.rust-lang.org/std/iter/index.html"
+      }
+    ]
+  }
+}

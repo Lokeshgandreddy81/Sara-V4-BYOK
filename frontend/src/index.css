@@ -1620,19 +1620,19 @@ select:focus-visible,
   }
 }
 
-/* Phones: a centered round control sits in the gutter between paragraphs
-   instead of over line endings at the right edge. */
+/* Phones: dock the round jump control to the right gutter so footer actions
+   (which reserve right padding via pr-12) never collide with it. */
 @media (max-width: 767px) {
   button.chat-jump-to-latest {
-    right: auto;
-    left: 50%;
+    right: 12px;
+    left: auto;
     bottom: 10px;
     width: 2.5rem;
     height: 2.5rem;
     min-width: 0;
     min-height: 0;
     border-radius: 999px;
-    transform: translateX(-50%);
+    transform: none;
     background: color-mix(in srgb, var(--surface-base, #ffffff) 88%, transparent);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -2734,7 +2734,7 @@ select:focus-visible,
   overflow-y: auto;
   border: 1px solid var(--border-weak, rgba(0, 0, 0, 0.08));
   border-radius: 0.625rem;
-  background: var(--surface-base, #ffffff);
+  background: transparent;
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong, #d4d4d4) transparent;
   overscroll-behavior: contain;
@@ -2754,13 +2754,16 @@ select:focus-visible,
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
-  background: var(--surface-base, #ffffff);
-  color: var(--text-strong, #262626);
+  background: transparent;
+  color: #262626;
   font-size: 13px;
   line-height: 1.5;
   letter-spacing: -0.04px;
   text-align: left;
   font-variant-numeric: tabular-nums;
+}
+[data-color-scheme="dark"] .comparison-workspace-table {
+  color: var(--text-strong);
 }
 .comparison-workspace-table thead th,
 .comparison-workspace-table tbody th,
@@ -2780,8 +2783,8 @@ select:focus-visible,
   z-index: 2;
   padding: 0.65rem 0.85rem;
   border-bottom: 1px solid var(--border-weak, rgba(0, 0, 0, 0.07));
-  background: var(--surface-base, #ffffff);
-  color: var(--text-weak, #5c5c5c);
+  background: transparent;
+  color: #5c5c5c;
   font-size: 13px;
   font-weight: 530;
   line-height: 1.45;
@@ -2789,8 +2792,11 @@ select:focus-visible,
   word-break: normal;
   overflow-wrap: normal;
 }
+[data-color-scheme="dark"] .comparison-workspace-table thead th {
+  color: var(--text-weak);
+}
 .comparison-workspace-table tbody tr {
-  background: var(--surface-base, #ffffff);
+  background: transparent;
   transition: background-color 120ms ease;
 }
 .comparison-workspace-table tbody tr + tr > * {
@@ -2798,7 +2804,7 @@ select:focus-visible,
 }
 .comparison-workspace-table tbody tr[data-best-match="true"],
 .comparison-workspace-table tbody tr:hover {
-  background: var(--surface-base, #ffffff);
+  background: transparent;
 }
 .comparison-workspace-table tbody th,
 .comparison-workspace-table tbody td {
@@ -2813,8 +2819,11 @@ select:focus-visible,
   border-left: 1px solid var(--border-weak, rgba(0, 0, 0, 0.06));
 }
 .comparison-workspace-table tbody th {
-  color: var(--text-strong, #161616);
+  color: #161616;
   font-weight: 530;
+}
+[data-color-scheme="dark"] .comparison-workspace-table tbody th {
+  color: var(--text-strong);
 }
 .comparison-workspace-weight-label {
   display: block;
@@ -2841,11 +2850,14 @@ select:focus-visible,
   white-space: nowrap;
   gap: 0.25rem;
   margin-top: 0.45rem;
-  color: var(--text-weak, #404040);
+  color: #404040;
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0.01em;
+}
+[data-color-scheme="dark"] .comparison-workspace-best-match {
+  color: var(--text-weak);
 }
 .comparison-workspace-remove {
   display: inline-flex;
@@ -2873,18 +2885,24 @@ select:focus-visible,
 }
 .comparison-workspace-cell-value {
   max-width: 23rem;
-  color: var(--text-base, var(--text-strong, #404040));
+  color: #404040;
   word-break: normal;
   overflow-wrap: break-word;
   text-wrap: pretty;
 }
+[data-color-scheme="dark"] .comparison-workspace-cell-value {
+  color: var(--text-strong);
+}
 .comparison-workspace-score {
   text-align: right;
-  color: var(--text-strong, #171717);
+  color: #171717;
   font-size: 0.9rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+[data-color-scheme="dark"] .comparison-workspace-score {
+  color: var(--text-strong);
 }
 /* Keep the option name and the weighted score pinned while the criteria
    columns scroll sideways, so no column is ever silently hidden on mobile. */
@@ -2892,7 +2910,7 @@ select:focus-visible,
 .comparison-workspace-table tbody th {
   position: sticky;
   left: 0;
-  background: var(--surface-base, #ffffff);
+  background: transparent;
   box-shadow: 1px 0 0 var(--border-weak, #ededed);
 }
 .comparison-workspace-table thead th:first-child {
@@ -2905,7 +2923,7 @@ select:focus-visible,
 .comparison-workspace-table tbody td.comparison-workspace-score {
   position: sticky;
   right: 0;
-  background: var(--surface-base, #ffffff);
+  background: transparent;
   box-shadow: -1px 0 0 var(--border-weak, #ededed);
 }
 .comparison-workspace-table thead th:last-child {
@@ -5600,7 +5618,7 @@ select:focus-visible,
    red, emerald …) turn into dark tints with light text, so warnings and badges
    don't show up as bright yellow or pink boxes. Marketing pages keep the brand
    palette. */
-:root:not([data-color-theme="total-default"]) body {
+:root[data-color-theme]:not([data-color-theme="total-default"]) body {
   --color-slate-50: var(--surface-raised);
   --color-slate-100: var(--surface-inset);
   --color-slate-200: color-mix(in oklab, var(--surface-inset), var(--text-strong) 8%);
@@ -5797,7 +5815,7 @@ select:focus-visible,
   --color-rose-950: oklch(96.9% 0.015 12.422);
 }
 
-:root:not([data-color-theme="total-default"]) :is(.openedup-home, .legal-scroll-container) {
+:root[data-color-theme]:not([data-color-theme="total-default"]) :is(.openedup-home, .legal-scroll-container) {
   --color-slate-50: oklch(98.4% 0.003 247.858);
   --color-slate-100: oklch(96.8% 0.007 247.896);
   --color-slate-200: oklch(92.9% 0.013 255.508);
@@ -5991,79 +6009,79 @@ select:focus-visible,
   --color-rose-950: oklch(27.1% 0.105 12.094);
 }
 
-:root:not([data-color-theme="total-default"])
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :not(
     :is(.openedup-home, .legal-scroll-container),
     :is(.openedup-home, .legal-scroll-container) *
   ).bg-white,
-:root:not([data-color-theme="total-default"])
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :not(
     :is(.openedup-home, .legal-scroll-container),
     :is(.openedup-home, .legal-scroll-container) *
   ).bg-white\/40,
-:root:not([data-color-theme="total-default"])
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :not(
     :is(.openedup-home, .legal-scroll-container),
     :is(.openedup-home, .legal-scroll-container) *
   ).bg-white\/45,
-:root:not([data-color-theme="total-default"])
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :not(
     :is(.openedup-home, .legal-scroll-container),
     :is(.openedup-home, .legal-scroll-container) *
   ).bg-white\/50,
-:root:not([data-color-theme="total-default"])
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :not(
     :is(.openedup-home, .legal-scroll-container),
     :is(.openedup-home, .legal-scroll-container) *
   ).bg-white\/55,
-:root:not([data-color-theme="total-default"])
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :not(
     :is(.openedup-home, .legal-scroll-container),
     :is(.openedup-home, .legal-scroll-container) *
   ).bg-white\/60,
-:root:not([data-color-theme="total-default"])
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :not(
     :is(.openedup-home, .legal-scroll-container),
     :is(.openedup-home, .legal-scroll-container) *
   ).bg-white\/70,
-:root:not([data-color-theme="total-default"])
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :not(
     :is(.openedup-home, .legal-scroll-container),
     :is(.openedup-home, .legal-scroll-container) *
   ).bg-white\/75,
-:root:not([data-color-theme="total-default"])
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :not(
     :is(.openedup-home, .legal-scroll-container),
     :is(.openedup-home, .legal-scroll-container) *
   ).bg-white\/80,
-:root:not([data-color-theme="total-default"])
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :not(
     :is(.openedup-home, .legal-scroll-container),
     :is(.openedup-home, .legal-scroll-container) *
   ).bg-white\/85,
-:root:not([data-color-theme="total-default"])
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :not(
     :is(.openedup-home, .legal-scroll-container),
     :is(.openedup-home, .legal-scroll-container) *
   ).bg-white\/90,
-:root:not([data-color-theme="total-default"])
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :not(
     :is(.openedup-home, .legal-scroll-container),
     :is(.openedup-home, .legal-scroll-container) *
   ).bg-white\/95,
-:root:not([data-color-theme="total-default"])
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :not(
     :is(.openedup-home, .legal-scroll-container),

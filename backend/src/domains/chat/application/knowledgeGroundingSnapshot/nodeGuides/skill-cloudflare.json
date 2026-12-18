@@ -1,0 +1,2017 @@
+{
+  "prerequisites": {
+    "description": "Building on Cloudflare Workers requires comfort with modern JavaScript, HTTP semantics, Git workflows, and terminal tooling. Mastering these baseline skills lets you navigate Wrangler CLI commands, debug edge request flows, and understand how V8 isolates differ from traditional Node.js servers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Workers Get Started Guide",
+        "url": "https://developers.cloudflare.com/workers/get-started/guide/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs: Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      }
+    ]
+  },
+  "javascript-fundamentals": {
+    "description": "Cloudflare Workers execute standard ECMAScript modules on V8, making async/await, Promises, closures, and ES modules mandatory for daily work. Pay close attention to non-blocking I/O and streaming APIs because synchronous CPU-heavy loops quickly hit isolate CPU limits.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN JavaScript Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference"
+      }
+    ]
+  },
+  "basic-command-line-knowledge": {
+    "description": "Most Cloudflare development happens in a shell using commands like npx wrangler dev, wrangler deploy, and wrangler secret put. Fluency with environment variables, exit codes, piping JSON output, and path navigation keeps local testing and deployment scripts predictable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Command Line Crash Course",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Command_line"
+      },
+      {
+        "kind": "official",
+        "title": "Wrangler CLI Commands Reference",
+        "url": "https://developers.cloudflare.com/workers/wrangler/commands/"
+      }
+    ]
+  },
+  "http-and-web-protocols": {
+    "description": "Edge applications intercept raw HTTP traffic, so you need a firm grasp of request methods, status codes, content negotiation, CORS, and Cache-Control headers. Knowing how HTTP/2 multiplexing, HTTP/3 over QUIC, and TLS handshakes behave helps diagnose latency and caching bugs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN HTTP Overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN HTTP Headers Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      }
+    ]
+  },
+  "git-basics": {
+    "description": "Version control with Git underpins collaborative Cloudflare projects and automated preview deployments through Workers Builds and Pages Git integration. Branching, rebasing, and managing clean pull requests ensure wrangler.jsonc changes and D1 migrations roll out safely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "docs",
+        "title": "Git Reference Documentation",
+        "url": "https://git-scm.com/docs"
+      }
+    ]
+  },
+  "core-development-skills": {
+    "description": "Beyond browser basics, shipping production Workers relies on Node.js package management, TypeScript type safety, and stateless serverless design. These engineering habits prevent runtime binding mismatches and keep bundle sizes lean for fast cold starts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Workers Platform Overview",
+        "url": "https://developers.cloudflare.com/workers/"
+      },
+      {
+        "kind": "docs",
+        "title": "Node.js Learn Introduction",
+        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+      }
+    ]
+  },
+  "node-js-and-npm": {
+    "description": "Wrangler, Vitest, and build bundlers run on Node.js locally, while package.json and lockfiles govern your dependencies and scripts. Remember that Workers are not a full Node.js runtime, so packages relying on native bindings or unsupported built-ins require the nodejs_compat flag or web-standard alternatives.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Node.js Documentation",
+        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Node.js Compatibility",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/nodejs/"
+      }
+    ]
+  },
+  "typescript-fundamentals": {
+    "description": "TypeScript catches binding typos and runtime API mismatches at compile time when paired with wrangler types to generate the Env interface automatically. Understanding generics, strict null checks, and module resolution makes typing D1 rows, KV values, and Hono routes effortless.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TypeScript Handbook",
+        "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+      },
+      {
+        "kind": "official",
+        "title": "Cloudflare Workers TypeScript Support",
+        "url": "https://developers.cloudflare.com/workers/languages/typescript/"
+      }
+    ]
+  },
+  "understand-serverless-architecture": {
+    "description": "Serverless platforms execute code on demand without long-lived virtual machines, scaling automatically from zero to millions of requests while billing by actual compute usage. Designing for serverless means keeping request handlers stateless, offloading persistence to KV, D1, or Durable Objects, and watching CPU and subrequest quotas.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Serverless Computing",
+        "url": "https://en.wikipedia.org/wiki/Serverless_computing"
+      },
+      {
+        "kind": "official",
+        "title": "How Cloudflare Workers Works",
+        "url": "https://developers.cloudflare.com/workers/reference/how-workers-works/"
+      }
+    ]
+  },
+  "workers-core-concepts": {
+    "description": "Cloudflare Workers run JavaScript, TypeScript, and WebAssembly across Cloudflare data centers using lightweight V8 isolates instead of containers. Mastering handlers, runtime APIs, bindings, and execution limits lets you build low-latency APIs, proxies, and full-stack apps at the network edge.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Workers Documentation",
+        "url": "https://developers.cloudflare.com/workers/"
+      },
+      {
+        "kind": "official",
+        "title": "How Workers Works",
+        "url": "https://developers.cloudflare.com/workers/reference/how-workers-works/"
+      }
+    ]
+  },
+  "runtime-primitives": {
+    "description": "Every Worker is built on web-standard primitives including Request, Response, Headers, URL, ReadableStream, and Web Crypto. Because Cloudflare implements the open-source workerd runtime, code written against standard WinterCG APIs stays portable and avoids heavy polyfills.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Runtime APIs Overview",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/"
+      },
+      {
+        "kind": "official",
+        "title": "workerd Open-Source Runtime Repository",
+        "url": "https://github.com/cloudflare/workerd"
+      }
+    ]
+  },
+  "workers-runtime-environment": {
+    "description": "Workers execute inside V8 isolates managed by workerd, starting in milliseconds with far lower memory overhead than containers. Compatibility dates and flags in wrangler.jsonc pin runtime behavior so platform upgrades never silently break deployed scripts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Compatibility Dates",
+        "url": "https://developers.cloudflare.com/workers/configuration/compatibility-dates/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Platform Limits",
+        "url": "https://developers.cloudflare.com/workers/platform/limits/"
+      }
+    ]
+  },
+  "edge-computing-fundamentals": {
+    "description": "Edge computing moves request execution close to end users across Cloudflare's global Anycast network, cutting round-trip latency compared to centralized cloud regions. The primary trade-off is data locality, since calling a distant origin database from the edge can erase compute latency gains unless paired with Smart Placement or edge storage.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Edge Computing",
+        "url": "https://en.wikipedia.org/wiki/Edge_computing"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Smart Placement",
+        "url": "https://developers.cloudflare.com/workers/configuration/smart-placement/"
+      }
+    ]
+  },
+  "request-response-handling": {
+    "description": "An HTTP Worker exports a default object with an async fetch(request, env, ctx) handler that inspects the incoming Request and returns a Response. Incoming headers and bodies are immutable by default, so modifying them requires cloning into new Request or Response instances and streaming large bodies rather than buffering everything in memory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Fetch Handler",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Request and Response APIs",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/request/"
+      }
+    ]
+  },
+  "fetch-api-and-runtime-apis": {
+    "description": "Workers expose the standard global fetch() API for outbound HTTP subrequests alongside Web Crypto, Streams, TextEncoder, and Cloudflare-specific cf request properties. Always consume or cancel response bodies from subrequests to avoid stalling connections and hitting the per-invocation subrequest ceiling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Fetch API",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/fetch/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Fetch API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API"
+      }
+    ]
+  },
+  "workers-lifecycle": {
+    "description": "A Worker isolate initializes global scope once, serves many concurrent requests, and may be evicted between invocations without warning. Use ctx.waitUntil() to finish background logging or cache writes after returning the Response, and never assume module-level variables persist across requests or data centers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Context (ctx) API",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/context/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Handlers Overview",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/handlers/"
+      }
+    ]
+  },
+  "service-bindings": {
+    "description": "Service bindings connect one Worker directly to another on the same Cloudflare account with zero network hop or extra public DNS exposure. You can invoke target Workers over standard HTTP fetch() or typed JavaScript RPC methods exposed via WorkerEntrypoint classes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Service Bindings",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers RPC with WorkerEntrypoint",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/rpc/"
+      }
+    ]
+  },
+  "execution-observability": {
+    "description": "Production Workers require structured visibility into request latency, CPU time, subrequest failures, and cache hit ratios. Combining Workers Logs, Tail Workers, and OpenTelemetry exports lets you trace edge behavior without slowing down live responses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Observability Overview",
+        "url": "https://developers.cloudflare.com/workers/observability/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Metrics and Analytics",
+        "url": "https://developers.cloudflare.com/workers/observability/metrics-and-analytics/"
+      }
+    ]
+  },
+  "caching-strategies": {
+    "description": "Effective edge caching blends CDN cache rules, the per-datacenter Cache API, and fetch() cf cache options such as cacheTtl and cacheEverything. Designing cache keys carefully around headers, cookies, and query strings avoids serving stale personalized payloads while maximizing origin offload.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How the Cache Works in Workers",
+        "url": "https://developers.cloudflare.com/workers/reference/how-the-cache-works/"
+      },
+      {
+        "kind": "official",
+        "title": "Cloudflare Cache Documentation",
+        "url": "https://developers.cloudflare.com/cache/"
+      }
+    ]
+  },
+  "middleware-patterns": {
+    "description": "Middleware wraps route handlers to apply cross-cutting logic such as JWT verification, CORS headers, rate limiting, and structured error formatting. Composing lightweight async functions or framework middleware chains keeps route code clean while avoiding redundant header parsing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hono Middleware Guide",
+        "url": "https://hono.dev/docs/guides/middleware"
+      },
+      {
+        "kind": "official",
+        "title": "Cloudflare Pages Functions Middleware",
+        "url": "https://developers.cloudflare.com/pages/functions/middleware/"
+      }
+    ]
+  },
+  "bindings": {
+    "description": "Bindings inject platform resources like KV namespaces, R2 buckets, D1 databases, Queues, Durable Objects, and secrets directly onto the env argument of your Worker. Because bindings are declared in wrangler.jsonc and wired at the runtime level, your code accesses storage and services without managing API keys or connection strings.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Bindings Overview",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/bindings/"
+      },
+      {
+        "kind": "official",
+        "title": "Wrangler Configuration File",
+        "url": "https://developers.cloudflare.com/workers/wrangler/configuration/"
+      }
+    ]
+  },
+  "logging-and-monitoring": {
+    "description": "Enable observability in wrangler.jsonc to persist structured Workers Logs with automatic field indexing, or run wrangler tail for live terminal streaming during incidents. For long-term retention and external alerting, forward trace events using Workers Logpush, Tail Workers, or OpenTelemetry exporters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Logs Documentation",
+        "url": "https://developers.cloudflare.com/workers/observability/logs/workers-logs/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Real-Time Logs",
+        "url": "https://developers.cloudflare.com/workers/observability/logs/real-time-logs/"
+      }
+    ]
+  },
+  "frameworks-and-tools": {
+    "description": "Cloudflare's developer ecosystem pairs lightweight edge routers and full-stack web frameworks with Wrangler, Miniflare, and Vite plugins. Picking tools built around web-standard Request and Response objects keeps bundle sizes small and local development faithful to production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Workers Frameworks",
+        "url": "https://developers.cloudflare.com/workers/framework-guides/"
+      },
+      {
+        "kind": "official",
+        "title": "Cloudflare Vite Plugin",
+        "url": "https://developers.cloudflare.com/workers/vite-plugin/"
+      }
+    ]
+  },
+  "api-routers": {
+    "description": "Raw fetch handlers work for tiny proxies, but multi-endpoint APIs benefit from a dedicated router that handles path parameters, HTTP method dispatch, validation, and middleware. Edge routers avoid Node-specific abstractions so cold starts stay minimal and TypeScript types flow cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hono Documentation",
+        "url": "https://hono.dev/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "itty-router Documentation",
+        "url": "https://itty.dev/itty-router"
+      }
+    ]
+  },
+  "hono": {
+    "description": "Hono is an ultrafast, zero-dependency web framework built on Web Standards with first-class TypeScript support for Cloudflare Workers. It offers RegExp-based routing, built-in middleware for CORS, JWT, and Zod validation, and typed RPC clients that share request and response schemas with frontends.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hono on Cloudflare Workers",
+        "url": "https://hono.dev/docs/getting-started/cloudflare-workers"
+      },
+      {
+        "kind": "official",
+        "title": "Hono Core Concepts",
+        "url": "https://hono.dev/docs/concepts/motivation"
+      }
+    ]
+  },
+  "itty-router": {
+    "description": "Itty Router is a tiny, sub-kilobyte router designed specifically for minimal Workers bundles where every kilobyte matters. Its AutoRouter and IttyRouter APIs support middleware chaining, automatic JSON serialization, and clean error handling without locking you into a heavy framework.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "itty-router Getting Started",
+        "url": "https://itty.dev/itty-router"
+      },
+      {
+        "kind": "official",
+        "title": "itty-router AutoRouter Guide",
+        "url": "https://itty.dev/itty-router/routers/autorouter"
+      }
+    ]
+  },
+  "frontend-frameworks": {
+    "description": "Modern meta-frameworks like Next.js via OpenNext, Astro, SvelteKit, Remix, React Router, and Nuxt can deploy directly to Cloudflare Workers with Static Assets. Pairing server-side rendering at the edge with static asset caching gives fast TTFB while keeping direct access to D1, KV, and R2 bindings.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Framework Guides",
+        "url": "https://developers.cloudflare.com/workers/framework-guides/web-apps/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Static Assets",
+        "url": "https://developers.cloudflare.com/workers/static-assets/"
+      }
+    ]
+  },
+  "any-frontend-framework": {
+    "description": "Single-page applications and static site generators built with Vite, React, Vue, or plain HTML deploy seamlessly using Workers Static Assets configured via the assets directory in wrangler.jsonc. Static files are served directly from Cloudflare's edge without consuming Worker CPU, while API routes fall through to your Worker script.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Static Assets Routing",
+        "url": "https://developers.cloudflare.com/workers/static-assets/routing/"
+      },
+      {
+        "kind": "official",
+        "title": "Cloudflare Vite Plugin Get Started",
+        "url": "https://developers.cloudflare.com/workers/vite-plugin/get-started/"
+      }
+    ]
+  },
+  "building-deploying": {
+    "description": "Taking a Worker from local code to global production involves bundling TypeScript with esbuild or Vite, managing per-environment bindings, and rolling out versions safely. Gradual deployments and instant rollbacks via wrangler versions reduce blast radius when shipping edge changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Gradual Deployments",
+        "url": "https://developers.cloudflare.com/workers/configuration/versions-and-deployments/gradual-deployments/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Environments",
+        "url": "https://developers.cloudflare.com/workers/wrangler/environments/"
+      }
+    ]
+  },
+  "wrangler": {
+    "description": "Wrangler is Cloudflare's official CLI for scaffolding, developing, testing, and deploying Workers and storage resources. Commands like wrangler dev, wrangler deploy, wrangler types, and wrangler secret put read wrangler.jsonc or wrangler.toml to keep local and cloud configurations synchronized.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Wrangler Installation and Overview",
+        "url": "https://developers.cloudflare.com/workers/wrangler/install-and-update/"
+      },
+      {
+        "kind": "official",
+        "title": "Wrangler CLI Commands",
+        "url": "https://developers.cloudflare.com/workers/wrangler/commands/"
+      }
+    ]
+  },
+  "miniflare": {
+    "description": "Miniflare is the local simulator powering wrangler dev and Vitest integration, running your code inside the real workerd runtime on your machine. It faithfully emulates KV, R2, D1, Queues, and Durable Objects with local SQLite persistence so you can iterate offline without touching production data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Miniflare Documentation",
+        "url": "https://developers.cloudflare.com/workers/testing/miniflare/"
+      },
+      {
+        "kind": "official",
+        "title": "Cloudflare Workers SDK (Miniflare Source)",
+        "url": "https://github.com/cloudflare/workers-sdk"
+      }
+    ]
+  },
+  "devtools-integration": {
+    "description": "Pressing D inside wrangler dev launches Chrome DevTools attached directly to your local workerd isolate via the V8 inspector protocol. You can set breakpoints, inspect network subrequests, step through TypeScript using source maps, and capture CPU or heap profiles to catch memory leaks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers DevTools Documentation",
+        "url": "https://developers.cloudflare.com/workers/observability/dev-tools/"
+      },
+      {
+        "kind": "official",
+        "title": "Profiling CPU Usage in DevTools",
+        "url": "https://developers.cloudflare.com/workers/observability/dev-tools/cpu-usage/"
+      }
+    ]
+  },
+  "ci-cd-pipelines": {
+    "description": "Automated deployments run either natively through Cloudflare Workers Builds connected to GitHub or GitLab, or via GitHub Actions using cloudflare/wrangler-action. Store scoped CLOUDFLARE_API_TOKEN secrets in your CI provider, run Vitest and typechecks before deploy, and use preview URLs to verify pull requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Builds Git Integration",
+        "url": "https://developers.cloudflare.com/workers/ci-cd/builds/"
+      },
+      {
+        "kind": "official",
+        "title": "Cloudflare Wrangler GitHub Action",
+        "url": "https://github.com/cloudflare/wrangler-action"
+      }
+    ]
+  },
+  "workers-kv": {
+    "description": "Workers KV is Cloudflare's globally distributed, low-latency key-value store optimized for read-heavy workloads such as configuration flags, session lookups, and rendered page caches. Writes propagate globally within roughly 60 seconds, making it ideal for shared reference data rather than strongly consistent counters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Workers KV Overview",
+        "url": "https://developers.cloudflare.com/kv/"
+      },
+      {
+        "kind": "official",
+        "title": "How Workers KV Works",
+        "url": "https://developers.cloudflare.com/kv/concepts/how-kv-works/"
+      }
+    ]
+  },
+  "kv-operations": {
+    "description": "Workers interact with a KV binding through asynchronous methods for reading, writing, listing, and deleting keys up to 25 MiB in value size. Choosing the right return type (text, json, arrayBuffer, or stream) and setting expirationTtl options keeps both latency and storage costs under control.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers KV Runtime API",
+        "url": "https://developers.cloudflare.com/kv/api/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers KV Limits",
+        "url": "https://developers.cloudflare.com/kv/platform/limits/"
+      }
+    ]
+  },
+  "key-value-operations": {
+    "description": "Core KV calls include env.MY_KV.get(key, options), put(key, value, options), delete(key), and prefix-filtered list() pagination. Remember that writing to the same key more than once per second can trigger rate-limit errors, so batch updates or move hot mutable state to Durable Objects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Read Key-Value Pairs in KV",
+        "url": "https://developers.cloudflare.com/kv/api/read-key-value-pairs/"
+      },
+      {
+        "kind": "official",
+        "title": "Write Key-Value Pairs in KV",
+        "url": "https://developers.cloudflare.com/kv/api/write-key-value-pairs/"
+      }
+    ]
+  },
+  "metadata-handling": {
+    "description": "Each KV entry can store up to 1024 bytes of arbitrary JSON metadata alongside its main value via put(key, value, { metadata }). Calling getWithMetadata() or list() returns that metadata without fetching a large payload, which is handy for cache timestamps, content types, or version tags.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers KV Metadata",
+        "url": "https://developers.cloudflare.com/kv/api/write-key-value-pairs/#metadata"
+      },
+      {
+        "kind": "official",
+        "title": "List Keys with Metadata in KV",
+        "url": "https://developers.cloudflare.com/kv/api/list-keys/"
+      }
+    ]
+  },
+  "bulk-operations": {
+    "description": "Seeding or migrating thousands of keys is much faster using wrangler kv bulk put and wrangler kv bulk delete or the Cloudflare REST API bulk endpoints than looping single Worker calls. Bulk JSON files accept up to 10,000 key-value pairs per request, including optional expiration and metadata fields.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Wrangler KV Bulk Commands",
+        "url": "https://developers.cloudflare.com/workers/wrangler/commands/#kv-bulk"
+      },
+      {
+        "kind": "official",
+        "title": "Workers KV REST API Reference",
+        "url": "https://developers.cloudflare.com/api/resources/kv/"
+      }
+    ]
+  },
+  "caching-patterns": {
+    "description": "Passing cacheTtl to KV get() controls how long a hot key stays cached in the local Cloudflare data center, with a 60-second minimum that dramatically cuts cold-read latency. Combine KV with stale-while-revalidate refreshes inside ctx.waitUntil() so users rarely wait on origin recomputation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers KV cacheTtl Parameter",
+        "url": "https://developers.cloudflare.com/kv/api/read-key-value-pairs/#cachettl-parameter"
+      },
+      {
+        "kind": "official",
+        "title": "How Workers KV Works",
+        "url": "https://developers.cloudflare.com/kv/concepts/how-kv-works/"
+      }
+    ]
+  },
+  "storage-solutions": {
+    "description": "Choosing Workers KV over D1, R2, or Durable Objects depends on access patterns, consistency needs, and payload size. KV excels when millions of global readers fetch small, infrequently mutated records, whereas transactional writes or relational queries belong in D1 or Durable Objects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Choose a Data or Storage Product",
+        "url": "https://developers.cloudflare.com/workers/platform/storage-options/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers KV Overview",
+        "url": "https://developers.cloudflare.com/kv/"
+      }
+    ]
+  },
+  "global-read-replicas": {
+    "description": "Workers KV stores authoritative copies in central tiers and automatically caches frequently accessed keys across Cloudflare's global edge network. Popular keys are served from memory or local SSDs near the user, eliminating cross-region database round trips without manual replica management.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How Workers KV Works",
+        "url": "https://developers.cloudflare.com/kv/concepts/how-kv-works/"
+      },
+      {
+        "kind": "official",
+        "title": "KV Data Location and Architecture",
+        "url": "https://developers.cloudflare.com/kv/platform/limits/"
+      }
+    ]
+  },
+  "eventual-consistency-model": {
+    "description": "Updates and deletes in Workers KV are immediately visible at the location where they occur, but remote edge locations may continue serving cached values for up to 60 seconds or longer if a higher cacheTtl is set. Never use KV for atomic balance updates, unique locks, or read-after-write workflows across regions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers KV Eventual Consistency",
+        "url": "https://developers.cloudflare.com/kv/concepts/how-kv-works/#consistency"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: Eventual Consistency",
+        "url": "https://en.wikipedia.org/wiki/Eventual_consistency"
+      }
+    ]
+  },
+  "high-throughput-read-caching": {
+    "description": "Because KV pushes hot keys to Cloudflare's CDN cache layer, a single namespace can absorb massive read spikes such as feature-flag evaluations, URL redirects, or API key lookups. Keep values compact, reuse a single JSON blob per logical entity to minimize read operations, and set longer cacheTtl values for immutable content.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers KV Pricing and Operations",
+        "url": "https://developers.cloudflare.com/kv/platform/pricing/"
+      },
+      {
+        "kind": "official",
+        "title": "Read Key-Value Pairs in KV",
+        "url": "https://developers.cloudflare.com/kv/api/read-key-value-pairs/"
+      }
+    ]
+  },
+  "r2-storage": {
+    "description": "Cloudflare R2 is distributed object storage for unstructured data like user uploads, media assets, backups, and datasets, accessible via Workers bindings or an S3-compatible API. It provides strong read-after-write consistency and removes data transfer egress fees.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare R2 Overview",
+        "url": "https://developers.cloudflare.com/r2/"
+      },
+      {
+        "kind": "official",
+        "title": "R2 Pricing and Storage Classes",
+        "url": "https://developers.cloudflare.com/r2/pricing/"
+      }
+    ]
+  },
+  "cloudflare-r2-advantages": {
+    "description": "R2 combines S3 API compatibility, zero egress charges, automatic integration with Cloudflare's CDN via custom domains, and direct zero-credential Workers bindings. That architecture makes multi-cloud data portability and high-bandwidth asset delivery dramatically cheaper than legacy cloud buckets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Why Cloudflare R2",
+        "url": "https://developers.cloudflare.com/r2/"
+      },
+      {
+        "kind": "official",
+        "title": "R2 Super Slurper Data Migration",
+        "url": "https://developers.cloudflare.com/r2/data-migration/super-slurper/"
+      }
+    ]
+  },
+  "zero-egress-fees": {
+    "description": "Unlike traditional object stores that bill per gigabyte transferred out to the internet, R2 charges only for storage volume and Class A/B operations with zero egress bandwidth fees. Teams serving heavy video, software artifacts, AI weights, or public datasets avoid surprise bandwidth bills as traffic scales.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare R2 Pricing",
+        "url": "https://developers.cloudflare.com/r2/pricing/"
+      },
+      {
+        "kind": "official",
+        "title": "R2 Public Buckets and Custom Domains",
+        "url": "https://developers.cloudflare.com/r2/buckets/public-buckets/"
+      }
+    ]
+  },
+  "s3-compatible-api": {
+    "description": "R2 implements the core Amazon S3 REST API, allowing existing tools like AWS SDK v3, boto3, rclone, and Terraform to read and write buckets simply by pointing the endpoint URL to your Cloudflare account. Check Cloudflare's compatibility table for unsupported niche S3 features such as bucket ACLs or object versioning.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "R2 S3 API Compatibility",
+        "url": "https://developers.cloudflare.com/r2/api/s3/api/"
+      },
+      {
+        "kind": "official",
+        "title": "Using AWS SDK for JS v3 with R2",
+        "url": "https://developers.cloudflare.com/r2/examples/aws/aws-sdk-js-v3/"
+      }
+    ]
+  },
+  "presigned-urls": {
+    "description": "Presigned URLs grant browsers or mobile clients temporary, scoped permission to upload or download objects directly against R2 without routing large payloads through a Worker. Generate them with @aws-sdk/s3-request-presigner or aws4fetch, set short expiration windows, and configure bucket CORS rules so browser PUT requests succeed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "R2 Presigned URLs",
+        "url": "https://developers.cloudflare.com/r2/api/s3/presigned-urls/"
+      },
+      {
+        "kind": "official",
+        "title": "Configure CORS on R2 Buckets",
+        "url": "https://developers.cloudflare.com/r2/buckets/cors/"
+      }
+    ]
+  },
+  "object-operations": {
+    "description": "Inside a Worker, the R2 binding exposes get(), head(), put(), delete(), and list() methods with support for conditional ETags, HTTP metadata, and custom metadata. Streaming object.body directly into a Response avoids buffering large blobs in Worker memory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Use R2 from Workers API",
+        "url": "https://developers.cloudflare.com/r2/api/workers/workers-api-reference/"
+      },
+      {
+        "kind": "official",
+        "title": "Use R2 from Workers Guide",
+        "url": "https://developers.cloudflare.com/r2/api/workers/workers-api-usage/"
+      }
+    ]
+  },
+  "object-storage": {
+    "description": "Object storage organizes immutable binary blobs in flat buckets addressed by string keys rather than hierarchical POSIX filesystems. R2 supports Standard and Infrequent Access storage classes, letting you trade slightly higher retrieval fees for lower monthly storage costs on archival objects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "R2 Storage Classes",
+        "url": "https://developers.cloudflare.com/r2/buckets/storage-classes/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: Object Storage",
+        "url": "https://en.wikipedia.org/wiki/Object_storage"
+      }
+    ]
+  },
+  "large-file-handling": {
+    "description": "Single PUT requests in R2 cap at 5 GiB, while multipart uploads scale up to 5 TiB per object by splitting files into parallel parts. Use env.MY_BUCKET.createMultipartUpload(), uploadPart(), and complete() in Workers, or S3 multipart clients, and add a lifecycle rule to abort incomplete multipart uploads automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "R2 Workers Multipart Upload API",
+        "url": "https://developers.cloudflare.com/r2/api/workers/workers-multipart-usage/"
+      },
+      {
+        "kind": "official",
+        "title": "R2 Platform Limits",
+        "url": "https://developers.cloudflare.com/r2/platform/limits/"
+      }
+    ]
+  },
+  "asset-management": {
+    "description": "Managing user uploads and static media in R2 works best with deterministic key prefixes, immutable content-hashed filenames, and custom domains fronted by Cloudflare Cache. For private assets, serve objects through a Worker that checks authentication and supports HTTP Range requests for resumable downloads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "R2 Public Buckets and Custom Domains",
+        "url": "https://developers.cloudflare.com/r2/buckets/public-buckets/"
+      },
+      {
+        "kind": "official",
+        "title": "R2 Event Notifications",
+        "url": "https://developers.cloudflare.com/r2/buckets/event-notifications/"
+      }
+    ]
+  },
+  "bucket-operations": {
+    "description": "Bucket administration covers creating buckets with optional location hints or jurisdictions (such as EU), configuring CORS policies, attaching custom domains, and wiring event notifications to Queues. You can manage these settings declaratively via wrangler r2 bucket commands, Terraform, or the REST API.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Create and Manage R2 Buckets",
+        "url": "https://developers.cloudflare.com/r2/buckets/create-buckets/"
+      },
+      {
+        "kind": "official",
+        "title": "R2 Data Location and Jurisdictions",
+        "url": "https://developers.cloudflare.com/r2/buckets/cors/"
+      }
+    ]
+  },
+  "bucket-lifecycle": {
+    "description": "R2 object lifecycle rules automate deleting expired objects, aborting stalled multipart uploads, and transitioning prefixes from Standard to Infrequent Access storage after a set number of days. Manage up to 1,000 rules per bucket via the dashboard, wrangler r2 bucket lifecycle, or the S3 Lifecycle API.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "R2 Object Lifecycles",
+        "url": "https://developers.cloudflare.com/r2/buckets/object-lifecycles/"
+      },
+      {
+        "kind": "official",
+        "title": "R2 Storage Classes",
+        "url": "https://developers.cloudflare.com/r2/buckets/storage-classes/"
+      }
+    ]
+  },
+  "d1": {
+    "description": "Cloudflare D1 is a serverless relational database built on SQLite semantics, accessible via Workers bindings and an HTTP REST API with built-in Time Travel point-in-time recovery. Its low per-database overhead supports horizontal multi-tenant designs where each customer or project gets an isolated database.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare D1 Overview",
+        "url": "https://developers.cloudflare.com/d1/"
+      },
+      {
+        "kind": "official",
+        "title": "D1 Time Travel and Backups",
+        "url": "https://developers.cloudflare.com/d1/reference/time-travel/"
+      }
+    ]
+  },
+  "serverless-sql-database": {
+    "description": "D1 removes connection pooling headaches by executing SQL queries directly over Worker bindings using prepared statements like env.DB.prepare(sql).bind(...).all(). Batch multiple statements with env.DB.batch() to run atomic transactions in a single network round trip, and enable global read replication to accelerate read-heavy workloads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "D1 Workers Binding API",
+        "url": "https://developers.cloudflare.com/d1/worker-api/"
+      },
+      {
+        "kind": "official",
+        "title": "D1 Global Read Replication",
+        "url": "https://developers.cloudflare.com/d1/best-practices/read-replication/"
+      }
+    ]
+  },
+  "schema-management": {
+    "description": "Designing D1 schemas follows SQLite type affinity, strict foreign key enforcement, generated columns, and JSON1 functions for semi-structured fields. Keep tables normalized, avoid oversized blobs better suited for R2, and enforce constraints explicitly so data stays consistent across deployments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "D1 SQL Statements Reference",
+        "url": "https://developers.cloudflare.com/d1/sql-api/sql-statements/"
+      },
+      {
+        "kind": "official",
+        "title": "D1 Foreign Keys",
+        "url": "https://developers.cloudflare.com/d1/sql-api/foreign-keys/"
+      }
+    ]
+  },
+  "migrations": {
+    "description": "D1 tracks versioned SQL files inside a migrations folder using a d1_migrations bookkeeping table, managed with wrangler d1 migrations create, list, and apply. Always test migrations locally against Miniflare before passing --remote, and use PRAGMA defer_foreign_keys = true when altering tables referenced by foreign keys.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "D1 Migrations Reference",
+        "url": "https://developers.cloudflare.com/d1/reference/migrations/"
+      },
+      {
+        "kind": "official",
+        "title": "D1 Local and Remote Development",
+        "url": "https://developers.cloudflare.com/d1/best-practices/local-development/"
+      }
+    ]
+  },
+  "query-optimization": {
+    "description": "Optimizing D1 queries centers on creating targeted B-tree indexes, inspecting EXPLAIN QUERY PLAN output, and minimizing rows read because D1 pricing meters rows read and written. Use D1 Insights to locate slow or full-table-scan queries and batch independent statements with env.DB.batch() to cut round-trip latency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "D1 Use Indexes Best Practices",
+        "url": "https://developers.cloudflare.com/d1/best-practices/use-indexes/"
+      },
+      {
+        "kind": "official",
+        "title": "D1 Debug and Slow Queries",
+        "url": "https://developers.cloudflare.com/d1/observability/debug-d1/"
+      }
+    ]
+  },
+  "frameworks-orms": {
+    "description": "Using an ORM or query builder with D1 brings compile-time TypeScript safety, automated migration generation, and cleaner joins without hand-writing boilerplate SQL. Because Workers run in V8 isolates rather than Node.js, pick edge-native drivers like Drizzle ORM or Prisma's D1 driver adapter.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "D1 Community Projects and ORMs",
+        "url": "https://developers.cloudflare.com/d1/tutorials/d1-and-prisma-orm/"
+      },
+      {
+        "kind": "official",
+        "title": "D1 Prepared Statement Methods",
+        "url": "https://developers.cloudflare.com/d1/worker-api/prepared-statements/"
+      }
+    ]
+  },
+  "drizzle": {
+    "description": "Drizzle ORM pairs naturally with D1 through drizzle-orm/d1, adding zero-overhead SQL generation, relational queries, and schema-driven migrations via drizzle-kit. Its tiny bundle footprint and direct wrapping of the D1 binding avoid extra network proxies while preserving full TypeScript inference.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Drizzle ORM with Cloudflare D1",
+        "url": "https://orm.drizzle.team/docs/connect-cloudflare-d1"
+      },
+      {
+        "kind": "official",
+        "title": "Drizzle Kit Migrations",
+        "url": "https://orm.drizzle.team/docs/migrations"
+      }
+    ]
+  },
+  "prisma": {
+    "description": "Prisma connects to Cloudflare D1 using the @prisma/adapter-d1 driver adapter alongside the Prisma Client edge runtime. You define models in schema.prisma, generate SQL diffs for wrangler d1 migrations apply, and watch bundle size limits since the Prisma client is heavier than thin SQL builders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Prisma ORM on Cloudflare D1",
+        "url": "https://www.prisma.io/docs/orm/overview/databases/cloudflare-d1"
+      },
+      {
+        "kind": "official",
+        "title": "Prisma Deployment to Cloudflare Workers",
+        "url": "https://www.prisma.io/docs/orm/prisma-client/deployment/edge/deploy-to-cloudflare"
+      }
+    ]
+  },
+  "durable-execution": {
+    "description": "Durable execution guarantees that multi-step jobs, asynchronous pipelines, and stateful workflows complete reliably even when downstream APIs fail or isolates restart. On Cloudflare, you combine Queues for decoupled message buffering, Workflows for step-level persistence, and Durable Objects for strongly consistent coordination.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Workflows Overview",
+        "url": "https://developers.cloudflare.com/workflows/"
+      },
+      {
+        "kind": "official",
+        "title": "Cloudflare Queues Overview",
+        "url": "https://developers.cloudflare.com/queues/"
+      }
+    ]
+  },
+  "queues": {
+    "description": "Cloudflare Queues is a managed message queue with at-least-once delivery, configurable batching, automatic retries, and zero egress fees between Workers. Producers publish payloads with env.MY_QUEUE.send() or sendBatch(), decoupling slow downstream work from user-facing HTTP latency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Queues Documentation",
+        "url": "https://developers.cloudflare.com/queues/"
+      },
+      {
+        "kind": "official",
+        "title": "How Cloudflare Queues Works",
+        "url": "https://developers.cloudflare.com/queues/reference/how-queues-works/"
+      }
+    ]
+  },
+  "message-processing": {
+    "description": "Queue consumers implement an exported queue(batch, env, ctx) handler that receives batches of messages up to max_batch_size or max_batch_timeout. Call message.ack() and message.retry({ delaySeconds }) per message so one poisoned payload does not force an entire healthy batch to reprocess.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Queues Batching, Retries and Delays",
+        "url": "https://developers.cloudflare.com/queues/configuration/batching-retries/"
+      },
+      {
+        "kind": "official",
+        "title": "Queues JavaScript APIs",
+        "url": "https://developers.cloudflare.com/queues/configuration/javascript-apis/"
+      }
+    ]
+  },
+  "background-jobs": {
+    "description": "Offloading email dispatch, PDF rendering, webhook fan-out, and AI enrichment to Queues keeps HTTP endpoints responsive while absorbing traffic bursts. Because Queues guarantee at-least-once delivery, design every background job handler to be idempotent using deduplication keys in D1 or KV.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Queues Delivery Guarantees",
+        "url": "https://developers.cloudflare.com/queues/reference/delivery-guarantees/"
+      },
+      {
+        "kind": "official",
+        "title": "Publish to a Queue from Workers",
+        "url": "https://developers.cloudflare.com/queues/examples/send-errors-to-r2/"
+      }
+    ]
+  },
+  "rate-limiting": {
+    "description": "Queues smooth spiky workloads by capping consumer concurrency with max_concurrency and introducing backoff delays via retry({ delaySeconds }) so downstream APIs are not overwhelmed. For synchronous HTTP throttling at the edge, pair this with Cloudflare's Workers Rate Limiting binding or Durable Object token buckets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Queues Consumer Concurrency",
+        "url": "https://developers.cloudflare.com/queues/configuration/consumer-concurrency/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Rate Limiting Binding",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/"
+      }
+    ]
+  },
+  "dead-letter-queues": {
+    "description": "Configuring dead_letter_queue on a Queue consumer automatically routes messages that exhaust max_retries into a secondary queue instead of dropping them silently. Attach an inspection consumer or alert pipeline promptly, because messages sitting in a dead letter queue without a consumer expire after four days.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Dead Letter Queues",
+        "url": "https://developers.cloudflare.com/queues/configuration/dead-letter-queues/"
+      },
+      {
+        "kind": "official",
+        "title": "Queues Batching and Retries",
+        "url": "https://developers.cloudflare.com/queues/configuration/batching-retries/"
+      }
+    ]
+  },
+  "workflow-orchestration": {
+    "description": "Workflow orchestration coordinates multi-stage business processes such as order fulfillment, user onboarding, and human-in-the-loop approvals that span minutes to weeks. Instead of chaining fragile cron jobs and status tables by hand, orchestrators persist step outputs and resume cleanly after failures or external events.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Workflows Overview",
+        "url": "https://developers.cloudflare.com/workflows/"
+      },
+      {
+        "kind": "official",
+        "title": "Rules of Workflows",
+        "url": "https://developers.cloudflare.com/workflows/build/rules-of-workflows/"
+      }
+    ]
+  },
+  "workflows": {
+    "description": "Cloudflare Workflows lets you extend WorkflowEntrypoint and implement run(event, step) to build durable state machines directly on Workers. You trigger, pause, resume, or send external events to instances via a Workflow binding or the REST API without provisioning separate orchestration servers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Build Your First Workflow",
+        "url": "https://developers.cloudflare.com/workflows/get-started/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Workflows Workers API",
+        "url": "https://developers.cloudflare.com/workflows/build/workers-api/"
+      }
+    ]
+  },
+  "durable-multi-step-execution": {
+    "description": "Wrapping each side effect inside step.do(name, callback) checkpoints its serialized return value so completed steps are never re-executed if a later step crashes or the instance hibernates. Keep step names deterministic, return only JSON-serializable state, and avoid non-deterministic branching outside steps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Rules of Workflows",
+        "url": "https://developers.cloudflare.com/workflows/build/rules-of-workflows/"
+      },
+      {
+        "kind": "official",
+        "title": "Workflows Events and Parameters",
+        "url": "https://developers.cloudflare.com/workflows/build/events-and-parameters/"
+      }
+    ]
+  },
+  "automatic-retries-sleeps": {
+    "description": "Workflows automatically retry failed steps with configurable retry limits, timeouts, and constant, linear, or exponential backoff, while NonRetryableError aborts immediately on permanent failures. Use step.sleep(), step.sleepUntil(), and step.waitForEvent() to pause instances for hours or days without paying for idle compute.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sleeping and Retrying in Workflows",
+        "url": "https://developers.cloudflare.com/workflows/build/sleeping-and-retrying/"
+      },
+      {
+        "kind": "official",
+        "title": "Workflows Limits",
+        "url": "https://developers.cloudflare.com/workflows/reference/limits/"
+      }
+    ]
+  },
+  "durable-objects": {
+    "description": "Durable Objects provide globally unique, single-threaded compute instances paired with strongly consistent embedded SQLite or key-value storage. Each object ID routes all requests worldwide to the exact same instance, making them ideal for chat rooms, collaborative editors, per-tenant state, and distributed locks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Durable Objects Overview",
+        "url": "https://developers.cloudflare.com/durable-objects/"
+      },
+      {
+        "kind": "official",
+        "title": "What Are Durable Objects",
+        "url": "https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/"
+      }
+    ]
+  },
+  "consistent-state": {
+    "description": "Every Durable Object instance acts as a single point of serialization with ACID-compliant local storage, giving strict read-after-write consistency without complex consensus protocols. Because throughput scales horizontally by sharding across millions of small objects, avoid funneling global traffic into a single hot object.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Rules of Durable Objects",
+        "url": "https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/"
+      },
+      {
+        "kind": "official",
+        "title": "Durable Objects Storage API",
+        "url": "https://developers.cloudflare.com/durable-objects/api/storage-api/"
+      }
+    ]
+  },
+  "state-management": {
+    "description": "A Durable Object can keep fast in-memory variables alongside durable disk storage accessed via ctx.storage, backed by SQLite tables or key-value entries. Remember that memory is cleared whenever an object hibernates or migrates, so reconstruct ephemeral caches lazily from persistent storage in the constructor or blockConcurrencyWhile().",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "In-Memory State in a Durable Object",
+        "url": "https://developers.cloudflare.com/durable-objects/reference/in-memory-state/"
+      },
+      {
+        "kind": "official",
+        "title": "Access Durable Objects Storage",
+        "url": "https://developers.cloudflare.com/durable-objects/best-practices/access-durable-objects-storage/"
+      }
+    ]
+  },
+  "coordination": {
+    "description": "Workers obtain a stub using env.MY_DO.idFromName(key) and env.MY_DO.get(id), routing all concurrent callers for that key to one authoritative coordinator. This pattern cleanly solves distributed locks, leader election, game lobbies, and per-user rate limiters without race conditions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Create Durable Object Stubs",
+        "url": "https://developers.cloudflare.com/durable-objects/best-practices/create-durable-object-stubs-and-send-requests/"
+      },
+      {
+        "kind": "official",
+        "title": "Durable Objects Namespace API",
+        "url": "https://developers.cloudflare.com/durable-objects/api/namespace/"
+      }
+    ]
+  },
+  "transactions-realtime": {
+    "description": "Durable Objects unify transactional storage with stateful WebSocket connections and scheduled alarms inside a single runtime abstraction. That tight colocation eliminates external pub/sub hops, letting an object commit state atomically and immediately broadcast updates to connected clients.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Durable Objects Alarms API",
+        "url": "https://developers.cloudflare.com/durable-objects/api/alarms/"
+      },
+      {
+        "kind": "official",
+        "title": "Use Durable Objects with WebSockets",
+        "url": "https://developers.cloudflare.com/durable-objects/best-practices/websockets/"
+      }
+    ]
+  },
+  "persistence": {
+    "description": "Durable Objects persist data directly on disk through ctx.storage.sql (SQLite-backed Durable Objects) or the legacy KV storage interface, automatically replicated for durability. Use SQLite-backed classes for new projects so you gain relational queries, indexes, and point-in-time recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SQLite-Backed Durable Objects Storage",
+        "url": "https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/"
+      },
+      {
+        "kind": "official",
+        "title": "Durable Objects Storage API",
+        "url": "https://developers.cloudflare.com/durable-objects/api/storage-api/"
+      }
+    ]
+  },
+  "transactional-operations": {
+    "description": "SQLite-backed Durable Objects expose synchronous ctx.storage.transactionSync() to execute multi-statement updates atomically without interleaving across async awaits. Combined with automatic input and output gates, writes are guaranteed to commit before responses or outbound messages become visible to clients.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SQLite Storage API Transactions",
+        "url": "https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/"
+      },
+      {
+        "kind": "official",
+        "title": "Rules of Durable Objects",
+        "url": "https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/"
+      }
+    ]
+  },
+  "websockets-realtime-hibernation": {
+    "description": "Accepting sockets with ctx.acceptWebSocket(server) enables WebSocket Hibernation, allowing idle Durable Objects to evict from memory while Cloudflare keeps client connections alive. Attach per-connection metadata with ws.serializeAttachment() so your webSocketMessage() handler can restore session state on wake-up and slash duration billing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Build a WebSocket Server with Hibernation",
+        "url": "https://developers.cloudflare.com/durable-objects/examples/websocket-hibernation-server/"
+      },
+      {
+        "kind": "official",
+        "title": "Use Durable Objects with WebSockets",
+        "url": "https://developers.cloudflare.com/durable-objects/best-practices/websockets/"
+      }
+    ]
+  },
+  "workers-ai": {
+    "description": "Workers AI runs serverless GPU inference directly on Cloudflare's global network via the env.AI.run() binding or REST API without provisioning GPU clusters. It meters usage in neurons and supports streaming responses, function calling, embeddings, vision, and speech models alongside your Worker code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Workers AI Overview",
+        "url": "https://developers.cloudflare.com/workers-ai/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers AI Pricing and Limits",
+        "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+      }
+    ]
+  },
+  "workers-ai-models": {
+    "description": "The Workers AI model catalog hosts open-weight models across text generation, embeddings, image generation, vision, translation, and audio transcription, addressed by identifiers such as @cf/meta/llama-3.1-8b-instruct. Compare context window sizes, quantization variants, and neuron costs before locking a model into production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers AI Model Catalog",
+        "url": "https://developers.cloudflare.com/workers-ai/models/"
+      }
+    ]
+  },
+  "text-generation": {
+    "description": "Text generation models accept prompt or OpenAI-style messages arrays through env.AI.run() and support stream: true to return Server-Sent Events directly to browsers. Pair structured JSON Mode or tool calling with tight max_tokens budgets to keep latency and neuron consumption predictable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers AI Text Generation",
+        "url": "https://developers.cloudflare.com/workers-ai/models/#text-generation"
+      },
+      {
+        "kind": "official",
+        "title": "Workers AI Function Calling",
+        "url": "https://developers.cloudflare.com/workers-ai/features/function-calling/"
+      }
+    ]
+  },
+  "image-processing": {
+    "description": "Workers AI supports both text-to-image synthesis (such as Flux and Stable Diffusion models) and image-to-text vision tasks like captioning, OCR, and classification. Pass image bytes as arrays or binary streams and store generated outputs straight into R2 to avoid repeating costly GPU calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers AI Text-to-Image Models",
+        "url": "https://developers.cloudflare.com/workers-ai/models/#text-to-image"
+      },
+      {
+        "kind": "official",
+        "title": "Workers AI Image-to-Text Models",
+        "url": "https://developers.cloudflare.com/workers-ai/models/#image-to-text"
+      }
+    ]
+  },
+  "speech-recognition": {
+    "description": "Automatic speech recognition models like Whisper on Workers AI transcribe audio files into text and timestamped segments directly from a Worker. For long recordings, chunk audio or offload transcription to Queues or Workflows so requests never exceed execution timeouts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers AI Automatic Speech Recognition",
+        "url": "https://developers.cloudflare.com/workers-ai/models/#automatic-speech-recognition"
+      },
+      {
+        "kind": "official",
+        "title": "Workers AI Whisper Model Docs",
+        "url": "https://developers.cloudflare.com/workers-ai/models/whisper/"
+      }
+    ]
+  },
+  "ai-model-integration": {
+    "description": "Integrating AI into Workers works via the native env.AI binding, OpenAI-compatible endpoints, or libraries like the Vercel AI SDK, with wrangler.jsonc declaring the ai binding. Route production inference through AI Gateway to add caching, rate limits, fallback providers, and prompt analytics.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers AI Get Started with Workers",
+        "url": "https://developers.cloudflare.com/workers-ai/get-started/workers-wrangler/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers AI OpenAI Compatibility",
+        "url": "https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/"
+      }
+    ]
+  },
+  "vectorize": {
+    "description": "Cloudflare Vectorize is a globally distributed vector database that stores high-dimensional embeddings and performs fast approximate nearest-neighbor lookups from Workers. Create indexes with wrangler vectorize create, specifying fixed dimensions and a distance metric like cosine, euclidean, or dot-product.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Vectorize Overview",
+        "url": "https://developers.cloudflare.com/vectorize/"
+      },
+      {
+        "kind": "official",
+        "title": "Vectorize Get Started Guide",
+        "url": "https://developers.cloudflare.com/vectorize/get-started/intro/"
+      }
+    ]
+  },
+  "vector-embeddings": {
+    "description": "Vector embeddings convert text chunks or media into dense numerical arrays that capture semantic meaning, generated via Workers AI models like @cf/baai/bge-base-en-v1.5. Every vector inserted into a Vectorize index must match the index's exact dimension count and come from the same embedding model used at query time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vectorize Working with Embeddings",
+        "url": "https://developers.cloudflare.com/vectorize/get-started/embeddings/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers AI Text Embeddings Models",
+        "url": "https://developers.cloudflare.com/workers-ai/models/#text-embeddings"
+      }
+    ]
+  },
+  "similarity-search": {
+    "description": "Calling env.VECTORIZE.query(embedding, { topK, filter, returnMetadata }) finds the closest matching vectors using cosine, euclidean, or dot-product distance. Define metadata indexes before upserting records so tenant or category filters narrow results accurately without post-filtering drops.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Querying Vectors in Vectorize",
+        "url": "https://developers.cloudflare.com/vectorize/reference/client-api/"
+      },
+      {
+        "kind": "official",
+        "title": "Vectorize Metadata Filtering",
+        "url": "https://developers.cloudflare.com/vectorize/reference/metadata-filtering/"
+      }
+    ]
+  },
+  "ai-powered-search": {
+    "description": "Retrieval-Augmented Generation on Cloudflare pairs Workers AI embeddings, Vectorize similarity lookups, and D1 or R2 document storage to ground LLM answers in private knowledge bases. Chunk documents cleanly with overlap, store source IDs in vector metadata, and hydrate full text from D1 before prompting the generator model.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Build a RAG Application on Cloudflare",
+        "url": "https://developers.cloudflare.com/workers-ai/guides/tutorials/build-a-retrieval-augmented-generation-ai/"
+      },
+      {
+        "kind": "official",
+        "title": "Cloudflare Vectorize Best Practices",
+        "url": "https://developers.cloudflare.com/vectorize/best-practices/query-vectors/"
+      }
+    ]
+  },
+  "media-and-realtime": {
+    "description": "Cloudflare's media and realtime services offload bandwidth-heavy video, image transformation, WebRTC routing, email handling, and headless browser automation onto the edge network. Combining these managed products with Workers lets small teams deliver global media experiences without managing transcoding farms or TURN servers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Stream Overview",
+        "url": "https://developers.cloudflare.com/stream/"
+      },
+      {
+        "kind": "official",
+        "title": "Cloudflare Images Overview",
+        "url": "https://developers.cloudflare.com/images/"
+      }
+    ]
+  },
+  "stream": {
+    "description": "Cloudflare Stream combines video ingestion, adaptive bitrate encoding, storage, and global playback in one API billed by minutes stored and delivered. Direct Creator Uploads generate one-time URLs so users upload large videos straight to Stream without proxying through your Worker.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Stream Documentation",
+        "url": "https://developers.cloudflare.com/stream/"
+      },
+      {
+        "kind": "official",
+        "title": "Stream Direct Creator Uploads",
+        "url": "https://developers.cloudflare.com/stream/uploading-videos/direct-creator-uploads/"
+      }
+    ]
+  },
+  "video-delivery": {
+    "description": "Stream delivers videos globally over HLS and DASH manifests using adaptive bitrate switching that matches each viewer's bandwidth automatically. Protect paid or private content by enabling requireSignedURLs and minting short-lived RS256 JWT playback tokens inside a Worker.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Stream Playback",
+        "url": "https://developers.cloudflare.com/stream/viewing-videos/"
+      },
+      {
+        "kind": "official",
+        "title": "Securing Videos with Signed URLs",
+        "url": "https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/"
+      }
+    ]
+  },
+  "live-streaming": {
+    "description": "Stream Live ingests real-time broadcasts over RTMPS, SRT, or low-latency WHIP/WebRTC and distributes them worldwide via HLS, DASH, or WHEP. You can automatically record live inputs into on-demand videos and subscribe to webhooks when broadcasts connect or disconnect.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Stream Live",
+        "url": "https://developers.cloudflare.com/stream/stream-live/"
+      },
+      {
+        "kind": "official",
+        "title": "Start a Live Stream",
+        "url": "https://developers.cloudflare.com/stream/stream-live/start-stream-live/"
+      }
+    ]
+  },
+  "video-processing": {
+    "description": "Stream automatically transcodes uploaded footage into multiple resolutions, generates thumbnail sprites, supports AI-generated WebVTT captions, and allows server-side clipping and watermarks. Listen to Stream webhooks in a Worker to update your D1 database as soon as readyToStream becomes true.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Stream Webhooks",
+        "url": "https://developers.cloudflare.com/stream/manage-video-library/using-webhooks/"
+      },
+      {
+        "kind": "official",
+        "title": "Stream Thumbnails and Captions",
+        "url": "https://developers.cloudflare.com/stream/viewing-videos/displaying-thumbnails/"
+      }
+    ]
+  },
+  "images": {
+    "description": "Cloudflare Images provides hosted image storage with named variants alongside on-the-fly transformations for images stored in R2 or external origins. It negotiates modern formats like AVIF and WebP automatically based on the browser's Accept header to cut payload weight.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Images Documentation",
+        "url": "https://developers.cloudflare.com/images/"
+      },
+      {
+        "kind": "official",
+        "title": "Cloudflare Images Variants",
+        "url": "https://developers.cloudflare.com/images/manage-images/create-variants/"
+      }
+    ]
+  },
+  "image-optimization": {
+    "description": "Edge image optimization converts JPEG and PNG assets to AVIF or WebP, strips bloated EXIF metadata, and applies perceptual quality settings before caching the result at the CDN edge. Using format=auto and responsive srcset widths improves Largest Contentful Paint without maintaining manual asset pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Transform Images Overview",
+        "url": "https://developers.cloudflare.com/images/transform-images/"
+      },
+      {
+        "kind": "official",
+        "title": "Transform Images via URL",
+        "url": "https://developers.cloudflare.com/images/transform-images/transform-via-url/"
+      }
+    ]
+  },
+  "dynamic-resizing": {
+    "description": "Dynamic image resizing lets you crop, scale, blur, or fit images on demand using /cdn-cgi/image/ URL parameters or the cf.image option inside a Worker fetch() call. Lock down allowed source origins or sign requests in a Worker to prevent third parties from abusing your resizing quota.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Transform Images via Workers",
+        "url": "https://developers.cloudflare.com/images/transform-images/transform-via-workers/"
+      },
+      {
+        "kind": "official",
+        "title": "Images Transformation Options",
+        "url": "https://developers.cloudflare.com/images/transform-images/transform-via-url/#options"
+      }
+    ]
+  },
+  "connectivity": {
+    "description": "Cloudflare's connectivity primitives bridge private origins, real-time media peers, and SMTP mail flows directly into your edge applications. Tools like Cloudflare Tunnel, Realtime SFU/TURN, and Email Workers remove the need to expose public origin IPs or self-host fragile relay infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Tunnel Documentation",
+        "url": "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/"
+      },
+      {
+        "kind": "official",
+        "title": "Cloudflare Realtime Documentation",
+        "url": "https://developers.cloudflare.com/realtime/"
+      }
+    ]
+  },
+  "calls-webrtc": {
+    "description": "Cloudflare Calls, now part of Cloudflare Realtime, runs a global Anycast Selective Forwarding Unit (SFU) and managed TURN service for ultra-low-latency WebRTC audio, video, and data channels. Your Worker or Durable Object handles signaling and permissions while Cloudflare relays media tracks across data centers without regional pinning.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Realtime (Calls) Overview",
+        "url": "https://developers.cloudflare.com/realtime/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN WebRTC API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API"
+      }
+    ]
+  },
+  "tunnels-cloudflare-tunnel": {
+    "description": "Cloudflare Tunnel runs the lightweight cloudflared daemon beside your private server or local machine to establish outbound-only encrypted connections to Cloudflare's edge. It publishes internal HTTP, SSH, or TCP services without opening inbound firewall ports or exposing your origin IP address.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Tunnel Overview",
+        "url": "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/"
+      },
+      {
+        "kind": "official",
+        "title": "cloudflared GitHub Repository",
+        "url": "https://github.com/cloudflare/cloudflared"
+      }
+    ]
+  },
+  "email-workers": {
+    "description": "Email Workers execute an exported email(message, env, ctx) handler whenever Cloudflare Email Routing receives an incoming message for your domain. You can inspect headers, parse MIME streams, forward to verified addresses, send replies, or trigger downstream Workers, Queues, and D1 inserts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Email Routing and Workers",
+        "url": "https://developers.cloudflare.com/email-service/get-started/route-emails/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Email Handler Runtime API",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/handlers/email/"
+      }
+    ]
+  },
+  "routing": {
+    "description": "Email Routing maps custom domain addresses or catch-all rules to verified destination inboxes or directly to an Email Worker. Inside a Worker, calling message.forward(destination) routes messages dynamically based on recipient aliases, subject tags, or lookup tables stored in KV.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Route Emails with Cloudflare",
+        "url": "https://developers.cloudflare.com/email-service/get-started/route-emails/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Email Handler API",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/handlers/email/"
+      }
+    ]
+  },
+  "processing": {
+    "description": "Processing incoming emails in a Worker involves reading the message.raw ReadableStream with MIME parsers such as postal-mime to extract plain text, HTML bodies, and binary attachments. Store large attachments in R2 and enqueue AI classification or ticket creation jobs so the SMTP handler finishes quickly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Email Handler API",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/handlers/email/"
+      },
+      {
+        "kind": "official",
+        "title": "Route Emails to Workers",
+        "url": "https://developers.cloudflare.com/email-service/get-started/route-emails/"
+      }
+    ]
+  },
+  "filtering": {
+    "description": "Email Workers can inspect SPF, DKIM, and DMARC authentication headers, sender allowlists, or rate counters in KV before accepting mail. Calling message.setReject(reason) rejects unwanted messages cleanly at the SMTP level instead of silently bouncing or forwarding spam.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Email Handler setReject API",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/handlers/email/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: DMARC Email Authentication",
+        "url": "https://en.wikipedia.org/wiki/DMARC"
+      }
+    ]
+  },
+  "platform-services": {
+    "description": "Cloudflare's managed platform services extend Workers with specialized infrastructure like AI Gateway and Browser Rendering that would be cumbersome to maintain yourself. Exposing these capabilities through bindings or proxy endpoints keeps operational overhead low while preserving edge latency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare AI Gateway Overview",
+        "url": "https://developers.cloudflare.com/ai-gateway/"
+      },
+      {
+        "kind": "official",
+        "title": "Cloudflare Browser Rendering Overview",
+        "url": "https://developers.cloudflare.com/browser-run/"
+      }
+    ]
+  },
+  "ai-gateway": {
+    "description": "AI Gateway sits between your application and model providers such as Workers AI, OpenAI, Anthropic, and Google Gemini to provide unified logging, response caching, rate limiting, and automatic fallbacks. Routing prompts through a gateway endpoint cuts duplicate token spend and gives real-time cost and error visibility without changing app logic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare AI Gateway Documentation",
+        "url": "https://developers.cloudflare.com/ai-gateway/"
+      },
+      {
+        "kind": "official",
+        "title": "AI Gateway Caching and Rate Limiting",
+        "url": "https://developers.cloudflare.com/ai-gateway/features/caching/"
+      }
+    ]
+  },
+  "browser-rendering": {
+    "description": "Cloudflare Browser Rendering runs managed headless Chromium instances accessible from Workers via Puppeteer, Playwright, or a REST API. Use it to capture screenshots, generate PDFs, scrape JavaScript-rendered pages, and reuse browser sessions with keep_alive to avoid cold-launch overhead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Browser Rendering Docs",
+        "url": "https://developers.cloudflare.com/browser-run/"
+      },
+      {
+        "kind": "official",
+        "title": "Browser Rendering Puppeteer Integration",
+        "url": "https://developers.cloudflare.com/browser-run/puppeteer/"
+      }
+    ]
+  },
+  "security-performance": {
+    "description": "Cloudflare's edge sits in front of every request, allowing you to combine isolate sandboxing, TLS termination, WAF and bot controls, and aggressive caching in one layer. Tuning both security headers and cache topology together protects origins from abuse while keeping p99 latency consistently low.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Security Model",
+        "url": "https://developers.cloudflare.com/workers/reference/security-model/"
+      },
+      {
+        "kind": "official",
+        "title": "Cloudflare Cache Overview",
+        "url": "https://developers.cloudflare.com/cache/"
+      }
+    ]
+  },
+  "security-architecture": {
+    "description": "Defense in depth on Cloudflare layers network DDoS mitigation, edge TLS, bot filtering, and V8 isolate sandboxing before traffic reaches your application logic or origin. Never store credentials in plain wrangler.jsonc vars; inject secrets with wrangler secret put or Secrets Store and validate every untrusted header.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Security Model",
+        "url": "https://developers.cloudflare.com/workers/reference/security-model/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Secrets Management",
+        "url": "https://developers.cloudflare.com/workers/configuration/secrets/"
+      }
+    ]
+  },
+  "workers-security-model": {
+    "description": "Cloudflare hardens multi-tenant Worker execution with memory-safe V8 sandboxes, OS-level process isolation, and Spectre mitigations including restricted high-resolution timers. Because Date.now() only advances across I/O boundaries, attackers cannot easily run timing side-channel attacks against neighboring tenants.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How Cloudflare Mitigates Spectre and Secures Workers",
+        "url": "https://developers.cloudflare.com/workers/reference/security-model/"
+      }
+    ]
+  },
+  "isolates-architecture": {
+    "description": "Instead of spawning a separate Linux container per function, workerd packs hundreds of lightweight V8 isolates inside a single process, each with its own heap and global scope. Isolates eliminate container cold starts and share JIT infrastructure efficiently, while enforcing strict per-isolate memory ceilings of 128 MB.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How Workers Works: V8 Isolates",
+        "url": "https://developers.cloudflare.com/workers/reference/how-workers-works/"
+      },
+      {
+        "kind": "official",
+        "title": "workerd Architecture Repository",
+        "url": "https://github.com/cloudflare/workerd"
+      }
+    ]
+  },
+  "web-security-headers": {
+    "description": "Workers or Cloudflare Transform Rules can inject defensive HTTP response headers such as Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, and Referrer-Policy at the edge. Clone the upstream Response before mutating headers, and test strict CSP directives in report-only mode first to avoid breaking legitimate scripts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Set Security Headers in Workers Example",
+        "url": "https://developers.cloudflare.com/workers/examples/security-headers/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Content Security Policy (CSP)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP"
+      }
+    ]
+  },
+  "edge-ssl-tls": {
+    "description": "Cloudflare Universal SSL provisions edge certificates automatically, while encryption modes control how Cloudflare connects to your origin server. Always choose Full (strict) with an Origin CA certificate or valid public cert rather than Flexible mode, which leaves origin traffic unencrypted and often triggers redirect loops.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare SSL/TLS Overview",
+        "url": "https://developers.cloudflare.com/ssl/"
+      },
+      {
+        "kind": "official",
+        "title": "SSL/TLS Encryption Modes",
+        "url": "https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/"
+      }
+    ]
+  },
+  "bot-management": {
+    "description": "Cloudflare bot solutions span Bot Fight Mode, Super Bot Fight Mode, and Enterprise Bot Management to stop credential stuffing, scraping, and inventory hoarding. Inside Workers or WAF rules, you can inspect request.cf.botManagement scores and verified-bot signals to challenge or rate-limit automated clients selectively.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Bot Solutions Overview",
+        "url": "https://developers.cloudflare.com/bots/"
+      },
+      {
+        "kind": "official",
+        "title": "Bot Scores and Detection Engines",
+        "url": "https://developers.cloudflare.com/bots/concepts/bot-score/"
+      }
+    ]
+  },
+  "performance-optimization": {
+    "description": "Fast Workers minimize CPU work, stream responses instead of buffering full bodies, parallelize independent I/O with Promise.all(), and cache aggressively at the edge. Profiling bundle sizes and subrequest waterfalls early prevents slow tail latencies when traffic climbs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Best Practices",
+        "url": "https://developers.cloudflare.com/workers/best-practices/workers-best-practices/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Smart Placement",
+        "url": "https://developers.cloudflare.com/workers/configuration/smart-placement/"
+      }
+    ]
+  },
+  "cache-api": {
+    "description": "The Workers Cache API exposes caches.default and named caches via caches.open() for programmatic match(), put(), and delete() operations scoped to the local Cloudflare data center. Always normalize request URLs as cache keys and respect Cache-Control headers, since responses with Set-Cookie or Cache-Control: private are skipped by default.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Cache API Reference",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/cache/"
+      },
+      {
+        "kind": "official",
+        "title": "Cache API Example in Workers",
+        "url": "https://developers.cloudflare.com/workers/examples/cache-api/"
+      }
+    ]
+  },
+  "html-rewriting": {
+    "description": "HTMLRewriter is a streaming, Rust-backed HTML parser built into workerd that transforms DOM elements matched by CSS selectors without buffering the entire document in memory. Use it to inject analytics tags, localize text, rewrite asset URLs, or strip sensitive markup on the fly with negligible latency overhead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers HTMLRewriter API",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/html-rewriter/"
+      },
+      {
+        "kind": "official",
+        "title": "Rewrite Links with HTMLRewriter Example",
+        "url": "https://developers.cloudflare.com/workers/examples/rewrite-links/"
+      }
+    ]
+  },
+  "tiered-caching-purging": {
+    "description": "Smart Tiered Cache routes edge cache misses through an optimal upper-tier Cloudflare data center before hitting your origin, boosting cache hit ratios and shrinking origin connection counts. Combine tiered topology with targeted cache purges by URL, prefix, or cache-tag rather than global purge-everything calls that trigger origin thundering herds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Tiered Cache",
+        "url": "https://developers.cloudflare.com/cache/how-to/tiered-cache/"
+      },
+      {
+        "kind": "official",
+        "title": "Cloudflare Purge Cache",
+        "url": "https://developers.cloudflare.com/cache/how-to/purge-cache/"
+      }
+    ]
+  },
+  "integration-workflows": {
+    "description": "Real-world Cloudflare applications rarely live in isolation; they connect multiple Workers, Pages frontends, third-party SaaS APIs, incoming webhooks, and scheduled jobs. Designing clean boundaries between synchronous request paths and asynchronous event pipelines keeps systems resilient when external dependencies slow down.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Reference Architectures",
+        "url": "https://developers.cloudflare.com/reference-architecture/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Service Bindings",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/"
+      }
+    ]
+  },
+  "application-integration": {
+    "description": "Integrating frontends, microservices, and external databases on Cloudflare relies on Service Bindings, Hyperdrive for Postgres/MySQL connection pooling, and standard fetch() calls. Separating public gateway Workers from internal domain Workers lets teams deploy independently while enforcing centralized auth.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Hyperdrive Overview",
+        "url": "https://developers.cloudflare.com/hyperdrive/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Static Assets Full-Stack Guide",
+        "url": "https://developers.cloudflare.com/workers/static-assets/"
+      }
+    ]
+  },
+  "pages-functions": {
+    "description": "Cloudflare Pages Functions add file-based serverless API routes and _middleware.ts hooks inside a functions/ directory alongside static assets. While Pages Functions remain supported for existing Pages projects, Cloudflare now recommends Workers with Static Assets for new full-stack apps that need full Worker feature parity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Pages Functions",
+        "url": "https://developers.cloudflare.com/pages/functions/"
+      },
+      {
+        "kind": "official",
+        "title": "Migrate from Pages to Workers",
+        "url": "https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/"
+      }
+    ]
+  },
+  "inter-worker-communication": {
+    "description": "Workers communicate internally via Service Bindings over HTTP or zero-serialization-overhead JavaScript RPC by subclassing WorkerEntrypoint. Unlike public fetch() calls between zones, Service Bindings stay inside Cloudflare's runtime with no extra TLS handshake, avoiding SSRF exposure and simplifying multi-service auth.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Service Bindings RPC Guide",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/rpc/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers RPC Overview",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/rpc/"
+      }
+    ]
+  },
+  "external-api-integration": {
+    "description": "Calling third-party REST or GraphQL APIs from Workers uses standard fetch() with AbortSignal.timeout() to cap hung requests and secrets stored via wrangler secret put. Cache read-heavy vendor responses in KV or the Cache API and implement exponential backoff for transient 429 or 5xx responses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Fetch API",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/fetch/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Secrets and Environment Variables",
+        "url": "https://developers.cloudflare.com/workers/configuration/secrets/"
+      }
+    ]
+  },
+  "event-driven-patterns": {
+    "description": "Event-driven architectures on Cloudflare react to HTTP webhooks, R2 bucket notifications, Queue batches, and Cron Triggers rather than polling continuously. Decoupling ingestion from processing lets edge endpoints respond in milliseconds while background consumers handle retries and spikes gracefully.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Queues Overview",
+        "url": "https://developers.cloudflare.com/queues/"
+      },
+      {
+        "kind": "official",
+        "title": "R2 Event Notifications",
+        "url": "https://developers.cloudflare.com/r2/buckets/event-notifications/"
+      }
+    ]
+  },
+  "webhook-handling": {
+    "description": "Webhook endpoints on Workers should verify cryptographic HMAC signatures using Web Crypto crypto.subtle.verify() on the raw request body before parsing JSON. Immediately enqueue valid payloads to a Queue or Workflow and return HTTP 200 so upstream providers like Stripe or GitHub do not time out and trigger duplicate retries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Web Crypto API",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/web-crypto/"
+      },
+      {
+        "kind": "official",
+        "title": "Verify Request Signature Example",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/verify"
+      }
+    ]
+  },
+  "event-driven-architectures": {
+    "description": "Combining Workers, Queues, Workflows, and Durable Objects enables resilient event-driven systems that fan out work across storage and AI services without central brokers. Enforce idempotency keys on every consumer, attach dead letter queues for poison messages, and emit structured trace IDs across hops.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Event-Driven Reference Architectures",
+        "url": "https://developers.cloudflare.com/reference-architecture/"
+      },
+      {
+        "kind": "official",
+        "title": "Queues Delivery Guarantees",
+        "url": "https://developers.cloudflare.com/queues/reference/delivery-guarantees/"
+      }
+    ]
+  },
+  "scheduled-cron-triggers": {
+    "description": "Cron Triggers invoke a Worker's exported scheduled(controller, env, ctx) handler on UTC cron schedules defined under triggers.crons in wrangler.jsonc. Test cron jobs locally with wrangler dev --test-scheduled and invoke the local scheduled test endpoint, keeping long maintenance tasks delegated to Queues or Workflows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Cron Triggers",
+        "url": "https://developers.cloudflare.com/workers/configuration/cron-triggers/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Scheduled Handler API",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/handlers/scheduled/"
+      }
+    ]
+  },
+  "development-tools": {
+    "description": "Cloudflare's developer toolchain covers local runtime emulation, Chrome DevTools debugging, Vitest unit and integration testing, and live production telemetry. Mastering these tools catches binding bugs, CPU regressions, and memory leaks locally before code ever hits global edge servers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Local Development",
+        "url": "https://developers.cloudflare.com/workers/development-testing/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Observability Overview",
+        "url": "https://developers.cloudflare.com/workers/observability/"
+      }
+    ]
+  },
+  "cli-local-emulation": {
+    "description": "Running wrangler dev spins up a local workerd environment via Miniflare that mirrors production bindings for KV, D1, R2, Queues, and Durable Objects with live reload. Use --persist-to to share local state across runs and multi-config flags when testing Service Bindings between multiple Workers simultaneously.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Developing Locally with Wrangler",
+        "url": "https://developers.cloudflare.com/workers/development-testing/"
+      },
+      {
+        "kind": "official",
+        "title": "Miniflare Local Simulator",
+        "url": "https://developers.cloudflare.com/workers/testing/miniflare/"
+      }
+    ]
+  },
+  "devtools": {
+    "description": "Workers DevTools bridges workerd with Chrome DevTools so you can inspect console output, step through breakpoints, examine fetch subrequests, and record CPU or memory snapshots. Keep source maps enabled in your build pipeline so stack traces and breakpoints map cleanly back to TypeScript files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers DevTools Guide",
+        "url": "https://developers.cloudflare.com/workers/observability/dev-tools/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Source Maps and Stack Traces",
+        "url": "https://developers.cloudflare.com/workers/observability/source-maps/"
+      }
+    ]
+  },
+  "observability-testing": {
+    "description": "Reliable edge engineering pairs automated tests inside workerd with continuous production telemetry across logs, metrics, and error tracking. Catching edge-only quirks such as isolate isolation, streaming body reuse, and binding limits requires testing in the real runtime rather than plain Node.js mocks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Testing Overview",
+        "url": "https://developers.cloudflare.com/workers/testing/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Logs Overview",
+        "url": "https://developers.cloudflare.com/workers/observability/logs/"
+      }
+    ]
+  },
+  "testing-frameworks": {
+    "description": "Cloudflare's @cloudflare/vitest-pool-workers runs Vitest suites directly inside workerd with isolated per-test storage for KV, D1, R2, and Durable Objects. It lets you call SELF.fetch(), invoke RPC methods, mock outbound fetch calls via fetchMock, and test scheduled or queue handlers without deploying.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Vitest Integration",
+        "url": "https://developers.cloudflare.com/workers/testing/vitest-integration/"
+      },
+      {
+        "kind": "official",
+        "title": "Writing Tests with Vitest Pool Workers",
+        "url": "https://developers.cloudflare.com/workers/testing/vitest-integration/write-your-first-test/"
+      }
+    ]
+  },
+  "monitoring-tools": {
+    "description": "Cloudflare provides built-in Workers Analytics, Workers Logs, Analytics Engine for high-cardinality custom metrics, and OpenTelemetry export to external platforms like Datadog, Honeycomb, or Grafana. Configure notifications and alerts on error rate spikes or CPU threshold breaches so regressions surface immediately.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Analytics Engine",
+        "url": "https://developers.cloudflare.com/analytics/analytics-engine/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers OpenTelemetry Export",
+        "url": "https://developers.cloudflare.com/observability/export/opentelemetry/"
+      }
+    ]
+  },
+  "debugging-techniques": {
+    "description": "Diagnosing edge issues combines wrangler tail --format pretty for live production log inspection, source-mapped stack traces, and structured JSON logging with request ray IDs (cf-ray). When requests fail intermittently, check Workers platform limits for subrequest caps, unawaited promises, or unhandled rejected streams.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workers Errors and Exceptions",
+        "url": "https://developers.cloudflare.com/workers/observability/errors/"
+      },
+      {
+        "kind": "official",
+        "title": "Workers Real-Time Logs (wrangler tail)",
+        "url": "https://developers.cloudflare.com/workers/observability/logs/real-time-logs/"
+      }
+    ]
+  }
+}

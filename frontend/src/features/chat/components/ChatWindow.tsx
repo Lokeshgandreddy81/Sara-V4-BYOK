@@ -5141,8 +5141,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           workspaceApprovals={workspaceApprovals}
           approvalBusyId={approvalBusyId}
           approvalError={approvalError}
-          onResolveWorkspacePermission={(item, decision) =>
-            void handleResolveWorkspacePermission(item, decision)
+          onResolveWorkspacePermission={(item, decision, formValues) =>
+            void handleResolveWorkspacePermission(item, decision, formValues)
           }
           onApplyWorkspacePatch={(item) => void handleApplyWorkspacePatch(item)}
           onRejectWorkspacePatch={(item) => void handleRejectWorkspacePatch(item)}

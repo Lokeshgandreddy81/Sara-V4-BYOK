@@ -1,0 +1,51 @@
+{
+  "roadmapId": "skill-react",
+  "roadmapTitle": "React",
+  "nodes": [
+    {
+      "id": "html-semantics-dom",
+      "title": "HTML Semantics & DOM",
+      "section": "Prerequisites"
+    },
+    {
+      "id": "typescript-essentials",
+      "title": "TypeScript Essentials",
+      "section": "Prerequisites"
+    },
+    {
+      "id": "embedding-expressions-in-jsx",
+      "title": "Embedding Expressions in JSX",
+      "section": "JSX & Component Basics"
+    },
+    {
+      "id": "usecallback-stable-function-identity",
+      "title": "useCallback (Stable function identity)",
+      "section": "Performance & Reference Hooks"
+    },
+    {
+      "id": "useid-unique-accessibility-ids",
+      "title": "useId (Unique accessibility IDs)",
+      "section": "Concurrent & Transition Hooks"
+    },
+    {
+      "id": "container-presentational-pattern",
+      "title": "Container / Presentational Pattern",
+      "section": "Design Principles"
+    },
+    {
+      "id": "infinite-queries-pagination",
+      "title": "Infinite Queries & Pagination",
+      "section": "Server State & Caching"
+    },
+    {
+      "id": "core-web-vitals-lcp-inp-cls",
+      "title": "Core Web Vitals (LCP, INP, CLS)",
+      "section": "Metrics & Profiling"
+    },
+    {
+      "id": "next-js-app-router-ssr-rsc",
+      "title": "Next.js (App Router, SSR, RSC)",
+      "section": "Frameworks & Tooling"
+    }
+  ]
+}

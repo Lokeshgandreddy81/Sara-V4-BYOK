@@ -1,0 +1,1261 @@
+{
+  "roadmap": "cyber-security",
+  "count": 251,
+  "nodes": [
+    {
+      "id": "basic-it-hardware",
+      "title": "Basic IT & Hardware",
+      "section": "Prerequisites & Fundamentals"
+    },
+    {
+      "id": "cpu-ram-storage-architecture",
+      "title": "CPU, RAM & Storage Architecture",
+      "section": "Basic IT & Hardware"
+    },
+    {
+      "id": "bios-uefi-firmware",
+      "title": "BIOS & UEFI Firmware",
+      "section": "Basic IT & Hardware"
+    },
+    {
+      "id": "motherboard-bus-interfaces",
+      "title": "Motherboard & Bus Interfaces",
+      "section": "Basic IT & Hardware"
+    },
+    {
+      "id": "network-interface-cards-nic",
+      "title": "Network Interface Cards (NIC)",
+      "section": "Basic IT & Hardware"
+    },
+    {
+      "id": "filesystems-ext4-ntfs-apfs",
+      "title": "Filesystems (ext4, NTFS, APFS)",
+      "section": "Basic IT & Hardware"
+    },
+    {
+      "id": "operating-systems",
+      "title": "Operating Systems",
+      "section": "Prerequisites & Fundamentals"
+    },
+    {
+      "id": "linux",
+      "title": "Linux",
+      "section": "Operating Systems"
+    },
+    {
+      "id": "command-line-bash-scripting",
+      "title": "Command Line & Bash Scripting",
+      "section": "Operating Systems"
+    },
+    {
+      "id": "file-permissions-ownership-chmod-chown",
+      "title": "File Permissions & Ownership (chmod/chown)",
+      "section": "Operating Systems"
+    },
+    {
+      "id": "process-management-systemd",
+      "title": "Process Management & systemd",
+      "section": "Operating Systems"
+    },
+    {
+      "id": "syslog-system-auditing-auditd",
+      "title": "Syslog & System Auditing (auditd)",
+      "section": "Operating Systems"
+    },
+    {
+      "id": "kernel-basics-modules",
+      "title": "Kernel Basics & Modules",
+      "section": "Operating Systems"
+    },
+    {
+      "id": "windows",
+      "title": "Windows",
+      "section": "Operating Systems"
+    },
+    {
+      "id": "active-directory-domain-services",
+      "title": "Active Directory & Domain Services",
+      "section": "Operating Systems"
+    },
+    {
+      "id": "windows-registry-group-policy-gpo",
+      "title": "Windows Registry & Group Policy (GPO)",
+      "section": "Operating Systems"
+    },
+    {
+      "id": "powershell-scripting",
+      "title": "PowerShell Scripting",
+      "section": "Operating Systems"
+    },
+    {
+      "id": "windows-event-logs-sysmon",
+      "title": "Windows Event Logs & Sysmon",
+      "section": "Operating Systems"
+    },
+    {
+      "id": "user-account-control-uac-privileges",
+      "title": "User Account Control (UAC) & Privileges",
+      "section": "Operating Systems"
+    },
+    {
+      "id": "macos-security-sip",
+      "title": "macOS Security & SIP",
+      "section": "Operating Systems"
+    },
+    {
+      "id": "computer-networking",
+      "title": "Computer Networking",
+      "section": "Prerequisites & Fundamentals"
+    },
+    {
+      "id": "osi-7-layer-model-vs-tcp-ip-model",
+      "title": "OSI 7-Layer Model vs TCP/IP Model",
+      "section": "Computer Networking"
+    },
+    {
+      "id": "subnetting-cidr-ip-routing",
+      "title": "Subnetting, CIDR & IP Routing",
+      "section": "Computer Networking"
+    },
+    {
+      "id": "ipv4-vs-ipv6-addressing",
+      "title": "IPv4 vs IPv6 Addressing",
+      "section": "Computer Networking"
+    },
+    {
+      "id": "dns-dhcp-arp-protocols",
+      "title": "DNS, DHCP & ARP Protocols",
+      "section": "Computer Networking"
+    },
+    {
+      "id": "tcp-handshake-udp-characteristics",
+      "title": "TCP Handshake & UDP Characteristics",
+      "section": "Computer Networking"
+    },
+    {
+      "id": "http-https-tls-ssl-handshake",
+      "title": "HTTP / HTTPS & TLS/SSL Handshake",
+      "section": "Computer Networking"
+    },
+    {
+      "id": "ssh-telnet-ftp-sftp",
+      "title": "SSH, Telnet, FTP & SFTP",
+      "section": "Computer Networking"
+    },
+    {
+      "id": "smtp-imap-pop3",
+      "title": "SMTP, IMAP & POP3",
+      "section": "Computer Networking"
+    },
+    {
+      "id": "nat-routing-tables-default-gateways",
+      "title": "NAT, Routing Tables & Default Gateways",
+      "section": "Computer Networking"
+    },
+    {
+      "id": "packet-capture-wireshark-basics",
+      "title": "Packet Capture & Wireshark Basics",
+      "section": "Computer Networking"
+    },
+    {
+      "id": "core-security-principles",
+      "title": "Core Security Principles",
+      "section": "Security Core Principles & Cryptography"
+    },
+    {
+      "id": "cia-triad-confidentiality-integrity-availability",
+      "title": "CIA Triad (Confidentiality, Integrity, Availability)",
+      "section": "Core Security Principles"
+    },
+    {
+      "id": "aaa-authentication-authorization-accounting",
+      "title": "AAA (Authentication, Authorization, Accounting)",
+      "section": "Core Security Principles"
+    },
+    {
+      "id": "non-repudiation-trust-boundaries",
+      "title": "Non-Repudiation & Trust Boundaries",
+      "section": "Core Security Principles"
+    },
+    {
+      "id": "defense-in-depth-strategy",
+      "title": "Defense-in-Depth Strategy",
+      "section": "Core Security Principles"
+    },
+    {
+      "id": "principle-of-least-privilege-polp",
+      "title": "Principle of Least Privilege (PoLP)",
+      "section": "Core Security Principles"
+    },
+    {
+      "id": "zero-trust-architecture-never-trust-always-verify",
+      "title": "Zero Trust Architecture (Never Trust, Always Verify)",
+      "section": "Core Security Principles"
+    },
+    {
+      "id": "attack-surface-minimization",
+      "title": "Attack Surface Minimization",
+      "section": "Core Security Principles"
+    },
+    {
+      "id": "threat-vectors-vulnerability-windows",
+      "title": "Threat Vectors & Vulnerability Windows",
+      "section": "Core Security Principles"
+    },
+    {
+      "id": "security-by-design-default",
+      "title": "Security by Design & Default",
+      "section": "Core Security Principles"
+    },
+    {
+      "id": "social-engineering-human-factors",
+      "title": "Social Engineering & Human Factors",
+      "section": "Core Security Principles"
+    },
+    {
+      "id": "cryptography-pki",
+      "title": "Cryptography & PKI",
+      "section": "Security Core Principles & Cryptography"
+    },
+    {
+      "id": "symmetric-encryption",
+      "title": "Symmetric Encryption",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "aes-advanced-encryption-standard",
+      "title": "AES (Advanced Encryption Standard)",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "chacha20-poly1305",
+      "title": "ChaCha20 & Poly1305",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "des-3des-legacy-weaknesses",
+      "title": "DES / 3DES (Legacy & Weaknesses)",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "block-ciphers-vs-stream-ciphers",
+      "title": "Block Ciphers vs Stream Ciphers",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "cipher-modes-cbc-gcm-ctr",
+      "title": "Cipher Modes (CBC, GCM, CTR)",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "hash-functions",
+      "title": "Hash Functions",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "sha-256-sha-384-sha-512",
+      "title": "SHA-256, SHA-384, SHA-512",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "md5-sha-1-collision-vulnerabilities",
+      "title": "MD5 & SHA-1 (Collision Vulnerabilities)",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "hmac-password-hashing-bcrypt-argon2",
+      "title": "HMAC & Password Hashing (bcrypt, Argon2)",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "asymmetric-encryption",
+      "title": "Asymmetric Encryption",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "rsa-rivest-shamir-adleman",
+      "title": "RSA (Rivest-Shamir-Adleman)",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "ecc-elliptic-curve-cryptography",
+      "title": "ECC (Elliptic Curve Cryptography)",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "diffie-hellman-key-exchange-ecdh",
+      "title": "Diffie-Hellman Key Exchange (ECDH)",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "digital-signatures-verification",
+      "title": "Digital Signatures & Verification",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "pki-key-management",
+      "title": "PKI & Key Management",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "x-509-certificates-certificate-authorities-ca",
+      "title": "X.509 Certificates & Certificate Authorities (CA)",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "public-key-infrastructure-pki",
+      "title": "Public Key Infrastructure (PKI)",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "certificate-revocation-crl-ocsp",
+      "title": "Certificate Revocation (CRL, OCSP)",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "hardware-security-modules-hsm-kms",
+      "title": "Hardware Security Modules (HSM) & KMS",
+      "section": "Cryptography & PKI"
+    },
+    {
+      "id": "security-operations-siem",
+      "title": "Security Operations & SIEM",
+      "section": "Defensive Security (Blue Team) & SOC"
+    },
+    {
+      "id": "security-operations-center-soc-workflows",
+      "title": "Security Operations Center (SOC) Workflows",
+      "section": "Security Operations & SIEM"
+    },
+    {
+      "id": "alert-triage-priority-scoring",
+      "title": "Alert Triage & Priority Scoring",
+      "section": "Security Operations & SIEM"
+    },
+    {
+      "id": "false-positive-vs-false-negative-tuning",
+      "title": "False Positive vs False Negative Tuning",
+      "section": "Security Operations & SIEM"
+    },
+    {
+      "id": "log-parsing-normalization-syslog",
+      "title": "Log Parsing, Normalization & Syslog",
+      "section": "Security Operations & SIEM"
+    },
+    {
+      "id": "incident-escalation-matrices",
+      "title": "Incident Escalation Matrices",
+      "section": "Security Operations & SIEM"
+    },
+    {
+      "id": "splunk-enterprise-security",
+      "title": "Splunk Enterprise Security",
+      "section": "Security Operations & SIEM"
+    },
+    {
+      "id": "elastic-siem-elk-stack",
+      "title": "Elastic SIEM & ELK Stack",
+      "section": "Security Operations & SIEM"
+    },
+    {
+      "id": "microsoft-sentinel-cloud-native",
+      "title": "Microsoft Sentinel (Cloud-Native)",
+      "section": "Security Operations & SIEM"
+    },
+    {
+      "id": "wazuh-open-source-edr-xdr",
+      "title": "Wazuh (Open-Source EDR/XDR)",
+      "section": "Security Operations & SIEM"
+    },
+    {
+      "id": "log-retention-policies-compliance",
+      "title": "Log Retention Policies & Compliance",
+      "section": "Security Operations & SIEM"
+    },
+    {
+      "id": "network-endpoint-defense",
+      "title": "Network & Endpoint Defense",
+      "section": "Defensive Security (Blue Team) & SOC"
+    },
+    {
+      "id": "intrusion-detection-ids-ips",
+      "title": "Intrusion Detection (IDS/IPS)",
+      "section": "Network & Endpoint Defense"
+    },
+    {
+      "id": "snort-suricata-signature-based",
+      "title": "Snort & Suricata (Signature-based)",
+      "section": "Network & Endpoint Defense"
+    },
+    {
+      "id": "zeek-network-security-monitoring",
+      "title": "Zeek (Network Security Monitoring)",
+      "section": "Network & Endpoint Defense"
+    },
+    {
+      "id": "next-gen-firewalls-palo-alto-fortinet",
+      "title": "Next-Gen Firewalls (Palo Alto, Fortinet)",
+      "section": "Network & Endpoint Defense"
+    },
+    {
+      "id": "web-application-firewalls-waf",
+      "title": "Web Application Firewalls (WAF)",
+      "section": "Network & Endpoint Defense"
+    },
+    {
+      "id": "network-segmentation-microsegmentation",
+      "title": "Network Segmentation & Microsegmentation",
+      "section": "Network & Endpoint Defense"
+    },
+    {
+      "id": "endpoint-detection-response-edr",
+      "title": "Endpoint Detection & Response (EDR)",
+      "section": "Network & Endpoint Defense"
+    },
+    {
+      "id": "crowdstrike-falcon-microsoft-defender-for-endpoint",
+      "title": "CrowdStrike Falcon & Microsoft Defender for Endpoint",
+      "section": "Network & Endpoint Defense"
+    },
+    {
+      "id": "sysinternals-suite-process-explorer-autoruns",
+      "title": "Sysinternals Suite (Process Explorer, Autoruns)",
+      "section": "Network & Endpoint Defense"
+    },
+    {
+      "id": "host-based-intrusion-detection-ossec-wazuh",
+      "title": "Host-Based Intrusion Detection (OSSEC, Wazuh)",
+      "section": "Network & Endpoint Defense"
+    },
+    {
+      "id": "endpoint-baseline-hardening-cis-benchmarks",
+      "title": "Endpoint Baseline & Hardening CIS Benchmarks",
+      "section": "Network & Endpoint Defense"
+    },
+    {
+      "id": "honeypots-deception-technologies",
+      "title": "Honeypots & Deception Technologies",
+      "section": "Network & Endpoint Defense"
+    },
+    {
+      "id": "threat-intelligence-hunting",
+      "title": "Threat Intelligence & Hunting",
+      "section": "Defensive Security (Blue Team) & SOC"
+    },
+    {
+      "id": "mitre-att-ck-framework-mapping",
+      "title": "MITRE ATT&CK Framework Mapping",
+      "section": "Threat Intelligence & Hunting"
+    },
+    {
+      "id": "cyber-kill-chain-methodology-lockheed-martin",
+      "title": "Cyber Kill Chain Methodology (Lockheed Martin)",
+      "section": "Threat Intelligence & Hunting"
+    },
+    {
+      "id": "indicators-of-compromise-iocs-pyramids-of-pain",
+      "title": "Indicators of Compromise (IoCs) & Pyramids of Pain",
+      "section": "Threat Intelligence & Hunting"
+    },
+    {
+      "id": "opencti-misp-threat-sharing",
+      "title": "OpenCTI & MISP Threat Sharing",
+      "section": "Threat Intelligence & Hunting"
+    },
+    {
+      "id": "alienvault-otx-abuseipdb",
+      "title": "AlienVault OTX & AbuseIPDB",
+      "section": "Threat Intelligence & Hunting"
+    },
+    {
+      "id": "proactive-threat-hunting-hypotheses",
+      "title": "Proactive Threat Hunting Hypotheses",
+      "section": "Threat Intelligence & Hunting"
+    },
+    {
+      "id": "writing-yara-rules-for-malware-detection",
+      "title": "Writing YARA Rules for Malware Detection",
+      "section": "Threat Intelligence & Hunting"
+    },
+    {
+      "id": "writing-sigma-rules-for-generic-siem-queries",
+      "title": "Writing Sigma Rules for Generic SIEM Queries",
+      "section": "Threat Intelligence & Hunting"
+    },
+    {
+      "id": "anomaly-detection-behavioral-baselines",
+      "title": "Anomaly Detection & Behavioral Baselines",
+      "section": "Threat Intelligence & Hunting"
+    },
+    {
+      "id": "dns-domain-reputational-analysis",
+      "title": "DNS & Domain Reputational Analysis",
+      "section": "Threat Intelligence & Hunting"
+    },
+    {
+      "id": "incident-response-digital-forensics",
+      "title": "Incident Response & Digital Forensics",
+      "section": "Defensive Security (Blue Team) & SOC"
+    },
+    {
+      "id": "ir-lifecycle",
+      "title": "IR Lifecycle",
+      "section": "Incident Response & Digital Forensics"
+    },
+    {
+      "id": "nist-sp-800-61-incident-handling-guide",
+      "title": "NIST SP 800-61 Incident Handling Guide",
+      "section": "Incident Response & Digital Forensics"
+    },
+    {
+      "id": "preparation-identification-phase",
+      "title": "Preparation & Identification Phase",
+      "section": "Incident Response & Digital Forensics"
+    },
+    {
+      "id": "containment-short-term-vs-long-term",
+      "title": "Containment (Short-term vs Long-term)",
+      "section": "Incident Response & Digital Forensics"
+    },
+    {
+      "id": "eradication-remediation",
+      "title": "Eradication & Remediation",
+      "section": "Incident Response & Digital Forensics"
+    },
+    {
+      "id": "recovery-post-incident-lessons-learned",
+      "title": "Recovery & Post-Incident Lessons Learned",
+      "section": "Incident Response & Digital Forensics"
+    },
+    {
+      "id": "digital-forensics-dfir",
+      "title": "Digital Forensics (DFIR)",
+      "section": "Incident Response & Digital Forensics"
+    },
+    {
+      "id": "memory-dump-analysis-with-volatility-3",
+      "title": "Memory Dump Analysis with Volatility 3",
+      "section": "Incident Response & Digital Forensics"
+    },
+    {
+      "id": "disk-imaging-autopsy-ftk-imager",
+      "title": "Disk Imaging & Autopsy / FTK Imager",
+      "section": "Incident Response & Digital Forensics"
+    },
+    {
+      "id": "pcap-network-forensics-with-wireshark",
+      "title": "PCAP Network Forensics with Wireshark",
+      "section": "Incident Response & Digital Forensics"
+    },
+    {
+      "id": "timeline-creation-prefetch-shimcache-analysis",
+      "title": "Timeline Creation & Prefetch/Shimcache Analysis",
+      "section": "Incident Response & Digital Forensics"
+    },
+    {
+      "id": "chain-of-custody-legal-evidence-handling",
+      "title": "Chain of Custody & Legal Evidence Handling",
+      "section": "Incident Response & Digital Forensics"
+    },
+    {
+      "id": "reconnaissance-footprinting",
+      "title": "Reconnaissance & Footprinting",
+      "section": "Offensive Security (Red Team) & Ethical Hacking"
+    },
+    {
+      "id": "osint-open-source-intelligence",
+      "title": "OSINT (Open Source Intelligence)",
+      "section": "Reconnaissance & Footprinting"
+    },
+    {
+      "id": "google-dorking-search-operators",
+      "title": "Google Dorking & Search Operators",
+      "section": "Reconnaissance & Footprinting"
+    },
+    {
+      "id": "shodan-censys-securitytrails",
+      "title": "Shodan, Censys & SecurityTrails",
+      "section": "Reconnaissance & Footprinting"
+    },
+    {
+      "id": "whois-asn-bgp-routing-lookups",
+      "title": "WHOIS, ASN & BGP Routing Lookups",
+      "section": "Reconnaissance & Footprinting"
+    },
+    {
+      "id": "subdomain-enumeration-amass-sublist3r",
+      "title": "Subdomain Enumeration (Amass, Sublist3r)",
+      "section": "Reconnaissance & Footprinting"
+    },
+    {
+      "id": "dns-zone-transfers-reverse-lookups",
+      "title": "DNS Zone Transfers & Reverse Lookups",
+      "section": "Reconnaissance & Footprinting"
+    },
+    {
+      "id": "social-media-employee-osint",
+      "title": "Social Media & Employee OSINT",
+      "section": "Reconnaissance & Footprinting"
+    },
+    {
+      "id": "certificate-transparency-logs-crt-sh",
+      "title": "Certificate Transparency Logs (crt.sh)",
+      "section": "Reconnaissance & Footprinting"
+    },
+    {
+      "id": "technology-stack-fingerprinting-wappalyzer-whatweb",
+      "title": "Technology Stack Fingerprinting (Wappalyzer, WhatWeb)",
+      "section": "Reconnaissance & Footprinting"
+    },
+    {
+      "id": "active-vs-passive-reconnaissance-strategies",
+      "title": "Active vs Passive Reconnaissance Strategies",
+      "section": "Reconnaissance & Footprinting"
+    },
+    {
+      "id": "scanning-vulnerability-assessment",
+      "title": "Scanning & Vulnerability Assessment",
+      "section": "Offensive Security (Red Team) & Ethical Hacking"
+    },
+    {
+      "id": "network-scanning",
+      "title": "Network Scanning",
+      "section": "Scanning & Vulnerability Assessment"
+    },
+    {
+      "id": "nmap-port-scanning-host-discovery",
+      "title": "Nmap Port Scanning & Host Discovery",
+      "section": "Scanning & Vulnerability Assessment"
+    },
+    {
+      "id": "nmap-scripting-engine-nse",
+      "title": "Nmap Scripting Engine (NSE)",
+      "section": "Scanning & Vulnerability Assessment"
+    },
+    {
+      "id": "masscan-high-speed-internet-scanning",
+      "title": "Masscan (High-speed Internet Scanning)",
+      "section": "Scanning & Vulnerability Assessment"
+    },
+    {
+      "id": "banner-grabbing-service-version-detection",
+      "title": "Banner Grabbing & Service Version Detection",
+      "section": "Scanning & Vulnerability Assessment"
+    },
+    {
+      "id": "snmp-smb-netbios-enumeration",
+      "title": "SNMP, SMB & NetBIOS Enumeration",
+      "section": "Scanning & Vulnerability Assessment"
+    },
+    {
+      "id": "vulnerability-scanners",
+      "title": "Vulnerability Scanners",
+      "section": "Scanning & Vulnerability Assessment"
+    },
+    {
+      "id": "nessus-professional",
+      "title": "Nessus Professional",
+      "section": "Scanning & Vulnerability Assessment"
+    },
+    {
+      "id": "openvas-greenbone-community-edition",
+      "title": "OpenVAS / Greenbone Community Edition",
+      "section": "Scanning & Vulnerability Assessment"
+    },
+    {
+      "id": "common-vulnerabilities-and-exposures-cve",
+      "title": "Common Vulnerabilities and Exposures (CVE)",
+      "section": "Scanning & Vulnerability Assessment"
+    },
+    {
+      "id": "common-vulnerability-scoring-system-cvss-v3-1-v4-0",
+      "title": "Common Vulnerability Scoring System (CVSS v3.1/v4.0)",
+      "section": "Scanning & Vulnerability Assessment"
+    },
+    {
+      "id": "prioritizing-vulnerability-remediation",
+      "title": "Prioritizing Vulnerability Remediation",
+      "section": "Scanning & Vulnerability Assessment"
+    },
+    {
+      "id": "penetration-testing-exploitation",
+      "title": "Penetration Testing & Exploitation",
+      "section": "Offensive Security (Red Team) & Ethical Hacking"
+    },
+    {
+      "id": "metasploit-framework-msfconsole-payloads",
+      "title": "Metasploit Framework (msfconsole, payloads)",
+      "section": "Penetration Testing & Exploitation"
+    },
+    {
+      "id": "exploit-database-exploit-db-searchsploit",
+      "title": "Exploit Database (Exploit-DB) & Searchsploit",
+      "section": "Penetration Testing & Exploitation"
+    },
+    {
+      "id": "linux-privilege-escalation-linpeas-suid-sudo",
+      "title": "Linux Privilege Escalation (LinPEAS, SUID, sudo)",
+      "section": "Penetration Testing & Exploitation"
+    },
+    {
+      "id": "windows-privilege-escalation-winpeas-potato-exploits",
+      "title": "Windows Privilege Escalation (WinPEAS, Potato exploits)",
+      "section": "Penetration Testing & Exploitation"
+    },
+    {
+      "id": "password-cracking-hashcat-john-the-ripper",
+      "title": "Password Cracking (Hashcat, John the Ripper)",
+      "section": "Penetration Testing & Exploitation"
+    },
+    {
+      "id": "credential-dumping-mimikatz-secretsdump",
+      "title": "Credential Dumping (Mimikatz, Secretsdump)",
+      "section": "Penetration Testing & Exploitation"
+    },
+    {
+      "id": "lateral-movement-pass-the-hash-psexec-wmi",
+      "title": "Lateral Movement (Pass-the-Hash, PsExec, WMI)",
+      "section": "Penetration Testing & Exploitation"
+    },
+    {
+      "id": "pivoting-port-forwarding-chisel-ssh-tunnels",
+      "title": "Pivoting & Port Forwarding (Chisel, SSH tunnels)",
+      "section": "Penetration Testing & Exploitation"
+    },
+    {
+      "id": "persistence-mechanisms-scheduled-tasks-cron-backdoors",
+      "title": "Persistence Mechanisms (Scheduled tasks, cron, backdoors)",
+      "section": "Penetration Testing & Exploitation"
+    },
+    {
+      "id": "writing-professional-penetration-testing-reports",
+      "title": "Writing Professional Penetration Testing Reports",
+      "section": "Penetration Testing & Exploitation"
+    },
+    {
+      "id": "web-application-security",
+      "title": "Web Application Security",
+      "section": "Offensive Security (Red Team) & Ethical Hacking"
+    },
+    {
+      "id": "owasp-top-10",
+      "title": "OWASP Top 10",
+      "section": "Web Application Security"
+    },
+    {
+      "id": "sql-injection-sqli-nosql-injection",
+      "title": "SQL Injection (SQLi) & NoSQL Injection",
+      "section": "Web Application Security"
+    },
+    {
+      "id": "cross-site-scripting-reflected-stored-dom-xss",
+      "title": "Cross-Site Scripting (Reflected, Stored, DOM XSS)",
+      "section": "Web Application Security"
+    },
+    {
+      "id": "cross-site-request-forgery-csrf",
+      "title": "Cross-Site Request Forgery (CSRF)",
+      "section": "Web Application Security"
+    },
+    {
+      "id": "server-side-request-forgery-ssrf",
+      "title": "Server-Side Request Forgery (SSRF)",
+      "section": "Web Application Security"
+    },
+    {
+      "id": "broken-object-level-authorization-bola-idor",
+      "title": "Broken Object Level Authorization (BOLA/IDOR)",
+      "section": "Web Application Security"
+    },
+    {
+      "id": "web-pentesting-tools",
+      "title": "Web Pentesting Tools",
+      "section": "Web Application Security"
+    },
+    {
+      "id": "burp-suite-community-professional",
+      "title": "Burp Suite Community / Professional",
+      "section": "Web Application Security"
+    },
+    {
+      "id": "owasp-zap-zed-attack-proxy",
+      "title": "OWASP ZAP (Zed Attack Proxy)",
+      "section": "Web Application Security"
+    },
+    {
+      "id": "postman-curl-for-api-pentesting",
+      "title": "Postman & cURL for API Pentesting",
+      "section": "Web Application Security"
+    },
+    {
+      "id": "directory-fuzzing-ffuf-gobuster-dirsearch",
+      "title": "Directory Fuzzing (ffuf, Gobuster, dirsearch)",
+      "section": "Web Application Security"
+    },
+    {
+      "id": "sqlmap-automated-sql-injection-tool",
+      "title": "SQLmap Automated SQL Injection Tool",
+      "section": "Web Application Security"
+    },
+    {
+      "id": "identity-access-management",
+      "title": "Identity & Access Management",
+      "section": "Identity, Access & Infrastructure Security"
+    },
+    {
+      "id": "multi-factor-authentication-mfa-fido2-webauthn",
+      "title": "Multi-Factor Authentication (MFA / FIDO2 / WebAuthn)",
+      "section": "Identity & Access Management"
+    },
+    {
+      "id": "single-sign-on-sso-saml-2-0",
+      "title": "Single Sign-On (SSO) & SAML 2.0",
+      "section": "Identity & Access Management"
+    },
+    {
+      "id": "oauth-2-0-openid-connect-oidc-flows",
+      "title": "OAuth 2.0 & OpenID Connect (OIDC) Flows",
+      "section": "Identity & Access Management"
+    },
+    {
+      "id": "active-directory-entra-id-azure-ad",
+      "title": "Active Directory & Entra ID (Azure AD)",
+      "section": "Identity & Access Management"
+    },
+    {
+      "id": "kerberos-authentication-ticket-granting",
+      "title": "Kerberos Authentication & Ticket Granting",
+      "section": "Identity & Access Management"
+    },
+    {
+      "id": "role-based-access-control-rbac",
+      "title": "Role-Based Access Control (RBAC)",
+      "section": "Identity & Access Management"
+    },
+    {
+      "id": "attribute-based-access-control-abac",
+      "title": "Attribute-Based Access Control (ABAC)",
+      "section": "Identity & Access Management"
+    },
+    {
+      "id": "privileged-access-management-pam-cyberark-beyondtrust",
+      "title": "Privileged Access Management (PAM - CyberArk, BeyondTrust)",
+      "section": "Identity & Access Management"
+    },
+    {
+      "id": "just-in-time-jit-privileged-access",
+      "title": "Just-in-Time (JIT) Privileged Access",
+      "section": "Identity & Access Management"
+    },
+    {
+      "id": "credential-stuffing-defense-password-managers",
+      "title": "Credential Stuffing Defense & Password Managers",
+      "section": "Identity & Access Management"
+    },
+    {
+      "id": "cloud-security",
+      "title": "Cloud Security",
+      "section": "Identity, Access & Infrastructure Security"
+    },
+    {
+      "id": "shared-responsibility-model-iaas-paas-saas",
+      "title": "Shared Responsibility Model (IaaS, PaaS, SaaS)",
+      "section": "Cloud Security"
+    },
+    {
+      "id": "aws-iam-roles-policy-evaluation-logic",
+      "title": "AWS IAM, Roles & Policy Evaluation Logic",
+      "section": "Cloud Security"
+    },
+    {
+      "id": "cloud-security-posture-management-cspm",
+      "title": "Cloud Security Posture Management (CSPM)",
+      "section": "Cloud Security"
+    },
+    {
+      "id": "cloud-workload-protection-platforms-cwpp",
+      "title": "Cloud Workload Protection Platforms (CWPP)",
+      "section": "Cloud Security"
+    },
+    {
+      "id": "aws-security-hub-guardduty-cloudtrail",
+      "title": "AWS Security Hub, GuardDuty & CloudTrail",
+      "section": "Cloud Security"
+    },
+    {
+      "id": "azure-security-center-microsoft-defender-for-cloud",
+      "title": "Azure Security Center & Microsoft Defender for Cloud",
+      "section": "Cloud Security"
+    },
+    {
+      "id": "gcp-security-command-center",
+      "title": "GCP Security Command Center",
+      "section": "Cloud Security"
+    },
+    {
+      "id": "s3-bucket-cloud-storage-hardening",
+      "title": "S3 Bucket & Cloud Storage Hardening",
+      "section": "Cloud Security"
+    },
+    {
+      "id": "serverless-security-lambda-cloud-functions",
+      "title": "Serverless Security (Lambda & Cloud Functions)",
+      "section": "Cloud Security"
+    },
+    {
+      "id": "multi-cloud-identity-federation",
+      "title": "Multi-Cloud Identity Federation",
+      "section": "Cloud Security"
+    },
+    {
+      "id": "container-kubernetes-security",
+      "title": "Container & Kubernetes Security",
+      "section": "Identity, Access & Infrastructure Security"
+    },
+    {
+      "id": "container-security",
+      "title": "Container Security",
+      "section": "Container & Kubernetes Security"
+    },
+    {
+      "id": "rootless-containers-user-namespaces",
+      "title": "Rootless Containers & User Namespaces",
+      "section": "Container & Kubernetes Security"
+    },
+    {
+      "id": "container-image-scanning-trivy-grype",
+      "title": "Container Image Scanning (Trivy, Grype)",
+      "section": "Container & Kubernetes Security"
+    },
+    {
+      "id": "base-image-hardening-distroless-alpine",
+      "title": "Base Image Hardening (Distroless, Alpine)",
+      "section": "Container & Kubernetes Security"
+    },
+    {
+      "id": "dockerfile-security-best-practices",
+      "title": "Dockerfile Security Best Practices",
+      "section": "Container & Kubernetes Security"
+    },
+    {
+      "id": "kubernetes-hardening",
+      "title": "Kubernetes Hardening",
+      "section": "Container & Kubernetes Security"
+    },
+    {
+      "id": "kubernetes-rbac-service-accounts",
+      "title": "Kubernetes RBAC & Service Accounts",
+      "section": "Container & Kubernetes Security"
+    },
+    {
+      "id": "pod-security-standards-privileged-baseline-restricted",
+      "title": "Pod Security Standards (Privileged, Baseline, Restricted)",
+      "section": "Container & Kubernetes Security"
+    },
+    {
+      "id": "kubernetes-network-policies",
+      "title": "Kubernetes Network Policies",
+      "section": "Container & Kubernetes Security"
+    },
+    {
+      "id": "runtime-security-with-falco",
+      "title": "Runtime Security with Falco",
+      "section": "Container & Kubernetes Security"
+    },
+    {
+      "id": "secrets-management-hashicorp-vault-sealed-secrets",
+      "title": "Secrets Management (HashiCorp Vault, Sealed Secrets)",
+      "section": "Container & Kubernetes Security"
+    },
+    {
+      "id": "application-security-appsec",
+      "title": "Application Security (AppSec)",
+      "section": "Application Security & DevSecOps"
+    },
+    {
+      "id": "secure-software-development-lifecycle-ssdlc",
+      "title": "Secure Software Development Lifecycle (SSDLC)",
+      "section": "Application Security (AppSec)"
+    },
+    {
+      "id": "threat-modeling-stride-pasta-dread",
+      "title": "Threat Modeling (STRIDE, PASTA, DREAD)",
+      "section": "Application Security (AppSec)"
+    },
+    {
+      "id": "owasp-asvs-application-security-verification-standard",
+      "title": "OWASP ASVS (Application Security Verification Standard)",
+      "section": "Application Security (AppSec)"
+    },
+    {
+      "id": "cryptographic-api-implementation-best-practices",
+      "title": "Cryptographic API Implementation Best Practices",
+      "section": "Application Security (AppSec)"
+    },
+    {
+      "id": "input-validation-parameterized-queries",
+      "title": "Input Validation & Parameterized Queries",
+      "section": "Application Security (AppSec)"
+    },
+    {
+      "id": "static-application-security-testing-sast-sonarqube-semgrep",
+      "title": "Static Application Security Testing (SAST - SonarQube, Semgrep)",
+      "section": "Application Security (AppSec)"
+    },
+    {
+      "id": "dynamic-application-security-testing-dast-zap-burp",
+      "title": "Dynamic Application Security Testing (DAST - ZAP, Burp)",
+      "section": "Application Security (AppSec)"
+    },
+    {
+      "id": "software-composition-analysis-sca-snyk-dependabot",
+      "title": "Software Composition Analysis (SCA - Snyk, Dependabot)",
+      "section": "Application Security (AppSec)"
+    },
+    {
+      "id": "software-bill-of-materials-sbom-cyclonedx-spdx",
+      "title": "Software Bill of Materials (SBOM - CycloneDX, SPDX)",
+      "section": "Application Security (AppSec)"
+    },
+    {
+      "id": "interactive-application-security-testing-iast",
+      "title": "Interactive Application Security Testing (IAST)",
+      "section": "Application Security (AppSec)"
+    },
+    {
+      "id": "ci-cd-pipeline-security",
+      "title": "CI/CD Pipeline Security",
+      "section": "Application Security & DevSecOps"
+    },
+    {
+      "id": "pre-commit-hooks-secret-scanning-trufflehog-gitleaks",
+      "title": "Pre-commit Hooks & Secret Scanning (TruffleHog, Gitleaks)",
+      "section": "CI/CD Pipeline Security"
+    },
+    {
+      "id": "branch-protection-rules-signed-commits",
+      "title": "Branch Protection Rules & Signed Commits",
+      "section": "CI/CD Pipeline Security"
+    },
+    {
+      "id": "automated-security-gates-in-ci-pipelines",
+      "title": "Automated Security Gates in CI Pipelines",
+      "section": "CI/CD Pipeline Security"
+    },
+    {
+      "id": "dependency-pinning-lockfile-integrity",
+      "title": "Dependency Pinning & Lockfile Integrity",
+      "section": "CI/CD Pipeline Security"
+    },
+    {
+      "id": "infrastructure-as-code-iac-scanning-checkov-tfsec",
+      "title": "Infrastructure as Code (IaC) Scanning (Checkov, tfsec)",
+      "section": "CI/CD Pipeline Security"
+    },
+    {
+      "id": "supply-chain-security-slsa-framework",
+      "title": "Supply Chain Security & SLSA Framework",
+      "section": "CI/CD Pipeline Security"
+    },
+    {
+      "id": "artifact-signing-with-sigstore-cosign",
+      "title": "Artifact Signing with Sigstore / Cosign",
+      "section": "CI/CD Pipeline Security"
+    },
+    {
+      "id": "hardening-github-actions-runner-security",
+      "title": "Hardening GitHub Actions & Runner Security",
+      "section": "CI/CD Pipeline Security"
+    },
+    {
+      "id": "security-frameworks-standards",
+      "title": "Security Frameworks & Standards",
+      "section": "Governance, Risk & Compliance (GRC)"
+    },
+    {
+      "id": "nist-cybersecurity-framework-2-0-govern-identify-protect-detect-respond-recover",
+      "title": "NIST Cybersecurity Framework 2.0 (Govern, Identify, Protect, Detect, Respond, Recover)",
+      "section": "Security Frameworks & Standards"
+    },
+    {
+      "id": "nist-sp-800-53-security-controls",
+      "title": "NIST SP 800-53 Security Controls",
+      "section": "Security Frameworks & Standards"
+    },
+    {
+      "id": "iso-iec-27001-27002-certification-standards",
+      "title": "ISO/IEC 27001 & 27002 Certification Standards",
+      "section": "Security Frameworks & Standards"
+    },
+    {
+      "id": "cis-critical-security-controls-v8",
+      "title": "CIS Critical Security Controls (v8)",
+      "section": "Security Frameworks & Standards"
+    },
+    {
+      "id": "risk-assessment-methodologies-nist-sp-800-30",
+      "title": "Risk Assessment Methodologies (NIST SP 800-30)",
+      "section": "Security Frameworks & Standards"
+    },
+    {
+      "id": "risk-registers-treatment-residual-risk",
+      "title": "Risk Registers, Treatment & Residual Risk",
+      "section": "Security Frameworks & Standards"
+    },
+    {
+      "id": "third-party-vendor-risk-management-tprm",
+      "title": "Third-Party Vendor Risk Management (TPRM)",
+      "section": "Security Frameworks & Standards"
+    },
+    {
+      "id": "business-continuity-disaster-recovery-planning-bcdr",
+      "title": "Business Continuity & Disaster Recovery Planning (BCDR)",
+      "section": "Security Frameworks & Standards"
+    },
+    {
+      "id": "compliance-regulations",
+      "title": "Compliance & Regulations",
+      "section": "Governance, Risk & Compliance (GRC)"
+    },
+    {
+      "id": "soc-2-type-i-and-type-ii-audits",
+      "title": "SOC 2 Type I and Type II Audits",
+      "section": "Compliance & Regulations"
+    },
+    {
+      "id": "pci-dss-payment-card-industry-data-security",
+      "title": "PCI-DSS (Payment Card Industry Data Security)",
+      "section": "Compliance & Regulations"
+    },
+    {
+      "id": "hipaa-security-privacy-rules-healthcare",
+      "title": "HIPAA Security & Privacy Rules (Healthcare)",
+      "section": "Compliance & Regulations"
+    },
+    {
+      "id": "fedramp-cloud-authorization",
+      "title": "FedRAMP Cloud Authorization",
+      "section": "Compliance & Regulations"
+    },
+    {
+      "id": "gdpr-general-data-protection-regulation",
+      "title": "GDPR (General Data Protection Regulation)",
+      "section": "Compliance & Regulations"
+    },
+    {
+      "id": "ccpa-cpra-california-privacy-act",
+      "title": "CCPA / CPRA (California Privacy Act)",
+      "section": "Compliance & Regulations"
+    },
+    {
+      "id": "data-classification-retention-policies",
+      "title": "Data Classification & Retention Policies",
+      "section": "Compliance & Regulations"
+    },
+    {
+      "id": "security-awareness-training-phishing-simulations",
+      "title": "Security Awareness Training & Phishing Simulations",
+      "section": "Compliance & Regulations"
+    },
+    {
+      "id": "practice-platforms-ctf",
+      "title": "Practice Platforms & CTF",
+      "section": "Hands-on Practice & Certifications"
+    },
+    {
+      "id": "tryhackme-guided-learning-paths",
+      "title": "TryHackMe (Guided Learning Paths)",
+      "section": "Practice Platforms & CTF"
+    },
+    {
+      "id": "hack-the-box-htb-labs-pro-labs",
+      "title": "Hack The Box (HTB Labs & Pro Labs)",
+      "section": "Practice Platforms & CTF"
+    },
+    {
+      "id": "overthewire-bandit-natas-wargames",
+      "title": "OverTheWire (Bandit & Natas Wargames)",
+      "section": "Practice Platforms & CTF"
+    },
+    {
+      "id": "portswigger-web-security-academy",
+      "title": "PortSwigger Web Security Academy",
+      "section": "Practice Platforms & CTF"
+    },
+    {
+      "id": "blue-team-labs-online-btlo-defensive",
+      "title": "Blue Team Labs Online (BTLO - Defensive)",
+      "section": "Practice Platforms & CTF"
+    },
+    {
+      "id": "cyberdefenders-dfir-challenges",
+      "title": "CyberDefenders (DFIR Challenges)",
+      "section": "Practice Platforms & CTF"
+    },
+    {
+      "id": "vulnhub-offline-vulnerable-vms",
+      "title": "VulnHub (Offline Vulnerable VMs)",
+      "section": "Practice Platforms & CTF"
+    },
+    {
+      "id": "bug-bounty-programs-hackerone-bugcrowd",
+      "title": "Bug Bounty Programs (HackerOne, Bugcrowd)",
+      "section": "Practice Platforms & CTF"
+    },
+    {
+      "id": "industry-certifications",
+      "title": "Industry Certifications",
+      "section": "Hands-on Practice & Certifications"
+    },
+    {
+      "id": "entry-intermediate",
+      "title": "Entry & Intermediate",
+      "section": "Industry Certifications"
+    },
+    {
+      "id": "comptia-security-foundational",
+      "title": "CompTIA Security+ (Foundational)",
+      "section": "Industry Certifications"
+    },
+    {
+      "id": "comptia-network",
+      "title": "CompTIA Network+",
+      "section": "Industry Certifications"
+    },
+    {
+      "id": "comptia-cysa-cybersecurity-analyst",
+      "title": "CompTIA CySA+ (Cybersecurity Analyst)",
+      "section": "Industry Certifications"
+    },
+    {
+      "id": "btl1-blue-team-level-1",
+      "title": "BTL1 (Blue Team Level 1)",
+      "section": "Industry Certifications"
+    },
+    {
+      "id": "advanced-professional",
+      "title": "Advanced & Professional",
+      "section": "Industry Certifications"
+    },
+    {
+      "id": "oscp-offensive-security-certified-professional",
+      "title": "OSCP (Offensive Security Certified Professional)",
+      "section": "Industry Certifications"
+    },
+    {
+      "id": "ejpt-junior-penetration-tester",
+      "title": "eJPT (Junior Penetration Tester)",
+      "section": "Industry Certifications"
+    },
+    {
+      "id": "cissp-certified-information-systems-security-professional",
+      "title": "CISSP (Certified Information Systems Security Professional)",
+      "section": "Industry Certifications"
+    },
+    {
+      "id": "cism-crisc-management-risk",
+      "title": "CISM / CRISC (Management & Risk)",
+      "section": "Industry Certifications"
+    }
+  ]
+}

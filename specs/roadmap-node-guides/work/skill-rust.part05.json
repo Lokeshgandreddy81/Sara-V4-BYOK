@@ -1,0 +1,532 @@
+{
+  "core-traits": {
+    "description": "The core traits are the small set the language and standard library build on: Debug and Display for formatting, Clone and Copy for duplication, Default for construction, and the comparison traits. Implementing them makes your types work with println!, collections and generic bounds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Traits: Defining Shared Behavior",
+        "url": "https://doc.rust-lang.org/book/ch10-02-traits.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Trait Display",
+        "url": "https://doc.rust-lang.org/std/fmt/trait.Display.html"
+      }
+    ]
+  },
+  "trait-definitions-default-methods": {
+    "description": "A trait declares method signatures implementors must provide, and it may supply default bodies that implementors can override. Defaults may call the required methods, which is how Iterator needs only next yet provides dozens of adapters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Traits: Defining Shared Behavior",
+        "url": "https://doc.rust-lang.org/book/ch10-02-traits.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Traits",
+        "url": "https://doc.rust-lang.org/rust-by-example/trait.html"
+      }
+    ]
+  },
+  "standard-traits-debug-display-clone-copy-default": {
+    "description": "Debug gives structural output for developers and is what {:?} uses, while Display is the user-facing {} format and cannot be derived. Clone duplicates explicitly, Copy makes assignment a bitwise copy, and Default supplies the value used by ..Default::default() and mem::take.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Trait Debug",
+        "url": "https://doc.rust-lang.org/std/fmt/trait.Debug.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Trait Default",
+        "url": "https://doc.rust-lang.org/std/default/trait.Default.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Book — Derivable Traits",
+        "url": "https://doc.rust-lang.org/book/appendix-03-derivable-traits.html"
+      }
+    ]
+  },
+  "comparison-traits-partialeq-eq-partialord-ord": {
+    "description": "PartialEq permits values that may not equal themselves, which floats need because of NaN, while Eq promises reflexivity and is required for HashMap keys. PartialOrd supplies partial_cmp, and Ord adds a total order plus max, min and clamp.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Trait PartialEq",
+        "url": "https://doc.rust-lang.org/std/cmp/trait.PartialEq.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Trait Ord",
+        "url": "https://doc.rust-lang.org/std/cmp/trait.Ord.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Trait Eq",
+        "url": "https://doc.rust-lang.org/std/cmp/trait.Eq.html"
+      }
+    ]
+  },
+  "marker-traits-send-and-sync": {
+    "description": "Send means a value may be moved to another thread, and Sync means a shared reference to it may be shared across threads; both are auto traits inferred from the type's fields. Rc<T> and RefCell<T> are neither, which is exactly why the compiler rejects sending them into thread::spawn.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Trait Send",
+        "url": "https://doc.rust-lang.org/std/marker/trait.Send.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Trait Sync",
+        "url": "https://doc.rust-lang.org/std/marker/trait.Sync.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Send and Sync",
+        "url": "https://doc.rust-lang.org/nomicon/send-and-sync.html"
+      }
+    ]
+  },
+  "derive-operator-overloading": {
+    "description": "Derive macros generate trait impls from a type's structure, and operator overloading is simply implementing std::ops traits such as Add or Index for your type. Both keep call sites natural without run-time dispatch, but an overloaded operator should keep its conventional meaning.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Reference — Derive",
+        "url": "https://doc.rust-lang.org/reference/attributes/derive.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — std::ops",
+        "url": "https://doc.rust-lang.org/std/ops/index.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Operator overloading",
+        "url": "https://en.wikipedia.org/wiki/Operator_overloading"
+      }
+    ]
+  },
+  "derive-attribute-macro": {
+    "description": "The derive attribute expands to a generated impl for each trait listed, so #[derive(Debug, Clone, PartialEq)] writes three impls at compile time. Derives add bounds on generic parameters automatically, and a manual impl is needed when a field cannot satisfy them.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Reference — Derive",
+        "url": "https://doc.rust-lang.org/reference/attributes/derive.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Book — Derivable Traits",
+        "url": "https://doc.rust-lang.org/book/appendix-03-derivable-traits.html"
+      }
+    ]
+  },
+  "serde-serialize-deserialize": {
+    "description": "serde is a serialization framework: deriving Serialize and Deserialize generates code that walks a format-agnostic data model, so one struct works with JSON, TOML, YAML or bincode. Attributes such as rename_all, skip_serializing_if and default control the wire format without hand-written parsing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "serde — Derive",
+        "url": "https://serde.rs/derive.html"
+      },
+      {
+        "kind": "docs",
+        "title": "serde — Documentation",
+        "url": "https://docs.rs/serde/latest/serde/"
+      },
+      {
+        "kind": "docs",
+        "title": "serde — Framework Overview",
+        "url": "https://serde.rs/"
+      }
+    ]
+  },
+  "operator-overloading-via-std-ops": {
+    "description": "Implementing std::ops::Add makes the + operator work on your type, with an associated Output that need not be Self. Operators take self by value, so implement Add<&T> as well when you want to add without consuming the operands.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — std::ops",
+        "url": "https://doc.rust-lang.org/std/ops/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Trait Add",
+        "url": "https://doc.rust-lang.org/std/ops/trait.Add.html"
+      }
+    ]
+  },
+  "drop-trait-implementation": {
+    "description": "A manual Drop impl runs when the value is dropped, which is how wrappers release file handles, roll back transactions or record timings. It cannot be called directly and cannot move fields out of self, so cleanup needing ownership uses Option and take().",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Trait Drop",
+        "url": "https://doc.rust-lang.org/std/ops/trait.Drop.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Destructors",
+        "url": "https://doc.rust-lang.org/reference/destructors.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Drop Check",
+        "url": "https://doc.rust-lang.org/nomicon/dropck.html"
+      }
+    ]
+  },
+  "dynamic-dispatch-advanced-types": {
+    "description": "This section compares static and dynamic dispatch, explains trait object safety and vtables, then moves on to associated types, newtypes, Deref coercion and macros.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Using Trait Objects to Abstract over Behavior",
+        "url": "https://doc.rust-lang.org/book/ch18-02-trait-objects.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Advanced Traits",
+        "url": "https://doc.rust-lang.org/book/ch19-03-advanced-traits.html"
+      }
+    ]
+  },
+  "static-vs-dynamic-dispatch": {
+    "description": "Generic code is statically dispatched: the compiler picks the impl at compile time and can inline it, but each concrete type gets its own machine code. dyn Trait dispatches through a vtable at run time, trading one indirection for a single compiled body and heterogeneous collections.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Using Trait Objects to Abstract over Behavior",
+        "url": "https://doc.rust-lang.org/book/ch18-02-trait-objects.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Dynamic dispatch",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_dispatch"
+      }
+    ]
+  },
+  "static-dispatch-t-trait-inlined-at-compile-time": {
+    "description": "With T: Trait, every call site is compiled against a concrete type, so the method is resolved statically and usually inlined with no pointer indirection at run time. The cost moves to compile time and binary size, since each instantiation produces its own copy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Generic Data Types",
+        "url": "https://doc.rust-lang.org/book/ch10-01-syntax.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Dynamic dispatch",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_dispatch"
+      }
+    ]
+  },
+  "dynamic-dispatch-dyn-trait-objects": {
+    "description": "A &dyn Trait or Box<dyn Trait> stores a data pointer plus a vtable pointer, so values of different concrete types can share one Vec. Calls go through the vtable, which blocks inlining and requires the trait to be object safe.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Using Trait Objects to Abstract over Behavior",
+        "url": "https://doc.rust-lang.org/book/ch18-02-trait-objects.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Virtual method table",
+        "url": "https://en.wikipedia.org/wiki/Virtual_method_table"
+      }
+    ]
+  },
+  "trait-object-safety-rules": {
+    "description": "A trait is object safe only if its methods avoid returning Self, avoid generic type parameters, and use Self in argument position only through &self. Methods that break those rules can be excluded with where Self: Sized, leaving the rest of the trait usable behind dyn.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Using Trait Objects to Abstract over Behavior",
+        "url": "https://doc.rust-lang.org/book/ch18-02-trait-objects.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Advanced Traits",
+        "url": "https://doc.rust-lang.org/book/ch19-03-advanced-traits.html"
+      }
+    ]
+  },
+  "box-dyn-trait-and-vtables": {
+    "description": "Box<dyn Trait> owns a heap value together with its vtable pointer, so it can be returned from functions and stored in collections that need a single known size. The vtable holds the trait's method pointers plus drop and size, and each call costs one indirect jump.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Box",
+        "url": "https://doc.rust-lang.org/std/boxed/struct.Box.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Virtual method table",
+        "url": "https://en.wikipedia.org/wiki/Virtual_method_table"
+      },
+      {
+        "kind": "docs",
+        "title": "Book — Using Box<T> to Point to Data on the Heap",
+        "url": "https://doc.rust-lang.org/book/ch15-01-box.html"
+      }
+    ]
+  },
+  "advanced-types-macros": {
+    "description": "Past the basics are associated types, newtypes and type aliases, Deref coercion for smart pointers, and two macro systems: macro_rules! and procedural macros. These are the tools for building expressive APIs with no run-time cost.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Advanced Types",
+        "url": "https://doc.rust-lang.org/book/ch19-04-advanced-types.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Macros",
+        "url": "https://doc.rust-lang.org/book/ch19-06-macros.html"
+      }
+    ]
+  },
+  "associated-types-type-item": {
+    "description": "An associated type such as type Item; is a placeholder each impl fills in, so Iterator carries one Item per implementor instead of a type parameter on every use. Unlike a generic parameter, a type can implement a trait with only one value for that associated type.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Advanced Traits",
+        "url": "https://doc.rust-lang.org/book/ch19-03-advanced-traits.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — std::iter",
+        "url": "https://doc.rust-lang.org/std/iter/index.html"
+      }
+    ]
+  },
+  "newtype-pattern-type-aliases": {
+    "description": "A newtype is a single-field tuple struct that gives an existing type a distinct identity, so you can implement foreign traits on it and stop mixing up values with the same representation. A type alias only renames a type and enforces nothing at all.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Advanced Types",
+        "url": "https://doc.rust-lang.org/book/ch19-04-advanced-types.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Type Layout",
+        "url": "https://doc.rust-lang.org/reference/type-layout.html"
+      }
+    ]
+  },
+  "deref-and-derefmut-coercion": {
+    "description": "Implementing Deref lets a smart pointer be used where a reference to its target is expected, so &Box<String> coerces to &str through repeated deref steps. DerefMut does the same for mutable access, and this is why &String works with a function taking &str.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Trait Deref",
+        "url": "https://doc.rust-lang.org/std/ops/trait.Deref.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Smart Pointers",
+        "url": "https://doc.rust-lang.org/book/ch15-00-smart-pointers.html"
+      }
+    ]
+  },
+  "declarative-macro-rules-procedural-macros": {
+    "description": "macro_rules! matches token trees and expands during parsing, which is how vec! and println! accept a variable number of arguments. Procedural macros are separate crates that transform tokens for #[derive], attribute macros and function-like macros, and they must compile before the crate that uses them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Macros",
+        "url": "https://doc.rust-lang.org/book/ch19-06-macros.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Macros",
+        "url": "https://doc.rust-lang.org/reference/macros.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Macros",
+        "url": "https://doc.rust-lang.org/rust-by-example/macros.html"
+      }
+    ]
+  },
+  "threads-channels": {
+    "description": "This section covers spawning OS threads, scoped threads that may borrow, message passing with mpsc and crossbeam channels, and shared state through Arc, Mutex, RwLock and atomics.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Fearless Concurrency",
+        "url": "https://doc.rust-lang.org/book/ch16-00-concurrency.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — std::thread",
+        "url": "https://doc.rust-lang.org/std/thread/index.html"
+      }
+    ]
+  },
+  "std-thread-spawn": {
+    "description": "spawn starts an OS thread and returns a JoinHandle whose join() blocks for the result and reports a panic as an Err. The closure must be 'static and Send, so it cannot borrow locals; move closures and Arc are how data is shared instead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — thread::spawn",
+        "url": "https://doc.rust-lang.org/std/thread/fn.spawn.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Using Threads to Run Code Simultaneously",
+        "url": "https://doc.rust-lang.org/book/ch16-01-threads.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Threads",
+        "url": "https://doc.rust-lang.org/rust-by-example/std_misc/threads.html"
+      }
+    ]
+  },
+  "scoped-threads-std-thread-scope": {
+    "description": "std::thread::scope lets spawned threads borrow stack data because the scope guarantees they all finish before it returns, which removes many Arc and clone workarounds. If any scoped thread panics, that panic is resumed when the scope ends.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — thread::scope",
+        "url": "https://doc.rust-lang.org/std/thread/fn.scope.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Using Threads to Run Code Simultaneously",
+        "url": "https://doc.rust-lang.org/book/ch16-01-threads.html"
+      }
+    ]
+  },
+  "message-passing-std-sync-mpsc-channels": {
+    "description": "std::sync::mpsc provides multi-producer, single-consumer channels: send moves a value in, recv blocks, and try_recv returns TryRecvError::Empty when nothing is queued. Dropping all senders closes the channel, which is what ends a for loop over the receiver.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — std::sync::mpsc",
+        "url": "https://doc.rust-lang.org/std/sync/mpsc/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Transferring Data Between Threads with Message Passing",
+        "url": "https://doc.rust-lang.org/book/ch16-02-message-passing.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Channels",
+        "url": "https://doc.rust-lang.org/rust-by-example/std_misc/channels.html"
+      }
+    ]
+  },
+  "crossbeam-channel-high-performance": {
+    "description": "crossbeam-channel offers multi-producer multi-consumer channels with bounded and unbounded variants, select! over several channels, and lower per-message overhead than std mpsc. A bounded channel applies backpressure because send blocks or returns Full once the buffer fills.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "crossbeam — Documentation",
+        "url": "https://docs.rs/crossbeam/latest/crossbeam/"
+      },
+      {
+        "kind": "official",
+        "title": "crossbeam on GitHub",
+        "url": "https://github.com/crossbeam-rs/crossbeam"
+      }
+    ]
+  },
+  "shared-state-concurrency": {
+    "description": "Sharing mutable state across threads needs both safe ownership and synchronization: Arc<T> to keep the value alive on several threads and Mutex or RwLock to grant exclusive access. Locking hands back a guard, and the borrow checker forces you to drop it before locking again.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Shared-State Concurrency",
+        "url": "https://doc.rust-lang.org/book/ch16-03-shared-state.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — std::sync",
+        "url": "https://doc.rust-lang.org/std/sync/index.html"
+      }
+    ]
+  },
+  "arc-t-atomic-reference-counting": {
+    "description": "Arc<T> counts references atomically so the last owner drops the value on whichever thread finishes last, and it is Send + Sync whenever T is. Cloning is cheap but touches an atomic counter, and Arc alone gives no mutation, so pair it with a lock or interior mutability.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Arc",
+        "url": "https://doc.rust-lang.org/std/sync/struct.Arc.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Shared-State Concurrency",
+        "url": "https://doc.rust-lang.org/book/ch16-03-shared-state.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Reference counting",
+        "url": "https://en.wikipedia.org/wiki/Reference_counting"
+      }
+    ]
+  },
+  "mutex-t-mutual-exclusion": {
+    "description": "Mutex<T> guards the data itself, so the value cannot be touched without lock(), which returns a guard that releases on drop even during a panic unwind. A panic while holding the lock poisons it, and holding a guard across an await point risks deadlock.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Mutex",
+        "url": "https://doc.rust-lang.org/std/sync/struct.Mutex.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Shared-State Concurrency",
+        "url": "https://doc.rust-lang.org/book/ch16-03-shared-state.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Mutual exclusion",
+        "url": "https://en.wikipedia.org/wiki/Mutual_exclusion"
+      }
+    ]
+  },
+  "rwlock-t-read-write-lock": {
+    "description": "RwLock allows many concurrent readers or one writer, which pays off when reads vastly outnumber writes and the critical section is long enough to matter. It is not automatically faster than Mutex, and some implementations can starve writers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — RwLock",
+        "url": "https://doc.rust-lang.org/std/sync/struct.RwLock.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — std::sync",
+        "url": "https://doc.rust-lang.org/std/sync/index.html"
+      }
+    ]
+  },
+  "atomics-std-sync-atomic": {
+    "description": "std::sync::atomic types such as AtomicUsize and AtomicBool give lock-free operations with explicit orderings: Relaxed for plain counters, Acquire and Release for publishing data, SeqCst for a single global order. Too weak an ordering still compiles but produces races only Miri or ThreadSanitizer will catch.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — std::sync::atomic",
+        "url": "https://doc.rust-lang.org/std/sync/atomic/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — AtomicUsize",
+        "url": "https://doc.rust-lang.org/std/sync/atomic/type.AtomicUsize.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Linearizability",
+        "url": "https://en.wikipedia.org/wiki/Linearizability"
+      }
+    ]
+  }
+}

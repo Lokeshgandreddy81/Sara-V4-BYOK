@@ -1,0 +1,678 @@
+{
+  "schedulers": {
+    "description": "Schedulers decide where Rx work runs: MainScheduler serialises UI updates on the main thread, SerialDispatchQueueScheduler wraps a queue, and ConcurrentDispatchQueueScheduler allows parallel work. observeOn changes the thread of downstream events while subscribeOn changes where subscription and upstream work start, which is the classic confusion.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RxSwift (GitHub)",
+        "url": "https://github.com/ReactiveX/RxSwift"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — DispatchQueue",
+        "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue"
+      }
+    ]
+  },
+  "rxswift-with-mvvm": {
+    "description": "RxSwift pairs naturally with MVVM: the view model turns input observables such as text changes or button taps into output observables that views bind to. Disposing subscriptions in a DisposeBag, exposing drivers for main-thread safety and keeping the view model free of UIKit are the main skills.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RxSwift (GitHub)",
+        "url": "https://github.com/ReactiveX/RxSwift"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Model-View-ViewModel",
+        "url": "https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel"
+      }
+    ]
+  },
+  "data-persistence": {
+    "description": "Data persistence keeps app state across launches: preferences in UserDefaults, structured records in Core Data or SQLite, files on disk, and secrets in the Keychain. These nodes survey the options and then cover each store, including serialisation formats such as JSON and XML.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Core Data",
+        "url": "https://developer.apple.com/documentation/coredata"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Foundation",
+        "url": "https://developer.apple.com/documentation/foundation"
+      }
+    ]
+  },
+  "storage-options": {
+    "description": "Picking storage depends on size, structure, sensitivity and query needs: UserDefaults for small preferences, files for documents and caches, Core Data or SQLite for queryable records, and the Keychain for tokens and passwords. Storing secrets in UserDefaults or large blobs in Core Data are common mistakes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UserDefaults",
+        "url": "https://developer.apple.com/documentation/foundation/userdefaults"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Core Data",
+        "url": "https://developer.apple.com/documentation/coredata"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Keychain Services",
+        "url": "https://developer.apple.com/documentation/security/keychain-services"
+      }
+    ]
+  },
+  "core-data": {
+    "description": "Core Data is an object graph and persistence framework built on managed objects, a persistent container and contexts that track changes until save. Fetch requests and predicates query the store, background contexts keep heavy work off the main thread, and lightweight migration covers many model changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Core Data",
+        "url": "https://developer.apple.com/documentation/coredata"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Setting up a Core Data stack",
+        "url": "https://developer.apple.com/documentation/coredata/setting-up-a-core-data-stack"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Using Core Data in the background",
+        "url": "https://developer.apple.com/documentation/coredata/using-core-data-in-the-background"
+      }
+    ]
+  },
+  "user-defaults": {
+    "description": "UserDefaults stores small key-value pairs in a property list, loaded into memory for fast reads and flushed periodically rather than on every write. It is unsuitable for sensitive data or large datasets, and registering defaults provides sensible fallbacks instead of nil checks scattered through the code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UserDefaults",
+        "url": "https://developer.apple.com/documentation/foundation/userdefaults"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — NSUserDefaults",
+        "url": "https://developer.apple.com/documentation/foundation/nsuserdefaults"
+      }
+    ]
+  },
+  "keychain": {
+    "description": "The Keychain stores small secrets encrypted by the system, addressed by service and account and managed through SecItemAdd, SecItemCopyMatching, SecItemUpdate and SecItemDelete. Items survive app reinstall, and the accessibility class such as when-unlocked-this-device-only controls when a secret can be read.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Keychain Services",
+        "url": "https://developer.apple.com/documentation/security/keychain-services"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Keychain Services API",
+        "url": "https://developer.apple.com/documentation/security/keychain_services"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Sharing keychain items among apps",
+        "url": "https://developer.apple.com/documentation/security/sharing-access-to-keychain-items-among-a-collection-of-apps"
+      }
+    ]
+  },
+  "file-system": {
+    "description": "An iOS app writes inside its sandbox: Documents for user data, Library for app support and caches, and tmp for scratch files the system may purge. FileManager creates directories and writes atomically, and excluding large regenerable downloads from backup avoids filling a user's iCloud storage.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — FileManager",
+        "url": "https://developer.apple.com/documentation/foundation/filemanager"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — url(for:in:appropriateFor:create:)",
+        "url": "https://developer.apple.com/documentation/foundation/filemanager/url(for:in:appropriatefor:create:)"
+      }
+    ]
+  },
+  "sqlite": {
+    "description": "SQLite is an embedded relational database shipped with iOS, usable through its C API or Swift wrappers, with transactions, indexes, full-text search and write-ahead logging. It suits large datasets with complex queries, but schema migrations and thread access become your responsibility once you leave Core Data behind.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SQLite — Documentation",
+        "url": "https://www.sqlite.org/docs.html"
+      },
+      {
+        "kind": "official",
+        "title": "SQLite — SQL Syntax",
+        "url": "https://www.sqlite.org/lang.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — SQLite",
+        "url": "https://en.wikipedia.org/wiki/SQLite"
+      }
+    ]
+  },
+  "grp-serialization": {
+    "description": "Serialisation turns models into bytes or text for storage and transport: JSON and XML for interchange, property lists for configuration, and Codable for Swift-native encoding. These nodes cover the formats, parsing incoming data and encoding your own types safely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Archives and Serialization",
+        "url": "https://developer.apple.com/documentation/foundation/archives-and-serialization"
+      },
+      {
+        "kind": "official",
+        "title": "JSON — Introducing JSON",
+        "url": "https://www.json.org/json-en.html"
+      }
+    ]
+  },
+  "sub-json-xml": {
+    "description": "JSON is a compact text format built from objects, arrays, strings, numbers, booleans and null, while XML supports attributes, namespaces and schemas for stricter document structure. JSON dominates web APIs, but XML still appears in RSS feeds, SOAP services and legacy enterprise interfaces.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "JSON — Introducing JSON",
+        "url": "https://www.json.org/json-en.html"
+      },
+      {
+        "kind": "official",
+        "title": "W3C — Extensible Markup Language (XML)",
+        "url": "https://www.w3.org/TR/xml/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — JSON",
+        "url": "https://en.wikipedia.org/wiki/JSON"
+      }
+    ]
+  },
+  "parsing": {
+    "description": "Parsing decodes network or file data into typed Swift values: JSONDecoder maps JSON onto Codable structs with configurable key and date strategies, and XMLParser delivers delegate callbacks. Validation and clear errors matter, because a schema change otherwise fails silently or crashes far from the source data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — JSONDecoder",
+        "url": "https://developer.apple.com/documentation/foundation/jsondecoder"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — XMLParser",
+        "url": "https://developer.apple.com/documentation/foundation/xmlparser"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Codable",
+        "url": "https://developer.apple.com/documentation/swift/codable"
+      }
+    ]
+  },
+  "serializing": {
+    "description": "Serialising encodes Swift types to JSON with JSONEncoder, using CodingKeys to rename fields and strategies for dates, data and key conversion. Custom encode(to:) handles unusual shapes, and output formatting trades readability for compact payloads in production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — JSONEncoder",
+        "url": "https://developer.apple.com/documentation/foundation/jsonencoder"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Codable",
+        "url": "https://developer.apple.com/documentation/swift/codable"
+      }
+    ]
+  },
+  "networking": {
+    "description": "Networking on iOS moves data between the app and remote services over HTTP and related protocols, then decodes responses into models. These nodes cover protocol basics, client choices like URLSession and Alamofire, request construction and concurrency, spanning the path from tap to parsed model.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — URL Loading System",
+        "url": "https://developer.apple.com/documentation/foundation/url_loading_system"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      }
+    ]
+  },
+  "protocols-formats": {
+    "description": "HTTP requests combine a method, URL, headers and an optional body, and servers answer with status codes and content types. REST organises resources around URLs and standard verbs with JSON payloads, while TLS and HTTP/2 or later underneath affect connection reuse and security requirements.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Request Methods",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Response Status Codes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Headers",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      }
+    ]
+  },
+  "networking-clients": {
+    "description": "A networking client wraps URLSession or a third-party library with request building, response decoding and error mapping. URLSession is built in and sufficient for most apps, while Alamofire adds higher-level request APIs, interceptors and retry; either way a typed API layer keeps views free of raw requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — URLSession",
+        "url": "https://developer.apple.com/documentation/foundation/urlsession"
+      },
+      {
+        "kind": "official",
+        "title": "Alamofire (GitHub)",
+        "url": "https://github.com/Alamofire/Alamofire"
+      }
+    ]
+  },
+  "urlsession": {
+    "description": "URLSession manages HTTP and file transfers through tasks: data tasks for small responses, upload and download tasks for files, and delegate callbacks for progress and authentication. Background sessions continue transfers outside the app, and configuration sets timeouts, caching and TLS policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — URLSession",
+        "url": "https://developer.apple.com/documentation/foundation/urlsession"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — URLSessionConfiguration",
+        "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — URLCache",
+        "url": "https://developer.apple.com/documentation/foundation/urlcache"
+      }
+    ]
+  },
+  "alamofire": {
+    "description": "Alamofire is a Swift networking library layered on URLSession, offering request chaining, responseDecodable, interceptors for auth and retry, and event monitors. It reduces boilerplate in complex request flows, though the extra dependency should be weighed against plain URLSession and async/await.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Alamofire (GitHub)",
+        "url": "https://github.com/Alamofire/Alamofire"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — URLSession",
+        "url": "https://developer.apple.com/documentation/foundation/urlsession"
+      }
+    ]
+  },
+  "concurrency-and-multithreading": {
+    "description": "Concurrency keeps an app responsive while downloading, decoding, querying databases or processing images elsewhere. These nodes compare Swift concurrency's tasks and actors with Grand Central Dispatch and OperationQueue, covering how each model schedules work and where each fits.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — Concurrency",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Dispatch",
+        "url": "https://developer.apple.com/documentation/dispatch"
+      }
+    ]
+  },
+  "modern-concurrency": {
+    "description": "Swift's modern concurrency uses structured tasks, async functions, actors and task groups with cooperative cancellation. The compiler checks actor isolation and Sendable conformance, catching data races that used to be runtime bugs, while task groups structure parallel child work cancelled as a unit.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Swift Concurrency",
+        "url": "https://developer.apple.com/documentation/swift/concurrency"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Task",
+        "url": "https://developer.apple.com/documentation/swift/task"
+      }
+    ]
+  },
+  "async-await": {
+    "description": "An async function can suspend at an await without blocking its thread, letting the caller continue or wait for the result. Tasks start unstructured asynchronous work, Task.sleep replaces timers, and MainActor isolates UI code so updates always run on the main thread.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — Concurrency",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — MainActor",
+        "url": "https://developer.apple.com/documentation/swift/mainactor"
+      }
+    ]
+  },
+  "concurrency": {
+    "description": "Concurrent code shares mutable state safely only through synchronisation: actors serialise access to their isolated properties, Sendable marks types safe to pass across isolation boundaries, and locks or queues guard lower-level data. Races, deadlocks and priority inversion are the classic pitfalls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Actor",
+        "url": "https://developer.apple.com/documentation/swift/actor"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — MainActor",
+        "url": "https://developer.apple.com/documentation/swift/mainactor"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — Memory Safety",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/memorysafety/"
+      }
+    ]
+  },
+  "grand-central-dispatch": {
+    "description": "Grand Central Dispatch manages queues on a thread pool: serial queues run tasks in order, concurrent queues run them in parallel, and the main queue drives UIKit. Quality-of-service classes express priority, barrier tasks create synchronisation points, and dispatch groups wait for groups of work to finish.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Dispatch",
+        "url": "https://developer.apple.com/documentation/dispatch"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — DispatchQueue",
+        "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue"
+      }
+    ]
+  },
+  "gcd": {
+    "description": "Practical GCD patterns include hopping back to the main queue after background work, grouping asynchronous tasks with DispatchGroup and waiting or notifying, and using semaphores to limit concurrent access. Calling sync on the main queue from the main thread deadlocks, and heavy work on the main queue freezes the interface.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — DispatchQueue",
+        "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Dispatch",
+        "url": "https://developer.apple.com/documentation/dispatch"
+      }
+    ]
+  },
+  "operation-queues": {
+    "description": "OperationQueue runs Operation objects with dependencies, priorities and a maximum concurrency count, and unlike raw GCD it supports cancellation and observable state. It suits multi-step workflows where tasks depend on each other, while async/await has replaced many older completion-based uses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — OperationQueue",
+        "url": "https://developer.apple.com/documentation/foundation/operationqueue"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Foundation",
+        "url": "https://developer.apple.com/documentation/foundation"
+      }
+    ]
+  },
+  "dependency-manager": {
+    "description": "A dependency manager fetches, resolves and links third-party code: Swift Package Manager is built into Xcode, CocoaPods uses a Podfile and generated workspace, and Carthage builds frameworks separately. These nodes compare the tools and show how to integrate and version dependencies safely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Swift Package Manager — Swift.org",
+        "url": "https://www.swift.org/package-manager/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Swift Packages",
+        "url": "https://developer.apple.com/xcode/swift-packages/"
+      }
+    ]
+  },
+  "swift-package-manager": {
+    "description": "Swift Package Manager declares packages in Package.swift with products, targets and version ranges resolved into Package.resolved. It integrates with Xcode and the command line, supports binary targets as XCFrameworks, and makes local packages a clean way to split modules.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Swift Package Manager — Swift.org",
+        "url": "https://www.swift.org/package-manager/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Adding package dependencies to your app",
+        "url": "https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Creating a standalone Swift package with Xcode",
+        "url": "https://developer.apple.com/documentation/xcode/creating-a-standalone-swift-package-with-xcode"
+      }
+    ]
+  },
+  "cocoapods": {
+    "description": "CocoaPods resolves pods listed in a Podfile into a Podfile.lock and generates an .xcworkspace that includes the Pods project. pod install respects locked versions while pod update bumps them, and subspecs let a pod expose only the modules you need.",
+    "resources": [
+      { "kind": "official", "title": "CocoaPods", "url": "https://cocoapods.org/" },
+      {
+        "kind": "official",
+        "title": "CocoaPods Guides — Using CocoaPods",
+        "url": "https://guides.cocoapods.org/using/using-cocoapods.html"
+      }
+    ]
+  },
+  "carthage": {
+    "description": "Carthage builds dependency frameworks from source using a Cartfile and leaves integration to you, avoiding a generated workspace. It manages only frameworks, so it works without touching project files, but requires explicit embedding, signing and XCFramework handling as projects scale.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Carthage (GitHub)",
+        "url": "https://github.com/Carthage/Carthage"
+      }
+    ]
+  },
+  "frameworks-library": {
+    "description": "Libraries and frameworks package reusable code for apps: static archives copy code into the executable, dynamic frameworks load at launch, and XCFrameworks bundle binaries across platforms. These nodes cover the types, their trade-offs and common system frameworks to integrate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Bundles and Frameworks",
+        "url": "https://developer.apple.com/documentation/xcode/bundles-and-frameworks"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Library (computing)",
+        "url": "https://en.wikipedia.org/wiki/Library_(computing)"
+      }
+    ]
+  },
+  "library-types": {
+    "description": "A library is code you link into an app: static libraries are copied at link time, dynamic libraries and frameworks are loaded at runtime and shared in memory, and Swift packages distribute source or binaries. XCFrameworks package binaries across platforms, while system frameworks such as MapKit ship with iOS.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Static library",
+        "url": "https://en.wikipedia.org/wiki/Static_library"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Library (computing)",
+        "url": "https://en.wikipedia.org/wiki/Library_(computing)"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Creating a static framework",
+        "url": "https://developer.apple.com/documentation/xcode/creating-a-static-framework"
+      }
+    ]
+  },
+  "xcframework": {
+    "description": "An XCFramework is a binary bundle containing slices for several platforms and architectures, such as device and simulator, chosen at link time. It carries an Info.plist describing each slice, can ship through a Swift package or directly, and needs signing when distributed outside the App Store.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Creating a multiplatform binary framework bundle",
+        "url": "https://developer.apple.com/documentation/xcode/creating-a-multi-platform-binary-framework-bundle"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Distributing binary frameworks as Swift packages",
+        "url": "https://developer.apple.com/documentation/xcode/distributing-binary-frameworks-as-swift-packages"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Verifying the origin of your XCFrameworks",
+        "url": "https://developer.apple.com/documentation/xcode/verifying-the-origin-of-your-xcframeworks"
+      }
+    ]
+  },
+  "static-library": {
+    "description": "A static library is archived object code linked into the executable at build time, often as a .a archive. It enlarges the app binary and maps its code directly into the process, but avoids a dynamically loaded module and simplifies distribution compared with shipping a framework.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Static library",
+        "url": "https://en.wikipedia.org/wiki/Static_library"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Creating a static framework",
+        "url": "https://developer.apple.com/documentation/xcode/creating-a-static-framework"
+      }
+    ]
+  },
+  "dynamic-library": {
+    "description": "A dynamic library is loaded by the system at launch or on demand, and system frameworks are shared in memory across processes. App-bundled dynamic frameworks add launch cost and signing requirements, and Swift ABI stability made shipping Swift code in frameworks viable across OS versions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Library (computing)",
+        "url": "https://en.wikipedia.org/wiki/Library_(computing)"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Creating a multiplatform binary framework bundle",
+        "url": "https://developer.apple.com/documentation/xcode/creating-a-multi-platform-binary-framework-bundle"
+      }
+    ]
+  },
+  "common-services": {
+    "description": "These system services appear across app categories: Core Location for positioning, UserNotifications for alerts, Contacts and EventKit for user data, StoreKit for purchases, and Photos for media access. Each requires a purpose string and user permission, so asking at the moment of need improves opt-in rates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Core Location",
+        "url": "https://developer.apple.com/documentation/corelocation"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Asking permission to use notifications",
+        "url": "https://developer.apple.com/documentation/usernotifications/asking-permission-to-use-notifications"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — StoreKit",
+        "url": "https://developer.apple.com/documentation/storekit"
+      }
+    ]
+  },
+  "sub-frameworks": {
+    "description": "Specialised Apple frameworks extend apps into new domains: ARKit for augmented reality, HealthKit for health data, GameKit for Game Center and multiplayer, MapKit for maps and Core ML for on-device models. Each brings its own entitlements, permissions and simulator limits worth checking before designing around it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — ARKit",
+        "url": "https://developer.apple.com/documentation/arkit"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — HealthKit",
+        "url": "https://developer.apple.com/documentation/healthkit"
+      }
+    ]
+  },
+  "arkit": {
+    "description": "ARKit tracks device motion and the world through ARSession and ARWorldTrackingConfiguration, placing anchors for virtual content. Plane detection, image tracking and scene reconstruction describe the environment, while rendering usually uses RealityKit or SceneKit and camera access requires permission.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — ARKit",
+        "url": "https://developer.apple.com/documentation/arkit"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — ARKit in iOS",
+        "url": "https://developer.apple.com/documentation/arkit/arkit-in-ios"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — RealityKit",
+        "url": "https://developer.apple.com/documentation/realitykit"
+      }
+    ]
+  },
+  "healthkit": {
+    "description": "HealthKit stores health and fitness samples in a central store reached through HKHealthStore, with read and write authorisation requested per data type. Apps declare health entitlements and usage strings, and because the user may deny read access, an empty query cannot be distinguished from no recorded data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — HealthKit",
+        "url": "https://developer.apple.com/documentation/healthkit"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Authorizing access to health data",
+        "url": "https://developer.apple.com/documentation/healthkit/authorizing-access-to-health-data"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — HKHealthStore",
+        "url": "https://developer.apple.com/documentation/healthkit/hkhealthstore"
+      }
+    ]
+  },
+  "gamekit": {
+    "description": "GameKit provides Game Center authentication, leaderboards, achievements and turn-based or real-time multiplayer matches. Players sign in through GKLocalPlayer, and real-time matches synchronise through GKMatch with message delivery and disconnection handling that differs across networks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — GameKit",
+        "url": "https://developer.apple.com/documentation/gamekit"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Authenticating a player",
+        "url": "https://developer.apple.com/documentation/gamekit/authenticating-a-player"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — GKMatch",
+        "url": "https://developer.apple.com/documentation/gamekit/gkmatch"
+      }
+    ]
+  },
+  "mapkit": {
+    "description": "MapKit displays maps and annotations through MKMapView in UIKit or the SwiftUI Map view, with overlays, clustering and camera bounds. MKLocalSearch finds places and addresses, user location requires Core Location permission, and standard, satellite and hybrid styles need no extra configuration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — MapKit",
+        "url": "https://developer.apple.com/documentation/mapkit"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — MKMapView",
+        "url": "https://developer.apple.com/documentation/mapkit/mkmapview"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Map (SwiftUI)",
+        "url": "https://developer.apple.com/documentation/mapkit/map"
+      }
+    ]
+  }
+}

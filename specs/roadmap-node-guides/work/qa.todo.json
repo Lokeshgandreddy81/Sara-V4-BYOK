@@ -1,0 +1,811 @@
+{
+  "roadmapId": "qa",
+  "roadmapTitle": "QA",
+  "nodes": [
+    {
+      "id": "learn-the-fundamentals",
+      "title": "Learn the Fundamentals",
+      "section": "Foundations"
+    },
+    {
+      "id": "what-is-quality-assurance",
+      "title": "What is Quality Assurance?",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "qa-mindset",
+      "title": "QA Mindset",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "grp-testing-approaches",
+      "title": "Testing Approaches",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "white-box-testing",
+      "title": "White Box Testing",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "gray-box-testing",
+      "title": "Gray Box Testing",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "black-box-testing",
+      "title": "Black Box Testing",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "test-oracles",
+      "title": "Test Oracles",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "test-prioritization",
+      "title": "Test Prioritization",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "project-management",
+      "title": "Project Management",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "atlassian",
+      "title": "Atlassian",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "assembla",
+      "title": "Assembla",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "youtrack",
+      "title": "YouTrack",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "trello",
+      "title": "Trello",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "manage-your-testing",
+      "title": "Manage your Testing",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "qtest",
+      "title": "qTest",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "manage-testrail",
+      "title": "TestRail",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "testlink",
+      "title": "TestLink",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "zephyr",
+      "title": "Zephyr",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "sdlc-delivery-model",
+      "title": "SDLC Delivery Model",
+      "section": "Software Development Lifecycle"
+    },
+    {
+      "id": "agile-model",
+      "title": "Agile Model",
+      "section": "SDLC Delivery Model"
+    },
+    {
+      "id": "kanban",
+      "title": "Kanban",
+      "section": "SDLC Delivery Model"
+    },
+    {
+      "id": "scrum",
+      "title": "Scrum",
+      "section": "SDLC Delivery Model"
+    },
+    {
+      "id": "xp",
+      "title": "XP",
+      "section": "SDLC Delivery Model"
+    },
+    {
+      "id": "safe",
+      "title": "SAFe",
+      "section": "SDLC Delivery Model"
+    },
+    {
+      "id": "traditional-models",
+      "title": "Traditional Models",
+      "section": "SDLC Delivery Model"
+    },
+    {
+      "id": "waterfall",
+      "title": "Waterfall",
+      "section": "SDLC Delivery Model"
+    },
+    {
+      "id": "v-model",
+      "title": "V Model",
+      "section": "SDLC Delivery Model"
+    },
+    {
+      "id": "spiral",
+      "title": "Spiral",
+      "section": "SDLC Delivery Model"
+    },
+    {
+      "id": "testing-methodologies",
+      "title": "Testing Methodologies",
+      "section": "Testing Methodologies & Techniques"
+    },
+    {
+      "id": "development-methodologies",
+      "title": "Development Methodologies",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "tdd",
+      "title": "TDD",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "bdd",
+      "title": "BDD",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "atdd",
+      "title": "ATDD",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "rca",
+      "title": "RCA",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "functional-testing",
+      "title": "Functional Testing",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "unit-testing",
+      "title": "Unit Testing",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "integration-testing",
+      "title": "Integration Testing",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "smoke-testing",
+      "title": "Smoke Testing",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "sanity-testing",
+      "title": "Sanity Testing",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "regression-testing",
+      "title": "Regression Testing",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "exploratory-testing",
+      "title": "Exploratory Testing",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "uat",
+      "title": "UAT",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "mocking",
+      "title": "Mocking",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "non-functional-testing",
+      "title": "Non-Functional Testing",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "load-testing",
+      "title": "Load Testing",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "performance-testing",
+      "title": "Performance Testing",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "stress-testing",
+      "title": "Stress Testing",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "tech-security-testing",
+      "title": "Security Testing",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "accessibility-testing",
+      "title": "Accessibility Testing",
+      "section": "Testing Methodologies"
+    },
+    {
+      "id": "manual-testing",
+      "title": "Manual Testing",
+      "section": "Manual Testing"
+    },
+    {
+      "id": "test-planning",
+      "title": "Test Planning",
+      "section": "Manual Testing"
+    },
+    {
+      "id": "test-cases-and-scenarios",
+      "title": "Test Cases and Scenarios",
+      "section": "Manual Testing"
+    },
+    {
+      "id": "compatibility",
+      "title": "Compatibility",
+      "section": "Manual Testing"
+    },
+    {
+      "id": "verification-and-validation",
+      "title": "Verification and Validation",
+      "section": "Manual Testing"
+    },
+    {
+      "id": "testing-techniques",
+      "title": "Testing Techniques",
+      "section": "Manual Testing"
+    },
+    {
+      "id": "technique-functional",
+      "title": "Functional Testing",
+      "section": "Manual Testing"
+    },
+    {
+      "id": "technique-non-functional",
+      "title": "Non-Functional Testing",
+      "section": "Manual Testing"
+    },
+    {
+      "id": "automated-testing",
+      "title": "Automated Testing",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "backend-automation",
+      "title": "Backend Automation",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "postman-newman",
+      "title": "Postman / Newman",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "rest-assured",
+      "title": "REST Assured",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "backend-cypress",
+      "title": "Cypress",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "backend-playwright",
+      "title": "Playwright",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "karateframework",
+      "title": "Karateframework",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "soap-ui",
+      "title": "Soap UI",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "basic-introduction",
+      "title": "Basic Introduction",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "browser-dev-tools",
+      "title": "Browser / Dev Tools",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "html-css-javascript",
+      "title": "HTML, CSS, JavaScript",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "ajax",
+      "title": "Ajax",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "caching",
+      "title": "Caching",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "swas-pwas-jamstack",
+      "title": "SWAs, PWAs, JAMStack",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "csr-vs-ssr",
+      "title": "CSR vs SSR",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "responsive-vs-adaptive",
+      "title": "Responsive vs Adaptive",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "automation-frameworks",
+      "title": "Automation Frameworks",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "frontend-playwright",
+      "title": "Playwright",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "frontend-cypress",
+      "title": "Cypress",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "selenium",
+      "title": "Selenium",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "webdriver-io",
+      "title": "Webdriver.io",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "jest",
+      "title": "Jest",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "frontend-puppeteer",
+      "title": "Puppeteer",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "jasmine",
+      "title": "Jasmine",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "nightwatch",
+      "title": "Nightwatch",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "qa-wolf",
+      "title": "QA Wolf",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "robot",
+      "title": "Robot",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "browser-addons",
+      "title": "Browser Addons",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "selenium-ide",
+      "title": "Selenium IDE",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "bugbug",
+      "title": "BugBug",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "ghost-inspector",
+      "title": "Ghost Inspector",
+      "section": "Automated Testing"
+    },
+    {
+      "id": "accessibility-tests",
+      "title": "Accessibility Tests",
+      "section": "Specialized & Non-Functional Testing"
+    },
+    {
+      "id": "mobile-automation",
+      "title": "Mobile Automation",
+      "section": "Accessibility Tests"
+    },
+    {
+      "id": "appium",
+      "title": "Appium",
+      "section": "Accessibility Tests"
+    },
+    {
+      "id": "detox",
+      "title": "Detox",
+      "section": "Accessibility Tests"
+    },
+    {
+      "id": "espresso",
+      "title": "Espresso",
+      "section": "Accessibility Tests"
+    },
+    {
+      "id": "swifttesting",
+      "title": "SwiftTesting",
+      "section": "Accessibility Tests"
+    },
+    {
+      "id": "accessibility-tools",
+      "title": "Accessibility Tools",
+      "section": "Accessibility Tests"
+    },
+    {
+      "id": "wave",
+      "title": "Wave",
+      "section": "Accessibility Tests"
+    },
+    {
+      "id": "axe",
+      "title": "AXE",
+      "section": "Accessibility Tests"
+    },
+    {
+      "id": "chrome-devtools",
+      "title": "Chrome DevTools",
+      "section": "Accessibility Tests"
+    },
+    {
+      "id": "load-performance-testing",
+      "title": "Load & Performance Testing",
+      "section": "Specialized & Non-Functional Testing"
+    },
+    {
+      "id": "performance-load-tools",
+      "title": "Performance & Load Tools",
+      "section": "Load & Performance Testing"
+    },
+    {
+      "id": "lighthouse",
+      "title": "Lighthouse",
+      "section": "Load & Performance Testing"
+    },
+    {
+      "id": "k6",
+      "title": "K6",
+      "section": "Load & Performance Testing"
+    },
+    {
+      "id": "jmeter",
+      "title": "JMeter",
+      "section": "Load & Performance Testing"
+    },
+    {
+      "id": "gatling",
+      "title": "Gatling",
+      "section": "Load & Performance Testing"
+    },
+    {
+      "id": "locust",
+      "title": "Locust",
+      "section": "Load & Performance Testing"
+    },
+    {
+      "id": "webpage-test",
+      "title": "Webpage Test",
+      "section": "Load & Performance Testing"
+    },
+    {
+      "id": "artillery",
+      "title": "Artillery",
+      "section": "Load & Performance Testing"
+    },
+    {
+      "id": "vegeta",
+      "title": "Vegeta",
+      "section": "Load & Performance Testing"
+    },
+    {
+      "id": "security-testing",
+      "title": "Security Testing",
+      "section": "Specialized & Non-Functional Testing"
+    },
+    {
+      "id": "security-domains",
+      "title": "Security Domains",
+      "section": "Security Testing"
+    },
+    {
+      "id": "owasp-10",
+      "title": "OWASP 10",
+      "section": "Security Testing"
+    },
+    {
+      "id": "authentication-authorization",
+      "title": "Authentication / Authorization",
+      "section": "Security Testing"
+    },
+    {
+      "id": "secrets-management",
+      "title": "Secrets Management",
+      "section": "Security Testing"
+    },
+    {
+      "id": "vulnerability-scanning",
+      "title": "Vulnerability Scanning",
+      "section": "Security Testing"
+    },
+    {
+      "id": "attack-vectors",
+      "title": "Attack Vectors",
+      "section": "Security Testing"
+    },
+    {
+      "id": "email-testing",
+      "title": "Email Testing",
+      "section": "Security Testing"
+    },
+    {
+      "id": "mailinator",
+      "title": "Mailinator",
+      "section": "Security Testing"
+    },
+    {
+      "id": "gmail-tester",
+      "title": "Gmail Tester",
+      "section": "Security Testing"
+    },
+    {
+      "id": "testing-data-management",
+      "title": "Testing Data Management",
+      "section": "Test Data, Reporting & Monitoring"
+    },
+    {
+      "id": "data-management-tools",
+      "title": "Data Management Tools",
+      "section": "Testing Data Management"
+    },
+    {
+      "id": "delphix",
+      "title": "Delphix",
+      "section": "Testing Data Management"
+    },
+    {
+      "id": "reporting",
+      "title": "Reporting",
+      "section": "Test Data, Reporting & Monitoring"
+    },
+    {
+      "id": "reporting-frameworks",
+      "title": "Reporting Frameworks",
+      "section": "Reporting"
+    },
+    {
+      "id": "allure",
+      "title": "Allure",
+      "section": "Reporting"
+    },
+    {
+      "id": "reporting-testrail",
+      "title": "TestRail",
+      "section": "Reporting"
+    },
+    {
+      "id": "junit",
+      "title": "jUnit",
+      "section": "Reporting"
+    },
+    {
+      "id": "monitoring-logs",
+      "title": "Monitoring & Logs",
+      "section": "Test Data, Reporting & Monitoring"
+    },
+    {
+      "id": "monitoring-observability",
+      "title": "Monitoring & Observability",
+      "section": "Monitoring & Logs"
+    },
+    {
+      "id": "datadog",
+      "title": "Datadog",
+      "section": "Monitoring & Logs"
+    },
+    {
+      "id": "sentry",
+      "title": "Sentry",
+      "section": "Monitoring & Logs"
+    },
+    {
+      "id": "grafana",
+      "title": "Grafana",
+      "section": "Monitoring & Logs"
+    },
+    {
+      "id": "kibana",
+      "title": "Kibana",
+      "section": "Monitoring & Logs"
+    },
+    {
+      "id": "new-relic",
+      "title": "New Relic",
+      "section": "Monitoring & Logs"
+    },
+    {
+      "id": "pager-duty",
+      "title": "Pager Duty",
+      "section": "Monitoring & Logs"
+    },
+    {
+      "id": "runscope",
+      "title": "RunScope",
+      "section": "Monitoring & Logs"
+    },
+    {
+      "id": "version-control-system",
+      "title": "Version Control System",
+      "section": "CI/CD & Headless Testing"
+    },
+    {
+      "id": "git",
+      "title": "Git",
+      "section": "Version Control System"
+    },
+    {
+      "id": "repo-hosting-services",
+      "title": "Repo Hosting Services",
+      "section": "CI/CD & Headless Testing"
+    },
+    {
+      "id": "repo-hosting",
+      "title": "Repo Hosting",
+      "section": "Repo Hosting Services"
+    },
+    {
+      "id": "github",
+      "title": "GitHub",
+      "section": "Repo Hosting Services"
+    },
+    {
+      "id": "gitlab",
+      "title": "GitLab",
+      "section": "Repo Hosting Services"
+    },
+    {
+      "id": "bitbucket",
+      "title": "Bitbucket",
+      "section": "Repo Hosting Services"
+    },
+    {
+      "id": "ci-cd",
+      "title": "CI / CD",
+      "section": "Repo Hosting Services"
+    },
+    {
+      "id": "jenkins",
+      "title": "Jenkins",
+      "section": "Repo Hosting Services"
+    },
+    {
+      "id": "gitlab-ci",
+      "title": "GitLab CI",
+      "section": "Repo Hosting Services"
+    },
+    {
+      "id": "circle-ci",
+      "title": "Circle CI",
+      "section": "Repo Hosting Services"
+    },
+    {
+      "id": "travis-ci",
+      "title": "Travis CI",
+      "section": "Repo Hosting Services"
+    },
+    {
+      "id": "bamboo",
+      "title": "Bamboo",
+      "section": "Repo Hosting Services"
+    },
+    {
+      "id": "drone",
+      "title": "Drone",
+      "section": "Repo Hosting Services"
+    },
+    {
+      "id": "teamcity",
+      "title": "TeamCity",
+      "section": "Repo Hosting Services"
+    },
+    {
+      "id": "azure-devops-services",
+      "title": "Azure DevOps Services",
+      "section": "Repo Hosting Services"
+    },
+    {
+      "id": "headless-testing",
+      "title": "Headless Testing",
+      "section": "CI/CD & Headless Testing"
+    },
+    {
+      "id": "headless-browsers-drivers",
+      "title": "Headless Browsers & Drivers",
+      "section": "Headless Testing"
+    },
+    {
+      "id": "headless-playwright",
+      "title": "Playwright",
+      "section": "Headless Testing"
+    },
+    {
+      "id": "headless-puppeteer",
+      "title": "Puppeteer",
+      "section": "Headless Testing"
+    },
+    {
+      "id": "headless-cypress",
+      "title": "Cypress",
+      "section": "Headless Testing"
+    },
+    {
+      "id": "headless-chrome",
+      "title": "Headless Chrome",
+      "section": "Headless Testing"
+    },
+    {
+      "id": "headless-fox",
+      "title": "Headless Fox",
+      "section": "Headless Testing"
+    },
+    {
+      "id": "zombie-js",
+      "title": "Zombie.js",
+      "section": "Headless Testing"
+    },
+    {
+      "id": "html-unit",
+      "title": "HTML Unit",
+      "section": "Headless Testing"
+    }
+  ]
+}

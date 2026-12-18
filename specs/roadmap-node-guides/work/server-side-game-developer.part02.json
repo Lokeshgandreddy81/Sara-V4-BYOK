@@ -1,0 +1,447 @@
+{
+  "core-transport-protocols": {
+    "description": "Transport protocols decide how bytes leave one machine and reach another: UDP for minimal overhead, TCP for ordered reliability, QUIC for multiplexed encrypted streams over UDP. The choice fixes latency behaviour, head-of-line semantics, and how much reliability the server must implement itself.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — UDP vs TCP",
+        "url": "https://gafferongames.com/post/udp_vs_tcp/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — WebTransport API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebTransport_API"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Transport layer",
+        "url": "https://en.wikipedia.org/wiki/Transport_layer"
+      }
+    ]
+  },
+  "udp-backbone-of-real-time-games": {
+    "description": "UDP sends datagrams with no handshake, ordering, or retransmission, so a lost packet is simply gone. Real-time games build their own reliability on top because waiting for a stale position to be resent costs more than skipping it.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — UDP vs TCP",
+        "url": "https://gafferongames.com/post/udp_vs_tcp/"
+      },
+      {
+        "kind": "docs",
+        "title": "RFC 768 — User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — User Datagram Protocol",
+        "url": "https://en.wikipedia.org/wiki/User_Datagram_Protocol"
+      }
+    ]
+  },
+  "connectionless-low-overhead-8-byte-header": {
+    "description": "A UDP header is 8 bytes covering source port, destination port, length, and checksum, with no sequence numbers or connection state. That leaves most of the MTU for payload, but the application must supply sequencing, session identity, and integrity checks itself.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RFC 768 — User Datagram Protocol (header format)",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — User Datagram Protocol",
+        "url": "https://en.wikipedia.org/wiki/User_Datagram_Protocol"
+      }
+    ]
+  },
+  "zero-head-of-line-blocking": {
+    "description": "Because each UDP datagram is independent, a lost packet never delays later ones, so fresh input and state keep arriving during loss. Applications that add reliability on top must decide per message whether ordering is worth reintroducing a head-of-line cost.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Head-of-line blocking",
+        "url": "https://en.wikipedia.org/wiki/Head-of-line_blocking"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — UDP vs TCP",
+        "url": "https://gafferongames.com/post/udp_vs_tcp/"
+      }
+    ]
+  },
+  "unreliable-unordered-delivery": {
+    "description": "Unordered delivery means packets can arrive in any order or not at all, which suits state that supersedes earlier state such as positions and snapshots. Code must tolerate reordering explicitly, usually by comparing sequence numbers and discarding anything older than the newest applied update.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Snapshot Interpolation",
+        "url": "https://gafferongames.com/post/snapshot_interpolation/"
+      },
+      {
+        "kind": "docs",
+        "title": "RFC 768 — User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ]
+  },
+  "fast-retransmissions-on-demand": {
+    "description": "Reliable-UDP layers retransmit only messages flagged as reliable, often within a few round trips instead of waiting on TCP timers. Acknowledgment bitfields plus RTT-based resend timing keep critical events like chat or item pickups intact without stalling unrelated traffic.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Reliable Ordered Messages",
+        "url": "https://gafferongames.com/post/reliable_ordered_messages/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Selective Repeat ARQ",
+        "url": "https://en.wikipedia.org/wiki/Selective_repeat_ARQ"
+      }
+    ]
+  },
+  "tcp-turn-based-out-of-band": {
+    "description": "TCP suits turn-based matches, lobbies, chat, leaderboards, and storefronts where ordering and delivery matter more than a few hundred milliseconds. Its congestion control and retransmission make it poor for per-frame state, so games often pair TCP services with UDP gameplay.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RFC 9293 — Transmission Control Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Transmission Control Protocol",
+        "url": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol"
+      }
+    ]
+  },
+  "reliable-stream-delivery": {
+    "description": "TCP presents an ordered byte stream with acknowledgments, retransmission, flow control, and congestion control handled by the kernel. The price is that one lost segment blocks everything behind it until it is resent, which appears to the player as a latency spike.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RFC 9293 — Transmission Control Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Reliable Ordered Messages",
+        "url": "https://gafferongames.com/post/reliable_ordered_messages/"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — tcp(7)",
+        "url": "https://man7.org/linux/man-pages/man7/tcp.7.html"
+      }
+    ]
+  },
+  "head-of-line-blocking-latency-penalty": {
+    "description": "Head-of-line blocking occurs when one missing segment stalls all later data in the same ordered stream, so a burst of loss can freeze updates for several round trips. QUIC and multi-channel reliable-UDP designs mitigate it by keeping independent streams separate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Head-of-line blocking",
+        "url": "https://en.wikipedia.org/wiki/Head-of-line_blocking"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — UDP vs TCP",
+        "url": "https://gafferongames.com/post/udp_vs_tcp/"
+      }
+    ]
+  },
+  "ideal-for-lobbies-chat-leaderboards-store": {
+    "description": "Non-gameplay services tolerate TCP's ordering cost because correctness matters more than latency: a duplicated purchase or a lost chat line is worse than a slow one. Running them over TCP or HTTP keeps retries, framing, and backpressure in the kernel and standard libraries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Transmission Control Protocol",
+        "url": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol"
+      }
+    ]
+  },
+  "quic-webtransport": {
+    "description": "QUIC runs over UDP with integrated TLS 1.3, independent streams, and connection migration, and WebTransport exposes it to browsers. It gives web clients low-latency multiplexed transport without the head-of-line blocking of WebSockets over TCP.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RFC 9000 — QUIC: A UDP-Based Multiplexed and Secure Transport",
+        "url": "https://www.rfc-editor.org/rfc/rfc9000"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — WebTransport API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebTransport_API"
+      },
+      { "kind": "docs", "title": "Wikipedia — QUIC", "url": "https://en.wikipedia.org/wiki/QUIC" }
+    ]
+  },
+  "multiplexed-streams-over-udp": {
+    "description": "QUIC carries many independent streams inside one encrypted connection, so loss on one stream does not block the others. Stream IDs and per-stream flow control let a server send reliable chat alongside unreliable game data without opening separate sockets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RFC 9000 — Streams",
+        "url": "https://www.rfc-editor.org/rfc/rfc9000"
+      },
+      { "kind": "docs", "title": "Wikipedia — QUIC", "url": "https://en.wikipedia.org/wiki/QUIC" }
+    ]
+  },
+  "0-rtt-connection-resumption": {
+    "description": "0-RTT lets a client resend early data on a resumed connection before the handshake completes, cutting a round trip on reconnects. The trade-off is replay risk, so early data should be limited to idempotent or explicitly non-critical messages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RFC 9001 — Using TLS to Secure QUIC",
+        "url": "https://www.rfc-editor.org/rfc/rfc9001"
+      },
+      {
+        "kind": "docs",
+        "title": "RFC 8446 — TLS 1.3 (0-RTT data)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8446"
+      }
+    ]
+  },
+  "built-in-tls-encryption": {
+    "description": "QUIC encrypts transport metadata as well as payload by integrating TLS 1.3 into the handshake, so packet numbers and most headers are protected. This removes a separate TLS layer but makes middlebox debugging and packet inspection considerably harder.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RFC 9001 — Using TLS to Secure QUIC",
+        "url": "https://www.rfc-editor.org/rfc/rfc9001"
+      },
+      { "kind": "docs", "title": "Wikipedia — QUIC", "url": "https://en.wikipedia.org/wiki/QUIC" }
+    ]
+  },
+  "browser-compatible-webtransport": {
+    "description": "WebTransport is available in browsers through the WebTransport API, offering datagrams and bidirectional streams to a QUIC server. The server must serve HTTPS with a valid certificate, and support differs by browser, so a WebSocket fallback is often kept.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — WebTransport",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebTransport"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — WebTransport API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebTransport_API"
+      }
+    ]
+  },
+  "web-based-networking": {
+    "description": "Browser clients cannot open raw UDP sockets, so web games choose among WebSockets, WebTransport, and WebRTC data channels. Each constrains server design: WebSockets are TCP-backed, WebTransport needs QUIC and certificates, and WebRTC needs signalling plus STUN or TURN.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — The WebSocket API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — WebRTC API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — WebTransport API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebTransport_API"
+      }
+    ]
+  },
+  "socket-io-fallbacks-rooms": {
+    "description": "Socket.IO layers an event protocol over WebSocket with polling fallbacks, automatic reconnection, rooms, and acknowledgments. Rooms and namespaces make lobby broadcast easy, but its framing and fallback path add overhead compared with raw WebSockets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Socket.IO — Introduction",
+        "url": "https://socket.io/docs/v4/"
+      },
+      {
+        "kind": "official",
+        "title": "Socket.IO — Rooms",
+        "url": "https://socket.io/docs/v4/rooms/"
+      },
+      {
+        "kind": "official",
+        "title": "Socket.IO — Server API",
+        "url": "https://socket.io/docs/v4/server-api/"
+      }
+    ]
+  },
+  "webrtc-datachannels-p2p-mesh": {
+    "description": "WebRTC data channels provide peer-to-peer, optionally unreliable and unordered delivery over SCTP, with DTLS encryption built in. They suit voice, co-op, and small meshes, but peer discovery needs a signalling server and NAT traversal often requires STUN and TURN relays.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — RTCDataChannel",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — WebRTC API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — WebRTC",
+        "url": "https://en.wikipedia.org/wiki/WebRTC"
+      }
+    ]
+  },
+  "rudp-libraries": {
+    "description": "Instead of writing acknowledgment, sequencing, and congestion logic from scratch, teams adopt a reliable-UDP library and use its channel abstractions. Choosing one depends on language, licence, and how much control you need over packet layout and congestion behaviour.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Reliable Ordered Messages",
+        "url": "https://gafferongames.com/post/reliable_ordered_messages/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Reliable User Datagram Protocol",
+        "url": "https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol"
+      }
+    ]
+  },
+  "enet-lightweight-reliable-udp-c-library": {
+    "description": "ENet is a small C library that adds optional reliable and sequenced channels on top of UDP, handling peers, hosts, and packet fragmentation. It is popular in indie and C++ projects because it is simple to embed, though it lacks modern congestion control.",
+    "resources": [
+      { "kind": "official", "title": "ENet — Documentation", "url": "https://enet.bespin.org/" },
+      {
+        "kind": "docs",
+        "title": "ENet — Tutorial",
+        "url": "https://enet.bespin.org/usergroup0.html"
+      },
+      { "kind": "docs", "title": "GitHub — ENet", "url": "https://github.com/lsalzman/enet" }
+    ]
+  },
+  "steamnetworkingsockets-valve-open-source": {
+    "description": "Valve's GameNetworkingSockets is an open-source reliable-UDP implementation used by Steam, offering lanes, per-message reliability flags, and optional relay through the Steam Datagram Relay network. Lanes let a server keep unreliable state traffic independent from reliable events.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub — GameNetworkingSockets",
+        "url": "https://github.com/ValveSoftware/GameNetworkingSockets"
+      },
+      {
+        "kind": "official",
+        "title": "Steamworks — Steam Networking",
+        "url": "https://partner.steamgames.com/doc/features/multiplayer/networking"
+      },
+      {
+        "kind": "official",
+        "title": "Steamworks — Steam Datagram Relay",
+        "url": "https://partner.steamgames.com/doc/features/multiplayer/steamdatagramrelay"
+      }
+    ]
+  },
+  "raknet-slikenet-classic-mmos": {
+    "description": "RakNet pioneered practical reliable UDP for MMOs and shooters, with reliability layers, object replication, and NAT punchthrough, and SLikeNet continues the codebase. Its design is dated next to modern libraries, but reading it teaches classic replication patterns.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub — SLikeNet",
+        "url": "https://github.com/SLikeNet/slikenet"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — RakNet",
+        "url": "https://en.wikipedia.org/wiki/RakNet"
+      }
+    ]
+  },
+  "litenetlib-c-unity-standard": {
+    "description": "LiteNetLib is a C# reliable-UDP library widely used with Unity, offering delivery methods from unreliable to reliable-ordered plus built-in connection handling. It is lightweight and MIT licensed, though serialization and interest management stay in your code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub — LiteNetLib",
+        "url": "https://github.com/RevenantX/LiteNetLib"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub — LiteNetLib Wiki",
+        "url": "https://github.com/RevenantX/LiteNetLib/wiki"
+      }
+    ]
+  },
+  "binary-serialization-packing": {
+    "description": "Binary serialization writes fields at fixed offsets instead of as text, cutting payloads from hundreds of bytes to tens. Explicit endianness, bit-packed flags, and quantised floats keep packets small, but schema changes need versioning so old clients do not misparse new fields.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Serialization",
+        "url": "https://en.wikipedia.org/wiki/Serialization"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Serialization Strategies",
+        "url": "https://gafferongames.com/post/serialization_strategies/"
+      }
+    ]
+  },
+  "flatbuffers-zero-copy-serialization": {
+    "description": "FlatBuffers stores data in a flat buffer that can be read in place without parsing or allocation, which helps large tables and zero-copy access. The trade-off is a schema compiler step and larger buffers than hand-packed structs for small, hot messages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "FlatBuffers — Documentation",
+        "url": "https://flatbuffers.dev/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub — FlatBuffers",
+        "url": "https://github.com/google/flatbuffers"
+      },
+      {
+        "kind": "docs",
+        "title": "FlatBuffers — Using the Schema Compiler",
+        "url": "https://flatbuffers.dev/flatbuffers_guide_using_schema_compiler.html"
+      }
+    ]
+  },
+  "protocol-buffers-protobuf-for-microservices": {
+    "description": "Protocol Buffers define messages in a schema and encode them compactly by field number, giving forward and backward compatibility as fields are added. Encoding still allocates and copies, so it fits service APIs and persistence better than per-tick gameplay packets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Protocol Buffers — Overview",
+        "url": "https://protobuf.dev/overview/"
+      },
+      {
+        "kind": "official",
+        "title": "Protocol Buffers — Language Guide (proto3)",
+        "url": "https://protobuf.dev/programming-guides/proto3/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Protocol Buffers",
+        "url": "https://en.wikipedia.org/wiki/Protocol_Buffers"
+      }
+    ]
+  },
+  "delta-compression-replicate-only-diffs": {
+    "description": "Delta compression sends only the fields that changed since the last acknowledged snapshot, often with per-field dirty flags and a baseline reference. It cuts bandwidth sharply for mostly static worlds, but the client must hold the exact baseline or request a full snapshot.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Delta encoding",
+        "url": "https://en.wikipedia.org/wiki/Delta_encoding"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Networked Physics",
+        "url": "https://gafferongames.com/post/networked_physics_2004/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Delta Compression",
+        "url": "https://developer.valvesoftware.com/wiki/Delta_compression"
+      }
+    ]
+  }
+}

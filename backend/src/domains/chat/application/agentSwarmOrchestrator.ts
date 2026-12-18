@@ -445,7 +445,7 @@ function isVoiceRequest(payload: ChatRequest, requestedTier?: "full" | "voice"):
 
 export function explicitlyPrefersUnifiedTools(message: string): boolean {
   return (
-    /\b(?:todowrite|invoke_subagent|run_workflow|send_message|manage_subagents|load_ui_schema)\b/i.test(
+    /\b(?:todowrite|invoke_subagent|run_workflow|send_message|manage_subagents|load_ui_schema|lookup_roadmap_node|lookup_benchmark_data)\b/i.test(
       message
     ) || /\b(?:not|avoid|skip|without|instead\s+of)\s+(?:the\s+)?legacy\s+swarm\b/i.test(message)
   );

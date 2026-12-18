@@ -1,0 +1,2057 @@
+{
+  "vcs-concepts-architecture": {
+    "description": "Version control systems record snapshots of source code over time so teams can inspect history, compare revisions, and recover from mistakes safely. Understanding how Git stores content-addressed snapshots rather than file deltas explains why branching, merging, and history verification are fast and reliable.",
+    "resources": [
+      {
+        "title": "Pro Git Book",
+        "url": "https://git-scm.com/book/en/v2",
+        "kind": "official"
+      },
+      {
+        "title": "Version Control Overview",
+        "url": "https://en.wikipedia.org/wiki/Version_control",
+        "kind": "article"
+      }
+    ]
+  },
+  "vcs-vs-dvcs": {
+    "description": "Centralized version control stores the complete commit history on a single server, whereas distributed version control gives every developer a full local copy of the repository. Distributed systems allow offline commits, fast local branching, and flexible collaboration topologies without a single point of failure.",
+    "resources": [
+      {
+        "title": "Pro Git Book",
+        "url": "https://git-scm.com/book/en/v2",
+        "kind": "official"
+      },
+      {
+        "title": "Version Control Overview",
+        "url": "https://en.wikipedia.org/wiki/Version_control",
+        "kind": "article"
+      }
+    ]
+  },
+  "centralized-vcs-svn-perforce-cvs": {
+    "description": "Centralized systems such as Subversion (SVN), Perforce, and CVS keep one authoritative repository on a central server while clients check out working copies of a single revision. They simplify access control and large binary locking, but committing, viewing history, or branching generally requires network connectivity to the server.",
+    "resources": [
+      {
+        "title": "Version Control Overview",
+        "url": "https://en.wikipedia.org/wiki/Version_control",
+        "kind": "article"
+      }
+    ]
+  },
+  "distributed-vcs-git-mercurial": {
+    "description": "Distributed systems like Git and Mercurial clone the entire commit graph and object database to each developer's workstation. Commits, diffs, log searches, and branch switches run locally at disk speed, and developers synchronize changes with peers or hosting platforms by pushing and fetching.",
+    "resources": [
+      {
+        "title": "Pro Git Book",
+        "url": "https://git-scm.com/book/en/v2",
+        "kind": "official"
+      },
+      {
+        "title": "Mercurial SCM",
+        "url": "https://www.mercurial-scm.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "cryptographic-hashing-sha-1-sha-256": {
+    "description": "Git identifies every blob, tree, commit, and annotated tag by hashing its header and content with SHA-1 (or SHA-256 in newer object-format repositories). Because any change to file contents, timestamps, or parent references alters the resulting digest, repository history is tamper-evident and content-addressable.",
+    "resources": [
+      {
+        "title": "Git Internals: Git Objects",
+        "url": "https://git-scm.com/book/en/v2/Git-Internals-Git-Objects",
+        "kind": "official"
+      }
+    ]
+  },
+  "snapshots-vs-file-diffs-architecture": {
+    "description": "Unlike older systems that store each revision as a chain of line-by-line patches applied to base files, Git models every commit as a full snapshot of the project tree. Unchanged files simply reference the existing content-addressed blob hash, keeping storage compact while making branch checkouts instantaneous.",
+    "resources": [
+      {
+        "title": "Pro Git Book",
+        "url": "https://git-scm.com/book/en/v2",
+        "kind": "official"
+      },
+      {
+        "title": "Git Internals: Git Objects",
+        "url": "https://git-scm.com/book/en/v2/Git-Internals-Git-Objects",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-internal-object-model": {
+    "description": "Inside .git/objects, Git stores its entire repository state using four immutable object types: blobs, trees, commits, and annotated tags. Each object is compressed with zlib and indexed by its cryptographic hash, forming a directed acyclic graph of project history.",
+    "resources": [
+      {
+        "title": "Git Internals: Git Objects",
+        "url": "https://git-scm.com/book/en/v2/Git-Internals-Git-Objects",
+        "kind": "official"
+      },
+      {
+        "title": "Git Internals Overview",
+        "url": "https://www.geeksforgeeks.org/git/git-internals/",
+        "kind": "article"
+      }
+    ]
+  },
+  "blobs-raw-file-contents": {
+    "description": "A Git blob object stores only the raw byte contents of a file along with its type and byte length header, without recording the filename or directory path. Two identical files anywhere in the repository or across commits share a single blob hash automatically.",
+    "resources": [
+      {
+        "title": "Git Internals: Git Objects",
+        "url": "https://git-scm.com/book/en/v2/Git-Internals-Git-Objects",
+        "kind": "official"
+      }
+    ]
+  },
+  "trees-directory-structures-file-names": {
+    "description": "A Git tree object represents a directory snapshot, mapping each entry's file mode, object type, filename, and hash to either a blob or a nested subtree. By composing trees recursively, Git captures the exact directory hierarchy and executable permissions of a project at a given commit.",
+    "resources": [
+      {
+        "title": "Git Internals: Git Objects",
+        "url": "https://git-scm.com/book/en/v2/Git-Internals-Git-Objects",
+        "kind": "official"
+      }
+    ]
+  },
+  "commits-snapshots-author-parent-hash": {
+    "description": "A commit object ties a root tree hash to its parent commit hashes, author and committer metadata, timestamps, and commit message. Linking commits through parent hashes creates an immutable directed acyclic graph where merge commits record two or more parents.",
+    "resources": [
+      {
+        "title": "Git Internals: Git Objects",
+        "url": "https://git-scm.com/book/en/v2/Git-Internals-Git-Objects",
+        "kind": "official"
+      },
+      {
+        "title": "Git Internals Overview",
+        "url": "https://www.geeksforgeeks.org/git/git-internals/",
+        "kind": "article"
+      }
+    ]
+  },
+  "annotated-vs-lightweight-tags": {
+    "description": "A lightweight tag is simply a named pointer stored in .git/refs/tags/ pointing directly to a commit hash, useful for temporary local bookmarks. An annotated tag creates a full Git object containing the tagger's identity, date, message, and optional cryptographic signature, making it the standard choice for software releases.",
+    "resources": [
+      {
+        "title": "Git Basics: Tagging",
+        "url": "https://git-scm.com/book/en/v2/Git-Basics-Tagging",
+        "kind": "official"
+      }
+    ]
+  },
+  "the-three-trees-state-machine": {
+    "description": "Git manages changes across three distinct trees: HEAD (the last committed snapshot), the Index (the staging area for the next commit), and the Working Directory (your editable files on disk). Understanding how commands move data between these three trees eliminates guesswork when staging, resetting, or restoring files.",
+    "resources": [
+      {
+        "title": "Learn Git",
+        "url": "https://git-scm.com/learn",
+        "kind": "official"
+      }
+    ]
+  },
+  "the-three-areas": {
+    "description": "Every local Git repository separates your active edits in the working tree from the curated staging area and the permanent object database in .git. This three-stage design lets you edit multiple files freely while crafting focused, atomic commits from selected changes.",
+    "resources": [
+      {
+        "title": "Learn Git",
+        "url": "https://git-scm.com/learn",
+        "kind": "official"
+      }
+    ]
+  },
+  "working-directory-untracked-modified-files": {
+    "description": "The working directory is the checked-out sandbox of files you open and edit in your editor. Files here can be unmodified relative to the index, modified since the last snapshot, or untracked because Git has never been told to include them in version control.",
+    "resources": [
+      {
+        "title": "git-status Documentation",
+        "url": "https://git-scm.com/docs/git-status",
+        "kind": "official"
+      }
+    ]
+  },
+  "staging-area-index-curated-commit-buffer": {
+    "description": "The staging area, stored as the binary .git/index file, holds the exact snapshot of files and hunks queued for your next commit. Curating the index lets you split unrelated edits in the same workspace into clean, reviewable commits.",
+    "resources": [
+      {
+        "title": "git-add Documentation",
+        "url": "https://git-scm.com/docs/git-add",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-repository-head-committed-snapshots": {
+    "description": "The .git repository directory stores all committed snapshots, branch pointers, tags, and configuration, while HEAD is a symbolic reference pointing to the active branch tip or commit. Each new commit advances the branch referenced by HEAD and records the previous HEAD as its parent.",
+    "resources": [
+      {
+        "title": "git-commit Documentation",
+        "url": "https://git-scm.com/docs/git-commit",
+        "kind": "official"
+      }
+    ]
+  },
+  "the-git-stash-temporary-wip-shelf": {
+    "description": "Git stash saves uncommitted modifications from your working tree and index onto a local stack of temporary stash entries, leaving a clean workspace. It lets you switch branches or pull urgent updates without creating half-finished commits.",
+    "resources": [
+      {
+        "title": "git-stash Documentation",
+        "url": "https://git-scm.com/docs/git-stash",
+        "kind": "official"
+      },
+      {
+        "title": "Stashing and Cleaning",
+        "url": "https://git-scm.com/book/en/v2/Git-Tools-Stashing-and-Cleaning",
+        "kind": "official"
+      }
+    ]
+  },
+  "file-lifecycle": {
+    "description": "Every file in a Git workspace moves through four states: untracked, unmodified, modified, and staged. Commands like git add, git commit, git restore, and git rm transition files predictably around this cycle.",
+    "resources": [
+      {
+        "title": "git-status Documentation",
+        "url": "https://git-scm.com/docs/git-status",
+        "kind": "official"
+      }
+    ]
+  },
+  "untracked-staged-git-add": {
+    "description": "Newly created files start as untracked until you run git add, which hashes their contents into the object database and registers them in the index. Once staged, Git tracks the file and includes it in the next commit snapshot.",
+    "resources": [
+      {
+        "title": "git-add Documentation",
+        "url": "https://git-scm.com/docs/git-add",
+        "kind": "official"
+      }
+    ]
+  },
+  "staged-committed-git-commit": {
+    "description": "Running git commit writes the current index into a permanent tree and commit object, advancing the active branch pointer. After committing, staged files return to the unmodified state until edited again.",
+    "resources": [
+      {
+        "title": "git-commit Documentation",
+        "url": "https://git-scm.com/docs/git-commit",
+        "kind": "official"
+      }
+    ]
+  },
+  "modified-staged-git-add-p-u": {
+    "description": "Editing a tracked file marks it as modified in the working tree without altering the index. Running git add -u stages all tracked modifications and deletions, while git add -p walks through individual diff hunks so you can stage only the lines that belong together.",
+    "resources": [
+      {
+        "title": "git-add Documentation",
+        "url": "https://git-scm.com/docs/git-add",
+        "kind": "official"
+      }
+    ]
+  },
+  "committed-modified-editing-tracked-files": {
+    "description": "Whenever you save changes to a file that already exists in HEAD, Git detects the content difference between the working tree and the index and marks the file as modified. Those edits remain local and unstaged until you explicitly stage or discard them.",
+    "resources": [
+      {
+        "title": "git-diff Documentation",
+        "url": "https://git-scm.com/docs/git-diff",
+        "kind": "official"
+      }
+    ]
+  },
+  "repository-setup-configuration": {
+    "description": "Proper repository setup establishes ignore patterns, line-ending normalization, author identity, and secure authentication before you write your first commit. Configuring these defaults globally and per repository prevents credential leaks and noisy cross-platform diffs.",
+    "resources": [
+      {
+        "title": "git-config Documentation",
+        "url": "https://git-scm.com/docs/git-config",
+        "kind": "official"
+      }
+    ]
+  },
+  "init-ignore": {
+    "description": "Starting a project cleanly means initializing or cloning the repository and immediately defining .gitignore and .gitattributes rules. Excluding build outputs, dependency folders, and secret env files from day one keeps the object database lean and secure.",
+    "resources": [
+      {
+        "title": "git-init Documentation",
+        "url": "https://git-scm.com/docs/git-init",
+        "kind": "official"
+      },
+      {
+        "title": "gitignore Documentation",
+        "url": "https://git-scm.com/docs/gitignore",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-init-initialize-local-repository": {
+    "description": "Running git init creates a new .git directory containing the object store, refs, hooks templates, and config inside the target folder. You can pass -b main (or configure init.defaultBranch) to set the initial branch name immediately.",
+    "resources": [
+      {
+        "title": "git-init Documentation",
+        "url": "https://git-scm.com/docs/git-init",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-clone-repo-url-clone-remote-repository": {
+    "description": "git clone copies a remote repository's commit history, sets up the origin remote, and checks out the default branch into a new local directory. Options like --depth 1 create shallow clones for faster CI runs, while --recurse-submodules initializes nested submodule repositories automatically.",
+    "resources": [
+      {
+        "title": "git-clone Documentation",
+        "url": "https://git-scm.com/docs/git-clone",
+        "kind": "official"
+      }
+    ]
+  },
+  "gitignore-rules-and-patterns": {
+    "description": "A .gitignore file lists glob patterns for build artifacts, caches, logs, and local secrets that Git should leave untracked. Because ignore rules only affect untracked paths, any file already committed must be removed from the index with git rm --cached before the pattern takes effect.",
+    "resources": [
+      {
+        "title": "gitignore Documentation",
+        "url": "https://git-scm.com/docs/gitignore",
+        "kind": "official"
+      }
+    ]
+  },
+  "gitattributes-line-endings-crlf-vs-lf": {
+    "description": "A .gitattributes file assigns path-level attributes such as text=auto, eol=lf, binary diff handling, or custom merge drivers inside the repository. Committing explicit line-ending rules ensures Windows, macOS, and Linux contributors normalize CRLF and LF consistently without spurious whole-file diffs.",
+    "resources": [
+      {
+        "title": "gitattributes Documentation",
+        "url": "https://git-scm.com/docs/gitattributes",
+        "kind": "official"
+      }
+    ]
+  },
+  "configuration-credentials": {
+    "description": "Git reads layered configuration from system, global (~/.gitconfig), and repository-local (.git/config) files, with local settings taking highest precedence. Pairing clean identity settings with SSH keys, credential helpers, and commit signing keeps daily workflows fast and verifiable.",
+    "resources": [
+      {
+        "title": "git-config Documentation",
+        "url": "https://git-scm.com/docs/git-config",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-config-global-user-name-email": {
+    "description": "Setting user.name and user.email with git config --global attaches your identity to every commit object you create. You can override these values locally per repository or use includeIf directives in ~/.gitconfig to switch automatically between work and personal emails.",
+    "resources": [
+      {
+        "title": "git-config Documentation",
+        "url": "https://git-scm.com/docs/git-config",
+        "kind": "official"
+      }
+    ]
+  },
+  "ssh-keys-vs-personal-access-tokens-pat": {
+    "description": "SSH keys authenticate Git operations over the SSH protocol using an asymmetric key pair stored locally and a public key registered on GitHub, avoiding repeated password prompts. Personal Access Tokens (PATs) authenticate HTTPS remotes and API requests with fine-grained repository scopes and expiration dates.",
+    "resources": [
+      {
+        "title": "Managing Remote Repositories",
+        "url": "https://docs.github.com/en/get-started/git-basics/managing-remote-repositories",
+        "kind": "official"
+      }
+    ]
+  },
+  "gpg-ssh-commit-signing-for-verified-badges": {
+    "description": "Signing commits and tags with a GPG or SSH key proves cryptographically that changes came from the holder of the registered private key rather than a spoofed git config email. Enabling commit.gpgsign true displays a Verified badge on GitHub and satisfies high-security branch rulesets.",
+    "resources": [
+      {
+        "title": "Signing Commits on GitHub",
+        "url": "https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits",
+        "kind": "official"
+      }
+    ]
+  },
+  "productive-shell-aliases-st-co-br": {
+    "description": "Git aliases configured under [alias] in ~/.gitconfig let you shorten frequent commands like status (st), checkout or switch (co), branch (br), and formatted graph logs. Prefixing an alias value with an exclamation mark even runs arbitrary shell pipelines directly from git.",
+    "resources": [
+      {
+        "title": "git-config Documentation",
+        "url": "https://git-scm.com/docs/git-config",
+        "kind": "official"
+      }
+    ]
+  },
+  "daily-snapshot-workflow": {
+    "description": "The core daily Git loop inspects working tree state, reviews diffs, stages cohesive changes, and records descriptive commits. Repeating this tight feedback cycle keeps work incremental, auditable, and easy to bisect or revert later.",
+    "resources": [
+      {
+        "title": "Learn Git",
+        "url": "https://git-scm.com/learn",
+        "kind": "official"
+      }
+    ]
+  },
+  "staging-diffing": {
+    "description": "Combining git status, git diff, and selective git add commands lets you verify every line before it enters history. Catching accidental debug prints or unrelated edits during staging produces cleaner pull requests and fewer follow-up fixups.",
+    "resources": [
+      {
+        "title": "git-diff Documentation",
+        "url": "https://git-scm.com/docs/git-diff",
+        "kind": "official"
+      },
+      {
+        "title": "git-add Documentation",
+        "url": "https://git-scm.com/docs/git-add",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-status-inspect-repository-state": {
+    "description": "git status summarizes your current branch, upstream ahead/behind counts, staged changes, unstaged modifications, and untracked files. Passing -s prints a compact two-column status view, while --porcelain emits stable machine-readable output for scripts.",
+    "resources": [
+      {
+        "title": "git-status Documentation",
+        "url": "https://git-scm.com/docs/git-status",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-add-file-git-add": {
+    "description": "Running git add <file> stages specific paths into the index, whereas git add . stages all new, modified, and deleted files within the current directory tree. Staging explicit paths instead of blindly adding everything avoids sweeping temporary or unintended files into commits.",
+    "resources": [
+      {
+        "title": "git-add Documentation",
+        "url": "https://git-scm.com/docs/git-add",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-add-p-interactive-patch-staging": {
+    "description": "git add -p steps through every changed hunk in your working tree and prompts whether to stage, skip, split, or manually edit it. Interactive patch staging lets you separate a bug fix from an incidental refactor even when both edits live in the same file.",
+    "resources": [
+      {
+        "title": "git-add Documentation",
+        "url": "https://git-scm.com/docs/git-add",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-diff-working-directory-vs-index": {
+    "description": "Running plain git diff compares your working tree against the staging area, showing line-level edits that have not yet been staged. You can narrow output to specific paths, add --stat for a file summary, or pass --word-diff for prose changes.",
+    "resources": [
+      {
+        "title": "git-diff Documentation",
+        "url": "https://git-scm.com/docs/git-diff",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-diff-staged-cached": {
+    "description": "git diff --staged (synonymous with git diff --cached) compares the staging area against HEAD, displaying the exact patch that the next git commit will record. Reviewing the staged diff right before committing is a reliable last check against stray edits.",
+    "resources": [
+      {
+        "title": "git-diff Documentation",
+        "url": "https://git-scm.com/docs/git-diff",
+        "kind": "official"
+      }
+    ]
+  },
+  "commits-log-history": {
+    "description": "Recording well-scoped commits with clear messages turns your Git log into durable architectural documentation. Learning to query and visualize commit history with git log and git show helps you trace why code exists before modifying it.",
+    "resources": [
+      {
+        "title": "git-log Documentation",
+        "url": "https://git-scm.com/docs/git-log",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-commit-m-message": {
+    "description": "git commit -m '<message>' snapshots the staging area immediately using an inline subject line, while omitting -m opens your configured editor for multi-line explanations. Good commit messages keep the summary concise in imperative mood and explain the why behind non-obvious changes.",
+    "resources": [
+      {
+        "title": "git-commit Documentation",
+        "url": "https://git-scm.com/docs/git-commit",
+        "kind": "official"
+      }
+    ]
+  },
+  "conventional-commits-feat-fix-refactor-docs": {
+    "description": "Conventional Commits is a structured message format prefixed by a type such as feat, fix, refactor, or docs, an optional scope, and a breaking-change marker (! or BREAKING CHANGE footer). Following this convention enables automated changelog generation and semantic version bumps in CI.",
+    "resources": [
+      {
+        "title": "Conventional Commits Specification",
+        "url": "https://www.conventionalcommits.org/en/v1.0.0/",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-log-oneline-graph-decorate-all": {
+    "description": "Combining --oneline, --graph, --decorate, and --all renders a compact ASCII commit graph across all branches and tags in your terminal. It lets you inspect branch divergence, merge commits, and remote-tracking positions at a glance.",
+    "resources": [
+      {
+        "title": "git-log Documentation",
+        "url": "https://git-scm.com/docs/git-log",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-show-commit-hash": {
+    "description": "git show displays the metadata, commit message, and full patch for a given commit hash, tag, or revision expression such as HEAD~2. It can also inspect raw blobs or directory trees, including files at a specific revision via git show <rev>:<path>.",
+    "resources": [
+      {
+        "title": "git-show Documentation",
+        "url": "https://git-scm.com/docs/git-show",
+        "kind": "official"
+      }
+    ]
+  },
+  "navigating-restoring": {
+    "description": "Moving between branches and discarding unwanted local edits are daily operations that historically shared the overloaded git checkout command. Modern Git splits branch navigation and file restoration into dedicated commands so each operation has clear, predictable safety boundaries.",
+    "resources": [
+      {
+        "title": "git-switch Documentation",
+        "url": "https://git-scm.com/docs/git-switch",
+        "kind": "official"
+      },
+      {
+        "title": "Git Documentation: git-reset",
+        "url": "https://git-scm.com/docs/git-reset",
+        "kind": "official"
+      }
+    ]
+  },
+  "modern-git-2-23": {
+    "description": "Git 2.23 introduced git switch and git restore to replace the dual-purpose git checkout command with explicit, single-responsibility tools. Using switch strictly for branches and restore strictly for file contents reduces accidental overwrites of uncommitted work.",
+    "resources": [
+      {
+        "title": "git-switch Documentation",
+        "url": "https://git-scm.com/docs/git-switch",
+        "kind": "official"
+      },
+      {
+        "title": "git-restore Documentation",
+        "url": "https://git-scm.com/docs/git-restore",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-switch-branch-modern-branch-switching": {
+    "description": "git switch <branch> moves HEAD to an existing branch and updates the index and working tree while aborting safely if uncommitted edits would be overwritten. Passing a dash (git switch -) toggles back to the previously active branch.",
+    "resources": [
+      {
+        "title": "git-switch Documentation",
+        "url": "https://git-scm.com/docs/git-switch",
+        "kind": "official"
+      },
+      {
+        "title": "Git Switch Branch Guide",
+        "url": "https://www.geeksforgeeks.org/git/git-switch-branch/",
+        "kind": "article"
+      }
+    ]
+  },
+  "git-switch-c-branch-create-and-switch": {
+    "description": "git switch -c <branch> creates a new branch starting at HEAD (or an optional start commit) and switches to it in one step. Using -C forces creation or reset of an existing branch name to the specified start point.",
+    "resources": [
+      {
+        "title": "git-switch Documentation",
+        "url": "https://git-scm.com/docs/git-switch",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-restore-file-discard-working-modifications": {
+    "description": "git restore <file> overwrites unstaged working tree modifications with the version currently stored in the index. You can also pass --source <commit> to pull a file's contents from any historical commit without changing your active branch.",
+    "resources": [
+      {
+        "title": "git-restore Documentation",
+        "url": "https://git-scm.com/docs/git-restore",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-restore-staged-file-unstage-file": {
+    "description": "git restore --staged <file> removes a file's staged changes from the index back to HEAD while leaving your edits intact in the working directory. It is the modern, self-documenting replacement for git reset HEAD <file>.",
+    "resources": [
+      {
+        "title": "git-restore Documentation",
+        "url": "https://git-scm.com/docs/git-restore",
+        "kind": "official"
+      }
+    ]
+  },
+  "legacy-checkout-commands": {
+    "description": "Before Git 2.23, git checkout handled both switching branches and overwriting working files, so you will still encounter it widely in tutorials, scripts, and CI pipelines. Knowing how its flags and pathspec separators work helps you read older documentation safely.",
+    "resources": [
+      {
+        "title": "git-checkout Documentation",
+        "url": "https://git-scm.com/docs/git-checkout",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-checkout-branch-legacy-branch-navigation": {
+    "description": "git checkout <branch> switches HEAD and the working directory to the named branch, or creates a local tracking branch automatically when a matching remote branch exists. Because checkout can also restore files if a filename matches a branch name, git switch is preferred for clarity.",
+    "resources": [
+      {
+        "title": "git-checkout Documentation",
+        "url": "https://git-scm.com/docs/git-checkout",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-checkout-b-branch": {
+    "description": "git checkout -b <branch> creates a new branch at the current HEAD (or a specified commit) and checks it out immediately. It is functionally identical to git switch -c <branch> and remains ubiquitous in older scripts and team guides.",
+    "resources": [
+      {
+        "title": "git-checkout Documentation",
+        "url": "https://git-scm.com/docs/git-checkout",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-checkout-file": {
+    "description": "git checkout -- <file> discards unstaged edits in the working tree by copying the file back from the index. The double dash (--) disambiguates file paths from branch or tag names so Git never misinterprets a filename as a ref.",
+    "resources": [
+      {
+        "title": "git-checkout Documentation",
+        "url": "https://git-scm.com/docs/git-checkout",
+        "kind": "official"
+      }
+    ]
+  },
+  "understanding-detached-head-state": {
+    "description": "A detached HEAD occurs when HEAD points directly to a specific commit hash or tag rather than a branch reference. You can inspect code or run experiments safely in this state, and if you make commits you want to keep, running git switch -c <new-branch> attaches a branch to them before switching away.",
+    "resources": [
+      {
+        "title": "git-checkout Documentation",
+        "url": "https://git-scm.com/docs/git-checkout",
+        "kind": "official"
+      }
+    ]
+  },
+  "branching-mechanics-workflows": {
+    "description": "Because a Git branch is just a 41-byte file storing a commit hash, creating and switching branches is virtually free. Teams combine this lightweight branching primitive with agreed release workflows to parallelize feature work without destabilizing production.",
+    "resources": [
+      {
+        "title": "Basic Branching and Merging",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+        "kind": "official"
+      }
+    ]
+  },
+  "branch-management": {
+    "description": "Routine branch hygiene involves creating descriptive branches, inspecting which branches are merged or track remotes, renaming stale names, and deleting branches after merge. Keeping branch lists clean makes collaboration and automated deployments easier to reason about.",
+    "resources": [
+      {
+        "title": "git-branch Documentation",
+        "url": "https://git-scm.com/docs/git-branch",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-branch-name-git-branch-d-d": {
+    "description": "git branch <name> creates a new branch pointer at HEAD without switching to it. Deleting a branch with -d succeeds only if its commits are already merged upstream, whereas -D forces deletion even when unmerged commits remain.",
+    "resources": [
+      {
+        "title": "git-branch Documentation",
+        "url": "https://git-scm.com/docs/git-branch",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-branch-a-git-branch-vv": {
+    "description": "git branch -a lists both local branches and cached remote-tracking branches such as remotes/origin/main. Adding -vv displays the latest commit hash, subject, configured upstream branch, and ahead/behind status for each local branch.",
+    "resources": [
+      {
+        "title": "git-branch Documentation",
+        "url": "https://git-scm.com/docs/git-branch",
+        "kind": "official"
+      }
+    ]
+  },
+  "remote-tracking-branches-origin-main": {
+    "description": "Remote-tracking branches like origin/main are read-only local bookmarks recording where each branch stood on a remote the last time you ran git fetch. Linking a local branch to an upstream remote-tracking branch enables bare git pull, git push, and ahead/behind indicators in git status.",
+    "resources": [
+      {
+        "title": "git-branch Documentation",
+        "url": "https://git-scm.com/docs/git-branch",
+        "kind": "official"
+      }
+    ]
+  },
+  "renaming-branches-git-branch-m": {
+    "description": "git branch -m <old> <new> (or git branch -m <new> for the current branch) renames a branch locally while preserving its commit history, upstream config, and reflog. If the branch was already pushed, you then push the new name with -u and delete the old remote branch.",
+    "resources": [
+      {
+        "title": "git-branch Documentation",
+        "url": "https://git-scm.com/docs/git-branch",
+        "kind": "official"
+      }
+    ]
+  },
+  "branching-strategies": {
+    "description": "A branching strategy defines how long feature branches live, how changes are integrated into mainline, and how production releases are cut. Matching the strategy to your deployment cadence avoids long-lived merge conflicts and unnecessary release ceremony.",
+    "resources": [
+      {
+        "title": "Trunk-Based Development",
+        "url": "https://trunkbaseddevelopment.com/",
+        "kind": "docs"
+      },
+      {
+        "title": "GitHub Flow Guide",
+        "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+        "kind": "official"
+      }
+    ]
+  },
+  "trunk-based-development-short-lived-feature-branches": {
+    "description": "Trunk-Based Development keeps everyone integrating small, tested changes into a single main branch daily, either directly or via very short-lived branches backed by automated CI. Feature flags hide incomplete work in production so teams ship continuously without long-running integration branches.",
+    "resources": [
+      {
+        "title": "Trunk-Based Development",
+        "url": "https://trunkbaseddevelopment.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "github-flow-main-branch-pull-requests": {
+    "description": "GitHub Flow centers on a permanently deployable main branch: developers create a descriptive branch for each change, push commits, open a pull request for review and CI checks, and deploy immediately upon merging. Its simplicity fits web services and SaaS teams that release continuously.",
+    "resources": [
+      {
+        "title": "GitHub Flow Documentation",
+        "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+        "kind": "official"
+      },
+      {
+        "title": "GitHub Flow Overview",
+        "url": "https://githubflow.github.io/",
+        "kind": "article"
+      }
+    ]
+  },
+  "git-flow-develop-release-hotfix-branches": {
+    "description": "Git Flow maintains two permanent branches (main for production and develop for integration) alongside supporting feature, release, and hotfix branches. While heavier than GitHub Flow, it suits packaged software, mobile apps, or scheduled enterprise releases that maintain multiple concurrent versions.",
+    "resources": [
+      {
+        "title": "Basic Branching and Merging",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+        "kind": "official"
+      },
+      {
+        "title": "GitHub Flow Comparison",
+        "url": "https://githubflow.github.io/",
+        "kind": "article"
+      }
+    ]
+  },
+  "release-branching-semantic-tags": {
+    "description": "Release branches isolate final stabilization, QA fixes, and version bumps for a specific minor version while active feature development continues on main. Tagging the finalized release commit with a semantic version tag such as v2.4.0 creates an immutable reference for builds and hotfix backports.",
+    "resources": [
+      {
+        "title": "Semantic Versioning 2.0.0",
+        "url": "https://semver.org/",
+        "kind": "official"
+      },
+      {
+        "title": "Git Basics: Tagging",
+        "url": "https://git-scm.com/book/en/v2/Git-Basics-Tagging",
+        "kind": "official"
+      }
+    ]
+  },
+  "merging-strategies": {
+    "description": "Integrating a feature branch back into main can advance the branch pointer directly, create a two-parent merge commit, collapse changes into a single squash commit, or replay commits linearly via rebase. Each strategy trades commit-graph fidelity against log readability.",
+    "resources": [
+      {
+        "title": "git-merge Documentation",
+        "url": "https://git-scm.com/docs/git-merge",
+        "kind": "official"
+      }
+    ]
+  },
+  "fast-forward-vs-3-way": {
+    "description": "When the target branch has no new commits since a feature branch diverged, Git can perform a fast-forward merge by simply moving the branch pointer forward. Once both branches have advanced independently, Git performs a three-way merge comparing both tips against their common ancestor.",
+    "resources": [
+      {
+        "title": "Basic Branching and Merging",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+        "kind": "official"
+      },
+      {
+        "title": "git-merge Documentation",
+        "url": "https://git-scm.com/docs/git-merge",
+        "kind": "official"
+      }
+    ]
+  },
+  "fast-forward-merge-git-merge-ff": {
+    "description": "A fast-forward merge moves the receiving branch pointer directly to the tip of the incoming branch without creating a merge commit, keeping history completely linear. Running git merge --ff-only enforces this behavior and aborts if the branches have diverged.",
+    "resources": [
+      {
+        "title": "git-merge Documentation",
+        "url": "https://git-scm.com/docs/git-merge",
+        "kind": "official"
+      }
+    ]
+  },
+  "no-fast-forward-merge-git-merge-no-ff": {
+    "description": "Passing --no-ff forces Git to record an explicit merge commit even when a fast-forward is possible. This preserves the historical grouping of a feature branch in the commit graph and makes reverting an entire feature as a single unit straightforward.",
+    "resources": [
+      {
+        "title": "git-merge Documentation",
+        "url": "https://git-scm.com/docs/git-merge",
+        "kind": "official"
+      }
+    ]
+  },
+  "3-way-merge-commit-common-ancestor-resolution": {
+    "description": "When two branches diverge, Git locates their shared merge base (common ancestor) and reconciles diffs from both branch tips against that base. If changes touch disjoint regions, Git creates a two-parent merge commit automatically; overlapping edits pause for manual conflict resolution.",
+    "resources": [
+      {
+        "title": "Basic Branching and Merging",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+        "kind": "official"
+      }
+    ]
+  },
+  "squash-merging-git-merge-squash": {
+    "description": "git merge --squash combines all changes from a feature branch into your staging area without creating a merge commit or linking the second parent. Committing afterward produces one clean commit on main representing the entire pull request, hiding noisy intermediate WIP commits.",
+    "resources": [
+      {
+        "title": "git-merge Documentation",
+        "url": "https://git-scm.com/docs/git-merge",
+        "kind": "official"
+      }
+    ]
+  },
+  "rebasing-vs-merging": {
+    "description": "Merging preserves exact historical branching topology with merge commits, whereas rebasing replays your branch's commits onto a new base commit to produce a straight-line history. Teams decide between them based on whether auditability of original branch points or a clean linear log matters more.",
+    "resources": [
+      {
+        "title": "Pro Git: Git Branching - Rebasing",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Rebasing",
+        "kind": "docs"
+      }
+    ]
+  },
+  "git-rebase-base-branch-replay-commits": {
+    "description": "Running git rebase <base-branch> takes every commit unique to your current branch and applies them sequentially on top of the latest tip of the base branch. Because each replayed commit gets a new parent hash and timestamp, its SHA-1 identifier changes.",
+    "resources": [
+      {
+        "title": "Pro Git: Git Branching - Rebasing",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Rebasing",
+        "kind": "docs"
+      }
+    ]
+  },
+  "linear-history-advantages": {
+    "description": "A linear commit history eliminates tangled merge bubbles so git log reads as a straightforward chronological sequence of self-contained changes. It also simplifies git bisect runs and makes single-commit reverts cleaner without needing mainline parent flags.",
+    "resources": [
+      {
+        "title": "Git Tools: Rewriting History",
+        "url": "https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History",
+        "kind": "official"
+      }
+    ]
+  },
+  "golden-rule-never-rebase-public-shared-branches": {
+    "description": "Never rebase commits that have already been pushed to a shared branch other teammates base work on, because rewriting commit hashes forces everyone else to reconcile diverged histories. Reserve rebasing for local or personal feature branches before they are merged into main.",
+    "resources": [
+      {
+        "title": "Git Tools: Rewriting History",
+        "url": "https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History",
+        "kind": "official"
+      }
+    ]
+  },
+  "merge-vs-rebase-trade-offs-and-team-agreements": {
+    "description": "A common team convention is to rebase local feature branches onto main during development to stay current, then integrate via squash-merge or --no-ff pull requests on GitHub. Documenting one policy and enforcing it in repository settings prevents accidental force-pushes and inconsistent logs.",
+    "resources": [
+      {
+        "title": "git-rebase Documentation",
+        "url": "https://git-scm.com/docs/git-rebase",
+        "kind": "official"
+      },
+      {
+        "title": "git-merge Documentation",
+        "url": "https://git-scm.com/docs/git-merge",
+        "kind": "official"
+      }
+    ]
+  },
+  "conflict-resolution": {
+    "description": "Merge conflicts happen whenever two branches modify the same lines of a file or one branch deletes a file that another modifies. Rather than guessing, Git pauses the operation, marks the conflicting hunks, and waits for you to choose the intended result and stage the resolved files.",
+    "resources": [
+      {
+        "title": "Basic Branching and Merging",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+        "kind": "official"
+      }
+    ]
+  },
+  "resolving-conflicts": {
+    "description": "Resolving a conflict involves inspecting each unmerged file listed by git status, editing the file to combine or select the right logic, removing all conflict markers, and staging the file with git add. Once every conflict is staged, you finalize the operation with git commit or git rebase --continue.",
+    "resources": [
+      {
+        "title": "Basic Branching and Merging",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+        "kind": "official"
+      }
+    ]
+  },
+  "conflict-markers": {
+    "description": "Git delimits conflicting sections in a file with <<<<<<< HEAD (your current branch), ======= (the separator), and >>>>>>> <branch> (the incoming change). Every marker line must be deleted as you reconcile the two sides before staging the file.",
+    "resources": [
+      {
+        "title": "git-mergetool Documentation",
+        "url": "https://git-scm.com/docs/git-mergetool",
+        "kind": "official"
+      }
+    ]
+  },
+  "resolving-conflicts-in-vs-code-ide": {
+    "description": "Modern editors such as VS Code detect Git conflict markers automatically and render a three-way merge editor showing Current, Incoming, Base, and Result panes side by side. Interactive actions let you accept either side, combine both, and verify syntax highlighting before staging.",
+    "resources": [
+      {
+        "title": "git-mergetool Documentation",
+        "url": "https://git-scm.com/docs/git-mergetool",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-merge-abort-git-rebase-abort": {
+    "description": "If a merge or rebase turns out messier than expected, git merge --abort or git rebase --abort immediately cancels the in-progress operation and restores your working tree and HEAD to their pre-operation state. Having an instant escape hatch makes resolving complex conflicts stress-free.",
+    "resources": [
+      {
+        "title": "git-rebase Documentation",
+        "url": "https://git-scm.com/docs/git-rebase",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-mergetool-integration": {
+    "description": "Running git mergetool launches an external graphical or terminal three-way diff utility such as Meld, KDiff3, VS Code, or vimdiff for each conflicted file. Configuring merge.tool and mergetool.keepBackup false streamlines multi-file conflict resolution from the command line.",
+    "resources": [
+      {
+        "title": "git-mergetool Documentation",
+        "url": "https://git-scm.com/docs/git-mergetool",
+        "kind": "official"
+      }
+    ]
+  },
+  "advanced-resolution-tools": {
+    "description": "For long-running branches or repeated rebases, Git offers power tools that remember prior resolutions, display the common ancestor inline, or resolve entire files in favor of one side. Combining rerere with diff3 markers cuts repetitive conflict work sharply.",
+    "resources": [
+      {
+        "title": "git-rerere Documentation",
+        "url": "https://git-scm.com/docs/git-rerere",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-rerere-reuse-recorded-resolution": {
+    "description": "Enabling rerere.enabled true tells Git to record how you resolve each conflicted hunk and automatically reapply that exact resolution whenever the same conflict recurs. It is especially valuable when repeatedly rebasing a topic branch or maintaining long-lived release branches.",
+    "resources": [
+      {
+        "title": "git-rerere Documentation",
+        "url": "https://git-scm.com/docs/git-rerere",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-checkout-ours-theirs": {
+    "description": "During a conflict, git checkout --ours <file> (or git restore --ours) keeps the version from the current branch while --theirs takes the incoming branch's version wholesale. Note that during a rebase, ours refers to the upstream base branch being rebased onto, while theirs refers to your replayed commit.",
+    "resources": [
+      {
+        "title": "git-restore Documentation",
+        "url": "https://git-scm.com/docs/git-restore",
+        "kind": "official"
+      }
+    ]
+  },
+  "diff3-conflict-style-merge-conflictstyle-diff3": {
+    "description": "Setting merge.conflictStyle to diff3 (or zdiff3) adds a middle ||||||| base section between conflict markers showing what the code looked like at the common ancestor. Seeing the original baseline alongside both modified versions makes it immediately obvious what each branch intended to change.",
+    "resources": [
+      {
+        "title": "git-restore Documentation",
+        "url": "https://git-scm.com/docs/git-restore",
+        "kind": "official"
+      },
+      {
+        "title": "git-rerere Documentation",
+        "url": "https://git-scm.com/docs/git-rerere",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-rebase-continue-after-conflict-resolution": {
+    "description": "When git rebase pauses on a conflicted commit, you fix the affected files, mark them resolved with git add, and run git rebase --continue to proceed to the next commit in the sequence. If the conflict resolution leaves a commit empty, Git prompts you to skip it with git rebase --skip.",
+    "resources": [
+      {
+        "title": "git-rebase Documentation",
+        "url": "https://git-scm.com/docs/git-rebase",
+        "kind": "official"
+      }
+    ]
+  },
+  "undoing-uncommitted-changes": {
+    "description": "Uncommitted edits live only in your working tree or index, so deciding whether to discard them permanently or shelve them temporarily is critical before switching tasks. Git provides git restore, git clean, and git stash to handle tracked modifications, untracked clutter, and work-in-progress safely.",
+    "resources": [
+      {
+        "title": "Stashing and Cleaning",
+        "url": "https://git-scm.com/book/en/v2/Git-Tools-Stashing-and-Cleaning",
+        "kind": "official"
+      }
+    ]
+  },
+  "discarding-modifications": {
+    "description": "Discarding local edits permanently removes changes that have never been committed to Git's object database, so they cannot be recovered via the reflog. Always preview with git status, git diff, or dry-run flags before wiping working tree files.",
+    "resources": [
+      {
+        "title": "git-clean Documentation",
+        "url": "https://git-scm.com/docs/git-clean",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-clean-fd-remove-untracked-files-directories": {
+    "description": "git clean -fd deletes untracked files (-f for force) and untracked directories (-d) from your working tree while leaving ignored files untouched unless -x is also passed. Running git clean -nd first performs a dry run listing every path that would be removed.",
+    "resources": [
+      {
+        "title": "git-clean Documentation",
+        "url": "https://git-scm.com/docs/git-clean",
+        "kind": "official"
+      },
+      {
+        "title": "git-clean Manual Page",
+        "url": "https://www.kernel.org/pub/software/scm/git/docs/git-clean.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "git-checkout-legacy-discard-working-changes": {
+    "description": "Running git checkout . resets all unstaged edits in tracked files under the current directory back to the index state. Because it permanently overwrites local modifications across the directory tree, modern workflows favor explicit git restore <path> commands instead.",
+    "resources": [
+      {
+        "title": "git-checkout Documentation",
+        "url": "https://git-scm.com/docs/git-checkout",
+        "kind": "official"
+      }
+    ]
+  },
+  "temporary-shelving-stash": {
+    "description": "Stashing captures your dirty working tree and staging area as a special commit on a local LIFO stack and resets your workspace to HEAD. You can later reapply that stash onto the same branch or a different branch once the interruption is over.",
+    "resources": [
+      {
+        "title": "Stashing and Cleaning",
+        "url": "https://git-scm.com/book/en/v2/Git-Tools-Stashing-and-Cleaning",
+        "kind": "official"
+      },
+      {
+        "title": "git-stash Documentation",
+        "url": "https://git-scm.com/docs/git-stash",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-stash-save-wip-feature": {
+    "description": "Saving a stash with a descriptive label (git stash push -m 'wip feature', or the legacy git stash save 'wip feature') makes it easy to identify entries when you hold multiple stashes. Adding -u also sweeps untracked files into the stash so your workspace is completely clean.",
+    "resources": [
+      {
+        "title": "git-stash Documentation",
+        "url": "https://git-scm.com/docs/git-stash",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-stash-pop-git-stash-apply": {
+    "description": "git stash apply reapplies the top stash (or a specified stash@{n}) onto your working tree while keeping the entry on the stack for reuse. git stash pop applies the entry and removes it from the stack automatically if no merge conflicts occur.",
+    "resources": [
+      {
+        "title": "git-stash Documentation",
+        "url": "https://git-scm.com/docs/git-stash",
+        "kind": "official"
+      },
+      {
+        "title": "Stashing and Cleaning",
+        "url": "https://git-scm.com/book/en/v2/Git-Tools-Stashing-and-Cleaning",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-stash-list-git-stash-show-p": {
+    "description": "git stash list prints every saved entry on the stack with its stash@{n} index, originating branch, and message. Running git stash show -p stash@{n} prints the full diff patch stored inside that entry before you decide whether to apply or discard it.",
+    "resources": [
+      {
+        "title": "git-stash Documentation",
+        "url": "https://git-scm.com/docs/git-stash",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-stash-drop-git-stash-clear": {
+    "description": "git stash drop stash@{n} deletes a single obsolete stash entry from the stack, whereas git stash clear wipes every stored stash at once. Because dropped stashes become unreachable dangling commits, avoid running clear unless you have verified nothing valuable remains.",
+    "resources": [
+      {
+        "title": "git-stash Documentation",
+        "url": "https://git-scm.com/docs/git-stash",
+        "kind": "official"
+      },
+      {
+        "title": "Stashing and Cleaning",
+        "url": "https://git-scm.com/book/en/v2/Git-Tools-Stashing-and-Cleaning",
+        "kind": "official"
+      }
+    ]
+  },
+  "modifying-commits": {
+    "description": "Once work is committed, you can fix local mistakes by amending the latest commit, safely undo published commits by creating inverse revert commits, or copy targeted commits across branches with cherry-pick. Choosing between history-rewriting and history-preserving tools depends on whether commits are already shared.",
+    "resources": [
+      {
+        "title": "Git Tools: Rewriting History",
+        "url": "https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History",
+        "kind": "official"
+      }
+    ]
+  },
+  "amending-safe-undos": {
+    "description": "Amending rewrites your most recent unpushed commit in place, while reverting appends a brand-new commit that negates an earlier change without altering shared history. Knowing when to reach for each keeps public branches safe from force-push disruptions.",
+    "resources": [
+      {
+        "title": "git-revert Documentation",
+        "url": "https://git-scm.com/docs/git-revert.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-commit-amend-update-last-commit-message-files": {
+    "description": "git commit --amend replaces the current HEAD commit with a new commit incorporating any newly staged files and an updated message (or --no-edit to keep the existing message). Because it produces a new commit hash, use it only on commits you have not yet pushed to a shared branch.",
+    "resources": [
+      {
+        "title": "git-commit Documentation",
+        "url": "https://git-scm.com/docs/git-commit",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-revert-commit-hash-safe-public-undo-via-inverse-commit": {
+    "description": "git revert <commit-hash> calculates the exact inverse patch of a past commit and records it as a fresh commit on top of HEAD. Because it preserves existing history instead of rewriting hashes, revert is the safest way to roll back bugs on main or any shared branch.",
+    "resources": [
+      {
+        "title": "git-revert Documentation",
+        "url": "https://git-scm.com/docs/git-revert.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "reverting-merge-commits-git-revert-m-1": {
+    "description": "Because a merge commit has two or more parents, git revert requires the -m <parent-number> flag to specify which parent represents the mainline you want to return to (usually -m 1 for main). Remember that reverting a merge tells Git you rejected those commits, so re-introducing the feature later requires reverting the revert or rebasing.",
+    "resources": [
+      {
+        "title": "git-revert Documentation",
+        "url": "https://git-scm.com/docs/git-revert.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "cherry-picking": {
+    "description": "Cherry-picking copies the diff introduced by one or more specific commits from another branch and applies them as new commits on your current branch. It is useful for porting urgent hotfixes or rescuing individual commits without merging an entire unfinished branch.",
+    "resources": [
+      {
+        "title": "git-cherry-pick Documentation",
+        "url": "https://git-scm.com/docs/git-cherry-pick",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-cherry-pick-commit-hash": {
+    "description": "Running git cherry-pick <commit-hash> applies the exact patch from that commit onto HEAD and creates a new commit preserving the original author and message. Adding -x appends a 'cherry picked from commit' reference line to the message for traceability across release branches.",
+    "resources": [
+      {
+        "title": "git-cherry-pick Documentation",
+        "url": "https://git-scm.com/docs/git-cherry-pick",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-cherry-pick-n-cherry-pick-without-commit": {
+    "description": "Passing -n (--no-commit) applies the cherry-picked changes into your working tree and staging area without creating a commit immediately. This lets you inspect, combine multiple cherry-picks, or tweak the patch before recording a single custom commit.",
+    "resources": [
+      {
+        "title": "git-cherry-pick Documentation",
+        "url": "https://git-scm.com/docs/git-cherry-pick",
+        "kind": "official"
+      }
+    ]
+  },
+  "backporting-bug-fixes-to-release-branches": {
+    "description": "When a critical fix lands on main, maintainers frequently switch to an older release branch (such as release/2.1) and cherry-pick the fix commit to ship a patch release without dragging in new features. Fixing on main first prevents the bug from reappearing in future releases.",
+    "resources": [
+      {
+        "title": "git-cherry-pick Documentation",
+        "url": "https://git-scm.com/docs/git-cherry-pick",
+        "kind": "official"
+      }
+    ]
+  },
+  "resolving-cherry-pick-conflicts": {
+    "description": "If a cherry-picked patch does not apply cleanly because surrounding context differs on the target branch, Git pauses and writes conflict markers into the affected files. After editing and staging the resolved files with git add, run git cherry-pick --continue (or --abort to cancel).",
+    "resources": [
+      {
+        "title": "git-cherry-pick Documentation",
+        "url": "https://git-scm.com/docs/git-cherry-pick",
+        "kind": "official"
+      }
+    ]
+  },
+  "resetting-interactive-rebase": {
+    "description": "git reset rewinds branch pointers and optionally rewrites the index and working tree, while interactive rebase lets you edit, reorder, squash, or split a range of commits. Together they give you full surgical control over local commit history before opening a pull request.",
+    "resources": [
+      {
+        "title": "git-reset Documentation",
+        "url": "https://git-scm.com/docs/git-reset",
+        "kind": "official"
+      },
+      {
+        "title": "Git Tools: Rewriting History",
+        "url": "https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-reset-modes": {
+    "description": "The three primary reset modes\u2014--soft, --mixed, and --hard\u2014control how far the rewind reaches across Git's three trees: HEAD only, HEAD plus the Index, or HEAD, Index, and Working Directory. Choosing the right mode determines whether your edits stay staged, become unstaged, or are erased.",
+    "resources": [
+      {
+        "title": "git-reset Documentation",
+        "url": "https://git-scm.com/docs/git-reset",
+        "kind": "official"
+      },
+      {
+        "title": "Git Documentation: git-restore",
+        "url": "https://git-scm.com/docs/git-restore",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-reset-soft-head-1-keep-index-working-tree": {
+    "description": "git reset --soft HEAD~1 moves the branch pointer back one commit while keeping all changes from that commit staged in the index and untouched in the working directory. It is ideal for collapsing multiple local commits into one or fixing a commit message and adding missed files.",
+    "resources": [
+      {
+        "title": "git-reset Documentation",
+        "url": "https://git-scm.com/docs/git-reset",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-reset-mixed-head-1-default-unstage-keep-files": {
+    "description": "git reset --mixed HEAD~1 (the default mode when no flag is supplied) moves HEAD back one commit and resets the index to match, leaving your file modifications intact in the working directory as unstaged changes. This makes it easy to re-stage work cleanly into separate atomic commits.",
+    "resources": [
+      {
+        "title": "git-reset Documentation",
+        "url": "https://git-scm.com/docs/git-reset",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-reset-hard-head-1-discard-commits-index-files": {
+    "description": "git reset --hard HEAD~1 rewinds HEAD, resets the staging area, and overwrites every tracked file in your working directory to match the target commit. Any uncommitted edits in tracked files are permanently discarded, so verify git status before running it.",
+    "resources": [
+      {
+        "title": "git-reset Documentation",
+        "url": "https://git-scm.com/docs/git-reset",
+        "kind": "official"
+      },
+      {
+        "title": "git-reset Manual Page",
+        "url": "https://www.kernel.org/pub/software/scm/git/docs/git-reset.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "understanding-risks-of-hard-on-unpushed-work": {
+    "description": "While commits orphaned by git reset --hard can usually be recovered from git reflog for weeks, uncommitted working tree edits and untracked changes overwritten by --hard were never stored in Git's object database and are permanently lost. Stashing or making a temporary commit first eliminates that risk.",
+    "resources": [
+      {
+        "title": "git-reset Manual Page",
+        "url": "https://www.kernel.org/pub/software/scm/git/docs/git-reset.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "interactive-rebase": {
+    "description": "Interactive rebase opens a todo script of your branch's commits in an editor so you can polish history before sharing it for code review. You can reorder commits, clean up typos, merge fixups, or pause mid-sequence to split a sprawling change.",
+    "resources": [
+      {
+        "title": "Git Tools: Rewriting History",
+        "url": "https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-rebase-i-head-n-interactive-rebase": {
+    "description": "Running git rebase -i HEAD~N launches an interactive rebase across the last N commits, listing each commit in chronological order with an editable action keyword. Saving and closing the editor executes the plan from top to bottom and stops whenever manual editing or conflict resolution is needed.",
+    "resources": [
+      {
+        "title": "Git Tools: Rewriting History",
+        "url": "https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History",
+        "kind": "official"
+      }
+    ]
+  },
+  "rebase-commands-pick-reword-edit-squash-fixup-drop": {
+    "description": "In an interactive rebase todo list, pick keeps a commit as-is, reword edits only its message, edit pauses to modify its files, squash folds it into the previous commit while combining messages, fixup folds it while discarding its message, and drop deletes the commit entirely.",
+    "resources": [
+      {
+        "title": "git-rebase Documentation",
+        "url": "https://git-scm.com/docs/git-rebase",
+        "kind": "official"
+      }
+    ]
+  },
+  "squashing-wip-commits-before-pull-requests": {
+    "description": "Before requesting review, squashing noisy 'wip', 'fix lint', and 'oops' commits into logical commits with squash or fixup (or git commit --fixup paired with --autosquash) makes the pull request far easier for reviewers to read and bisect later.",
+    "resources": [
+      {
+        "title": "git-rebase Documentation",
+        "url": "https://git-scm.com/docs/git-rebase",
+        "kind": "official"
+      }
+    ]
+  },
+  "splitting-commits-into-smaller-atomic-units": {
+    "description": "To split a large commit during git rebase -i, mark it as edit; when Git pauses at that commit, run git reset HEAD~1 to uncommit its changes into the working tree, then stage and commit logical subsets separately with git add -p before finishing with git rebase --continue.",
+    "resources": [
+      {
+        "title": "git-rebase Documentation",
+        "url": "https://git-scm.com/docs/git-rebase",
+        "kind": "official"
+      }
+    ]
+  },
+  "remotes-synchronization": {
+    "description": "Remotes are named URLs pointing to hosted or peer repositories (conventionally origin for your primary repo and upstream for a forked source). Fetching, pulling, and pushing transfer only missing Git objects and update branch pointers between local and remote repositories.",
+    "resources": [
+      {
+        "title": "git-remote Documentation",
+        "url": "https://git-scm.com/docs/git-remote",
+        "kind": "official"
+      },
+      {
+        "title": "Managing Remote Repositories",
+        "url": "https://docs.github.com/en/get-started/git-basics/managing-remote-repositories",
+        "kind": "official"
+      }
+    ]
+  },
+  "remote-repositories": {
+    "description": "A local repository can track multiple remotes simultaneously\u2014for example, origin for your personal GitHub fork and upstream for the main organization repository. Managing remote URLs cleanly lets you sync upstream changes while pushing feature branches to your fork.",
+    "resources": [
+      {
+        "title": "git-remote Documentation",
+        "url": "https://git-scm.com/docs/git-remote",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-remote-add-origin-url-git-remote-v": {
+    "description": "git remote add origin <url> registers a remote repository nickname in .git/config, and git remote -v lists all configured remotes alongside their fetch and push URLs. Use git remote set-url origin <new-url> whenever switching between HTTPS and SSH endpoints.",
+    "resources": [
+      {
+        "title": "git-remote Documentation",
+        "url": "https://git-scm.com/docs/git-remote",
+        "kind": "official"
+      },
+      {
+        "title": "Managing Remote Repositories",
+        "url": "https://docs.github.com/en/get-started/git-basics/managing-remote-repositories",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-push-u-origin-branch-set-upstream": {
+    "description": "git push -u origin <branch> uploads your local branch commits to the remote and sets origin/<branch> as the upstream tracking branch. Once linked, future git push, git pull, and git status calls automatically know which remote branch to compare against.",
+    "resources": [
+      {
+        "title": "git-push Documentation",
+        "url": "https://git-scm.com/docs/git-push",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-push-force-with-lease-safe-force-push": {
+    "description": "After rebasing a feature branch, git push --force-with-lease overwrites the remote branch only if its tip still matches your local remote-tracking ref. Unlike blind --force, it refuses to push if a teammate pushed new commits since your last fetch, preventing accidental data loss.",
+    "resources": [
+      {
+        "title": "git-push Documentation",
+        "url": "https://git-scm.com/docs/git-push",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-push-origin-delete-branch": {
+    "description": "Running git push origin --delete <branch> removes a merged or obsolete branch reference from the remote server. Cleaning up remote branches after pull requests merge keeps the repository's branch list readable and reduces stale remote-tracking refs.",
+    "resources": [
+      {
+        "title": "git-push Documentation",
+        "url": "https://git-scm.com/docs/git-push",
+        "kind": "official"
+      }
+    ]
+  },
+  "fetching-pulling": {
+    "description": "Synchronizing with a remote repository separates downloading new commits (git fetch) from integrating them into your active branch (git pull). Understanding this distinction lets you inspect incoming team changes safely before merging or rebasing them.",
+    "resources": [
+      {
+        "title": "git-fetch Documentation",
+        "url": "https://git-scm.com/docs/git-fetch",
+        "kind": "official"
+      },
+      {
+        "title": "git-pull Documentation",
+        "url": "https://git-scm.com/docs/git-pull",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-fetch-origin-download-remote-objects": {
+    "description": "git fetch origin downloads new commits, branches, and tags from the remote and updates your local origin/* remote-tracking refs without touching your working directory or local branches. It is completely safe to run at any time to see what teammates have pushed.",
+    "resources": [
+      {
+        "title": "git-fetch Documentation",
+        "url": "https://git-scm.com/docs/git-fetch",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-pull-fetch-merge": {
+    "description": "git pull combines git fetch with an immediate integration step into your current branch\u2014by default performing a fast-forward or three-way merge. Running it on a clean working tree ensures incoming commits do not collide with uncommitted local edits.",
+    "resources": [
+      {
+        "title": "git-pull Documentation",
+        "url": "https://git-scm.com/docs/git-pull",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-pull-rebase-fetch-rebase-onto-local": {
+    "description": "git pull --rebase fetches upstream commits and replays your unpushed local commits on top of the updated remote-tracking branch instead of creating an extra merge commit. Setting pull.rebase true globally keeps feature branches tidy and linear when syncing with origin.",
+    "resources": [
+      {
+        "title": "git-pull Documentation",
+        "url": "https://git-scm.com/docs/git-pull",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-fetch-prune-clean-stale-branches": {
+    "description": "git fetch --prune deletes local remote-tracking refs such as origin/old-feature that no longer exist on the remote repository. Enabling fetch.prune true in your Git config keeps git branch -a synchronized with remote branch deletions automatically.",
+    "resources": [
+      {
+        "title": "git-fetch Documentation",
+        "url": "https://git-scm.com/docs/git-fetch",
+        "kind": "official"
+      }
+    ]
+  },
+  "recovery-history-inspection": {
+    "description": "Git's local reference logs, integrity checks, and history search commands let you recover from botched resets and pinpoint the exact commit that introduced a regression. Mastering these forensic tools turns repository emergencies into routine diagnostics.",
+    "resources": [
+      {
+        "title": "git-reflog Documentation",
+        "url": "https://git-scm.com/docs/git-reflog",
+        "kind": "official"
+      },
+      {
+        "title": "git-bisect Documentation",
+        "url": "https://git-scm.com/docs/git-bisect",
+        "kind": "official"
+      }
+    ]
+  },
+  "the-reflog-safety-net": {
+    "description": "Every time HEAD or a local branch pointer moves\u2014via commit, checkout, reset, merge, or rebase\u2014Git records the previous and new hashes in a local reference log. Because unreachable commits remain in .git/objects until garbage collection expires them, the reflog acts as an undo buffer for almost any local history mistake.",
+    "resources": [
+      {
+        "title": "git-reflog Documentation",
+        "url": "https://git-scm.com/docs/git-reflog",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-reflog-log-of-all-head-references": {
+    "description": "Running git reflog prints a reverse-chronological log of every position HEAD has occupied in your local clone, indexed as HEAD@{0}, HEAD@{1}, and so on. Reflog entries are purely local to your machine and default to a 90-day retention window for reachable refs (30 days for unreachable ones).",
+    "resources": [
+      {
+        "title": "git-reflog Documentation",
+        "url": "https://git-scm.com/docs/git-reflog",
+        "kind": "official"
+      }
+    ]
+  },
+  "recovering-dropped-stashes-deleted-branches": {
+    "description": "If you accidentally delete an unmerged branch with git branch -D, find its former tip commit in git reflog and recreate it with git switch -c <branch> <hash>. For a dropped stash, locate the dangling merge commit via git fsck --unreachable and reapply it with git stash apply <hash>.",
+    "resources": [
+      {
+        "title": "git-reflog Documentation",
+        "url": "https://git-scm.com/docs/git-reflog",
+        "kind": "official"
+      },
+      {
+        "title": "git-fsck Documentation",
+        "url": "https://git-scm.com/docs/git-fsck",
+        "kind": "official"
+      }
+    ]
+  },
+  "undoing-accidental-git-reset-hard-via-reflog": {
+    "description": "When an accidental git reset --hard rewinds your branch too far, run git reflog to find the commit hash HEAD pointed to right before the reset, then run git reset --hard HEAD@{n} (or create a recovery branch at that hash). All committed snapshots return intact immediately.",
+    "resources": [
+      {
+        "title": "git-reflog Documentation",
+        "url": "https://git-scm.com/docs/git-reflog",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-fsck-verify-database-integrity": {
+    "description": "git fsck audits the object database in .git/objects to verify SHA checksums, object connectivity, and reference validity. Passing --unreachable or --lost-found also surfaces dangling commits and blobs that are no longer referenced by any branch or tag.",
+    "resources": [
+      {
+        "title": "git-fsck Documentation",
+        "url": "https://git-scm.com/docs/git-fsck",
+        "kind": "official"
+      }
+    ]
+  },
+  "investigation-bisect": {
+    "description": "Debugging regressions in a large codebase is far faster when you query Git history systematically instead of reading commits one by one. Combining line-level authorship, diff-content pickaxe searches, commit message filters, and binary search isolates root causes in minutes.",
+    "resources": [
+      {
+        "title": "git-bisect Documentation",
+        "url": "https://git-scm.com/docs/git-bisect",
+        "kind": "official"
+      },
+      {
+        "title": "git-blame Documentation",
+        "url": "https://git-scm.com/docs/git-blame",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-blame-l-start-end-file-line-authorship": {
+    "description": "git blame -L <start>,<end> <file> annotates a specific line range with the commit hash, author, and timestamp that last modified each line. Passing --ignore-revs-file lets teams skip bulk formatting commits so blame points directly to the meaningful logic change.",
+    "resources": [
+      {
+        "title": "git-blame Documentation",
+        "url": "https://git-scm.com/docs/git-blame",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-log-s-query-pickaxe-search": {
+    "description": "git log -S '<query>' performs a pickaxe search across history, returning only commits that added or removed occurrences of the exact string (or use -G for a regular expression match). It is ideal for discovering when a function, config key, or error message was introduced or deleted.",
+    "resources": [
+      {
+        "title": "git-log Documentation",
+        "url": "https://git-scm.com/docs/git-log",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-bisect-start-bad-good-binary-bug-hunt": {
+    "description": "git bisect performs a binary search between a known-good commit and a known-bad commit, checking out the midpoint at each step until it pinpoints the exact commit that introduced a bug. Passing git bisect run <test-script> automates the entire hunt unattended in O(log n) steps.",
+    "resources": [
+      {
+        "title": "git-bisect Documentation",
+        "url": "https://git-scm.com/docs/git-bisect",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-log-grep-term-commit-message-search": {
+    "description": "git log --grep='<term>' filters commit history to commits whose messages match the given pattern, supporting flags like -i for case-insensitive matching and --all-match for multiple terms. Pairing it with --author or --since narrows down ticket numbers and incident fixes rapidly.",
+    "resources": [
+      {
+        "title": "git-log Documentation",
+        "url": "https://git-scm.com/docs/git-log",
+        "kind": "official"
+      }
+    ]
+  },
+  "worktrees-git-plumbing": {
+    "description": "Beyond everyday porcelain commands, Git supports parallel working directories via worktrees, multi-repo composition via submodules and subtrees, automated lifecycle hooks, and low-level plumbing commands. Knowing these tools helps you manage large repositories and customize automation cleanly.",
+    "resources": [
+      {
+        "title": "git-worktree Documentation",
+        "url": "https://git-scm.com/docs/git-worktree",
+        "kind": "official"
+      }
+    ]
+  },
+  "multi-repo-worktrees": {
+    "description": "When working on simultaneous branches or sharing code across repositories, choosing between linked worktrees, Git submodules, and Git subtrees avoids clumsy duplicate clones or manual copy-pasting. Each mechanism optimizes for a different collaboration boundary.",
+    "resources": [
+      {
+        "title": "git-worktree Documentation",
+        "url": "https://git-scm.com/docs/git-worktree",
+        "kind": "official"
+      },
+      {
+        "title": "Git Tools: Submodules",
+        "url": "https://git-scm.com/book/en/v2/Git-Tools-Submodules",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-worktree-add-path-branch-multiple-working-trees": {
+    "description": "git worktree add <path> <branch> checks out a second branch into a separate directory while sharing the same underlying .git object database and refs. This lets you review a pull request or run long test suites on one branch without stashing or interrupting your active feature directory.",
+    "resources": [
+      {
+        "title": "git-worktree Documentation",
+        "url": "https://git-scm.com/docs/git-worktree",
+        "kind": "official"
+      },
+      {
+        "title": "Git Worktree Practical Guide",
+        "url": "https://dev.to/metal3d/git-worktree-like-a-boss-2j1b",
+        "kind": "article"
+      }
+    ]
+  },
+  "git-submodule-add-url-submodule-update-init": {
+    "description": "Git submodules embed an external Git repository at a fixed commit hash inside a subdirectory, tracked via .gitmodules. Collaborators who clone the parent repository run git submodule update --init --recursive (or clone with --recurse-submodules) to populate pinned subprojects.",
+    "resources": [
+      {
+        "title": "git-submodule Documentation",
+        "url": "https://git-scm.com/docs/git-submodule",
+        "kind": "official"
+      },
+      {
+        "title": "Git Tools: Submodules",
+        "url": "https://git-scm.com/book/en/v2/Git-Tools-Submodules",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-subtree-git-subtree-add-push": {
+    "description": "Git Subtree merges an external repository's files directly into a subdirectory of your project's commit history rather than storing a commit pointer like a submodule. Contributors can clone and build normally without extra commands, while maintainers sync upstream changes via git subtree pull and push.",
+    "resources": [
+      {
+        "title": "Git Subtree Tutorial",
+        "url": "https://www.atlassian.com/git/tutorials/git-subtree",
+        "kind": "article"
+      }
+    ]
+  },
+  "hooks-internals": {
+    "description": "Git exposes scriptable event hooks inside .git/hooks alongside low-level plumbing commands and packfile garbage collection that keep the object store fast. Understanding both lets teams automate quality gates locally and diagnose repository bloat.",
+    "resources": [
+      {
+        "title": "Git Hooks Guide",
+        "url": "https://git-scm.com/book/ms/v2/Customizing-Git-Git-Hooks",
+        "kind": "official"
+      },
+      {
+        "title": "git-gc Documentation",
+        "url": "https://git-scm.com/docs/git-gc",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-hooks-pre-commit-commit-msg-pre-push": {
+    "description": "Client-side Git hooks are executable scripts triggered automatically during local workflows: pre-commit inspects staged snapshots for lint or secret leaks, commit-msg validates message format, and pre-push runs tests before code leaves your machine. Exiting non-zero aborts the Git command unless bypassed with --no-verify.",
+    "resources": [
+      {
+        "title": "Git Hooks Guide",
+        "url": "https://git-scm.com/book/ms/v2/Customizing-Git-Git-Hooks",
+        "kind": "official"
+      }
+    ]
+  },
+  "husky-lint-staged-automation": {
+    "description": "Because .git/hooks is not version-controlled, JavaScript and polyglot teams use Husky (configured via core.hooksPath) to share Git hooks inside the repository. Pairing Husky with lint-staged runs formatters and linters only on currently staged files, keeping pre-commit checks fast.",
+    "resources": [
+      {
+        "title": "lint-staged Releases and Docs",
+        "url": "https://github.com/lint-staged/lint-staged/releases",
+        "kind": "official"
+      },
+      {
+        "title": "Git Hooks Guide",
+        "url": "https://git-scm.com/book/ms/v2/Customizing-Git-Git-Hooks",
+        "kind": "docs"
+      }
+    ]
+  },
+  "plumbing-commands-cat-file-hash-object-write-tree": {
+    "description": "Git separates user-facing porcelain commands from low-level plumbing commands designed for scripting and inspection. Tools like git hash-object, git cat-file -p, and git write-tree read and write raw blobs, trees, and commits directly in the object database.",
+    "resources": [
+      {
+        "title": "Git Internals Overview",
+        "url": "https://www.geeksforgeeks.org/git/git-internals/",
+        "kind": "article"
+      }
+    ]
+  },
+  "git-gc-garbage-collection-packfiles": {
+    "description": "git gc compresses loose objects into delta-compressed packfiles, updates commit-graph indexes, and prunes expired unreachable objects to reclaim disk space and speed up traversals. Git invokes git gc --auto periodically behind the scenes whenever loose object counts exceed thresholds.",
+    "resources": [
+      {
+        "title": "git-gc Documentation",
+        "url": "https://git-scm.com/docs/git-gc",
+        "kind": "official"
+      }
+    ]
+  },
+  "pull-requests-code-collaboration": {
+    "description": "Pull requests turn raw Git branches into structured engineering conversations combining line-by-line diffs, automated CI checks, approval gates, and audit trails. Consistent PR workflows catch defects early and distribute codebase knowledge across the team.",
+    "resources": [
+      {
+        "title": "About Pull Requests",
+        "url": "https://docs.github.com/articles/about-pull-requests",
+        "kind": "official"
+      },
+      {
+        "title": "Pull Requests Documentation",
+        "url": "https://docs.github.com/en/pull-requests",
+        "kind": "official"
+      }
+    ]
+  },
+  "pull-request-workflow": {
+    "description": "An effective pull request workflow starts with a focused branch, describes context and testing steps clearly via templates, links related issues, and signals readiness cleanly with draft states. Small, single-purpose PRs review faster and carry lower merge risk.",
+    "resources": [
+      {
+        "title": "Pull Requests Documentation",
+        "url": "https://docs.github.com/en/pull-requests",
+        "kind": "official"
+      }
+    ]
+  },
+  "forking-vs-branch-based-collaboration": {
+    "description": "Internal teams with write access typically use the shared-repository branch model, pushing feature branches directly to origin. Open-source and cross-org contributors use the fork-and-pull model, cloning a personal fork on GitHub and opening pull requests back to the upstream repository.",
+    "resources": [
+      {
+        "title": "Pull Requests Documentation",
+        "url": "https://docs.github.com/en/pull-requests",
+        "kind": "official"
+      }
+    ]
+  },
+  "draft-pull-requests-for-early-feedback": {
+    "description": "Draft pull requests let you share work in progress, run CI pipelines, and solicit architectural feedback without triggering CODEOWNERS review notifications or allowing accidental merges. When the implementation is complete, clicking Ready for review opens it for formal approval.",
+    "resources": [
+      {
+        "title": "About Pull Requests",
+        "url": "https://docs.github.com/articles/about-pull-requests",
+        "kind": "official"
+      }
+    ]
+  },
+  "pr-templates-github-pull-request-template-md": {
+    "description": "Adding .github/PULL_REQUEST_TEMPLATE.md (or multiple templates under .github/PULL_REQUEST_TEMPLATE/) pre-populates every new pull request body with prompts for summary, test plan, screenshots, and risk notes. Standardized descriptions reduce back-and-forth questions during code review.",
+    "resources": [
+      {
+        "title": "Creating a Pull Request Template",
+        "url": "https://docs.github.com/articles/creating-a-pull-request-template-for-your-repository",
+        "kind": "official"
+      }
+    ]
+  },
+  "linking-issues-fixes-42-closes-108": {
+    "description": "Including closing keywords such as Fixes #42, Closes #108, or Resolves org/repo#15 in a pull request description or commit message links the PR to those GitHub Issues. Once the pull request merges into the default branch, GitHub automatically closes every linked issue.",
+    "resources": [
+      {
+        "title": "Pull Requests Documentation",
+        "url": "https://docs.github.com/en/pull-requests",
+        "kind": "official"
+      }
+    ]
+  },
+  "review-governance": {
+    "description": "Repository governance encodes team quality standards into GitHub settings so broken code or unreviewed changes cannot land on protected branches. Combining structured review comments, CODEOWNERS routing, and branch rulesets enforces consistency automatically.",
+    "resources": [
+      {
+        "title": "About Protected Branches",
+        "url": "https://docs.github.com/articles/about-protected-branches",
+        "kind": "official"
+      },
+      {
+        "title": "About Rulesets",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets",
+        "kind": "official"
+      }
+    ]
+  },
+  "code-review-comments-suggestion-blocks": {
+    "description": "GitHub pull request reviews let reviewers comment on single or multi-line diff ranges and propose concrete edits inside fenced suggestion blocks. Authors can batch and commit accepted suggestions directly from the browser UI, turning minor fixes into one-click updates.",
+    "resources": [
+      {
+        "title": "About Pull Requests",
+        "url": "https://docs.github.com/articles/about-pull-requests",
+        "kind": "official"
+      }
+    ]
+  },
+  "branch-protection-rules-required-reviews-ci": {
+    "description": "Branch protection rules guard critical branches like main by requiring pull requests, minimum reviewer approvals, passing CI status checks, signed commits, and blocking force pushes or branch deletion. Stale approvals can also be dismissed automatically whenever new commits are pushed.",
+    "resources": [
+      {
+        "title": "About Protected Branches",
+        "url": "https://docs.github.com/articles/about-protected-branches",
+        "kind": "official"
+      }
+    ]
+  },
+  "repository-rulesets-status-checks": {
+    "description": "Repository rulesets are GitHub's modern, layered replacement for classic branch protection rules, targeting branches and tags with fnmatch patterns and supporting organization-wide policies. Rulesets enforce required status checks, linear history, push path restrictions, and dry-run evaluate mode.",
+    "resources": [
+      {
+        "title": "About Rulesets",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets",
+        "kind": "official"
+      }
+    ]
+  },
+  "codeowners-file-for-automated-review-assignment": {
+    "description": "A CODEOWNERS file placed in .github/, the repository root, or docs/ maps file path patterns to responsible GitHub users or teams. Whenever a pull request modifies owned paths, GitHub automatically requests their review and can require their approval before merging.",
+    "resources": [
+      {
+        "title": "About Code Owners",
+        "url": "https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners",
+        "kind": "official"
+      }
+    ]
+  },
+  "github-actions-ci-cd": {
+    "description": "GitHub Actions is a native automation platform that runs build, test, lint, security scan, and deployment workflows directly in response to repository events. Defining pipelines as versioned YAML next to application code keeps CI/CD changes reviewable in pull requests.",
+    "resources": [
+      {
+        "title": "GitHub Actions Overview",
+        "url": "https://github.com/features/actions",
+        "kind": "official"
+      }
+    ]
+  },
+  "actions-fundamentals": {
+    "description": "Every GitHub Actions pipeline is composed of event triggers, runner environments, parallel or dependent jobs, and sequential steps combining shell commands with reusable marketplace actions. Grasping this hierarchy lets you author fast, readable workflows from scratch.",
+    "resources": [
+      {
+        "title": "GitHub Actions Overview",
+        "url": "https://github.com/features/actions",
+        "kind": "official"
+      }
+    ]
+  },
+  "workflow-yaml-files-github-workflows-yml": {
+    "description": "Workflow definitions live as YAML files inside .github/workflows/ and declare a name, event triggers under on, permissions, and one or more jobs. Storing workflows in Git means branches can test pipeline edits safely before merging them to main.",
+    "resources": [
+      {
+        "title": "GitHub Actions Overview",
+        "url": "https://github.com/features/actions",
+        "kind": "official"
+      }
+    ]
+  },
+  "triggers-push-pull-request-workflow-dispatch": {
+    "description": "The on block selects which GitHub events start a workflow, such as push to main, pull_request against protected branches, scheduled cron jobs, or manual workflow_dispatch runs with custom inputs. Path and branch filters prevent unnecessary CI runs when only documentation changes.",
+    "resources": [
+      {
+        "title": "GitHub Actions Overview",
+        "url": "https://github.com/features/actions",
+        "kind": "official"
+      }
+    ]
+  },
+  "runners-ubuntu-latest-macos-latest-self-hosted": {
+    "description": "Each job's runs-on field chooses the execution environment\u2014either clean, ephemeral GitHub-hosted virtual machines (such as ubuntu-latest, macos-latest, or windows-latest) or self-hosted runners running inside your private VPC or custom hardware.",
+    "resources": [
+      {
+        "title": "GitHub Actions Overview",
+        "url": "https://github.com/features/actions",
+        "kind": "official"
+      }
+    ]
+  },
+  "jobs-steps-marketplace-actions-actions-checkout": {
+    "description": "Jobs execute independently in parallel by default unless ordered with needs, and each job runs a sequence of steps sharing a filesystem. Steps invoke shell commands via run or pin versioned community actions via uses, starting with actions/checkout to clone repository code onto the runner.",
+    "resources": [
+      {
+        "title": "GitHub Actions Overview",
+        "url": "https://github.com/features/actions",
+        "kind": "official"
+      }
+    ]
+  },
+  "ci-cd-automation": {
+    "description": "Production CI/CD pipelines scale beyond single test runs by testing across runtime matrices, injecting scoped secrets or OIDC tokens, sharing reusable workflow templates across repos, and automating staged deployments on merge.",
+    "resources": [
+      {
+        "title": "Running Variations of Jobs in a Workflow",
+        "url": "https://docs.github.com/actions/writing-workflows/choosing-what-your-workflow-does/running-variations-of-jobs-in-a-workflow",
+        "kind": "official"
+      },
+      {
+        "title": "Using Secrets in GitHub Actions",
+        "url": "https://docs.github.com/actions/security-guides/using-secrets-in-github-actions",
+        "kind": "official"
+      }
+    ]
+  },
+  "matrix-builds-multiple-os-language-versions": {
+    "description": "A strategy.matrix block expands a single job template into parallel runs across every combination of operating systems, language versions, or database engines. Options like include, exclude, and fail-fast fine-tune which combinations run and whether one failure cancels sibling jobs.",
+    "resources": [
+      {
+        "title": "Running Variations of Jobs in a Workflow",
+        "url": "https://docs.github.com/actions/writing-workflows/choosing-what-your-workflow-does/running-variations-of-jobs-in-a-workflow",
+        "kind": "official"
+      }
+    ]
+  },
+  "encrypted-secrets-environment-variables": {
+    "description": "GitHub Actions stores API keys and deploy credentials as encrypted repository, environment, or organization secrets that are masked in logs and never exposed to pull requests from untrusted forks. Environment protection rules can require manual approval before jobs access production secrets, or use OIDC for short-lived cloud tokens.",
+    "resources": [
+      {
+        "title": "Using Secrets in GitHub Actions",
+        "url": "https://docs.github.com/actions/security-guides/using-secrets-in-github-actions",
+        "kind": "official"
+      },
+      {
+        "title": "GitHub Actions Secrets Concepts",
+        "url": "https://docs.github.com/en/actions/concepts/security/secrets",
+        "kind": "official"
+      }
+    ]
+  },
+  "reusable-workflows-composite-actions": {
+    "description": "Reusable workflows (triggered via workflow_call) let multiple repositories invoke a centralized CI/CD pipeline, while composite actions bundle repeated multi-step setup logic into a single uses step. Both reduce YAML duplication and make security or toolchain updates easy to roll out org-wide.",
+    "resources": [
+      {
+        "title": "Running Variations of Jobs in a Workflow",
+        "url": "https://docs.github.com/actions/writing-workflows/choosing-what-your-workflow-does/running-variations-of-jobs-in-a-workflow",
+        "kind": "official"
+      }
+    ]
+  },
+  "automated-linting-testing-and-continuous-delivery": {
+    "description": "Automating formatting checks, static analysis, unit and integration tests on every pull request catches regressions before merge, while continuous delivery workflows build artifacts and deploy passing main commits automatically. Combining dependency caching with fast fail-early lint jobs keeps developer feedback loops short.",
+    "resources": [
+      {
+        "title": "Using Secrets in GitHub Actions",
+        "url": "https://docs.github.com/actions/security-guides/using-secrets-in-github-actions",
+        "kind": "official"
+      }
+    ]
+  },
+  "releases-packages-github-cli": {
+    "description": "Shipping software on GitHub extends beyond pushing commits to versioning releases, publishing container images or packages, automating dependency hygiene, and driving PRs and workflows from the terminal with gh.",
+    "resources": [
+      {
+        "title": "About Releases",
+        "url": "https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases",
+        "kind": "official"
+      },
+      {
+        "title": "GitHub CLI",
+        "url": "https://cli.github.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "releases-distribution": {
+    "description": "Structured release distribution pairs immutable Git tags and Semantic Versioning with GitHub Releases and container or package registries. This gives downstream users reproducible downloads, clear upgrade notes, and verifiable provenance.",
+    "resources": [
+      {
+        "title": "About Releases",
+        "url": "https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases",
+        "kind": "official"
+      }
+    ]
+  },
+  "semantic-versioning-semver-major-minor-patch": {
+    "description": "Semantic Versioning encodes API compatibility in a MAJOR.MINOR.PATCH version number: increment MAJOR for breaking changes, MINOR for backward-compatible features, and PATCH for backward-compatible bug fixes. Optional suffixes like -beta.1 denote pre-release builds with lower precedence.",
+    "resources": [
+      {
+        "title": "Semantic Versioning 2.0.0",
+        "url": "https://semver.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "annotated-git-tags-git-tag-a-v1-0-0-m": {
+    "description": "Running git tag -a v1.0.0 -m 'Release 1.0.0' creates an annotated tag object recording the tagger, date, and release summary (and supports -s for cryptographic signing). Because git push does not send tags automatically, publish them explicitly with git push origin v1.0.0 or --follow-tags.",
+    "resources": [
+      {
+        "title": "Git Basics: Tagging",
+        "url": "https://git-scm.com/book/en/v2/Git-Basics-Tagging",
+        "kind": "official"
+      }
+    ]
+  },
+  "github-releases-with-auto-generated-release-notes": {
+    "description": "GitHub Releases wrap a Git tag with human-readable changelogs, compiled binary assets, and source archives. Enabling auto-generated release notes summarizes merged pull requests and new contributors since the previous tag, customizable via .github/release.yml.",
+    "resources": [
+      {
+        "title": "About Releases",
+        "url": "https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases",
+        "kind": "official"
+      }
+    ]
+  },
+  "github-packages-container-registry-ghcr": {
+    "description": "GitHub Packages hosts npm, NuGet, Maven, RubyGems, and OCI container images (via ghcr.io) alongside your source repositories with unified permissions. Workflows authenticate to GHCR using GITHUB_TOKEN so every tagged release can publish signed container images automatically.",
+    "resources": [
+      {
+        "title": "About Releases",
+        "url": "https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases",
+        "kind": "official"
+      }
+    ]
+  },
+  "github-cli-productive-tools": {
+    "description": "Beyond Git commands, GitHub's ecosystem includes the gh CLI for terminal-first PR and CI management, Discussions and Issue Forms for community triage, Dependabot for supply-chain security, and GitHub Pages for static documentation hosting.",
+    "resources": [
+      {
+        "title": "GitHub CLI",
+        "url": "https://cli.github.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "github-cli-gh-gh-pr-create-gh-run-watch": {
+    "description": "The official GitHub CLI (gh) brings pull requests, issues, releases, and Actions runs directly into your terminal. Commands like gh pr create, gh pr checkout, and gh run watch eliminate browser context-switching during daily development and CI debugging.",
+    "resources": [
+      {
+        "title": "GitHub CLI",
+        "url": "https://cli.github.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "github-discussions-issue-form-templates": {
+    "description": "GitHub Discussions provides a threaded Q&A and RFC forum separate from the issue tracker so open-ended questions do not clutter bug queues. YAML issue form templates in .github/ISSUE_TEMPLATE/ collect structured reproduction steps, versions, and logs from reporters.",
+    "resources": [
+      {
+        "title": "GitHub Discussions Documentation",
+        "url": "https://docs.github.com/en/discussions",
+        "kind": "official"
+      }
+    ]
+  },
+  "dependabot-security-alerts-automated-prs": {
+    "description": "Dependabot scans repository lockfiles against the GitHub Advisory Database to surface vulnerable dependencies and automatically opens pull requests to patch them. Adding .github/dependabot.yml also schedules grouped version update PRs for packages, Docker base images, and GitHub Actions.",
+    "resources": [
+      {
+        "title": "Dependabot Quickstart Guide",
+        "url": "https://docs.github.com/code-security/getting-started/dependabot-quickstart-guide",
+        "kind": "official"
+      },
+      {
+        "title": "Dependabot on GitHub",
+        "url": "https://github.com/dependabot",
+        "kind": "official"
+      }
+    ]
+  },
+  "github-pages-for-documentation": {
+    "description": "GitHub Pages publishes static websites and project documentation directly from a repository branch or a GitHub Actions workflow with automatic HTTPS and custom domain support. It works seamlessly with Jekyll, VitePress, Docusaurus, MkDocs, or any static site generator.",
+    "resources": [
+      {
+        "title": "GitHub Pages",
+        "url": "https://pages.github.com/",
+        "kind": "official"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1402 @@
+{
+  "mathematics": {
+    "description": "Mathematical fluency in linear algebra, multivariable calculus, and optimization explains why machine learning models converge, overfit, or diverge, letting you diagnose training issues rather than tuning hyperparameters blindly.",
+    "resources": [
+      {
+        "title": "Mathematics for Machine Learning (Free Book PDF)",
+        "url": "https://mml-book.github.io/",
+        "kind": "course"
+      }
+    ]
+  },
+  "linear-algebra": {
+    "description": "Linear algebra represents datasets, embeddings, and neural network weights as vectors and matrices, turning feature projections, similarity scoring, and batched layer computations into fast matrix operations.",
+    "resources": [
+      {
+        "title": "MIT OCW 18.06 Linear Algebra",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+        "kind": "course"
+      },
+      {
+        "title": "3Blue1Brown: Essence of Linear Algebra",
+        "url": "https://www.3blue1brown.com/topics/linear-algebra",
+        "kind": "video"
+      }
+    ]
+  },
+  "vectors-matrices-transformations": {
+    "description": "Vectors encode data points and model parameters in high-dimensional space, while matrices act as linear transformations that rotate, scale, shear, or project those vectors into lower-dimensional subspaces.",
+    "resources": [
+      {
+        "title": "Khan Academy: Vectors and Spaces",
+        "url": "https://www.khanacademy.org/math/linear-algebra/vectors-and-spaces",
+        "kind": "course"
+      }
+    ]
+  },
+  "matrix-multiplication-inversion": {
+    "description": "Matrix multiplication composes linear layers and computes batched dot products, while matrix inverses and pseudoinverses solve linear systems like closed-form least squares\u2014provided the matrix is well-conditioned and non-singular.",
+    "resources": [
+      {
+        "title": "Khan Academy: Matrix Transformations",
+        "url": "https://www.khanacademy.org/math/linear-algebra/matrix-transformations",
+        "kind": "course"
+      }
+    ]
+  },
+  "eigenvalues-and-eigenvectors": {
+    "description": "Eigenvectors identify directions that a linear transformation stretches without rotating, with eigenvalues measuring the scaling factor. They power Principal Component Analysis, spectral clustering, and PageRank.",
+    "resources": [
+      {
+        "title": "Wikipedia: Eigenvalues and Eigenvectors",
+        "url": "https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors",
+        "kind": "article"
+      }
+    ]
+  },
+  "singular-value-decomposition-svd": {
+    "description": "Singular Value Decomposition factors any rectangular matrix into orthogonal rotations and non-negative singular values, enabling low-rank matrix approximation, collaborative filtering, latent semantic analysis, and numerically stable PCA.",
+    "resources": [
+      {
+        "title": "NumPy Linear Algebra: numpy.linalg.svd",
+        "url": "https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "calculus-optimization": {
+    "description": "Calculus quantifies how small parameter changes affect a model's loss function, while numerical optimization algorithms follow those derivatives iteratively to find low-error solutions across high-dimensional parameter spaces.",
+    "resources": [
+      {
+        "title": "3Blue1Brown: Essence of Calculus",
+        "url": "https://www.3blue1brown.com/topics/calculus",
+        "kind": "video"
+      }
+    ]
+  },
+  "differential-integral-calculus": {
+    "description": "Derivatives measure instantaneous rates of change needed to minimize loss surfaces, while integrals compute areas under curves\u2014vital for continuous probability densities, expectations, and ROC-AUC calculations.",
+    "resources": [
+      {
+        "title": "MIT OCW 18.01 Single Variable Calculus",
+        "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+        "kind": "course"
+      }
+    ]
+  },
+  "partial-derivatives-chain-rule": {
+    "description": "Partial derivatives isolate a multivariable loss function's sensitivity to one weight at a time, and the multivariable chain rule composes local derivatives across nested layers\u2014forming the exact mathematical basis of backpropagation.",
+    "resources": [
+      {
+        "title": "Khan Academy: Multivariable Calculus Derivatives",
+        "url": "https://www.khanacademy.org/math/multivariable-calculus/multivariable-derivatives",
+        "kind": "course"
+      }
+    ]
+  },
+  "gradients-jacobians-hessians": {
+    "description": "The gradient points toward steepest ascent of a scalar loss, the Jacobian collects first derivatives of vector-valued mappings across layers, and the Hessian captures second-order curvature to diagnose saddle points and conditioning.",
+    "resources": [
+      {
+        "title": "The Matrix Calculus You Need For Deep Learning",
+        "url": "https://explained.ai/matrix-calculus/",
+        "kind": "article"
+      }
+    ]
+  },
+  "optimization-gradient-descent": {
+    "description": "Gradient descent iteratively nudges parameters opposite the loss gradient scaled by a learning rate; mini-batch stochastic variants trade exact gradients for scalable GPU throughput and helpful noise that escapes shallow local minima.",
+    "resources": [
+      {
+        "title": "Sebastian Ruder: Overview of Gradient Descent Optimization",
+        "url": "https://www.ruder.io/optimizing-gradient-descent/",
+        "kind": "article"
+      }
+    ]
+  },
+  "statistics": {
+    "description": "Statistics provides the discipline to summarize noisy datasets, quantify uncertainty, distinguish genuine signal from random chance, and design rigorous product experiments that support high-stakes business decisions.",
+    "resources": [
+      {
+        "title": "OpenIntro Statistics (Free Textbook)",
+        "url": "https://www.openintro.org/book/os/",
+        "kind": "course"
+      }
+    ]
+  },
+  "descriptive-probability": {
+    "description": "Descriptive statistics and probability theory give data scientists tools to inspect empirical distributions, spot skew and outliers, and model uncertain events mathematically before fitting predictive algorithms.",
+    "resources": [
+      {
+        "title": "Seeing Theory: Visual Introduction to Probability and Statistics",
+        "url": "https://www.khanacademy.org/math/statistics-probability",
+        "kind": "course"
+      }
+    ]
+  },
+  "descriptive-statistics-mean-variance-iqr": {
+    "description": "Summary statistics capture center (mean, median) and spread (variance, standard deviation, interquartile range). Comparing mean against median and IQR immediately reveals skewed tails and extreme outliers that distort averages.",
+    "resources": [
+      {
+        "title": "SciPy Statistics Summary Functions",
+        "url": "https://docs.scipy.org/doc/scipy/reference/stats.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "probability-axioms-bayes-theorem": {
+    "description": "Kolmogorov's axioms govern valid probabilities, conditional probability, and independence, while Bayes' theorem updates prior beliefs with observed likelihoods\u2014underpinning naive Bayes classifiers, Bayesian A/B testing, and probabilistic modeling.",
+    "resources": [
+      {
+        "title": "Wikipedia: Bayes' Theorem",
+        "url": "https://en.wikipedia.org/wiki/Bayes%27_theorem",
+        "kind": "article"
+      }
+    ]
+  },
+  "central-limit-theorem-clt": {
+    "description": "The Central Limit Theorem states that the distribution of sample means approaches a normal distribution as sample size grows, regardless of the underlying population shape, enabling confidence intervals and z/t hypothesis tests on real metrics.",
+    "resources": [
+      {
+        "title": "Wikipedia: Central Limit Theorem",
+        "url": "https://en.wikipedia.org/wiki/Central_limit_theorem",
+        "kind": "article"
+      }
+    ]
+  },
+  "probability-distributions-normal-binomial-poisson": {
+    "description": "Recognizing canonical distributions matches modeling assumptions to data-generating processes: Normal for continuous measurement noise, Binomial for conversion counts over fixed trials, and Poisson for rare event arrival rates.",
+    "resources": [
+      {
+        "title": "SciPy Continuous & Discrete Probability Distributions",
+        "url": "https://docs.scipy.org/doc/scipy/tutorial/stats.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "inference-experimentation": {
+    "description": "Statistical inference generalizes from finite samples to broader populations while controlled online experimentation isolates causal product impact from seasonality, novelty effects, and selection bias.",
+    "resources": [
+      {
+        "title": "Trustworthy Online Controlled Experiments Companion Guide",
+        "url": "https://experimentguide.com/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "hypothesis-testing-p-values-alpha-levels": {
+    "description": "Hypothesis testing evaluates whether observed differences could arise under a null hypothesis of zero effect. A p-value quantifies that extremeness against a pre-chosen significance threshold alpha, never the probability the null is true.",
+    "resources": [
+      {
+        "title": "Khan Academy: Significance Tests (Hypothesis Testing)",
+        "url": "https://www.khanacademy.org/math/statistics-probability/significance-tests-one-sample",
+        "kind": "course"
+      }
+    ]
+  },
+  "confidence-intervals-type-i-ii-errors": {
+    "description": "Confidence intervals report a plausible range for effect size alongside statistical uncertainty, while Type I (false positive, alpha) and Type II (false negative, beta) error rates govern the trade-off between shipping noise and missing real wins.",
+    "resources": [
+      {
+        "title": "Wikipedia: Type I and Type II Errors",
+        "url": "https://en.wikipedia.org/wiki/Type_I_and_type_II_errors",
+        "kind": "article"
+      }
+    ]
+  },
+  "a-b-testing-sample-sizing": {
+    "description": "Power analysis computes the required sample size per variant before launching an A/B test based on baseline variance, minimum detectable effect (MDE), significance level, and desired power (typically 80%), preventing underpowered experiments and peeking bias.",
+    "resources": [
+      {
+        "title": "Statsmodels Power and Sample Size Calculations",
+        "url": "https://www.statsmodels.org/stable/stats.html#power-and-sample-size-calculations",
+        "kind": "official"
+      }
+    ]
+  },
+  "increasing-test-sensitivity-cuped": {
+    "description": "CUPED (Controlled-experiment Using Pre-Experiment Data) reduces metric variance by regressing out pre-experiment user covariates, tightening confidence intervals so teams can detect smaller treatment effects without running longer tests.",
+    "resources": [
+      {
+        "title": "Microsoft Research: Improving Sensitivity of Online Controlled Experiments (CUPED)",
+        "url": "https://www.exp-platform.com/Documents/2013-02-CUPED-ImprovingSensitivityOfControlledExperiments.pdf",
+        "kind": "article"
+      }
+    ]
+  },
+  "ratio-metrics-deltas-bootstrapping": {
+    "description": "When randomization occurs at the user level but metrics aggregate ratios like clicks per session, standard independence assumptions break; use the Delta method or cluster bootstrapping to compute unbiased variance estimates.",
+    "resources": [
+      {
+        "title": "SciPy Bootstrap Confidence Intervals",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "econometrics": {
+    "description": "Econometrics blends statistical theory with observational data to estimate causal relationships, verify regression assumptions, and forecast temporal series when randomized experiments are infeasible or costly.",
+    "resources": [
+      {
+        "title": "Introduction to Econometrics with R (Free Online Book)",
+        "url": "https://www.econometrics-with-r.org/",
+        "kind": "course"
+      }
+    ]
+  },
+  "econometrics-timeseries": {
+    "description": "Combining classical regression diagnostics with time-series modeling equips analysts to handle autocorrelation, seasonality, heteroskedasticity, and structural breaks in financial, demand, and operational datasets.",
+    "resources": [
+      {
+        "title": "Statsmodels Time Series Analysis Documentation",
+        "url": "https://www.statsmodels.org/stable/tsa.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "pre-requisites-of-econometrics": {
+    "description": "Before fitting econometric models, you need solid grounding in probability, linear algebra, covariance, correlation versus causation, and confounding variables so estimated coefficients carry defensible economic interpretation.",
+    "resources": [
+      {
+        "title": "Causal Inference for the Brave and True (Free Book)",
+        "url": "https://matheusfacure.github.io/python-causality-handbook/landing-page.html",
+        "kind": "course"
+      }
+    ]
+  },
+  "ordinary-least-squares-ols-assumptions": {
+    "description": "Ordinary Least Squares estimates linear regression coefficients by minimizing squared residuals. Under the Gauss-Markov assumptions\u2014linearity, exogeneity, homoskedasticity, no autocorrelation, and no perfect multicollinearity\u2014OLS is the Best Linear Unbiased Estimator.",
+    "resources": [
+      {
+        "title": "Statsmodels OLS Regression Guide",
+        "url": "https://www.statsmodels.org/stable/regression.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "time-series-analysis-stationarity-arima": {
+    "description": "Time-series forecasting tests for stationarity (constant mean and variance via ADF tests), applies differencing to remove trends, and fits ARIMA or SARIMA models using ACF and PACF diagnostics to capture autoregressive and moving-average dynamics.",
+    "resources": [
+      {
+        "title": "Forecasting: Principles and Practice (OTexts Free Book)",
+        "url": "https://otexts.com/fpp3/",
+        "kind": "course"
+      }
+    ]
+  },
+  "fitting-probability-distributions": {
+    "description": "Distribution fitting estimates parametric parameters via Maximum Likelihood Estimation (MLE) or Method of Moments and validates goodness-of-fit using Q-Q plots, Kolmogorov-Smirnov tests, or AIC/BIC comparisons.",
+    "resources": [
+      {
+        "title": "SciPy rv_continuous.fit Documentation",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.rv_continuous.fit.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "coding": {
+    "description": "Production data science demands clean software engineering beyond exploratory notebooks: modular Python, algorithmic efficiency, fluent SQL for warehouse extraction, and disciplined Git collaboration.",
+    "resources": [
+      {
+        "title": "Python Official Tutorial",
+        "url": "https://docs.python.org/3/tutorial/index.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "python-language-mastery": {
+    "description": "Python dominates AI and data science thanks to its readable syntax and C/Rust-accelerated scientific stack. Mastering idiomatic data structures, functions, type hints, and environment isolation turns fragile scripts into reusable packages.",
+    "resources": [
+      {
+        "title": "Python 3 Standard Documentation",
+        "url": "https://docs.python.org/3/",
+        "kind": "official"
+      }
+    ]
+  },
+  "learn-python-syntax-functions-types": {
+    "description": "Fluency with comprehensions, generators, closures, decorators, dataclasses, and PEP 484 type annotations lets you write concise, memory-efficient data transformation code that static checkers and teammates can verify easily.",
+    "resources": [
+      {
+        "title": "Python Data Structures & Functions Tutorial",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "object-oriented-programming-oop": {
+    "description": "Object-oriented Python structures custom transformers, PyTorch datasets, and inference wrappers into cohesive classes with clear state encapsulation, inheritance hooks, and dunder protocols like __len__ and __getitem__.",
+    "resources": [
+      {
+        "title": "Python Classes Tutorial",
+        "url": "https://docs.python.org/3/tutorial/classes.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "virtual-environments-venv-conda-poetry": {
+    "description": "Isolated environments using venv, conda, Poetry, or uv lock exact Python and CUDA-compatible package versions per project, eliminating 'works on my machine' dependency conflicts across laptops and CI runners.",
+    "resources": [
+      {
+        "title": "Python Packaging User Guide: Virtual Environments",
+        "url": "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/",
+        "kind": "official"
+      },
+      {
+        "title": "uv Python Package & Environment Manager",
+        "url": "https://docs.astral.sh/uv/",
+        "kind": "official"
+      }
+    ]
+  },
+  "data-structures-algorithms": {
+    "description": "Understanding algorithmic trade-offs keeps feature pipelines, retrieval indexes, and real-time inference services fast when datasets scale from thousands of rows in a notebook to millions of events in production.",
+    "resources": [
+      {
+        "title": "Python Wiki: TimeComplexity of Built-in Operations",
+        "url": "https://wiki.python.org/moin/TimeComplexity",
+        "kind": "docs"
+      }
+    ]
+  },
+  "arrays-hash-maps-linked-lists-trees": {
+    "description": "Choosing between contiguous arrays (cache-friendly scans), hash maps (O(1) key lookups and aggregations), linked lists (O(1) splice), and balanced trees (ordered range queries) directly governs pipeline memory and latency.",
+    "resources": [
+      {
+        "title": "Python collections Module Documentation",
+        "url": "https://docs.python.org/3/library/collections.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "sorting-searching-graph-traversal": {
+    "description": "Binary search, Timsort, BFS, DFS, and shortest-path traversals appear throughout ML systems\u2014from k-d trees and HNSW vector graphs to dependency scheduling and fraud-ring detection.",
+    "resources": [
+      {
+        "title": "Python bisect Binary Search Module",
+        "url": "https://docs.python.org/3/library/bisect.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "time-space-complexity-big-o": {
+    "description": "Big-O analysis estimates how runtime and memory scale with input size N, helping you spot accidental O(N^2) Python loops over DataFrames and replace them with O(N) vectorized operations or hash joins.",
+    "resources": [
+      {
+        "title": "Wikipedia: Big O Notation",
+        "url": "https://en.wikipedia.org/wiki/Big_O_notation",
+        "kind": "article"
+      }
+    ]
+  },
+  "sql-database-querying": {
+    "description": "SQL is the primary language for extracting training cohorts, computing business KPIs, and validating data quality directly inside cloud warehouses like PostgreSQL, BigQuery, and Snowflake before data ever reaches Python.",
+    "resources": [
+      {
+        "title": "PostgreSQL SQL Tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial-sql.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "select-filtering-grouping-sorting": {
+    "description": "SELECT, WHERE, GROUP BY, HAVING, and ORDER BY filter raw event tables, aggregate metrics across dimensions, and shape clean tabular extracts while pushing compute into the database engine.",
+    "resources": [
+      {
+        "title": "PostgreSQL SELECT Queries Guide",
+        "url": "https://www.postgresql.org/docs/current/queries.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "joins-inner-left-cross-self": {
+    "description": "INNER, LEFT, FULL, CROSS, and self joins combine normalized fact and dimension tables. Always verify join cardinality beforehand to avoid silent fan-out row duplication that inflates revenue or label counts.",
+    "resources": [
+      {
+        "title": "PostgreSQL Joins Tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "window-functions-row-number-rank-lead-lag": {
+    "description": "Window functions (ROW_NUMBER, RANK, DENSE_RANK, LEAD, LAG, rolling SUM OVER) compute per-user rankings, sessionization, deduplication, and point-in-time lagged features without collapsing rows like GROUP BY.",
+    "resources": [
+      {
+        "title": "PostgreSQL Window Functions Tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial-window.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "subqueries-ctes-aggregations": {
+    "description": "Common Table Expressions (WITH clauses) decompose multi-step feature queries into readable, testable stages, while conditional aggregations (CASE WHEN inside SUM/COUNT) pivot cohort metrics in a single scan.",
+    "resources": [
+      {
+        "title": "PostgreSQL WITH Queries (Common Table Expressions)",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "version-control": {
+    "description": "Version control tracks every change to feature SQL, training scripts, configuration files, and model cards, allowing teams to review code, bisect regressions, and reproduce historical experiments reliably.",
+    "resources": [
+      {
+        "title": "Pro Git Book (Official Free Edition)",
+        "url": "https://git-scm.com/book/en/v2",
+        "kind": "official"
+      }
+    ]
+  },
+  "git-branching-commits-prs": {
+    "description": "Working on short-lived feature branches with atomic commits and peer-reviewed pull requests keeps main deployable and prevents broken notebook outputs or accidental secrets from polluting shared repositories.",
+    "resources": [
+      {
+        "title": "Git Branching in a Nutshell",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+        "kind": "official"
+      }
+    ]
+  },
+  "exploratory-data-analysis": {
+    "description": "Exploratory Data Analysis inspects schemas, distributions, missingness patterns, and target leakage before modeling. Thorough EDA routinely yields larger accuracy gains than swapping model architectures.",
+    "resources": [
+      {
+        "title": "Pandas User Guide: 10 Minutes to Pandas",
+        "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "visualization-feature-engineering": {
+    "description": "Statistical visualization reveals nonlinear relationships and class overlap, guiding feature engineering choices\u2014encoding categories, scaling magnitudes, and deriving domain ratios that make patterns learnable.",
+    "resources": [
+      {
+        "title": "scikit-learn Preprocessing & Feature Engineering Guide",
+        "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "matplotlib-seaborn-statistical-charts": {
+    "description": "Matplotlib provides fine-grained control over publication figures, while Seaborn layers concise statistical plots\u2014histograms, KDEs, box/violin plots, pairplots, and correlation heatmaps\u2014directly over pandas DataFrames.",
+    "resources": [
+      {
+        "title": "Matplotlib Official Tutorials",
+        "url": "https://matplotlib.org/stable/tutorials/index.html",
+        "kind": "official"
+      },
+      {
+        "title": "Seaborn Official User Guide & Tutorial",
+        "url": "https://seaborn.pydata.org/tutorial.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "interactive-plotly-dashboards": {
+    "description": "Plotly creates interactive zoomable, hoverable charts in notebooks and browser dashboards, letting stakeholders slice cohorts, inspect individual outlier records, and explore multi-dimensional embeddings without rerunning code.",
+    "resources": [
+      {
+        "title": "Plotly Python Graphing Library Docs",
+        "url": "https://plotly.com/python/",
+        "kind": "official"
+      }
+    ]
+  },
+  "categorical-encoding-one-hot-target-ordinal": {
+    "description": "Choose encoding by cardinality and model family: one-hot encoding for low-cardinality nominal categories, ordinal encoding for ranked levels, and out-of-fold target encoding to avoid label leakage on high-cardinality IDs.",
+    "resources": [
+      {
+        "title": "scikit-learn Encoding Categorical Features",
+        "url": "https://scikit-learn.org/stable/modules/preprocessing.html#encoding-categorical-features",
+        "kind": "official"
+      }
+    ]
+  },
+  "feature-scaling-standardscaler-minmaxscaler": {
+    "description": "Distance- and gradient-based models (linear models, SVMs, KNN, neural nets) require comparable feature scales via StandardScaler (zero mean, unit variance), MinMaxScaler, or RobustScaler for outliers\u2014always fit strictly on training folds.",
+    "resources": [
+      {
+        "title": "scikit-learn Feature Standardization & Scaling",
+        "url": "https://scikit-learn.org/stable/modules/preprocessing.html#standardization-or-mean-removal-and-variance-scaling",
+        "kind": "official"
+      }
+    ]
+  },
+  "feature-extraction-correlation-analysis": {
+    "description": "Domain-driven feature extraction creates interaction terms, rolling time aggregations, and text/date features, while correlation matrices, mutual information, and VIF analysis prune redundant or target-leaking predictors.",
+    "resources": [
+      {
+        "title": "scikit-learn Feature Selection Guide",
+        "url": "https://scikit-learn.org/stable/modules/feature_selection.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "data-wrangling-cleaning": {
+    "description": "Real-world tables arrive with malformed timestamps, duplicate keys, silent nulls, and corrupted sensor readings. Reproducible wrangling pipelines sanitize raw extracts cleanly before splitting train and test sets.",
+    "resources": [
+      {
+        "title": "Pandas User Guide: Working with Missing Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "numpy-multidimensional-arrays-vectorization": {
+    "description": "NumPy stores homogeneous n-dimensional arrays in contiguous C memory and applies element-wise ufuncs and broadcasting without Python loop overhead, accelerating numerical transforms by orders of magnitude.",
+    "resources": [
+      {
+        "title": "NumPy Quickstart Tutorial",
+        "url": "https://numpy.org/doc/stable/user/quickstart.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "pandas-dataframes-filtering-slicing-merging": {
+    "description": "Pandas DataFrames provide labeled tabular indexing (.loc/.iloc), boolean filtering, groupby aggregations, reshaping (pivot/melt), and SQL-style merges for fast interactive exploration and tabular ETL.",
+    "resources": [
+      {
+        "title": "Pandas User Guide: Merging, Joining & Concatenating",
+        "url": "https://pandas.pydata.org/docs/user_guide/merging.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "handling-missing-values-outlier-detection": {
+    "description": "Diagnose whether missing values are MCAR, MAR, or MNAR before dropping or filling them, and flag anomalous values using IQR fences, modified z-scores, or Isolation Forests\u2014checking whether outliers represent errors or rare high-value signals.",
+    "resources": [
+      {
+        "title": "scikit-learn Novelty and Outlier Detection",
+        "url": "https://scikit-learn.org/stable/modules/outlier_detection.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "data-imputation-type-casting": {
+    "description": "Simple median/mode imputation, KNN/iterative imputers, and missingness indicator flags preserve sample size inside scikit-learn Pipelines, while explicit schema casting (categoricals, UTC datetimes, nullable ints) prevents silent coercion bugs.",
+    "resources": [
+      {
+        "title": "scikit-learn Imputation of Missing Values",
+        "url": "https://scikit-learn.org/stable/modules/impute.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "machine-learning": {
+    "description": "Classical machine learning learns predictive and structural patterns from tabular data using supervised, unsupervised, and ensemble algorithms\u2014remaining the strongest, fastest baseline for most structured business problems.",
+    "resources": [
+      {
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html",
+        "kind": "official"
+      },
+      {
+        "title": "An Introduction to Statistical Learning (Free PDF)",
+        "url": "https://www.statlearning.com/",
+        "kind": "course"
+      }
+    ]
+  },
+  "unsupervised-learning": {
+    "description": "Unsupervised algorithms discover hidden structure in unlabeled datasets\u2014segmenting customers via clustering, compressing high-dimensional features, and detecting anomalous behavior without manual target labels.",
+    "resources": [
+      {
+        "title": "scikit-learn Unsupervised Learning Guide",
+        "url": "https://scikit-learn.org/stable/unsupervised_learning.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "k-means-hierarchical-clustering": {
+    "description": "K-Means partitions scaled data into k spherical clusters by minimizing within-cluster squared distance (tuned via elbow/silhouette plots), while agglomerative hierarchical clustering builds a dendrogram revealing nested groupings without pre-specifying k.",
+    "resources": [
+      {
+        "title": "scikit-learn Clustering Algorithms Guide",
+        "url": "https://scikit-learn.org/stable/modules/clustering.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "dbscan-density-based-clustering": {
+    "description": "DBSCAN groups densely packed points connected within radius eps and labels sparse isolated points as noise, handling arbitrary non-convex cluster shapes cleanly without requiring a fixed cluster count up front.",
+    "resources": [
+      {
+        "title": "scikit-learn DBSCAN Documentation",
+        "url": "https://scikit-learn.org/stable/modules/clustering.html#dbscan",
+        "kind": "official"
+      }
+    ]
+  },
+  "principal-component-analysis-pca": {
+    "description": "PCA projects standardized features onto orthogonal axes ordered by explained variance, removing collinearity, denoising datasets, and compressing high-dimensional tables while preserving the dominant linear structure.",
+    "resources": [
+      {
+        "title": "scikit-learn PCA Decomposition Guide",
+        "url": "https://scikit-learn.org/stable/modules/decomposition.html#pca",
+        "kind": "official"
+      }
+    ]
+  },
+  "t-sne-umap-dimensionality-reduction": {
+    "description": "t-SNE and UMAP map high-dimensional embeddings into 2D or 3D visualizations that preserve local neighborhood clusters; UMAP runs faster on large datasets and retains more global topology than t-SNE.",
+    "resources": [
+      {
+        "title": "UMAP Official Documentation",
+        "url": "https://umap-learn.readthedocs.io/en/latest/",
+        "kind": "official"
+      },
+      {
+        "title": "Distill: How to Use t-SNE Effectively",
+        "url": "https://distill.pub/2016/misread-tsne/",
+        "kind": "article"
+      }
+    ]
+  },
+  "model-evaluation-tuning": {
+    "description": "Rigorous validation splits, task-aligned metrics, regularization, and systematic hyperparameter search separate models that genuinely generalize to unseen production data from ones that merely memorize training quirks.",
+    "resources": [
+      {
+        "title": "scikit-learn Model Selection & Evaluation",
+        "url": "https://scikit-learn.org/stable/model_selection.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "train-val-test-splits-k-fold-cross-validation": {
+    "description": "Hold out an untouched test set for final unbiased scoring and use stratified, grouped, or time-series k-fold cross-validation on training data\u2014fitting every scaler and encoder inside each fold to eliminate leakage.",
+    "resources": [
+      {
+        "title": "scikit-learn Cross-Validation Guide",
+        "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "precision-recall-f1-score-roc-auc": {
+    "description": "On imbalanced classification tasks, raw accuracy misleads: track precision (false-positive control), recall (missed-positive control), F1 harmonic balance, ROC-AUC for ranking, and PR-AUC when the positive class is rare.",
+    "resources": [
+      {
+        "title": "scikit-learn Classification Metrics & Scoring",
+        "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
+        "kind": "official"
+      }
+    ]
+  },
+  "bias-variance-tradeoff-regularization-l1-l2": {
+    "description": "High-bias models underfit true signal while high-variance models memorize training noise. Regularization penalties curb variance: L2 (Ridge) shrinks correlated weights smoothly, while L1 (Lasso) drives irrelevant coefficients to exact zero.",
+    "resources": [
+      {
+        "title": "scikit-learn Regularized Linear Models (Ridge & Lasso)",
+        "url": "https://scikit-learn.org/stable/modules/linear_model.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "hyperparameter-optimization-optuna-gridsearch": {
+    "description": "Grid search exhaustively tests small discrete spaces, randomized search explores high-dimensional spaces more efficiently, and Bayesian samplers like Optuna adaptively prune poor trials to converge on strong configurations faster.",
+    "resources": [
+      {
+        "title": "Optuna Official Documentation",
+        "url": "https://optuna.readthedocs.io/en/stable/",
+        "kind": "official"
+      },
+      {
+        "title": "scikit-learn Tuning Hyperparameters Guide",
+        "url": "https://scikit-learn.org/stable/modules/grid_search.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "supervised-learning": {
+    "description": "Supervised learning maps labeled input features to continuous targets (regression) or discrete classes (classification), spanning interpretable linear baselines to high-accuracy gradient-boosted tree ensembles.",
+    "resources": [
+      {
+        "title": "scikit-learn Supervised Learning Guide",
+        "url": "https://scikit-learn.org/stable/supervised_learning.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "linear-polynomial-regression": {
+    "description": "Linear regression models continuous targets as weighted sums of features with transparent coefficients, while polynomial feature expansion captures curved relationships\u2014requiring regularization to prevent wild extrapolation at boundaries.",
+    "resources": [
+      {
+        "title": "scikit-learn Ordinary Least Squares & Polynomial Features",
+        "url": "https://scikit-learn.org/stable/modules/linear_model.html#ordinary-least-squares",
+        "kind": "official"
+      }
+    ]
+  },
+  "logistic-regression-for-binary-multi-class": {
+    "description": "Logistic regression passes a linear score through a sigmoid (binary) or softmax (multi-class) link to output calibrated class probabilities, serving as a fast, interpretable baseline with well-behaved log-loss gradients.",
+    "resources": [
+      {
+        "title": "scikit-learn Logistic Regression Guide",
+        "url": "https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",
+        "kind": "official"
+      }
+    ]
+  },
+  "decision-trees-random-forests": {
+    "description": "Decision trees partition feature space with axis-aligned splits that handle nonlinearities and mixed scales naturally; Random Forests bag hundreds of randomized trees to slash single-tree variance with minimal tuning.",
+    "resources": [
+      {
+        "title": "scikit-learn Decision Trees Guide",
+        "url": "https://scikit-learn.org/stable/modules/tree.html",
+        "kind": "official"
+      },
+      {
+        "title": "scikit-learn Ensemble Methods (Random Forests)",
+        "url": "https://scikit-learn.org/stable/modules/ensemble.html#forest",
+        "kind": "official"
+      }
+    ]
+  },
+  "gradient-boosting-xgboost-lightgbm-catboost": {
+    "description": "Gradient boosted decision trees build shallow trees sequentially so each new tree corrects prior residuals. XGBoost, LightGBM (histogram/leaf-wise speed), and CatBoost (native categorical handling) consistently dominate tabular ML benchmarks.",
+    "resources": [
+      {
+        "title": "XGBoost Official Documentation",
+        "url": "https://xgboost.readthedocs.io/en/stable/",
+        "kind": "official"
+      },
+      {
+        "title": "LightGBM Official Documentation",
+        "url": "https://lightgbm.readthedocs.io/en/stable/",
+        "kind": "official"
+      }
+    ]
+  },
+  "support-vector-machines-svm-knn": {
+    "description": "SVMs find maximum-margin hyperplanes (using RBF or linear kernels) that perform strongly in high-dimensional moderate-sized datasets, whereas KNN predicts from local feature neighbors with zero training step but O(N) query cost.",
+    "resources": [
+      {
+        "title": "scikit-learn Support Vector Machines Guide",
+        "url": "https://scikit-learn.org/stable/modules/svm.html",
+        "kind": "official"
+      },
+      {
+        "title": "scikit-learn Nearest Neighbors Guide",
+        "url": "https://scikit-learn.org/stable/modules/neighbors.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "deep-learning": {
+    "description": "Deep learning stacks differentiable neural layers trained via backpropagation on GPUs to learn hierarchical representations directly from unstructured images, audio, sequences, and natural language.",
+    "resources": [
+      {
+        "title": "Dive into Deep Learning (Free Interactive Book)",
+        "url": "https://d2l.ai/",
+        "kind": "course"
+      }
+    ]
+  },
+  "neural-network-architecture": {
+    "description": "Every deep network composes affine layers, nonlinear activations, normalization, loss objectives, and adaptive optimizers into an end-to-end differentiable graph whose design governs expressiveness and gradient flow.",
+    "resources": [
+      {
+        "title": "3Blue1Brown: Neural Networks Series",
+        "url": "https://www.3blue1brown.com/topics/neural-networks",
+        "kind": "video"
+      }
+    ]
+  },
+  "perceptrons-multi-layer-perceptrons-mlp": {
+    "description": "A single perceptron computes a linear boundary, while Multi-Layer Perceptrons (MLPs) stack hidden linear layers and nonlinear activations to approximate arbitrary continuous functions and serve as feed-forward blocks inside Transformers.",
+    "resources": [
+      {
+        "title": "Dive into Deep Learning: Multilayer Perceptrons",
+        "url": "https://d2l.ai/chapter_multilayer-perceptrons/mlp.html",
+        "kind": "course"
+      }
+    ]
+  },
+  "activation-functions-relu-gelu-sigmoid-softmax": {
+    "description": "Nonlinear activations break linear collapse across stacked layers: ReLU and smooth GELU/SiLU prevent vanishing gradients in hidden layers, while Sigmoid and Softmax map final logits into binary or multi-class probabilities.",
+    "resources": [
+      {
+        "title": "PyTorch Non-linear Activations Reference",
+        "url": "https://pytorch.org/docs/stable/nn.html#non-linear-activations-weighted-sum-nonlinearity",
+        "kind": "official"
+      }
+    ]
+  },
+  "backpropagation-gradient-optimization": {
+    "description": "Backpropagation applies reverse-mode automatic differentiation from the scalar loss backward through the computation graph, computing exact weight gradients in a single backward pass while techniques like residual connections prevent vanishing gradients.",
+    "resources": [
+      {
+        "title": "Andrej Karpathy: micrograd Autograd Engine",
+        "url": "https://github.com/karpathy/micrograd",
+        "kind": "course"
+      }
+    ]
+  },
+  "optimizers-sgd-adam-adamw-schedulers": {
+    "description": "SGD with momentum often generalizes well on vision tasks, while Adam and decoupled-weight-decay AdamW dominate Transformer training. Pairing optimizers with linear warmup and cosine decay learning-rate schedules stabilizes convergence.",
+    "resources": [
+      {
+        "title": "PyTorch torch.optim Documentation",
+        "url": "https://pytorch.org/docs/stable/optim.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "loss-functions-cross-entropy-mse-triplet": {
+    "description": "Loss functions align training gradients with the task objective: Cross-Entropy for classification and next-token prediction, MSE/Huber for regression, and Triplet or InfoNCE contrastive losses for metric learning and embeddings.",
+    "resources": [
+      {
+        "title": "PyTorch Loss Functions Reference",
+        "url": "https://pytorch.org/docs/stable/nn.html#loss-functions",
+        "kind": "official"
+      }
+    ]
+  },
+  "frameworks-hardware": {
+    "description": "Modern deep learning frameworks pair Pythonic dynamic graphs with GPU-accelerated tensor kernels, automatic differentiation, and mixed-precision training so researchers and engineers can iterate quickly at scale.",
+    "resources": [
+      {
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/",
+        "kind": "official"
+      }
+    ]
+  },
+  "pytorch-tensors-autograd-dataloader": {
+    "description": "PyTorch centers on GPU-ready Tensors, dynamic tape-based autograd that tracks operations on the fly, and Dataset/DataLoader pipelines that batch, shuffle, and prefetch samples across parallel worker processes.",
+    "resources": [
+      {
+        "title": "PyTorch Learn the Basics Tutorial",
+        "url": "https://pytorch.org/tutorials/beginner/basics/intro.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "building-custom-nn-module-architectures": {
+    "description": "Subclassing torch.nn.Module lets you register learnable layers in __init__, define custom forward passes with dynamic Python control flow, move parameters cleanly across devices, and serialize weights via state_dict.",
+    "resources": [
+      {
+        "title": "PyTorch: Build the Neural Network (nn.Module)",
+        "url": "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "tensorflow-keras-alternative": {
+    "description": "TensorFlow and Keras offer a high-level model-building API (Keras 3 now supports PyTorch, JAX, and TensorFlow backends) alongside mature production deployment tooling such as SavedModel, TFLite, and TF Serving.",
+    "resources": [
+      {
+        "title": "Keras 3 Official Documentation",
+        "url": "https://keras.io/getting_started/",
+        "kind": "official"
+      },
+      {
+        "title": "TensorFlow Core Tutorials",
+        "url": "https://www.tensorflow.org/tutorials",
+        "kind": "official"
+      }
+    ]
+  },
+  "gpu-hardware-acceleration-cuda": {
+    "description": "GPUs accelerate deep learning by executing thousands of matrix multiplications in parallel through CUDA and cuDNN kernels. Using bf16/fp16 mixed precision (torch.amp), pinned memory, and torch.compile maximizes throughput within VRAM budgets.",
+    "resources": [
+      {
+        "title": "PyTorch CUDA Semantics Guide",
+        "url": "https://pytorch.org/docs/stable/notes/cuda.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "computer-vision-cv": {
+    "description": "Computer vision enables machines to classify images, localize objects, and segment scenes using convolutional backbones, Vision Transformers, and large-scale pretrained visual encoders.",
+    "resources": [
+      {
+        "title": "Stanford CS231n: Deep Learning for Computer Vision",
+        "url": "https://cs231n.github.io/",
+        "kind": "course"
+      }
+    ]
+  },
+  "convolutional-layers-pooling-kernels": {
+    "description": "Convolutional layers slide shared learnable filter kernels across spatial dimensions to detect local edges, textures, and parts with translation equivariance, while stride and pooling progressively expand receptive fields.",
+    "resources": [
+      {
+        "title": "CS231n Notes: Convolutional Neural Networks",
+        "url": "https://cs231n.github.io/convolutional-networks/",
+        "kind": "course"
+      }
+    ]
+  },
+  "transfer-learning-resnet-efficientnet-convnext": {
+    "description": "Instead of training vision models from random weights, fine-tune pretrained backbones like ResNet, EfficientNet, ConvNeXt, or ViT from torchvision or timm\u2014freezing early layers or unfreezing with a low learning rate on small datasets.",
+    "resources": [
+      {
+        "title": "PyTorch Transfer Learning for Computer Vision Tutorial",
+        "url": "https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html",
+        "kind": "official"
+      },
+      {
+        "title": "timm (PyTorch Image Models) Documentation",
+        "url": "https://huggingface.co/docs/timm/index",
+        "kind": "official"
+      }
+    ]
+  },
+  "object-detection-yolo-faster-r-cnn": {
+    "description": "Object detectors predict both bounding boxes and class labels per instance: two-stage detectors like Faster R-CNN prioritize localization precision, while single-stage YOLO and RT-DETR models deliver real-time frame rates.",
+    "resources": [
+      {
+        "title": "Torchvision Object Detection Finetuning Tutorial",
+        "url": "https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "natural-language-processing-nlp": {
+    "description": "Modern NLP transforms raw text into contextual representations for classification, extraction, retrieval, and generation\u2014having evolved from static word vectors and recurrent networks to self-attention Transformers.",
+    "resources": [
+      {
+        "title": "Hugging Face LLM & NLP Course",
+        "url": "https://huggingface.co/learn/llm-course/chapter1/1",
+        "kind": "course"
+      }
+    ]
+  },
+  "tokenization-word-embeddings": {
+    "description": "Subword tokenizers (BPE, WordPiece, SentencePiece) split text into fixed vocabularies without out-of-vocabulary failures, and embedding lookup tables map each token ID into dense vectors capturing semantic similarity.",
+    "resources": [
+      {
+        "title": "Hugging Face Tokenizers Documentation",
+        "url": "https://huggingface.co/docs/tokenizers/index",
+        "kind": "official"
+      }
+    ]
+  },
+  "rnns-lstms-sequence-modeling": {
+    "description": "Recurrent Neural Networks process sequences token by token via a hidden state, while gated LSTM and GRU cells mitigate vanishing gradients over medium sequences\u2014laying conceptual groundwork even as Transformers superseded them for long text.",
+    "resources": [
+      {
+        "title": "Christopher Olah: Understanding LSTM Networks",
+        "url": "https://colah.github.io/posts/2015-08-Understanding-LSTMs/",
+        "kind": "article"
+      }
+    ]
+  },
+  "transformer-architecture-self-attention": {
+    "description": "Transformers replace sequential recurrence with multi-head scaled dot-product self-attention and positional encodings, letting every token attend directly to all other tokens in parallel for massive training scalability.",
+    "resources": [
+      {
+        "title": "Attention Is All You Need (arXiv)",
+        "url": "https://arxiv.org/abs/1706.03762",
+        "kind": "article"
+      },
+      {
+        "title": "Jay Alammar: The Illustrated Transformer",
+        "url": "https://jalammar.github.io/illustrated-transformer/",
+        "kind": "article"
+      }
+    ]
+  },
+  "pretrained-language-models-bert-roberta": {
+    "description": "Encoder-only Transformers like BERT and RoBERTa pretrain with masked language modeling to learn rich bidirectional representations, remaining fast, inexpensive choices for text classification, NER, and cross-encoder reranking.",
+    "resources": [
+      {
+        "title": "BERT Paper: Pre-training of Deep Bidirectional Transformers (arXiv)",
+        "url": "https://arxiv.org/abs/1810.04805",
+        "kind": "article"
+      }
+    ]
+  },
+  "ai-engineering": {
+    "description": "AI engineering builds reliable products on top of foundation models\u2014combining prompt design, retrieval pipelines, structured outputs, tool-calling agents, model adaptation, and systematic evaluation.",
+    "resources": [
+      {
+        "title": "Anthropic: Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "kind": "article"
+      }
+    ]
+  },
+  "agentic-workflows": {
+    "description": "Agentic workflows let LLMs dynamically choose tools, inspect intermediate results, and branch across multi-step plans\u2014balancing autonomy with deterministic guardrails, state checkpoints, and step budgets.",
+    "resources": [
+      {
+        "title": "LangGraph Workflows & Agents Guide",
+        "url": "https://langchain-ai.github.io/langgraph/tutorials/workflows/",
+        "kind": "official"
+      }
+    ]
+  },
+  "ai-agent-architectures-react-loops": {
+    "description": "ReAct loops alternate model reasoning with external tool invocations and observation feedback until a goal resolves, while structured workflow patterns (routing, parallelization, evaluator-optimizer) keep production behavior predictable.",
+    "resources": [
+      {
+        "title": "ReAct: Synergizing Reasoning and Acting (arXiv)",
+        "url": "https://arxiv.org/abs/2210.03629",
+        "kind": "article"
+      }
+    ]
+  },
+  "tool-calling-function-calling-apis": {
+    "description": "Tool-calling APIs expose typed JSON Schema function definitions so models emit structured calls to databases, search APIs, or code sandboxes instead of brittle regex-parsed text, with your application executing and returning results.",
+    "resources": [
+      {
+        "title": "Gemini API Function Calling Guide",
+        "url": "https://ai.google.dev/gemini-api/docs/function-calling",
+        "kind": "official"
+      }
+    ]
+  },
+  "langchain-langgraph-llamaindex": {
+    "description": "LangChain offers modular LLM integrations, LangGraph provides stateful cyclic graph orchestration with persistence and human-in-the-loop interrupts, and LlamaIndex excels at data-heavy RAG ingestion and agentic query workflows.",
+    "resources": [
+      {
+        "title": "LangGraph Official Documentation",
+        "url": "https://langchain-ai.github.io/langgraph/",
+        "kind": "official"
+      },
+      {
+        "title": "LlamaIndex Official Documentation",
+        "url": "https://docs.llamaindex.ai/en/stable/",
+        "kind": "official"
+      }
+    ]
+  },
+  "model-context-protocol-mcp-tools": {
+    "description": "Model Context Protocol (MCP) standardizes how AI hosts connect to external tools, data resources, and prompt templates over JSON-RPC, letting you build an integration server once and reuse it across compliant IDEs and agents.",
+    "resources": [
+      {
+        "title": "Model Context Protocol Documentation",
+        "url": "https://modelcontextprotocol.io/introduction",
+        "kind": "official"
+      }
+    ]
+  },
+  "model-adaptation-fine-tuning": {
+    "description": "When prompting and RAG hit latency, formatting, or domain-jargon limits, model adaptation updates weights or quantizes open models so specialized tasks run cheaper and more accurately on dedicated hardware.",
+    "resources": [
+      {
+        "title": "Hugging Face PEFT Documentation",
+        "url": "https://huggingface.co/docs/peft/index",
+        "kind": "official"
+      }
+    ]
+  },
+  "parameter-efficient-fine-tuning-lora-qlora": {
+    "description": "LoRA freezes base LLM weights and trains compact low-rank adapter matrices, cutting memory and storage drastically; QLoRA further quantizes the frozen base model to 4-bit NormalFloat so 7B\u201370B models fine-tune on consumer GPUs.",
+    "resources": [
+      {
+        "title": "LoRA: Low-Rank Adaptation of Large Language Models (arXiv)",
+        "url": "https://arxiv.org/abs/2106.09685",
+        "kind": "article"
+      },
+      {
+        "title": "QLoRA Paper (arXiv)",
+        "url": "https://arxiv.org/abs/2305.14314",
+        "kind": "article"
+      }
+    ]
+  },
+  "direct-preference-optimization-dpo-rlhf": {
+    "description": "Alignment methods steer models toward preferred behaviors: RLHF trains a reward model and optimizes the policy with PPO, whereas DPO optimizes directly on chosen-vs-rejected preference pairs with a simpler, more stable classification loss.",
+    "resources": [
+      {
+        "title": "Direct Preference Optimization Paper (arXiv)",
+        "url": "https://arxiv.org/abs/2305.18290",
+        "kind": "article"
+      },
+      {
+        "title": "Hugging Face TRL (Transformer Reinforcement Learning) Docs",
+        "url": "https://huggingface.co/docs/trl/index",
+        "kind": "official"
+      }
+    ]
+  },
+  "model-quantization-local-inference-vllm-ollama": {
+    "description": "Post-training quantization (GGUF, AWQ, FP8, INT4) shrinks model weights and KV-cache footprints for faster inference. Serve open models locally via Ollama for developer laptops or via vLLM with PagedAttention for high-throughput production clusters.",
+    "resources": [
+      {
+        "title": "vLLM Official Documentation",
+        "url": "https://docs.vllm.ai/en/latest/",
+        "kind": "official"
+      },
+      {
+        "title": "Ollama Official Website",
+        "url": "https://ollama.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "foundation-models-prompting": {
+    "description": "Getting consistent results from frontier models requires choosing the right capability tier, crafting unambiguous system instructions, and enforcing machine-checkable output contracts.",
+    "resources": [
+      {
+        "title": "Gemini API Prompting Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+        "kind": "official"
+      }
+    ]
+  },
+  "large-language-models-gpt-4-claude-3-7-gemini-2-5": {
+    "description": "Frontier multimodal and reasoning model families\u2014including GPT, Claude, and Gemini\u2014vary in context window size, tool-use accuracy, coding strength, latency, and pricing. Benchmark candidate models on your own task evals rather than relying solely on public leaderboards.",
+    "resources": [
+      {
+        "title": "Gemini API Models Reference",
+        "url": "https://ai.google.dev/gemini-api/docs/models",
+        "kind": "official"
+      },
+      {
+        "title": "Anthropic Claude Models Overview",
+        "url": "https://docs.anthropic.com/en/docs/about-claude/models/overview",
+        "kind": "official"
+      }
+    ]
+  },
+  "prompt-engineering-system-prompt-design": {
+    "description": "System prompts establish durable role boundaries, domain rules, citation requirements, and refusal behavior separate from untrusted user turns. Pair clear instructions with few-shot examples and iterative regression testing.",
+    "resources": [
+      {
+        "title": "Anthropic Prompt Engineering Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+        "kind": "official"
+      }
+    ]
+  },
+  "structured-json-outputs-schema-enforcement": {
+    "description": "Constrained decoding with JSON Schema or Pydantic models guarantees syntactically valid, type-safe JSON responses from LLMs\u2014eliminating brittle string parsing in extraction, classification, and downstream API pipelines.",
+    "resources": [
+      {
+        "title": "Gemini API Structured Outputs Guide",
+        "url": "https://ai.google.dev/gemini-api/docs/structured-output",
+        "kind": "official"
+      },
+      {
+        "title": "Pydantic Official Documentation",
+        "url": "https://docs.pydantic.dev/latest/",
+        "kind": "official"
+      }
+    ]
+  },
+  "retrieval-augmented-generation-rag": {
+    "description": "RAG connects language models to private, fast-changing knowledge bases by retrieving relevant evidence chunks at inference time, reducing hallucinations and enabling verifiable source citations without retraining.",
+    "resources": [
+      {
+        "title": "Retrieval-Augmented Generation Paper (arXiv)",
+        "url": "https://arxiv.org/abs/2005.11401",
+        "kind": "article"
+      }
+    ]
+  },
+  "chunking-embeddings-semantic-search": {
+    "description": "Effective RAG starts with structure-aware chunking (preserving headings, tables, and overlap) paired with domain-appropriate embedding models so cosine or dot-product vector search surfaces self-contained passages.",
+    "resources": [
+      {
+        "title": "Gemini API Embeddings Documentation",
+        "url": "https://ai.google.dev/gemini-api/docs/embeddings",
+        "kind": "official"
+      }
+    ]
+  },
+  "vector-databases-chroma-pinecone-qdrant": {
+    "description": "Vector stores index millions of embeddings with approximate nearest-neighbor structures (HNSW, IVF) and metadata filtering\u2014ranging from lightweight embedded Chroma and pgvector to distributed Qdrant and managed Pinecone.",
+    "resources": [
+      {
+        "title": "Qdrant Official Documentation",
+        "url": "https://qdrant.tech/documentation/",
+        "kind": "official"
+      },
+      {
+        "title": "Chroma Official Documentation",
+        "url": "https://docs.trychroma.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "hybrid-search-cross-encoder-reranking": {
+    "description": "Combining sparse keyword retrieval (BM25) with dense vector search via Reciprocal Rank Fusion captures both exact identifiers and conceptual matches, while a cross-encoder reranker re-scores top candidates for sharper top-k precision.",
+    "resources": [
+      {
+        "title": "Sentence Transformers Cross-Encoder Reranking Guide",
+        "url": "https://www.sbert.net/examples/cross_encoder/applications/README.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "advanced-rag-graphrag-multi-hop": {
+    "description": "Advanced RAG tackles complex synthesis queries using query decomposition, iterative multi-hop retrieval, contextual chunk headers, and knowledge-graph indexing (GraphRAG) to link entities across scattered documents.",
+    "resources": [
+      {
+        "title": "Microsoft GraphRAG Documentation",
+        "url": "https://microsoft.github.io/graphrag/",
+        "kind": "official"
+      }
+    ]
+  },
+  "mlops": {
+    "description": "MLOps applies software engineering rigor\u2014reproducible training runs, containerized serving, automated CI/CD, and continuous production monitoring\u2014so machine learning models stay accurate and maintainable long after initial launch.",
+    "resources": [
+      {
+        "title": "Made With ML: MLOps Course",
+        "url": "https://madewithml.com/",
+        "kind": "course"
+      }
+    ]
+  },
+  "serving-experiment-tracking": {
+    "description": "Bridging notebook prototypes to production services involves logging every training run's code, data, and metrics, versioning approved artifacts in a registry, and packaging inference inside deterministic containers.",
+    "resources": [
+      {
+        "title": "MLflow Official Documentation",
+        "url": "https://mlflow.org/docs/latest/index.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "model-serving-with-fastapi-uvicorn": {
+    "description": "FastAPI paired with the Uvicorn ASGI server wraps ML models in typed, auto-documented REST endpoints using Pydantic validation, lifespan hooks to preload weights once at startup, and async concurrency for I/O-bound calls.",
+    "resources": [
+      {
+        "title": "FastAPI Official Documentation",
+        "url": "https://fastapi.tiangolo.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "docker-containerization-for-ml-services": {
+    "description": "Docker packages Python runtimes, OS libraries, CUDA drivers, and model serving code into immutable images using multi-stage builds and pinned requirements so staging and production behave identically.",
+    "resources": [
+      {
+        "title": "Docker Official Getting Started Guide",
+        "url": "https://docs.docker.com/get-started/",
+        "kind": "official"
+      }
+    ]
+  },
+  "experiment-tracking-with-mlflow-w-b": {
+    "description": "Experiment trackers like MLflow and Weights & Biases log hyperparameters, dataset versions, loss curves, and evaluation artifacts across runs so teams compare experiments objectively and reproduce winning models.",
+    "resources": [
+      {
+        "title": "MLflow Tracking Documentation",
+        "url": "https://mlflow.org/docs/latest/tracking.html",
+        "kind": "official"
+      },
+      {
+        "title": "Weights & Biases Documentation",
+        "url": "https://docs.wandb.ai/",
+        "kind": "official"
+      }
+    ]
+  },
+  "model-registries-semantic-versioning": {
+    "description": "Model registries store immutable model binaries alongside lineage metadata, evaluation gates, and promotion aliases (staging, champion, archived), enabling safe rollbacks and auditability when deploying updates.",
+    "resources": [
+      {
+        "title": "MLflow Model Registry Documentation",
+        "url": "https://mlflow.org/docs/latest/model-registry.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "pipelines-observability": {
+    "description": "Automated build pipelines and live telemetry ensure code changes pass unit and data tests before rollout while surfacing silent input-distribution shifts and latency regressions in production.",
+    "resources": [
+      {
+        "title": "Google Cloud Architecture: MLOps Continuous Delivery",
+        "url": "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ci-cd-automation-github-actions": {
+    "description": "GitHub Actions automates linting, unit tests, data-schema checks, container builds, and model evaluation gates on every pull request so regressions are caught before reaching staging or production endpoints.",
+    "resources": [
+      {
+        "title": "GitHub Actions Official Documentation",
+        "url": "https://docs.github.com/en/actions",
+        "kind": "official"
+      }
+    ]
+  },
+  "data-drift-concept-drift-monitoring": {
+    "description": "Data drift occurs when live input feature distributions shift away from training data (measured via PSI or KS tests), while concept drift happens when the relationship between inputs and targets changes\u2014both signaling retraining or feature fixes.",
+    "resources": [
+      {
+        "title": "Evidently AI ML Monitoring Documentation",
+        "url": "https://docs.evidentlyai.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "model-performance-latency-telemetry": {
+    "description": "Production ML telemetry tracks p50/p95/p99 inference latency, throughput, GPU utilization, error rates, and delayed ground-truth business metrics via Prometheus, Grafana, or OpenTelemetry dashboards.",
+    "resources": [
+      {
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/",
+        "kind": "official"
+      }
+    ]
+  },
+  "vibe-coding": {
+    "description": "AI-assisted coding workflows accelerate data exploration, dashboard prototyping, and boilerplate tests by pairing natural-language direction with disciplined verification, code review, and automated checks.",
+    "resources": [
+      {
+        "title": "GitHub Copilot Documentation",
+        "url": "https://docs.github.com/en/copilot",
+        "kind": "official"
+      }
+    ]
+  },
+  "ai-assisted-development": {
+    "description": "Effective AI-assisted engineering treats coding models as fast collaborators: provide crisp specs and schema context, iterate in small testable diffs, and verify generated queries, edge cases, and security assumptions manually.",
+    "resources": [
+      {
+        "title": "Anthropic Claude Code Overview",
+        "url": "https://docs.anthropic.com/en/docs/claude-code/overview",
+        "kind": "official"
+      }
+    ]
+  },
+  "ai-coding-assistants-cursor-claude-code-copilot": {
+    "description": "IDE and terminal assistants like Cursor, Claude Code, and GitHub Copilot index full repositories to draft multi-file refactors, debug stack traces, and write data pipelines\u2014delivering the best results when paired with strong tests and linters.",
+    "resources": [
+      {
+        "title": "Cursor Official Documentation",
+        "url": "https://docs.cursor.com/",
+        "kind": "official"
+      },
+      {
+        "title": "Anthropic Claude Code Documentation",
+        "url": "https://docs.anthropic.com/en/docs/claude-code/overview",
+        "kind": "official"
+      }
+    ]
+  },
+  "rapid-prototyping-uis-streamlit-gradio": {
+    "description": "Streamlit and Gradio turn Python scripts and ML models into interactive web demos in minutes, letting stakeholders test predictions, upload sample files, and give feedback long before investing in a custom frontend.",
+    "resources": [
+      {
+        "title": "Streamlit Official Documentation",
+        "url": "https://docs.streamlit.io/",
+        "kind": "official"
+      },
+      {
+        "title": "Gradio Official Documentation",
+        "url": "https://www.gradio.app/docs",
+        "kind": "official"
+      }
+    ]
+  },
+  "automated-code-generation-unit-testing": {
+    "description": "Using AI assistants to scaffold pytest unit tests, property-based checks, and edge-case fixtures speeds up test coverage\u2014provided you review assertions carefully so tests validate real business invariants rather than mirroring bugs.",
+    "resources": [
+      {
+        "title": "pytest Official Documentation",
+        "url": "https://docs.pytest.org/en/stable/",
+        "kind": "official"
+      }
+    ]
+  }
+}

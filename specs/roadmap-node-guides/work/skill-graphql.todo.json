@@ -1,0 +1,766 @@
+{
+  "roadmapId": "skill-graphql",
+  "roadmapTitle": "GraphQL",
+  "nodes": [
+    {
+      "id": "rest-vs-graphql",
+      "title": "REST vs GraphQL",
+      "section": "GraphQL Foundations"
+    },
+    {
+      "id": "why-graphql",
+      "title": "Why GraphQL?",
+      "section": "REST vs GraphQL"
+    },
+    {
+      "id": "single-http-endpoint-post-graphql",
+      "title": "Single HTTP Endpoint (POST /graphql)",
+      "section": "REST vs GraphQL"
+    },
+    {
+      "id": "elimination-of-over-fetching",
+      "title": "Elimination of Over-fetching",
+      "section": "REST vs GraphQL"
+    },
+    {
+      "id": "elimination-of-under-fetching-waterfall-requests",
+      "title": "Elimination of Under-fetching (Waterfall requests)",
+      "section": "REST vs GraphQL"
+    },
+    {
+      "id": "client-specified-data-shapes",
+      "title": "Client-Specified Data Shapes",
+      "section": "REST vs GraphQL"
+    },
+    {
+      "id": "architectural-concepts",
+      "title": "Architectural Concepts",
+      "section": "REST vs GraphQL"
+    },
+    {
+      "id": "strong-contract-self-documenting-api",
+      "title": "Strong Contract & Self-Documenting API",
+      "section": "REST vs GraphQL"
+    },
+    {
+      "id": "graphql-specification-vs-libraries",
+      "title": "GraphQL Specification vs Libraries",
+      "section": "REST vs GraphQL"
+    },
+    {
+      "id": "network-transport-http-websockets-sse",
+      "title": "Network Transport (HTTP, WebSockets, SSE)",
+      "section": "REST vs GraphQL"
+    },
+    {
+      "id": "json-formatted-responses-data-errors",
+      "title": "JSON-formatted Responses (data & errors)",
+      "section": "REST vs GraphQL"
+    },
+    {
+      "id": "schema-definition-language-sdl",
+      "title": "Schema Definition Language (SDL)",
+      "section": "GraphQL Foundations"
+    },
+    {
+      "id": "sdl-syntax",
+      "title": "SDL Syntax",
+      "section": "Schema Definition Language (SDL)"
+    },
+    {
+      "id": "type-query-mutation-subscription-root-types",
+      "title": "type, query, mutation & subscription Root Types",
+      "section": "Schema Definition Language (SDL)"
+    },
+    {
+      "id": "schema-first-development-pattern",
+      "title": "Schema-First Development Pattern",
+      "section": "Schema Definition Language (SDL)"
+    },
+    {
+      "id": "code-first-typegraphql-pothos-nexus",
+      "title": "Code-First (TypeGraphQL, Pothos, Nexus)",
+      "section": "Schema Definition Language (SDL)"
+    },
+    {
+      "id": "schema-comments-docstrings-markdown",
+      "title": "Schema Comments & Docstrings (\"\"\" Markdown \"\"\")",
+      "section": "Schema Definition Language (SDL)"
+    },
+    {
+      "id": "exploration-tooling",
+      "title": "Exploration & Tooling",
+      "section": "Schema Definition Language (SDL)"
+    },
+    {
+      "id": "graphql-playground-graphiql-explorer",
+      "title": "GraphQL Playground & GraphiQL Explorer",
+      "section": "Schema Definition Language (SDL)"
+    },
+    {
+      "id": "apollo-studio-sandbox",
+      "title": "Apollo Studio Sandbox",
+      "section": "Schema Definition Language (SDL)"
+    },
+    {
+      "id": "introspection-query-mechanics-schema-type",
+      "title": "Introspection Query Mechanics (__schema, __type)",
+      "section": "Schema Definition Language (SDL)"
+    },
+    {
+      "id": "queries-mutations",
+      "title": "Queries & Mutations",
+      "section": "Core Operations"
+    },
+    {
+      "id": "read-operations-queries",
+      "title": "Read Operations (Queries)",
+      "section": "Queries & Mutations"
+    },
+    {
+      "id": "query-operation-syntax-operation-names",
+      "title": "Query Operation Syntax & Operation Names",
+      "section": "Queries & Mutations"
+    },
+    {
+      "id": "field-selection-nested-sub-fields",
+      "title": "Field Selection & Nested Sub-fields",
+      "section": "Queries & Mutations"
+    },
+    {
+      "id": "field-aliases-alias-originalfield",
+      "title": "Field Aliases (alias: originalField)",
+      "section": "Queries & Mutations"
+    },
+    {
+      "id": "field-arguments-limit-offset-filter",
+      "title": "Field Arguments (limit, offset, filter)",
+      "section": "Queries & Mutations"
+    },
+    {
+      "id": "write-operations-mutations",
+      "title": "Write Operations (Mutations)",
+      "section": "Queries & Mutations"
+    },
+    {
+      "id": "mutation-operation-syntax",
+      "title": "Mutation Operation Syntax",
+      "section": "Queries & Mutations"
+    },
+    {
+      "id": "atomic-sequential-execution-guarantee",
+      "title": "Atomic & Sequential Execution Guarantee",
+      "section": "Queries & Mutations"
+    },
+    {
+      "id": "returning-modified-entity-from-mutation",
+      "title": "Returning Modified Entity from Mutation",
+      "section": "Queries & Mutations"
+    },
+    {
+      "id": "handling-business-logic-validation-errors",
+      "title": "Handling Business Logic Validation Errors",
+      "section": "Queries & Mutations"
+    },
+    {
+      "id": "fragments-variables-directives",
+      "title": "Fragments, Variables & Directives",
+      "section": "Core Operations"
+    },
+    {
+      "id": "fragments",
+      "title": "Fragments",
+      "section": "Fragments, Variables & Directives"
+    },
+    {
+      "id": "reusable-named-fragments-fragment-userfields-on-user",
+      "title": "Reusable Named Fragments (fragment UserFields on User)",
+      "section": "Fragments, Variables & Directives"
+    },
+    {
+      "id": "inline-fragments-on-concretetype-for-unions-interfaces",
+      "title": "Inline Fragments (on ConcreteType for Unions/Interfaces)",
+      "section": "Fragments, Variables & Directives"
+    },
+    {
+      "id": "fragment-colocation-on-components",
+      "title": "Fragment Colocation on Components",
+      "section": "Fragments, Variables & Directives"
+    },
+    {
+      "id": "variables-directives",
+      "title": "Variables & Directives",
+      "section": "Fragments, Variables & Directives"
+    },
+    {
+      "id": "parameterized-queries-id-id-limit-int-10",
+      "title": "Parameterized Queries ($id: ID!, $limit: Int = 10)",
+      "section": "Fragments, Variables & Directives"
+    },
+    {
+      "id": "dynamic-variables-json-payload",
+      "title": "Dynamic Variables JSON Payload",
+      "section": "Fragments, Variables & Directives"
+    },
+    {
+      "id": "include-if-boolean-directive",
+      "title": "@include(if: Boolean) Directive",
+      "section": "Fragments, Variables & Directives"
+    },
+    {
+      "id": "skip-if-boolean-directive",
+      "title": "@skip(if: Boolean) Directive",
+      "section": "Fragments, Variables & Directives"
+    },
+    {
+      "id": "deprecated-reason-string-schema-directive",
+      "title": "@deprecated(reason: String) Schema Directive",
+      "section": "Fragments, Variables & Directives"
+    },
+    {
+      "id": "subscriptions-real-time",
+      "title": "Subscriptions & Real-Time",
+      "section": "Core Operations"
+    },
+    {
+      "id": "real-time-subscriptions",
+      "title": "Real-Time Subscriptions",
+      "section": "Subscriptions & Real-Time"
+    },
+    {
+      "id": "subscription-root-type-definition",
+      "title": "Subscription Root Type Definition",
+      "section": "Subscriptions & Real-Time"
+    },
+    {
+      "id": "event-driven-architecture-with-pubsub",
+      "title": "Event-Driven Architecture with PubSub",
+      "section": "Subscriptions & Real-Time"
+    },
+    {
+      "id": "websockets-graphql-ws-protocol",
+      "title": "WebSockets (graphql-ws Protocol)",
+      "section": "Subscriptions & Real-Time"
+    },
+    {
+      "id": "server-sent-events-graphql-sse-protocol",
+      "title": "Server-Sent Events (graphql-sse Protocol)",
+      "section": "Subscriptions & Real-Time"
+    },
+    {
+      "id": "scalability-infrastructure",
+      "title": "Scalability & Infrastructure",
+      "section": "Subscriptions & Real-Time"
+    },
+    {
+      "id": "connection-lifecycle-keep-alives",
+      "title": "Connection Lifecycle & Keep-Alives",
+      "section": "Subscriptions & Real-Time"
+    },
+    {
+      "id": "connection-authentication-auth-tokens",
+      "title": "Connection Authentication & Auth Tokens",
+      "section": "Subscriptions & Real-Time"
+    },
+    {
+      "id": "redis-pubsub-for-horizontal-scalability",
+      "title": "Redis PubSub for Horizontal Scalability",
+      "section": "Subscriptions & Real-Time"
+    },
+    {
+      "id": "type-system-scalars",
+      "title": "Type System & Scalars",
+      "section": "Schema & Type System"
+    },
+    {
+      "id": "scalars-modifiers",
+      "title": "Scalars & Modifiers",
+      "section": "Type System & Scalars"
+    },
+    {
+      "id": "default-scalars-int-float-string-boolean-id",
+      "title": "Default Scalars: Int, Float, String, Boolean, ID",
+      "section": "Type System & Scalars"
+    },
+    {
+      "id": "non-null-modifier",
+      "title": "Non-Null Modifier (!)",
+      "section": "Type System & Scalars"
+    },
+    {
+      "id": "list-modifier-t-combinations-string",
+      "title": "List Modifier ([T]) & Combinations ([String!]!)",
+      "section": "Type System & Scalars"
+    },
+    {
+      "id": "custom-scalars-datetime-json-emailaddress",
+      "title": "Custom Scalars (DateTime, JSON, EmailAddress)",
+      "section": "Type System & Scalars"
+    },
+    {
+      "id": "graphql-scalars-utility-library",
+      "title": "graphql-scalars Utility Library",
+      "section": "Type System & Scalars"
+    },
+    {
+      "id": "complex-types",
+      "title": "Complex Types",
+      "section": "Type System & Scalars"
+    },
+    {
+      "id": "object-types-field-definitions",
+      "title": "Object Types & Field Definitions",
+      "section": "Type System & Scalars"
+    },
+    {
+      "id": "enums-enum-role-admin-user-guest",
+      "title": "Enums (enum Role { ADMIN USER GUEST })",
+      "section": "Type System & Scalars"
+    },
+    {
+      "id": "input-object-types-input-createuserinput",
+      "title": "Input Object Types (input CreateUserInput)",
+      "section": "Type System & Scalars"
+    },
+    {
+      "id": "input-vs-object-type-distinct-separation",
+      "title": "Input vs Object Type Distinct Separation",
+      "section": "Type System & Scalars"
+    },
+    {
+      "id": "abstract-types-interfaces-unions",
+      "title": "Abstract Types: Interfaces & Unions",
+      "section": "Schema & Type System"
+    },
+    {
+      "id": "interfaces",
+      "title": "Interfaces",
+      "section": "Abstract Types: Interfaces & Unions"
+    },
+    {
+      "id": "interface-contracts-interface-node-id-id",
+      "title": "Interface Contracts (interface Node { id: ID! })",
+      "section": "Abstract Types: Interfaces & Unions"
+    },
+    {
+      "id": "multiple-interface-implementation",
+      "title": "Multiple Interface Implementation",
+      "section": "Abstract Types: Interfaces & Unions"
+    },
+    {
+      "id": "resolvetype-type-resolution-resolver",
+      "title": "__resolveType Type Resolution Resolver",
+      "section": "Abstract Types: Interfaces & Unions"
+    },
+    {
+      "id": "inline-fragments-for-field-access-on-user",
+      "title": "Inline Fragments for Field Access (... on User)",
+      "section": "Abstract Types: Interfaces & Unions"
+    },
+    {
+      "id": "unions-result-types",
+      "title": "Unions & Result Types",
+      "section": "Abstract Types: Interfaces & Unions"
+    },
+    {
+      "id": "union-types-union-searchresult-user-post",
+      "title": "Union Types (union SearchResult = User | Post)",
+      "section": "Abstract Types: Interfaces & Unions"
+    },
+    {
+      "id": "heterogeneous-results-without-common-fields",
+      "title": "Heterogeneous Results without Common Fields",
+      "section": "Abstract Types: Interfaces & Unions"
+    },
+    {
+      "id": "error-handling-as-union-pattern-result-error",
+      "title": "Error Handling as Union Pattern (Result | Error)",
+      "section": "Abstract Types: Interfaces & Unions"
+    },
+    {
+      "id": "exhaustive-type-matching-in-clients",
+      "title": "Exhaustive Type Matching in Clients",
+      "section": "Abstract Types: Interfaces & Unions"
+    },
+    {
+      "id": "resolver-tree-execution",
+      "title": "Resolver Tree & Execution",
+      "section": "Server Implementation & Resolvers"
+    },
+    {
+      "id": "resolver-fundamentals",
+      "title": "Resolver Fundamentals",
+      "section": "Resolver Tree & Execution"
+    },
+    {
+      "id": "resolver-signature-parent-args-context-info",
+      "title": "Resolver Signature (parent, args, context, info)",
+      "section": "Resolver Tree & Execution"
+    },
+    {
+      "id": "resolver-execution-pipeline-ast-traversal",
+      "title": "Resolver Execution Pipeline & AST Traversal",
+      "section": "Resolver Tree & Execution"
+    },
+    {
+      "id": "default-resolvers-property-mapping",
+      "title": "Default Resolvers & Property Mapping",
+      "section": "Resolver Tree & Execution"
+    },
+    {
+      "id": "context-initialization-auth-user-session-db",
+      "title": "Context Initialization (Auth, User Session, DB)",
+      "section": "Resolver Tree & Execution"
+    },
+    {
+      "id": "server-frameworks",
+      "title": "Server Frameworks",
+      "section": "Resolver Tree & Execution"
+    },
+    {
+      "id": "apollo-server",
+      "title": "Apollo Server",
+      "section": "Resolver Tree & Execution"
+    },
+    {
+      "id": "graphql-yoga-the-guild-envelop",
+      "title": "GraphQL Yoga (The Guild / Envelop)",
+      "section": "Resolver Tree & Execution"
+    },
+    {
+      "id": "mercurius-fastify-graphql",
+      "title": "Mercurius (Fastify GraphQL)",
+      "section": "Resolver Tree & Execution"
+    },
+    {
+      "id": "nestjs-graphql-integration",
+      "title": "NestJS GraphQL Integration",
+      "section": "Resolver Tree & Execution"
+    },
+    {
+      "id": "the-n-1-problem-dataloader",
+      "title": "The N+1 Problem & DataLoader",
+      "section": "Server Implementation & Resolvers"
+    },
+    {
+      "id": "dataloader-deep-dive",
+      "title": "DataLoader Deep Dive",
+      "section": "The N+1 Problem & DataLoader"
+    },
+    {
+      "id": "understanding-the-n-1-query-problem",
+      "title": "Understanding the N+1 Query Problem",
+      "section": "The N+1 Problem & DataLoader"
+    },
+    {
+      "id": "dataloader-utility-by-lee-byron",
+      "title": "DataLoader Utility by Lee Byron",
+      "section": "The N+1 Problem & DataLoader"
+    },
+    {
+      "id": "batching-with-tick-execution-queue",
+      "title": "Batching with Tick Execution Queue",
+      "section": "The N+1 Problem & DataLoader"
+    },
+    {
+      "id": "per-request-caching-lifecycle-memory-leaks-prevention",
+      "title": "Per-Request Caching Lifecycle (Memory leaks prevention)",
+      "section": "The N+1 Problem & DataLoader"
+    },
+    {
+      "id": "practical-database-optimization",
+      "title": "Practical Database Optimization",
+      "section": "The N+1 Problem & DataLoader"
+    },
+    {
+      "id": "prime-clear-dataloader-cache",
+      "title": "Prime & Clear DataLoader Cache",
+      "section": "The N+1 Problem & DataLoader"
+    },
+    {
+      "id": "dataloader-with-sql-in-queries",
+      "title": "DataLoader with SQL IN Queries",
+      "section": "The N+1 Problem & DataLoader"
+    },
+    {
+      "id": "dataloader-for-nosql-microservice-fan-out",
+      "title": "DataLoader for NoSQL / Microservice Fan-out",
+      "section": "The N+1 Problem & DataLoader"
+    },
+    {
+      "id": "context-scoped-dataloader-factory-pattern",
+      "title": "Context-scoped DataLoader Factory Pattern",
+      "section": "The N+1 Problem & DataLoader"
+    },
+    {
+      "id": "federation-microservices",
+      "title": "Federation & Microservices",
+      "section": "Server Implementation & Resolvers"
+    },
+    {
+      "id": "apollo-federation",
+      "title": "Apollo Federation",
+      "section": "Federation & Microservices"
+    },
+    {
+      "id": "apollo-federation-v2",
+      "title": "Apollo Federation v2",
+      "section": "Federation & Microservices"
+    },
+    {
+      "id": "subgraphs-supergraph-router",
+      "title": "Subgraphs & Supergraph Router",
+      "section": "Federation & Microservices"
+    },
+    {
+      "id": "key-entity-directive-representation",
+      "title": "@key Entity Directive & Representation",
+      "section": "Federation & Microservices"
+    },
+    {
+      "id": "shareable-override-directives",
+      "title": "@shareable & @override Directives",
+      "section": "Federation & Microservices"
+    },
+    {
+      "id": "gateway-architecture",
+      "title": "Gateway Architecture",
+      "section": "Federation & Microservices"
+    },
+    {
+      "id": "schema-stitching-legacy-flexible-alternative",
+      "title": "Schema Stitching (Legacy / Flexible Alternative)",
+      "section": "Federation & Microservices"
+    },
+    {
+      "id": "rover-cli-apollo-router-rust-engine",
+      "title": "Rover CLI & Apollo Router (Rust engine)",
+      "section": "Federation & Microservices"
+    },
+    {
+      "id": "contract-schemas-field-visibility",
+      "title": "Contract Schemas & Field Visibility",
+      "section": "Federation & Microservices"
+    },
+    {
+      "id": "apollo-client-state-management",
+      "title": "Apollo Client & State Management",
+      "section": "Client Ecosystem"
+    },
+    {
+      "id": "apollo-client",
+      "title": "Apollo Client",
+      "section": "Apollo Client & State Management"
+    },
+    {
+      "id": "apollo-client-setup-httplink",
+      "title": "Apollo Client Setup & HttpLink",
+      "section": "Apollo Client & State Management"
+    },
+    {
+      "id": "usequery-usemutation-usesubscription-hooks",
+      "title": "useQuery, useMutation, useSubscription Hooks",
+      "section": "Apollo Client & State Management"
+    },
+    {
+      "id": "fetch-policies-cache-first-network-only-no-cache",
+      "title": "Fetch Policies (cache-first, network-only, no-cache)",
+      "section": "Apollo Client & State Management"
+    },
+    {
+      "id": "pagination-helpers-offsetlimitpagination-relaystylepagination",
+      "title": "Pagination Helpers (offsetLimitPagination, relayStylePagination)",
+      "section": "Apollo Client & State Management"
+    },
+    {
+      "id": "normalized-caching",
+      "title": "Normalized Caching",
+      "section": "Apollo Client & State Management"
+    },
+    {
+      "id": "normalized-inmemorycache-typename-id",
+      "title": "Normalized InMemoryCache (__typename:id)",
+      "section": "Apollo Client & State Management"
+    },
+    {
+      "id": "type-policies-custom-field-read-merge-functions",
+      "title": "Type Policies & Custom Field Read/Merge Functions",
+      "section": "Apollo Client & State Management"
+    },
+    {
+      "id": "cache-direct-updates-cache-modify-cache-writequery",
+      "title": "Cache Direct Updates (cache.modify, cache.writeQuery)",
+      "section": "Apollo Client & State Management"
+    },
+    {
+      "id": "reactive-variables-makevar-for-local-state",
+      "title": "Reactive Variables (makeVar) for Local State",
+      "section": "Apollo Client & State Management"
+    },
+    {
+      "id": "alternative-clients-codegen",
+      "title": "Alternative Clients & Codegen",
+      "section": "Client Ecosystem"
+    },
+    {
+      "id": "client-alternatives",
+      "title": "Client Alternatives",
+      "section": "Alternative Clients & Codegen"
+    },
+    {
+      "id": "urql-lightweight-extensible-client",
+      "title": "urql (Lightweight & Extensible Client)",
+      "section": "Alternative Clients & Codegen"
+    },
+    {
+      "id": "urql-exchanges-pipeline",
+      "title": "urql Exchanges Pipeline",
+      "section": "Alternative Clients & Codegen"
+    },
+    {
+      "id": "relay-facebook-s-compiler-driven-client",
+      "title": "Relay (Facebook's Compiler-Driven Client)",
+      "section": "Alternative Clients & Codegen"
+    },
+    {
+      "id": "relay-cursor-connections-specification",
+      "title": "Relay Cursor Connections Specification",
+      "section": "Alternative Clients & Codegen"
+    },
+    {
+      "id": "type-safe-code-generation",
+      "title": "Type-Safe Code Generation",
+      "section": "Alternative Clients & Codegen"
+    },
+    {
+      "id": "graphql-code-generator-graphql-codegen-cli",
+      "title": "GraphQL Code Generator (@graphql-codegen/cli)",
+      "section": "Alternative Clients & Codegen"
+    },
+    {
+      "id": "typescript-types-generation-from-schema",
+      "title": "TypeScript Types Generation from Schema",
+      "section": "Alternative Clients & Codegen"
+    },
+    {
+      "id": "typed-document-nodes-typed-react-hooks",
+      "title": "Typed Document Nodes & Typed React Hooks",
+      "section": "Alternative Clients & Codegen"
+    },
+    {
+      "id": "fragment-masking-unmasking-fragment-data",
+      "title": "Fragment Masking (Unmasking fragment data)",
+      "section": "Alternative Clients & Codegen"
+    },
+    {
+      "id": "query-protection-rate-limiting",
+      "title": "Query Protection & Rate Limiting",
+      "section": "Security & Production Hardening"
+    },
+    {
+      "id": "denial-of-service-prevention",
+      "title": "Denial of Service Prevention",
+      "section": "Query Protection & Rate Limiting"
+    },
+    {
+      "id": "query-depth-limiting-graphql-depth-limit",
+      "title": "Query Depth Limiting (graphql-depth-limit)",
+      "section": "Query Protection & Rate Limiting"
+    },
+    {
+      "id": "query-complexity-cost-analysis",
+      "title": "Query Complexity & Cost Analysis",
+      "section": "Query Protection & Rate Limiting"
+    },
+    {
+      "id": "disabling-introspection-in-production",
+      "title": "Disabling Introspection in Production",
+      "section": "Query Protection & Rate Limiting"
+    },
+    {
+      "id": "schema-field-suggestion-disabling",
+      "title": "Schema Field Suggestion Disabling",
+      "section": "Query Protection & Rate Limiting"
+    },
+    {
+      "id": "production-hardening",
+      "title": "Production Hardening",
+      "section": "Query Protection & Rate Limiting"
+    },
+    {
+      "id": "persisted-queries-query-allowlisting",
+      "title": "Persisted Queries & Query Allowlisting",
+      "section": "Query Protection & Rate Limiting"
+    },
+    {
+      "id": "automatic-persisted-queries-apq-with-redis",
+      "title": "Automatic Persisted Queries (APQ) with Redis",
+      "section": "Query Protection & Rate Limiting"
+    },
+    {
+      "id": "field-level-rate-limiting",
+      "title": "Field-Level Rate Limiting",
+      "section": "Query Protection & Rate Limiting"
+    },
+    {
+      "id": "request-payload-size-limits",
+      "title": "Request Payload Size Limits",
+      "section": "Query Protection & Rate Limiting"
+    },
+    {
+      "id": "auth-observability",
+      "title": "Auth & Observability",
+      "section": "Security & Production Hardening"
+    },
+    {
+      "id": "authentication-authorization",
+      "title": "Authentication & Authorization",
+      "section": "Auth & Observability"
+    },
+    {
+      "id": "authentication-in-context-jwt-session",
+      "title": "Authentication in Context (JWT, Session)",
+      "section": "Auth & Observability"
+    },
+    {
+      "id": "field-level-authorization-graphql-shield-envelop",
+      "title": "Field-Level Authorization (graphql-shield / Envelop)",
+      "section": "Auth & Observability"
+    },
+    {
+      "id": "role-based-attribute-based-access-control-rbac-abac",
+      "title": "Role-Based & Attribute-Based Access Control (RBAC/ABAC)",
+      "section": "Auth & Observability"
+    },
+    {
+      "id": "directives-for-authorization-auth",
+      "title": "Directives for Authorization (@auth)",
+      "section": "Auth & Observability"
+    },
+    {
+      "id": "monitoring-auditing",
+      "title": "Monitoring & Auditing",
+      "section": "Auth & Observability"
+    },
+    {
+      "id": "error-masking-sanitization-in-production",
+      "title": "Error Masking & Sanitization in Production",
+      "section": "Auth & Observability"
+    },
+    {
+      "id": "apollo-studio-field-level-metrics",
+      "title": "Apollo Studio Field-Level Metrics",
+      "section": "Auth & Observability"
+    },
+    {
+      "id": "opentelemetry-tracing-for-resolvers",
+      "title": "OpenTelemetry Tracing for Resolvers",
+      "section": "Auth & Observability"
+    },
+    {
+      "id": "structured-logging-query-fingerprinting",
+      "title": "Structured Logging & Query Fingerprinting",
+      "section": "Auth & Observability"
+    }
+  ]
+}

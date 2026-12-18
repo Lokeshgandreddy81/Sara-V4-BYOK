@@ -1,0 +1,122 @@
+{
+  "rollup-cube-multilevel-aggs": {
+    "description": "ROLLUP and CUBE extend SQL GROUP BY to compute hierarchical subtotals, cross-tabulations, and grand totals in a single table scan. ROLLUP aggregates along a fixed dimension hierarchy from most granular to overall total, while CUBE produces every possible combination of grouping dimensions. Using them avoids stitching together multiple UNION ALL queries and keeps financial or regional summary reports fast and maintainable.",
+    "resources": [
+      {
+        "title": "PostgreSQL ROLLUP Tutorial",
+        "url": "https://neon.com/postgresql/tutorial/rollup",
+        "kind": "article"
+      }
+    ]
+  },
+  "clickhouse-for-real-time-bi": {
+    "description": "ClickHouse is an open-source columnar OLAP database engineered for sub-second analytical queries over billions of rows. Its MergeTree table engines, vectorized execution, and aggressive compression allow BI dashboards to query high-velocity event streams directly without waiting for slow nightly batch rollups. Analysts use materialized views in ClickHouse to pre-aggregate incoming metrics as rows arrive.",
+    "resources": [
+      {
+        "title": "ClickHouse Documentation",
+        "url": "https://clickhouse.com/docs",
+        "kind": "docs"
+      }
+    ]
+  },
+  "clustering-keys-micro-partitions": {
+    "description": "Cloud data warehouses divide large tables into contiguous columnar storage blocks called micro-partitions and store min-max metadata for each column inside them. Defining clustering keys co-locates related values\u2014such as event dates or tenant IDs\u2014so the query optimizer prunes irrelevant micro-partitions before reading disk. Good clustering dramatically reduces bytes scanned, query latency, and compute spend on multi-terabyte fact tables.",
+    "resources": [
+      {
+        "title": "Micro-partitions & Data Clustering (Snowflake)",
+        "url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
+        "kind": "docs"
+      }
+    ]
+  },
+  "change-data-capture-cdc": {
+    "description": "Change Data Capture streams row-level inserts, updates, and deletes from operational databases by tailing transaction logs such as PostgreSQL WAL or MySQL binlogs rather than running heavy polling queries. Log-based CDC preserves delete events, captures intermediate state transitions, and keeps analytical warehouses synchronized within seconds. It forms the backbone of low-latency ELT pipelines without straining production OLTP workloads.",
+    "resources": [
+      {
+        "title": "Debezium CDC with Kafka Guide (Conduktor)",
+        "url": "https://www.conduktor.io/glossary/implementing-cdc-with-debezium",
+        "kind": "article"
+      }
+    ]
+  },
+  "automated-documentation-lineage-dags": {
+    "description": "Automated documentation compiles model descriptions, column definitions, and data tests directly from repository metadata into a searchable catalog alongside interactive lineage DAGs. Visual lineage graphs trace every dashboard metric back through staging models to raw source tables, making impact analysis fast before schema changes. Keeping docs versioned beside SQL transformations ensures documentation stays accurate as business logic evolves.",
+    "resources": [
+      {
+        "title": "About dbt Documentation",
+        "url": "https://docs.getdbt.com/docs/build/documentation",
+        "kind": "docs"
+      },
+      {
+        "title": "dbt docs Commands Reference",
+        "url": "https://docs.getdbt.com/reference/commands/cmd-docs",
+        "kind": "docs"
+      }
+    ]
+  },
+  "caching-high-concurrency-apis": {
+    "description": "Headless BI and semantic layers sit between data warehouses and customer-facing analytics, using multi-tier query caches and pre-aggregations to absorb thousands of concurrent dashboard requests. Serving repeated metric slices from an in-memory cache or pre-aggregated store prevents warehouse concurrency bottlenecks and controls per-query cloud billing. Proper cache invalidation keys keep cached figures fresh as soon as upstream ETL jobs finish.",
+    "resources": [
+      {
+        "title": "Caching and Data Performance (Cube)",
+        "url": "https://cube.dev/product/caching-and-data-performance",
+        "kind": "docs"
+      }
+    ]
+  },
+  "visual-hierarchy-scanning-f-z-patterns": {
+    "description": "Eye-tracking research shows readers scan text-heavy layouts in an F-shaped pattern and sparser visual grids in a Z-shaped path, anchoring attention at the top-left corner first. Placing executive KPIs and primary filters along those natural focal points lets stakeholders grasp performance trends within seconds. Clear typography, whitespace, and progressive detail prevent cognitive overload on dense operational dashboards.",
+    "resources": [
+      {
+        "title": "F-Shaped Pattern of Reading Web Content (NN/g)",
+        "url": "https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/",
+        "kind": "article"
+      }
+    ]
+  },
+  "accessible-color-palettes-wcag-color-blind": {
+    "description": "Accessible BI design pairs WCAG contrast ratios\u2014at least 4.5:1 for normal text and 3:1 for large text and graphical chart elements\u2014with colorblind-safe palettes that remain distinguishable under deuteranopia and protanopia. Relying on luminance differences, direct data labels, shapes, or patterns alongside hue ensures status alerts and multi-series charts communicate accurately to every reader. Checking palettes early prevents unreadable dashboards on projectors and mobile screens.",
+    "resources": [
+      {
+        "title": "WCAG 2.2 Contrast (Minimum)",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "kind": "official"
+      },
+      {
+        "title": "WebAIM Contrast Checker",
+        "url": "https://webaim.org/resources/contrastchecker/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "role-based-access-control-rbac": {
+    "description": "Role-Based Access Control grants warehouse, dataset, and dashboard permissions to named organizational roles rather than individual user accounts. Grouping analysts, finance viewers, and data engineers into least-privilege roles simplifies onboarding, enforces separation of duties, and pairs cleanly with row-level security policies for sensitive PII or regional revenue tables. Centralized RBAC also creates a clear audit trail for compliance reviews.",
+    "resources": [
+      {
+        "title": "Role-Based Access Control (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Role-based_access_control",
+        "kind": "article"
+      }
+    ]
+  },
+  "version-control-with-git-for-bi-models": {
+    "description": "Managing SQL transformations, semantic metric definitions, and BI-as-code dashboards in Git brings software engineering discipline to analytics teams. Feature branches and pull requests let peers review metric formula changes before they alter executive reports, while commit history documents why definitions shifted over time. Tagging releases also makes rolling back broken model updates fast and predictable.",
+    "resources": [
+      {
+        "title": "Git Learning Resources & Pro Git Book",
+        "url": "https://git-scm.com/learn",
+        "kind": "official"
+      }
+    ]
+  },
+  "ci-cd-deployment-pipelines-for-bi-artifacts": {
+    "description": "CI/CD pipelines automatically lint SQL, compile semantic models, run schema and data-quality tests against isolated staging schemas, and promote validated BI artifacts to production on merge. Automating deployment eliminates manual dashboard republishing errors and catches breaking column renames before business users see failed charts. Teams commonly pair GitHub Actions with slim-CI builds so only modified models and their downstream dependents run.",
+    "resources": [
+      {
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/actions",
+        "kind": "docs"
+      }
+    ]
+  }
+}

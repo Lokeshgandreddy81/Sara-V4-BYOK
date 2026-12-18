@@ -1,0 +1,384 @@
+{
+  "network-topologies": {
+    "description": "Topology decides who simulates the world and where authority lives: a dedicated server, a player-hosted listen server, peer-to-peer, or deterministic lockstep with rollback. Each shifts bandwidth cost, cheat exposure, and failure behaviour when a host leaves.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — What Every Programmer Needs to Know About Game Networking",
+        "url": "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Source Multiplayer Networking",
+        "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Network topology",
+        "url": "https://en.wikipedia.org/wiki/Network_topology"
+      }
+    ]
+  },
+  "dedicated-authoritative-server-standard": {
+    "description": "In the dedicated model a server process owned by the operator runs the simulation, and clients only send inputs and receive state. It removes host advantage and gives consistent tick rates, but requires fleet orchestration, monitoring, and payment for every running match.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Source Multiplayer Networking",
+        "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Game server",
+        "url": "https://en.wikipedia.org/wiki/Game_server"
+      }
+    ]
+  },
+  "server-is-the-sole-authority-source-of-truth": {
+    "description": "The server owns positions, health, inventory, and match outcomes, while clients render a local approximation. Any client claim about state is a request to validate, not a fact, which is why movement, damage, and purchases are all checked server-side.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Source Multiplayer Networking",
+        "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cheating in online games",
+        "url": "https://en.wikipedia.org/wiki/Cheating_in_online_games"
+      }
+    ]
+  },
+  "clients-send-inputs-server-broadcasts-state": {
+    "description": "Clients send compact input commands with timestamps, and the server applies them in tick order before broadcasting filtered snapshots. Input-based protocols are small and cheat-resistant, but the client needs prediction to hide the round trip.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Client-Server Connection",
+        "url": "https://gafferongames.com/post/client_server_connection/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Source Multiplayer Networking",
+        "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+      }
+    ]
+  },
+  "resistant-to-cheating-tampering": {
+    "description": "Because the authoritative copy lives on hardware the player does not control, aimbots and trainers still help, but teleporting, item duplication, and stat editing fail validation. How much protection you get depends on how strictly the server re-checks every value a client sends.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cheating in online games",
+        "url": "https://en.wikipedia.org/wiki/Cheating_in_online_games"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Source Multiplayer Networking",
+        "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+      }
+    ]
+  },
+  "highest-hosting-cost-bandwidth-consumption": {
+    "description": "Every match consumes a server instance plus egress for each client, and the bill scales with concurrency rather than sales. Snapshot rates, interest management, and delta compression are the main levers for reducing that cost without changing gameplay.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Game server",
+        "url": "https://en.wikipedia.org/wiki/Game_server"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — What Every Programmer Needs to Know About Game Networking",
+        "url": "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/"
+      }
+    ]
+  },
+  "peer-to-peer-p2p-listen-servers": {
+    "description": "In peer-to-peer or listen-server games one player's machine simulates for everyone, removing server bills and letting matches start instantly. The cost is that the host's bandwidth, latency, and uptime bound the match, and the host can see or alter all state.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Peer-to-peer",
+        "url": "https://en.wikipedia.org/wiki/Peer-to-peer"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — What Every Programmer Needs to Know About Game Networking",
+        "url": "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/"
+      }
+    ]
+  },
+  "nat-punchthrough-stun-turn-ice": {
+    "description": "NAT devices block unsolicited inbound packets, so peers discover their public mapping with STUN and coordinate simultaneous outbound packets to open a path. Symmetric NATs defeat that and need a TURN relay, while ICE gathers and tests candidate pairs in priority order.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Hole punching (networking)",
+        "url": "https://en.wikipedia.org/wiki/Hole_punching_(networking)"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — WebRTC Protocols",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Protocols"
+      },
+      { "kind": "docs", "title": "RFC 8445 — ICE", "url": "https://www.rfc-editor.org/rfc/rfc8445" }
+    ]
+  },
+  "host-migration-disconnect-handling": {
+    "description": "When the host leaves a peer-hosted match, the session must promote another peer by transferring authoritative state and re-establishing connections, or end cleanly with progression preserved. Both paths need idempotent rejoin tokens and a timeout so a hung host does not stall everyone.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Peer-to-peer",
+        "url": "https://en.wikipedia.org/wiki/Peer-to-peer"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — What Every Programmer Needs to Know About Game Networking",
+        "url": "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/"
+      }
+    ]
+  },
+  "prone-to-host-advantage-cheat-injection": {
+    "description": "A player hosting the match sees all state and can tamper with the simulation, so their shots register with zero latency while guests wait on the network. Peer-side validation adds complexity but cannot fully remove the trust problem.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cheating in online games",
+        "url": "https://en.wikipedia.org/wiki/Cheating_in_online_games"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Source Multiplayer Networking",
+        "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+      }
+    ]
+  },
+  "deterministic-lockstep-rollback": {
+    "description": "Lockstep advances the simulation only when every peer's input for a tick is known, while rollback re-simulates past ticks when late input arrives. Both depend on bit-identical simulation, trading bandwidth for CPU and demanding strict determinism.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Deterministic Lockstep",
+        "url": "https://gafferongames.com/post/deterministic_lockstep/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Lockstep protocol",
+        "url": "https://en.wikipedia.org/wiki/Lockstep_protocol"
+      }
+    ]
+  },
+  "lockstep-protocol-rts-games-starcraft": {
+    "description": "Classic RTS netcode broadcasts each player's commands with a turn delay, and every client simulates the same deterministic world. Bandwidth stays tiny because only orders travel, but a desync or slow peer stalls the whole game and joining mid-match is impractical.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Lockstep protocol",
+        "url": "https://en.wikipedia.org/wiki/Lockstep_protocol"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Deterministic Lockstep",
+        "url": "https://gafferongames.com/post/deterministic_lockstep/"
+      }
+    ]
+  },
+  "input-sharing-deterministic-simulation": {
+    "description": "Peers exchange input frames rather than world state, so each client computes results locally from the same command stream. That requires identical random seeds, fixed timesteps, and stable iteration order, since one divergent float breaks the match.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Deterministic Lockstep",
+        "url": "https://gafferongames.com/post/deterministic_lockstep/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Lockstep protocol",
+        "url": "https://en.wikipedia.org/wiki/Lockstep_protocol"
+      }
+    ]
+  },
+  "rollback-netcode-ggpo-for-fighting-games": {
+    "description": "Rollback keeps a local prediction of remote inputs, and when the real input arrives it rewinds to that frame and re-simulates forward, hiding latency in fighting games. GGPO popularised the technique with input queues, state save and load, and frame advantage handling.",
+    "resources": [
+      { "kind": "docs", "title": "GitHub — GGPO", "url": "https://github.com/pond3r/ggpo" },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Netcode",
+        "url": "https://en.wikipedia.org/wiki/Netcode"
+      }
+    ]
+  },
+  "desync-detection-frame-replay": {
+    "description": "Lockstep games detect divergence by exchanging periodic state checksums and, when they differ, saving input frames for replay analysis. Frame replays reproduce a desync offline because the simulation is deterministic given the same seed and inputs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Deterministic Lockstep",
+        "url": "https://gafferongames.com/post/deterministic_lockstep/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Lockstep protocol",
+        "url": "https://en.wikipedia.org/wiki/Lockstep_protocol"
+      }
+    ]
+  },
+  "spatial-partitioning-interest-management": {
+    "description": "Large worlds cannot broadcast every entity to every player, so servers partition space and compute what each client can perceive. This section covers grids, trees, area-of-interest culling, and the bandwidth throttling that follows from them.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — PVS",
+        "url": "https://developer.valvesoftware.com/wiki/PVS"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Space partitioning",
+        "url": "https://en.wikipedia.org/wiki/Space_partitioning"
+      }
+    ]
+  },
+  "spatial-partitioning": {
+    "description": "Spatial partitioning indexes entities by location so queries such as nearby players or collisions avoid scanning the whole world. The structure must support cheap inserts and removals every tick, which is why games favour grids and loose trees over exact structures.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Space partitioning",
+        "url": "https://en.wikipedia.org/wiki/Space_partitioning"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Binary space partitioning",
+        "url": "https://en.wikipedia.org/wiki/Binary_space_partitioning"
+      }
+    ]
+  },
+  "grid-based-spatial-hashing": {
+    "description": "A uniform grid maps coordinates to cells with integer division, so neighbours are found by checking a fixed set of adjacent cells. It is simple and cache-friendly for evenly spread entities, but dense clusters or huge worlds force trade-offs in cell size.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Space partitioning",
+        "url": "https://en.wikipedia.org/wiki/Space_partitioning"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Hash table",
+        "url": "https://en.wikipedia.org/wiki/Hash_table"
+      }
+    ]
+  },
+  "quadtrees-2d-octrees-3d": {
+    "description": "Quadtrees and octrees recursively split space into four or eight children, adapting resolution to entity density. They handle sparse worlds well but cost more per update, and entities straddling boundaries need loose bounds or duplicate insertion.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Quadtree",
+        "url": "https://en.wikipedia.org/wiki/Quadtree"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Octree",
+        "url": "https://en.wikipedia.org/wiki/Octree"
+      }
+    ]
+  },
+  "spatial-hashing-cell-broadcasting": {
+    "description": "With spatial hashing, each cell tracks the clients and entities inside it, and updates broadcast only to subscribers of nearby cells. Subscribing and unsubscribing as players move keeps message volume proportional to local activity rather than world size.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — PVS",
+        "url": "https://developer.valvesoftware.com/wiki/PVS"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Space partitioning",
+        "url": "https://en.wikipedia.org/wiki/Space_partitioning"
+      }
+    ]
+  },
+  "dynamic-area-of-interest-aoi-culling": {
+    "description": "Area of interest defines a radius or set of cells around each player, and only entities inside it are replicated. Dynamic AoI adjusts that region by zoom level, entity importance, or occlusion so bandwidth follows what the player can actually notice.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — PVS",
+        "url": "https://developer.valvesoftware.com/wiki/PVS"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — What Every Programmer Needs to Know About Game Networking",
+        "url": "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/"
+      }
+    ]
+  },
+  "interest-management-bandwidth-control": {
+    "description": "Interest management decides which updates each client receives, then budgets bytes per second across those entities. Priority accumulates for entities that have gone unreported, so distant or low-importance objects update rarely instead of never.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — What Every Programmer Needs to Know About Game Networking",
+        "url": "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Source Multiplayer Networking",
+        "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+      }
+    ]
+  },
+  "bandwidth-throttling-priority-queues": {
+    "description": "When the byte budget is tight, the server ranks updates by relevance, recency, and gameplay importance, then defers or drops low-priority ones. Per-client queues stop one slow connection from starving others, and explicit budgets keep peaks from saturating uplinks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Reliable Ordered Messages",
+        "url": "https://gafferongames.com/post/reliable_ordered_messages/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Source Multiplayer Networking",
+        "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+      }
+    ]
+  },
+  "distance-based-tick-rate-degradation": {
+    "description": "Simulation and replication can run at lower frequency for distant or idle entities, saving CPU and bandwidth without a visible change. The risk is inconsistent hit detection when an object suddenly becomes relevant, so promotion back to full rate must be immediate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Level of detail (computer graphics)",
+        "url": "https://en.wikipedia.org/wiki/Level_of_detail_(computer_graphics)"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — PVS",
+        "url": "https://developer.valvesoftware.com/wiki/PVS"
+      }
+    ]
+  },
+  "relevancy-checks-view-frustum-culling": {
+    "description": "Relevancy combines distance, visibility, and gameplay rules, while frustum culling removes entities outside the camera's view volume. Server-side culling must stay conservative, because a player can turn quickly and needs state already replicated rather than a pop-in.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — View frustum",
+        "url": "https://en.wikipedia.org/wiki/View_frustum"
+      },
+      {
+        "kind": "docs",
+        "title": "LearnOpenGL — Frustum Culling",
+        "url": "https://learnopengl.com/Advanced-OpenGL/Frustum-Culling"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — PVS",
+        "url": "https://developer.valvesoftware.com/wiki/PVS"
+      }
+    ]
+  }
+}

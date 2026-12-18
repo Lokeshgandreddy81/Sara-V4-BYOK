@@ -1,0 +1,712 @@
+{
+  "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
+    "description": "This Node.js track maps server-side JavaScript skills from runtime fundamentals and package management through async I/O, HTTP APIs, databases, testing, and production operations. Pair it with adjacent JavaScript, TypeScript, and backend architecture studies to round out full production service engineering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to Node.js",
+        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+      }
+    ]
+  },
+  "what-is-node-js": {
+    "description": "Node.js is an open-source, cross-platform JavaScript runtime built on Chrome's V8 engine and the libuv C library for asynchronous, event-driven I/O. Because it executes JavaScript outside the browser on a single main thread with non-blocking OS callbacks, it handles high-concurrency network servers and CLI tooling efficiently.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to Node.js",
+        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+      },
+      {
+        "kind": "official",
+        "title": "libuv Design Overview",
+        "url": "https://docs.libuv.org/en/v1.x/design.html"
+      }
+    ]
+  },
+  "javascript-roadmap": {
+    "description": "Solid core JavaScript fluency—closures, prototypes, lexical scoping, destructuring, Promises, and ES modules—directly determines how cleanly you write and debug Node.js services. Mastering modern ECMAScript semantics prevents subtle bugs around this binding, mutation, and unhandled promise rejections.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Node.js Learn Portal",
+        "url": "https://nodejs.org/learn"
+      }
+    ]
+  },
+  "commonjs": {
+    "description": "CommonJS (CJS) is Node.js's original module system, using synchronous require() calls and module.exports (or exports) to load and share code at runtime. Node treats .cjs files—and .js files when package.json omits \"type\": \"module\"—as CommonJS modules, caching each module's exports object after first evaluation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CommonJS Modules | Node.js Documentation",
+        "url": "https://nodejs.org/api/modules.html"
+      }
+    ]
+  },
+  "introduction-to-node-js": {
+    "description": "Getting started with Node.js covers how the runtime executes scripts from the shell, how its release schedule separates Current from Long-Term Support (LTS) lines, and how its built-in APIs expose filesystem, networking, and OS primitives. Production deployments should pin an Active LTS version for stability and security patches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to Node.js",
+        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+      },
+      {
+        "kind": "official",
+        "title": "Node.js Releases",
+        "url": "https://nodejs.org/en/about/previous-releases"
+      }
+    ]
+  },
+  "why-use-node-js": {
+    "description": "Teams choose Node.js for I/O-heavy APIs, real-time WebSocket servers, BFF gateways, and developer CLIs because its event loop multiplexes thousands of concurrent sockets with low memory overhead. Sharing TypeScript types and validation schemas between frontend and backend also speeds up full-stack iteration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to Node.js",
+        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+      }
+    ]
+  },
+  "history-of-node-js": {
+    "description": "Created by Ryan Dahl in 2009 to overcome blocking thread-per-connection web servers, Node.js paired V8 with non-blocking I/O and later merged with the io.js fork under the OpenJS Foundation. Over time it evolved from callback-only CommonJS scripts to native ESM, Web Fetch, built-in test running, and structured concurrency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Node.js Releases",
+        "url": "https://nodejs.org/en/about/previous-releases"
+      }
+    ]
+  },
+  "node-js-vs-browser": {
+    "description": "While browsers and Node.js share the JavaScript language and several Web APIs like fetch and URL, Node.js omits DOM and window APIs in favor of filesystem access, raw TCP/HTTP sockets, child processes, and process.env. You also control the exact runtime version on the server rather than targeting diverse client browsers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to Node.js",
+        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+      }
+    ]
+  },
+  "running-node-js-code": {
+    "description": "Execute JavaScript files directly via node index.js, evaluate inline snippets with node -e, open an interactive REPL with bare node, or pass runtime flags like --watch, --env-file, and --inspect. Understanding CLI flags lets you tune V8 heap limits, load preload hooks, and streamline local development.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command-line API | Node.js Documentation",
+        "url": "https://nodejs.org/api/cli.html"
+      }
+    ]
+  },
+  "npx": {
+    "description": "Bundled with npm, npx executes binaries from local node_modules/.bin—or temporarily fetches and runs one-off CLI packages like create-vite or prisma without polluting global installs. Using npx ensures build scripts and scaffolding commands run the exact project-pinned version rather than a stale global binary.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "npm Documentation",
+        "url": "https://docs.npmjs.com/"
+      }
+    ]
+  },
+  "global-installation": {
+    "description": "Installing a package globally with npm install -g places its executable shims on your system PATH so you can invoke CLI tools from any directory. Reserve global installs for machine-wide utilities like pm2, and keep project linters, test runners, and compilers in local devDependencies for reproducible builds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "npm-install | npm Docs",
+        "url": "https://docs.npmjs.com/cli/v10/commands/npm-install"
+      }
+    ]
+  },
+  "esm": {
+    "description": "ECMAScript Modules (ESM) are the standard JavaScript module format using static import and export statements, enabled in Node.js via .mjs extensions or \"type\": \"module\" in package.json. ESM supports top-level await, static tree-shaking, and asynchronous module loading, while requiring explicit file extensions on relative imports.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ECMAScript Modules | Node.js Documentation",
+        "url": "https://nodejs.org/api/esm.html"
+      }
+    ]
+  },
+  "creating-importing": {
+    "description": "Authoring reusable modules means exporting focused functions, classes, or constants via export/module.exports and importing them with explicit relative paths or package.json exports maps. Clean module boundaries avoid circular dependencies, hide internal helpers, and make unit testing straightforward.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ECMAScript Modules | Node.js Documentation",
+        "url": "https://nodejs.org/api/esm.html"
+      }
+    ]
+  },
+  "global-keyword": {
+    "description": "Node.js exposes the global object (and the cross-runtime standard globalThis) for bindings available across all modules—such as Buffer, process, setTimeout, and fetch. Unlike browsers where top-level var attaches to window, top-level declarations in Node modules remain module-scoped; mutating global directly is an anti-pattern.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Node.js API Index",
+        "url": "https://nodejs.org/api/index.html"
+      }
+    ]
+  },
+  "modules": {
+    "description": "Node.js supports three module categories: built-in core modules prefixed with node: (such as node:fs and node:http), local file modules, and third-party packages resolved from node_modules. Understanding resolution order and CJS/ESM interoperability prevents import errors across mixed dependency trees.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CommonJS Modules | Node.js Documentation",
+        "url": "https://nodejs.org/api/modules.html"
+      },
+      {
+        "kind": "official",
+        "title": "ECMAScript Modules | Node.js Documentation",
+        "url": "https://nodejs.org/api/esm.html"
+      }
+    ]
+  },
+  "npm": {
+    "description": "npm is the default package manager and public registry for Node.js, resolving dependency graphs declared in package.json and locking exact versions in package-lock.json. Alternatives like pnpm add content-addressable storage and strict phantom-dependency isolation for large monorepos.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "About npm | npm Docs",
+        "url": "https://docs.npmjs.com/about-npm"
+      },
+      {
+        "kind": "official",
+        "title": "Motivation | pnpm",
+        "url": "https://pnpm.io/motivation"
+      }
+    ]
+  },
+  "local-installation": {
+    "description": "Running npm install <pkg> installs packages into the project's local node_modules directory and records them under dependencies (or devDependencies with -D). Local installation isolates each repository's dependency versions so multiple projects on the same machine never clash.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "npm-install | npm Docs",
+        "url": "https://docs.npmjs.com/cli/v10/commands/npm-install"
+      }
+    ]
+  },
+  "semantic-versioning": {
+    "description": "Semantic Versioning (MAJOR.MINOR.PATCH) communicates breaking changes, backward-compatible features, and bug fixes in package releases. In package.json, caret (^1.2.3) allows minor and patch updates while tilde (~1.2.3) restricts upgrades to patch releases; committing package-lock.json guarantees identical installs in CI.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "About semantic versioning | npm Docs",
+        "url": "https://docs.npmjs.com/about-semantic-versioning"
+      }
+    ]
+  },
+  "installing-packages": {
+    "description": "Use npm install locally when adding or updating dependencies, and npm ci in automated CI/CD pipelines to perform a clean, deterministic install directly from package-lock.json. Auditing lockfile diffs and verifying provenance statements protects builds against supply-chain tampering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "npm-ci | npm Docs",
+        "url": "https://docs.npmjs.com/cli/v10/commands/npm-ci"
+      },
+      {
+        "kind": "official",
+        "title": "package-lock.json | npm Docs",
+        "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json"
+      }
+    ]
+  },
+  "updating-packages": {
+    "description": "Keeping dependencies current involves inspecting outdated ranges with npm outdated, applying compatible updates via npm update, and reviewing major-version changelogs before bumping breaking releases. Running npm audit and automated test suites after upgrades catches regressions and known CVEs early.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "About semantic versioning | npm Docs",
+        "url": "https://docs.npmjs.com/about-semantic-versioning"
+      }
+    ]
+  },
+  "promises": {
+    "description": "A Promise represents the eventual completion or failure of an asynchronous operation, transitioning once from pending to fulfilled or rejected. Chaining .then(), .catch(), and combinators like Promise.all, Promise.allSettled, and Promise.race coordinates concurrent I/O without deeply nested callbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Node.js Learn Portal",
+        "url": "https://nodejs.org/learn"
+      }
+    ]
+  },
+  "running-scripts": {
+    "description": "The scripts block in package.json defines project-scoped shell commands—such as build, test, lint, and start—invoked with npm run <name> (or shorthand npm test and npm start). npm automatically prepends local node_modules/.bin to PATH and supports pre- and post- lifecycle hooks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "npm-run-script | npm Docs",
+        "url": "https://docs.npmjs.com/cli/v10/commands/npm-run-script"
+      },
+      {
+        "kind": "official",
+        "title": "scripts | npm Docs",
+        "url": "https://docs.npmjs.com/cli/v10/using-npm/scripts"
+      }
+    ]
+  },
+  "async-await": {
+    "description": "The async and await keywords provide syntactic sugar over Promises so asynchronous I/O reads like sequential code while still yielding control to the event loop at each await point. Avoid awaiting independent I/O calls serially inside loops when Promise.all can execute them concurrently.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Don't Block the Event Loop | Node.js Learn",
+        "url": "https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop"
+      }
+    ]
+  },
+  "system-errors": {
+    "description": "System errors occur when underlying operating system calls fail—such as ENOENT for a missing file, EACCES for permission denied, or EADDRINUSE when a TCP port is already bound. Node attaches diagnostic properties including code, errno, syscall, and path so handlers can branch on exact OS failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Errors | Node.js Documentation",
+        "url": "https://nodejs.org/api/errors.html"
+      }
+    ]
+  },
+  "event-emitter": {
+    "description": "The node:events module provides the EventEmitter class, enabling publish-subscribe patterns where objects emit named events via emit() and listeners subscribe with on() or once(). Many core Node APIs—including HTTP servers, streams, and child processes—inherit from EventEmitter; always attach an 'error' listener to avoid unhandled crashes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Events | Node.js Documentation",
+        "url": "https://nodejs.org/api/events.html"
+      },
+      {
+        "kind": "official",
+        "title": "The Node.js Event emitter",
+        "url": "https://nodejs.org/learn/asynchronous-work/the-nodejs-event-emitter"
+      }
+    ]
+  },
+  "user-specified-errors": {
+    "description": "Application code defines domain-specific errors by subclassing Error (for example ValidationError or NotFoundError) with custom status codes, error codes, and an optional cause property. Distinguishing operational user errors from programmer bugs lets HTTP middleware return clean 4xx responses instead of crashing the process.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Errors | Node.js Documentation",
+        "url": "https://nodejs.org/api/errors.html"
+      }
+    ]
+  },
+  "event-loop": {
+    "description": "Powered by libuv, the Node.js event loop cycles through ordered phases—timers, pending callbacks, poll (I/O), check (setImmediate), and close callbacks—draining microtasks (process.nextTick and resolved Promises) between turns. Blocking the loop with synchronous CPU work or regex catastrophic backtracking stalls every concurrent request.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Node.js Event Loop, Timers, and process.nextTick()",
+        "url": "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick"
+      },
+      {
+        "kind": "official",
+        "title": "Don't Block the Event Loop | Node.js Learn",
+        "url": "https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop"
+      }
+    ]
+  },
+  "assertion-errors": {
+    "description": "An AssertionError is thrown by node:assert when an invariant check such as assert.strictEqual or assert.deepStrictEqual fails, exposing actual, expected, and operator fields for clear failure diffs. Use assertions in unit tests and internal contract checks rather than for untrusted user input validation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Errors | Node.js Documentation",
+        "url": "https://nodejs.org/api/errors.html"
+      }
+    ]
+  },
+  "error-handling": {
+    "description": "Reliable Node.js error handling distinguishes expected operational failures (network timeouts, invalid input) from unrecoverable programmer bugs. Combine try/catch for async/await, centralized Express/Fastify error middleware, and structured error logging so failures return safe client payloads without leaking stack traces.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Errors | Node.js Documentation",
+        "url": "https://nodejs.org/api/errors.html"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Error Handling Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "async-programming": {
+    "description": "Asynchronous programming in Node.js delegates file, network, and DNS I/O to OS kernels or libuv's thread pool so the JavaScript thread stays responsive for other requests. Modern codebases standardize on Promises and async/await while understanding timers, EventEmitters, and streams for low-level control.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Node.js Event Loop, Timers, and process.nextTick()",
+        "url": "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick"
+      }
+    ]
+  },
+  "npm-workspaces": {
+    "description": "Workspaces let you manage multiple interrelated packages inside a single monorepo by declaring a workspaces array in the root package.json. npm hoists shared dependencies and symlinks sibling packages automatically, enabling atomic cross-package changes and unified script execution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "package.json | npm Docs",
+        "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json"
+      },
+      {
+        "kind": "official",
+        "title": "Workspaces | pnpm",
+        "url": "https://pnpm.io/workspaces"
+      }
+    ]
+  },
+  "callbacks": {
+    "description": "Node.js's original asynchronous convention passes an error-first callback—fn(err, result)—as the final argument to I/O functions. While util.promisify and native fs/promises have largely replaced nested callback pyramids in application code, error-first callbacks still appear in legacy libraries and low-level stream hooks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Node.js Learn Portal",
+        "url": "https://nodejs.org/learn"
+      }
+    ]
+  },
+  "creating-packages": {
+    "description": "Publishing a reusable npm package requires configuring package.json metadata—name, version, exports, main/types entry points, and files allowlist—plus building clean CJS/ESM artifacts and verifying tarball contents with npm pack. Generating npm provenance statements links published packages cryptographically to their CI source repository.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "package.json | npm Docs",
+        "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json"
+      },
+      {
+        "kind": "official",
+        "title": "Generating provenance statements | npm Docs",
+        "url": "https://docs.npmjs.com/generating-provenance-statements/"
+      }
+    ]
+  },
+  "settimeout": {
+    "description": "setTimeout(fn, delay) schedules a one-time callback to run after at least delay milliseconds in the event loop's timers phase, returning a Timeout handle cancelable with clearTimeout(). Because other callbacks can occupy the main thread, the delay acts as a minimum threshold rather than a hard real-time guarantee.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Timers | Node.js Documentation",
+        "url": "https://nodejs.org/api/timers.html"
+      }
+    ]
+  },
+  "setinterval": {
+    "description": "setInterval(fn, delay) invokes a callback repeatedly at approximate delay-millisecond intervals until stopped with clearInterval(). For async polling tasks, prefer recursive setTimeout after each completion so slow iterations never overlap, and call timeout.unref() when a background timer should not keep the process alive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Timers | Node.js Documentation",
+        "url": "https://nodejs.org/api/timers.html"
+      }
+    ]
+  },
+  "process-env": {
+    "description": "The process.env object exposes the host environment's key-value variables as strings, allowing a single Node.js build to switch database URLs, ports, and feature flags across dev, staging, and production. Validate required variables at startup and coerce numeric or boolean values explicitly because every process.env entry is a string.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How to read environment variables from Node.js",
+        "url": "https://nodejs.org/en/learn/command-line/how-to-read-environment-variables-from-nodejs"
+      }
+    ]
+  },
+  "setimmediate": {
+    "description": "setImmediate(fn) schedules a callback to run in the event loop's check phase immediately after the current I/O poll phase completes. Inside an I/O callback, setImmediate always executes before setTimeout(..., 0), making it predictable for deferring work until after current I/O handlers finish.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Timers | Node.js Documentation",
+        "url": "https://nodejs.org/api/timers.html"
+      }
+    ]
+  },
+  "dotenv-package": {
+    "description": "The dotenv package parses KEY=VALUE pairs from a local .env file and injects them into process.env at startup (or via import 'dotenv/config'), keeping secrets out of source control. Modern Node.js also offers the built-in --env-file flag for zero-dependency .env loading in development.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "motdotla/dotenv - GitHub",
+        "url": "https://github.com/motdotla/dotenv"
+      }
+    ]
+  },
+  "process-nexttick": {
+    "description": "process.nextTick(fn) queues a callback to run immediately after the current JavaScript operation completes, before the event loop advances to the next phase or processes I/O. Recursive nextTick loops can starve I/O completely, so prefer queueMicrotask() or setImmediate() unless you specifically need pre-I/O ordering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Node.js Event Loop, Timers, and process.nextTick()",
+        "url": "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick"
+      }
+    ]
+  },
+  "javascript-errors": {
+    "description": "Standard JavaScript runtime errors—TypeError, ReferenceError, RangeError, SyntaxError, and URIError—typically indicate programmer bugs such as dereferencing undefined properties or passing invalid argument types. Catching them during type-checking and automated tests is far safer than swallowing them silently at runtime.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Errors | Node.js Documentation",
+        "url": "https://nodejs.org/api/errors.html"
+      }
+    ]
+  },
+  "types-of-errors": {
+    "description": "Node.js classifies runtime failures into four families: standard JavaScript errors, OS-level system errors, user-defined application errors, and AssertionErrors. Designing separate handling strategies for operational errors (retry, return 4xx/5xx) versus programmer errors (log and restart cleanly) keeps services resilient.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Errors | Node.js Documentation",
+        "url": "https://nodejs.org/api/errors.html"
+      }
+    ]
+  },
+  "uncaught-exceptions": {
+    "description": "When a synchronous throw or unhandled Promise rejection bubbles all the way to the event loop, Node.js emits uncaughtException or unhandledRejection and terminates by default. Registering process.on('uncaughtException') should only flush critical logs and trigger a graceful exit—continuing execution leaves application state corrupted.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Process | Node.js Documentation",
+        "url": "https://nodejs.org/api/process.html"
+      }
+    ]
+  },
+  "handling-async-errors": {
+    "description": "Errors thrown inside async functions return rejected Promises that must be awaited inside try/catch blocks or handled with .catch()—otherwise they trigger unhandledRejection crashes. For streams and EventEmitters, use stream.pipeline() and explicit 'error' listeners so mid-stream failures propagate cleanly without leaking file descriptors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Stream | Node.js Documentation",
+        "url": "https://nodejs.org/api/stream.html"
+      }
+    ]
+  },
+  "callstack-stack-trace": {
+    "description": "Every Error instance captures a stack property showing the chain of function frames, file paths, and line numbers leading to the throw site. Enabling --enable-source-maps maps transpiled TypeScript stack traces back to original source lines, while Error.captureStackTrace lets helper libraries omit noisy internal frames.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command-line API | Node.js Documentation",
+        "url": "https://nodejs.org/api/cli.html"
+      }
+    ]
+  },
+  "dirname": {
+    "description": "In CommonJS modules, __dirname holds the absolute directory path of the currently executing file, making relative asset lookups independent of where the user launched node. In ES modules, __dirname is undefined—use import.meta.dirname (Node 20.11+) or path.dirname(fileURLToPath(import.meta.url)) instead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CommonJS Modules | Node.js Documentation",
+        "url": "https://nodejs.org/api/modules.html"
+      }
+    ]
+  },
+  "command-line-apps": {
+    "description": "Node.js excels at cross-platform developer CLIs by combining a #!/usr/bin/env node shebang, package.json bin entries, argument parsers, and interactive prompts. Well-behaved CLIs write machine-readable results to stdout, diagnostics to stderr, respect NO_COLOR, and return meaningful non-zero exit codes on failure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Process | Node.js Documentation",
+        "url": "https://nodejs.org/api/process.html"
+      }
+    ]
+  },
+  "environment-variables": {
+    "description": "Environment variables externalize runtime configuration—API keys, database connection strings, log levels, and NODE_ENV—following Twelve-Factor App principles. Never commit .env files with real credentials; provide a .env.example template and inject production secrets through your orchestrator or secret manager.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How to read environment variables from Node.js",
+        "url": "https://nodejs.org/en/learn/command-line/how-to-read-environment-variables-from-nodejs"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Secrets Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "writing-async-code": {
+    "description": "Writing clean asynchronous Node.js code means pairing async/await with bounded concurrency, explicit AbortSignal timeouts, and graceful error propagation. Avoid mixing raw callbacks with Promises in the same flow, and offload CPU-intensive compression, hashing, or parsing off the main event loop.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Don't Block the Event Loop | Node.js Learn",
+        "url": "https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop"
+      }
+    ]
+  },
+  "process-stdin": {
+    "description": "process.stdin is a Readable stream connected to standard input, enabling CLI tools to read piped data from other Unix commands or capture interactive terminal keystrokes. Wrapping process.stdin with node:readline or iterating it with for await...of processes line-oriented or large piped inputs without buffering everything in RAM.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Process | Node.js Documentation",
+        "url": "https://nodejs.org/api/process.html"
+      }
+    ]
+  },
+  "exitting-exit-codes": {
+    "description": "A Node.js process exits naturally with status 0 once the event loop has no remaining active handles, or returns a non-zero code (1–255) to signal errors to shells and CI pipelines. Prefer setting process.exitCode = 1 over calling process.exit(1) directly so pending stdout flushes and cleanup hooks finish cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Process | Node.js Documentation",
+        "url": "https://nodejs.org/api/process.html"
+      }
+    ]
+  },
+  "inquirer-package": {
+    "description": "Inquirer is a widely adopted interactive CLI prompt library supporting text inputs, masked passwords, searchable select lists, checkboxes, and confirmation dialogs with custom validation. Modern @inquirer/prompts ships modular, lightweight ESM prompt functions so you only bundle the prompt types your CLI uses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "inquirer - npm",
+        "url": "https://www.npmjs.com/package/inquirer"
+      }
+    ]
+  },
+  "prompts-package": {
+    "description": "Prompts is a lightweight, zero-bloat library for building interactive terminal questionnaires with type-ahead autocomplete, numeric validation, toggles, and dynamic conditional questions. It gracefully handles Ctrl+C cancellation via onCancel callbacks so CLI workflows can exit cleanly when interrupted.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "terkelg/prompts - GitHub",
+        "url": "https://github.com/terkelg/prompts"
+      }
+    ]
+  },
+  "taking-input": {
+    "description": "CLI applications gather user input through positional flags, piped stdin streams, or interactive TTY prompts using node:readline/promises, Inquirer, or Prompts. Always check process.stdin.isTTY and provide non-interactive flag equivalents so scripts can automate your CLI inside CI pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "inquirer - npm",
+        "url": "https://www.npmjs.com/package/inquirer"
+      }
+    ]
+  },
+  "stdout-stderr": {
+    "description": "Node.js separates standard output (process.stdout, used by console.log) from standard error (process.stderr, used by console.error) so users can pipe clean data streams while still seeing warnings or progress messages. Keeping structured output on stdout and diagnostics on stderr makes CLIs composable with jq and shell redirection.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Process | Node.js Documentation",
+        "url": "https://nodejs.org/api/process.html"
+      }
+    ]
+  },
+  "chalk-package": {
+    "description": "Chalk styles terminal strings using composable, zero-dependency ANSI color and modifier chains—such as chalk.bold.red('Error')—while automatically detecting terminal color capability. For minimal Node 20.12+ scripts, Node's built-in util.styleText() covers basic ANSI styling without adding a dependency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "chalk/chalk - GitHub",
+        "url": "https://github.com/chalk/chalk"
+      }
+    ]
+  },
+  "using-debugger": {
+    "description": "Launching Node.js with --inspect or --inspect-brk exposes the V8 Inspector Protocol so you can attach Chrome DevTools, VS Code, or JetBrains debuggers to set breakpoints, step through async frames, and inspect heap variables. Never bind --inspect to 0.0.0.0 in production because it grants arbitrary code execution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Debugger | Node.js Documentation",
+        "url": "https://nodejs.org/api/debugger.html"
+      }
+    ]
+  },
+  "filename": {
+    "description": "In CommonJS modules, __filename resolves to the absolute file path of the current module including its filename and extension. In ES modules, replace __filename with import.meta.filename (Node 20.11+) or fileURLToPath(import.meta.url) when logging source locations or resolving sibling files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CommonJS Modules | Node.js Documentation",
+        "url": "https://nodejs.org/api/modules.html"
+      }
+    ]
+  },
+  "process-cwd": {
+    "description": "process.cwd() returns the current working directory from which the Node.js process was launched, which can differ from the script's own directory (__dirname or import.meta.dirname). Use process.cwd() for resolving user-supplied relative CLI arguments, and module-relative paths for loading bundled templates or assets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Process | Node.js Documentation",
+        "url": "https://nodejs.org/api/process.html"
+      }
+    ]
+  },
+  "path-module": {
+    "description": "The built-in node:path module normalizes, joins, resolves, and parses file paths across POSIX (/) and Windows (\\) conventions using path.join(), path.resolve(), path.basename(), path.dirname(), and path.extname(). Always use node:path instead of string concatenation to avoid cross-platform separator bugs and path traversal flaws.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Path | Node.js Documentation",
+        "url": "https://nodejs.org/api/path.html"
+      },
+      {
+        "kind": "official",
+        "title": "Node.js File Paths | Node.js Learn",
+        "url": "https://nodejs.org/learn/manipulating-files/nodejs-file-paths"
+      }
+    ]
+  },
+  "fs-module": {
+    "description": "The node:fs module provides filesystem operations—reading, writing, renaming, watching, and inspecting file stats—in promise-based (node:fs/promises), callback, and synchronous variants. Prefer async fs/promises methods or streams inside servers so disk latency never blocks concurrent requests, reserving *Sync calls for one-time CLI startup.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "File system | Node.js Documentation",
+        "url": "https://nodejs.org/api/fs.html"
+      },
+      {
+        "kind": "official",
+        "title": "Reading files with Node.js",
+        "url": "https://nodejs.org/en/learn/manipulating-files/reading-files-with-nodejs"
+      }
+    ]
+  },
+  "glob": {
+    "description": "Globbing matches file paths using shell-style wildcards such as **/*.ts and *.{json,yaml} without manually writing recursive directory traversals. The popular glob npm package—and Node 22+'s native fs.promises.glob()—handles ignore patterns, symlink traversal options, and cross-platform slash normalization safely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "isaacs/node-glob - GitHub",
+        "url": "https://github.com/isaacs/node-glob"
+      }
+    ]
+  },
+  "globby": {
+    "description": "Globby builds a user-friendly Promise and async-stream API on top of fast-glob, adding support for multiple patterns, negation exclusions (['src/**/*.js', '!src/**/*.test.js']), automatic directory expansion, and respecting .gitignore files. It is a go-to utility for build tools, linters, and code generators.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "sindresorhus/globby - GitHub",
+        "url": "https://github.com/sindresorhus/globby"
+      }
+    ]
+  },
+  "jsonwebtoken": {
+    "description": "JSON Web Tokens (JWTs) encode signed, self-contained claims (header.payload.signature) for stateless API authentication and service-to-service authorization. Always verify signatures with an explicit algorithm allowlist, keep access-token lifetimes short, and never store unencrypted secrets in the base64url-encoded payload.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "fs-extra": {
+    "description": "fs-extra extends Node's native fs module with high-level helpers such as copy(), move(), remove(), ensureDir(), and readJson()/writeJson(), wrapped with graceful-fs to mitigate EMFILE file-descriptor limits. While modern Node added fs.cp and recursive fs.rm/mkdir, fs-extra remains common in build scripts and CLIs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "jprichardson/node-fs-extra - GitHub",
+        "url": "https://github.com/jprichardson/node-fs-extra"
+      }
+    ]
+  }
+}

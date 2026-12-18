@@ -1,0 +1,546 @@
+{
+  "roadmapId": "skill-linux",
+  "roadmapTitle": "Linux",
+  "nodes": [
+    {
+      "id": "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps",
+      "title": "Find the detailed version of this roadmap along with other similar roadmaps",
+      "section": "Phase 1 — Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "related-roadmaps",
+      "title": "Related Roadmaps",
+      "section": "Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "basic-commands",
+      "title": "Basic Commands",
+      "section": "Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "navigation-basics",
+      "title": "Navigation Basics",
+      "section": "Phase 1 — Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "vim",
+      "title": "Vim",
+      "section": "Navigation Basics"
+    },
+    {
+      "id": "nano",
+      "title": "Nano",
+      "section": "Navigation Basics"
+    },
+    {
+      "id": "command-path",
+      "title": "Command Path",
+      "section": "Navigation Basics"
+    },
+    {
+      "id": "environment-variables",
+      "title": "Environment Variables",
+      "section": "Navigation Basics"
+    },
+    {
+      "id": "moving-files-directories",
+      "title": "Moving Files / Directories",
+      "section": "Navigation Basics"
+    },
+    {
+      "id": "creating-deleting-files-dirs",
+      "title": "Creating & Deleting Files / Dirs",
+      "section": "Navigation Basics"
+    },
+    {
+      "id": "directory-hierarchy-overview",
+      "title": "Directory Hierarchy Overview",
+      "section": "Navigation Basics"
+    },
+    {
+      "id": "stdout-stdin-stderr",
+      "title": "stdout / stdin / stderr",
+      "section": "Navigation Basics"
+    },
+    {
+      "id": "cut",
+      "title": "cut",
+      "section": "Navigation Basics"
+    },
+    {
+      "id": "paste",
+      "title": "paste",
+      "section": "Navigation Basics"
+    },
+    {
+      "id": "sort",
+      "title": "sort",
+      "section": "Navigation Basics"
+    },
+    {
+      "id": "tr",
+      "title": "tr",
+      "section": "Navigation Basics"
+    },
+    {
+      "id": "head",
+      "title": "head",
+      "section": "Navigation Basics"
+    },
+    {
+      "id": "editing-files",
+      "title": "Editing Files",
+      "section": "Phase 1 — Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "command-help",
+      "title": "Command Help",
+      "section": "Editing Files"
+    },
+    {
+      "id": "shell-and-other-basics",
+      "title": "Shell and Other Basics",
+      "section": "Editing Files"
+    },
+    {
+      "id": "tail",
+      "title": "tail",
+      "section": "Editing Files"
+    },
+    {
+      "id": "join",
+      "title": "join",
+      "section": "Editing Files"
+    },
+    {
+      "id": "split",
+      "title": "split",
+      "section": "Editing Files"
+    },
+    {
+      "id": "pipe",
+      "title": "pipe",
+      "section": "Editing Files"
+    },
+    {
+      "id": "redirects",
+      "title": "Redirects",
+      "section": "Shell and Other Basics"
+    },
+    {
+      "id": "super-user",
+      "title": "Super User",
+      "section": "Shell and Other Basics"
+    },
+    {
+      "id": "shell-bash-roadmap",
+      "title": "Shell / Bash Roadmap",
+      "section": "Shell and Other Basics"
+    },
+    {
+      "id": "file-permissions",
+      "title": "File Permissions",
+      "section": "Shell and Other Basics"
+    },
+    {
+      "id": "tee",
+      "title": "tee",
+      "section": "Shell and Other Basics"
+    },
+    {
+      "id": "nl",
+      "title": "nl",
+      "section": "Shell and Other Basics"
+    },
+    {
+      "id": "wc",
+      "title": "wc",
+      "section": "Shell and Other Basics"
+    },
+    {
+      "id": "expand",
+      "title": "expand",
+      "section": "Shell and Other Basics"
+    },
+    {
+      "id": "unexpand",
+      "title": "unexpand",
+      "section": "Shell and Other Basics"
+    },
+    {
+      "id": "uniq",
+      "title": "uniq",
+      "section": "Shell and Other Basics"
+    },
+    {
+      "id": "grep",
+      "title": "grep",
+      "section": "Shell and Other Basics"
+    },
+    {
+      "id": "awk",
+      "title": "awk",
+      "section": "Shell and Other Basics"
+    },
+    {
+      "id": "working-with-files",
+      "title": "Working with Files",
+      "section": "Phase 1 — Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "archiving-and-compressing",
+      "title": "Archiving and Compressing",
+      "section": "Working with Files"
+    },
+    {
+      "id": "copying-and-renaming",
+      "title": "Copying and Renaming",
+      "section": "Working with Files"
+    },
+    {
+      "id": "soft-links-hard-links",
+      "title": "Soft Links / Hard Links",
+      "section": "Working with Files"
+    },
+    {
+      "id": "text-processing",
+      "title": "Text Processing",
+      "section": "Working with Files"
+    },
+    {
+      "id": "server-review",
+      "title": "Server Review",
+      "section": "Text Processing"
+    },
+    {
+      "id": "process-management",
+      "title": "Process Management",
+      "section": "Phase 2 — Text Processing"
+    },
+    {
+      "id": "background-foreground-processes",
+      "title": "Background / Foreground Processes",
+      "section": "Process Management"
+    },
+    {
+      "id": "listing-finding-processes",
+      "title": "Listing / Finding Processes",
+      "section": "Process Management"
+    },
+    {
+      "id": "create-delete-update",
+      "title": "Create / Delete / Update",
+      "section": "Process Management"
+    },
+    {
+      "id": "process-signals",
+      "title": "Process Signals",
+      "section": "Process Management"
+    },
+    {
+      "id": "users-and-groups",
+      "title": "Users and Groups",
+      "section": "Process Management"
+    },
+    {
+      "id": "user-management",
+      "title": "User Management",
+      "section": "Process Management"
+    },
+    {
+      "id": "uptime-and-load",
+      "title": "Uptime and Load",
+      "section": "Process Management"
+    },
+    {
+      "id": "authentication-logs",
+      "title": "Authentication Logs",
+      "section": "Process Management"
+    },
+    {
+      "id": "killing-processes",
+      "title": "Killing Processes",
+      "section": "Process Management"
+    },
+    {
+      "id": "services-running",
+      "title": "Services Running",
+      "section": "Process Management"
+    },
+    {
+      "id": "process-priorities",
+      "title": "Process Priorities",
+      "section": "User Management"
+    },
+    {
+      "id": "managing-permissions",
+      "title": "Managing Permissions",
+      "section": "User Management"
+    },
+    {
+      "id": "process-forking",
+      "title": "Process Forking",
+      "section": "User Management"
+    },
+    {
+      "id": "available-memory-disk",
+      "title": "Available Memory / Disk",
+      "section": "User Management"
+    },
+    {
+      "id": "service-management-systemd",
+      "title": "Service Management (systemd)",
+      "section": "Phase 2 — Text Processing"
+    },
+    {
+      "id": "creating-new-services",
+      "title": "Creating New Services",
+      "section": "Service Management (systemd)"
+    },
+    {
+      "id": "checking-service-logs",
+      "title": "Checking Service Logs",
+      "section": "Service Management (systemd)"
+    },
+    {
+      "id": "starting-stopping-services",
+      "title": "Starting / Stopping Services",
+      "section": "Service Management (systemd)"
+    },
+    {
+      "id": "checking-service-status",
+      "title": "Checking Service Status",
+      "section": "Service Management (systemd)"
+    },
+    {
+      "id": "package-management",
+      "title": "Package Management",
+      "section": "Service Management (systemd)"
+    },
+    {
+      "id": "inodes",
+      "title": "Inodes",
+      "section": "Service Management (systemd)"
+    },
+    {
+      "id": "filesystems",
+      "title": "Filesystems",
+      "section": "Service Management (systemd)"
+    },
+    {
+      "id": "mounts",
+      "title": "Mounts",
+      "section": "Service Management (systemd)"
+    },
+    {
+      "id": "lvm",
+      "title": "LVM",
+      "section": "Service Management (systemd)"
+    },
+    {
+      "id": "adding-disks",
+      "title": "Adding Disks",
+      "section": "Service Management (systemd)"
+    },
+    {
+      "id": "swap",
+      "title": "Swap",
+      "section": "Service Management (systemd)"
+    },
+    {
+      "id": "package-repositories",
+      "title": "Package Repositories",
+      "section": "Package Management"
+    },
+    {
+      "id": "snap",
+      "title": "Snap",
+      "section": "Package Management"
+    },
+    {
+      "id": "finding-installing-packages",
+      "title": "Finding & Installing Packages",
+      "section": "Package Management"
+    },
+    {
+      "id": "listing-installed-packages",
+      "title": "Listing Installed Packages",
+      "section": "Package Management"
+    },
+    {
+      "id": "logs",
+      "title": "Logs",
+      "section": "Package Management"
+    },
+    {
+      "id": "boot-loaders",
+      "title": "Boot Loaders",
+      "section": "Package Management"
+    },
+    {
+      "id": "disks-and-filesystems",
+      "title": "Disks and Filesystems",
+      "section": "Package Management"
+    },
+    {
+      "id": "booting-linux",
+      "title": "Booting Linux",
+      "section": "Disks and Filesystems"
+    },
+    {
+      "id": "install-remove-upgrade-packages",
+      "title": "Install / Remove / Upgrade Packages",
+      "section": "Booting Linux"
+    },
+    {
+      "id": "tcp-ip-stack",
+      "title": "TCP/IP Stack",
+      "section": "Booting Linux"
+    },
+    {
+      "id": "subnetting",
+      "title": "Subnetting",
+      "section": "Booting Linux"
+    },
+    {
+      "id": "ethernet-arp-rarp",
+      "title": "Ethernet & arp/rarp",
+      "section": "Booting Linux"
+    },
+    {
+      "id": "networking",
+      "title": "Networking",
+      "section": "Booting Linux"
+    },
+    {
+      "id": "literals",
+      "title": "Literals",
+      "section": "Networking"
+    },
+    {
+      "id": "variables",
+      "title": "Variables",
+      "section": "Networking"
+    },
+    {
+      "id": "loops",
+      "title": "Loops",
+      "section": "Networking"
+    },
+    {
+      "id": "conditionals",
+      "title": "Conditionals",
+      "section": "Networking"
+    },
+    {
+      "id": "debugging",
+      "title": "Debugging",
+      "section": "Networking"
+    },
+    {
+      "id": "shell-programming",
+      "title": "Shell Programming",
+      "section": "Networking"
+    },
+    {
+      "id": "dhcp",
+      "title": "DHCP",
+      "section": "Networking"
+    },
+    {
+      "id": "ip-routing",
+      "title": "IP Routing",
+      "section": "Networking"
+    },
+    {
+      "id": "dns-resolution",
+      "title": "DNS Resolution",
+      "section": "Networking"
+    },
+    {
+      "id": "netfilter",
+      "title": "Netfilter",
+      "section": "Networking"
+    },
+    {
+      "id": "ssh",
+      "title": "SSH",
+      "section": "Networking"
+    },
+    {
+      "id": "file-transfer",
+      "title": "File Transfer",
+      "section": "Networking"
+    },
+    {
+      "id": "icmp",
+      "title": "ICMP",
+      "section": "Shell Programming"
+    },
+    {
+      "id": "ping",
+      "title": "ping",
+      "section": "Shell Programming"
+    },
+    {
+      "id": "traceroute",
+      "title": "traceroute",
+      "section": "Shell Programming"
+    },
+    {
+      "id": "netstat",
+      "title": "netstat",
+      "section": "Shell Programming"
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "section": "Shell Programming"
+    },
+    {
+      "id": "ulimits",
+      "title": "ulimits",
+      "section": "Shell Programming"
+    },
+    {
+      "id": "cgroups",
+      "title": "cgroups",
+      "section": "Shell Programming"
+    },
+    {
+      "id": "container-runtime",
+      "title": "Container Runtime",
+      "section": "Shell Programming"
+    },
+    {
+      "id": "packet-analysis",
+      "title": "Packet Analysis",
+      "section": "Troubleshooting"
+    },
+    {
+      "id": "docker",
+      "title": "Docker",
+      "section": "Troubleshooting"
+    },
+    {
+      "id": "containerization",
+      "title": "Containerization",
+      "section": "Troubleshooting"
+    },
+    {
+      "id": "devops",
+      "title": "DevOps",
+      "section": "Containerization"
+    },
+    {
+      "id": "backend",
+      "title": "Backend",
+      "section": "Containerization"
+    },
+    {
+      "id": "network-engineer",
+      "title": "Network Engineer",
+      "section": "Containerization"
+    }
+  ]
+}

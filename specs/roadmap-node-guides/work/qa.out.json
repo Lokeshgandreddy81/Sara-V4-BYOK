@@ -1,0 +1,1632 @@
+{
+  "learn-the-fundamentals": {
+    "description": "Quality Assurance fundamentals build a systematic habit of preventing defects across requirements, design, code, and release pipelines rather than merely hunting bugs at the end of a sprint. Strong foundations unite risk-based prioritization with clear communication.",
+    "resources": [
+      {
+        "title": "Atlassian \u2014 Requirements and User Stories",
+        "url": "https://www.atlassian.com/agile/product-management/requirements",
+        "kind": "article"
+      }
+    ]
+  },
+  "what-is-quality-assurance": {
+    "description": "Quality Assurance (QA) encompasses the processes, standards, and verification practices that ensure software reliably meets user needs, business rules, and operational targets. Unlike ad-hoc bug checking, QA focuses on preventing defects early across the entire lifecycle.",
+    "resources": [
+      {
+        "title": "Atlassian \u2014 Requirements and User Stories",
+        "url": "https://www.atlassian.com/agile/product-management/requirements",
+        "kind": "article"
+      }
+    ]
+  },
+  "qa-mindset": {
+    "description": "A QA mindset blends curiosity, healthy skepticism, and user empathy\u2014questioning implicit assumptions, probing edge cases, and asking how workflows fail under bad input or network drops. Effective testers partner constructively with developers to improve clarity before code is written.",
+    "resources": [
+      {
+        "title": "Atlassian \u2014 Requirements and User Stories",
+        "url": "https://www.atlassian.com/agile/product-management/requirements",
+        "kind": "article"
+      }
+    ]
+  },
+  "grp-testing-approaches": {
+    "description": "Testing approaches differ in how much internal source code and architecture knowledge the tester uses\u2014spanning black-box behavioral checks, white-box structural verification, and hybrid gray-box testing. Combining perspectives uncovers both UX regressions and deep logic defects.",
+    "resources": [
+      {
+        "title": "Playwright \u2014 Introduction",
+        "url": "https://playwright.dev/docs/intro",
+        "kind": "official"
+      }
+    ]
+  },
+  "white-box-testing": {
+    "description": "White-box testing inspects internal source code, control-flow branches, loops, and data paths directly to design unit tests and coverage checks. Developers and SDETs use it to verify error-handling branches, boundary logic, and code security.",
+    "resources": [
+      {
+        "title": "JUnit 5 User Guide",
+        "url": "https://docs.junit.org/5.10.2/user-guide/index.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "gray-box-testing": {
+    "description": "Gray-box testing combines user-level behavioral testing with partial visibility into database schemas, API contracts, logs, and architecture diagrams. Knowing how backend state and queues behave lets QA craft targeted integration and security scenarios.",
+    "resources": [
+      {
+        "title": "Detox \u2014 Gray-Box Mobile Testing Guide",
+        "url": "https://wix.github.io/Detox/docs/introduction/getting-started/",
+        "kind": "official"
+      }
+    ]
+  },
+  "black-box-testing": {
+    "description": "Black-box testing evaluates software purely through external inputs and observable outputs without inspecting internal implementation. Techniques such as equivalence partitioning, boundary-value analysis, and decision tables maximize coverage from specifications alone.",
+    "resources": [
+      {
+        "title": "Cypress \u2014 Introduction to Cypress",
+        "url": "https://docs.cypress.io/app/core-concepts/introduction-to-cypress",
+        "kind": "official"
+      }
+    ]
+  },
+  "test-oracles": {
+    "description": "A test oracle is the authoritative reference\u2014such as a product specification, API schema, golden snapshot, regulatory rule, or legacy system output\u2014used to decide whether observed software behavior passed or failed. Explicit oracles prevent ambiguous defect debates.",
+    "resources": [
+      {
+        "title": "Playwright \u2014 Visual Comparisons",
+        "url": "https://playwright.dev/docs/test-snapshots",
+        "kind": "docs"
+      }
+    ]
+  },
+  "test-prioritization": {
+    "description": "Because exhaustive testing is impossible under release deadlines, test prioritization ranks scenarios by business impact, failure likelihood, recent code churn, and regulatory risk. Running high-signal smoke and critical-path checks first delivers fast release confidence.",
+    "resources": [
+      {
+        "title": "Martin Fowler: Software Testing Guide",
+        "url": "https://martinfowler.com/testing/",
+        "kind": "article"
+      }
+    ]
+  },
+  "project-management": {
+    "description": "Project management and issue-tracking tools keep stories, acceptance criteria, defect reports, and release status transparent across product, engineering, and QA. Clear reproduction steps, severity tags, and linked commits accelerate bug triage.",
+    "resources": [
+      {
+        "title": "Atlassian Jira Software Documentation",
+        "url": "https://confluence.atlassian.com/jirasoftware/jira-software-documentation-774242447.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "atlassian": {
+    "description": "Atlassian's suite\u2014centered on Jira Software for issue tracking and Confluence for living test plans and runbooks\u2014anchors defect lifecycles, sprint boards, and traceability from requirements to releases across software teams.",
+    "resources": [
+      {
+        "title": "Atlassian Jira Software Documentation",
+        "url": "https://confluence.atlassian.com/jirasoftware/jira-software-documentation-774242447.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "assembla": {
+    "description": "Assembla combines Git/Subversion repository hosting with integrated ticketing, merge requests, and compliance-focused project tracking. Teams use its ticket workflows to link defect reports directly to source commits and release milestones.",
+    "resources": [
+      {
+        "title": "Atlassian \u2014 Git Workflows Compared",
+        "url": "https://www.atlassian.com/git/tutorials/comparing-workflows",
+        "kind": "article"
+      }
+    ]
+  },
+  "youtrack": {
+    "description": "JetBrains YouTrack is an issue tracker and Agile project management tool known for keyboard-driven workflows, customizable state machines, and tight IDE integration. QA engineers use it to query defect backlogs and track release readiness.",
+    "resources": [
+      {
+        "title": "Atlassian Jira Software Documentation",
+        "url": "https://confluence.atlassian.com/jirasoftware/jira-software-documentation-774242447.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "trello": {
+    "description": "Trello organizes lightweight workflows on visual Kanban boards with cards, checklists, labels, and due dates. Smaller teams and exploratory testing efforts often use Trello boards to track test charters, triage bugs, and coordinate release sign-offs.",
+    "resources": [
+      {
+        "title": "Atlassian Jira Software Documentation",
+        "url": "https://confluence.atlassian.com/jirasoftware/jira-software-documentation-774242447.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "manage-your-testing": {
+    "description": "Test management platforms organize reusable test suites, execution runs, environment matrices, and pass/fail traceability against user stories. Structured test management provides audit trails for regulated industries and highlights flaky or uncovered features.",
+    "resources": [
+      {
+        "title": "Martin Fowler: Software Testing Guide",
+        "url": "https://martinfowler.com/testing/",
+        "kind": "article"
+      }
+    ]
+  },
+  "qtest": {
+    "description": "Tricentis qTest is an enterprise test management platform that centralizes manual test cases, exploratory session notes, and automated CI results alongside Jira requirements. It provides cross-project coverage dashboards and release sign-off reporting.",
+    "resources": [
+      {
+        "title": "Tricentis qTest Documentation",
+        "url": "https://docs.tricentis.com/qtest-2026.2/index.htm",
+        "kind": "official"
+      }
+    ]
+  },
+  "manage-testrail": {
+    "description": "TestRail organizes hierarchical test cases, shared steps, parameterized datasets, and milestone test runs with native integrations for Jira, GitHub, and CI pipelines. QA teams use it to track manual and automated execution coverage in one place.",
+    "resources": [
+      {
+        "title": "TestRail CLI (trcli) Official Repository",
+        "url": "https://github.com/gurock/trcli",
+        "kind": "official"
+      }
+    ]
+  },
+  "testlink": {
+    "description": "TestLink is an open-source web-based test management system supporting requirements specification, test plan versioning, build-level execution tracking, and bug-tracker hooks. It remains a free self-hosted option for teams needing structured test documentation.",
+    "resources": [
+      {
+        "title": "Allure Report Documentation",
+        "url": "https://allurereport.org/docs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "zephyr": {
+    "description": "Zephyr (Squad, Scale, and Enterprise) embeds test case authoring, cycle execution, and traceability matrices directly inside Jira projects. Keeping test cases adjacent to Jira issues lets QA and developers share one unified workflow.",
+    "resources": [
+      {
+        "title": "Atlassian Jira Software Documentation",
+        "url": "https://confluence.atlassian.com/jirasoftware/jira-software-documentation-774242447.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "sdlc-delivery-model": {
+    "description": "Software Development Lifecycle (SDLC) models define how teams plan, build, verify, and ship changes\u2014directly shaping when QA engages, how requirements are validated, and how frequently regressions must be checked.",
+    "resources": [
+      {
+        "title": "The Scrum Guide (Official)",
+        "url": "https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-US.pdf",
+        "kind": "official"
+      }
+    ]
+  },
+  "agile-model": {
+    "description": "Agile delivery breaks software into small, iterative increments shipped frequently with continuous stakeholder feedback. In Agile teams, QA shifts left\u2014reviewing stories before development, pairing on automated checks, and testing continuously within each iteration.",
+    "resources": [
+      {
+        "title": "The Scrum Guide (Official)",
+        "url": "https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-US.pdf",
+        "kind": "official"
+      }
+    ]
+  },
+  "kanban": {
+    "description": "Kanban visualizes continuous flow across columns like Ready, In Progress, QA Review, and Done while enforcing Work-In-Progress (WIP) limits to prevent testing bottlenecks. Cycle-time metrics help teams spot review queues early.",
+    "resources": [
+      {
+        "title": "Atlassian \u2014 Requirements and User Stories",
+        "url": "https://www.atlassian.com/agile/product-management/requirements",
+        "kind": "article"
+      }
+    ]
+  },
+  "scrum": {
+    "description": "Scrum organizes cross-functional teams into fixed-length Sprints with Sprint Planning, Daily Scrums, Sprint Reviews, and Retrospectives. QA collaborates on the Definition of Done so every shippable increment includes verified acceptance and regression tests.",
+    "resources": [
+      {
+        "title": "The Scrum Guide (Official)",
+        "url": "https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-US.pdf",
+        "kind": "official"
+      }
+    ]
+  },
+  "xp": {
+    "description": "Extreme Programming (XP) emphasizes engineering disciplines that bake quality directly into coding: test-driven development, pair programming, continuous integration, small releases, and collective code ownership.",
+    "resources": [
+      {
+        "title": "The Scrum Guide (Official)",
+        "url": "https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-US.pdf",
+        "kind": "official"
+      }
+    ]
+  },
+  "safe": {
+    "description": "The Scaled Agile Framework (SAFe) coordinates multiple Agile teams into Agile Release Trains aligned on quarterly Program Increments. QA at scale emphasizes automated integration pipelines, cross-team contract testing, and synchronized system demos.",
+    "resources": [
+      {
+        "title": "The Scrum Guide (Official)",
+        "url": "https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-US.pdf",
+        "kind": "official"
+      }
+    ]
+  },
+  "traditional-models": {
+    "description": "Plan-driven SDLC models\u2014such as Waterfall, the V-Model, and Spiral\u2014sequence requirements, design, implementation, and verification into formal gated phases. They remain common in safety-critical, hardware-coupled, and heavily regulated environments.",
+    "resources": [
+      {
+        "title": "Atlassian \u2014 Requirements and User Stories",
+        "url": "https://www.atlassian.com/agile/product-management/requirements",
+        "kind": "article"
+      }
+    ]
+  },
+  "waterfall": {
+    "description": "Waterfall executes requirements, architecture, coding, testing, and deployment sequentially with formal sign-off gates between stages. Because testing begins late, discovering ambiguous requirements during QA is costly compared to iterative models.",
+    "resources": [
+      {
+        "title": "Atlassian \u2014 Requirements and User Stories",
+        "url": "https://www.atlassian.com/agile/product-management/requirements",
+        "kind": "article"
+      }
+    ]
+  },
+  "v-model": {
+    "description": "The V-Model pairs every development specification phase directly with a corresponding testing level\u2014requirements with acceptance testing, architecture with integration testing, and module design with unit testing\u2014so test design starts alongside specification.",
+    "resources": [
+      {
+        "title": "Martin Fowler: Software Testing Guide",
+        "url": "https://martinfowler.com/testing/",
+        "kind": "article"
+      }
+    ]
+  },
+  "spiral": {
+    "description": "The Spiral model combines iterative prototyping with explicit risk analysis at every loop\u2014identifying technical, security, or performance hazards early before committing full engineering investment to subsequent cycles.",
+    "resources": [
+      {
+        "title": "The Scrum Guide (Official)",
+        "url": "https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-US.pdf",
+        "kind": "official"
+      }
+    ]
+  },
+  "testing-methodologies": {
+    "description": "Testing methodologies span collaborative development practices (TDD, BDD, ATDD), functional verification layers from unit to UAT, and non-functional evaluations of speed, resilience, security, and accessibility.",
+    "resources": [
+      {
+        "title": "Cypress \u2014 Best Practices",
+        "url": "https://docs.cypress.io/app/core-concepts/best-practices",
+        "kind": "docs"
+      }
+    ]
+  },
+  "development-methodologies": {
+    "description": "Test-first development practices\u2014TDD, BDD, and ATDD\u2014use executable tests as living specifications before writing production code, aligning product managers, developers, and QA around unambiguous behavior.",
+    "resources": [
+      {
+        "title": "Jest \u2014 Getting Started",
+        "url": "https://jestjs.io/docs/getting-started",
+        "kind": "official"
+      }
+    ]
+  },
+  "tdd": {
+    "description": "Test-Driven Development follows a tight red-green-refactor loop: write a failing unit test first, implement the minimal code to make it pass, then refactor cleanly with safety-net coverage. TDD encourages modular, loosely coupled interfaces.",
+    "resources": [
+      {
+        "title": "Jest \u2014 Getting Started",
+        "url": "https://jestjs.io/docs/getting-started",
+        "kind": "official"
+      }
+    ]
+  },
+  "bdd": {
+    "description": "Behavior-Driven Development expresses user-facing requirements as concrete Given-When-Then scenarios in plain language (Gherkin) so product, QA, and engineering share one executable specification that doubles as automated acceptance coverage.",
+    "resources": [
+      {
+        "title": "Karate Labs Documentation",
+        "url": "https://docs.karatelabs.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "atdd": {
+    "description": "Acceptance Test-Driven Development brings customer, developer, and tester together before coding begins to define pass/fail acceptance criteria and automate them upfront, ensuring stories satisfy business intent on the first pass.",
+    "resources": [
+      {
+        "title": "Robot Framework User Guide",
+        "url": "https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "rca": {
+    "description": "Root Cause Analysis investigates escaped production defects systematically\u2014using techniques like 5 Whys or fishbone diagrams\u2014to uncover underlying process, requirement, or test-coverage gaps rather than stopping at surface symptoms.",
+    "resources": [
+      {
+        "title": "Sentry Official Documentation",
+        "url": "https://docs.sentry.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "functional-testing": {
+    "description": "Functional testing verifies that features behave according to user expectations and business rules across happy paths, validation boundaries, and error states\u2014spanning unit, integration, smoke, regression, exploratory, and user acceptance layers.",
+    "resources": [
+      {
+        "title": "Playwright \u2014 Introduction",
+        "url": "https://playwright.dev/docs/intro",
+        "kind": "official"
+      }
+    ]
+  },
+  "unit-testing": {
+    "description": "Unit tests verify individual functions, classes, or components in isolation with millisecond execution times and deterministic inputs. A strong unit suite forms the fast, broad base of the testing pyramid.",
+    "resources": [
+      {
+        "title": "Vitest Official Documentation",
+        "url": "https://vitest.dev/",
+        "kind": "official"
+      },
+      {
+        "title": "JUnit 5 User Guide",
+        "url": "https://docs.junit.org/5.10.2/user-guide/index.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "integration-testing": {
+    "description": "Integration testing checks how modules collaborate across real boundaries\u2014such as controllers talking to databases, message queues, or third-party HTTP APIs\u2014catching schema mismatches, serialization bugs, and transaction issues that unit tests miss.",
+    "resources": [
+      {
+        "title": "REST Assured Documentation",
+        "url": "https://rest-assured.io/docs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "smoke-testing": {
+    "description": "Smoke testing runs a rapid, shallow subset of critical-path checks right after a build or deployment\u2014such as login, health endpoints, and core checkout\u2014to confirm the environment is healthy enough for deeper testing or live traffic.",
+    "resources": [
+      {
+        "title": "Grafana k6 Documentation",
+        "url": "https://grafana.com/docs/k6/latest/",
+        "kind": "official"
+      }
+    ]
+  },
+  "sanity-testing": {
+    "description": "Sanity testing performs focused, narrow verification on a specific bug fix or small feature change after a patch build to confirm the targeted logic works as expected without running the entire regression suite immediately.",
+    "resources": [
+      {
+        "title": "Cypress \u2014 Best Practices",
+        "url": "https://docs.cypress.io/app/core-concepts/best-practices",
+        "kind": "docs"
+      }
+    ]
+  },
+  "regression-testing": {
+    "description": "Regression testing re-verifies previously working functionality after code changes, dependency upgrades, or refactors to ensure fixes did not break adjacent workflows. Automating high-value regression tests in CI prevents release slowdowns.",
+    "resources": [
+      {
+        "title": "Playwright \u2014 Trace Viewer",
+        "url": "https://playwright.dev/docs/trace-viewer",
+        "kind": "docs"
+      }
+    ]
+  },
+  "exploratory-testing": {
+    "description": "Exploratory testing pairs simultaneous learning, test design, and execution in time-boxed charters so skilled testers follow hunches, probe awkward user flows, and uncover unexpected usability or state bugs that scripted tests overlook.",
+    "resources": [
+      {
+        "title": "Chrome DevTools \u2014 Network Reference",
+        "url": "https://developer.chrome.com/docs/devtools/network/reference",
+        "kind": "docs"
+      }
+    ]
+  },
+  "uat": {
+    "description": "User Acceptance Testing (UAT) lets real business stakeholders or end users validate end-to-end workflows in a production-like staging environment before go-live, confirming the software solves the intended operational problem.",
+    "resources": [
+      {
+        "title": "Atlassian: User Acceptance Testing Guide",
+        "url": "https://www.atlassian.com/software/jira/templates/user-acceptance-testing",
+        "kind": "article"
+      }
+    ]
+  },
+  "mocking": {
+    "description": "Test doubles\u2014mocks, stubs, fakes, and spies\u2014replace slow, non-deterministic, or external collaborators like payment gateways and clocks so tests run fast and deterministically while verifying specific interactions or failure modes.",
+    "resources": [
+      {
+        "title": "Jest \u2014 Mock Functions",
+        "url": "https://jestjs.io/docs/mock-functions",
+        "kind": "docs"
+      }
+    ]
+  },
+  "non-functional-testing": {
+    "description": "Non-functional testing measures how well a system operates rather than what features it offers\u2014evaluating latency under load, crash resilience under stress, security against attacks, and accessibility for assistive technologies.",
+    "resources": [
+      {
+        "title": "Grafana k6 Documentation",
+        "url": "https://grafana.com/docs/k6/latest/",
+        "kind": "official"
+      }
+    ]
+  },
+  "load-testing": {
+    "description": "Load testing simulates expected and peak concurrent user traffic against APIs and web pages to validate throughput, p95/p99 latency SLOs, database connection pooling, and autoscaling behavior before launch.",
+    "resources": [
+      {
+        "title": "Grafana k6 Documentation",
+        "url": "https://grafana.com/docs/k6/latest/",
+        "kind": "official"
+      }
+    ]
+  },
+  "performance-testing": {
+    "description": "Performance testing benchmarks end-to-end responsiveness\u2014including Core Web Vitals on the frontend and CPU, memory, and query latency on the backend\u2014to catch regressions before users experience sluggish screens.",
+    "resources": [
+      {
+        "title": "Chrome DevTools \u2014 Analyze Runtime Performance",
+        "url": "https://developer.chrome.com/docs/devtools/performance",
+        "kind": "official"
+      }
+    ]
+  },
+  "stress-testing": {
+    "description": "Stress testing pushes traffic, payload sizes, or resource constraints beyond normal capacity limits to discover breaking points, verify graceful degradation or rate limiting, and confirm the system recovers cleanly once load subsides.",
+    "resources": [
+      {
+        "title": "Apache JMeter User's Manual",
+        "url": "https://jmeter.apache.org/usermanual/index.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "tech-security-testing": {
+    "description": "Security testing probes authentication, access control, input handling, transport encryption, and third-party dependencies to uncover exploitable vulnerabilities before attackers do.",
+    "resources": [
+      {
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/www-project-top-ten/",
+        "kind": "official"
+      }
+    ]
+  },
+  "accessibility-testing": {
+    "description": "Accessibility testing verifies that web and mobile interfaces meet WCAG guidelines\u2014supporting keyboard-only navigation, screen readers, focus management, semantic landmarks, and sufficient color contrast for all users.",
+    "resources": [
+      {
+        "title": "Deque Axe-core Documentation",
+        "url": "https://www.deque.com/axe/core-documentation/",
+        "kind": "official"
+      }
+    ]
+  },
+  "manual-testing": {
+    "description": "Manual testing applies human judgment, visual perception, and domain intuition to evaluate new features, usability, edge cases, and complex multi-device interactions that are impractical or premature to automate.",
+    "resources": [
+      {
+        "title": "Martin Fowler: Software Testing Guide",
+        "url": "https://martinfowler.com/testing/",
+        "kind": "article"
+      }
+    ]
+  },
+  "test-planning": {
+    "description": "A concise test plan defines release scope, high-risk areas, target browsers or devices, test data prerequisites, entry/exit criteria, and ownership so stakeholders agree on quality expectations before execution begins.",
+    "resources": [
+      {
+        "title": "Martin Fowler: Software Testing Guide",
+        "url": "https://martinfowler.com/testing/",
+        "kind": "article"
+      }
+    ]
+  },
+  "test-cases-and-scenarios": {
+    "description": "Test scenarios summarize high-level user journeys to validate, while structured test cases detail preconditions, concrete inputs, ordered steps, and unambiguous expected results so any team member can execute them consistently.",
+    "resources": [
+      {
+        "title": "Allure Report Documentation",
+        "url": "https://allurereport.org/docs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "compatibility": {
+    "description": "Compatibility testing verifies consistent rendering and functionality across target browsers (Chromium, Firefox, WebKit), operating systems, viewport sizes, and mobile OS versions prioritized from real user analytics.",
+    "resources": [
+      {
+        "title": "Playwright \u2014 Introduction",
+        "url": "https://playwright.dev/docs/intro",
+        "kind": "official"
+      }
+    ]
+  },
+  "verification-and-validation": {
+    "description": "Verification asks whether you are building the product right\u2014checking conformance to specifications via reviews and unit tests\u2014whereas validation asks whether you are building the right product for real users and business workflows.",
+    "resources": [
+      {
+        "title": "Atlassian Jira Software Documentation",
+        "url": "https://confluence.atlassian.com/jirasoftware/jira-software-documentation-774242447.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "testing-techniques": {
+    "description": "Structured test design techniques\u2014boundary-value analysis, equivalence partitioning, state-transition tables, and pairwise combinations\u2014shrink massive input spaces into compact, high-yield test suites.",
+    "resources": [
+      {
+        "title": "Cypress \u2014 Best Practices",
+        "url": "https://docs.cypress.io/app/core-concepts/best-practices",
+        "kind": "docs"
+      }
+    ]
+  },
+  "technique-functional": {
+    "description": "Manual functional techniques apply equivalence classes, boundary values, negative inputs, and state-transition checks directly against UI forms and workflows to expose validation gaps and broken edge cases quickly.",
+    "resources": [
+      {
+        "title": "Cypress \u2014 Why Cypress?",
+        "url": "https://docs.cypress.io/app/get-started/why-cypress",
+        "kind": "official"
+      }
+    ]
+  },
+  "technique-non-functional": {
+    "description": "Manual non-functional checks include throttling network speed in DevTools, navigating an entire flow by keyboard alone, testing screen-reader announcements, and checking offline or slow-device usability.",
+    "resources": [
+      {
+        "title": "Chrome DevTools \u2014 Network Reference",
+        "url": "https://developer.chrome.com/docs/devtools/network/reference",
+        "kind": "docs"
+      }
+    ]
+  },
+  "automated-testing": {
+    "description": "Test automation codifies repeatable API, UI, and regression checks so CI pipelines verify every pull request rapidly and consistently, freeing QA engineers to focus on exploratory risk discovery and architecture.",
+    "resources": [
+      {
+        "title": "Playwright \u2014 Introduction",
+        "url": "https://playwright.dev/docs/intro",
+        "kind": "official"
+      }
+    ]
+  },
+  "backend-automation": {
+    "description": "Backend API automation validates HTTP status codes, JSON/XML contracts, authentication boundaries, database side effects, and idempotency directly against service endpoints\u2014running far faster and more reliably than browser UI suites.",
+    "resources": [
+      {
+        "title": "REST Assured Documentation",
+        "url": "https://rest-assured.io/docs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "postman-newman": {
+    "description": "Postman lets teams author interactive API request collections with JavaScript assertions and environment variables, while Newman and the Postman CLI execute those collections headlessly inside CI/CD pipelines with JUnit and HTML reports.",
+    "resources": [
+      {
+        "title": "Postman Docs \u2014 Newman & Postman CLI",
+        "url": "https://learning.postman.com/docs/reference/newman-cli/migrate-to-postman-cli",
+        "kind": "official"
+      }
+    ]
+  },
+  "rest-assured": {
+    "description": "REST Assured provides a fluent given/when/then Java DSL for testing RESTful APIs with built-in JSONPath/XMLPath assertions, JSON Schema validation, and OAuth/Basic auth support that integrates seamlessly with JUnit and Maven/Gradle.",
+    "resources": [
+      {
+        "title": "REST Assured Documentation",
+        "url": "https://rest-assured.io/docs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "backend-cypress": {
+    "description": "Cypress's cy.request() command sends direct HTTP calls from Node without browser overhead, letting teams verify REST APIs, seed authentication tokens cleanly, and pair API assertions with end-to-end UI workflows.",
+    "resources": [
+      {
+        "title": "Cypress \u2014 Introduction to Cypress",
+        "url": "https://docs.cypress.io/app/core-concepts/introduction-to-cypress",
+        "kind": "official"
+      }
+    ]
+  },
+  "backend-playwright": {
+    "description": "Playwright's APIRequestContext executes fast HTTP API tests alongside browser tests, supporting shared authentication storage state, request interception, and contract validation in TypeScript, Python, Java, or .NET.",
+    "resources": [
+      {
+        "title": "Playwright \u2014 Introduction",
+        "url": "https://playwright.dev/docs/intro",
+        "kind": "official"
+      }
+    ]
+  },
+  "karateframework": {
+    "description": "Karate combines API test automation, JSON/XML fuzzy schema matching, test doubles/mocks, UI automation, and Gatling-powered load tests in a readable Gherkin-inspired syntax that requires minimal boilerplate code.",
+    "resources": [
+      {
+        "title": "Karate Labs Official Documentation",
+        "url": "https://docs.karatelabs.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "soap-ui": {
+    "description": "SoapUI specializes in testing SOAP/WSDL web services as well as REST APIs with XML XPath assertions, WS-Security headers, and mock service virtualization for enterprise integration environments.",
+    "resources": [
+      {
+        "title": "Karate Labs Official Documentation",
+        "url": "https://docs.karatelabs.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "basic-introduction": {
+    "description": "Automating web applications reliably requires understanding how browsers parse HTML/CSS/JS, execute asynchronous network calls, cache responses, and render layouts across viewports.",
+    "resources": [
+      {
+        "title": "MDN \u2014 An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "browser-dev-tools": {
+    "description": "Browser DevTools let QA inspect live DOM trees, test CSS/ARIA selectors, monitor XHR/Fetch payloads and status codes, emulate slow mobile networks, inspect cookies or storage, and capture console errors during bug investigation.",
+    "resources": [
+      {
+        "title": "Chrome DevTools \u2014 Network Reference",
+        "url": "https://developer.chrome.com/docs/devtools/network/reference",
+        "kind": "docs"
+      }
+    ]
+  },
+  "html-css-javascript": {
+    "description": "Fluency in semantic HTML attributes, CSS selectors, and JavaScript event loops empowers QA engineers to write resilient locators (preferring roles and data-testid over brittle XPath) and diagnose frontend timing issues accurately.",
+    "resources": [
+      {
+        "title": "MDN \u2014 HTML Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ajax": {
+    "description": "Asynchronous JavaScript requests (Fetch and XHR) update parts of a page without full reloads, which is a leading source of flaky UI tests if scripts rely on fixed sleeps instead of waiting for network responses or deterministic DOM states.",
+    "resources": [
+      {
+        "title": "MDN \u2014 An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "caching": {
+    "description": "HTTP Cache-Control headers, ETags, CDNs, and browser storage speed up repeat visits but can serve stale responses or hide fresh deployments during testing. Knowing how to inspect cache headers and test cache invalidation prevents subtle release bugs.",
+    "resources": [
+      {
+        "title": "MDN \u2014 HTTP Caching",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+        "kind": "docs"
+      }
+    ]
+  },
+  "swas-pwas-jamstack": {
+    "description": "Single-Page Apps, Progressive Web Apps (with Service Workers and offline caches), and pre-rendered JAMStack sites introduce distinct testing concerns around client-side routing, cache updates, offline sync, and static build hydration.",
+    "resources": [
+      {
+        "title": "MDN \u2014 Progressive Web Apps",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps",
+        "kind": "docs"
+      }
+    ]
+  },
+  "csr-vs-ssr": {
+    "description": "Client-Side Rendering (CSR) builds the DOM in the browser after JavaScript loads, whereas Server-Side Rendering (SSR) ships pre-rendered HTML that then hydrates. Testing both requires checking initial HTML, hydration mismatches, and SEO metadata.",
+    "resources": [
+      {
+        "title": "web.dev \u2014 Rendering on the Web",
+        "url": "https://web.dev/articles/rendering-on-the-web",
+        "kind": "article"
+      }
+    ]
+  },
+  "responsive-vs-adaptive": {
+    "description": "Responsive designs reflow fluidly across any viewport width via CSS media queries and flexible grids, while adaptive layouts serve distinct templates per device breakpoint. QA verifies both across desktop, tablet, and mobile viewports for overflow or clipped controls.",
+    "resources": [
+      {
+        "title": "Tailwind CSS \u2014 Responsive Design",
+        "url": "https://tailwindcss.com/docs/responsive-design",
+        "kind": "official"
+      }
+    ]
+  },
+  "automation-frameworks": {
+    "description": "Modern browser automation frameworks drive real engines programmatically with auto-waiting locators, network stubbing, trace capture, and parallel runners to validate end-to-end user journeys reliably in CI.",
+    "resources": [
+      {
+        "title": "Playwright \u2014 Locators",
+        "url": "https://playwright.dev/docs/locators",
+        "kind": "docs"
+      }
+    ]
+  },
+  "frontend-playwright": {
+    "description": "Playwright automates Chromium, Firefox, and WebKit from a single API with auto-waiting locators, isolated browser contexts, network mocking, and a time-travel Trace Viewer that makes debugging CI failures straightforward.",
+    "resources": [
+      {
+        "title": "Playwright \u2014 Locators",
+        "url": "https://playwright.dev/docs/locators",
+        "kind": "docs"
+      },
+      {
+        "title": "Playwright \u2014 Trace Viewer",
+        "url": "https://playwright.dev/docs/trace-viewer",
+        "kind": "docs"
+      }
+    ]
+  },
+  "frontend-cypress": {
+    "description": "Cypress runs directly inside the browser event loop with automatic command retries, interactive time-travel snapshots, and built-in network stubbing (cy.intercept), making frontend end-to-end and component testing fast to author.",
+    "resources": [
+      {
+        "title": "Cypress \u2014 Introduction to Cypress",
+        "url": "https://docs.cypress.io/app/core-concepts/introduction-to-cypress",
+        "kind": "official"
+      }
+    ]
+  },
+  "selenium": {
+    "description": "Selenium WebDriver is the W3C-standard cross-browser automation suite supporting Java, Python, C#, Ruby, and JavaScript alongside Selenium Grid for distributed execution and WebDriver BiDi for bidirectional browser events.",
+    "resources": [
+      {
+        "title": "Selenium WebDriver Documentation",
+        "url": "https://www.selenium.dev/documentation/webdriver/",
+        "kind": "official"
+      }
+    ]
+  },
+  "webdriver-io": {
+    "description": "WebdriverIO is a JavaScript/TypeScript test automation framework supporting both W3C WebDriver/BiDi and Chrome DevTools protocols, enabling unified web, Electron, and Appium mobile testing with a rich plugin ecosystem.",
+    "resources": [
+      {
+        "title": "WebdriverIO \u2014 Getting Started",
+        "url": "https://webdriver.io/docs/gettingstarted",
+        "kind": "official"
+      }
+    ]
+  },
+  "jest": {
+    "description": "Jest is a widely adopted JavaScript testing framework featuring zero-config parallel execution, built-in mocking, snapshot assertions, and code coverage reporting for unit and component testing.",
+    "resources": [
+      {
+        "title": "Jest \u2014 Getting Started",
+        "url": "https://jestjs.io/docs/getting-started",
+        "kind": "official"
+      }
+    ]
+  },
+  "frontend-puppeteer": {
+    "description": "Puppeteer is Google's Node.js library for controlling Chrome and Firefox over DevTools/WebDriver BiDi protocols\u2014commonly used for automated UI checks, PDF/screenshot generation, and performance tracing.",
+    "resources": [
+      {
+        "title": "Puppeteer \u2014 Getting Started",
+        "url": "https://pptr.dev/guides/getting-started",
+        "kind": "official"
+      }
+    ]
+  },
+  "jasmine": {
+    "description": "Jasmine is a standalone BDD-style JavaScript testing framework (describe/it/expect) with built-in spies and zero external DOM dependencies, historically paired with Angular and Karma test suites.",
+    "resources": [
+      {
+        "title": "Jest \u2014 Getting Started",
+        "url": "https://jestjs.io/docs/getting-started",
+        "kind": "official"
+      }
+    ]
+  },
+  "nightwatch": {
+    "description": "Nightwatch.js is an integrated Node.js end-to-end testing framework powered by W3C WebDriver that bundles a test runner, Page Object support, assertions, and cloud grid integrations in one package.",
+    "resources": [
+      {
+        "title": "Selenium WebDriver Documentation",
+        "url": "https://www.selenium.dev/documentation/webdriver/",
+        "kind": "official"
+      }
+    ]
+  },
+  "qa-wolf": {
+    "description": "QA Wolf combines Playwright-based browser automation with managed test authoring, parallel cloud execution, and flake triage so teams maintain high end-to-end regression coverage without dedicating full-time infrastructure effort.",
+    "resources": [
+      {
+        "title": "Playwright \u2014 Trace Viewer",
+        "url": "https://playwright.dev/docs/trace-viewer",
+        "kind": "docs"
+      }
+    ]
+  },
+  "robot": {
+    "description": "Robot Framework is an open-source, keyword-driven Python automation framework whose tabular plain-text syntax pairs with Browser (Playwright), Selenium, and Requests libraries for readable acceptance testing and RPA.",
+    "resources": [
+      {
+        "title": "Robot Framework User Guide",
+        "url": "https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "browser-addons": {
+    "description": "Record-and-replay browser extensions accelerate capturing smoke flows or reproducing bug steps without coding from scratch, though long-lived regression suites typically export or refactor recordings into maintainable code.",
+    "resources": [
+      {
+        "title": "Selenium WebDriver Documentation",
+        "url": "https://www.selenium.dev/documentation/webdriver/",
+        "kind": "official"
+      }
+    ]
+  },
+  "selenium-ide": {
+    "description": "Selenium IDE is an open-source browser extension for recording, editing, and replaying user clicks and assertions, with support for exporting recorded suites into Java, Python, or JavaScript WebDriver code.",
+    "resources": [
+      {
+        "title": "Selenium WebDriver Documentation",
+        "url": "https://www.selenium.dev/documentation/webdriver/",
+        "kind": "official"
+      }
+    ]
+  },
+  "bugbug": {
+    "description": "BugBug is a lightweight codeless browser-extension and cloud runner tailored for fast record-and-replay end-to-end checks, letting non-coding team members build and schedule smoke tests quickly.",
+    "resources": [
+      {
+        "title": "Playwright \u2014 Locators",
+        "url": "https://playwright.dev/docs/locators",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ghost-inspector": {
+    "description": "Ghost Inspector combines a Chrome test recorder with scheduled cloud browser execution and visual screenshot diffing to monitor critical customer flows continuously after production deployments.",
+    "resources": [
+      {
+        "title": "Playwright \u2014 Visual Comparisons",
+        "url": "https://playwright.dev/docs/test-snapshots",
+        "kind": "docs"
+      }
+    ]
+  },
+  "accessibility-tests": {
+    "description": "Automated accessibility audits catch roughly a third to half of WCAG issues (missing alt text, contrast ratios, invalid ARIA) on every PR, while manual keyboard and screen-reader testing covers focus order and interactive usability.",
+    "resources": [
+      {
+        "title": "Deque Axe-core Documentation",
+        "url": "https://www.deque.com/axe/core-documentation/",
+        "kind": "official"
+      }
+    ]
+  },
+  "mobile-automation": {
+    "description": "Mobile test automation validates native, hybrid, and cross-platform iOS and Android apps across real devices and emulators, accounting for gestures, OS permissions, lifecycle interruptions, and varying screen densities.",
+    "resources": [
+      {
+        "title": "Appium Official Documentation",
+        "url": "https://appium.io/docs/en/latest/intro/",
+        "kind": "official"
+      }
+    ]
+  },
+  "appium": {
+    "description": "Appium is an open-source W3C WebDriver-based automation server supporting native, hybrid, and mobile web apps across iOS (XCUITest) and Android (UiAutomator2) from a single cross-platform test codebase.",
+    "resources": [
+      {
+        "title": "Appium Official Documentation",
+        "url": "https://appium.io/docs/en/latest/intro/",
+        "kind": "official"
+      }
+    ]
+  },
+  "detox": {
+    "description": "Detox is a gray-box end-to-end testing framework purpose-built for React Native apps that monitors internal JS bridge, network, and animation idle states automatically to eliminate flaky sleep-based waits.",
+    "resources": [
+      {
+        "title": "Detox \u2014 Getting Started",
+        "url": "https://wix.github.io/Detox/docs/introduction/getting-started/",
+        "kind": "official"
+      }
+    ]
+  },
+  "espresso": {
+    "description": "Espresso is Google's native Android UI testing framework that runs inside the app process and automatically synchronizes assertions with the main UI thread and IdlingResources for fast, reliable instrumentation tests.",
+    "resources": [
+      {
+        "title": "Android Developers \u2014 Espresso Testing",
+        "url": "https://developer.android.com/training/testing/espresso",
+        "kind": "official"
+      }
+    ]
+  },
+  "swifttesting": {
+    "description": "Swift Testing is Apple's modern open-source testing framework for Swift using @Test macros, #expect assertions, parameterized arguments, tags, and native Swift concurrency integration alongside XCTest/XCUITest.",
+    "resources": [
+      {
+        "title": "Swift Official Documentation \u2014 Testing",
+        "url": "https://docs.swift.org/latest/documentation/testing/",
+        "kind": "official"
+      }
+    ]
+  },
+  "accessibility-tools": {
+    "description": "Combining browser-extension inspectors like WAVE, programmable rule engines like axe-core in CI, and Chrome DevTools' Accessibility tree catches WCAG regressions early before code reaches production.",
+    "resources": [
+      {
+        "title": "WAVE Web Accessibility Evaluation Tools",
+        "url": "https://wave.webaim.org/",
+        "kind": "official"
+      },
+      {
+        "title": "Deque Axe-core Documentation",
+        "url": "https://www.deque.com/axe/core-documentation/",
+        "kind": "official"
+      }
+    ]
+  },
+  "wave": {
+    "description": "WebAIM's WAVE tool overlays visual icons directly onto a live web page to highlight missing form labels, contrast failures, heading-hierarchy skips, and ARIA landmarks for rapid human-assisted accessibility evaluation.",
+    "resources": [
+      {
+        "title": "WAVE Web Accessibility Evaluation Tools",
+        "url": "https://wave.webaim.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "axe": {
+    "description": "Deque's open-source axe-core engine powers both browser extensions and automated CI integrations with Playwright, Cypress, and Selenium, enforcing zero-false-positive WCAG rules directly inside end-to-end tests.",
+    "resources": [
+      {
+        "title": "Deque Axe-core Documentation",
+        "url": "https://www.deque.com/axe/core-documentation/",
+        "kind": "official"
+      }
+    ]
+  },
+  "chrome-devtools": {
+    "description": "Chrome DevTools includes an Accessibility pane for inspecting computed ARIA roles and names, vision-deficiency emulation, contrast ratio overlays, and Lighthouse audits\u2014all built straight into the browser.",
+    "resources": [
+      {
+        "title": "Chrome DevTools \u2014 Analyze Runtime Performance",
+        "url": "https://developer.chrome.com/docs/devtools/performance",
+        "kind": "official"
+      }
+    ]
+  },
+  "load-performance-testing": {
+    "description": "Load and performance testing validates both client-side rendering speed and server-side scalability under realistic traffic profiles\u2014catching memory leaks, slow queries, and thread-pool exhaustion before peak events.",
+    "resources": [
+      {
+        "title": "Grafana k6 Documentation",
+        "url": "https://grafana.com/docs/k6/latest/",
+        "kind": "official"
+      }
+    ]
+  },
+  "performance-load-tools": {
+    "description": "Choosing a performance tool depends on your workload: Lighthouse and WebPageTest profile browser rendering, while k6, JMeter, Gatling, Locust, Artillery, and Vegeta generate high-concurrency protocol load against APIs.",
+    "resources": [
+      {
+        "title": "Introduction to Lighthouse",
+        "url": "https://developer.chrome.com/docs/lighthouse/overview",
+        "kind": "official"
+      }
+    ]
+  },
+  "lighthouse": {
+    "description": "Google Lighthouse audits web pages from Chrome DevTools, CLI, or CI for Performance (Core Web Vitals), Accessibility, Best Practices, and SEO, generating actionable remediation scores and JSON artifacts.",
+    "resources": [
+      {
+        "title": "Introduction to Lighthouse",
+        "url": "https://developer.chrome.com/docs/lighthouse/overview",
+        "kind": "official"
+      }
+    ]
+  },
+  "k6": {
+    "description": "Grafana k6 is a developer-friendly Go-powered load testing tool scripted in JavaScript/TypeScript that supports arrival-rate executors, pass/fail SLO thresholds in CI, and hybrid browser performance checks.",
+    "resources": [
+      {
+        "title": "Grafana k6 Documentation",
+        "url": "https://grafana.com/docs/k6/latest/",
+        "kind": "official"
+      }
+    ]
+  },
+  "jmeter": {
+    "description": "Apache JMeter is a mature open-source Java load testing suite supporting HTTP, SOAP, JDBC, LDAP, JMS, and gRPC protocols with extensible plugins, CSV parameterization, and distributed non-GUI CLI execution.",
+    "resources": [
+      {
+        "title": "Apache JMeter User's Manual",
+        "url": "https://jmeter.apache.org/usermanual/index.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "gatling": {
+    "description": "Gatling is a high-throughput load-testing-as-code platform using non-blocking asynchronous I/O with Java, Kotlin, Scala, and JavaScript SDKs to simulate thousands of virtual users per generator and produce detailed percentile HTML reports.",
+    "resources": [
+      {
+        "title": "Gatling Official Documentation",
+        "url": "https://docs.gatling.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "locust": {
+    "description": "Locust defines swarm load tests in plain Python code\u2014letting teams model realistic stateful user journeys with standard Python libraries, monitor live RPS/latency charts in a web UI, and scale workers across containers.",
+    "resources": [
+      {
+        "title": "Locust Official Documentation",
+        "url": "https://docs.locust.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "webpage-test": {
+    "description": "WebPageTest measures real-browser page load waterfalls from global locations and throttled mobile devices, exposing filmstrips, DNS/TLS handshakes, render-blocking assets, and Core Web Vitals breakdowns.",
+    "resources": [
+      {
+        "title": "Introduction to Lighthouse",
+        "url": "https://developer.chrome.com/docs/lighthouse/overview",
+        "kind": "official"
+      }
+    ]
+  },
+  "artillery": {
+    "description": "Artillery runs declarative YAML and JavaScript load tests for HTTP, WebSocket, and Socket.IO services alongside Playwright-backed end-to-end load scenarios, integrating cleanly into GitHub Actions and cloud runners.",
+    "resources": [
+      {
+        "title": "Artillery Official Documentation",
+        "url": "https://www.artillery.io/docs",
+        "kind": "official"
+      }
+    ]
+  },
+  "vegeta": {
+    "description": "Vegeta is a fast, single-binary Go HTTP load generator designed for constant-rate attack benchmarking from the command line, outputting clean latency histograms and JSON reports suitable for Unix pipelines.",
+    "resources": [
+      {
+        "title": "Artillery Official Documentation",
+        "url": "https://www.artillery.io/docs",
+        "kind": "official"
+      }
+    ]
+  },
+  "security-testing": {
+    "description": "Integrating security checks into QA\u2014covering authentication bypasses, broken object-level authorization, injection flaws, and exposed secrets\u2014catches high-severity vulnerabilities before release.",
+    "resources": [
+      {
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "security-domains": {
+    "description": "Application security testing spans OWASP web risks, identity and session controls, secrets hygiene, automated dependency and DAST scanning, and adversarial attack-vector validation.",
+    "resources": [
+      {
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "owasp-10": {
+    "description": "The OWASP Top 10 catalogs the most critical web application security risks\u2014including Broken Access Control, Cryptographic Failures, Injection, and SSRF\u2014serving as a baseline checklist for QA security test plans.",
+    "resources": [
+      {
+        "title": "OWASP Top 10 Official Project",
+        "url": "https://owasp.org/www-project-top-ten/",
+        "kind": "official"
+      }
+    ]
+  },
+  "authentication-authorization": {
+    "description": "Testing auth verifies brute-force throttling, password reset token expiry, session invalidation on logout, and strict RBAC/IDOR checks ensuring users cannot read or mutate another tenant's resource IDs.",
+    "resources": [
+      {
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+        "kind": "article"
+      },
+      {
+        "title": "OWASP Session Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+        "kind": "article"
+      }
+    ]
+  },
+  "secrets-management": {
+    "description": "Secrets hygiene verifies that API keys, database credentials, and private tokens are never hardcoded in repositories, frontend bundles, browser localStorage, CI logs, or error stack traces\u2014relying on secret managers and automated secret scanning.",
+    "resources": [
+      {
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "vulnerability-scanning": {
+    "description": "Automated scanning pairs Software Composition Analysis (SCA) for known CVEs in dependencies, Static Analysis (SAST) on source code, and Dynamic Analysis (DAST) against running staging endpoints in CI.",
+    "resources": [
+      {
+        "title": "OWASP Top 10 Official Project",
+        "url": "https://owasp.org/www-project-top-ten/",
+        "kind": "official"
+      }
+    ]
+  },
+  "attack-vectors": {
+    "description": "Validating common attack vectors tests SQL/NoSQL injection, reflected and stored XSS, CSRF protections, path traversal, open redirects, and insecure file uploads to verify server-side sanitization and encoding.",
+    "resources": [
+      {
+        "title": "OWASP XSS Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "email-testing": {
+    "description": "Automated email testing verifies signup confirmations, OTP codes, password resets, and invoice attachments end to end using disposable inboxes or API-accessible test mailboxes without spamming real users.",
+    "resources": [
+      {
+        "title": "Playwright \u2014 Locators",
+        "url": "https://playwright.dev/docs/locators",
+        "kind": "docs"
+      }
+    ]
+  },
+  "mailinator": {
+    "description": "Mailinator provides disposable public and private team inboxes accessible via REST API so automated QA suites can fetch verification links, inspect HTML email rendering, and assert subject/sender headers cleanly.",
+    "resources": [
+      {
+        "title": "Postman Docs \u2014 API Testing Workflows",
+        "url": "https://learning.postman.com/docs/reference/newman-cli/migrate-to-postman-cli",
+        "kind": "official"
+      }
+    ]
+  },
+  "gmail-tester": {
+    "description": "gmail-tester is a Node.js utility using the Gmail API to poll test Gmail accounts from Playwright or Cypress tests, extract one-time passcodes or activation URLs, and assert email delivery in realistic consumer inboxes.",
+    "resources": [
+      {
+        "title": "Cypress \u2014 Best Practices",
+        "url": "https://docs.cypress.io/app/core-concepts/best-practices",
+        "kind": "docs"
+      }
+    ]
+  },
+  "testing-data-management": {
+    "description": "Test Data Management (TDM) ensures every test environment has realistic, isolated, privacy-compliant datasets\u2014using synthetic factories, masked production subsets, or ephemeral databases so parallel tests never corrupt shared records.",
+    "resources": [
+      {
+        "title": "Cypress \u2014 Best Practices",
+        "url": "https://docs.cypress.io/app/core-concepts/best-practices",
+        "kind": "docs"
+      }
+    ]
+  },
+  "data-management-tools": {
+    "description": "Dedicated TDM platforms and database-branching tools automate PII masking, referential-integrity subsetting, and instant environment snapshots so QA teams spin up clean test state on demand.",
+    "resources": [
+      {
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "delphix": {
+    "description": "Delphix provides enterprise data virtualization and automated PII masking, allowing QA teams to provision lightweight, anonymized copies of large production databases in minutes and rewind or branch data state between test runs.",
+    "resources": [
+      {
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "reporting": {
+    "description": "Clear test reporting transforms raw CI pass/fail logs into trend dashboards, failure categories, flaky-test indicators, and attached screenshots or traces so teams diagnose broken builds in minutes.",
+    "resources": [
+      {
+        "title": "Allure Report Documentation",
+        "url": "https://allurereport.org/docs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "reporting-frameworks": {
+    "description": "Standardized reporting formats\u2014such as JUnit XML for CI parsers, interactive Allure HTML dashboards, and TestRail API uploads\u2014give developers and managers unified visibility across unit, API, and UI suites.",
+    "resources": [
+      {
+        "title": "Allure Report Documentation",
+        "url": "https://allurereport.org/docs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "allure": {
+    "description": "Allure Report aggregates test execution metadata across 30+ frameworks into interactive HTML reports featuring step timelines, failure screenshots, video traces, retry history, and defect categorization.",
+    "resources": [
+      {
+        "title": "Allure Report Documentation",
+        "url": "https://allurereport.org/docs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "reporting-testrail": {
+    "description": "TestRail's reporting module publishes milestone burndowns, requirement coverage matrices, and automated CI run summaries via its CLI and REST API so release stakeholders see live quality readiness.",
+    "resources": [
+      {
+        "title": "TestRail CLI (trcli) Official Repository",
+        "url": "https://github.com/gurock/trcli",
+        "kind": "official"
+      }
+    ]
+  },
+  "junit": {
+    "description": "JUnit is the standard Java testing framework whose XML test-result schema has become the universal interchange format parsed by Jenkins, GitLab CI, GitHub Actions, and Azure DevOps to display pass/fail summaries.",
+    "resources": [
+      {
+        "title": "JUnit 5 User Guide",
+        "url": "https://docs.junit.org/5.10.2/user-guide/index.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "monitoring-logs": {
+    "description": "Quality does not stop at deployment: production observability\u2014structured logs, error trackers, synthetic probes, and latency dashboards\u2014detects real-world regressions quickly and feeds escaped bugs back into regression suites.",
+    "resources": [
+      {
+        "title": "Sentry Official Documentation",
+        "url": "https://docs.sentry.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "monitoring-observability": {
+    "description": "Observability unites metrics, structured logs, and distributed traces so QA and SREs correlate user-facing errors with exact backend deployments, slow database queries, and third-party API outages.",
+    "resources": [
+      {
+        "title": "Datadog Docs \u2014 Log Monitor",
+        "url": "https://docs.datadoghq.com/monitors/types/log/",
+        "kind": "official"
+      }
+    ]
+  },
+  "datadog": {
+    "description": "Datadog unifies infrastructure metrics, APM traces, log management, real-user monitoring (RUM), and synthetic browser/API checks\u2014helping teams alert on latency spikes or broken user journeys across regions.",
+    "resources": [
+      {
+        "title": "Datadog Docs \u2014 Log Monitor",
+        "url": "https://docs.datadoghq.com/monitors/types/log/",
+        "kind": "official"
+      }
+    ]
+  },
+  "sentry": {
+    "description": "Sentry captures unhandled frontend and backend exceptions in real time with source-mapped stack traces, user breadcrumbs, release regression tracking, and suspect commits so teams reproduce and fix crashes rapidly.",
+    "resources": [
+      {
+        "title": "Sentry Official Documentation",
+        "url": "https://docs.sentry.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "grafana": {
+    "description": "Grafana visualizes time-series metrics, logs, and traces from Prometheus, Loki, and k6 load runs in customizable dashboards with threshold alerting\u2014giving QA live visibility during stress tests and rollouts.",
+    "resources": [
+      {
+        "title": "Grafana Documentation \u2014 Monitoring Dashboards",
+        "url": "https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/integrations/integration-reference/integration-jvm/",
+        "kind": "official"
+      }
+    ]
+  },
+  "kibana": {
+    "description": "Kibana is the visualization and search UI for Elasticsearch, letting QA and engineers query structured application logs via Discover, inspect error frequency patterns, and correlate request IDs across microservices.",
+    "resources": [
+      {
+        "title": "Elastic Kibana Guide",
+        "url": "https://www.elastic.co/guide/en/kibana/8.19/index.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "new-relic": {
+    "description": "New Relic APM monitors transaction throughput, database query hotspots, Apdex user-satisfaction scores, error rates, and synthetic endpoint availability across staging and production services.",
+    "resources": [
+      {
+        "title": "New Relic APM Documentation",
+        "url": "https://docs.newrelic.com/docs/apm/new-relic-apm/getting-started/introduction-apm/",
+        "kind": "official"
+      }
+    ]
+  },
+  "pager-duty": {
+    "description": "PagerDuty manages on-call schedules, incident escalation policies, and alert routing from monitoring tools like Datadog, Sentry, and Grafana so severe production regressions reach responders immediately.",
+    "resources": [
+      {
+        "title": "Datadog Docs \u2014 Log Monitor",
+        "url": "https://docs.datadoghq.com/monitors/types/log/",
+        "kind": "official"
+      }
+    ]
+  },
+  "runscope": {
+    "description": "BlazeMeter API Monitoring (formerly Runscope) runs scheduled multi-step synthetic HTTP assertions from global cloud locations to verify API uptime, response payloads, and SSL certificates continuously.",
+    "resources": [
+      {
+        "title": "Postman Docs \u2014 API Monitoring & CLI",
+        "url": "https://learning.postman.com/docs/reference/newman-cli/migrate-to-postman-cli",
+        "kind": "official"
+      }
+    ]
+  },
+  "version-control-system": {
+    "description": "Version control tracks automated test code alongside application source code so test updates stay synchronized with feature branches, code reviews catch brittle selectors, and history remains fully auditable.",
+    "resources": [
+      {
+        "title": "Pro Git Book",
+        "url": "https://git-scm.com/book/en/v2",
+        "kind": "official"
+      }
+    ]
+  },
+  "git": {
+    "description": "Git is the standard distributed version control system for branching, committing, rebasing, resolving merge conflicts, and bisecting regressions (git bisect) to pinpoint the exact commit that introduced a bug.",
+    "resources": [
+      {
+        "title": "Pro Git Book",
+        "url": "https://git-scm.com/book/en/v2",
+        "kind": "official"
+      }
+    ]
+  },
+  "repo-hosting-services": {
+    "description": "Repository hosting platforms add pull requests, branch protection rules, required status checks, and integrated CI runners atop Git so untested or failing changes cannot merge into release branches.",
+    "resources": [
+      {
+        "title": "Pro Git \u2014 Working with Remotes",
+        "url": "https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes",
+        "kind": "official"
+      }
+    ]
+  },
+  "repo-hosting": {
+    "description": "Choosing a Git hosting provider\u2014GitHub, GitLab, or Bitbucket\u2014centralizes code review, issue linkage, artifact storage, and automated test triggers across engineering and QA teams.",
+    "resources": [
+      {
+        "title": "Atlassian \u2014 Git Workflows Compared",
+        "url": "https://www.atlassian.com/git/tutorials/comparing-workflows",
+        "kind": "article"
+      }
+    ]
+  },
+  "github": {
+    "description": "GitHub hosts Git repositories with Pull Requests, CODEOWNERS reviews, branch protection rules, and native GitHub Actions workflows for running Playwright, Jest, and security scans on every commit.",
+    "resources": [
+      {
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions/get-started/understand-github-actions",
+        "kind": "official"
+      }
+    ]
+  },
+  "gitlab": {
+    "description": "GitLab integrates Git hosting, Merge Requests, built-in issue tracking, container registries, and native CI/CD pipelines with JUnit test-report widgets in a single DevSecOps platform.",
+    "resources": [
+      {
+        "title": "GitLab Docs \u2014 Merge Requests",
+        "url": "https://docs.gitlab.com/user/project/merge_requests/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "bitbucket": {
+    "description": "Atlassian Bitbucket provides Git repository hosting, pull request approvals, and Bitbucket Pipelines with tight native traceability to Jira issues and Confluence documentation.",
+    "resources": [
+      {
+        "title": "Atlassian \u2014 Git Workflows Compared",
+        "url": "https://www.atlassian.com/git/tutorials/comparing-workflows",
+        "kind": "article"
+      }
+    ]
+  },
+  "ci-cd": {
+    "description": "Continuous Integration and Continuous Delivery pipelines automatically build code, spin up test dependencies, execute unit/API/UI suites in parallel, archive failure artifacts, and gate deployments on green quality checks.",
+    "resources": [
+      {
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions/get-started/understand-github-actions",
+        "kind": "official"
+      }
+    ]
+  },
+  "jenkins": {
+    "description": "Jenkins is a widely deployed open-source automation server configured via declarative Jenkinsfile pipelines and plugins for distributed test agents, JUnit/Allure report publishing, and custom release gates.",
+    "resources": [
+      {
+        "title": "Jenkins User Handbook",
+        "url": "https://www.jenkins.io/doc/book/getting-started/",
+        "kind": "official"
+      }
+    ]
+  },
+  "gitlab-ci": {
+    "description": "GitLab CI/CD defines multi-stage build, test, and deploy pipelines in .gitlab-ci.yml using containerized runners, parallel test matrices, artifact uploads, and inline merge-request test coverage diffs.",
+    "resources": [
+      {
+        "title": "GitLab Docs \u2014 Get Started with GitLab CI/CD",
+        "url": "https://docs.gitlab.com/ci/",
+        "kind": "official"
+      }
+    ]
+  },
+  "circle-ci": {
+    "description": "CircleCI runs YAML-defined workflows with Docker executors, reusable Orbs, dependency caching, and automatic test splitting by timing data to keep large automated regression suites fast.",
+    "resources": [
+      {
+        "title": "CircleCI Quickstart Guide",
+        "url": "https://circleci.com/docs/guides/getting-started/quickstart/",
+        "kind": "official"
+      }
+    ]
+  },
+  "travis-ci": {
+    "description": "Travis CI executes build and test matrices declared in .travis.yml across Linux, macOS, and Windows environments, publishing commit statuses back to repositories to gate merges.",
+    "resources": [
+      {
+        "title": "CircleCI Quickstart Guide",
+        "url": "https://circleci.com/docs/guides/getting-started/quickstart/",
+        "kind": "official"
+      }
+    ]
+  },
+  "bamboo": {
+    "description": "Atlassian Bamboo is a self-hosted CI/CD build and deployment server with native Jira and Bitbucket integration, supporting parallel test stages, quarantined flaky tests, and release promotion gates.",
+    "resources": [
+      {
+        "title": "Jenkins User Handbook",
+        "url": "https://www.jenkins.io/doc/book/getting-started/",
+        "kind": "official"
+      }
+    ]
+  },
+  "drone": {
+    "description": "Drone CI is a lightweight, container-native continuous delivery engine where every pipeline step runs inside an isolated Docker container defined in .drone.yml\u2014simplifying reproducible browser and service test environments.",
+    "resources": [
+      {
+        "title": "GitLab Docs \u2014 Get Started with GitLab CI/CD",
+        "url": "https://docs.gitlab.com/ci/",
+        "kind": "official"
+      }
+    ]
+  },
+  "teamcity": {
+    "description": "JetBrains TeamCity is a CI/CD server offering Kotlin DSL pipeline configuration, intelligent build-chain caching, flaky-test detection dashboards, and real-time test result streaming.",
+    "resources": [
+      {
+        "title": "Jenkins User Handbook",
+        "url": "https://www.jenkins.io/doc/book/getting-started/",
+        "kind": "official"
+      }
+    ]
+  },
+  "azure-devops-services": {
+    "description": "Azure DevOps Services combines Azure Pipelines (YAML CI/CD across hosted Linux/Windows/macOS agents), Azure Test Plans, and Boards to manage end-to-end test execution and release approvals.",
+    "resources": [
+      {
+        "title": "Microsoft Learn \u2014 Azure Pipelines Documentation",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/?view=azure-devops",
+        "kind": "official"
+      }
+    ]
+  },
+  "headless-testing": {
+    "description": "Headless testing runs real browser engines without painting a visible desktop window, cutting memory overhead and enabling fast parallel end-to-end execution inside Linux CI containers.",
+    "resources": [
+      {
+        "title": "Puppeteer \u2014 Getting Started",
+        "url": "https://pptr.dev/guides/getting-started",
+        "kind": "official"
+      }
+    ]
+  },
+  "headless-browsers-drivers": {
+    "description": "Modern browsers ship built-in headless modes controlled via Playwright, Puppeteer, Cypress, or WebDriver, replacing older simulated DOM engines while preserving authentic layout, CSS, and JavaScript fidelity.",
+    "resources": [
+      {
+        "title": "Puppeteer \u2014 Getting Started",
+        "url": "https://pptr.dev/guides/getting-started",
+        "kind": "official"
+      }
+    ]
+  },
+  "headless-playwright": {
+    "description": "Playwright executes Chromium, Firefox, and WebKit headlessly by default in CI with full support for screenshots, video recordings, and trace archives\u2014switching to --headed or UI Mode locally for interactive debugging.",
+    "resources": [
+      {
+        "title": "Playwright \u2014 Trace Viewer",
+        "url": "https://playwright.dev/docs/trace-viewer",
+        "kind": "docs"
+      }
+    ]
+  },
+  "headless-puppeteer": {
+    "description": "Puppeteer defaults to Chrome's modern headless mode to execute automated browser checks, capture DOM screenshots, intercept network traffic, and generate PDFs inside minimal CI Docker images.",
+    "resources": [
+      {
+        "title": "Puppeteer \u2014 Getting Started",
+        "url": "https://pptr.dev/guides/getting-started",
+        "kind": "official"
+      }
+    ]
+  },
+  "headless-cypress": {
+    "description": "Running cypress run executes specs headlessly via Electron, Chrome, Edge, or Firefox in CI pipelines while capturing failure screenshots and optional videos automatically for post-run triage.",
+    "resources": [
+      {
+        "title": "Cypress \u2014 Why Cypress?",
+        "url": "https://docs.cypress.io/app/get-started/why-cypress",
+        "kind": "official"
+      }
+    ]
+  },
+  "headless-chrome": {
+    "description": "Headless Chrome (--headless=new) runs the full Blink rendering and V8 JavaScript engine without a display server, ensuring headless CI behavior matches headed Chrome closely across extensions, fonts, and DevTools APIs.",
+    "resources": [
+      {
+        "title": "Chrome DevTools \u2014 Analyze Runtime Performance",
+        "url": "https://developer.chrome.com/docs/devtools/performance",
+        "kind": "official"
+      }
+    ]
+  },
+  "headless-fox": {
+    "description": "Running Mozilla Firefox in headless mode (--headless) via Playwright, Selenium, or WebdriverIO verifies Gecko rendering and SpiderMonkey JS compatibility automatically in CI alongside Chromium.",
+    "resources": [
+      {
+        "title": "Selenium WebDriver Documentation",
+        "url": "https://www.selenium.dev/documentation/webdriver/",
+        "kind": "official"
+      }
+    ]
+  },
+  "zombie-js": {
+    "description": "Zombie.js is a legacy lightweight Node.js simulated browser that executes HTML and JavaScript in memory without a real rendering engine; modern QA teams generally favor real headless engines like Playwright for accurate CSS and DOM fidelity.",
+    "resources": [
+      {
+        "title": "Puppeteer \u2014 Getting Started",
+        "url": "https://pptr.dev/guides/getting-started",
+        "kind": "official"
+      }
+    ]
+  },
+  "html-unit": {
+    "description": "HtmlUnit is a pure-Java GUI-less browser emulator often paired with Spring MockMvc or legacy Java tests for ultra-fast form and link checks where full CSS layout rendering is unnecessary.",
+    "resources": [
+      {
+        "title": "JUnit 5 User Guide",
+        "url": "https://docs.junit.org/5.10.2/user-guide/index.html",
+        "kind": "official"
+      }
+    ]
+  }
+}

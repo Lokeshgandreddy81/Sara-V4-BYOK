@@ -1139,3 +1139,118 @@ test("processChatStream recovers from context_length_exceeded via onContextOverf
     else process.env["SANDBOX_BASE_DIR"] = prevSandboxDir;
   }
 });
+
+test("processChatStream traces a lead tool call in two phases: intent on start, resolved path on settle", async (t) => {
+  const db = openChatDatabase(":memory:");
+  setSkillRepository(new SkillRepository(db));
+  const prevSandboxDir = process.env["SANDBOX_BASE_DIR"];
+  const sandboxBase = await fs.mkdtemp(path.join(os.tmpdir(), "tool-trace-phases-"));
+  process.env["SANDBOX_BASE_DIR"] = sandboxBase;
+  const conversationId = "conv-tool-trace-phases";
+  initSandbox(conversationId, []);
+
+  let turnNumber = 0;
+  t.mock.method(globalThis, "fetch", async () => {
+    turnNumber += 1;
+    const blocks =
+      turnNumber === 1
+        ? [
+            {
+              event: "content_block_start",
+              data: {
+                type: "content_block_start",
+                index: 0,
+                content_block: {
+                  type: "tool_use",
+                  id: "tool-roadmap-1",
+                  name: "lookup_roadmap_node",
+                },
+              },
+            },
+            {
+              event: "content_block_delta",
+              data: {
+                type: "content_block_delta",
+                index: 0,
+                delta: {
+                  type: "input_json_delta",
+                  partial_json: '{"topic":"Docker","roadmapId":"devops"}',
+                },
+              },
+            },
+            { event: "content_block_stop", data: { type: "content_block_stop", index: 0 } },
+            {
+              event: "message_delta",
+              data: { type: "message_delta", delta: { stop_reason: "tool_use" }, usage: {} },
+            },
+          ]
+        : [
+            {
+              event: "content_block_start",
+              data: {
+                type: "content_block_start",
+                index: 0,
+                content_block: { type: "text", text: "" },
+              },
+            },
+            {
+              event: "content_block_delta",
+              data: {
+                type: "content_block_delta",
+                index: 0,
+                delta: { type: "text_delta", text: "Docker packages apps into containers." },
+              },
+            },
+            { event: "content_block_stop", data: { type: "content_block_stop", index: 0 } },
+            {
+              event: "message_delta",
+              data: { type: "message_delta", delta: { stop_reason: "end_turn" }, usage: {} },
+            },
+          ];
+    return new Response(anthropicSseResponse(blocks), {
+      status: 200,
+      headers: { "Content-Type": "text/event-stream" },
+    });
+  });
+
+  try {
+    const toolEvents: ChatAgentToolEvent[] = [];
+    const result = await processChatStream(
+      {
+        model: "claude-sonnet-5.5",
+        conversationId,
+        swarmMode: "off",
+        messages: [{ role: "user", content: "Explain Docker" }],
+      },
+      {
+        userId: "tool-trace-user",
+        permissionMode: "auto",
+        injectedApiKey: "sk-ant-fixture",
+        injectedBaseUrl: "https://1.1.1.1/v1",
+        onToolEvent: (ev) => toolEvents.push(ev),
+      },
+      () => undefined
+    );
+
+    const summaries = toolEvents
+      .filter((ev) => ev.id === "tool-roadmap-1")
+      .map((ev) => `${ev.status}: ${ev.summary}`);
+    assert.equal(summaries[0], "running: Roadmaps -> Looking up");
+    assert.ok(summaries.includes('running: Roadmaps -> Looking up "Docker"'), summaries.join("\n"));
+    const settled = summaries.at(-1) ?? "";
+    assert.match(settled, /^completed: Accessing Roadmaps catalog for "Docker" -> /);
+    assert.match(settled, /devops/);
+    assert.ok(
+      result.thoughtDetails?.some((line) =>
+        line.startsWith('Accessing Roadmaps catalog for "Docker"')
+      ),
+      "thought details carry the same resolved path"
+    );
+  } finally {
+    setSkillRepository(null);
+    db.close();
+    await fs.rm(sandboxBase, { recursive: true, force: true });
+    if (prevSandboxDir === undefined) delete process.env["SANDBOX_BASE_DIR"];
+    else process.env["SANDBOX_BASE_DIR"] = prevSandboxDir;
+  }
+});

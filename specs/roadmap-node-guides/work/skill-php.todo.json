@@ -1,0 +1,766 @@
+{
+  "roadmapId": "skill-php",
+  "roadmapTitle": "PHP",
+  "nodes": [
+    {
+      "id": "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps",
+      "title": "Find the detailed version of this roadmap along with other similar roadmaps",
+      "section": "Phase 1 — Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "related-roadmaps",
+      "title": "Related Roadmaps",
+      "section": "Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "constants",
+      "title": "Constants",
+      "section": "Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "testing-tools",
+      "title": "Testing Tools",
+      "section": "Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "static-analysis",
+      "title": "Static Analysis",
+      "section": "Phase 1 — Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "what-is-php",
+      "title": "What is PHP?",
+      "section": "Static Analysis"
+    },
+    {
+      "id": "evolution-and-history",
+      "title": "Evolution and History",
+      "section": "Static Analysis"
+    },
+    {
+      "id": "php-versions-and-features",
+      "title": "PHP Versions and Features",
+      "section": "Static Analysis"
+    },
+    {
+      "id": "phpstan",
+      "title": "PHPStan",
+      "section": "Static Analysis"
+    },
+    {
+      "id": "style-tools",
+      "title": "Style Tools",
+      "section": "Phase 1 — Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "introduction-to-php",
+      "title": "Introduction to PHP",
+      "section": "Phase 1 — Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "basic-php-syntax",
+      "title": "Basic PHP Syntax",
+      "section": "Introduction to PHP"
+    },
+    {
+      "id": "variables-and-scope",
+      "title": "Variables and Scope",
+      "section": "Introduction to PHP"
+    },
+    {
+      "id": "development-environment",
+      "title": "Development Environment",
+      "section": "Introduction to PHP"
+    },
+    {
+      "id": "wamp",
+      "title": "WAMP",
+      "section": "Introduction to PHP"
+    },
+    {
+      "id": "xampp",
+      "title": "XAMPP",
+      "section": "Introduction to PHP"
+    },
+    {
+      "id": "mamp",
+      "title": "MAMP",
+      "section": "Introduction to PHP"
+    },
+    {
+      "id": "data-types",
+      "title": "Data Types",
+      "section": "Development Environment"
+    },
+    {
+      "id": "casting-data-types",
+      "title": "Casting Data Types",
+      "section": "Development Environment"
+    },
+    {
+      "id": "lamp",
+      "title": "LAMP",
+      "section": "Development Environment"
+    },
+    {
+      "id": "local-server",
+      "title": "Local Server",
+      "section": "Development Environment"
+    },
+    {
+      "id": "installing-php",
+      "title": "Installing PHP",
+      "section": "Development Environment"
+    },
+    {
+      "id": "learn-the-fundamentals",
+      "title": "Learn the Fundamentals",
+      "section": "Phase 2 — Learn the Fundamentals"
+    },
+    {
+      "id": "echo",
+      "title": "echo",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "print",
+      "title": "print",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "var-dump",
+      "title": "var_dump",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "print-r",
+      "title": "print_r",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "if-else",
+      "title": "if/else",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "switch",
+      "title": "switch",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "match",
+      "title": "match",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "null-coalescing-operator",
+      "title": "Null Coalescing Operator",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "arrays",
+      "title": "Arrays",
+      "section": "Learn the Fundamentals"
+    },
+    {
+      "id": "indexed-arrays",
+      "title": "Indexed Arrays",
+      "section": "Arrays"
+    },
+    {
+      "id": "output-and-debugging",
+      "title": "Output and Debugging",
+      "section": "Arrays"
+    },
+    {
+      "id": "associative-arrays",
+      "title": "Associative Arrays",
+      "section": "Arrays"
+    },
+    {
+      "id": "multi-dimensional-arrays",
+      "title": "Multi-dimensional Arrays",
+      "section": "Arrays"
+    },
+    {
+      "id": "null-safe-operator",
+      "title": "Null Safe Operator",
+      "section": "Arrays"
+    },
+    {
+      "id": "conditionals",
+      "title": "Conditionals",
+      "section": "Arrays"
+    },
+    {
+      "id": "function-declaration",
+      "title": "Function Declaration",
+      "section": "Conditionals"
+    },
+    {
+      "id": "parameters-return-values",
+      "title": "Parameters / Return Values",
+      "section": "Conditionals"
+    },
+    {
+      "id": "default-optional-params",
+      "title": "Default / Optional Params",
+      "section": "Conditionals"
+    },
+    {
+      "id": "named-arguments",
+      "title": "Named Arguments",
+      "section": "Conditionals"
+    },
+    {
+      "id": "anonymous-functions",
+      "title": "Anonymous Functions",
+      "section": "Conditionals"
+    },
+    {
+      "id": "file-handling",
+      "title": "File Handling",
+      "section": "Conditionals"
+    },
+    {
+      "id": "loops",
+      "title": "Loops",
+      "section": "Conditionals"
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "section": "Phase 2 — Learn the Fundamentals"
+    },
+    {
+      "id": "callback-functions",
+      "title": "Callback Functions",
+      "section": "Functions"
+    },
+    {
+      "id": "arrow-functions",
+      "title": "Arrow Functions",
+      "section": "Functions"
+    },
+    {
+      "id": "http-methods",
+      "title": "HTTP Methods",
+      "section": "Phase 2 — Learn the Fundamentals"
+    },
+    {
+      "id": "get",
+      "title": "$_GET",
+      "section": "HTTP Methods"
+    },
+    {
+      "id": "post",
+      "title": "$_POST",
+      "section": "HTTP Methods"
+    },
+    {
+      "id": "recursion",
+      "title": "Recursion",
+      "section": "HTTP Methods"
+    },
+    {
+      "id": "request",
+      "title": "$_REQUEST",
+      "section": "HTTP Methods"
+    },
+    {
+      "id": "variadic-functions",
+      "title": "Variadic Functions",
+      "section": "HTTP Methods"
+    },
+    {
+      "id": "server",
+      "title": "$_SERVER",
+      "section": "HTTP Methods"
+    },
+    {
+      "id": "require",
+      "title": "require",
+      "section": "HTTP Methods"
+    },
+    {
+      "id": "require-once",
+      "title": "require_once",
+      "section": "HTTP Methods"
+    },
+    {
+      "id": "include",
+      "title": "include",
+      "section": "HTTP Methods"
+    },
+    {
+      "id": "include-once",
+      "title": "include_once",
+      "section": "HTTP Methods"
+    },
+    {
+      "id": "include-and-require-files",
+      "title": "Include and Require Files",
+      "section": "HTTP Methods"
+    },
+    {
+      "id": "form-processing",
+      "title": "Form Processing",
+      "section": "Phase 3 — Form Processing"
+    },
+    {
+      "id": "csv-processing",
+      "title": "CSV Processing",
+      "section": "Form Processing"
+    },
+    {
+      "id": "json-processing",
+      "title": "JSON Processing",
+      "section": "Form Processing"
+    },
+    {
+      "id": "http-request-handling",
+      "title": "HTTP / Request Handling",
+      "section": "Form Processing"
+    },
+    {
+      "id": "xml-processing",
+      "title": "XML Processing",
+      "section": "Form Processing"
+    },
+    {
+      "id": "super-global-variables",
+      "title": "Super Global Variables",
+      "section": "Form Processing"
+    },
+    {
+      "id": "reading-files",
+      "title": "Reading Files",
+      "section": "Form Processing"
+    },
+    {
+      "id": "writing-files",
+      "title": "Writing Files",
+      "section": "Form Processing"
+    },
+    {
+      "id": "file-permissions",
+      "title": "File Permissions",
+      "section": "Form Processing"
+    },
+    {
+      "id": "file-operations",
+      "title": "File Operations",
+      "section": "Form Processing"
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "section": "Form Processing"
+    },
+    {
+      "id": "sessions",
+      "title": "Sessions",
+      "section": "Form Processing"
+    },
+    {
+      "id": "input-validation",
+      "title": "Input Validation",
+      "section": "Form Processing"
+    },
+    {
+      "id": "sql-injection",
+      "title": "SQL Injection",
+      "section": "Form Processing"
+    },
+    {
+      "id": "state-management",
+      "title": "State Management",
+      "section": "Phase 3 — Form Processing"
+    },
+    {
+      "id": "csrf-protection",
+      "title": "CSRF Protection",
+      "section": "State Management"
+    },
+    {
+      "id": "xss-prevention",
+      "title": "XSS Prevention",
+      "section": "State Management"
+    },
+    {
+      "id": "file-uploads",
+      "title": "File Uploads",
+      "section": "Phase 3 — Form Processing"
+    },
+    {
+      "id": "working-with-databases",
+      "title": "Working with Databases",
+      "section": "Phase 3 — Form Processing"
+    },
+    {
+      "id": "object-relational-mapping-orm",
+      "title": "Object-Relational Mapping (ORM)",
+      "section": "Working with Databases"
+    },
+    {
+      "id": "pdo",
+      "title": "PDO",
+      "section": "Working with Databases"
+    },
+    {
+      "id": "mysqli",
+      "title": "MySQLi",
+      "section": "Working with Databases"
+    },
+    {
+      "id": "database-transactions",
+      "title": "Database Transactions",
+      "section": "Working with Databases"
+    },
+    {
+      "id": "database-connectivity",
+      "title": "Database Connectivity",
+      "section": "Working with Databases"
+    },
+    {
+      "id": "connection-pooling",
+      "title": "Connection Pooling",
+      "section": "Working with Databases"
+    },
+    {
+      "id": "auth-mechanisms",
+      "title": "Auth Mechanisms",
+      "section": "Working with Databases"
+    },
+    {
+      "id": "password-hashing",
+      "title": "Password Hashing",
+      "section": "Working with Databases"
+    },
+    {
+      "id": "sanitization-techniques",
+      "title": "Sanitization Techniques",
+      "section": "Working with Databases"
+    },
+    {
+      "id": "basics-of-security",
+      "title": "Basics of Security",
+      "section": "Working with Databases"
+    },
+    {
+      "id": "oop-fundamentals",
+      "title": "OOP Fundamentals",
+      "section": "Phase 3 — Form Processing"
+    },
+    {
+      "id": "performance-optimization",
+      "title": "Performance Optimization",
+      "section": "OOP Fundamentals"
+    },
+    {
+      "id": "database-migrations",
+      "title": "Database Migrations",
+      "section": "OOP Fundamentals"
+    },
+    {
+      "id": "advanced-database-techniques",
+      "title": "Advanced Database Techniques",
+      "section": "OOP Fundamentals"
+    },
+    {
+      "id": "object-oriented-programming",
+      "title": "Object Oriented Programming",
+      "section": "OOP Fundamentals"
+    },
+    {
+      "id": "polymorphism",
+      "title": "Polymorphism",
+      "section": "OOP Fundamentals"
+    },
+    {
+      "id": "abstract-classes",
+      "title": "Abstract classes",
+      "section": "OOP Fundamentals"
+    },
+    {
+      "id": "interfaces",
+      "title": "Interfaces",
+      "section": "OOP Fundamentals"
+    },
+    {
+      "id": "more-oop-concepts",
+      "title": "More OOP Concepts",
+      "section": "OOP Fundamentals"
+    },
+    {
+      "id": "classes-and-objects",
+      "title": "Classes and Objects",
+      "section": "OOP Fundamentals"
+    },
+    {
+      "id": "constructor-destructor",
+      "title": "Constructor / Destructor",
+      "section": "OOP Fundamentals"
+    },
+    {
+      "id": "properties-and-methods",
+      "title": "Properties and Methods",
+      "section": "OOP Fundamentals"
+    },
+    {
+      "id": "access-specifiers",
+      "title": "Access Specifiers",
+      "section": "OOP Fundamentals"
+    },
+    {
+      "id": "static-methods-and-properties",
+      "title": "Static Methods and Properties",
+      "section": "OOP Fundamentals"
+    },
+    {
+      "id": "inheritance",
+      "title": "Inheritance",
+      "section": "OOP Fundamentals"
+    },
+    {
+      "id": "traits",
+      "title": "Traits",
+      "section": "More OOP Concepts"
+    },
+    {
+      "id": "namespaces",
+      "title": "Namespaces",
+      "section": "More OOP Concepts"
+    },
+    {
+      "id": "magic-methods",
+      "title": "Magic methods",
+      "section": "More OOP Concepts"
+    },
+    {
+      "id": "dependency-injection",
+      "title": "Dependency injection",
+      "section": "More OOP Concepts"
+    },
+    {
+      "id": "composer",
+      "title": "Composer",
+      "section": "More OOP Concepts"
+    },
+    {
+      "id": "type-declarations",
+      "title": "Type Declarations",
+      "section": "More OOP Concepts"
+    },
+    {
+      "id": "frameworks-tools",
+      "title": "Frameworks & Tools",
+      "section": "More OOP Concepts"
+    },
+    {
+      "id": "laravel",
+      "title": "Laravel",
+      "section": "More OOP Concepts"
+    },
+    {
+      "id": "yii",
+      "title": "Yii",
+      "section": "More OOP Concepts"
+    },
+    {
+      "id": "symfony",
+      "title": "Symfony",
+      "section": "More OOP Concepts"
+    },
+    {
+      "id": "popular-frameworks",
+      "title": "Popular Frameworks",
+      "section": "More OOP Concepts"
+    },
+    {
+      "id": "php-fig",
+      "title": "PHP-FIG",
+      "section": "Phase 4 — PHP-FIG"
+    },
+    {
+      "id": "packagist",
+      "title": "Packagist",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "autoloading",
+      "title": "Autoloading",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "package-management",
+      "title": "Package Management",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "psr-standards",
+      "title": "PSR Standards",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "external-integrations",
+      "title": "External Integrations",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "curl",
+      "title": "cURL",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "guzzle",
+      "title": "Guzzle",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "advanced-php-topics",
+      "title": "Advanced PHP Topics",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "profiling-techniques",
+      "title": "Profiling Techniques",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "executing-system-commands",
+      "title": "Executing System Commands",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "caching-strategies",
+      "title": "Caching Strategies",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "process-control",
+      "title": "Process Control",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "memory-management",
+      "title": "Memory Management",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "environment-variables",
+      "title": "Environment Variables",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "phpunit",
+      "title": "PHPUnit",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "pest",
+      "title": "Pest",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "phpcodesniffer",
+      "title": "PHPCodeSniffer",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "php-cs-fixer",
+      "title": "PHP CS Fixer",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "psalm",
+      "title": "Psalm",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "phan",
+      "title": "Phan",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "xdebug",
+      "title": "Xdebug",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "zend-debugger",
+      "title": "Zend Debugger",
+      "section": "PHP-FIG"
+    },
+    {
+      "id": "visit-the-following-relevant-tracks-to-learn-more",
+      "title": "Visit the following relevant tracks to learn more",
+      "section": "Phase 4 — PHP-FIG"
+    },
+    {
+      "id": "php-fpm",
+      "title": "PHP-FPM",
+      "section": "Visit the following relevant tracks to learn more"
+    },
+    {
+      "id": "visit-devops-beginner-roadmap",
+      "title": "Visit DevOps Beginner Roadmap",
+      "section": "Visit the following relevant tracks to learn more"
+    },
+    {
+      "id": "backend",
+      "title": "Backend",
+      "section": "Visit the following relevant tracks to learn more"
+    },
+    {
+      "id": "system-design",
+      "title": "System Design",
+      "section": "Visit the following relevant tracks to learn more"
+    },
+    {
+      "id": "configuration-tuning",
+      "title": "Configuration Tuning",
+      "section": "Visit the following relevant tracks to learn more"
+    },
+    {
+      "id": "configuration-files",
+      "title": "Configuration Files",
+      "section": "Visit the following relevant tracks to learn more"
+    },
+    {
+      "id": "opcode-caching",
+      "title": "Opcode Caching",
+      "section": "Visit the following relevant tracks to learn more"
+    },
+    {
+      "id": "system-interactions",
+      "title": "System Interactions",
+      "section": "Visit the following relevant tracks to learn more"
+    },
+    {
+      "id": "nginx",
+      "title": "Nginx",
+      "section": "Visit the following relevant tracks to learn more"
+    },
+    {
+      "id": "web-servers",
+      "title": "Web Servers",
+      "section": "Visit the following relevant tracks to learn more"
+    },
+    {
+      "id": "devops",
+      "title": "DevOps",
+      "section": "Visit the following relevant tracks to learn more"
+    },
+    {
+      "id": "debugging-tools",
+      "title": "Debugging Tools",
+      "section": "Visit the following relevant tracks to learn more"
+    },
+    {
+      "id": "apache",
+      "title": "Apache",
+      "section": "Visit the following relevant tracks to learn more"
+    }
+  ]
+}

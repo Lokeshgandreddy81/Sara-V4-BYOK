@@ -1,0 +1,376 @@
+{
+  "roadmapId": "skill-kubernetes",
+  "roadmapTitle": "Kubernetes",
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": "Phase 1 — Introduction"
+    },
+    {
+      "id": "deploying-your-first-application",
+      "title": "Deploying your First Application",
+      "section": "Introduction"
+    },
+    {
+      "id": "choosing-a-managed-provider",
+      "title": "Choosing a Managed Provider",
+      "section": "Introduction"
+    },
+    {
+      "id": "installing-a-local-cluster",
+      "title": "Installing a Local Cluster",
+      "section": "Introduction"
+    },
+    {
+      "id": "related-roadmaps",
+      "title": "Related Roadmaps",
+      "section": "Introduction"
+    },
+    {
+      "id": "overview-of-kubernetes",
+      "title": "Overview of Kubernetes",
+      "section": "Introduction"
+    },
+    {
+      "id": "why-use-kubernetes",
+      "title": "Why use Kubernetes?",
+      "section": "Introduction"
+    },
+    {
+      "id": "key-concepts-and-terminologies",
+      "title": "Key Concepts and Terminologies",
+      "section": "Introduction"
+    },
+    {
+      "id": "kubernetes-alternatives",
+      "title": "Kubernetes Alternatives",
+      "section": "Introduction"
+    },
+    {
+      "id": "pods",
+      "title": "Pods",
+      "section": "Introduction"
+    },
+    {
+      "id": "replicasets",
+      "title": "ReplicaSets",
+      "section": "Introduction"
+    },
+    {
+      "id": "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps",
+      "title": "Find the detailed version of this roadmap along with other similar roadmaps",
+      "section": "Introduction"
+    },
+    {
+      "id": "containers",
+      "title": "Containers",
+      "section": "Phase 1 — Introduction"
+    },
+    {
+      "id": "injecting-pod-config-with-configmaps",
+      "title": "Injecting Pod Config with ConfigMaps",
+      "section": "Containers"
+    },
+    {
+      "id": "deployments",
+      "title": "Deployments",
+      "section": "Containers"
+    },
+    {
+      "id": "statefulsets",
+      "title": "StatefulSets",
+      "section": "Containers"
+    },
+    {
+      "id": "setting-up-kubernetes",
+      "title": "Setting up Kubernetes",
+      "section": "Phase 1 — Introduction"
+    },
+    {
+      "id": "using-secrets-for-sensitive-data",
+      "title": "Using Secrets for Sensitive Data",
+      "section": "Setting up Kubernetes"
+    },
+    {
+      "id": "running-applications",
+      "title": "Running Applications",
+      "section": "Setting up Kubernetes"
+    },
+    {
+      "id": "jobs",
+      "title": "Jobs",
+      "section": "Setting up Kubernetes"
+    },
+    {
+      "id": "services-and-networking",
+      "title": "Services and Networking",
+      "section": "Running Applications"
+    },
+    {
+      "id": "gateway-api",
+      "title": "Gateway API",
+      "section": "Running Applications"
+    },
+    {
+      "id": "configuration-management",
+      "title": "Configuration Management",
+      "section": "Phase 2 — Configuration Management"
+    },
+    {
+      "id": "external-access-to-services",
+      "title": "External Access to Services",
+      "section": "Configuration Management"
+    },
+    {
+      "id": "load-balancing",
+      "title": "Load Balancing",
+      "section": "Configuration Management"
+    },
+    {
+      "id": "networking-pod-to-pod-communication",
+      "title": "Networking & Pod-to-Pod Communication",
+      "section": "Configuration Management"
+    },
+    {
+      "id": "resource-management",
+      "title": "Resource Management",
+      "section": "Configuration Management"
+    },
+    {
+      "id": "role-based-access-control-rbac",
+      "title": "Role Based Access Control (RBAC)",
+      "section": "Configuration Management"
+    },
+    {
+      "id": "network-security",
+      "title": "Network Security",
+      "section": "Configuration Management"
+    },
+    {
+      "id": "container-and-pod-security",
+      "title": "Container and Pod Security",
+      "section": "Configuration Management"
+    },
+    {
+      "id": "setting-resource-requests-and-limits",
+      "title": "Setting Resource Requests and Limits",
+      "section": "Resource Management"
+    },
+    {
+      "id": "assigning-quotas-to-namespaces",
+      "title": "Assigning Quotas to Namespaces",
+      "section": "Resource Management"
+    },
+    {
+      "id": "monitoring-optimizing-resource-usage",
+      "title": "Monitoring & Optimizing Resource Usage",
+      "section": "Resource Management"
+    },
+    {
+      "id": "logs",
+      "title": "Logs",
+      "section": "Resource Management"
+    },
+    {
+      "id": "metrics",
+      "title": "Metrics",
+      "section": "Resource Management"
+    },
+    {
+      "id": "traces",
+      "title": "Traces",
+      "section": "Resource Management"
+    },
+    {
+      "id": "resource-health",
+      "title": "Resource Health",
+      "section": "Resource Management"
+    },
+    {
+      "id": "observability-engines",
+      "title": "Observability Engines",
+      "section": "Resource Management"
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "section": "Resource Management"
+    },
+    {
+      "id": "monitoring-and-logging",
+      "title": "Monitoring and Logging",
+      "section": "Security"
+    },
+    {
+      "id": "autoscaling",
+      "title": "Autoscaling",
+      "section": "Monitoring and Logging"
+    },
+    {
+      "id": "storage-and-volumes",
+      "title": "Storage and Volumes",
+      "section": "Phase 3 — Monitoring and Logging"
+    },
+    {
+      "id": "csi-drivers",
+      "title": "CSI Drivers",
+      "section": "Storage and Volumes"
+    },
+    {
+      "id": "stateful-applications",
+      "title": "Stateful Applications",
+      "section": "Storage and Volumes"
+    },
+    {
+      "id": "horizontal-pod-autoscaler-hpa",
+      "title": "Horizontal Pod Autoscaler (HPA)",
+      "section": "Storage and Volumes"
+    },
+    {
+      "id": "basics",
+      "title": "Basics",
+      "section": "Storage and Volumes"
+    },
+    {
+      "id": "vertical-pod-autoscaler-vpa",
+      "title": "Vertical Pod Autoscaler (VPA)",
+      "section": "Storage and Volumes"
+    },
+    {
+      "id": "taints-and-tolerations",
+      "title": "Taints and Tolerations",
+      "section": "Storage and Volumes"
+    },
+    {
+      "id": "cluster-autoscaling",
+      "title": "Cluster Autoscaling",
+      "section": "Storage and Volumes"
+    },
+    {
+      "id": "topology-spread-constraints",
+      "title": "Topology Spread Constraints",
+      "section": "Storage and Volumes"
+    },
+    {
+      "id": "scheduling",
+      "title": "Scheduling",
+      "section": "Phase 3 — Monitoring and Logging"
+    },
+    {
+      "id": "deployment-patterns",
+      "title": "Deployment Patterns",
+      "section": "Phase 4 — Deployment Patterns"
+    },
+    {
+      "id": "creating-custom-controllers",
+      "title": "Creating Custom Controllers",
+      "section": "Deployment Patterns"
+    },
+    {
+      "id": "ci-cd-integration",
+      "title": "CI / CD Integration",
+      "section": "Deployment Patterns"
+    },
+    {
+      "id": "custom-schedulers-and-extenders",
+      "title": "Custom Schedulers and Extenders",
+      "section": "Deployment Patterns"
+    },
+    {
+      "id": "gitops",
+      "title": "GitOps",
+      "section": "Deployment Patterns"
+    },
+    {
+      "id": "custom-resource-definitions-crds",
+      "title": "Custom Resource Definitions (CRDs)",
+      "section": "Deployment Patterns"
+    },
+    {
+      "id": "helm-charts",
+      "title": "Helm Charts",
+      "section": "Deployment Patterns"
+    },
+    {
+      "id": "pod-priorities",
+      "title": "Pod Priorities",
+      "section": "Deployment Patterns"
+    },
+    {
+      "id": "evictions",
+      "title": "Evictions",
+      "section": "Deployment Patterns"
+    },
+    {
+      "id": "should-you-manage-your-own-cluster",
+      "title": "Should you manage your own Cluster?",
+      "section": "Deployment Patterns"
+    },
+    {
+      "id": "installing-the-control-plane",
+      "title": "Installing the Control Plane",
+      "section": "Deployment Patterns"
+    },
+    {
+      "id": "adding-and-managing-worker-nodes",
+      "title": "Adding and Managing Worker Nodes",
+      "section": "Deployment Patterns"
+    },
+    {
+      "id": "advanced-topics",
+      "title": "Advanced Topics",
+      "section": "Phase 4 — Deployment Patterns"
+    },
+    {
+      "id": "kubernetes-extensions-and-apis",
+      "title": "Kubernetes Extensions and APIs",
+      "section": "Advanced Topics"
+    },
+    {
+      "id": "canary-deployments",
+      "title": "Canary Deployments",
+      "section": "Advanced Topics"
+    },
+    {
+      "id": "blue-green-deployments",
+      "title": "Blue-Green Deployments",
+      "section": "Advanced Topics"
+    },
+    {
+      "id": "rolling-updates-rollbacks",
+      "title": "Rolling Updates / Rollbacks",
+      "section": "Advanced Topics"
+    },
+    {
+      "id": "devops",
+      "title": "DevOps",
+      "section": "Advanced Topics"
+    },
+    {
+      "id": "multi-cluster-management",
+      "title": "Multi-Cluster Management",
+      "section": "Advanced Topics"
+    },
+    {
+      "id": "cluster-operations",
+      "title": "Cluster Operations",
+      "section": "Advanced Topics"
+    },
+    {
+      "id": "docker",
+      "title": "Docker",
+      "section": "Advanced Topics"
+    },
+    {
+      "id": "backend",
+      "title": "Backend",
+      "section": "Advanced Topics"
+    },
+    {
+      "id": "continue-learning-with-following-roadmaps",
+      "title": "Continue learning with following roadmaps",
+      "section": "Phase 4 — Deployment Patterns"
+    }
+  ]
+}

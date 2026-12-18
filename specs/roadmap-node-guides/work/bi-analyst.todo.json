@@ -1,0 +1,61 @@
+{
+  "roadmapId": "bi-analyst",
+  "roadmapTitle": "BI Analyst",
+  "nodes": [
+    {
+      "id": "rollup-cube-multilevel-aggs",
+      "title": "ROLLUP & CUBE Multilevel Aggs",
+      "section": "Core & Analytical SQL"
+    },
+    {
+      "id": "clickhouse-for-real-time-bi",
+      "title": "ClickHouse for Real-Time BI",
+      "section": "Cloud Data Warehouses"
+    },
+    {
+      "id": "clustering-keys-micro-partitions",
+      "title": "Clustering Keys & Micro-partitions",
+      "section": "Cloud Data Warehouses"
+    },
+    {
+      "id": "change-data-capture-cdc",
+      "title": "Change Data Capture (CDC)",
+      "section": "Data Ingestion & ELT Architecture"
+    },
+    {
+      "id": "automated-documentation-lineage-dags",
+      "title": "Automated Documentation & Lineage DAGs",
+      "section": "dbt (Data Build Tool) & Modeling"
+    },
+    {
+      "id": "caching-high-concurrency-apis",
+      "title": "Caching & High-Concurrency APIs",
+      "section": "Semantic Layers & Headless BI"
+    },
+    {
+      "id": "visual-hierarchy-scanning-f-z-patterns",
+      "title": "Visual Hierarchy & Scanning (F & Z Patterns)",
+      "section": "Visual Perception & UX Principles"
+    },
+    {
+      "id": "accessible-color-palettes-wcag-color-blind",
+      "title": "Accessible Color Palettes (WCAG, Color Blind)",
+      "section": "Visual Perception & UX Principles"
+    },
+    {
+      "id": "role-based-access-control-rbac",
+      "title": "Role-Based Access Control (RBAC)",
+      "section": "Data Governance & Quality Management"
+    },
+    {
+      "id": "version-control-with-git-for-bi-models",
+      "title": "Version Control with Git for BI Models",
+      "section": "Data Governance & Quality Management"
+    },
+    {
+      "id": "ci-cd-deployment-pipelines-for-bi-artifacts",
+      "title": "CI/CD Deployment Pipelines for BI Artifacts",
+      "section": "Data Governance & Quality Management"
+    }
+  ]
+}

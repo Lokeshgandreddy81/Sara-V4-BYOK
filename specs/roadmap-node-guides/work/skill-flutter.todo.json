@@ -1,0 +1,961 @@
+{
+  "roadmapId": "skill-flutter",
+  "roadmapTitle": "Flutter",
+  "nodes": [
+    {
+      "id": "dart-basics-syntax",
+      "title": "Dart Basics & Syntax",
+      "section": "Dart Fundamentals"
+    },
+    {
+      "id": "language-primitives",
+      "title": "Language Primitives",
+      "section": "Dart Basics & Syntax"
+    },
+    {
+      "id": "variables-built-in-types-int-double-string-bool",
+      "title": "Variables & Built-in Types (int, double, String, bool)",
+      "section": "Dart Basics & Syntax"
+    },
+    {
+      "id": "collections-list-set-map",
+      "title": "Collections (List, Set, Map)",
+      "section": "Dart Basics & Syntax"
+    },
+    {
+      "id": "operators-control-flow-if-switch-loops",
+      "title": "Operators & Control Flow (if, switch, loops)",
+      "section": "Dart Basics & Syntax"
+    },
+    {
+      "id": "functions-named-parameters-arrow-syntax",
+      "title": "Functions, Named Parameters & Arrow Syntax",
+      "section": "Dart Basics & Syntax"
+    },
+    {
+      "id": "null-safety-types",
+      "title": "Null Safety & Types",
+      "section": "Dart Basics & Syntax"
+    },
+    {
+      "id": "sound-null-safety",
+      "title": "Sound Null Safety (?, !)",
+      "section": "Dart Basics & Syntax"
+    },
+    {
+      "id": "late-variables-late-keyword",
+      "title": "Late Variables (late keyword)",
+      "section": "Dart Basics & Syntax"
+    },
+    {
+      "id": "null-aware-operators",
+      "title": "Null-aware Operators (?., ??, ??=)",
+      "section": "Dart Basics & Syntax"
+    },
+    {
+      "id": "type-inference-generics",
+      "title": "Type Inference & Generics",
+      "section": "Dart Basics & Syntax"
+    },
+    {
+      "id": "object-oriented-dart-mixins",
+      "title": "Object-Oriented Dart & Mixins",
+      "section": "Dart Fundamentals"
+    },
+    {
+      "id": "oop-concepts",
+      "title": "OOP Concepts",
+      "section": "Object-Oriented Dart & Mixins"
+    },
+    {
+      "id": "classes-constructors-named-factory-const",
+      "title": "Classes & Constructors (Named, Factory, const)",
+      "section": "Object-Oriented Dart & Mixins"
+    },
+    {
+      "id": "inheritance-abstract-classes",
+      "title": "Inheritance & Abstract Classes",
+      "section": "Object-Oriented Dart & Mixins"
+    },
+    {
+      "id": "interfaces-implements",
+      "title": "Interfaces & implements",
+      "section": "Object-Oriented Dart & Mixins"
+    },
+    {
+      "id": "getters-setters-encapsulation",
+      "title": "Getters, Setters & Encapsulation",
+      "section": "Object-Oriented Dart & Mixins"
+    },
+    {
+      "id": "advanced-features",
+      "title": "Advanced Features",
+      "section": "Object-Oriented Dart & Mixins"
+    },
+    {
+      "id": "mixins-with-keyword",
+      "title": "Mixins (with keyword)",
+      "section": "Object-Oriented Dart & Mixins"
+    },
+    {
+      "id": "extension-methods-extension-on",
+      "title": "Extension Methods (extension on)",
+      "section": "Object-Oriented Dart & Mixins"
+    },
+    {
+      "id": "enhanced-enums-with-members",
+      "title": "Enhanced Enums with members",
+      "section": "Object-Oriented Dart & Mixins"
+    },
+    {
+      "id": "records-pattern-matching-dart-3",
+      "title": "Records & Pattern Matching (Dart 3)",
+      "section": "Object-Oriented Dart & Mixins"
+    },
+    {
+      "id": "asynchronous-dart",
+      "title": "Asynchronous Dart",
+      "section": "Dart Fundamentals"
+    },
+    {
+      "id": "futures-async",
+      "title": "Futures & Async",
+      "section": "Asynchronous Dart"
+    },
+    {
+      "id": "futures-api-event-loop",
+      "title": "Futures API & Event Loop",
+      "section": "Asynchronous Dart"
+    },
+    {
+      "id": "async-await-primitives",
+      "title": "async / await primitives",
+      "section": "Asynchronous Dart"
+    },
+    {
+      "id": "error-handling-with-try-catch-finally",
+      "title": "Error handling with try / catch / finally",
+      "section": "Asynchronous Dart"
+    },
+    {
+      "id": "completer-future-wait",
+      "title": "Completer & Future.wait",
+      "section": "Asynchronous Dart"
+    },
+    {
+      "id": "streams-reactive-data",
+      "title": "Streams & Reactive Data",
+      "section": "Asynchronous Dart"
+    },
+    {
+      "id": "single-vs-broadcast-streams",
+      "title": "Single vs Broadcast Streams",
+      "section": "Asynchronous Dart"
+    },
+    {
+      "id": "streamcontroller-streamsink",
+      "title": "StreamController & StreamSink",
+      "section": "Asynchronous Dart"
+    },
+    {
+      "id": "generators-async-yield",
+      "title": "Generators (async* & yield)",
+      "section": "Asynchronous Dart"
+    },
+    {
+      "id": "stream-transformers-rxdart",
+      "title": "Stream Transformers & RxDart",
+      "section": "Asynchronous Dart"
+    },
+    {
+      "id": "flutter-architecture-setup",
+      "title": "Flutter Architecture & Setup",
+      "section": "Flutter Core & Widget Tree"
+    },
+    {
+      "id": "environment-tooling",
+      "title": "Environment & Tooling",
+      "section": "Flutter Architecture & Setup"
+    },
+    {
+      "id": "flutter-sdk-installation-flutter-doctor",
+      "title": "Flutter SDK Installation & flutter doctor",
+      "section": "Flutter Architecture & Setup"
+    },
+    {
+      "id": "vs-code-android-studio-tooling",
+      "title": "VS Code & Android Studio Tooling",
+      "section": "Flutter Architecture & Setup"
+    },
+    {
+      "id": "hot-reload-vs-hot-restart",
+      "title": "Hot Reload vs Hot Restart",
+      "section": "Flutter Architecture & Setup"
+    },
+    {
+      "id": "flutter-devtools-overview",
+      "title": "Flutter DevTools Overview",
+      "section": "Flutter Architecture & Setup"
+    },
+    {
+      "id": "under-the-hood",
+      "title": "Under the Hood",
+      "section": "Flutter Architecture & Setup"
+    },
+    {
+      "id": "flutter-engine-c-skia-impeller",
+      "title": "Flutter Engine (C++, Skia / Impeller)",
+      "section": "Flutter Architecture & Setup"
+    },
+    {
+      "id": "dart-vm-aot-jit-compilation",
+      "title": "Dart VM & AOT/JIT Compilation",
+      "section": "Flutter Architecture & Setup"
+    },
+    {
+      "id": "platform-channels-methodchannel-basics",
+      "title": "Platform Channels (MethodChannel) basics",
+      "section": "Flutter Architecture & Setup"
+    },
+    {
+      "id": "rendering-pipeline-build-layout-paint",
+      "title": "Rendering Pipeline (Build -> Layout -> Paint)",
+      "section": "Flutter Architecture & Setup"
+    },
+    {
+      "id": "the-widget-tree-lifecycle",
+      "title": "The Widget Tree & Lifecycle",
+      "section": "Flutter Core & Widget Tree"
+    },
+    {
+      "id": "widget-fundamentals",
+      "title": "Widget Fundamentals",
+      "section": "The Widget Tree & Lifecycle"
+    },
+    {
+      "id": "stateless-vs-stateful-widgets",
+      "title": "Stateless vs Stateful Widgets",
+      "section": "The Widget Tree & Lifecycle"
+    },
+    {
+      "id": "widget-lifecycle-initstate-didupdatewidget-dispose",
+      "title": "Widget Lifecycle (initState, didUpdateWidget, dispose)",
+      "section": "The Widget Tree & Lifecycle"
+    },
+    {
+      "id": "everything-is-a-widget-philosophy",
+      "title": "Everything is a Widget Philosophy",
+      "section": "The Widget Tree & Lifecycle"
+    },
+    {
+      "id": "setstate-local-rebuilds",
+      "title": "setState & Local Rebuilds",
+      "section": "The Widget Tree & Lifecycle"
+    },
+    {
+      "id": "element-render-tree",
+      "title": "Element & Render Tree",
+      "section": "The Widget Tree & Lifecycle"
+    },
+    {
+      "id": "widget-tree-vs-element-tree-vs-renderobject-tree",
+      "title": "Widget Tree vs Element Tree vs RenderObject Tree",
+      "section": "The Widget Tree & Lifecycle"
+    },
+    {
+      "id": "buildcontext-its-role-in-the-tree",
+      "title": "BuildContext & Its Role in the Tree",
+      "section": "The Widget Tree & Lifecycle"
+    },
+    {
+      "id": "valuekey-objectkey",
+      "title": "ValueKey & ObjectKey",
+      "section": "The Widget Tree & Lifecycle"
+    },
+    {
+      "id": "uniquekey-globalkey",
+      "title": "UniqueKey & GlobalKey",
+      "section": "The Widget Tree & Lifecycle"
+    },
+    {
+      "id": "inheritedwidget-context",
+      "title": "InheritedWidget & Context",
+      "section": "Flutter Core & Widget Tree"
+    },
+    {
+      "id": "data-propagation",
+      "title": "Data Propagation",
+      "section": "InheritedWidget & Context"
+    },
+    {
+      "id": "inheritedwidget-fundamentals",
+      "title": "InheritedWidget Fundamentals",
+      "section": "InheritedWidget & Context"
+    },
+    {
+      "id": "dependoninheritedwidgetofexacttype",
+      "title": "dependOnInheritedWidgetOfExactType",
+      "section": "InheritedWidget & Context"
+    },
+    {
+      "id": "propagating-data-down-the-widget-tree",
+      "title": "Propagating Data Down the Widget Tree",
+      "section": "InheritedWidget & Context"
+    },
+    {
+      "id": "avoiding-unnecessary-subtree-rebuilds",
+      "title": "Avoiding Unnecessary Subtree Rebuilds",
+      "section": "InheritedWidget & Context"
+    },
+    {
+      "id": "context-lookup",
+      "title": "Context Lookup",
+      "section": "InheritedWidget & Context"
+    },
+    {
+      "id": "theme-of-context-material-colors",
+      "title": "Theme.of(context) & Material Colors",
+      "section": "InheritedWidget & Context"
+    },
+    {
+      "id": "mediaquery-of-context-screen-metrics",
+      "title": "MediaQuery.of(context) & Screen Metrics",
+      "section": "InheritedWidget & Context"
+    },
+    {
+      "id": "navigator-of-context-overlay",
+      "title": "Navigator.of(context) & Overlay",
+      "section": "InheritedWidget & Context"
+    },
+    {
+      "id": "scaffoldmessenger-of-context",
+      "title": "ScaffoldMessenger.of(context)",
+      "section": "InheritedWidget & Context"
+    },
+    {
+      "id": "fundamental-layouts",
+      "title": "Fundamental Layouts",
+      "section": "Layouts & UI Design"
+    },
+    {
+      "id": "structural-layouts",
+      "title": "Structural Layouts",
+      "section": "Fundamental Layouts"
+    },
+    {
+      "id": "row-column-flex",
+      "title": "Row, Column & Flex",
+      "section": "Fundamental Layouts"
+    },
+    {
+      "id": "stack-positioned",
+      "title": "Stack & Positioned",
+      "section": "Fundamental Layouts"
+    },
+    {
+      "id": "container-sizedbox-constrainedbox",
+      "title": "Container, SizedBox & ConstrainedBox",
+      "section": "Fundamental Layouts"
+    },
+    {
+      "id": "padding-center-align",
+      "title": "Padding, Center & Align",
+      "section": "Fundamental Layouts"
+    },
+    {
+      "id": "expanded-vs-flexible",
+      "title": "Expanded vs Flexible",
+      "section": "Fundamental Layouts"
+    },
+    {
+      "id": "scrolling-lists",
+      "title": "Scrolling & Lists",
+      "section": "Fundamental Layouts"
+    },
+    {
+      "id": "listview-listview-builder",
+      "title": "ListView & ListView.builder",
+      "section": "Fundamental Layouts"
+    },
+    {
+      "id": "gridview-gridview-builder",
+      "title": "GridView & GridView.builder",
+      "section": "Fundamental Layouts"
+    },
+    {
+      "id": "singlechildscrollview",
+      "title": "SingleChildScrollView",
+      "section": "Fundamental Layouts"
+    },
+    {
+      "id": "customscrollview-slivers-sliverappbar-sliverlist",
+      "title": "CustomScrollView & Slivers (SliverAppBar, SliverList)",
+      "section": "Fundamental Layouts"
+    },
+    {
+      "id": "design-systems-theming",
+      "title": "Design Systems & Theming",
+      "section": "Layouts & UI Design"
+    },
+    {
+      "id": "design-systems",
+      "title": "Design Systems",
+      "section": "Design Systems & Theming"
+    },
+    {
+      "id": "material-design-3-themedata-colorscheme",
+      "title": "Material Design 3 (ThemeData, ColorScheme)",
+      "section": "Design Systems & Theming"
+    },
+    {
+      "id": "cupertino-widgets-ios-design-language",
+      "title": "Cupertino Widgets (iOS Design Language)",
+      "section": "Design Systems & Theming"
+    },
+    {
+      "id": "custom-themeextensions-for-design-tokens",
+      "title": "Custom ThemeExtensions for Design Tokens",
+      "section": "Design Systems & Theming"
+    },
+    {
+      "id": "dark-light-mode-dynamic-theming",
+      "title": "Dark & Light Mode Dynamic Theming",
+      "section": "Design Systems & Theming"
+    },
+    {
+      "id": "responsive-adaptive-ui",
+      "title": "Responsive & Adaptive UI",
+      "section": "Design Systems & Theming"
+    },
+    {
+      "id": "mediaquery-layoutbuilder",
+      "title": "MediaQuery & LayoutBuilder",
+      "section": "Design Systems & Theming"
+    },
+    {
+      "id": "responsive-breakpoints-mobile-tablet-desktop",
+      "title": "Responsive Breakpoints (Mobile, Tablet, Desktop)",
+      "section": "Design Systems & Theming"
+    },
+    {
+      "id": "flutter-screenutil-scaled-units",
+      "title": "flutter_screenutil & Scaled Units",
+      "section": "Design Systems & Theming"
+    },
+    {
+      "id": "adaptive-widgets-switch-adaptive-slider-adaptive",
+      "title": "Adaptive Widgets (Switch.adaptive, Slider.adaptive)",
+      "section": "Design Systems & Theming"
+    },
+    {
+      "id": "gestures-animations",
+      "title": "Gestures & Animations",
+      "section": "Layouts & UI Design"
+    },
+    {
+      "id": "touch-interaction",
+      "title": "Touch & Interaction",
+      "section": "Gestures & Animations"
+    },
+    {
+      "id": "gesturedetector-taps-drags-scales",
+      "title": "GestureDetector (taps, drags, scales)",
+      "section": "Gestures & Animations"
+    },
+    {
+      "id": "inkwell-material-ripple-effects",
+      "title": "InkWell & Material Ripple Effects",
+      "section": "Gestures & Animations"
+    },
+    {
+      "id": "dismissible-swipe-to-dismiss",
+      "title": "Dismissible (swipe-to-dismiss)",
+      "section": "Gestures & Animations"
+    },
+    {
+      "id": "interactiveviewer-pan-pinch-zoom",
+      "title": "InteractiveViewer (pan & pinch zoom)",
+      "section": "Gestures & Animations"
+    },
+    {
+      "id": "animations",
+      "title": "Animations",
+      "section": "Gestures & Animations"
+    },
+    {
+      "id": "implicit-animations-animatedcontainer-animatedopacity",
+      "title": "Implicit Animations (AnimatedContainer, AnimatedOpacity)",
+      "section": "Gestures & Animations"
+    },
+    {
+      "id": "explicit-animations-animationcontroller-curvedanimation",
+      "title": "Explicit Animations (AnimationController, CurvedAnimation)",
+      "section": "Gestures & Animations"
+    },
+    {
+      "id": "hero-animations-for-screen-transitions",
+      "title": "Hero Animations for Screen Transitions",
+      "section": "Gestures & Animations"
+    },
+    {
+      "id": "lottie-rive-vector-animations",
+      "title": "Lottie & Rive Vector Animations",
+      "section": "Gestures & Animations"
+    },
+    {
+      "id": "state-management-paradigms",
+      "title": "State Management Paradigms",
+      "section": "State Management"
+    },
+    {
+      "id": "architecture-flow",
+      "title": "Architecture & Flow",
+      "section": "State Management Paradigms"
+    },
+    {
+      "id": "ephemeral-vs-app-state",
+      "title": "Ephemeral vs App State",
+      "section": "State Management Paradigms"
+    },
+    {
+      "id": "when-to-use-setstate-vs-architecture",
+      "title": "When to use setState vs Architecture",
+      "section": "State Management Paradigms"
+    },
+    {
+      "id": "unidirectional-data-flow",
+      "title": "Unidirectional Data Flow",
+      "section": "State Management Paradigms"
+    },
+    {
+      "id": "separation-of-ui-from-business-logic",
+      "title": "Separation of UI from Business Logic",
+      "section": "State Management Paradigms"
+    },
+    {
+      "id": "reactive-primitives",
+      "title": "Reactive Primitives",
+      "section": "State Management Paradigms"
+    },
+    {
+      "id": "valuenotifier-valuelistenablebuilder",
+      "title": "ValueNotifier & ValueListenableBuilder",
+      "section": "State Management Paradigms"
+    },
+    {
+      "id": "changenotifier",
+      "title": "ChangeNotifier",
+      "section": "State Management Paradigms"
+    },
+    {
+      "id": "streambuilder-reactive-streams",
+      "title": "StreamBuilder & Reactive Streams",
+      "section": "State Management Paradigms"
+    },
+    {
+      "id": "popular-state-management-solutions",
+      "title": "Popular State Management Solutions",
+      "section": "State Management"
+    },
+    {
+      "id": "industry-standard-solutions",
+      "title": "Industry Standard Solutions",
+      "section": "Popular State Management Solutions"
+    },
+    {
+      "id": "riverpod-compile-safe-testable-provider-evolution",
+      "title": "Riverpod (Compile-safe, testable provider evolution)",
+      "section": "Popular State Management Solutions"
+    },
+    {
+      "id": "bloc-cubit-stream-based-event-architecture",
+      "title": "BLoC / Cubit (Stream-based event architecture)",
+      "section": "Popular State Management Solutions"
+    },
+    {
+      "id": "provider-recommended-inheritedwidget-wrapper",
+      "title": "Provider (Recommended InheritedWidget wrapper)",
+      "section": "Popular State Management Solutions"
+    },
+    {
+      "id": "alternative-solutions",
+      "title": "Alternative Solutions",
+      "section": "Popular State Management Solutions"
+    },
+    {
+      "id": "getx-high-productivity-reactive-state",
+      "title": "GetX (High-productivity reactive state)",
+      "section": "Popular State Management Solutions"
+    },
+    {
+      "id": "mobx-observable-state-code-generation",
+      "title": "MobX (Observable state & code generation)",
+      "section": "Popular State Management Solutions"
+    },
+    {
+      "id": "signals-for-dart-fine-grained-reactivity",
+      "title": "Signals for Dart (Fine-grained reactivity)",
+      "section": "Popular State Management Solutions"
+    },
+    {
+      "id": "routing-navigation",
+      "title": "Routing & Navigation",
+      "section": "Routing, Navigation & Networking"
+    },
+    {
+      "id": "declarative-routing",
+      "title": "Declarative Routing",
+      "section": "Routing & Navigation"
+    },
+    {
+      "id": "gorouter-declarative-url-driven-routing",
+      "title": "GoRouter (Declarative, URL-driven routing)",
+      "section": "Routing & Navigation"
+    },
+    {
+      "id": "navigator-2-0-router-routeinformationparser",
+      "title": "Navigator 2.0 (Router & RouteInformationParser)",
+      "section": "Routing & Navigation"
+    },
+    {
+      "id": "deep-linking-universal-links-ios-android",
+      "title": "Deep Linking & Universal Links (iOS & Android)",
+      "section": "Routing & Navigation"
+    },
+    {
+      "id": "statefulshellroute-bottom-navigation-persistence",
+      "title": "StatefulShellRoute (Bottom navigation persistence)",
+      "section": "Routing & Navigation"
+    },
+    {
+      "id": "imperative-navigation-guards",
+      "title": "Imperative & Navigation Guards",
+      "section": "Routing & Navigation"
+    },
+    {
+      "id": "navigator-1-0-push-pop-pushnamed",
+      "title": "Navigator 1.0 (push, pop, pushNamed)",
+      "section": "Routing & Navigation"
+    },
+    {
+      "id": "route-guards-authentication-redirection",
+      "title": "Route Guards & Authentication Redirection",
+      "section": "Routing & Navigation"
+    },
+    {
+      "id": "passing-typed-arguments-result-returns",
+      "title": "Passing typed arguments & result returns",
+      "section": "Routing & Navigation"
+    },
+    {
+      "id": "autoroute-code-generation-alternative",
+      "title": "AutoRoute (Code-generation alternative)",
+      "section": "Routing & Navigation"
+    },
+    {
+      "id": "networking-api-integration",
+      "title": "Networking & API Integration",
+      "section": "Routing, Navigation & Networking"
+    },
+    {
+      "id": "http-clients",
+      "title": "HTTP Clients",
+      "section": "Networking & API Integration"
+    },
+    {
+      "id": "dio-client-interceptors-caching-retry-policies",
+      "title": "Dio Client (Interceptors, caching, retry policies)",
+      "section": "Networking & API Integration"
+    },
+    {
+      "id": "http-package-official-lightweight-client",
+      "title": "http package (Official lightweight client)",
+      "section": "Networking & API Integration"
+    },
+    {
+      "id": "graphql-flutter-client",
+      "title": "GraphQL Flutter client",
+      "section": "Networking & API Integration"
+    },
+    {
+      "id": "websockets-for-real-time-bidirectional-streams",
+      "title": "WebSockets for real-time bidirectional streams",
+      "section": "Networking & API Integration"
+    },
+    {
+      "id": "serialization-modeling",
+      "title": "Serialization & Modeling",
+      "section": "Networking & API Integration"
+    },
+    {
+      "id": "json-serializable-build-runner",
+      "title": "json_serializable & build_runner",
+      "section": "Networking & API Integration"
+    },
+    {
+      "id": "freezed-immutable-models-copywith-union-types",
+      "title": "Freezed (Immutable models, copyWith & union types)",
+      "section": "Networking & API Integration"
+    },
+    {
+      "id": "retrofit-for-dart-api-clients",
+      "title": "Retrofit for Dart API clients",
+      "section": "Networking & API Integration"
+    },
+    {
+      "id": "error-handling-http-status-code-interceptors",
+      "title": "Error Handling & HTTP Status Code Interceptors",
+      "section": "Networking & API Integration"
+    },
+    {
+      "id": "key-value-document-storage",
+      "title": "Key-Value & Document Storage",
+      "section": "Local Persistence & Database"
+    },
+    {
+      "id": "preferences-security",
+      "title": "Preferences & Security",
+      "section": "Key-Value & Document Storage"
+    },
+    {
+      "id": "sharedpreferences-flags-user-preferences",
+      "title": "SharedPreferences (Flags & user preferences)",
+      "section": "Key-Value & Document Storage"
+    },
+    {
+      "id": "flutter-secure-storage-keychain-keystore-encryption",
+      "title": "Flutter Secure Storage (Keychain / Keystore encryption)",
+      "section": "Key-Value & Document Storage"
+    },
+    {
+      "id": "storing-auth-jwts-tokens-securely",
+      "title": "Storing Auth JWTs & Tokens Securely",
+      "section": "Key-Value & Document Storage"
+    },
+    {
+      "id": "fast-nosql-caching",
+      "title": "Fast NoSQL & Caching",
+      "section": "Key-Value & Document Storage"
+    },
+    {
+      "id": "hive-isar-fast-pure-dart-nosql-database",
+      "title": "Hive / Isar (Fast pure-Dart NoSQL database)",
+      "section": "Key-Value & Document Storage"
+    },
+    {
+      "id": "offline-response-caching-policies",
+      "title": "Offline response caching policies",
+      "section": "Key-Value & Document Storage"
+    },
+    {
+      "id": "hydrated-bloc-persistent-riverpod-storage",
+      "title": "Hydrated BLoC / Persistent Riverpod storage",
+      "section": "Key-Value & Document Storage"
+    },
+    {
+      "id": "relational-object-databases",
+      "title": "Relational & Object Databases",
+      "section": "Local Persistence & Database"
+    },
+    {
+      "id": "sql-databases",
+      "title": "SQL Databases",
+      "section": "Relational & Object Databases"
+    },
+    {
+      "id": "drift-type-safe-reactive-sqlite-with-dart-queries",
+      "title": "Drift (Type-safe, reactive SQLite with Dart queries)",
+      "section": "Relational & Object Databases"
+    },
+    {
+      "id": "sqflite-direct-sqlite-bindings",
+      "title": "sqflite (Direct SQLite bindings)",
+      "section": "Relational & Object Databases"
+    },
+    {
+      "id": "database-migrations-schema-versioning",
+      "title": "Database Migrations & Schema Versioning",
+      "section": "Relational & Object Databases"
+    },
+    {
+      "id": "object-cloud-databases",
+      "title": "Object & Cloud Databases",
+      "section": "Relational & Object Databases"
+    },
+    {
+      "id": "objectbox-high-performance-embedded-object-db",
+      "title": "ObjectBox (High-performance embedded object DB)",
+      "section": "Relational & Object Databases"
+    },
+    {
+      "id": "realm-flutter-mongodb-realm-sdk",
+      "title": "Realm Flutter (MongoDB Realm SDK)",
+      "section": "Relational & Object Databases"
+    },
+    {
+      "id": "firebase-cloud-firestore-real-time-sync",
+      "title": "Firebase Cloud Firestore (Real-time sync)",
+      "section": "Relational & Object Databases"
+    },
+    {
+      "id": "testing-code-quality",
+      "title": "Testing & Code Quality",
+      "section": "Testing, Performance & Publishing"
+    },
+    {
+      "id": "testing-pyramid",
+      "title": "Testing Pyramid",
+      "section": "Testing & Code Quality"
+    },
+    {
+      "id": "unit-tests-flutter-test-mocktail-mockito",
+      "title": "Unit Tests (flutter_test, mocktail, mockito)",
+      "section": "Testing & Code Quality"
+    },
+    {
+      "id": "widget-tests-testwidgets-finder-pumpwidget",
+      "title": "Widget Tests (testWidgets, Finder, pumpWidget)",
+      "section": "Testing & Code Quality"
+    },
+    {
+      "id": "integration-tests-integration-test-on-real-device",
+      "title": "Integration Tests (integration_test on real device)",
+      "section": "Testing & Code Quality"
+    },
+    {
+      "id": "golden-ui-tests-visual-regression-testing",
+      "title": "Golden UI Tests (Visual regression testing)",
+      "section": "Testing & Code Quality"
+    },
+    {
+      "id": "linter-code-standards",
+      "title": "Linter & Code Standards",
+      "section": "Testing & Code Quality"
+    },
+    {
+      "id": "dart-analyze-dart-format",
+      "title": "dart analyze & dart format",
+      "section": "Testing & Code Quality"
+    },
+    {
+      "id": "very-good-analysis-custom-lint-rules",
+      "title": "Very Good Analysis / Custom Lint rules",
+      "section": "Testing & Code Quality"
+    },
+    {
+      "id": "analysis-options-yaml-configuration",
+      "title": "analysis_options.yaml configuration",
+      "section": "Testing & Code Quality"
+    },
+    {
+      "id": "pre-commit-git-hooks-for-code-quality",
+      "title": "Pre-commit Git hooks for code quality",
+      "section": "Testing & Code Quality"
+    },
+    {
+      "id": "performance-profiling",
+      "title": "Performance & Profiling",
+      "section": "Testing, Performance & Publishing"
+    },
+    {
+      "id": "profiling-rendering",
+      "title": "Profiling & Rendering",
+      "section": "Performance & Profiling"
+    },
+    {
+      "id": "flutter-devtools-cpu-profiler-memory-inspector",
+      "title": "Flutter DevTools (CPU Profiler & Memory Inspector)",
+      "section": "Performance & Profiling"
+    },
+    {
+      "id": "identifying-jank-60-120-fps-dropped-frames",
+      "title": "Identifying Jank & 60/120 FPS Dropped Frames",
+      "section": "Performance & Profiling"
+    },
+    {
+      "id": "using-const-constructors-to-minimize-rebuilds",
+      "title": "Using const constructors to minimize rebuilds",
+      "section": "Performance & Profiling"
+    },
+    {
+      "id": "repaintboundary-custompainter-optimization",
+      "title": "RepaintBoundary & CustomPainter optimization",
+      "section": "Performance & Profiling"
+    },
+    {
+      "id": "app-size-memory",
+      "title": "App Size & Memory",
+      "section": "Performance & Profiling"
+    },
+    {
+      "id": "image-caching-rasterization-svg-rendering",
+      "title": "Image caching, rasterization & SVG rendering",
+      "section": "Performance & Profiling"
+    },
+    {
+      "id": "app-size-analysis-analyze-size",
+      "title": "App Size Analysis (--analyze-size)",
+      "section": "Performance & Profiling"
+    },
+    {
+      "id": "code-obfuscation-symbol-stripping",
+      "title": "Code Obfuscation & Symbol Stripping",
+      "section": "Performance & Profiling"
+    },
+    {
+      "id": "proguard-r8-optimization-for-android",
+      "title": "ProGuard / R8 optimization for Android",
+      "section": "Performance & Profiling"
+    },
+    {
+      "id": "deployment-publishing",
+      "title": "Deployment & Publishing",
+      "section": "Testing, Performance & Publishing"
+    },
+    {
+      "id": "ci-cd-automation",
+      "title": "CI/CD Automation",
+      "section": "Deployment & Publishing"
+    },
+    {
+      "id": "fastlane-automated-build-certificates-signing",
+      "title": "Fastlane (Automated build, certificates & signing)",
+      "section": "Deployment & Publishing"
+    },
+    {
+      "id": "github-actions-ci-cd-for-flutter",
+      "title": "GitHub Actions CI/CD for Flutter",
+      "section": "Deployment & Publishing"
+    },
+    {
+      "id": "shorebird-codepush-ota-updates-for-flutter",
+      "title": "Shorebird (CodePush OTA updates for Flutter)",
+      "section": "Deployment & Publishing"
+    },
+    {
+      "id": "store-distribution",
+      "title": "Store Distribution",
+      "section": "Deployment & Publishing"
+    },
+    {
+      "id": "google-play-console-aab-bundles-internal-track-rollout",
+      "title": "Google Play Console (AAB bundles, internal track, rollout)",
+      "section": "Deployment & Publishing"
+    },
+    {
+      "id": "apple-app-store-connect-certificates-provisioning-testflight",
+      "title": "Apple App Store Connect (Certificates, Provisioning, TestFlight)",
+      "section": "Deployment & Publishing"
+    },
+    {
+      "id": "web-deployment-wasm-canvaskit",
+      "title": "Web deployment (Wasm & CanvasKit)",
+      "section": "Deployment & Publishing"
+    },
+    {
+      "id": "desktop-packaging-macos-windows-linux",
+      "title": "Desktop packaging (macOS, Windows, Linux)",
+      "section": "Deployment & Publishing"
+    }
+  ]
+}

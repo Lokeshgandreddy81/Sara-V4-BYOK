@@ -1,0 +1,2122 @@
+{
+  "dart-basics-syntax": {
+    "description": "Dart is the strongly typed, object-oriented language behind every Flutter application. Its C-style syntax, sound null safety, and ahead-of-time compilation let you build fast mobile, web, and desktop interfaces from one codebase.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dart Programming Language Official Site",
+        "url": "https://dart.dev/"
+      },
+      {
+        "kind": "article",
+        "title": "Dart (Programming Language) Overview",
+        "url": "https://en.wikipedia.org/wiki/Dart_(programming_language)"
+      }
+    ]
+  },
+  "language-primitives": {
+    "description": "Dart treats every value as an object, including numbers, booleans, and functions, while compiling primitive operations down to efficient machine instructions. Understanding how variables, literals, and expressions behave establishes a reliable baseline for writing Flutter widget code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dart Programming Language Official Site",
+        "url": "https://dart.dev/"
+      }
+    ]
+  },
+  "variables-built-in-types-int-double-string-bool": {
+    "description": "Core Dart types include int for 64-bit integers, double for IEEE 754 floating-point numbers, String for UTF-16 text with interpolation, and bool for logical conditions. Choose final for single-assignment runtime values and const for compile-time constants to keep state predictable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dart Programming Language Official Site",
+        "url": "https://dart.dev/"
+      }
+    ]
+  },
+  "collections-list-set-map": {
+    "description": "Dart ships with typed List, Set, and Map literals alongside collection-if, collection-for, and spread operators. Those declarative collection features are heavily used inside Flutter widget trees to conditionally include or map child widgets inline.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Collections in Dart",
+        "url": "https://dart.dev/language/collections"
+      }
+    ]
+  },
+  "operators-control-flow-if-switch-loops": {
+    "description": "Control flow in Dart covers standard if-else branches, for and while loops, exhaustive switch expressions, and cascade notation with double dots for chaining calls on the same object. Mastering switch expressions and collection control flow reduces boilerplate across UI builders.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Collections and Control Flow Elements",
+        "url": "https://dart.dev/language/collections"
+      },
+      {
+        "kind": "docs",
+        "title": "Patterns and Switch Expressions",
+        "url": "https://dart.dev/language/patterns"
+      }
+    ]
+  },
+  "functions-named-parameters-arrow-syntax": {
+    "description": "Dart functions are first-class objects that support positional parameters, required or optional named parameters, default values, and single-expression arrow syntax. Flutter widget constructors rely almost exclusively on named parameters so call sites stay readable when configuring many properties.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dart Programming Language Official Site",
+        "url": "https://dart.dev/"
+      }
+    ]
+  },
+  "null-safety-types": {
+    "description": "Dart enforces sound null safety across its type system, making variables non-nullable unless you explicitly append a question mark. Because the analyzer guarantees non-nullable types never hold null at runtime, the compiler eliminates null checks and produces smaller, faster binaries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sound Null Safety in Dart",
+        "url": "https://dart.dev/null-safety"
+      },
+      {
+        "kind": "article",
+        "title": "Dart Null Safety Guide",
+        "url": "https://www.geeksforgeeks.org/dart/dart-null-safety/"
+      }
+    ]
+  },
+  "sound-null-safety": {
+    "description": "Adding a trailing question mark declares a nullable type that must be checked before dereferencing, while the bang operator asserts to the compiler that an expression is non-null at runtime. Prefer flow-analysis promotion and null checks over bang assertions to avoid runtime type errors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sound Null Safety in Dart",
+        "url": "https://dart.dev/null-safety"
+      }
+    ]
+  },
+  "late-variables-late-keyword": {
+    "description": "The late modifier lets you declare a non-nullable variable that will be initialized after declaration, such as inside a widget's initState method, or lazily evaluated on first read. Misusing late without initializing before access throws a LateInitializationError at runtime.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sound Null Safety in Dart",
+        "url": "https://dart.dev/null-safety"
+      },
+      {
+        "kind": "article",
+        "title": "Dart Null Safety Guide",
+        "url": "https://www.geeksforgeeks.org/dart/dart-null-safety/"
+      }
+    ]
+  },
+  "null-aware-operators": {
+    "description": "Null-aware operators let you handle optional values concisely without nested if statements. Use conditional member access to short-circuit on null, the double-question-mark operator to supply a fallback value, and null-aware assignment to populate a variable only when it is currently null.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dart Null Safety Guide",
+        "url": "https://www.geeksforgeeks.org/dart/dart-null-safety/"
+      }
+    ]
+  },
+  "type-inference-generics": {
+    "description": "Dart infers local variable and literal types automatically while preserving reified generic type arguments at runtime. Parameterized classes and methods let you build reusable collections, state containers, and API response wrappers without losing compile-time type checking.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Generics in Dart",
+        "url": "https://dart.dev/language/generics"
+      }
+    ]
+  },
+  "object-oriented-dart-mixins": {
+    "description": "Dart models application structure through single-inheritance classes, implicit interfaces, abstract base types, and composable mixins. Combining these features lets you share behavior cleanly across widgets, controllers, and domain models without deep inheritance hierarchies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Classes in Dart",
+        "url": "https://dart.dev/language/classes"
+      },
+      {
+        "kind": "docs",
+        "title": "Mixins in Dart",
+        "url": "https://dart.dev/language/mixins"
+      }
+    ]
+  },
+  "oop-concepts": {
+    "description": "Object-oriented programming in Dart organizes data and behavior into encapsulated classes with polymorphism, abstraction, and composition. Flutter leans heavily on composition over inheritance, assembling complex screens from small, focused immutable widget classes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dart Classes and Objects",
+        "url": "https://www.geeksforgeeks.org/dart/dart-classes-and-objects/"
+      }
+    ]
+  },
+  "classes-constructors-named-factory-const": {
+    "description": "Dart classes support generative constructors with initializing formals, named constructors for clear intent like fromJson, factory constructors that can return cached or subtype instances, and const constructors for canonicalized compile-time objects. Using const constructors on widgets helps Flutter skip unnecessary rebuilds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Classes in Dart",
+        "url": "https://dart.dev/language/classes"
+      }
+    ]
+  },
+  "inheritance-abstract-classes": {
+    "description": "A class inherits implementation from a single superclass using extends, while abstract classes define shared contracts and partial implementations that cannot be instantiated directly. Dart 3 class modifiers like base, final, and sealed further restrict how libraries can subclass your types.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Classes in Dart",
+        "url": "https://dart.dev/language/classes"
+      }
+    ]
+  },
+  "interfaces-implements": {
+    "description": "Every Dart class implicitly defines an interface containing all its public instance members, allowing any other class to fulfill that contract via implements without inheriting implementation code. Abstract interface classes are ideal for defining testable repository boundaries and mockable services.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Classes in Dart",
+        "url": "https://dart.dev/language/classes"
+      }
+    ]
+  },
+  "getters-setters-encapsulation": {
+    "description": "Dart enforces library-level privacy by prefixing identifiers with an underscore rather than using public or private keywords. Computed getters and validating setters expose clean property syntax while protecting internal state invariants from direct mutation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dart Classes and Objects",
+        "url": "https://www.geeksforgeeks.org/dart/dart-classes-and-objects/"
+      }
+    ]
+  },
+  "advanced-features": {
+    "description": "Modern Dart 3 introduces mixins, extension methods, enhanced enums, records, and algebraic pattern matching that remove repetitive boilerplate. Applying these features makes state unions, JSON destructuring, and helper utilities concise and statically verified.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Patterns in Dart",
+        "url": "https://dart.dev/language/patterns"
+      },
+      {
+        "kind": "docs",
+        "title": "Records in Dart",
+        "url": "https://dart.dev/language/records"
+      }
+    ]
+  },
+  "mixins-with-keyword": {
+    "description": "Mixins let you inject reusable method implementations and state into multiple class hierarchies via the with keyword without using multiple inheritance. You can constrain a mixin with the on clause so it can safely call methods from a required superclass, as Flutter does with TickerProviderStateMixin.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Mixins in Dart",
+        "url": "https://dart.dev/language/mixins"
+      }
+    ]
+  },
+  "extension-methods-extension-on": {
+    "description": "Extension methods add new getters, operators, and helper functions to existing types like String, DateTime, or BuildContext without subclassing or modifying the original library. They are resolved statically at compile time, so they carry zero runtime overhead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Extension Methods in Dart",
+        "url": "https://dart.dev/language/extension-methods"
+      }
+    ]
+  },
+  "enhanced-enums-with-members": {
+    "description": "Enhanced enums in Dart behave like fixed-set classes that can declare final fields, const constructors, getters, methods, and even implement interfaces. They let you attach labels, colors, or HTTP status codes directly to enum values instead of maintaining separate switch helpers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Classes in Dart",
+        "url": "https://dart.dev/language/classes"
+      }
+    ]
+  },
+  "records-pattern-matching-dart-3": {
+    "description": "Records are anonymous, immutable, structurally typed tuples that let functions return multiple typed values without creating wrapper classes. Combined with Dart 3 pattern matching and sealed classes, they enable exhaustive switch expressions and clean destructuring of nested data.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Records in Dart",
+        "url": "https://dart.dev/language/records"
+      },
+      {
+        "kind": "docs",
+        "title": "Pattern Types in Dart",
+        "url": "https://dart.dev/language/pattern-types"
+      }
+    ]
+  },
+  "asynchronous-dart": {
+    "description": "Dart executes UI code on a single-threaded event loop, relying on Futures and Streams to perform network calls, disk I/O, and timers without blocking frame rendering. Heavy CPU work can be offloaded to separate isolates so animations stay smooth at 60 or 120 frames per second.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dart:async Library Tour",
+        "url": "https://dart.dev/libraries/dart-async"
+      },
+      {
+        "kind": "docs",
+        "title": "Asynchronous Programming: Futures, async, await",
+        "url": "https://dart.dev/libraries/async/async-await"
+      }
+    ]
+  },
+  "futures-async": {
+    "description": "A Future represents a single asynchronous computation that starts uncompleted and eventually resolves with a value or fails with an error. Designing asynchronous APIs around Future return types keeps I/O non-blocking across both Dart command-line tools and Flutter widgets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Asynchronous Programming: Futures, async, await",
+        "url": "https://dart.dev/libraries/async/async-await"
+      }
+    ]
+  },
+  "futures-api-event-loop": {
+    "description": "Every Dart isolate runs an event loop with a high-priority microtask queue and a standard event queue for I/O, timers, and user gestures. Futures schedule their callbacks on these queues so synchronous frames finish painting before asynchronous continuations execute.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dart:async Library Tour",
+        "url": "https://dart.dev/libraries/dart-async"
+      }
+    ]
+  },
+  "async-await-primitives": {
+    "description": "Marking a function async allows you to pause execution with await until a Future completes, letting asynchronous workflows read like sequential synchronous code. Everything before the first await runs synchronously, and the function automatically wraps its return value in a Future.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Asynchronous Programming: Futures, async, await",
+        "url": "https://dart.dev/libraries/async/async-await"
+      }
+    ]
+  },
+  "error-handling-with-try-catch-finally": {
+    "description": "Inside an async function, standard try, on, catch, and finally blocks intercept exceptions thrown by awaited Futures just like synchronous errors. Always handle network and parsing failures gracefully and release controllers or subscriptions in finally blocks to prevent leaks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Asynchronous Programming: Futures, async, await",
+        "url": "https://dart.dev/libraries/async/async-await"
+      }
+    ]
+  },
+  "completer-future-wait": {
+    "description": "Future.wait runs multiple independent Futures concurrently and completes once all of them finish, cutting total latency compared to sequential awaits. Completer lets you manually create and resolve a Future when bridging callback-based APIs or custom synchronization logic.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dart:async Library Tour",
+        "url": "https://dart.dev/libraries/dart-async"
+      }
+    ]
+  },
+  "streams-reactive-data": {
+    "description": "A Stream delivers an asynchronous sequence of zero or more data events, error events, and a completion signal over time. Streams power real-time features in Flutter such as WebSockets, Firestore snapshots, authentication state changes, and location updates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dart:async Library Tour",
+        "url": "https://dart.dev/libraries/dart-async"
+      }
+    ]
+  },
+  "single-vs-broadcast-streams": {
+    "description": "Single-subscription streams allow only one listener and buffer events until subscribed, making them suitable for file reads and HTTP responses. Broadcast streams allow multiple simultaneous listeners to observe live events such as UI notifications or state changes, dropping events emitted before a listener attaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dart:async Library Tour",
+        "url": "https://dart.dev/libraries/dart-async"
+      }
+    ]
+  },
+  "streamcontroller-streamsink": {
+    "description": "StreamController creates a custom stream alongside a StreamSink that lets your code push new data events, errors, and close signals imperatively. Always call close on every StreamController inside a widget's dispose method or repository teardown to avoid memory leaks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Communicate with WebSockets and Streams",
+        "url": "https://docs.flutter.dev/cookbook/networking/web-sockets"
+      }
+    ]
+  },
+  "generators-async-yield": {
+    "description": "Asynchronous generator functions marked with async* produce a Stream lazily by emitting values with yield and delegating to nested streams with yield*. They offer a clean, readable alternative to manual StreamController wiring when producing paginated or polled sequences.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dart:async Library Tour",
+        "url": "https://dart.dev/libraries/dart-async"
+      }
+    ]
+  },
+  "stream-transformers-rxdart": {
+    "description": "StreamTransformer adapts an incoming stream into a transformed output stream for tasks like UTF-8 decoding, line splitting, or throttling. RxDart extends native Dart Streams with BehaviorSubject, ReplaySubject, and reactive operators such as debounceTime, switchMap, and combineLatest.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "rxdart Package on pub.dev",
+        "url": "https://pub.dev/packages/rxdart/versions"
+      },
+      {
+        "kind": "docs",
+        "title": "rxdart_flutter Widgets Package",
+        "url": "https://pub.dev/packages/rxdart_flutter"
+      }
+    ]
+  },
+  "flutter-architecture-setup": {
+    "description": "Flutter is a layered UI toolkit composed of a Dart framework, a C++ rendering engine, and platform-specific embedders for mobile, web, and desktop. Setting up the SDK and understanding how these layers interact prepares you to build, debug, and profile apps across every target.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Architectural Overview",
+        "url": "https://docs.flutter.dev/resources/architectural-overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Install and Set Up Flutter",
+        "url": "https://docs.flutter.dev/install"
+      }
+    ]
+  },
+  "environment-tooling": {
+    "description": "A productive Flutter workspace combines the Flutter SDK, platform toolchains like Xcode and Android Studio, IDE extensions, and DevTools for live inspection. Configuring these tools cleanly upfront avoids build errors and unlocks rapid iteration cycles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Install and Set Up Flutter",
+        "url": "https://docs.flutter.dev/install"
+      }
+    ]
+  },
+  "flutter-sdk-installation-flutter-doctor": {
+    "description": "Installing the Flutter SDK bundles both Flutter and the Dart SDK on your PATH, after which flutter doctor audits your machine for Android SDK licenses, Xcode, CocoaPods, and connected devices. Running flutter doctor with verbose output quickly pinpoints missing toolchains or misconfigured environment variables.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Install and Set Up Flutter",
+        "url": "https://docs.flutter.dev/install"
+      }
+    ]
+  },
+  "vs-code-android-studio-tooling": {
+    "description": "Both VS Code and Android Studio offer official Flutter and Dart plugins with widget-tree outlines, quick-wrap refactors, inline debugger controls, and device selectors. Learning refactor shortcuts like Wrap with Widget, Extract Widget, and Remove Widget speeds up everyday UI editing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Install and Set Up Flutter",
+        "url": "https://docs.flutter.dev/install"
+      }
+    ]
+  },
+  "hot-reload-vs-hot-restart": {
+    "description": "Hot reload injects edited Dart source files into the running VM and rebuilds the widget tree in under a second while preserving current app state. Hot restart resets all application state and reruns main, which is required after changes to global initializers, enums, or initState logic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hot Reload in Flutter",
+        "url": "https://docs.flutter.dev/tools/hot-reload"
+      }
+    ]
+  },
+  "flutter-devtools-overview": {
+    "description": "Flutter DevTools is a browser-based performance and debugging suite featuring the Widget Inspector, Performance timeline, CPU Profiler, Memory Inspector, and Network monitor. Launching DevTools from your IDE or terminal gives real-time visibility into layout boundaries, rebuild counts, and allocations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hot Reload and Flutter Tooling",
+        "url": "https://docs.flutter.dev/tools/hot-reload"
+      }
+    ]
+  },
+  "under-the-hood": {
+    "description": "Looking beneath the widget layer reveals how Flutter compiles Dart code, bridges native platform APIs, and drives pixels straight to the GPU without relying on OEM UI controls. Grasping these internal mechanics makes it far easier to diagnose jank, memory spikes, and platform-specific bugs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Architectural Overview",
+        "url": "https://docs.flutter.dev/resources/architectural-overview"
+      }
+    ]
+  },
+  "flutter-engine-c-skia-impeller": {
+    "description": "The C++ Flutter Engine hosts the Dart runtime, text layout, accessibility bridge, and low-level graphics rasterizer exposed via dart:ui. Impeller replaces Skia as the default renderer on iOS, Android API 29+, and desktop by precompiling shaders at build time to eliminate runtime shader compilation jank.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Impeller Rendering Engine",
+        "url": "https://docs.flutter.dev/perf/impeller"
+      }
+    ]
+  },
+  "dart-vm-aot-jit-compilation": {
+    "description": "During development, Flutter runs Dart with Just-In-Time (JIT) compilation inside the Dart VM to enable sub-second stateful hot reload. For release builds, Dart compiles Ahead-Of-Time (AOT) into native ARM or x64 machine code for fast startup and predictable frame times.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dart (Programming Language) Compilation Overview",
+        "url": "https://en.wikipedia.org/wiki/Dart_(programming_language)"
+      },
+      {
+        "kind": "article",
+        "title": "Flutter (Software) Overview",
+        "url": "https://en.wikipedia.org/wiki/Flutter_(software)"
+      }
+    ]
+  },
+  "platform-channels-methodchannel-basics": {
+    "description": "Platform channels pass asynchronous serialized messages between Dart and host platform code in Kotlin, Swift, C++, or Objective-C. MethodChannel handles request-response calls to native SDKs, while EventChannel streams continuous host events and Pigeon or FFI provide strongly typed alternatives.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Flutter Architectural Overview: Platform Channels",
+        "url": "https://docs.flutter.dev/resources/architectural-overview"
+      }
+    ]
+  },
+  "rendering-pipeline-build-layout-paint": {
+    "description": "On each display vsync tick, Flutter executes a deterministic pipeline: animating, building dirty widgets, running a single-pass layout where constraints go down and sizes go up, painting layers, and compositing the scene for GPU rasterization. Keeping each phase within the 16ms or 8ms frame budget keeps motion fluid.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Architectural Overview",
+        "url": "https://docs.flutter.dev/resources/architectural-overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Impeller Rendering Engine",
+        "url": "https://docs.flutter.dev/perf/impeller"
+      }
+    ]
+  },
+  "the-widget-tree-lifecycle": {
+    "description": "Every visual and structural element in Flutter is declared as an immutable Widget, while mutable Element and RenderObject trees manage identity, state persistence, and layout across rebuilds. Mastering how widgets mount, update, and dispose prevents subtle state bugs and wasted rebuilds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Widget Catalog",
+        "url": "https://docs.flutter.dev/ui/widgets"
+      },
+      {
+        "kind": "article",
+        "title": "Widgets in Flutter",
+        "url": "https://www.geeksforgeeks.org/flutter/what-is-widgets-in-flutter/"
+      }
+    ]
+  },
+  "widget-fundamentals": {
+    "description": "Widgets act as lightweight, immutable blueprints describing how a portion of the interface should look given its current configuration and state. Because creating widget instances is inexpensive, Flutter rebuilds widget subtrees freely and diffs them against the persistent element tree.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Widget Catalog",
+        "url": "https://docs.flutter.dev/ui/widgets"
+      }
+    ]
+  },
+  "stateless-vs-stateful-widgets": {
+    "description": "A StatelessWidget renders purely from its immutable constructor parameters and inherited context, making it ideal for static or externally driven UI. A StatefulWidget pairs an immutable widget with a persistent State object that survives rebuilds and triggers updates via setState.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Widgets in Flutter",
+        "url": "https://www.geeksforgeeks.org/flutter/what-is-widgets-in-flutter/"
+      }
+    ]
+  },
+  "widget-lifecycle-initstate-didupdatewidget-dispose": {
+    "description": "A StatefulWidget's State object follows a clear lifecycle: initState runs once when inserted, didChangeDependencies fires when InheritedWidgets change, didUpdateWidget responds to new parent configuration, and dispose cleans up controllers, timers, and stream subscriptions before removal.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Widgets in Flutter",
+        "url": "https://www.geeksforgeeks.org/flutter/what-is-widgets-in-flutter/"
+      }
+    ]
+  },
+  "everything-is-a-widget-philosophy": {
+    "description": "Flutter unifies visual controls, layout rules like Padding and Center, styling wrappers like Theme, and interaction handlers like GestureDetector under the same composable Widget abstraction. Instead of subclassing monolithic views, you combine small single-purpose widgets to craft custom UI.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Widget Catalog",
+        "url": "https://docs.flutter.dev/ui/widgets"
+      }
+    ]
+  },
+  "setstate-local-rebuilds": {
+    "description": "Calling setState marks the current State's Element as dirty so Flutter invokes its build method on the next frame and updates only the affected subtree. Keep setState callbacks synchronous and narrow the stateful widget's scope so unrelated sibling widgets avoid unnecessary rebuilds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "State Management Introduction",
+        "url": "https://docs.flutter.dev/data-and-backend/state-mgmt/intro"
+      }
+    ]
+  },
+  "element-render-tree": {
+    "description": "Behind the immutable Widget tree, Flutter maintains a mutable Element tree that holds widget lifecycle state and a RenderObject tree that computes geometry, hit testing, and painting. Separating configuration from rendering lets Flutter reuse expensive render objects whenever widget types and keys match.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Architectural Overview",
+        "url": "https://docs.flutter.dev/resources/architectural-overview"
+      }
+    ]
+  },
+  "widget-tree-vs-element-tree-vs-renderobject-tree": {
+    "description": "The Widget tree is an ephemeral configuration description, the Element tree is the live instantiation linking widgets to their tree position, and the RenderObject tree performs actual layout and painting. When a parent rebuilds, existing Elements update in place if the new widget has the same runtimeType and key.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Flutter Architectural Overview",
+        "url": "https://docs.flutter.dev/resources/architectural-overview"
+      }
+    ]
+  },
+  "buildcontext-its-role-in-the-tree": {
+    "description": "BuildContext is a handle to a widget's Element in the tree, allowing descendant widgets to look up ancestor InheritedWidgets, measure render boxes, or inspect screen metrics. Never use a BuildContext across an async gap without checking mounted first, because the widget may have been removed.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Flutter Widget Catalog",
+        "url": "https://docs.flutter.dev/ui/widgets"
+      }
+    ]
+  },
+  "valuekey-objectkey": {
+    "description": "Keys preserve Element and State identity when stateful sibling widgets are reordered, inserted, or removed in a collection. ValueKey compares items by a primitive or value-equal identifier such as a record ID, while ObjectKey compares by object identity when distinct instances share equal fields.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Key Class API Reference",
+        "url": "https://api.flutter.dev/flutter/foundation/Key-class.html"
+      }
+    ]
+  },
+  "uniquekey-globalkey": {
+    "description": "UniqueKey generates a one-off identity guaranteed to match only itself, forcing Flutter to recreate state on every new instance. GlobalKey is unique across the entire app, letting you access a FormState, preserve state when reparenting a widget, or inspect a widget's RenderBox, though it carries higher overhead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Key Class API Reference",
+        "url": "https://api.flutter.dev/flutter/foundation/Key-class.html"
+      }
+    ]
+  },
+  "inheritedwidget-context": {
+    "description": "InheritedWidget efficiently propagates shared data down the widget tree in constant time without passing parameters through every intermediate constructor. Built-in Flutter APIs such as Theme, MediaQuery, Navigator, and packages like Provider all rely on InheritedWidget lookups via BuildContext.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Provider: InheritedWidget Wrapper Docs",
+        "url": "https://pub.dev/packages/provider"
+      }
+    ]
+  },
+  "data-propagation": {
+    "description": "Passing data down deeply nested widget trees via constructor arguments quickly becomes verbose and brittle. InheritedWidget and scoped dependency providers solve this by exposing immutable state or services to any descendant that requests them through BuildContext.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "State Management Introduction",
+        "url": "https://docs.flutter.dev/data-and-backend/state-mgmt/intro"
+      }
+    ]
+  },
+  "inheritedwidget-fundamentals": {
+    "description": "Subclassing InheritedWidget requires implementing updateShouldNotify to tell Flutter whether dependent descendants must rebuild when the widget's data changes. Registering dependents in an internal hash table makes ancestor lookups O(1) regardless of tree depth.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Provider: InheritedWidget Wrapper Docs",
+        "url": "https://pub.dev/packages/provider"
+      }
+    ]
+  },
+  "dependoninheritedwidgetofexacttype": {
+    "description": "Calling context.dependOnInheritedWidgetOfExactType retrieves the nearest ancestor of that type and registers the calling Element as a listener so it rebuilds on updates. When you only need a one-time read inside a callback without subscribing to rebuilds, use getInheritedWidgetOfExactType instead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Provider: InheritedWidget Wrapper Docs",
+        "url": "https://pub.dev/packages/provider"
+      }
+    ]
+  },
+  "propagating-data-down-the-widget-tree": {
+    "description": "Placing an InheritedWidget or provider above a subtree lets any descendant read shared configuration, user session details, or theme tokens without prop drilling. Scope providers as low in the tree as practical so state updates remain localized and easier to reason about.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "State Management Introduction",
+        "url": "https://docs.flutter.dev/data-and-backend/state-mgmt/intro"
+      }
+    ]
+  },
+  "avoiding-unnecessary-subtree-rebuilds": {
+    "description": "Broad context subscriptions can cause entire pages to rebuild when a single field changes, hurting frame times. Narrow rebuild scope by extracting small const child widgets, using InheritedModel or granular selectors like MediaQuery.sizeOf, and placing listeners close to the leaf widgets that actually change.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Performance Best Practices",
+        "url": "https://docs.flutter.dev/perf/best-practices"
+      }
+    ]
+  },
+  "context-lookup": {
+    "description": "Flutter's conventional static .of(context) methods encapsulate InheritedWidget and State lookups into clean, discoverable APIs. Understanding whether a lookup subscribes the widget to rebuilds or returns a controller helps you call these methods safely inside build versus event handlers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Use Themes to Share Colors and Font Styles",
+        "url": "https://docs.flutter.dev/cookbook/design/themes"
+      }
+    ]
+  },
+  "theme-of-context-material-colors": {
+    "description": "Theme.of(context) fetches the nearest ThemeData ancestor, giving widgets access to Material 3 ColorScheme tokens, TextTheme styles, and component defaults. Reading semantic roles like colorScheme.primary and onSurface keeps screens automatically consistent across light, dark, and dynamic themes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Use Themes to Share Colors and Font Styles",
+        "url": "https://docs.flutter.dev/cookbook/design/themes"
+      }
+    ]
+  },
+  "mediaquery-of-context-screen-metrics": {
+    "description": "MediaQuery exposes viewport size, device pixel ratio, safe-area padding, keyboard viewInsets, and accessibility text scaling. Prefer targeted methods like MediaQuery.sizeOf(context) or MediaQuery.viewInsetsOf(context) so your widget only rebuilds when that specific metric changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Adaptive and Responsive Design in Flutter",
+        "url": "https://docs.flutter.dev/ui/adaptive-responsive"
+      }
+    ]
+  },
+  "navigator-of-context-overlay": {
+    "description": "Navigator.of(context) locates the nearest NavigatorState to push, pop, or replace routes on the navigation stack, while Overlay.of(context) accesses the floating layer used for tooltips, dropdowns, and Hero flights. Specifying rootNavigator: true targets the top-level navigator when inside nested tabs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Navigation and Routing in Flutter",
+        "url": "https://docs.flutter.dev/ui/navigation"
+      }
+    ]
+  },
+  "scaffoldmessenger-of-context": {
+    "description": "ScaffoldMessenger.of(context) manages SnackBars and MaterialBanners at the MaterialApp level so notifications persist smoothly even across route transitions. Calling showSnackBar or clearSnackBars through ScaffoldMessenger avoids the stale-context errors that occurred with the older Scaffold.of API.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Layout Tutorial: Scaffold and AppBar",
+        "url": "https://docs.flutter.dev/learn/pathway/tutorial/layout"
+      }
+    ]
+  },
+  "fundamental-layouts": {
+    "description": "Flutter computes layouts in a single pass where parents pass BoxConstraints down, children choose a size within those bounds, and parents position their children. Understanding this constraint-driven model eliminates overflow errors and lets you compose clean, predictable screens.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Layouts in Flutter",
+        "url": "https://docs.flutter.dev/ui/layout"
+      }
+    ]
+  },
+  "structural-layouts": {
+    "description": "Structural layout widgets arrange child elements horizontally, vertically, or in overlapping layers without drawing anything themselves. Combining Rows, Columns, Stacks, and sizing boxes handles the vast majority of mobile and desktop interface compositions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Layouts in Flutter",
+        "url": "https://docs.flutter.dev/ui/layout"
+      }
+    ]
+  },
+  "row-column-flex": {
+    "description": "Row arranges children horizontally, Column arranges them vertically, and both extend Flex so you can control distribution with mainAxisAlignment, crossAxisAlignment, and spacing. Because Rows and Columns do not scroll, wrap overflowing content in Expanded, Flexible, or a scrollable view.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Layout Tutorial: Column and Row",
+        "url": "https://docs.flutter.dev/learn/pathway/tutorial/layout"
+      }
+    ]
+  },
+  "stack-positioned": {
+    "description": "Stack layers multiple child widgets along the z-axis with the first child at the bottom and subsequent children painted on top. Pair Stack with Positioned or Align to pin badges, floating overlays, and gradient scrims to exact edges or coordinates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Layouts in Flutter: Stack",
+        "url": "https://docs.flutter.dev/ui/layout"
+      }
+    ]
+  },
+  "container-sizedbox-constrainedbox": {
+    "description": "SizedBox enforces explicit width and height or inserts lightweight whitespace gaps, while ConstrainedBox applies minimum and maximum BoxConstraints to its child. Container composes padding, decoration, alignment, and constraints into one convenience widget when you need visual styling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Layouts in Flutter: Container",
+        "url": "https://docs.flutter.dev/ui/layout"
+      }
+    ]
+  },
+  "padding-center-align": {
+    "description": "Padding insets a child by EdgeInsets, Center positions a child at the midpoint of available space, and Align places a child at any fractional coordinate within its parent. Using dedicated single-purpose widgets like Padding and SizedBox keeps widget trees readable and allows const optimization.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Layout Tutorial: Align and Layout Widgets",
+        "url": "https://docs.flutter.dev/learn/pathway/tutorial/layout"
+      }
+    ]
+  },
+  "expanded-vs-flexible": {
+    "description": "Inside a Row or Column, Flexible lets a child occupy up to its proportional share of remaining space according to its flex factor while shrinking to fit smaller content. Expanded is a shorthand for Flexible with FlexFit.tight, forcing the child to fill its entire allocated share.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Layouts in Flutter",
+        "url": "https://docs.flutter.dev/ui/layout"
+      }
+    ]
+  },
+  "scrolling-lists": {
+    "description": "Flutter provides lazy-building scrollable widgets that instantiate only the items currently near the viewport, keeping memory low and frame rates smooth even for thousands of entries. Choosing the right scrollable widget prevents nested-scroll glitches and excessive layout passes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scrolling in Flutter",
+        "url": "https://docs.flutter.dev/ui/layout/scrolling"
+      },
+      {
+        "kind": "docs",
+        "title": "Scrolling Widgets Catalog",
+        "url": "https://docs.flutter.dev/ui/widgets/scrolling"
+      }
+    ]
+  },
+  "listview-listview-builder": {
+    "description": "ListView displays a linear scrollable sequence, while ListView.builder and ListView.separated lazily construct children on demand as they enter the viewport. Supplying itemExtent or prototypeItem lets Flutter skip per-item measurement and jump directly to arbitrary scroll offsets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scrolling in Flutter",
+        "url": "https://docs.flutter.dev/ui/layout/scrolling"
+      }
+    ]
+  },
+  "gridview-gridview-builder": {
+    "description": "GridView lays out scrollable two-dimensional cells using delegates such as SliverGridDelegateWithFixedCrossAxisCount or SliverGridDelegateWithMaxCrossAxisExtent. Always prefer GridView.builder for large or remote datasets so offscreen tiles are not built eagerly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scrolling Widgets Catalog",
+        "url": "https://docs.flutter.dev/ui/widgets/scrolling"
+      }
+    ]
+  },
+  "singlechildscrollview": {
+    "description": "SingleChildScrollView wraps a single box widget such as a Column or Form so users can scroll when the viewport shrinks or the software keyboard appears. Avoid using it for long lists of items because it eagerly builds and lays out every descendant at once.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scrolling in Flutter",
+        "url": "https://docs.flutter.dev/ui/layout/scrolling"
+      }
+    ]
+  },
+  "customscrollview-slivers-sliverappbar-sliverlist": {
+    "description": "CustomScrollView composes heterogeneous scrollable sections called slivers inside a single synchronized viewport without resorting to expensive shrinkWrap nesting. Combining SliverAppBar, SliverList, SliverGrid, and SliverPersistentHeader enables collapsing headers, pinned tabs, and parallax scrolling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scrolling Widgets Catalog: Slivers",
+        "url": "https://docs.flutter.dev/ui/widgets/scrolling"
+      },
+      {
+        "kind": "docs",
+        "title": "Scrolling in Flutter",
+        "url": "https://docs.flutter.dev/ui/layout/scrolling"
+      }
+    ]
+  },
+  "design-systems-theming": {
+    "description": "Flutter decouples visual styling from widget structure through centralized ThemeData, Material 3 color schemes, Cupertino components, and typed ThemeExtension tokens. Investing in a clean theme layer makes brand refreshes, dark mode, and cross-platform polish straightforward.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Use Themes to Share Colors and Font Styles",
+        "url": "https://docs.flutter.dev/cookbook/design/themes"
+      },
+      {
+        "kind": "article",
+        "title": "Theming and Customization in Flutter Handbook",
+        "url": "https://www.freecodecamp.org/news/theming-and-customization-in-flutter-a-handbook-for-developers/"
+      }
+    ]
+  },
+  "design-systems": {
+    "description": "A Flutter design system standardizes colors, typography, spacing, elevation, and reusable component libraries across every screen in an application. Flutter ships first-party Material 3 and Cupertino libraries while letting teams craft fully bespoke brand systems on top of core widgets.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Theming and Customization in Flutter Handbook",
+        "url": "https://www.freecodecamp.org/news/theming-and-customization-in-flutter-a-handbook-for-developers/"
+      }
+    ]
+  },
+  "material-design-3-themedata-colorscheme": {
+    "description": "Material Design 3 in Flutter builds an accessible tonal palette from a single seed color via ColorScheme.fromSeed and applies it across Material widgets through ThemeData. Customizing TextTheme and component themes such as filledButtonTheme ensures consistent styling without repeating inline overrides.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Use Themes to Share Colors and Font Styles",
+        "url": "https://docs.flutter.dev/cookbook/design/themes"
+      }
+    ]
+  },
+  "cupertino-widgets-ios-design-language": {
+    "description": "Flutter's Cupertino library provides high-fidelity iOS and macOS widgets—including CupertinoPageScaffold, CupertinoNavigationBar, CupertinoActionSheet, and CupertinoPicker—aligned with Apple's Human Interface Guidelines. Use them when matching native Apple look, physics, and typography.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cupertino Widgets Catalog",
+        "url": "https://docs.flutter.dev/ui/widgets/cupertino"
+      },
+      {
+        "kind": "docs",
+        "title": "cupertino_ui Package on pub.dev",
+        "url": "https://pub.dev/packages/cupertino_ui"
+      }
+    ]
+  },
+  "custom-themeextensions-for-design-tokens": {
+    "description": "ThemeExtension lets you attach strongly typed custom design tokens—such as brand semantic colors, spacing scales, or card radii—directly onto ThemeData. Implementing copyWith and lerp enables smooth animated transitions whenever the app switches between light, dark, or brand themes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Theming and Customization in Flutter Handbook",
+        "url": "https://www.freecodecamp.org/news/theming-and-customization-in-flutter-a-handbook-for-developers/"
+      }
+    ]
+  },
+  "dark-light-mode-dynamic-theming": {
+    "description": "MaterialApp accepts separate theme and darkTheme configurations alongside a themeMode setting that can follow the operating system or a user preference. Driving themeMode from persisted state and testing contrast in both palettes guarantees crisp readability in every lighting condition.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Use Themes to Share Colors and Font Styles",
+        "url": "https://docs.flutter.dev/cookbook/design/themes"
+      }
+    ]
+  },
+  "responsive-adaptive-ui": {
+    "description": "Responsive design reshapes layouts to fit phones, tablets, foldables, and desktop windows, while adaptive design adjusts navigation idioms, input handling, and controls to match each host platform. Combining LayoutBuilder with platform-aware widgets lets one codebase feel natural everywhere.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Adaptive and Responsive Design in Flutter",
+        "url": "https://docs.flutter.dev/ui/adaptive-responsive"
+      }
+    ]
+  },
+  "mediaquery-layoutbuilder": {
+    "description": "MediaQuery reports global window dimensions, safe-area insets, and orientation, whereas LayoutBuilder provides the exact BoxConstraints passed by the immediate parent widget. Prefer LayoutBuilder for reusable components so they adapt correctly inside split panes, dialogs, and sidebars.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Adaptive and Responsive Design in Flutter",
+        "url": "https://docs.flutter.dev/ui/adaptive-responsive"
+      }
+    ]
+  },
+  "responsive-breakpoints-mobile-tablet-desktop": {
+    "description": "Defining width breakpoints—such as compact mobile below 600dp, medium tablet up to 840dp, and expanded desktop beyond—lets you swap bottom navigation bars for NavigationRail or multi-pane master-detail layouts. Drive breakpoints from available window width rather than device model checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Adaptive and Responsive Design in Flutter",
+        "url": "https://docs.flutter.dev/ui/adaptive-responsive"
+      }
+    ]
+  },
+  "flutter-screenutil-scaled-units": {
+    "description": "Packages like flutter_screenutil scale dimensions, padding, and font sizes proportionally relative to a reference design frame size. Use proportional scaling cautiously alongside MediaQuery text scaling so accessibility font preferences and tablet layouts are not distorted.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Adaptive and Responsive Design in Flutter",
+        "url": "https://docs.flutter.dev/ui/adaptive-responsive"
+      }
+    ]
+  },
+  "adaptive-widgets-switch-adaptive-slider-adaptive": {
+    "description": "Several Material widgets offer .adaptive constructors—such as Switch.adaptive, Slider.adaptive, CircularProgressIndicator.adaptive, and AlertDialog.adaptive—that render Cupertino styling on Apple platforms and Material styling elsewhere. They deliver native platform feel without duplicating widget trees.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cupertino Widgets Catalog",
+        "url": "https://docs.flutter.dev/ui/widgets/cupertino"
+      },
+      {
+        "kind": "official",
+        "title": "Adaptive and Responsive Design in Flutter",
+        "url": "https://docs.flutter.dev/ui/adaptive-responsive"
+      }
+    ]
+  },
+  "gestures-animations": {
+    "description": "Flutter's gesture arena disambiguates overlapping pointer events like taps, drags, and pinch-to-zoom, while its 60/120fps animation system interpolates properties smoothly across frames. Thoughtful micro-interactions and transitions make interfaces feel responsive and physically grounded.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hero Animations in Flutter",
+        "url": "https://docs.flutter.dev/ui/animations/hero-animations"
+      }
+    ]
+  },
+  "touch-interaction": {
+    "description": "Pointer events flow through hit testing into Flutter's gesture recognizers, which compete in the gesture arena so only the intended interaction wins. Wrapping widgets with semantic touch targets and visual feedback ensures accessibility and predictable touch behavior.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Widget Catalog",
+        "url": "https://docs.flutter.dev/ui/widgets"
+      }
+    ]
+  },
+  "gesturedetector-taps-drags-scales": {
+    "description": "GestureDetector listens for high-level gestures including taps, double taps, long presses, horizontal or vertical drags, and multi-touch scale events without adding visual chrome. Set HitTestBehavior.opaque when transparent padding inside the detector should still capture touches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Widgets in Flutter",
+        "url": "https://www.geeksforgeeks.org/flutter/what-is-widgets-in-flutter/"
+      }
+    ]
+  },
+  "inkwell-material-ripple-effects": {
+    "description": "InkWell responds to taps, hover, and keyboard focus while painting Material ink splash and highlight effects onto the nearest Material ancestor. Match its borderRadius to clipped surfaces or wrap decorated backgrounds inside Ink so ripples render cleanly above the background.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hero Animations: InkWell Interaction",
+        "url": "https://docs.flutter.dev/ui/animations/hero-animations"
+      }
+    ]
+  },
+  "dismissible-swipe-to-dismiss": {
+    "description": "Dismissible wraps list items to let users swipe horizontally or vertically to archive or delete entries, revealing configurable background and secondaryBackground widgets. Always assign a unique ValueKey and remove the item from your backing list inside onDismissed to prevent assertion errors.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Scrolling Widgets Catalog",
+        "url": "https://docs.flutter.dev/ui/widgets/scrolling"
+      }
+    ]
+  },
+  "interactiveviewer-pan-pinch-zoom": {
+    "description": "InteractiveViewer adds built-in pan, pinch-to-zoom, and inertia physics to any child widget such as high-resolution images, maps, or canvas diagrams. Configure minScale, maxScale, boundaryMargin, and a TransformationController to constrain or programmatically animate the viewport.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Widget Catalog",
+        "url": "https://docs.flutter.dev/ui/widgets"
+      }
+    ]
+  },
+  "animations": {
+    "description": "Flutter offers implicit animated widgets for simple property transitions, explicit AnimationController pipelines for choreographed motion, Hero widgets for shared-element route transitions, and vector runtimes like Lottie and Rive. Choosing the simplest tier keeps animation code maintainable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hero Animations in Flutter",
+        "url": "https://docs.flutter.dev/ui/animations/hero-animations"
+      }
+    ]
+  },
+  "implicit-animations-animatedcontainer-animatedopacity": {
+    "description": "Implicit animation widgets like AnimatedContainer, AnimatedOpacity, AnimatedAlign, and TweenAnimationBuilder automatically interpolate between old and new property values whenever setState rebuilds them. They require no AnimationController or manual disposal, making them ideal for everyday UI state transitions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hero Animations in Flutter",
+        "url": "https://docs.flutter.dev/ui/animations/hero-animations"
+      }
+    ]
+  },
+  "explicit-animations-animationcontroller-curvedanimation": {
+    "description": "Explicit animations use an AnimationController synchronized to a TickerProviderStateMixin along with Tween and CurvedAnimation to drive looping, reversible, or staggered motion. Pair them with AnimatedBuilder and pass static subtrees via the child parameter so only the animated wrapper rebuilds each frame.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Performance Best Practices: AnimatedBuilder",
+        "url": "https://docs.flutter.dev/perf/best-practices"
+      }
+    ]
+  },
+  "hero-animations-for-screen-transitions": {
+    "description": "Hero animations seamlessly fly a shared element—such as a product thumbnail or avatar—from the source route to the destination route inside the application Overlay. Wrap matching widgets on both screens in Hero widgets with the same tag so Navigator transitions interpolate their bounds automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hero Animations in Flutter",
+        "url": "https://docs.flutter.dev/ui/animations/hero-animations"
+      }
+    ]
+  },
+  "lottie-rive-vector-animations": {
+    "description": "Lottie renders lightweight After Effects JSON vector animations in pure Dart, while Rive executes interactive, state-machine-driven vector graphics that react to live inputs in real time. Both formats replace heavy GIFs or videos with crisp, resolution-independent motion.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "lottie Package on pub.dev",
+        "url": "https://pub.dev/packages/lottie"
+      },
+      {
+        "kind": "official",
+        "title": "rive Package on pub.dev",
+        "url": "https://pub.dev/packages/rive"
+      }
+    ]
+  },
+  "state-management-paradigms": {
+    "description": "Flutter UI is a declarative function of state, so choosing how state is owned, mutated, and observed shapes your entire codebase. Separating local ephemeral UI state from shared application state keeps screens testable and prevents tangled widget dependencies.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Clean Architecture in Flutter Guide",
+        "url": "https://dev.to/techwithsam/clean-architecture-in-flutter-2026-practical-implementation-guide-1dfb"
+      }
+    ]
+  },
+  "architecture-flow": {
+    "description": "A clean Flutter architecture layers Views, ViewModels or state holders, Repositories, and Services so dependencies point inward toward data sources. Structuring code by feature with clear state ownership lets teams scale screens and swap backends without rewriting widgets.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Clean Architecture in Flutter Guide",
+        "url": "https://dev.to/techwithsam/clean-architecture-in-flutter-2026-practical-implementation-guide-1dfb"
+      }
+    ]
+  },
+  "ephemeral-vs-app-state": {
+    "description": "Ephemeral state belongs to a single widget—like the selected tab index, text field focus, or an animation progress value—and fits naturally inside StatefulWidget. App state is shared across screens or persisted across sessions, such as authentication status, shopping carts, or user settings.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "State Management Introduction",
+        "url": "https://docs.flutter.dev/data-and-backend/state-mgmt/intro"
+      }
+    ]
+  },
+  "when-to-use-setstate-vs-architecture": {
+    "description": "Reach for local setState or ValueNotifier whenever state stays confined to one widget and needs no external testing or persistence. Adopt a structured state management architecture once multiple screens share data, asynchronous workflows require loading and error states, or business logic must be unit-tested independently.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "State Management Introduction",
+        "url": "https://docs.flutter.dev/data-and-backend/state-mgmt/intro"
+      }
+    ]
+  },
+  "unidirectional-data-flow": {
+    "description": "Unidirectional data flow sends immutable state downward from state holders to widgets while user interactions travel upward as events or method calls. Because every state transition passes through a single predictable path, debugging race conditions and writing deterministic tests become much simpler.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Clean Architecture in Flutter Guide",
+        "url": "https://dev.to/techwithsam/clean-architecture-in-flutter-2026-practical-implementation-guide-1dfb"
+      }
+    ]
+  },
+  "separation-of-ui-from-business-logic": {
+    "description": "Keeping widgets focused strictly on rendering and dispatching user intents while delegating network calls, caching, and validation to ViewModels, Blocs, or Notifiers prevents bloated build methods. This boundary allows fast pure-Dart unit tests without spinning up the Flutter widget engine.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Clean Architecture in Flutter Guide",
+        "url": "https://dev.to/techwithsam/clean-architecture-in-flutter-2026-practical-implementation-guide-1dfb"
+      }
+    ]
+  },
+  "reactive-primitives": {
+    "description": "Before adding third-party packages, Flutter's built-in reactive primitives—ValueNotifier, ChangeNotifier, ListenableBuilder, and StreamBuilder—provide lightweight observable state out of the box. Understanding these primitives makes every higher-level state library easier to evaluate and debug.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "State Management Introduction",
+        "url": "https://docs.flutter.dev/data-and-backend/state-mgmt/intro"
+      }
+    ]
+  },
+  "valuenotifier-valuelistenablebuilder": {
+    "description": "ValueNotifier wraps a single value and notifies registered listeners whenever its value changes to a non-equal instance. Pairing it with ValueListenableBuilder rebuilds only the small widget subtree wrapped by the builder, avoiding full-page setState calls without extra dependencies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Provider: InheritedWidget and Listenable Wrapper",
+        "url": "https://pub.dev/packages/provider"
+      }
+    ]
+  },
+  "changenotifier": {
+    "description": "ChangeNotifier implements Listenable so model classes can hold multiple fields and call notifyListeners after updating state. Observe it with ListenableBuilder or Provider, and always call dispose when the notifier is no longer needed to release listener references.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Provider Package on pub.dev",
+        "url": "https://pub.dev/packages/provider"
+      }
+    ]
+  },
+  "streambuilder-reactive-streams": {
+    "description": "StreamBuilder subscribes to a Dart Stream and invokes its builder callback with an AsyncSnapshot whenever connection state, data, or errors arrive. Create or cache the Stream outside the build method—such as in initState or a state holder—so parent rebuilds do not recreate subscriptions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Communicate with WebSockets and StreamBuilder",
+        "url": "https://docs.flutter.dev/cookbook/networking/web-sockets"
+      }
+    ]
+  },
+  "popular-state-management-solutions": {
+    "description": "The Flutter ecosystem offers mature state management libraries ranging from lightweight InheritedWidget wrappers to strict event-driven architectures and fine-grained signals. Selecting one depends on team size, async caching requirements, code-generation comfort, and testability goals.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Riverpod Official Documentation",
+        "url": "https://riverpod.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "flutter_bloc Package on pub.dev",
+        "url": "https://pub.dev/packages/flutter_bloc"
+      }
+    ]
+  },
+  "industry-standard-solutions": {
+    "description": "In production Flutter teams, Riverpod, BLoC/Cubit, and Provider dominate because of strong documentation, DevTools integration, and predictable testing patterns. Each enforces clear separation between UI widgets and state logic while scaling cleanly across large feature teams.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "flutter_riverpod Package on pub.dev",
+        "url": "https://pub.dev/packages/flutter_riverpod"
+      },
+      {
+        "kind": "official",
+        "title": "flutter_bloc Package on pub.dev",
+        "url": "https://pub.dev/packages/flutter_bloc"
+      }
+    ]
+  },
+  "riverpod-compile-safe-testable-provider-evolution": {
+    "description": "Riverpod reimagines Provider as a compile-safe reactive caching and dependency-injection framework that works independently of BuildContext. Using ConsumerWidget, AsyncValue, and optional @riverpod code generation, it handles loading, error states, auto-disposal, and isolated test overrides cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Riverpod Official Documentation",
+        "url": "https://riverpod.dev/"
+      },
+      {
+        "kind": "docs",
+        "title": "flutter_riverpod Package on pub.dev",
+        "url": "https://pub.dev/packages/flutter_riverpod"
+      }
+    ]
+  },
+  "bloc-cubit-stream-based-event-architecture": {
+    "description": "BLoC transforms incoming event streams into immutable state streams, while Cubit offers a lighter method-driven API without separate event classes. Widgets react via BlocBuilder, trigger one-off side effects in BlocListener, and trace every transition globally through BlocObserver.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "flutter_bloc Package on pub.dev",
+        "url": "https://pub.dev/packages/flutter_bloc"
+      },
+      {
+        "kind": "docs",
+        "title": "flutter_bloc API Reference",
+        "url": "https://pub.dev/documentation/flutter_bloc/latest/flutter_bloc"
+      }
+    ]
+  },
+  "provider-recommended-inheritedwidget-wrapper": {
+    "description": "Provider wraps Flutter's InheritedWidget to reduce boilerplate, automate resource disposal, and expose lazy-loaded dependencies via context.watch, context.read, and context.select. MultiProvider and ProxyProvider compose multiple ChangeNotifier or service instances cleanly at the top of a subtree.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "provider Package on pub.dev",
+        "url": "https://pub.dev/packages/provider"
+      }
+    ]
+  },
+  "alternative-solutions": {
+    "description": "Beyond the mainstream trio, alternative state libraries like GetX, MobX, and Signals offer distinct ergonomics around minimal boilerplate, transparent observable tracking, and surgical widget updates. Evaluating their trade-offs in scoping, testability, and coupling helps you choose wisely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pub.dev Package Repository",
+        "url": "https://pub.dev/"
+      }
+    ]
+  },
+  "getx-high-productivity-reactive-state": {
+    "description": "GetX bundles reactive observable variables (.obs with Obx), service-locator dependency injection (Get.put and Get.find), and context-free routing into one low-boilerplate package. While fast for prototypes, teams should manage controller lifecycles and global coupling carefully in large codebases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "get Package on pub.dev",
+        "url": "https://pub.dev/packages/get"
+      }
+    ]
+  },
+  "mobx-observable-state-code-generation": {
+    "description": "MobX brings transparent functional reactive programming to Dart through observables, derived computed values, actions, and reactions. Paired with mobx_codegen and Observer widgets, it automatically tracks which observable fields a widget reads and rebuilds only when those exact fields change.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "mobx Package on pub.dev",
+        "url": "https://pub.dev/packages/mobx"
+      },
+      {
+        "kind": "docs",
+        "title": "mobx_codegen Package on pub.dev",
+        "url": "https://pub.dev/packages/mobx_codegen"
+      }
+    ]
+  },
+  "signals-for-dart-fine-grained-reactivity": {
+    "description": "Signals for Dart implements fine-grained reactive primitives—signal, computed, effect, and batch—inspired by Preact Signals. Because dependencies are tracked automatically and evaluated lazily, signals_flutter can surgically update only the exact widgets reading a changed signal.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "signals Package on pub.dev",
+        "url": "https://pub.dev/packages/signals"
+      },
+      {
+        "kind": "docs",
+        "title": "signals_flutter Package on pub.dev",
+        "url": "https://pub.dev/packages/signals_flutter"
+      }
+    ]
+  },
+  "routing-navigation": {
+    "description": "Flutter models screens and dialogs as Routes managed by Navigator and the declarative Router API. Choosing between imperative pushes and URL-driven declarative routers determines how cleanly your app handles deep links, browser history, and nested tab stacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Navigation and Routing in Flutter",
+        "url": "https://docs.flutter.dev/ui/navigation"
+      }
+    ]
+  },
+  "declarative-routing": {
+    "description": "Declarative routing derives the active navigation stack directly from application state and URL paths rather than imperative push and pop calls. This model keeps Android App Links, iOS Universal Links, and web browser forward/back buttons synchronized automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Navigation and Routing in Flutter",
+        "url": "https://docs.flutter.dev/ui/navigation"
+      },
+      {
+        "kind": "docs",
+        "title": "go_router Package on pub.dev",
+        "url": "https://pub.dev/packages/go_router"
+      }
+    ]
+  },
+  "gorouter-declarative-url-driven-routing": {
+    "description": "GoRouter is the Flutter team's official declarative routing package built atop Navigator 2.0, offering template path parameters like /user/:id, query parameters, nested sub-routes, and error pages. It works seamlessly across mobile, desktop, and web with minimal boilerplate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "go_router Package on pub.dev",
+        "url": "https://pub.dev/packages/go_router"
+      }
+    ]
+  },
+  "navigator-2-0-router-routeinformationparser": {
+    "description": "Flutter's Router API (often called Navigator 2.0) pairs RouteInformationParser, RouterDelegate, and a declarative Navigator.pages list to synchronize OS URLs with widget state. Most apps consume it through go_router, though implementing delegates directly grants complete custom control.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Navigation and Routing: Using the Router",
+        "url": "https://docs.flutter.dev/ui/navigation"
+      }
+    ]
+  },
+  "deep-linking-universal-links-ios-android": {
+    "description": "Deep linking opens a specific screen inside your Flutter app from an external HTTPS URL using Android App Links (assetlinks.json) and iOS Universal Links (apple-app-site-association). Configuring host verification files alongside a URL-aware router handles both cold starts and already-running launches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Deep Linking in Flutter",
+        "url": "https://docs.flutter.dev/ui/navigation/deep-linking"
+      }
+    ]
+  },
+  "statefulshellroute-bottom-navigation-persistence": {
+    "description": "StatefulShellRoute in go_router maintains an independent Navigator stack and preserved widget state for each branch of a bottom navigation bar or navigation rail. Switching between tabs keeps scroll positions and nested detail pages intact instead of recreating routes from scratch.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "go_router Package on pub.dev",
+        "url": "https://pub.dev/packages/go_router"
+      }
+    ]
+  },
+  "imperative-navigation-guards": {
+    "description": "Imperative navigation manages screens by pushing and popping Route objects directly, while navigation guards intercept route transitions to enforce authentication or onboarding rules. Knowing both styles helps you handle modal dialogs, return results, and protected flows cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Navigate to a New Screen and Back",
+        "url": "https://docs.flutter.dev/cookbook/navigation/navigation-basics"
+      }
+    ]
+  },
+  "navigator-1-0-push-pop-pushnamed": {
+    "description": "Imperative Navigator 1.0 APIs push MaterialPageRoute or CupertinoPageRoute onto the route stack with Navigator.push and dismiss them with Navigator.pop. Although pushNamed still exists, the Flutter team recommends direct MaterialPageRoute for simple flows or go_router for URL-based apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Navigate to a New Screen and Back",
+        "url": "https://docs.flutter.dev/cookbook/navigation/navigation-basics"
+      }
+    ]
+  },
+  "route-guards-authentication-redirection": {
+    "description": "Route guards evaluate authentication or permission state before activating a destination and redirect unauthorized users to a login or verification screen. In go_router, combining a top-level redirect callback with refreshListenable automatically re-evaluates routes whenever auth state changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "go_router Package on pub.dev",
+        "url": "https://pub.dev/packages/go_router"
+      }
+    ]
+  },
+  "passing-typed-arguments-result-returns": {
+    "description": "Pass strongly typed constructor parameters or GoRouter extra and path parameters when opening a route, and await Navigator.push<T> to receive a typed result returned by Navigator.pop(context, result). Avoid relying on dynamic extra objects for web-deep-linkable screens because browser reloads cannot serialize them.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Navigate to a New Screen and Back",
+        "url": "https://docs.flutter.dev/cookbook/navigation/navigation-basics"
+      }
+    ]
+  },
+  "autoroute-code-generation-alternative": {
+    "description": "AutoRoute is a popular declarative routing package that uses build_runner annotations to generate strongly typed route classes, nested routers, tab navigation, and route guards. Its compile-time argument checking eliminates mismatched route names and parameter casts in large applications.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "pub.dev Package Repository",
+        "url": "https://pub.dev/"
+      }
+    ]
+  },
+  "networking-api-integration": {
+    "description": "Connecting Flutter apps to backend services combines HTTP or GraphQL clients, real-time WebSockets, typed JSON deserialization, and centralized error handling. Wrapping network calls behind repository interfaces keeps UI state independent of transport details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "http Package on pub.dev",
+        "url": "https://pub.dev/packages/http"
+      },
+      {
+        "kind": "docs",
+        "title": "dio Package on pub.dev",
+        "url": "https://pub.dev/packages/dio"
+      }
+    ]
+  },
+  "http-clients": {
+    "description": "Dart provides low-level socket APIs alongside higher-level HTTP clients that work identically on mobile, desktop, and web browsers. Choosing between the lightweight official http package and feature-rich Dio depends on whether you need interceptors, cancellation tokens, and multipart progress tracking.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "http Package on pub.dev",
+        "url": "https://pub.dev/packages/http"
+      }
+    ]
+  },
+  "dio-client-interceptors-caching-retry-policies": {
+    "description": "Dio is a full-featured HTTP client for Dart and Flutter supporting global BaseOptions, request/response interceptors, FormData file uploads, CancelToken request cancellation, and pluggable adapters. Interceptors make it straightforward to attach bearer tokens, refresh expired sessions, and apply retry or caching policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "dio Package on pub.dev",
+        "url": "https://pub.dev/packages/dio"
+      },
+      {
+        "kind": "docs",
+        "title": "cfug/dio Repository on GitHub",
+        "url": "https://github.com/cfug/dio"
+      }
+    ]
+  },
+  "http-package-official-lightweight-client": {
+    "description": "The official Dart http package offers a composable, multi-platform Future-based API using IOClient on native targets and BrowserClient on the web. Reuse a single http.Client instance for connection pooling and wrap it in RetryClient or custom BaseClient subclasses for retries and test mocking.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "http Package on pub.dev",
+        "url": "https://pub.dev/packages/http"
+      }
+    ]
+  },
+  "graphql-flutter-client": {
+    "description": "GraphQL clients for Flutter let widgets declare exact data requirements through queries, mutations, and WebSocket subscriptions while normalizing responses in a local cache. Pairing GraphQL operations with code generation produces strongly typed Dart models directly from your backend schema.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "pub.dev Package Repository",
+        "url": "https://pub.dev/"
+      }
+    ]
+  },
+  "websockets-for-real-time-bidirectional-streams": {
+    "description": "The web_socket_channel package opens persistent full-duplex connections across mobile, desktop, and web so servers can push chat messages, quotes, or live presence updates without polling. Listen to channel.stream in a repository or StreamBuilder, push outgoing payloads via channel.sink.add, and close the sink on disposal.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Communicate with WebSockets",
+        "url": "https://docs.flutter.dev/cookbook/networking/web-sockets"
+      }
+    ]
+  },
+  "serialization-modeling": {
+    "description": "Turning raw JSON payloads into immutable, null-safe Dart domain models prevents runtime map-key typos and centralizes API schema changes. Most production Flutter apps pair json_serializable with Freezed and Retrofit via build_runner so parsing code stays generated and consistent.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "json_serializable Package on pub.dev",
+        "url": "https://pub.dev/packages/json_serializable"
+      }
+    ]
+  },
+  "json-serializable-build-runner": {
+    "description": "Annotating Dart classes with @JsonSerializable lets build_runner generate type-safe fromJson and toJson functions automatically, eliminating tedious manual map parsing. Use @JsonKey to rename snake_case fields, supply defaults, or attach custom converters for dates and enums.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "json_serializable Package on pub.dev",
+        "url": "https://pub.dev/packages/json_serializable"
+      }
+    ]
+  },
+  "freezed-immutable-models-copywith-union-types": {
+    "description": "Freezed generates immutable data classes with value equality, toString, deep copyWith, JSON serialization hooks, and sealed union types from concise constructor declarations. Its union classes pair naturally with Dart 3 switch expressions for modeling loading, success, and failure UI states.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "freezed Package on pub.dev",
+        "url": "https://pub.dev/packages/freezed"
+      },
+      {
+        "kind": "docs",
+        "title": "freezed_annotation Package on pub.dev",
+        "url": "https://pub.dev/packages/freezed_annotation"
+      }
+    ]
+  },
+  "retrofit-for-dart-api-clients": {
+    "description": "Retrofit for Dart generates strongly typed REST API clients on top of Dio using declarative annotations such as @RestApi, @GET, @POST, @Path, @Query, and @Body. Combining Retrofit with json_serializable or Freezed models removes handwritten endpoint plumbing and request-building boilerplate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "retrofit Package on pub.dev",
+        "url": "https://pub.dev/packages/retrofit"
+      },
+      {
+        "kind": "docs",
+        "title": "retrofit_generator Package on pub.dev",
+        "url": "https://pub.dev/packages/retrofit_generator"
+      }
+    ]
+  },
+  "error-handling-http-status-code-interceptors": {
+    "description": "Network requests can fail from timeouts, offline devices, TLS issues, or 4xx/5xx HTTP responses, so raw exceptions should be mapped to typed domain failures before reaching widgets. Dio interceptors centralize 401 token refresh queues, exponential backoff retries, and structured error logging.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "cfug/dio Repository on GitHub",
+        "url": "https://github.com/cfug/dio"
+      }
+    ]
+  },
+  "key-value-document-storage": {
+    "description": "Local key-value and embedded document stores persist user settings, auth credentials, and offline API caches directly on the device without the overhead of a relational schema. Selecting the right storage tier depends on sensitivity, payload size, and query patterns.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "shared_preferences Package on pub.dev",
+        "url": "https://pub.dev/packages/shared_preferences"
+      }
+    ]
+  },
+  "preferences-security": {
+    "description": "Non-sensitive UI flags belong in lightweight preference storage, whereas credentials, refresh tokens, and encryption keys must always be stored in hardware-backed platform keychains. Separating these tiers prevents accidental plaintext leaks in backups or device dumps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "flutter_secure_storage Package on pub.dev",
+        "url": "https://pub.dev/packages/flutter_secure_storage"
+      }
+    ]
+  },
+  "sharedpreferences-flags-user-preferences": {
+    "description": "shared_preferences persists simple key-value pairs (bool, int, double, String, and StringList) via NSUserDefaults on iOS and SharedPreferences on Android. Prefer the newer SharedPreferencesAsync or SharedPreferencesWithCache APIs for reliable cross-isolate reads and explicit allowList clearing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "shared_preferences Package on pub.dev",
+        "url": "https://pub.dev/packages/shared_preferences"
+      }
+    ]
+  },
+  "flutter-secure-storage-keychain-keystore-encryption": {
+    "description": "flutter_secure_storage encrypts sensitive key-value data using the iOS/macOS Keychain, Android Keystore with AES-GCM and RSA OAEP, and libsecret on Linux. Configure platform accessibility options and biometric prompts when protecting high-value credentials or wallet keys.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "flutter_secure_storage Package on pub.dev",
+        "url": "https://pub.dev/packages/flutter_secure_storage"
+      }
+    ]
+  },
+  "storing-auth-jwts-tokens-securely": {
+    "description": "Never store JWT access tokens, refresh tokens, or API secrets in SharedPreferences or plaintext local files where backups or rooted devices can expose them. Persist tokens in flutter_secure_storage, keep short-lived access tokens in memory, and clear stored credentials immediately on sign-out or revocation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "flutter_secure_storage Package on pub.dev",
+        "url": "https://pub.dev/packages/flutter_secure_storage"
+      }
+    ]
+  },
+  "fast-nosql-caching": {
+    "description": "When an app needs instant cold-start rendering and resilient offline browsing, embedded NoSQL stores and state-hydration layers cache serialized models locally with minimal latency. Pairing fast local reads with explicit cache invalidation keeps interfaces snappy even on flaky mobile networks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "hive Dart API Documentation",
+        "url": "https://pub.dev/documentation/hive/latest/"
+      }
+    ]
+  },
+  "hive-isar-fast-pure-dart-nosql-database": {
+    "description": "Hive is a lightweight, pure-Dart key-value NoSQL store with optional AES-256 encryption and typed TypeAdapters that runs across mobile, desktop, and web. Isar extends that model with native compiled storage, secondary indexes, and full-text queries for larger structured collections.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "hive Package on pub.dev",
+        "url": "https://pub.dev/packages/hive/versions"
+      },
+      {
+        "kind": "docs",
+        "title": "hive Dart API Documentation",
+        "url": "https://pub.dev/documentation/hive/latest/"
+      }
+    ]
+  },
+  "offline-response-caching-policies": {
+    "description": "Offline caching strategies such as cache-first, stale-while-revalidate, and network-first with fallback determine how repositories serve data when connectivity drops. Combine time-to-live timestamps, HTTP ETag headers, and background sync queues so users see cached content immediately without stale surprises.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dio Package on pub.dev",
+        "url": "https://pub.dev/packages/dio"
+      }
+    ]
+  },
+  "hydrated-bloc-persistent-riverpod-storage": {
+    "description": "hydrated_bloc automatically serializes and restores Bloc or Cubit state across app restarts by implementing toJson and fromJson over a pluggable Storage backend. Similar persistence mixins and storage adapters in Riverpod let cached state survive process death without manual bootstrap code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "hydrated_bloc Package on pub.dev",
+        "url": "https://pub.dev/packages/hydrated_bloc"
+      }
+    ]
+  },
+  "relational-object-databases": {
+    "description": "Structured datasets with relationships, joins, transactions, or multi-device sync outgrow simple key-value storage and call for a local SQLite, embedded object, or cloud-synced database. Choosing between Drift, sqflite, ObjectBox, Realm, and Cloud Firestore depends on query complexity and sync requirements.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Drift Reactive SQLite Documentation",
+        "url": "https://drift.simonbinder.eu/"
+      },
+      {
+        "kind": "docs",
+        "title": "Firebase and Cloud Firestore in Flutter",
+        "url": "https://docs.flutter.dev/data-and-backend/firebase"
+      }
+    ]
+  },
+  "sql-databases": {
+    "description": "Embedded SQLite gives Flutter apps full ACID transactions, foreign keys, indexes, and complex aggregate queries in a single portable database file. Developers typically interact with SQLite either directly through sqflite or through reactive, type-safe Dart and SQL code generation with Drift.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "sqflite Package on pub.dev",
+        "url": "https://pub.dev/packages/sqflite"
+      }
+    ]
+  },
+  "drift-type-safe-reactive-sqlite-with-dart-queries": {
+    "description": "Drift builds a compile-time-verified, reactive persistence layer on top of SQLite across Android, iOS, desktop, and web. You can define tables in Dart or SQL, turn any query into an auto-updating Stream via watch(), and run database work off the UI thread using built-in isolate support.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Drift Official Documentation",
+        "url": "https://drift.simonbinder.eu/"
+      },
+      {
+        "kind": "docs",
+        "title": "drift Package on pub.dev",
+        "url": "https://pub.dev/packages/drift"
+      }
+    ]
+  },
+  "sqflite-direct-sqlite-bindings": {
+    "description": "sqflite provides direct asynchronous SQLite bindings for Android, iOS, and macOS (and desktop or unit tests via sqflite_common_ffi), exposing parameterized queries, atomic Batch operations, and Transaction callbacks. It is a dependable low-overhead choice when you prefer writing explicit SQL.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "sqflite Package on pub.dev",
+        "url": "https://pub.dev/packages/sqflite"
+      },
+      {
+        "kind": "docs",
+        "title": "sqflite Dart API Reference",
+        "url": "https://pub.dev/documentation/sqflite/latest/sqflite"
+      }
+    ]
+  },
+  "database-migrations-schema-versioning": {
+    "description": "Every schema change in a shipped app requires incrementing the database version and running deterministic migration steps—such as sqflite's onUpgrade callback or Drift's generated Migrator—so existing user data is preserved. Write automated migration tests against exported older schema snapshots before every release.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Drift Official Documentation",
+        "url": "https://drift.simonbinder.eu/"
+      },
+      {
+        "kind": "docs",
+        "title": "sqflite Dart API Reference",
+        "url": "https://pub.dev/documentation/sqflite/latest/sqflite"
+      }
+    ]
+  },
+  "object-cloud-databases": {
+    "description": "Embedded object databases store Dart models directly without ORM mapping overhead, while cloud-backed NoSQL databases automatically synchronize collections across devices in real time. Both approaches simplify offline-first apps that need fast local reads and seamless multi-device updates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "objectbox Package on pub.dev",
+        "url": "https://pub.dev/packages/objectbox"
+      },
+      {
+        "kind": "docs",
+        "title": "Firebase and Flutter Documentation",
+        "url": "https://docs.flutter.dev/data-and-backend/firebase"
+      }
+    ]
+  },
+  "objectbox-high-performance-embedded-object-db": {
+    "description": "ObjectBox is a high-speed, ACID-compliant embedded NoSQL object database for Dart and Flutter with built-in ToOne and ToMany relations, reactive query streams, and on-device HNSW vector search. Its native C/C++ core delivers low-latency persistence across mobile and desktop platforms.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "objectbox Package on pub.dev",
+        "url": "https://pub.dev/packages/objectbox"
+      },
+      {
+        "kind": "docs",
+        "title": "objectbox Dart API Reference",
+        "url": "https://pub.dev/documentation/objectbox/latest/objectbox"
+      }
+    ]
+  },
+  "realm-flutter-mongodb-realm-sdk": {
+    "description": "Realm for Flutter persists generated @RealmModel Dart objects directly in a zero-copy native database with live-updating query result streams and transactional writes. It supports mobile and desktop targets, letting widgets react immediately to insertions, updates, and deletions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "realm Package on pub.dev",
+        "url": "https://pub.dev/packages/realm"
+      }
+    ]
+  },
+  "firebase-cloud-firestore-real-time-sync": {
+    "description": "Cloud Firestore is a serverless NoSQL document database integrated into Flutter via the cloud_firestore and FlutterFire CLI setup. Its snapshots() streams push real-time document and collection updates directly into StreamBuilder or state holders while caching reads and writes offline automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Get Started with Firebase in Flutter",
+        "url": "https://firebase.google.com/docs/flutter/setup"
+      },
+      {
+        "kind": "docs",
+        "title": "Firebase and Cloud Firestore in Flutter",
+        "url": "https://docs.flutter.dev/data-and-backend/firebase"
+      }
+    ]
+  },
+  "testing-code-quality": {
+    "description": "Reliable Flutter teams combine a balanced automated test suite with strict static analysis and consistent formatting so regressions are caught before code reaches users. Running analyzer, formatter, and test suites on every commit keeps velocity high as features grow.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Testing Flutter Apps",
+        "url": "https://docs.flutter.dev/testing/overview"
+      }
+    ]
+  },
+  "testing-pyramid": {
+    "description": "Flutter's testing pyramid pairs a wide base of fast unit tests, a solid middle layer of headless widget tests, and a targeted set of full-app integration tests on emulators or real devices. Balancing these layers maximizes confidence while keeping CI pipelines fast and flake-free.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Testing Flutter Apps",
+        "url": "https://docs.flutter.dev/testing/overview"
+      }
+    ]
+  },
+  "unit-tests-flutter-test-mocktail-mockito": {
+    "description": "Unit tests verify individual Dart functions, repositories, and state holders in milliseconds using flutter_test without rendering UI. Stub external APIs and databases with mocktail (no code generation required) or mockito so tests remain deterministic and isolated.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Testing Flutter Apps: Unit Tests",
+        "url": "https://docs.flutter.dev/testing/overview"
+      }
+    ]
+  },
+  "widget-tests-testwidgets-finder-pumpwidget": {
+    "description": "Widget tests use testWidgets, WidgetTester.pumpWidget, Finders, and simulated taps or text input to verify how components render and respond to interactions in a lightweight headless environment. Calling pump advances a single frame while pumpAndSettle waits until all scheduled animations complete.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Testing Flutter Apps: Widget Tests",
+        "url": "https://docs.flutter.dev/testing/overview"
+      }
+    ]
+  },
+  "integration-tests-integration-test-on-real-device": {
+    "description": "Integration tests run the complete Flutter app on a physical device or simulator using the integration_test package (or Patrol when native permission dialogs and OS interactions are needed). They validate critical end-to-end user journeys and capture real-device frame performance metrics.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Testing Flutter Apps: Integration Tests",
+        "url": "https://docs.flutter.dev/testing/overview"
+      }
+    ]
+  },
+  "golden-ui-tests-visual-regression-testing": {
+    "description": "Golden tests render widgets to PNG reference images and compare subsequent test runs pixel-by-pixel using matchesGoldenFile to catch unintended layout shifts, font changes, or color regressions. Run golden comparisons in a consistent OS or Docker font environment to avoid cross-platform anti-aliasing diffs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Testing Flutter Apps",
+        "url": "https://docs.flutter.dev/testing/overview"
+      }
+    ]
+  },
+  "linter-code-standards": {
+    "description": "Enforcing strict lint rules and automated formatting catches subtle bugs—like unawaited futures, missing const constructors, or leaked BuildContext across async gaps—right in the editor. Shared lint presets eliminate bikeshedding during pull request reviews.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "very_good_analysis Package on pub.dev",
+        "url": "https://pub.dev/packages/very_good_analysis"
+      }
+    ]
+  },
+  "dart-analyze-dart-format": {
+    "description": "Running dart analyze executes static type checks and all enabled lint rules across the workspace, while dart format enforces canonical Dart indentation and line wrapping. Integrating both with --fatal-infos and --set-exit-if-changed in CI guarantees clean, uniform commits.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "very_good_analysis README on GitHub",
+        "url": "https://github.com/VeryGoodOpenSource/very_good_analysis/blob/main/README.md?plain=1"
+      }
+    ]
+  },
+  "very-good-analysis-custom-lint-rules": {
+    "description": "very_good_analysis provides a strict, community-vetted Dart and Flutter lint ruleset maintained by Very Good Ventures that goes well beyond default flutter_lints. Teams can also add custom_lint plugins such as riverpod_lint to flag framework-specific anti-patterns at edit time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "very_good_analysis Package on pub.dev",
+        "url": "https://pub.dev/packages/very_good_analysis"
+      },
+      {
+        "kind": "docs",
+        "title": "very_good_analysis README on GitHub",
+        "url": "https://github.com/VeryGoodOpenSource/very_good_analysis/blob/main/README.md?plain=1"
+      }
+    ]
+  },
+  "analysis-options-yaml-configuration": {
+    "description": "The analysis_options.yaml file at your project root includes base lint packages, enables strict compiler flags like strict-casts and strict-raw-types, tunes individual rule severities, and excludes generated *.g.dart or *.freezed.dart files from noisy warnings.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "very_good_analysis Package on pub.dev",
+        "url": "https://pub.dev/packages/very_good_analysis"
+      }
+    ]
+  },
+  "pre-commit-git-hooks-for-code-quality": {
+    "description": "Pre-commit Git hooks run dart format, dart analyze, and fast unit tests automatically on staged files before a commit is recorded. Catching formatting and lint violations locally saves CI minutes and keeps pull requests focused on logic changes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Flutter Action on GitHub Marketplace",
+        "url": "https://github.com/marketplace/actions/flutter-action"
+      }
+    ]
+  },
+  "performance-profiling": {
+    "description": "Delivering silky 60fps or 120fps experiences requires measuring real profile-mode builds on target hardware rather than guessing in debug mode. Profiling frame timelines, memory allocations, widget rebuilds, and binary size uncovers bottlenecks before users feel them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Performance Best Practices",
+        "url": "https://docs.flutter.dev/perf/best-practices"
+      }
+    ]
+  },
+  "profiling-rendering": {
+    "description": "Rendering performance depends on keeping both UI build/layout work and GPU rasterization under the display's frame budget. Using DevTools traces alongside targeted widget and painting optimizations eliminates dropped frames during scrolling and complex animations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Performance Best Practices",
+        "url": "https://docs.flutter.dev/perf/best-practices"
+      }
+    ]
+  },
+  "flutter-devtools-cpu-profiler-memory-inspector": {
+    "description": "Always profile with flutter run --profile on a physical device so DevTools reflects AOT performance accurately. Use the CPU Profiler flame chart to pinpoint expensive Dart functions and the Memory Inspector heap snapshots to locate retained objects, large decoded images, or undisposed controllers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Performance Best Practices",
+        "url": "https://docs.flutter.dev/perf/best-practices"
+      }
+    ]
+  },
+  "identifying-jank-60-120-fps-dropped-frames": {
+    "description": "Jank occurs whenever a frame exceeds 16.6ms on 60Hz displays or 8.3ms on 120Hz displays, causing visible stutters. Inspect red bars in the DevTools Performance overlay to distinguish UI-thread bottlenecks (heavy build, JSON parsing, intrinsic passes) from raster-thread bottlenecks (saveLayer, opacity, clipping).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Performance Best Practices: Build and Display Frames in 16ms",
+        "url": "https://docs.flutter.dev/perf/best-practices"
+      }
+    ]
+  },
+  "using-const-constructors-to-minimize-rebuilds": {
+    "description": "Marking immutable widgets and their constructors const lets Dart canonicalize a single compile-time instance so Flutter short-circuits element diffing when parent widgets rebuild. Pairing const leaf widgets with small extracted StatelessWidget classes keeps rebuild trees shallow and cheap.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Classes and Constant Constructors in Dart",
+        "url": "https://dart.dev/language/classes"
+      }
+    ]
+  },
+  "repaintboundary-custompainter-optimization": {
+    "description": "RepaintBoundary isolates a frequently animating subtree—such as a chart, spinner, or CustomPaint canvas—into its own composited layer so static siblings do not repaint every frame. Implement CustomPainter.shouldRepaint carefully to return false whenever input data is unchanged.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Impeller Rendering Engine",
+        "url": "https://docs.flutter.dev/perf/impeller"
+      }
+    ]
+  },
+  "app-size-memory": {
+    "description": "Lean binaries download faster and convert more installs, while disciplined image decoding and asset management prevent out-of-memory crashes on budget devices. Combining size analysis, code shrinking, and symbol stripping keeps production releases compact and hardened.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Obfuscate Dart Code and Split Debug Info",
+        "url": "https://docs.flutter.dev/deployment/obfuscate"
+      }
+    ]
+  },
+  "image-caching-rasterization-svg-rendering": {
+    "description": "Large unscaled network images can exhaust GPU memory quickly when decoded at full resolution for tiny thumbnails. Specify cacheWidth and cacheHeight on Image widgets to downsample during decoding, cache remote assets cleanly, and prefer crisp vector SVGs or icon fonts for UI iconography.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Flutter (Software) Overview",
+        "url": "https://en.wikipedia.org/wiki/Flutter_(software)"
+      }
+    ]
+  },
+  "app-size-analysis-analyze-size": {
+    "description": "Running flutter build appbundle --analyze-size (or ios/apk) generates a JSON breakdown of Dart AOT code, native libraries, fonts, and bundled assets that opens directly in the DevTools App Size tool. Auditing that treemap reveals oversized images, unused icon fonts, or heavy dependencies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Build and Release an Android App",
+        "url": "https://docs.flutter.dev/deployment/android"
+      }
+    ]
+  },
+  "code-obfuscation-symbol-stripping": {
+    "description": "Building release binaries with --obfuscate and --split-debug-info strips human-readable Dart class and function names while writing symbol maps to a separate directory. Archive those symbol files per release so flutter symbolize or Crashlytics can decode production stack traces.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Obfuscate Dart Code",
+        "url": "https://docs.flutter.dev/deployment/obfuscate"
+      }
+    ]
+  },
+  "proguard-r8-optimization-for-android": {
+    "description": "Android release builds run R8 by default to shrink, desugar, and obfuscate Java and Kotlin plugin code alongside native dependencies. Keep custom ProGuard keep-rules for any reflection-based Android libraries and test release builds on physical devices to verify nothing vital was stripped.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Build and Release an Android App: Shrink Your Code with R8",
+        "url": "https://docs.flutter.dev/deployment/android"
+      }
+    ]
+  },
+  "deployment-publishing": {
+    "description": "Shipping a Flutter application involves signing release artifacts, configuring flavors and store metadata, automating build pipelines, and targeting mobile stores, browsers, and desktop packages. Standardizing release automation reduces human error and shortens turnaround for hotfixes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Deployment Documentation",
+        "url": "https://docs.flutter.dev/deployment"
+      }
+    ]
+  },
+  "ci-cd-automation": {
+    "description": "Continuous integration and delivery pipelines run analysis, tests, signed builds, and store uploads automatically on every pull request or release tag. Combining GitHub Actions, Fastlane, and over-the-air Dart patching makes shipping predictable across Android and iOS.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Deployment Documentation",
+        "url": "https://docs.flutter.dev/deployment"
+      }
+    ]
+  },
+  "fastlane-automated-build-certificates-signing": {
+    "description": "Fastlane automates repetitive mobile release chores including iOS certificate and provisioning profile syncing with match, metadata and screenshot uploads, and deploying signed builds to TestFlight and Google Play tracks. Defining lanes in Fastfile lets local runs and CI runners execute identical release steps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Fastlane for Flutter Documentation",
+        "url": "https://docs.fastlane.tools/getting-started/cross-platform/flutter/"
+      }
+    ]
+  },
+  "github-actions-ci-cd-for-flutter": {
+    "description": "GitHub Actions workflows use subosito/flutter-action to pin exact Flutter SDK versions, cache pub packages, run flutter analyze and flutter test on Ubuntu runners, and build signed iOS archives on macOS runners. Store keystores, App Store Connect API keys, and signing passwords securely in GitHub Secrets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Action on GitHub Marketplace",
+        "url": "https://github.com/marketplace/actions/flutter-action"
+      }
+    ]
+  },
+  "shorebird-codepush-ota-updates-for-flutter": {
+    "description": "Shorebird delivers over-the-air Dart patches to production Flutter apps on Android, iOS, and desktop so bug fixes reach users on their next launch without waiting for store review. Patches cover Dart logic and UI changes while native code or asset changes still ship through standard store releases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Shorebird Official Site",
+        "url": "https://shorebird.dev/"
+      },
+      {
+        "kind": "docs",
+        "title": "shorebird_code_push Package on pub.dev",
+        "url": "https://pub.dev/packages/shorebird_code_push"
+      }
+    ]
+  },
+  "store-distribution": {
+    "description": "Distributing to end users means packaging platform-specific artifacts—Android App Bundles, signed iOS IPAs, WebAssembly web bundles, and native desktop installers—while meeting each store's signing, privacy, and staged-rollout guidelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Deployment Documentation",
+        "url": "https://docs.flutter.dev/deployment"
+      }
+    ]
+  },
+  "google-play-console-aab-bundles-internal-track-rollout": {
+    "description": "Generate signed Android App Bundles via flutter build appbundle using an upload keystore so Google Play App Signing can deliver per-ABI split APKs to users. Promote builds from internal testing to closed testing and staged percentage rollouts in Google Play Console while monitoring crash vitals.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Build and Release an Android App",
+        "url": "https://docs.flutter.dev/deployment/android"
+      }
+    ]
+  },
+  "apple-app-store-connect-certificates-provisioning-testflight": {
+    "description": "Releasing on iOS requires an Apple Developer account, distribution certificates, provisioning profiles, bundle ID configuration in Xcode, and archiving via flutter build ipa. Upload archives to App Store Connect for internal and external TestFlight beta testing before submitting for App Review.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter on iOS",
+        "url": "https://flutter.dev/development/ios"
+      },
+      {
+        "kind": "docs",
+        "title": "Set Up iOS Development",
+        "url": "https://docs.flutter.dev/platform-integration/ios/setup"
+      }
+    ]
+  },
+  "web-deployment-wasm-canvaskit": {
+    "description": "Flutter web compiles Dart to WebAssembly (Wasm) or JavaScript with the CanvasKit Skia renderer for pixel-accurate 60fps interactive web apps and PWAs. Build with flutter build web --wasm, configure clean URL routing strategies, and host the generated build/web assets on any static CDN.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter on the Web",
+        "url": "https://flutter.dev/development/web"
+      }
+    ]
+  },
+  "desktop-packaging-macos-windows-linux": {
+    "description": "Flutter compiles natively to macOS, Windows, and Linux desktop executables via flutter build macos, windows, and linux, with full FFI access to Cocoa, Win32, and GTK/UNIX APIs. Package release builds as notarized macOS DMGs or App Store bundles, Windows MSIX installers, and Linux Snap or Flatpak bundles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Desktop Support for Flutter",
+        "url": "https://docs.flutter.dev/platform-integration/desktop"
+      },
+      {
+        "kind": "docs",
+        "title": "Flutter on Desktop",
+        "url": "https://flutter.dev/development/desktop"
+      }
+    ]
+  }
+}

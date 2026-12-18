@@ -1,0 +1,66 @@
+{
+  "roadmapId": "frontend",
+  "roadmapTitle": "Frontend",
+  "nodes": [
+    {
+      "id": "browsers-and-how-they-work",
+      "title": "Browsers and how they work?",
+      "section": "Internet"
+    },
+    {
+      "id": "tailwind",
+      "title": "Tailwind",
+      "section": "CSS Frameworks"
+    },
+    {
+      "id": "learn-a-framework",
+      "title": "Learn a Framework",
+      "section": ""
+    },
+    {
+      "id": "angular",
+      "title": "Angular",
+      "section": "Learn a Framework"
+    },
+    {
+      "id": "solid-js",
+      "title": "Solid JS",
+      "section": "Learn a Framework"
+    },
+    {
+      "id": "how-llms-work",
+      "title": "How LLMs work",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "prompt-engineering",
+      "title": "Prompt Engineering",
+      "section": "Prompting Techniques"
+    },
+    {
+      "id": "auth-strategies",
+      "title": "Auth Strategies",
+      "section": "Advanced Frontend"
+    },
+    {
+      "id": "design-systems",
+      "title": "Design Systems",
+      "section": "Advanced Frontend"
+    },
+    {
+      "id": "lighthouse",
+      "title": "Lighthouse",
+      "section": "Performance"
+    },
+    {
+      "id": "cache-control",
+      "title": "Cache-Control",
+      "section": "Performance"
+    },
+    {
+      "id": "accessibility",
+      "title": "Accessibility",
+      "section": "Advanced Frontend"
+    }
+  ]
+}

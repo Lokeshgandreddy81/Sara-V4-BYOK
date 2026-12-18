@@ -1,0 +1,134 @@
+{
+  "data-governance-quality-management": {
+    "description": "Data governance sets who may define, change, access and trust data: ownership, definitions, catalogs, quality thresholds and security policy. Quality management turns those definitions into measurable checks on freshness, completeness and validity, with an incident process when a check fails.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data governance",
+        "url": "https://en.wikipedia.org/wiki/Data_governance"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data quality",
+        "url": "https://en.wikipedia.org/wiki/Data_quality"
+      }
+    ]
+  },
+  "governance-catalogs": {
+    "description": "Catalogs make data discoverable by indexing datasets, schemas, owners, lineage and usage, so analysts find the right table before creating a duplicate. Their value depends on adoption: automatic metadata harvesting and tie-ins to query tools keep entries current and trusted.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data catalog",
+        "url": "https://en.wikipedia.org/wiki/Data_catalog"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data lineage",
+        "url": "https://en.wikipedia.org/wiki/Data_lineage"
+      }
+    ]
+  },
+  "centralized-data-dictionaries": {
+    "description": "A data dictionary defines each field: business meaning, data type, allowed values, source, owner, PII flag and known caveats. Storing it with the models, such as dbt schema YAML or a catalog glossary, keeps it versioned and visible where analysts write queries.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data dictionary",
+        "url": "https://en.wikipedia.org/wiki/Data_dictionary"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Documentation",
+        "url": "https://docs.getdbt.com/docs/build/documentation"
+      }
+    ]
+  },
+  "enterprise-data-catalogs-atlan-alation": {
+    "description": "Atlan and Alation are enterprise data catalog and governance platforms that add lineage, business glossaries, ownership and collaboration on top of connectors to warehouses and BI tools. They need a metadata strategy and ongoing stewardship to stay accurate, so treat rollout as a process change, not just a purchase.",
+    "resources": [
+      { "kind": "docs", "title": "Atlan — Documentation", "url": "https://docs.atlan.com/" },
+      { "kind": "docs", "title": "Alation — Documentation", "url": "https://docs.alation.com/" }
+    ]
+  },
+  "automated-data-observability-monte-carlo": {
+    "description": "Data observability platforms such as Monte Carlo monitor freshness, volume, schema and distribution metrics across pipelines and flag anomalies using historical baselines. Their value comes from routing incidents to the right owner with lineage context and reducing time spent on silent data downtime.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Monte Carlo — What is data observability?",
+        "url": "https://www.montecarlodata.com/blog-what-is-data-observability/"
+      }
+    ]
+  },
+  "data-quality-sla-monitoring": {
+    "description": "A data quality SLA states freshness, completeness and accuracy targets for a dataset, such as ready by 7 a.m. with under one percent nulls in key fields. Monitor with automated checks, publish status where consumers see it, and review breaches to fix the pipeline or adjust an unrealistic promise.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data quality",
+        "url": "https://en.wikipedia.org/wiki/Data_quality"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Service-level agreement",
+        "url": "https://en.wikipedia.org/wiki/Service-level_agreement"
+      }
+    ]
+  },
+  "security-operations": {
+    "description": "Data security and operations cover least-privilege access, single sign-on and provisioning, audit logging, secrets management and environment separation. Practically, define who can see raw versus masked data, review warehouse grants regularly, and alert on unusual export or query volume.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data security",
+        "url": "https://en.wikipedia.org/wiki/Data_security"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Access control",
+        "url": "https://en.wikipedia.org/wiki/Access_control"
+      }
+    ]
+  },
+  "row-level-security-rls-implementation": {
+    "description": "Implementing row-level security means attaching a predicate to tables or semantic models that compares a row's tenant, region or owner key with the querying user's identity. Dynamic mapping tables let roles scale beyond a few groups, and policies add query overhead, so test performance at real data volumes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Snowflake — Row access policies",
+        "url": "https://docs.snowflake.com/en/user-guide/security-row-intro"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Row security policies",
+        "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+      },
+      {
+        "kind": "docs",
+        "title": "BigQuery — Row-level security",
+        "url": "https://cloud.google.com/bigquery/docs/row-level-security-intro"
+      }
+    ]
+  },
+  "pii-masking-compliance-gdpr-ccpa-hipaa": {
+    "description": "PII handling starts with classifying fields and applying masking, hashing or tokenization where full values are unnecessary. Regimes such as GDPR, CCPA and HIPAA add purpose limitation, retention limits, consent and deletion requests, which are hard to honor in append-only or immutable storage unless you plan for them.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Personal data",
+        "url": "https://en.wikipedia.org/wiki/Personal_data"
+      },
+      {
+        "kind": "article",
+        "title": "GDPR.eu — General Data Protection Regulation",
+        "url": "https://gdpr-info.eu/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Health Insurance Portability and Accountability Act",
+        "url": "https://en.wikipedia.org/wiki/Health_Insurance_Portability_and_Accountability_Act"
+      }
+    ]
+  }
+}

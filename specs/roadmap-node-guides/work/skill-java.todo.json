@@ -1,0 +1,516 @@
+{
+  "roadmapId": "skill-java",
+  "roadmapTitle": "Java",
+  "nodes": [
+    {
+      "id": "learn-the-basics",
+      "title": "Learn the Basics",
+      "section": "Phase 1 — Learn the Basics"
+    },
+    {
+      "id": "visit-backend-roadmap",
+      "title": "Visit Backend Roadmap",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "basic-syntax",
+      "title": "Basic Syntax",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "lifecycle-of-a-program",
+      "title": "Lifecycle of a Program",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "data-types",
+      "title": "Data Types",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "variables-and-scopes",
+      "title": "Variables and Scopes",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "type-casting",
+      "title": "Type Casting",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "object-oriented-programming",
+      "title": "Object Oriented Programming",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "this-is-java-specific-roadmap-and-intentionally-skips-some-backend-topics",
+      "title": "This is Java specific roadmap and intentionally skips some backend topics.",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "strings-and-methods",
+      "title": "Strings and Methods",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "math-operations",
+      "title": "Math Operations",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "arrays",
+      "title": "Arrays",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "conditionals",
+      "title": "Conditionals",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "loops",
+      "title": "Loops",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "basics-of-oop",
+      "title": "Basics of OOP",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps",
+      "title": "Find the detailed version of this roadmap along with other similar roadmaps",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "classes-and-objects",
+      "title": "Classes and Objects",
+      "section": "Object Oriented Programming"
+    },
+    {
+      "id": "attributes-and-methods",
+      "title": "Attributes and Methods",
+      "section": "Object Oriented Programming"
+    },
+    {
+      "id": "access-specifiers",
+      "title": "Access Specifiers",
+      "section": "Object Oriented Programming"
+    },
+    {
+      "id": "object-lifecycle",
+      "title": "Object Lifecycle",
+      "section": "Object Oriented Programming"
+    },
+    {
+      "id": "static-keyword",
+      "title": "Static Keyword",
+      "section": "Object Oriented Programming"
+    },
+    {
+      "id": "method-chaining",
+      "title": "Method Chaining",
+      "section": "Object Oriented Programming"
+    },
+    {
+      "id": "more-about-oop",
+      "title": "More about OOP",
+      "section": "Object Oriented Programming"
+    },
+    {
+      "id": "abstraction",
+      "title": "Abstraction",
+      "section": "Object Oriented Programming"
+    },
+    {
+      "id": "inheritance",
+      "title": "Inheritance",
+      "section": "Object Oriented Programming"
+    },
+    {
+      "id": "encapsulation",
+      "title": "Encapsulation",
+      "section": "Object Oriented Programming"
+    },
+    {
+      "id": "interfaces",
+      "title": "Interfaces",
+      "section": "Object Oriented Programming"
+    },
+    {
+      "id": "exception-handling",
+      "title": "Exception Handling",
+      "section": "Object Oriented Programming"
+    },
+    {
+      "id": "final-keyword",
+      "title": "Final Keyword",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "enums",
+      "title": "Enums",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "record",
+      "title": "Record",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "nested-classes",
+      "title": "Nested Classes",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "initializer-block",
+      "title": "Initializer Block",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "method-overloading-overriding",
+      "title": "Method Overloading / Overriding",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "static-vs-dynamic-binding",
+      "title": "Static vs Dynamic Binding",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "lambda-expressions",
+      "title": "Lambda Expressions",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "packages",
+      "title": "Packages",
+      "section": "Lambda Expressions"
+    },
+    {
+      "id": "pass-by-value-pass-by-reference",
+      "title": "Pass by Value / Pass by Reference",
+      "section": "Lambda Expressions"
+    },
+    {
+      "id": "annotations",
+      "title": "Annotations",
+      "section": "Phase 1 — Learn the Basics"
+    },
+    {
+      "id": "collections",
+      "title": "Collections",
+      "section": "Annotations"
+    },
+    {
+      "id": "modules",
+      "title": "Modules",
+      "section": "Phase 1 — Learn the Basics"
+    },
+    {
+      "id": "volatile-keyword",
+      "title": "volatile keyword",
+      "section": "Modules"
+    },
+    {
+      "id": "array-vs-arraylist",
+      "title": "Array vs ArrayList",
+      "section": "Modules"
+    },
+    {
+      "id": "optionals",
+      "title": "Optionals",
+      "section": "Phase 2 — Optionals"
+    },
+    {
+      "id": "java-memory-model",
+      "title": "Java Memory Model",
+      "section": "Optionals"
+    },
+    {
+      "id": "set",
+      "title": "Set",
+      "section": "Optionals"
+    },
+    {
+      "id": "map",
+      "title": "Map",
+      "section": "Optionals"
+    },
+    {
+      "id": "cryptography",
+      "title": "Cryptography",
+      "section": "Phase 2 — Optionals"
+    },
+    {
+      "id": "virtual-threads",
+      "title": "Virtual Threads",
+      "section": "Cryptography"
+    },
+    {
+      "id": "threads",
+      "title": "Threads",
+      "section": "Cryptography"
+    },
+    {
+      "id": "queue",
+      "title": "Queue",
+      "section": "Cryptography"
+    },
+    {
+      "id": "dequeue",
+      "title": "Dequeue",
+      "section": "Cryptography"
+    },
+    {
+      "id": "stack",
+      "title": "Stack",
+      "section": "Cryptography"
+    },
+    {
+      "id": "iterator",
+      "title": "Iterator",
+      "section": "Cryptography"
+    },
+    {
+      "id": "dependency-injection",
+      "title": "Dependency Injection",
+      "section": "Phase 2 — Optionals"
+    },
+    {
+      "id": "generic-collections",
+      "title": "Generic Collections",
+      "section": "Dependency Injection"
+    },
+    {
+      "id": "i-o-operations",
+      "title": "I/O Operations",
+      "section": "Dependency Injection"
+    },
+    {
+      "id": "date-and-time",
+      "title": "Date and Time",
+      "section": "Phase 2 — Optionals"
+    },
+    {
+      "id": "networking",
+      "title": "Networking",
+      "section": "Phase 2 — Optionals"
+    },
+    {
+      "id": "regular-expressions",
+      "title": "Regular Expressions",
+      "section": "Phase 2 — Optionals"
+    },
+    {
+      "id": "high-order-functions",
+      "title": "High Order Functions",
+      "section": "Regular Expressions"
+    },
+    {
+      "id": "spring-boot-is-recommended",
+      "title": "Spring Boot is recommended",
+      "section": "Regular Expressions"
+    },
+    {
+      "id": "jdbc",
+      "title": "JDBC",
+      "section": "Regular Expressions"
+    },
+    {
+      "id": "v",
+      "title": "v",
+      "section": "Regular Expressions"
+    },
+    {
+      "id": "maven",
+      "title": "Maven",
+      "section": "I/O Operations"
+    },
+    {
+      "id": "ebean",
+      "title": "EBean",
+      "section": "I/O Operations"
+    },
+    {
+      "id": "spring-spring-boot",
+      "title": "Spring (Spring Boot)",
+      "section": "I/O Operations"
+    },
+    {
+      "id": "concurrency",
+      "title": "Concurrency",
+      "section": "Phase 3 — I/O Operations"
+    },
+    {
+      "id": "functional-interfaces",
+      "title": "Functional Interfaces",
+      "section": "Concurrency"
+    },
+    {
+      "id": "gradle",
+      "title": "Gradle",
+      "section": "Concurrency"
+    },
+    {
+      "id": "hibernate",
+      "title": "Hibernate",
+      "section": "Concurrency"
+    },
+    {
+      "id": "quarkus",
+      "title": "Quarkus",
+      "section": "Concurrency"
+    },
+    {
+      "id": "javalin",
+      "title": "Javalin",
+      "section": "Concurrency"
+    },
+    {
+      "id": "file-operations",
+      "title": "File Operations",
+      "section": "Phase 3 — I/O Operations"
+    },
+    {
+      "id": "database-access",
+      "title": "Database Access",
+      "section": "Phase 3 — I/O Operations"
+    },
+    {
+      "id": "functional-composition",
+      "title": "Functional Composition",
+      "section": "Database Access"
+    },
+    {
+      "id": "bazel",
+      "title": "Bazel",
+      "section": "Database Access"
+    },
+    {
+      "id": "stream-api",
+      "title": "Stream API",
+      "section": "Database Access"
+    },
+    {
+      "id": "functional-programming",
+      "title": "Functional Programming",
+      "section": "Database Access"
+    },
+    {
+      "id": "javadoc",
+      "title": "Javadoc",
+      "section": "Database Access"
+    },
+    {
+      "id": "junit",
+      "title": "JUnit",
+      "section": "Database Access"
+    },
+    {
+      "id": "rest-assured",
+      "title": "REST Assured",
+      "section": "Database Access"
+    },
+    {
+      "id": "cucumber-jvm",
+      "title": "Cucumber-JVM",
+      "section": "Database Access"
+    },
+    {
+      "id": "spring-data-jpa",
+      "title": "Spring Data JPA",
+      "section": "Database Access"
+    },
+    {
+      "id": "play-framework",
+      "title": "Play Framework",
+      "section": "Database Access"
+    },
+    {
+      "id": "logback",
+      "title": "Logback",
+      "section": "Database Access"
+    },
+    {
+      "id": "log4j2",
+      "title": "Log4j2",
+      "section": "Database Access"
+    },
+    {
+      "id": "logging-frameworks",
+      "title": "Logging Frameworks",
+      "section": "Database Access"
+    },
+    {
+      "id": "web-frameworks",
+      "title": "Web Frameworks",
+      "section": "Phase 3 — I/O Operations"
+    },
+    {
+      "id": "build-tools",
+      "title": "Build Tools",
+      "section": "Web Frameworks"
+    },
+    {
+      "id": "documentation",
+      "title": "Documentation",
+      "section": "Phase 3 — I/O Operations"
+    },
+    {
+      "id": "testng",
+      "title": "TestNG",
+      "section": "Documentation"
+    },
+    {
+      "id": "jmeter",
+      "title": "JMeter",
+      "section": "Documentation"
+    },
+    {
+      "id": "behavior-testing",
+      "title": "Behavior Testing",
+      "section": "Documentation"
+    },
+    {
+      "id": "mocking-mockito",
+      "title": "Mocking > Mockito",
+      "section": "Documentation"
+    },
+    {
+      "id": "unit-testing",
+      "title": "Unit Testing",
+      "section": "Documentation"
+    },
+    {
+      "id": "integration-testing",
+      "title": "Integration Testing",
+      "section": "Documentation"
+    },
+    {
+      "id": "slf4j",
+      "title": "SLF4J",
+      "section": "Documentation"
+    },
+    {
+      "id": "tinylog",
+      "title": "TinyLog",
+      "section": "Documentation"
+    },
+    {
+      "id": "testing",
+      "title": "Testing",
+      "section": "Documentation"
+    },
+    {
+      "id": "backend-roadmap",
+      "title": "Backend Roadmap",
+      "section": "Testing"
+    },
+    {
+      "id": "visit-backend-path-and-see-what-you-missed",
+      "title": "Visit Backend path and see what you missed",
+      "section": "Testing"
+    }
+  ]
+}

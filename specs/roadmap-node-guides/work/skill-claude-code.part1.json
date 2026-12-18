@@ -1,0 +1,677 @@
+{
+  "introduction": {
+    "description": "Claude Code is Anthropic's agentic coding harness that runs directly alongside your local repository to read files, edit code, run shell commands, and verify changes. Unlike chat-only assistants, it executes multi-step engineering workflows in an interactive or scripted loop grounded in your live codebase.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Overview - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/overview"
+      },
+      {
+        "kind": "official",
+        "title": "How Claude Code works - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/how-claude-code-works"
+      }
+    ]
+  },
+  "interface-options": {
+    "description": "You can run Claude Code across multiple surfaces—including the terminal CLI, the Claude Desktop app, IDE extensions for VS Code and JetBrains, web sessions, and CI pipelines. Each interface shares the same underlying agentic loop, CLAUDE.md instructions, and tool permissions while adapting to different editing habits.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Overview - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/overview"
+      }
+    ]
+  },
+  "claude-cli": {
+    "description": "The Claude Code CLI runs directly in your terminal, composing naturally with Unix pipes, git workflows, and local build tools. Launching claude inside a project directory binds the session to that workspace so you can inspect diffs, approve commands, and run headless scripts without leaving the shell.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CLI reference - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/cli-reference"
+      }
+    ]
+  },
+  "desktop-app": {
+    "description": "The Claude Desktop app provides a graphical workspace for managing Claude Code sessions, visual diffs, scheduled tasks, and connected plugins alongside standard chat. Passing --desktop from the terminal hands off a session into the native app when you prefer visual review over terminal panes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Overview - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/overview"
+      }
+    ]
+  },
+  "editor-extensions": {
+    "description": "IDE extensions integrate Claude Code directly into VS Code and JetBrains editors, surfacing inline diff previews, active file selection context, and diagnostic errors from the language server. Settings like autoConnectIde let an external terminal session attach automatically to your running editor window.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "All settings - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/settings-reference"
+      }
+    ]
+  },
+  "mobile-channels": {
+    "description": "Remote Control and cloud sessions let you monitor, approve, or steer Claude Code tasks from the web or mobile apps when you step away from your workstation. Push notifications and remote session links bridge local or cloud execution with lightweight mobile check-ins.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How Claude Code works - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/how-claude-code-works"
+      }
+    ]
+  },
+  "community-tools": {
+    "description": "A growing ecosystem of community-built MCP servers, plugins, statusline scripts, and Agent SDK wrappers extends Claude Code into specialized workflows. Always inspect third-party manifests, hook scripts, and MCP server code before enabling them, since community packages run with local tool privileges.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Model Context Protocol Servers Repository",
+        "url": "https://github.com/modelcontextprotocol/servers"
+      }
+    ]
+  },
+  "core-concepts": {
+    "description": "Understanding how reasoning models, tool execution, context windows, and session persistence fit together helps you steer Claude Code predictably. Rather than treating the assistant as a black box, you can diagnose slow turns, context bloat, and permission prompts by mapping them to these core primitives.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How Claude Code works - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/how-claude-code-works"
+      }
+    ]
+  },
+  "what-is-vibe-coding": {
+    "description": "Vibe coding describes rapid, intent-driven software creation where you steer an AI coding assistant through natural language prompts and accept generated code iteratively rather than authoring every line manually. While effective for prototypes and throwaway scripts, production systems still require tests, diff review, and architectural guardrails.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Claude Code: Best practices for agentic coding",
+        "url": "https://www.anthropic.com/engineering/claude-code-best-practices"
+      }
+    ]
+  },
+  "what-is-a-coding-agent": {
+    "description": "A coding agent pairs a language model with executable tools—file search, code editing, shell commands, and test runners—so it can plan, act on a repository, and iterate on compiler or test feedback autonomously. Unlike single-turn autocomplete, a coding agent maintains state across multiple tool invocations until a goal is verified.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Building effective agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "what-is-agentic-loop": {
+    "description": "Claude Code's agentic loop cycles through gathering codebase context, taking action via file edits or shell commands, and verifying outcomes against tests or linter output. Each tool result feeds back into the model's context window to inform the next decision until the task completes or requires user input.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How Claude Code works - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/how-claude-code-works"
+      }
+    ]
+  },
+  "setting-up-claude": {
+    "description": "Setting up Claude Code involves installing the CLI or desktop/IDE surface, authenticating via a Claude subscription or Anthropic API key, and verifying environment health inside your project root. Running /init in a repository scaffolds a starter CLAUDE.md with discovered build and test commands.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Overview - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/overview"
+      }
+    ]
+  },
+  "ways-to-use-claude": {
+    "description": "Teams adopt Claude Code across interactive terminal pairing, background multi-branch delegation, IDE-assisted refactoring, and automated CI/CD checks. Choosing the right entry point depends on whether you need tight human-in-the-loop review or unattended batch automation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "How Anthropic teams use Claude Code",
+        "url": "https://www.anthropic.com/news/how-anthropic-teams-use-claude-code"
+      }
+    ]
+  },
+  "application-scope": {
+    "description": "Claude Code handles greenfield prototyping, legacy codebase onboarding, cross-file refactoring, test generation, dependency upgrades, and incident debugging. Its effectiveness scales with how clearly you expose verifiable feedback loops—such as unit tests, type checkers, and build scripts—in the working directory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Common workflows - Claude Code Docs",
+        "url": "https://docs.claude.com/en/docs/claude-code/common-workflows"
+      }
+    ]
+  },
+  "common-usecases": {
+    "description": "Everyday Claude Code workflows include tracing stack traces to root causes, writing unit and integration tests for uncovered modules, resolving git merge conflicts, and automating PR reviews. Starting with well-scoped tasks that have deterministic pass/fail criteria yields the most reliable results.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Common workflows - Claude Code Docs",
+        "url": "https://docs.claude.com/en/docs/claude-code/common-workflows"
+      }
+    ]
+  },
+  "billing-access": {
+    "description": "Claude Code supports two primary billing paths: bundled usage through a claude.ai subscription (Pro, Max, Team, Enterprise) or pay-as-you-go token billing via the Anthropic Console API, Amazon Bedrock, or Google Cloud Vertex AI. Enterprise plans add pooled spend limits, SSO, and audit controls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Plans & pricing | Claude by Anthropic",
+        "url": "https://claude.com/pricing"
+      }
+    ]
+  },
+  "subscription": {
+    "description": "Authenticating Claude Code with a Claude Pro, Max, or Team subscription draws from rolling five-hour and weekly usage allowances rather than per-token API invoices. Higher tiers expand weekly capacity and include monthly API credits, making subscriptions predictable for interactive daily coding.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Plans & pricing | Claude by Anthropic",
+        "url": "https://claude.com/pricing"
+      }
+    ]
+  },
+  "api-usage": {
+    "description": "Running Claude Code with an Anthropic Console API key (or cloud provider credentials) bills directly per input, output, and cache token consumed. API billing is required for bare headless CI runs without a claude.ai login and lets engineering teams track exact per-repository spend via usage dashboards.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pricing - Anthropic Docs",
+        "url": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+      }
+    ]
+  },
+  "understand-the-basics": {
+    "description": "Mastering Claude Code's core terminal controls, input prefixes, and architectural primitives turns slow back-and-forth prompting into fluid keyboard-driven sessions. Knowing when to reach for a shortcut, a slash command, a skill, or a hook prevents context clutter and wasted turns.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Interactive mode - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/interactive-mode"
+      }
+    ]
+  },
+  "shortcuts-prefixes": {
+    "description": "Interactive mode binds familiar readline and terminal shortcuts alongside special leading prefixes—/, !, @, and \\—to control execution, reference files, and run shell commands inline. Learning these bindings lets you interrupt runaway loops, search prompt history, and switch permission modes without breaking flow.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Interactive mode - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/interactive-mode"
+      }
+    ]
+  },
+  "ctrl-c": {
+    "description": "Pressing Ctrl+C interrupts an active model response or running tool call immediately. When the prompt is idle, the first press clears your current input buffer and a second press exits the Claude Code session cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Interactive mode - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/interactive-mode"
+      }
+    ]
+  },
+  "ctrl-r": {
+    "description": "Pressing Ctrl+R opens interactive reverse history search across your previous prompts in the current directory. Typing any substring filters past instructions so you can recall, edit, and resubmit complex debugging or refactoring prompts without retyping them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Interactive mode - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/interactive-mode"
+      }
+    ]
+  },
+  "esc": {
+    "description": "Pressing Esc mid-turn halts Claude's current response or tool call while preserving all completed work in the conversation so you can redirect the next step. Outside an active turn, Esc dismisses open permission dialogs, menus, or selected footer panels.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Interactive mode - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/interactive-mode"
+      }
+    ]
+  },
+  "esc-esc": {
+    "description": "Double-tapping Esc opens the rewind picker, allowing you to jump back to an earlier message in the session and restore conversation state or file checkpoints. Use it when an exploratory approach veers off track and you want to branch cleanly from a prior turn.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Claude Code Interactive Mode: Complete Reference",
+        "url": "https://claudefa.st/blog/guide/mechanics/interactive-mode"
+      }
+    ]
+  },
+  "shift-tab": {
+    "description": "Pressing Shift+Tab cycles through permission modes—such as manual approval, auto-accept edits, and plan mode—directly from the terminal prompt. This lets you stay in read-only planning while exploring a codebase and switch to edit approval once the implementation strategy is agreed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Choose a permission mode - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/permission-modes"
+      }
+    ]
+  },
+  "slash-commands": {
+    "description": "Typing a leading / triggers built-in session commands like /compact, /clear, /model, /permissions, and /doctor, as well as custom project skills and plugin commands. Autocomplete filters matching commands as you type so you can inspect or adjust session state without spending model turns.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Claude Code Interactive Mode: Complete Reference",
+        "url": "https://claudefa.st/blog/guide/mechanics/interactive-mode"
+      }
+    ]
+  },
+  "exclamation-prefix": {
+    "description": "Prefixing a prompt with ! executes the following command directly in your local shell and injects its stdout and stderr into the conversation context without invoking the model first. This is faster and cheaper than asking Claude to run git status, pytest, or ls on your behalf.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Interactive mode - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/interactive-mode"
+      }
+    ]
+  },
+  "backslash-prefix": {
+    "description": "Ending a line with a backslash \\ followed by Enter inserts a literal newline in the terminal input instead of submitting the prompt. This works reliably across terminals where Shift+Enter or Option+Enter is intercepted, letting you draft structured multi-line instructions inline.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Claude Code Interactive Mode: Complete Reference",
+        "url": "https://claudefa.st/blog/guide/mechanics/interactive-mode"
+      }
+    ]
+  },
+  "at-prefix": {
+    "description": "Typing @ followed by a path fuzzy-searches repository files and directories so you can pin exact sources directly into your prompt context. Attaching files with @ saves Claude exploratory grep and glob turns when you already know which module needs attention.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Common workflows - Claude Code Docs",
+        "url": "https://docs.claude.com/en/docs/claude-code/common-workflows"
+      }
+    ]
+  },
+  "understand-the-differences": {
+    "description": "Claude Code separates persistent instructions (CLAUDE.md), on-demand workflows (skills), deterministic lifecycle triggers (hooks), external tool connectors (MCP), isolated workers (subagents), and bundled distributions (plugins). Picking the right primitive avoids bloating every turn's context window with rules or tools only needed occasionally.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Best practices - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      }
+    ]
+  },
+  "claude-md": {
+    "description": "CLAUDE.md is a Markdown instruction file loaded automatically at session start to give Claude persistent project conventions, build commands, and architectural boundaries. Because it is treated as prompt context rather than hard enforcement, concise, specific directives outperform lengthy prose.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How Claude remembers your project - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/memory"
+      }
+    ]
+  },
+  "skills": {
+    "description": "Skills package repeatable, task-specific instructions and supporting scripts into reusable slash-invocable or auto-triggered modules. Unlike CLAUDE.md files that load every session, a skill's full body enters context only when invoked or matched to a prompt, keeping baseline token usage low.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Skills - Claude Code Docs",
+        "url": "https://docs.claude.com/en/docs/claude-code/skills"
+      },
+      {
+        "kind": "official",
+        "title": "Agent Skills Overview - Claude Docs",
+        "url": "https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview"
+      }
+    ]
+  },
+  "context": {
+    "description": "Context encompasses everything currently in the model's active window: system prompts, loaded CLAUDE.md files, MCP tool schemas, conversation turns, file reads, and command outputs. As context fills up, latency rises and recall degrades, making deliberate scoping and compaction critical in long sessions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Context windows - Anthropic Docs",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+      },
+      {
+        "kind": "article",
+        "title": "Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+      }
+    ]
+  },
+  "modes": {
+    "description": "Permission and interaction modes govern how autonomously Claude Code can inspect files, edit code, and execute shell commands during a session. Switching between plan mode, manual approval, accept-edits, and auto mode balances review rigor against iteration speed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Choose a permission mode - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/permission-modes"
+      }
+    ]
+  },
+  "models": {
+    "description": "Claude Code lets you select among Anthropic model families—such as Opus, Sonnet, and Haiku—using aliases or explicit model identifiers. Matching model capability to task difficulty lets you reserve deep reasoning models for architecture and debugging while keeping routine edits fast and economical.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Models overview - Anthropic Docs",
+        "url": "https://docs.anthropic.com/en/docs/about-claude/models/overview"
+      },
+      {
+        "kind": "official",
+        "title": "Model configuration - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/model-config"
+      }
+    ]
+  },
+  "tools": {
+    "description": "Built-in tools give Claude Code its agency: reading and editing files, searching with glob and grep, running Bash commands, fetching web content, and spawning subagents. Every tool invocation returns structured output into the agentic loop and passes through your configured permission rules and hooks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tool use overview - Claude Docs",
+        "url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"
+      }
+    ]
+  },
+  "mcp": {
+    "description": "The Model Context Protocol (MCP) is an open standard that connects Claude Code to external tools, databases, issue trackers, and APIs through local stdio or remote HTTP/SSE servers. Once connected, MCP servers expose tools and resources that Claude invokes alongside its built-in file and shell capabilities.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Connect Claude Code to tools via MCP",
+        "url": "https://code.claude.com/docs/en/mcp"
+      },
+      {
+        "kind": "official",
+        "title": "MCP Architecture Concepts",
+        "url": "https://modelcontextprotocol.io/docs/concepts/architecture"
+      }
+    ]
+  },
+  "plugins": {
+    "description": "Plugins bundle skills, subagents, hooks, and MCP server configurations into a versioned directory with a .claude-plugin/plugin.json manifest for one-command installation. Teams install plugins from Anthropic's or custom marketplaces across user, project, or local scopes via /plugin.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Plugins overview - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/plugins/overview"
+      }
+    ]
+  },
+  "hooks": {
+    "description": "Hooks execute deterministic shell commands or HTTP callbacks at lifecycle events such as PreToolUse, PostToolUse, UserPromptSubmit, and Stop. Unlike CLAUDE.md guidelines that the model might overlook, hooks enforce formatting, secret scanning, or command blocking programmatically every time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hooks reference - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/hooks"
+      }
+    ]
+  },
+  "subagents": {
+    "description": "Subagents are delegated Claude Code workers that run in their own isolated context window with custom prompts, model choices, and tool restrictions. Delegating noisy codebase searches, log analysis, or test runs to a subagent returns a concise summary without polluting your main conversation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Subagents - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/sub-agents"
+      }
+    ]
+  },
+  "using-claude-code": {
+    "description": "Effective day-to-day usage combines CLI launch flags for resuming or scripting sessions with deliberate model selection for the task at hand. Knowing the exact flags for print mode, session continuation, and multi-directory access streamlines both interactive and automated workflows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CLI reference - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/cli-reference"
+      }
+    ]
+  },
+  "claude-commands": {
+    "description": "The claude binary accepts positional prompts, session-resumption flags (-c, -r), non-interactive print mode (-p), workspace flags (--add-dir, --worktree), and subcommands like claude mcp or claude plugin. Combining these flags lets you launch tailored interactive sessions or wire Claude directly into shell scripts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CLI reference - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/cli-reference"
+      }
+    ]
+  },
+  "claude": {
+    "description": "Running claude with no arguments opens a fresh interactive REPL bound to the current working directory, loading applicable settings, CLAUDE.md files, and MCP servers. Each interactive session records its transcript locally under ~/.claude/projects/ so you can resume or rewind later.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CLI reference - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/cli-reference"
+      }
+    ]
+  },
+  "claude-r": {
+    "description": "Launching claude -r (or --resume) opens an interactive picker of past sessions—or jumps directly to a specific session ID or name when supplied as an argument. Resuming reloads prior conversation history and context so you can pick up multi-day features without re-explaining background.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CLI reference - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/cli-reference"
+      }
+    ]
+  },
+  "claude-query": {
+    "description": "Passing a quoted prompt string directly to claude (for example, claude \"explain the auth middleware\") starts an interactive session pre-seeded with that initial task. This saves a step when launching from a shell while still letting you follow up interactively after the first response.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Overview - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/overview"
+      }
+    ]
+  },
+  "claude-p": {
+    "description": "Running claude -p (or --print) executes a prompt non-interactively, writes the final output to stdout, and exits—ideal for piping logs, running git hooks, or automating CI jobs. Pair -p with --output-format json or stream-json and --allowedTools to parse responses cleanly in scripts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Run Claude Code programmatically - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/headless"
+      }
+    ]
+  },
+  "claude-c": {
+    "description": "Running claude -c (or --continue) immediately resumes the most recent session in the current directory without opening a picker. Combining claude -c -p \"...\" lets automated scripts append a follow-up check to the latest conversation non-interactively.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CLI reference - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/cli-reference"
+      }
+    ]
+  },
+  "claude-add-dir": {
+    "description": "The --add-dir flag (and in-session /add-dir command) grants Claude Code read and edit access to additional directories outside the current working root. This is essential for monorepos, shared library repositories, or paired frontend and backend workspaces that live in sibling folders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Run Claude Code programmatically - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/headless"
+      }
+    ]
+  },
+  "when-to-use-what-model": {
+    "description": "Choosing between Opus, Sonnet, and Haiku balances reasoning depth, response latency, and token cost across different engineering phases. Many developers plan complex architecture with Opus, implement day-to-day features with Sonnet, and offload high-volume classification or boilerplate to Haiku.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Models overview - Anthropic Docs",
+        "url": "https://docs.anthropic.com/en/docs/about-claude/models/overview"
+      }
+    ]
+  },
+  "sonnet": {
+    "description": "Claude Sonnet is the default workhorse model for most coding tasks, balancing strong multi-file code generation and tool use with low latency and moderate token cost. It excels at feature implementation, test writing, refactoring, and interactive debugging where quick feedback loops matter.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Models overview - Anthropic Docs",
+        "url": "https://docs.anthropic.com/en/docs/about-claude/models/overview"
+      }
+    ]
+  },
+  "opus": {
+    "description": "Claude Opus is Anthropic's flagship high-capability reasoning model designed for deep architectural design, intricate multi-service debugging, and subtle security or concurrency audits. Because it costs more and responds more slowly than Sonnet, reserve it for high-leverage planning and hard root-cause investigations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Models overview - Anthropic Docs",
+        "url": "https://docs.anthropic.com/en/docs/about-claude/models/overview"
+      }
+    ]
+  },
+  "haiku": {
+    "description": "Claude Haiku is the fastest, lowest-cost Claude model, suited for lightweight subagents, quick codebase summaries, log filtering, and repetitive syntactic edits. Delegating read-only exploration or high-frequency hook evaluations to Haiku cuts latency and preserves budget for heavier reasoning turns.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Models overview - Anthropic Docs",
+        "url": "https://docs.anthropic.com/en/docs/about-claude/models/overview"
+      }
+    ]
+  },
+  "claude-workflow": {
+    "description": "A disciplined Claude Code workflow follows a repeatable rhythm: explore the codebase in read-only or plan mode, agree on an explicit implementation plan, execute edits with automated test verification, and reset or compact context before starting the next unrelated task.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Claude Code: Best practices for agentic coding",
+        "url": "https://www.anthropic.com/engineering/claude-code-best-practices"
+      }
+    ]
+  },
+  "session-commands": {
+    "description": "Built-in slash commands let you inspect session diagnostics, monitor token spend, manage context compaction, export transcripts, and control execution modes without leaving the prompt. Learning the core session commands keeps long-running sessions predictable and easy to troubleshoot.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Best practices - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      }
+    ]
+  },
+  "help": {
+    "description": "Running /help displays an interactive reference of available slash commands, keyboard shortcuts, and loaded custom skills in your current session. It is the quickest way to verify whether a newly added project skill or plugin command was discovered properly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Claude Code Interactive Mode: Complete Reference",
+        "url": "https://claudefa.st/blog/guide/mechanics/interactive-mode"
+      }
+    ]
+  },
+  "usage": {
+    "description": "Checking session usage surfaces how much of your rolling subscription quota or token budget has been consumed, broken down by recent activity. Monitoring usage regularly prevents unexpected rate-limit pauses during critical debugging or release windows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Plans & pricing | Claude by Anthropic",
+        "url": "https://claude.com/pricing"
+      }
+    ]
+  },
+  "clear": {
+    "description": "Running /clear wipes the current conversation history and starts a fresh context window while keeping Claude Code open in your working directory. Clearing between unrelated tasks eliminates stale file reads and prevents old assumptions from skewing new work.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Best practices - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      }
+    ]
+  },
+  "cost": {
+    "description": "Running /cost reports cumulative token counts, prompt cache hits, and estimated API dollar spend for the active session. Tracking /cost helps you spot runaway tool loops, oversized file reads, or chatty MCP servers before they inflate your bill.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pricing - Anthropic Docs",
+        "url": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+      }
+    ]
+  },
+  "exit": {
+    "description": "Running /exit (or pressing Ctrl+D twice) terminates the current Claude Code session cleanly, flushing the local JSONL transcript and shutting down attached stdio MCP server processes gracefully. Because sessions are saved locally, you can reopen them later with claude -c or claude -r.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Interactive mode - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/interactive-mode"
+      }
+    ]
+  },
+  "export": {
+    "description": "Running /export saves the current conversation transcript to a readable file or copies it to your clipboard for sharing in pull requests, architecture decision records, or postmortems. Exporting preserves the exact sequence of prompts, diffs, and verification steps for team review.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Claude Code Interactive Mode: Complete Reference",
+        "url": "https://claudefa.st/blog/guide/mechanics/interactive-mode"
+      }
+    ]
+  },
+  "status": {
+    "description": "Running /status opens a diagnostic overview showing the active model, account authentication, working directory, connected MCP servers, and which settings files loaded in precedence order. Check /status whenever a configuration key or permission rule does not behave as expected.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Settings files and precedence - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/settings"
+      }
+    ]
+  },
+  "rewind": {
+    "description": "Running /rewind (or pressing Esc twice) rolls the session back to an earlier turn and can revert file snapshots created by Claude's edits. Rewinding lets you recover cleanly from a dead-end refactor without manually untangling partial edits or carrying failed attempts in context.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How Claude Code works - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/how-claude-code-works"
+      }
+    ]
+  },
+  "plan": {
+    "description": "Running /plan switches the session into read-only planning mode so Claude inspects files, maps dependencies, and drafts a concrete step-by-step implementation proposal before modifying code. Approving the plan then transitions smoothly into execution with either auto or manual edit review.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Choose a permission mode - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/permission-modes"
+      }
+    ]
+  },
+  "doctor": {
+    "description": "Running /doctor audits your local Claude Code installation, checking binary version, authentication state, settings JSON validity, shell environment, and MCP connectivity. Use it as the first diagnostic step after upgrades or when hooks, IDE links, or permissions fail unexpectedly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Settings files and precedence - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/settings"
+      }
+    ]
+  },
+  "session-execution": {
+    "description": "Controlling session execution means deciding which tools run automatically, when Claude must pause for human review, and how long-running tasks are backgrounded or isolated. Combining permission modes, task lists, and explicit checkpoints keeps autonomous edits aligned with your intent.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Choose a permission mode - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/permission-modes"
+      }
+    ]
+  }
+}

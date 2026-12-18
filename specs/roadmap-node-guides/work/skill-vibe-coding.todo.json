@@ -1,0 +1,326 @@
+{
+  "roadmapId": "skill-vibe-coding",
+  "roadmapTitle": "Vibe Coding",
+  "nodes": [
+    {
+      "id": "what-is-vibe-coding",
+      "title": "What is vibe coding?",
+      "section": "Mindset & Tooling"
+    },
+    {
+      "id": "the-vibe-coder-mindset",
+      "title": "The vibe coder mindset",
+      "section": "Mindset & Tooling"
+    },
+    {
+      "id": "ai-assisted-coding-tools",
+      "title": "AI Assisted Coding Tools",
+      "section": "The vibe coder mindset"
+    },
+    {
+      "id": "claude-code",
+      "title": "Claude Code",
+      "section": "The vibe coder mindset"
+    },
+    {
+      "id": "cursor",
+      "title": "Cursor",
+      "section": "The vibe coder mindset"
+    },
+    {
+      "id": "devin",
+      "title": "Devin",
+      "section": "The vibe coder mindset"
+    },
+    {
+      "id": "gemini",
+      "title": "Gemini",
+      "section": "The vibe coder mindset"
+    },
+    {
+      "id": "copilot",
+      "title": "Copilot",
+      "section": "The vibe coder mindset"
+    },
+    {
+      "id": "codex",
+      "title": "Codex",
+      "section": "The vibe coder mindset"
+    },
+    {
+      "id": "frontend-focused",
+      "title": "Frontend-Focused",
+      "section": "The vibe coder mindset"
+    },
+    {
+      "id": "v0",
+      "title": "v0",
+      "section": "The vibe coder mindset"
+    },
+    {
+      "id": "lovable",
+      "title": "Lovable",
+      "section": "The vibe coder mindset"
+    },
+    {
+      "id": "plan-before-you-code",
+      "title": "Plan before you Code",
+      "section": "Mindset & Tooling"
+    },
+    {
+      "id": "ai-tools-can-help-with-planning",
+      "title": "AI Tools can Help with Planning",
+      "section": "Plan before you Code"
+    },
+    {
+      "id": "plan-what-you-need-to-develop-mvp-different-phases",
+      "title": "Plan what you need to develop (MVP, Different Phases)",
+      "section": "Plan before you Code"
+    },
+    {
+      "id": "work-step-by-step-rather-than-trying-to-build-everything-at-once",
+      "title": "Work step by step rather than trying to build everything at once",
+      "section": "Plan before you Code"
+    },
+    {
+      "id": "illustrate-ai-with-examples-mockups-code-samples-images",
+      "title": "Illustrate AI with examples (mockups, code samples, images)",
+      "section": "Plan before you Code"
+    },
+    {
+      "id": "tech-stack-and-coding",
+      "title": "Tech Stack and Coding",
+      "section": "Mindset & Tooling"
+    },
+    {
+      "id": "establishing-standards-early",
+      "title": "Establishing Standards Early",
+      "section": "Tech Stack and Coding"
+    },
+    {
+      "id": "pick-a-popular-tech-stack-rather-than-new-niche-ones",
+      "title": "Pick a popular tech stack rather than new/niche ones",
+      "section": "Tech Stack and Coding"
+    },
+    {
+      "id": "if-you-have-style-coding-preferences-document-them-for-ai",
+      "title": "If you have style/coding preferences, document them for AI",
+      "section": "Tech Stack and Coding"
+    },
+    {
+      "id": "ask-ai-to-keep-the-code-modular-and-aim-for-smaller-files",
+      "title": "Ask AI to keep the code modular and aim for smaller files",
+      "section": "Tech Stack and Coding"
+    },
+    {
+      "id": "refactoring-sessions",
+      "title": "Refactoring Sessions",
+      "section": "Tech Stack and Coding"
+    },
+    {
+      "id": "regularly-ask-ai-to-review-and-refactor-the-codebase",
+      "title": "Regularly ask AI to review and refactor the codebase",
+      "section": "Tech Stack and Coding"
+    },
+    {
+      "id": "prompting-best-practices",
+      "title": "Prompting Best Practices",
+      "section": "Prompting & Context Engineering"
+    },
+    {
+      "id": "be-specific-about-what-you-want-rather-than-high-level-instructions",
+      "title": "Be specific about what you want, rather than high-level instructions",
+      "section": "Prompting Best Practices"
+    },
+    {
+      "id": "ask-for-one-task-at-a-time-rather-than-five-different-items",
+      "title": "Ask for one task at a time rather than five different items",
+      "section": "Prompting Best Practices"
+    },
+    {
+      "id": "tell-ai-what-not-to-do-based-on-previous-mistakes",
+      "title": "Tell AI what NOT to do based on previous mistakes",
+      "section": "Prompting Best Practices"
+    },
+    {
+      "id": "give-ai-mockups-reference-files-and-materials",
+      "title": "Give AI mockups, reference files and materials",
+      "section": "Prompting Best Practices"
+    },
+    {
+      "id": "use-act-as-framing-when-helpful-e-g-ux-researcher",
+      "title": "Use \"act as\" framing when helpful (e.g. UX researcher)",
+      "section": "Prompting Best Practices"
+    },
+    {
+      "id": "use-skills-and-custom-instructions-created-by-others",
+      "title": "Use skills and custom instructions created by others",
+      "section": "Prompting Best Practices"
+    },
+    {
+      "id": "explicitly-tell-ai-to-think-or-brainstorm-before-complex-problems",
+      "title": "Explicitly tell AI to 'think' or 'brainstorm' before complex problems",
+      "section": "Prompting Best Practices"
+    },
+    {
+      "id": "context-retention",
+      "title": "Context Retention",
+      "section": "Prompting Best Practices"
+    },
+    {
+      "id": "regularly-update-your-context-document-e-g-claude-md",
+      "title": "Regularly update your context document (e.g. CLAUDE.md)",
+      "section": "Prompting Best Practices"
+    },
+    {
+      "id": "keep-context-document-up-to-date",
+      "title": "Keep Context Document Up to Date",
+      "section": "Prompting Best Practices"
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "section": "Prompting & Context Engineering"
+    },
+    {
+      "id": "clear-context-regularly",
+      "title": "Clear Context Regularly",
+      "section": "Context"
+    },
+    {
+      "id": "if-ai-fails-after-3-prompts-stop-and-start-a-fresh-chat",
+      "title": "If AI fails after 3 prompts, stop and start a fresh chat",
+      "section": "Context"
+    },
+    {
+      "id": "leverage-long-context-windows-when-available-and-necessary",
+      "title": "Leverage long context windows when available and necessary",
+      "section": "Context"
+    },
+    {
+      "id": "for-unrelated-tasks-proactively-clean-and-start-new-sessions",
+      "title": "For unrelated tasks, proactively clean and start new sessions",
+      "section": "Context"
+    },
+    {
+      "id": "ask-ai-to-use-subagents-if-possible",
+      "title": "Ask AI to use subagents, if possible",
+      "section": "Context"
+    },
+    {
+      "id": "debugging",
+      "title": "Debugging",
+      "section": "Debugging, Version Control & Security"
+    },
+    {
+      "id": "let-ai-debug-but-understand-the-root-cause",
+      "title": "Let AI Debug, But Understand the Root Cause",
+      "section": "Debugging"
+    },
+    {
+      "id": "if-errors-persist-ask-ai-to-create-a-list-of-possible-causes",
+      "title": "If errors persist, ask AI to create a list of possible causes",
+      "section": "Debugging"
+    },
+    {
+      "id": "prompt-error-messages-directly-and-let-ai-diagnose",
+      "title": "Prompt error messages directly and let AI diagnose",
+      "section": "Debugging"
+    },
+    {
+      "id": "tell-ai-to-add-temporary-logs-to-locate-the-bug-faster",
+      "title": "Tell AI to add temporary logs to locate the bug faster",
+      "section": "Debugging"
+    },
+    {
+      "id": "install-and-ask-ai-to-use-mcp-e-g-playwright-for-browser",
+      "title": "Install and ask AI to use MCP (e.g. Playwright for browser)",
+      "section": "Debugging"
+    },
+    {
+      "id": "master-version-control",
+      "title": "Master Version Control",
+      "section": "Debugging, Version Control & Security"
+    },
+    {
+      "id": "commit-often-with-clear-messages",
+      "title": "Commit Often, With Clear Messages",
+      "section": "Master Version Control"
+    },
+    {
+      "id": "start-each-new-feature-with-a-clean-git-slate",
+      "title": "Start each new feature with a clean Git slate",
+      "section": "Master Version Control"
+    },
+    {
+      "id": "use-git-commit-regularly-after-every-successful-ai-task",
+      "title": "Use git commit regularly after every successful AI task",
+      "section": "Master Version Control"
+    },
+    {
+      "id": "if-you-need-to-revert-use-git-rather-than-ai-native-revert",
+      "title": "If you need to revert, use Git rather than AI native revert",
+      "section": "Master Version Control"
+    },
+    {
+      "id": "ask-ai-to-handle-your-git-and-github-cli-tasks",
+      "title": "Ask AI to handle your Git and GitHub CLI tasks",
+      "section": "Master Version Control"
+    },
+    {
+      "id": "testing",
+      "title": "Testing",
+      "section": "Debugging, Version Control & Security"
+    },
+    {
+      "id": "force-ai-to-test-by-default",
+      "title": "Force AI To Test by Default",
+      "section": "Testing"
+    },
+    {
+      "id": "consider-test-driven-development-tdd-with-ai",
+      "title": "Consider Test-Driven Development (TDD) with AI",
+      "section": "Testing"
+    },
+    {
+      "id": "ask-ai-to-write-tests-e2e-tests-help-build-stable-products",
+      "title": "Ask AI to write tests (E2E tests help build stable products)",
+      "section": "Testing"
+    },
+    {
+      "id": "when-finding-a-bug-ask-ai-to-write-a-breaking-test-first",
+      "title": "When finding a bug, ask AI to write a breaking test first",
+      "section": "Testing"
+    },
+    {
+      "id": "once-tests-pass-refactor-regularly-with-confidence",
+      "title": "Once tests pass, refactor regularly with confidence",
+      "section": "Testing"
+    },
+    {
+      "id": "security-best-practices",
+      "title": "Security Best Practices",
+      "section": "Debugging, Version Control & Security"
+    },
+    {
+      "id": "never-hardcode-your-secrets",
+      "title": "Never Hardcode Your Secrets",
+      "section": "Security Best Practices"
+    },
+    {
+      "id": "never-hardcode-secrets-or-credentials-use-env-variables",
+      "title": "Never hardcode secrets or credentials; use env variables",
+      "section": "Security Best Practices"
+    },
+    {
+      "id": "explicitly-ask-ai-to-perform-a-security-audit-of-the-application",
+      "title": "Explicitly ask AI to perform a security audit of the application",
+      "section": "Security Best Practices"
+    },
+    {
+      "id": "implement-spec-driven-development-sdd",
+      "title": "Implement Spec-Driven Development (SDD)",
+      "section": "Security Best Practices"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "roadmapId": "devops",
+  "roadmapTitle": "DevOps",
+  "nodes": [
+    {
+      "id": "python",
+      "title": "Python",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "rust",
+      "title": "Rust",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "node-js",
+      "title": "Node.js",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "dns-domain-resolution",
+      "title": "DNS & Domain Resolution",
+      "section": "Networking & Security Protocols"
+    },
+    {
+      "id": "websockets",
+      "title": "WebSockets",
+      "section": "Networking & Security Protocols"
+    },
+    {
+      "id": "firewalls-iptables-ufw-nftables",
+      "title": "Firewalls: iptables, ufw, nftables",
+      "section": "Networking & Security Protocols"
+    },
+    {
+      "id": "vcs-hosting-platforms",
+      "title": "VCS Hosting Platforms",
+      "section": "Version Control Systems"
+    },
+    {
+      "id": "idempotency-best-practices",
+      "title": "Idempotency Best Practices",
+      "section": "Configuration Management"
+    },
+    {
+      "id": "state-management-remote-backends",
+      "title": "State Management & Remote Backends",
+      "section": "Infrastructure as Code (IaC)"
+    },
+    {
+      "id": "automated-testing-linting",
+      "title": "Automated Testing & Linting",
+      "section": "Continuous Integration & Delivery"
+    },
+    {
+      "id": "ephemeral-runners-caching",
+      "title": "Ephemeral Runners & Caching",
+      "section": "Continuous Integration & Delivery"
+    },
+    {
+      "id": "namespaces-rbac-serviceaccounts",
+      "title": "Namespaces, RBAC & ServiceAccounts",
+      "section": "Container Orchestration"
+    },
+    {
+      "id": "high-availability-multi-az",
+      "title": "High Availability & Multi-AZ",
+      "section": "Cloud Providers"
+    }
+  ]
+}

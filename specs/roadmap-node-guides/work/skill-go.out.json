@@ -1,0 +1,2002 @@
+{
+  "variables-types": {
+    "description": "Go enforces static typing so variable types are checked at compile time rather than failing unexpectedly at runtime. Understanding how declarations, zero values, conversions, and custom types work together lets you write predictable, low-overhead code without verbose boilerplate.",
+    "resources": [
+      {
+        "title": "A Tour of Go",
+        "url": "https://go.dev/tour/",
+        "kind": "official"
+      },
+      {
+        "title": "Go by Example: Variables",
+        "url": "https://gobyexample.com/variables",
+        "kind": "docs"
+      }
+    ]
+  },
+  "declarations-primitives": {
+    "description": "Go provides concise syntax for declaring variables, compile-time constants, and primitive values while keeping memory layout explicit. Mastering declaration rules early prevents subtle shadowing bugs and unnecessary type conversions across packages.",
+    "resources": [
+      {
+        "title": "The Go Programming Language Specification",
+        "url": "https://go.dev/ref/spec",
+        "kind": "official"
+      }
+    ]
+  },
+  "variable-declaration-var": {
+    "description": "The var keyword declares package-level or local variables with explicit types or inferred initializers, whereas the short declaration operator := declares and initializes local variables inside functions. Use var when you want an explicit zero-valued variable or package scope, and := for concise local bindings.",
+    "resources": [
+      {
+        "title": "Go by Example: Variables",
+        "url": "https://gobyexample.com/variables",
+        "kind": "docs"
+      }
+    ]
+  },
+  "constants-iota-enumerations": {
+    "description": "Constants in Go are evaluated at compile time and can remain untyped until assigned to a typed variable, giving arbitrary-precision arithmetic. The iota identifier increments automatically inside a const block, making it the idiomatic way to build sequential enumerations and bitmask flags.",
+    "resources": [
+      {
+        "title": "Go by Example: Constants",
+        "url": "https://gobyexample.com/constants",
+        "kind": "docs"
+      },
+      {
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go",
+        "kind": "official"
+      }
+    ]
+  },
+  "zero-values-type-inference": {
+    "description": "Every uninitialized variable in Go receives a deterministic zero value\u20140 for numbers, false for booleans, empty string for strings, and nil for pointers, slices, maps, channels, and interfaces. Designing structs so their zero value is immediately usable eliminates many constructor bugs, while type inference keeps declarations compact.",
+    "resources": [
+      {
+        "title": "A Tour of Go",
+        "url": "https://go.dev/tour/",
+        "kind": "official"
+      }
+    ]
+  },
+  "type-conversion-casting": {
+    "description": "Go never performs implicit numeric or type conversions between distinct types, even between int32 and int64 or float32 and float64. You must convert values explicitly with T(v), which makes precision loss, sign changes, and byte-to-string allocations visible at the call site.",
+    "resources": [
+      {
+        "title": "The Go Programming Language Specification",
+        "url": "https://go.dev/ref/spec",
+        "kind": "official"
+      }
+    ]
+  },
+  "primitive-data-types": {
+    "description": "Go ships with fixed-width and architecture-dependent numeric types, booleans, immutable UTF-8 strings, bytes, and runes. Choosing the right primitive avoids overflow bugs, clarifies intent in binary protocols, and minimizes memory footprint in large slices.",
+    "resources": [
+      {
+        "title": "A Tour of Go",
+        "url": "https://go.dev/tour/",
+        "kind": "official"
+      }
+    ]
+  },
+  "integers-floats-complex": {
+    "description": "Signed and unsigned integers come in 8-, 16-, 32-, and 64-bit widths alongside platform-sized int and uint, while floating-point math uses IEEE-754 float32 and float64. Go also includes native complex64 and complex128 types for signal processing and scientific calculations.",
+    "resources": [
+      {
+        "title": "The Go Programming Language Specification",
+        "url": "https://go.dev/ref/spec",
+        "kind": "official"
+      }
+    ]
+  },
+  "booleans-strings-utf-8": {
+    "description": "Booleans accept only true or false and never coerce from integers, keeping conditionals unambiguous. Strings are immutable read-only byte slices conventionally holding UTF-8 text, so len(s) returns the byte count rather than the number of Unicode characters.",
+    "resources": [
+      {
+        "title": "Go by Example: String Functions",
+        "url": "https://gobyexample.com/string-functions",
+        "kind": "docs"
+      }
+    ]
+  },
+  "runes-byte-slices": {
+    "description": "A byte is an alias for uint8 representing raw binary data, whereas a rune is an alias for int32 representing a single Unicode code point. Converting a string to []byte lets you mutate buffers or perform I/O, while converting to []rune or ranging over a string decodes multi-byte UTF-8 characters safely.",
+    "resources": [
+      {
+        "title": "Go by Example: String Functions",
+        "url": "https://gobyexample.com/string-functions",
+        "kind": "docs"
+      }
+    ]
+  },
+  "type-aliases-custom-defined-types": {
+    "description": "A defined type (type UserID string) creates a brand-new distinct type that can have its own methods and prevents accidental mixing with raw strings. A type alias (type ByteAlias = uint8) is purely another name for the exact same type, mainly used for gradual refactoring across packages.",
+    "resources": [
+      {
+        "title": "The Go Programming Language Specification",
+        "url": "https://go.dev/ref/spec",
+        "kind": "official"
+      }
+    ]
+  },
+  "control-flow-functions": {
+    "description": "Go keeps control flow intentionally minimal with if, switch, a single unified for loop, and first-class functions that support multiple return values and deferred cleanup. This small set of constructs produces readable, uniform codebases across teams.",
+    "resources": [
+      {
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go",
+        "kind": "official"
+      }
+    ]
+  },
+  "flow-control": {
+    "description": "Branching and looping in Go omit parentheses around conditions and require braces, eliminating dangling-else ambiguities. Guard clauses that return early on errors keep the happy path aligned to the left margin without deep nesting.",
+    "resources": [
+      {
+        "title": "A Tour of Go",
+        "url": "https://go.dev/tour/",
+        "kind": "official"
+      }
+    ]
+  },
+  "if-else-with-short-statements": {
+    "description": "An if statement can start with a short initialization statement separated by a semicolon, such as if err := doWork(); err != nil. Variables declared there stay scoped to the if and its else branches, preventing temporary values from leaking into the outer function.",
+    "resources": [
+      {
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go",
+        "kind": "official"
+      }
+    ]
+  },
+  "for-loops-traditional-while-style-infinite": {
+    "description": "Go has no while or do-while keywords; the single for construct handles three-clause C-style loops, condition-only while loops, and conditionless infinite loops. Combined with break, continue, and optional labels, it covers every iteration pattern cleanly.",
+    "resources": [
+      {
+        "title": "Go by Example: For",
+        "url": "https://gobyexample.com/for",
+        "kind": "docs"
+      }
+    ]
+  },
+  "for-range-iteration": {
+    "description": "The for-range clause iterates cleanly over arrays, slices, maps, strings, channels, and integers. Ranging over a string yields byte offsets and decoded runes, while ranging over a map visits keys in randomized order to discourage accidental reliance on iteration sequence.",
+    "resources": [
+      {
+        "title": "Go by Example: For",
+        "url": "https://gobyexample.com/for",
+        "kind": "docs"
+      }
+    ]
+  },
+  "switch-type-switches": {
+    "description": "Go switch cases do not fall through by default, support comma-separated expressions, and can omit the tag expression altogether to replace long if-else chains. A type switch inspects the dynamic concrete type stored inside an interface value safely.",
+    "resources": [
+      {
+        "title": "Go by Example: Switch",
+        "url": "https://gobyexample.com/switch",
+        "kind": "docs"
+      }
+    ]
+  },
+  "function-mechanics": {
+    "description": "Functions are first-class values in Go that can be passed as arguments, returned from other functions, and stored in struct fields. Explicit return values, closures, and deferred calls replace exceptions and destructors found in other languages.",
+    "resources": [
+      {
+        "title": "Go by Example: Functions",
+        "url": "https://gobyexample.com/functions",
+        "kind": "docs"
+      }
+    ]
+  },
+  "multiple-return-values-named-returns": {
+    "description": "Go functions routinely return multiple values, most notably a result paired with an error, avoiding sentinel values or out-parameters. Named return parameters document what each result represents and let deferred functions inspect or modify the returned error, though naked returns should be reserved for short functions.",
+    "resources": [
+      {
+        "title": "Go by Example: Functions",
+        "url": "https://gobyexample.com/functions",
+        "kind": "docs"
+      }
+    ]
+  },
+  "variadic-functions-t": {
+    "description": "A variadic parameter written as ...T accepts zero or more arguments of type T, which the function receives as a standard []T slice. Callers can also expand an existing slice into a variadic call using the trailing slice... syntax, a pattern used widely in fmt and functional options.",
+    "resources": [
+      {
+        "title": "Go by Example: Functions",
+        "url": "https://gobyexample.com/functions",
+        "kind": "docs"
+      }
+    ]
+  },
+  "anonymous-functions-closures": {
+    "description": "Anonymous functions can be defined inline wherever a function value is expected, such as HTTP handlers, callbacks, or goroutine launches. When an anonymous function references variables from its enclosing lexical scope, it forms a closure that keeps those variables alive as long as the function remains reachable.",
+    "resources": [
+      {
+        "title": "Go by Example: Closures",
+        "url": "https://gobyexample.com/closures",
+        "kind": "docs"
+      },
+      {
+        "title": "A Tour of Go: Function Closures",
+        "url": "https://go.dev/tour/moretypes/25",
+        "kind": "official"
+      }
+    ]
+  },
+  "defer-statement-stack-execution": {
+    "description": "The defer statement schedules a function call to run right before the surrounding function returns, even if a panic occurs. Deferred calls evaluate their arguments immediately and execute in last-in, first-out order, making defer ideal for closing files, unlocking mutexes, and rolling back transactions.",
+    "resources": [
+      {
+        "title": "Go by Example: Defer",
+        "url": "https://gobyexample.com/defer",
+        "kind": "docs"
+      }
+    ]
+  },
+  "init-function-lifecycle": {
+    "description": "Each package can define one or more init() functions that execute automatically after package-level variables are initialized and imported packages finish their own init routines, before main() runs. Use init sparingly\u2014mainly for driver registration or validating static configuration\u2014because hidden side effects complicate testing.",
+    "resources": [
+      {
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go",
+        "kind": "official"
+      }
+    ]
+  },
+  "modules-package-management": {
+    "description": "Go modules group related packages into a versioned unit defined by a go.mod file at the repository root. The toolchain resolves dependencies deterministically using Minimal Version Selection and verifies integrity against cryptographic checksums.",
+    "resources": [
+      {
+        "title": "Using Go Modules",
+        "url": "https://go.dev/blog/using-go-modules",
+        "kind": "official"
+      }
+    ]
+  },
+  "dependency-management": {
+    "description": "Managing third-party libraries in Go centers on explicit version requirements, reproducible builds, and minimal transitive bloat. Keeping go.mod and go.sum synchronized ensures every developer and CI runner compiles against identical dependency trees.",
+    "resources": [
+      {
+        "title": "Using Go Modules",
+        "url": "https://go.dev/blog/using-go-modules",
+        "kind": "official"
+      }
+    ]
+  },
+  "go-mod-init-go-mod-file-structure": {
+    "description": "Running go mod init creates a go.mod file declaring the module path, target Go toolchain version, and require directives for direct and indirect dependencies. Directives like replace and exclude let you test local forks or block broken versions during development.",
+    "resources": [
+      {
+        "title": "Using Go Modules",
+        "url": "https://go.dev/blog/using-go-modules",
+        "kind": "official"
+      }
+    ]
+  },
+  "go-sum-checksum-database": {
+    "description": "The go.sum file records cryptographic SHA-256 hashes of every module version and its go.mod file ever downloaded by the project. Go checks these hashes against the public checksum database (sum.golang.org) to detect tampered tags or supply-chain attacks, so go.sum must always be committed.",
+    "resources": [
+      {
+        "title": "Using Go Modules",
+        "url": "https://go.dev/blog/using-go-modules",
+        "kind": "official"
+      }
+    ]
+  },
+  "go-get-go-tidy-go-vendor": {
+    "description": "Use go get to add or upgrade module versions, go mod tidy to prune unused requirements and add missing ones based on actual imports, and go mod vendor when air-gapped or strictly self-contained builds require copying dependency source trees into the repository.",
+    "resources": [
+      {
+        "title": "Using Go Modules",
+        "url": "https://go.dev/blog/using-go-modules",
+        "kind": "official"
+      }
+    ]
+  },
+  "semantic-versioning-in-go-modules": {
+    "description": "Go modules follow semantic versioning (vMAJOR.MINOR.PATCH) with semantic import versioning: breaking v2+ releases must include /v2 or /v3 in their module path. This rule allows two incompatible major versions of a library to coexist in the same binary without diamond-dependency conflicts.",
+    "resources": [
+      {
+        "title": "Using Go Modules",
+        "url": "https://go.dev/blog/using-go-modules",
+        "kind": "official"
+      }
+    ]
+  },
+  "code-organization": {
+    "description": "Structuring a Go repository around cohesive packages rather than deep directory hierarchies keeps imports acyclic and APIs easy to navigate. Official layout conventions favor starting flat and introducing cmd/ and internal/ directories only as the codebase grows.",
+    "resources": [
+      {
+        "title": "Organizing a Go Module",
+        "url": "https://go.dev/doc/modules/layout",
+        "kind": "official"
+      }
+    ]
+  },
+  "package-declaration-imports": {
+    "description": "Every Go source file begins with a package clause, and all files in the same directory belong to one package that compiles together. Imports reference full module paths, forbid circular dependencies, and treat unused imports as compile errors to keep build times fast.",
+    "resources": [
+      {
+        "title": "Organizing a Go Module",
+        "url": "https://go.dev/doc/modules/layout",
+        "kind": "official"
+      }
+    ]
+  },
+  "exported-vs-unexported-capitalization-rule": {
+    "description": "Go controls visibility purely through identifier capitalization rather than public or private keywords. Any type, function, method, constant, or struct field starting with an uppercase letter is exported to other packages, while lowercase identifiers remain private to the declaring package.",
+    "resources": [
+      {
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go",
+        "kind": "official"
+      }
+    ]
+  },
+  "internal-packages-internal": {
+    "description": "Packages placed inside an internal/ directory can only be imported by code rooted in the parent directory of internal/. The Go compiler enforces this boundary automatically, allowing library and service authors to share helpers internally without committing to a public API contract.",
+    "resources": [
+      {
+        "title": "Organizing a Go Module",
+        "url": "https://go.dev/doc/modules/layout",
+        "kind": "official"
+      }
+    ]
+  },
+  "standard-project-layout-structure": {
+    "description": "Go projects typically place executable entry points under cmd/<app>, private domain packages under internal/, and reusable public libraries in top-level packages or pkg/. Keeping package boundaries aligned with domain responsibilities prevents bloated utility packages and simplifies testing.",
+    "resources": [
+      {
+        "title": "Organizing a Go Module",
+        "url": "https://go.dev/doc/modules/layout",
+        "kind": "official"
+      }
+    ]
+  },
+  "arrays-slices-maps": {
+    "description": "Go's built-in composite collections\u2014fixed-length arrays, dynamic slices, and hash maps\u2014cover almost all everyday data storage needs. Knowing how each collection allocates memory and behaves when copied prevents accidental aliasing and performance cliffs.",
+    "resources": [
+      {
+        "title": "Go Slices: Usage and Internals",
+        "url": "https://go.dev/blog/slices-intro",
+        "kind": "official"
+      },
+      {
+        "title": "Go by Example: Maps",
+        "url": "https://gobyexample.com/maps",
+        "kind": "docs"
+      }
+    ]
+  },
+  "slices-deep-dive": {
+    "description": "Slices are lightweight descriptors referencing contiguous segments of underlying arrays, making them the standard sequence type across Go APIs. Understanding length, capacity, and reallocation semantics is critical for avoiding shared-memory mutations and memory retention bugs.",
+    "resources": [
+      {
+        "title": "Go Slices: Usage and Internals",
+        "url": "https://go.dev/blog/slices-intro",
+        "kind": "official"
+      }
+    ]
+  },
+  "fixed-size-arrays-vs-dynamic-slices": {
+    "description": "In Go, an array's length is part of its type ([4]int differs from [5]int), and assigning or passing an array copies every element by value. Slices ([]int) omit the fixed size, pass a compact 3-word header by value, and grow dynamically via append.",
+    "resources": [
+      {
+        "title": "A Tour of Go: Slices",
+        "url": "https://go.dev/tour/moretypes/7",
+        "kind": "official"
+      },
+      {
+        "title": "Go by Example: Slices",
+        "url": "https://gobyexample.com/slices",
+        "kind": "docs"
+      }
+    ]
+  },
+  "slice-internals-pointer-len-cap": {
+    "description": "A slice header contains three fields: a pointer to the first accessible element in a backing array, the current length (len), and the total capacity (cap) until the end of that array. Slicing an existing slice creates a new header pointing to the same backing array without copying elements.",
+    "resources": [
+      {
+        "title": "Go Slices: Usage and Internals",
+        "url": "https://go.dev/blog/slices-intro",
+        "kind": "official"
+      }
+    ]
+  },
+  "make-append-re-allocation": {
+    "description": "Pre-allocating slices with make([]T, 0, expectedCap) avoids repeated heap allocations when the approximate size is known. When append exceeds capacity, Go allocates a larger backing array, copies existing elements over, and returns a new slice header\u2014which is why you must always assign the result of append.",
+    "resources": [
+      {
+        "title": "Go by Example: Slices",
+        "url": "https://gobyexample.com/slices",
+        "kind": "docs"
+      }
+    ]
+  },
+  "copy-function-memory-leaks": {
+    "description": "Slicing a small sub-range from a huge backing array keeps the entire original array pinned in memory until no slice references it. Using copy(dst, src) into a freshly allocated slice detaches the retained data so the garbage collector can reclaim the large buffer.",
+    "resources": [
+      {
+        "title": "Go Slices: Usage and Internals",
+        "url": "https://go.dev/blog/slices-intro",
+        "kind": "official"
+      }
+    ]
+  },
+  "three-index-slicing-slice-i-j-k": {
+    "description": "A full slice expression s[i:j:k] sets the new slice's length to j-i and caps its capacity at k-i. Restricting capacity forces any subsequent append on the sub-slice to allocate a fresh backing array instead of silently overwriting elements past index j in the parent slice.",
+    "resources": [
+      {
+        "title": "The Go Programming Language Specification",
+        "url": "https://go.dev/ref/spec",
+        "kind": "official"
+      }
+    ]
+  },
+  "hash-maps": {
+    "description": "Go's built-in map[K]V type implements a fast hash table supporting any comparable key type. Maps are reference types whose zero value is nil; reading from a nil map returns the zero value safely, whereas writing to a nil map causes a runtime panic.",
+    "resources": [
+      {
+        "title": "Go by Example: Maps",
+        "url": "https://gobyexample.com/maps",
+        "kind": "docs"
+      }
+    ]
+  },
+  "map-declaration-make-map-k-v": {
+    "description": "Initialize writable maps with a composite literal like map[string]int{} or with make(map[K]V, hint) when you can estimate the entry count upfront. Providing an initial capacity hint reduces bucket growth and rehashing overhead during bulk inserts.",
+    "resources": [
+      {
+        "title": "Go by Example: Maps",
+        "url": "https://gobyexample.com/maps",
+        "kind": "docs"
+      }
+    ]
+  },
+  "comma-ok-idiom-for-key-existence": {
+    "description": "Because looking up a missing map key returns the value type's zero value, a single-value lookup cannot distinguish a missing key from a key explicitly stored with 0 or an empty string. The two-value form val, ok := m[key] sets ok to true only when the key is actually present.",
+    "resources": [
+      {
+        "title": "Go by Example: Maps",
+        "url": "https://gobyexample.com/maps",
+        "kind": "docs"
+      }
+    ]
+  },
+  "delete-map-clearing": {
+    "description": "The built-in delete(m, key) removes an entry and is a safe no-op if the key is absent or the map is nil. To empty every entry while keeping allocated buckets for reuse, call the built-in clear(m), or allocate a new map when you want to release memory back to the runtime.",
+    "resources": [
+      {
+        "title": "Go by Example: Maps",
+        "url": "https://gobyexample.com/maps",
+        "kind": "docs"
+      }
+    ]
+  },
+  "non-thread-safe-nature-of-maps": {
+    "description": "Standard Go maps are not safe for concurrent writes or simultaneous reads and writes; the runtime detects concurrent map writes and terminates the process with a fatal unrecoverable error. Protect shared maps with a sync.Mutex or sync.RWMutex, or isolate ownership inside a single goroutine.",
+    "resources": [
+      {
+        "title": "Data Race Detector",
+        "url": "https://go.dev/doc/articles/race_detector",
+        "kind": "official"
+      }
+    ]
+  },
+  "sync-map-for-concurrent-access": {
+    "description": "sync.Map is a specialized concurrent map optimized for two specific workloads: keys written once and read many times, or multiple goroutines accessing disjoint sets of keys. For general-purpose shared maps with frequent mixed reads and writes, a plain map guarded by sync.RWMutex is usually faster and type-safe.",
+    "resources": [
+      {
+        "title": "sync Package Documentation",
+        "url": "https://pkg.go.dev/sync",
+        "kind": "official"
+      }
+    ]
+  },
+  "structs-pointers": {
+    "description": "Structs aggregate heterogeneous fields into contiguous memory records, while pointers let functions share and mutate those records without copying large values. Mastering value versus pointer semantics directly shapes API ergonomics and garbage-collection pressure.",
+    "resources": [
+      {
+        "title": "Go by Example: Structs",
+        "url": "https://gobyexample.com/structs",
+        "kind": "docs"
+      },
+      {
+        "title": "Go by Example: Pointers",
+        "url": "https://gobyexample.com/pointers",
+        "kind": "docs"
+      }
+    ]
+  },
+  "custom-structs": {
+    "description": "Custom structs model domain entities, configuration blocks, and DTOs with compile-time field checking and compact memory layout. Ordering fields by alignment size can even reduce padding bytes in memory-sensitive services.",
+    "resources": [
+      {
+        "title": "Go by Example: Structs",
+        "url": "https://gobyexample.com/structs",
+        "kind": "docs"
+      }
+    ]
+  },
+  "struct-declaration-instantiation": {
+    "description": "Define structs with type Name struct { ... } and instantiate them using keyed composite literals such as User{Name: \"Ada\"} so adding new fields later never breaks existing callers. Omitted fields automatically receive their zero values.",
+    "resources": [
+      {
+        "title": "Go by Example: Structs",
+        "url": "https://gobyexample.com/structs",
+        "kind": "docs"
+      }
+    ]
+  },
+  "struct-field-tags-json-db-yaml": {
+    "description": "Raw string literals attached to struct fields\u2014such as `json:\"user_id,omitempty\" db:\"user_id\"`\u2014store metadata inspected at runtime via reflection. Encoders, ORMs, and validators read these tags to map Go field names to external wire formats and validation rules.",
+    "resources": [
+      {
+        "title": "JSON and Go",
+        "url": "https://go.dev/blog/json",
+        "kind": "official"
+      }
+    ]
+  },
+  "anonymous-structs": {
+    "description": "Anonymous structs declare a struct type inline without naming it, which reduces clutter for one-off JSON payloads, template data, and table-driven test cases. Keep them small and local so shared domain models still benefit from named types.",
+    "resources": [
+      {
+        "title": "Go by Example: Structs",
+        "url": "https://gobyexample.com/structs",
+        "kind": "docs"
+      }
+    ]
+  },
+  "constructor-pattern-newstruct-functions": {
+    "description": "Go has no built-in class constructors, so packages expose factory functions named New or NewThing that validate inputs, set defaults, initialize internal maps or channels, and return (*Thing, error). When a type is the sole exported type in its package, naming the constructor New keeps call sites concise.",
+    "resources": [
+      {
+        "title": "Go by Example: Structs",
+        "url": "https://gobyexample.com/structs",
+        "kind": "docs"
+      }
+    ]
+  },
+  "pointer-mechanics": {
+    "description": "Go pointers hold typed memory addresses without supporting C-style pointer arithmetic, giving you reference semantics while preserving memory safety. Returning the address of a local variable is completely safe because the compiler automatically moves escaping values to the heap.",
+    "resources": [
+      {
+        "title": "Go by Example: Pointers",
+        "url": "https://gobyexample.com/pointers",
+        "kind": "docs"
+      }
+    ]
+  },
+  "pointer-operator-and-dereference": {
+    "description": "The & operator takes the address of an addressable value to produce a *T pointer, and the * operator dereferences a pointer to read or modify the underlying value. For struct pointers, Go automatically dereferences field access so p.Field works identically to (*p).Field.",
+    "resources": [
+      {
+        "title": "Learn How to Use Pointers in Go",
+        "url": "https://www.freecodecamp.org/news/learn-how-to-use-pointers-in-go-with-example-code/",
+        "kind": "article"
+      }
+    ]
+  },
+  "pass-by-value-vs-pointer-semantics": {
+    "description": "Every function argument in Go is passed by value, meaning callers copy either the value itself or a pointer to it. Prefer value semantics for small immutable data like time.Time or coordinates, and pointer semantics when a function must mutate state, avoid copying large structs, or protect embedded mutexes.",
+    "resources": [
+      {
+        "title": "Learn How to Use Pointers in Go",
+        "url": "https://www.freecodecamp.org/news/learn-how-to-use-pointers-in-go-with-example-code/",
+        "kind": "article"
+      }
+    ]
+  },
+  "new-vs-make-differences": {
+    "description": "The built-in new(T) allocates zeroed storage for any type T and returns a *T pointer, which is rarely needed compared to &T{}. By contrast, make(T, args) only initializes slices, maps, and channels and returns a ready-to-use value of type T rather than a pointer.",
+    "resources": [
+      {
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go",
+        "kind": "official"
+      }
+    ]
+  },
+  "escape-analysis-stack-vs-heap-allocation": {
+    "description": "During compilation, Go runs escape analysis to decide whether a variable can live cheaply on a goroutine's stack or must escape to the garbage-collected heap. Inspecting compiler decisions with go build -gcflags='-m' helps eliminate unnecessary heap allocations in hot loops.",
+    "resources": [
+      {
+        "title": "Go by Example: Pointers",
+        "url": "https://gobyexample.com/pointers",
+        "kind": "docs"
+      }
+    ]
+  },
+  "interfaces-composition": {
+    "description": "Rather than class inheritance hierarchies, Go builds flexible abstractions through small, implicitly satisfied interfaces and struct embedding. This design decouples packages so callers can define only the behavior they depend on.",
+    "resources": [
+      {
+        "title": "Go by Example: Interfaces",
+        "url": "https://gobyexample.com/interfaces",
+        "kind": "docs"
+      }
+    ]
+  },
+  "interface-contracts": {
+    "description": "An interface specifies a set of method signatures without tying implementations to a shared base class. Defining interfaces in the consumer package rather than the producer package makes mocking straightforward and avoids tight coupling.",
+    "resources": [
+      {
+        "title": "Go by Example: Interfaces",
+        "url": "https://gobyexample.com/interfaces",
+        "kind": "docs"
+      }
+    ]
+  },
+  "implicit-interface-satisfaction": {
+    "description": "A concrete type satisfies a Go interface automatically as soon as it implements all of the interface's methods, with no implements keyword required. You can verify satisfaction at compile time using a blank assignment such as var _ MyInterface = (*MyType)(nil).",
+    "resources": [
+      {
+        "title": "Go by Example: Interfaces",
+        "url": "https://gobyexample.com/interfaces",
+        "kind": "docs"
+      }
+    ]
+  },
+  "small-interfaces-philosophy-io-reader-io-writer": {
+    "description": "The Go standard library proves that single-method interfaces like io.Reader, io.Writer, and fmt.Stringer are the most reusable abstractions. Smaller interfaces are easier for unrelated types\u2014files, network sockets, buffers, and compressors\u2014to implement and compose together.",
+    "resources": [
+      {
+        "title": "io Package Documentation",
+        "url": "https://pkg.go.dev/io",
+        "kind": "official"
+      }
+    ]
+  },
+  "empty-interface-any-interface": {
+    "description": "The empty interface (interface{}, aliased as any since Go 1.18) requires zero methods, so every Go type satisfies it. Reserve any for genuinely heterogeneous APIs like fmt.Println or dynamic JSON decoding, and prefer generics when you need compile-time type safety.",
+    "resources": [
+      {
+        "title": "A Tour of Go",
+        "url": "https://go.dev/tour/",
+        "kind": "official"
+      }
+    ]
+  },
+  "interface-values-type-value-tuple": {
+    "description": "Internally, a Go interface value is a two-word pair holding a concrete type descriptor and a pointer to the stored value. Calling a method on an interface dynamically dispatches through the concrete type's method table while passing the stored value as the receiver.",
+    "resources": [
+      {
+        "title": "Go by Example: Interfaces",
+        "url": "https://gobyexample.com/interfaces",
+        "kind": "docs"
+      }
+    ]
+  },
+  "nil-interface-vs-interface-containing-nil": {
+    "description": "An interface equals nil only when both its concrete type and its underlying value are nil. Returning a typed nil pointer such as (*MyError)(nil) as an error produces a non-nil interface value, causing if err != nil checks to trigger unexpectedly\u2014always return a literal nil for no error.",
+    "resources": [
+      {
+        "title": "Go by Example: Interfaces",
+        "url": "https://gobyexample.com/interfaces",
+        "kind": "docs"
+      }
+    ]
+  },
+  "polymorphism-via-composition": {
+    "description": "Go achieves runtime polymorphism by combining small interfaces with struct composition rather than subtype inheritance. Independent types can share behavior by implementing the same interface or embedding reusable helper structs without forming rigid class trees.",
+    "resources": [
+      {
+        "title": "Go by Example: Struct Embedding",
+        "url": "https://gobyexample.com/struct-embedding",
+        "kind": "docs"
+      }
+    ]
+  },
+  "struct-embedding-composition": {
+    "description": "Embedding a type inside a struct without a field name delegates its fields and methods directly to the outer struct. Embedding is not inheritance: methods on the embedded type still receive the embedded struct as their receiver, not the outer wrapper.",
+    "resources": [
+      {
+        "title": "Go by Example: Struct Embedding",
+        "url": "https://gobyexample.com/struct-embedding",
+        "kind": "docs"
+      }
+    ]
+  },
+  "promoted-fields-methods": {
+    "description": "Fields and methods of an embedded struct are promoted to the outer struct so callers can invoke outer.Method() directly instead of outer.Embedded.Method(). If the outer struct defines a method with the same name, it shadows the promoted method while keeping the embedded version reachable via its type name.",
+    "resources": [
+      {
+        "title": "Go by Example: Struct Embedding",
+        "url": "https://gobyexample.com/struct-embedding",
+        "kind": "docs"
+      }
+    ]
+  },
+  "method-sets-value-vs-pointer-receivers": {
+    "description": "A value receiver (func (t T) M()) belongs to the method sets of both T and *T, whereas a pointer receiver (func (t *T) M()) belongs only to *T. Consequently, if any method requires a pointer receiver, only *T satisfies an interface requiring that method, and mixing receiver kinds on one type should generally be avoided.",
+    "resources": [
+      {
+        "title": "Go by Example: Methods",
+        "url": "https://gobyexample.com/methods",
+        "kind": "docs"
+      }
+    ]
+  },
+  "composition-over-inheritance-in-go": {
+    "description": "Go omits classes and subclassing deliberately, pushing engineers to assemble systems from small, focused structs and interfaces. Composing capabilities makes dependencies explicit, prevents fragile base-class breakage, and simplifies unit testing with lightweight fakes.",
+    "resources": [
+      {
+        "title": "Go by Example: Struct Embedding",
+        "url": "https://gobyexample.com/struct-embedding",
+        "kind": "docs"
+      }
+    ]
+  },
+  "type-assertions-generics": {
+    "description": "Go balances compile-time polymorphism through generics with controlled runtime type inspection via type assertions, type switches, and reflection. Knowing when to pick static type parameters over runtime assertions keeps code both fast and easy to maintain.",
+    "resources": [
+      {
+        "title": "An Introduction To Generics",
+        "url": "https://go.dev/blog/intro-generics",
+        "kind": "official"
+      }
+    ]
+  },
+  "dynamic-typing-inspection": {
+    "description": "When values arrive wrapped inside interface types like any or error, Go lets you inspect their concrete runtime types safely using type assertions, type switches, or the reflect package. Prefer concrete interfaces and generics first, reserving dynamic inspection for serialization, routing, or diagnostic boundaries.",
+    "resources": [
+      {
+        "title": "The Laws of Reflection",
+        "url": "https://go.dev/blog/laws-of-reflection",
+        "kind": "official"
+      }
+    ]
+  },
+  "type-assertions-v-ok-x-t": {
+    "description": "A type assertion x.(T) extracts the concrete value of type T from an interface value x, panicking if x does not hold T. Always use the two-value form v, ok := x.(T) when the dynamic type is not guaranteed so you can handle mismatches cleanly.",
+    "resources": [
+      {
+        "title": "Go by Example: Interfaces",
+        "url": "https://gobyexample.com/interfaces",
+        "kind": "docs"
+      }
+    ]
+  },
+  "type-switches-switch-v-x-type": {
+    "description": "A type switch uses switch v := x.(type) to branch cleanly across multiple candidate concrete or interface types without chaining repeated comma-ok assertions. Inside each single-type case, the variable v is automatically narrowed to that matched type.",
+    "resources": [
+      {
+        "title": "Go by Example: Switch",
+        "url": "https://gobyexample.com/switch",
+        "kind": "docs"
+      }
+    ]
+  },
+  "reflection-reflect-package-basics": {
+    "description": "The reflect package inspects and manipulates arbitrary values at runtime through reflect.TypeOf and reflect.ValueOf, powering libraries like encoding/json and SQL scanners. Because reflection bypasses compile-time checks and adds allocation overhead, isolate it in small, well-tested infrastructure helpers.",
+    "resources": [
+      {
+        "title": "reflect Package Documentation",
+        "url": "https://pkg.go.dev/reflect",
+        "kind": "official"
+      },
+      {
+        "title": "The Laws of Reflection",
+        "url": "https://go.dev/blog/laws-of-reflection",
+        "kind": "official"
+      }
+    ]
+  },
+  "generics-go-1-18": {
+    "description": "Introduced in Go 1.18, generics add type parameters and interface-based type constraints to functions and data structures. They let you write reusable algorithms over slices, maps, and channels without duplicating code or paying runtime reflection costs.",
+    "resources": [
+      {
+        "title": "Tutorial: Getting Started with Generics",
+        "url": "https://go.dev/doc/tutorial/generics",
+        "kind": "official"
+      },
+      {
+        "title": "An Introduction To Generics",
+        "url": "https://go.dev/blog/intro-generics",
+        "kind": "official"
+      }
+    ]
+  },
+  "type-parameters-t-any": {
+    "description": "Generic functions and types declare type parameters in square brackets, such as func Map[T any, U any](in []T, fn func(T) U) []U. Go performs type inference on function arguments at most call sites, so callers rarely need to spell out type arguments explicitly.",
+    "resources": [
+      {
+        "title": "Tutorial: Getting Started with Generics",
+        "url": "https://go.dev/doc/tutorial/generics",
+        "kind": "official"
+      }
+    ]
+  },
+  "comparable-constraint": {
+    "description": "The predeclared comparable constraint restricts a type parameter to types that support the == and != operators, including numbers, strings, booleans, pointers, channels, and structs of comparable fields. It is required for map keys and generic lookup helpers like slices.Index.",
+    "resources": [
+      {
+        "title": "Go by Example: Generics",
+        "url": "https://gobyexample.com/generics",
+        "kind": "docs"
+      }
+    ]
+  },
+  "custom-type-constraints-constraints-ordered": {
+    "description": "Custom constraints are Go interfaces that list allowed union types separated by | or combine method signatures with type sets. The standard library's cmp.Ordered constraint (and golang.org/x/exp/constraints) covers all ordered numeric and string types supporting < and > comparisons.",
+    "resources": [
+      {
+        "title": "Tutorial: Getting Started with Generics",
+        "url": "https://go.dev/doc/tutorial/generics",
+        "kind": "official"
+      }
+    ]
+  },
+  "type-approximations-t-operator": {
+    "description": "Prefixing a type with a tilde (~int or ~string) in a constraint matches both the exact type and any custom defined type whose underlying type is T. Without ~, a constraint listing int would reject a user-defined type like type UserID int.",
+    "resources": [
+      {
+        "title": "An Introduction To Generics",
+        "url": "https://go.dev/blog/intro-generics",
+        "kind": "official"
+      }
+    ]
+  },
+  "generic-data-structures-queues-trees": {
+    "description": "Generic types allow you to implement type-safe containers\u2014such as rings, priority queues, linked lists, caches, and search trees\u2014once and instantiate them as Queue[Task] or Tree[string]. Methods on generic types reuse the receiver's type parameters without adding new method-level type parameters.",
+    "resources": [
+      {
+        "title": "Go by Example: Generics",
+        "url": "https://gobyexample.com/generics",
+        "kind": "docs"
+      }
+    ]
+  },
+  "goroutines-channels": {
+    "description": "Go treats concurrency as a first-class language feature built around lightweight goroutines and typed channels. Communicating values over channels coordinates concurrent work cleanly while minimizing shared mutable state.",
+    "resources": [
+      {
+        "title": "Go by Example: Goroutines",
+        "url": "https://gobyexample.com/goroutines",
+        "kind": "docs"
+      },
+      {
+        "title": "Go by Example: Channels",
+        "url": "https://gobyexample.com/channels",
+        "kind": "docs"
+      }
+    ]
+  },
+  "core-concurrency": {
+    "description": "Effective concurrent Go programs combine cheap goroutine spawning, blocking channel handoffs, and explicit lifecycle boundaries. Always know how and when every goroutine you launch will exit so services remain responsive under load.",
+    "resources": [
+      {
+        "title": "Go by Example: Goroutines",
+        "url": "https://gobyexample.com/goroutines",
+        "kind": "docs"
+      }
+    ]
+  },
+  "go-keyword-lightweight-coroutines": {
+    "description": "Prefixing any function call with the go keyword runs it concurrently in a new goroutine starting with just a few kilobytes of growable stack space. Because goroutines are far cheaper than OS threads, a single Go server can run tens of thousands of concurrent tasks smoothly.",
+    "resources": [
+      {
+        "title": "Go by Example: Goroutines",
+        "url": "https://gobyexample.com/goroutines",
+        "kind": "docs"
+      }
+    ]
+  },
+  "m-n-go-runtime-scheduler-g-m-p": {
+    "description": "The Go runtime multiplexes M goroutines (G) onto N OS threads (M) using logical processors (P) capped by GOMAXPROCS. Each P maintains a local run queue and uses work-stealing plus asynchronous preemption to keep CPU cores busy without blocking on network I/O.",
+    "resources": [
+      {
+        "title": "Go by Example: Goroutines",
+        "url": "https://gobyexample.com/goroutines",
+        "kind": "docs"
+      }
+    ]
+  },
+  "unbuffered-channels-synchronization": {
+    "description": "An unbuffered channel created with make(chan T) has zero capacity, so a send blocks until another goroutine is ready to receive and vice versa. This rendezvous behavior provides both data transfer and a happens-before synchronization guarantee.",
+    "resources": [
+      {
+        "title": "Go by Example: Channels",
+        "url": "https://gobyexample.com/channels",
+        "kind": "docs"
+      }
+    ]
+  },
+  "buffered-channels-queuing": {
+    "description": "A buffered channel created with make(chan T, n) stores up to n items internally, letting senders proceed without blocking until the buffer fills. Use buffering deliberately\u2014for bounded semaphores or smoothing short producer bursts\u2014rather than guessing large sizes to hide deadlocks.",
+    "resources": [
+      {
+        "title": "Go by Example: Channels",
+        "url": "https://gobyexample.com/channels",
+        "kind": "docs"
+      }
+    ]
+  },
+  "unidirectional-channels-chan-vs-chan": {
+    "description": "Function signatures can narrow a bidirectional chan T to send-only (chan<- T) or receive-only (<-chan T) at compile time. Restricting channel direction documents ownership clearly and prevents consumers from accidentally closing or sending on a producer's channel.",
+    "resources": [
+      {
+        "title": "Go by Example: Channels",
+        "url": "https://gobyexample.com/channels",
+        "kind": "docs"
+      }
+    ]
+  },
+  "channel-patterns": {
+    "description": "Idiomatic channel usage relies on select multiplexing, clean channel closure by the sole sender, and cancellation signals to coordinate concurrent workflows without busy-waiting. Following clear ownership rules prevents panics and deadlocks.",
+    "resources": [
+      {
+        "title": "Go by Example: Select",
+        "url": "https://gobyexample.com/select",
+        "kind": "docs"
+      }
+    ]
+  },
+  "select-statement-multiplexing": {
+    "description": "The select statement blocks until one of its channel send or receive cases is ready, choosing uniformly at random if multiple cases are ready simultaneously. It is the standard mechanism for combining work channels with timeouts and context cancellation.",
+    "resources": [
+      {
+        "title": "Go by Example: Select",
+        "url": "https://gobyexample.com/select",
+        "kind": "docs"
+      }
+    ]
+  },
+  "non-blocking-channel-ops-with-default": {
+    "description": "Adding a default branch to a select statement turns channel sends and receives into non-blocking operations that execute the default path immediately if no channel is ready. This pattern works well for dropping excess telemetry events or polling a done channel without stalling.",
+    "resources": [
+      {
+        "title": "Go by Example: Select",
+        "url": "https://gobyexample.com/select",
+        "kind": "docs"
+      }
+    ]
+  },
+  "closing-channels-range-over-channels": {
+    "description": "Only the sender should call close(ch) to signal that no more values will arrive; sending on or closing an already closed channel panics. Receivers can loop cleanly with for v := range ch until closure, or check v, ok := <-ch where ok becomes false once drained.",
+    "resources": [
+      {
+        "title": "Go by Example: Channels",
+        "url": "https://gobyexample.com/channels",
+        "kind": "docs"
+      }
+    ]
+  },
+  "nil-channel-behavior": {
+    "description": "Sending to or receiving from a nil channel blocks forever rather than panicking. Inside a select loop, setting a finished channel variable to nil dynamically disables that case so the loop stops waking up on a closed channel.",
+    "resources": [
+      {
+        "title": "Go by Example: Select",
+        "url": "https://gobyexample.com/select",
+        "kind": "docs"
+      }
+    ]
+  },
+  "preventing-goroutine-leaks": {
+    "description": "A goroutine leaks whenever it blocks forever on an unbuffered channel send, receive, or lock that no other goroutine will ever unblock, silently consuming memory until the process crashes. Pair every spawned goroutine with a context.Context or done channel and test for leaks in long-running services.",
+    "resources": [
+      {
+        "title": "Go by Example: Context",
+        "url": "https://gobyexample.com/context",
+        "kind": "docs"
+      }
+    ]
+  },
+  "synchronization-primitives": {
+    "description": "When goroutines share in-memory caches, counters, or connection pools directly, low-level synchronization primitives from sync and sync/atomic are often simpler and faster than channels. Choosing the right primitive minimizes lock contention while preserving data-race freedom.",
+    "resources": [
+      {
+        "title": "sync Package Documentation",
+        "url": "https://pkg.go.dev/sync",
+        "kind": "official"
+      }
+    ]
+  },
+  "sync-package": {
+    "description": "The sync package provides mutual-exclusion locks, reader-writer locks, wait groups, one-time initializers, condition variables, and object pools. Remember never to copy sync types after first use\u2014always embed them in pointer-referenced structs or pass pointers.",
+    "resources": [
+      {
+        "title": "sync Package Documentation",
+        "url": "https://pkg.go.dev/sync",
+        "kind": "official"
+      },
+      {
+        "title": "Breaking down Go's sync package",
+        "url": "https://dev.to/mfbmina/breaking-down-gos-sync-package-5f1m",
+        "kind": "article"
+      }
+    ]
+  },
+  "sync-waitgroup-add-done-wait": {
+    "description": "sync.WaitGroup waits for a collection of goroutines to finish: call wg.Add(1) before launching a goroutine, defer wg.Done() inside it, and block on wg.Wait() in the coordinator. Modern Go also provides wg.Go(fn) to handle Add and Done automatically without race-prone counter mistakes.",
+    "resources": [
+      {
+        "title": "Go by Example: WaitGroups",
+        "url": "https://gobyexample.com/waitgroups",
+        "kind": "docs"
+      }
+    ]
+  },
+  "sync-mutex-sync-rwmutex": {
+    "description": "sync.Mutex enforces exclusive access to a critical section, always paired with defer mu.Unlock() so panics or early returns cannot leave locks held. sync.RWMutex allows multiple concurrent readers while blocking writers, improving throughput on read-heavy shared state.",
+    "resources": [
+      {
+        "title": "Go by Example: Mutexes",
+        "url": "https://gobyexample.com/mutexes",
+        "kind": "docs"
+      }
+    ]
+  },
+  "sync-once-for-thread-safe-lazy-loading": {
+    "description": "sync.Once guarantees that an initialization function runs at most once even when dozens of goroutines call once.Do(initFn) simultaneously. Callers block until the single execution completes, making it ideal for lazy singleton setup, compiled regexes, and config loading.",
+    "resources": [
+      {
+        "title": "sync Package Documentation",
+        "url": "https://pkg.go.dev/sync",
+        "kind": "official"
+      }
+    ]
+  },
+  "sync-atomic-primitives-addint64-compareandswap": {
+    "description": "The sync/atomic package provides lock-free hardware atomic operations\u2014including typed wrappers like atomic.Int64, atomic.Bool, and atomic.Pointer\u2014for counters, feature flags, and compare-and-swap loops. Reserve atomics for simple single-variable state where a mutex would add unnecessary contention.",
+    "resources": [
+      {
+        "title": "sync/atomic Package Documentation",
+        "url": "https://pkg.go.dev/sync/atomic",
+        "kind": "official"
+      }
+    ]
+  },
+  "sync-pool-for-object-reuse-gc-tuning": {
+    "description": "sync.Pool caches temporary allocated objects such as bytes.Buffer instances across goroutines to reduce heap allocations and garbage-collection overhead on hot paths. Because the runtime may clear pooled items during any GC cycle, always reset objects before putting them back and never store persistent state in a pool.",
+    "resources": [
+      {
+        "title": "Breaking down Go's sync package",
+        "url": "https://dev.to/mfbmina/breaking-down-gos-sync-package-5f1m",
+        "kind": "article"
+      }
+    ]
+  },
+  "concurrency-patterns": {
+    "description": "Structured concurrency patterns\u2014worker pools, fan-out/fan-in stages, streaming pipelines, and rate limiters\u2014bound resource usage and prevent runaway goroutine creation under traffic spikes. Combine them with the race detector to verify correctness under load.",
+    "resources": [
+      {
+        "title": "Go by Example: Worker Pools",
+        "url": "https://gobyexample.com/worker-pools",
+        "kind": "docs"
+      }
+    ]
+  },
+  "race-detector-go-test-race": {
+    "description": "Running go test -race or go build -race instruments memory accesses to catch unsynchronized concurrent reads and writes at runtime. Enabling the race detector in CI catches subtle concurrency bugs long before they cause production memory corruption.",
+    "resources": [
+      {
+        "title": "Data Race Detector",
+        "url": "https://go.dev/doc/articles/race_detector",
+        "kind": "official"
+      }
+    ]
+  },
+  "worker-pool-pattern": {
+    "description": "A worker pool launches a fixed number of worker goroutines reading jobs from a shared channel and writing outcomes to a results channel. Capping concurrency protects downstream databases, file descriptors, and memory from being overwhelmed by unbounded input bursts.",
+    "resources": [
+      {
+        "title": "Go by Example: Worker Pools",
+        "url": "https://gobyexample.com/worker-pools",
+        "kind": "docs"
+      }
+    ]
+  },
+  "fan-out-fan-in-concurrency-pattern": {
+    "description": "Fan-out distributes CPU- or I/O-bound work from one input channel across multiple concurrent worker goroutines, while fan-in multiplexes their separate output channels back into a single results stream. Pairing fan-in with a WaitGroup ensures the merged channel closes cleanly once every worker finishes.",
+    "resources": [
+      {
+        "title": "Go by Example: Worker Pools",
+        "url": "https://gobyexample.com/worker-pools",
+        "kind": "docs"
+      }
+    ]
+  },
+  "pipeline-pattern-with-channels": {
+    "description": "A channel pipeline chains discrete processing stages where each stage consumes from an inbound channel, transforms items, and emits to an outbound channel. Passing a shared context.Context into every stage allows downstream errors or early exits to cancel upstream producers cleanly.",
+    "resources": [
+      {
+        "title": "Go by Example: Worker Pools",
+        "url": "https://gobyexample.com/worker-pools",
+        "kind": "docs"
+      }
+    ]
+  },
+  "rate-limiting-golang-org-x-time-rate": {
+    "description": "Rate limiting throttles request or API call frequency to protect downstream quotas and prevent cascading overload. While time.Ticker works for simple demos, production services typically use golang.org/x/time/rate's token-bucket Limiter with Wait(ctx) or Allow() to handle steady rates and controlled bursts.",
+    "resources": [
+      {
+        "title": "Go by Example: Rate Limiting",
+        "url": "https://gobyexample.com/rate-limiting",
+        "kind": "docs"
+      }
+    ]
+  },
+  "context-package": {
+    "description": "The context package carries cancellation signals, deadlines, and request-scoped metadata across API boundaries and goroutine trees. Passing ctx context.Context as the first parameter of every I/O-bound function is a core Go convention.",
+    "resources": [
+      {
+        "title": "context Package Documentation",
+        "url": "https://pkg.go.dev/context",
+        "kind": "official"
+      }
+    ]
+  },
+  "context-lifecycle": {
+    "description": "Contexts form an immutable parent-child tree: canceling a parent context immediately cancels every derived child context, while canceling a child never affects its parent. Always pass contexts explicitly in function calls rather than storing them inside struct fields.",
+    "resources": [
+      {
+        "title": "context Package Documentation",
+        "url": "https://pkg.go.dev/context",
+        "kind": "official"
+      }
+    ]
+  },
+  "context-background-context-todo": {
+    "description": "context.Background() creates a non-nil root context used in main(), top-level request handlers, and tests. Use context.TODO() as a temporary placeholder when a surrounding function has not yet been refactored to accept a Context parameter\u2014never pass a nil context.",
+    "resources": [
+      {
+        "title": "context Package Documentation",
+        "url": "https://pkg.go.dev/context",
+        "kind": "official"
+      }
+    ]
+  },
+  "context-withcancel-cancellation-signals": {
+    "description": "context.WithCancel(parent) returns a derived context and a cancel function that closes ctx.Done() when invoked. Always defer cancel() right after creation so resources attached to the child context are released promptly even if the operation completes early.",
+    "resources": [
+      {
+        "title": "context Package Source",
+        "url": "https://go.dev/src/context/context.go",
+        "kind": "official"
+      }
+    ]
+  },
+  "context-withtimeout-deadline-handling": {
+    "description": "context.WithTimeout and context.WithDeadline bound how long an operation may run before automatically canceling ctx.Done() with context.DeadlineExceeded. Always defer the returned cancel function to stop the underlying timer early when the operation finishes ahead of schedule.",
+    "resources": [
+      {
+        "title": "context Package Documentation",
+        "url": "https://pkg.go.dev/context",
+        "kind": "official"
+      }
+    ]
+  },
+  "context-withvalue-best-practices": {
+    "description": "context.WithValue attaches immutable request-scoped metadata such as trace IDs, correlation tokens, or authenticated user identities. Always define unexported custom key types (like type ctxKey struct{}) to prevent collisions across packages, and never use context values for optional function parameters.",
+    "resources": [
+      {
+        "title": "context Package Source",
+        "url": "https://go.dev/src/context/context.go",
+        "kind": "official"
+      }
+    ]
+  },
+  "production-application": {
+    "description": "In production Go services, context propagation ties together inbound HTTP requests, outbound RPC or database queries, and OS shutdown signals. Wiring cancellation end-to-end ensures abandoned work stops immediately instead of saturating backend pools.",
+    "resources": [
+      {
+        "title": "Go by Example: Context",
+        "url": "https://gobyexample.com/context",
+        "kind": "docs"
+      }
+    ]
+  },
+  "http-request-cancellation-propagation": {
+    "description": "Every incoming net/http request carries a context via r.Context() that cancels automatically if the client disconnects or the server aborts the connection. Forwarding r.Context() into downstream HTTP clients, gRPC calls, and queries stops wasted compute the moment a caller hangs up.",
+    "resources": [
+      {
+        "title": "Go by Example: Context",
+        "url": "https://gobyexample.com/context",
+        "kind": "docs"
+      }
+    ]
+  },
+  "database-query-timeout-propagation": {
+    "description": "Use context-aware database methods like db.QueryContext, db.ExecContext, and tx.QueryRowContext with a bounded timeout context rather than plain Query or Exec. When the deadline expires, the driver aborts the in-flight statement and returns the connection to the pool safely.",
+    "resources": [
+      {
+        "title": "database/sql Package Documentation",
+        "url": "https://pkg.go.dev/database/sql",
+        "kind": "official"
+      }
+    ]
+  },
+  "graceful-server-shutdowns": {
+    "description": "Graceful shutdown listens for SIGINT or SIGTERM using signal.NotifyContext, stops accepting new connections via server.Shutdown(shutdownCtx), and gives in-flight requests a fixed drain window before exiting. This prevents dropped requests and half-written database transactions during rolling deployments.",
+    "resources": [
+      {
+        "title": "os/signal Package Documentation",
+        "url": "https://pkg.go.dev/os/signal",
+        "kind": "official"
+      }
+    ]
+  },
+  "net-http-web-primitives": {
+    "description": "Go's standard net/http package provides a production-ready HTTP/1.1 and HTTP/2 server and client out of the box. Many production Go APIs rely directly on net/http with thin middleware rather than pulling in heavy frameworks.",
+    "resources": [
+      {
+        "title": "net/http Package Documentation",
+        "url": "https://pkg.go.dev/net/http",
+        "kind": "official"
+      }
+    ]
+  },
+  "http-server-client": {
+    "description": "Building resilient HTTP services and clients in Go requires configuring explicit server timeouts, custom http.Client transports, and composable handlers. Leaving default package-level helpers unconfigured exposes services to slowloris attacks and hung sockets.",
+    "resources": [
+      {
+        "title": "net/http Package Documentation",
+        "url": "https://pkg.go.dev/net/http",
+        "kind": "official"
+      }
+    ]
+  },
+  "http-server-listenandserve": {
+    "description": "While http.ListenAndServe works for prototypes, production services should construct an explicit http.Server with ReadHeaderTimeout, ReadTimeout, WriteTimeout, and IdleTimeout configured. Handling http.ErrServerClosed separately lets clean shutdowns exit without logging false errors.",
+    "resources": [
+      {
+        "title": "net/http Package Documentation",
+        "url": "https://pkg.go.dev/net/http",
+        "kind": "official"
+      }
+    ]
+  },
+  "http-handler-http-handlerfunc": {
+    "description": "The http.Handler interface consists of a single method: ServeHTTP(http.ResponseWriter, *http.Request). The http.HandlerFunc adapter converts any plain function with that signature into an http.Handler, enabling closure-based dependency injection and clean composition.",
+    "resources": [
+      {
+        "title": "net/http Package Documentation",
+        "url": "https://pkg.go.dev/net/http",
+        "kind": "official"
+      }
+    ]
+  },
+  "http-servemux-go-1-22-routing-enhancements": {
+    "description": "Starting in Go 1.22, the standard http.ServeMux supports HTTP method prefixes (GET /users/{id}), path wildcards read via r.PathValue(\"id\"), and automatic 405 Method Not Allowed responses. For many REST APIs, ServeMux now eliminates the need for a third-party router.",
+    "resources": [
+      {
+        "title": "net/http Package Documentation",
+        "url": "https://pkg.go.dev/net/http",
+        "kind": "official"
+      }
+    ]
+  },
+  "custom-middleware-chaining": {
+    "description": "Standard Go HTTP middleware follows the signature func(http.Handler) http.Handler, wrapping an inner handler to run logging, panic recovery, authentication, or metrics before and after ServeHTTP. Chaining middleware explicitly keeps request execution order transparent and framework-agnostic.",
+    "resources": [
+      {
+        "title": "net/http Package Documentation",
+        "url": "https://pkg.go.dev/net/http",
+        "kind": "official"
+      }
+    ]
+  },
+  "http-client-transport-configuration": {
+    "description": "Never rely on http.DefaultClient in production because it has no timeout and can hang indefinitely. Create a reusable http.Client with a configured Timeout and tuned http.Transport (MaxIdleConns, MaxIdleConnsPerHost, IdleConnTimeout), and always close resp.Body after draining it so TCP connections stay pooled.",
+    "resources": [
+      {
+        "title": "Go by Example: Context",
+        "url": "https://gobyexample.com/context",
+        "kind": "docs"
+      }
+    ]
+  },
+  "json-encoding-decoding": {
+    "description": "The encoding/json package maps Go structs, slices, and maps to and from JSON using reflection and struct tags. Choosing between in-memory marshaling and streaming encoders depends on payload size and whether you are reading directly from an HTTP body.",
+    "resources": [
+      {
+        "title": "encoding/json Package Documentation",
+        "url": "https://pkg.go.dev/encoding/json",
+        "kind": "official"
+      },
+      {
+        "title": "JSON and Go",
+        "url": "https://go.dev/blog/json",
+        "kind": "official"
+      }
+    ]
+  },
+  "encoding-json-marshal-unmarshal": {
+    "description": "json.Marshal serializes exported struct fields into a []byte slice, while json.Unmarshal parses a JSON byte slice into a pointer to a target Go value. Struct tags like omitempty, string, and - control field renaming, omission of zero values, and hiding sensitive fields.",
+    "resources": [
+      {
+        "title": "encoding/json Package Documentation",
+        "url": "https://pkg.go.dev/encoding/json",
+        "kind": "official"
+      }
+    ]
+  },
+  "json-decoder-json-encoder-for-streams": {
+    "description": "json.NewDecoder and json.NewEncoder read from io.Reader and write directly to io.Writer without buffering the entire payload into memory first. They are ideal for HTTP request/response bodies and newline-delimited JSON streams, especially when paired with DisallowUnknownFields() for strict API validation.",
+    "resources": [
+      {
+        "title": "encoding/json Package Documentation",
+        "url": "https://pkg.go.dev/encoding/json",
+        "kind": "official"
+      }
+    ]
+  },
+  "custom-marshaler-json-marshaler": {
+    "description": "Implementing json.Marshaler (MarshalJSON) and json.Unmarshaler (UnmarshalJSON) gives a type complete control over its JSON representation, such as formatting custom timestamps, masking secrets, or serializing enums as strings. Define a type alias inside the method to avoid infinite recursion when calling json.Marshal.",
+    "resources": [
+      {
+        "title": "encoding/json Package Documentation",
+        "url": "https://pkg.go.dev/encoding/json",
+        "kind": "official"
+      }
+    ]
+  },
+  "handling-dynamic-json-payloads": {
+    "description": "When JSON schemas vary at runtime, decode unknown structures into map[string]any, use json.RawMessage to defer parsing nested subtrees until you inspect a discriminator field, or call decoder.UseNumber() so large integers do not lose precision as float64.",
+    "resources": [
+      {
+        "title": "JSON and Go",
+        "url": "https://go.dev/blog/json",
+        "kind": "official"
+      }
+    ]
+  },
+  "i-o-os-primitives-cli": {
+    "description": "Go's standard library makes file processing, streaming I/O, and cross-platform CLI development concise and dependency-free. Composing io.Reader, os, bufio, and flag produces fast static binaries that deploy cleanly on Linux, macOS, and Windows.",
+    "resources": [
+      {
+        "title": "io Package Documentation",
+        "url": "https://pkg.go.dev/io",
+        "kind": "official"
+      },
+      {
+        "title": "os Package Documentation",
+        "url": "https://pkg.go.dev/os",
+        "kind": "official"
+      }
+    ]
+  },
+  "i-o-file-operations": {
+    "description": "Streaming file I/O in Go avoids loading multi-gigabyte files into RAM by passing small buffers between readers and writers. Pairing deferred file closes with explicit error checks on Close() prevents silent data loss on flushed writes.",
+    "resources": [
+      {
+        "title": "os Package Documentation",
+        "url": "https://pkg.go.dev/os",
+        "kind": "official"
+      }
+    ]
+  },
+  "io-reader-io-writer-io-copy": {
+    "description": "io.Reader and io.Writer unify files, HTTP bodies, compression streams, hashes, and in-memory buffers behind two single-method interfaces. io.Copy streams bytes efficiently from any Reader to any Writer using an internal buffer and OS-level zero-copy optimizations when supported.",
+    "resources": [
+      {
+        "title": "io Package Documentation",
+        "url": "https://pkg.go.dev/io",
+        "kind": "official"
+      }
+    ]
+  },
+  "os-file-os-open-os-create": {
+    "description": "os.Open opens a file read-only, os.Create creates or truncates a file for writing, and os.OpenFile gives fine-grained control over flags like O_APPEND, O_CREATE, and Unix permissions. For small files, os.ReadFile and os.WriteFile handle open, read/write, and close in a single call.",
+    "resources": [
+      {
+        "title": "os Package Documentation",
+        "url": "https://pkg.go.dev/os",
+        "kind": "official"
+      }
+    ]
+  },
+  "bufio-scanner-buffered-i-o": {
+    "description": "The bufio package wraps io.Reader and io.Writer with in-memory buffers to cut down expensive system calls during small reads or writes. bufio.Scanner iterates cleanly over lines or words\u2014just remember to check scanner.Err() after the loop and raise the buffer limit if lines can exceed 64 KB.",
+    "resources": [
+      {
+        "title": "bufio Package Documentation",
+        "url": "https://pkg.go.dev/bufio",
+        "kind": "official"
+      }
+    ]
+  },
+  "filepath-package-for-cross-platform-paths": {
+    "description": "Always use path/filepath rather than string concatenation or the slash-only path package when manipulating filesystem paths. Functions like filepath.Join, filepath.Clean, filepath.Base, and filepath.WalkDir automatically respect OS-specific path separators on Windows and Unix.",
+    "resources": [
+      {
+        "title": "path/filepath Package Documentation",
+        "url": "https://pkg.go.dev/path/filepath",
+        "kind": "official"
+      }
+    ]
+  },
+  "system-os-integration": {
+    "description": "Production CLI tools and daemons integrate cleanly with the host operating system through flags, environment variables, exit codes, and POSIX signals. Keeping configuration resolution predictable makes binaries easy to run in shells, systemd units, and containers.",
+    "resources": [
+      {
+        "title": "os Package Documentation",
+        "url": "https://pkg.go.dev/os",
+        "kind": "official"
+      }
+    ]
+  },
+  "flag-package-for-command-line-flags": {
+    "description": "The standard flag package parses command-line options with flag.String, flag.Int, flag.Bool, and flag.Duration, then binds them when flag.Parse() runs. For testable CLIs or subcommands, create isolated flag.NewFlagSet instances instead of mutating the global flag set.",
+    "resources": [
+      {
+        "title": "flag Package Documentation",
+        "url": "https://pkg.go.dev/flag",
+        "kind": "official"
+      }
+    ]
+  },
+  "os-getenv-environment-variables": {
+    "description": "os.Getenv reads an environment variable and returns an empty string when unset, while os.LookupEnv returns a second boolean so you can distinguish an unset variable from one explicitly set to empty. Loading secrets and deployment settings from the environment keeps container images portable.",
+    "resources": [
+      {
+        "title": "Go by Example: Environment Variables",
+        "url": "https://gobyexample.com/environment-variables",
+        "kind": "docs"
+      }
+    ]
+  },
+  "os-signal-for-sigterm-sigint-interception": {
+    "description": "Intercepting SIGINT and SIGTERM with signal.Notify or signal.NotifyContext lets long-running services flush buffers, finish active jobs, and close database pools cleanly instead of terminating abruptly. Always pass a buffered channel to signal.Notify so signals are not missed.",
+    "resources": [
+      {
+        "title": "os/signal Package Documentation",
+        "url": "https://pkg.go.dev/os/signal",
+        "kind": "official"
+      }
+    ]
+  },
+  "spf13-cobra-viper-for-advanced-clis": {
+    "description": "Cobra powers complex multi-command Go CLIs like kubectl, Hugo, and the GitHub CLI with nested subcommands, POSIX flags, auto-generated help, and shell completions. Pairing Cobra with Viper layers configuration seamlessly across defaults, config files, environment variables, and command-line flags.",
+    "resources": [
+      {
+        "title": "Cobra Official Documentation",
+        "url": "https://cobra.dev/",
+        "kind": "official"
+      },
+      {
+        "title": "spf13/cobra on GitHub",
+        "url": "https://github.com/spf13/cobra",
+        "kind": "docs"
+      }
+    ]
+  },
+  "testing-benchmarking": {
+    "description": "Go ships with a first-class testing, benchmarking, fuzzing, and coverage runner directly inside go test. Writing fast, deterministic tests alongside source files encourages continuous verification without external test-runner setup.",
+    "resources": [
+      {
+        "title": "testing Package Documentation",
+        "url": "https://pkg.go.dev/testing",
+        "kind": "official"
+      },
+      {
+        "title": "Go by Example: Testing",
+        "url": "https://gobyexample.com/testing",
+        "kind": "docs"
+      }
+    ]
+  },
+  "unit-testing": {
+    "description": "Idiomatic Go unit tests favor plain Go code, clear failure messages showing got versus want, and lightweight interface fakes over heavy mocking frameworks. Placing tests in *_test.go files keeps them compiled only during go test.",
+    "resources": [
+      {
+        "title": "Go by Example: Testing",
+        "url": "https://gobyexample.com/testing",
+        "kind": "docs"
+      }
+    ]
+  },
+  "testing-package-conventions-test-go": {
+    "description": "Any file ending in _test.go is recognized by go test, and functions matching func TestXxx(t *testing.T) run automatically. Putting tests in package foo tests unexported internals, whereas package foo_test enforces black-box testing against only the exported API.",
+    "resources": [
+      {
+        "title": "testing Package Documentation",
+        "url": "https://pkg.go.dev/testing",
+        "kind": "official"
+      }
+    ]
+  },
+  "table-driven-tests-pattern": {
+    "description": "Table-driven tests define a slice or map of anonymous structs holding named inputs and expected outputs, then iterate over each case in a single loop. Adding a new edge case becomes a one-line table entry instead of duplicating test boilerplate.",
+    "resources": [
+      {
+        "title": "Go by Example: Testing",
+        "url": "https://gobyexample.com/testing",
+        "kind": "docs"
+      }
+    ]
+  },
+  "t-run-subtests-parallel-tests-t-parallel": {
+    "description": "Calling t.Run(name, fn) creates named subtests that you can target individually with go test -run TestFoo/CaseName and pair with t.Cleanup for scoped teardown. Calling t.Parallel() inside independent subtests runs them concurrently across CPU cores to speed up large suites.",
+    "resources": [
+      {
+        "title": "testing Package Documentation",
+        "url": "https://pkg.go.dev/testing",
+        "kind": "official"
+      }
+    ]
+  },
+  "test-fixtures-testmain": {
+    "description": "Store static test inputs and golden files inside a testdata/ directory, which the go tool ignores during normal builds. When an entire package needs shared setup or teardown\u2014like starting a test database\u2014define func TestMain(m *testing.M) and exit with the code returned by m.Run().",
+    "resources": [
+      {
+        "title": "testing Package Documentation",
+        "url": "https://pkg.go.dev/testing",
+        "kind": "official"
+      }
+    ]
+  },
+  "stretchr-testify-assert-require": {
+    "description": "The testify toolkit adds expressive assertions via assert (which logs failures and continues the test) and require (which aborts immediately via t.FailNow, ideal for prerequisite error checks). It also includes mock and suite packages for structured integration testing.",
+    "resources": [
+      {
+        "title": "stretchr/testify on GitHub",
+        "url": "https://github.com/stretchr/testify",
+        "kind": "official"
+      },
+      {
+        "title": "Testing in Go with Testify",
+        "url": "https://betterstack.com/community/guides/scaling-go/golang-testify/",
+        "kind": "article"
+      }
+    ]
+  },
+  "benchmarking-profiling": {
+    "description": "Go's built-in benchmarking and pprof tooling measure exact nanoseconds per operation, heap allocations, CPU hotspots, and goroutine contention. Measuring before and after optimizations ensures performance work targets real bottlenecks.",
+    "resources": [
+      {
+        "title": "testing Package Documentation",
+        "url": "https://pkg.go.dev/testing",
+        "kind": "official"
+      }
+    ]
+  },
+  "benchmark-functions-testing-b": {
+    "description": "Benchmark functions have the signature func BenchmarkXxx(b *testing.B) and run the target code inside a b.Loop() or for i := 0; i < b.N; i++ loop so the harness can automatically scale iterations for stable timing. Call b.ResetTimer() after expensive setup to exclude initialization cost.",
+    "resources": [
+      {
+        "title": "Go by Example: Testing",
+        "url": "https://gobyexample.com/testing",
+        "kind": "docs"
+      }
+    ]
+  },
+  "b-reportallocs-allocation-profiling": {
+    "description": "Calling b.ReportAllocs() inside a benchmark records both heap bytes allocated per operation (B/op) and total allocation count (allocs/op). Tracking allocations alongside latency exposes hidden string copies, interface boxing, and slice growth that drive garbage-collection pauses.",
+    "resources": [
+      {
+        "title": "testing Package Documentation",
+        "url": "https://pkg.go.dev/testing",
+        "kind": "official"
+      }
+    ]
+  },
+  "go-test-bench-benchmem": {
+    "description": "Run go test -bench=. -benchmem -count=6 ./... to execute benchmarks with memory statistics and multiple samples suitable for statistical comparison with benchstat. Adding -cpuprofile or -memprofile generates pprof profiles you can inspect visually with go tool pprof.",
+    "resources": [
+      {
+        "title": "Go by Example: Testing",
+        "url": "https://gobyexample.com/testing",
+        "kind": "docs"
+      }
+    ]
+  },
+  "fuzz-testing-go-test-fuzz": {
+    "description": "Native fuzzing in Go uses func FuzzXxx(f *testing.F) with seed inputs registered via f.Add and a target callback in f.Fuzz. Running go test -fuzz=FuzzName mutates inputs using coverage guidance to uncover panics, parser crashes, and edge-case bugs, saving failing cases under testdata/fuzz/ as permanent regression tests.",
+    "resources": [
+      {
+        "title": "Go Fuzzing Documentation",
+        "url": "https://go.dev/doc/security/fuzz/",
+        "kind": "official"
+      }
+    ]
+  },
+  "code-coverage-go-test-cover": {
+    "description": "Running go test -coverprofile=coverage.out ./... measures statement or atomic execution coverage across packages. Visualizing the profile with go tool cover -html=coverage.out highlights untested branches and error paths directly in your browser.",
+    "resources": [
+      {
+        "title": "Go by Example: Testing",
+        "url": "https://gobyexample.com/testing",
+        "kind": "docs"
+      }
+    ]
+  },
+  "web-routing-frameworks": {
+    "description": "While net/http handles core HTTP serving, Go's web ecosystem offers lightweight routers and full frameworks for route grouping, request binding, validation, and middleware pipelines. Pick the thinnest abstraction that matches your team's productivity and interoperability needs.",
+    "resources": [
+      {
+        "title": "Gin Web Framework",
+        "url": "https://gin-gonic.com/",
+        "kind": "official"
+      },
+      {
+        "title": "go-chi Router",
+        "url": "https://go-chi.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "web-frameworks": {
+    "description": "Go web frameworks trade off raw throughput, net/http compatibility, and built-in conveniences like binding and error handling. Evaluating whether a library adheres to standard http.Handler signatures determines how easily you can reuse ecosystem middleware.",
+    "resources": [
+      {
+        "title": "Echo Web Framework",
+        "url": "https://echo.labstack.com/",
+        "kind": "official"
+      },
+      {
+        "title": "Go Fiber",
+        "url": "https://gofiber.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "gin-web-framework": {
+    "description": "Gin is a widely adopted Go web framework built on a fast radix-tree router with route groups, panic recovery, JSON binding and validation, and a rich middleware ecosystem. Its gin.Context API streamlines REST service development, though handlers are coupled to Gin's context type rather than plain net/http.",
+    "resources": [
+      {
+        "title": "Gin Web Framework",
+        "url": "https://gin-gonic.com/",
+        "kind": "official"
+      },
+      {
+        "title": "gin-gonic/gin on GitHub",
+        "url": "https://github.com/gin-gonic/gin",
+        "kind": "docs"
+      }
+    ]
+  },
+  "echo-framework": {
+    "description": "Echo is a minimalist, high-performance Go web framework featuring a zero-allocation radix-tree router, clean handler error returns (func(echo.Context) error), and built-in middleware for logging, CORS, rate limiting, and TLS. Returning errors directly from handlers centralizes HTTP error formatting cleanly.",
+    "resources": [
+      {
+        "title": "Echo Web Framework",
+        "url": "https://echo.labstack.com/",
+        "kind": "official"
+      },
+      {
+        "title": "labstack/echo on GitHub",
+        "url": "https://github.com/labstack/echo",
+        "kind": "docs"
+      }
+    ]
+  },
+  "fiber-fasthttp-based": {
+    "description": "Fiber brings an Express.js-style API to Go on top of fasthttp, reusing buffers aggressively for very low memory allocations and high raw throughput. Keep in mind that fasthttp is not compatible with standard net/http handlers and requires copying strings or slices out of fiber.Ctx if they outlive the request.",
+    "resources": [
+      {
+        "title": "Go Fiber",
+        "url": "https://gofiber.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "chi-lightweight-idiomatic-router": {
+    "description": "Chi is a zero-dependency, idiomatic Go router built 100% on top of standard net/http's http.Handler and request context. It supports nested subrouters, per-group middleware stacks, and URL parameters without locking your application into proprietary framework types.",
+    "resources": [
+      {
+        "title": "go-chi Router",
+        "url": "https://go-chi.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "api-infrastructure": {
+    "description": "Production HTTP APIs require consistent cross-cutting layers around routing: input validation, CORS and security headers, authentication middleware, and uniform error responses. Designing these layers cleanly keeps business handlers focused on domain logic.",
+    "resources": [
+      {
+        "title": "Echo Web Framework",
+        "url": "https://echo.labstack.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "request-binding-validation-validator-v10": {
+    "description": "Request binding decodes JSON bodies, query parameters, and path values into typed Go structs, and libraries like go-playground/validator/v10 enforce struct tag rules such as required, email, min, and oneof. Validating at the transport boundary returns clear 400 Bad Request field errors before bad data reaches domain logic.",
+    "resources": [
+      {
+        "title": "Gin Web Framework",
+        "url": "https://gin-gonic.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "cors-security-headers-middleware": {
+    "description": "CORS middleware controls which browser origins, HTTP methods, and headers may call your API and handles OPTIONS preflight requests. Pair strict origin allowlists with defensive headers like Strict-Transport-Security, X-Content-Type-Options, and Content-Security-Policy.",
+    "resources": [
+      {
+        "title": "Go Fiber",
+        "url": "https://gofiber.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "jwt-authentication-middleware": {
+    "description": "JWT authentication middleware extracts bearer tokens from the Authorization header, verifies cryptographic signatures, issuer, audience, and expiration claims, and stores the verified subject in the request context. Always enforce an explicit signing algorithm allowlist to prevent alg:none or key-confusion attacks.",
+    "resources": [
+      {
+        "title": "labstack/echo on GitHub",
+        "url": "https://github.com/labstack/echo",
+        "kind": "docs"
+      }
+    ]
+  },
+  "error-handling-centralized-response-formatter": {
+    "description": "Centralized error handling maps domain errors (not found, conflict, unauthorized, validation failure) to consistent HTTP status codes and structured JSON envelopes such as RFC 9457 Problem Details. Logging internal stack context server-side while returning safe client messages prevents leaking sensitive details.",
+    "resources": [
+      {
+        "title": "labstack/echo on GitHub",
+        "url": "https://github.com/labstack/echo",
+        "kind": "docs"
+      }
+    ]
+  },
+  "databases-sql-orms": {
+    "description": "Go's data-access ecosystem spans the low-level database/sql standard package, thin SQL helpers like sqlx and pgx, compile-time code generators like sqlc, full ORMs like GORM, and official NoSQL drivers. Choosing the right layer balances query control, type safety, and team velocity.",
+    "resources": [
+      {
+        "title": "database/sql Package Documentation",
+        "url": "https://pkg.go.dev/database/sql",
+        "kind": "official"
+      }
+    ]
+  },
+  "relational-databases": {
+    "description": "Working effectively with PostgreSQL or MySQL in Go requires parameterized queries to prevent SQL injection, explicit transaction boundaries, tuned connection pools, and versioned schema migrations. Always close sql.Rows with defer rows.Close() and check rows.Err() after iteration.",
+    "resources": [
+      {
+        "title": "database/sql Package Documentation",
+        "url": "https://pkg.go.dev/database/sql",
+        "kind": "official"
+      }
+    ]
+  },
+  "database-sql-connection-pooling": {
+    "description": "A *sql.DB handle is a concurrency-safe connection pool rather than a single connection, so create one per database and share it across handlers. Tune SetMaxOpenConns, SetMaxIdleConns, SetConnMaxLifetime, and SetConnMaxIdleTime to match database server limits and avoid connection exhaustion.",
+    "resources": [
+      {
+        "title": "database/sql Package Documentation",
+        "url": "https://pkg.go.dev/database/sql",
+        "kind": "official"
+      }
+    ]
+  },
+  "sqlx-extensions-for-struct-scanning": {
+    "description": "sqlx wraps standard database/sql types (*sql.DB, *sql.Tx) with convenience methods like Get, Select, and NamedExec that scan query columns directly into Go structs via db struct tags. Because it preserves full SQL control and database/sql compatibility, it reduces manual rows.Scan boilerplate without hiding queries.",
+    "resources": [
+      {
+        "title": "jmoiron/sqlx on GitHub",
+        "url": "https://github.com/jmoiron/sqlx/",
+        "kind": "official"
+      }
+    ]
+  },
+  "pgx-high-performance-postgresql-driver": {
+    "description": "pgx is a pure-Go PostgreSQL driver and toolkit offering a native high-performance interface alongside a database/sql adapter. Using pgx and pgxpool directly unlocks binary wire encoding, COPY bulk loads, LISTEN/NOTIFY, batch queries, and rich native PostgreSQL types like arrays and jsonb.",
+    "resources": [
+      {
+        "title": "jackc/pgx on GitHub",
+        "url": "https://github.com/jackc/pgx",
+        "kind": "official"
+      }
+    ]
+  },
+  "database-migrations-golang-migrate-goose": {
+    "description": "Schema migration tools like golang-migrate and goose version SQL DDL changes in ordered up/down files and track applied versions in a database table. Running migrations deterministically in CI/CD or a dedicated startup job keeps schemas consistent across local dev, staging, and production.",
+    "resources": [
+      {
+        "title": "golang-migrate/migrate on GitHub",
+        "url": "https://github.com/golang-migrate/migrate",
+        "kind": "official"
+      }
+    ]
+  },
+  "orms-data-stores": {
+    "description": "Beyond raw SQL drivers, Go teams choose between full-featured ORMs, type-safe SQL code generators, in-memory caches like Redis, and document databases like MongoDB depending on access patterns and schema flexibility.",
+    "resources": [
+      {
+        "title": "GORM Official Documentation",
+        "url": "https://gorm.io/",
+        "kind": "official"
+      },
+      {
+        "title": "sqlc Official Site",
+        "url": "https://sqlc.dev/",
+        "kind": "official"
+      }
+    ]
+  },
+  "gorm-feature-rich-go-orm": {
+    "description": "GORM maps Go structs to relational tables with support for associations, lifecycle hooks, preloading, transactions, and soft deletes. While it accelerates standard CRUD services, monitor generated SQL carefully to prevent N+1 queries and unexpected AutoMigrate changes in production.",
+    "resources": [
+      {
+        "title": "GORM Official Documentation",
+        "url": "https://gorm.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "sqlc-compile-time-type-safe-sql-from-queries": {
+    "description": "sqlc parses your schema and annotated .sql query files at build time, type-checks them against SQL semantics, and generates idiomatic, zero-reflection Go code backed by pgx or database/sql. You write real SQL with full database features while catching column typos and type mismatches before code ever runs.",
+    "resources": [
+      {
+        "title": "sqlc Official Site",
+        "url": "https://sqlc.dev/",
+        "kind": "official"
+      }
+    ]
+  },
+  "redis-client-go-redis": {
+    "description": "go-redis is the standard Go client for Redis, providing context-aware commands, connection pooling, pipelining, Lua scripts, Pub/Sub, Redis Streams, and Cluster/Sentinel support. Use pipelining to batch round-trips and configure explicit dial, read, and write timeouts for resilient caching.",
+    "resources": [
+      {
+        "title": "redis/go-redis on GitHub",
+        "url": "https://github.com/redis/go-redis",
+        "kind": "official"
+      }
+    ]
+  },
+  "mongodb-driver-mongo-go-driver": {
+    "description": "The official MongoDB Go Driver maps Go structs to BSON documents using bson struct tags and provides context-aware CRUD, aggregation pipelines, change streams, and multi-document transactions. Share a single mongo.Client instance across the application to reuse its internal server-discovery and connection pool.",
+    "resources": [
+      {
+        "title": "MongoDB Go Driver Documentation",
+        "url": "https://www.mongodb.com/docs/drivers/go/current/",
+        "kind": "official"
+      }
+    ]
+  },
+  "grpc-microservices-production": {
+    "description": "Go's low memory footprint, static binaries, and native concurrency make it a natural fit for high-throughput gRPC microservices. Pairing strict Protocol Buffer contracts with structured logging, Prometheus metrics, OpenTelemetry tracing, and minimal Docker images prepares services for production scale.",
+    "resources": [
+      {
+        "title": "gRPC Go Quick Start",
+        "url": "https://grpc.io/docs/languages/go/quickstart/",
+        "kind": "official"
+      }
+    ]
+  },
+  "grpc-rpc-protocols": {
+    "description": "gRPC runs over HTTP/2 using compact binary Protocol Buffers, enabling multiplexed requests, bidirectional streaming, deadline propagation, and strongly typed cross-language service contracts between internal microservices.",
+    "resources": [
+      {
+        "title": "gRPC Go Quick Start",
+        "url": "https://grpc.io/docs/languages/go/quickstart/",
+        "kind": "official"
+      }
+    ]
+  },
+  "protocol-buffers-proto-syntax": {
+    "description": "Protocol Buffers define service RPCs and message schemas in .proto files where every field has a permanent numeric tag for compact binary encoding. Preserving field numbers and marking deleted fields as reserved guarantees forward and backward compatibility across rolling service upgrades.",
+    "resources": [
+      {
+        "title": "Protocol Buffers Documentation",
+        "url": "https://protobuf.dev/",
+        "kind": "official"
+      }
+    ]
+  },
+  "protoc-protoc-gen-go-compiler": {
+    "description": "The protoc compiler (often orchestrated via buf) invokes protoc-gen-go to generate Go message structs and protoc-gen-go-grpc to generate typed client stubs and server interfaces. Automating code generation in CI ensures .pb.go files never drift from source .proto contracts.",
+    "resources": [
+      {
+        "title": "gRPC Go Quick Start",
+        "url": "https://grpc.io/docs/languages/go/quickstart/",
+        "kind": "official"
+      },
+      {
+        "title": "Protocol Buffers Documentation",
+        "url": "https://protobuf.dev/",
+        "kind": "official"
+      }
+    ]
+  },
+  "grpc-server-client-implementation": {
+    "description": "A gRPC Go server embeds Unimplemented<Service>Server for forward compatibility, registers with grpc.NewServer(), and serves on a net.Listener. Clients create a single long-lived grpc.NewClient connection that multiplexes concurrent RPCs over HTTP/2 and propagates context deadlines automatically.",
+    "resources": [
+      {
+        "title": "gRPC Go Quick Start",
+        "url": "https://grpc.io/docs/languages/go/quickstart/",
+        "kind": "official"
+      }
+    ]
+  },
+  "grpc-streaming-unary-client-server-bidirectional": {
+    "description": "Beyond unary request-response calls, gRPC supports server streaming (live feeds), client streaming (chunked uploads), and bidirectional streaming (real-time chat or telemetry). Handlers read with stream.Recv() until io.EOF and respect stream.Context().Done() to avoid leaked streams.",
+    "resources": [
+      {
+        "title": "gRPC Go Quick Start",
+        "url": "https://grpc.io/docs/languages/go/quickstart/",
+        "kind": "official"
+      }
+    ]
+  },
+  "grpc-interceptors-for-auth-tracing": {
+    "description": "Unary and stream interceptors act as gRPC middleware on both client and server sides, wrapping RPC invocation for JWT validation, structured logging, panic recovery, rate limiting, and OpenTelemetry trace propagation without cluttering business methods.",
+    "resources": [
+      {
+        "title": "gRPC Go Quick Start",
+        "url": "https://grpc.io/docs/languages/go/quickstart/",
+        "kind": "official"
+      }
+    ]
+  },
+  "production-observability-deployment": {
+    "description": "Operating Go services reliably in production combines machine-parseable structured logs, RED/USE Prometheus metrics, distributed OpenTelemetry traces, and hardened container builds. Instrumenting all three pillars makes latency regressions and cascading failures fast to diagnose.",
+    "resources": [
+      {
+        "title": "OpenTelemetry Go Documentation",
+        "url": "https://opentelemetry.io/docs/languages/go/",
+        "kind": "official"
+      },
+      {
+        "title": "Instrumenting a Go Application for Prometheus",
+        "url": "https://prometheus.io/docs/guides/go-application/",
+        "kind": "official"
+      }
+    ]
+  },
+  "structured-logging-with-slog-standard-in-go-1-21": {
+    "description": "Added to the standard library in Go 1.21, log/slog provides leveled, key-value structured logging with built-in JSON and text handlers and zero external dependencies. Using slog.InfoContext with typed attributes like slog.String and slog.Int makes logs searchable in aggregation platforms while keeping allocations low.",
+    "resources": [
+      {
+        "title": "log/slog Package Documentation",
+        "url": "https://pkg.go.dev/log/slog",
+        "kind": "official"
+      }
+    ]
+  },
+  "uber-go-zap-for-blazing-fast-logging": {
+    "description": "Uber's zap is a high-throughput structured logger built around a reflection-free, low-allocation JSON encoder. Its strongly typed Logger avoids allocations on hot paths, while SugaredLogger offers a more ergonomic printf-style API where peak throughput is less critical.",
+    "resources": [
+      {
+        "title": "uber-go/zap on GitHub",
+        "url": "https://github.com/uber-go/zap",
+        "kind": "official"
+      }
+    ]
+  },
+  "prometheus-metrics-health-checks": {
+    "description": "Using prometheus/client_golang, Go services expose counters, gauges, and histograms on a /metrics endpoint scraped by Prometheus alongside runtime GC and goroutine stats. Pair metrics with lightweight /healthz (liveness) and /readyz (readiness) endpoints so orchestrators route traffic only to healthy instances.",
+    "resources": [
+      {
+        "title": "Instrumenting a Go Application for Prometheus",
+        "url": "https://prometheus.io/docs/guides/go-application/",
+        "kind": "official"
+      },
+      {
+        "title": "prometheus/client_golang on GitHub",
+        "url": "https://github.com/prometheus/client_golang",
+        "kind": "docs"
+      }
+    ]
+  },
+  "opentelemetry-distributed-tracing": {
+    "description": "OpenTelemetry Go instruments HTTP handlers, gRPC interceptors, and database clients to emit distributed spans linked by W3C Trace Context headers across microservices. Exporting spans via OTLP lets engineers inspect end-to-end request waterfalls and pinpoint slow downstream dependencies.",
+    "resources": [
+      {
+        "title": "OpenTelemetry Go Documentation",
+        "url": "https://opentelemetry.io/docs/languages/go/",
+        "kind": "official"
+      },
+      {
+        "title": "OpenTelemetry Go Getting Started",
+        "url": "https://opentelemetry.io/docs/languages/go/getting-started/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "multi-stage-docker-builds-for-tiny-images-scratch-alpine": {
+    "description": "Multi-stage Dockerfiles compile a statically linked Go binary (CGO_ENABLED=0) in a full golang builder stage, then copy only the binary and CA certificates into a minimal scratch, distroless, or alpine runtime image. This shrinks images to a few megabytes and removes shells and build tools from the production attack surface.",
+    "resources": [
+      {
+        "title": "Multi-stage Builds - Docker Docs",
+        "url": "https://docs.docker.com/build/building/multi-stage/",
+        "kind": "official"
+      }
+    ]
+  }
+}

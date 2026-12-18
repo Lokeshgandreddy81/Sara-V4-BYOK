@@ -1,0 +1,647 @@
+{
+  "bite-sized-diffs-pr-context": {
+    "description": "Keeping pull requests small and pairing each diff with clear context lets reviewers catch real defects instead of rubber-stamping walls of code. Reviewers spot logic and security bugs far more reliably when a change focuses on one cohesive concern and explains its motivation up front.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: Code Review Overview",
+        "url": "https://google.github.io/eng-practices/review/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Reviewing Pull Requests Quickstart",
+        "url": "https://docs.github.com/en/pull-requests/get-started/reviewing-pull-requests-quickstart"
+      }
+    ]
+  },
+  "diff-granularity": {
+    "description": "Diff granularity controls how many logical changes travel together in a single pull request. Separating mechanical refactors, formatting sweeps, and behavior changes into distinct diffs prevents reviewers from missing subtle regressions buried inside noisy line churn.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: Code Review Overview",
+        "url": "https://google.github.io/eng-practices/review/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Reviewing Proposed Changes in a Pull Request",
+        "url": "https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request"
+      }
+    ]
+  },
+  "small-prs-under-400-lines-of-code-loc": {
+    "description": "Capping pull requests around 200 to 400 lines of changed code keeps review cognitive load low and defect detection density high. Beyond roughly 400 lines, reviewer attention drops sharply, turnaround stretches into days, and merge conflicts multiply across active branches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: Speed of Code Reviews",
+        "url": "https://google.github.io/eng-practices/review/reviewer/speed.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: Code Review Guide",
+        "url": "https://google.github.io/eng-practices/review/reviewer/"
+      }
+    ]
+  },
+  "atomic-commits-with-clear-semantic-git-messages": {
+    "description": "Each atomic commit should leave the repository building and passing tests while encapsulating one logical step, paired with a structured message like feat(auth): validate refresh token expiry. Clean commit semantics power automated changelogs, simplify git bisect debugging, and make git revert safe in production incidents.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Conventional Commits 1.0.0 Specification",
+        "url": "https://www.conventionalcommits.org/en/v1.0.0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: Writing Good CL Descriptions",
+        "url": "https://google.github.io/eng-practices/review/developer/cl-descriptions.html"
+      }
+    ]
+  },
+  "stacked-prs-feature-flags-for-large-features": {
+    "description": "Large initiatives should ship as a sequence of stacked pull requests or incremental merges gated behind runtime feature flags rather than one massive long-lived branch. Stacking keeps every review small and sequential while feature flags decouple code deployment from user-facing release.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler: Parallel Change",
+        "url": "https://martinfowler.com/bliki/ParallelChange.html"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Reviewing Proposed Changes in a Pull Request",
+        "url": "https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request"
+      }
+    ]
+  },
+  "author-preparation": {
+    "description": "Thorough author preparation shifts routine discovery work out of the reviewer's queue before review even begins. Writing a clear summary, attaching verification evidence, and pruning stray debug edits eliminates avoidable back-and-forth rounds and cuts overall cycle time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: Writing Good CL Descriptions",
+        "url": "https://google.github.io/eng-practices/review/developer/cl-descriptions.html"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Creating a Pull Request Template",
+        "url": "https://docs.github.com/articles/creating-a-pull-request-template-for-your-repository"
+      }
+    ]
+  },
+  "comprehensive-pr-description-context-why": {
+    "description": "A strong pull request description states what changed, why that approach was chosen over alternatives, and what risks or rollout steps apply. Because git diffs already show the mechanics, recording the motivation and linked ticket context saves both reviewers and future maintainers from guessing intent.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: Writing Good CL Descriptions",
+        "url": "https://google.github.io/eng-practices/review/developer/cl-descriptions.html"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Creating a Pull Request Template",
+        "url": "https://docs.github.com/articles/creating-a-pull-request-template-for-your-repository"
+      }
+    ]
+  },
+  "include-visual-proof-ui-screenshots-recordings-or-api-curl": {
+    "description": "Attaching before-and-after UI screenshots, short screen recordings, or reproducible cURL requests and responses lets reviewers verify observable behavior without checking out the branch locally. Visual and payload proof also surfaces layout shifts, broken responsive states, or unexpected HTTP status codes immediately.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Creating a Pull Request Template",
+        "url": "https://docs.github.com/articles/creating-a-pull-request-template-for-your-repository"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Reviewing Pull Requests Quickstart",
+        "url": "https://docs.github.com/en/pull-requests/get-started/reviewing-pull-requests-quickstart"
+      }
+    ]
+  },
+  "self-review-your-own-diff-before-requesting-review": {
+    "description": "Reading your own diff line by line in the pull request UI before assigning reviewers catches leftover console logs, unintended file changes, missing tests, and unclear naming. Authors can also leave inline comments explaining non-obvious trade-offs so reviewers focus on architecture rather than asking clarifying questions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Reviewing Proposed Changes in a Pull Request",
+        "url": "https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: Code Review Overview",
+        "url": "https://google.github.io/eng-practices/review/"
+      }
+    ]
+  },
+  "automated-quality-pre-commit-gates": {
+    "description": "Automating formatting, linting, tests, and security checks removes mechanical nitpicking from human reviews and enforces uniform quality across every commit. Pairing fast local pre-commit hooks with mandatory CI pipeline gates ensures broken or unformatted code never wastes reviewer attention.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Managing a Branch Protection Rule",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule"
+      },
+      {
+        "kind": "docs",
+        "title": "Biome Linter Documentation",
+        "url": "https://biomejs.dev/guides/linter/"
+      }
+    ]
+  },
+  "local-pre-commit": {
+    "description": "Local pre-commit checks run seconds before a commit is recorded so developers catch syntax errors, formatting drift, and accidental secret leaks on their own machine. Keeping local hooks fast and scoped to staged files preserves flow while preventing noisy fixup commits in pull requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Husky Git Hooks Repository",
+        "url": "https://github.com/typicode/husky"
+      },
+      {
+        "kind": "official",
+        "title": "lint-staged Repository",
+        "url": "https://github.com/okonet/lint-staged"
+      }
+    ]
+  },
+  "pre-commit-hooks-with-husky-and-lint-staged": {
+    "description": "Husky manages version-controlled Git hooks in a repository while lint-staged restricts formatters and linters to only the files staged in the current commit. This combination keeps commit latency under a few seconds even in large monorepos while still guaranteeing clean staged diffs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Husky Git Hooks Repository",
+        "url": "https://github.com/typicode/husky"
+      },
+      {
+        "kind": "official",
+        "title": "lint-staged Repository",
+        "url": "https://github.com/okonet/lint-staged"
+      }
+    ]
+  },
+  "automate-code-formatting-with-prettier-biome": {
+    "description": "Opinionated formatters such as Prettier and Biome rewrite indentation, quotes, trailing commas, and line wrapping deterministically on save and in CI. Automating layout eliminates style debates from pull requests and prevents whitespace-only churn from obscuring real logic edits.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Prettier Official Site",
+        "url": "https://prettier.io/"
+      },
+      {
+        "kind": "docs",
+        "title": "Biome Linter Documentation",
+        "url": "https://biomejs.dev/guides/linter/"
+      }
+    ]
+  },
+  "zero-tolerance-lint-gates-eslint-ruff-clippy": {
+    "description": "Static linters like Biome, Ruff for Python, and Clippy for Rust flag unreachable branches, unsafe patterns, unused bindings, and correctness bugs before human review. Enforcing zero warnings as CI errors prevents lint debt from accumulating until rules lose their signal.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ruff Documentation",
+        "url": "https://docs.astral.sh/ruff/"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust Clippy Documentation",
+        "url": "https://doc.rust-lang.org/stable/clippy"
+      }
+    ]
+  },
+  "ci-pipeline-gates": {
+    "description": "Continuous integration gates enforce required status checks on protected branches so no pull request can merge without passing builds, tests, linters, and security scans. Because local hooks can be bypassed with --no-verify, server-side CI checks act as the authoritative enforcement layer.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Managing a Branch Protection Rule",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: About Protected Branches",
+        "url": "https://docs.github.com/articles/about-protected-branches"
+      }
+    ]
+  },
+  "block-pr-on-failing-unit-and-integration-tests": {
+    "description": "Configuring branch protection to require green unit and integration test suites prevents regressions from reaching the main branch. Fast deterministic unit tests give rapid feedback on logic changes, while integration tests verify database queries, serialization, and service boundaries before merge.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Managing a Branch Protection Rule",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Managing a Merge Queue",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue"
+      }
+    ]
+  },
+  "automated-sast-scans-secret-detection-gitleaks-semgrep": {
+    "description": "Integrating Gitleaks for secret scanning and Semgrep for static application security testing catches hardcoded API keys, SQL injection sinks, and insecure defaults on every pull request. Running taint and pattern rules in CI surfaces vulnerabilities before credentials ever reach shared Git history.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Developer Guide: Semgrep Static Analysis",
+        "url": "https://devguide.owasp.org/en/05-implementation/05-static-analysis/01-semgrep/"
+      },
+      {
+        "kind": "official",
+        "title": "Gitleaks Secret Scanner",
+        "url": "https://github.com/gitleaks/gitleaks"
+      }
+    ]
+  },
+  "automated-dependency-vulnerability-audits-dependabot-snyk": {
+    "description": "Software composition analysis tools like Dependabot and Snyk scan lockfiles and transitive dependency trees against CVE databases, automatically opening version-bump pull requests when fixes ship. Reviewing and merging these automated updates continuously shrinks supply-chain exposure.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Dependabot Pull Requests",
+        "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-pull-requests"
+      },
+      {
+        "kind": "docs",
+        "title": "Snyk Docs: Fix Your Vulnerabilities",
+        "url": "https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-open-source/manage-vulnerabilities/fix-your-vulnerabilities"
+      }
+    ]
+  },
+  "constructive-reviewing-psychological-safety": {
+    "description": "Effective code reviews critique the code rather than the author, fostering psychological safety where engineers welcome scrutiny and ask questions openly. When feedback is respectful, specific, and grounded in shared standards, reviews become a high-trust channel for mentoring and knowledge sharing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: The Standard of Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/standard.html"
+      },
+      {
+        "kind": "official",
+        "title": "Conventional Comments Specification",
+        "url": "https://conventionalcomments.org/"
+      }
+    ]
+  },
+  "review-intent-taxonomy": {
+    "description": "Explicitly classifying review feedback by intent—such as blocking defect, optional suggestion, clarifying question, or minor nit—prevents authors from misreading casual ideas as mandatory gates. Shared taxonomy removes ambiguity over what must change before approval.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Conventional Comments Specification",
+        "url": "https://conventionalcomments.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: The Standard of Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/standard.html"
+      }
+    ]
+  },
+  "review-for-architecture-intent-and-maintainability": {
+    "description": "Human reviewers add the most value by checking whether the design fits system boundaries, satisfies the business intent, and stays easy for the next engineer to modify. Focusing on abstractions, naming clarity, and module coupling catches structural debt that automated linters cannot detect.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: How to Do a Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: Code Review Overview",
+        "url": "https://google.github.io/eng-practices/review/"
+      }
+    ]
+  },
+  "distinguish-blocking-defects-from-subjective-preferences": {
+    "description": "Reviewers should block merges for correctness bugs, security holes, broken contracts, or clear code-health regressions, while deferring to the author on subjective style choices not covered by the style guide. Approving once a change clearly improves overall code health keeps delivery moving without sacrificing quality.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: The Standard of Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/standard.html"
+      },
+      {
+        "kind": "official",
+        "title": "Conventional Comments Specification",
+        "url": "https://conventionalcomments.org/"
+      }
+    ]
+  },
+  "adopt-conventional-comments-nit-suggestion-chore": {
+    "description": "Prefixing review notes with standardized labels such as issue:, suggestion:, nit:, question:, praise:, or chore: plus optional (blocking) or (non-blocking) decorations makes reviewer intent unmistakable. Authors can immediately triage mandatory fixes from optional polish without guessing tone.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Conventional Comments Specification",
+        "url": "https://conventionalcomments.org/"
+      }
+    ]
+  },
+  "empathy-collaboration": {
+    "description": "Approaching reviews as collaborative problem-solving rather than gatekeeping reduces defensiveness and speeds up consensus. Explaining the reasoning behind a concern and acknowledging constraints the author worked under builds durable trust across the team.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: The Standard of Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/standard.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: How to Do a Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/"
+      }
+    ]
+  },
+  "frame-feedback-as-questions-rather-than-demands": {
+    "description": "Asking open questions such as 'What happens here if the upstream response is empty?' invites the author to share context you may have missed instead of triggering a defensive reaction. Collaborative phrasing keeps ownership with the author while still surfacing real edge cases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Conventional Comments Specification",
+        "url": "https://conventionalcomments.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: How to Do a Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/"
+      }
+    ]
+  },
+  "offer-praise-and-recognize-elegant-solutions": {
+    "description": "Calling out clean decompositions, thorough edge-case tests, or clear documentation reinforces the exact engineering habits a team wants repeated. Sincere, specific praise balances critical feedback and signals that reviewers read the change carefully rather than hunting only for flaws.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Conventional Comments Specification",
+        "url": "https://conventionalcomments.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: Code Review Overview",
+        "url": "https://google.github.io/eng-practices/review/"
+      }
+    ]
+  },
+  "hop-on-a-quick-huddle-if-review-exceeds-2-rounds": {
+    "description": "When an asynchronous comment thread loops past two rounds without convergence, switching to a brief five-minute voice or video call resolves misunderstandings far faster than text. Always summarize the agreed decision back on the pull request thread so the rationale stays recorded.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: The Standard of Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/standard.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: Speed of Code Reviews",
+        "url": "https://google.github.io/eng-practices/review/reviewer/speed.html"
+      }
+    ]
+  },
+  "defensive-verification-edge-case-auditing": {
+    "description": "Defensive code review probes beyond the happy path to verify how code behaves under malformed inputs, partial failures, concurrent retries, and permission boundaries. Auditing failure modes, migrations, and observability during review prevents silent data corruption and hard-to-debug outages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP API Security: Broken Object Level Authorization",
+        "url": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: How to Do a Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/"
+      }
+    ]
+  },
+  "correctness-robustness": {
+    "description": "Verifying correctness and robustness means tracing boundary conditions, state transitions, schema evolution, and concurrency invariants across the diff. Reviewers check that errors propagate cleanly, resources close deterministically, and partial failures leave stored data consistent.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library: Timeouts, Retries, and Backoff with Jitter",
+        "url": "https://d1.awsstatic.com/builderslibrary/pdfs/timeouts-retries-and-backoff-with-jitter.pdf"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler: Parallel Change",
+        "url": "https://martinfowler.com/bliki/ParallelChange.html"
+      }
+    ]
+  },
+  "verify-edge-cases-nullability-error-boundary-states": {
+    "description": "Check how new logic handles null or undefined fields, empty collections, zero or negative numbers, timezone boundaries, and rejected promises. Ensuring UI components wrap risky subtrees in error boundaries and backend handlers return explicit error codes prevents cascading crashes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rust Clippy Lints: Correctness and Suspicious Checks",
+        "url": "https://doc.rust-lang.org/clippy/lints.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: How to Do a Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/"
+      }
+    ]
+  },
+  "inspect-database-migrations-for-backward-compatibility": {
+    "description": "During rolling deployments, old application instances still query the database while new schema migrations run, so destructive renames or column drops break live traffic. Verify that schema changes follow the expand-and-contract pattern, avoid long table locks, and include safe backfill steps.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler: Parallel Change",
+        "url": "https://martinfowler.com/bliki/ParallelChange.html"
+      }
+    ]
+  },
+  "check-concurrency-race-conditions-idempotency": {
+    "description": "Inspect shared mutable state, read-modify-write sequences, and retryable endpoints for time-of-check to time-of-use races or duplicate side effects. Confirm that database writes use proper locking or optimistic concurrency checks and that retried requests enforce idempotency keys.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library: Timeouts, Retries, and Backoff with Jitter",
+        "url": "https://d1.awsstatic.com/builderslibrary/pdfs/timeouts-retries-and-backoff-with-jitter.pdf"
+      }
+    ]
+  },
+  "security-observability": {
+    "description": "Every production change should be audited both for abuse vectors and for how operators will diagnose it once deployed. Checking authorization boundaries, telemetry signals, and API contracts together ensures features ship securely and remain debuggable under load.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP API Security: Broken Object Level Authorization",
+        "url": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry Concepts: Signals",
+        "url": "https://opentelemetry.io/docs/concepts/signals/"
+      }
+    ]
+  },
+  "security-review-injection-idor-bola-auth-checks": {
+    "description": "Audit every new endpoint and query for parameterized database calls, strict input validation, and object-level ownership checks so authenticated users cannot access another tenant's records by swapping an ID. Confirm that authorization runs server-side on every state-changing route.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP API Security: Broken Object Level Authorization",
+        "url": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Developer Guide: Semgrep Static Analysis",
+        "url": "https://devguide.owasp.org/en/05-implementation/05-static-analysis/01-semgrep/"
+      }
+    ]
+  },
+  "verify-telemetry-structured-logs-metrics-tracing": {
+    "description": "Confirm that critical code paths emit structured JSON logs with correlation or trace IDs, increment error and latency metrics, and redact PII or tokens before logging. Missing or unstructured telemetry turns minor production regressions into blind incident investigations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry Concepts: Signals",
+        "url": "https://opentelemetry.io/docs/concepts/signals/"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry Logs Specification",
+        "url": "https://opentelemetry.io/docs/concepts/signals/logs/"
+      }
+    ]
+  },
+  "validate-api-documentation-and-schema-synchronization": {
+    "description": "Whenever request payloads, response fields, status codes, or error formats change, verify that the OpenAPI specification, generated client types, and migration notes are updated in the same pull request. Synchronized schemas prevent silent breaking changes for downstream consumers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAPI Specification Documentation",
+        "url": "https://swagger.io/specification/v2/"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler: Parallel Change",
+        "url": "https://martinfowler.com/bliki/ParallelChange.html"
+      }
+    ]
+  },
+  "prompt-slas-clean-branch-merging": {
+    "description": "Fast review turnaround and disciplined merge hygiene keep engineering teams shipping smoothly without stale branches or tangled Git graphs. Clear response-time expectations paired with automated branch cleanup minimize context switching and merge conflict overhead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: Speed of Code Reviews",
+        "url": "https://google.github.io/eng-practices/review/reviewer/speed.html"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: About Merge Methods",
+        "url": "https://docs.github.com/articles/about-merge-methods-on-github"
+      }
+    ]
+  },
+  "turnaround-sla": {
+    "description": "Establishing an explicit team SLA for review response times prevents pull requests from languishing in limbo while authors lose context. Predictable review cadence reduces work-in-progress inventory and discourages developers from bundling unrelated changes into giant branches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: Speed of Code Reviews",
+        "url": "https://google.github.io/eng-practices/review/reviewer/speed.html"
+      }
+    ]
+  },
+  "aim-for-first-pass-review-turnaround-under-24-hours": {
+    "description": "Targeting a first-pass response within one business day—and ideally within a few hours at natural breakpoints—keeps team velocity high without forcing engineers to interrupt deep focus. Even when multiple review rounds are needed, fast individual responses eliminate process frustration.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: Speed of Code Reviews",
+        "url": "https://google.github.io/eng-practices/review/reviewer/speed.html"
+      }
+    ]
+  },
+  "prioritize-unblocking-team-prs-at-the-start-of-your-day": {
+    "description": "Clearing pending review requests first thing in the morning or right after meetings unblocks teammates who are waiting to merge or stack dependent work. Optimizing for team throughput rather than isolated individual coding speed accelerates overall product delivery.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: Speed of Code Reviews",
+        "url": "https://google.github.io/eng-practices/review/reviewer/speed.html"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Reviewing Pull Requests Quickstart",
+        "url": "https://docs.github.com/en/pull-requests/get-started/reviewing-pull-requests-quickstart"
+      }
+    ]
+  },
+  "fast-follow-up-prs-for-non-critical-improvements": {
+    "description": "When a pull request resolves its core goal cleanly and only minor polish or broader refactoring ideas remain, approve the merge and track optional improvements in a fast follow-up PR. Shipping incremental gains avoids scope creep and keeps each diff focused and revertible.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Engineering Practices: The Standard of Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/standard.html"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Managing a Merge Queue",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue"
+      }
+    ]
+  },
+  "repository-hygiene": {
+    "description": "Consistent repository hygiene keeps commit history readable, default branches protected, and remote branch lists free of abandoned heads. Enforcing merge methods and automatic branch deletion in repository settings removes manual cleanup work from developers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: About Protected Branches",
+        "url": "https://docs.github.com/articles/about-protected-branches"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Managing Automatic Deletion of Branches",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches"
+      }
+    ]
+  },
+  "clear-merge-strategies-squash-vs-semi-linear-rebase": {
+    "description": "Squash-and-merge collapses noisy work-in-progress commits into a single logical commit on main, whereas rebase-and-merge replays clean atomic commits linearly without merge bubbles. Standardizing one repository merge strategy keeps git log predictable and makes reverting features straightforward.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: About Merge Methods",
+        "url": "https://docs.github.com/articles/about-merge-methods-on-github"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Managing a Merge Queue",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue"
+      }
+    ]
+  },
+  "auto-delete-merged-feature-branches": {
+    "description": "Enabling automatic head-branch deletion upon pull request merge prevents hundreds of stale remote branches from cluttering the repository and confusing contributors. Merged commits remain preserved in history and can still be restored from the closed pull request if needed.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Managing Automatic Deletion of Branches",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches"
+      }
+    ]
+  },
+  "linear-git-history-and-concise-squash-commit-summaries": {
+    "description": "Enforcing linear history with concise, conventional squash commit titles turns git log into an accurate release narrative and makes git bisect deterministic. Editing the final squash message before clicking merge strips out noisy 'fix typo' or 'WIP' intermediate entries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Conventional Commits 1.0.0 Specification",
+        "url": "https://www.conventionalcommits.org/en/v1.0.0/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: About Merge Methods",
+        "url": "https://docs.github.com/articles/about-merge-methods-on-github"
+      }
+    ]
+  }
+}

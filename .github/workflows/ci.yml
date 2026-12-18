@@ -71,6 +71,9 @@ jobs:
       - name: Check Backend Domain Import Boundaries
         run: npm run check:backend-domain-boundaries
 
+      - name: Check Knowledge Grounding Snapshot
+        run: npm run check:knowledge-grounding
+
       - name: Verify Formatting
         run: npm run format:check
 

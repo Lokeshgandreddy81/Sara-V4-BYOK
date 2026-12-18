@@ -1,0 +1,554 @@
+{
+  "reliable-udp-rudp-serialization": {
+    "description": "Reliable UDP rebuilds the delivery guarantees games need on top of datagrams: acknowledgments, retransmission for selected messages, ordering where required, and compact binary serialization. This section surveys the libraries and formats used to build that networking layer.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Reliable Ordered Messages",
+        "url": "https://gafferongames.com/post/reliable_ordered_messages/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Reliable User Datagram Protocol",
+        "url": "https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol"
+      }
+    ]
+  },
+  "server-side-anti-cheat-validation": {
+    "description": "Server-side validation is the last line of defence against modified clients: the server re-checks movement, rate limits, state transitions, and every economic action instead of trusting reported results. This section covers sanity checks, kernel-level anti-cheat, and behavioural detection.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cheating in online games",
+        "url": "https://en.wikipedia.org/wiki/Cheating_in_online_games"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Anti-cheat software",
+        "url": "https://en.wikipedia.org/wiki/Anti-cheat_software"
+      }
+    ]
+  },
+  "authoritative-sanity-checks": {
+    "description": "Sanity checks reject values no legitimate client could produce, such as impossible velocity, out-of-range coordinates, or firing before a cooldown expires. They are cheap deterministic bounds that run before any simulation step, catching blatant exploits without complex analysis.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cheating in online games",
+        "url": "https://en.wikipedia.org/wiki/Cheating_in_online_games"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP — Input Validation Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "never-trust-client-data-golden-rule": {
+    "description": "Anything the client sends can be forged, including hit reports, item ids, timestamps, and damage numbers, so the server derives results from its own state. Client input is treated as intent to validate, never as an assertion of outcome.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cheating in online games",
+        "url": "https://en.wikipedia.org/wiki/Cheating_in_online_games"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP — Input Validation Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "server-side-movement-validation-speedhack-check": {
+    "description": "The server integrates movement from input commands using its own rules, then compares the resulting distance travelled with the maximum allowed for the elapsed ticks. Repeated speeding or impossible acceleration is logged, throttled, or snapped back.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cheating in online games",
+        "url": "https://en.wikipedia.org/wiki/Cheating_in_online_games"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Networking Entities",
+        "url": "https://developer.valvesoftware.com/wiki/Networking_Entities"
+      }
+    ]
+  },
+  "teleportation-wallclip-prevention": {
+    "description": "Teleport cheats move a player through walls or to distant map positions, which collision checks against the server's world geometry catch. Every accepted position change should come from simulated movement or a validated ability, with line-of-sight checks for dashes and teleports.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Wallhack",
+        "url": "https://en.wikipedia.org/wiki/Wallhack"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cheating in online games",
+        "url": "https://en.wikipedia.org/wiki/Cheating_in_online_games"
+      }
+    ]
+  },
+  "weapon-fire-rate-cooldown-checks": {
+    "description": "The server owns weapon timing: it compares the interval between shot requests with the weapon's fire rate and current cooldown state, ignoring or rejecting early shots. Client-side timestamps are only hints, since a modified client can claim any fire time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cheating in online games",
+        "url": "https://en.wikipedia.org/wiki/Cheating_in_online_games"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Networking Entities",
+        "url": "https://developer.valvesoftware.com/wiki/Networking_Entities"
+      }
+    ]
+  },
+  "client-side-anti-cheat-integration": {
+    "description": "Client-side anti-cheat agents detect memory edits, injected libraries, and known cheat signatures on the player's machine, then report violations to the backend. The server must still validate gameplay, because client systems can be bypassed and can raise false positives.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Anti-cheat software",
+        "url": "https://en.wikipedia.org/wiki/Anti-cheat_software"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Easy Anti-Cheat",
+        "url": "https://en.wikipedia.org/wiki/Easy_Anti-Cheat"
+      }
+    ]
+  },
+  "easy-anti-cheat-eac-battleye": {
+    "description": "Easy Anti-Cheat and BattlEye are anti-cheat services integrated through game SDKs and vendor backends, used by many competitive titles. Integration requires signed builds, launch parameter handling, and a server-side policy for kicks, suspensions, and bans.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Easy Anti-Cheat",
+        "url": "https://en.wikipedia.org/wiki/Easy_Anti-Cheat"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — BattlEye",
+        "url": "https://en.wikipedia.org/wiki/BattlEye"
+      },
+      {
+        "kind": "official",
+        "title": "BattlEye — Official Site",
+        "url": "https://www.battleye.com/"
+      }
+    ]
+  },
+  "kernel-level-drivers-ring-0-verification": {
+    "description": "Kernel drivers run in ring 0 with full memory access, letting anti-cheat scan process memory, hooks, and drivers that user-mode tools cannot see. That power raises privacy, crash-stability, and platform-support concerns, so shipping one requires careful security review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Protection ring",
+        "url": "https://en.wikipedia.org/wiki/Protection_ring"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Anti-cheat software",
+        "url": "https://en.wikipedia.org/wiki/Anti-cheat_software"
+      }
+    ]
+  },
+  "machine-learning-aimbot-recoil-detection": {
+    "description": "ML detection models aim trajectories over a match, flagging statistical signatures of aimbots such as inhuman flicks, perfect recoil compensation, or tracking through walls. Its output is probabilistic, so scores usually feed review queues rather than instant bans.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Aimbot",
+        "url": "https://en.wikipedia.org/wiki/Aimbot"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cheating in online games",
+        "url": "https://en.wikipedia.org/wiki/Cheating_in_online_games"
+      }
+    ]
+  },
+  "telemetry-anomaly-behavior-scoring": {
+    "description": "Behaviour scoring aggregates events such as headshot rate, reaction times, report frequency, and session patterns into a risk score per account. Detectors should look at changes over time and per-account baselines, since raw statistics vary widely between legitimate players.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Anomaly detection",
+        "url": "https://en.wikipedia.org/wiki/Anomaly_detection"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cheating in online games",
+        "url": "https://en.wikipedia.org/wiki/Cheating_in_online_games"
+      }
+    ]
+  },
+  "network-security-ddos-defense": {
+    "description": "Online games attract floods aimed at game servers, login APIs, and player IPs. Defence works in layers: hiding topology, rate limiting, cryptographic handshakes, and scrubbing traffic through anycast networks and DDoS-protection services before it reaches origin servers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Denial-of-service attack",
+        "url": "https://en.wikipedia.org/wiki/Denial-of-service_attack"
+      },
+      {
+        "kind": "rfc",
+        "title": "RFC 4732 — Internet Denial-of-Service Considerations",
+        "url": "https://www.rfc-editor.org/rfc/rfc4732"
+      },
+      {
+        "kind": "official",
+        "title": "Cloudflare — DDoS Protection Documentation",
+        "url": "https://developers.cloudflare.com/ddos-protection/"
+      }
+    ]
+  },
+  "ddos-mitigation": {
+    "description": "Mitigation combines capacity, filtering, and dispersal: absorb some traffic, drop malformed or flood-shaped packets near the edge, and spread load across many servers. Game servers should not be directly reachable where avoidable, and play traffic should be separated from login and storefront services.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Denial-of-service attack",
+        "url": "https://en.wikipedia.org/wiki/Denial-of-service_attack"
+      },
+      {
+        "kind": "official",
+        "title": "AWS — DDoS Protection Overview (AWS Shield / WAF)",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+      }
+    ]
+  },
+  "udp-amplification-reflection-defense": {
+    "description": "Attackers spoof a victim's IP and send small queries to UDP services that reply with much larger responses, multiplying traffic against the target. Defences include disabling unused UDP services, requiring a request token before replying, and filtering at the edge.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — UDP flood attack",
+        "url": "https://en.wikipedia.org/wiki/UDP_flood_attack"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Denial-of-service attack",
+        "url": "https://en.wikipedia.org/wiki/Denial-of-service_attack"
+      },
+      {
+        "kind": "rfc",
+        "title": "RFC 4732 — Internet Denial-of-Service Considerations",
+        "url": "https://www.rfc-editor.org/rfc/rfc4732"
+      }
+    ]
+  },
+  "cloudflare-spectrum-aws-shield-for-gaming": {
+    "description": "Cloudflare Spectrum proxies TCP and UDP game traffic through Cloudflare's edge, while AWS Shield provides managed DDoS protection for workloads in AWS. Both absorb volumetric attacks and hide origins, and they add a hop that affects latency, ports, and TLS handling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare — Spectrum Documentation",
+        "url": "https://developers.cloudflare.com/spectrum/"
+      },
+      {
+        "kind": "official",
+        "title": "AWS — DDoS Protection Overview",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+      },
+      { "kind": "official", "title": "AWS Shield", "url": "https://aws.amazon.com/shield/" }
+    ]
+  },
+  "anycast-bgp-routing-to-scrubbing-centers": {
+    "description": "Anycast advertises the same IP prefix from many network locations, so BGP routing sends each sender's packets to the nearest point of presence. Scrubbing centres there drop bad traffic and forward clean packets, which also shortens the path for legitimate players.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Anycast",
+        "url": "https://en.wikipedia.org/wiki/Anycast"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Border Gateway Protocol",
+        "url": "https://en.wikipedia.org/wiki/Border_Gateway_Protocol"
+      },
+      {
+        "kind": "rfc",
+        "title": "RFC 4786 — Operation of Anycast Services",
+        "url": "https://www.rfc-editor.org/rfc/rfc4786"
+      }
+    ]
+  },
+  "packet-security-rate-limiting": {
+    "description": "Per-source rate limits and connection quotas stop a single host from exhausting server sockets, CPU, or match slots. Limits should be generous enough for NAT-shared households and applied per packet type so chat floods and join spam are cheap to reject.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Rate limiting",
+        "url": "https://en.wikipedia.org/wiki/Rate_limiting"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Denial-of-service attack",
+        "url": "https://en.wikipedia.org/wiki/Denial-of-service_attack"
+      }
+    ]
+  },
+  "cryptographic-handshake-connection-tokens": {
+    "description": "Before accepting gameplay traffic, servers can require a signed token or a small proof of work from the client, raising the cost of spoofed floods. Cookies and tokens issued at the edge let the origin ignore packets that never completed the handshake.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — SYN flood",
+        "url": "https://en.wikipedia.org/wiki/SYN_flood"
+      },
+      {
+        "kind": "rfc",
+        "title": "RFC 4987 — TCP SYN Flooding Attacks and Common Mitigations",
+        "url": "https://www.rfc-editor.org/rfc/rfc4987"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Proof of work",
+        "url": "https://en.wikipedia.org/wiki/Proof_of_work"
+      }
+    ]
+  },
+  "replay-attack-prevention-with-nonces-timestamps": {
+    "description": "A replayed capture of a valid packet can duplicate actions or bypass checks, so each message should carry a sequence number, nonce, or timestamp bound to the session. Receivers reject duplicates and anything outside a tight time window.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Replay attack",
+        "url": "https://en.wikipedia.org/wiki/Replay_attack"
+      },
+      {
+        "kind": "rfc",
+        "title": "RFC 8446 — TLS 1.3 (anti-replay)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8446"
+      }
+    ]
+  },
+  "packet-rate-limiting-leaky-bucket-algorithms": {
+    "description": "Token-bucket and leaky-bucket algorithms smooth bursts by allowing traffic up to a bucket size while draining at a steady rate. Choosing bucket depth and refill rate sets the trade-off between tolerating jitter and blocking floods.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Leaky bucket",
+        "url": "https://en.wikipedia.org/wiki/Leaky_bucket"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Token bucket",
+        "url": "https://en.wikipedia.org/wiki/Token_bucket"
+      },
+      {
+        "kind": "rfc",
+        "title": "RFC 2697 — A Single Rate Three Color Marker",
+        "url": "https://www.rfc-editor.org/rfc/rfc2697"
+      }
+    ]
+  },
+  "packet-tamper-detection-hmac": {
+    "description": "HMAC combines a shared key with a hash over the packet bytes, letting the server detect modified or forged packets. Keys must be derived per session, packets should include a nonce or sequence to stop replay, and comparisons should run in constant time.",
+    "resources": [
+      {
+        "kind": "rfc",
+        "title": "RFC 2104 — HMAC: Keyed-Hashing for Message Authentication",
+        "url": "https://www.rfc-editor.org/rfc/rfc2104"
+      },
+      { "kind": "docs", "title": "Wikipedia — HMAC", "url": "https://en.wikipedia.org/wiki/HMAC" }
+    ]
+  },
+  "metrics-telemetry-pipelines": {
+    "description": "Observability turns server events into metrics, logs, and traces that show tick rate, latency, errors, and economy shifts. This section covers performance histograms, percentiles, packet loss, Prometheus and OpenTelemetry, and crash reporting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Prometheus — Overview",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "official",
+        "title": "OpenTelemetry — What is OpenTelemetry?",
+        "url": "https://opentelemetry.io/docs/what-is-opentelemetry/"
+      }
+    ]
+  },
+  "performance-metrics": {
+    "description": "Server performance is judged by tick time, CPU utilisation, memory, GC pauses, and network throughput under real player load. Metrics should be tagged by region, fleet, and build so regressions trace back to a deployment or instance type.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Performance indicator",
+        "url": "https://en.wikipedia.org/wiki/Performance_indicator"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus — Instrumentation",
+        "url": "https://prometheus.io/docs/practices/instrumentation/"
+      }
+    ]
+  },
+  "tick-rate-frame-time-histogram-ticks-sec": {
+    "description": "Recording each simulation tick's duration in a histogram reveals tail latency that an average hides. Buckets around the tick budget, for example 1 to 16 ms at 60 Hz, show how often the server missed its deadline and by how much.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Prometheus — Histograms and Summaries",
+        "url": "https://prometheus.io/docs/practices/histograms/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus — Metric Types",
+        "url": "https://prometheus.io/docs/concepts/metric_types/"
+      }
+    ]
+  },
+  "round-trip-time-rtt-jitter-percentiles-p95-p99": {
+    "description": "RTT measures round-trip latency and jitter the variation between consecutive samples; reporting p50 alongside p95 and p99 exposes what the worst-affected players feel. Averages hide lag spikes, so dashboards plot per-region percentiles and alert on p99.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Percentile",
+        "url": "https://en.wikipedia.org/wiki/Percentile"
+      },
+      {
+        "kind": "rfc",
+        "title": "RFC 3550 — RTP (jitter and loss reporting)",
+        "url": "https://www.rfc-editor.org/rfc/rfc3550"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus — Histograms and Summaries",
+        "url": "https://prometheus.io/docs/practices/histograms/"
+      }
+    ]
+  },
+  "packet-loss-out-of-order-packet-rates": {
+    "description": "Tracking packet loss and out-of-order delivery per connection shows whether latency comes from the network or the server. High loss with low RTT may point to congested uplinks or client Wi-Fi, while loss concentrated on one node suggests NIC or kernel issues.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Packet loss",
+        "url": "https://en.wikipedia.org/wiki/Packet_loss"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Out-of-order delivery",
+        "url": "https://en.wikipedia.org/wiki/Out-of-order_delivery"
+      },
+      {
+        "kind": "rfc",
+        "title": "RFC 3550 — RTP (loss statistics)",
+        "url": "https://www.rfc-editor.org/rfc/rfc3550"
+      }
+    ]
+  },
+  "prometheus-exporters-grafana-dashboards": {
+    "description": "Prometheus scrapes metrics from exporters over HTTP and stores time series, and Grafana queries them for dashboards and alerts. Game servers usually expose a metrics endpoint or push through a gateway, with labels for region, fleet, and version.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Prometheus — Overview",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "official",
+        "title": "Grafana — Documentation",
+        "url": "https://grafana.com/docs/grafana/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus — Node Exporter Guide",
+        "url": "https://prometheus.io/docs/guides/node-exporter/"
+      }
+    ]
+  },
+  "gameplay-analytics-crash-diagnostics": {
+    "description": "Gameplay analytics track session length, match completion, and crash events to find problems players describe vaguely. Joining crash reports with telemetry such as map, build, and last actions turns a spike in disconnects into a reproducible cause.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Analytics",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/analytics/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Game analytics",
+        "url": "https://en.wikipedia.org/wiki/Game_analytics"
+      }
+    ]
+  },
+  "game-economy-inflow-outflow-balances": {
+    "description": "Economy monitoring tracks currency sources and sinks, such as rewards, purchases, and fees, to detect inflation or exploits. Comparing total inflow and outflow over time reveals when faucets or sinks leak, and per-account outliers can expose duplication exploits.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Economy v2",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/economy-v2/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Economy and Monetization",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/economy-monetization/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Virtual economy",
+        "url": "https://en.wikipedia.org/wiki/Virtual_economy"
+      }
+    ]
+  },
+  "weapon-win-rate-kill-death-distribution": {
+    "description": "Per-weapon win rates, pick rates, and kill-to-death distributions show whether weapon balance matches design intent. Stratifying by skill band and map avoids misleading conclusions, since strong players gravitate to the strongest weapons.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Game balance",
+        "url": "https://en.wikipedia.org/wiki/Game_balance"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Game analytics",
+        "url": "https://en.wikipedia.org/wiki/Game_analytics"
+      }
+    ]
+  },
+  "crash-reporting-core-dumps-sentry-backtrace": {
+    "description": "Crash reporters such as Sentry and Backtrace capture stack traces, registers, and core dumps when a server or client process dies. Symbol files turn addresses into function names, and grouping by stack hash keeps a thousand crashes from becoming a thousand tickets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sentry — Native (C/C++) SDK Docs",
+        "url": "https://docs.sentry.io/platforms/native/"
+      },
+      {
+        "kind": "official",
+        "title": "Sentry — Platform Documentation",
+        "url": "https://docs.sentry.io/platforms/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Core dump",
+        "url": "https://en.wikipedia.org/wiki/Core_dump"
+      }
+    ]
+  },
+  "distributed-tracing-with-opentelemetry": {
+    "description": "OpenTelemetry standardises traces, metrics, and logs, propagating a trace context across services so one request or match can be followed end to end. Spans around matchmaking, allocation, and database calls reveal where latency accumulates across hops.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry — Traces",
+        "url": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      },
+      {
+        "kind": "official",
+        "title": "OpenTelemetry — Context Propagation",
+        "url": "https://opentelemetry.io/docs/concepts/context-propagation/"
+      },
+      {
+        "kind": "official",
+        "title": "OpenTelemetry — What is OpenTelemetry?",
+        "url": "https://opentelemetry.io/docs/what-is-opentelemetry/"
+      }
+    ]
+  }
+}

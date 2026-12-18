@@ -1,0 +1,502 @@
+{
+  "recoverable-vs-unrecoverable": {
+    "description": "This section separates failures a caller can handle, expressed with Result, from bugs that should abort, expressed with panic, and then covers the operators and traits used to propagate the former.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Error Handling",
+        "url": "https://doc.rust-lang.org/book/ch09-00-error-handling.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — To panic! or Not to panic!",
+        "url": "https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html"
+      }
+    ]
+  },
+  "unrecoverable-errors": {
+    "description": "A panic unwinds the stack by default, running destructors, then aborts that thread; it is for broken invariants rather than expected conditions like a missing file. A library that panics takes the decision away from its caller, so returning Result is usually the better contract.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Unrecoverable Errors with panic!",
+        "url": "https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — std::panic",
+        "url": "https://doc.rust-lang.org/std/panic/index.html"
+      }
+    ]
+  },
+  "panic-macro": {
+    "description": "panic! takes a format string and arguments, prints the message with a source location, and starts unwinding. panic_any can carry a payload of any type, and catch_unwind can intercept it, though catching is intended for FFI boundaries and test harnesses rather than ordinary control flow.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Macro panic",
+        "url": "https://doc.rust-lang.org/std/macro.panic.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — catch_unwind",
+        "url": "https://doc.rust-lang.org/std/panic/fn.catch_unwind.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Unrecoverable Errors with panic!",
+        "url": "https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html"
+      }
+    ]
+  },
+  "stack-unwinding-vs-aborting-panic-abort": {
+    "description": "The panic setting in a Cargo profile chooses between unwinding, which runs destructors and makes catch_unwind useful, and abort, which kills the process at once with smaller binaries and no unwind tables. Abort suits embedded targets and release builds where recovery is impossible anyway.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cargo Book — Profiles",
+        "url": "https://doc.rust-lang.org/cargo/reference/profiles.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — std::panic",
+        "url": "https://doc.rust-lang.org/std/panic/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Exception Safety",
+        "url": "https://doc.rust-lang.org/nomicon/exception-safety.html"
+      }
+    ]
+  },
+  "assert-assert-eq-debug-assert": {
+    "description": "assert! checks a bool, assert_eq! and assert_ne! compare two values and print both on failure, and the debug_assert! family compiles out of release builds. All of them panic with a message, which makes them the standard way to state preconditions and test expectations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Macro assert",
+        "url": "https://doc.rust-lang.org/std/macro.assert.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Macro assert_eq",
+        "url": "https://doc.rust-lang.org/std/macro.assert_eq.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Macro debug_assert",
+        "url": "https://doc.rust-lang.org/std/macro.debug_assert.html"
+      }
+    ]
+  },
+  "unreachable-and-todo-markers": {
+    "description": "unreachable! marks a branch that logic says cannot happen, while todo! and unimplemented! mark work not yet written, and all three panic with a fixed message. They are useful scaffolding, but a todo! left in shipped code turns a missing case into a crash.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Macro unreachable",
+        "url": "https://doc.rust-lang.org/std/macro.unreachable.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Macro todo",
+        "url": "https://doc.rust-lang.org/std/macro.todo.html"
+      }
+    ]
+  },
+  "recoverable-errors": {
+    "description": "Recoverable errors are ordinary values: a function returns Result<T, E> and the caller decides to retry, substitute a default, or propagate. Keeping failure in the signature means ignoring it takes an explicit unwrap or a suppressed must_use warning.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Recoverable Errors with Result",
+        "url": "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Result",
+        "url": "https://doc.rust-lang.org/std/result/enum.Result.html"
+      }
+    ]
+  },
+  "result-t-e-handling": {
+    "description": "You can handle a Result with match, with combinators like map_err and or_else, with unwrap_or_else for a fallback, or with ? to propagate it upward. unwrap and expect panic on Err, so keep them for prototypes and cases where the error is genuinely impossible.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Result",
+        "url": "https://doc.rust-lang.org/std/result/enum.Result.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Recoverable Errors with Result",
+        "url": "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
+      }
+    ]
+  },
+  "the-operator-for-error-propagation": {
+    "description": "The ? operator returns early with Err(e.into()) when the value is Err and unwraps Ok otherwise, and it works on Option in functions that return Option. Because it applies From, a function returning Box<dyn Error> can propagate many concrete error types.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Macro try",
+        "url": "https://doc.rust-lang.org/std/macro.try.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Recoverable Errors with Result",
+        "url": "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
+      }
+    ]
+  },
+  "custom-error-enums-impl-std-error-error": {
+    "description": "A hand-written error type is usually an enum with one variant per failure mode that implements Display, Debug and std::error::Error, so it composes with ? and boxed errors. The Error trait needs Display plus Debug and offers source() to expose the underlying cause.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Trait Error",
+        "url": "https://doc.rust-lang.org/std/error/trait.Error.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Recoverable Errors with Result",
+        "url": "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
+      }
+    ]
+  },
+  "from-trait-conversions-for-errors": {
+    "description": "Implementing From<io::Error> for your error type is what lets ? cross error kinds, because ? calls From::from on the incoming error. One blanket From impl per source error keeps call sites free of map_err, at the cost of an impl for each type.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Trait From",
+        "url": "https://doc.rust-lang.org/std/convert/trait.From.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — From and Into",
+        "url": "https://doc.rust-lang.org/rust-by-example/conversion.html"
+      }
+    ]
+  },
+  "modern-error-libraries": {
+    "description": "Two crates dominate error handling: thiserror for libraries that expose precise, matchable error types, and anyhow for applications that mainly need context. This section covers their derives, macros and context chaining.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "thiserror — Documentation",
+        "url": "https://docs.rs/thiserror/latest/thiserror/"
+      },
+      {
+        "kind": "docs",
+        "title": "anyhow — Documentation",
+        "url": "https://docs.rs/anyhow/latest/anyhow/"
+      }
+    ]
+  },
+  "library-errors-thiserror": {
+    "description": "thiserror generates Display and Error implementations from attributes on your own enum, so the public API keeps a concrete error type callers can match. It adds no runtime machinery beyond the impls it writes, which is why library crates favor it over type erasure.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "thiserror — Documentation",
+        "url": "https://docs.rs/thiserror/latest/thiserror/"
+      },
+      {
+        "kind": "official",
+        "title": "thiserror on GitHub",
+        "url": "https://github.com/dtolnay/thiserror"
+      }
+    ]
+  },
+  "thiserror-crate-library-error-derivation": {
+    "description": "Depending on thiserror and deriving Error on an enum removes the boilerplate of hand-writing Display and source(). It supports transparent wrappers, backtrace capture and per-variant messages while leaving the error type fully under your control.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "thiserror — Documentation",
+        "url": "https://docs.rs/thiserror/latest/thiserror/"
+      },
+      {
+        "kind": "official",
+        "title": "thiserror on GitHub",
+        "url": "https://github.com/dtolnay/thiserror"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Trait Error",
+        "url": "https://doc.rust-lang.org/std/error/trait.Error.html"
+      }
+    ]
+  },
+  "derive-error-macro": {
+    "description": "#[derive(Error)] requires the type to implement Debug and generates the Error impl plus Display from the #[error] attributes. It works on structs and enums alike, and the derive fails to compile when a variant has no message attribute.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "thiserror — Documentation",
+        "url": "https://docs.rs/thiserror/latest/thiserror/"
+      },
+      {
+        "kind": "official",
+        "title": "thiserror on GitHub",
+        "url": "https://github.com/dtolnay/thiserror"
+      }
+    ]
+  },
+  "error-field-formatting": {
+    "description": "#[error(\"failed to parse {path}: {source}\")] builds the Display message with field interpolation, and {0} or {:?} select positional fields or Debug output. That message is what users and logs see, so it should read as a sentence rather than repeat the type name.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "thiserror — Documentation",
+        "url": "https://docs.rs/thiserror/latest/thiserror/"
+      },
+      {
+        "kind": "official",
+        "title": "thiserror on GitHub",
+        "url": "https://github.com/dtolnay/thiserror"
+      }
+    ]
+  },
+  "from-source-error-wrapping": {
+    "description": "#[from] on a variant generates the From impl and marks that field as the error source, so ? converts automatically and source() exposes the cause chain. It works on a single field only; #[source] is for when you want the source link without the conversion.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "thiserror — Documentation",
+        "url": "https://docs.rs/thiserror/latest/thiserror/"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Trait Error",
+        "url": "https://doc.rust-lang.org/std/error/trait.Error.html"
+      }
+    ]
+  },
+  "application-errors-anyhow": {
+    "description": "anyhow::Error is a type-erased error that holds any std error plus context strings and a backtrace, which suits binaries and services where callers do not match on failure. It is deliberately unsuited to library public APIs, because callers cannot exhaustively match it.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "anyhow — Documentation",
+        "url": "https://docs.rs/anyhow/latest/anyhow/"
+      },
+      {
+        "kind": "official",
+        "title": "anyhow on GitHub",
+        "url": "https://github.com/dtolnay/anyhow"
+      }
+    ]
+  },
+  "anyhow-crate-application-error-handling": {
+    "description": "anyhow supplies Error, Result<T>, Context and the anyhow! macro, converting any E: std::error::Error + Send + Sync + 'static into one type. When you do need to branch, downcast_ref recovers the concrete error type.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "anyhow — Documentation",
+        "url": "https://docs.rs/anyhow/latest/anyhow/"
+      },
+      {
+        "kind": "official",
+        "title": "anyhow on GitHub",
+        "url": "https://github.com/dtolnay/anyhow"
+      }
+    ]
+  },
+  "anyhow-result-t": {
+    "description": "anyhow::Result<T> is a type alias for Result<T, anyhow::Error>, so main and helper functions can use ? across many error types without defining an enum. The trade-off is opacity: callers must downcast to inspect what actually failed.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "anyhow — Documentation",
+        "url": "https://docs.rs/anyhow/latest/anyhow/"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Recoverable Errors with Result",
+        "url": "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
+      }
+    ]
+  },
+  "bail-and-ensure-macros": {
+    "description": "bail! returns early with a formatted anyhow error, and ensure! does the same when a condition is false, replacing a verbose if-plus-return. Both accept format arguments, so they double as readable validation checks in application code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "anyhow — Documentation",
+        "url": "https://docs.rs/anyhow/latest/anyhow/"
+      },
+      {
+        "kind": "official",
+        "title": "anyhow on GitHub",
+        "url": "https://github.com/dtolnay/anyhow"
+      }
+    ]
+  },
+  "context-failed-to-read-file-chaining": {
+    "description": ".context(\"reading config\") wraps an error with a human-readable layer while keeping the original as its source, and with_context builds that message lazily only when an error occurs. Printing with {:#} or the alternate Debug shows the whole chain.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "anyhow — Documentation",
+        "url": "https://docs.rs/anyhow/latest/anyhow/"
+      },
+      {
+        "kind": "official",
+        "title": "anyhow on GitHub",
+        "url": "https://github.com/dtolnay/anyhow"
+      }
+    ]
+  },
+  "generics-trait-bounds": {
+    "description": "Generics let one definition serve many types while the compiler checks each use against trait bounds. This section covers generic syntax, monomorphization, const generics, and the inline and where-clause forms of bounds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Generic Types, Traits, and Lifetime",
+        "url": "https://doc.rust-lang.org/book/ch10-00-generics.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Generic Parameters",
+        "url": "https://doc.rust-lang.org/reference/items/generics.html"
+      }
+    ]
+  },
+  "generics": {
+    "description": "A generic parameter such as T is a placeholder the compiler fills in at each call site, and by default T supports only what every type supports. You widen what the body may do with T by adding bounds like T: Clone or T: Display.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Generic Types, Traits, and Lifetime",
+        "url": "https://doc.rust-lang.org/book/ch10-00-generics.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Generic Parameters",
+        "url": "https://doc.rust-lang.org/reference/items/generics.html"
+      }
+    ]
+  },
+  "generic-functions-structs-and-enums": {
+    "description": "The same syntax works for fn largest<T: PartialOrd>(list: &[T]), struct Point<T> and enum Either<L, R>, with parameters declared once per definition. Each instantiation is a distinct concrete type, so Point<i32> and Point<f64> are unrelated.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Generic Data Types",
+        "url": "https://doc.rust-lang.org/book/ch10-01-syntax.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Generics",
+        "url": "https://doc.rust-lang.org/rust-by-example/generics.html"
+      }
+    ]
+  },
+  "monomorphization-zero-runtime-overhead": {
+    "description": "The compiler emits a separate copy of generic code for every concrete type used, so calls are statically dispatched and inlinable with no run-time type checks. The price is longer compiles and larger binaries when many types instantiate the same function.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Generic Data Types",
+        "url": "https://doc.rust-lang.org/book/ch10-01-syntax.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Monomorphization",
+        "url": "https://en.wikipedia.org/wiki/Monomorphization"
+      }
+    ]
+  },
+  "const-generics-t-n": {
+    "description": "Const generics let a value such as an array length be a parameter, so fn first<const N: usize>(a: [u8; N]) works for any size and keeps the length in the type. Integer, bool and char are allowed, and arbitrary const expressions in that position are still limited.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Reference — Generic Parameters",
+        "url": "https://doc.rust-lang.org/reference/items/generics.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Primitive array",
+        "url": "https://doc.rust-lang.org/std/primitive.array.html"
+      }
+    ]
+  },
+  "trait-bounds": {
+    "description": "A bound restricts a generic parameter to types implementing a trait, which is what makes method calls on T type-check at all. Multiple bounds combine with +, and a bound on a struct's parameter must be repeated on each impl block that needs it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Traits: Defining Shared Behavior",
+        "url": "https://doc.rust-lang.org/book/ch10-02-traits.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Trait Bounds",
+        "url": "https://doc.rust-lang.org/reference/trait-bounds.html"
+      }
+    ]
+  },
+  "trait-bounds-t-display-clone": {
+    "description": "Writing T: Display + Clone means the body may call to_string and clone on T, and every caller must supply a type that does both. Put bounds on the item that needs them rather than on the struct definition, so the type stays usable without the constraint.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Reference — Trait Bounds",
+        "url": "https://doc.rust-lang.org/reference/trait-bounds.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Traits: Defining Shared Behavior",
+        "url": "https://doc.rust-lang.org/book/ch10-02-traits.html"
+      }
+    ]
+  },
+  "where-clauses-for-complex-bounds": {
+    "description": "A where clause moves long bound lists below the signature, which keeps generics readable and lets you bound associated types. It is also the practical form for higher-ranked bounds like for<'a> Fn(&'a str) that read badly inline.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Reference — Trait Bounds",
+        "url": "https://doc.rust-lang.org/reference/trait-bounds.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Keyword where",
+        "url": "https://doc.rust-lang.org/std/keyword.where.html"
+      }
+    ]
+  },
+  "impl-trait-syntax-parameters-return-types": {
+    "description": "impl Trait in argument position is shorthand for a generic parameter, while in return position it hides the concrete type behind an opaque one the caller cannot name. Returning impl Iterator is how adapters avoid boxing, but each function can still return only one concrete type.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Traits: Defining Shared Behavior",
+        "url": "https://doc.rust-lang.org/book/ch10-02-traits.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Generic Parameters",
+        "url": "https://doc.rust-lang.org/reference/items/generics.html"
+      }
+    ]
+  },
+  "traits-derive-macros": {
+    "description": "This section covers defining traits with default methods, the standard traits you implement most often, the Send and Sync markers, and the derive and operator-overloading machinery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Traits: Defining Shared Behavior",
+        "url": "https://doc.rust-lang.org/book/ch10-02-traits.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Derive",
+        "url": "https://doc.rust-lang.org/reference/attributes/derive.html"
+      }
+    ]
+  }
+}

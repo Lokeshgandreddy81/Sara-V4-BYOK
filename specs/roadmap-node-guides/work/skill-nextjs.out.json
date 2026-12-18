@@ -1,0 +1,1162 @@
+{
+  "react-frameworks": {
+    "description": "Full-stack React frameworks layer file-system routing, server rendering, data fetching, bundling, and deployment optimizations on top of React's core UI library so teams ship production apps without assembling custom build pipelines.",
+    "resources": [
+      {
+        "title": "React Documentation",
+        "url": "https://react.dev/",
+        "kind": "official"
+      },
+      {
+        "title": "Next.js Documentation",
+        "url": "https://nextjs.org/docs",
+        "kind": "docs"
+      }
+    ]
+  },
+  "why-next-js": {
+    "description": "Next.js combines React Server Components, hybrid static and dynamic rendering, built-in image and font optimization, and Turbopack bundling under sensible defaults so engineering teams focus on product logic rather than webpack plumbing.",
+    "resources": [
+      {
+        "title": "Next.js Docs — What is Next.js?",
+        "url": "https://nextjs.org/docs",
+        "kind": "docs"
+      }
+    ]
+  },
+  "next-js": {
+    "description": "Next.js is an open-source React framework maintained by Vercel that supports both the modern App Router with Server Components and the classic Pages Router for building full-stack web applications.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Getting Started",
+        "url": "https://nextjs.org/docs/app/getting-started",
+        "kind": "docs"
+      }
+    ]
+  },
+  "remix": {
+    "description": "Remix is a full-stack React web framework centered on Web Fetch standards, nested route loaders and actions, and progressive enhancement, offering an alternative architecture to Next.js's Server Component model.",
+    "resources": [
+      {
+        "title": "Remix Documentation",
+        "url": "https://v2.remix.run/docs/styling/tailwind/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ssr": {
+    "description": "Server-Side Rendering (SSR) generates HTML on the server for each incoming request, delivering fresh, personalized content and crawlable markup immediately before client-side JavaScript hydrates interactive controls.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Server and Client Components",
+        "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+        "kind": "docs"
+      }
+    ]
+  },
+  "spa": {
+    "description": "A Single-Page Application (SPA) loads a minimal HTML shell once and handles routing, data fetching, and DOM updates in the browser, trading initial load speed and SEO simplicity for fluid client-side state transitions.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Static Exports & SPAs",
+        "url": "https://nextjs.org/docs/app/guides/static-exports",
+        "kind": "docs"
+      }
+    ]
+  },
+  "csr": {
+    "description": "Client-Side Rendering (CSR) executes JavaScript in the browser to fetch data and construct the UI after the initial bundle downloads, fitting highly interactive dashboards behind authentication where SEO is unnecessary.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Server and Client Components",
+        "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ssg": {
+    "description": "Static Site Generation (SSG) prerenders HTML and component payloads once at build time so pages can be served directly from a CDN with minimal latency and zero per-request server compute.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Building Your Application",
+        "url": "https://nextjs.org/docs/app/guides/building",
+        "kind": "docs"
+      }
+    ]
+  },
+  "rendering-strategies": {
+    "description": "Next.js lets applications mix static prerendering, on-demand dynamic rendering, streaming Suspense boundaries, and client-side interactivity on a per-route or per-component basis rather than locking an entire site to one strategy.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Building Your Application",
+        "url": "https://nextjs.org/docs/app/guides/building",
+        "kind": "docs"
+      }
+    ]
+  },
+  "related-roadmaps": {
+    "description": "Mastering Next.js builds directly on core JavaScript, HTML/CSS, React component patterns, and modern frontend engineering practices across state management, accessibility, and web performance.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Getting Started Prerequisites",
+        "url": "https://nextjs.org/docs/app/getting-started",
+        "kind": "docs"
+      }
+    ]
+  },
+  "javascript-basics": {
+    "description": "Solid command of ES modules, async/await, promises, closures, destructuring, and array methods is required before writing asynchronous Server Components, Route Handlers, and client hooks in Next.js.",
+    "resources": [
+      {
+        "title": "MDN Web Docs — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+        "kind": "docs"
+      }
+    ]
+  },
+  "why-frontend-frameworks": {
+    "description": "Frontend frameworks replace brittle imperative DOM manipulation with declarative component trees, predictable state updates, and modular abstractions that scale cleanly across large engineering teams.",
+    "resources": [
+      {
+        "title": "React Quick Start",
+        "url": "https://react.dev/learn",
+        "kind": "docs"
+      }
+    ]
+  },
+  "why-react": {
+    "description": "React models user interfaces as composable functions of state and props, pairing a rich ecosystem with modern concurrent rendering and Server Components that power Next.js applications.",
+    "resources": [
+      {
+        "title": "React — The Library for Web and Native UIs",
+        "url": "https://react.dev/",
+        "kind": "official"
+      }
+    ]
+  },
+  "spa-vs-ssr": {
+    "description": "Choosing between an SPA and SSR weighs server hosting requirements against faster First Contentful Paint, reliable search engine indexing, smaller client bundles, and secure server-side data fetching.",
+    "resources": [
+      {
+        "title": "Next.js Learn — Server and Client Components",
+        "url": "https://nextjs.org/learn/react-foundations/server-and-client-components",
+        "kind": "course"
+      }
+    ]
+  },
+  "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
+    "description": "Complement this Next.js path with official Next.js Learn interactive courses and reference docs to reinforce routing, streaming, authentication, and deployment workflows hands-on.",
+    "resources": [
+      {
+        "title": "Next.js Documentation Overview",
+        "url": "https://nextjs.org/docs",
+        "kind": "docs"
+      }
+    ]
+  },
+  "introduction": {
+    "description": "Getting started with Next.js covers minimum Node.js requirements, scaffolding a project, understanding the app directory structure, and running the Turbopack development server with Fast Refresh.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Getting Started",
+        "url": "https://nextjs.org/docs/app/getting-started",
+        "kind": "docs"
+      }
+    ]
+  },
+  "create-next-app": {
+    "description": "The create-next-app CLI bootstraps a ready-to-run Next.js repository with interactive prompts for TypeScript, ESLint, Tailwind CSS, src directory layout, App Router, and custom import aliases.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Installation",
+        "url": "https://nextjs.org/docs/app/getting-started/installation",
+        "kind": "docs"
+      }
+    ]
+  },
+  "getting-started": {
+    "description": "Initial project setup configures package scripts for dev, build, start, and lint, creates the required root layout with html and body tags, and establishes the app or pages directory.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Installation",
+        "url": "https://nextjs.org/docs/app/getting-started/installation",
+        "kind": "docs"
+      }
+    ]
+  },
+  "routing": {
+    "description": "Next.js maps folders and special convention files directly to URL segments, automatically handling code splitting, nested layouts, dynamic parameters, and client-side link transitions.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Layouts and Pages",
+        "url": "https://nextjs.org/docs/app/getting-started/layouts-and-pages",
+        "kind": "docs"
+      }
+    ]
+  },
+  "next-js-routing-basics": {
+    "description": "Core Next.js routing defines nested folders for URL paths, uses page.tsx to make a route publicly reachable, and relies on next/link for prefetched client-side transitions without full page reloads.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Linking and Navigating",
+        "url": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+        "kind": "docs"
+      }
+    ]
+  },
+  "parallel-routes": {
+    "description": "Parallel Routes use named @slot folders to render multiple independent pages simultaneously inside one layout, each with its own loading and error states and a default.tsx fallback for unmatched paths.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Parallel Routes",
+        "url": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+        "kind": "docs"
+      }
+    ]
+  },
+  "pages": {
+    "description": "The Pages Router maps files under the pages directory directly to routes, using _app.tsx for global wrappers, _document.tsx for custom HTML markup, and getStaticProps or getServerSideProps for data.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Pages Router Routing",
+        "url": "https://nextjs.org/docs/pages/building-your-application/routing",
+        "kind": "docs"
+      }
+    ]
+  },
+  "app": {
+    "description": "The App Router lives under the app directory and enables React Server Components, nested shared layouts, Suspense streaming, Server Actions, and fine-grained caching via file conventions.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Project Structure",
+        "url": "https://nextjs.org/docs/app/getting-started/project-structure",
+        "kind": "docs"
+      }
+    ]
+  },
+  "routing-terminology": {
+    "description": "Understanding Next.js routing terms—tree, subtree, root, leaf, URL segment, and route group—clarifies how nested layouts wrap child segments and how files resolve to public endpoints.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Project Structure",
+        "url": "https://nextjs.org/docs/app/getting-started/project-structure",
+        "kind": "docs"
+      }
+    ]
+  },
+  "intercepting-routes": {
+    "description": "Intercepting Routes use (.), (..), and (...) folder conventions to load a target route inside the current layout—such as opening a shareable photo modal—while rendering the full page on hard refresh.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Intercepting Routes",
+        "url": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+        "kind": "docs"
+      }
+    ]
+  },
+  "why-use-app-router": {
+    "description": "The App Router reduces client JavaScript via default Server Components, preserves state across nested layouts, supports progressive streaming, and collocates components, tests, and styles safely inside route folders.",
+    "resources": [
+      {
+        "title": "Next.js Docs — What is Next.js?",
+        "url": "https://nextjs.org/docs",
+        "kind": "docs"
+      }
+    ]
+  },
+  "types-of-routers": {
+    "description": "Next.js supports two routers—the modern App Router and the legacy Pages Router—which can coexist in the same codebase during incremental migrations, with App Router routes taking precedence on conflicts.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Pages Router Overview",
+        "url": "https://nextjs.org/docs/pages/building-your-application",
+        "kind": "docs"
+      }
+    ]
+  },
+  "rendering-pages": {
+    "description": "Each page.tsx file defines the unique UI of a route leaf, receiving async params and searchParams props and rendering statically at build time or dynamically on request depending on its data dependencies.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Layouts and Pages",
+        "url": "https://nextjs.org/docs/app/getting-started/layouts-and-pages",
+        "kind": "docs"
+      }
+    ]
+  },
+  "use-cases": {
+    "description": "Choosing between static prerendering, Incremental Static Regeneration, and dynamic server rendering depends on how frequently content updates and whether responses vary per user session or query string.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Building Your Application",
+        "url": "https://nextjs.org/docs/app/guides/building",
+        "kind": "docs"
+      }
+    ]
+  },
+  "layouts-and-templates": {
+    "description": "Layouts preserve React state and avoid re-rendering across sibling navigations, whereas templates create a fresh component instance on every route change for enter animations or per-page effect hooks.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Layouts and Pages",
+        "url": "https://nextjs.org/docs/app/getting-started/layouts-and-pages",
+        "kind": "docs"
+      },
+      {
+        "title": "Next.js Docs — File-system Conventions",
+        "url": "https://nextjs.org/docs/app/api-reference/file-conventions",
+        "kind": "docs"
+      }
+    ]
+  },
+  "route-matcher": {
+    "description": "Proxy matcher patterns filter which incoming request paths invoke proxy.ts using static strings, wildcards, negative lookaheads, or header and cookie conditions, avoiding unnecessary runs on static assets.",
+    "resources": [
+      {
+        "title": "Next.js Docs — proxy.js Reference",
+        "url": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+        "kind": "docs"
+      }
+    ]
+  },
+  "loading-and-streaming": {
+    "description": "Adding a loading.tsx file automatically wraps a route segment in a React Suspense boundary so the static shell and skeleton UI appear immediately while slower server data streams in.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Streaming",
+        "url": "https://nextjs.org/docs/app/guides/streaming",
+        "kind": "docs"
+      }
+    ]
+  },
+  "using-cookies": {
+    "description": "The async cookies() function from next/headers reads incoming request cookies in Server Components and sets or deletes secure, HttpOnly cookies inside Server Actions and Route Handlers.",
+    "resources": [
+      {
+        "title": "Next.js Docs — cookies() API Reference",
+        "url": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+        "kind": "docs"
+      }
+    ]
+  },
+  "routing-patterns": {
+    "description": "Advanced App Router patterns combine dynamic segments, catch-all routes, route groups, parallel slots, and intercepting routes to build dashboards, multi-tenant apps, and deep-linked modals cleanly.",
+    "resources": [
+      {
+        "title": "Next.js Docs — File-system Conventions",
+        "url": "https://nextjs.org/docs/app/api-reference/file-conventions",
+        "kind": "docs"
+      }
+    ]
+  },
+  "static-vs-dynamic": {
+    "description": "Routes without request-time APIs prerender statically at build time, while reading cookies(), headers(), searchParams, or uncached data opts segments into dynamic rendering or Suspense streaming.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Building Your Application",
+        "url": "https://nextjs.org/docs/app/guides/building",
+        "kind": "docs"
+      }
+    ]
+  },
+  "api-endpoints": {
+    "description": "Route Handlers defined in route.ts files implement custom HTTP endpoints for GET, POST, PUT, PATCH, and DELETE using standard Web Request and Response APIs alongside NextRequest helpers.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Route Handlers",
+        "url": "https://nextjs.org/docs/app/getting-started/route-handlers",
+        "kind": "docs"
+      }
+    ]
+  },
+  "setting-headers": {
+    "description": "Incoming request headers are read asynchronously with headers() from next/headers, while outgoing security, CORS, or cache headers are configured in next.config.ts, Route Handlers, or Proxy responses.",
+    "resources": [
+      {
+        "title": "Next.js Docs — headers() API Reference",
+        "url": "https://nextjs.org/docs/app/api-reference/functions/headers",
+        "kind": "docs"
+      }
+    ]
+  },
+  "error-states": {
+    "description": "Expected failures like validation errors are returned as typed values from Server Actions, while uncaught runtime exceptions are isolated by nested error.tsx boundaries and root global-error.tsx fallbacks.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Error Handling",
+        "url": "https://nextjs.org/docs/app/getting-started/error-handling",
+        "kind": "docs"
+      }
+    ]
+  },
+  "caching": {
+    "description": "Next.js caches static shells, component outputs via use cache, and HTTP responses to minimize redundant database and upstream calls, while providing explicit controls to opt out or revalidate entries.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Caching",
+        "url": "https://nextjs.org/docs/app/getting-started/caching",
+        "kind": "docs"
+      }
+    ]
+  },
+  "streaming": {
+    "description": "HTTP chunked streaming sends completed HTML shell markup first and flushes independent Suspense subtrees as their async queries finish, cutting Time to First Byte and preventing slow queries from blocking navigation.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Streaming",
+        "url": "https://nextjs.org/docs/app/guides/streaming",
+        "kind": "docs"
+      },
+      {
+        "title": "Next.js Learn — Streaming",
+        "url": "https://nextjs.org/learn/dashboard-app/streaming",
+        "kind": "course"
+      }
+    ]
+  },
+  "reditects": {
+    "description": "Next.js handles redirects via permanent or temporary rules in next.config.ts, conditional NextResponse.redirect calls in Proxy, or the redirect() and permanentRedirect() helpers inside Server Components and Actions.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Redirecting",
+        "url": "https://nextjs.org/docs/app/guides/redirecting",
+        "kind": "docs"
+      },
+      {
+        "title": "Next.js Docs — redirect() API Reference",
+        "url": "https://nextjs.org/docs/app/api-reference/functions/redirect",
+        "kind": "docs"
+      }
+    ]
+  },
+  "structuring-routes": {
+    "description": "Route groups in parentheses organize sections and separate root layouts without altering URL paths, while private _folders and optional src directories keep UI utilities cleanly separated from routable pages.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Project Structure",
+        "url": "https://nextjs.org/docs/app/getting-started/project-structure",
+        "kind": "docs"
+      }
+    ]
+  },
+  "proxy": {
+    "description": "Proxy (formerly Middleware) runs in proxy.ts before a request completes, letting you inspect cookies or headers, rewrite paths for A/B tests, inject response headers, or redirect unauthenticated traffic.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Proxy",
+        "url": "https://nextjs.org/docs/app/getting-started/proxy",
+        "kind": "docs"
+      },
+      {
+        "title": "Next.js Docs — proxy.js Reference",
+        "url": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+        "kind": "docs"
+      }
+    ]
+  },
+  "internationalization": {
+    "description": "Internationalized App Router apps detect preferred languages from Accept-Language headers in Proxy, route under dynamic [lang] segments, and load translation dictionaries on the server without bloating client bundles.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Internationalization",
+        "url": "https://nextjs.org/docs/app/guides/internationalization",
+        "kind": "docs"
+      }
+    ]
+  },
+  "client": {
+    "description": "Client Components opted in with the 'use client' directive run in the browser to manage interactive state, event listeners, effects, and Web APIs after initial HTML prerendering and hydration.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Server and Client Components",
+        "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+        "kind": "docs"
+      }
+    ]
+  },
+  "server": {
+    "description": "Server Components execute exclusively on the server, querying databases and reading secrets directly while streaming only rendered RSC payloads so zero server-only dependency code ships to the browser.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Server and Client Components",
+        "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+        "kind": "docs"
+      }
+    ]
+  },
+  "working-with-data": {
+    "description": "Data workflows in Next.js combine async Server Component queries, React.cache request deduplication, client streaming with React's use() API, and Server Actions for validated mutations.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Fetching Data",
+        "url": "https://nextjs.org/docs/app/getting-started/fetching-data",
+        "kind": "docs"
+      }
+    ]
+  },
+  "parallel-vs-sequential": {
+    "description": "Sequential awaits create waterfalls when one query depends on another, whereas initiating independent fetches before awaiting with Promise.all executes them in parallel to cut total page latency.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Fetching Data",
+        "url": "https://nextjs.org/docs/app/getting-started/fetching-data",
+        "kind": "docs"
+      }
+    ]
+  },
+  "memoization-in-fetch": {
+    "description": "Next.js extends the native fetch API during a single React server render pass so identical GET requests across layouts and nested components execute once and share the memoized response.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Fetching Data",
+        "url": "https://nextjs.org/docs/app/getting-started/fetching-data",
+        "kind": "docs"
+      }
+    ]
+  },
+  "fetching-locations": {
+    "description": "Fetch data in Server Components for direct database access and security, or in Client Components via React's use() hook, Route Handlers, or SWR/React Query when live polling or client state is needed.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Fetching Data",
+        "url": "https://nextjs.org/docs/app/getting-started/fetching-data",
+        "kind": "docs"
+      }
+    ]
+  },
+  "caching-data": {
+    "description": "Caching data across requests avoids repetitive database queries by marking pure server functions with 'use cache' or configuring cache lifetimes and tags so shared outputs serve quickly.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Caching",
+        "url": "https://nextjs.org/docs/app/getting-started/caching",
+        "kind": "docs"
+      }
+    ]
+  },
+  "handling-sensitive-data": {
+    "description": "Protecting sensitive records relies on a server-only Data Access Layer, returning minimal Data Transfer Objects, importing 'server-only', and using React taint APIs so secrets never leak across the client boundary.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Data Security",
+        "url": "https://nextjs.org/docs/app/guides/data-security",
+        "kind": "docs"
+      },
+      {
+        "title": "Next.js Docs — Authentication",
+        "url": "https://nextjs.org/docs/app/guides/authentication",
+        "kind": "docs"
+      }
+    ]
+  },
+  "preloading-data": {
+    "description": "The preload pattern invokes a memoized data-fetching function eagerly above blocking awaits so database or API requests start in parallel before child components actually need their resolved values.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Fetching Data",
+        "url": "https://nextjs.org/docs/app/getting-started/fetching-data",
+        "kind": "docs"
+      }
+    ]
+  },
+  "rendering": {
+    "description": "Next.js renders Server Components into an RSC payload, combines them with Client Component references to produce initial HTML on the server, and reconciles updates smoothly on client navigations.",
+    "resources": [
+      {
+        "title": "Next.js Learn — Server and Client Components",
+        "url": "https://nextjs.org/learn/react-foundations/server-and-client-components",
+        "kind": "course"
+      }
+    ]
+  },
+  "react-cache": {
+    "description": "Wrapping ORM or database query functions in React's cache() deduplicates identical calls within a single server request without persisting stale results across separate user requests.",
+    "resources": [
+      {
+        "title": "React Reference — cache()",
+        "url": "https://react.dev/reference/react/cache",
+        "kind": "docs"
+      }
+    ]
+  },
+  "revalidating-cached-data": {
+    "description": "Cached entries can be refreshed on a schedule or invalidated on demand after mutations using revalidatePath and revalidateTag inside Server Actions or Route Handlers.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Caching",
+        "url": "https://nextjs.org/docs/app/getting-started/caching",
+        "kind": "docs"
+      },
+      {
+        "title": "Next.js Docs — Updating Data",
+        "url": "https://nextjs.org/docs/15/app/getting-started/updating-data",
+        "kind": "docs"
+      }
+    ]
+  },
+  "data-fetching-patterns": {
+    "description": "Effective App Router data patterns co-locate queries near consuming components, parallelize independent reads, isolate mutations behind authorized Server Actions, and stream slow subtrees via Suspense.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Fetching Data",
+        "url": "https://nextjs.org/docs/app/getting-started/fetching-data",
+        "kind": "docs"
+      }
+    ]
+  },
+  "server-actions": {
+    "description": "Server Actions are asynchronous functions marked with 'use server' that execute on the server when invoked from forms or client event handlers, enabling progressive enhancement, validation, and cache revalidation.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Updating Data",
+        "url": "https://nextjs.org/docs/15/app/getting-started/updating-data",
+        "kind": "docs"
+      },
+      {
+        "title": "Next.js Docs — Data Security",
+        "url": "https://nextjs.org/docs/app/guides/data-security",
+        "kind": "docs"
+      }
+    ]
+  },
+  "node-js": {
+    "description": "The Node.js runtime is the default server environment in Next.js, providing full access to native Node APIs, filesystem operations, database drivers, and npm packages for rendering and Route Handlers.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Edge and Node.js Runtimes",
+        "url": "https://nextjs.org/docs/app/api-reference/edge",
+        "kind": "docs"
+      }
+    ]
+  },
+  "edge": {
+    "description": "The Edge Runtime runs lightweight Web Standard APIs (Fetch, Crypto, Streams) with minimal cold starts for low-latency request interception, while restricting native Node.js modules and filesystem access.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Edge Runtime Reference",
+        "url": "https://nextjs.org/docs/app/api-reference/edge",
+        "kind": "docs"
+      }
+    ]
+  },
+  "revalidation-errors": {
+    "description": "When cache revalidation or Server Action mutations fail, modeling expected errors as return values for useActionState and isolating unexpected exceptions in error.tsx prevents broken partial states.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Error Handling",
+        "url": "https://nextjs.org/docs/app/getting-started/error-handling",
+        "kind": "docs"
+      }
+    ]
+  },
+  "runtimes-and-types": {
+    "description": "Next.js pairs two execution runtimes (Node.js and Edge) with first-class TypeScript support, automatically generating typed PageProps, LayoutProps, and RouteContext helpers from your folder hierarchy.",
+    "resources": [
+      {
+        "title": "Next.js Docs — API Reference",
+        "url": "https://nextjs.org/docs/app/api-reference",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ways-to-write-css": {
+    "description": "Next.js supports Tailwind CSS, locally scoped CSS Modules, global stylesheets, Sass preprocessors, and CSS-in-JS libraries, automatically chunking and minifying CSS files during production builds.",
+    "resources": [
+      {
+        "title": "Next.js Docs — CSS",
+        "url": "https://nextjs.org/docs/app/getting-started/css",
+        "kind": "docs"
+      }
+    ]
+  },
+  "css-modules": {
+    "description": "CSS Modules (.module.css) scope class names locally to individual components by generating unique hashed identifiers at build time, preventing accidental global style collisions across routes.",
+    "resources": [
+      {
+        "title": "Next.js Docs — CSS Modules",
+        "url": "https://nextjs.org/docs/app/getting-started/css",
+        "kind": "docs"
+      }
+    ]
+  },
+  "client-rendered": {
+    "description": "Client-rendered components hydrate in the browser to drive interactive state, forms, and animations, and should be pushed as far down the component tree as possible to keep JavaScript bundles lean.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Server and Client Components",
+        "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+        "kind": "docs"
+      }
+    ]
+  },
+  "images": {
+    "description": "The next/image component automatically resizes images per viewport, converts assets to modern formats like WebP or AVIF, prevents Cumulative Layout Shift, and lazy-loads offscreen media.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Image Optimization",
+        "url": "https://nextjs.org/docs/app/getting-started/images",
+        "kind": "docs"
+      }
+    ]
+  },
+  "tailwind-css": {
+    "description": "Tailwind CSS provides utility-first classes scanned directly from JSX files to emit minimal static CSS with zero runtime overhead, integrating cleanly into Next.js via PostCSS or Turbopack.",
+    "resources": [
+      {
+        "title": "Tailwind CSS Documentation",
+        "url": "https://tailwindcss.com/docs",
+        "kind": "docs"
+      },
+      {
+        "title": "Next.js Docs — CSS & Tailwind",
+        "url": "https://nextjs.org/docs/app/getting-started/css",
+        "kind": "docs"
+      }
+    ]
+  },
+  "server-rendered": {
+    "description": "Server-rendered components execute on the server to fetch data and emit HTML and RSC payloads before reaching the browser, speeding up First Contentful Paint and keeping backend logic private.",
+    "resources": [
+      {
+        "title": "Next.js Learn — Server and Client Components",
+        "url": "https://nextjs.org/learn/react-foundations/server-and-client-components",
+        "kind": "course"
+      }
+    ]
+  },
+  "videos": {
+    "description": "Embedding video efficiently in Next.js uses the HTML <video> element with explicit dimensions, poster images, preload='none', and caption tracks, or responsive iframes for externally hosted streams.",
+    "resources": [
+      {
+        "title": "Next.js Docs — How to Use and Optimize Videos",
+        "url": "https://nextjs.org/docs/app/guides/videos",
+        "kind": "docs"
+      }
+    ]
+  },
+  "sass": {
+    "description": "Next.js compiles .scss and .sass files out of the box once the sass package is installed, supporting component-scoped .module.scss stylesheets, custom sassOptions, and exported Sass variables.",
+    "resources": [
+      {
+        "title": "Next.js Docs — How to Use Sass",
+        "url": "https://nextjs.org/docs/app/guides/sass",
+        "kind": "docs"
+      }
+    ]
+  },
+  "runtimes": {
+    "description": "Selecting between the full Node.js runtime and the lightweight Edge Runtime lets teams balance native package compatibility against ultra-fast startup times for request-level routing logic.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Edge Runtime Reference",
+        "url": "https://nextjs.org/docs/app/api-reference/edge",
+        "kind": "docs"
+      }
+    ]
+  },
+  "css-in-js": {
+    "description": "Runtime CSS-in-JS libraries require Client Components and a style registry hook in the App Router, whereas zero-runtime CSS solutions like Tailwind CSS or CSS Modules work directly in Server Components.",
+    "resources": [
+      {
+        "title": "Next.js Docs — CSS",
+        "url": "https://nextjs.org/docs/app/getting-started/css",
+        "kind": "docs"
+      }
+    ]
+  },
+  "writing-css": {
+    "description": "Keeping stylesheet import order predictable—importing global and Tailwind styles in the root layout while using CSS Modules for isolated component rules—avoids specificity conflicts in production bundles.",
+    "resources": [
+      {
+        "title": "Next.js Docs — CSS",
+        "url": "https://nextjs.org/docs/app/getting-started/css",
+        "kind": "docs"
+      }
+    ]
+  },
+  "composition": {
+    "description": "Interleaving Server and Client Components by passing Server Components as children props to Client wrappers (such as modals or theme providers) keeps heavy data-fetching trees on the server.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Server and Client Components",
+        "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+        "kind": "docs"
+      }
+    ]
+  },
+  "fonts": {
+    "description": "The next/font module automatically downloads and self-hosts Google Fonts or local font files at build time, eliminating external font network requests and preventing layout shift with matched fallback metrics.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Font Optimization",
+        "url": "https://nextjs.org/docs/app/getting-started/fonts",
+        "kind": "docs"
+      }
+    ]
+  },
+  "metadata": {
+    "description": "The Metadata API generates <head> tags, titles, descriptions, sitemaps, and dynamic Open Graph images using static metadata objects, async generateMetadata functions, or file conventions.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Metadata and OG Images",
+        "url": "https://nextjs.org/docs/app/getting-started/metadata-and-og-images",
+        "kind": "docs"
+      }
+    ]
+  },
+  "package-bundling": {
+    "description": "Optimizing package bundling with the Next.js Bundle Analyzer, optimizePackageImports, and serverExternalPackages trims unused modules from client chunks and avoids bundling incompatible native server packages.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Optimizing Package Bundling",
+        "url": "https://nextjs.org/docs/app/guides/package-bundling",
+        "kind": "docs"
+      }
+    ]
+  },
+  "typescript": {
+    "description": "Next.js provides built-in TypeScript compilation, automatic tsconfig.json generation, a custom editor plugin for route and directive checks, and global PageProps and LayoutProps type helpers.",
+    "resources": [
+      {
+        "title": "TypeScript Documentation",
+        "url": "https://www.typescriptlang.org/docs/",
+        "kind": "docs"
+      },
+      {
+        "title": "Next.js Docs — Installation & TypeScript",
+        "url": "https://nextjs.org/docs/app/getting-started/installation",
+        "kind": "docs"
+      }
+    ]
+  },
+  "optimizations": {
+    "description": "Built-in Next.js optimizations combine route-based code splitting, link prefetching, image and font optimization, and script scheduling to deliver strong Core Web Vitals out of the box.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Production Checklist",
+        "url": "https://nextjs.org/docs/app/guides/production-checklist",
+        "kind": "docs"
+      }
+    ]
+  },
+  "lazy-loading": {
+    "description": "Lazy loading defers heavy Client Components and optional libraries—such as modals, charts, or editors—using next/dynamic or React.lazy with Suspense so they download only when actually needed.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Lazy Loading",
+        "url": "https://nextjs.org/docs/app/guides/lazy-loading",
+        "kind": "docs"
+      }
+    ]
+  },
+  "analytics": {
+    "description": "Next.js tracks Core Web Vitals (TTFB, FCP, LCP, CLS, INP) using the useReportWebVitals hook or client instrumentation, letting teams stream real-user performance telemetry to any analytics backend.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Analytics",
+        "url": "https://nextjs.org/docs/app/guides/analytics",
+        "kind": "docs"
+      }
+    ]
+  },
+  "eslint": {
+    "description": "Next.js integrates ESLint rules tailored for React Hooks, accessibility (jsx-a11y), and framework-specific pitfalls like unoptimized <img> tags or synchronous script blocking during CI and local development.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Production Checklist",
+        "url": "https://nextjs.org/docs/app/guides/production-checklist",
+        "kind": "docs"
+      }
+    ]
+  },
+  "prettier": {
+    "description": "Prettier enforces consistent formatting across TypeScript, JSX, CSS, and JSON files automatically on save, pairing cleanly with eslint-config-prettier so formatting rules never fight linter checks.",
+    "resources": [
+      {
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/",
+        "kind": "docs"
+      },
+      {
+        "title": "Prettier — Integrating with Linters",
+        "url": "https://prettier.io/docs/integrating-with-linters",
+        "kind": "docs"
+      }
+    ]
+  },
+  "configuring": {
+    "description": "Project configuration centralizes compiler flags, image remote patterns, redirects, headers, path aliases, and environment handling inside next.config.ts and tsconfig.json.",
+    "resources": [
+      {
+        "title": "Next.js Docs — API Reference",
+        "url": "https://nextjs.org/docs/app/api-reference",
+        "kind": "docs"
+      }
+    ]
+  },
+  "instrumentation": {
+    "description": "Exporting a register() function from a root instrumentation.ts file runs startup initialization once per server instance, ideal for wiring observability SDKs, error reporters, and runtime-specific hooks.",
+    "resources": [
+      {
+        "title": "Next.js Docs — How to Set Up Instrumentation",
+        "url": "https://nextjs.org/docs/pages/guides/instrumentation",
+        "kind": "docs"
+      }
+    ]
+  },
+  "opentelemetry": {
+    "description": "Next.js emits built-in OpenTelemetry spans for route rendering, fetch calls, and Route Handlers, configured through instrumentation.ts with @vercel/otel or a custom OTLP collector exporter.",
+    "resources": [
+      {
+        "title": "Next.js Docs — OpenTelemetry Instrumentation",
+        "url": "https://nextjs.org/docs/app/guides/open-telemetry",
+        "kind": "docs"
+      }
+    ]
+  },
+  "static-assets": {
+    "description": "Files placed in the root public directory—such as robots.txt, favicons, downloadable PDFs, and static images—are served directly from the root URL path and cached by CDNs.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Image Optimization & Public Folder",
+        "url": "https://nextjs.org/docs/app/getting-started/images",
+        "kind": "docs"
+      }
+    ]
+  },
+  "scripts": {
+    "description": "The next/script component controls when third-party scripts load via strategies like beforeInteractive, afterInteractive, and lazyOnload, preventing analytics or widget tags from blocking page hydration.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Loading and Optimizing Scripts",
+        "url": "https://nextjs.org/docs/app/guides/scripts",
+        "kind": "docs"
+      }
+    ]
+  },
+  "setting-things-up": {
+    "description": "Setting up a production-ready Next.js workspace configures environment files, TypeScript path aliases, linting, formatting, and observability hooks before scaling features across a team.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Installation",
+        "url": "https://nextjs.org/docs/app/getting-started/installation",
+        "kind": "docs"
+      }
+    ]
+  },
+  "environment-variables": {
+    "description": "Next.js loads .env files in precedence order, keeping unprefixed secrets server-only while inlining NEXT_PUBLIC_ variables into browser bundles at build time.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Environment Variables",
+        "url": "https://nextjs.org/docs/app/guides/environment-variables",
+        "kind": "docs"
+      }
+    ]
+  },
+  "third-party-libraries": {
+    "description": "The @next/third-parties package provides performance-tuned components for Google Tag Manager, Google Analytics, YouTube, and Maps embeds that load lazily without degrading Core Web Vitals.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Optimizing Third-Party Libraries",
+        "url": "https://nextjs.org/docs/app/guides/third-party-libraries",
+        "kind": "docs"
+      }
+    ]
+  },
+  "markdown-and-mdx": {
+    "description": "Configuring @next/mdx with mdx-components.tsx lets Next.js render Markdown and JSX components together as App Router pages, with remark and rehype plugins for syntax highlighting and tables.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Markdown and MDX",
+        "url": "https://nextjs.org/docs/app/guides/mdx",
+        "kind": "docs"
+      }
+    ]
+  },
+  "memory-usage": {
+    "description": "Reducing build and runtime memory pressure involves auditing large dependencies, disabling unnecessary source maps, profiling Node.js heap snapshots, and tuning preloadEntriesOnStart.",
+    "resources": [
+      {
+        "title": "Next.js Docs — How to Optimize Memory Usage",
+        "url": "https://nextjs.org/docs/app/guides/memory-usage",
+        "kind": "docs"
+      }
+    ]
+  },
+  "testing": {
+    "description": "A balanced Next.js test strategy pairs fast unit and component tests for synchronous logic with end-to-end browser tests that verify async Server Components, routing, and Server Actions.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Testing Overview",
+        "url": "https://nextjs.org/docs/app/guides/testing",
+        "kind": "docs"
+      }
+    ]
+  },
+  "deployment": {
+    "description": "Next.js applications deploy either to managed serverless platforms or self-hosted infrastructure via next start, standalone Docker images, or static HTML exports depending on dynamic feature needs.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Self-Hosting",
+        "url": "https://nextjs.org/docs/app/guides/self-hosting",
+        "kind": "docs"
+      }
+    ]
+  },
+  "node-js-server": {
+    "description": "Running next build followed by next start serves all App Router features—including SSR, ISR, Route Handlers, Proxy, and Image Optimization—on any standard Node.js host or VM.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Self-Hosting on Node.js",
+        "url": "https://nextjs.org/docs/app/guides/self-hosting",
+        "kind": "docs"
+      }
+    ]
+  },
+  "docker-container": {
+    "description": "Enabling output: 'standalone' produces a minimal self-contained server bundle for multi-stage Docker images, shrinking container size and speeding up deployments across Kubernetes or cloud runtimes.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Self-Hosting & Standalone Output",
+        "url": "https://nextjs.org/docs/app/guides/self-hosting",
+        "kind": "docs"
+      },
+      {
+        "title": "Docker Docs — Node.js Multi-Stage Builds",
+        "url": "https://docs.docker.com/dhi/migration/examples/node/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "preparing-for-production": {
+    "description": "Before shipping to production, verify caching behavior, Content Security Policies, error boundaries, bundle sizes, environment isolation, and multi-instance cache handlers across staging builds.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Production Checklist",
+        "url": "https://nextjs.org/docs/app/guides/production-checklist",
+        "kind": "docs"
+      }
+    ]
+  },
+  "deployment-options": {
+    "description": "Choosing a deployment target—managed platforms, Node.js servers, Docker containers, or static CDNs—depends on whether your routes need request-time rendering, Proxy, or shared ISR caches.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Guides Overview",
+        "url": "https://nextjs.org/docs/app/guides",
+        "kind": "docs"
+      }
+    ]
+  },
+  "testing-frameworks": {
+    "description": "Next.js officially documents integration setups for Vitest and Jest for unit and component testing alongside Playwright and Cypress for full-stack end-to-end browser verification.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Testing Overview",
+        "url": "https://nextjs.org/docs/app/guides/testing",
+        "kind": "docs"
+      }
+    ]
+  },
+  "vitest": {
+    "description": "Vitest is a fast, Jest-compatible test runner with native ESM and TypeScript support, well suited for unit-testing utilities, hooks, and synchronous Client Components in Next.js repositories.",
+    "resources": [
+      {
+        "title": "Vitest Getting Started Guide",
+        "url": "https://vitest.dev/guide/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "jest": {
+    "description": "Jest offers zero-config mocking, snapshot testing, and official next/jest transformer integration to run TypeScript and JSX unit tests reliably across Next.js projects.",
+    "resources": [
+      {
+        "title": "Jest Getting Started Documentation",
+        "url": "https://jestjs.io/docs/getting-started",
+        "kind": "docs"
+      }
+    ]
+  },
+  "static-export": {
+    "description": "Setting output: 'export' compiles prerenderable routes into static HTML, CSS, and JavaScript inside an out directory that can be hosted on any object store or CDN without a Node.js server.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Static Exports",
+        "url": "https://nextjs.org/docs/app/guides/static-exports",
+        "kind": "docs"
+      }
+    ]
+  },
+  "adapters": {
+    "description": "Deployment adapters let hosting platforms integrate directly with Next.js build outputs, mapping routes, streaming responses, and caching primitives onto platform-specific cloud infrastructure.",
+    "resources": [
+      {
+        "title": "Next.js Docs — API Reference (Adapters)",
+        "url": "https://nextjs.org/docs/app/api-reference",
+        "kind": "docs"
+      }
+    ]
+  },
+  "visit-the-following-related-roadmaps": {
+    "description": "Deepening adjacent skills in React internals, modern JavaScript, and browser fundamentals strengthens architecture and debugging judgment across every layer of a Next.js codebase.",
+    "resources": [
+      {
+        "title": "React Quick Start",
+        "url": "https://react.dev/learn",
+        "kind": "docs"
+      }
+    ]
+  },
+  "playwright": {
+    "description": "Playwright automates Chromium, Firefox, and WebKit to test complete Next.js user flows, navigation transitions, loading states, and Server Actions against a real production server.",
+    "resources": [
+      {
+        "title": "Next.js Docs — Setting Up Playwright",
+        "url": "https://nextjs.org/docs/app/guides/testing/playwright",
+        "kind": "docs"
+      }
+    ]
+  },
+  "cypress": {
+    "description": "Cypress provides an interactive browser test runner for end-to-end and component testing, making it straightforward to inspect DOM snapshots, network stubs, and form flows in Next.js apps.",
+    "resources": [
+      {
+        "title": "Cypress Documentation — Getting Started",
+        "url": "https://docs.cypress.io/app/get-started/open-the-app",
+        "kind": "docs"
+      }
+    ]
+  },
+  "react": {
+    "description": "Understanding React's component lifecycle, hooks, Suspense boundaries, transitions, and Server Component model underpins every architectural decision in Next.js.",
+    "resources": [
+      {
+        "title": "React Reference Overview",
+        "url": "https://react.dev/reference/react",
+        "kind": "docs"
+      }
+    ]
+  },
+  "frontend": {
+    "description": "Core frontend engineering—semantic HTML, accessible ARIA patterns, responsive CSS layouts, HTTP caching, and browser rendering performance—directly shapes the quality of Next.js interfaces.",
+    "resources": [
+      {
+        "title": "MDN Web Docs — HTTP Response Status Codes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+        "kind": "docs"
+      }
+    ]
+  },
+  "javascript": {
+    "description": "Fluency in modern JavaScript—including the event loop, async iterators, Web Fetch streams, and module bundling—enables writing clean server and browser code across full-stack Next.js projects.",
+    "resources": [
+      {
+        "title": "MDN Web Docs — JavaScript",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+        "kind": "docs"
+      }
+    ]
+  }
+}

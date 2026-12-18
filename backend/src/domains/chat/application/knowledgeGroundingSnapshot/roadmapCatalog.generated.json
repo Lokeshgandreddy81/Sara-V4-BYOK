@@ -1,0 +1,491 @@
+{
+  "catalog": [
+    {
+      "id": "frontend",
+      "title": "Frontend",
+      "category": "role"
+    },
+    {
+      "id": "backend",
+      "title": "Backend",
+      "category": "role",
+      "isPopular": true
+    },
+    {
+      "id": "full-stack",
+      "title": "Full Stack",
+      "category": "role",
+      "isPopular": true
+    },
+    {
+      "id": "android",
+      "title": "Android",
+      "category": "role"
+    },
+    {
+      "id": "devops",
+      "title": "DevOps",
+      "category": "role",
+      "isPopular": true
+    },
+    {
+      "id": "devsecops",
+      "title": "DevSecOps",
+      "category": "role"
+    },
+    {
+      "id": "data-analyst",
+      "title": "Data Analyst",
+      "category": "role"
+    },
+    {
+      "id": "seo",
+      "title": "SEO",
+      "category": "role",
+      "isNew": true
+    },
+    {
+      "id": "inference-engineering",
+      "title": "Inference Engineering",
+      "category": "role",
+      "isNew": true
+    },
+    {
+      "id": "ai-engineer",
+      "title": "AI Engineer",
+      "category": "role",
+      "isPopular": true
+    },
+    {
+      "id": "ai-and-data-scientist",
+      "title": "AI and Data Scientist",
+      "category": "role"
+    },
+    {
+      "id": "data-engineer",
+      "title": "Data Engineer",
+      "category": "role"
+    },
+    {
+      "id": "machine-learning",
+      "title": "Machine Learning",
+      "category": "role"
+    },
+    {
+      "id": "product-design",
+      "title": "Product Design",
+      "category": "role"
+    },
+    {
+      "id": "postgresql",
+      "title": "PostgreSQL",
+      "category": "role"
+    },
+    {
+      "id": "ios",
+      "title": "iOS",
+      "category": "role"
+    },
+    {
+      "id": "blockchain",
+      "title": "Blockchain",
+      "category": "role"
+    },
+    {
+      "id": "qa",
+      "title": "QA",
+      "category": "role"
+    },
+    {
+      "id": "software-architect",
+      "title": "Software Architect",
+      "category": "role"
+    },
+    {
+      "id": "cyber-security",
+      "title": "Cyber Security",
+      "category": "role"
+    },
+    {
+      "id": "ux-design",
+      "title": "UX Design",
+      "category": "role"
+    },
+    {
+      "id": "technical-writer",
+      "title": "Technical Writer",
+      "category": "role"
+    },
+    {
+      "id": "game-developer",
+      "title": "Game Developer",
+      "category": "role"
+    },
+    {
+      "id": "server-side-game-developer",
+      "title": "Server-Side Game Dev",
+      "category": "role"
+    },
+    {
+      "id": "mlops",
+      "title": "MLOps",
+      "category": "role"
+    },
+    {
+      "id": "product-manager",
+      "title": "Product Manager",
+      "category": "role"
+    },
+    {
+      "id": "engineering-manager",
+      "title": "Engineering Manager",
+      "category": "role"
+    },
+    {
+      "id": "developer-relations",
+      "title": "Developer Relations",
+      "category": "role"
+    },
+    {
+      "id": "bi-analyst",
+      "title": "BI Analyst",
+      "category": "role"
+    },
+    {
+      "id": "network-engineer",
+      "title": "Network Engineer",
+      "category": "role"
+    },
+    {
+      "id": "forward-deployed-engineer",
+      "title": "FDE",
+      "category": "role"
+    },
+    {
+      "id": "skill-ai-agents",
+      "title": "AI Agents",
+      "category": "skill",
+      "isPopular": true
+    },
+    {
+      "id": "skill-ai-product-builders",
+      "title": "AI Product Builders",
+      "category": "skill"
+    },
+    {
+      "id": "skill-ai-red-teaming",
+      "title": "AI Red Teaming",
+      "category": "skill"
+    },
+    {
+      "id": "skill-angular",
+      "title": "Angular",
+      "category": "skill"
+    },
+    {
+      "id": "skill-api-design",
+      "title": "API Design",
+      "category": "skill"
+    },
+    {
+      "id": "skill-aspnet-core",
+      "title": "ASP.NET Core",
+      "category": "skill"
+    },
+    {
+      "id": "skill-aws",
+      "title": "AWS",
+      "category": "skill"
+    },
+    {
+      "id": "skill-c-programming",
+      "title": "C Programming",
+      "category": "skill"
+    },
+    {
+      "id": "skill-cpp",
+      "title": "C++",
+      "category": "skill"
+    },
+    {
+      "id": "skill-claude-code",
+      "title": "Claude Code",
+      "category": "skill"
+    },
+    {
+      "id": "skill-cloudflare",
+      "title": "Cloudflare",
+      "category": "skill"
+    },
+    {
+      "id": "skill-code-review",
+      "title": "Code Review",
+      "category": "skill"
+    },
+    {
+      "id": "skill-computer-science",
+      "title": "Computer Science",
+      "category": "skill"
+    },
+    {
+      "id": "skill-css",
+      "title": "CSS",
+      "category": "skill"
+    },
+    {
+      "id": "skill-dsa",
+      "title": "Data Structures & Algorithms",
+      "category": "skill",
+      "isPopular": true
+    },
+    {
+      "id": "skill-design-architecture",
+      "title": "Design and Architecture",
+      "category": "skill"
+    },
+    {
+      "id": "skill-design-system",
+      "title": "Design System",
+      "category": "skill"
+    },
+    {
+      "id": "skill-django",
+      "title": "Django",
+      "category": "skill"
+    },
+    {
+      "id": "skill-docker",
+      "title": "Docker",
+      "category": "skill"
+    },
+    {
+      "id": "skill-elasticsearch",
+      "title": "Elasticsearch",
+      "category": "skill"
+    },
+    {
+      "id": "skill-flutter",
+      "title": "Flutter",
+      "category": "skill"
+    },
+    {
+      "id": "skill-git-github",
+      "title": "Git and GitHub",
+      "category": "skill"
+    },
+    {
+      "id": "skill-go",
+      "title": "Go Roadmap",
+      "category": "skill"
+    },
+    {
+      "id": "skill-graphql",
+      "title": "GraphQL",
+      "category": "skill"
+    },
+    {
+      "id": "skill-html",
+      "title": "HTML",
+      "category": "skill"
+    },
+    {
+      "id": "skill-java",
+      "title": "Java",
+      "category": "skill"
+    },
+    {
+      "id": "skill-javascript",
+      "title": "JavaScript",
+      "category": "skill"
+    },
+    {
+      "id": "skill-kotlin",
+      "title": "Kotlin",
+      "category": "skill"
+    },
+    {
+      "id": "skill-kubernetes",
+      "title": "Kubernetes",
+      "category": "skill",
+      "isPopular": true
+    },
+    {
+      "id": "skill-laravel",
+      "title": "Laravel",
+      "category": "skill"
+    },
+    {
+      "id": "skill-leetcode",
+      "title": "LeetCode",
+      "category": "skill"
+    },
+    {
+      "id": "skill-linux",
+      "title": "Linux",
+      "category": "skill"
+    },
+    {
+      "id": "skill-mongodb",
+      "title": "MongoDB",
+      "category": "skill"
+    },
+    {
+      "id": "skill-nextjs",
+      "title": "Next.js",
+      "category": "skill"
+    },
+    {
+      "id": "skill-nodejs",
+      "title": "Node.js",
+      "category": "skill"
+    },
+    {
+      "id": "skill-openclaw",
+      "title": "OpenClaw",
+      "category": "skill"
+    },
+    {
+      "id": "skill-php",
+      "title": "PHP",
+      "category": "skill"
+    },
+    {
+      "id": "skill-power-bi",
+      "title": "Power BI",
+      "category": "skill"
+    },
+    {
+      "id": "skill-prompt-engineering",
+      "title": "Prompt Engineering",
+      "category": "skill"
+    },
+    {
+      "id": "skill-python",
+      "title": "Python",
+      "category": "skill",
+      "isPopular": true
+    },
+    {
+      "id": "skill-python-data-analysis",
+      "title": "Python for Data Analysis",
+      "category": "skill"
+    },
+    {
+      "id": "skill-r-programming",
+      "title": "R Programming",
+      "category": "skill"
+    },
+    {
+      "id": "skill-react",
+      "title": "React",
+      "category": "skill"
+    },
+    {
+      "id": "skill-react-native",
+      "title": "React Native",
+      "category": "skill"
+    },
+    {
+      "id": "skill-redis",
+      "title": "Redis",
+      "category": "skill"
+    },
+    {
+      "id": "skill-ruby",
+      "title": "Ruby",
+      "category": "skill"
+    },
+    {
+      "id": "skill-ruby-on-rails",
+      "title": "Ruby on Rails",
+      "category": "skill"
+    },
+    {
+      "id": "skill-rust",
+      "title": "Rust",
+      "category": "skill"
+    },
+    {
+      "id": "skill-scala",
+      "title": "Scala",
+      "category": "skill"
+    },
+    {
+      "id": "skill-shell",
+      "title": "Shell / Bash",
+      "category": "skill"
+    },
+    {
+      "id": "skill-spring-boot",
+      "title": "Spring Boot",
+      "category": "skill"
+    },
+    {
+      "id": "skill-sql",
+      "title": "SQL",
+      "category": "skill"
+    },
+    {
+      "id": "skill-swift",
+      "title": "Swift & Swift UI",
+      "category": "skill"
+    },
+    {
+      "id": "skill-system-design",
+      "title": "System Design",
+      "category": "skill",
+      "isPopular": true
+    },
+    {
+      "id": "skill-terraform",
+      "title": "Terraform",
+      "category": "skill"
+    },
+    {
+      "id": "skill-typescript",
+      "title": "TypeScript",
+      "category": "skill"
+    },
+    {
+      "id": "skill-vibe-coding",
+      "title": "Vibe Coding",
+      "category": "skill"
+    },
+    {
+      "id": "skill-vue",
+      "title": "Vue",
+      "category": "skill"
+    },
+    {
+      "id": "skill-wordpress",
+      "title": "WordPress",
+      "category": "skill"
+    },
+    {
+      "id": "best-practice-aws",
+      "title": "AWS",
+      "category": "best-practice"
+    },
+    {
+      "id": "best-practice-api-security",
+      "title": "API Security",
+      "category": "best-practice"
+    },
+    {
+      "id": "best-practice-backend-performance",
+      "title": "Backend Performance",
+      "category": "best-practice",
+      "isPopular": true
+    },
+    {
+      "id": "best-practice-frontend-performance",
+      "title": "Frontend Performance",
+      "category": "best-practice"
+    },
+    {
+      "id": "best-practice-code-review",
+      "title": "Code Review",
+      "category": "best-practice"
+    }
+  ]
+}

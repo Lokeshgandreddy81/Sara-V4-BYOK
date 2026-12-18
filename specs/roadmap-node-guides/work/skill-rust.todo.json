@@ -1,0 +1,36 @@
+{
+  "roadmapId": "skill-rust",
+  "roadmapTitle": "Rust",
+  "nodes": [
+    {
+      "id": "async-i-o-tcp-sockets-timers",
+      "title": "Async I/O, TCP sockets & timers",
+      "section": "Async Rust & Tokio"
+    },
+    {
+      "id": "testing-code-quality",
+      "title": "Testing & Code Quality",
+      "section": "Cargo & Crates"
+    },
+    {
+      "id": "sqlx-compile-time-checked-sql-queries",
+      "title": "SQLx (Compile-time checked SQL queries)",
+      "section": "Web & Systems Ecosystem"
+    },
+    {
+      "id": "clap-command-line-argument-parser",
+      "title": "Clap (Command-line argument parser)",
+      "section": "Web & Systems Ecosystem"
+    },
+    {
+      "id": "tracing-structured-logging",
+      "title": "Tracing (Structured logging)",
+      "section": "Web & Systems Ecosystem"
+    },
+    {
+      "id": "pyo3-rust-extensions-for-python",
+      "title": "PyO3 (Rust extensions for Python)",
+      "section": "Unsafe Rust & FFI"
+    }
+  ]
+}

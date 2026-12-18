@@ -1,0 +1,636 @@
+{
+  "roadmapId": "skill-api-design",
+  "roadmapTitle": "API Design",
+  "nodes": [
+    {
+      "id": "learn-the-basics",
+      "title": "Learn the Basics",
+      "section": "Foundations & Protocols"
+    },
+    {
+      "id": "http",
+      "title": "HTTP",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "http-versions",
+      "title": "HTTP Versions",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "http-methods",
+      "title": "HTTP Methods",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "http-status-codes",
+      "title": "HTTP Status Codes",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "http-headers",
+      "title": "HTTP Headers",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "cors",
+      "title": "CORS",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "http-caching",
+      "title": "HTTP Caching",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "core-concepts",
+      "title": "Core Concepts",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "what-are-apis",
+      "title": "What are APIs",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "url-query-path-parameters",
+      "title": "URL, Query & Path Parameters",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "content-negotiation",
+      "title": "Content Negotiation",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "understand-tcp-ip",
+      "title": "Understand TCP / IP",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "basics-of-dns",
+      "title": "Basics of DNS",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "different-api-styles",
+      "title": "Different API Styles",
+      "section": "Foundations & Protocols"
+    },
+    {
+      "id": "architectural-styles",
+      "title": "Architectural Styles",
+      "section": "Different API Styles"
+    },
+    {
+      "id": "restful-apis",
+      "title": "RESTful APIs",
+      "section": "Different API Styles"
+    },
+    {
+      "id": "simple-json-apis",
+      "title": "Simple JSON APIs",
+      "section": "Different API Styles"
+    },
+    {
+      "id": "soap-apis",
+      "title": "SOAP APIs",
+      "section": "Different API Styles"
+    },
+    {
+      "id": "grpc-apis",
+      "title": "gRPC APIs",
+      "section": "Different API Styles"
+    },
+    {
+      "id": "graphql-apis",
+      "title": "GraphQL APIs",
+      "section": "Different API Styles"
+    },
+    {
+      "id": "design-first",
+      "title": "Design First",
+      "section": "Different API Styles"
+    },
+    {
+      "id": "rest-principles",
+      "title": "REST Principles",
+      "section": "Different API Styles"
+    },
+    {
+      "id": "uri-design",
+      "title": "URI Design",
+      "section": "Different API Styles"
+    },
+    {
+      "id": "resource-modeling",
+      "title": "Resource modeling",
+      "section": "Different API Styles"
+    },
+    {
+      "id": "naming-conventions",
+      "title": "Naming Conventions",
+      "section": "Different API Styles"
+    },
+    {
+      "id": "building-json-restful-apis",
+      "title": "Building JSON / RESTful APIs",
+      "section": "Designing RESTful & Real-Time APIs"
+    },
+    {
+      "id": "api-architecture",
+      "title": "API Architecture",
+      "section": "Building JSON / RESTful APIs"
+    },
+    {
+      "id": "versioning-strategies",
+      "title": "Versioning Strategies",
+      "section": "Building JSON / RESTful APIs"
+    },
+    {
+      "id": "hateoas",
+      "title": "HATEOAS",
+      "section": "Building JSON / RESTful APIs"
+    },
+    {
+      "id": "handling-data-requests",
+      "title": "Handling data & requests",
+      "section": "Building JSON / RESTful APIs"
+    },
+    {
+      "id": "crud-operations",
+      "title": "CRUD Operations",
+      "section": "Building JSON / RESTful APIs"
+    },
+    {
+      "id": "filtering-sorting-search",
+      "title": "Filtering, Sorting & Search ",
+      "section": "Building JSON / RESTful APIs"
+    },
+    {
+      "id": "pagination",
+      "title": "Pagination",
+      "section": "Building JSON / RESTful APIs"
+    },
+    {
+      "id": "idempotency",
+      "title": "Idempotency",
+      "section": "Building JSON / RESTful APIs"
+    },
+    {
+      "id": "traffic-control-error-handling",
+      "title": "Traffic control & Error handling",
+      "section": "Building JSON / RESTful APIs"
+    },
+    {
+      "id": "rate-limiting",
+      "title": "Rate Limiting",
+      "section": "Building JSON / RESTful APIs"
+    },
+    {
+      "id": "error-handling",
+      "title": "Error Handling",
+      "section": "Building JSON / RESTful APIs"
+    },
+    {
+      "id": "rfc-7807-problem-details",
+      "title": "RFC 7807 -  Problem Details",
+      "section": "Building JSON / RESTful APIs"
+    },
+    {
+      "id": "real-time-apis",
+      "title": "Real-time APIs",
+      "section": "Designing RESTful & Real-Time APIs"
+    },
+    {
+      "id": "real-time-communication",
+      "title": "Real-Time Communication",
+      "section": "Real-time APIs"
+    },
+    {
+      "id": "web-sockets",
+      "title": "Web Sockets",
+      "section": "Real-time APIs"
+    },
+    {
+      "id": "server-sent-events",
+      "title": "Server Sent Events",
+      "section": "Real-time APIs"
+    },
+    {
+      "id": "streaming-responses",
+      "title": "Streaming Responses",
+      "section": "Real-time APIs"
+    },
+    {
+      "id": "authentication-methods",
+      "title": "Authentication Methods",
+      "section": "Authentication, Authorization & Access Control"
+    },
+    {
+      "id": "api-authentication",
+      "title": "API Authentication",
+      "section": "Authentication Methods"
+    },
+    {
+      "id": "basic-auth",
+      "title": "Basic Auth",
+      "section": "Authentication Methods"
+    },
+    {
+      "id": "token-based-auth",
+      "title": "Token Based Auth",
+      "section": "Authentication Methods"
+    },
+    {
+      "id": "jwt",
+      "title": "JWT ",
+      "section": "Authentication Methods"
+    },
+    {
+      "id": "oauth-2-0",
+      "title": "OAuth 2.0",
+      "section": "Authentication Methods"
+    },
+    {
+      "id": "oidc",
+      "title": "OIDC",
+      "section": "Authentication Methods"
+    },
+    {
+      "id": "session-based-auth",
+      "title": "Session Based Auth",
+      "section": "Authentication Methods"
+    },
+    {
+      "id": "authorization-methods",
+      "title": "Authorization Methods",
+      "section": "Authentication, Authorization & Access Control"
+    },
+    {
+      "id": "authorization-models",
+      "title": "Authorization Models",
+      "section": "Authorization Methods"
+    },
+    {
+      "id": "rbac",
+      "title": "RBAC",
+      "section": "Authorization Methods"
+    },
+    {
+      "id": "abac",
+      "title": "ABAC",
+      "section": "Authorization Methods"
+    },
+    {
+      "id": "pbac",
+      "title": "PBAC",
+      "section": "Authorization Methods"
+    },
+    {
+      "id": "dac",
+      "title": "DAC",
+      "section": "Authorization Methods"
+    },
+    {
+      "id": "mac",
+      "title": "MAC",
+      "section": "Authorization Methods"
+    },
+    {
+      "id": "rebac",
+      "title": "ReBAC",
+      "section": "Authorization Methods"
+    },
+    {
+      "id": "api-keys-management",
+      "title": "API Keys & Management",
+      "section": "Authentication, Authorization & Access Control"
+    },
+    {
+      "id": "api-key-security",
+      "title": "API Key Security",
+      "section": "API Keys & Management"
+    },
+    {
+      "id": "key-generation-rotation",
+      "title": "Key Generation & Rotation",
+      "section": "API Keys & Management"
+    },
+    {
+      "id": "scopes-permissions",
+      "title": "Scopes & Permissions",
+      "section": "API Keys & Management"
+    },
+    {
+      "id": "api-documentation-tools",
+      "title": "API Documentation Tools",
+      "section": "Documentation & Security"
+    },
+    {
+      "id": "documentation-tools",
+      "title": "Documentation Tools",
+      "section": "API Documentation Tools"
+    },
+    {
+      "id": "swagger-open-api",
+      "title": "Swagger / Open API",
+      "section": "API Documentation Tools"
+    },
+    {
+      "id": "postman",
+      "title": "Postman",
+      "section": "API Documentation Tools"
+    },
+    {
+      "id": "readme-com",
+      "title": "Readme.com",
+      "section": "API Documentation Tools"
+    },
+    {
+      "id": "stoplight",
+      "title": "Stoplight",
+      "section": "API Documentation Tools"
+    },
+    {
+      "id": "api-security",
+      "title": "API Security",
+      "section": "Documentation & Security"
+    },
+    {
+      "id": "security-foundations",
+      "title": "Security Foundations",
+      "section": "API Security"
+    },
+    {
+      "id": "best-practices",
+      "title": "Best Practices",
+      "section": "API Security"
+    },
+    {
+      "id": "common-vulnerabilities",
+      "title": "Common Vulnerabilities",
+      "section": "API Security"
+    },
+    {
+      "id": "api-performance",
+      "title": "API Performance",
+      "section": "Performance & Integration Architecture"
+    },
+    {
+      "id": "performance-engineering",
+      "title": "Performance Engineering",
+      "section": "API Performance"
+    },
+    {
+      "id": "performance-metrics",
+      "title": "Performance Metrics",
+      "section": "API Performance"
+    },
+    {
+      "id": "caching-strategies",
+      "title": "Caching Strategies",
+      "section": "API Performance"
+    },
+    {
+      "id": "load-balancing",
+      "title": "Load Balancing",
+      "section": "API Performance"
+    },
+    {
+      "id": "rate-limiting-throttling",
+      "title": "Rate Limiting / Throttling",
+      "section": "API Performance"
+    },
+    {
+      "id": "profiling-and-monitoring",
+      "title": "Profiling and Monitoring",
+      "section": "API Performance"
+    },
+    {
+      "id": "performance-testing",
+      "title": "Performance Testing",
+      "section": "API Performance"
+    },
+    {
+      "id": "error-handling-retries",
+      "title": "Error Handling / Retries",
+      "section": "API Performance"
+    },
+    {
+      "id": "guidelines",
+      "title": "Guidelines",
+      "section": "API Performance"
+    },
+    {
+      "id": "api-performance-best-practices",
+      "title": "API Performance Best Practices",
+      "section": "API Performance"
+    },
+    {
+      "id": "api-integration-patterns",
+      "title": "API Integration Patterns",
+      "section": "Performance & Integration Architecture"
+    },
+    {
+      "id": "integration-architecture",
+      "title": "Integration Architecture",
+      "section": "API Integration Patterns"
+    },
+    {
+      "id": "synchronous-vs-asynchronous-apis",
+      "title": "Synchronous vs Asynchronous APIs",
+      "section": "API Integration Patterns"
+    },
+    {
+      "id": "event-driven-architecture",
+      "title": "Event Driven Architecture",
+      "section": "API Integration Patterns"
+    },
+    {
+      "id": "api-gateways",
+      "title": "API Gateways",
+      "section": "API Integration Patterns"
+    },
+    {
+      "id": "microservices-architecture",
+      "title": "Microservices Architecture",
+      "section": "API Integration Patterns"
+    },
+    {
+      "id": "webhooks-vs-polling",
+      "title": "Webhooks vs Polling",
+      "section": "API Integration Patterns"
+    },
+    {
+      "id": "bff-pattern",
+      "title": "BFF Pattern ",
+      "section": "API Integration Patterns"
+    },
+    {
+      "id": "batch-processing",
+      "title": "Batch Processing",
+      "section": "API Integration Patterns"
+    },
+    {
+      "id": "asynchronous-messaging",
+      "title": "Asynchronous Messaging",
+      "section": "API Integration Patterns"
+    },
+    {
+      "id": "messaging-queues",
+      "title": "Messaging Queues",
+      "section": "API Integration Patterns"
+    },
+    {
+      "id": "kafka",
+      "title": "Kafka",
+      "section": "API Integration Patterns"
+    },
+    {
+      "id": "rabbit-mq",
+      "title": "Rabbit MQ",
+      "section": "API Integration Patterns"
+    },
+    {
+      "id": "api-testing",
+      "title": "API Testing",
+      "section": "Testing, Observability & Governance"
+    },
+    {
+      "id": "testing-strategies",
+      "title": "Testing Strategies",
+      "section": "API Testing"
+    },
+    {
+      "id": "unit-testing",
+      "title": "Unit Testing",
+      "section": "API Testing"
+    },
+    {
+      "id": "integration-testing",
+      "title": "Integration Testing",
+      "section": "API Testing"
+    },
+    {
+      "id": "functional-testing",
+      "title": "Functional Testing",
+      "section": "API Testing"
+    },
+    {
+      "id": "load-testing",
+      "title": "Load Testing",
+      "section": "API Testing"
+    },
+    {
+      "id": "mocking-apis",
+      "title": "Mocking APIs",
+      "section": "API Testing"
+    },
+    {
+      "id": "contract-testing",
+      "title": "Contract Testing",
+      "section": "API Testing"
+    },
+    {
+      "id": "observability",
+      "title": "Observability",
+      "section": "Testing, Observability & Governance"
+    },
+    {
+      "id": "monitoring-telemetry",
+      "title": "Monitoring & Telemetry",
+      "section": "Observability"
+    },
+    {
+      "id": "distributed-tracing",
+      "title": "Distributed Tracing",
+      "section": "Observability"
+    },
+    {
+      "id": "structured-logging",
+      "title": "Structured Logging",
+      "section": "Observability"
+    },
+    {
+      "id": "api-metrics-telemetry",
+      "title": "API Metrics & Telemetry",
+      "section": "Observability"
+    },
+    {
+      "id": "health-checks-alerts",
+      "title": "Health Checks & Alerts",
+      "section": "Observability"
+    },
+    {
+      "id": "api-lifecycle-management",
+      "title": "API Lifecycle Management",
+      "section": "Testing, Observability & Governance"
+    },
+    {
+      "id": "lifecycle-governance",
+      "title": "Lifecycle & Governance",
+      "section": "API Lifecycle Management"
+    },
+    {
+      "id": "api-versioning-deprecation",
+      "title": "API Versioning & Deprecation",
+      "section": "API Lifecycle Management"
+    },
+    {
+      "id": "breaking-changes-migration",
+      "title": "Breaking Changes & Migration",
+      "section": "API Lifecycle Management"
+    },
+    {
+      "id": "developer-portal-dx",
+      "title": "Developer Portal & DX",
+      "section": "API Lifecycle Management"
+    },
+    {
+      "id": "api-governance-style-guides",
+      "title": "API Governance & Style Guides",
+      "section": "API Lifecycle Management"
+    },
+    {
+      "id": "standards-and-compliance",
+      "title": "Standards and Compliance",
+      "section": "Testing, Observability & Governance"
+    },
+    {
+      "id": "regulatory-compliance",
+      "title": "Regulatory Compliance",
+      "section": "Standards and Compliance"
+    },
+    {
+      "id": "gdpr",
+      "title": "GDPR",
+      "section": "Standards and Compliance"
+    },
+    {
+      "id": "ccpa",
+      "title": "CCPA",
+      "section": "Standards and Compliance"
+    },
+    {
+      "id": "pii",
+      "title": "PII",
+      "section": "Standards and Compliance"
+    },
+    {
+      "id": "pci-dss",
+      "title": "PCI DSS",
+      "section": "Standards and Compliance"
+    },
+    {
+      "id": "hipaa",
+      "title": "HIPAA",
+      "section": "Standards and Compliance"
+    }
+  ]
+}

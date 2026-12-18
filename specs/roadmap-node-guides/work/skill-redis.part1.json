@@ -1,0 +1,792 @@
+{
+  "foundations-internals": {
+    "description": "Redis achieves sub-millisecond latency by serving an in-memory data structure store through an event-driven I/O reactor, binary-safe serialization protocol, and jemalloc heap management. Understanding its execution model prevents common production pitfalls like main-thread stalls and copy-on-write memory spikes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "article",
+        "title": "Redis — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Redis"
+      }
+    ]
+  },
+  "concurrency-engine-model": {
+    "description": "Redis executes commands sequentially on a single main event loop, avoiding lock contention and race conditions across complex data structures while saturating network bandwidth rather than CPU cores. Background threads handle slow disk fsyncs, lazy memory freeing, and optional socket I/O.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis: Introduction",
+        "url": "https://redis.io/docs/latest/get-started/"
+      }
+    ]
+  },
+  "in-memory-storage-model-ram-primary-store": {
+    "description": "Keeping the entire working dataset in RAM eliminates random disk seeks and enables O(1) or O(log N) operations across strings, hashes, lists, sets, and sorted sets. Because RAM is finite, capacity planning must budget for peak dataset size, replication buffers, and fork copy-on-write overhead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Memory Optimization — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/"
+      }
+    ]
+  },
+  "single-threaded-event-loop-reactor-pattern": {
+    "description": "The Redis ae event loop continuously polls ready file descriptors, reads parsed commands, executes them atomically one at a time, and queues replies back to client buffers. Because one slow O(N) command blocks every other client, production workloads avoid unbounded scans and huge key deletions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis: Introduction",
+        "url": "https://redis.io/docs/latest/get-started/"
+      }
+    ]
+  },
+  "i-o-multiplexing-epoll-kqueue-select": {
+    "description": "Redis abstracts OS-native I/O multiplexing—epoll on Linux, kqueue on macOS/BSD, evport on Solaris, and select as fallback—so a single thread can track tens of thousands of idle and active client TCP sockets with O(1) readiness notification.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Redis — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Redis"
+      }
+    ]
+  },
+  "multi-threaded-i-o-redis-6-socket-reads-writes": {
+    "description": "Introduced in Redis 6 via io-threads and io-threads-do-reads in redis.conf, multi-threaded I/O offloads TCP socket reads, protocol parsing, and response writes across worker threads while keeping command execution strictly single-threaded for lock-free atomicity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Configuration — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/config/"
+      }
+    ]
+  },
+  "protocols-memory-subsystem": {
+    "description": "Redis pairs a lightweight text-and-binary wire protocol (RESP) with tuned jemalloc slab allocation and runtime configuration directives. Together they govern serialization throughput, resident memory efficiency, and operational safety limits.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Serialization Protocol Specification",
+        "url": "https://redis.io/docs/latest/develop/reference/protocol-spec/"
+      }
+    ]
+  },
+  "resp-protocol-redis-serialization-protocol": {
+    "description": "RESP (REdis Serialization Protocol) frames client commands as binary-safe bulk-string arrays over TCP port 6379, prefixing every reply with a single type byte (+, -, :, $, *). RESP3 adds native maps, sets, booleans, doubles, and push frames negotiated via HELLO 3.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Serialization Protocol Specification",
+        "url": "https://redis.io/docs/latest/develop/reference/protocol-spec/"
+      }
+    ]
+  },
+  "jemalloc-memory-allocator": {
+    "description": "Redis defaults to jemalloc on Linux because its size-classed arena allocator reduces fragmentation across millions of small, variably sized key/value allocations compared to glibc malloc. INFO MEMORY exposes jemalloc metrics such as allocator_allocated, allocator_active, and allocator_resident.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Memory Optimization — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/"
+      }
+    ]
+  },
+  "memory-fragmentation-active-defragmentation": {
+    "description": "When frequent key updates and expirations leave gaps across jemalloc pages, mem_fragmentation_ratio (RSS / used_memory) rises above 1.5 and wastes RAM. Enabling activedefrag incrementally copies live allocations into compacted pages in the background without stalling clients.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Memory Optimization — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/"
+      }
+    ]
+  },
+  "redis-configuration-redis-conf": {
+    "description": "redis.conf defines server bindings, memory limits, persistence triggers, replication, and security rules using simple keyword-value directives. Most parameters can be inspected or tuned live via CONFIG GET and CONFIG SET, then persisted back to disk with CONFIG REWRITE.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Configuration — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/config/"
+      }
+    ]
+  },
+  "cli-operational-basics": {
+    "description": "Operating Redis day-to-day relies on redis-cli for interactive querying, latency diagnostics, big-key scanning, and safe keyspace inspection. Mastering non-blocking operational commands prevents accidental outages when troubleshooting live traffic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis CLI — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/tools/cli/"
+      }
+    ]
+  },
+  "cli-operations": {
+    "description": "CLI operations cover connecting over TCP or TLS (rediss://), authenticating sessions, running one-shot scripts, piping bulk imports, and inspecting real-time server telemetry via --stat, --latency, and --bigkeys modes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis CLI — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/tools/cli/"
+      }
+    ]
+  },
+  "redis-cli-interactive-shell": {
+    "description": "Launching redis-cli opens a REPL with tab-completion, inline HELP @category lookup, CSV export (--csv), and cluster-redirect support (-c). Passing -u redis://user:pass@host:port/db connects cleanly to authenticated or TLS-encrypted remote instances.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis CLI — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/tools/cli/"
+      }
+    ]
+  },
+  "ping-echo-auth-commands": {
+    "description": "PING verifies server liveness and measures round-trip connectivity by returning PONG, ECHO tests wire round-trips with arbitrary payloads, and AUTH authenticates a connection against requirepass or Redis 6+ ACL username/password pairs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis CLI — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/tools/cli/"
+      }
+    ]
+  },
+  "info-monitor-commands-debugging": {
+    "description": "INFO returns structured server telemetry across sections like memory, stats, persistence, replication, and clients with negligible overhead. MONITOR streams every command executed in real time for debugging, but cuts throughput by 50%+ and should never be left running on busy production nodes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis CLI — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/tools/cli/"
+      }
+    ]
+  },
+  "keyspace-command-basics": {
+    "description": "Keyspace commands manage keys independent of their value type—scanning namespaces, setting expiration timers, inspecting internal encodings, and deleting large collections asynchronously without blocking the event loop.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Keyspace Notifications — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/use/keyspace-notifications/"
+      }
+    ]
+  },
+  "scan-vs-keys-cursor-based-non-blocking-traversal": {
+    "description": "KEYS * performs a full O(N) scan of the entire keyspace in one blocking call that can freeze a production instance for seconds. SCAN (along with HSCAN, SSCAN, and ZSCAN) iterates incrementally via a stateless cursor with MATCH and COUNT hints so normal traffic continues uninterrupted.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SCAN Command — Redis Docs",
+        "url": "https://redis.io/docs/latest/commands/scan/"
+      }
+    ]
+  },
+  "expire-ttl-pttl-keyspace-management": {
+    "description": "EXPIRE and PEXPIRE attach second or millisecond time-to-live bounds to keys, while TTL and PTTL inspect remaining lifetimes (-1 means persistent, -2 means missing). Redis removes expired keys via a combination of lazy expiration on read and periodic randomized background sampling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "EXPIRE Command — Redis Docs",
+        "url": "https://redis.io/docs/latest/commands/expire/"
+      }
+    ]
+  },
+  "type-object-encoding-del-unlink": {
+    "description": "TYPE reports a key's logical data structure and OBJECT ENCODING reveals its compact internal representation (such as int, listpack, or skiplist). Prefer UNLINK over DEL when removing large hashes, lists, or sets because UNLINK detaches the key immediately and reclaims memory on a background thread.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Compare Data Types — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/compare-data-types/"
+      }
+    ]
+  },
+  "primary-data-types": {
+    "description": "Redis's primary data structures—Strings, Lists, Hashes, Sets, and Sorted Sets—implement server-side mutations directly in C so applications avoid read-modify-write network round trips and race conditions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Data Types Overview",
+        "url": "https://redis.io/docs/latest/develop/data-types/"
+      },
+      {
+        "kind": "docs",
+        "title": "Compare Data Types — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/compare-data-types/"
+      }
+    ]
+  },
+  "strings-lists": {
+    "description": "Strings store binary-safe text, numbers, or serialized blobs up to 512 MB with atomic counters, while Lists maintain insertion-ordered sequences optimized for O(1) head/tail pushes and pops in queues and activity feeds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Strings — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/strings/"
+      }
+    ]
+  },
+  "strings-get-set-incr-mget-mset": {
+    "description": "GET and SET read and write binary-safe byte sequences (with optional EX, PX, NX, or XX modifiers), INCR and INCRBY atomically update 64-bit integer counters, and MGET/MSET batch multiple keys into a single round trip to slash network latency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Strings — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/strings/"
+      }
+    ]
+  },
+  "setnx-atomic-distributed-lock-primitive": {
+    "description": "Modern distributed locks replace legacy SETNX + EXPIRE (which risked leaking locks on crash) with a single atomic SET lock_key unique_token NX PX 30000 command. Release locks via a Lua script that checks the token before DEL so a slow worker never deletes another client's lock.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Distributed Locks with Redis",
+        "url": "https://redis.io/docs/latest/develop/use/patterns/distributed-locks/"
+      }
+    ]
+  },
+  "lists-lpush-rpush-lpop-rpop-queues": {
+    "description": "Redis Lists are doubly linked quicklists supporting O(1) LPUSH/RPUSH and LPOP/RPOP at both ends, making them natural FIFO queues, LIFO stacks, and capped LTRIM timelines. Indexing into the middle with LINDEX or LRANGE is O(N), so avoid random access on huge lists.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Lists — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/lists/"
+      }
+    ]
+  },
+  "blocking-list-ops-blpop-brpop-rpoplpush": {
+    "description": "BLPOP and BRPOP suspend a worker connection until an element arrives or a timeout expires, eliminating wasteful polling loops. LMOVE / BLMOVE (superseding RPOPLPUSH / BRPOPLPUSH) atomically pops a job into a processing list so crashed workers' tasks can be recovered.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lists in Redis — Glossary",
+        "url": "https://redis.io/glossary/lists-in-redis/"
+      }
+    ]
+  },
+  "hashes-sets": {
+    "description": "Hashes map field-value pairs inside a single key to model flat objects compactly, while Sets store unordered unique strings with O(1) membership checks and native set algebra across tags, permissions, and social graphs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Data Types Overview",
+        "url": "https://redis.io/docs/latest/develop/data-types/"
+      }
+    ]
+  },
+  "hashes-hset-hget-hgetall-hmset": {
+    "description": "HSET (which accepts multiple field-value pairs, superseding HMSET) and HGET read or update individual object attributes without deserializing the whole record. Avoid HGETALL on massive hashes because it returns every field in one O(N) response; use HSCAN or HMGET instead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Hashes — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/hashes/"
+      }
+    ]
+  },
+  "hincrby-atomic-field-counters": {
+    "description": "HINCRBY and HINCRBYFLOAT atomically increment numeric fields inside a Hash key, letting you track per-user quotas, cart quantities, or hourly metric buckets inside one compact key without separate string keys or client-side locks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Hashes — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/hashes/"
+      }
+    ]
+  },
+  "sets-sadd-smembers-sismember": {
+    "description": "Sets store unique string members with O(1) SADD, SREM, SCARD, and SISMEMBER (or SMISMEMBER for batch checks). Small integer-only sets automatically use a compact intset encoding to save memory, and SSCAN replaces SMEMBERS when iterating large sets safely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Sets — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/sets/"
+      }
+    ]
+  },
+  "set-operations-sinter-sunion-sdiff": {
+    "description": "SINTER, SUNION, and SDIFF compute intersections, unions, and differences server-side across multiple Set keys, with SINTERCARD returning just the overlap count. Because worst-case complexity scales with set sizes, offload heavy multi-set algebra to read replicas or materialize via SINTERSTORE.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Sets — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/sets/"
+      }
+    ]
+  },
+  "sorted-sets-specialized-types": {
+    "description": "Beyond basic collections, Redis includes Sorted Sets for ranked queries, Bitmaps for dense per-bit flags, HyperLogLog for constant-memory unique counting, and Geospatial indexes for radius and bounding-box lookups.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Compare Data Types — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/compare-data-types/"
+      }
+    ]
+  },
+  "sorted-sets-zsets": {
+    "description": "Sorted Sets (ZSets) pair unique string members with floating-point scores, maintaining ascending score order (with lexicographical tie-breaking) for O(log N) inserts, rank lookups, leaderboards, sliding-window rate limiters, and delayed job queues.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Sorted Sets — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/sorted-sets/"
+      }
+    ]
+  },
+  "sorted-sets-zsets-zadd-zscore-zrank": {
+    "description": "ZADD inserts or updates member scores (supporting NX, XX, GT, LT, and CH flags), ZSCORE fetches a member's score in O(1) via an internal hash table, and ZRANK/ZREVRANK return zero-based ascending or descending leaderboard positions in O(log N).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ZADD Command — Redis Docs",
+        "url": "https://redis.io/docs/latest/commands/zadd/"
+      }
+    ]
+  },
+  "zrangebyscore-zrevrangebyscore": {
+    "description": "ZRANGEBYSCORE and ZREVRANGEBYSCORE (unified under ZRANGE ... BYSCORE [REV] since Redis 6.2) fetch members within inclusive or exclusive score intervals with LIMIT pagination, ideal for time-windowed event queries and priority-queue polling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Sorted Sets — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/sorted-sets/"
+      }
+    ]
+  },
+  "skiplist-ziplist-internal-representations": {
+    "description": "Small Sorted Sets fit inside a contiguous listpack (formerly ziplist) for cache-friendly memory savings until exceeding zset-max-listpack-entries or zset-max-listpack-value, when Redis promotes them to a dual hash-table + skiplist structure for O(1) score lookups and O(log N) range scans.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Memory Optimization — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/"
+      }
+    ]
+  },
+  "bitmaps-hyperloglog-geo": {
+    "description": "Specialized compact types—Bitmaps, HyperLogLog, and Geospatial indexes—pack massive analytical datasets into kilobytes or megabytes of RAM by trading full element storage for bit-level density, probabilistic sketches, or geohash encodings.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Compare Data Types — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/compare-data-types/"
+      }
+    ]
+  },
+  "bitmaps-setbit-getbit-bitcount-bitop": {
+    "description": "Bitmaps address individual bits up to 2^32 offsets via SETBIT and GETBIT, count active flags with BITCOUNT, and combine cohorts with BITOP (AND, OR, XOR, NOT). Tracking daily active status for 100 million integer user IDs takes roughly 12 MB of RAM.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Bitmaps — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/strings/bitmaps/"
+      }
+    ]
+  },
+  "hyperloglog-pfadd-pfcount-probabilistic-cardinality": {
+    "description": "HyperLogLog estimates the unique cardinality of massive streams using at most 12 KB per key with a 0.81% standard error via PFADD, PFCOUNT, and PFMERGE. Unlike Sets, it cannot list or test individual members, making it purpose-built for unique visitor and event counters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "HyperLogLog — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/"
+      }
+    ]
+  },
+  "geospatial-geoadd-geodist-geosearch": {
+    "description": "Geospatial commands store longitude/latitude pairs as 52-bit Geohash scores inside a Sorted Set via GEOADD, compute distances with GEODIST, and run radius or bounding-box proximity queries with GEOSEARCH (replacing legacy GEORADIUS).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Sorted Sets — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/sorted-sets/"
+      }
+    ]
+  },
+  "redis-streams-json": {
+    "description": "Redis Streams provides a persistent, append-only event log with consumer groups for reliable messaging, while Redis JSON stores hierarchical documents natively for atomic sub-field updates without full-blob serialization.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Data Types Overview",
+        "url": "https://redis.io/docs/latest/develop/data-types/"
+      }
+    ]
+  },
+  "redis-streams-log-engine": {
+    "description": "Redis Streams models an immutable log of field-value entries indexed by monotonic millisecond-sequence IDs, supporting fan-out reads, historical replay, blocking consumers, and distributed consumer groups directly inside Redis.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Streams — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/streams/"
+      }
+    ]
+  },
+  "redis-streams-xadd-xrange-xrevrange": {
+    "description": "XADD appends structured field-value entries to a stream (using * to auto-generate a unique timestamp-sequence ID), while XRANGE and XREVRANGE slice historical entries by inclusive or exclusive ID bounds with optional COUNT pagination.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Streams — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/streams/"
+      }
+    ]
+  },
+  "stream-ids-radix-tree-storage": {
+    "description": "Stream entries are stored inside a compressed radix tree of listpack macro-nodes keyed by 128-bit timestamp-sequence IDs (<ms>-<seq>). Because repeated field names are delta-encoded per macro-node, millions of uniform telemetry events occupy minimal memory and allow O(log N) range seeks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Streams — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/streams/"
+      }
+    ]
+  },
+  "trimming-maxlen-xtrim-strategies": {
+    "description": "Unbounded streams eventually exhaust RAM, so XADD ... MAXLEN ~ N or XTRIM ... MINID ~ <id> caps stream length or age. Using the approximate (~) modifier drops whole radix-tree macro-nodes in O(1) amortized time rather than rewriting partial nodes on every append.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Streams — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/streams/"
+      }
+    ]
+  },
+  "document-storage-redisjson": {
+    "description": "Redis JSON adds native hierarchical JSON document storage to Redis, supporting nested objects, arrays, typed scalars, atomic numeric increments, and secondary indexing through Redis Search.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "JSON — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/json/"
+      }
+    ]
+  },
+  "redisjson-json-set-json-get-json-del": {
+    "description": "JSON.SET writes a full document at root ($) or patches a nested path atomically, JSON.GET retrieves one or multiple projected paths in a single command, and JSON.DEL removes subtrees or array elements without transferring the full document over the wire.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "JSON — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/json/"
+      }
+    ]
+  },
+  "jsonpath-expressions-nested-updates": {
+    "description": "Redis JSON evaluates JSONPath expressions—including recursive descent (..), wildcards (*), array slices, and filter predicates like $.items[?(@.price<20)]—to read, increment (JSON.NUMINCRBY), or append (JSON.ARRAPPEND) deeply nested fields in place.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "JSON — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/json/"
+      }
+    ]
+  },
+  "binary-tree-representation-vs-raw-string-json": {
+    "description": "Storing JSON inside a plain Redis String forces clients to fetch, parse, modify, and re-serialize the entire payload on every field update. Redis JSON parses documents into an in-memory binary tree once on write, delivering constant-time sub-element access regardless of overall document size.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis JSON Performance — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/json/performance/"
+      }
+    ]
+  },
+  "search-probabilistic-modules": {
+    "description": "Redis Query Engine (RediSearch), Probabilistic structures (Bloom, Cuckoo, Count-Min Sketch, Top-K), and TimeSeries extend Redis from key-value caching into full-text search, AI vector retrieval, streaming sketches, and metrics ingestion.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Quick Starts — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/get-started/"
+      }
+    ]
+  },
+  "search-vector-engine-redisearch": {
+    "description": "RediSearch maintains live secondary indexes over Hash and JSON keys, enabling multi-field filtering, full-text search, faceted aggregations (FT.AGGREGATE), and hybrid vector similarity queries at in-memory speeds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Quick Starts (Redis Search Tutorial) — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/get-started/"
+      }
+    ]
+  },
+  "redisearch-ft-create-ft-search": {
+    "description": "FT.CREATE declares a schema of TEXT, TAG, NUMERIC, GEO, and VECTOR fields with key prefixes so Redis indexes matching Hash or JSON documents automatically on write. FT.SEARCH then executes boolean, range, geo, and k-NN queries with sorting and pagination.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Quick Starts (Redis Search Tutorial) — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/get-started/"
+      }
+    ]
+  },
+  "full-text-indexing-tokenization": {
+    "description": "RediSearch tokenizes TEXT fields using language-specific stemmers, stopword lists, phonetic matchers, and BM25/TF-IDF scoring into inverted indexes. Use TAG fields instead of TEXT for exact-match categories, UUIDs, or multi-value labels to skip stemming and save memory.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Quick Starts (Redis Search Tutorial) — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/get-started/"
+      }
+    ]
+  },
+  "vector-similarity-search-hnsw-flat-vectors-for-ai": {
+    "description": "Redis indexes high-dimensional float or quantized embeddings for RAG and semantic caching using FLAT (exact brute-force search for small sets) or HNSW (approximate nearest-neighbor graph tuned via M and EF_CONSTRUCTION) alongside cosine, L2, or inner-product distance metrics.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vector Sets Memory Optimization — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/vector-sets/memory/"
+      }
+    ]
+  },
+  "probabilistic-timeseries-modules": {
+    "description": "Probabilistic structures (Bloom, Cuckoo, Count-Min Sketch, Top-K) answer membership and frequency questions in bounded memory, while Redis TimeSeries compresses timestamped numeric samples with label-based indexing and automatic downsampling.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Compare Data Types — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/compare-data-types/"
+      }
+    ]
+  },
+  "redisbloom-bloom-filters-bf-add-bf-exists": {
+    "description": "Bloom filters test set membership in fixed bit arrays via BF.RESERVE, BF.ADD, and BF.EXISTS with zero false negatives and a configurable false-positive rate. They excel at deduplicating crawled URLs, filtering nonexistent cache keys, and checking taken usernames without storing raw values.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Bloom Filter — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/"
+      },
+      {
+        "kind": "article",
+        "title": "Bloom Filter Datatype for Redis",
+        "url": "https://redis.io/blog/bloom-filter/"
+      }
+    ]
+  },
+  "cuckoo-filters-cf-add-cf-del": {
+    "description": "Cuckoo filters provide probabilistic membership testing like Bloom filters while adding support for item deletion (CF.DEL) by storing compact fingerprints inside cuckoo hash buckets. They often offer faster lookups and lower space overhead at very low false-positive rates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Bloom Filter & Probabilistic Structures — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/"
+      }
+    ]
+  },
+  "count-min-sketch-cms-incrby-top-k": {
+    "description": "Count-Min Sketch (CMS.INCRBY, CMS.QUERY) estimates event frequencies in sub-linear memory with tunable error bounds, while Top-K (TOPK.ADD, TOPK.LIST) tracks the heaviest hitters in real-time streams such as trending hashtags or high-traffic IP addresses.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Bloom Filter & Probabilistic Structures — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/"
+      }
+    ]
+  },
+  "redis-timeseries-ts-create-ts-add-ts-range": {
+    "description": "Redis TimeSeries stores compressed 128-bit timestamp-value chunks with retention windows, duplicate policies, label secondary indexes, and automatic compaction rules (TS.CREATERULE). TS.RANGE and TS.MRANGE aggregate metrics into time buckets (avg, sum, min, max) directly on the server.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Time Series — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/timeseries/"
+      },
+      {
+        "kind": "docs",
+        "title": "Time Series Architecture & Downsampling — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/stack-with-enterprise/timeseries/"
+      }
+    ]
+  },
+  "snapshotting-append-logs": {
+    "description": "Redis persists in-memory state to disk through two complementary mechanisms: RDB point-in-time binary snapshots and AOF write-ahead command logs. Choosing RDB, AOF, both, or neither depends on your Recovery Point Objective (RPO) and write-latency budget.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Persistence — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/"
+      }
+    ]
+  },
+  "rdb-snapshots": {
+    "description": "RDB snapshotting periodically forks a child process to serialize the entire in-memory dataset into a compact dump.rdb binary file, giving fast cold restarts and simple off-box backups at the cost of losing writes made since the last snapshot.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Persistence — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/"
+      }
+    ]
+  },
+  "rdb-redis-database-snapshots": {
+    "description": "An RDB file is a single compressed binary image of every Redis database at one consistent point in time. Because loading an RDB image directly rebuilds internal structures without replaying commands, it restarts multi-gigabyte datasets far faster than a pure AOF log.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Redis Persistence and Durability: RDB Snapshots & AOF",
+        "url": "https://redis.io/tutorials/operate/redis-at-scale/persistence-and-durability/"
+      }
+    ]
+  },
+  "bgsave-fork-copy-on-write-semantics": {
+    "description": "BGSAVE invokes POSIX fork() so a child process writes dump.rdb to disk while the parent keeps serving clients. OS copy-on-write shares unmodified memory pages, but heavy write traffic during the snapshot duplicates modified pages—requiring extra RAM headroom and disabling Transparent Huge Pages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Persistence — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/"
+      }
+    ]
+  },
+  "save-configuration-triggers-save-900-1": {
+    "description": "Directives like save 3600 1 300 100 60 10000 trigger automatic BGSAVE snapshots whenever at least M keys change within N seconds. Never run the synchronous SAVE command in production because it blocks the main thread until the entire dump finishes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Redis Persistence and Durability: RDB Snapshots & AOF",
+        "url": "https://redis.io/tutorials/operate/redis-at-scale/persistence-and-durability/"
+      }
+    ]
+  },
+  "rdb-trade-offs-compact-file-vs-data-loss-window": {
+    "description": "RDB snapshots minimize disk footprint, maximize runtime throughput, and load rapidly after restarts, making them ideal for backups and disaster recovery. However, an unexpected crash loses every write accumulated between the previous snapshot and the failure.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Redis Persistence and Durability: RDB Snapshots & AOF",
+        "url": "https://redis.io/tutorials/operate/redis-at-scale/persistence-and-durability/"
+      }
+    ]
+  },
+  "append-only-log-aof": {
+    "description": "Append-Only File (AOF) persistence logs every mutating command in RESP format as it executes, shrinking the crash data-loss window to at most one second (or zero with always) in exchange for larger disk files and periodic rewrite overhead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Persistence — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/"
+      }
+    ]
+  },
+  "aof-append-only-file": {
+    "description": "Enabled via appendonly yes, Redis 7+ uses Multi-Part AOF (MP-AOF) splitting persistence into a base snapshot, incremental append files, and a manifest inside appenddirname. On restart, Redis replays the manifest sequence to reconstruct exact pre-crash state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Persistence — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/"
+      }
+    ]
+  },
+  "appendfsync-options-always-everysec-no": {
+    "description": "appendfsync controls disk durability: always flushes every write batch (safest, lowest throughput), everysec flushes once per second on a background thread (recommended default, at most ~1s loss), and no delegates flushing to the OS kernel (fastest, up to ~30s loss).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Persistence — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/"
+      }
+    ]
+  },
+  "bgrewriteaof-automated-log-compaction": {
+    "description": "Over time an AOF log accumulates superseded updates and deleted keys; BGREWRITEAOF (or auto-aof-rewrite-percentage / auto-aof-rewrite-min-size) forks a child to write the minimal set of state needed to rebuild current keys, preventing unbounded disk growth.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Redis Persistence and Durability: RDB Snapshots & AOF",
+        "url": "https://redis.io/tutorials/operate/redis-at-scale/persistence-and-durability/"
+      }
+    ]
+  },
+  "aof-fsync-trade-offs-durability-vs-write-throughput": {
+    "description": "Tighter fsync intervals directly trade write throughput and tail latency for durability: appendfsync always stalls on every SSD commit, whereas everysec can still experience brief latency spikes during heavy BGREWRITEAOF disk I/O unless no-appendfsync-on-rewrite is carefully evaluated.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Redis Persistence and Durability: RDB Snapshots & AOF",
+        "url": "https://redis.io/tutorials/operate/redis-at-scale/persistence-and-durability/"
+      }
+    ]
+  },
+  "hybrid-persistence-recovery": {
+    "description": "Combining RDB base images with incremental AOF tails delivers fast restart loading alongside sub-second crash durability, while off-host snapshot archiving and repair utilities protect against disk corruption and operator errors.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Redis Persistence and Durability: RDB Snapshots & AOF",
+        "url": "https://redis.io/tutorials/operate/redis-at-scale/persistence-and-durability/"
+      }
+    ]
+  },
+  "hybrid-durability": {
+    "description": "Hybrid durability enables both RDB and AOF so normal restarts load the binary RDB preamble quickly and only replay the short AOF delta tail written since the last rewrite, avoiding minutes-long full-AOF startup delays.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Configuration — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/config/"
+      }
+    ]
+  },
+  "hybrid-persistence-rdb-preamble-aof-tail": {
+    "description": "During an AOF rewrite with hybrid mode active, Redis writes the current dataset as a compact RDB binary header followed by newly arriving writes appended in standard RESP AOF format. On startup, Redis detects the REDIS magic header, loads the RDB portion rapidly, and replays the tail.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Configuration — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/config/"
+      }
+    ]
+  },
+  "aof-use-rdb-preamble-configuration": {
+    "description": "Setting aof-use-rdb-preamble yes (enabled by default since Redis 5.0) instructs BGREWRITEAOF to emit an RDB-encoded base file inside the AOF sequence rather than verbose RESP commands, cutting both disk I/O during compaction and recovery time after reboot.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Configuration — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/config/"
+      }
+    ]
+  },
+  "backup-disaster-recovery": {
+    "description": "Production disaster recovery copies immutable RDB or MP-AOF artifacts off the host to durable object storage on a schedule, verifies checksums, and regularly rehearses restores into isolated staging instances.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Replication — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/replication/"
+      }
+    ]
+  },
+  "disaster-recovery-s3-snapshot-replication": {
+    "description": "Because RDB files are self-contained and never mutated once written, cron jobs or backup operators can safely encrypt and upload dump.rdb snapshots to cross-region S3/GCS buckets with versioning and lifecycle retention for regional disaster recovery.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Replication — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/replication/"
+      }
+    ]
+  },
+  "corrupt-aof-repair-redis-check-aof": {
+    "description": "If a sudden power loss truncates an incomplete command at the end of an AOF file, redis-check-aof --fix validates the log and truncates the corrupted tail so the server can boot cleanly; always back up the original file first and inspect the diff with diff -u.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis CLI — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/tools/cli/"
+      }
+    ]
+  }
+}

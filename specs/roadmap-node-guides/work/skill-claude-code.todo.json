@@ -1,0 +1,651 @@
+{
+  "roadmapId": "skill-claude-code",
+  "roadmapTitle": "Claude Code",
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": "Getting Started & Access Interfaces"
+    },
+    {
+      "id": "interface-options",
+      "title": "Interface Options",
+      "section": "Introduction"
+    },
+    {
+      "id": "claude-cli",
+      "title": "Claude CLI",
+      "section": "Introduction"
+    },
+    {
+      "id": "desktop-app",
+      "title": "Desktop App",
+      "section": "Introduction"
+    },
+    {
+      "id": "editor-extensions",
+      "title": "Editor Extensions",
+      "section": "Introduction"
+    },
+    {
+      "id": "mobile-channels",
+      "title": "Mobile (Channels)",
+      "section": "Introduction"
+    },
+    {
+      "id": "community-tools",
+      "title": "Community Tools",
+      "section": "Introduction"
+    },
+    {
+      "id": "core-concepts",
+      "title": "Core Concepts",
+      "section": "Introduction"
+    },
+    {
+      "id": "what-is-vibe-coding",
+      "title": "What is Vibe Coding?",
+      "section": "Introduction"
+    },
+    {
+      "id": "what-is-a-coding-agent",
+      "title": "What is a Coding Agent?",
+      "section": "Introduction"
+    },
+    {
+      "id": "what-is-agentic-loop",
+      "title": "What is Agentic Loop?",
+      "section": "Introduction"
+    },
+    {
+      "id": "setting-up-claude",
+      "title": "Setting up Claude",
+      "section": "Introduction"
+    },
+    {
+      "id": "ways-to-use-claude",
+      "title": "Ways to use Claude",
+      "section": "Getting Started & Access Interfaces"
+    },
+    {
+      "id": "application-scope",
+      "title": "Application Scope",
+      "section": "Ways to use Claude"
+    },
+    {
+      "id": "common-usecases",
+      "title": "Common Usecases",
+      "section": "Ways to use Claude"
+    },
+    {
+      "id": "billing-access",
+      "title": "Billing & Access",
+      "section": "Ways to use Claude"
+    },
+    {
+      "id": "subscription",
+      "title": "Subscription",
+      "section": "Ways to use Claude"
+    },
+    {
+      "id": "api-usage",
+      "title": "API usage",
+      "section": "Ways to use Claude"
+    },
+    {
+      "id": "understand-the-basics",
+      "title": "Understand the Basics",
+      "section": "Architecture Primitives & Model Strategy"
+    },
+    {
+      "id": "shortcuts-prefixes",
+      "title": "Shortcuts & Prefixes",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "ctrl-c",
+      "title": "Ctrl+C",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "ctrl-r",
+      "title": "Ctrl+R",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "esc",
+      "title": "Esc",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "esc-esc",
+      "title": "Esc + Esc",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "shift-tab",
+      "title": "Shift+Tab",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "slash-commands",
+      "title": "Slash Commands (/)",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "exclamation-prefix",
+      "title": "!",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "backslash-prefix",
+      "title": "\\",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "at-prefix",
+      "title": "@",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "understand-the-differences",
+      "title": "Understand the Differences",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "claude-md",
+      "title": "CLAUDE.md",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "skills",
+      "title": "Skills",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "modes",
+      "title": "Modes",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "models",
+      "title": "Models",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "tools",
+      "title": "Tools",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "mcp",
+      "title": "MCP",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "plugins",
+      "title": "Plugins",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "hooks",
+      "title": "Hooks",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "subagents",
+      "title": "Subagents",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "using-claude-code",
+      "title": "Using Claude Code",
+      "section": "Architecture Primitives & Model Strategy"
+    },
+    {
+      "id": "claude-commands",
+      "title": "claude Commands",
+      "section": "Using Claude Code"
+    },
+    {
+      "id": "claude",
+      "title": "claude",
+      "section": "Using Claude Code"
+    },
+    {
+      "id": "claude-r",
+      "title": "claude -r",
+      "section": "Using Claude Code"
+    },
+    {
+      "id": "claude-query",
+      "title": "claude \"query\"",
+      "section": "Using Claude Code"
+    },
+    {
+      "id": "claude-p",
+      "title": "claude -p",
+      "section": "Using Claude Code"
+    },
+    {
+      "id": "claude-c",
+      "title": "claude -c",
+      "section": "Using Claude Code"
+    },
+    {
+      "id": "claude-add-dir",
+      "title": "claude --add-dir",
+      "section": "Using Claude Code"
+    },
+    {
+      "id": "when-to-use-what-model",
+      "title": "When to use what model?",
+      "section": "Using Claude Code"
+    },
+    {
+      "id": "sonnet",
+      "title": "Sonnet",
+      "section": "Using Claude Code"
+    },
+    {
+      "id": "opus",
+      "title": "Opus",
+      "section": "Using Claude Code"
+    },
+    {
+      "id": "haiku",
+      "title": "Haiku",
+      "section": "Using Claude Code"
+    },
+    {
+      "id": "claude-workflow",
+      "title": "Claude Workflow",
+      "section": "Workflows & Session Operations"
+    },
+    {
+      "id": "session-commands",
+      "title": "Session Commands",
+      "section": "Claude Workflow"
+    },
+    {
+      "id": "help",
+      "title": "/help",
+      "section": "Claude Workflow"
+    },
+    {
+      "id": "usage",
+      "title": "/usage",
+      "section": "Claude Workflow"
+    },
+    {
+      "id": "clear",
+      "title": "/clear",
+      "section": "Claude Workflow"
+    },
+    {
+      "id": "cost",
+      "title": "/cost",
+      "section": "Claude Workflow"
+    },
+    {
+      "id": "exit",
+      "title": "/exit",
+      "section": "Claude Workflow"
+    },
+    {
+      "id": "export",
+      "title": "/export",
+      "section": "Claude Workflow"
+    },
+    {
+      "id": "status",
+      "title": "/status",
+      "section": "Claude Workflow"
+    },
+    {
+      "id": "rewind",
+      "title": "/rewind",
+      "section": "Claude Workflow"
+    },
+    {
+      "id": "plan",
+      "title": "/plan",
+      "section": "Claude Workflow"
+    },
+    {
+      "id": "doctor",
+      "title": "/doctor",
+      "section": "Claude Workflow"
+    },
+    {
+      "id": "session-execution",
+      "title": "Session Execution",
+      "section": "Claude Workflow"
+    },
+    {
+      "id": "permission-modes",
+      "title": "Permission Modes",
+      "section": "Claude Workflow"
+    },
+    {
+      "id": "plan-mode",
+      "title": "Plan Mode",
+      "section": "Claude Workflow"
+    },
+    {
+      "id": "manage-sessions",
+      "title": "Manage Sessions",
+      "section": "Claude Workflow"
+    },
+    {
+      "id": "usage-best-practices",
+      "title": "Usage Best Practices",
+      "section": "Workflows & Session Operations"
+    },
+    {
+      "id": "context-memory",
+      "title": "Context & Memory",
+      "section": "Usage Best Practices"
+    },
+    {
+      "id": "compact",
+      "title": "/compact",
+      "section": "Usage Best Practices"
+    },
+    {
+      "id": "init",
+      "title": "/init",
+      "section": "Usage Best Practices"
+    },
+    {
+      "id": "memory",
+      "title": "/memory",
+      "section": "Usage Best Practices"
+    },
+    {
+      "id": "history-navigation",
+      "title": "History & Navigation",
+      "section": "Usage Best Practices"
+    },
+    {
+      "id": "resume",
+      "title": "Resume",
+      "section": "Usage Best Practices"
+    },
+    {
+      "id": "configuration",
+      "title": "Configuration",
+      "section": "CLAUDE.md"
+    },
+    {
+      "id": "config",
+      "title": "/config",
+      "section": "CLAUDE.md"
+    },
+    {
+      "id": "permissions",
+      "title": "/permissions",
+      "section": "CLAUDE.md"
+    },
+    {
+      "id": "model",
+      "title": "/model",
+      "section": "CLAUDE.md"
+    },
+    {
+      "id": "agents",
+      "title": "/agents",
+      "section": "CLAUDE.md"
+    },
+    {
+      "id": "project-guidelines",
+      "title": "Project Guidelines",
+      "section": "CLAUDE.md"
+    },
+    {
+      "id": "how-to-structure",
+      "title": "How to Structure",
+      "section": "CLAUDE.md"
+    },
+    {
+      "id": "locations",
+      "title": "Locations",
+      "section": "CLAUDE.md"
+    },
+    {
+      "id": "sessionstart",
+      "title": "SessionStart",
+      "section": "Skills"
+    },
+    {
+      "id": "sessionend",
+      "title": "SessionEnd",
+      "section": "Skills"
+    },
+    {
+      "id": "pretooluse",
+      "title": "PreToolUse",
+      "section": "Skills"
+    },
+    {
+      "id": "posttooluse",
+      "title": "PostToolUse",
+      "section": "Skills"
+    },
+    {
+      "id": "userpromptsubmit",
+      "title": "UserPromptSubmit",
+      "section": "Skills"
+    },
+    {
+      "id": "stop",
+      "title": "Stop",
+      "section": "Skills"
+    },
+    {
+      "id": "custom-skills",
+      "title": "Custom Skills",
+      "section": "Skills"
+    },
+    {
+      "id": "creating-skills",
+      "title": "Creating Skills",
+      "section": "Skills"
+    },
+    {
+      "id": "skill-best-practices",
+      "title": "Skill Best Practices",
+      "section": "Skills"
+    },
+    {
+      "id": "specialized-delegation",
+      "title": "Specialized Delegation",
+      "section": "Subagents"
+    },
+    {
+      "id": "creating-subagents",
+      "title": "Creating Subagents",
+      "section": "Subagents"
+    },
+    {
+      "id": "hook-architecture",
+      "title": "Hook Architecture",
+      "section": "Hooks"
+    },
+    {
+      "id": "hook-events-matchers",
+      "title": "Hook Events & Matchers",
+      "section": "Hooks"
+    },
+    {
+      "id": "hook-types",
+      "title": "Hook Types",
+      "section": "Hooks"
+    },
+    {
+      "id": "hook-inputs-outputs",
+      "title": "Hook Inputs & Outputs",
+      "section": "Hooks"
+    },
+    {
+      "id": "loops",
+      "title": "Loops",
+      "section": "Configuration, Skills & Hooks"
+    },
+    {
+      "id": "manage-context",
+      "title": "Manage Context",
+      "section": "Context & Token Optimization"
+    },
+    {
+      "id": "efficiency-best-practices",
+      "title": "Efficiency Best Practices",
+      "section": "Manage Context"
+    },
+    {
+      "id": "understand-claude-pricing",
+      "title": "Understand Claude Pricing",
+      "section": "Manage Context"
+    },
+    {
+      "id": "use-compact-and-clear",
+      "title": "Use /compact and /clear",
+      "section": "Manage Context"
+    },
+    {
+      "id": "be-mindful-of-extensions",
+      "title": "Be mindful of extensions",
+      "section": "Manage Context"
+    },
+    {
+      "id": "use-subagents-and-hooks",
+      "title": "Use subagents and hooks",
+      "section": "Manage Context"
+    },
+    {
+      "id": "thinking-modes-effort",
+      "title": "Thinking modes & Effort",
+      "section": "Manage Context"
+    },
+    {
+      "id": "prompt-caching",
+      "title": "Prompt Caching",
+      "section": "Manage Context"
+    },
+    {
+      "id": "advanced-claude-code",
+      "title": "Advanced Claude Code",
+      "section": "Advanced Claude Code & Production Scaling"
+    },
+    {
+      "id": "customize-status-line",
+      "title": "Customize Status Line",
+      "section": "Advanced Claude Code & Production Scaling"
+    },
+    {
+      "id": "connecting-tools-with-mcp",
+      "title": "Connecting Tools with MCP",
+      "section": "Advanced Claude Code & Production Scaling"
+    },
+    {
+      "id": "mcp-connectivity",
+      "title": "MCP Connectivity",
+      "section": "Connecting Tools with MCP"
+    },
+    {
+      "id": "skills-for-mcp",
+      "title": "Skills for MCP",
+      "section": "Connecting Tools with MCP"
+    },
+    {
+      "id": "channels",
+      "title": "Channels",
+      "section": "Connecting Tools with MCP"
+    },
+    {
+      "id": "tunnels",
+      "title": "Tunnels",
+      "section": "Connecting Tools with MCP"
+    },
+    {
+      "id": "scheduling-jobs",
+      "title": "Scheduling Jobs",
+      "section": "Advanced Claude Code & Production Scaling"
+    },
+    {
+      "id": "model-configuration",
+      "title": "Model Configuration",
+      "section": "Advanced Claude Code & Production Scaling"
+    },
+    {
+      "id": "complex-planning",
+      "title": "Complex Planning",
+      "section": "Model Configuration"
+    },
+    {
+      "id": "opusplan",
+      "title": "Opusplan",
+      "section": "Model Configuration"
+    },
+    {
+      "id": "output-styles",
+      "title": "Output Styles",
+      "section": "Advanced Claude Code & Production Scaling"
+    },
+    {
+      "id": "extended-intelligence",
+      "title": "Extended Intelligence",
+      "section": "Plugins"
+    },
+    {
+      "id": "code-intelligence",
+      "title": "Code Intelligence",
+      "section": "Plugins"
+    },
+    {
+      "id": "scaling-claude",
+      "title": "Scaling Claude",
+      "section": "Advanced Claude Code & Production Scaling"
+    },
+    {
+      "id": "parallel-headless",
+      "title": "Parallel & Headless",
+      "section": "Scaling Claude"
+    },
+    {
+      "id": "headless-mode",
+      "title": "Headless mode",
+      "section": "Scaling Claude"
+    },
+    {
+      "id": "git-worktrees",
+      "title": "Git Worktrees",
+      "section": "Scaling Claude"
+    },
+    {
+      "id": "agent-team",
+      "title": "Agent Team",
+      "section": "Scaling Claude"
+    },
+    {
+      "id": "security-best-practices",
+      "title": "Security Best Practices",
+      "section": "Advanced Claude Code & Production Scaling"
+    },
+    {
+      "id": "defensive-guardrails",
+      "title": "Defensive Guardrails",
+      "section": "Security Best Practices"
+    },
+    {
+      "id": "claude-code-security",
+      "title": "Claude Code Security",
+      "section": "Security Best Practices"
+    }
+  ]
+}

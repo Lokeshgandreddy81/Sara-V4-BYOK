@@ -1,0 +1,2047 @@
+{
+  "philosophy-principles": {
+    "description": "Ruby on Rails is built around explicit design values that prioritize developer ergonomics and cohesive defaults over endless wiring. Learning these principles explains why Rails favors standardized directory layouts, terse DSLs, and integrated libraries.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What is The Rails Doctrine - Avo",
+        "url": "https://avohq.io/glossary/the-rails-doctrine"
+      }
+    ]
+  },
+  "the-rails-doctrine": {
+    "description": "The Rails Doctrine articulates nine guiding pillars, including optimizing for programmer happiness, favoring integrated systems, and providing sharp knives for experienced developers. Together they explain how Rails trades rigid micro-abstractions for expressive, productive full-stack workflows.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What is The Rails Doctrine - Avo",
+        "url": "https://avohq.io/glossary/the-rails-doctrine"
+      }
+    ]
+  },
+  "convention-over-configuration-coc": {
+    "description": "Convention over Configuration eliminates boilerplate setup by assuming sensible defaults for table names, file paths, route mappings, and class names. When you follow standard naming rules, components wire together automatically while still allowing overrides when a project genuinely diverges.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What is The Rails Doctrine - Avo",
+        "url": "https://avohq.io/glossary/the-rails-doctrine"
+      }
+    ]
+  },
+  "don-t-repeat-yourself-dry": {
+    "description": "Don't Repeat Yourself encourages keeping every piece of domain knowledge in one authoritative place rather than duplicating schema definitions, validation rules, or markup across layers. In Rails, database schemas automatically inform model attributes, and partials or helpers consolidate shared UI logic.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ruby on Rails Guides",
+        "url": "https://guides.rubyonrails.org/"
+      }
+    ]
+  },
+  "the-majestic-monolith": {
+    "description": "The Majestic Monolith advocates keeping closely related domain models, views, background jobs, and real-time channels inside one cohesive deployable codebase. Avoiding premature microservice splits minimizes network hops, distributed transactions, and cross-repo coordination overhead for small and mid-sized teams.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ruby on Rails Documentation",
+        "url": "https://rubyonrails.org/docs"
+      }
+    ]
+  },
+  "omakase-software-stack": {
+    "description": "Rails adopts an omakase philosophy where the core team curates a complete, harmonious default stack covering ORM, routing, asset delivery, background queues, and testing. Developers can swap individual pieces later, but starting with tested defaults accelerates shipping dramatically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ruby on Rails Documentation",
+        "url": "https://rubyonrails.org/docs"
+      }
+    ]
+  },
+  "prerequisites": {
+    "description": "Productive Rails development builds on fluency with Ruby's object model, HTTP request-response semantics, and relational database design. Strengthening these three foundations makes framework conventions transparent instead of feeling like opaque magic.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ruby on Rails Guides",
+        "url": "https://guides.rubyonrails.org/"
+      }
+    ]
+  },
+  "ruby-language-proficiency": {
+    "description": "Rails relies heavily on Ruby idioms such as blocks, modules, mixins, keyword arguments, symbols, and open classes for its expressive DSLs. Knowing how method lookup, self, and metaprogramming work lets you read Rails source code and debug stack traces effortlessly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ruby Official Documentation",
+        "url": "https://www.ruby-lang.org/en/documentation/"
+      },
+      {
+        "kind": "docs",
+        "title": "docs.ruby-lang.org API Reference",
+        "url": "https://docs.ruby-lang.org/"
+      }
+    ]
+  },
+  "http-rest-fundamentals": {
+    "description": "Rails maps browser and API interactions directly onto HTTP verbs (GET, POST, PATCH, PUT, DELETE), status codes, headers, and stateless resource URLs. Understanding safe versus mutating requests and content negotiation makes RESTful routing and caching intuitive.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Overview of HTTP - MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+      },
+      {
+        "kind": "docs",
+        "title": "HTTP: Hypertext Transfer Protocol - MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+      }
+    ]
+  },
+  "relational-db-basics-sql": {
+    "description": "ActiveRecord abstracts SQL generation, yet real performance and data integrity still depend on understanding primary keys, foreign keys, joins, normalization, and B-tree indexes. Reading the SQL queries Rails logs in development helps you spot slow scans and missing indexes early.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Official Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  "mvc-architecture": {
+    "description": "Rails organizes web applications around the Model-View-Controller pattern so persistence logic, presentation markup, and HTTP coordination remain decoupled. Clear layer boundaries make features easier to test independently and keep controllers concise.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ruby on Rails Guides",
+        "url": "https://guides.rubyonrails.org/"
+      }
+    ]
+  },
+  "three-tier-pattern": {
+    "description": "Splitting an application into Models, Views, and Controllers assigns each layer a distinct responsibility across data state, user presentation, and request dispatch. Keeping business rules out of templates and SQL out of controllers preserves clarity as the codebase scales.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ruby on Rails Guides",
+        "url": "https://guides.rubyonrails.org/"
+      }
+    ]
+  },
+  "model-data-business-logic": {
+    "description": "Models encapsulate domain rules, validations, associations, and database persistence through ActiveRecord or plain ActiveModel Ruby classes. Centralizing business invariants inside models guarantees consistent behavior whether triggered from a web form, API endpoint, or background job.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Basics - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_basics.html"
+      }
+    ]
+  },
+  "view-html-json-templates": {
+    "description": "Views transform prepared model data into HTML pages, Turbo Streams, or JSON responses using ERB, Jbuilder, or reusable components. Restricting views to presentation formatting keeps templates readable and free of hidden database queries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Layouts and Rendering in Rails",
+        "url": "https://guides.rubyonrails.org/layouts_and_rendering.html"
+      }
+    ]
+  },
+  "controller-request-orchestrator": {
+    "description": "Controllers accept matched HTTP requests, sanitize parameters, authorize access, invoke models or service objects, and choose whether to render a template or redirect. Thin controllers delegate complex domain workflows to models so request handling stays linear and easy to read.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Action Controller Overview - Rails Guides",
+        "url": "https://guides.rubyonrails.org/action_controller_overview.html"
+      }
+    ]
+  },
+  "request-lifecycle": {
+    "description": "Tracing an HTTP request from the web server through Rack middleware, the router, controller filters, database queries, and view rendering demystifies how Rails processes traffic. Knowing each stage helps pinpoint latency bottlenecks, auth failures, and middleware ordering bugs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ruby on Rails Documentation",
+        "url": "https://rubyonrails.org/docs"
+      }
+    ]
+  },
+  "browser-request-rack-handler": {
+    "description": "Incoming browser requests hit a Rack-compatible server like Puma, which passes an environment hash down a stack of Rack middleware for logging, cookies, static files, and session handling. Running bin/rails middleware prints the exact chain wrapping your application.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Puma Ruby/Rack Web Server",
+        "url": "https://github.com/puma/puma"
+      }
+    ]
+  },
+  "router-maps-path-to-controller-action": {
+    "description": "After middleware runs, ActionDispatch::Routing inspects the HTTP verb and URL path against config/routes.rb in top-to-bottom order. The first matching rule extracts dynamic segments like :id into params and dispatches execution to the target controller action.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rails Routing from the Outside In",
+        "url": "https://guides.rubyonrails.org/routing.html"
+      }
+    ]
+  },
+  "controller-queries-model": {
+    "description": "Inside the matched action, the controller reads params and calls model scopes, finders, or persistence methods to load or update application state. Assigning fetched records to instance variables or passing locals prepares them for the rendering step.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ruby on Rails Documentation",
+        "url": "https://rubyonrails.org/docs"
+      }
+    ]
+  },
+  "model-interacts-with-database": {
+    "description": "ActiveRecord translates Ruby method chains into parameterized SQL statements, executes them over the connection pool, and instantiates typed Ruby objects from returned rows. Validations and callbacks guard state transitions before changes commit to the database.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Basics - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_basics.html"
+      }
+    ]
+  },
+  "view-renders-response-payload": {
+    "description": "ActionView compiles the matching template and layout into an HTML or JSON body, sets appropriate Content-Type and HTTP status headers, and returns the Rack response triplet back through middleware to the browser.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Layouts and Rendering in Rails",
+        "url": "https://guides.rubyonrails.org/layouts_and_rendering.html"
+      }
+    ]
+  },
+  "application-setup-generators": {
+    "description": "Rails ships with a cohesive command-line toolchain that bootstraps full applications, launches local servers, opens live consoles, and scaffolds conventional files. Mastering these CLI tools removes repetitive file wiring from everyday development.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rails Generators & Templates",
+        "url": "https://guides.rubyonrails.org/generators.html"
+      }
+    ]
+  },
+  "rails-cli": {
+    "description": "The bin/rails binstub runs the exact Rails version locked in your Gemfile for serving traffic, inspecting routes, running migrations, and opening interactive consoles. Relying on bin/rails ensures consistent execution across local machines and CI environments.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "A Guide to The Rails Command Line",
+        "url": "https://rubykr.github.io/rails_guides/command_line.html"
+      }
+    ]
+  },
+  "rails-new-my-app-d-postgresql": {
+    "description": "Running rails new my_app -d postgresql generates a complete application skeleton preconfigured for PostgreSQL instead of SQLite. Additional flags such as --css=tailwind, --api, or --skip-jbuilder tailor the starter stack right from creation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "A Guide to The Rails Command Line",
+        "url": "https://rubykr.github.io/rails_guides/command_line.html"
+      }
+    ]
+  },
+  "rails-server-bin-rails-s": {
+    "description": "Executing bin/rails server (or bin/rails s) boots the local Puma web server on port 3000 with live code reloading enabled in development. Options like -p and -b let you change the listening port or bind address when running multiple services.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "A Guide to The Rails Command Line",
+        "url": "https://rubykr.github.io/rails_guides/command_line.html"
+      }
+    ]
+  },
+  "rails-console-bin-rails-c": {
+    "description": "bin/rails console opens an interactive IRB session with your entire Rails environment and models preloaded for querying records and testing snippets live. Launching with --sandbox wraps the session in a database transaction that rolls back automatically on exit.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "A Guide to The Rails Command Line",
+        "url": "https://rubykr.github.io/rails_guides/command_line.html"
+      }
+    ]
+  },
+  "rails-runner": {
+    "description": "bin/rails runner executes a Ruby expression or script file non-interactively inside the full Rails application context. Teams use it for one-off maintenance scripts, scheduled cron tasks, and ad-hoc data backfills without writing a full Rake task.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "A Guide to The Rails Command Line",
+        "url": "https://rubykr.github.io/rails_guides/command_line.html"
+      }
+    ]
+  },
+  "code-generators": {
+    "description": "Rails generators emit models, migrations, controllers, jobs, and matching test files that follow framework naming conventions automatically. Passing --pretend previews every file change safely, and rails destroy reverses a generator cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rails Generators & Templates",
+        "url": "https://guides.rubyonrails.org/generators.html"
+      }
+    ]
+  },
+  "rails-generate-model": {
+    "description": "bin/rails generate model creates an ApplicationRecord subclass, a timestamped migration with typed columns and indexes, and starter test and fixture files. Adding modifiers like email:string:uniq or user:references sets up database constraints immediately.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rails Generators & Templates",
+        "url": "https://guides.rubyonrails.org/generators.html"
+      }
+    ]
+  },
+  "rails-generate-controller": {
+    "description": "bin/rails generate controller creates a pluralized controller class, optional action methods with corresponding ERB view templates, helper modules, and starter test files. Passing --skip-routes avoids cluttering config/routes.rb with raw get lines when you prefer resource routing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rails Generators & Templates",
+        "url": "https://guides.rubyonrails.org/generators.html"
+      }
+    ]
+  },
+  "rails-generate-migration": {
+    "description": "bin/rails generate migration produces a timestamped schema change file under db/migrate/. Naming patterns like AddStatusToOrders status:string automatically populate the change method with add_column statements so you rarely write migration boilerplate by hand.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Migrations - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_migrations.html"
+      }
+    ]
+  },
+  "rails-generate-scaffold": {
+    "description": "bin/rails generate scaffold builds an entire vertical CRUD slice—model, migration, RESTful controller, HTML and JSON views, routes, and tests—in one command. It accelerates early prototypes and demonstrates idiomatic Rails conventions for new resources.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rails Generators & Templates",
+        "url": "https://guides.rubyonrails.org/generators.html"
+      }
+    ]
+  },
+  "routing-engine": {
+    "description": "The Rails router in config/routes.rb translates incoming HTTP verbs and URL paths into controller actions while simultaneously generating named path and URL helper methods. Inspecting bin/rails routes verifies every active endpoint and helper name in your app.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rails Routing from the Outside In",
+        "url": "https://guides.rubyonrails.org/routing.html"
+      }
+    ]
+  },
+  "restful-resources": {
+    "description": "Resourceful routing models application features as nouns manipulated through standard HTTP verbs instead of sprawling custom action URLs. Sticking to RESTful resources keeps controllers small, predictable, and aligned with browser caching and API standards.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rails Routing from the Outside In",
+        "url": "https://guides.rubyonrails.org/routing.html"
+      }
+    ]
+  },
+  "resources-posts-7-restful-routes": {
+    "description": "Declaring resources :posts in config/routes.rb generates all seven standard CRUD routes mapping GET, POST, PATCH/PUT, and DELETE requests to PostsController. Use only: or except: options to restrict generated routes to the actions your application actually implements.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Routes in Ruby on Rails - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/ruby/routes-in-ruby-on-rails/"
+      }
+    ]
+  },
+  "index-show-new-create-edit-update-destroy": {
+    "description": "The seven RESTful actions separate read views (index, show), HTML form pages (new, edit), and state-changing writes (create, update, destroy). Expressing domain transitions as sub-resources often avoids bloating controllers with dozens of custom non-REST actions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Routes in Ruby on Rails - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/ruby/routes-in-ruby-on-rails/"
+      }
+    ]
+  },
+  "custom-member-collection-routes": {
+    "description": "When a resource genuinely requires an extra endpoint, member blocks define routes operating on a single record ID (such as /posts/:id/publish) while collection blocks operate on the whole set (such as /posts/search). Keeping custom routes sparse preserves RESTful clarity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rails Routing from the Outside In",
+        "url": "https://guides.rubyonrails.org/routing.html"
+      }
+    ]
+  },
+  "nested-resources-e-g-posts-1-comments": {
+    "description": "Nesting resources inside a parent block expresses hierarchical ownership like /posts/:post_id/comments in both URLs and path helpers. Using shallow: true keeps collection routes nested while keeping member routes like /comments/:id concise and avoiding deeply nested URLs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Routes in Ruby on Rails - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/ruby/routes-in-ruby-on-rails/"
+      }
+    ]
+  },
+  "advanced-routing": {
+    "description": "Beyond basic CRUD resources, Rails routing supports root landing pages, versioned API namespaces, URL prefixes, subdomain matching, and dynamic request constraints. Structuring routes cleanly keeps large multi-area applications organized and easy to audit.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rails Routing from the Outside In",
+        "url": "https://guides.rubyonrails.org/routing.html"
+      }
+    ]
+  },
+  "root-to-home-index": {
+    "description": "The root directive maps GET / directly to a designated controller action such as root 'home#index'. Placing it near the top of config/routes.rb ensures the landing page resolves immediately and exposes root_path and root_url helpers everywhere.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Routes in Ruby on Rails - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/ruby/routes-in-ruby-on-rails/"
+      }
+    ]
+  },
+  "namespaces-namespace-admin": {
+    "description": "namespace :admin groups routes under an /admin URL prefix, routes requests to Admin::* namespaced controllers, and prefixes generated helpers with admin_. It cleanly separates back-office dashboards or versioned APIs like api/v1 from public controllers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rails Routing from the Outside In",
+        "url": "https://guides.rubyonrails.org/routing.html"
+      }
+    ]
+  },
+  "route-scopes-constraints": {
+    "description": "scope lets you customize URL prefixes, module paths, or helper names independently, whereas constraints restrict route matches using regex patterns, subdomains, or custom Ruby objects. Together they enable multi-tenant subdomains and clean SEO slugs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Routes in Ruby on Rails - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/ruby/routes-in-ruby-on-rails/"
+      }
+    ]
+  },
+  "path-url-helpers-path-vs-url": {
+    "description": "Every named route generates two helpers: _path returns a relative path like /posts/42 for internal links and forms, while _url returns a full absolute URL including scheme and host for redirects, emails, and external callbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Configuring Rails Applications",
+        "url": "https://guides.rubyonrails.org/configuring.html"
+      }
+    ]
+  },
+  "actioncontroller": {
+    "description": "ActionController receives routed HTTP requests, parses parameters, runs lifecycle filters, manages sessions and cookies, and produces HTML, JSON, redirect, or file responses. Inheriting from ApplicationController shares cross-cutting authentication and error handling across controllers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Action Controller Overview - Rails Guides",
+        "url": "https://guides.rubyonrails.org/action_controller_overview.html"
+      }
+    ]
+  },
+  "request-handling-response": {
+    "description": "Every controller action completes by issuing exactly one response—rendering a view or payload, redirecting to another URL, or returning headers only. Guarding early returns carefully prevents AbstractController::DoubleRenderError exceptions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Action Controller Overview - Rails Guides",
+        "url": "https://guides.rubyonrails.org/action_controller_overview.html"
+      }
+    ]
+  },
+  "params-hash": {
+    "description": "The params object merges URL route segments, query string arguments, and parsed request body payloads into an ActionController::Parameters instance with indifferent key access. Always treat incoming params as untrusted user input requiring explicit whitelisting.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Action Controller Overview - Rails Guides",
+        "url": "https://guides.rubyonrails.org/action_controller_overview.html"
+      }
+    ]
+  },
+  "render-vs-redirect-to": {
+    "description": "render draws a response immediately within the current HTTP request—ideal for re-displaying a form with validation errors and HTTP 422 status—while redirect_to issues a 302/303 response instructing the browser to make a fresh GET request after successful writes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Layouts and Rendering in Rails",
+        "url": "https://guides.rubyonrails.org/layouts_and_rendering.html"
+      }
+    ]
+  },
+  "flash-messages-notice-alert": {
+    "description": "The flash hash stores short one-request status messages such as notice and alert inside the session so they survive a redirect and automatically clear afterward. Use flash.now when rendering a view directly without redirecting so the message does not linger.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Action Controller Overview - Rails Guides",
+        "url": "https://guides.rubyonrails.org/action_controller_overview.html"
+      }
+    ]
+  },
+  "head-send-data-send-file": {
+    "description": "Use head :no_content or head :not_found to return header-only HTTP status responses without a body. When delivering exports or downloads, send_data streams in-memory bytes and send_file streams files from disk efficiently using X-Sendfile headers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Layouts and Rendering in Rails",
+        "url": "https://guides.rubyonrails.org/layouts_and_rendering.html"
+      }
+    ]
+  },
+  "filters-security": {
+    "description": "Controller callbacks and built-in security protections enforce authentication, parameter whitelisting, signed sessions, and forgery checks before action code runs. Relying on these framework defaults eliminates entire classes of web vulnerabilities automatically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Securing Rails Applications - Rails Guides",
+        "url": "https://guides.rubyonrails.org/security.html"
+      }
+    ]
+  },
+  "before-action-around-action-after-action": {
+    "description": "before_action, around_action, and after_action wrap controller actions to load shared records, enforce login checks, or instrument timing without duplicating code. Scoping filters with only: or except: keeps execution paths explicit and avoids unexpected side effects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Action Controller Overview - Rails Guides",
+        "url": "https://guides.rubyonrails.org/action_controller_overview.html"
+      }
+    ]
+  },
+  "strong-parameters-require-permit": {
+    "description": "Strong Parameters prevent mass-assignment attacks by requiring controllers to explicitly allowlist permitted attributes via params.expect or params.require(:user).permit(:name, :email). Any unpermitted fields like admin: true are stripped before reaching model updates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Securing Rails Applications - Rails Guides",
+        "url": "https://guides.rubyonrails.org/security.html"
+      }
+    ]
+  },
+  "session-cookie-storage": {
+    "description": "Rails stores small session state in encrypted, tamper-proof cookies by default, keeping servers stateless without an external session store. Setting HttpOnly, Secure, and SameSite flags plus rotating session IDs on login protects against theft and fixation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Securing Rails Applications - Rails Guides",
+        "url": "https://guides.rubyonrails.org/security.html"
+      }
+    ]
+  },
+  "csrf-protection-protect-from-forgery": {
+    "description": "Cross-Site Request Forgery protection embeds a per-session authenticity token in every non-GET form and meta tag, rejecting state-changing requests that lack a valid token. Keep protect_from_forgery enabled for cookie-authenticated endpoints and only skip it for stateless token APIs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Securing Rails Applications - Rails Guides",
+        "url": "https://guides.rubyonrails.org/security.html"
+      }
+    ]
+  },
+  "activerecord-models-migrations": {
+    "description": "ActiveRecord pairs Ruby model classes with relational database tables while migrations evolve that schema incrementally across environments. Together they let teams version schema changes alongside application code in Git.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Basics - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_basics.html"
+      }
+    ]
+  },
+  "activerecord-basics": {
+    "description": "ActiveRecord implements the Active Record ORM pattern, combining row state, query methods, associations, and persistence behavior on each model class. Introspecting table columns at runtime eliminates manual attribute mapping files.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Basics - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_basics.html"
+      }
+    ]
+  },
+  "activerecord-base-inheritance": {
+    "description": "Rails models inherit from ApplicationRecord, an abstract base class in app/models/application_record.rb that inherits from ActiveRecord::Base. Inheriting through ApplicationRecord gives your application a single place to configure shared model extensions without patching Rails globally.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Basics - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_basics.html"
+      }
+    ]
+  },
+  "table-to-class-convention-users-user": {
+    "description": "By convention, a singular CamelCase model class like User or LineItem maps to a plural snake_case table like users or line_items with an id primary key. Legacy schemas that break this naming can override table_name or primary_key explicitly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Basics - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_basics.html"
+      }
+    ]
+  },
+  "crud-create-all-find-find-by-update-destroy": {
+    "description": "ActiveRecord exposes expressive CRUD methods: create/create! insert records, find raises RecordNotFound on missing IDs while find_by returns nil, update modifies attributes through validations, and destroy deletes records while firing callbacks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Query Interface - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_querying.html"
+      }
+    ]
+  },
+  "attribute-accessors-dirty-tracking": {
+    "description": "ActiveRecord generates typed reader and writer methods for every table column and tracks unsaved mutations via ActiveModel::Dirty helpers like changed?, title_was, and saved_change_to_status?. Dirty tracking lets callbacks react only when specific columns actually change.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Model Basics - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_model_basics.html"
+      }
+    ]
+  },
+  "database-migrations": {
+    "description": "Migrations describe schema changes in a database-agnostic Ruby DSL stored in timestamped files under db/migrate/. Tracking applied versions in schema_migrations ensures every developer and production server converges on the exact same table structure.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Migrations - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_migrations.html"
+      }
+    ]
+  },
+  "rails-db-migrate-rails-db-rollback": {
+    "description": "bin/rails db:migrate executes all pending migrations in timestamp order and updates db/schema.rb, while bin/rails db:rollback reverts the most recent migration (or STEP=N migrations). Writing reversible change methods or explicit up/down methods keeps rollbacks safe.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Migrations - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_migrations.html"
+      }
+    ]
+  },
+  "schema-rb-db-migrate-files": {
+    "description": "db/schema.rb captures the authoritative current snapshot of your database tables, columns, indexes, and foreign keys so new environments can run bin/rails db:schema:load rapidly instead of replaying hundreds of historical migrations. Projects using Postgres-specific triggers or views can switch to structure.sql.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Migrations - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_migrations.html"
+      }
+    ]
+  },
+  "adding-columns-indexes-foreign-keys": {
+    "description": "Schema migrations use add_column, add_index, and add_foreign_key (or t.references with foreign_key: true) to enforce relational integrity and query speed at the database level. Pairing model uniqueness validations with unique database indexes prevents race-condition duplicates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Migrations - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_migrations.html"
+      }
+    ]
+  },
+  "database-seeds-db-seeds-rb": {
+    "description": "db/seeds.rb populates required baseline lookup records or development sample data when you run bin/rails db:seed or db:prepare. Writing seeds idempotently with find_or_create_by! guarantees they can be rerun safely without duplicating rows.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ruby on Rails Guides",
+        "url": "https://guides.rubyonrails.org/"
+      }
+    ]
+  },
+  "associations-queries": {
+    "description": "ActiveRecord associations model foreign-key relationships between Ruby classes, while the query interface composes lazy SQL relations without string concatenation. Pairing clean associations with eager loading prevents performance regressions as tables grow.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Associations - Rails Guides",
+        "url": "https://guides.rubyonrails.org/association_basics.html"
+      }
+    ]
+  },
+  "associations": {
+    "description": "Association macros like belongs_to, has_one, and has_many generate traversal methods, build helpers, and join paths automatically from foreign keys. Always pair model associations with matching database indexes and foreign-key constraints.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Associations - Rails Guides",
+        "url": "https://guides.rubyonrails.org/association_basics.html"
+      }
+    ]
+  },
+  "belongs-to-has-one": {
+    "description": "belongs_to lives on the model whose table holds the foreign key column (for example, profile.user_id) and validates presence by default unless optional: true is passed. The inverse model declares has_one for a one-to-one link or has_many for one-to-many.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Associations - Rails Guides",
+        "url": "https://guides.rubyonrails.org/association_basics.html"
+      }
+    ]
+  },
+  "has-many-has-many-through": {
+    "description": "has_many models one-to-many ownership, while has_many :through models rich many-to-many relationships via an explicit join model that can carry its own columns, validations, and callbacks—such as an Enrollment linking Students and Courses with a grade.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Associations - Rails Guides",
+        "url": "https://guides.rubyonrails.org/association_basics.html"
+      }
+    ]
+  },
+  "has-and-belongs-to-many-habtm": {
+    "description": "has_and_belongs_to_many connects two models directly through a headless join table without an intermediate Ruby model class. Because it cannot hold extra attributes or callbacks later, teams generally prefer has_many :through unless the link is strictly a pure tag mapping.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Associations - Rails Guides",
+        "url": "https://guides.rubyonrails.org/association_basics.html"
+      }
+    ]
+  },
+  "polymorphic-associations": {
+    "description": "Polymorphic associations let one model—such as Comment or Attachment—belong to multiple parent types using a pair of columns like commentable_id and commentable_type. They eliminate redundant foreign-key columns, though databases cannot enforce standard foreign-key constraints across multiple target tables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Associations - Rails Guides",
+        "url": "https://guides.rubyonrails.org/association_basics.html"
+      }
+    ]
+  },
+  "dependent-destroy-nullify": {
+    "description": "The dependent option defines what happens to child records when a parent is deleted: :destroy instantiates and runs callbacks on children, :delete_all issues a single SQL DELETE, :nullify sets foreign keys to NULL, and :restrict_with_error blocks deletion if children exist.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Query Interface - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_querying.html"
+      }
+    ]
+  },
+  "activerecord-query-interface": {
+    "description": "ActiveRecord queries return lazy ActiveRecord::Relation objects that chain filters, joins, ordering, and pagination before firing a single SQL statement when iterated. Composing relations keeps queries parameterized against SQL injection and easy to reuse.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Query Interface - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_querying.html"
+      }
+    ]
+  },
+  "where-not-or-conditions": {
+    "description": "Use hash syntax in where(status: :active) or placeholder fragments like where('created_at >= ?', 1.week.ago) to bind parameters safely. Chaining where.not excludes matches, and relation.or(other_relation) combines compatible queries with SQL OR.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Query Interface - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_querying.html"
+      }
+    ]
+  },
+  "order-limit-offset-pluck-pick": {
+    "description": "order, limit, and offset control result sorting and windowing at the database level. When you only need raw column values rather than full model instances, pluck returns an array of values and pick fetches a single scalar without ActiveRecord instantiation overhead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Query Interface - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_querying.html"
+      }
+    ]
+  },
+  "named-scopes-scope-published": {
+    "description": "Named scopes encapsulate reusable query clauses as chainable class methods on a model, such as scope :published, -> { where.not(published_at: nil) }. Wrapping scopes in lambdas guarantees dynamic values like Time.current evaluate at query time rather than boot time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Query Interface - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_querying.html"
+      }
+    ]
+  },
+  "eager-loading-includes-preload-eager-load": {
+    "description": "Eager loading fetches associated records upfront to eliminate N+1 query storms inside loops. preload always issues separate IN queries, eager_load forces a single LEFT OUTER JOIN (supporting WHERE clauses on associations), and includes picks between them automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Bullet Gem: Kill N+1 Queries - GitHub",
+        "url": "https://github.com/flyerhzm/bullet"
+      }
+    ]
+  },
+  "preventing-n-1-queries-with-bullet": {
+    "description": "The Bullet gem instruments ActiveRecord in development and test environments to alert you whenever a loop triggers N+1 queries, unused eager loading, or missing counter caches. Pairing Bullet with Rails' strict_loading mode catches query regressions before they reach production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Bullet Gem: Kill N+1 Queries - GitHub",
+        "url": "https://github.com/flyerhzm/bullet"
+      }
+    ]
+  },
+  "validations-callbacks": {
+    "description": "Validations enforce domain integrity before persistence, while callbacks and database transactions coordinate side effects and atomic multi-table writes. Using them thoughtfully keeps models consistent without hiding surprising cross-model side effects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Validations - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_validations.html"
+      }
+    ]
+  },
+  "validations": {
+    "description": "Model validations run automatically on create, save, and update, preventing invalid data from entering the database and populating user-facing error messages. Always back critical invariants like uniqueness and NOT NULL with matching database constraints.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Validations - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_validations.html"
+      }
+    ]
+  },
+  "validates-presence-uniqueness-length": {
+    "description": "Built-in helpers like validates :email, presence: true, uniqueness: true, length: { maximum: 255 } cover most standard input rules declaratively. Conditional options such as if:, unless:, and on: :create tailor rules to specific lifecycle states.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Validations - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_validations.html"
+      }
+    ]
+  },
+  "custom-validation-methods-validate-custom": {
+    "description": "When domain rules span multiple attributes—such as verifying that ends_at follows starts_at—register a private method using validate :end_after_start. Inside that method, inspect attributes and call errors.add whenever the invariant fails.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Validations - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_validations.html"
+      }
+    ]
+  },
+  "custom-validator-classes-activemodel-validator": {
+    "description": "Subclassing ActiveModel::Validator or ActiveModel::EachValidator packages complex validation logic into reusable classes shared across multiple models. This keeps individual model files clean and lets you unit-test custom rules in isolation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Model Basics - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_model_basics.html"
+      }
+    ]
+  },
+  "errors-add-and-error-messages": {
+    "description": "Every model exposes an ActiveModel::Errors collection populated via errors.add(:attribute, 'message') or errors.add(:base, 'message'). Views and API serializers read errors.full_messages or errors.messages_for(:field) to present localized validation feedback.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Validations - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_record_validations.html"
+      }
+    ]
+  },
+  "callbacks-transactions": {
+    "description": "Lifecycle callbacks hook into validation, persistence, and commit events, while transactions group related SQL writes so partial failures roll back cleanly. Separating internal data normalization from external side effects prevents subtle distributed bugs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Validations and Callbacks",
+        "url": "https://guides.rubyonrails.org/v2.3.9/activerecord_validations_callbacks.html"
+      }
+    ]
+  },
+  "before-validation-after-validation": {
+    "description": "before_validation is ideal for lightweight normalization such as stripping whitespace, downcasing emails, or generating slugs before validation checks run. In modern Rails, the normalizes macro offers an even cleaner declarative way to sanitize attributes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Validations and Callbacks",
+        "url": "https://guides.rubyonrails.org/v2.3.9/activerecord_validations_callbacks.html"
+      }
+    ]
+  },
+  "before-save-around-save-after-save": {
+    "description": "before_save, around_save, and after_save execute inside the database transaction on both create and update operations. Keep these hooks limited to database-local state so failed transactions never leave orphaned emails or external API mutations behind.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Validations and Callbacks",
+        "url": "https://guides.rubyonrails.org/v2.3.9/activerecord_validations_callbacks.html"
+      }
+    ]
+  },
+  "after-commit-after-create-commit": {
+    "description": "after_commit and after_create_commit fire only after the surrounding database transaction has permanently committed. Always use commit callbacks—never after_save—when enqueuing background jobs or broadcasting webhooks so workers can actually see the committed row.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Validations and Callbacks",
+        "url": "https://guides.rubyonrails.org/v2.3.9/activerecord_validations_callbacks.html"
+      }
+    ]
+  },
+  "database-transactions-activerecord-base-transaction": {
+    "description": "ActiveRecord::Base.transaction wraps multiple database writes in a single SQL BEGIN/COMMIT block so any raised exception—including ActiveRecord::Rollback—undoes every change atomically. Always use bang methods like save! and update! inside transactions so validation errors trigger a rollback.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Record Validations and Callbacks",
+        "url": "https://guides.rubyonrails.org/v2.3.9/activerecord_validations_callbacks.html"
+      }
+    ]
+  },
+  "optimistic-vs-pessimistic-locking": {
+    "description": "Optimistic locking adds an integer lock_version column and raises ActiveRecord::StaleObjectError if another writer modified the row first, avoiding database lock contention. Pessimistic locking issues SELECT ... FOR UPDATE via with_lock to serialize high-contention balance or inventory updates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Active Model Basics",
+        "url": "https://guides.rubyonrails.org/active_model_basics.html"
+      }
+    ]
+  },
+  "actionview-templates": {
+    "description": "ActionView renders server-side HTML and text responses by combining ERB templates, shared layouts, partials, and Ruby view helpers. Built-in auto-escaping protects interpolated variables against cross-site scripting by default.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Layouts and Rendering in Rails",
+        "url": "https://guides.rubyonrails.org/layouts_and_rendering.html"
+      }
+    ]
+  },
+  "erb-layouts": {
+    "description": "Embedded Ruby templates let you weave Ruby expressions into HTML while layouts wrap individual page bodies in consistent document chrome, navigation bars, and asset tags.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Layouts and Rendering in Rails",
+        "url": "https://guides.rubyonrails.org/layouts_and_rendering.html"
+      }
+    ]
+  },
+  "embedded-ruby-erb-vs": {
+    "description": "In ERB templates, <%= expression %> evaluates Ruby and inserts the HTML-escaped output into the page, whereas <% code %> runs control flow like loops or conditionals without printing anything. Use <%# comment %> for server-side notes stripped from the rendered HTML.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Layouts and Rendering in Rails (Reference)",
+        "url": "https://guides.rubyonrails.org/v2.3/layouts_and_rendering.html"
+      }
+    ]
+  },
+  "layouts-layouts-application-html-erb": {
+    "description": "app/views/layouts/application.html.erb defines the outer HTML shell shared across views, loading stylesheets, scripts, CSRF meta tags, and flash banners once. Controllers can select specialized shells with layout 'admin' or skip wrapping with layout: false.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Layouts and Rendering in Rails (Reference)",
+        "url": "https://guides.rubyonrails.org/v2.3/layouts_and_rendering.html"
+      }
+    ]
+  },
+  "partials-item-html-erb-with-render": {
+    "description": "Partials are underscore-prefixed fragments like _item.html.erb rendered via render 'item', item: @item or render @items for automatic collection iteration. Passing explicit local variables instead of relying on controller instance variables makes partials modular and reusable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Layouts and Rendering in Rails (Reference)",
+        "url": "https://guides.rubyonrails.org/v2.3/layouts_and_rendering.html"
+      }
+    ]
+  },
+  "content-for-and-yield": {
+    "description": "yield marks where a layout inserts the main view template, while named slots like yield(:head) or yield(:sidebar) pull in optional blocks declared by child views via content_for(:head). This lets individual pages inject custom titles or scripts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Layouts and Rendering in Rails (Reference)",
+        "url": "https://guides.rubyonrails.org/v2.3/layouts_and_rendering.html"
+      }
+    ]
+  },
+  "view-helpers-components": {
+    "description": "Rails helpers and component frameworks keep complex conditional markup out of ERB templates by encapsulating formatting, form controls, and reusable UI widgets in testable Ruby code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Action View Form Helpers - Rails Guides",
+        "url": "https://guides.rubyonrails.org/form_helpers.html"
+      }
+    ]
+  },
+  "form-helpers-form-with-model-model": {
+    "description": "form_with(model: @article) inspects whether the record is new or persisted to choose POST versus PATCH, sets the RESTful action URL, scopes input names under article[...], and embeds the hidden CSRF authenticity token automatically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Action View Form Helpers - Rails Guides",
+        "url": "https://guides.rubyonrails.org/form_helpers.html"
+      }
+    ]
+  },
+  "link-path-helpers-link-to-button-to": {
+    "description": "link_to generates anchor tags for safe GET navigation, while button_to wraps a button in an HTML form carrying a CSRF token for state-changing POST, PATCH, or DELETE actions. Using button_to for destructive actions works reliably even without JavaScript.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Action View Form Helpers - Rails Guides",
+        "url": "https://guides.rubyonrails.org/form_helpers.html"
+      }
+    ]
+  },
+  "custom-helper-modules-app-helpers": {
+    "description": "Modules inside app/helpers/ hold small presentation functions for formatting dates, badges, or currency strings cleanly across views. Keep helpers focused on display formatting rather than business logic or database queries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Action View Form Helpers - Rails Guides",
+        "url": "https://guides.rubyonrails.org/form_helpers.html"
+      }
+    ]
+  },
+  "viewcomponent-reusable-ruby-ui-components": {
+    "description": "ViewComponent pairs a plain Ruby class with a sidecar ERB template to build encapsulated, strongly initialized UI components with named slots. Unlike traditional partials, components support fast isolated unit tests and compile directly into efficient Ruby methods.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ViewComponent Official Documentation",
+        "url": "https://viewcomponent.org/"
+      }
+    ]
+  },
+  "asset-pipeline-modern-js": {
+    "description": "Modern Rails decouples asset serving from JavaScript and CSS compilation so apps can ship zero-build ES modules or integrate external bundlers cleanly. Understanding how digest fingerprinting works keeps browser caching fast and reliable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Propshaft: Deliver Assets for Rails",
+        "url": "https://github.com/rails/propshaft"
+      }
+    ]
+  },
+  "asset-management": {
+    "description": "Asset pipelines resolve logical asset paths, append content-hash digests for far-future HTTP caching, and expose helpers like stylesheet_link_tag and image_tag so views never break when assets change between deployments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Propshaft: Deliver Assets for Rails",
+        "url": "https://github.com/rails/propshaft"
+      }
+    ]
+  },
+  "propshaft-modern-rails-asset-pipeline": {
+    "description": "Propshaft is Rails 8's streamlined default asset pipeline built for HTTP/2 and modern browsers. Instead of bundling or transpiling files itself, it focuses on fast load-path resolution, content-digest fingerprinting, and manifest generation alongside external compilers if needed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Propshaft: Deliver Assets for Rails",
+        "url": "https://github.com/rails/propshaft"
+      }
+    ]
+  },
+  "sprockets-legacy-asset-pipeline": {
+    "description": "Sprockets powered earlier Rails versions by concatenating, minifying, and preprocessing Sass, ERB, and JavaScript via directive comments like //= require. Maintaining older apps often involves understanding Sprockets manifests before migrating to Propshaft.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sprockets: Rack-based Asset Packaging",
+        "url": "https://github.com/rails/sprockets"
+      }
+    ]
+  },
+  "tailwind-css-for-rails": {
+    "description": "tailwindcss-rails bundles the standalone Tailwind CSS CLI binary directly inside a Ruby gem so Rails apps can compile utility classes with zero Node.js runtime. Running bin/dev watches templates and rebuilds application.css automatically during development.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ruby on Rails Documentation",
+        "url": "https://rubyonrails.org/docs"
+      }
+    ]
+  },
+  "javascript-bundling": {
+    "description": "Rails gives teams a clean choice between zero-build native ES modules via importmap-rails and full npm bundling via jsbundling-rails when JSX, TypeScript, or complex npm packages are required.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "importmap-rails - GitHub",
+        "url": "https://github.com/rails/importmap-rails"
+      }
+    ]
+  },
+  "importmaps-no-node-js-build-step": {
+    "description": "importmap-rails maps bare JavaScript module specifiers in config/importmap.rb to digested local files or pinned ESM URLs using native browser import maps. Eliminating Node.js, webpack, and transpilation steps keeps deploys fast and dependency trees tiny.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "importmap-rails - GitHub",
+        "url": "https://github.com/rails/importmap-rails"
+      }
+    ]
+  },
+  "jsbundling-rails-esbuild-rollup-webpack": {
+    "description": "When your frontend needs TypeScript compilation, React JSX, or npm packages incompatible with import maps, jsbundling-rails integrates esbuild, Rollup, or Webpack cleanly into app/assets/builds for Propshaft or Sprockets to digest and serve.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "importmap-rails - GitHub",
+        "url": "https://github.com/rails/importmap-rails"
+      }
+    ]
+  },
+  "cssbundling-rails": {
+    "description": "cssbundling-rails pairs Node-based CSS toolchains such as Tailwind CLI, PostCSS, or Dart Sass with Rails asset delivery, compiling stylesheets into app/assets/builds via yarn or npm scripts wired into Procfile.dev.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Propshaft: Deliver Assets for Rails",
+        "url": "https://github.com/rails/propshaft"
+      }
+    ]
+  },
+  "hotwire-turbo-stimulus": {
+    "description": "Hotwire (HTML Over The Wire) delivers SPA-like responsiveness by sending server-rendered HTML fragments over HTTP and WebSockets instead of duplicating rendering logic in heavy client-side JSON frameworks. It combines Turbo for navigation and updates with Stimulus for lightweight DOM behavior.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hotwire Official Site",
+        "url": "https://hotwired.dev/"
+      }
+    ]
+  },
+  "turbo-suite": {
+    "description": "Turbo accelerates standard server-rendered Rails apps through three layered techniques: Turbo Drive for fast page visits, Turbo Frames for isolated page regions, and Turbo Streams for live multi-target DOM updates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Turbo Official Documentation",
+        "url": "https://turbo.hotwired.dev/"
+      }
+    ]
+  },
+  "turbo-drive-fast-page-navigations-via-fetch": {
+    "description": "Turbo Drive intercepts link clicks and form submissions automatically, fetches the next page in the background, and swaps the document body while keeping JavaScript and CSS assets loaded. This removes full-page reload flicker without writing custom client routing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Turbo Official Documentation",
+        "url": "https://turbo.hotwired.dev/"
+      }
+    ]
+  },
+  "turbo-frames-decompose-pages-into-scoped-contexts": {
+    "description": "Wrapping a section in a turbo_frame_tag scopes link clicks and form submissions so only that matching frame updates in place. Frames also support lazy loading via src: attributes, ideal for inline editing, tabbed panels, and modals.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Turbo Official Documentation",
+        "url": "https://turbo.hotwired.dev/"
+      }
+    ]
+  },
+  "turbo-streams-deliver-live-html-partial-diffs": {
+    "description": "Turbo Streams return <turbo-stream> elements with actions such as append, prepend, replace, update, or remove targeting specific DOM IDs. Controllers respond to form writes with format.turbo_stream to update multiple regions on screen simultaneously.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Turbo Official Documentation",
+        "url": "https://turbo.hotwired.dev/"
+      }
+    ]
+  },
+  "turbo-stream-from-websocket-live-streams": {
+    "description": "Placing <%= turbo_stream_from @room %> in a view opens a signed ActionCable subscription that receives broadcast HTML partials pushed from ActiveRecord models via broadcasts_to. Connected browsers update in real time without hand-written WebSocket JavaScript.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hotwire Official Site",
+        "url": "https://hotwired.dev/"
+      }
+    ]
+  },
+  "stimulus-js": {
+    "description": "Stimulus is a modest JavaScript framework that sprinkles interactive behavior onto existing server-rendered HTML using data attributes. It watches the DOM with MutationObserver so controllers connect and clean up automatically across Turbo updates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Stimulus Official Documentation",
+        "url": "https://stimulus.hotwired.dev/"
+      }
+    ]
+  },
+  "stimulus-controllers-data-controller": {
+    "description": "Adding data-controller='dropdown' to an HTML element instantiates the matching app/javascript/controllers/dropdown_controller.js class and invokes its connect() lifecycle hook. Keeping controllers small and single-purpose lets you compose multiple behaviors on one element.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Stimulus Official Documentation",
+        "url": "https://stimulus.hotwired.dev/"
+      }
+    ]
+  },
+  "targets-data-target": {
+    "description": "Declaring static targets = ['input', 'output'] in a Stimulus controller exposes typed getters like this.inputTarget and this.hasOutputTarget for elements marked with data-search-target='input'. Targets eliminate brittle global querySelector calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Stimulus Official Documentation",
+        "url": "https://stimulus.hotwired.dev/"
+      }
+    ]
+  },
+  "actions-data-action-click": {
+    "description": "The data-action attribute wires DOM events directly to controller methods using the syntax event->controller#method, such as data-action='click->modal#open keydown.esc@window->modal#close'. Reading the HTML immediately reveals which user interactions trigger which behaviors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Stimulus Official Documentation",
+        "url": "https://stimulus.hotwired.dev/"
+      }
+    ]
+  },
+  "values-classes-api": {
+    "description": "Stimulus Values serialize typed configuration like strings, booleans, or JSON from data-*-value attributes into reactive properties with *ValueChanged callbacks. The Classes API decouples JavaScript from hardcoded CSS utility names via data-*-class attributes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Stimulus Official Documentation",
+        "url": "https://stimulus.hotwired.dev/"
+      }
+    ]
+  },
+  "asynchronous-jobs": {
+    "description": "Offloading slow operations—such as sending emails, resizing images, calling third-party APIs, or generating exports—to background workers keeps HTTP request latencies fast and prevents web server thread exhaustion.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Job Basics - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_job_basics.html"
+      }
+    ]
+  },
+  "activejob": {
+    "description": "ActiveJob provides a unified Ruby interface for declaring, enqueuing, serializing, and retrying background tasks independently of the underlying queue backend. Switching from Solid Queue to Sidekiq or GoodJob requires changing only configuration rather than rewriting job classes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Job Basics - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_job_basics.html"
+      }
+    ]
+  },
+  "activejob-abstraction-applicationjob": {
+    "description": "Background jobs subclass ApplicationJob and implement a perform method accepting simple primitives or GlobalID-backed ActiveRecord models. GlobalID serializes only a record's class and ID, reloading fresh state when the worker executes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Job Basics - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_job_basics.html"
+      }
+    ]
+  },
+  "perform-later-perform-now": {
+    "description": "Calling ReportJob.perform_later(user) pushes the job onto the configured queue backend (optionally delayed via set(wait: 10.minutes)), whereas perform_now runs synchronously inside the current process for debugging or immediate execution.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Job Basics - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_job_basics.html"
+      }
+    ]
+  },
+  "retry-on-and-discard-on-error-handling": {
+    "description": "ActiveJob's retry_on catches transient network or deadlock errors and reschedules execution with exponential backoff, while discard_on drops jobs permanently when unrecoverable errors like ActiveJob::DeserializationError occur. Designing idempotent jobs ensures safe retries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Active Job Basics - Rails Guides",
+        "url": "https://guides.rubyonrails.org/active_job_basics.html"
+      }
+    ]
+  },
+  "queue-prioritization-queue-as-critical": {
+    "description": "Assigning jobs to named queues with queue_as lets workers process urgent work such as password resets or payment webhooks ahead of bulk exports. Matching worker thread pools or weighted queue polling to those names prevents slow background batches from starving latency-sensitive tasks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Active Job Basics",
+        "url": "https://guides.rubyonrails.org/active_job_basics.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Sidekiq Repository",
+        "url": "https://github.com/sidekiq/sidekiq"
+      }
+    ]
+  },
+  "queue-adapters": {
+    "description": "Active Job decouples job classes from the underlying queue backend through pluggable queue adapters configured per environment. You can run an inline or async adapter in tests and development while switching production between Solid Queue, Sidekiq, or GoodJob without rewriting job code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Solid Queue Repository",
+        "url": "https://github.com/rails/solid_queue"
+      },
+      {
+        "kind": "docs",
+        "title": "Sidekiq Repository",
+        "url": "https://github.com/sidekiq/sidekiq"
+      }
+    ]
+  },
+  "sidekiq-with-redis": {
+    "description": "Sidekiq is a multithreaded Ruby background job processor backed by Redis or Redis-compatible stores like Valkey. Because a single Sidekiq process runs many concurrent job threads, it delivers high throughput with lower memory overhead than multi-process workers when workloads are I/O-bound.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sidekiq Repository",
+        "url": "https://github.com/sidekiq/sidekiq"
+      },
+      {
+        "kind": "article",
+        "title": "Sidekiq Overview",
+        "url": "https://en.wikipedia.org/wiki/Sidekiq"
+      }
+    ]
+  },
+  "solid-queue-rails-8-db-backed-queue": {
+    "description": "Solid Queue is the default database-backed Active Job backend introduced in Rails 8, storing jobs in relational tables and polling with FOR UPDATE SKIP LOCKED. It eliminates the need to operate Redis for background processing while supporting concurrency controls, recurring schedules, and bulk enqueuing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Solid Queue Repository",
+        "url": "https://github.com/rails/solid_queue"
+      }
+    ]
+  },
+  "goodjob-postgres-advisory-lock-queue": {
+    "description": "GoodJob is a multithreaded Active Job backend built specifically for PostgreSQL, using advisory locks and LISTEN/NOTIFY for low-latency job pickup. Keeping job rows in your primary Postgres database allows transactional enqueuing alongside application writes and comes with a mountable web dashboard.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GoodJob Repository",
+        "url": "https://github.com/bensheldon/good_job"
+      }
+    ]
+  },
+  "sidekiq-cron-recurring-tasks": {
+    "description": "Sidekiq-Cron adds cron-style recurring job scheduling directly inside Sidekiq processes without requiring external system crontab entries. You define schedules in YAML or Ruby using standard cron syntax or natural intervals, and a polling thread enqueues due jobs once across the cluster.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sidekiq-Cron Repository",
+        "url": "https://github.com/sidekiq-cron/sidekiq-cron"
+      },
+      {
+        "kind": "docs",
+        "title": "Sidekiq Repository",
+        "url": "https://github.com/sidekiq/sidekiq"
+      }
+    ]
+  },
+  "real-time-websockets": {
+    "description": "WebSockets establish a persistent, full-duplex TCP connection between browser and server so updates can be pushed immediately without polling. In Rails applications, real-time messaging powers live chat, collaborative cursors, activity feeds, and instant status notifications.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Action Cable Overview",
+        "url": "https://guides.rubyonrails.org/action_cable_overview.html"
+      }
+    ]
+  },
+  "actioncable": {
+    "description": "Action Cable is Rails' integrated WebSocket framework, pairing a Ruby server layer with a JavaScript consumer client. It lets you write real-time features using the same Active Record models, cookies, and conventions as the rest of your Rails codebase.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Action Cable Overview",
+        "url": "https://guides.rubyonrails.org/action_cable_overview.html"
+      }
+    ]
+  },
+  "actioncable-channels-subscriptions": {
+    "description": "Action Cable channels organize real-time logic into Ruby classes analogous to controllers, while clients open subscriptions to one or more channels over a single WebSocket. Lifecycle callbacks such as subscribed and unsubscribed control stream authorization, presence updates, and cleanup.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Action Cable Overview",
+        "url": "https://guides.rubyonrails.org/action_cable_overview.html"
+      }
+    ]
+  },
+  "connection-authentication-applicationcable-connection": {
+    "description": "ApplicationCable::Connection authenticates each incoming WebSocket handshake before any channel subscription is allowed. By reading signed cookies or session tokens in connect and calling reject_unauthorized_connection on failure, you bind identified_by :current_user for all channels.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Action Cable Overview",
+        "url": "https://guides.rubyonrails.org/action_cable_overview.html"
+      }
+    ]
+  },
+  "actioncable-server-broadcast": {
+    "description": "Calling ActionCable.server.broadcast publishes a payload to a named pub/sub stream from anywhere in your application, including models, controllers, and background jobs. Every connected subscriber listening to that stream receives the serialized message asynchronously.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Action Cable Overview",
+        "url": "https://guides.rubyonrails.org/action_cable_overview.html"
+      }
+    ]
+  },
+  "streaming-from-specific-streams": {
+    "description": "Inside a channel's subscribed method, stream_from binds a subscriber to a string stream name while stream_for scopes broadcasts to a specific Active Record model instance. Scoped streams keep multi-tenant or per-room traffic isolated so users only receive events they are authorized to see.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Action Cable Overview",
+        "url": "https://guides.rubyonrails.org/action_cable_overview.html"
+      }
+    ]
+  },
+  "cable-backends-solid-cable": {
+    "description": "Action Cable uses a configurable pub/sub adapter in config/cable.yml to fan out broadcasts across multiple web servers and worker processes. Choosing between Solid Cable, Redis, PostgreSQL, or AnyCable determines your operational footprint and concurrency ceiling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Solid Cable Repository",
+        "url": "https://github.com/rails/solid_cable"
+      },
+      {
+        "kind": "docs",
+        "title": "AnyCable Documentation",
+        "url": "https://docs.anycable.io/"
+      }
+    ]
+  },
+  "solid-cable-database-backed-pub-sub": {
+    "description": "Solid Cable is a database-backed Action Cable adapter shipped by default in Rails 8 that persists broadcast messages in a relational table and polls rapidly for updates. It removes the requirement to run a separate Redis instance for WebSocket fan-out in small to medium deployments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Solid Cable Repository",
+        "url": "https://github.com/rails/solid_cable"
+      }
+    ]
+  },
+  "redis-adapter-for-actioncable": {
+    "description": "The Redis adapter for Action Cable uses Redis Pub/Sub channels to relay broadcasts between Puma web processes and background workers with sub-millisecond latency. It is a battle-tested choice for multi-server Rails clusters that already run Redis for caching or Sidekiq.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Configuring Rails Applications",
+        "url": "https://guides.rubyonrails.org/configuring.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Solid Cable Repository",
+        "url": "https://github.com/rails/solid_cable"
+      }
+    ]
+  },
+  "anycable-high-performance-go-grpc-cable": {
+    "description": "AnyCable offloads persistent WebSocket connection management from Ruby to a lightweight Go server while delegating authentication and channel callbacks to your Rails code over gRPC or RPC. This architecture dramatically lowers memory usage per connection and scales to tens of thousands of concurrent clients.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AnyCable Documentation",
+        "url": "https://docs.anycable.io/"
+      }
+    ]
+  },
+  "turbo-streams-over-actioncable": {
+    "description": "Turbo Streams can broadcast HTML fragment updates directly over Action Cable using model callbacks like broadcasts_to or explicit Turbo::StreamsChannel calls. Subscribed pages apply append, replace, or remove actions automatically, delivering real-time UI updates without custom client-side WebSocket handlers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Turbo Documentation",
+        "url": "https://turbo.hotwired.dev/"
+      },
+      {
+        "kind": "docs",
+        "title": "Solid Cable Repository",
+        "url": "https://github.com/rails/solid_cable"
+      }
+    ]
+  },
+  "rails-as-an-api": {
+    "description": "Rails excels as a JSON backend for single-page web apps, mobile clients, and third-party integrations by combining resourceful routing, Active Record, and built-in security middleware. Structuring versioned endpoints, consistent serialization, and stateless authentication keeps API contracts predictable as clients evolve.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Using Rails for API-only Applications",
+        "url": "https://guides.rubyonrails.org/api_app.html"
+      }
+    ]
+  },
+  "api-only-mode": {
+    "description": "API-only mode strips browser-centric middleware such as cookies, flash messages, and asset helpers from a Rails application so requests execute through a leaner stack. Generators also skip view templates and helpers by default, keeping the repository focused on controllers, models, and serializers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Using Rails for API-only Applications",
+        "url": "https://guides.rubyonrails.org/api_app.html"
+      }
+    ]
+  },
+  "rails-new-app-api": {
+    "description": "Running rails new with the --api flag sets config.api_only = true, inherits ApplicationController from ActionController::API, and omits frontend asset tooling. You can still selectively re-enable middleware such as ActionDispatch::Cookies later if you introduce cookie-based sessions or an admin dashboard.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Using Rails for API-only Applications",
+        "url": "https://guides.rubyonrails.org/api_app.html"
+      }
+    ]
+  },
+  "actioncontroller-api-slim-stack": {
+    "description": "ActionController::API is a lightweight alternative to ActionController::Base that includes only the modules needed for JSON APIs, omitting layouts, view rendering, and CSRF form helpers. Including specific ActionController modules manually lets you opt into features like HTTP caching or cookies only where required.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Using Rails for API-only Applications",
+        "url": "https://guides.rubyonrails.org/api_app.html"
+      }
+    ]
+  },
+  "jwt-authentication": {
+    "description": "JSON Web Tokens (JWTs) encode signed identity claims in a compact Bearer header so API servers can authenticate requests without a database session lookup on every call. Production implementations pair short-lived access tokens with refresh token rotation and revocation denylists to limit exposure if a token leaks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "JWT.io Introduction and Debugger",
+        "url": "https://jwt.io/"
+      },
+      {
+        "kind": "article",
+        "title": "JSON Web Token Overview",
+        "url": "https://en.wikipedia.org/wiki/JSON_Web_Token"
+      }
+    ]
+  },
+  "devise-devise-jwt-rodauth": {
+    "description": "Devise provides a modular, Warden-based authentication engine for Rails that pairs with devise-jwt for stateless API token issuance and revocation. Rodauth offers a security-focused alternative built on Roda and Sequel (with rodauth-rails) supporting WebAuthn, JWTs, and database-level account integrity out of the box.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Devise Repository",
+        "url": "https://github.com/heartcombo/devise"
+      },
+      {
+        "kind": "official",
+        "title": "Rodauth Repository",
+        "url": "https://github.com/jeremyevans/rodauth"
+      }
+    ]
+  },
+  "serialization-cors": {
+    "description": "Production Rails APIs need both a consistent serialization layer to shape Active Record models into versioned JSON contracts and CORS middleware to permit cross-origin browser requests safely. Separating presentation logic from models prevents accidental attribute leaks and makes response schemas easier to evolve.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Using Rails for API-only Applications",
+        "url": "https://guides.rubyonrails.org/api_app.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rack-CORS Repository",
+        "url": "https://github.com/cyu/rack-cors"
+      }
+    ]
+  },
+  "jbuilder-json-templates": {
+    "description": "Jbuilder ships with Rails and lets you declare JSON payloads using a Ruby DSL inside app/views/*.json.jbuilder templates. It integrates with Action View partials and fragment caching, making it straightforward to assemble nested responses with conditionals and collections.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Jbuilder Repository",
+        "url": "https://github.com/rails/jbuilder"
+      }
+    ]
+  },
+  "alba-blueprinter-fast-serializers": {
+    "description": "Alba and Blueprinter are fast, declarative Ruby serializer gems that turn domain objects into JSON without Action View template overhead. They support explicit attribute allowlists, named views for different endpoints, and association nesting while avoiding runtime reflection bottlenecks on large collections.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Alba Repository",
+        "url": "https://github.com/okuramasafumi/alba"
+      },
+      {
+        "kind": "official",
+        "title": "Blueprinter Repository",
+        "url": "https://github.com/procore-oss/blueprinter"
+      }
+    ]
+  },
+  "rack-cors-configuration": {
+    "description": "Rack::Cors inserts Cross-Origin Resource Sharing middleware near the top of the Rails stack so browsers can call your API from separate frontend origins. Configuring explicit allowed origins, HTTP methods, headers, and credentials in config/initializers/cors.rb prevents overly permissive wildcard exposure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Rack-CORS Repository",
+        "url": "https://github.com/cyu/rack-cors"
+      }
+    ]
+  },
+  "openapi-swagger-documentation": {
+    "description": "The OpenAPI Specification defines a machine-readable YAML or JSON contract describing your API endpoints, request schemas, authentication schemes, and status codes. Generating or validating OpenAPI specs from Rails tests keeps interactive Swagger documentation and generated client SDKs aligned with production behavior.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAPI Specification v3.1.0",
+        "url": "https://spec.openapis.org/oas/v3.1.0.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Swagger OpenAPI Specification",
+        "url": "https://swagger.io/specification/v3.2/"
+      }
+    ]
+  },
+  "domain-architecture-storage": {
+    "description": "As a Rails codebase grows beyond simple CRUD, organizing business workflows, file attachments, outbound email, and caching layers keeps models and controllers maintainable. Introducing focused object patterns alongside Rails' built-in Action Mailer, Active Storage, and Solid Cache prevents monolithic callbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Active Model Basics",
+        "url": "https://guides.rubyonrails.org/active_model_basics.html"
+      },
+      {
+        "kind": "official",
+        "title": "Active Storage Overview",
+        "url": "https://guides.rubyonrails.org/active_storage_overview.html"
+      }
+    ]
+  },
+  "design-patterns": {
+    "description": "Rails teams commonly extract service, form, query, and policy objects when Active Record models accumulate cross-model orchestration or complex conditional logic. Applying these patterns selectively preserves Rails' convention-over-configuration productivity while keeping unit tests fast and isolated.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Interactor Repository",
+        "url": "https://github.com/collectiveidea/interactor"
+      },
+      {
+        "kind": "docs",
+        "title": "Pundit Repository",
+        "url": "https://github.com/varvet/pundit"
+      }
+    ]
+  },
+  "service-objects-poros-interactors": {
+    "description": "Service objects are plain old Ruby objects (or Interactor classes) with a single entry point such as call that encapsulate multi-step business operations like checkout or onboarding. They coordinate models, payment gateways, and background jobs explicitly instead of hiding side effects inside Active Record callbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Interactor Repository",
+        "url": "https://github.com/collectiveidea/interactor"
+      }
+    ]
+  },
+  "form-objects-activemodel-model": {
+    "description": "Form objects include ActiveModel::Model and ActiveModel::Attributes to validate and persist complex user input that spans multiple database tables or does not map cleanly to one model. Because they conform to the Active Model interface, they work seamlessly with Rails form_with helpers and validation error rendering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Active Model Basics",
+        "url": "https://guides.rubyonrails.org/active_model_basics.html"
+      }
+    ]
+  },
+  "query-objects": {
+    "description": "Query objects encapsulate complex SQL filtering, multi-table joins, sorting, and pagination logic in dedicated Ruby classes that accept and return an ActiveRecord::Relation. Moving heavy search and reporting queries out of models keeps model files readable and makes query behavior easy to test in isolation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Active Model Basics",
+        "url": "https://guides.rubyonrails.org/active_model_basics.html"
+      }
+    ]
+  },
+  "policy-objects-pundit-actionpolicy": {
+    "description": "Policy objects centralize authorization rules in plain Ruby classes paired with each domain resource, separating who can perform an action from controller and view code. Gems like Pundit and Action Policy add controller verification hooks, collection scoping, and composable permission rules.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pundit Repository",
+        "url": "https://github.com/varvet/pundit"
+      },
+      {
+        "kind": "official",
+        "title": "Action Policy Repository",
+        "url": "https://github.com/palkan/action_policy"
+      }
+    ]
+  },
+  "mailers-storage-caching": {
+    "description": "Rails includes first-party frameworks for transactional email delivery, cloud file uploads, and multi-layered response caching that integrate directly with Active Record and Active Job. Configuring them properly for production offloads slow I/O, reduces database load, and keeps web requests responsive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Action Mailer Basics",
+        "url": "https://guides.rubyonrails.org/action_mailer_basics.html"
+      },
+      {
+        "kind": "official",
+        "title": "Caching with Rails",
+        "url": "https://guides.rubyonrails.org/caching_with_rails.html"
+      }
+    ]
+  },
+  "actionmailer-transactional-emails": {
+    "description": "Action Mailer builds and sends transactional emails such as account confirmations, receipts, and password resets using controller-like mailer classes and ERB templates. Calling deliver_later pushes rendering and SMTP or API delivery onto Active Job so slow mail providers never block web requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Action Mailer Basics",
+        "url": "https://guides.rubyonrails.org/action_mailer_basics.html"
+      }
+    ]
+  },
+  "activestorage-direct-upload-to-s3-r2": {
+    "description": "Active Storage attaches uploaded files to Active Record models and streams them to object stores such as Amazon S3, Cloudflare R2, or Google Cloud Storage. Enabling direct uploads lets browsers upload files straight to cloud storage with signed URLs, keeping large binary payloads off your Puma workers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Active Storage Overview",
+        "url": "https://guides.rubyonrails.org/active_storage_overview.html"
+      }
+    ]
+  },
+  "image-processing-with-libvips": {
+    "description": "Rails uses libvips via the image_processing gem as its default backend for generating resized, cropped, and format-converted Active Storage variants. Compared to ImageMagick, libvips streams image pipelines with substantially lower RAM consumption and faster throughput under concurrent load.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "libvips Repository",
+        "url": "https://github.com/libvips/libvips"
+      },
+      {
+        "kind": "official",
+        "title": "Active Storage Overview",
+        "url": "https://guides.rubyonrails.org/active_storage_overview.html"
+      }
+    ]
+  },
+  "solid-cache-memorystore-redis-cache": {
+    "description": "Rails abstracts fragment and low-level caching behind ActiveSupport::Cache::Store so you can swap backends per environment. MemoryStore suits single-process development, Redis offers low-latency in-memory sharing, and Rails 8's Solid Cache uses disk-backed relational storage for large, durable caches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Solid Cache Repository",
+        "url": "https://github.com/rails/solid_cache"
+      },
+      {
+        "kind": "official",
+        "title": "Caching with Rails",
+        "url": "https://guides.rubyonrails.org/caching_with_rails.html"
+      }
+    ]
+  },
+  "testing-rails": {
+    "description": "Rails treats automated testing as a first-class workflow, generating a dedicated test environment, parallel runner, and helpers for models, mailers, jobs, requests, and full browser flows. A balanced suite combines fast unit tests with targeted integration and system tests to catch regressions without slowing deploys.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Testing Rails Applications",
+        "url": "https://guides.rubyonrails.org/testing.html"
+      }
+    ]
+  },
+  "test-frameworks": {
+    "description": "Ruby on Rails projects typically standardize on either Minitest, which ships with Rails by default, or RSpec, which offers an expressive behavior-driven DSL and rich matcher ecosystem. Both integrate with Rails' test helpers, transactional rollbacks, and Capybara for end-to-end browser verification.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Testing Rails Applications",
+        "url": "https://guides.rubyonrails.org/testing.html"
+      },
+      {
+        "kind": "docs",
+        "title": "RSpec Rails Repository",
+        "url": "https://github.com/rspec/rspec-rails"
+      }
+    ]
+  },
+  "rspec-rails-rspec": {
+    "description": "RSpec Rails brings RSpec's describe, context, and expect DSL to Rails applications with dedicated spec types for models, requests, jobs, mailers, and system flows. Its custom matchers, shared examples, and composable let hooks make complex domain behaviors readable and structured.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RSpec Rails Repository",
+        "url": "https://github.com/rspec/rspec-rails"
+      }
+    ]
+  },
+  "minitest-rails-default": {
+    "description": "Minitest is Rails' built-in testing framework, relying on plain Ruby classes, methods, and assertions with minimal DSL indirection. It boots quickly, supports parallel test execution across CPU cores out of the box, and works directly with Rails' fixtures and assertion helpers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Minitest Repository",
+        "url": "https://github.com/minitest/minitest"
+      },
+      {
+        "kind": "official",
+        "title": "Testing Rails Applications",
+        "url": "https://guides.rubyonrails.org/testing.html"
+      }
+    ]
+  },
+  "factorybot-faker-for-test-factories": {
+    "description": "FactoryBot replaces static YAML fixtures with programmatic factories and traits that build or persist only the model attributes relevant to each test. Pairing it with Faker generates realistic names, emails, and dates while avoiding brittle hardcoded values across tests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "FactoryBot Repository",
+        "url": "https://github.com/thoughtbot/factory_bot"
+      },
+      {
+        "kind": "official",
+        "title": "Faker Repository",
+        "url": "https://github.com/faker-ruby/faker"
+      }
+    ]
+  },
+  "databasecleaner-transactional-fixtures": {
+    "description": "Rails wraps each test in a database transaction and rolls it back afterward so tests stay fast and isolated without manual teardown. When tests span multiple database connections or external processes that cannot share a transaction, Database Cleaner provides configurable truncation or deletion strategies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Database Cleaner Repository",
+        "url": "https://github.com/databasecleaner/database_cleaner"
+      },
+      {
+        "kind": "official",
+        "title": "Testing Rails Applications",
+        "url": "https://guides.rubyonrails.org/testing.html"
+      }
+    ]
+  },
+  "integration-system-testing": {
+    "description": "Integration and request tests exercise the full Rails routing, middleware, controller, and database stack via simulated HTTP calls, whereas system tests drive a real browser to verify JavaScript, Turbo, and CSS behavior. Relying mainly on request tests with selective system tests keeps suites fast and reliable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Testing Rails Applications",
+        "url": "https://guides.rubyonrails.org/testing.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Capybara Repository",
+        "url": "https://github.com/teamcapybara/capybara"
+      }
+    ]
+  },
+  "capybara-with-selenium-cuprite-system-tests": {
+    "description": "Capybara simulates real user interactions such as clicking buttons, filling forms, and waiting for asynchronous DOM updates in Rails system tests. You can pair Capybara with Selenium WebDriver or Cuprite, a pure-Ruby headless Chrome driver using the Chrome DevTools Protocol with no WebDriver binary.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Capybara Repository",
+        "url": "https://github.com/teamcapybara/capybara"
+      },
+      {
+        "kind": "official",
+        "title": "Cuprite Repository",
+        "url": "https://github.com/rubycdp/cuprite"
+      }
+    ]
+  },
+  "request-specs-testing-json-apis": {
+    "description": "Request specs send HTTP requests through the full Rack and Rails routing stack to verify status codes, JSON response structures, headers, and authentication guards. Both Rails and RSpec recommend request specs over legacy controller specs because they test real middleware and parameter parsing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RSpec Rails Repository",
+        "url": "https://github.com/rspec/rspec-rails"
+      },
+      {
+        "kind": "official",
+        "title": "Testing Rails Applications",
+        "url": "https://guides.rubyonrails.org/testing.html"
+      }
+    ]
+  },
+  "webmock-vcr-for-external-http": {
+    "description": "WebMock intercepts outbound Ruby HTTP calls during tests so your suite never hits live third-party APIs and can assert exact request payloads or simulate timeouts. VCR builds on WebMock by recording real HTTP exchanges into YAML cassettes and replaying them deterministically on subsequent runs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WebMock Repository",
+        "url": "https://github.com/bblimke/webmock"
+      },
+      {
+        "kind": "official",
+        "title": "VCR Repository",
+        "url": "https://github.com/vcr/vcr"
+      }
+    ]
+  },
+  "simplecov-coverage-reporting": {
+    "description": "SimpleCov hooks into Ruby's built-in Coverage library to track which lines and branches execute during a test run and renders browsable HTML reports. Configuring minimum coverage thresholds and grouping by models, controllers, and services helps teams spot untested edge cases in CI.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SimpleCov Repository",
+        "url": "https://github.com/simplecov-ruby/simplecov"
+      }
+    ]
+  },
+  "deployment-production": {
+    "description": "Running Rails in production requires pairing a concurrent application server with TLS termination, encrypted secrets, containerized builds, and tuned database connection pools. Modern Rails 8 defaults bundle Thruster, Kamal, and a production Dockerfile so teams can deploy cleanly to VMs or managed platforms.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Configuring Rails Applications",
+        "url": "https://guides.rubyonrails.org/configuring.html"
+      },
+      {
+        "kind": "official",
+        "title": "Kamal Repository",
+        "url": "https://github.com/basecamp/kamal"
+      }
+    ]
+  },
+  "production-servers": {
+    "description": "Ruby web applications speak the Rack interface to a production application server that manages sockets, worker processes, threads, or fibers. Selecting and tuning Puma, Falcon, or a proxy like Thruster directly determines concurrency, tail latency, and memory efficiency under load.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Puma Repository",
+        "url": "https://github.com/puma/puma"
+      },
+      {
+        "kind": "official",
+        "title": "Falcon Repository",
+        "url": "https://github.com/socketry/falcon"
+      }
+    ]
+  },
+  "puma-application-server": {
+    "description": "Puma is the default multi-threaded, multi-process Rack web server for Ruby on Rails. In clustered mode it forks worker processes to utilize multiple CPU cores while running a configurable thread pool inside each worker to overlap database and network I/O efficiently.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Puma Repository",
+        "url": "https://github.com/puma/puma"
+      }
+    ]
+  },
+  "falcon-async-http-2-web-server": {
+    "description": "Falcon is an asynchronous Rack server built on Ruby's fiber scheduler and the Async ecosystem, supporting HTTP/1, HTTP/2, TLS, and streaming WebSockets natively. Executing each request in a lightweight fiber lets a single process juggle thousands of concurrent I/O-bound connections with low memory overhead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Falcon Repository",
+        "url": "https://github.com/socketry/falcon"
+      },
+      {
+        "kind": "docs",
+        "title": "Falcon Getting Started Guide",
+        "url": "https://socketry.github.io/falcon/guides/getting-started/index.html"
+      }
+    ]
+  },
+  "thruster-http-caching-reverse-proxy": {
+    "description": "Thruster is a lightweight Go-based HTTP/2 proxy bundled with Rails 8 that runs directly in front of Puma inside the same container. It adds automatic Let's Encrypt TLS certificates, static asset compression, X-Sendfile handling, and basic HTTP caching without managing a separate Nginx service.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Thruster Repository",
+        "url": "https://github.com/basecamp/thruster"
+      }
+    ]
+  },
+  "rails-credentials-env-configuration": {
+    "description": "Rails stores application secrets in encrypted config/credentials.yml.enc files decrypted at boot via RAILS_MASTER_KEY, allowing teams to version secrets safely in Git. Pairing encrypted credentials with environment variables for per-deployment infrastructure settings keeps sensitive keys out of plaintext repositories.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Securing Rails Applications",
+        "url": "https://guides.rubyonrails.org/security.html"
+      },
+      {
+        "kind": "official",
+        "title": "Configuring Rails Applications",
+        "url": "https://guides.rubyonrails.org/configuring.html"
+      }
+    ]
+  },
+  "deployment-hosting": {
+    "description": "Rails apps can be deployed either to self-managed Linux servers using Docker and Kamal or to managed Platform-as-a-Service providers that handle builds, routing, and managed databases. Your choice trades lower infrastructure cost and control against reduced operational maintenance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kamal Repository",
+        "url": "https://github.com/basecamp/kamal"
+      },
+      {
+        "kind": "docs",
+        "title": "Rails on Fly.io",
+        "url": "https://docs.fly.io/rails"
+      }
+    ]
+  },
+  "kamal-docker-based-zero-downtime-deploy": {
+    "description": "Kamal is Basecamp's open-source deployment tool for shipping containerized Rails apps to any cloud VM or bare-metal server over SSH. It coordinates Docker builds, health checks, and kamal-proxy traffic cutovers to deliver zero-downtime releases and instant rollbacks without Kubernetes complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kamal Repository",
+        "url": "https://github.com/basecamp/kamal"
+      }
+    ]
+  },
+  "docker-multi-stage-dockerfiles": {
+    "description": "Multi-stage Dockerfiles separate build-time compilers, Node toolchains, and gem native extension headers from the slim runtime stage shipped to production. Rails generates a multi-stage Dockerfile by default that copies only compiled gems, precompiled assets, and app code into the final image.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Multi-Stage Builds",
+        "url": "https://docs.docker.com/build/building/multi-stage/"
+      }
+    ]
+  },
+  "render-heroku-fly-io": {
+    "description": "Managed platforms like Render, Heroku, and Fly.io automate TLS, zero-downtime deploys, log aggregation, and managed PostgreSQL databases for Rails teams that prefer not to administer Linux servers. Fly.io additionally runs Rails containers close to global users on Firecracker microVMs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Rails on Fly.io",
+        "url": "https://docs.fly.io/rails"
+      },
+      {
+        "kind": "docs",
+        "title": "Kamal Repository",
+        "url": "https://github.com/basecamp/kamal"
+      }
+    ]
+  },
+  "postgresql-connection-pooling-pgbouncer": {
+    "description": "Each Puma thread and background worker thread can claim an Active Record database connection, which quickly exhausts PostgreSQL's max_connections limit across scaled replicas. Placing PgBouncer in transaction pooling mode multiplexes hundreds of app connections onto a compact pool of Postgres backends.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PgBouncer Repository",
+        "url": "https://github.com/pgbouncer/pgbouncer"
+      },
+      {
+        "kind": "official",
+        "title": "Configuring Rails Applications",
+        "url": "https://guides.rubyonrails.org/configuring.html"
+      }
+    ]
+  }
+}

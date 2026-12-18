@@ -1,0 +1,681 @@
+{
+  "roadmapId": "skill-javascript",
+  "roadmapTitle": "JavaScript",
+  "nodes": [
+    {
+      "id": "introduction-to-javascript",
+      "title": "Introduction to JavaScript",
+      "section": "Phase 1 — Introduction to JavaScript"
+    },
+    {
+      "id": "what-is-javascript",
+      "title": "What is JavaScript",
+      "section": "Introduction to JavaScript"
+    },
+    {
+      "id": "history-of-javascript",
+      "title": "History of JavaScript",
+      "section": "Introduction to JavaScript"
+    },
+    {
+      "id": "javascript-versions",
+      "title": "JavaScript Versions",
+      "section": "Introduction to JavaScript"
+    },
+    {
+      "id": "how-to-run-javascript",
+      "title": "How to run JavaScript",
+      "section": "Introduction to JavaScript"
+    },
+    {
+      "id": "var",
+      "title": "var",
+      "section": "Introduction to JavaScript"
+    },
+    {
+      "id": "let",
+      "title": "let",
+      "section": "Introduction to JavaScript"
+    },
+    {
+      "id": "const",
+      "title": "const",
+      "section": "Introduction to JavaScript"
+    },
+    {
+      "id": "variable-declarations",
+      "title": "Variable Declarations",
+      "section": "Introduction to JavaScript"
+    },
+    {
+      "id": "hoisting",
+      "title": "Hoisting",
+      "section": "Introduction to JavaScript"
+    },
+    {
+      "id": "variable-naming-rules",
+      "title": "Variable Naming Rules",
+      "section": "Introduction to JavaScript"
+    },
+    {
+      "id": "variable-scopes",
+      "title": "Variable Scopes",
+      "section": "Introduction to JavaScript"
+    },
+    {
+      "id": "object-prototype",
+      "title": "Object Prototype",
+      "section": "Introduction to JavaScript"
+    },
+    {
+      "id": "block",
+      "title": "Block",
+      "section": "Introduction to JavaScript"
+    },
+    {
+      "id": "function",
+      "title": "Function",
+      "section": "Introduction to JavaScript"
+    },
+    {
+      "id": "global",
+      "title": "Global",
+      "section": "Introduction to JavaScript"
+    },
+    {
+      "id": "prototypal-inheritance",
+      "title": "Prototypal Inheritance",
+      "section": "Introduction to JavaScript"
+    },
+    {
+      "id": "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps",
+      "title": "Find the detailed version of this roadmap along with other similar roadmaps",
+      "section": "Introduction to JavaScript"
+    },
+    {
+      "id": "all-about-variables",
+      "title": "All about Variables",
+      "section": "Phase 1 — Introduction to JavaScript"
+    },
+    {
+      "id": "string",
+      "title": "string",
+      "section": "All about Variables"
+    },
+    {
+      "id": "undefined",
+      "title": "undefined",
+      "section": "All about Variables"
+    },
+    {
+      "id": "data-types",
+      "title": "Data Types",
+      "section": "All about Variables"
+    },
+    {
+      "id": "number",
+      "title": "number",
+      "section": "Data Types"
+    },
+    {
+      "id": "bigint",
+      "title": "bigint",
+      "section": "Data Types"
+    },
+    {
+      "id": "boolean",
+      "title": "boolean",
+      "section": "Data Types"
+    },
+    {
+      "id": "null",
+      "title": "null",
+      "section": "Data Types"
+    },
+    {
+      "id": "symbol",
+      "title": "Symbol",
+      "section": "Data Types"
+    },
+    {
+      "id": "primitive-types",
+      "title": "Primitive Types",
+      "section": "Data Types"
+    },
+    {
+      "id": "type-conversion-vs-coercion",
+      "title": "Type Conversion vs Coercion",
+      "section": "Data Types"
+    },
+    {
+      "id": "type-casting",
+      "title": "Type Casting",
+      "section": "Data Types"
+    },
+    {
+      "id": "object",
+      "title": "Object",
+      "section": "Data Types"
+    },
+    {
+      "id": "built-in-objects",
+      "title": "Built-in Objects",
+      "section": "Data Types"
+    },
+    {
+      "id": "typeof-operator",
+      "title": "typeof operator",
+      "section": "Data Types"
+    },
+    {
+      "id": "json",
+      "title": "JSON",
+      "section": "Data Types"
+    },
+    {
+      "id": "map",
+      "title": "Map",
+      "section": "Data Types"
+    },
+    {
+      "id": "structured-data",
+      "title": "Structured Data",
+      "section": "Data Types"
+    },
+    {
+      "id": "weak-map",
+      "title": "Weak Map",
+      "section": "Data Types"
+    },
+    {
+      "id": "set",
+      "title": "Set",
+      "section": "Data Types"
+    },
+    {
+      "id": "keyed-collections",
+      "title": "Keyed Collections",
+      "section": "Data Types"
+    },
+    {
+      "id": "weak-set",
+      "title": "Weak Set",
+      "section": "Data Types"
+    },
+    {
+      "id": "implicit-type-casting",
+      "title": "Implicit Type Casting",
+      "section": "Type Casting"
+    },
+    {
+      "id": "explicit-type-casting",
+      "title": "Explicit Type Casting",
+      "section": "Type Casting"
+    },
+    {
+      "id": "loose-equality",
+      "title": "==",
+      "section": "Type Casting"
+    },
+    {
+      "id": "strict-equality",
+      "title": "===",
+      "section": "Type Casting"
+    },
+    {
+      "id": "object-is",
+      "title": "Object.is",
+      "section": "Type Casting"
+    },
+    {
+      "id": "value-comparison-operators",
+      "title": "Value Comparison Operators",
+      "section": "Type Casting"
+    },
+    {
+      "id": "typed-arrays",
+      "title": "Typed Arrays",
+      "section": "Type Casting"
+    },
+    {
+      "id": "indexed-collections",
+      "title": "Indexed Collections",
+      "section": "Type Casting"
+    },
+    {
+      "id": "arrays",
+      "title": "Arrays",
+      "section": "Type Casting"
+    },
+    {
+      "id": "for",
+      "title": "for",
+      "section": "Type Casting"
+    },
+    {
+      "id": "break-continue",
+      "title": "break / continue",
+      "section": "Type Casting"
+    },
+    {
+      "id": "data-structures",
+      "title": "Data Structures",
+      "section": "Type Casting"
+    },
+    {
+      "id": "equality-comparisons",
+      "title": "Equality Comparisons",
+      "section": "Data Structures"
+    },
+    {
+      "id": "equality-algorithms",
+      "title": "Equality Algorithms",
+      "section": "Equality Comparisons"
+    },
+    {
+      "id": "islooselyequal",
+      "title": "isLooselyEqual",
+      "section": "Equality Comparisons"
+    },
+    {
+      "id": "conditional-operators",
+      "title": "Conditional Operators",
+      "section": "Equality Comparisons"
+    },
+    {
+      "id": "isstrictlyequal",
+      "title": "isStrictlyEqual",
+      "section": "Equality Comparisons"
+    },
+    {
+      "id": "do-while",
+      "title": "do...while",
+      "section": "Equality Comparisons"
+    },
+    {
+      "id": "for-of-loop",
+      "title": "for...of loop",
+      "section": "Equality Comparisons"
+    },
+    {
+      "id": "while",
+      "title": "while",
+      "section": "Equality Comparisons"
+    },
+    {
+      "id": "for-in-loop",
+      "title": "for...in loop",
+      "section": "Equality Comparisons"
+    },
+    {
+      "id": "loops-and-iterations",
+      "title": "Loops and Iterations",
+      "section": "Equality Comparisons"
+    },
+    {
+      "id": "comma-operators",
+      "title": "Comma Operators",
+      "section": "Loops and Iterations"
+    },
+    {
+      "id": "samevaluezero",
+      "title": "SameValueZero",
+      "section": "Loops and Iterations"
+    },
+    {
+      "id": "unary-operators",
+      "title": "Unary Operators",
+      "section": "Loops and Iterations"
+    },
+    {
+      "id": "samevalue",
+      "title": "SameValue",
+      "section": "Loops and Iterations"
+    },
+    {
+      "id": "assignment-operators",
+      "title": "Assignment Operators",
+      "section": "Loops and Iterations"
+    },
+    {
+      "id": "comparison-operators",
+      "title": "Comparison Operators",
+      "section": "Loops and Iterations"
+    },
+    {
+      "id": "if-else",
+      "title": "if...else",
+      "section": "Loops and Iterations"
+    },
+    {
+      "id": "switch",
+      "title": "Switch",
+      "section": "Loops and Iterations"
+    },
+    {
+      "id": "conditional-statements",
+      "title": "Conditional Statements",
+      "section": "Loops and Iterations"
+    },
+    {
+      "id": "exceptional-handling",
+      "title": "Exceptional Handling",
+      "section": "Loops and Iterations"
+    },
+    {
+      "id": "expressions-operators",
+      "title": "Expressions & Operators",
+      "section": "Phase 2 — Loops and Iterations"
+    },
+    {
+      "id": "arithmetic-operators",
+      "title": "Arithmetic Operators",
+      "section": "Expressions & Operators"
+    },
+    {
+      "id": "bitwise-operators",
+      "title": "Bitwise Operators",
+      "section": "Expressions & Operators"
+    },
+    {
+      "id": "logical-operators",
+      "title": "Logical Operators",
+      "section": "Expressions & Operators"
+    },
+    {
+      "id": "bigint-operators",
+      "title": "BigInt Operators",
+      "section": "Expressions & Operators"
+    },
+    {
+      "id": "string-operators",
+      "title": "String Operators",
+      "section": "Expressions & Operators"
+    },
+    {
+      "id": "default-params",
+      "title": "Default Params",
+      "section": "Expressions & Operators"
+    },
+    {
+      "id": "rest",
+      "title": "Rest",
+      "section": "Expressions & Operators"
+    },
+    {
+      "id": "throw-statement",
+      "title": "throw statement",
+      "section": "Expressions & Operators"
+    },
+    {
+      "id": "try-catch-finally",
+      "title": "try/catch/finally",
+      "section": "Expressions & Operators"
+    },
+    {
+      "id": "function-parameters",
+      "title": "Function Parameters",
+      "section": "Expressions & Operators"
+    },
+    {
+      "id": "error-objects",
+      "title": "Error Objects",
+      "section": "Expressions & Operators"
+    },
+    {
+      "id": "control-flow",
+      "title": "Control Flow",
+      "section": "Phase 2 — Loops and Iterations"
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "section": "Phase 2 — Loops and Iterations"
+    },
+    {
+      "id": "in-a-method",
+      "title": "in a method",
+      "section": "Functions"
+    },
+    {
+      "id": "arrow-functions",
+      "title": "Arrow Functions",
+      "section": "Functions"
+    },
+    {
+      "id": "iifes",
+      "title": "IIFEs",
+      "section": "Functions"
+    },
+    {
+      "id": "recursion",
+      "title": "Recursion",
+      "section": "Functions"
+    },
+    {
+      "id": "arguments-object",
+      "title": "arguments object",
+      "section": "Functions"
+    },
+    {
+      "id": "lexical-scoping",
+      "title": "Lexical Scoping",
+      "section": "Functions"
+    },
+    {
+      "id": "scope-function-stack",
+      "title": "Scope & Function Stack",
+      "section": "Functions"
+    },
+    {
+      "id": "closures",
+      "title": "Closures",
+      "section": "Functions"
+    },
+    {
+      "id": "built-in-functions",
+      "title": "Built-in Functions",
+      "section": "Functions"
+    },
+    {
+      "id": "dom-apis",
+      "title": "DOM APIs",
+      "section": "Phase 2 — Loops and Iterations"
+    },
+    {
+      "id": "in-a-function",
+      "title": "in a function",
+      "section": "DOM APIs"
+    },
+    {
+      "id": "using-it-alone",
+      "title": "using it alone",
+      "section": "DOM APIs"
+    },
+    {
+      "id": "callback-hell",
+      "title": "Callback Hell",
+      "section": "DOM APIs"
+    },
+    {
+      "id": "event-loop",
+      "title": "Event Loop",
+      "section": "DOM APIs"
+    },
+    {
+      "id": "callbacks",
+      "title": "Callbacks",
+      "section": "DOM APIs"
+    },
+    {
+      "id": "strict-mode",
+      "title": "Strict Mode",
+      "section": "Phase 2 — Loops and Iterations"
+    },
+    {
+      "id": "in-event-handlers",
+      "title": "in event handlers",
+      "section": "Strict Mode"
+    },
+    {
+      "id": "function-borrowing",
+      "title": "Function Borrowing",
+      "section": "Strict Mode"
+    },
+    {
+      "id": "in-arrow-functions",
+      "title": "in arrow functions",
+      "section": "Strict Mode"
+    },
+    {
+      "id": "promises",
+      "title": "Promises",
+      "section": "Strict Mode"
+    },
+    {
+      "id": "settimeout",
+      "title": "setTimeout",
+      "section": "Strict Mode"
+    },
+    {
+      "id": "async-await",
+      "title": "async/await",
+      "section": "Strict Mode"
+    },
+    {
+      "id": "using-this-keyword",
+      "title": "Using (this) keyword",
+      "section": "Phase 3 — Using (this) keyword"
+    },
+    {
+      "id": "explicit-binding",
+      "title": "Explicit Binding",
+      "section": "Using (this) keyword"
+    },
+    {
+      "id": "commonjs",
+      "title": "CommonJS",
+      "section": "Using (this) keyword"
+    },
+    {
+      "id": "call",
+      "title": "call",
+      "section": "Using (this) keyword"
+    },
+    {
+      "id": "apply",
+      "title": "apply",
+      "section": "Using (this) keyword"
+    },
+    {
+      "id": "setinterval",
+      "title": "setInterval",
+      "section": "Using (this) keyword"
+    },
+    {
+      "id": "xmlhttprequest",
+      "title": "XMLHTTPRequest",
+      "section": "Using (this) keyword"
+    },
+    {
+      "id": "bind",
+      "title": "bind",
+      "section": "Using (this) keyword"
+    },
+    {
+      "id": "asynchronous-javascript",
+      "title": "Asynchronous JavaScript",
+      "section": "Using (this) keyword"
+    },
+    {
+      "id": "modules-in-javascript",
+      "title": "Modules in JavaScript",
+      "section": "Phase 3 — Using (this) keyword"
+    },
+    {
+      "id": "esm",
+      "title": "ESM",
+      "section": "Modules in JavaScript"
+    },
+    {
+      "id": "memory-lifecycle",
+      "title": "Memory Lifecycle",
+      "section": "Modules in JavaScript"
+    },
+    {
+      "id": "memory-management",
+      "title": "Memory Management",
+      "section": "Modules in JavaScript"
+    },
+    {
+      "id": "fetch",
+      "title": "Fetch",
+      "section": "Modules in JavaScript"
+    },
+    {
+      "id": "debugging-issues",
+      "title": "Debugging Issues",
+      "section": "Modules in JavaScript"
+    },
+    {
+      "id": "debugging-memory-leaks",
+      "title": "Debugging Memory Leaks",
+      "section": "Modules in JavaScript"
+    },
+    {
+      "id": "debugging-performance",
+      "title": "Debugging Performance",
+      "section": "Modules in JavaScript"
+    },
+    {
+      "id": "iterators-and-generators",
+      "title": "Iterators and Generators",
+      "section": "Phase 3 — Using (this) keyword"
+    },
+    {
+      "id": "classes",
+      "title": "Classes",
+      "section": "Phase 3 — Using (this) keyword"
+    },
+    {
+      "id": "working-with-apis",
+      "title": "Working with APIs",
+      "section": "Phase 3 — Using (this) keyword"
+    },
+    {
+      "id": "garbage-collection",
+      "title": "Garbage Collection",
+      "section": "Memory Management"
+    },
+    {
+      "id": "using-browser-devtools",
+      "title": "Using Browser DevTools",
+      "section": "Memory Management"
+    },
+    {
+      "id": "frontend",
+      "title": "Frontend",
+      "section": "Memory Management"
+    },
+    {
+      "id": "react",
+      "title": "React",
+      "section": "Memory Management"
+    },
+    {
+      "id": "typescript",
+      "title": "TypeScript",
+      "section": "Memory Management"
+    },
+    {
+      "id": "node-js",
+      "title": "Node.js",
+      "section": "Memory Management"
+    },
+    {
+      "id": "have-a-look-at-the-following-related-roadmaps",
+      "title": "Have a look at the following related roadmaps",
+      "section": "Using Browser DevTools"
+    }
+  ]
+}

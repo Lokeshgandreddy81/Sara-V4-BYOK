@@ -1,0 +1,681 @@
+{
+  "roadmapId": "skill-cloudflare",
+  "roadmapTitle": "Cloudflare",
+  "nodes": [
+    {
+      "id": "prerequisites",
+      "title": "Prerequisites",
+      "section": "Prerequisites & Core Development Skills"
+    },
+    {
+      "id": "javascript-fundamentals",
+      "title": "JavaScript Fundamentals",
+      "section": "Prerequisites"
+    },
+    {
+      "id": "basic-command-line-knowledge",
+      "title": "Basic Command-line Knowledge",
+      "section": "Prerequisites"
+    },
+    {
+      "id": "http-and-web-protocols",
+      "title": "HTTP and Web Protocols",
+      "section": "Prerequisites"
+    },
+    {
+      "id": "git-basics",
+      "title": "Git Basics",
+      "section": "Prerequisites"
+    },
+    {
+      "id": "core-development-skills",
+      "title": "Core Development Skills",
+      "section": "Prerequisites"
+    },
+    {
+      "id": "node-js-and-npm",
+      "title": "Node.js and NPM",
+      "section": "Prerequisites"
+    },
+    {
+      "id": "typescript-fundamentals",
+      "title": "TypeScript Fundamentals",
+      "section": "Prerequisites"
+    },
+    {
+      "id": "understand-serverless-architecture",
+      "title": "Understand Serverless Architecture",
+      "section": "Prerequisites"
+    },
+    {
+      "id": "workers-core-concepts",
+      "title": "Workers Core Concepts",
+      "section": "Cloudflare Workers & Tooling"
+    },
+    {
+      "id": "runtime-primitives",
+      "title": "Runtime Primitives",
+      "section": "Workers Core Concepts"
+    },
+    {
+      "id": "workers-runtime-environment",
+      "title": "Workers Runtime Environment",
+      "section": "Workers Core Concepts"
+    },
+    {
+      "id": "edge-computing-fundamentals",
+      "title": "Edge Computing Fundamentals",
+      "section": "Workers Core Concepts"
+    },
+    {
+      "id": "request-response-handling",
+      "title": "Request/Response Handling",
+      "section": "Workers Core Concepts"
+    },
+    {
+      "id": "fetch-api-and-runtime-apis",
+      "title": "Fetch API and Runtime APIs",
+      "section": "Workers Core Concepts"
+    },
+    {
+      "id": "workers-lifecycle",
+      "title": "Workers Lifecycle",
+      "section": "Workers Core Concepts"
+    },
+    {
+      "id": "service-bindings",
+      "title": "Service Bindings",
+      "section": "Workers Core Concepts"
+    },
+    {
+      "id": "execution-observability",
+      "title": "Execution & Observability",
+      "section": "Workers Core Concepts"
+    },
+    {
+      "id": "caching-strategies",
+      "title": "Caching Strategies",
+      "section": "Workers Core Concepts"
+    },
+    {
+      "id": "middleware-patterns",
+      "title": "Middleware Patterns",
+      "section": "Workers Core Concepts"
+    },
+    {
+      "id": "bindings",
+      "title": "Bindings",
+      "section": "Workers Core Concepts"
+    },
+    {
+      "id": "logging-and-monitoring",
+      "title": "Logging and Monitoring",
+      "section": "Workers Core Concepts"
+    },
+    {
+      "id": "frameworks-and-tools",
+      "title": "Frameworks and Tools",
+      "section": "Cloudflare Workers & Tooling"
+    },
+    {
+      "id": "api-routers",
+      "title": "API Routers",
+      "section": "Frameworks and Tools"
+    },
+    {
+      "id": "hono",
+      "title": "Hono",
+      "section": "Frameworks and Tools"
+    },
+    {
+      "id": "itty-router",
+      "title": "Itty Router",
+      "section": "Frameworks and Tools"
+    },
+    {
+      "id": "frontend-frameworks",
+      "title": "Frontend Frameworks",
+      "section": "Frameworks and Tools"
+    },
+    {
+      "id": "any-frontend-framework",
+      "title": "Any Frontend Framework",
+      "section": "Frameworks and Tools"
+    },
+    {
+      "id": "building-deploying",
+      "title": "Building / Deploying",
+      "section": "Frameworks and Tools"
+    },
+    {
+      "id": "wrangler",
+      "title": "Wrangler",
+      "section": "Frameworks and Tools"
+    },
+    {
+      "id": "miniflare",
+      "title": "Miniflare",
+      "section": "Frameworks and Tools"
+    },
+    {
+      "id": "devtools-integration",
+      "title": "DevTools Integration",
+      "section": "Frameworks and Tools"
+    },
+    {
+      "id": "ci-cd-pipelines",
+      "title": "CI/CD Pipelines",
+      "section": "Frameworks and Tools"
+    },
+    {
+      "id": "workers-kv",
+      "title": "Workers KV",
+      "section": "Edge Storage Solutions"
+    },
+    {
+      "id": "kv-operations",
+      "title": "KV Operations",
+      "section": "Workers KV"
+    },
+    {
+      "id": "key-value-operations",
+      "title": "Key-value Operations",
+      "section": "Workers KV"
+    },
+    {
+      "id": "metadata-handling",
+      "title": "Metadata Handling",
+      "section": "Workers KV"
+    },
+    {
+      "id": "bulk-operations",
+      "title": "Bulk Operations",
+      "section": "Workers KV"
+    },
+    {
+      "id": "caching-patterns",
+      "title": "Caching Patterns",
+      "section": "Workers KV"
+    },
+    {
+      "id": "storage-solutions",
+      "title": "Storage Solutions",
+      "section": "Workers KV"
+    },
+    {
+      "id": "global-read-replicas",
+      "title": "Global Read Replicas",
+      "section": "Workers KV"
+    },
+    {
+      "id": "eventual-consistency-model",
+      "title": "Eventual Consistency Model",
+      "section": "Workers KV"
+    },
+    {
+      "id": "high-throughput-read-caching",
+      "title": "High-throughput Read Caching",
+      "section": "Workers KV"
+    },
+    {
+      "id": "r2-storage",
+      "title": "R2 Storage",
+      "section": "Edge Storage Solutions"
+    },
+    {
+      "id": "cloudflare-r2-advantages",
+      "title": "Cloudflare R2 Advantages",
+      "section": "R2 Storage"
+    },
+    {
+      "id": "zero-egress-fees",
+      "title": "Zero Egress Fees",
+      "section": "R2 Storage"
+    },
+    {
+      "id": "s3-compatible-api",
+      "title": "S3-Compatible API",
+      "section": "R2 Storage"
+    },
+    {
+      "id": "presigned-urls",
+      "title": "Presigned URLs",
+      "section": "R2 Storage"
+    },
+    {
+      "id": "object-operations",
+      "title": "Object Operations",
+      "section": "R2 Storage"
+    },
+    {
+      "id": "object-storage",
+      "title": "Object Storage",
+      "section": "R2 Storage"
+    },
+    {
+      "id": "large-file-handling",
+      "title": "Large File Handling",
+      "section": "R2 Storage"
+    },
+    {
+      "id": "asset-management",
+      "title": "Asset Management",
+      "section": "R2 Storage"
+    },
+    {
+      "id": "bucket-operations",
+      "title": "Bucket Operations",
+      "section": "R2 Storage"
+    },
+    {
+      "id": "bucket-lifecycle",
+      "title": "Bucket Lifecycle",
+      "section": "R2 Storage"
+    },
+    {
+      "id": "d1",
+      "title": "D1",
+      "section": "Edge Storage Solutions"
+    },
+    {
+      "id": "serverless-sql-database",
+      "title": "Serverless SQL Database",
+      "section": "D1"
+    },
+    {
+      "id": "schema-management",
+      "title": "Schema Management",
+      "section": "D1"
+    },
+    {
+      "id": "migrations",
+      "title": "Migrations",
+      "section": "D1"
+    },
+    {
+      "id": "query-optimization",
+      "title": "Query Optimization",
+      "section": "D1"
+    },
+    {
+      "id": "frameworks-orms",
+      "title": "Frameworks & ORMs",
+      "section": "D1"
+    },
+    {
+      "id": "drizzle",
+      "title": "Drizzle",
+      "section": "D1"
+    },
+    {
+      "id": "prisma",
+      "title": "Prisma",
+      "section": "D1"
+    },
+    {
+      "id": "durable-execution",
+      "title": "Durable Execution",
+      "section": "Durable Execution & Coordination"
+    },
+    {
+      "id": "queues",
+      "title": "Queues",
+      "section": "Durable Execution"
+    },
+    {
+      "id": "message-processing",
+      "title": "Message Processing",
+      "section": "Durable Execution"
+    },
+    {
+      "id": "background-jobs",
+      "title": "Background Jobs",
+      "section": "Durable Execution"
+    },
+    {
+      "id": "rate-limiting",
+      "title": "Rate Limiting",
+      "section": "Durable Execution"
+    },
+    {
+      "id": "dead-letter-queues",
+      "title": "Dead Letter Queues",
+      "section": "Durable Execution"
+    },
+    {
+      "id": "workflow-orchestration",
+      "title": "Workflow Orchestration",
+      "section": "Durable Execution"
+    },
+    {
+      "id": "workflows",
+      "title": "Workflows",
+      "section": "Durable Execution"
+    },
+    {
+      "id": "durable-multi-step-execution",
+      "title": "Durable Multi-step Execution",
+      "section": "Durable Execution"
+    },
+    {
+      "id": "automatic-retries-sleeps",
+      "title": "Automatic Retries & Sleeps",
+      "section": "Durable Execution"
+    },
+    {
+      "id": "durable-objects",
+      "title": "Durable Objects",
+      "section": "Durable Execution & Coordination"
+    },
+    {
+      "id": "consistent-state",
+      "title": "Consistent State",
+      "section": "Durable Objects"
+    },
+    {
+      "id": "state-management",
+      "title": "State Management",
+      "section": "Durable Objects"
+    },
+    {
+      "id": "coordination",
+      "title": "Coordination",
+      "section": "Durable Objects"
+    },
+    {
+      "id": "transactions-realtime",
+      "title": "Transactions & Realtime",
+      "section": "Durable Objects"
+    },
+    {
+      "id": "persistence",
+      "title": "Persistence",
+      "section": "Durable Objects"
+    },
+    {
+      "id": "transactional-operations",
+      "title": "Transactional Operations",
+      "section": "Durable Objects"
+    },
+    {
+      "id": "websockets-realtime-hibernation",
+      "title": "WebSockets & Realtime Hibernation",
+      "section": "Durable Objects"
+    },
+    {
+      "id": "workers-ai",
+      "title": "Workers AI",
+      "section": "Advanced Features & AI"
+    },
+    {
+      "id": "workers-ai-models",
+      "title": "Workers AI Models",
+      "section": "Workers AI"
+    },
+    {
+      "id": "text-generation",
+      "title": "Text Generation",
+      "section": "Workers AI"
+    },
+    {
+      "id": "image-processing",
+      "title": "Image Processing",
+      "section": "Workers AI"
+    },
+    {
+      "id": "speech-recognition",
+      "title": "Speech Recognition",
+      "section": "Workers AI"
+    },
+    {
+      "id": "ai-model-integration",
+      "title": "AI Model Integration",
+      "section": "Workers AI"
+    },
+    {
+      "id": "vectorize",
+      "title": "Vectorize",
+      "section": "Workers AI"
+    },
+    {
+      "id": "vector-embeddings",
+      "title": "Vector Embeddings",
+      "section": "Workers AI"
+    },
+    {
+      "id": "similarity-search",
+      "title": "Similarity Search",
+      "section": "Workers AI"
+    },
+    {
+      "id": "ai-powered-search",
+      "title": "AI-powered Search",
+      "section": "Workers AI"
+    },
+    {
+      "id": "media-and-realtime",
+      "title": "Media and Realtime",
+      "section": "Advanced Features & AI"
+    },
+    {
+      "id": "stream",
+      "title": "Stream",
+      "section": "Media and Realtime"
+    },
+    {
+      "id": "video-delivery",
+      "title": "Video Delivery",
+      "section": "Media and Realtime"
+    },
+    {
+      "id": "live-streaming",
+      "title": "Live streaming",
+      "section": "Media and Realtime"
+    },
+    {
+      "id": "video-processing",
+      "title": "Video Processing",
+      "section": "Media and Realtime"
+    },
+    {
+      "id": "images",
+      "title": "Images",
+      "section": "Media and Realtime"
+    },
+    {
+      "id": "image-optimization",
+      "title": "Image Optimization",
+      "section": "Media and Realtime"
+    },
+    {
+      "id": "dynamic-resizing",
+      "title": "Dynamic Resizing",
+      "section": "Media and Realtime"
+    },
+    {
+      "id": "connectivity",
+      "title": "Connectivity",
+      "section": "Media and Realtime"
+    },
+    {
+      "id": "calls-webrtc",
+      "title": "Calls (WebRTC)",
+      "section": "Media and Realtime"
+    },
+    {
+      "id": "tunnels-cloudflare-tunnel",
+      "title": "Tunnels (Cloudflare Tunnel)",
+      "section": "Media and Realtime"
+    },
+    {
+      "id": "email-workers",
+      "title": "Email Workers",
+      "section": "Media and Realtime"
+    },
+    {
+      "id": "routing",
+      "title": "Routing",
+      "section": "Media and Realtime"
+    },
+    {
+      "id": "processing",
+      "title": "Processing",
+      "section": "Media and Realtime"
+    },
+    {
+      "id": "filtering",
+      "title": "Filtering",
+      "section": "Media and Realtime"
+    },
+    {
+      "id": "platform-services",
+      "title": "Platform Services",
+      "section": "Media and Realtime"
+    },
+    {
+      "id": "ai-gateway",
+      "title": "AI Gateway",
+      "section": "Media and Realtime"
+    },
+    {
+      "id": "browser-rendering",
+      "title": "Browser Rendering",
+      "section": "Media and Realtime"
+    },
+    {
+      "id": "security-performance",
+      "title": "Security & Performance",
+      "section": "Security, Performance & Integration"
+    },
+    {
+      "id": "security-architecture",
+      "title": "Security Architecture",
+      "section": "Security & Performance"
+    },
+    {
+      "id": "workers-security-model",
+      "title": "Workers Security Model",
+      "section": "Security & Performance"
+    },
+    {
+      "id": "isolates-architecture",
+      "title": "Isolates Architecture",
+      "section": "Security & Performance"
+    },
+    {
+      "id": "web-security-headers",
+      "title": "Web Security Headers",
+      "section": "Security & Performance"
+    },
+    {
+      "id": "edge-ssl-tls",
+      "title": "Edge SSL/TLS",
+      "section": "Security & Performance"
+    },
+    {
+      "id": "bot-management",
+      "title": "Bot Management",
+      "section": "Security & Performance"
+    },
+    {
+      "id": "performance-optimization",
+      "title": "Performance & Optimization",
+      "section": "Security & Performance"
+    },
+    {
+      "id": "cache-api",
+      "title": "Cache API",
+      "section": "Security & Performance"
+    },
+    {
+      "id": "html-rewriting",
+      "title": "HTML Rewriting",
+      "section": "Security & Performance"
+    },
+    {
+      "id": "tiered-caching-purging",
+      "title": "Tiered Caching & Purging",
+      "section": "Security & Performance"
+    },
+    {
+      "id": "integration-workflows",
+      "title": "Integration & Workflows",
+      "section": "Security, Performance & Integration"
+    },
+    {
+      "id": "application-integration",
+      "title": "Application Integration",
+      "section": "Integration & Workflows"
+    },
+    {
+      "id": "pages-functions",
+      "title": "Pages Functions",
+      "section": "Integration & Workflows"
+    },
+    {
+      "id": "inter-worker-communication",
+      "title": "Inter Worker Communication",
+      "section": "Integration & Workflows"
+    },
+    {
+      "id": "external-api-integration",
+      "title": "External API Integration",
+      "section": "Integration & Workflows"
+    },
+    {
+      "id": "event-driven-patterns",
+      "title": "Event-driven Patterns",
+      "section": "Integration & Workflows"
+    },
+    {
+      "id": "webhook-handling",
+      "title": "Webhook Handling",
+      "section": "Integration & Workflows"
+    },
+    {
+      "id": "event-driven-architectures",
+      "title": "Event-driven Architectures",
+      "section": "Integration & Workflows"
+    },
+    {
+      "id": "scheduled-cron-triggers",
+      "title": "Scheduled Cron Triggers",
+      "section": "Integration & Workflows"
+    },
+    {
+      "id": "development-tools",
+      "title": "Development Tools",
+      "section": "Security, Performance & Integration"
+    },
+    {
+      "id": "cli-local-emulation",
+      "title": "CLI & Local Emulation",
+      "section": "Development Tools"
+    },
+    {
+      "id": "devtools",
+      "title": "DevTools",
+      "section": "Development Tools"
+    },
+    {
+      "id": "observability-testing",
+      "title": "Observability & Testing",
+      "section": "Development Tools"
+    },
+    {
+      "id": "testing-frameworks",
+      "title": "Testing Frameworks",
+      "section": "Development Tools"
+    },
+    {
+      "id": "monitoring-tools",
+      "title": "Monitoring Tools",
+      "section": "Development Tools"
+    },
+    {
+      "id": "debugging-techniques",
+      "title": "Debugging Techniques",
+      "section": "Development Tools"
+    }
+  ]
+}

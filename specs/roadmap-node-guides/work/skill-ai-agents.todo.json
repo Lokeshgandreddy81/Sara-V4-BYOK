@@ -1,0 +1,656 @@
+{
+  "roadmapId": "skill-ai-agents",
+  "roadmapTitle": "AI Agents",
+  "nodes": [
+    {
+      "id": "pre-requisites",
+      "title": "Pre-requisites",
+      "section": "Prerequisites & LLM Fundamentals"
+    },
+    {
+      "id": "engineering-primitives",
+      "title": "Engineering Primitives",
+      "section": "Pre-requisites"
+    },
+    {
+      "id": "basic-backend-development",
+      "title": "Basic Backend Development",
+      "section": "Pre-requisites"
+    },
+    {
+      "id": "git-and-terminal-usage",
+      "title": "Git and Terminal Usage",
+      "section": "Pre-requisites"
+    },
+    {
+      "id": "rest-api-knowledge",
+      "title": "REST API Knowledge",
+      "section": "Pre-requisites"
+    },
+    {
+      "id": "model-families-and-licenses",
+      "title": "Model Families and Licenses",
+      "section": "Pre-requisites"
+    },
+    {
+      "id": "open-weight-models",
+      "title": "Open Weight Models",
+      "section": "Pre-requisites"
+    },
+    {
+      "id": "closed-weight-models",
+      "title": "Closed Weight Models",
+      "section": "Pre-requisites"
+    },
+    {
+      "id": "llm-fundamentals",
+      "title": "LLM Fundamentals",
+      "section": "Prerequisites & LLM Fundamentals"
+    },
+    {
+      "id": "understand-the-basics",
+      "title": "Understand the Basics",
+      "section": "LLM Fundamentals"
+    },
+    {
+      "id": "streamed-vs-unstreamed-responses",
+      "title": "Streamed vs Unstreamed Responses",
+      "section": "LLM Fundamentals"
+    },
+    {
+      "id": "reasoning-vs-standard-models",
+      "title": "Reasoning vs Standard Models",
+      "section": "LLM Fundamentals"
+    },
+    {
+      "id": "fine-tuning-vs-prompt-engineering",
+      "title": "Fine-tuning vs Prompt Engineering",
+      "section": "LLM Fundamentals"
+    },
+    {
+      "id": "embeddings-and-vector-search",
+      "title": "Embeddings and Vector Search",
+      "section": "LLM Fundamentals"
+    },
+    {
+      "id": "understand-the-basics-of-rag",
+      "title": "Understand the Basics of RAG",
+      "section": "LLM Fundamentals"
+    },
+    {
+      "id": "pricing-of-common-models",
+      "title": "Pricing of Common Models",
+      "section": "LLM Fundamentals"
+    },
+    {
+      "id": "model-mechanics-generation-controls",
+      "title": "Model Mechanics & Generation Controls",
+      "section": "LLM Fundamentals"
+    },
+    {
+      "id": "tokenization",
+      "title": "Tokenization",
+      "section": "LLM Fundamentals"
+    },
+    {
+      "id": "context-windows",
+      "title": "Context Windows",
+      "section": "LLM Fundamentals"
+    },
+    {
+      "id": "temperature",
+      "title": "Temperature",
+      "section": "LLM Fundamentals"
+    },
+    {
+      "id": "top-p",
+      "title": "Top-p",
+      "section": "LLM Fundamentals"
+    },
+    {
+      "id": "frequency-penalty",
+      "title": "Frequency Penalty",
+      "section": "LLM Fundamentals"
+    },
+    {
+      "id": "presence-penalty",
+      "title": "Presence Penalty",
+      "section": "LLM Fundamentals"
+    },
+    {
+      "id": "stopping-criteria",
+      "title": "Stopping Criteria",
+      "section": "LLM Fundamentals"
+    },
+    {
+      "id": "max-length",
+      "title": "Max Length",
+      "section": "LLM Fundamentals"
+    },
+    {
+      "id": "ai-agents-101",
+      "title": "AI Agents 101",
+      "section": "Agent Anatomy & The Core Loop"
+    },
+    {
+      "id": "example-usecases",
+      "title": "Example Usecases",
+      "section": "AI Agents 101"
+    },
+    {
+      "id": "personal-assistant",
+      "title": "Personal assistant",
+      "section": "AI Agents 101"
+    },
+    {
+      "id": "code-generation",
+      "title": "Code generation",
+      "section": "AI Agents 101"
+    },
+    {
+      "id": "data-analysis",
+      "title": "Data analysis",
+      "section": "AI Agents 101"
+    },
+    {
+      "id": "web-scraping-crawling",
+      "title": "Web Scraping / Crawling",
+      "section": "AI Agents 101"
+    },
+    {
+      "id": "npc-game-ai",
+      "title": "NPC / Game AI",
+      "section": "AI Agents 101"
+    },
+    {
+      "id": "agent-loop",
+      "title": "Agent Loop",
+      "section": "AI Agents 101"
+    },
+    {
+      "id": "perception-user-input",
+      "title": "Perception / User Input",
+      "section": "AI Agents 101"
+    },
+    {
+      "id": "reason-and-plan",
+      "title": "Reason and Plan",
+      "section": "AI Agents 101"
+    },
+    {
+      "id": "acting-tool-invocation",
+      "title": "Acting / Tool Invocation",
+      "section": "AI Agents 101"
+    },
+    {
+      "id": "observation-reflection",
+      "title": "Observation & Reflection",
+      "section": "AI Agents 101"
+    },
+    {
+      "id": "prompt-engineering",
+      "title": "Prompt Engineering",
+      "section": "Agent Anatomy & The Core Loop"
+    },
+    {
+      "id": "writing-good-prompts",
+      "title": "Writing Good Prompts",
+      "section": "Prompt Engineering"
+    },
+    {
+      "id": "be-specific-in-what-you-want",
+      "title": "Be specific in what you want",
+      "section": "Prompt Engineering"
+    },
+    {
+      "id": "provide-additional-context",
+      "title": "Provide additional context",
+      "section": "Prompt Engineering"
+    },
+    {
+      "id": "use-relevant-technical-terms",
+      "title": "Use relevant technical terms",
+      "section": "Prompt Engineering"
+    },
+    {
+      "id": "use-examples-in-your-prompt",
+      "title": "Use Examples in your Prompt",
+      "section": "Prompt Engineering"
+    },
+    {
+      "id": "specify-length-format-etc",
+      "title": "Specify Length, format etc",
+      "section": "Prompt Engineering"
+    },
+    {
+      "id": "iterate-and-test-your-prompts",
+      "title": "Iterate and Test your Prompts",
+      "section": "Prompt Engineering"
+    },
+    {
+      "id": "prompting-techniques",
+      "title": "Prompting Techniques",
+      "section": "Prompt Engineering"
+    },
+    {
+      "id": "chain-of-thought-cot",
+      "title": "Chain of Thought (CoT)",
+      "section": "Prompt Engineering"
+    },
+    {
+      "id": "tree-of-thought",
+      "title": "Tree-of-Thought",
+      "section": "Prompt Engineering"
+    },
+    {
+      "id": "tools-actions",
+      "title": "Tools / Actions",
+      "section": "Tools, Actions & MCP"
+    },
+    {
+      "id": "tool-definition",
+      "title": "Tool Definition",
+      "section": "Tools / Actions"
+    },
+    {
+      "id": "name-and-description",
+      "title": "Name and Description",
+      "section": "Tools / Actions"
+    },
+    {
+      "id": "input-output-schema",
+      "title": "Input / Output Schema",
+      "section": "Tools / Actions"
+    },
+    {
+      "id": "error-handling",
+      "title": "Error Handling",
+      "section": "Tools / Actions"
+    },
+    {
+      "id": "usage-examples",
+      "title": "Usage Examples",
+      "section": "Tools / Actions"
+    },
+    {
+      "id": "examples-of-tools",
+      "title": "Examples of Tools",
+      "section": "Tools / Actions"
+    },
+    {
+      "id": "web-search",
+      "title": "Web Search",
+      "section": "Tools / Actions"
+    },
+    {
+      "id": "code-execution-repl",
+      "title": "Code Execution / REPL",
+      "section": "Tools / Actions"
+    },
+    {
+      "id": "database-queries",
+      "title": "Database Queries",
+      "section": "Tools / Actions"
+    },
+    {
+      "id": "api-requests",
+      "title": "API Requests",
+      "section": "Tools / Actions"
+    },
+    {
+      "id": "email-slack-sms",
+      "title": "Email / Slack / SMS",
+      "section": "Tools / Actions"
+    },
+    {
+      "id": "file-system-access",
+      "title": "File System Access",
+      "section": "Tools / Actions"
+    },
+    {
+      "id": "model-context-protocol-mcp",
+      "title": "Model Context Protocol (MCP)",
+      "section": "Tools, Actions & MCP"
+    },
+    {
+      "id": "core-components",
+      "title": "Core Components",
+      "section": "Model Context Protocol (MCP)"
+    },
+    {
+      "id": "mcp-hosts",
+      "title": "MCP Hosts",
+      "section": "Model Context Protocol (MCP)"
+    },
+    {
+      "id": "mcp-client",
+      "title": "MCP Client",
+      "section": "Model Context Protocol (MCP)"
+    },
+    {
+      "id": "mcp-servers",
+      "title": "MCP Servers",
+      "section": "Model Context Protocol (MCP)"
+    },
+    {
+      "id": "deployment-modes",
+      "title": "Deployment Modes",
+      "section": "Model Context Protocol (MCP)"
+    },
+    {
+      "id": "local-desktop",
+      "title": "Local Desktop",
+      "section": "Model Context Protocol (MCP)"
+    },
+    {
+      "id": "remote-cloud",
+      "title": "Remote / Cloud",
+      "section": "Model Context Protocol (MCP)"
+    },
+    {
+      "id": "agent-memory",
+      "title": "Agent Memory",
+      "section": "Agent Memory"
+    },
+    {
+      "id": "memory-types",
+      "title": "Memory Types",
+      "section": "Agent Memory"
+    },
+    {
+      "id": "short-term-memory",
+      "title": "Short Term Memory",
+      "section": "Agent Memory"
+    },
+    {
+      "id": "long-term-memory",
+      "title": "Long Term Memory",
+      "section": "Agent Memory"
+    },
+    {
+      "id": "episodic-vs-semantic-memory",
+      "title": "Episodic vs Semantic Memory",
+      "section": "Agent Memory"
+    },
+    {
+      "id": "maintaining-memory",
+      "title": "Maintaining Memory",
+      "section": "Agent Memory"
+    },
+    {
+      "id": "within-prompt",
+      "title": "Within Prompt",
+      "section": "Agent Memory"
+    },
+    {
+      "id": "rag-and-vector-databases",
+      "title": "RAG and Vector Databases",
+      "section": "Agent Memory"
+    },
+    {
+      "id": "user-profile-storage",
+      "title": "User Profile Storage",
+      "section": "Agent Memory"
+    },
+    {
+      "id": "summarization-compression",
+      "title": "Summarization / Compression",
+      "section": "Agent Memory"
+    },
+    {
+      "id": "forgetting-aging-strategies",
+      "title": "Forgetting / Aging Strategies",
+      "section": "Agent Memory"
+    },
+    {
+      "id": "common-architectures",
+      "title": "Common Architectures",
+      "section": "Agent Architectures"
+    },
+    {
+      "id": "single-agent-patterns",
+      "title": "Single Agent Patterns",
+      "section": "Common Architectures"
+    },
+    {
+      "id": "react-reason-act",
+      "title": "ReAct (Reason + Act)",
+      "section": "Common Architectures"
+    },
+    {
+      "id": "rag-agent",
+      "title": "RAG Agent",
+      "section": "Common Architectures"
+    },
+    {
+      "id": "planner-executor",
+      "title": "Planner Executor",
+      "section": "Common Architectures"
+    },
+    {
+      "id": "dag-agents",
+      "title": "DAG Agents",
+      "section": "Common Architectures"
+    },
+    {
+      "id": "multi-agent-reflection",
+      "title": "Multi-Agent & Reflection",
+      "section": "Common Architectures"
+    },
+    {
+      "id": "multi-agents",
+      "title": "Multi-Agents",
+      "section": "Common Architectures"
+    },
+    {
+      "id": "self-critique-agents",
+      "title": "Self-critique Agents",
+      "section": "Common Architectures"
+    },
+    {
+      "id": "building-agents",
+      "title": "Building Agents",
+      "section": "Building Agents"
+    },
+    {
+      "id": "manual-from-scratch",
+      "title": "Manual (from scratch)",
+      "section": "Building Agents"
+    },
+    {
+      "id": "direct-llm-api-calls",
+      "title": "Direct LLM API calls",
+      "section": "Building Agents"
+    },
+    {
+      "id": "implementing-the-agent-loop",
+      "title": "Implementing the agent loop",
+      "section": "Building Agents"
+    },
+    {
+      "id": "parsing-model-output",
+      "title": "Parsing model output",
+      "section": "Building Agents"
+    },
+    {
+      "id": "error-rate-limit-handling",
+      "title": "Error & Rate-limit handling",
+      "section": "Building Agents"
+    },
+    {
+      "id": "llm-native-function-calling",
+      "title": "LLM Native Function Calling",
+      "section": "Building Agents"
+    },
+    {
+      "id": "openai-functions-calling",
+      "title": "OpenAI Functions Calling",
+      "section": "Building Agents"
+    },
+    {
+      "id": "openai-assistant-api",
+      "title": "OpenAI Assistant API",
+      "section": "Building Agents"
+    },
+    {
+      "id": "anthropic-tool-use",
+      "title": "Anthropic Tool Use",
+      "section": "Building Agents"
+    },
+    {
+      "id": "gemini-function-calling",
+      "title": "Gemini Function Calling",
+      "section": "Building Agents"
+    },
+    {
+      "id": "building-using-frameworks",
+      "title": "Building Using Frameworks",
+      "section": "Building Agents"
+    },
+    {
+      "id": "langchain",
+      "title": "LangChain",
+      "section": "Building Agents"
+    },
+    {
+      "id": "langgraph",
+      "title": "LangGraph",
+      "section": "Building Agents"
+    },
+    {
+      "id": "llamaindex",
+      "title": "LlamaIndex",
+      "section": "Building Agents"
+    },
+    {
+      "id": "crewai",
+      "title": "CrewAI",
+      "section": "Building Agents"
+    },
+    {
+      "id": "autogen",
+      "title": "AutoGen",
+      "section": "Building Agents"
+    },
+    {
+      "id": "haystack",
+      "title": "Haystack",
+      "section": "Building Agents"
+    },
+    {
+      "id": "smol-depot",
+      "title": "Smol Depot",
+      "section": "Building Agents"
+    },
+    {
+      "id": "agno",
+      "title": "Agno",
+      "section": "Building Agents"
+    },
+    {
+      "id": "evaluation-and-testing",
+      "title": "Evaluation and Testing",
+      "section": "Evaluation, Observability & Security"
+    },
+    {
+      "id": "metrics-to-track",
+      "title": "Metrics to Track",
+      "section": "Evaluation and Testing"
+    },
+    {
+      "id": "unit-testing-for-individual-tools",
+      "title": "Unit Testing for Individual Tools",
+      "section": "Evaluation and Testing"
+    },
+    {
+      "id": "integration-testing-for-flows",
+      "title": "Integration Testing for Flows",
+      "section": "Evaluation and Testing"
+    },
+    {
+      "id": "human-in-the-loop-evaluation",
+      "title": "Human in the Loop Evaluation",
+      "section": "Evaluation and Testing"
+    },
+    {
+      "id": "deepeval",
+      "title": "DeepEval",
+      "section": "Evaluation and Testing"
+    },
+    {
+      "id": "ragas",
+      "title": "Ragas",
+      "section": "Evaluation and Testing"
+    },
+    {
+      "id": "observability-tools",
+      "title": "Observability Tools",
+      "section": "Evaluation and Testing"
+    },
+    {
+      "id": "structured-logging-tracing",
+      "title": "Structured logging & tracing",
+      "section": "Evaluation and Testing"
+    },
+    {
+      "id": "langsmith",
+      "title": "LangSmith",
+      "section": "Evaluation and Testing"
+    },
+    {
+      "id": "langfuse",
+      "title": "LangFuse",
+      "section": "Evaluation and Testing"
+    },
+    {
+      "id": "helicone",
+      "title": "Helicone",
+      "section": "Evaluation and Testing"
+    },
+    {
+      "id": "openllmetry",
+      "title": "openllmetry",
+      "section": "Evaluation and Testing"
+    },
+    {
+      "id": "security-ethics",
+      "title": "Security & Ethics",
+      "section": "Evaluation, Observability & Security"
+    },
+    {
+      "id": "defensive-guardrails",
+      "title": "Defensive Guardrails",
+      "section": "Security & Ethics"
+    },
+    {
+      "id": "prompt-injection-jailbreaks",
+      "title": "Prompt Injection / Jailbreaks",
+      "section": "Security & Ethics"
+    },
+    {
+      "id": "tool-sandboxing-permissioning",
+      "title": "Tool sandboxing / Permissioning",
+      "section": "Security & Ethics"
+    },
+    {
+      "id": "data-privacy-pii-redaction",
+      "title": "Data Privacy + PII Redaction",
+      "section": "Security & Ethics"
+    },
+    {
+      "id": "ethics-safety",
+      "title": "Ethics & Safety",
+      "section": "Security & Ethics"
+    },
+    {
+      "id": "bias-toxicity-guardrails",
+      "title": "Bias & Toxicity Guardrails",
+      "section": "Security & Ethics"
+    },
+    {
+      "id": "safety-red-team-testing",
+      "title": "Safety + Red Team Testing",
+      "section": "Security & Ethics"
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+{
+  "ownership-rules": {
+    "description": "This section covers the three ownership rules, how moves differ from copies, and how Drop ties deallocation to scope. Those rules are exactly what the borrow checker verifies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — What Is Ownership?",
+        "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Ownership",
+        "url": "https://doc.rust-lang.org/nomicon/ownership.html"
+      }
+    ]
+  },
+  "the-3-ownership-rules": {
+    "description": "Rust's model rests on three rules: each value has one owner, there is only one owner at a time, and the value is dropped when that owner leaves scope. Together they rule out double free and use-after-free without a garbage collector.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — What Is Ownership?",
+        "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Ownership",
+        "url": "https://doc.rust-lang.org/nomicon/ownership.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Destructors",
+        "url": "https://doc.rust-lang.org/reference/destructors.html"
+      }
+    ]
+  },
+  "rule-1-each-value-has-an-owner": {
+    "description": "Every value is owned by a variable, and ownership can be transferred by assignment, by passing the value to a function, or by returning it. The compiler tracks that owner; references are temporary borrows that must end before the owner is dropped.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — What Is Ownership?",
+        "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Ownership",
+        "url": "https://doc.rust-lang.org/nomicon/ownership.html"
+      }
+    ]
+  },
+  "rule-2-there-can-only-be-one-owner-at-a-time": {
+    "description": "Assigning a non-Copy value to another variable moves it, after which the original binding is unusable and the compiler reports use of moved value. This is what stops two owners from dropping the same heap buffer, and clone() is the explicit way to duplicate instead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — What Is Ownership?",
+        "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Move semantics",
+        "url": "https://doc.rust-lang.org/rust-by-example/scope/move.html"
+      }
+    ]
+  },
+  "rule-3-when-owner-goes-out-of-scope-value-is-dropped": {
+    "description": "When the owner leaves scope the compiler inserts a drop call, so the destructor frees heap memory, closes files and releases locks. Locals drop in reverse declaration order, while struct fields drop in the order they are declared.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Reference — Destructors",
+        "url": "https://doc.rust-lang.org/reference/destructors.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Trait Drop",
+        "url": "https://doc.rust-lang.org/std/ops/trait.Drop.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Resource acquisition is initialization",
+        "url": "https://en.wikipedia.org/wiki/RAII"
+      }
+    ]
+  },
+  "memory-semantics": {
+    "description": "Ordinary Rust values live inline where they are declared; Box, Vec and String keep a pointer, length and capacity inline and put the payload on the heap. Moving such a value copies only that small header, never the heap buffer, which is why moves are cheap.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — What Is Ownership?",
+        "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Ownership",
+        "url": "https://doc.rust-lang.org/nomicon/ownership.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Type Layout",
+        "url": "https://doc.rust-lang.org/reference/type-layout.html"
+      }
+    ]
+  },
+  "stack-vs-heap-allocation": {
+    "description": "The stack is a contiguous region with push and pop allocation and holds fixed-size locals; the heap is a general allocator for values whose size is unknown or that must outlive the frame. Box<T> moves a value to the heap while keeping a fixed-size pointer inline.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Stack-based memory allocation",
+        "url": "https://en.wikipedia.org/wiki/Stack-based_memory_allocation"
+      },
+      {
+        "kind": "docs",
+        "title": "Book — Using Box<T> to Point to Data on the Heap",
+        "url": "https://doc.rust-lang.org/book/ch15-01-box.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Box",
+        "url": "https://doc.rust-lang.org/std/boxed/struct.Box.html"
+      }
+    ]
+  },
+  "move-semantics-ownership-transfer": {
+    "description": "Passing a String to a function moves ownership, so the caller cannot use it afterwards and the callee becomes responsible for dropping it. Returning the value or accepting a &str reference are the two ways to keep using it without an extra clone.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Ownership and moves",
+        "url": "https://doc.rust-lang.org/rust-by-example/scope/move.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — What Is Ownership?",
+        "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+      }
+    ]
+  },
+  "copy-trait-deep-copy-for-primitives": {
+    "description": "Types implementing Copy are duplicated bit for bit on assignment instead of moved, which is why integers, bools, chars and tuples of Copy types stay usable after being passed by value. A type cannot be both Copy and Drop, since its destructor would then run twice.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Trait Copy",
+        "url": "https://doc.rust-lang.org/std/marker/trait.Copy.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Book — Derivable Traits",
+        "url": "https://doc.rust-lang.org/book/appendix-03-derivable-traits.html"
+      }
+    ]
+  },
+  "clone-trait-explicit-deep-clone": {
+    "description": "Clone exposes an explicit clone() method, so duplicating an allocation is visible at the call site instead of hidden behind an assignment. #[derive(Clone)] clones each field with its own clone, which for a Vec<String> means a fresh buffer and fresh strings.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Trait Clone",
+        "url": "https://doc.rust-lang.org/std/clone/trait.Clone.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Book — Derivable Traits",
+        "url": "https://doc.rust-lang.org/book/appendix-03-derivable-traits.html"
+      }
+    ]
+  },
+  "drop-trait-raii-resource-cleanup": {
+    "description": "Implementing Drop runs cleanup when a value leaves scope, which is how File closes a descriptor and MutexGuard releases a lock even on early return or panic. You cannot call drop and keep using the value, and any type with Drop is excluded from Copy.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Trait Drop",
+        "url": "https://doc.rust-lang.org/std/ops/trait.Drop.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Destructors",
+        "url": "https://doc.rust-lang.org/reference/destructors.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Resource acquisition is initialization",
+        "url": "https://en.wikipedia.org/wiki/RAII"
+      }
+    ]
+  },
+  "borrowing-references": {
+    "description": "References let code use a value without taking ownership. This section covers shared and mutable references, the aliasing rule the borrow checker enforces, and the slice types built on top of references.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — References and Borrowing",
+        "url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Splitting Borrows",
+        "url": "https://doc.rust-lang.org/nomicon/borrow-splitting.html"
+      }
+    ]
+  },
+  "the-borrow-checker": {
+    "description": "The borrow checker tracks how long every borrow lives and rejects code where a reference could outlive its owner or overlap with a conflicting borrow. Its errors name both borrow sites, and shortening the first borrow is usually simpler than adding clones.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — References and Borrowing",
+        "url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Splitting Borrows",
+        "url": "https://doc.rust-lang.org/nomicon/borrow-splitting.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Glossary",
+        "url": "https://doc.rust-lang.org/reference/glossary.html"
+      }
+    ]
+  },
+  "immutable-references-t": {
+    "description": "&T creates a shared borrow that allows reading but not mutation, and any number of them may exist at the same time. A shared reference is Copy, so it can be passed around freely, and it cannot coexist with a &mut T to the same value.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — References and Borrowing",
+        "url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Borrowing",
+        "url": "https://doc.rust-lang.org/rust-by-example/scope/borrow.html"
+      }
+    ]
+  },
+  "mutable-references-mut-t": {
+    "description": "&mut T grants exclusive read-write access, and only one may exist for a given value at a time. It is not Copy, so it moves when passed on, and it reborrows implicitly when forwarded to a function that takes a shorter-lived mutable reference.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — References and Borrowing",
+        "url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Borrowing",
+        "url": "https://doc.rust-lang.org/rust-by-example/scope/borrow.html"
+      }
+    ]
+  },
+  "aliasing-xor-mutability-rule": {
+    "description": "At any moment a value may have either many shared references or exactly one mutable reference, never both. That single rule is what lets the compiler assume no data races and no iterator invalidation, and it explains most borrow-checker errors you will hit.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Aliasing",
+        "url": "https://doc.rust-lang.org/nomicon/aliasing.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — References and Borrowing",
+        "url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+      }
+    ]
+  },
+  "dangling-reference-prevention": {
+    "description": "The compiler refuses to return a reference to a local variable, because that variable is dropped when the function ends and the reference would dangle. Returning an owned value, a 'static string, or a caller-provided reference are the usual fixes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — References and Borrowing",
+        "url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Dangling pointer",
+        "url": "https://en.wikipedia.org/wiki/Dangling_pointer"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Lifetimes",
+        "url": "https://doc.rust-lang.org/nomicon/lifetimes.html"
+      }
+    ]
+  },
+  "slice-types": {
+    "description": "A slice is an unsized view into a contiguous sequence, represented at run time as a pointer plus a length, so &[T] and &str are two words wide. Slices index, iterate and pattern match without copying, and &v[..] or &arr[1..3] produce one.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Primitive slice",
+        "url": "https://doc.rust-lang.org/std/primitive.slice.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — The Slice Type",
+        "url": "https://doc.rust-lang.org/book/ch04-03-slices.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Exotic Sizes",
+        "url": "https://doc.rust-lang.org/nomicon/exotic-sizes.html"
+      }
+    ]
+  },
+  "string-slices-str-vs-string": {
+    "description": "String is an owned, growable, heap-allocated UTF-8 buffer, while &str is a borrowed view into UTF-8 bytes owned by something else. Take &str in function parameters so both String and literals work, and return String only when the callee must allocate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Primitive str",
+        "url": "https://doc.rust-lang.org/std/primitive.str.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — String",
+        "url": "https://doc.rust-lang.org/std/string/struct.String.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — The Slice Type",
+        "url": "https://doc.rust-lang.org/book/ch04-03-slices.html"
+      }
+    ]
+  },
+  "array-vector-slices-t": {
+    "description": "Indexing a Vec or array with a range yields a slice, so &v[2..5] borrows three elements without allocating. Slicing panics on an out-of-bounds or non-char-boundary index, while v.get(2..5) returns Option<&[T]> for the fallible case.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Primitive slice",
+        "url": "https://doc.rust-lang.org/std/primitive.slice.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Vec",
+        "url": "https://doc.rust-lang.org/std/vec/struct.Vec.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — The Slice Type",
+        "url": "https://doc.rust-lang.org/book/ch04-03-slices.html"
+      }
+    ]
+  },
+  "fat-pointers-pointer-length": {
+    "description": "A reference to a slice or trait object is two words wide: a data pointer plus either a length or a vtable pointer. That is why &[u8] is 16 bytes on a 64-bit target, why size_of_val reports the pointee's size, and why such references cannot be cast to thin pointers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Exotic Sizes",
+        "url": "https://doc.rust-lang.org/nomicon/exotic-sizes.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Primitive slice",
+        "url": "https://doc.rust-lang.org/std/primitive.slice.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Virtual method table",
+        "url": "https://en.wikipedia.org/wiki/Virtual_method_table"
+      }
+    ]
+  },
+  "zero-copy-slice-manipulation": {
+    "description": "Functions taking &[T] or &mut [T] can split, reverse and sort in place without allocating, and split_at_mut returns two disjoint mutable slices the borrow checker accepts. Returning slices borrowed from an input keeps data in one buffer from parse to output.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Primitive slice",
+        "url": "https://doc.rust-lang.org/std/primitive.slice.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Splitting Borrows",
+        "url": "https://doc.rust-lang.org/nomicon/borrow-splitting.html"
+      }
+    ]
+  },
+  "lifetimes": {
+    "description": "Lifetimes are the annotations that relate how long references stay valid. This section covers the syntax, the elision rules that let you omit it, the 'static bound, and the variance rules that decide when one lifetime may stand in for another.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Validating References with Lifetimes",
+        "url": "https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Lifetimes",
+        "url": "https://doc.rust-lang.org/nomicon/lifetimes.html"
+      }
+    ]
+  },
+  "lifetime-annotations": {
+    "description": "A lifetime parameter such as 'a does not create or extend anything; it only tells the compiler that several references are valid over the same region. Annotations become necessary when a function returns a reference and the compiler cannot tell which input it borrows from.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Validating References with Lifetimes",
+        "url": "https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Lifetimes",
+        "url": "https://doc.rust-lang.org/rust-by-example/scope/lifetime.html"
+      }
+    ]
+  },
+  "lifetime-syntax-a-b": {
+    "description": "Lifetimes are written with a leading apostrophe and are conventionally single lowercase letters, declared in angle brackets next to the generic parameters. They are erased before code generation, so a lifetime has no run-time representation and cannot be inspected.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Reference — Glossary",
+        "url": "https://doc.rust-lang.org/reference/glossary.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Validating References with Lifetimes",
+        "url": "https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html"
+      }
+    ]
+  },
+  "lifetimes-in-function-signatures-fn-foo-a-x-a-str": {
+    "description": "fn foo<'a>(x: &'a str) -> &'a str promises the returned reference lives no longer than the input, so a caller cannot hold it after the string is freed. Tying the output to the shortest-lived input is what makes the signature sound.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Validating References with Lifetimes",
+        "url": "https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Functions",
+        "url": "https://doc.rust-lang.org/reference/items/functions.html"
+      }
+    ]
+  },
+  "lifetimes-in-struct-definitions-struct-ref-a": {
+    "description": "A struct holding a reference must declare a lifetime, as in struct Ref<'a> { part: &'a str }, which makes every instance borrow its data for as long as the struct exists. That constraint then propagates to any function or impl block mentioning the type.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Validating References with Lifetimes",
+        "url": "https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Lifetimes",
+        "url": "https://doc.rust-lang.org/rust-by-example/scope/lifetime.html"
+      }
+    ]
+  },
+  "advanced-lifetime-concepts": {
+    "description": "Past the basics you meet higher-ranked bounds like for<'a> Fn(&'a str), lifetime bounds such as T: 'a, and variance, which decides whether a longer-lived reference may be used where a shorter one is expected. These show up when writing generic APIs and trait objects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Lifetimes",
+        "url": "https://doc.rust-lang.org/nomicon/lifetimes.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Subtyping and Variance",
+        "url": "https://doc.rust-lang.org/nomicon/subtyping.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Subtyping and Variance",
+        "url": "https://doc.rust-lang.org/reference/subtyping.html"
+      }
+    ]
+  },
+  "the-3-lifetime-elision-rules": {
+    "description": "Elision covers three cases: each elided input lifetime gets its own parameter, a single input lifetime is assigned to all outputs, and for methods &self takes priority. Code that breaks those patterns is exactly where explicit annotations are still required.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Reference — Lifetime Elision",
+        "url": "https://doc.rust-lang.org/reference/lifetime-elision.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Validating References with Lifetimes",
+        "url": "https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html"
+      }
+    ]
+  },
+  "the-static-lifetime-static": {
+    "description": "The 'static lifetime marks a reference valid for the whole program, as with string literals and thread::spawn closures that own their data. A T: 'static bound means the type contains no short-lived borrows; it does not mean the value lives forever or leaks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Validating References with Lifetimes",
+        "url": "https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Unbounded Lifetimes",
+        "url": "https://doc.rust-lang.org/nomicon/unbounded-lifetimes.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Keyword static",
+        "url": "https://doc.rust-lang.org/std/keyword.static.html"
+      }
+    ]
+  },
+  "anonymous-lifetimes": {
+    "description": "The placeholder '_ asks the compiler to infer a lifetime, which keeps paths and impl headers readable where a named parameter adds nothing. In return position, impl Trait + '_ captures the input lifetime explicitly instead of silently demanding 'static.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Reference — Lifetime Elision",
+        "url": "https://doc.rust-lang.org/reference/lifetime-elision.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Glossary",
+        "url": "https://doc.rust-lang.org/reference/glossary.html"
+      }
+    ]
+  },
+  "subtyping-variance": {
+    "description": "Variance says when a &'long T may be used as a &'short T: shared references are covariant, &mut T is invariant in T, and function arguments are contravariant. Getting it wrong, often through PhantomData, produces errors where a reference unexpectedly outlives its data.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Subtyping and Variance",
+        "url": "https://doc.rust-lang.org/nomicon/subtyping.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Subtyping and Variance",
+        "url": "https://doc.rust-lang.org/reference/subtyping.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Covariance and contravariance",
+        "url": "https://en.wikipedia.org/wiki/Covariance_and_contravariance_(computer_science)"
+      }
+    ]
+  }
+}

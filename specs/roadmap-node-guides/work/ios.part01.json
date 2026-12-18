@@ -1,0 +1,624 @@
+{
+  "pick-a-language": {
+    "description": "Choosing a language and an architecture for an iOS app means picking Swift or Objective-C and deciding which system layers you build on: Cocoa Touch, Media, Core Services and Core OS. Swift is the default for new code, but most system frameworks still expose Objective-C interfaces that Swift imports directly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Swift.org — Documentation",
+        "url": "https://www.swift.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Objective-C Runtime",
+        "url": "https://developer.apple.com/documentation/objectivec"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Swift (programming language)",
+        "url": "https://en.wikipedia.org/wiki/Swift_(programming_language)"
+      }
+    ]
+  },
+  "ios-architecture": {
+    "description": "The iOS stack is layered: Cocoa Touch on top for UI and app lifecycle, Media for graphics, audio and video, Core Services for data, networking and concurrency, and Core OS for the kernel, security and low-level APIs. Higher layers call down into lower ones, so a slow table view can often be traced through Core Animation into the render server.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — iOS Documentation",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIKit",
+        "url": "https://developer.apple.com/documentation/uikit"
+      }
+    ]
+  },
+  "cocoa-touch": {
+    "description": "Cocoa Touch is the top layer of the iOS stack: UIKit for windows, views and touch handling, Foundation for strings, collections and dates, plus frameworks such as MapKit and EventKit. It owns the app lifecycle through UIApplication and UIScene, so nearly every user-visible feature starts here.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIKit",
+        "url": "https://developer.apple.com/documentation/uikit"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Foundation",
+        "url": "https://developer.apple.com/documentation/foundation"
+      }
+    ]
+  },
+  "core-services": {
+    "description": "Core Services sits beneath Cocoa Touch and supplies the data plumbing: Foundation collections and file access, Core Data, Core Foundation, Grand Central Dispatch and the URL loading system. APIs in this layer are mostly UI-free, which makes them usable from background threads and from app extensions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Foundation",
+        "url": "https://developer.apple.com/documentation/foundation"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Dispatch",
+        "url": "https://developer.apple.com/documentation/dispatch"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Core Data",
+        "url": "https://developer.apple.com/documentation/coredata"
+      }
+    ]
+  },
+  "core-os": {
+    "description": "Core OS is the bottom layer of iOS: the XNU kernel, libSystem, POSIX calls, BSD sockets, the file system, and the Security framework that backs Keychain and code signing. You rarely call it directly, but its limits surface as memory pressure warnings, sandbox denials and permission errors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Security Framework",
+        "url": "https://developer.apple.com/documentation/security"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — os (Unified Logging)",
+        "url": "https://developer.apple.com/documentation/os"
+      }
+    ]
+  },
+  "media": {
+    "description": "The Media layer covers everything drawn, played or recorded: Core Graphics for vector drawing, Core Animation for compositing, Core Image for filters, Core Audio and AVFoundation for sound and video, and Metal for direct GPU work. A common rule is to use the highest-level framework that still meets the frame budget.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Core Graphics",
+        "url": "https://developer.apple.com/documentation/coregraphics"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — AVFoundation",
+        "url": "https://developer.apple.com/documentation/avfoundation"
+      }
+    ]
+  },
+  "media-frameworks": {
+    "description": "Media frameworks range from CPU-friendly drawing with Core Graphics and Core Image to GPU pipelines in Metal and time-based playback in AVFoundation. They share Core Video pixel buffers and Core Animation layers, so combining them means matching colour spaces and pixel formats and respecting the main-thread rule for UIKit-backed layers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Core Image",
+        "url": "https://developer.apple.com/documentation/coreimage"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Core Animation (QuartzCore)",
+        "url": "https://developer.apple.com/documentation/quartzcore"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Metal",
+        "url": "https://developer.apple.com/documentation/metal"
+      }
+    ]
+  },
+  "core-graphics": {
+    "description": "Core Graphics is the 2D drawing engine behind UIKit, exposed through CGContext, CGPath, CGImage and CGAffineTransform. UIKit flips the coordinate system so the origin sits at the top left, and you must draw at the screen scale or use an image renderer to avoid blurry Retina output.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Core Graphics",
+        "url": "https://developer.apple.com/documentation/coregraphics"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — CGContext",
+        "url": "https://developer.apple.com/documentation/coregraphics/cgcontext"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — CGPath",
+        "url": "https://developer.apple.com/documentation/coregraphics/cgpath"
+      }
+    ]
+  },
+  "arch-core-animation": {
+    "description": "Core Animation maintains the layer tree that the render server composites on the GPU, which is why animating a CALayer property stays smooth while a layout loop in drawRect does not. Implicit animations, CATransaction and the split between model and presentation layers explain most animation bugs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Core Animation",
+        "url": "https://developer.apple.com/documentation/quartzcore"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — CALayer",
+        "url": "https://developer.apple.com/documentation/quartzcore/calayer"
+      }
+    ]
+  },
+  "avfoundation": {
+    "description": "AVFoundation handles time-based media: AVPlayer for playback, AVAsset for inspecting tracks, AVCaptureSession for camera and microphone, and export sessions for writing files. Its objects are heavy and asynchronous, so player item status, capture configuration and audio session interruption each need their own code path.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — AVFoundation",
+        "url": "https://developer.apple.com/documentation/avfoundation"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Media Playback",
+        "url": "https://developer.apple.com/documentation/avfoundation/media-playback"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Capture Setup",
+        "url": "https://developer.apple.com/documentation/avfoundation/capture-setup"
+      }
+    ]
+  },
+  "core-image": {
+    "description": "Core Image applies GPU-backed filters to a lazy CIImage graph, evaluated only when a CIContext renders it into a CGImage or Metal texture. Reusing one CIContext matters because each allocates GPU resources, and filter coordinates use a bottom-left origin that trips up overlay drawing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Core Image",
+        "url": "https://developer.apple.com/documentation/coreimage"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — CIFilter",
+        "url": "https://developer.apple.com/documentation/coreimage/cifilter"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — CIContext",
+        "url": "https://developer.apple.com/documentation/coreimage/cicontext"
+      }
+    ]
+  },
+  "core-audio": {
+    "description": "Core Audio is the low-level audio stack: AudioUnit graphs, AudioQueue buffers and real-time render callbacks that must avoid allocation, locking and Objective-C messaging. AVAudioEngine wraps it for most apps; reach for audio units when you need low latency, custom DSP or exact sample scheduling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Core Audio",
+        "url": "https://developer.apple.com/documentation/coreaudio"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — AVFAudio",
+        "url": "https://developer.apple.com/documentation/avfaudio"
+      }
+    ]
+  },
+  "metal": {
+    "description": "Metal exposes the GPU through command queues, command buffers and render or compute pipelines written in the Metal Shading Language. Encoding can happen on any thread, but access to a command buffer must be serialised, and CPU and GPU access to the same resource needs explicit synchronisation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Metal",
+        "url": "https://developer.apple.com/documentation/metal"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — MTLCommandBuffer",
+        "url": "https://developer.apple.com/documentation/metal/mtlcommandbuffer"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Metal (API)",
+        "url": "https://en.wikipedia.org/wiki/Metal_(API)"
+      }
+    ]
+  },
+  "swift-recommended": {
+    "description": "Swift is Apple's recommended language for new iOS apps: memory-safe by default, expressive, and supported across Xcode, SwiftUI and the Swift Package Manager. It interoperates with the Objective-C frameworks that still make up most of the SDK, so an existing codebase can adopt it file by file.",
+    "resources": [
+      { "kind": "official", "title": "Swift.org", "url": "https://www.swift.org/" },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      }
+    ]
+  },
+  "history-and-why-swift": {
+    "description": "Swift was introduced at WWDC 2014 by Chris Lattner's team, built on the LLVM toolchain with ARC memory management and no C headers. Apple open-sourced it in 2015, added ABI stability in Swift 5, and now develops it in public through the Swift Evolution process.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Swift (programming language)",
+        "url": "https://en.wikipedia.org/wiki/Swift_(programming_language)"
+      },
+      { "kind": "official", "title": "Swift.org — Blog", "url": "https://www.swift.org/blog/" }
+    ]
+  },
+  "benefits-over-objective-c": {
+    "description": "Compared with Objective-C, Swift offers optionals instead of nil messaging, value types with copy semantics, type inference, generics, and exhaustive switch checking at compile time. The trade-offs are slower type checking on very large files and fewer legacy samples for older APIs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — The Basics",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Swift",
+        "url": "https://developer.apple.com/documentation/swift"
+      }
+    ]
+  },
+  "swift-basics": {
+    "description": "Swift basics cover let and var, optionals with if let and guard let, structs, enums with associated values, classes, protocols and extensions. Playgrounds and Xcode previews run small snippets without building a full app, which is the quickest way to confirm a language rule.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — The Basics",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (full book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      }
+    ]
+  },
+  "objective-c": {
+    "description": "Objective-C is a superset of C with Smalltalk-style message passing, dynamic dispatch through objc_msgSend, and a runtime that supports introspection and method swizzling. UIKit and Foundation were written in it, so its conventions still show up in delegate protocols and selector-based APIs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Objective-C Runtime",
+        "url": "https://developer.apple.com/documentation/objectivec/objective-c-runtime"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Objective-C",
+        "url": "https://en.wikipedia.org/wiki/Objective-C"
+      }
+    ]
+  },
+  "objective-c-basics": {
+    "description": "Objective-C splits declarations in .h headers from implementations in .m files, uses @interface and @implementation blocks, and declares properties the compiler turns into accessors. ARC manages retain and release, but blocks, delegates and timers still create cycles you must break yourself.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — NSObject",
+        "url": "https://developer.apple.com/documentation/objectivec/nsobject"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Objective-C Runtime",
+        "url": "https://developer.apple.com/documentation/objectivec/objective-c-runtime"
+      }
+    ]
+  },
+  "interoperability-with-swift": {
+    "description": "Swift and Objective-C can share a target: a bridging header exposes Objective-C headers to Swift, and the generated Swift header exposes @objc members back. Nullability annotations, NS_SWIFT_NAME and lightweight generics decide how cleanly an Objective-C API appears in Swift.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Importing Objective-C into Swift",
+        "url": "https://developer.apple.com/documentation/swift/importing-objective-c-into-swift"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Using Objective-C Runtime Features in Swift",
+        "url": "https://developer.apple.com/documentation/swift/using-objective-c-runtime-features-in-swift"
+      }
+    ]
+  },
+  "core-programming-concepts": {
+    "description": "These are the language-level ideas every iOS codebase leans on: values and control flow, object-oriented and functional styles, ARC memory management, view controller lifecycle, error propagation and concurrency. Learning them apart from UIKit makes framework APIs far easier to read.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Swift",
+        "url": "https://developer.apple.com/documentation/swift"
+      }
+    ]
+  },
+  "programming-fundamentals": {
+    "description": "Fundamentals are values, types, control flow, functions and collections. In Swift that means let versus var, exhaustive switch statements, and Array, Dictionary and Set, whose value semantics mean a copy stays a real copy until one side mutates it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — The Basics",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Swift Standard Library",
+        "url": "https://developer.apple.com/documentation/swift"
+      }
+    ]
+  },
+  "oop": {
+    "description": "Object-oriented programming organises code around objects that combine state and behaviour, with inheritance, encapsulation and polymorphism. Swift classes are reference types with single inheritance, so protocols and protocol extensions carry much of the polymorphism other languages express through class hierarchies.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Object-oriented programming",
+        "url": "https://en.wikipedia.org/wiki/Object-oriented_programming"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — Classes and Structures",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures/"
+      }
+    ]
+  },
+  "functional-programming": {
+    "description": "Functional programming treats functions as values and favours pure transformations over shared mutable state. Swift supports it with map, filter, reduce, compactMap and closures, which shortens data pipelines but can hide cost when a chain copies a large array at every step.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Functional programming",
+        "url": "https://en.wikipedia.org/wiki/Functional_programming"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — Closures",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/closures/"
+      }
+    ]
+  },
+  "memory-management": {
+    "description": "Swift uses automatic reference counting: each strong reference increments a retain count and the object is freed at zero. Cycles between objects, or between an object and a closure that captures it, leak until you break them with weak or unowned references.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — ARC",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — Memory Safety",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/memorysafety/"
+      }
+    ]
+  },
+  "viewcontroller-lifecycle": {
+    "description": "A UIViewController moves through loadView, viewDidLoad, viewWillAppear, viewDidLayoutSubviews, viewDidAppear and the matching disappearing callbacks before deinit. One-time setup belongs in viewDidLoad and anything depending on final bounds in viewDidLayoutSubviews, because appearance callbacks fire on every presentation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIViewController",
+        "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — viewDidLoad()",
+        "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/viewdidload()"
+      }
+    ]
+  },
+  "error-handling": {
+    "description": "Swift models recoverable failure with the Error protocol, throwing functions, do/catch and try, plus Result for storing an outcome and defer for cleanup. Objective-C APIs bridge NSError into the same mechanism, so catch clauses often match on a domain and an error code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — Error Handling",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/errorhandling/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Error protocol",
+        "url": "https://developer.apple.com/documentation/swift/error"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — NSError",
+        "url": "https://developer.apple.com/documentation/foundation/nserror"
+      }
+    ]
+  },
+  "concurrency-gcd-async-await": {
+    "description": "iOS offers two concurrency models: Grand Central Dispatch queues driven by completion handlers, and Swift concurrency with async functions, tasks and actors. The newer model removes callback nesting and checks actor isolation at compile time, while GCD still dominates older code and tight performance paths.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — Concurrency",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Dispatch",
+        "url": "https://developer.apple.com/documentation/dispatch"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Swift Concurrency",
+        "url": "https://developer.apple.com/documentation/swift/concurrency"
+      }
+    ]
+  },
+  "version-control": {
+    "description": "Version control records snapshots of a project so you can branch, compare and revert. These nodes cover the underlying concepts, Git's object model and commands, and the review workflow GitHub layers on top of a Git remote.",
+    "resources": [
+      { "kind": "docs", "title": "Pro Git (free book)", "url": "https://git-scm.com/book/en/v2" },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Version control",
+        "url": "https://en.wikipedia.org/wiki/Version_control"
+      }
+    ]
+  },
+  "source-control": {
+    "description": "Source control tracks every change to a project as a history you can inspect and restore. Distributed systems such as Git give each clone the full history, which is why committing works offline and why merging is a routine local operation rather than a server-side privilege.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Version control",
+        "url": "https://en.wikipedia.org/wiki/Version_control"
+      },
+      { "kind": "docs", "title": "Git Reference Documentation", "url": "https://git-scm.com/docs" }
+    ]
+  },
+  "git": {
+    "description": "Git stores snapshots as commits in a directed acyclic graph, with branches as movable pointers and an index that stages changes before a commit. Rebase rewrites history into a clean series of commits, merge preserves it, and the reflog is the safety net when either goes wrong.",
+    "resources": [
+      { "kind": "docs", "title": "Pro Git — Git Basics", "url": "https://git-scm.com/book/en/v2" },
+      { "kind": "docs", "title": "Git Reference Documentation", "url": "https://git-scm.com/docs" },
+      { "kind": "article", "title": "Wikipedia — Git", "url": "https://en.wikipedia.org/wiki/Git" }
+    ]
+  },
+  "github": {
+    "description": "GitHub hosts Git remotes and adds pull requests, code review, issues, protected branches and Actions workflows. Fork-and-pull keeps contributors outside the main repository, and branch protection with required status checks is what makes that review actually binding.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Using Git",
+        "url": "https://docs.github.com/en/get-started/using-git"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests",
+        "url": "https://docs.github.com/en/pull-requests"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — GitHub",
+        "url": "https://en.wikipedia.org/wiki/GitHub"
+      }
+    ]
+  },
+  "xcode": {
+    "description": "Xcode bundles the source editor, Interface Builder, debugger, Instruments, simulators and the build system into one application. These nodes walk through installation, the project window, the debugger and Interface Builder, which together cover most day-to-day work.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Xcode",
+        "url": "https://developer.apple.com/xcode/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Xcode Documentation",
+        "url": "https://developer.apple.com/documentation/xcode"
+      }
+    ]
+  },
+  "setting-up": {
+    "description": "Setting up Xcode means installing the app and command line tools, adjusting preferences, creating a project from a template and learning to move around the window. Skipping the command line tools step breaks Git integration and any script that calls xcodebuild.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Creating an Xcode project for an app",
+        "url": "https://developer.apple.com/documentation/xcode/creating-an-xcode-project-for-an-app"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Xcode",
+        "url": "https://developer.apple.com/xcode/"
+      }
+    ]
+  },
+  "installing": {
+    "description": "Install Xcode from the Mac App Store or the developer downloads page, then point the command line tools at it with xcode-select and accept the licence. Simulator runtimes and platform SDKs download separately, and removing unused runtimes reclaims a surprising amount of disk.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Installing the command-line tools",
+        "url": "https://developer.apple.com/documentation/xcode/installing-the-command-line-tools"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Downloading additional Xcode components",
+        "url": "https://developer.apple.com/documentation/xcode/downloading-and-installing-additional-xcode-components"
+      }
+    ]
+  },
+  "preferences": {
+    "description": "Xcode settings cover themes and fonts, source control accounts, derived data location and platform downloads. Text editing options such as line numbers, indentation and code folding live here too, and they are per-user rather than stored in the project.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Customizing your workspace using themes",
+        "url": "https://developer.apple.com/documentation/xcode/customizing-your-workspace-using-themes"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Configuring command-line tools settings",
+        "url": "https://developer.apple.com/documentation/xcode/configuring-command-line-tools-settings"
+      }
+    ]
+  },
+  "new-project": {
+    "description": "The new project sheet picks a template, product name, bundle identifier, interface style, language and storage option. The bundle identifier must be unique in App Store Connect and is painful to change later, so choose the reverse-DNS name deliberately.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Creating an Xcode project for an app",
+        "url": "https://developer.apple.com/documentation/xcode/creating-an-xcode-project-for-an-app"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Configuring a new target",
+        "url": "https://developer.apple.com/documentation/xcode/configuring-a-new-target-in-your-project"
+      }
+    ]
+  },
+  "navigating": {
+    "description": "Moving around Xcode relies on the navigator sidebar, the jump bar above the editor, Open Quickly with Command-Shift-O, and the assistant editor for side-by-side files. Tabs and split editors keep a test and its implementation visible at the same time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Configuring the Xcode project window",
+        "url": "https://developer.apple.com/documentation/xcode/configuring-the-xcode-project-window"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Editing source files in Xcode",
+        "url": "https://developer.apple.com/documentation/xcode/editing-source-files-in-xcode"
+      }
+    ]
+  },
+  "interface-overview": {
+    "description": "The project window is divided into a toolbar, a navigator sidebar, an editor with an optional canvas, a debug area and inspectors on the right. Each can be shown or hidden independently, which is why a colleague's screen can look completely different from yours.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Configuring the Xcode project window",
+        "url": "https://developer.apple.com/documentation/xcode/configuring-the-xcode-project-window"
+      }
+    ]
+  },
+  "toolbar": {
+    "description": "The toolbar holds run and stop, the scheme and destination menus, the activity viewer with build progress, and toggles for the editor, canvas and inspectors. The scheme menu decides which target and build configuration a run uses, which is a frequent source of confusion.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Customizing the build schemes for a project",
+        "url": "https://developer.apple.com/documentation/xcode/customizing-the-build-schemes-for-a-project"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Configuring the Xcode project window",
+        "url": "https://developer.apple.com/documentation/xcode/configuring-the-xcode-project-window"
+      }
+    ]
+  }
+}

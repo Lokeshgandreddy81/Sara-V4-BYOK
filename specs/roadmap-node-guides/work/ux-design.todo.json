@@ -1,0 +1,576 @@
+{
+  "roadmapId": "ux-design",
+  "roadmapTitle": "UX Design",
+  "nodes": [
+    {
+      "id": "human-decision-making",
+      "title": "Human Decision Making",
+      "section": "User-Centered Design"
+    },
+    {
+      "id": "frameworks-label",
+      "title": "Frameworks",
+      "section": "Human Decision Making"
+    },
+    {
+      "id": "bj-fogg-behavior-model",
+      "title": "BJ Fogg's Behavior Model",
+      "section": "Human Decision Making"
+    },
+    {
+      "id": "create-action-funnel",
+      "title": "CREATE Action Funnel",
+      "section": "Human Decision Making"
+    },
+    {
+      "id": "spectrum-thinking-interventions",
+      "title": "Spectrum of Thinking Interventions",
+      "section": "Human Decision Making"
+    },
+    {
+      "id": "dual-process-theory",
+      "title": "Dual Process Theory",
+      "section": "Human Decision Making"
+    },
+    {
+      "id": "buzzwords-label",
+      "title": "Buzzwords to lookout for",
+      "section": "Human Decision Making"
+    },
+    {
+      "id": "nudge-theory",
+      "title": "Nudge Theory",
+      "section": "Human Decision Making"
+    },
+    {
+      "id": "persuasive-technology",
+      "title": "Persuasive Technology",
+      "section": "Human Decision Making"
+    },
+    {
+      "id": "behavioral-science",
+      "title": "Behavioral Science",
+      "section": "Human Decision Making"
+    },
+    {
+      "id": "behavioral-economics",
+      "title": "Behavioral Economics",
+      "section": "Human Decision Making"
+    },
+    {
+      "id": "behavior-design",
+      "title": "Behavior Design",
+      "section": "Human Decision Making"
+    },
+    {
+      "id": "behavior-change-strategies",
+      "title": "Behavior Change Strategies",
+      "section": "User-Centered Design"
+    },
+    {
+      "id": "behavior-grid-label",
+      "title": "Classifying Behavior",
+      "section": "Behavior Change Strategies"
+    },
+    {
+      "id": "bj-fogg-behavior-grid",
+      "title": "BJ Fogg's Behavior Grid",
+      "section": "Behavior Change Strategies"
+    },
+    {
+      "id": "cheating",
+      "title": "Cheating",
+      "section": "User-Centered Design"
+    },
+    {
+      "id": "defaulting",
+      "title": "Defaulting",
+      "section": "Cheating"
+    },
+    {
+      "id": "making-it-incidental",
+      "title": "Making it Incidental",
+      "section": "Cheating"
+    },
+    {
+      "id": "automate-repetition",
+      "title": "Automate the Act of Repetition",
+      "section": "Cheating"
+    },
+    {
+      "id": "make-or-change-habits",
+      "title": "Make or Change Habits",
+      "section": "User-Centered Design"
+    },
+    {
+      "id": "existing-behavior-group",
+      "title": "Existing Behavior",
+      "section": "Make or Change Habits"
+    },
+    {
+      "id": "help-user-avoid-cue",
+      "title": "Help user Avoiding the Cue",
+      "section": "Make or Change Habits"
+    },
+    {
+      "id": "replace-routine",
+      "title": "Replace the Routine",
+      "section": "Make or Change Habits"
+    },
+    {
+      "id": "use-consciousness",
+      "title": "Use Consciousness to Interfere",
+      "section": "Make or Change Habits"
+    },
+    {
+      "id": "mindfulness-avoid-cue",
+      "title": "Mindfulness to Avoid Acting on the Cue",
+      "section": "Make or Change Habits"
+    },
+    {
+      "id": "crowd-out-old-habit",
+      "title": "Crowd Out Old Habit with New Behavior",
+      "section": "Make or Change Habits"
+    },
+    {
+      "id": "new-behavior-group",
+      "title": "New Behavior",
+      "section": "Make or Change Habits"
+    },
+    {
+      "id": "nir-eyal-hook-model",
+      "title": "Nir Eyal's Hook Model",
+      "section": "Make or Change Habits"
+    },
+    {
+      "id": "cue-routine-reward-model",
+      "title": "Cue Routine Reward Model",
+      "section": "Make or Change Habits"
+    },
+    {
+      "id": "support-conscious-action",
+      "title": "Support Conscious Action",
+      "section": "User-Centered Design"
+    },
+    {
+      "id": "educate-encourage-user",
+      "title": "Educate & Encourage User",
+      "section": "User-Centered Design"
+    },
+    {
+      "id": "help-user-think-action",
+      "title": "Help User think about their Action",
+      "section": "User-Centered Design"
+    },
+    {
+      "id": "create-user-personas",
+      "title": "Create User Personas",
+      "section": "User-Centered Design"
+    },
+    {
+      "id": "understanding-product",
+      "title": "Understanding the Product",
+      "section": "User-Centered Design"
+    },
+    {
+      "id": "clarify-product-label",
+      "title": "Clarify Product",
+      "section": "Understanding the Product"
+    },
+    {
+      "id": "target-outcome",
+      "title": "Target Outcome",
+      "section": "Understanding the Product"
+    },
+    {
+      "id": "target-actor",
+      "title": "Target Actor",
+      "section": "Understanding the Product"
+    },
+    {
+      "id": "target-action",
+      "title": "Target Action",
+      "section": "Understanding the Product"
+    },
+    {
+      "id": "existing-business-model-group",
+      "title": "Existing Business Model",
+      "section": "Understanding the Product"
+    },
+    {
+      "id": "business-model-canvas",
+      "title": "Business Model Canvas",
+      "section": "Understanding the Product"
+    },
+    {
+      "id": "lean-canvas",
+      "title": "Lean Canvas",
+      "section": "Understanding the Product"
+    },
+    {
+      "id": "new-business-model-group",
+      "title": "New Business Model",
+      "section": "Understanding the Product"
+    },
+    {
+      "id": "business-model-inspirator",
+      "title": "Business Model Inspirator",
+      "section": "Understanding the Product"
+    },
+    {
+      "id": "competitor-analysis",
+      "title": "Competitor Analysis",
+      "section": "Understanding the Product"
+    },
+    {
+      "id": "five-forces-model",
+      "title": "Five Forces Model",
+      "section": "Understanding the Product"
+    },
+    {
+      "id": "swot-analysis",
+      "title": "SWOT Analysis",
+      "section": "Understanding the Product"
+    },
+    {
+      "id": "conceptual-design",
+      "title": "Conceptual Design",
+      "section": "User-Centered Design"
+    },
+    {
+      "id": "product-backlog-label",
+      "title": "Create Product Backlog",
+      "section": "Conceptual Design"
+    },
+    {
+      "id": "user-stories",
+      "title": "User Stories",
+      "section": "Conceptual Design"
+    },
+    {
+      "id": "things-to-lookout-label",
+      "title": "Things to lookout for",
+      "section": "Conceptual Design"
+    },
+    {
+      "id": "keep-short-simple",
+      "title": "In general, keep it short and simple",
+      "section": "Conceptual Design"
+    },
+    {
+      "id": "easy-understand-complete",
+      "title": "Make it easy to understand and complete",
+      "section": "Conceptual Design"
+    },
+    {
+      "id": "progress-visible",
+      "title": "Make progress visible to user",
+      "section": "Conceptual Design"
+    },
+    {
+      "id": "progress-meaningful",
+      "title": "Make progress meaningful to reward user",
+      "section": "Conceptual Design"
+    },
+    {
+      "id": "successful-completion-visible",
+      "title": "Make successful completion clearly visible",
+      "section": "Conceptual Design"
+    },
+    {
+      "id": "deliverables-label",
+      "title": "Deliverables",
+      "section": "Conceptual Design"
+    },
+    {
+      "id": "customer-experience-map",
+      "title": "Customer Experience Map by Mel Edwards",
+      "section": "Conceptual Design"
+    },
+    {
+      "id": "simple-flowchart",
+      "title": "Simple Flowchart",
+      "section": "Conceptual Design"
+    },
+    {
+      "id": "event-driven-process-chain",
+      "title": "Event-driven Process Chain Model (EPC)",
+      "section": "Conceptual Design"
+    },
+    {
+      "id": "bpmn",
+      "title": "Business Process Model & Notation (BPMN)",
+      "section": "Conceptual Design"
+    },
+    {
+      "id": "prototyping",
+      "title": "Prototyping",
+      "section": "User-Centered Design"
+    },
+    {
+      "id": "left-column-title",
+      "title": "Wireframing",
+      "section": "Prototyping"
+    },
+    {
+      "id": "figma",
+      "title": "Figma",
+      "section": "Prototyping"
+    },
+    {
+      "id": "sketch",
+      "title": "Sketch",
+      "section": "Prototyping"
+    },
+    {
+      "id": "balsamiq",
+      "title": "Balsamiq",
+      "section": "Prototyping"
+    },
+    {
+      "id": "good-layout-rules",
+      "title": "Good Layout Rules",
+      "section": "Prototyping"
+    },
+    {
+      "id": "right-column-title",
+      "title": "UX Patterns",
+      "section": "Prototyping"
+    },
+    {
+      "id": "attention-patterns-label",
+      "title": "When attention is fleeting and scarce",
+      "section": "Prototyping"
+    },
+    {
+      "id": "call-to-action",
+      "title": "Call to Action",
+      "section": "Prototyping"
+    },
+    {
+      "id": "how-to-tips",
+      "title": "How-to-Tips",
+      "section": "Prototyping"
+    },
+    {
+      "id": "status-reports",
+      "title": "Status Reports",
+      "section": "Prototyping"
+    },
+    {
+      "id": "reminders-planning",
+      "title": "Reminders & Planning Prompts",
+      "section": "Prototyping"
+    },
+    {
+      "id": "influence-patterns-label",
+      "title": "with many chances to influence user",
+      "section": "Prototyping"
+    },
+    {
+      "id": "behavior-change-games",
+      "title": "Behavior Change Games",
+      "section": "Prototyping"
+    },
+    {
+      "id": "decision-making-support",
+      "title": "Decision-Making Support",
+      "section": "Prototyping"
+    },
+    {
+      "id": "gamification",
+      "title": "Gamification",
+      "section": "Prototyping"
+    },
+    {
+      "id": "goal-trackers",
+      "title": "Goal Trackers",
+      "section": "Prototyping"
+    },
+    {
+      "id": "reminders",
+      "title": "Reminders",
+      "section": "Prototyping"
+    },
+    {
+      "id": "social-sharing",
+      "title": "Social Sharing",
+      "section": "Prototyping"
+    },
+    {
+      "id": "tutorials",
+      "title": "Tutorials",
+      "section": "Prototyping"
+    },
+    {
+      "id": "planners",
+      "title": "Planners",
+      "section": "Prototyping"
+    },
+    {
+      "id": "ux-best-practices",
+      "title": "UX Best Practices",
+      "section": "User-Centered Design"
+    },
+    {
+      "id": "getting-attention-label",
+      "title": "Getting Users Attention",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "tell-user-action",
+      "title": "Tell User what the Action is and ask for it",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "clear-page-distractions",
+      "title": "Clear the Page of Distractions",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "make-clear-where-act",
+      "title": "Make it Clear, Where to Act",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "positive-reaction-label",
+      "title": "Getting Positive Intuitive Reaction",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "professional-beautiful",
+      "title": "Make UI Professional and Beautiful",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "strong-authority",
+      "title": "Deploy Strong Authority on Subject",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "authentic-personal",
+      "title": "Be Authentic and Personal",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "social-proof",
+      "title": "Deploy Social Proof",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "conscious-evaluation-label",
+      "title": "Get a favorable Conscious Evaluation",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "prime-associations",
+      "title": "Prime User-Relevant Associations",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "avoid-direct-payments",
+      "title": "Avoid Direct Payments",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "avoid-choice-overload",
+      "title": "Avoid Choice Overload",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "avoid-cognitive-overhead",
+      "title": "Avoid Cognitive Overhead",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "leverage-loss-aversion",
+      "title": "Leverage Loss-Aversion",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "peer-comparisons",
+      "title": "Use Peer Comparisons",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "use-competition",
+      "title": "Use Competition",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "urgency-label",
+      "title": "Creating Urgency to Act Now",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "avoid-temporal-myopia",
+      "title": "Frame Text to Avoid Temporal Myopia",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "prior-commitment",
+      "title": "Remind of Prior Commitment to Act",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "commitment-friends",
+      "title": "Make Commitment to Friends",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "reward-scarce",
+      "title": "Make Reward Scarce",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "make-easy-label",
+      "title": "Make sure Users can do it Easily",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "implementation-intentions",
+      "title": "Elicit Implementation Intentions",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "default-everything",
+      "title": "Default Everything",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "lessen-burden",
+      "title": "Lessen the Burden of Action / Info",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "peer-comparisons-easy",
+      "title": "Deploy Peer Comparisons",
+      "section": "UX Best Practices"
+    },
+    {
+      "id": "measuring-impact",
+      "title": "Measuring the Impact",
+      "section": "User-Centered Design"
+    },
+    {
+      "id": "testing-methods-label",
+      "title": "Testing",
+      "section": "Measuring the Impact"
+    },
+    {
+      "id": "multivariate-testing",
+      "title": "Multivariate Testing",
+      "section": "Measuring the Impact"
+    },
+    {
+      "id": "incremental-ab-testing",
+      "title": "Incremental A/B Testing",
+      "section": "Measuring the Impact"
+    },
+    {
+      "id": "gather-lessons-prioritize",
+      "title": "Gather Lessons, Prioritize & Integrate",
+      "section": "Measuring the Impact"
+    }
+  ]
+}

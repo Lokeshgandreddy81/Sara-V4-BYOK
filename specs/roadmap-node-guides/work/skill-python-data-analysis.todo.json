@@ -1,0 +1,946 @@
+{
+  "roadmapId": "skill-python-data-analysis",
+  "roadmapTitle": "Python for Data Analysis",
+  "nodes": [
+    {
+      "id": "notebook-environments",
+      "title": "Notebook Environments",
+      "section": "Environment & Setup"
+    },
+    {
+      "id": "local-interactive-notebooks",
+      "title": "Local Interactive Notebooks",
+      "section": "Notebook Environments"
+    },
+    {
+      "id": "jupyterlab",
+      "title": "JupyterLab",
+      "section": "Notebook Environments"
+    },
+    {
+      "id": "jupyter-notebooks",
+      "title": "Jupyter Notebooks",
+      "section": "Notebook Environments"
+    },
+    {
+      "id": "vs-code-jupyter-extension",
+      "title": "VS Code Jupyter Extension",
+      "section": "Notebook Environments"
+    },
+    {
+      "id": "cloud-notebooks",
+      "title": "Cloud Notebooks",
+      "section": "Notebook Environments"
+    },
+    {
+      "id": "google-colab-free-gpu-tpu-access",
+      "title": "Google Colab (Free GPU/TPU access)",
+      "section": "Notebook Environments"
+    },
+    {
+      "id": "kaggle-notebooks",
+      "title": "Kaggle Notebooks",
+      "section": "Notebook Environments"
+    },
+    {
+      "id": "deepnote-hex",
+      "title": "Deepnote / Hex",
+      "section": "Notebook Environments"
+    },
+    {
+      "id": "distributions-environments",
+      "title": "Distributions & Environments",
+      "section": "Environment & Setup"
+    },
+    {
+      "id": "conda-distributions",
+      "title": "Conda Distributions",
+      "section": "Distributions & Environments"
+    },
+    {
+      "id": "miniconda-minimal-conda-installer",
+      "title": "Miniconda (Minimal conda installer)",
+      "section": "Distributions & Environments"
+    },
+    {
+      "id": "anaconda-batteries-included-data-science",
+      "title": "Anaconda (Batteries-included data science)",
+      "section": "Distributions & Environments"
+    },
+    {
+      "id": "mamba-micromamba-fast-c-conda-solver",
+      "title": "Mamba / Micromamba (Fast C++ conda solver)",
+      "section": "Distributions & Environments"
+    },
+    {
+      "id": "modern-python-env-tools",
+      "title": "Modern Python Env Tools",
+      "section": "Distributions & Environments"
+    },
+    {
+      "id": "uv-ultra-fast-python-environment-manager",
+      "title": "uv (Ultra-fast Python environment manager)",
+      "section": "Distributions & Environments"
+    },
+    {
+      "id": "virtual-environments-venv-pip",
+      "title": "Virtual environments (venv + pip)",
+      "section": "Distributions & Environments"
+    },
+    {
+      "id": "managing-kernel-specs-ipykernel-install",
+      "title": "Managing kernel specs (ipykernel install)",
+      "section": "Distributions & Environments"
+    },
+    {
+      "id": "ndarrays-core-array-mechanics",
+      "title": "NDArrays & Core Array Mechanics",
+      "section": "Data Manipulation with NumPy"
+    },
+    {
+      "id": "array-creation-structure",
+      "title": "Array Creation & Structure",
+      "section": "NDArrays & Core Array Mechanics"
+    },
+    {
+      "id": "np-ndarray-creation-zeros-ones-arange-linspace",
+      "title": "np.ndarray creation (zeros, ones, arange, linspace)",
+      "section": "NDArrays & Core Array Mechanics"
+    },
+    {
+      "id": "array-attributes-ndim-shape-size-dtype",
+      "title": "Array Attributes (ndim, shape, size, dtype)",
+      "section": "NDArrays & Core Array Mechanics"
+    },
+    {
+      "id": "memory-layouts-c-contiguous-vs-fortran-contiguous",
+      "title": "Memory layouts: C-contiguous vs Fortran-contiguous",
+      "section": "NDArrays & Core Array Mechanics"
+    },
+    {
+      "id": "data-types-int32-float64-bool-complex",
+      "title": "Data types: int32, float64, bool, complex",
+      "section": "NDArrays & Core Array Mechanics"
+    },
+    {
+      "id": "indexing-slicing",
+      "title": "Indexing & Slicing",
+      "section": "NDArrays & Core Array Mechanics"
+    },
+    {
+      "id": "basic-slicing-strided-indexing",
+      "title": "Basic Slicing & Strided Indexing",
+      "section": "NDArrays & Core Array Mechanics"
+    },
+    {
+      "id": "boolean-masking-filtering",
+      "title": "Boolean Masking & Filtering",
+      "section": "NDArrays & Core Array Mechanics"
+    },
+    {
+      "id": "fancy-integer-array-indexing",
+      "title": "Fancy / Integer Array Indexing",
+      "section": "NDArrays & Core Array Mechanics"
+    },
+    {
+      "id": "np-where-and-conditional-selection",
+      "title": "np.where and conditional selection",
+      "section": "NDArrays & Core Array Mechanics"
+    },
+    {
+      "id": "vectorization-operations",
+      "title": "Vectorization & Operations",
+      "section": "Data Manipulation with NumPy"
+    },
+    {
+      "id": "vectorized-operations",
+      "title": "Vectorized Operations",
+      "section": "Vectorization & Operations"
+    },
+    {
+      "id": "element-wise-arithmetic",
+      "title": "Element-wise Arithmetic (+, -, *, /, //, **)",
+      "section": "Vectorization & Operations"
+    },
+    {
+      "id": "broadcasting-rules-dimensional-alignment",
+      "title": "Broadcasting Rules & Dimensional Alignment",
+      "section": "Vectorization & Operations"
+    },
+    {
+      "id": "universal-functions-ufuncs-sin-exp-sqrt",
+      "title": "Universal Functions (ufuncs: sin, exp, sqrt)",
+      "section": "Vectorization & Operations"
+    },
+    {
+      "id": "in-place-operations-to-save-memory",
+      "title": "In-place operations (+=, *=) to save memory",
+      "section": "Vectorization & Operations"
+    },
+    {
+      "id": "aggregations-reshaping",
+      "title": "Aggregations & Reshaping",
+      "section": "Vectorization & Operations"
+    },
+    {
+      "id": "aggregations-np-sum-np-mean-np-median-np-std",
+      "title": "Aggregations (np.sum, np.mean, np.median, np.std)",
+      "section": "Vectorization & Operations"
+    },
+    {
+      "id": "axis-based-reductions-axis-0-vs-axis-1",
+      "title": "Axis-based Reductions (axis=0 vs axis=1)",
+      "section": "Vectorization & Operations"
+    },
+    {
+      "id": "reshaping-flattening-ravel-vs-flatten",
+      "title": "Reshaping, Flattening (.ravel() vs .flatten())",
+      "section": "Vectorization & Operations"
+    },
+    {
+      "id": "stacking-concatenation-np-vstack-np-hstack-np-concatenate",
+      "title": "Stacking & Concatenation (np.vstack, np.hstack, np.concatenate)",
+      "section": "Vectorization & Operations"
+    },
+    {
+      "id": "linear-algebra-numerical-routines",
+      "title": "Linear Algebra & Numerical Routines",
+      "section": "Data Manipulation with NumPy"
+    },
+    {
+      "id": "linear-algebra-np-linalg",
+      "title": "Linear Algebra (np.linalg)",
+      "section": "Linear Algebra & Numerical Routines"
+    },
+    {
+      "id": "matrix-multiplication-np-matmul-operator",
+      "title": "Matrix Multiplication (np.matmul, @ operator)",
+      "section": "Linear Algebra & Numerical Routines"
+    },
+    {
+      "id": "dot-products-inner-outer-products",
+      "title": "Dot products & Inner/outer products",
+      "section": "Linear Algebra & Numerical Routines"
+    },
+    {
+      "id": "np-linalg-inv-det-matrix-rank",
+      "title": "np.linalg: inv, det, matrix_rank",
+      "section": "Linear Algebra & Numerical Routines"
+    },
+    {
+      "id": "eigenvalues-eigenvectors-np-linalg-eig",
+      "title": "Eigenvalues & Eigenvectors (np.linalg.eig)",
+      "section": "Linear Algebra & Numerical Routines"
+    },
+    {
+      "id": "singular-value-decomposition-np-linalg-svd",
+      "title": "Singular Value Decomposition (np.linalg.svd)",
+      "section": "Linear Algebra & Numerical Routines"
+    },
+    {
+      "id": "random-numerical-routines",
+      "title": "Random & Numerical Routines",
+      "section": "Linear Algebra & Numerical Routines"
+    },
+    {
+      "id": "np-random-random-sampling-distributions",
+      "title": "np.random (Random sampling, distributions)",
+      "section": "Linear Algebra & Numerical Routines"
+    },
+    {
+      "id": "np-random-default-rng-modern-generator-api",
+      "title": "np.random.default_rng() (Modern Generator API)",
+      "section": "Linear Algebra & Numerical Routines"
+    },
+    {
+      "id": "sorting-partitioning-np-sort-np-argsort",
+      "title": "Sorting & Partitioning (np.sort, np.argsort)",
+      "section": "Linear Algebra & Numerical Routines"
+    },
+    {
+      "id": "handling-nans-np-isnan-np-nanmean",
+      "title": "Handling NaNs (np.isnan, np.nanmean)",
+      "section": "Linear Algebra & Numerical Routines"
+    },
+    {
+      "id": "series-dataframes-data-access",
+      "title": "Series, DataFrames & Data Access",
+      "section": "Data Wrangling with Pandas"
+    },
+    {
+      "id": "pandas-data-structures",
+      "title": "Pandas Data Structures",
+      "section": "Series, DataFrames & Data Access"
+    },
+    {
+      "id": "pd-series-1d-labeled-indexed-array",
+      "title": "pd.Series (1D labeled indexed array)",
+      "section": "Series, DataFrames & Data Access"
+    },
+    {
+      "id": "pd-dataframe-2d-labeled-tabular-structure",
+      "title": "pd.DataFrame (2D labeled tabular structure)",
+      "section": "Series, DataFrames & Data Access"
+    },
+    {
+      "id": "index-objects-rangeindex",
+      "title": "Index objects & RangeIndex",
+      "section": "Series, DataFrames & Data Access"
+    },
+    {
+      "id": "multiindex-hierarchical-indexing",
+      "title": "MultiIndex (Hierarchical indexing)",
+      "section": "Series, DataFrames & Data Access"
+    },
+    {
+      "id": "indexing-selection",
+      "title": "Indexing & Selection",
+      "section": "Series, DataFrames & Data Access"
+    },
+    {
+      "id": "loc-label-based-selection",
+      "title": ".loc (Label-based selection)",
+      "section": "Series, DataFrames & Data Access"
+    },
+    {
+      "id": "iloc-integer-position-based-selection",
+      "title": ".iloc (Integer position-based selection)",
+      "section": "Series, DataFrames & Data Access"
+    },
+    {
+      "id": "boolean-indexing-query-expressions",
+      "title": "Boolean Indexing & .query() expressions",
+      "section": "Series, DataFrames & Data Access"
+    },
+    {
+      "id": "avoiding-settingwithcopywarning-copy",
+      "title": "Avoiding SettingWithCopyWarning (.copy())",
+      "section": "Series, DataFrames & Data Access"
+    },
+    {
+      "id": "reading-writing-data-formats",
+      "title": "Reading & Writing Data Formats",
+      "section": "Data Wrangling with Pandas"
+    },
+    {
+      "id": "standard-file-formats",
+      "title": "Standard File Formats",
+      "section": "Reading & Writing Data Formats"
+    },
+    {
+      "id": "csv-tsv-pd-read-csv-to-csv",
+      "title": "CSV & TSV (pd.read_csv, to_csv)",
+      "section": "Reading & Writing Data Formats"
+    },
+    {
+      "id": "excel-spreadsheets-pd-read-excel-openpyxl",
+      "title": "Excel Spreadsheets (pd.read_excel, openpyxl)",
+      "section": "Reading & Writing Data Formats"
+    },
+    {
+      "id": "json-rest-api-responses-pd-read-json",
+      "title": "JSON & REST API responses (pd.read_json)",
+      "section": "Reading & Writing Data Formats"
+    },
+    {
+      "id": "sql-databases-pd-read-sql-sqlalchemy",
+      "title": "SQL Databases (pd.read_sql, SQLAlchemy)",
+      "section": "Reading & Writing Data Formats"
+    },
+    {
+      "id": "high-performance-formats",
+      "title": "High-Performance Formats",
+      "section": "Reading & Writing Data Formats"
+    },
+    {
+      "id": "apache-parquet-pd-read-parquet",
+      "title": "Apache Parquet (pd.read_parquet)",
+      "section": "Reading & Writing Data Formats"
+    },
+    {
+      "id": "feather-arrow-ipc-format",
+      "title": "Feather / Arrow IPC format",
+      "section": "Reading & Writing Data Formats"
+    },
+    {
+      "id": "chunking-large-files-chunksize-parameter",
+      "title": "Chunking large files (chunksize parameter)",
+      "section": "Reading & Writing Data Formats"
+    },
+    {
+      "id": "hdf5-pickle-formats-fast-intermediate-dumps",
+      "title": "HDF5 & Pickle formats (fast intermediate dumps)",
+      "section": "Reading & Writing Data Formats"
+    },
+    {
+      "id": "grouping-merging-reshaping",
+      "title": "Grouping, Merging & Reshaping",
+      "section": "Data Wrangling with Pandas"
+    },
+    {
+      "id": "groupby-aggregation",
+      "title": "GroupBy & Aggregation",
+      "section": "Grouping, Merging & Reshaping"
+    },
+    {
+      "id": "df-groupby-mechanics-split-apply-combine",
+      "title": "df.groupby() mechanics & Split-Apply-Combine",
+      "section": "Grouping, Merging & Reshaping"
+    },
+    {
+      "id": "aggregation-methods-agg-mean-sum-count",
+      "title": "Aggregation methods (.agg(['mean', 'sum', 'count']))",
+      "section": "Grouping, Merging & Reshaping"
+    },
+    {
+      "id": "transformation-transform",
+      "title": "Transformation (.transform())",
+      "section": "Grouping, Merging & Reshaping"
+    },
+    {
+      "id": "group-filtering-filter",
+      "title": "Group filtering (.filter())",
+      "section": "Grouping, Merging & Reshaping"
+    },
+    {
+      "id": "merging-reshaping-chaining",
+      "title": "Merging, Reshaping & Chaining",
+      "section": "Grouping, Merging & Reshaping"
+    },
+    {
+      "id": "merging-joins-pd-merge-inner-left-right-outer",
+      "title": "Merging & Joins: pd.merge (inner, left, right, outer)",
+      "section": "Grouping, Merging & Reshaping"
+    },
+    {
+      "id": "concatenation-pd-concat-along-rows-columns",
+      "title": "Concatenation: pd.concat along rows & columns",
+      "section": "Grouping, Merging & Reshaping"
+    },
+    {
+      "id": "pivoting-df-pivot-df-pivot-table-df-melt",
+      "title": "Pivoting: df.pivot, df.pivot_table, df.melt",
+      "section": "Grouping, Merging & Reshaping"
+    },
+    {
+      "id": "crosstabs-pd-crosstab",
+      "title": "Crosstabs: pd.crosstab",
+      "section": "Grouping, Merging & Reshaping"
+    },
+    {
+      "id": "method-chaining-with-pipe-and-assign",
+      "title": "Method Chaining with .pipe() and .assign()",
+      "section": "Grouping, Merging & Reshaping"
+    },
+    {
+      "id": "missing-values-data-deduplication",
+      "title": "Missing Values & Data Deduplication",
+      "section": "Data Cleaning & Preprocessing"
+    },
+    {
+      "id": "handling-missing-data",
+      "title": "Handling Missing Data",
+      "section": "Missing Values & Data Deduplication"
+    },
+    {
+      "id": "detecting-nulls-isna-notna-isnull",
+      "title": "Detecting nulls (isna(), notna(), isnull())",
+      "section": "Missing Values & Data Deduplication"
+    },
+    {
+      "id": "dropping-missing-entries-dropna-axis-thresh",
+      "title": "Dropping missing entries (dropna(axis, thresh))",
+      "section": "Missing Values & Data Deduplication"
+    },
+    {
+      "id": "fill-strategies-fillna-mean-median-mode-bfill-ffill",
+      "title": "Fill strategies (fillna: mean, median, mode, bfill, ffill)",
+      "section": "Missing Values & Data Deduplication"
+    },
+    {
+      "id": "advanced-imputation-iterativeimputer-knnimputer",
+      "title": "Advanced imputation (IterativeImputer, KNNImputer)",
+      "section": "Missing Values & Data Deduplication"
+    },
+    {
+      "id": "deduplication-consistency",
+      "title": "Deduplication & Consistency",
+      "section": "Missing Values & Data Deduplication"
+    },
+    {
+      "id": "identifying-duplicates-duplicated-subset-keep",
+      "title": "Identifying duplicates (duplicated(subset, keep))",
+      "section": "Missing Values & Data Deduplication"
+    },
+    {
+      "id": "dropping-duplicate-rows-drop-duplicates",
+      "title": "Dropping duplicate rows (drop_duplicates())",
+      "section": "Missing Values & Data Deduplication"
+    },
+    {
+      "id": "fuzzy-string-matching-for-duplicate-entities-thefuzz",
+      "title": "Fuzzy string matching for duplicate entities (thefuzz)",
+      "section": "Missing Values & Data Deduplication"
+    },
+    {
+      "id": "handling-structural-inconsistencies-across-sources",
+      "title": "Handling structural inconsistencies across sources",
+      "section": "Missing Values & Data Deduplication"
+    },
+    {
+      "id": "type-conversion-string-manipulation",
+      "title": "Type Conversion & String Manipulation",
+      "section": "Data Cleaning & Preprocessing"
+    },
+    {
+      "id": "type-conversion-memory",
+      "title": "Type Conversion & Memory",
+      "section": "Type Conversion & String Manipulation"
+    },
+    {
+      "id": "data-type-casting-astype",
+      "title": "Data Type Casting (.astype())",
+      "section": "Type Conversion & String Manipulation"
+    },
+    {
+      "id": "pd-to-numeric-with-errors-coerce",
+      "title": "pd.to_numeric with errors='coerce'",
+      "section": "Type Conversion & String Manipulation"
+    },
+    {
+      "id": "categorical-dtype-memory-optimization",
+      "title": "Categorical Dtype (Memory optimization)",
+      "section": "Type Conversion & String Manipulation"
+    },
+    {
+      "id": "downcasting-numeric-types-float64-to-float32",
+      "title": "Downcasting numeric types (float64 to float32)",
+      "section": "Type Conversion & String Manipulation"
+    },
+    {
+      "id": "string-processing-str",
+      "title": "String Processing (.str)",
+      "section": "Type Conversion & String Manipulation"
+    },
+    {
+      "id": "vectorized-string-methods-str-strip-str-lower",
+      "title": "Vectorized String Methods (.str.strip, .str.lower)",
+      "section": "Type Conversion & String Manipulation"
+    },
+    {
+      "id": "regex-extraction-str-extract-str-contains",
+      "title": "Regex Extraction (.str.extract, .str.contains)",
+      "section": "Type Conversion & String Manipulation"
+    },
+    {
+      "id": "splitting-expanding-str-split-expand-true",
+      "title": "Splitting & Expanding (.str.split(expand=True))",
+      "section": "Type Conversion & String Manipulation"
+    },
+    {
+      "id": "string-replacement-and-encoding-cleanup",
+      "title": "String replacement and encoding cleanup",
+      "section": "Type Conversion & String Manipulation"
+    },
+    {
+      "id": "datetime-operations-outlier-detection",
+      "title": "Datetime Operations & Outlier Detection",
+      "section": "Data Cleaning & Preprocessing"
+    },
+    {
+      "id": "datetime-time-series-dt",
+      "title": "Datetime & Time Series (.dt)",
+      "section": "Datetime Operations & Outlier Detection"
+    },
+    {
+      "id": "pd-to-datetime-with-format-strings-errors",
+      "title": "pd.to_datetime with format strings & errors",
+      "section": "Datetime Operations & Outlier Detection"
+    },
+    {
+      "id": "datetime-properties-dt-year-dt-month-dt-day-name",
+      "title": "Datetime Properties (.dt.year, .dt.month, .dt.day_name)",
+      "section": "Datetime Operations & Outlier Detection"
+    },
+    {
+      "id": "time-series-resampling-resample-m-w",
+      "title": "Time-series resampling (.resample('M', 'W'))",
+      "section": "Datetime Operations & Outlier Detection"
+    },
+    {
+      "id": "rolling-windows-rolling-window-7-mean",
+      "title": "Rolling windows (.rolling(window=7).mean())",
+      "section": "Datetime Operations & Outlier Detection"
+    },
+    {
+      "id": "timezone-conversions-tz-localize-tz-convert",
+      "title": "Timezone conversions (.tz_localize, .tz_convert)",
+      "section": "Datetime Operations & Outlier Detection"
+    },
+    {
+      "id": "outlier-detection-cleaning",
+      "title": "Outlier Detection & Cleaning",
+      "section": "Datetime Operations & Outlier Detection"
+    },
+    {
+      "id": "iqr-rule-interquartile-range-boxplot-method",
+      "title": "IQR Rule (Interquartile Range boxplot method)",
+      "section": "Datetime Operations & Outlier Detection"
+    },
+    {
+      "id": "z-score-standard-deviation-clipping",
+      "title": "Z-Score / Standard deviation clipping",
+      "section": "Datetime Operations & Outlier Detection"
+    },
+    {
+      "id": "winsorization-percentile-trimming",
+      "title": "Winsorization & percentile trimming",
+      "section": "Datetime Operations & Outlier Detection"
+    },
+    {
+      "id": "domain-validation-rules-schema-checks",
+      "title": "Domain validation rules & schema checks",
+      "section": "Datetime Operations & Outlier Detection"
+    },
+    {
+      "id": "summary-statistics-distributions",
+      "title": "Summary Statistics & Distributions",
+      "section": "Exploratory Data Analysis (EDA) & Statistics"
+    },
+    {
+      "id": "descriptive-statistics",
+      "title": "Descriptive Statistics",
+      "section": "Summary Statistics & Distributions"
+    },
+    {
+      "id": "summary-tables-df-describe-info-shape",
+      "title": "Summary tables (df.describe(), info(), shape)",
+      "section": "Summary Statistics & Distributions"
+    },
+    {
+      "id": "central-tendency-mean-median-mode-trimmed-mean",
+      "title": "Central tendency (Mean, Median, Mode, Trimmed Mean)",
+      "section": "Summary Statistics & Distributions"
+    },
+    {
+      "id": "dispersion-variance-std-dev-iqr-range",
+      "title": "Dispersion (Variance, Std Dev, IQR, Range)",
+      "section": "Summary Statistics & Distributions"
+    },
+    {
+      "id": "skewness-kurtosis-assessment",
+      "title": "Skewness & Kurtosis assessment",
+      "section": "Summary Statistics & Distributions"
+    },
+    {
+      "id": "probability-distributions",
+      "title": "Probability Distributions",
+      "section": "Summary Statistics & Distributions"
+    },
+    {
+      "id": "normal-gaussian-distribution",
+      "title": "Normal / Gaussian Distribution",
+      "section": "Summary Statistics & Distributions"
+    },
+    {
+      "id": "binomial-poisson-distributions",
+      "title": "Binomial & Poisson Distributions",
+      "section": "Summary Statistics & Distributions"
+    },
+    {
+      "id": "central-limit-theorem-clt",
+      "title": "Central Limit Theorem (CLT)",
+      "section": "Summary Statistics & Distributions"
+    },
+    {
+      "id": "probability-density-functions-pdf-cdf",
+      "title": "Probability Density Functions (PDF / CDF)",
+      "section": "Summary Statistics & Distributions"
+    },
+    {
+      "id": "correlation-hypothesis-testing",
+      "title": "Correlation & Hypothesis Testing",
+      "section": "Exploratory Data Analysis (EDA) & Statistics"
+    },
+    {
+      "id": "correlation-association",
+      "title": "Correlation & Association",
+      "section": "Correlation & Hypothesis Testing"
+    },
+    {
+      "id": "pearson-correlation-linear-relationship",
+      "title": "Pearson Correlation (Linear relationship)",
+      "section": "Correlation & Hypothesis Testing"
+    },
+    {
+      "id": "spearman-rank-correlation-monotonic-relationship",
+      "title": "Spearman Rank Correlation (Monotonic relationship)",
+      "section": "Correlation & Hypothesis Testing"
+    },
+    {
+      "id": "kendall-tau-correlation",
+      "title": "Kendall Tau Correlation",
+      "section": "Correlation & Hypothesis Testing"
+    },
+    {
+      "id": "covariance-matrices-multicollinearity",
+      "title": "Covariance Matrices & Multicollinearity",
+      "section": "Correlation & Hypothesis Testing"
+    },
+    {
+      "id": "simpson-s-paradox-awareness",
+      "title": "Simpson's Paradox awareness",
+      "section": "Correlation & Hypothesis Testing"
+    },
+    {
+      "id": "statistical-hypothesis-testing",
+      "title": "Statistical Hypothesis Testing",
+      "section": "Correlation & Hypothesis Testing"
+    },
+    {
+      "id": "hypothesis-testing-workflow-null-hypothesis-h0-p-values",
+      "title": "Hypothesis testing workflow (Null hypothesis H0, p-values)",
+      "section": "Correlation & Hypothesis Testing"
+    },
+    {
+      "id": "student-s-t-test-one-sample-two-sample-paired",
+      "title": "Student's t-test (One-sample, Two-sample, Paired)",
+      "section": "Correlation & Hypothesis Testing"
+    },
+    {
+      "id": "chi-square-test-of-independence-scipy-stats-chi2-contingency",
+      "title": "Chi-Square Test of Independence (scipy.stats.chi2_contingency)",
+      "section": "Correlation & Hypothesis Testing"
+    },
+    {
+      "id": "anova-analysis-of-variance-f-test",
+      "title": "ANOVA (Analysis of Variance) & F-test",
+      "section": "Correlation & Hypothesis Testing"
+    },
+    {
+      "id": "non-parametric-tests-mann-whitney-u-kruskal-wallis",
+      "title": "Non-parametric tests (Mann-Whitney U, Kruskal-Wallis)",
+      "section": "Correlation & Hypothesis Testing"
+    },
+    {
+      "id": "static-plots-matplotlib-seaborn",
+      "title": "Static Plots: Matplotlib & Seaborn",
+      "section": "Data Visualization"
+    },
+    {
+      "id": "matplotlib-fundamentals",
+      "title": "Matplotlib Fundamentals",
+      "section": "Static Plots: Matplotlib & Seaborn"
+    },
+    {
+      "id": "matplotlib-object-oriented-api-fig-ax",
+      "title": "Matplotlib Object-Oriented API (fig, ax)",
+      "section": "Static Plots: Matplotlib & Seaborn"
+    },
+    {
+      "id": "line-plots-scatter-plots-bar-charts-histograms",
+      "title": "Line plots, Scatter plots, Bar charts, Histograms",
+      "section": "Static Plots: Matplotlib & Seaborn"
+    },
+    {
+      "id": "subplots-gridspec-multi-panel-figures",
+      "title": "Subplots & GridSpec multi-panel figures",
+      "section": "Static Plots: Matplotlib & Seaborn"
+    },
+    {
+      "id": "customizing-legends-titles-ticks-and-annotations",
+      "title": "Customizing legends, titles, ticks, and annotations",
+      "section": "Static Plots: Matplotlib & Seaborn"
+    },
+    {
+      "id": "seaborn-statistical-plots",
+      "title": "Seaborn Statistical Plots",
+      "section": "Static Plots: Matplotlib & Seaborn"
+    },
+    {
+      "id": "distribution-plots-sns-histplot-sns-kdeplot",
+      "title": "Distribution plots (sns.histplot, sns.kdeplot)",
+      "section": "Static Plots: Matplotlib & Seaborn"
+    },
+    {
+      "id": "categorical-plots-sns-boxplot-sns-violinplot-sns-barplot",
+      "title": "Categorical plots (sns.boxplot, sns.violinplot, sns.barplot)",
+      "section": "Static Plots: Matplotlib & Seaborn"
+    },
+    {
+      "id": "pair-plots-joint-plots-sns-pairplot",
+      "title": "Pair plots & Joint plots (sns.pairplot)",
+      "section": "Static Plots: Matplotlib & Seaborn"
+    },
+    {
+      "id": "correlation-heatmaps-sns-heatmap-with-annot-true",
+      "title": "Correlation Heatmaps (sns.heatmap with annot=True)",
+      "section": "Static Plots: Matplotlib & Seaborn"
+    },
+    {
+      "id": "interactive-charts-data-dashboards",
+      "title": "Interactive Charts & Data Dashboards",
+      "section": "Data Visualization"
+    },
+    {
+      "id": "plotly-interactive-visuals",
+      "title": "Plotly Interactive Visuals",
+      "section": "Interactive Charts & Data Dashboards"
+    },
+    {
+      "id": "plotly-express-px-scatter-px-line-px-bar-px-choropleth",
+      "title": "Plotly Express (px.scatter, px.line, px.bar, px.choropleth)",
+      "section": "Interactive Charts & Data Dashboards"
+    },
+    {
+      "id": "plotly-graph-objects-go-figure-layouts-traces",
+      "title": "Plotly Graph Objects (go.Figure layouts & traces)",
+      "section": "Interactive Charts & Data Dashboards"
+    },
+    {
+      "id": "interactive-tooltips-zooming-hover-templates",
+      "title": "Interactive Tooltips, Zooming & Hover Templates",
+      "section": "Interactive Charts & Data Dashboards"
+    },
+    {
+      "id": "animations-slider-timelines",
+      "title": "Animations & Slider Timelines",
+      "section": "Interactive Charts & Data Dashboards"
+    },
+    {
+      "id": "dashboards-presentation",
+      "title": "Dashboards & Presentation",
+      "section": "Interactive Charts & Data Dashboards"
+    },
+    {
+      "id": "streamlit-rapid-analytical-web-apps",
+      "title": "Streamlit (Rapid analytical web apps)",
+      "section": "Interactive Charts & Data Dashboards"
+    },
+    {
+      "id": "dash-by-plotly-enterprise-data-dashboards",
+      "title": "Dash by Plotly (Enterprise data dashboards)",
+      "section": "Interactive Charts & Data Dashboards"
+    },
+    {
+      "id": "altair-vega-lite-declarative-charting",
+      "title": "Altair / Vega-Lite (Declarative charting)",
+      "section": "Interactive Charts & Data Dashboards"
+    },
+    {
+      "id": "exporting-vector-svgs-and-publication-quality-figures",
+      "title": "Exporting Vector SVGs and publication-quality figures",
+      "section": "Interactive Charts & Data Dashboards"
+    },
+    {
+      "id": "next-gen-dataframe-engines",
+      "title": "Next-Gen DataFrame Engines",
+      "section": "Advanced Data Analysis & Performance"
+    },
+    {
+      "id": "polars-engine",
+      "title": "Polars Engine",
+      "section": "Next-Gen DataFrame Engines"
+    },
+    {
+      "id": "polars-blazing-fast-rust-based-dataframe-library",
+      "title": "Polars (Blazing fast Rust-based DataFrame library)",
+      "section": "Next-Gen DataFrame Engines"
+    },
+    {
+      "id": "polars-lazyframe-query-plan-optimization",
+      "title": "Polars LazyFrame & Query Plan Optimization",
+      "section": "Next-Gen DataFrame Engines"
+    },
+    {
+      "id": "polars-expressions-pl-col-pl-when-pl-concat-list",
+      "title": "Polars Expressions (pl.col, pl.when, pl.concat_list)",
+      "section": "Next-Gen DataFrame Engines"
+    },
+    {
+      "id": "polars-multi-threaded-streaming-execution",
+      "title": "Polars multi-threaded streaming execution",
+      "section": "Next-Gen DataFrame Engines"
+    },
+    {
+      "id": "duckdb-distributed-computing",
+      "title": "DuckDB & Distributed Computing",
+      "section": "Next-Gen DataFrame Engines"
+    },
+    {
+      "id": "duckdb-in-process-analytical-olap-database",
+      "title": "DuckDB (In-process analytical OLAP database)",
+      "section": "Next-Gen DataFrame Engines"
+    },
+    {
+      "id": "querying-pandas-polars-dataframes-with-sql",
+      "title": "Querying Pandas / Polars DataFrames with SQL",
+      "section": "Next-Gen DataFrame Engines"
+    },
+    {
+      "id": "dask-dataframe-out-of-core-computing-on-larger-than-ram-data",
+      "title": "Dask DataFrame (Out-of-core computing on larger-than-RAM data)",
+      "section": "Next-Gen DataFrame Engines"
+    },
+    {
+      "id": "pyspark-distributed-big-data-clusters",
+      "title": "PySpark (Distributed big data clusters)",
+      "section": "Next-Gen DataFrame Engines"
+    },
+    {
+      "id": "columnar-storage-memory-optimization",
+      "title": "Columnar Storage & Memory Optimization",
+      "section": "Advanced Data Analysis & Performance"
+    },
+    {
+      "id": "columnar-storage-arrow",
+      "title": "Columnar Storage & Arrow",
+      "section": "Columnar Storage & Memory Optimization"
+    },
+    {
+      "id": "apache-parquet-columnar-storage-predicate-pushdown",
+      "title": "Apache Parquet (Columnar storage, predicate pushdown)",
+      "section": "Columnar Storage & Memory Optimization"
+    },
+    {
+      "id": "apache-arrow-memory-format-pyarrow",
+      "title": "Apache Arrow memory format & PyArrow",
+      "section": "Columnar Storage & Memory Optimization"
+    },
+    {
+      "id": "snappy-zstd-and-gzip-compression-codecs",
+      "title": "Snappy, ZSTD, and GZIP compression codecs",
+      "section": "Columnar Storage & Memory Optimization"
+    },
+    {
+      "id": "partitioned-directory-layouts-year-2024-month-10",
+      "title": "Partitioned directory layouts (year=2024/month=10/)",
+      "section": "Columnar Storage & Memory Optimization"
+    },
+    {
+      "id": "optimization-profiling",
+      "title": "Optimization & Profiling",
+      "section": "Columnar Storage & Memory Optimization"
+    },
+    {
+      "id": "direct-sql-queries-on-parquet-without-loading-to-ram",
+      "title": "Direct SQL queries on Parquet without loading to RAM",
+      "section": "Columnar Storage & Memory Optimization"
+    },
+    {
+      "id": "memory-profiling-memory-profiler-tracemalloc",
+      "title": "Memory profiling (memory_profiler, tracemalloc)",
+      "section": "Columnar Storage & Memory Optimization"
+    },
+    {
+      "id": "benchmarking-pandas-vs-polars-vs-duckdb",
+      "title": "Benchmarking Pandas vs Polars vs DuckDB",
+      "section": "Columnar Storage & Memory Optimization"
+    },
+    {
+      "id": "numba-jit-compilation-for-custom-python-loops-jit",
+      "title": "Numba JIT compilation for custom Python loops (@jit)",
+      "section": "Columnar Storage & Memory Optimization"
+    }
+  ]
+}

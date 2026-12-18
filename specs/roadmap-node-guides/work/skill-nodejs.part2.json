@@ -1,0 +1,737 @@
+{
+  "chokidar": {
+    "description": "Chokidar wraps Node's inconsistent native fs.watch API to deliver reliable, deduplicated add, change, and unlink events across macOS, Linux, and Windows. It handles recursive directory watching, editor atomic saves, and polling fallback on network filesystems, powering hot-reloaders across the JavaScript ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "paulmillr/chokidar - GitHub",
+        "url": "https://github.com/paulmillr/chokidar"
+      }
+    ]
+  },
+  "passport-js": {
+    "description": "Passport is modular authentication middleware for Express-compatible Node.js apps, decoupling session serialization from hundreds of pluggable strategies—including Local username/password, OAuth 2.0, OpenID Connect, SAML, and JWT. Choosing clean strategy callbacks keeps identity-provider logic isolated from route handlers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Documentation - Passport.js",
+        "url": "https://www.passportjs.org/docs/"
+      }
+    ]
+  },
+  "opensource-packages": {
+    "description": "Node.js's strength lies in its vast open-source npm ecosystem, but vetting packages carefully is critical to avoid abandoned code or supply-chain risks. Evaluate maintenance activity, dependency tree depth, TypeScript types, and license compatibility before adding a library—and prefer built-in Node APIs when they already cover your need.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "About npm | npm Docs",
+        "url": "https://docs.npmjs.com/about-npm"
+      }
+    ]
+  },
+  "working-with-files": {
+    "description": "Working with files in Node.js spans reading configuration JSON, streaming multi-gigabyte uploads with fs.createReadStream, resolving cross-platform paths with node:path, and watching directories for changes. Always sanitize user-provided filenames against directory traversal and stream large payloads instead of buffering them in memory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Reading files with Node.js",
+        "url": "https://nodejs.org/en/learn/manipulating-files/reading-files-with-nodejs"
+      },
+      {
+        "kind": "official",
+        "title": "File system | Node.js Documentation",
+        "url": "https://nodejs.org/api/fs.html"
+      }
+    ]
+  },
+  "building-consuming-apis": {
+    "description": "Node.js services both expose HTTP/REST or GraphQL endpoints and call downstream APIs using native fetch or typed HTTP clients. Production API design pairs schema validation, structured error responses, security headers (Helmet), rate limiting, and explicit upstream timeouts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anatomy of an HTTP Transaction | Node.js Learn",
+        "url": "https://nodejs.org/learn/http/anatomy-of-an-http-transaction"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP REST Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "figlet-package": {
+    "description": "figlet renders plain text strings into large ASCII-art banners using the FIGfont specification, commonly used in CLI welcome headers and interactive scaffolding tools. It supports both synchronous and Promise-based rendering with dozens of bundled fonts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "patorjk/figlet.js - GitHub",
+        "url": "https://github.com/patorjk/figlet.js/"
+      }
+    ]
+  },
+  "cli-progress": {
+    "description": "cli-progress renders single or multi-bar terminal progress indicators with customizable formats, ETA estimates, and smooth TTY updates for long-running downloads or batch migrations. Disable bar redraws automatically when stdout is not a TTY so CI logs stay clean and readable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "npkgz/cli-progress - GitHub",
+        "url": "https://github.com/npkgz/cli-progress"
+      }
+    ]
+  },
+  "printing-output": {
+    "description": "CLI output combines console.log, console.table, ANSI styling (chalk or util.styleText), progress bars, and structured JSON flags (--json) for machine consumers. Writing human-readable formatting only when connected to an interactive terminal ensures scripts can pipe your tool's output reliably.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "chalk/chalk - GitHub",
+        "url": "https://github.com/chalk/chalk"
+      }
+    ]
+  },
+  "process-argv": {
+    "description": "process.argv is an array containing the Node.js executable path (argv[0]), the executed script path (argv[1]), and every raw command-line argument passed after it (process.argv.slice(2)). For simple scripts, Node's built-in util.parseArgs parses flags cleanly without external dependencies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command-line API | Node.js Documentation",
+        "url": "https://nodejs.org/api/cli.html"
+      }
+    ]
+  },
+  "commander": {
+    "description": "Commander.js is a mature CLI framework for Node.js that declaratively defines subcommands, typed options (-p, --port <number>), required or variadic arguments, and auto-generated --help and --version output. Its strict unknown-option checks and action hooks make multi-command developer tools easy to structure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "tj/commander.js - GitHub",
+        "url": "https://github.com/tj/commander.js/"
+      }
+    ]
+  },
+  "command-line-args": {
+    "description": "Argument-parsing libraries such as command-line-args and Node's built-in util.parseArgs convert raw process.argv tokens into typed option objects with aliases, defaults, and multi-value flags. Using a dedicated parser handles combined short flags, -- terminators, and clear usage errors reliably.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "tj/commander.js - GitHub",
+        "url": "https://github.com/tj/commander.js/"
+      }
+    ]
+  },
+  "authentication": {
+    "description": "Securing Node.js APIs involves verifying user identity via hashed passwords (scrypt or Argon2), HTTP-only signed session cookies, short-lived JWTs, or OAuth 2.0/OIDC providers. Always pair authentication with strict authorization checks, CSRF protection for cookie sessions, and hardened HTTP headers via Helmet.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "Helmet.js Security Headers",
+        "url": "https://helmetjs.github.io/"
+      }
+    ]
+  },
+  "http-module": {
+    "description": "The built-in node:http module creates low-level HTTP servers via http.createServer() and manages outbound connection pooling through http.Agent. Because request and response objects are streams, learning node:http clarifies how higher-level frameworks handle headers, chunked bodies, keep-alive timeouts, and graceful shutdown.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "HTTP | Node.js Documentation",
+        "url": "https://nodejs.org/api/http.html"
+      },
+      {
+        "kind": "official",
+        "title": "Anatomy of an HTTP Transaction | Node.js Learn",
+        "url": "https://nodejs.org/learn/http/anatomy-of-an-http-transaction"
+      }
+    ]
+  },
+  "express-js": {
+    "description": "Express is Node.js's minimalist, unopinionated web framework built around composable middleware pipelines, URL routers, and request/response helpers. Express 5 natively forwards rejected async route promises to error-handling middleware; pair it with Helmet, CORS configuration, and input validation in production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Express Routing Guide",
+        "url": "https://expressjs.com/en/guide/routing.html"
+      },
+      {
+        "kind": "official",
+        "title": "Express Security Best Practices",
+        "url": "https://expressjs.com/en/advanced/best-practice-security.html"
+      }
+    ]
+  },
+  "axios": {
+    "description": "Axios is a Promise-based HTTP client for Node.js and browsers offering request/response interceptors, automatic JSON parsing, configurable base URLs, and automatic rejection on non-2xx status codes. Always configure explicit timeout values in server code so stalled upstream services cannot exhaust sockets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "First steps | Axios Docs",
+        "url": "https://axios.rest/pages/getting-started/first-steps"
+      }
+    ]
+  },
+  "ky": {
+    "description": "Ky is a compact, modern HTTP client built on top of the standard Fetch API that adds automatic retries with exponential backoff, per-request timeouts, lifecycle hooks, JSON shortcuts, and non-2xx HTTPError throws. It works identically across Node.js, browsers, and edge runtimes with zero legacy polyfills.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "sindresorhus/ky - GitHub",
+        "url": "https://github.com/sindresorhus/ky"
+      }
+    ]
+  },
+  "fastify": {
+    "description": "Fastify is a high-throughput, low-overhead Node.js web framework featuring encapsulated plugin architecture, built-in Pino structured logging, and JSON Schema-based validation and fast-json-stringify serialization. Its plugin scoping prevents route and decorator collisions as large APIs scale.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Fastify Documentation",
+        "url": "https://fastify.dev/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Fastify Validation and Serialization",
+        "url": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/"
+      }
+    ]
+  },
+  "watch": {
+    "description": "Node.js's built-in --watch flag (node --watch server.js) monitors imported source files and automatically restarts the process on save without needing third-party watchers. Combined with --watch-path and --test --watch, it covers most everyday backend development loops natively.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command-line API | Node.js Documentation",
+        "url": "https://nodejs.org/api/cli.html"
+      }
+    ]
+  },
+  "nestjs": {
+    "description": "NestJS is a TypeScript-first, opinionated Node.js framework inspired by Angular's modular architecture, providing built-in dependency injection, decorators, guards, pipes, and adapters for Express or Fastify. It shines in large enterprise teams that want standardized layering across REST, GraphQL, and microservices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "First Steps | NestJS Documentation",
+        "url": "https://docs.nestjs.com/first-steps"
+      },
+      {
+        "kind": "official",
+        "title": "Providers | NestJS Documentation",
+        "url": "https://docs.nestjs.com/providers"
+      }
+    ]
+  },
+  "fetch": {
+    "description": "Node.js 18+ ships the WHATWG Fetch API globally (powered by Undici), letting server code make HTTP requests with fetch(), Request, Response, and AbortSignal.timeout() without external dependencies. Remember that fetch only rejects on network failures—always check response.ok before parsing JSON bodies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Fetch API - MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API"
+      }
+    ]
+  },
+  "nodemon": {
+    "description": "Nodemon wraps the node executable to watch project directories and automatically restart your server whenever source or config files change. While Node's native --watch covers simple cases, nodemon.json still offers flexible extension filters, ignore globs, restart delays, and custom execMap commands.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "remy/nodemon - GitHub",
+        "url": "https://github.com/remy/nodemon"
+      }
+    ]
+  },
+  "hono": {
+    "description": "Hono is an ultrafast, lightweight web framework built strictly on Web Standard Request and Response objects so the same routing, middleware, and RPC-typed API runs across Node.js, Cloudflare Workers, Deno, and Bun. Its minimal footprint and strong TypeScript inference make it popular for modern edge and Node APIs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hono Docs Examples",
+        "url": "https://hono.dev/examples/hono-docs"
+      }
+    ]
+  },
+  "got-package": {
+    "description": "Got is a feature-rich, Node-specific HTTP client library offering stream-first downloads, automatic HTTP/2 support, RFC-compliant response caching, pagination iterators, and configurable retry policies. Choose Got when you need advanced Node stream control beyond what native fetch or Ky provides.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "HTTP | Node.js Documentation",
+        "url": "https://nodejs.org/api/http.html"
+      }
+    ]
+  },
+  "ejs": {
+    "description": "EJS (Embedded JavaScript) is a straightforward server-side templating engine that embeds plain JavaScript logic and escaped (<%= %>) or raw (<%- %>) interpolations directly inside standard HTML files. Always default to escaped tags for user-supplied values to prevent reflected or stored XSS vulnerabilities.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "mde/ejs - GitHub",
+        "url": "https://github.com/mde/ejs"
+      }
+    ]
+  },
+  "frameworks": {
+    "description": "Selecting a Node.js web framework trades off minimalism against built-in structure: Express offers universal middleware compatibility, Fastify maximizes schema-validated throughput, Hono targets Web Standard portability, and NestJS provides full TypeScript DI and enterprise conventions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Express Using Middleware",
+        "url": "https://expressjs.com/en/guide/using-middleware.html"
+      },
+      {
+        "kind": "official",
+        "title": "Fastify Getting Started",
+        "url": "https://fastify.dev/docs/latest/Guides/Getting-Started/"
+      }
+    ]
+  },
+  "making-api-calls": {
+    "description": "Consuming external HTTP APIs from Node.js requires configuring connection timeouts via AbortSignal.timeout(), handling non-2xx responses explicitly, applying bounded exponential backoff on transient 5xx/429 errors, and validating untrusted JSON payloads before passing them into domain logic.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Fetch API - MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API"
+      },
+      {
+        "kind": "official",
+        "title": "First steps | Axios Docs",
+        "url": "https://axios.rest/pages/getting-started/first-steps"
+      }
+    ]
+  },
+  "monitor-changes-dev": {
+    "description": "Automatic restart watchers—such as node --watch, nodemon, or tsx watch—keep development feedback loops sub-second by reloading your HTTP server whenever files change. Configure ignore patterns for logs, build outputs, and test fixtures to avoid unnecessary restart loops.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "remy/nodemon - GitHub",
+        "url": "https://github.com/remy/nodemon"
+      }
+    ]
+  },
+  "mongoose": {
+    "description": "Mongoose is an Object Data Modeling (ODM) library for MongoDB and Node.js that adds schema definitions, type casting, validation hooks, virtual properties, and middleware on top of the native MongoDB driver. Use .lean() on read-heavy queries when you do not need full Mongoose document hydration overhead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Getting Started - Mongoose Docs",
+        "url": "https://mongoosejs.com/docs/"
+      }
+    ]
+  },
+  "prisma": {
+    "description": "Prisma is a TypeScript-first ORM that generates a fully typed database client from a declarative schema.prisma file and manages versioned SQL migrations via Prisma Migrate. It prevents entire classes of runtime query errors and SQL injection while supporting PostgreSQL, MySQL, SQLite, and SQL Server.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "What is Prisma? | Prisma Docs",
+        "url": "https://www.prisma.io/docs/orm/overview/introduction/what-is-prisma"
+      },
+      {
+        "kind": "official",
+        "title": "Prisma Migrate Getting Started",
+        "url": "https://www.prisma.io/docs/orm/prisma-migrate/getting-started"
+      }
+    ]
+  },
+  "pug": {
+    "description": "Pug (formerly Jade) is a whitespace-sensitive server-side template engine that compiles terse, indentation-based syntax into clean HTML, supporting layout inheritance (extends/block), mixins, and automatic output escaping. Keep untrusted user data strictly in escaped interpolation (#{}) rather than unescaped (!{}).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pugjs/pug - GitHub",
+        "url": "https://github.com/pugjs/pug"
+      }
+    ]
+  },
+  "vitest": {
+    "description": "Vitest is a fast, Vite-powered test runner with first-class TypeScript and ESM support, Jest-compatible assertions and mocks, watch mode, and built-in code coverage. It eliminates Babel and ts-jest configuration friction for modern TypeScript Node.js services and monorepos.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Getting Started | Vitest",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Mocking | Vitest",
+        "url": "https://vitest.dev/guide/mocking"
+      }
+    ]
+  },
+  "jest": {
+    "description": "Jest is a batteries-included JavaScript testing framework offering isolated test workers, snapshot assertions, rich module mocking, fake timers, and coverage reporting out of the box. It remains widely deployed across legacy and enterprise Node.js codebases, especially CommonJS and NestJS projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Getting Started | Jest",
+        "url": "https://jestjs.io/docs/getting-started"
+      },
+      {
+        "kind": "official",
+        "title": "Mock Functions | Jest",
+        "url": "https://jestjs.io/docs/mock-functions"
+      }
+    ]
+  },
+  "marko": {
+    "description": "Marko is a declarative, HTML-based UI language and streaming server-side rendering engine originally built at eBay for high-throughput Node.js web apps. Because Marko streams HTML chunks asynchronously as data resolves and ships minimal client JavaScript, it excels at low time-to-first-byte pages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "marko-js/marko - GitHub",
+        "url": "https://github.com/marko-js/marko"
+      }
+    ]
+  },
+  "template-engines": {
+    "description": "Server-side template engines—including EJS, Pug, and Marko—combine reusable layouts with request data to render HTML responses directly from Express or Fastify routes. Enable view caching in production so compiled templates are reused across requests instead of re-parsed from disk.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "mde/ejs - GitHub",
+        "url": "https://github.com/mde/ejs"
+      }
+    ]
+  },
+  "native-drivers": {
+    "description": "Native database drivers (such as pg for PostgreSQL, mysql2, better-sqlite3, and mongodb) communicate directly with database wire protocols with minimal abstraction overhead. Always use parameterized queries ($1, ?) and connection pooling so queries stay fast and immune to SQL injection.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP SQL Injection Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "nosql-dbs": {
+    "description": "Node.js integrates naturally with document, key-value, and wide-column NoSQL stores like MongoDB and Redis because JSON maps directly onto JavaScript objects. Model access patterns deliberately, index query fields, and sanitize query filter objects to prevent NoSQL operator injection (such as $ne or $gt).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP NoSQL Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/NoSQL_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "pm2": {
+    "description": "PM2 is a production daemon process manager for Node.js that keeps services alive across crashes, spreads HTTP traffic across CPU cores in cluster mode (pm2 start app.js -i max), supports zero-downtime reloads, and manages startup scripts and log rotation via ecosystem.config.js.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Quick Start - PM2 Documentation",
+        "url": "https://pm2.keymetrics.io/docs/usage/quick-start/"
+      }
+    ]
+  },
+  "node-test": {
+    "description": "Node.js's built-in test runner (node:test invoked with node --test) provides test(), describe(), subtests, mocks, fake timers, snapshot assertions, and --watch mode with zero third-party dependencies. Pairing node:test with node:assert/strict keeps libraries and microservices fast and dependency-free.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Test runner | Node.js Documentation",
+        "url": "https://nodejs.org/api/test.html"
+      }
+    ]
+  },
+  "cypress": {
+    "description": "Cypress runs end-to-end and component tests directly inside the browser's run loop backed by a Node.js server process, offering time-travel DOM snapshots, automatic waiting, and network stubbing. It streamlines interactive debugging of full-stack web flows alongside your Node.js API.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Why Cypress? | Cypress Documentation",
+        "url": "https://docs.cypress.io/app/get-started/why-cypress"
+      }
+    ]
+  },
+  "playwright": {
+    "description": "Playwright automates Chromium, Firefox, and WebKit for fast, reliable end-to-end testing with isolated browser contexts, resilient role-based locators, parallel sharding, and an interactive Trace Viewer. Its built-in APIRequestContext also lets you test Node.js REST endpoints alongside browser workflows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Playwright Documentation",
+        "url": "https://playwright.dev/"
+      }
+    ]
+  },
+  "working-with-databases": {
+    "description": "Persisting data from Node.js spans choosing between relational and NoSQL engines, managing connection pools cleanly, running schema migrations before deploys, and avoiding N+1 query loops. Always close database pools during SIGTERM shutdown hooks so in-flight transactions complete cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "What is an ORM? | Prisma Data Guide",
+        "url": "https://www.prisma.io/dataguide/types/relational/what-is-an-orm"
+      },
+      {
+        "kind": "docs",
+        "title": "What are database migrations? | Prisma Data Guide",
+        "url": "https://www.prisma.io/dataguide/types/relational/what-are-database-migrations"
+      }
+    ]
+  },
+  "drizzle": {
+    "description": "Drizzle ORM is a lightweight, zero-dependency TypeScript ORM that mirrors SQL closely—letting you declare schemas in TypeScript, compose type-safe SQL-like queries with minimal runtime overhead, and generate SQL migrations via Drizzle Kit across Node.js and serverless runtimes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "drizzle-team/drizzle-orm - GitHub",
+        "url": "https://github.com/drizzle-team/drizzle-orm"
+      }
+    ]
+  },
+  "typeorm": {
+    "description": "TypeORM is a mature TypeScript ORM supporting both Data Mapper (repository) and Active Record patterns, decorator-based entity definitions, QueryBuilder joins, transactions via QueryRunner, and CLI migrations across PostgreSQL, MySQL, SQLite, and MSSQL. Disable synchronize in production and apply explicit migrations instead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TypeORM Documentation",
+        "url": "https://typeorm.io/"
+      },
+      {
+        "kind": "official",
+        "title": "TypeORM Integration | NestJS Docs",
+        "url": "https://docs.nestjs.com/data/typeorm"
+      }
+    ]
+  },
+  "knex": {
+    "description": "Knex.js is a SQL query builder for Node.js that sits between raw drivers and full ORMs, offering chainable parameterized queries, schema migrations, seed files, transactions with savepoints, and connection pooling across PostgreSQL, MySQL, SQLite, and MSSQL.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Knex.js Documentation",
+        "url": "https://knexjs.org/"
+      }
+    ]
+  },
+  "winston": {
+    "description": "Winston is a flexible Node.js logging library structured around RFC5424 severity levels, composable JSON/timestamp formats, and pluggable transports that route logs to stdout, rotating files, or remote collectors. For ultra-low-overhead JSON logging in high-RPS APIs, also evaluate Pino.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "winstonjs/winston - GitHub",
+        "url": "https://github.com/winstonjs/winston"
+      }
+    ]
+  },
+  "morgan": {
+    "description": "Morgan is lightweight HTTP request-logging middleware for Express that formats incoming method, URL, status code, response size, and latency using presets like combined or dev. Pipe Morgan's stream option into Winston or Pino so HTTP access logs share the same JSON schema and correlation IDs as application logs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "expressjs/morgan - GitHub",
+        "url": "https://github.com/expressjs/morgan"
+      }
+    ]
+  },
+  "testing": {
+    "description": "A balanced Node.js test suite combines fast unit tests (node:test, Vitest, or Jest), HTTP integration tests using Fastify inject or Supertest against real test databases, and focused Playwright or Cypress end-to-end checks. Isolating external HTTP calls and resetting database state between cases keeps CI deterministic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Test runner | Node.js Documentation",
+        "url": "https://nodejs.org/api/test.html"
+      },
+      {
+        "kind": "official",
+        "title": "Fastify Testing Guide",
+        "url": "https://fastify.dev/docs/latest/Guides/Testing/"
+      }
+    ]
+  },
+  "logging": {
+    "description": "Production Node.js services emit structured JSON logs to stdout using Pino or Winston, attaching request correlation IDs, latency, and error codes while redacting authorization headers, passwords, and PII. Structured logs let centralized aggregators filter and alert without fragile regex parsing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pino Logger - GitHub",
+        "url": "https://github.com/pinojs/pino"
+      },
+      {
+        "kind": "official",
+        "title": "Pino Redaction Docs",
+        "url": "https://github.com/pinojs/pino/blob/main/docs/redaction.md"
+      }
+    ]
+  },
+  "sequelize": {
+    "description": "Sequelize is a promise-based Node.js ORM supporting PostgreSQL, MySQL, MariaDB, SQLite, and MSSQL with model associations, eager loading, hooks, transactions, and CLI migrations. Watch for unintended N+1 queries on lazy-loaded associations and always inspect generated SQL on performance-critical endpoints.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Getting Started - Sequelize Docs",
+        "url": "https://sequelize.org/docs/v6/getting-started/"
+      }
+    ]
+  },
+  "keep-app-running": {
+    "description": "Keeping a Node.js service resilient in production requires a supervisor—such as PM2, systemd, or Kubernetes pod restarts—paired with health-check endpoints and SIGTERM/SIGINT graceful shutdown handlers that stop accepting new sockets and drain active requests before exiting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Quick Start - PM2 Documentation",
+        "url": "https://pm2.keymetrics.io/docs/usage/quick-start/"
+      }
+    ]
+  },
+  "garbage-collection": {
+    "description": "V8 manages Node.js heap memory with a generational garbage collector: short-lived objects are swept quickly in the Young Generation (Scavenger), while surviving objects promote to the Old Generation collected by Mark-Sweep-Compact. Tuning --max-old-space-size and avoiding excessive temporary allocations reduces GC pause spikes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command-line API | Node.js Documentation",
+        "url": "https://nodejs.org/api/cli.html"
+      }
+    ]
+  },
+  "threads": {
+    "description": "Although Node.js runs JavaScript on one main event-loop thread, libuv maintains a background C++ thread pool (default size 4, configurable via UV_THREADPOOL_SIZE) for filesystem I/O, DNS lookups, and crypto/zlib work. For CPU-bound JavaScript, choose among worker_threads, child_process, and cluster based on isolation and memory-sharing needs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Comparing Node.js concurrency models",
+        "url": "https://nodejs.org/learn/concurrency/comparing-nodejs-concurrency-models"
+      }
+    ]
+  },
+  "child-process": {
+    "description": "The node:child_process module spawns external binaries or separate Node.js scripts via spawn(), execFile(), exec(), and fork() with optional IPC channels and AbortSignal cancellation. Prefer execFile() or spawn() with argument arrays over shell-interpolated exec() to avoid command-injection vulnerabilities.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Child process | Node.js Documentation",
+        "url": "https://nodejs.org/api/child_process.html"
+      }
+    ]
+  },
+  "relational": {
+    "description": "Relational databases like PostgreSQL and MySQL give Node.js backends ACID transactions, foreign-key integrity, and expressive SQL joins accessed via native drivers, Knex, Drizzle, Prisma, TypeORM, or Sequelize. Size connection pools carefully so multi-instance Node deployments do not exhaust database max_connections.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Data Modeling Guide | Prisma",
+        "url": "https://www.prisma.io/dataguide/datamodeling"
+      }
+    ]
+  },
+  "cluster": {
+    "description": "The node:cluster module forks multiple Node.js worker processes—typically one per CPU core via os.availableParallelism()—that share a single TCP server port distributed by the primary process. Because workers do not share heap memory, externalize sessions, caches, and rate-limit counters to Redis.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cluster | Node.js Documentation",
+        "url": "https://nodejs.org/api/cluster.html"
+      },
+      {
+        "kind": "official",
+        "title": "Comparing Node.js concurrency models",
+        "url": "https://nodejs.org/learn/concurrency/comparing-nodejs-concurrency-models"
+      }
+    ]
+  },
+  "worker-threads": {
+    "description": "The node:worker_threads module executes JavaScript in parallel V8 isolates inside the same process, communicating via structured-clone postMessage() or shared memory with SharedArrayBuffer and ArrayBuffer transfers. Use worker pools for CPU-heavy image processing, parsing, or cryptography without blocking the main event loop.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Worker threads | Node.js Documentation",
+        "url": "https://nodejs.org/api/worker_threads.html"
+      }
+    ]
+  },
+  "memory-leaks": {
+    "description": "Memory leaks in long-running Node.js servers commonly stem from unbounded in-memory caches, forgotten EventEmitter listeners, lingering timers, or closures retaining large request buffers. Capture and diff V8 heap snapshots across load cycles via --heapsnapshot-signal or Chrome DevTools to pinpoint retaining paths.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Debugger | Node.js Documentation",
+        "url": "https://nodejs.org/api/debugger.html"
+      }
+    ]
+  },
+  "node-inspect": {
+    "description": "Running node inspect script.js launches Node's built-in CLI debugger, allowing you to step (next, step, out), set conditional breakpoints, and open an interactive repl at any paused frame directly in the terminal. Passing --inspect-brk pauses on the first line so Chrome DevTools or VS Code can attach before startup code executes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Debugger | Node.js Documentation",
+        "url": "https://nodejs.org/api/debugger.html"
+      }
+    ]
+  },
+  "using-apm": {
+    "description": "Application Performance Monitoring (APM) instruments Node.js services with distributed traces, event-loop lag histograms, slow database query spans, and error rate dashboards. Combining OpenTelemetry auto-instrumentation with structured Pino logs lets on-call engineers trace a single slow request across microservices.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Logging Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "streams": {
+    "description": "Node.js streams (Readable, Writable, Duplex, and Transform) process files, HTTP bodies, and compression pipelines chunk by chunk with bounded memory rather than buffering entire payloads. Always compose streams with stream.pipeline() so backpressure propagates automatically and errors close every stage cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Stream | Node.js Documentation",
+        "url": "https://nodejs.org/api/stream.html"
+      },
+      {
+        "kind": "official",
+        "title": "Backpressuring in Streams | Node.js Learn",
+        "url": "https://nodejs.org/en/learn/modules/backpressuring-in-streams"
+      }
+    ]
+  },
+  "debugging": {
+    "description": "Effective Node.js debugging pairs V8 Inspector breakpoints, CPU flame graphs (--cpu-prof), heap snapshots, and diagnostic reports (--report-on-fatalerror) to isolate both logic bugs and production latency regressions. Reproducing issues with minimal failing node:test cases locks in every fix permanently.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Debugger | Node.js Documentation",
+        "url": "https://nodejs.org/api/debugger.html"
+      }
+    ]
+  },
+  "continue-learning-with-following-roadmap": {
+    "description": "After mastering Node.js core APIs, async patterns, and database integration, deepen your production readiness with TypeScript strictness, Docker containerization, distributed caching with Redis, and CI/CD security hardening. Building and load-testing a complete service cements every runtime concept.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TypeScript Handbook",
+        "url": "https://www.typescriptlang.org/docs/handbook/"
+      }
+    ]
+  },
+  "visit-backend-roadmap": {
+    "description": "Expanding from Node.js into broader backend engineering covers relational database indexing, message queues, reverse proxies, API security (OWASP Top 10), and horizontal scaling patterns. Understanding these language-agnostic architecture fundamentals makes your Node.js services resilient under real production traffic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP API Security Top 10",
+        "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+      }
+    ]
+  },
+  "common-built-in-modules": {
+    "description": "Node.js's standard library—imported with the node: prefix—includes fs, path, http, stream, events, crypto, buffer, child_process, worker_threads, and test. Reaching for built-in modules first shrinks dependency footprints, avoids supply-chain vulnerabilities, and stays optimized across LTS upgrades.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Node.js API Index",
+        "url": "https://nodejs.org/api/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "Crypto | Node.js Documentation",
+        "url": "https://nodejs.org/api/crypto.html"
+      }
+    ]
+  }
+}

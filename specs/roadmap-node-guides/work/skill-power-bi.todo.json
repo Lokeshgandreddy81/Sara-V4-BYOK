@@ -1,0 +1,761 @@
+{
+  "roadmapId": "skill-power-bi",
+  "roadmapTitle": "Power BI",
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": "Phase 1 — Introduction"
+    },
+    {
+      "id": "installing-power-bi",
+      "title": "Installing Power BI",
+      "section": "Introduction"
+    },
+    {
+      "id": "files",
+      "title": "Files",
+      "section": "Introduction"
+    },
+    {
+      "id": "databases",
+      "title": "Databases",
+      "section": "Introduction"
+    },
+    {
+      "id": "related-roadmaps",
+      "title": "Related Roadmaps",
+      "section": "Introduction"
+    },
+    {
+      "id": "licensing-tiers",
+      "title": "Licensing Tiers",
+      "section": "Introduction"
+    },
+    {
+      "id": "power-bi-ecosystem",
+      "title": "Power BI Ecosystem",
+      "section": "Introduction"
+    },
+    {
+      "id": "connecting-to-data",
+      "title": "Connecting to Data",
+      "section": "Introduction"
+    },
+    {
+      "id": "desktop",
+      "title": "Desktop",
+      "section": "Introduction"
+    },
+    {
+      "id": "service",
+      "title": "Service",
+      "section": "Introduction"
+    },
+    {
+      "id": "mobile",
+      "title": "Mobile",
+      "section": "Introduction"
+    },
+    {
+      "id": "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps",
+      "title": "Find the detailed version of this roadmap along with other similar roadmaps",
+      "section": "Introduction"
+    },
+    {
+      "id": "data-source-types",
+      "title": "Data Source Types",
+      "section": "Phase 1 — Introduction"
+    },
+    {
+      "id": "clouds",
+      "title": "Clouds",
+      "section": "Data Source Types"
+    },
+    {
+      "id": "apis",
+      "title": "APIs",
+      "section": "Data Source Types"
+    },
+    {
+      "id": "import-mode",
+      "title": "Import Mode",
+      "section": "Data Source Types"
+    },
+    {
+      "id": "directquery",
+      "title": "DirectQuery",
+      "section": "Data Source Types"
+    },
+    {
+      "id": "direct-lake",
+      "title": "Direct Lake",
+      "section": "Data Source Types"
+    },
+    {
+      "id": "connection-modes",
+      "title": "Connection Modes",
+      "section": "Data Source Types"
+    },
+    {
+      "id": "data-cleaning",
+      "title": "Data Cleaning",
+      "section": "Connection Modes"
+    },
+    {
+      "id": "data-types-casting",
+      "title": "Data Types & Casting",
+      "section": "Connection Modes"
+    },
+    {
+      "id": "removing-duplicates",
+      "title": "Removing Duplicates",
+      "section": "Connection Modes"
+    },
+    {
+      "id": "dual-storage-mode",
+      "title": "Dual Storage Mode",
+      "section": "Connection Modes"
+    },
+    {
+      "id": "data-transformation",
+      "title": "Data Transformation",
+      "section": "Connection Modes"
+    },
+    {
+      "id": "power-query",
+      "title": "Power Query",
+      "section": "Phase 1 — Introduction"
+    },
+    {
+      "id": "handling-errors",
+      "title": "Handling Errors",
+      "section": "Power Query"
+    },
+    {
+      "id": "column-value-transforms",
+      "title": "Column & Value Transforms.",
+      "section": "Power Query"
+    },
+    {
+      "id": "changing-text",
+      "title": "Changing Text",
+      "section": "Power Query"
+    },
+    {
+      "id": "changing-numbers",
+      "title": "Changing Numbers",
+      "section": "Power Query"
+    },
+    {
+      "id": "changing-dates",
+      "title": "Changing Dates",
+      "section": "Power Query"
+    },
+    {
+      "id": "applied-steps",
+      "title": "Applied Steps",
+      "section": "Power Query"
+    },
+    {
+      "id": "data-profiling",
+      "title": "Data Profiling",
+      "section": "Power Query"
+    },
+    {
+      "id": "advanced-editor",
+      "title": "Advanced Editor",
+      "section": "Power Query"
+    },
+    {
+      "id": "m-language-basics",
+      "title": "M Language Basics",
+      "section": "Power Query"
+    },
+    {
+      "id": "conditional-columns",
+      "title": "Conditional Columns",
+      "section": "M Language Basics"
+    },
+    {
+      "id": "custom-columns",
+      "title": "Custom Columns",
+      "section": "M Language Basics"
+    },
+    {
+      "id": "splitting-columns",
+      "title": "Splitting Columns",
+      "section": "M Language Basics"
+    },
+    {
+      "id": "data-modeling",
+      "title": "Data Modeling",
+      "section": "M Language Basics"
+    },
+    {
+      "id": "facts-dimensions",
+      "title": "Facts & Dimensions",
+      "section": "M Language Basics"
+    },
+    {
+      "id": "schema-design",
+      "title": "Schema Design",
+      "section": "Phase 1 — Introduction"
+    },
+    {
+      "id": "table-operations",
+      "title": "Table Operations",
+      "section": "Schema Design"
+    },
+    {
+      "id": "joins",
+      "title": "Joins",
+      "section": "Schema Design"
+    },
+    {
+      "id": "appending-tables",
+      "title": "Appending Tables",
+      "section": "Schema Design"
+    },
+    {
+      "id": "pivot-transpose",
+      "title": "Pivot & Transpose",
+      "section": "Schema Design"
+    },
+    {
+      "id": "query-performance",
+      "title": "Query Performance",
+      "section": "Schema Design"
+    },
+    {
+      "id": "star-vs-snowflake-schema",
+      "title": "Star vs Snowflake Schema",
+      "section": "Schema Design"
+    },
+    {
+      "id": "granularity",
+      "title": "Granularity",
+      "section": "Schema Design"
+    },
+    {
+      "id": "relationships-and-cardinality",
+      "title": "Relationships and Cardinality",
+      "section": "Schema Design"
+    },
+    {
+      "id": "cross-filter-direction",
+      "title": "Cross Filter Direction",
+      "section": "Schema Design"
+    },
+    {
+      "id": "relationships",
+      "title": "Relationships",
+      "section": "Schema Design"
+    },
+    {
+      "id": "parameters-functions",
+      "title": "Parameters & Functions",
+      "section": "Relationships"
+    },
+    {
+      "id": "query-folding",
+      "title": "Query Folding",
+      "section": "Relationships"
+    },
+    {
+      "id": "incremental-refresh",
+      "title": "Incremental Refresh",
+      "section": "Relationships"
+    },
+    {
+      "id": "calculated-tables-columns",
+      "title": "Calculated Tables & Columns",
+      "section": "Relationships"
+    },
+    {
+      "id": "hierarchies",
+      "title": "Hierarchies",
+      "section": "Relationships"
+    },
+    {
+      "id": "aggregations",
+      "title": "Aggregations",
+      "section": "Relationships"
+    },
+    {
+      "id": "model-objects",
+      "title": "Model Objects",
+      "section": "Relationships"
+    },
+    {
+      "id": "performance-analyzer",
+      "title": "Performance Analyzer",
+      "section": "Model Objects"
+    },
+    {
+      "id": "dax-vs-m-language",
+      "title": "DAX vs. M Language",
+      "section": "Model Objects"
+    },
+    {
+      "id": "dax",
+      "title": "DAX",
+      "section": "Model Objects"
+    },
+    {
+      "id": "function-families",
+      "title": "Function Families",
+      "section": "Model Objects"
+    },
+    {
+      "id": "model-optimization",
+      "title": "Model Optimization",
+      "section": "Model Objects"
+    },
+    {
+      "id": "dax-syntax",
+      "title": "DAX Syntax",
+      "section": "Model Optimization"
+    },
+    {
+      "id": "columns-vs-measures",
+      "title": "Columns vs Measures",
+      "section": "Model Optimization"
+    },
+    {
+      "id": "aggregation-functions",
+      "title": "Aggregation Functions",
+      "section": "Model Optimization"
+    },
+    {
+      "id": "logical-functions",
+      "title": "Logical Functions",
+      "section": "Model Optimization"
+    },
+    {
+      "id": "fundamentals",
+      "title": "Fundamentals",
+      "section": "Phase 2 — Relationships"
+    },
+    {
+      "id": "variables-in-dax",
+      "title": "Variables in DAX",
+      "section": "Fundamentals"
+    },
+    {
+      "id": "row-vs-filter-context",
+      "title": "Row vs Filter Context",
+      "section": "Fundamentals"
+    },
+    {
+      "id": "calculate-function",
+      "title": "CALCULATE Function",
+      "section": "Fundamentals"
+    },
+    {
+      "id": "window-functions",
+      "title": "Window Functions",
+      "section": "Fundamentals"
+    },
+    {
+      "id": "iterator-functions",
+      "title": "Iterator Functions",
+      "section": "Fundamentals"
+    },
+    {
+      "id": "time-intelligence",
+      "title": "Time Intelligence",
+      "section": "Fundamentals"
+    },
+    {
+      "id": "context-filtering",
+      "title": "Context & Filtering",
+      "section": "Fundamentals"
+    },
+    {
+      "id": "context-transition",
+      "title": "Context Transition",
+      "section": "Context & Filtering"
+    },
+    {
+      "id": "table-manipulation",
+      "title": "Table Manipulation",
+      "section": "Context & Filtering"
+    },
+    {
+      "id": "quick-measures",
+      "title": "Quick Measures",
+      "section": "Context & Filtering"
+    },
+    {
+      "id": "advanced-dax",
+      "title": "Advanced DAX",
+      "section": "Context & Filtering"
+    },
+    {
+      "id": "bar-column-charts",
+      "title": "Bar & Column Charts",
+      "section": "Advanced DAX"
+    },
+    {
+      "id": "line-area-charts",
+      "title": "Line & Area Charts",
+      "section": "Advanced DAX"
+    },
+    {
+      "id": "pie-donut-charts",
+      "title": "Pie & Donut Charts",
+      "section": "Advanced DAX"
+    },
+    {
+      "id": "scatter-bubble-charts",
+      "title": "Scatter & Bubble Charts",
+      "section": "Advanced DAX"
+    },
+    {
+      "id": "field-parameters",
+      "title": "Field Parameters",
+      "section": "Advanced DAX"
+    },
+    {
+      "id": "visual-calculations",
+      "title": "Visual Calculations",
+      "section": "Advanced DAX"
+    },
+    {
+      "id": "calculation-groups",
+      "title": "Calculation Groups",
+      "section": "Advanced DAX"
+    },
+    {
+      "id": "data-visualization",
+      "title": "Data Visualization",
+      "section": "Advanced DAX"
+    },
+    {
+      "id": "dax-performance",
+      "title": "DAX Performance",
+      "section": "Advanced DAX"
+    },
+    {
+      "id": "visualization-basics",
+      "title": "Visualization Basics",
+      "section": "Phase 3 — Visualization Basics"
+    },
+    {
+      "id": "combination-charts",
+      "title": "Combination Charts",
+      "section": "Visualization Basics"
+    },
+    {
+      "id": "gauges-cards-kpis",
+      "title": "Gauges, Cards, & KPIs",
+      "section": "Visualization Basics"
+    },
+    {
+      "id": "matrix-table-visuals",
+      "title": "Matrix & Table Visuals",
+      "section": "Visualization Basics"
+    },
+    {
+      "id": "maps",
+      "title": "Maps",
+      "section": "Visualization Basics"
+    },
+    {
+      "id": "custom-visuals",
+      "title": "Custom Visuals",
+      "section": "Visualization Basics"
+    },
+    {
+      "id": "formatting-themes",
+      "title": "Formatting & Themes",
+      "section": "Visualization Basics"
+    },
+    {
+      "id": "design-principles",
+      "title": "Design Principles",
+      "section": "Visualization Basics"
+    },
+    {
+      "id": "accessibility",
+      "title": "Accessibility",
+      "section": "Visualization Basics"
+    },
+    {
+      "id": "drill-through-drill-down",
+      "title": "Drill-through & Drill-down",
+      "section": "Visualization Basics"
+    },
+    {
+      "id": "formatting-filtering",
+      "title": "Formatting & filtering",
+      "section": "Visualization Basics"
+    },
+    {
+      "id": "conditional-formatting",
+      "title": "Conditional Formatting",
+      "section": "Formatting & filtering"
+    },
+    {
+      "id": "sorting-data",
+      "title": "Sorting Data",
+      "section": "Formatting & filtering"
+    },
+    {
+      "id": "slicers-and-filters",
+      "title": "Slicers and Filters",
+      "section": "Formatting & filtering"
+    },
+    {
+      "id": "bookmarks",
+      "title": "Bookmarks",
+      "section": "Formatting & filtering"
+    },
+    {
+      "id": "buttons-navigation",
+      "title": "Buttons & Navigation",
+      "section": "Formatting & filtering"
+    },
+    {
+      "id": "explore-feature",
+      "title": "Explore Feature",
+      "section": "Formatting & filtering"
+    },
+    {
+      "id": "custom-tooltips",
+      "title": "Custom Tooltips",
+      "section": "Formatting & filtering"
+    },
+    {
+      "id": "interactivity",
+      "title": "Interactivity",
+      "section": "Formatting & filtering"
+    },
+    {
+      "id": "decomposition-tree",
+      "title": "Decomposition Tree",
+      "section": "Interactivity"
+    },
+    {
+      "id": "key-influencers",
+      "title": "Key Influencers",
+      "section": "Interactivity"
+    },
+    {
+      "id": "cross-filtering",
+      "title": "Cross-filtering",
+      "section": "Interactivity"
+    },
+    {
+      "id": "advanced-visuals",
+      "title": "Advanced Visuals",
+      "section": "Phase 3 — Visualization Basics"
+    },
+    {
+      "id": "small-multiples",
+      "title": "Small Multiples",
+      "section": "Advanced Visuals"
+    },
+    {
+      "id": "q-a-visual",
+      "title": "Q&A Visual",
+      "section": "Advanced Visuals"
+    },
+    {
+      "id": "power-bi-service",
+      "title": "Power BI Service",
+      "section": "Advanced Visuals"
+    },
+    {
+      "id": "workspaces",
+      "title": "Workspaces",
+      "section": "Advanced Visuals"
+    },
+    {
+      "id": "dashboards-vs-reports",
+      "title": "Dashboards vs Reports",
+      "section": "Advanced Visuals"
+    },
+    {
+      "id": "publishing-sharing",
+      "title": "Publishing & Sharing",
+      "section": "Phase 3 — Visualization Basics"
+    },
+    {
+      "id": "on-premises-data-gateway",
+      "title": "On-premises Data Gateway",
+      "section": "Publishing & Sharing"
+    },
+    {
+      "id": "refresh-change-detection",
+      "title": "Refresh & Change Detection",
+      "section": "Publishing & Sharing"
+    },
+    {
+      "id": "subscriptions-and-alerts",
+      "title": "Subscriptions and Alerts",
+      "section": "Publishing & Sharing"
+    },
+    {
+      "id": "paginated-reports-rdl",
+      "title": "Paginated Reports (RDL)",
+      "section": "Publishing & Sharing"
+    },
+    {
+      "id": "publishing-reports",
+      "title": "Publishing Reports",
+      "section": "Publishing & Sharing"
+    },
+    {
+      "id": "sharing-permissions",
+      "title": "Sharing & Permissions",
+      "section": "Publishing & Sharing"
+    },
+    {
+      "id": "apps",
+      "title": "Apps",
+      "section": "Publishing & Sharing"
+    },
+    {
+      "id": "data-infrastructure",
+      "title": "Data & Infrastructure",
+      "section": "Publishing & Sharing"
+    },
+    {
+      "id": "row-level-security",
+      "title": "Row-Level Security",
+      "section": "Data & Infrastructure"
+    },
+    {
+      "id": "security-governance",
+      "title": "Security & Governance",
+      "section": "Data & Infrastructure"
+    },
+    {
+      "id": "collaboration",
+      "title": "Collaboration",
+      "section": "Phase 4 — Collaboration"
+    },
+    {
+      "id": "object-level-security",
+      "title": "Object-Level Security",
+      "section": "Collaboration"
+    },
+    {
+      "id": "workspace-roles",
+      "title": "Workspace Roles",
+      "section": "Collaboration"
+    },
+    {
+      "id": "access-control",
+      "title": "Access Control",
+      "section": "Phase 4 — Collaboration"
+    },
+    {
+      "id": "sensitivity-labels",
+      "title": "Sensitivity Labels",
+      "section": "Access Control"
+    },
+    {
+      "id": "data-loss-prevention",
+      "title": "Data Loss Prevention",
+      "section": "Access Control"
+    },
+    {
+      "id": "tenant-settings",
+      "title": "Tenant Settings",
+      "section": "Access Control"
+    },
+    {
+      "id": "audit-logs",
+      "title": "Audit Logs",
+      "section": "Access Control"
+    },
+    {
+      "id": "certified-datasets",
+      "title": "Certified Datasets",
+      "section": "Access Control"
+    },
+    {
+      "id": "power-bi-embedded",
+      "title": "Power BI Embedded",
+      "section": "Access Control"
+    },
+    {
+      "id": "governance",
+      "title": "Governance",
+      "section": "Access Control"
+    },
+    {
+      "id": "power-automate",
+      "title": "Power Automate",
+      "section": "Governance"
+    },
+    {
+      "id": "deployment-pipelines",
+      "title": "Deployment Pipelines",
+      "section": "Governance"
+    },
+    {
+      "id": "automation-integration",
+      "title": "Automation & Integration",
+      "section": "Governance"
+    },
+    {
+      "id": "rest-api",
+      "title": "REST API",
+      "section": "Governance"
+    },
+    {
+      "id": "power-bi-with-excel",
+      "title": "Power BI with Excel",
+      "section": "Governance"
+    },
+    {
+      "id": "workflow-lifecycle",
+      "title": "Workflow & Lifecycle",
+      "section": "Phase 4 — Collaboration"
+    },
+    {
+      "id": "python-r",
+      "title": "Python & R",
+      "section": "Workflow & Lifecycle"
+    },
+    {
+      "id": "microsoft-fabric",
+      "title": "Microsoft Fabric",
+      "section": "Workflow & Lifecycle"
+    },
+    {
+      "id": "integrations",
+      "title": "Integrations",
+      "section": "Workflow & Lifecycle"
+    },
+    {
+      "id": "visit-the-following-roadmaps-to-keep-learning",
+      "title": "Visit the following roadmaps to keep learning",
+      "section": "Integrations"
+    },
+    {
+      "id": "data-analyst",
+      "title": "Data Analyst",
+      "section": "Integrations"
+    },
+    {
+      "id": "bi-analyst",
+      "title": "BI Analyst",
+      "section": "Integrations"
+    },
+    {
+      "id": "python-for-data-analysis",
+      "title": "Python for Data Analysis",
+      "section": "Integrations"
+    },
+    {
+      "id": "r",
+      "title": "R",
+      "section": "Integrations"
+    }
+  ]
+}

@@ -1,0 +1,666 @@
+{
+  "roadmapId": "skill-spring-boot",
+  "roadmapTitle": "Spring Boot",
+  "nodes": [
+    {
+      "id": "ioc-container-dependency-injection",
+      "title": "IoC Container & Dependency Injection",
+      "section": "Core Spring & Inversion of Control"
+    },
+    {
+      "id": "ioc-container-foundations",
+      "title": "IoC Container Foundations",
+      "section": "IoC Container & Dependency Injection"
+    },
+    {
+      "id": "inversion-of-control-ioc-principle",
+      "title": "Inversion of Control (IoC) Principle",
+      "section": "IoC Container & Dependency Injection"
+    },
+    {
+      "id": "applicationcontext-beanfactory",
+      "title": "ApplicationContext & BeanFactory",
+      "section": "IoC Container & Dependency Injection"
+    },
+    {
+      "id": "spring-bean-registry-container",
+      "title": "Spring Bean Registry & Container",
+      "section": "IoC Container & Dependency Injection"
+    },
+    {
+      "id": "classpathscanningcandidatecomponentprovider",
+      "title": "ClassPathScanningCandidateComponentProvider",
+      "section": "IoC Container & Dependency Injection"
+    },
+    {
+      "id": "dependency-injection-strategies",
+      "title": "Dependency Injection Strategies",
+      "section": "IoC Container & Dependency Injection"
+    },
+    {
+      "id": "constructor-injection-best-practice",
+      "title": "Constructor Injection (Best Practice)",
+      "section": "IoC Container & Dependency Injection"
+    },
+    {
+      "id": "setter-injection-optional-dependencies",
+      "title": "Setter Injection (Optional Dependencies)",
+      "section": "IoC Container & Dependency Injection"
+    },
+    {
+      "id": "field-injection-autowired-not-recommended",
+      "title": "Field Injection (@Autowired - Not Recommended)",
+      "section": "IoC Container & Dependency Injection"
+    },
+    {
+      "id": "circular-dependency-detection-resolution",
+      "title": "Circular Dependency Detection & Resolution",
+      "section": "IoC Container & Dependency Injection"
+    },
+    {
+      "id": "stereotypes-bean-lifecycle",
+      "title": "Stereotypes & Bean Lifecycle",
+      "section": "Core Spring & Inversion of Control"
+    },
+    {
+      "id": "stereotype-annotations",
+      "title": "Stereotype Annotations",
+      "section": "Stereotypes & Bean Lifecycle"
+    },
+    {
+      "id": "component-generic-spring-bean",
+      "title": "@Component (Generic Spring Bean)",
+      "section": "Stereotypes & Bean Lifecycle"
+    },
+    {
+      "id": "service-business-layer",
+      "title": "@Service (Business Layer)",
+      "section": "Stereotypes & Bean Lifecycle"
+    },
+    {
+      "id": "repository-dao-data-layer",
+      "title": "@Repository (DAO & Data Layer)",
+      "section": "Stereotypes & Bean Lifecycle"
+    },
+    {
+      "id": "configuration-bean-definitions",
+      "title": "@Configuration & @Bean Definitions",
+      "section": "Stereotypes & Bean Lifecycle"
+    },
+    {
+      "id": "bean-lifecycle-resolution",
+      "title": "Bean Lifecycle & Resolution",
+      "section": "Stereotypes & Bean Lifecycle"
+    },
+    {
+      "id": "bean-scopes-singleton-prototype",
+      "title": "Bean Scopes (Singleton, Prototype)",
+      "section": "Stereotypes & Bean Lifecycle"
+    },
+    {
+      "id": "lifecycle-postconstruct-predestroy",
+      "title": "Lifecycle: @PostConstruct & @PreDestroy",
+      "section": "Stereotypes & Bean Lifecycle"
+    },
+    {
+      "id": "primary-qualifier-disambiguation",
+      "title": "@Primary & @Qualifier disambiguation",
+      "section": "Stereotypes & Bean Lifecycle"
+    },
+    {
+      "id": "lazy-bean-initialization",
+      "title": "@Lazy Bean Initialization",
+      "section": "Stereotypes & Bean Lifecycle"
+    },
+    {
+      "id": "auto-configuration-starters",
+      "title": "Auto-Configuration & Starters",
+      "section": "Spring Boot Fundamentals & Configuration"
+    },
+    {
+      "id": "auto-configuration-architecture",
+      "title": "Auto-Configuration Architecture",
+      "section": "Auto-Configuration & Starters"
+    },
+    {
+      "id": "springbootapplication-meta-annotation",
+      "title": "@SpringBootApplication Meta-Annotation",
+      "section": "Auto-Configuration & Starters"
+    },
+    {
+      "id": "enableautoconfiguration-mechanism",
+      "title": "@EnableAutoConfiguration Mechanism",
+      "section": "Auto-Configuration & Starters"
+    },
+    {
+      "id": "conditionalonclass-conditionalonproperty",
+      "title": "@ConditionalOnClass & @ConditionalOnProperty",
+      "section": "Auto-Configuration & Starters"
+    },
+    {
+      "id": "executable-fat-jar-spring-boot-loader",
+      "title": "Executable Fat JAR & Spring Boot Loader",
+      "section": "Auto-Configuration & Starters"
+    },
+    {
+      "id": "spring-boot-starters-cli",
+      "title": "Spring Boot Starters & CLI",
+      "section": "Auto-Configuration & Starters"
+    },
+    {
+      "id": "spring-initializr-start-spring-io",
+      "title": "Spring Initializr (start.spring.io)",
+      "section": "Auto-Configuration & Starters"
+    },
+    {
+      "id": "spring-boot-starter-web",
+      "title": "spring-boot-starter-web",
+      "section": "Auto-Configuration & Starters"
+    },
+    {
+      "id": "spring-boot-starter-data-jpa",
+      "title": "spring-boot-starter-data-jpa",
+      "section": "Auto-Configuration & Starters"
+    },
+    {
+      "id": "spring-boot-starter-validation",
+      "title": "spring-boot-starter-validation",
+      "section": "Auto-Configuration & Starters"
+    },
+    {
+      "id": "externalized-configuration-profiles",
+      "title": "Externalized Configuration & Profiles",
+      "section": "Spring Boot Fundamentals & Configuration"
+    },
+    {
+      "id": "configuration-sources",
+      "title": "Configuration Sources",
+      "section": "Externalized Configuration & Profiles"
+    },
+    {
+      "id": "application-properties-vs-application-yml",
+      "title": "application.properties vs application.yml",
+      "section": "Externalized Configuration & Profiles"
+    },
+    {
+      "id": "property-precedence-hierarchy",
+      "title": "Property Precedence & Hierarchy",
+      "section": "Externalized Configuration & Profiles"
+    },
+    {
+      "id": "command-line-environment-overrides",
+      "title": "Command-Line & Environment Overrides",
+      "section": "Externalized Configuration & Profiles"
+    },
+    {
+      "id": "spring-cloud-config-vault-integration",
+      "title": "Spring Cloud Config / Vault integration",
+      "section": "Externalized Configuration & Profiles"
+    },
+    {
+      "id": "type-safe-properties-profiles",
+      "title": "Type-Safe Properties & Profiles",
+      "section": "Externalized Configuration & Profiles"
+    },
+    {
+      "id": "value-annotation-for-property-injection",
+      "title": "@Value Annotation for Property Injection",
+      "section": "Externalized Configuration & Profiles"
+    },
+    {
+      "id": "configurationproperties-type-safe-config",
+      "title": "@ConfigurationProperties (Type-safe Config)",
+      "section": "Externalized Configuration & Profiles"
+    },
+    {
+      "id": "java-17-records-as-config-properties",
+      "title": "Java 17+ Records as Config Properties",
+      "section": "Externalized Configuration & Profiles"
+    },
+    {
+      "id": "environment-profiles-profile-spring-profiles-active",
+      "title": "Environment Profiles (@Profile, spring.profiles.active)",
+      "section": "Externalized Configuration & Profiles"
+    },
+    {
+      "id": "rest-controllers-endpoint-mapping",
+      "title": "REST Controllers & Endpoint Mapping",
+      "section": "RESTful Web APIs with Spring MVC"
+    },
+    {
+      "id": "controllers-http-verbs",
+      "title": "Controllers & HTTP Verbs",
+      "section": "REST Controllers & Endpoint Mapping"
+    },
+    {
+      "id": "restcontroller-responsebody",
+      "title": "@RestController & @ResponseBody",
+      "section": "REST Controllers & Endpoint Mapping"
+    },
+    {
+      "id": "requestmapping-uri-templates",
+      "title": "@RequestMapping & URI Templates",
+      "section": "REST Controllers & Endpoint Mapping"
+    },
+    {
+      "id": "getmapping-postmapping-putmapping",
+      "title": "@GetMapping, @PostMapping, @PutMapping",
+      "section": "REST Controllers & Endpoint Mapping"
+    },
+    {
+      "id": "deletemapping-patchmapping",
+      "title": "@DeleteMapping & @PatchMapping",
+      "section": "REST Controllers & Endpoint Mapping"
+    },
+    {
+      "id": "request-parameters-responses",
+      "title": "Request Parameters & Responses",
+      "section": "REST Controllers & Endpoint Mapping"
+    },
+    {
+      "id": "pathvariable-requestparam",
+      "title": "@PathVariable & @RequestParam",
+      "section": "REST Controllers & Endpoint Mapping"
+    },
+    {
+      "id": "requestbody-requestheader",
+      "title": "@RequestBody & @RequestHeader",
+      "section": "REST Controllers & Endpoint Mapping"
+    },
+    {
+      "id": "responseentity-t-http-status-codes",
+      "title": "ResponseEntity<T> & HTTP Status Codes",
+      "section": "REST Controllers & Endpoint Mapping"
+    },
+    {
+      "id": "content-negotiation-json-xml",
+      "title": "Content Negotiation (JSON, XML)",
+      "section": "REST Controllers & Endpoint Mapping"
+    },
+    {
+      "id": "dtos-validation-exception-handling",
+      "title": "DTOs, Validation & Exception Handling",
+      "section": "RESTful Web APIs with Spring MVC"
+    },
+    {
+      "id": "dtos-input-validation",
+      "title": "DTOs & Input Validation",
+      "section": "DTOs, Validation & Exception Handling"
+    },
+    {
+      "id": "dto-pattern-entity-decoupling",
+      "title": "DTO Pattern & Entity Decoupling",
+      "section": "DTOs, Validation & Exception Handling"
+    },
+    {
+      "id": "java-records-for-immutable-dtos",
+      "title": "Java Records for Immutable DTOs",
+      "section": "DTOs, Validation & Exception Handling"
+    },
+    {
+      "id": "mapstruct-object-mapping-library",
+      "title": "MapStruct Object Mapping Library",
+      "section": "DTOs, Validation & Exception Handling"
+    },
+    {
+      "id": "jakarta-validation-valid-notnull-size",
+      "title": "Jakarta Validation (@Valid, @NotNull, @Size)",
+      "section": "DTOs, Validation & Exception Handling"
+    },
+    {
+      "id": "global-exception-handling",
+      "title": "Global Exception Handling",
+      "section": "DTOs, Validation & Exception Handling"
+    },
+    {
+      "id": "restcontrolleradvice-controlleradvice",
+      "title": "@RestControllerAdvice / @ControllerAdvice",
+      "section": "DTOs, Validation & Exception Handling"
+    },
+    {
+      "id": "exceptionhandler-methods",
+      "title": "@ExceptionHandler Methods",
+      "section": "DTOs, Validation & Exception Handling"
+    },
+    {
+      "id": "rfc-7807-problemdetail-standard",
+      "title": "RFC 7807 ProblemDetail Standard",
+      "section": "DTOs, Validation & Exception Handling"
+    },
+    {
+      "id": "standardized-api-error-response-schema",
+      "title": "Standardized API Error Response Schema",
+      "section": "DTOs, Validation & Exception Handling"
+    },
+    {
+      "id": "jpa-entities-relational-mapping",
+      "title": "JPA Entities & Relational Mapping",
+      "section": "Data Access with Spring Data JPA"
+    },
+    {
+      "id": "entities-primary-keys",
+      "title": "Entities & Primary Keys",
+      "section": "JPA Entities & Relational Mapping"
+    },
+    {
+      "id": "jpa-hibernate-orm-architecture",
+      "title": "JPA & Hibernate ORM Architecture",
+      "section": "JPA Entities & Relational Mapping"
+    },
+    {
+      "id": "entity-table-id-primary-keys",
+      "title": "@Entity, @Table & @Id Primary Keys",
+      "section": "JPA Entities & Relational Mapping"
+    },
+    {
+      "id": "generatedvalue-strategies-identity-sequence",
+      "title": "@GeneratedValue Strategies (IDENTITY, SEQUENCE)",
+      "section": "JPA Entities & Relational Mapping"
+    },
+    {
+      "id": "column-enumerated-temporal",
+      "title": "@Column, @Enumerated & @Temporal",
+      "section": "JPA Entities & Relational Mapping"
+    },
+    {
+      "id": "relationship-mapping",
+      "title": "Relationship Mapping",
+      "section": "JPA Entities & Relational Mapping"
+    },
+    {
+      "id": "manytoone-onetomany-relationships",
+      "title": "@ManyToOne & @OneToMany Relationships",
+      "section": "JPA Entities & Relational Mapping"
+    },
+    {
+      "id": "manytomany-composite-keys",
+      "title": "@ManyToMany & Composite Keys",
+      "section": "JPA Entities & Relational Mapping"
+    },
+    {
+      "id": "fetchtype-lazy-vs-eager-n-1-problem",
+      "title": "FetchType.LAZY vs EAGER & N+1 Problem",
+      "section": "JPA Entities & Relational Mapping"
+    },
+    {
+      "id": "cascadetype-orphanremoval",
+      "title": "CascadeType & orphanRemoval",
+      "section": "JPA Entities & Relational Mapping"
+    },
+    {
+      "id": "repositories-transaction-management",
+      "title": "Repositories & Transaction Management",
+      "section": "Data Access with Spring Data JPA"
+    },
+    {
+      "id": "spring-data-repositories",
+      "title": "Spring Data Repositories",
+      "section": "Repositories & Transaction Management"
+    },
+    {
+      "id": "jparepository-crudrepository",
+      "title": "JpaRepository & CrudRepository",
+      "section": "Repositories & Transaction Management"
+    },
+    {
+      "id": "derived-query-methods-findby",
+      "title": "Derived Query Methods (findBy...)",
+      "section": "Repositories & Transaction Management"
+    },
+    {
+      "id": "pagination-sorting-pageable-page-t",
+      "title": "Pagination & Sorting (Pageable, Page<T>)",
+      "section": "Repositories & Transaction Management"
+    },
+    {
+      "id": "specifications-criteria-api-for-dynamic-queries",
+      "title": "Specifications & Criteria API for Dynamic Queries",
+      "section": "Repositories & Transaction Management"
+    },
+    {
+      "id": "queries-transaction-management",
+      "title": "Queries & Transaction Management",
+      "section": "Repositories & Transaction Management"
+    },
+    {
+      "id": "query-jpql-native-sql-queries",
+      "title": "@Query (JPQL & Native SQL Queries)",
+      "section": "Repositories & Transaction Management"
+    },
+    {
+      "id": "modifying-for-updates-deletes",
+      "title": "@Modifying for Updates/Deletes",
+      "section": "Repositories & Transaction Management"
+    },
+    {
+      "id": "transactional-declarative-transactions",
+      "title": "@Transactional Declarative Transactions",
+      "section": "Repositories & Transaction Management"
+    },
+    {
+      "id": "transaction-propagation-isolation-levels",
+      "title": "Transaction Propagation & Isolation Levels",
+      "section": "Repositories & Transaction Management"
+    },
+    {
+      "id": "security-architecture-filter-chains",
+      "title": "Security Architecture & Filter Chains",
+      "section": "Security with Spring Security"
+    },
+    {
+      "id": "filter-chain-architecture",
+      "title": "Filter Chain & Architecture",
+      "section": "Security Architecture & Filter Chains"
+    },
+    {
+      "id": "securityfilterchain-bean-configuration",
+      "title": "SecurityFilterChain Bean Configuration",
+      "section": "Security Architecture & Filter Chains"
+    },
+    {
+      "id": "httpsecurity-lambda-dsl-spring-security-6",
+      "title": "HttpSecurity Lambda DSL (Spring Security 6)",
+      "section": "Security Architecture & Filter Chains"
+    },
+    {
+      "id": "delegatingfilterproxy-filter-chain",
+      "title": "DelegatingFilterProxy & Filter Chain",
+      "section": "Security Architecture & Filter Chains"
+    },
+    {
+      "id": "cors-csrf-configuration",
+      "title": "CORS & CSRF Configuration",
+      "section": "Security Architecture & Filter Chains"
+    },
+    {
+      "id": "authentication-infrastructure",
+      "title": "Authentication Infrastructure",
+      "section": "Security Architecture & Filter Chains"
+    },
+    {
+      "id": "userdetailsservice-userdetails",
+      "title": "UserDetailsService & UserDetails",
+      "section": "Security Architecture & Filter Chains"
+    },
+    {
+      "id": "passwordencoder-bcryptpasswordencoder",
+      "title": "PasswordEncoder (BCryptPasswordEncoder)",
+      "section": "Security Architecture & Filter Chains"
+    },
+    {
+      "id": "authenticationmanager-authenticationprovider",
+      "title": "AuthenticationManager & AuthenticationProvider",
+      "section": "Security Architecture & Filter Chains"
+    },
+    {
+      "id": "sessioncreationpolicy-stateless",
+      "title": "SessionCreationPolicy.STATELESS",
+      "section": "Security Architecture & Filter Chains"
+    },
+    {
+      "id": "jwt-oauth2-method-security",
+      "title": "JWT, OAuth2 & Method Security",
+      "section": "Security with Spring Security"
+    },
+    {
+      "id": "jwt-authentication",
+      "title": "JWT Authentication",
+      "section": "JWT, OAuth2 & Method Security"
+    },
+    {
+      "id": "json-web-tokens-jwt-architecture",
+      "title": "JSON Web Tokens (JWT) Architecture",
+      "section": "JWT, OAuth2 & Method Security"
+    },
+    {
+      "id": "custom-onceperrequestfilter-for-jwt-verification",
+      "title": "Custom OncePerRequestFilter for JWT Verification",
+      "section": "JWT, OAuth2 & Method Security"
+    },
+    {
+      "id": "access-tokens-refresh-token-rotation",
+      "title": "Access Tokens & Refresh Token Rotation",
+      "section": "JWT, OAuth2 & Method Security"
+    },
+    {
+      "id": "token-revocation-blacklisting-strategies",
+      "title": "Token Revocation & Blacklisting Strategies",
+      "section": "JWT, OAuth2 & Method Security"
+    },
+    {
+      "id": "oauth2-authorization",
+      "title": "OAuth2 & Authorization",
+      "section": "JWT, OAuth2 & Method Security"
+    },
+    {
+      "id": "oauth2-resource-server-spring-security-oauth2",
+      "title": "OAuth2 Resource Server (spring-security-oauth2)",
+      "section": "JWT, OAuth2 & Method Security"
+    },
+    {
+      "id": "openid-connect-oidc-keycloak-auth0",
+      "title": "OpenID Connect (OIDC) & Keycloak / Auth0",
+      "section": "JWT, OAuth2 & Method Security"
+    },
+    {
+      "id": "role-based-access-control-rbac",
+      "title": "Role-Based Access Control (RBAC)",
+      "section": "JWT, OAuth2 & Method Security"
+    },
+    {
+      "id": "preauthorize-secured-method-security",
+      "title": "@PreAuthorize & @Secured Method Security",
+      "section": "JWT, OAuth2 & Method Security"
+    },
+    {
+      "id": "unit-slice-integration-testing",
+      "title": "Unit, Slice & Integration Testing",
+      "section": "Testing & Production Observability"
+    },
+    {
+      "id": "spring-boot-test-slices",
+      "title": "Spring Boot Test Slices",
+      "section": "Unit, Slice & Integration Testing"
+    },
+    {
+      "id": "springboottest-full-context-testing",
+      "title": "@SpringBootTest Full Context Testing",
+      "section": "Unit, Slice & Integration Testing"
+    },
+    {
+      "id": "webmvctest-for-controller-slices",
+      "title": "@WebMvcTest for Controller Slices",
+      "section": "Unit, Slice & Integration Testing"
+    },
+    {
+      "id": "datajpatest-for-repository-slices",
+      "title": "@DataJpaTest for Repository Slices",
+      "section": "Unit, Slice & Integration Testing"
+    },
+    {
+      "id": "mockmvc-for-http-endpoint-simulation",
+      "title": "MockMvc for HTTP Endpoint Simulation",
+      "section": "Unit, Slice & Integration Testing"
+    },
+    {
+      "id": "mocking-testcontainers",
+      "title": "Mocking & Testcontainers",
+      "section": "Unit, Slice & Integration Testing"
+    },
+    {
+      "id": "mockbean-mockito-mocking",
+      "title": "@MockBean & Mockito Mocking",
+      "section": "Unit, Slice & Integration Testing"
+    },
+    {
+      "id": "assertj-fluent-assertions",
+      "title": "AssertJ Fluent Assertions",
+      "section": "Unit, Slice & Integration Testing"
+    },
+    {
+      "id": "testcontainers-real-postgresql-in-docker",
+      "title": "Testcontainers (Real PostgreSQL in Docker)",
+      "section": "Unit, Slice & Integration Testing"
+    },
+    {
+      "id": "wiremock-for-external-rest-service-stubs",
+      "title": "WireMock for External REST Service Stubs",
+      "section": "Unit, Slice & Integration Testing"
+    },
+    {
+      "id": "actuator-metrics-observability",
+      "title": "Actuator, Metrics & Observability",
+      "section": "Testing & Production Observability"
+    },
+    {
+      "id": "spring-boot-actuator",
+      "title": "Spring Boot Actuator",
+      "section": "Actuator, Metrics & Observability"
+    },
+    {
+      "id": "spring-boot-actuator-actuator",
+      "title": "Spring Boot Actuator (/actuator)",
+      "section": "Actuator, Metrics & Observability"
+    },
+    {
+      "id": "actuator-health-readiness-liveness-probes",
+      "title": "/actuator/health & Readiness / Liveness Probes",
+      "section": "Actuator, Metrics & Observability"
+    },
+    {
+      "id": "actuator-info-metrics-prometheus",
+      "title": "/actuator/info, /metrics & /prometheus",
+      "section": "Actuator, Metrics & Observability"
+    },
+    {
+      "id": "custom-healthindicator-metrics",
+      "title": "Custom HealthIndicator & Metrics",
+      "section": "Actuator, Metrics & Observability"
+    },
+    {
+      "id": "observability-deployment",
+      "title": "Observability & Deployment",
+      "section": "Actuator, Metrics & Observability"
+    },
+    {
+      "id": "micrometer-prometheus-scraping",
+      "title": "Micrometer & Prometheus Scraping",
+      "section": "Actuator, Metrics & Observability"
+    },
+    {
+      "id": "grafana-dashboards-for-jvm-monitoring",
+      "title": "Grafana Dashboards for JVM Monitoring",
+      "section": "Actuator, Metrics & Observability"
+    },
+    {
+      "id": "distributed-tracing-with-micrometer-tracing-zipkin",
+      "title": "Distributed Tracing with Micrometer Tracing / Zipkin",
+      "section": "Actuator, Metrics & Observability"
+    },
+    {
+      "id": "docker-containerization-multi-stage-builds",
+      "title": "Docker Containerization & Multi-Stage Builds",
+      "section": "Actuator, Metrics & Observability"
+    }
+  ]
+}

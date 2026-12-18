@@ -20,6 +20,8 @@ import type {
 } from "./swarmToolTurnAdapter.js";
 
 export interface ProviderToolTrace {
+  /** The model's id for this call, so traces recorded during execution can be matched. */
+  toolCallId?: string;
   toolName: string;
   input: Record<string, unknown>;
   output: string;
@@ -74,6 +76,8 @@ export interface ProviderToolLoopOptions {
 
 /** Passed to `executeCustomTool` so a tool can give up its concurrency slot while it blocks. */
 export interface ProviderToolExecutionContext {
+  /** The model's id for this call; the same id the loop's tool events carry. */
+  toolCallId: string;
   /**
    * Runs `task` without holding a tool slot (for example while waiting on a user approval),
    * then takes a slot again before returning. Rejects if the run aborts while re-queued.
@@ -177,6 +181,7 @@ function buildToolOutcome(
 ): SettledToolOutcome {
   return {
     trace: {
+      toolCallId: call.id,
       toolName: call.name,
       input: call.input,
       output: content,
@@ -392,6 +397,7 @@ export async function runProviderToolLoop(
     }
     options.onActivity?.(`Executing ${call.name}`);
     const executionContext: ProviderToolExecutionContext = {
+      toolCallId: call.id,
       withoutToolSlot: async (task) => {
         if (!slot.held) return task();
         slot.held = false;

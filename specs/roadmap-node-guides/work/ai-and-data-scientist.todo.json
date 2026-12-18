@@ -1,0 +1,651 @@
+{
+  "roadmapId": "ai-and-data-scientist",
+  "roadmapTitle": "AI and Data Scientist",
+  "nodes": [
+    {
+      "id": "mathematics",
+      "title": "Mathematics",
+      "section": "1. Mathematical Foundations & Statistics"
+    },
+    {
+      "id": "linear-algebra",
+      "title": "Linear Algebra",
+      "section": "Mathematics"
+    },
+    {
+      "id": "vectors-matrices-transformations",
+      "title": "Vectors, Matrices & Transformations",
+      "section": "Mathematics"
+    },
+    {
+      "id": "matrix-multiplication-inversion",
+      "title": "Matrix Multiplication & Inversion",
+      "section": "Mathematics"
+    },
+    {
+      "id": "eigenvalues-and-eigenvectors",
+      "title": "Eigenvalues and Eigenvectors",
+      "section": "Mathematics"
+    },
+    {
+      "id": "singular-value-decomposition-svd",
+      "title": "Singular Value Decomposition (SVD)",
+      "section": "Mathematics"
+    },
+    {
+      "id": "calculus-optimization",
+      "title": "Calculus & Optimization",
+      "section": "Mathematics"
+    },
+    {
+      "id": "differential-integral-calculus",
+      "title": "Differential & Integral Calculus",
+      "section": "Mathematics"
+    },
+    {
+      "id": "partial-derivatives-chain-rule",
+      "title": "Partial Derivatives & Chain Rule",
+      "section": "Mathematics"
+    },
+    {
+      "id": "gradients-jacobians-hessians",
+      "title": "Gradients, Jacobians & Hessians",
+      "section": "Mathematics"
+    },
+    {
+      "id": "optimization-gradient-descent",
+      "title": "Optimization & Gradient Descent",
+      "section": "Mathematics"
+    },
+    {
+      "id": "statistics",
+      "title": "Statistics",
+      "section": "1. Mathematical Foundations & Statistics"
+    },
+    {
+      "id": "descriptive-probability",
+      "title": "Descriptive & Probability",
+      "section": "Statistics"
+    },
+    {
+      "id": "descriptive-statistics-mean-variance-iqr",
+      "title": "Descriptive Statistics (Mean, Variance, IQR)",
+      "section": "Statistics"
+    },
+    {
+      "id": "probability-axioms-bayes-theorem",
+      "title": "Probability Axioms & Bayes' Theorem",
+      "section": "Statistics"
+    },
+    {
+      "id": "central-limit-theorem-clt",
+      "title": "Central Limit Theorem (CLT)",
+      "section": "Statistics"
+    },
+    {
+      "id": "probability-distributions-normal-binomial-poisson",
+      "title": "Probability Distributions (Normal, Binomial, Poisson)",
+      "section": "Statistics"
+    },
+    {
+      "id": "inference-experimentation",
+      "title": "Inference & Experimentation",
+      "section": "Statistics"
+    },
+    {
+      "id": "hypothesis-testing-p-values-alpha-levels",
+      "title": "Hypothesis Testing, P-values & Alpha Levels",
+      "section": "Statistics"
+    },
+    {
+      "id": "confidence-intervals-type-i-ii-errors",
+      "title": "Confidence Intervals & Type I/II Errors",
+      "section": "Statistics"
+    },
+    {
+      "id": "a-b-testing-sample-sizing",
+      "title": "A/B Testing & Sample Sizing",
+      "section": "Statistics"
+    },
+    {
+      "id": "increasing-test-sensitivity-cuped",
+      "title": "Increasing Test Sensitivity (CUPED)",
+      "section": "Statistics"
+    },
+    {
+      "id": "ratio-metrics-deltas-bootstrapping",
+      "title": "Ratio Metrics, Deltas & Bootstrapping",
+      "section": "Statistics"
+    },
+    {
+      "id": "econometrics",
+      "title": "Econometrics",
+      "section": "1. Mathematical Foundations & Statistics"
+    },
+    {
+      "id": "econometrics-timeseries",
+      "title": "Econometrics & Timeseries",
+      "section": "Econometrics"
+    },
+    {
+      "id": "pre-requisites-of-econometrics",
+      "title": "Pre-requisites of Econometrics",
+      "section": "Econometrics"
+    },
+    {
+      "id": "ordinary-least-squares-ols-assumptions",
+      "title": "Ordinary Least Squares (OLS) & Assumptions",
+      "section": "Econometrics"
+    },
+    {
+      "id": "time-series-analysis-stationarity-arima",
+      "title": "Time Series Analysis (Stationarity, ARIMA)",
+      "section": "Econometrics"
+    },
+    {
+      "id": "fitting-probability-distributions",
+      "title": "Fitting Probability Distributions",
+      "section": "Econometrics"
+    },
+    {
+      "id": "coding",
+      "title": "Coding",
+      "section": "2. Programming, Data Structures & SQL"
+    },
+    {
+      "id": "python-language-mastery",
+      "title": "Python Language Mastery",
+      "section": "Coding"
+    },
+    {
+      "id": "learn-python-syntax-functions-types",
+      "title": "Learn Python Syntax, Functions & Types",
+      "section": "Coding"
+    },
+    {
+      "id": "object-oriented-programming-oop",
+      "title": "Object-Oriented Programming (OOP)",
+      "section": "Coding"
+    },
+    {
+      "id": "virtual-environments-venv-conda-poetry",
+      "title": "Virtual Environments (venv, conda, poetry)",
+      "section": "Coding"
+    },
+    {
+      "id": "data-structures-algorithms",
+      "title": "Data Structures & Algorithms",
+      "section": "Coding"
+    },
+    {
+      "id": "arrays-hash-maps-linked-lists-trees",
+      "title": "Arrays, Hash Maps, Linked Lists, Trees",
+      "section": "Coding"
+    },
+    {
+      "id": "sorting-searching-graph-traversal",
+      "title": "Sorting, Searching & Graph Traversal",
+      "section": "Coding"
+    },
+    {
+      "id": "time-space-complexity-big-o",
+      "title": "Time & Space Complexity (Big-O)",
+      "section": "Coding"
+    },
+    {
+      "id": "sql-database-querying",
+      "title": "SQL & Database Querying",
+      "section": "Coding"
+    },
+    {
+      "id": "select-filtering-grouping-sorting",
+      "title": "SELECT, Filtering, Grouping & Sorting",
+      "section": "Coding"
+    },
+    {
+      "id": "joins-inner-left-cross-self",
+      "title": "JOINS (Inner, Left, Cross, Self)",
+      "section": "Coding"
+    },
+    {
+      "id": "window-functions-row-number-rank-lead-lag",
+      "title": "Window Functions (ROW_NUMBER, RANK, LEAD/LAG)",
+      "section": "Coding"
+    },
+    {
+      "id": "subqueries-ctes-aggregations",
+      "title": "Subqueries, CTEs & Aggregations",
+      "section": "Coding"
+    },
+    {
+      "id": "version-control",
+      "title": "Version Control",
+      "section": "Coding"
+    },
+    {
+      "id": "git-branching-commits-prs",
+      "title": "Git Branching, Commits & PRs",
+      "section": "Coding"
+    },
+    {
+      "id": "exploratory-data-analysis",
+      "title": "Exploratory Data Analysis",
+      "section": "3. Exploratory Data Analysis & Feature Engineering"
+    },
+    {
+      "id": "visualization-feature-engineering",
+      "title": "Visualization & Feature Engineering",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "matplotlib-seaborn-statistical-charts",
+      "title": "Matplotlib & Seaborn Statistical Charts",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "interactive-plotly-dashboards",
+      "title": "Interactive Plotly Dashboards",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "categorical-encoding-one-hot-target-ordinal",
+      "title": "Categorical Encoding (One-Hot, Target, Ordinal)",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "feature-scaling-standardscaler-minmaxscaler",
+      "title": "Feature Scaling (StandardScaler, MinMaxScaler)",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "feature-extraction-correlation-analysis",
+      "title": "Feature Extraction & Correlation Analysis",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "data-wrangling-cleaning",
+      "title": "Data Wrangling & Cleaning",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "numpy-multidimensional-arrays-vectorization",
+      "title": "NumPy: Multidimensional Arrays & Vectorization",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "pandas-dataframes-filtering-slicing-merging",
+      "title": "Pandas: DataFrames, Filtering, Slicing & Merging",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "handling-missing-values-outlier-detection",
+      "title": "Handling Missing Values & Outlier Detection",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "data-imputation-type-casting",
+      "title": "Data Imputation & Type Casting",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "machine-learning",
+      "title": "Machine Learning",
+      "section": "4. Classical Machine Learning & Validation"
+    },
+    {
+      "id": "unsupervised-learning",
+      "title": "Unsupervised Learning",
+      "section": "Machine Learning"
+    },
+    {
+      "id": "k-means-hierarchical-clustering",
+      "title": "K-Means & Hierarchical Clustering",
+      "section": "Machine Learning"
+    },
+    {
+      "id": "dbscan-density-based-clustering",
+      "title": "DBSCAN Density-Based Clustering",
+      "section": "Machine Learning"
+    },
+    {
+      "id": "principal-component-analysis-pca",
+      "title": "Principal Component Analysis (PCA)",
+      "section": "Machine Learning"
+    },
+    {
+      "id": "t-sne-umap-dimensionality-reduction",
+      "title": "t-SNE & UMAP Dimensionality Reduction",
+      "section": "Machine Learning"
+    },
+    {
+      "id": "model-evaluation-tuning",
+      "title": "Model Evaluation & Tuning",
+      "section": "Machine Learning"
+    },
+    {
+      "id": "train-val-test-splits-k-fold-cross-validation",
+      "title": "Train/Val/Test Splits & K-Fold Cross-Validation",
+      "section": "Machine Learning"
+    },
+    {
+      "id": "precision-recall-f1-score-roc-auc",
+      "title": "Precision, Recall, F1-Score & ROC-AUC",
+      "section": "Machine Learning"
+    },
+    {
+      "id": "bias-variance-tradeoff-regularization-l1-l2",
+      "title": "Bias-Variance Tradeoff & Regularization (L1/L2)",
+      "section": "Machine Learning"
+    },
+    {
+      "id": "hyperparameter-optimization-optuna-gridsearch",
+      "title": "Hyperparameter Optimization (Optuna, GridSearch)",
+      "section": "Machine Learning"
+    },
+    {
+      "id": "supervised-learning",
+      "title": "Supervised Learning",
+      "section": "Machine Learning"
+    },
+    {
+      "id": "linear-polynomial-regression",
+      "title": "Linear & Polynomial Regression",
+      "section": "Machine Learning"
+    },
+    {
+      "id": "logistic-regression-for-binary-multi-class",
+      "title": "Logistic Regression for Binary/Multi-class",
+      "section": "Machine Learning"
+    },
+    {
+      "id": "decision-trees-random-forests",
+      "title": "Decision Trees & Random Forests",
+      "section": "Machine Learning"
+    },
+    {
+      "id": "gradient-boosting-xgboost-lightgbm-catboost",
+      "title": "Gradient Boosting (XGBoost, LightGBM, CatBoost)",
+      "section": "Machine Learning"
+    },
+    {
+      "id": "support-vector-machines-svm-knn",
+      "title": "Support Vector Machines (SVM) & KNN",
+      "section": "Machine Learning"
+    },
+    {
+      "id": "deep-learning",
+      "title": "Deep Learning",
+      "section": "5. Deep Learning, Computer Vision & NLP"
+    },
+    {
+      "id": "neural-network-architecture",
+      "title": "Neural Network Architecture",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "perceptrons-multi-layer-perceptrons-mlp",
+      "title": "Perceptrons & Multi-Layer Perceptrons (MLP)",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "activation-functions-relu-gelu-sigmoid-softmax",
+      "title": "Activation Functions (ReLU, GELU, Sigmoid, Softmax)",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "backpropagation-gradient-optimization",
+      "title": "Backpropagation & Gradient Optimization",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "optimizers-sgd-adam-adamw-schedulers",
+      "title": "Optimizers (SGD, Adam, AdamW, Schedulers)",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "loss-functions-cross-entropy-mse-triplet",
+      "title": "Loss Functions (Cross-Entropy, MSE, Triplet)",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "frameworks-hardware",
+      "title": "Frameworks & Hardware",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "pytorch-tensors-autograd-dataloader",
+      "title": "PyTorch Tensors, Autograd & DataLoader",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "building-custom-nn-module-architectures",
+      "title": "Building Custom nn.Module Architectures",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "tensorflow-keras-alternative",
+      "title": "TensorFlow & Keras (Alternative)",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "gpu-hardware-acceleration-cuda",
+      "title": "GPU Hardware Acceleration (CUDA)",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "computer-vision-cv",
+      "title": "Computer Vision (CV)",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "convolutional-layers-pooling-kernels",
+      "title": "Convolutional Layers, Pooling & Kernels",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "transfer-learning-resnet-efficientnet-convnext",
+      "title": "Transfer Learning (ResNet, EfficientNet, ConvNeXt)",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "object-detection-yolo-faster-r-cnn",
+      "title": "Object Detection (YOLO, Faster R-CNN)",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "natural-language-processing-nlp",
+      "title": "Natural Language Processing (NLP)",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "tokenization-word-embeddings",
+      "title": "Tokenization & Word Embeddings",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "rnns-lstms-sequence-modeling",
+      "title": "RNNs, LSTMs & Sequence Modeling",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "transformer-architecture-self-attention",
+      "title": "Transformer Architecture & Self-Attention",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "pretrained-language-models-bert-roberta",
+      "title": "Pretrained Language Models (BERT, RoBERTa)",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "ai-engineering",
+      "title": "AI Engineering",
+      "section": "6. Modern Generative AI, RAG & LLMs"
+    },
+    {
+      "id": "agentic-workflows",
+      "title": "Agentic Workflows",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "ai-agent-architectures-react-loops",
+      "title": "AI Agent Architectures & ReAct Loops",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "tool-calling-function-calling-apis",
+      "title": "Tool Calling & Function Calling APIs",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "langchain-langgraph-llamaindex",
+      "title": "LangChain, LangGraph & LlamaIndex",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "model-context-protocol-mcp-tools",
+      "title": "Model Context Protocol (MCP) Tools",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "model-adaptation-fine-tuning",
+      "title": "Model Adaptation & Fine-Tuning",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "parameter-efficient-fine-tuning-lora-qlora",
+      "title": "Parameter-Efficient Fine-Tuning (LoRA, QLoRA)",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "direct-preference-optimization-dpo-rlhf",
+      "title": "Direct Preference Optimization (DPO & RLHF)",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "model-quantization-local-inference-vllm-ollama",
+      "title": "Model Quantization & Local Inference (vLLM, Ollama)",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "foundation-models-prompting",
+      "title": "Foundation Models & Prompting",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "large-language-models-gpt-4-claude-3-7-gemini-2-5",
+      "title": "Large Language Models (GPT-4, Claude 3.7, Gemini 2.5)",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "prompt-engineering-system-prompt-design",
+      "title": "Prompt Engineering & System Prompt Design",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "structured-json-outputs-schema-enforcement",
+      "title": "Structured JSON Outputs & Schema Enforcement",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "retrieval-augmented-generation-rag",
+      "title": "Retrieval-Augmented Generation (RAG)",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "chunking-embeddings-semantic-search",
+      "title": "Chunking, Embeddings & Semantic Search",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "vector-databases-chroma-pinecone-qdrant",
+      "title": "Vector Databases (Chroma, Pinecone, Qdrant)",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "hybrid-search-cross-encoder-reranking",
+      "title": "Hybrid Search & Cross-Encoder Reranking",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "advanced-rag-graphrag-multi-hop",
+      "title": "Advanced RAG (GraphRAG, Multi-Hop)",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "mlops",
+      "title": "MLOps",
+      "section": "7. MLOps, Model Deployment & Delivery"
+    },
+    {
+      "id": "serving-experiment-tracking",
+      "title": "Serving & Experiment Tracking",
+      "section": "MLOps"
+    },
+    {
+      "id": "model-serving-with-fastapi-uvicorn",
+      "title": "Model Serving with FastAPI & Uvicorn",
+      "section": "MLOps"
+    },
+    {
+      "id": "docker-containerization-for-ml-services",
+      "title": "Docker Containerization for ML Services",
+      "section": "MLOps"
+    },
+    {
+      "id": "experiment-tracking-with-mlflow-w-b",
+      "title": "Experiment Tracking with MLflow & W&B",
+      "section": "MLOps"
+    },
+    {
+      "id": "model-registries-semantic-versioning",
+      "title": "Model Registries & Semantic Versioning",
+      "section": "MLOps"
+    },
+    {
+      "id": "pipelines-observability",
+      "title": "Pipelines & Observability",
+      "section": "MLOps"
+    },
+    {
+      "id": "ci-cd-automation-github-actions",
+      "title": "CI/CD Automation (GitHub Actions)",
+      "section": "MLOps"
+    },
+    {
+      "id": "data-drift-concept-drift-monitoring",
+      "title": "Data Drift & Concept Drift Monitoring",
+      "section": "MLOps"
+    },
+    {
+      "id": "model-performance-latency-telemetry",
+      "title": "Model Performance & Latency Telemetry",
+      "section": "MLOps"
+    },
+    {
+      "id": "vibe-coding",
+      "title": "Vibe Coding",
+      "section": "7. MLOps, Model Deployment & Delivery"
+    },
+    {
+      "id": "ai-assisted-development",
+      "title": "AI-Assisted Development",
+      "section": "Vibe Coding"
+    },
+    {
+      "id": "ai-coding-assistants-cursor-claude-code-copilot",
+      "title": "AI Coding Assistants (Cursor, Claude Code, Copilot)",
+      "section": "Vibe Coding"
+    },
+    {
+      "id": "rapid-prototyping-uis-streamlit-gradio",
+      "title": "Rapid Prototyping UIs (Streamlit, Gradio)",
+      "section": "Vibe Coding"
+    },
+    {
+      "id": "automated-code-generation-unit-testing",
+      "title": "Automated Code Generation & Unit Testing",
+      "section": "Vibe Coding"
+    }
+  ]
+}

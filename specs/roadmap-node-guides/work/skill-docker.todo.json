@@ -1,0 +1,786 @@
+{
+  "roadmapId": "skill-docker",
+  "roadmapTitle": "Docker",
+  "nodes": [
+    {
+      "id": "virtualization-vs-containers",
+      "title": "Virtualization vs Containers",
+      "section": "Container Fundamentals"
+    },
+    {
+      "id": "virtual-machines-vs-containers",
+      "title": "Virtual Machines vs Containers",
+      "section": "Virtualization vs Containers"
+    },
+    {
+      "id": "type-1-and-type-2-hypervisors",
+      "title": "Type-1 and Type-2 Hypervisors",
+      "section": "Virtualization vs Containers"
+    },
+    {
+      "id": "guest-os-overhead-boot-latency",
+      "title": "Guest OS Overhead & Boot Latency",
+      "section": "Virtualization vs Containers"
+    },
+    {
+      "id": "shared-host-kernel-architecture",
+      "title": "Shared Host Kernel Architecture",
+      "section": "Virtualization vs Containers"
+    },
+    {
+      "id": "process-level-isolation",
+      "title": "Process-Level Isolation",
+      "section": "Virtualization vs Containers"
+    },
+    {
+      "id": "open-container-initiative-oci",
+      "title": "Open Container Initiative (OCI)",
+      "section": "Virtualization vs Containers"
+    },
+    {
+      "id": "oci-image-specification",
+      "title": "OCI Image Specification",
+      "section": "Virtualization vs Containers"
+    },
+    {
+      "id": "oci-runtime-specification-runc",
+      "title": "OCI Runtime Specification (runc)",
+      "section": "Virtualization vs Containers"
+    },
+    {
+      "id": "oci-distribution-specification",
+      "title": "OCI Distribution Specification",
+      "section": "Virtualization vs Containers"
+    },
+    {
+      "id": "containerd-cri-o-runtimes",
+      "title": "containerd & CRI-O Runtimes",
+      "section": "Virtualization vs Containers"
+    },
+    {
+      "id": "linux-kernel-primitives",
+      "title": "Linux Kernel Primitives",
+      "section": "Container Fundamentals"
+    },
+    {
+      "id": "kernel-namespaces",
+      "title": "Kernel Namespaces",
+      "section": "Linux Kernel Primitives"
+    },
+    {
+      "id": "pid-namespaces-process-isolation",
+      "title": "PID Namespaces (Process isolation)",
+      "section": "Linux Kernel Primitives"
+    },
+    {
+      "id": "net-namespaces-virtual-interfaces-routing",
+      "title": "NET Namespaces (Virtual interfaces & routing)",
+      "section": "Linux Kernel Primitives"
+    },
+    {
+      "id": "mnt-namespaces-filesystem-mount-points",
+      "title": "MNT Namespaces (Filesystem mount points)",
+      "section": "Linux Kernel Primitives"
+    },
+    {
+      "id": "ipc-namespaces-inter-process-memory",
+      "title": "IPC Namespaces (Inter-process memory)",
+      "section": "Linux Kernel Primitives"
+    },
+    {
+      "id": "uts-namespaces-hostnames-nis-domain",
+      "title": "UTS Namespaces (Hostnames & NIS domain)",
+      "section": "Linux Kernel Primitives"
+    },
+    {
+      "id": "user-namespaces-root-remap-uid-isolation",
+      "title": "USER Namespaces (Root remap & UID isolation)",
+      "section": "Linux Kernel Primitives"
+    },
+    {
+      "id": "control-groups-cgroups",
+      "title": "Control Groups (cgroups)",
+      "section": "Linux Kernel Primitives"
+    },
+    {
+      "id": "cgroups-v1-vs-cgroups-v2-unified-hierarchy",
+      "title": "Cgroups v1 vs Cgroups v2 (unified hierarchy)",
+      "section": "Linux Kernel Primitives"
+    },
+    {
+      "id": "memory-limits-and-oom-killer-triggers",
+      "title": "Memory limits and OOM Killer triggers",
+      "section": "Linux Kernel Primitives"
+    },
+    {
+      "id": "cpu-shares-quotas-cfs-periods",
+      "title": "CPU shares, quotas & CFS periods",
+      "section": "Linux Kernel Primitives"
+    },
+    {
+      "id": "block-i-o-and-pids-limit-controls",
+      "title": "Block I/O and PIDs limit controls",
+      "section": "Linux Kernel Primitives"
+    },
+    {
+      "id": "container-architecture-lifecycle",
+      "title": "Container Architecture & Lifecycle",
+      "section": "Container Fundamentals"
+    },
+    {
+      "id": "docker-engine-stack",
+      "title": "Docker Engine Stack",
+      "section": "Container Architecture & Lifecycle"
+    },
+    {
+      "id": "docker-engine-dockerd-daemon",
+      "title": "Docker Engine & dockerd Daemon",
+      "section": "Container Architecture & Lifecycle"
+    },
+    {
+      "id": "containerd-core-runtime",
+      "title": "containerd Core Runtime",
+      "section": "Container Architecture & Lifecycle"
+    },
+    {
+      "id": "containerd-shim-process-hand-off",
+      "title": "containerd-shim Process Hand-off",
+      "section": "Container Architecture & Lifecycle"
+    },
+    {
+      "id": "runc-low-level-oci-runner",
+      "title": "runc Low-Level OCI Runner",
+      "section": "Container Architecture & Lifecycle"
+    },
+    {
+      "id": "container-states-lifecycle",
+      "title": "Container States & Lifecycle",
+      "section": "Container Architecture & Lifecycle"
+    },
+    {
+      "id": "created-state",
+      "title": "Created state",
+      "section": "Container Architecture & Lifecycle"
+    },
+    {
+      "id": "running-state",
+      "title": "Running state",
+      "section": "Container Architecture & Lifecycle"
+    },
+    {
+      "id": "paused-unpaused-state",
+      "title": "Paused / Unpaused state",
+      "section": "Container Architecture & Lifecycle"
+    },
+    {
+      "id": "stopped-exited-state",
+      "title": "Stopped / Exited state",
+      "section": "Container Architecture & Lifecycle"
+    },
+    {
+      "id": "dead-removed-state",
+      "title": "Dead / Removed state",
+      "section": "Container Architecture & Lifecycle"
+    },
+    {
+      "id": "container-execution-control",
+      "title": "Container Execution & Control",
+      "section": "Docker CLI & Basic Operations"
+    },
+    {
+      "id": "core-container-commands",
+      "title": "Core Container Commands",
+      "section": "Container Execution & Control"
+    },
+    {
+      "id": "docker-run-interactive-it-detached-d",
+      "title": "docker run (Interactive -it, Detached -d)",
+      "section": "Container Execution & Control"
+    },
+    {
+      "id": "docker-create-docker-start",
+      "title": "docker create & docker start",
+      "section": "Container Execution & Control"
+    },
+    {
+      "id": "docker-stop-vs-docker-kill-sigterm-vs-sigkill",
+      "title": "docker stop vs docker kill (SIGTERM vs SIGKILL)",
+      "section": "Container Execution & Control"
+    },
+    {
+      "id": "docker-restart-restart-policies",
+      "title": "docker restart & restart policies",
+      "section": "Container Execution & Control"
+    },
+    {
+      "id": "docker-rm-rm-flag-for-ephemeral-containers",
+      "title": "docker rm & --rm flag for ephemeral containers",
+      "section": "Container Execution & Control"
+    },
+    {
+      "id": "inspection-debugging",
+      "title": "Inspection & Debugging",
+      "section": "Container Execution & Control"
+    },
+    {
+      "id": "docker-exec-it-for-interactive-shells",
+      "title": "docker exec -it for interactive shells",
+      "section": "Container Execution & Control"
+    },
+    {
+      "id": "docker-logs-f-follow-tail-timestamps",
+      "title": "docker logs (-f follow, --tail, --timestamps)",
+      "section": "Container Execution & Control"
+    },
+    {
+      "id": "docker-ps-a-all-q-quiet-filter",
+      "title": "docker ps (-a all, -q quiet, --filter)",
+      "section": "Container Execution & Control"
+    },
+    {
+      "id": "docker-top-docker-stats-live-metrics",
+      "title": "docker top & docker stats (live metrics)",
+      "section": "Container Execution & Control"
+    },
+    {
+      "id": "docker-inspect-extract-json-metadata",
+      "title": "docker inspect (extract JSON metadata)",
+      "section": "Container Execution & Control"
+    },
+    {
+      "id": "image-operations-housekeeping",
+      "title": "Image Operations & Housekeeping",
+      "section": "Docker CLI & Basic Operations"
+    },
+    {
+      "id": "image-management",
+      "title": "Image Management",
+      "section": "Image Operations & Housekeeping"
+    },
+    {
+      "id": "docker-pull-docker-push-registry-interactions",
+      "title": "docker pull & docker push (Registry interactions)",
+      "section": "Image Operations & Housekeeping"
+    },
+    {
+      "id": "docker-images-docker-image-ls",
+      "title": "docker images / docker image ls",
+      "section": "Image Operations & Housekeeping"
+    },
+    {
+      "id": "docker-tag-semantic-versioning-registries",
+      "title": "docker tag (Semantic versioning & registries)",
+      "section": "Image Operations & Housekeeping"
+    },
+    {
+      "id": "docker-rmi-docker-image-rm",
+      "title": "docker rmi / docker image rm",
+      "section": "Image Operations & Housekeeping"
+    },
+    {
+      "id": "docker-history-layer-exploration",
+      "title": "docker history (Layer exploration)",
+      "section": "Image Operations & Housekeeping"
+    },
+    {
+      "id": "disk-cleanup-maintenance",
+      "title": "Disk Cleanup & Maintenance",
+      "section": "Image Operations & Housekeeping"
+    },
+    {
+      "id": "docker-system-df-disk-space-consumption",
+      "title": "docker system df (Disk space consumption)",
+      "section": "Image Operations & Housekeeping"
+    },
+    {
+      "id": "docker-system-prune-a-volumes",
+      "title": "docker system prune -a --volumes",
+      "section": "Image Operations & Housekeeping"
+    },
+    {
+      "id": "docker-builder-prune-buildkit-cache-sweep",
+      "title": "docker builder prune (BuildKit cache sweep)",
+      "section": "Image Operations & Housekeeping"
+    },
+    {
+      "id": "dangling-images-and-dangling-volumes",
+      "title": "Dangling images and dangling volumes",
+      "section": "Image Operations & Housekeeping"
+    },
+    {
+      "id": "dockerfile-directives",
+      "title": "Dockerfile Directives",
+      "section": "Dockerfile & Image Optimization"
+    },
+    {
+      "id": "build-instructions",
+      "title": "Build Instructions",
+      "section": "Dockerfile Directives"
+    },
+    {
+      "id": "from-platform-flags-platform-linux-amd64",
+      "title": "FROM & platform flags (--platform=linux/amd64)",
+      "section": "Dockerfile Directives"
+    },
+    {
+      "id": "workdir-always-declare-absolute-working-dir",
+      "title": "WORKDIR (Always declare absolute working dir)",
+      "section": "Dockerfile Directives"
+    },
+    {
+      "id": "copy-vs-add-remote-tar-auto-extraction-gotchas",
+      "title": "COPY vs ADD (Remote tar auto-extraction gotchas)",
+      "section": "Dockerfile Directives"
+    },
+    {
+      "id": "run-chaining-commands-with-to-minimize-layers",
+      "title": "RUN (Chaining commands with && to minimize layers)",
+      "section": "Dockerfile Directives"
+    },
+    {
+      "id": "env-vs-arg-build-time-vs-runtime-variables",
+      "title": "ENV vs ARG (Build-time vs runtime variables)",
+      "section": "Dockerfile Directives"
+    },
+    {
+      "id": "runtime-instructions",
+      "title": "Runtime Instructions",
+      "section": "Dockerfile Directives"
+    },
+    {
+      "id": "cmd-vs-entrypoint-exec-form-vs-shell-form",
+      "title": "CMD vs ENTRYPOINT (Exec form vs Shell form)",
+      "section": "Dockerfile Directives"
+    },
+    {
+      "id": "expose-documentation-vs-actual-port-binding",
+      "title": "EXPOSE (Documentation vs actual port binding)",
+      "section": "Dockerfile Directives"
+    },
+    {
+      "id": "user-switching-away-from-root",
+      "title": "USER (Switching away from root)",
+      "section": "Dockerfile Directives"
+    },
+    {
+      "id": "volume-declaring-mount-points",
+      "title": "VOLUME (Declaring mount points)",
+      "section": "Dockerfile Directives"
+    },
+    {
+      "id": "healthcheck-container-health-status-checks",
+      "title": "HEALTHCHECK (Container health status checks)",
+      "section": "Dockerfile Directives"
+    },
+    {
+      "id": "image-optimization-multi-stage-builds",
+      "title": "Image Optimization & Multi-Stage Builds",
+      "section": "Dockerfile & Image Optimization"
+    },
+    {
+      "id": "base-image-selection",
+      "title": "Base Image Selection",
+      "section": "Image Optimization & Multi-Stage Builds"
+    },
+    {
+      "id": "alpine-linux-musl-libc-vs-glibc-nuances",
+      "title": "Alpine Linux (Musl libc vs glibc nuances)",
+      "section": "Image Optimization & Multi-Stage Builds"
+    },
+    {
+      "id": "debian-ubuntu-slim-images",
+      "title": "Debian/Ubuntu Slim Images",
+      "section": "Image Optimization & Multi-Stage Builds"
+    },
+    {
+      "id": "distroless-images-googlecontainertools",
+      "title": "Distroless Images (GoogleContainerTools)",
+      "section": "Image Optimization & Multi-Stage Builds"
+    },
+    {
+      "id": "from-scratch-statically-compiled-go-rust",
+      "title": "FROM scratch (Statically compiled Go/Rust)",
+      "section": "Image Optimization & Multi-Stage Builds"
+    },
+    {
+      "id": "layer-caching-multi-stage",
+      "title": "Layer Caching & Multi-Stage",
+      "section": "Image Optimization & Multi-Stage Builds"
+    },
+    {
+      "id": "multi-stage-builds-builder-vs-final-image",
+      "title": "Multi-stage builds (Builder vs Final image)",
+      "section": "Image Optimization & Multi-Stage Builds"
+    },
+    {
+      "id": "layer-caching-order-copy-manifests-before-source",
+      "title": "Layer caching order (Copy manifests before source)",
+      "section": "Image Optimization & Multi-Stage Builds"
+    },
+    {
+      "id": "dockerignore-rules-git-node-modules-logs",
+      "title": ".dockerignore rules (.git, node_modules, logs)",
+      "section": "Image Optimization & Multi-Stage Builds"
+    },
+    {
+      "id": "docker-buildkit-docker-buildkit-1-buildx",
+      "title": "Docker BuildKit (DOCKER_BUILDKIT=1 & buildx)",
+      "section": "Image Optimization & Multi-Stage Builds"
+    },
+    {
+      "id": "cache-mounts-mount-type-cache",
+      "title": "Cache mounts (--mount=type=cache)",
+      "section": "Image Optimization & Multi-Stage Builds"
+    },
+    {
+      "id": "persistent-storage-volumes",
+      "title": "Persistent Storage & Volumes",
+      "section": "Storage & Networking"
+    },
+    {
+      "id": "storage-mount-types",
+      "title": "Storage Mount Types",
+      "section": "Persistent Storage & Volumes"
+    },
+    {
+      "id": "named-volumes-managed-by-docker-engine-in-var-lib-docker",
+      "title": "Named Volumes (Managed by Docker engine in /var/lib/docker)",
+      "section": "Persistent Storage & Volumes"
+    },
+    {
+      "id": "bind-mounts-direct-host-directory-mapping-for-local-dev",
+      "title": "Bind Mounts (Direct host directory mapping for local dev)",
+      "section": "Persistent Storage & Volumes"
+    },
+    {
+      "id": "tmpfs-mounts-in-memory-volatile-storage-for-secrets",
+      "title": "tmpfs Mounts (In-memory volatile storage for secrets)",
+      "section": "Persistent Storage & Volumes"
+    },
+    {
+      "id": "volume-drivers-cloud-storage-plugins",
+      "title": "Volume drivers & Cloud storage plugins",
+      "section": "Persistent Storage & Volumes"
+    },
+    {
+      "id": "storage-mechanics-cow",
+      "title": "Storage Mechanics & CoW",
+      "section": "Persistent Storage & Volumes"
+    },
+    {
+      "id": "union-filesystem-unionfs",
+      "title": "Union Filesystem (UnionFS)",
+      "section": "Persistent Storage & Volumes"
+    },
+    {
+      "id": "overlay2-storage-driver",
+      "title": "overlay2 Storage Driver",
+      "section": "Persistent Storage & Volumes"
+    },
+    {
+      "id": "copy-on-write-cow-strategy",
+      "title": "Copy-on-Write (CoW) strategy",
+      "section": "Persistent Storage & Volumes"
+    },
+    {
+      "id": "read-only-root-filesystem-read-only",
+      "title": "Read-only root filesystem (--read-only)",
+      "section": "Persistent Storage & Volumes"
+    },
+    {
+      "id": "container-networking",
+      "title": "Container Networking",
+      "section": "Storage & Networking"
+    },
+    {
+      "id": "network-drivers",
+      "title": "Network Drivers",
+      "section": "Container Networking"
+    },
+    {
+      "id": "bridge-network-default-docker0-vs-custom-bridge",
+      "title": "Bridge Network (Default docker0 vs custom bridge)",
+      "section": "Container Networking"
+    },
+    {
+      "id": "host-network-net-host-for-raw-network-speed",
+      "title": "Host Network (--net=host for raw network speed)",
+      "section": "Container Networking"
+    },
+    {
+      "id": "overlay-network-multi-host-swarm-k8s-clusters",
+      "title": "Overlay Network (Multi-host Swarm/K8s clusters)",
+      "section": "Container Networking"
+    },
+    {
+      "id": "macvlan-ipvlan-physical-network-device-assignment",
+      "title": "Macvlan & IPvlan (Physical network device assignment)",
+      "section": "Container Networking"
+    },
+    {
+      "id": "none-network-complete-network-isolation",
+      "title": "None Network (Complete network isolation)",
+      "section": "Container Networking"
+    },
+    {
+      "id": "port-mapping-dns-discovery",
+      "title": "Port Mapping & DNS Discovery",
+      "section": "Container Networking"
+    },
+    {
+      "id": "port-mapping-p-host-port-container-port",
+      "title": "Port mapping (-p host_port:container_port)",
+      "section": "Container Networking"
+    },
+    {
+      "id": "random-host-port-assignment-p",
+      "title": "Random host port assignment (-P)",
+      "section": "Container Networking"
+    },
+    {
+      "id": "embedded-dns-server-127-0-0-11-on-custom-networks",
+      "title": "Embedded DNS server (127.0.0.11 on custom networks)",
+      "section": "Container Networking"
+    },
+    {
+      "id": "container-to-container-name-resolution",
+      "title": "Container-to-container name resolution",
+      "section": "Container Networking"
+    },
+    {
+      "id": "iptables-rules-packet-routing-by-docker",
+      "title": "iptables rules & packet routing by Docker",
+      "section": "Container Networking"
+    },
+    {
+      "id": "docker-compose-core",
+      "title": "Docker Compose Core",
+      "section": "Multi-Container Orchestration"
+    },
+    {
+      "id": "compose-cli",
+      "title": "Compose CLI",
+      "section": "Docker Compose Core"
+    },
+    {
+      "id": "docker-compose-up-d-detached-build",
+      "title": "docker compose up (-d detached, --build)",
+      "section": "Docker Compose Core"
+    },
+    {
+      "id": "docker-compose-down-v-remove-volumes",
+      "title": "docker compose down (-v remove volumes)",
+      "section": "Docker Compose Core"
+    },
+    {
+      "id": "docker-compose-ps-docker-compose-logs",
+      "title": "docker compose ps & docker compose logs",
+      "section": "Docker Compose Core"
+    },
+    {
+      "id": "docker-compose-exec-run",
+      "title": "docker compose exec & run",
+      "section": "Docker Compose Core"
+    },
+    {
+      "id": "docker-compose-v2-docker-compose-vs-docker-compose-v1",
+      "title": "Docker Compose v2 (docker compose vs docker-compose v1)",
+      "section": "Docker Compose Core"
+    },
+    {
+      "id": "compose-file-architecture",
+      "title": "Compose File Architecture",
+      "section": "Docker Compose Core"
+    },
+    {
+      "id": "services-block-image-build-command",
+      "title": "Services block (image, build, command)",
+      "section": "Docker Compose Core"
+    },
+    {
+      "id": "networks-declaration-aliases",
+      "title": "Networks declaration & aliases",
+      "section": "Docker Compose Core"
+    },
+    {
+      "id": "named-volumes-declaration",
+      "title": "Named Volumes declaration",
+      "section": "Docker Compose Core"
+    },
+    {
+      "id": "secrets-and-configs",
+      "title": "Secrets and Configs",
+      "section": "Docker Compose Core"
+    },
+    {
+      "id": "multiple-compose-files-f-override-pattern",
+      "title": "Multiple compose files (-f override pattern)",
+      "section": "Docker Compose Core"
+    },
+    {
+      "id": "advanced-compose-patterns",
+      "title": "Advanced Compose Patterns",
+      "section": "Multi-Container Orchestration"
+    },
+    {
+      "id": "configuration-profiles",
+      "title": "Configuration & Profiles",
+      "section": "Advanced Compose Patterns"
+    },
+    {
+      "id": "env-files-environment-variable-interpolation",
+      "title": ".env files & environment variable interpolation",
+      "section": "Advanced Compose Patterns"
+    },
+    {
+      "id": "env-file-directive-for-secrets-management",
+      "title": "env_file directive for secrets management",
+      "section": "Advanced Compose Patterns"
+    },
+    {
+      "id": "yaml-anchors-and-extensions-and-anchor",
+      "title": "YAML anchors and extensions (& and <<: *anchor)",
+      "section": "Advanced Compose Patterns"
+    },
+    {
+      "id": "profiles-docker-compose-profile-debug-up",
+      "title": "Profiles (docker compose --profile debug up)",
+      "section": "Advanced Compose Patterns"
+    },
+    {
+      "id": "healthchecks-dependencies",
+      "title": "Healthchecks & Dependencies",
+      "section": "Advanced Compose Patterns"
+    },
+    {
+      "id": "depends-on-with-condition-service-healthy",
+      "title": "depends_on with condition: service_healthy",
+      "section": "Advanced Compose Patterns"
+    },
+    {
+      "id": "healthcheck-test-and-intervals",
+      "title": "HEALTHCHECK test and intervals",
+      "section": "Advanced Compose Patterns"
+    },
+    {
+      "id": "restart-policies-unless-stopped-on-failure",
+      "title": "Restart policies (unless-stopped, on-failure)",
+      "section": "Advanced Compose Patterns"
+    },
+    {
+      "id": "resource-reservations-limits-in-compose",
+      "title": "Resource reservations & limits in compose",
+      "section": "Advanced Compose Patterns"
+    },
+    {
+      "id": "least-privilege-runtime-hardening",
+      "title": "Least Privilege & Runtime Hardening",
+      "section": "Container Security & Production Best Practices"
+    },
+    {
+      "id": "privilege-hardening",
+      "title": "Privilege Hardening",
+      "section": "Least Privilege & Runtime Hardening"
+    },
+    {
+      "id": "running-as-non-root-user-user-10001-10001",
+      "title": "Running as Non-Root User (USER 10001:10001)",
+      "section": "Least Privilege & Runtime Hardening"
+    },
+    {
+      "id": "dropping-linux-capabilities-cap-drop-all",
+      "title": "Dropping Linux capabilities (--cap-drop ALL)",
+      "section": "Least Privilege & Runtime Hardening"
+    },
+    {
+      "id": "granting-minimal-capabilities-cap-add-net-bind-service",
+      "title": "Granting minimal capabilities (--cap-add NET_BIND_SERVICE)",
+      "section": "Least Privilege & Runtime Hardening"
+    },
+    {
+      "id": "preventing-privilege-escalation-security-opt-no-new-privileges",
+      "title": "Preventing privilege escalation (--security-opt no-new-privileges)",
+      "section": "Least Privilege & Runtime Hardening"
+    },
+    {
+      "id": "filesystem-kernel-isolation",
+      "title": "Filesystem & Kernel Isolation",
+      "section": "Least Privilege & Runtime Hardening"
+    },
+    {
+      "id": "explicit-tmpfs-mounts-for-tmp-and-run",
+      "title": "Explicit tmpfs mounts for /tmp and /run",
+      "section": "Least Privilege & Runtime Hardening"
+    },
+    {
+      "id": "seccomp-default-custom-profiles",
+      "title": "Seccomp default & custom profiles",
+      "section": "Least Privilege & Runtime Hardening"
+    },
+    {
+      "id": "apparmor-and-selinux-enforcement",
+      "title": "AppArmor and SELinux enforcement",
+      "section": "Least Privilege & Runtime Hardening"
+    },
+    {
+      "id": "resource-limits-vulnerability-scanning",
+      "title": "Resource Limits & Vulnerability Scanning",
+      "section": "Container Security & Production Best Practices"
+    },
+    {
+      "id": "resource-constraints-quotas",
+      "title": "Resource Constraints & Quotas",
+      "section": "Resource Limits & Vulnerability Scanning"
+    },
+    {
+      "id": "memory-limits-memory-and-memory-swap",
+      "title": "Memory limits (--memory and --memory-swap)",
+      "section": "Resource Limits & Vulnerability Scanning"
+    },
+    {
+      "id": "cpu-limits-cpus-or-cpu-quota",
+      "title": "CPU limits (--cpus or --cpu-quota)",
+      "section": "Resource Limits & Vulnerability Scanning"
+    },
+    {
+      "id": "pid-exhaustion-prevention-pids-limit",
+      "title": "PID exhaustion prevention (--pids-limit)",
+      "section": "Resource Limits & Vulnerability Scanning"
+    },
+    {
+      "id": "log-rotation-drivers-json-file-max-size-max-file",
+      "title": "Log rotation drivers (json-file max-size/max-file)",
+      "section": "Resource Limits & Vulnerability Scanning"
+    },
+    {
+      "id": "vulnerability-scanning-sbom",
+      "title": "Vulnerability Scanning & SBOM",
+      "section": "Resource Limits & Vulnerability Scanning"
+    },
+    {
+      "id": "trivy-cli-container-image-vulnerability-scanner",
+      "title": "Trivy CLI container image vulnerability scanner",
+      "section": "Resource Limits & Vulnerability Scanning"
+    },
+    {
+      "id": "snyk-container-scanning-in-ci-cd-pipelines",
+      "title": "Snyk Container scanning in CI/CD pipelines",
+      "section": "Resource Limits & Vulnerability Scanning"
+    },
+    {
+      "id": "docker-scout-grype",
+      "title": "Docker Scout / Grype",
+      "section": "Resource Limits & Vulnerability Scanning"
+    },
+    {
+      "id": "docker-content-trust-dct-image-signing-with-cosign",
+      "title": "Docker Content Trust (DCT) & image signing with Cosign",
+      "section": "Resource Limits & Vulnerability Scanning"
+    },
+    {
+      "id": "software-bill-of-materials-sbom-generation-syft",
+      "title": "Software Bill of Materials (SBOM) generation (Syft)",
+      "section": "Resource Limits & Vulnerability Scanning"
+    }
+  ]
+}

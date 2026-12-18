@@ -1,0 +1,2027 @@
+{
+  "introduction-to-javascript": {
+    "description": "JavaScript is a high-level, dynamically typed programming language governed by the ECMAScript specification and executed by engines such as V8, SpiderMonkey, and JavaScriptCore. It combines first-class functions, prototype-based objects, and an event-driven concurrency model across browsers and server runtimes. Learning its core grammar, runtime semantics, and standard library establishes a reliable base for web and backend engineering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: JavaScript Guide — Introduction",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: An Introduction to JavaScript",
+        "url": "https://javascript.info/intro"
+      }
+    ]
+  },
+  "what-is-javascript": {
+    "description": "JavaScript is the scripting language built into every modern web browser for updating the DOM, responding to user events, and communicating with remote servers asynchronously. Unlike statically compiled languages, it uses dynamic typing and just-in-time compilation to run the same source code across client interfaces, Node.js servers, and edge workers. Its single-threaded execution model relies on non-blocking APIs rather than shared-memory threads.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: JavaScript Documentation Overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: An Introduction to JavaScript",
+        "url": "https://javascript.info/intro"
+      }
+    ]
+  },
+  "history-of-javascript": {
+    "description": "Brendan Eich created JavaScript at Netscape in 1995 under the working name Mocha before it was renamed LiveScript and then JavaScript for Navigator 2.0. To prevent browser fragmentation, Netscape submitted the language to Ecma International in 1996, producing the first ECMAScript standard in 1997. Understanding that rapid origin explains legacy quirks such as typeof null returning object and automatic semicolon insertion.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: JavaScript Guide — Introduction",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction"
+      },
+      {
+        "kind": "official",
+        "title": "TC39: ECMAScript Language Specification",
+        "url": "https://tc39.es/ecma262/"
+      }
+    ]
+  },
+  "javascript-versions": {
+    "description": "JavaScript evolves through annual ECMAScript releases stewarded by the TC39 committee via a four-stage proposal process. ES6 (ES2015) introduced let, const, classes, modules, promises, and arrow functions, while later yearly editions added async functions, optional chaining, nullish coalescing, and top-level await. Because older engines may lag behind new syntax, projects often pair feature detection with transpilers like Babel or TypeScript.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TC39: ECMAScript Language Specification",
+        "url": "https://tc39.es/ecma262/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: JavaScript Guide — Introduction",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction"
+      }
+    ]
+  },
+  "how-to-run-javascript": {
+    "description": "JavaScript executes inside a browser via script tags in HTML or interactively in the DevTools Console, and outside the browser through runtimes like Node.js, Deno, or Bun. Placing a script tag with the defer attribute downloads code in parallel without blocking HTML parsing and runs it once the document is ready. On the command line, running node filename.js executes a script directly against system APIs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "javascript.info: Developer Console",
+        "url": "https://javascript.info/devtools"
+      },
+      {
+        "kind": "official",
+        "title": "Node.js: Introduction to Node.js",
+        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+      }
+    ]
+  },
+  "var": {
+    "description": "The var statement declares a function-scoped or globally scoped variable whose binding is hoisted to the top of its enclosing function and initialized to undefined before execution reaches the declaration. Because var ignores block boundaries like if statements and for loops and allows silent redeclaration in the same scope, it frequently causes accidental shadowing and shared loop-counter bugs. Modern code favors let and const instead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: var Statement",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: The Old var",
+        "url": "https://javascript.info/var"
+      }
+    ]
+  },
+  "let": {
+    "description": "The let statement declares a mutable, block-scoped variable that exists only within the nearest enclosing curly-brace block, statement, or expression. Although let bindings are hoisted to the start of their block, accessing them before the declaration line throws a ReferenceError due to the Temporal Dead Zone. Redeclaring the same identifier with let in the same block throws a SyntaxError at parse time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: let Statement",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Variables",
+        "url": "https://javascript.info/variables"
+      }
+    ]
+  },
+  "const": {
+    "description": "The const statement creates a block-scoped binding that must be initialized immediately and cannot be reassigned to a different value afterward. Crucially, const makes the binding immutable rather than the referenced value, so properties of a const object or elements of a const array can still be mutated unless frozen with Object.freeze. Defaulting to const signals intent and prevents accidental reassignment.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: const Statement",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Variables",
+        "url": "https://javascript.info/variables"
+      }
+    ]
+  },
+  "variable-declarations": {
+    "description": "JavaScript provides three declaration keywords—var, let, and const—each with distinct scoping, hoisting, and reassignment rules. Assigning to an undeclared identifier outside strict mode silently creates a property on the global object, whereas strict mode throws a ReferenceError to catch typos early. Choosing const by default and let when reassignment is required keeps state changes predictable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Grammar and Types",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Variables",
+        "url": "https://javascript.info/variables"
+      }
+    ]
+  },
+  "hoisting": {
+    "description": "Hoisting describes how JavaScript registers declarations in memory during the creation phase of an execution context before running line-by-line code. Function declarations are hoisted with their full body, var bindings are hoisted and initialized to undefined, and let, const, and class bindings remain uninitialized in the Temporal Dead Zone until evaluated. Function expressions assigned to var or const are not callable before their assignment runs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Hoisting",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Hoisting"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: The Old var",
+        "url": "https://javascript.info/var"
+      }
+    ]
+  },
+  "variable-naming-rules": {
+    "description": "JavaScript identifiers are case-sensitive and must begin with a Unicode letter, underscore, or dollar sign, while subsequent characters may also include digits. Reserved keywords such as return, class, and await cannot be used as variable names, and conventions favor camelCase for variables and functions, PascalCase for classes, and SCREAMING_SNAKE_CASE for hardcoded constants. Clear names reduce ambiguity in dynamically typed code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Grammar and Types",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Variables",
+        "url": "https://javascript.info/variables"
+      }
+    ]
+  },
+  "variable-scopes": {
+    "description": "Scope determines which parts of a program can read or modify a given variable binding, organized into global, module, function, and block scopes. JavaScript resolves identifiers lexically by walking outward from the current scope to enclosing scopes until it finds a match or throws a ReferenceError. Keeping variables tightly scoped prevents naming collisions and unintended state mutations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Scope",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Scope"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Variable Scope and Closure",
+        "url": "https://javascript.info/closure"
+      }
+    ]
+  },
+  "object-prototype": {
+    "description": "Every ordinary JavaScript object holds an internal prototype reference that points to another object or null, forming a lookup chain ending at Object.prototype and then null. When code reads a property that does not exist directly on an object, the engine traverses this chain automatically, which is how plain objects inherit methods like toString and hasOwnProperty. Inspecting or changing prototypes is done cleanly via Object.getPrototypeOf and Object.create.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Inheritance and the Prototype Chain",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Native Prototypes",
+        "url": "https://javascript.info/native-prototypes"
+      }
+    ]
+  },
+  "block": {
+    "description": "A block groups zero or more statements inside curly braces and creates a dedicated lexical scope for let, const, and class declarations. Variables declared with let or const inside an if, switch, try, or loop block are inaccessible outside those braces, whereas var declarations escape into the enclosing function or global scope. Block scoping eliminates leakage from temporary loop counters and conditional helpers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Block Statement",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/block"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Scope",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Scope"
+      }
+    ]
+  },
+  "function": {
+    "description": "Function scope isolates every variable declared with var, let, or const inside a function body so external code cannot read or overwrite it directly. Each invocation allocates a fresh local environment record, allowing nested functions to access outer parameters while keeping sibling calls independent. Before ES6 introduced block scoping, developers relied on immediately invoked functions solely to emulate local scope.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Scope",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Scope"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Functions Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+      }
+    ]
+  },
+  "global": {
+    "description": "Global scope is the outermost execution environment, accessible from any script in the same realm via the standardized globalThis reference (window in browsers and global in Node.js). Top-level var declarations in classic scripts attach properties to the global object, whereas top-level let, const, and ES module bindings do not pollute it. Minimizing globals avoids hard-to-trace name collisions across scripts and third-party libraries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: globalThis",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/globalThis"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Global Object",
+        "url": "https://javascript.info/global-object"
+      }
+    ]
+  },
+  "prototypal-inheritance": {
+    "description": "Prototypal inheritance allows one object to delegate property and method lookups directly to another object along its prototype chain without copying methods onto every instance. Objects can establish these links through Object.create, constructor functions paired with the new operator, or ES6 class extends syntax. Property writes always create or update an own property on the receiver rather than mutating the shared prototype.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Inheritance and the Prototype Chain",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Prototypal Inheritance",
+        "url": "https://javascript.info/prototype-inheritance"
+      }
+    ]
+  },
+  "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
+    "description": "Mastering core JavaScript syntax, asynchronous execution, and DOM manipulation prepares you to specialize across adjacent ecosystems such as Frontend engineering, React, TypeScript, and Node.js. Depending on whether you build interactive interfaces or backend APIs, you can branch into static typing, component frameworks, or server runtimes while reusing the same language semantics. Exploring structured curriculum guides helps sequence those next topics cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "roadmap.sh: JavaScript Developer Roadmap",
+        "url": "https://roadmap.sh/javascript"
+      },
+      {
+        "kind": "official",
+        "title": "roadmap.sh: Frontend Developer Roadmap",
+        "url": "https://roadmap.sh/frontend"
+      }
+    ]
+  },
+  "all-about-variables": {
+    "description": "Variables bind names to values in memory, and because JavaScript is dynamically typed, a mutable binding can hold values of different types over its lifetime. Mastering variable declarations requires understanding how var, let, and const interact with hoisting, the Temporal Dead Zone, lexical scope, and identifier naming rules. Solid habits here prevent accidental globals, shadowing bugs, and unexpected undefined reads.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Grammar and Types",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Variables",
+        "url": "https://javascript.info/variables"
+      }
+    ]
+  },
+  "string": {
+    "description": "Strings represent immutable sequences of UTF-16 code units created with single quotes, double quotes, or template literals that support interpolation and multiline text. Methods like slice, split, trim, and replaceAll always return a new string rather than mutating the original. Watch out for surrogate pairs such as emojis, where string.length counts two code units instead of one visible character.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: String",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Strings",
+        "url": "https://javascript.info/string"
+      }
+    ]
+  },
+  "undefined": {
+    "description": "The primitive value undefined signals that a variable has been declared without an assigned value, a function returned nothing explicitly, or an object property lookup missed. It is falsy in boolean contexts, coerces to NaN in numeric operations, and is omitted when serializing object properties with JSON.stringify. Reserve undefined for uninitialized or missing states and use null when expressing an intentional empty value.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: undefined",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Data Types",
+        "url": "https://javascript.info/types"
+      }
+    ]
+  },
+  "data-types": {
+    "description": "JavaScript defines eight runtime data types: seven immutable primitives (string, number, bigint, boolean, undefined, symbol, and null) plus the mutable object type covering plain objects, arrays, functions, and dates. Values carry types rather than variables, so expressions can inspect runtime types using typeof, Array.isArray, or instanceof. Distinguishing value-copied primitives from reference-shared objects avoids subtle aliasing bugs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: JavaScript Data Types and Data Structures",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Data Types",
+        "url": "https://javascript.info/types"
+      }
+    ]
+  },
+  "number": {
+    "description": "JavaScript represents both integers and floating-point values using a single IEEE 754 double-precision 64-bit binary format, including special values Infinity, negative Infinity, and NaN. Binary floating-point rounding causes results like 0.1 + 0.2 !== 0.3, and integer precision degrades beyond Number.MAX_SAFE_INTEGER (2^53 - 1). Always test for NaN with Number.isNaN because NaN is not equal to itself.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Number",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Numbers",
+        "url": "https://javascript.info/number"
+      }
+    ]
+  },
+  "bigint": {
+    "description": "BigInt represents arbitrary-precision integers beyond Number.MAX_SAFE_INTEGER, created by appending n to an integer literal or calling BigInt(value). Mixing BigInt and Number directly in arithmetic expressions throws a TypeError, and division truncates fractional remainders toward zero. Use BigInt for 64-bit database IDs, cryptography, or high-precision timestamps, noting that JSON.stringify throws on BigInt without a custom replacer.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: BigInt",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: BigInt",
+        "url": "https://javascript.info/bigint"
+      }
+    ]
+  },
+  "boolean": {
+    "description": "The boolean primitive holds only true or false and drives branching in conditionals, loops, and logical expressions. Any value converts to a boolean via Boolean(x) or double negation, where exactly false, 0, -0, 0n, empty string, null, undefined, and NaN are falsy and everything else—including empty arrays and empty objects—is truthy. Avoid the new Boolean() wrapper because an object wrapper is always truthy.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Boolean",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Data Types",
+        "url": "https://javascript.info/types"
+      }
+    ]
+  },
+  "null": {
+    "description": "The null literal is a primitive value representing the deliberate absence of an object or value, commonly returned by DOM queries like document.querySelector when no element matches. A historical bug from the first JavaScript implementation makes typeof null evaluate to object, so checking for null requires strict equality against null. In numeric coercion null becomes 0, whereas undefined becomes NaN.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: null",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/null"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Data Types",
+        "url": "https://javascript.info/types"
+      }
+    ]
+  },
+  "symbol": {
+    "description": "Symbol creates a guaranteed-unique primitive value each time Symbol(description) is called, making it ideal for collision-free object property keys and metadata. Symbol-keyed properties are skipped by for...in loops, Object.keys, and JSON.stringify, though Object.getOwnPropertySymbols can still inspect them. Well-known symbols such as Symbol.iterator and Symbol.toPrimitive let objects customize built-in language protocols.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Symbol",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Symbol Type",
+        "url": "https://javascript.info/symbol"
+      }
+    ]
+  },
+  "primitive-types": {
+    "description": "Primitives—string, number, bigint, boolean, undefined, symbol, and null—are immutable values that have no methods or properties of their own and are copied by value on assignment. When you call a method like 'abc'.toUpperCase(), the engine temporarily autoboxes the primitive to look up the method on its corresponding prototype without mutating the original value. Unlike objects, primitives compare equal whenever their values match.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Primitive",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Primitive"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: JavaScript Data Types and Data Structures",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures"
+      }
+    ]
+  },
+  "type-conversion-vs-coercion": {
+    "description": "Type conversion happens when a developer explicitly transforms a value using constructors or helpers like Number(), String(), Boolean(), or parseInt(), making intent obvious to readers. Type coercion happens implicitly when operators such as +, ==, or if statements automatically convert operands to a shared type following ECMAScript abstract operations like ToPrimitive and ToNumber. Preferring explicit conversions avoids surprises such as '5' + 1 yielding '51' while '5' - 1 yields 4.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Type Coercion",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Type_coercion"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Type Conversion",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Type_Conversion"
+      }
+    ]
+  },
+  "type-casting": {
+    "description": "Type casting refers to changing a value from one JavaScript data type to another, either explicitly through conversion functions or implicitly via language operators. Strings, numbers, and booleans each follow specific conversion rules—for example, Number('') evaluates to 0 while parseInt('', 10) evaluates to NaN. Understanding these rules helps you sanitize user input and API payloads without introducing silent NaN propagation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "javascript.info: Type Conversions",
+        "url": "https://javascript.info/type-conversions"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Type Conversion",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Type_Conversion"
+      }
+    ]
+  },
+  "object": {
+    "description": "Objects are mutable collections of key-value pairs where keys are strings or symbols and values can be primitives, functions, or nested objects. Variables hold references to objects rather than copies, so mutating a property through one variable is visible through every alias pointing to the same instance. Static helpers such as Object.keys, Object.entries, Object.assign, and spread syntax simplify inspection and shallow cloning.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Object",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Objects",
+        "url": "https://javascript.info/object"
+      }
+    ]
+  },
+  "built-in-objects": {
+    "description": "JavaScript ships with a standard library of global built-in objects including Object, Array, Function, Date, RegExp, Math, JSON, Map, Set, Promise, and Error. Unlike host objects provided by browsers or Node.js (such as document or process), standard built-ins behave consistently across every ECMAScript-compliant runtime. Knowing their static and prototype APIs avoids reinventing common utilities.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Standard Built-in Objects",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Native Prototypes",
+        "url": "https://javascript.info/native-prototypes"
+      }
+    ]
+  },
+  "typeof-operator": {
+    "description": "The unary typeof operator returns a lowercase string identifying the type of an unevaluated operand: undefined, boolean, number, bigint, string, symbol, function, or object. It safely returns undefined for undeclared identifiers instead of throwing a ReferenceError, which makes feature checks convenient. Remember its two main quirks: typeof null returns object, and arrays return object rather than array.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: typeof Operator",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Data Types",
+        "url": "https://javascript.info/types"
+      }
+    ]
+  },
+  "json": {
+    "description": "JSON (JavaScript Object Notation) is a lightweight, text-based data interchange format that supports objects, arrays, strings, numbers, booleans, and null, with double-quoted keys and no trailing commas or comments. JSON.stringify serializes JavaScript values into text while dropping undefined properties, functions, and symbols, and throws on circular references or BigInt values. JSON.parse reconstructs values and accepts a reviver function for custom types like Date.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: JSON",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: JSON Methods and toJSON",
+        "url": "https://javascript.info/json"
+      }
+    ]
+  },
+  "map": {
+    "description": "Map is an ordered key-value collection that permits keys of any type—including objects, functions, and primitives—compared using the SameValueZero algorithm. Unlike plain objects, Map tracks its exact entry count in a size property, has no inherited prototype keys to collide with, and optimizes frequent insertions and deletions. Iterating a Map always yields entries in insertion order.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Map",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Map and Set",
+        "url": "https://javascript.info/map-set"
+      }
+    ]
+  },
+  "structured-data": {
+    "description": "Structured data in JavaScript encompasses serializable formats like JSON alongside binary buffers such as ArrayBuffer and DataView used to exchange typed records across networks, storage, and worker threads. The global structuredClone function performs deep copies of cyclic objects, Maps, Sets, Dates, and typed arrays while rejecting non-cloneable values like functions or DOM nodes. Picking the right representation balances readability, memory footprint, and serialization cost.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: JavaScript Data Types and Data Structures",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: JSON",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON"
+      }
+    ]
+  },
+  "weak-map": {
+    "description": "WeakMap stores key-value pairs whose keys must be objects or non-registered symbols held via weak references, allowing the garbage collector to reclaim entries automatically once no other reference to the key exists. Because collection timing is non-deterministic, WeakMap does not expose a size property or iteration methods. It is well suited for attaching private metadata or caches to DOM elements without causing memory leaks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: WeakMap",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakMap"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: WeakMap and WeakSet",
+        "url": "https://javascript.info/weakmap-weakset"
+      }
+    ]
+  },
+  "set": {
+    "description": "Set stores a collection of unique values of any type, preserving insertion order and deduplicating entries with SameValueZero semantics so NaN is treated as equal to NaN. Membership checks via set.has(value) run in average O(1) time, far faster than Array.prototype.includes on large collections. Converting between arrays and sets with new Set(arr) and Array.from(set) provides a concise deduplication pattern.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Set",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Map and Set",
+        "url": "https://javascript.info/map-set"
+      }
+    ]
+  },
+  "keyed-collections": {
+    "description": "Keyed collections—Map, Set, WeakMap, and WeakSet—provide dedicated associative data structures beyond plain objects and arrays. Map and Set support arbitrary value keys, direct size queries, and deterministic insertion-order iteration, whereas WeakMap and WeakSet hold object references weakly to support automatic garbage collection. Selecting a keyed collection prevents prototype-key collisions and improves lookup performance.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Keyed Collections Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Keyed_collections"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Map and Set",
+        "url": "https://javascript.info/map-set"
+      }
+    ]
+  },
+  "weak-set": {
+    "description": "WeakSet holds unique object or non-registered symbol references weakly so that tracked objects can still be garbage collected when they become unreachable elsewhere in the program. Like WeakMap, it is not iterable and exposes only add, has, and delete without a size property. Developers use WeakSet to mark objects as visited, validated, or processed without retaining stale memory.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: WeakSet",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakSet"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: WeakMap and WeakSet",
+        "url": "https://javascript.info/weakmap-weakset"
+      }
+    ]
+  },
+  "implicit-type-casting": {
+    "description": "Implicit type casting occurs automatically whenever an operator or control statement receives operands of mismatched types, such as concatenating a number with a string using + or evaluating a non-boolean inside an if condition. The engine converts values through internal rules like ToPrimitive, ToNumber, and ToString, which can yield unintuitive results like [] + {} or true + 1 === 2. Knowing these coercions helps you spot subtle bugs during code review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Type Coercion",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Type_coercion"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Type Conversions",
+        "url": "https://javascript.info/type-conversions"
+      }
+    ]
+  },
+  "explicit-type-casting": {
+    "description": "Explicit type casting deliberately converts values using functions such as Number(), String(), Boolean(), BigInt(), parseInt(str, 10), and parseFloat(). Unlike implicit coercion, explicit calls document the expected output type and let you specify a radix for integer parsing or handle edge cases like empty strings. Always validate numeric conversions with Number.isFinite or Number.isNaN before computing further.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Type Conversion",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Type_Conversion"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Type Conversions",
+        "url": "https://javascript.info/type-conversions"
+      }
+    ]
+  },
+  "loose-equality": {
+    "description": "The loose equality operator (==) compares two values after applying type coercion when their types differ, converting booleans and strings to numbers and objects to primitives via ToPrimitive. Its one common idiomatic shortcut is x == null, which matches both null and undefined without catching 0 or empty strings. Outside that pattern, loose equality produces surprising matches like '' == 0 and [] == false, so prefer strict equality.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Equality (==)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Equality"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Inequality (!=)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Inequality"
+      }
+    ]
+  },
+  "strict-equality": {
+    "description": "The strict equality operator (===) checks whether two operands share both the same type and the same value without performing any type coercion. Primitives compare by value while objects compare by reference identity, meaning two distinct objects with identical properties are not strictly equal. Two edge cases remain: NaN === NaN evaluates to false, and +0 === -0 evaluates to true.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Strict Equality (===)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Strict Inequality (!==)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_inequality"
+      }
+    ]
+  },
+  "object-is": {
+    "description": "Object.is(value1, value2) implements the SameValue algorithm to determine whether two values are identical without type coercion. It behaves like === everywhere except for two numeric edge cases: Object.is(NaN, NaN) returns true, and Object.is(+0, -0) returns false. React and state-management libraries rely on Object.is to detect state changes accurately when values include NaN or signed zeros.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Object.is()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Strict Equality (===)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality"
+      }
+    ]
+  },
+  "value-comparison-operators": {
+    "description": "JavaScript compares values for equality using ==, !=, ===, !==, and Object.is, each choosing a different trade-off around type coercion and special numeric values. Relational operators (<, <=, >, >=) compare numbers numerically and strings lexicographically by UTF-16 code units, coercing mismatched types to primitives first. Picking strict equality by default eliminates coercion surprises across mixed-type inputs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Equality Comparisons and Sameness",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Comparisons",
+        "url": "https://javascript.info/comparison"
+      }
+    ]
+  },
+  "typed-arrays": {
+    "description": "Typed arrays such as Uint8Array, Int32Array, and Float64Array provide fixed-length, array-like views over raw binary memory stored in an ArrayBuffer. Unlike standard JavaScript arrays, they store homogeneous numeric types contiguously with no sparse holes, enabling fast I/O for WebGL, WebAudio, Canvas pixels, and binary network protocols. Multiple typed array views or a DataView can read and write slices of the same underlying buffer.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: JavaScript Typed Arrays",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Typed_arrays"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: ArrayBuffer and Binary Arrays",
+        "url": "https://javascript.info/arraybuffer-binary-arrays"
+      }
+    ]
+  },
+  "indexed-collections": {
+    "description": "Indexed collections order their elements by non-negative integer indices and consist of standard Array instances alongside fixed-type TypedArray views. Standard arrays grow dynamically and hold mixed types with rich transformation methods like map, filter, and reduce, while typed arrays trade flexibility for predictable binary memory layouts. Choosing between them depends on whether you manipulate heterogeneous application data or raw byte streams.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Indexed Collections Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Array",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+      }
+    ]
+  },
+  "arrays": {
+    "description": "Arrays are dynamically sized, zero-indexed ordered lists backed by specialized objects with an auto-updating length property and built-in iteration, search, and transformation methods. Some methods such as push, splice, sort, and reverse mutate the array in place, whereas non-mutating alternatives like slice, map, filter, toSorted, and toSpliced return a new array. Remember that Array.prototype.sort compares elements as strings by default unless given a numeric comparator.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Array",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Arrays",
+        "url": "https://javascript.info/array"
+      }
+    ]
+  },
+  "for": {
+    "description": "The classic for loop combines an initialization expression, a pre-iteration condition check, and an afterthought update expression inside one header before executing its body. Declaring the counter with let creates a fresh binding per iteration so closures created inside the loop capture each iteration's value rather than sharing the final counter. Use for loops when you need explicit index arithmetic, custom step sizes, or early exit with break.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: for Statement",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Loops: while and for",
+        "url": "https://javascript.info/while-for"
+      }
+    ]
+  },
+  "break-continue": {
+    "description": "The break statement exits the innermost enclosing loop or switch immediately, while continue skips the remainder of the current iteration and advances to the next loop condition or update step. Both statements also accept an optional label identifier to exit or advance an outer nested loop directly. Neither break nor continue works inside array callback methods like forEach, where returning only skips the current callback invocation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: break Statement",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/break"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: continue Statement",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/continue"
+      }
+    ]
+  },
+  "data-structures": {
+    "description": "JavaScript provides built-in data structures across three main groups: indexed collections (Array and TypedArray), keyed collections (Map, Set, WeakMap, and WeakSet), and structured formats like plain objects and JSON. Selecting the right structure affects both asymptotic lookup speed and memory retention—for example, Set.has offers O(1) membership checks where Array.includes scans linearly. Custom structures like queues, stacks, and trees are built atop these primitives.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: JavaScript Data Types and Data Structures",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Keyed Collections Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Keyed_collections"
+      }
+    ]
+  },
+  "equality-comparisons": {
+    "description": "JavaScript supports multiple equality semantics because different APIs treat type coercion, NaN, and signed zeros differently. Understanding when code uses loose equality (==), strict equality (===), SameValue (Object.is), or SameValueZero (Map, Set, and Array.prototype.includes) prevents subtle bugs in deduplication and state comparison. Always remember that two separate object or array literals are never equal by value.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Equality Comparisons and Sameness",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Comparisons",
+        "url": "https://javascript.info/comparison"
+      }
+    ]
+  },
+  "equality-algorithms": {
+    "description": "The ECMAScript specification defines four internal comparison algorithms: IsLooselyEqual (==), IsStrictlyEqual (===), SameValue (Object.is), and SameValueZero (Map keys, Set values, and Array.prototype.includes). They agree on ordinary same-type values and object references, differing solely on coercion, whether NaN equals NaN, and whether +0 equals -0. Knowing which algorithm backs each API explains why [NaN].includes(NaN) is true while [NaN].indexOf(NaN) returns -1.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Equality Comparisons and Sameness",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness"
+      },
+      {
+        "kind": "official",
+        "title": "TC39: ECMAScript Language Specification",
+        "url": "https://tc39.es/ecma262/"
+      }
+    ]
+  },
+  "islooselyequal": {
+    "description": "IsLooselyEqual is the ECMAScript abstract operation executed by the == operator (and negated by !=). When both operands share a type it delegates straight to IsStrictlyEqual, but across mismatched types it treats null and undefined as equal, converts booleans and strings to numbers, and invokes ToPrimitive on objects. Because those recursive coercions break transitivity, most linters restrict == to nullish checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Equality (==)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Equality"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Equality Comparisons and Sameness",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness"
+      }
+    ]
+  },
+  "conditional-operators": {
+    "description": "The conditional (ternary) operator is the only JavaScript operator taking three operands, evaluating a test condition to choose between a truthy branch and a falsy branch separated by a question mark and colon. Unlike an if...else statement, it evaluates to a value and can appear directly inside assignments, return statements, template literals, and JSX expressions. Avoid deeply nested ternaries, which quickly hurt readability compared to helper functions or switch statements.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Conditional (Ternary) Operator",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Conditional Branching",
+        "url": "https://javascript.info/ifelse"
+      }
+    ]
+  },
+  "isstrictlyequal": {
+    "description": "IsStrictlyEqual is the ECMAScript abstract operation powering ===, !==, switch case matching, and Array.prototype.indexOf. It immediately returns false if operand types differ, compares numbers and primitives directly without coercion, and checks reference identity for objects. By specification, NaN is never strictly equal to NaN, whereas +0 and -0 are considered strictly equal.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Strict Equality (===)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Equality Comparisons and Sameness",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness"
+      }
+    ]
+  },
+  "do-while": {
+    "description": "The do...while statement runs its loop body first and evaluates the continuation condition afterward, guaranteeing that the body executes at least once even if the condition starts out falsy. It fits workflows like prompting for input or retrying a step until a valid response arrives. Always ensure the condition eventually becomes false to prevent an infinite loop.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: do...while Statement",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/do...while"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Loops: while and for",
+        "url": "https://javascript.info/while-for"
+      }
+    ]
+  },
+  "for-of-loop": {
+    "description": "The for...of loop iterates directly over the values yielded by any iterable object—including arrays, strings, Maps, Sets, NodeLists, and custom generators—using the Symbol.iterator protocol. Unlike forEach, it supports break, continue, return, and await inside async functions without losing control flow. Plain objects are not iterable by default, so iterate them via Object.entries(obj) or Object.values(obj).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: for...of Statement",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Loops and Iteration Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration"
+      }
+    ]
+  },
+  "while": {
+    "description": "The while statement evaluates its boolean condition before every pass and runs the loop body zero or more times while that condition remains truthy. It works best when the total number of iterations is unknown upfront, such as draining a queue or walking a linked list until a pointer reaches null. Forgetting to mutate the condition state inside the body hangs the main thread.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: while Statement",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/while"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Loops: while and for",
+        "url": "https://javascript.info/while-for"
+      }
+    ]
+  },
+  "for-in-loop": {
+    "description": "The for...in loop enumerates all enumerable string property keys of an object, including keys inherited up its prototype chain. Because it walks inherited properties and does not guarantee numeric array-index semantics for custom properties, avoid using it on arrays and prefer for...of instead. When inspecting plain objects, guard checks with Object.hasOwn(obj, key) or iterate over Object.keys(obj).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: for...in Statement",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...in"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Loops and Iteration Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration"
+      }
+    ]
+  },
+  "loops-and-iterations": {
+    "description": "JavaScript offers five core looping statements—for, while, do...while, for...of, and for...in—plus array iteration methods like map, filter, and reduce. Imperative loops let you exit early with break, skip passes with continue, and await promises sequentially, whereas functional array methods express immutable data pipelines cleanly. Choosing the right construct keeps iteration readable and avoids off-by-one or prototype-leak bugs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Loops and Iteration Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Loops: while and for",
+        "url": "https://javascript.info/while-for"
+      }
+    ]
+  },
+  "comma-operators": {
+    "description": "The comma operator evaluates each of its operands from left to right and returns the value of the final operand. It appears most legitimately in a for loop header to update two counters simultaneously (for example, i++, j--), while parentheses are needed to distinguish it from argument or destructuring separators. Overusing the comma operator outside loop headers obscures side effects and hurts maintainability.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Comma Operator (,)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Comma_operator"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Basic Operators and Maths",
+        "url": "https://javascript.info/operators"
+      }
+    ]
+  },
+  "samevaluezero": {
+    "description": "SameValueZero is the ECMAScript equality algorithm used by Map keys, Set values, Array.prototype.includes, and TypedArray.prototype.includes. It matches SameValue in treating NaN as equal to NaN, yet follows strict equality in treating +0 and -0 as equal so collections do not store duplicate zero keys. No standalone operator exposes SameValueZero directly, though x === y || (Number.isNaN(x) && Number.isNaN(y)) replicates it.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Array.prototype.includes()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/includes"
+      },
+      {
+        "kind": "official",
+        "title": "TC39: ECMAScript Language Specification",
+        "url": "https://tc39.es/ecma262/"
+      }
+    ]
+  },
+  "unary-operators": {
+    "description": "Unary operators act on a single operand and include typeof, delete, void, logical NOT, bitwise NOT (~), unary plus (+), unary negation (-), and prefix or postfix increment and decrement (++, --). Unary plus converts strings or booleans to numbers concisely, whereas delete removes an own property from an object and leaves sparse holes if misused on array elements. Prefix ++x returns the updated value, while postfix x++ returns the previous value.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Expressions and Operators",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Operators Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators"
+      }
+    ]
+  },
+  "samevalue": {
+    "description": "SameValue is the strictest ECMAScript equality algorithm, exposed directly via Object.is and used internally when validating redefinitions of non-configurable object properties with Object.defineProperty. Unlike ===, it treats NaN as equal to NaN and distinguishes +0 from -0 because 1 / +0 yields Infinity while 1 / -0 yields negative Infinity. Use SameValue whenever exact bitwise identity of numeric edge cases matters.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Object.is()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Object.defineProperty()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty"
+      }
+    ]
+  },
+  "assignment-operators": {
+    "description": "Assignment operators store the result of a right-hand expression into a left-hand binding or property, starting with = and extending to compound arithmetic, bitwise, and logical forms such as +=, -=, &&=, ||=, and nullish coalescing assignment. Logical assignment operators short-circuit, so nullish assignment only writes to the target when it is null or undefined, avoiding unnecessary setter calls. Destructuring assignment unpacks array elements or object properties in a single statement.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Assignment (=)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Assignment"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Basic Operators and Maths",
+        "url": "https://javascript.info/operators"
+      }
+    ]
+  },
+  "comparison-operators": {
+    "description": "Comparison operators evaluate equality (==, !=, ===, !==) and relative ordering (<, <=, >, >=), always returning a boolean result. Relational comparisons compare numbers by value and strings lexicographically by UTF-16 code unit, meaning '2' > '10' evaluates to true when both operands are strings. Comparing against NaN with any relational operator always returns false.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "javascript.info: Comparisons",
+        "url": "https://javascript.info/comparison"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Less Than (<)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Less_than"
+      }
+    ]
+  },
+  "if-else": {
+    "description": "The if...else statement branches execution based on the truthiness of a parenthesized condition, with optional else if clauses for mutually exclusive cases. Using guard clauses that return early flattens deeply nested if pyramids and makes preconditions obvious. Always wrap multi-statement branches in curly braces to avoid dangling-else bugs during edits.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: if...else Statement",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Conditional Branching",
+        "url": "https://javascript.info/ifelse"
+      }
+    ]
+  },
+  "switch": {
+    "description": "The switch statement evaluates an expression once and compares it against each case clause using strict equality (===), falling back to default when no case matches. Omitting break or return causes execution to fall through into subsequent cases—useful for grouping labels, yet a frequent source of accidental bugs. Because all case branches share a single block scope, wrap individual cases in braces if they declare let or const variables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: switch Statement",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: The switch Statement",
+        "url": "https://javascript.info/switch"
+      }
+    ]
+  },
+  "conditional-statements": {
+    "description": "Conditional statements—if...else and switch—direct program execution down different paths depending on runtime conditions and truthiness rules. Because values like 0, empty string, and NaN are falsy, checking an optional numeric parameter with if (count) mistakenly skips 0; prefer explicit checks such as count !== undefined or nullish coalescing. For multi-way dispatch on discrete keys, a Map or lookup object can also replace verbose chains.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Control Flow and Error Handling",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Conditional Branching",
+        "url": "https://javascript.info/ifelse"
+      }
+    ]
+  },
+  "exceptional-handling": {
+    "description": "Exception handling intercepts runtime failures with throw and try/catch/finally so an application can recover gracefully, release resources, or surface actionable diagnostics instead of crashing. Synchronous throws unwind the call stack until the nearest catch block, while asynchronous promise rejections require .catch() handlers or try/catch around await inside an async function. Never swallow errors silently without logging or rethrowing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Control Flow and Error Handling",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Error Handling with try...catch",
+        "url": "https://javascript.info/try-catch"
+      }
+    ]
+  },
+  "expressions-operators": {
+    "description": "Expressions are syntactic units that evaluate to a value, combining literals, identifiers, function calls, and operators governed by precedence and associativity rules. Operators span arithmetic, assignment, comparison, logical, bitwise, string, BigInt, unary, and conditional categories, with short-circuiting behavior on logical AND, OR, and nullish coalescing. Grouping complex subexpressions with parentheses prevents precedence bugs and makes evaluation order self-evident.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Expressions and Operators",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Operators Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators"
+      }
+    ]
+  },
+  "arithmetic-operators": {
+    "description": "Arithmetic operators perform addition, subtraction, multiplication, division, remainder, and exponentiation on numeric operands. Beware that + concatenates strings if either operand is a string, whereas -, *, /, and % coerce operands to numbers and produce NaN if conversion fails. The remainder operator % preserves the sign of the dividend rather than implementing mathematical Euclidean modulo.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "javascript.info: Basic Operators and Maths",
+        "url": "https://javascript.info/operators"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Addition (+)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition"
+      }
+    ]
+  },
+  "bitwise-operators": {
+    "description": "Bitwise operators—AND (&), OR (|), XOR (^), NOT (~), and bit shifts (<<, >>, >>>)—treat their operands as 32-bit two's-complement integers before converting the result back into a standard Number. Signed right shift (>>) preserves the sign bit, while unsigned right shift (>>>) fills with zeros and always yields a non-negative 32-bit integer. They are useful for bitmask flags, color channels, and low-level binary parsers, though truncating numbers beyond 32 bits loses precision.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Bitwise AND (&)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_AND"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Operators Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators"
+      }
+    ]
+  },
+  "logical-operators": {
+    "description": "Logical operators include AND (&&), OR (||), NOT, and nullish coalescing, where AND, OR, and nullish coalescing short-circuit and return one of their actual operand values rather than forcing a boolean. Use nullish coalescing instead of OR when supplying defaults so valid falsy values like 0, false, and empty string are preserved while only null and undefined fall back. Mixing nullish coalescing with && or || requires explicit parentheses to avoid a SyntaxError.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "javascript.info: Logical Operators",
+        "url": "https://javascript.info/logical-operators"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Nullish Coalescing Operator",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing"
+      }
+    ]
+  },
+  "bigint-operators": {
+    "description": "BigInt supports addition, subtraction, multiplication, division, remainder, exponentiation, bitwise operators, and relational comparisons with exact arbitrary integer precision. Unlike Number, BigInt does not support unary plus (+1n throws a TypeError) or unsigned right shift (>>>), and binary arithmetic throws if you mix BigInt and Number without explicit conversion. Relational comparisons like 2n > 1 work across types, while 2n === 2 is false.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: BigInt",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: BigInt",
+        "url": "https://javascript.info/bigint"
+      }
+    ]
+  },
+  "string-operators": {
+    "description": "The + and += operators concatenate strings when at least one operand is a string, converting the other operand via ToPrimitive and ToString before joining them. Because + is left-associative, 1 + 2 + '3' evaluates to '33' whereas '1' + 2 + 3 evaluates to '123'. For readable multi-variable formatting or multiline output, template literals with ${expression} interpolation generally outperform chained + expressions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: String",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Basic Operators and Maths",
+        "url": "https://javascript.info/operators"
+      }
+    ]
+  },
+  "default-params": {
+    "description": "Default function parameters assign fallback values when an argument is omitted or explicitly passed as undefined, while leaving null, 0, and false untouched. Default expressions are evaluated lazily at call time from left to right, so later parameters can reference earlier ones and fresh objects or arrays are allocated per call rather than shared across invocations. This eliminates brittle x = x || fallback patterns.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Default Parameters",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Function Basics",
+        "url": "https://javascript.info/function-basics"
+      }
+    ]
+  },
+  "rest": {
+    "description": "Rest parameter syntax (...args) collects an indefinite number of trailing arguments into a genuine Array instance, giving immediate access to map, filter, and reduce. Only one rest parameter is allowed per function signature, and it must appear last in the parameter list. Unlike the legacy arguments object, rest parameters work inside arrow functions and exclude any named parameters declared before them.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Rest Parameters",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Rest Parameters and Spread Syntax",
+        "url": "https://javascript.info/rest-parameters-spread"
+      }
+    ]
+  },
+  "throw-statement": {
+    "description": "The throw statement halts execution of the current function immediately and passes a user-defined exception value up the call stack to the nearest enclosing catch block. Although JavaScript permits throwing any expression—including strings or numbers—you should always throw an Error instance or subclass so consumers receive a message, name, and stack trace. Uncaught throws terminate scripts or trigger global error handlers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: throw Statement",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/throw"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Error Handling with try...catch",
+        "url": "https://javascript.info/try-catch"
+      }
+    ]
+  },
+  "try-catch-finally": {
+    "description": "The try/catch/finally construct executes risky code inside try, handles any synchronous thrown value inside catch (which supports an optional binding since ES2019), and always runs finally for cleanup such as closing file handles or clearing loading flags. A return or throw inside finally overrides any pending return value or exception from try or catch, which can mask real failures. Note that try/catch does not catch exceptions thrown inside deferred setTimeout callbacks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: try...catch Statement",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Error Handling with try...catch",
+        "url": "https://javascript.info/try-catch"
+      }
+    ]
+  },
+  "function-parameters": {
+    "description": "Function parameters receive values by passing primitives by value and object references by value, so reassigning a parameter never alters the caller's variable while mutating a passed object does. JavaScript does not enforce argument counts at call time: missing arguments become undefined and extra arguments are ignored unless captured via rest parameters. Destructuring parameters with defaults makes options-object APIs concise and self-documenting.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Functions Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Default Parameters",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters"
+      }
+    ]
+  },
+  "error-objects": {
+    "description": "Built-in Error objects carry standard name and message properties plus a non-standard but universal stack trace, with specialized subclasses including TypeError, ReferenceError, RangeError, SyntaxError, and URIError. Passing a second options object like new Error('Failed', { cause: err }) preserves the original failure chain when wrapping low-level exceptions. Extending Error with custom subclasses enables precise instanceof checks in catch blocks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Error",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Custom Errors and Extending Error",
+        "url": "https://javascript.info/custom-errors"
+      }
+    ]
+  },
+  "control-flow": {
+    "description": "Control flow governs the order in which statements execute, combining sequential blocks, conditional branching (if...else and switch), loops, early returns, and exception handling (try/catch/finally). Mastering how normal completion, break, continue, return, and throw transfer control prevents unreachable code and resource leaks. Keeping branches shallow with clear invariants makes complex logic far easier to test.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Control Flow and Error Handling",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Conditional Branching",
+        "url": "https://javascript.info/ifelse"
+      }
+    ]
+  },
+  "functions": {
+    "description": "Functions are first-class callable objects in JavaScript that can be declared as statements, assigned as expressions, passed as callbacks, and returned from higher-order functions. They support default parameters, rest parameters, closures over lexical scope, and concise arrow syntax, returning undefined automatically when no return statement runs. Understanding declaration hoisting and how this binds at call time avoids the most common function bugs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Functions Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Function Basics",
+        "url": "https://javascript.info/function-basics"
+      }
+    ]
+  },
+  "in-a-method": {
+    "description": "When a regular function is invoked as a property of an object (obj.method()), the this keyword binds dynamically to the object immediately before the dot at call time. Extracting that method into a standalone variable or passing it as a callback detaches the receiver, causing this to revert to undefined in strict mode or the global object in sloppy mode. Binding with .bind(obj) or wrapping in an arrow function preserves the intended receiver.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: this Operator",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Object Methods and this",
+        "url": "https://javascript.info/object-methods"
+      }
+    ]
+  },
+  "arrow-functions": {
+    "description": "Arrow functions (=>) offer a compact syntax with implicit return for single expressions and lexically inherit this, arguments, and super from their enclosing scope. Because they have no own this binding or prototype property, they cannot be invoked with new as constructors, cannot be rebound with call/apply/bind, and cannot act as generators. They excel as short callbacks and array transformers while regular methods remain better for object prototypes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Arrow Function Expressions",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Arrow Functions, the Basics",
+        "url": "https://javascript.info/arrow-functions-basics"
+      }
+    ]
+  },
+  "iifes": {
+    "description": "An Immediately Invoked Function Expression (IIFE) wraps a function expression in parentheses and executes it right away, such as (() => { return 42; })(), to create an isolated scope that leaves no variables on the global object. Before ES modules and block-scoped let/const existed, IIFEs powered the module pattern and private state encapsulation. Today, async IIFEs remain handy when running await inside environments that lack top-level await.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: IIFE (Immediately Invoked Function Expression)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/IIFE"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Functions Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+      }
+    ]
+  },
+  "recursion": {
+    "description": "Recursion solves a problem by having a function call itself on smaller subproblems until reaching one or more base cases that terminate execution. It fits naturally for traversing nested trees, DOM hierarchies, file directories, and deeply nested JSON structures. Because most JavaScript engines do not implement proper tail-call optimization, deep recursion can trigger a RangeError (maximum call stack size exceeded) and should be rewritten iteratively with an explicit stack when depth is unbounded.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Recursion",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Recursion"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Recursion and Stack",
+        "url": "https://javascript.info/recursion"
+      }
+    ]
+  },
+  "arguments-object": {
+    "description": "The arguments object is an array-like, iterable local binding available inside every non-arrow function containing all values passed at invocation time. It has a length property and indexed entries but lacks real Array methods like map or filter unless converted with Array.from(arguments). Modern JavaScript prefers rest parameters (...args), which produce a true array and work consistently in arrow functions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: The arguments Object",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/arguments"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Rest Parameters and Spread Syntax",
+        "url": "https://javascript.info/rest-parameters-spread"
+      }
+    ]
+  },
+  "lexical-scoping": {
+    "description": "Lexical scoping means a function's variable visibility is fixed by where the function is written in the source code rather than where it is later called. Inner functions can read and update bindings from all outer enclosing scopes along the scope chain, while outer scopes cannot see inside inner functions. This static structure enables closures and lets bundlers and engines resolve identifiers reliably.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Closures",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Variable Scope and Closure",
+        "url": "https://javascript.info/closure"
+      }
+    ]
+  },
+  "scope-function-stack": {
+    "description": "Each function call pushes a new execution frame onto the JavaScript call stack, tracking local variables, parameters, and the return address, and pops that frame when the function finishes. Nested calls stack frames up to an engine-defined limit, while each function's lexical scope chain determines how free variables are resolved during execution. Inspecting the call stack in DevTools reveals the exact invocation path leading to an error.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Functions Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Recursion and Stack",
+        "url": "https://javascript.info/recursion"
+      }
+    ]
+  },
+  "closures": {
+    "description": "A closure is formed whenever a function retains live access to variables from its enclosing lexical environment even after the outer function has returned. Closures power data privacy, function factories, memoization, and event callbacks without exposing mutable state globally. Watch for unintended memory retention when a long-lived closure captures large objects it no longer needs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Closures",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Variable Scope and Closure",
+        "url": "https://javascript.info/closure"
+      }
+    ]
+  },
+  "built-in-functions": {
+    "description": "JavaScript provides global built-in functions such as parseInt, parseFloat, isNaN, isFinite, encodeURIComponent, and decodeURIComponent, alongside static methods on Number, Array, Object, and Math. Prefer Number.isNaN and Number.isFinite over the legacy global versions because the globals coerce non-numeric arguments first (for example, isNaN('hello') returns true). Avoid eval due to security risks and JIT deoptimization.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Standard Built-in Objects",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Functions Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions"
+      }
+    ]
+  },
+  "dom-apis": {
+    "description": "The Document Object Model (DOM) represents an HTML or XML document as a live tree of nodes that JavaScript can query, modify, and listen to via browser APIs like document.querySelector, element.classList, and addEventListener. Updating textContent instead of innerHTML prevents cross-site scripting (XSS) when rendering untrusted strings. Batching DOM writes or using DocumentFragment minimizes expensive layout thrashing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Introduction to the DOM",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: DOM Tree",
+        "url": "https://javascript.info/dom-nodes"
+      }
+    ]
+  },
+  "in-a-function": {
+    "description": "Inside a plain standalone function call (fn() with no object before the dot), the value of this depends on whether strict mode is active. In strict mode (including ES modules and class bodies), this is undefined to prevent accidental writes to the global namespace, whereas in non-strict mode it defaults to globalThis (window in browsers). Avoid relying on default global binding inside helper functions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: this Operator",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Strict Mode",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode"
+      }
+    ]
+  },
+  "using-it-alone": {
+    "description": "When the this keyword is evaluated alone at the top level of a classic browser script, it points to the global object (window or globalThis) even in strict mode. At the top level of an ES module, however, this evaluates to undefined, and inside a CommonJS Node.js module it refers to module.exports rather than the global object. Use globalThis whenever you genuinely need the global environment across runtimes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: this Operator",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: globalThis",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/globalThis"
+      }
+    ]
+  },
+  "callback-hell": {
+    "description": "Callback hell (the pyramid of doom) occurs when multiple sequential asynchronous operations are nested inside each other's callbacks, creating deeply indented code with duplicated error-handling branches. It makes control flow, cancellation, and parallel coordination fragile and hard to maintain. Flattening callbacks into named functions, Promise chains, or async/await restores linear readability and centralized try/catch handling.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "javascript.info: Introduction to Callbacks",
+        "url": "https://javascript.info/callbacks"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Using Promises",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+      }
+    ]
+  },
+  "event-loop": {
+    "description": "The event loop coordinates single-threaded JavaScript execution with non-blocking host APIs by draining the call stack, running every queued microtask (such as Promise.then callbacks and queueMicrotask), and then taking the next macrotask (such as timers or I/O events) plus browser rendering work. Because microtasks run completely before the next macrotask or paint frame, an infinite microtask loop can starve timers and freeze the UI. Understanding this priority order clarifies asynchronous execution timing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: JavaScript Execution Model",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Event Loop: Microtasks and Macrotasks",
+        "url": "https://javascript.info/event-loop"
+      }
+    ]
+  },
+  "callbacks": {
+    "description": "A callback is a function passed as an argument into another function to be invoked either synchronously (such as Array.prototype.map) or asynchronously once an event, timer, or I/O task completes. Node.js traditionally popularized error-first callbacks (err, result), while browser APIs pass event objects to listeners. Be mindful that passing an object method directly as a callback strips its this binding unless bound.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Callback Function",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Callback_function"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Introduction to Callbacks",
+        "url": "https://javascript.info/callbacks"
+      }
+    ]
+  },
+  "strict-mode": {
+    "description": "Strict mode, enabled via 'use strict' at the top of a script or function (and automatically active in ES modules and class bodies), opts into safer JavaScript semantics. It converts silent failures like assigning to undeclared variables or read-only properties into thrown errors, forbids duplicate parameter names and the with statement, and leaves this as undefined in unbound function calls. Enabling strict mode also unlocks stronger engine optimizations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Strict Mode",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: The Modern Mode, use strict",
+        "url": "https://javascript.info/strict-mode"
+      }
+    ]
+  },
+  "in-event-handlers": {
+    "description": "When a regular function is registered via element.addEventListener('click', handler), the browser binds this to event.currentTarget—the element the listener is attached to—rather than necessarily event.target, which may be a clicked child. If an arrow function is used instead, this is inherited lexically from the surrounding scope rather than pointing to the element. Reading event.currentTarget explicitly works reliably across both function styles.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: EventTarget.addEventListener()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: this Operator",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+      }
+    ]
+  },
+  "function-borrowing": {
+    "description": "Function borrowing invokes a method defined on one object or prototype against a different compatible object by supplying that target as this via call, apply, or bind. Historically developers borrowed Array.prototype.slice.call(nodeList) to turn array-like structures into arrays or Object.prototype.hasOwnProperty.call(obj, key) to guard null-prototype objects. Modern ES features like Array.from and Object.hasOwn replace many legacy borrowing idioms.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Function.prototype.call()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Decorators and Forwarding, call/apply",
+        "url": "https://javascript.info/call-apply-decorators"
+      }
+    ]
+  },
+  "in-arrow-functions": {
+    "description": "Arrow functions do not create their own this binding; instead, they permanently capture the lexical this value from the enclosing scope where they are defined. Calling .call(), .apply(), or .bind() on an arrow function silently ignores the supplied thisArg while still passing arguments. That lexical capture makes arrow functions ideal for callbacks inside class methods or timers, yet unsuitable as object methods that rely on dynamic receiver lookup.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Arrow Function Expressions",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Arrow Functions Revisited",
+        "url": "https://javascript.info/arrow-functions"
+      }
+    ]
+  },
+  "promises": {
+    "description": "A Promise represents the eventual completion or failure of an asynchronous operation, transitioning once from pending to either fulfilled with a value or rejected with a reason. Chaining .then(), .catch(), and .finally() flattens async workflows and propagates errors automatically down the chain on the microtask queue. Combinators such as Promise.all, Promise.allSettled, Promise.race, and Promise.any coordinate concurrent tasks cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Promise",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Promise",
+        "url": "https://javascript.info/promise-basics"
+      }
+    ]
+  },
+  "settimeout": {
+    "description": "setTimeout(callback, delay) schedules a callback to run on the macrotask queue after at least the specified delay in milliseconds and returns a numeric timer ID that clearTimeout can cancel. The delay is a minimum threshold rather than a strict guarantee, since synchronous code and queued microtasks must finish first, and browsers throttle nested timers in background tabs. Always clear pending timers on component unmount to prevent leaks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Window.setTimeout()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Scheduling: setTimeout and setInterval",
+        "url": "https://javascript.info/settimeout-setinterval"
+      }
+    ]
+  },
+  "async-await": {
+    "description": "Marking a function async ensures it always returns a Promise, and using await inside it pauses that function's execution until the awaited promise settles without blocking the main thread. Errors from rejected promises behave like synchronous exceptions inside try/catch blocks, making asynchronous error handling clean and familiar. Avoid awaiting independent requests sequentially in a loop when Promise.all can run them concurrently.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: async Function",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Async/await",
+        "url": "https://javascript.info/async-await"
+      }
+    ]
+  },
+  "using-this-keyword": {
+    "description": "The this keyword evaluates to the execution receiver determined by how a regular function is called—defaulting to undefined in strict standalone calls, the owning object in method calls, the newly created instance with new, or a supplied object via call, apply, and bind. Arrow functions break from call-site binding and capture lexical this from their surrounding scope. Tracing the call site resolves almost every this-related bug.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: this Operator",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Object Methods and this",
+        "url": "https://javascript.info/object-methods"
+      }
+    ]
+  },
+  "explicit-binding": {
+    "description": "Explicit binding overrides a regular function's default call-site receiver by supplying a specific this value through Function.prototype.call, apply, or bind. While call and apply invoke the function immediately, bind returns a new permanently bound wrapper suitable for event listeners and callbacks. Note that explicit binding cannot rebind an arrow function or a function already bound earlier via bind.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Function.prototype.bind()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Function Binding",
+        "url": "https://javascript.info/bind"
+      }
+    ]
+  },
+  "commonjs": {
+    "description": "CommonJS is Node.js's original synchronous module format, importing dependencies with require() and exposing public values through module.exports or exports. Modules are cached after their first load, and reassigning exports directly breaks the link to module.exports. Although modern projects increasingly adopt standard ES modules, CommonJS remains widespread across existing Node.js packages and build tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Node.js: CommonJS Modules",
+        "url": "https://nodejs.org/api/modules.html"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: JavaScript Modules",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+      }
+    ]
+  },
+  "call": {
+    "description": "Function.prototype.call(thisArg, arg1, arg2, ...) invokes a function immediately with a specified this receiver and individual comma-separated arguments. In non-strict mode, passing null or undefined as thisArg falls back to globalThis, whereas strict mode passes the exact value unchanged. Developers use call for method borrowing, invoking superclass helpers, and passing explicit contexts without mutating target objects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Function.prototype.call()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Decorators and Forwarding, call/apply",
+        "url": "https://javascript.info/call-apply-decorators"
+      }
+    ]
+  },
+  "apply": {
+    "description": "Function.prototype.apply(thisArg, argsArray) works identically to call except that it accepts function arguments as a single array or array-like object instead of a comma-separated list. Historically it enabled patterns like Math.max.apply(null, numbers) before ES6 spread syntax (Math.max(...numbers)) simplified forwarding. Remember that passing a very large array can still overflow the JavaScript call stack.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Function.prototype.apply()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/apply"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Decorators and Forwarding, call/apply",
+        "url": "https://javascript.info/call-apply-decorators"
+      }
+    ]
+  },
+  "setinterval": {
+    "description": "setInterval(callback, delay) repeatedly queues a callback every delay milliseconds until cancelled with clearInterval(id). If a callback takes longer to execute than the interval period, subsequent runs can bunch up back-to-back with no breathing room. For asynchronous polling or work with variable duration, chaining recursive setTimeout calls guarantees a clean gap between completions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Window.setInterval()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Scheduling: setTimeout and setInterval",
+        "url": "https://javascript.info/settimeout-setinterval"
+      }
+    ]
+  },
+  "xmlhttprequest": {
+    "description": "XMLHttpRequest (XHR) is the legacy browser API for sending asynchronous HTTP requests and reading responses through event handlers such as onload, onerror, and onreadystatechange. Although Fetch has largely superseded it for standard requests, XHR still offers built-in upload progress events via xhr.upload.onprogress and appears frequently in older codebases. Calling xhr.open with async set to false blocks the entire UI thread and is deprecated.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: XMLHttpRequest",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: XMLHttpRequest",
+        "url": "https://javascript.info/xmlhttprequest"
+      }
+    ]
+  },
+  "bind": {
+    "description": "Function.prototype.bind(thisArg, ...presetArgs) returns a new function whose this value is permanently locked to thisArg and whose leading arguments can be pre-filled for partial application. Unlike call and apply, bind does not execute the original function immediately, making it ideal for passing object methods into event listeners or timers. Subsequent bind calls on an already bound function cannot override its original thisArg.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Function.prototype.bind()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Function Binding",
+        "url": "https://javascript.info/bind"
+      }
+    ]
+  },
+  "asynchronous-javascript": {
+    "description": "Asynchronous JavaScript keeps single-threaded browsers and servers responsive by offloading timers, network requests, and disk I/O to host APIs while the call stack continues running. Over time the ecosystem evolved from nested callbacks to Promises and async/await, all coordinated by the event loop's microtask and macrotask queues. Managing concurrency, timeouts, AbortController cancellation, and rejection handling prevents race conditions and silent failures.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using Promises",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Async/await",
+        "url": "https://javascript.info/async-await"
+      }
+    ]
+  },
+  "modules-in-javascript": {
+    "description": "Modules split a JavaScript codebase into isolated files with explicit imports and exports so internal helpers stay private and dependency graphs remain clear. Browsers and modern Node.js support standard ECMAScript Modules (import/export), while legacy Node.js codebases also use CommonJS (require/module.exports). Static module graphs enable bundlers to perform tree-shaking and code splitting.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: JavaScript Modules",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Modules, Introduction",
+        "url": "https://javascript.info/modules-intro"
+      }
+    ]
+  },
+  "esm": {
+    "description": "ECMAScript Modules (ESM) standardize static import and export statements—supporting named exports, a single default export, live read-only bindings, and dynamic import() for lazy loading. ESM files execute automatically in strict mode, evaluate only once per module URL, and allow top-level await. In browsers they load via script type='module' (deferred by default), and in Node.js via .mjs files or 'type': 'module' in package.json.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: JavaScript Modules",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+      },
+      {
+        "kind": "official",
+        "title": "Node.js: ECMAScript Modules",
+        "url": "https://nodejs.org/api/esm.html"
+      }
+    ]
+  },
+  "memory-lifecycle": {
+    "description": "Every JavaScript program follows a three-stage memory lifecycle: allocating memory when values, objects, or closures are created, reading and writing that memory during execution, and releasing it once it is no longer needed. Allocation happens automatically, and release is managed by the engine's garbage collector rather than manual free calls. Bugs arise when code unintentionally retains references past a value's useful lifetime.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Memory Management",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Garbage Collection",
+        "url": "https://javascript.info/garbage-collection"
+      }
+    ]
+  },
+  "memory-management": {
+    "description": "Memory management in JavaScript relies on automatic allocation and garbage collection, yet application code still controls retention through variable lifetimes, caches, timers, and DOM listeners. Common leak sources include forgotten global references, unremoved event listeners, detached DOM subtrees, and closures capturing oversized scopes. Using WeakMap or WeakSet for object-keyed caches and profiling heap snapshots keeps long-lived apps stable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Memory Management",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+      },
+      {
+        "kind": "official",
+        "title": "Chrome DevTools: Fix Memory Problems",
+        "url": "https://developer.chrome.com/docs/devtools/memory-problems/"
+      }
+    ]
+  },
+  "fetch": {
+    "description": "The Fetch API provides a promise-based global fetch(url, options) interface for making HTTP requests across browsers and modern Node.js, returning a Response object whose body streams via .json(), .text(), or .blob(). A critical pitfall is that fetch only rejects on network failures or aborted requests—HTTP 404 or 500 statuses still resolve, so you must check response.ok explicitly. Pair fetch with AbortController to enforce timeouts or cancel stale requests.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using the Fetch API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Fetch",
+        "url": "https://javascript.info/fetch"
+      }
+    ]
+  },
+  "debugging-issues": {
+    "description": "Effective JavaScript debugging replaces scattered console.log calls with interactive breakpoints, conditional breakpoints, watch expressions, and call-stack inspection in DevTools or your editor. Enabling Pause on Caught/Uncaught Exceptions halts execution right at the failing line with live scope variables intact. Source maps translate minified or transpiled bundles back to readable original files during investigation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Chrome DevTools: Debug JavaScript",
+        "url": "https://developer.chrome.com/docs/devtools/javascript/"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Debugging in the Browser",
+        "url": "https://javascript.info/debugging-chrome"
+      }
+    ]
+  },
+  "debugging-memory-leaks": {
+    "description": "Debugging memory leaks involves recording Allocation Timelines and comparing consecutive Heap Snapshots in Chrome DevTools after repeating a user action to see which objects fail to be reclaimed. Inspecting the Retainers tree pinpoints the exact closure, timer, array, or detached DOM node keeping leaked objects reachable from GC roots. Running a manual garbage collection before capturing baseline and follow-up snapshots isolates genuine leaks from transient noise.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Chrome DevTools: Fix Memory Problems",
+        "url": "https://developer.chrome.com/docs/devtools/memory-problems/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Memory Management",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+      }
+    ]
+  },
+  "debugging-performance": {
+    "description": "Performance debugging uses the DevTools Performance panel to capture flame charts of main-thread JavaScript execution, layout recalculations, painting, and long tasks exceeding 50 milliseconds. Profiling with CPU throttling enabled exposes bottlenecks such as forced synchronous layouts, excessive re-renders, or O(n^2) loops that stay hidden on fast developer laptops. Measure before and after each optimization so changes target verified hotspots.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Chrome DevTools: Analyze Runtime Performance",
+        "url": "https://developer.chrome.com/docs/devtools/performance/"
+      },
+      {
+        "kind": "official",
+        "title": "Chrome DevTools: Overview",
+        "url": "https://developer.chrome.com/docs/devtools/"
+      }
+    ]
+  },
+  "iterators-and-generators": {
+    "description": "The iteration protocol defines objects with a next() method returning { value, done } pairs, while iterables implement Symbol.iterator to work with for...of, spread syntax, and destructuring. Generator functions (function*) simplify building custom iterators by pausing at each yield expression and preserving local state lazily between resumes. Async generators extend this model to paginated APIs and streaming data consumed with for await...of.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Iterators and Generators",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Generators",
+        "url": "https://javascript.info/generators"
+      }
+    ]
+  },
+  "classes": {
+    "description": "ES6 classes provide declarative syntax over JavaScript's prototypal inheritance, bundling a constructor, prototype methods, static members, getters/setters, true private fields (#field), and subclassing via extends and super. Class declarations are hoisted into the Temporal Dead Zone, always execute in strict mode, and throw a TypeError if invoked without new. Calling super() is mandatory inside a subclass constructor before reading this.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Classes Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Class Basic Syntax",
+        "url": "https://javascript.info/class"
+      }
+    ]
+  },
+  "working-with-apis": {
+    "description": "Working with remote HTTP APIs in JavaScript centers on sending structured requests with fetch, setting headers and JSON payloads, handling authentication tokens, and validating HTTP status codes before parsing responses. Robust client code accounts for CORS restrictions, rate limits, retries with backoff, and request cancellation via AbortController. Isolating API calls in dedicated service modules keeps UI components decoupled from transport details.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using the Fetch API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Fetch",
+        "url": "https://javascript.info/fetch"
+      }
+    ]
+  },
+  "garbage-collection": {
+    "description": "Modern JavaScript engines reclaim unused memory automatically via mark-and-sweep garbage collection, starting from roots such as global variables and active stack frames and freeing any object that is no longer reachable. Engines like V8 add generational and incremental collection to clean short-lived objects quickly with minimal pause times. Unlike naive reference counting, reachability-based collection cleans up isolated circular references automatically.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "javascript.info: Garbage Collection",
+        "url": "https://javascript.info/garbage-collection"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Memory Management",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+      }
+    ]
+  },
+  "using-browser-devtools": {
+    "description": "Browser DevTools integrate the Console, Elements inspector, Sources debugger, Network waterfall, Performance flame chart, Memory profiler, and Application storage panels directly alongside your running page. You can inspect live DOM mutations, replay or throttle XHR/fetch requests, step through source-mapped JavaScript, and audit cookies or localStorage without adding temporary debug code. Fluency in DevTools cuts diagnosis time dramatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Chrome DevTools: Overview",
+        "url": "https://developer.chrome.com/docs/devtools/"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Debugging in the Browser",
+        "url": "https://javascript.info/debugging-chrome"
+      }
+    ]
+  },
+  "frontend": {
+    "description": "Frontend development combines semantic HTML, responsive CSS, and JavaScript to build accessible, performant user interfaces that run in the browser. Beyond core language fluency, frontend engineers work with DOM performance, Web APIs, accessibility standards, state management, build bundlers, and automated browser testing. Strong JavaScript fundamentals make every modern UI framework easier to debug and optimize.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "roadmap.sh: Frontend Developer Roadmap",
+        "url": "https://roadmap.sh/frontend"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Introduction to the DOM",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction"
+      }
+    ]
+  },
+  "react": {
+    "description": "React is a component-based JavaScript library for building declarative user interfaces where UI output is derived from immutable props and state via JSX and hooks such as useState, useEffect, and useMemo. Solid mastery of JavaScript closures, array transformations, object immutability, and promises directly prevents stale-closure bugs and unnecessary re-renders. React scales from interactive widgets to full-stack applications with frameworks like Next.js.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation: Learn React",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "official",
+        "title": "roadmap.sh: React Developer Roadmap",
+        "url": "https://roadmap.sh/react"
+      }
+    ]
+  },
+  "typescript": {
+    "description": "TypeScript is a statically typed superset of JavaScript that compiles down to plain JavaScript while catching type mismatches, null-dereference errors, and invalid API contracts before code ever runs. It adds structural interfaces, union types, generics, and type narrowing without altering JavaScript's runtime behavior or prototype model. Because every valid JavaScript program is a starting point, teams can adopt TypeScript incrementally.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TypeScript Official Documentation",
+        "url": "https://www.typescriptlang.org/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "roadmap.sh: TypeScript Roadmap",
+        "url": "https://roadmap.sh/typescript"
+      }
+    ]
+  },
+  "node-js": {
+    "description": "Node.js runs JavaScript outside the browser on the V8 engine with an event-driven, non-blocking I/O architecture suited for web APIs, CLI tools, real-time servers, and build scripts. It exposes server-side capabilities like file systems, streams, networking, and child processes while sharing the same ECMAScript language, promises, and module syntax used on the frontend. Understanding the event loop prevents blocking server throughput with heavy CPU work.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Node.js: Introduction to Node.js",
+        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+      },
+      {
+        "kind": "official",
+        "title": "roadmap.sh: Node.js Developer Roadmap",
+        "url": "https://roadmap.sh/nodejs"
+      }
+    ]
+  },
+  "have-a-look-at-the-following-related-roadmaps": {
+    "description": "After building fluency in JavaScript's types, closures, asynchronous patterns, and DevTools workflows, the next step is applying the language toward a concrete engineering track. Common follow-on paths include Frontend architecture, React UI development, TypeScript for type-safe codebases, and Node.js for backend services. Picking one specialization and building end-to-end projects cements core language concepts faster than isolated syntax drills.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "roadmap.sh: JavaScript Developer Roadmap",
+        "url": "https://roadmap.sh/javascript"
+      },
+      {
+        "kind": "official",
+        "title": "roadmap.sh: TypeScript Roadmap",
+        "url": "https://roadmap.sh/typescript"
+      }
+    ]
+  }
+}

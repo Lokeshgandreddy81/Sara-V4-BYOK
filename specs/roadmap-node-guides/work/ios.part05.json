@@ -1,0 +1,551 @@
+{
+  "core-ml": {
+    "description": "Core ML runs trained models on device through the Neural Engine, GPU or CPU, loading a compiled model into an MLModel and calling prediction. Conversion tools bring models from common training frameworks, and choosing compute units and keeping inputs small decide latency, memory and battery cost.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Core ML",
+        "url": "https://developer.apple.com/documentation/coreml"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — MLModel",
+        "url": "https://developer.apple.com/documentation/coreml/mlmodel"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Vision",
+        "url": "https://developer.apple.com/documentation/vision"
+      }
+    ]
+  },
+  "accessibility": {
+    "description": "Accessibility makes apps usable with VoiceOver, Switch Control, Dynamic Type and other assistive technologies. It combines semantic elements with labels, sufficient contrast, predictable focus order and support for large text, and Apple's guidance treats it as part of building any interface rather than a separate feature.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple — Accessibility",
+        "url": "https://developer.apple.com/accessibility/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Accessibility",
+        "url": "https://developer.apple.com/documentation/accessibility"
+      },
+      {
+        "kind": "official",
+        "title": "Apple — HIG Accessibility",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility"
+      }
+    ]
+  },
+  "accessibility-tools": {
+    "description": "Apple's accessibility tools include VoiceOver for screen reading, Switch Control, AssistiveTouch, the Accessibility Shortcut and Xcode's Accessibility Inspector. Testing with the real assistive technology on device finds problems static checks miss, such as focus order and unlabelled custom controls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Accessibility",
+        "url": "https://developer.apple.com/documentation/accessibility"
+      },
+      {
+        "kind": "official",
+        "title": "Apple — Accessibility",
+        "url": "https://developer.apple.com/accessibility/"
+      }
+    ]
+  },
+  "dynamic-type": {
+    "description": "Dynamic Type scales text to the user's preferred reading size, using preferred font styles or UIFontMetrics to scale custom fonts. SwiftUI exposes DynamicTypeSize and text styles, and layouts must let labels wrap and grow instead of fixing heights so larger sizes do not clip content.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIFontMetrics",
+        "url": "https://developer.apple.com/documentation/uikit/uifontmetrics"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — preferredFont(forTextStyle:)",
+        "url": "https://developer.apple.com/documentation/uikit/uifont/preferredfont(forTextStyle:)"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — DynamicTypeSize",
+        "url": "https://developer.apple.com/documentation/swiftui/dynamictypesize"
+      }
+    ]
+  },
+  "voice-over": {
+    "description": "VoiceOver reads an element's accessibility label, value, traits and hint, and lets users navigate by swiping, gestures or the rotor. Setting isAccessibilityElement and labelling custom drawn views, grouping related labels and hiding decorative images are the core adjustments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIAccessibility",
+        "url": "https://developer.apple.com/documentation/uikit/uiaccessibility"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Accessibility for UIKit",
+        "url": "https://developer.apple.com/documentation/uikit/accessibility_for_uikit"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIAccessibilityElement",
+        "url": "https://developer.apple.com/documentation/uikit/uiaccessibilityelement"
+      }
+    ]
+  },
+  "accessibility-inspector": {
+    "description": "Accessibility Inspector inspects the accessibility tree, reads element labels and traits, runs audits for contrast, hit regions and descriptions, and provides Environment Overrides for Dynamic Type and appearance. It works on simulator and macOS apps, and its audit catches issues VoiceOver testing can miss.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Accessibility Inspector",
+        "url": "https://developer.apple.com/documentation/accessibility/accessibility-inspector"
+      },
+      {
+        "kind": "official",
+        "title": "Apple — HIG Accessibility",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility"
+      }
+    ]
+  },
+  "linting-formatting": {
+    "description": "Linters and formatters keep a Swift codebase consistent without relying on review comments: SwiftLint flags risky or non-idiomatic code, SwiftFormat rewrites layout, and Tailor checks style rules. Running them as build phases or CI steps makes those rules enforceable rather than advisory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SwiftLint (GitHub)",
+        "url": "https://github.com/realm/SwiftLint"
+      },
+      {
+        "kind": "official",
+        "title": "SwiftFormat (GitHub)",
+        "url": "https://github.com/nicklockwood/SwiftFormat"
+      }
+    ]
+  },
+  "swiftlint": {
+    "description": "SwiftLint enforces Swift style and conventions through many rules split into default and opt-in sets, configured with a .swiftlint.yml file. It reports violations as warnings or errors, can autocorrect some of them, and runs as a build phase or CI step to keep pull requests clean.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SwiftLint (GitHub)",
+        "url": "https://github.com/realm/SwiftLint"
+      }
+    ]
+  },
+  "swiftformat": {
+    "description": "SwiftFormat rewrites Swift source to a consistent style, handling indentation, wrapping, sorted imports and redundant syntax according to configurable rules. It can run in lint mode in CI so formatting is verified rather than silently changed, and it complements rather than replaces a linter.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SwiftFormat (GitHub)",
+        "url": "https://github.com/nicklockwood/SwiftFormat"
+      }
+    ]
+  },
+  "tailor": {
+    "description": "Tailor is a cross-platform Swift style checker that reports violations of rules such as line length, brace placement and trailing whitespace at configurable severity levels. It predates SwiftLint's wider adoption, so it is mostly encountered in older projects that standardised on it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tailor (GitHub)",
+        "url": "https://github.com/sleekbyte/tailor"
+      }
+    ]
+  },
+  "debugging-techniques": {
+    "description": "Debugging combines a reproducible case, breakpoints and the LLDB console with Instruments when the problem is performance or memory. Reading crash reports, the view hierarchy debugger and the memory graph turns vague symptoms like it feels slow into specific fixes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Debugging in Xcode",
+        "url": "https://developer.apple.com/documentation/xcode/debugging"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Diagnosing and resolving bugs in your running app",
+        "url": "https://developer.apple.com/documentation/xcode/diagnosing-and-resolving-bugs-in-your-running-app"
+      }
+    ]
+  },
+  "diagnostics-performance": {
+    "description": "Performance diagnostics rely on os.Logger and signposts for timing, MetricKit for field metrics, and Instruments for profiling CPU, memory, energy and network. Measuring a release build on real hardware avoids simulator artefacts, and signposts correlate your own phases with system traces.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — os.log",
+        "url": "https://developer.apple.com/documentation/os/logging"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Logger",
+        "url": "https://developer.apple.com/documentation/os/logger"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Performance and Metrics",
+        "url": "https://developer.apple.com/documentation/xcode/performance-and-metrics"
+      }
+    ]
+  },
+  "xcode-debugger": {
+    "description": "The Xcode debugger offers more than stepping: the view hierarchy debugger shows layer frames and clipping, the memory graph finds retain cycles and leaks, and LLDB can break on Swift errors or Objective-C exceptions. These tools often locate UI and memory bugs faster than reading code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Diagnosing and resolving bugs in your running app",
+        "url": "https://developer.apple.com/documentation/xcode/diagnosing-and-resolving-bugs-in-your-running-app"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Diagnosing memory, thread, and crash issues early",
+        "url": "https://developer.apple.com/documentation/xcode/diagnosing-memory-thread-and-crash-issues-early"
+      }
+    ]
+  },
+  "profiling-instruments": {
+    "description": "Instruments profiles a running app with templates such as Time Profiler, Allocations, Leaks, Animation Hitches, Network and Energy. Recording a representative workflow on device, then reading call trees and flame graphs, exposes hotspots that adding print timing tends to misrepresent.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Improving your app's performance",
+        "url": "https://developer.apple.com/documentation/xcode/improving-your-app-s-performance"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Analyzing the performance of your shipping app",
+        "url": "https://developer.apple.com/documentation/xcode/analyzing-the-performance-of-your-shipping-app"
+      }
+    ]
+  },
+  "testing": {
+    "description": "Testing on iOS spans unit tests for logic, UI tests that drive the app through accessibility, performance tests with XCTest metrics and test plans for different configurations. These nodes cover XCTest, XCUITest, test plans and coverage, and where each kind of test pays off.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Testing in Xcode",
+        "url": "https://developer.apple.com/documentation/xcode/testing"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — XCTest",
+        "url": "https://developer.apple.com/documentation/xctest"
+      }
+    ]
+  },
+  "unit-ui-testing": {
+    "description": "Unit tests call code directly in the app's process and run fast, while UI tests launch the app and interact through accessibility from a separate process. UI tests catch wiring and navigation failures but are slower and flakier, so the usual balance is many unit tests and a few critical UI flows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Adding tests to your Xcode project",
+        "url": "https://developer.apple.com/documentation/xcode/adding-tests-to-your-xcode-project"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — XCTestCase",
+        "url": "https://developer.apple.com/documentation/xctest/xctestcase"
+      }
+    ]
+  },
+  "xctest": {
+    "description": "XCTest is Apple's testing framework: XCTestCase subclasses define test methods with setUp and tearDown, assertions verify results, and expectations wait for asynchronous callbacks. Tests link into a test bundle run by xcodebuild, and async test methods can await directly without expectations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — XCTest",
+        "url": "https://developer.apple.com/documentation/xctest"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — XCTestCase",
+        "url": "https://developer.apple.com/documentation/xctest/xctestcase"
+      }
+    ]
+  },
+  "xcuitest": {
+    "description": "XCUITest drives a running app through the accessibility hierarchy using XCUIApplication, XCUIElement queries and waits for existence or hittability. Reliable suites set accessibility identifiers on controls, reset state between tests with launch arguments, and avoid brittle queries tied to visible text.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — XCUIApplication",
+        "url": "https://developer.apple.com/documentation/xctest/xcuiapplication"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — XCTest",
+        "url": "https://developer.apple.com/documentation/xctest"
+      }
+    ]
+  },
+  "test-plan-coverage": {
+    "description": "A test plan defines test targets, configurations, environment variables and options such as parallel execution, retries and code coverage. Coverage reports highlight untested paths, and multiple configurations in one plan let the same suite run with different languages or sanitizers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Organizing tests to improve feedback",
+        "url": "https://developer.apple.com/documentation/xcode/organizing-tests-to-improve-feedback"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Determining how much code your tests cover",
+        "url": "https://developer.apple.com/documentation/xcode/determining-how-much-code-your-tests-cover"
+      }
+    ]
+  },
+  "ci-cd": {
+    "description": "Continuous integration builds and tests each change automatically, while continuous delivery keeps every passing build releasable. These nodes cover automation pipelines and services such as Fastlane, GitHub Actions, Jenkins, CircleCI and GitLab, each of which can archive and distribute iOS builds.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Continuous integration",
+        "url": "https://en.wikipedia.org/wiki/Continuous_integration"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Xcode Cloud",
+        "url": "https://developer.apple.com/documentation/xcode/xcode-cloud"
+      }
+    ]
+  },
+  "automation-pipelines": {
+    "description": "An iOS automation pipeline checks out code, resolves dependencies, builds and tests, signs the archive and uploads it for distribution. Signing is usually the hardest part in CI, handled with stored certificates and profiles or cloud signing, and caching dependencies and derived data keeps runs fast.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Xcode Cloud",
+        "url": "https://developer.apple.com/documentation/xcode/xcode-cloud"
+      },
+      {
+        "kind": "official",
+        "title": "fastlane — Documentation",
+        "url": "https://docs.fastlane.tools/"
+      }
+    ]
+  },
+  "fastlane": {
+    "description": "Fastlane scripts iOS automation with lanes in a Fastfile: scan runs tests, gym builds archives, match syncs certificates and profiles, and pilot uploads to TestFlight. It wraps xcodebuild and App Store Connect APIs in Ruby tools, and lanes run locally or from any CI service.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "fastlane — Documentation",
+        "url": "https://docs.fastlane.tools/"
+      },
+      {
+        "kind": "official",
+        "title": "fastlane — Beta Deployment (TestFlight)",
+        "url": "https://docs.fastlane.tools/getting-started/ios/beta-deployment/"
+      },
+      {
+        "kind": "official",
+        "title": "fastlane — Screenshots",
+        "url": "https://docs.fastlane.tools/getting-started/ios/screenshots/"
+      }
+    ]
+  },
+  "github-actions": {
+    "description": "GitHub Actions runs workflows defined in YAML under .github/workflows, triggered by pushes, pull requests or schedules on hosted or self-hosted runners. macOS runners can run xcodebuild and simulators, and a matrix builds several Xcode or device configurations while caching speeds up dependency resolution.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Actions",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Actions Quickstart",
+        "url": "https://docs.github.com/en/actions/quickstart"
+      }
+    ]
+  },
+  "jenkins": {
+    "description": "Jenkins is a self-hosted automation server configured through a Jenkinsfile pipeline, plugins and agents. iOS builds need macOS agents with Xcode installed, and signing keys and API keys live in the Jenkins credential store rather than the repository.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Jenkins — Pipeline",
+        "url": "https://www.jenkins.io/doc/book/pipeline/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Continuous integration",
+        "url": "https://en.wikipedia.org/wiki/Continuous_integration"
+      }
+    ]
+  },
+  "circleci": {
+    "description": "CircleCI runs workflows from a .circleci/config.yml file on hosted macOS executors or your own, with orbs packaging reusable steps. Caching CocoaPods or Swift packages, choosing an Xcode image and passing secrets through project contexts keeps iOS jobs reproducible.",
+    "resources": [
+      { "kind": "docs", "title": "CircleCI — Documentation", "url": "https://circleci.com/docs/" },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Continuous delivery",
+        "url": "https://en.wikipedia.org/wiki/Continuous_delivery"
+      }
+    ]
+  },
+  "gitlab": {
+    "description": "GitLab CI defines pipelines in .gitlab-ci.yml with stages, jobs and runners, including shared or self-managed macOS runners for iOS builds. Artifacts pass an archive between jobs, protected variables hold signing secrets, and merge request pipelines gate changes before merging.",
+    "resources": [
+      { "kind": "docs", "title": "GitLab Docs — CI/CD", "url": "https://docs.gitlab.com/ee/ci/" },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Continuous integration",
+        "url": "https://en.wikipedia.org/wiki/Continuous_integration"
+      }
+    ]
+  },
+  "app-store-distribution": {
+    "description": "Distributing to the App Store means preparing the build, satisfying review guidelines, managing TestFlight betas and writing a persuasive product page. These nodes cover signing and uploads, beta testing, the public listing itself and App Store optimisation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Submitting apps to the App Store",
+        "url": "https://developer.apple.com/app-store/submitting/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple — App Store Review Guidelines",
+        "url": "https://developer.apple.com/app-store/review/guidelines/"
+      }
+    ]
+  },
+  "app-distribution": {
+    "description": "App distribution covers the path from an archive to users: code signing with certificates and provisioning profiles, exporting or uploading through Xcode, processing in App Store Connect, and meeting App Review guidelines. TestFlight handles beta builds first, and the same pipeline serves internal and public releases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Preparing your app for distribution",
+        "url": "https://developer.apple.com/documentation/xcode/preparing-your-app-for-distribution"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Distributing your app for beta testing and releases",
+        "url": "https://developer.apple.com/documentation/xcode/distributing-your-app-for-beta-testing-and-releases"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — App Store Connect",
+        "url": "https://developer.apple.com/app-store-connect/"
+      }
+    ]
+  },
+  "testflight": {
+    "description": "TestFlight distributes beta builds to internal team testers and to external testers after Apple's beta review. Builds expire after a set period, testers send crash reports and feedback through the app, and distribution requires an App Store Connect upload with valid export compliance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — TestFlight",
+        "url": "https://developer.apple.com/testflight/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Viewing and responding to feedback",
+        "url": "https://developer.apple.com/documentation/xcode/viewing-and-responding-to-feedback"
+      }
+    ]
+  },
+  "sub-app-store-dist": {
+    "description": "The public face of an App Store listing is the product page: app name, subtitle, keywords, screenshots, previews, description and in-app purchases. App Store Connect controls these fields and their localisations, and they feed both search visibility and a user's decision to install.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Product page",
+        "url": "https://developer.apple.com/app-store/product-page/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Submitting apps to the App Store",
+        "url": "https://developer.apple.com/app-store/submitting/"
+      }
+    ]
+  },
+  "app-store-optimization-aso": {
+    "description": "App Store optimisation improves discoverability through the app name, subtitle, keyword field, screenshot captions, ratings and reviews. Product page optimisation experiments let you test alternative icons or screenshots on a share of traffic, and clear first screenshots usually outweigh keyword stuffing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Product page",
+        "url": "https://developer.apple.com/app-store/product-page/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — A/B testing",
+        "url": "https://en.wikipedia.org/wiki/A/B_testing"
+      }
+    ]
+  },
+  "continuous-learning": {
+    "description": "The Apple platform changes every year, so staying current means following WWDC sessions, documentation updates, Swift Evolution proposals and release notes. These nodes cover where announcements appear and how to track new APIs without chasing every beta feature.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Videos",
+        "url": "https://developer.apple.com/videos/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Documentation Updates",
+        "url": "https://developer.apple.com/documentation/updates/"
+      }
+    ]
+  },
+  "wwdc-ecosystem": {
+    "description": "WWDC is Apple's annual developer conference, with sessions, labs, sample code and documentation updates covering the year's APIs. Sessions are free in the developer videos library, and the developer forums and Feedback Assistant are where questions and bug reports continue after the event.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — WWDC",
+        "url": "https://developer.apple.com/wwdc/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Videos",
+        "url": "https://developer.apple.com/videos/"
+      }
+    ]
+  },
+  "keeping-updated-with-wwdc": {
+    "description": "Keeping up with WWDC means following session videos, trying new APIs in a throwaway project and reading the updated documentation and release notes. Not every announcement ships immediately or applies to every app, so filtering by platform and deployment target saves time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Documentation Updates",
+        "url": "https://developer.apple.com/documentation/updates/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Videos",
+        "url": "https://developer.apple.com/videos/"
+      }
+    ]
+  },
+  "latest-swift-version": {
+    "description": "Swift releases arrive with each Xcode toolchain, with language changes discussed publicly in Swift Evolution proposals and release notes. Tracking what is new shows features such as macros and observation, and how far back your minimum deployment target lets you adopt them.",
+    "resources": [
+      { "kind": "official", "title": "Swift.org — Blog", "url": "https://www.swift.org/blog/" },
+      {
+        "kind": "official",
+        "title": "Swift Releases (GitHub)",
+        "url": "https://github.com/swiftlang/swift/releases"
+      },
+      {
+        "kind": "official",
+        "title": "Swift.org — Swift Evolution",
+        "url": "https://www.swift.org/swift-evolution/"
+      }
+    ]
+  },
+  "new-feature-announcements": {
+    "description": "Apple announces platform features at WWDC and through the year in developer news, documentation updates and Swift blog posts. Reading release notes alongside an API diff shows what actually changed in the SDK, which is more reliable than relying on rumour or keynote summaries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Documentation Updates",
+        "url": "https://developer.apple.com/documentation/updates/"
+      },
+      { "kind": "official", "title": "Swift.org — Blog", "url": "https://www.swift.org/blog/" }
+    ]
+  }
+}

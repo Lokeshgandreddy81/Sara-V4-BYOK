@@ -1,0 +1,901 @@
+{
+  "roadmapId": "technical-writer",
+  "roadmapTitle": "Technical Writer",
+  "nodes": [
+    {
+      "id": "writing-fundamentals",
+      "title": "Writing Fundamentals",
+      "section": "Core Foundations & Principles"
+    },
+    {
+      "id": "clarity-conciseness-precision",
+      "title": "Clarity, Conciseness & Precision",
+      "section": "Writing Fundamentals"
+    },
+    {
+      "id": "active-voice-vs-passive-voice",
+      "title": "Active Voice vs Passive Voice",
+      "section": "Writing Fundamentals"
+    },
+    {
+      "id": "eliminating-jargon-ambiguity",
+      "title": "Eliminating Jargon & Ambiguity",
+      "section": "Writing Fundamentals"
+    },
+    {
+      "id": "consistent-terminology-tone",
+      "title": "Consistent Terminology & Tone",
+      "section": "Writing Fundamentals"
+    },
+    {
+      "id": "plain-language-principles",
+      "title": "Plain Language Principles",
+      "section": "Writing Fundamentals"
+    },
+    {
+      "id": "task-oriented-writing",
+      "title": "Task-Oriented Writing",
+      "section": "Writing Fundamentals"
+    },
+    {
+      "id": "chunking-progressive-disclosure",
+      "title": "Chunking & Progressive Disclosure",
+      "section": "Writing Fundamentals"
+    },
+    {
+      "id": "scannability-headings-lists-bold-terms",
+      "title": "Scannability: Headings, Lists & Bold Terms",
+      "section": "Writing Fundamentals"
+    },
+    {
+      "id": "writing-compelling-introductions",
+      "title": "Writing Compelling Introductions",
+      "section": "Writing Fundamentals"
+    },
+    {
+      "id": "crafting-helpful-error-messages",
+      "title": "Crafting Helpful Error Messages",
+      "section": "Writing Fundamentals"
+    },
+    {
+      "id": "audience-needs-analysis",
+      "title": "Audience & Needs Analysis",
+      "section": "Core Foundations & Principles"
+    },
+    {
+      "id": "reader-personas-devs-sysadmins-end-users",
+      "title": "Reader Personas (Devs, SysAdmins, End Users)",
+      "section": "Audience & Needs Analysis"
+    },
+    {
+      "id": "assessing-prior-knowledge-tech-literacy",
+      "title": "Assessing Prior Knowledge & Tech Literacy",
+      "section": "Audience & Needs Analysis"
+    },
+    {
+      "id": "identifying-user-goals-friction-points",
+      "title": "Identifying User Goals & Friction Points",
+      "section": "Audience & Needs Analysis"
+    },
+    {
+      "id": "mapping-the-user-onboarding-journey",
+      "title": "Mapping the User Onboarding Journey",
+      "section": "Audience & Needs Analysis"
+    },
+    {
+      "id": "interviewing-target-users",
+      "title": "Interviewing Target Users",
+      "section": "Audience & Needs Analysis"
+    },
+    {
+      "id": "support-ticket-community-forum-mining",
+      "title": "Support Ticket & Community Forum Mining",
+      "section": "Audience & Needs Analysis"
+    },
+    {
+      "id": "telemetry-search-log-analysis",
+      "title": "Telemetry & Search Log Analysis",
+      "section": "Audience & Needs Analysis"
+    },
+    {
+      "id": "writing-for-global-multilingual-audiences",
+      "title": "Writing for Global & Multilingual Audiences",
+      "section": "Audience & Needs Analysis"
+    },
+    {
+      "id": "information-architecture",
+      "title": "Information Architecture",
+      "section": "Core Foundations & Principles"
+    },
+    {
+      "id": "di-taxis-framework",
+      "title": "Diátaxis Framework",
+      "section": "Information Architecture"
+    },
+    {
+      "id": "tutorials-learning-oriented-lessons",
+      "title": "Tutorials: Learning-oriented lessons",
+      "section": "Information Architecture"
+    },
+    {
+      "id": "how-to-guides-goal-oriented-problem-solving",
+      "title": "How-To Guides: Goal-oriented problem solving",
+      "section": "Information Architecture"
+    },
+    {
+      "id": "reference-information-oriented-technical-specs",
+      "title": "Reference: Information-oriented technical specs",
+      "section": "Information Architecture"
+    },
+    {
+      "id": "explanation-understanding-oriented-background",
+      "title": "Explanation: Understanding-oriented background",
+      "section": "Information Architecture"
+    },
+    {
+      "id": "taxonomy-navigation-hierarchies",
+      "title": "Taxonomy & Navigation Hierarchies",
+      "section": "Information Architecture"
+    },
+    {
+      "id": "table-of-contents-sidebar-structure",
+      "title": "Table of Contents & Sidebar Structure",
+      "section": "Information Architecture"
+    },
+    {
+      "id": "cross-referencing-related-links-strategy",
+      "title": "Cross-Referencing & Related Links Strategy",
+      "section": "Information Architecture"
+    },
+    {
+      "id": "search-engine-optimization-seo-for-docs",
+      "title": "Search Engine Optimization (SEO) for Docs",
+      "section": "Information Architecture"
+    },
+    {
+      "id": "breadcrumbs-url-design",
+      "title": "Breadcrumbs & URL Design",
+      "section": "Information Architecture"
+    },
+    {
+      "id": "markup-languages",
+      "title": "Markup Languages",
+      "section": "Technical Skills & Authoring Formats"
+    },
+    {
+      "id": "markdown",
+      "title": "Markdown",
+      "section": "Markup Languages"
+    },
+    {
+      "id": "github-flavored-markdown-gfm",
+      "title": "GitHub Flavored Markdown (GFM)",
+      "section": "Markup Languages"
+    },
+    {
+      "id": "commonmark-specification",
+      "title": "CommonMark Specification",
+      "section": "Markup Languages"
+    },
+    {
+      "id": "frontmatter-yaml-metadata",
+      "title": "Frontmatter (YAML Metadata)",
+      "section": "Markup Languages"
+    },
+    {
+      "id": "mdx-jsx-in-markdown",
+      "title": "MDX (JSX in Markdown)",
+      "section": "Markup Languages"
+    },
+    {
+      "id": "asciidoc-enterprise-book-authoring",
+      "title": "AsciiDoc (Enterprise & Book Authoring)",
+      "section": "Markup Languages"
+    },
+    {
+      "id": "html5-semantic-tags-elements",
+      "title": "HTML5 Semantic Tags & Elements",
+      "section": "Markup Languages"
+    },
+    {
+      "id": "css-basics-for-doc-styling",
+      "title": "CSS Basics for Doc Styling",
+      "section": "Markup Languages"
+    },
+    {
+      "id": "restructuredtext-sphinx-python-docs",
+      "title": "reStructuredText (Sphinx / Python Docs)",
+      "section": "Markup Languages"
+    },
+    {
+      "id": "technical-dev-literacy",
+      "title": "Technical & Dev Literacy",
+      "section": "Technical Skills & Authoring Formats"
+    },
+    {
+      "id": "command-line-terminal-navigation",
+      "title": "Command Line & Terminal Navigation",
+      "section": "Technical & Dev Literacy"
+    },
+    {
+      "id": "json-yaml-data-structures",
+      "title": "JSON & YAML Data Structures",
+      "section": "Technical & Dev Literacy"
+    },
+    {
+      "id": "reading-code-snippets-javascript-python",
+      "title": "Reading Code Snippets (JavaScript, Python)",
+      "section": "Technical & Dev Literacy"
+    },
+    {
+      "id": "browser-developer-tools-network-console",
+      "title": "Browser Developer Tools (Network, Console)",
+      "section": "Technical & Dev Literacy"
+    },
+    {
+      "id": "package-managers-npm-pip-cargo",
+      "title": "Package Managers (npm, pip, cargo)",
+      "section": "Technical & Dev Literacy"
+    },
+    {
+      "id": "regular-expressions-regex-for-mass-edits",
+      "title": "Regular Expressions (RegEx) for Mass Edits",
+      "section": "Technical & Dev Literacy"
+    },
+    {
+      "id": "docker-basics-for-running-local-services",
+      "title": "Docker Basics for Running Local Services",
+      "section": "Technical & Dev Literacy"
+    },
+    {
+      "id": "environment-variables-config-files",
+      "title": "Environment Variables & Config Files",
+      "section": "Technical & Dev Literacy"
+    },
+    {
+      "id": "visuals-technical-diagrams",
+      "title": "Visuals & Technical Diagrams",
+      "section": "Technical Skills & Authoring Formats"
+    },
+    {
+      "id": "diagrams-as-code",
+      "title": "Diagrams-as-Code",
+      "section": "Visuals & Technical Diagrams"
+    },
+    {
+      "id": "mermaid-js-flowcharts-sequences-state",
+      "title": "Mermaid.js (Flowcharts, Sequences, State)",
+      "section": "Visuals & Technical Diagrams"
+    },
+    {
+      "id": "plantuml-graphviz",
+      "title": "PlantUML & Graphviz",
+      "section": "Visuals & Technical Diagrams"
+    },
+    {
+      "id": "c4-model-for-architecture-diagrams",
+      "title": "C4 Model for Architecture Diagrams",
+      "section": "Visuals & Technical Diagrams"
+    },
+    {
+      "id": "entity-relationship-er-diagrams",
+      "title": "Entity Relationship (ER) Diagrams",
+      "section": "Visuals & Technical Diagrams"
+    },
+    {
+      "id": "screenshot-annotation-best-practices",
+      "title": "Screenshot Annotation Best Practices",
+      "section": "Visuals & Technical Diagrams"
+    },
+    {
+      "id": "clean-terminal-ui-recording-asciinema-cleanshot",
+      "title": "Clean Terminal & UI Recording (asciinema, CleanShot)",
+      "section": "Visuals & Technical Diagrams"
+    },
+    {
+      "id": "animated-gifs-vs-short-videos",
+      "title": "Animated GIFs vs Short Videos",
+      "section": "Visuals & Technical Diagrams"
+    },
+    {
+      "id": "svg-image-optimization-alt-text",
+      "title": "SVG Image Optimization & Alt Text",
+      "section": "Visuals & Technical Diagrams"
+    },
+    {
+      "id": "git-version-control",
+      "title": "Git & Version Control",
+      "section": "Docs-as-Code & Version Control"
+    },
+    {
+      "id": "git-basics-clone-branch-commit-push-pull",
+      "title": "Git Basics: clone, branch, commit, push, pull",
+      "section": "Git & Version Control"
+    },
+    {
+      "id": "git-rebase-resolving-merge-conflicts",
+      "title": "Git Rebase & Resolving Merge Conflicts",
+      "section": "Git & Version Control"
+    },
+    {
+      "id": "conventional-commits-semantic-messages",
+      "title": "Conventional Commits & Semantic Messages",
+      "section": "Git & Version Control"
+    },
+    {
+      "id": "git-stash-cherry-pick",
+      "title": "Git Stash & Cherry-Pick",
+      "section": "Git & Version Control"
+    },
+    {
+      "id": "github-gitlab-pull-request-workflows",
+      "title": "GitHub / GitLab Pull Request Workflows",
+      "section": "Git & Version Control"
+    },
+    {
+      "id": "code-review-etiquette-for-docs-prs",
+      "title": "Code Review Etiquette for Docs PRs",
+      "section": "Git & Version Control"
+    },
+    {
+      "id": "trunk-based-development-branching-rules",
+      "title": "Trunk-Based Development & Branching Rules",
+      "section": "Git & Version Control"
+    },
+    {
+      "id": "forking-contributing-to-open-source",
+      "title": "Forking & Contributing to Open Source",
+      "section": "Git & Version Control"
+    },
+    {
+      "id": "static-site-generators",
+      "title": "Static Site Generators",
+      "section": "Docs-as-Code & Version Control"
+    },
+    {
+      "id": "node-modern-ssgs",
+      "title": "Node / Modern SSGs",
+      "section": "Static Site Generators"
+    },
+    {
+      "id": "docusaurus-react-based",
+      "title": "Docusaurus (React-based)",
+      "section": "Static Site Generators"
+    },
+    {
+      "id": "vitepress-vue-based",
+      "title": "VitePress (Vue-based)",
+      "section": "Static Site Generators"
+    },
+    {
+      "id": "starlight-astro",
+      "title": "Starlight / Astro",
+      "section": "Static Site Generators"
+    },
+    {
+      "id": "nextra-next-js",
+      "title": "Nextra (Next.js)",
+      "section": "Static Site Generators"
+    },
+    {
+      "id": "python-go-ssgs",
+      "title": "Python / Go SSGs",
+      "section": "Static Site Generators"
+    },
+    {
+      "id": "mkdocs-material-for-mkdocs",
+      "title": "MkDocs & Material for MkDocs",
+      "section": "Static Site Generators"
+    },
+    {
+      "id": "hugo-fast-go-based-ssg",
+      "title": "Hugo (Fast Go-based SSG)",
+      "section": "Static Site Generators"
+    },
+    {
+      "id": "sphinx-python-documentation",
+      "title": "Sphinx (Python Documentation)",
+      "section": "Static Site Generators"
+    },
+    {
+      "id": "gitbook-read-the-docs-hosted-platforms",
+      "title": "GitBook & Read the Docs Hosted Platforms",
+      "section": "Static Site Generators"
+    },
+    {
+      "id": "doc-automation-ci-cd",
+      "title": "Doc Automation & CI/CD",
+      "section": "Docs-as-Code & Version Control"
+    },
+    {
+      "id": "linters-quality-gates",
+      "title": "Linters & Quality Gates",
+      "section": "Doc Automation & CI/CD"
+    },
+    {
+      "id": "vale-syntax-aware-prose-linter",
+      "title": "Vale (Syntax-aware Prose Linter)",
+      "section": "Doc Automation & CI/CD"
+    },
+    {
+      "id": "markdownlint-markdown-formatting",
+      "title": "markdownlint (Markdown Formatting)",
+      "section": "Doc Automation & CI/CD"
+    },
+    {
+      "id": "cspell-technical-spell-checking",
+      "title": "cspell (Technical Spell Checking)",
+      "section": "Doc Automation & CI/CD"
+    },
+    {
+      "id": "alex-textlint-catching-insensitive-prose",
+      "title": "alex / textlint (Catching insensitive prose)",
+      "section": "Doc Automation & CI/CD"
+    },
+    {
+      "id": "github-actions-for-docs-build-deploy",
+      "title": "GitHub Actions for Docs Build & Deploy",
+      "section": "Doc Automation & CI/CD"
+    },
+    {
+      "id": "automated-dead-link-checking-lychee-markdown-link-check",
+      "title": "Automated Dead Link Checking (lychee, markdown-link-check)",
+      "section": "Doc Automation & CI/CD"
+    },
+    {
+      "id": "preview-deployments-vercel-netlify-cloudflare-pages",
+      "title": "Preview Deployments (Vercel, Netlify, Cloudflare Pages)",
+      "section": "Doc Automation & CI/CD"
+    },
+    {
+      "id": "doc-testing-testing-code-snippets-in-ci",
+      "title": "Doc Testing: Testing Code Snippets in CI",
+      "section": "Doc Automation & CI/CD"
+    },
+    {
+      "id": "api-fundamentals",
+      "title": "API Fundamentals",
+      "section": "API & Developer Documentation"
+    },
+    {
+      "id": "restful-architecture-principles",
+      "title": "RESTful Architecture Principles",
+      "section": "API Fundamentals"
+    },
+    {
+      "id": "http-methods-get-post-put-delete-patch",
+      "title": "HTTP Methods: GET, POST, PUT, DELETE, PATCH",
+      "section": "API Fundamentals"
+    },
+    {
+      "id": "http-status-codes-200-201-400-401-403-404-429-500",
+      "title": "HTTP Status Codes (200, 201, 400, 401, 403, 404, 429, 500)",
+      "section": "API Fundamentals"
+    },
+    {
+      "id": "request-headers-body-query-parameters",
+      "title": "Request Headers, Body & Query Parameters",
+      "section": "API Fundamentals"
+    },
+    {
+      "id": "json-request-response-schemas",
+      "title": "JSON Request & Response Schemas",
+      "section": "API Fundamentals"
+    },
+    {
+      "id": "authentication-bearer-tokens-api-keys",
+      "title": "Authentication: Bearer Tokens & API Keys",
+      "section": "API Fundamentals"
+    },
+    {
+      "id": "oauth-2-0-client-credentials-auth-codes",
+      "title": "OAuth 2.0 Client Credentials & Auth Codes",
+      "section": "API Fundamentals"
+    },
+    {
+      "id": "rate-limiting-throttling-headers-retry-after",
+      "title": "Rate Limiting, Throttling & Headers (Retry-After)",
+      "section": "API Fundamentals"
+    },
+    {
+      "id": "pagination-patterns-cursor-vs-offset",
+      "title": "Pagination Patterns (Cursor vs Offset)",
+      "section": "API Fundamentals"
+    },
+    {
+      "id": "idempotency-keys-retry-logic",
+      "title": "Idempotency Keys & Retry Logic",
+      "section": "API Fundamentals"
+    },
+    {
+      "id": "openapi-interactive-specs",
+      "title": "OpenAPI & Interactive Specs",
+      "section": "API & Developer Documentation"
+    },
+    {
+      "id": "openapi-swagger",
+      "title": "OpenAPI / Swagger",
+      "section": "OpenAPI & Interactive Specs"
+    },
+    {
+      "id": "openapi-specification-oas-3-0-3-1",
+      "title": "OpenAPI Specification (OAS 3.0 & 3.1)",
+      "section": "OpenAPI & Interactive Specs"
+    },
+    {
+      "id": "writing-oas-yaml-schemas",
+      "title": "Writing OAS YAML Schemas",
+      "section": "OpenAPI & Interactive Specs"
+    },
+    {
+      "id": "components-paths-securityschemes",
+      "title": "Components, Paths & SecuritySchemes",
+      "section": "OpenAPI & Interactive Specs"
+    },
+    {
+      "id": "reusing-schemas-with-ref",
+      "title": "Reusing Schemas with $ref",
+      "section": "OpenAPI & Interactive Specs"
+    },
+    {
+      "id": "api-doc-portals-tools",
+      "title": "API Doc Portals & Tools",
+      "section": "OpenAPI & Interactive Specs"
+    },
+    {
+      "id": "swagger-ui-redoc",
+      "title": "Swagger UI & Redoc",
+      "section": "OpenAPI & Interactive Specs"
+    },
+    {
+      "id": "mintlify-readme-platforms",
+      "title": "Mintlify & ReadMe Platforms",
+      "section": "OpenAPI & Interactive Specs"
+    },
+    {
+      "id": "postman-collections-environments",
+      "title": "Postman Collections & Environments",
+      "section": "OpenAPI & Interactive Specs"
+    },
+    {
+      "id": "documenting-webhooks-event-payloads",
+      "title": "Documenting Webhooks & Event Payloads",
+      "section": "OpenAPI & Interactive Specs"
+    },
+    {
+      "id": "graphql-documentation-schemas",
+      "title": "GraphQL Documentation & Schemas",
+      "section": "OpenAPI & Interactive Specs"
+    },
+    {
+      "id": "code-samples-sdk-docs",
+      "title": "Code Samples & SDK Docs",
+      "section": "API & Developer Documentation"
+    },
+    {
+      "id": "writing-multi-language-code-snippets-curl-python-js",
+      "title": "Writing Multi-Language Code Snippets (curl, Python, JS)",
+      "section": "Code Samples & SDK Docs"
+    },
+    {
+      "id": "copy-paste-runnable-code-policy",
+      "title": "Copy-Paste Runnable Code Policy",
+      "section": "Code Samples & SDK Docs"
+    },
+    {
+      "id": "quickstart-guides-first-request-in-5-minutes",
+      "title": "Quickstart Guides: First Request in 5 Minutes",
+      "section": "Code Samples & SDK Docs"
+    },
+    {
+      "id": "interactive-api-playgrounds-sandboxes",
+      "title": "Interactive API Playgrounds & Sandboxes",
+      "section": "Code Samples & SDK Docs"
+    },
+    {
+      "id": "sdk-installation-initialization-guides",
+      "title": "SDK Installation & Initialization Guides",
+      "section": "Code Samples & SDK Docs"
+    },
+    {
+      "id": "error-handling-troubleshooting-guides",
+      "title": "Error Handling & Troubleshooting Guides",
+      "section": "Code Samples & SDK Docs"
+    },
+    {
+      "id": "mock-servers-testing-credentials",
+      "title": "Mock Servers & Testing Credentials",
+      "section": "Code Samples & SDK Docs"
+    },
+    {
+      "id": "changelog-breaking-api-changes-policy",
+      "title": "Changelog & Breaking API Changes Policy",
+      "section": "Code Samples & SDK Docs"
+    },
+    {
+      "id": "working-with-smes",
+      "title": "Working with SMEs",
+      "section": "Review, Editing & SME Collaboration"
+    },
+    {
+      "id": "conducting-effective-sme-interviews",
+      "title": "Conducting Effective SME Interviews",
+      "section": "Working with SMEs"
+    },
+    {
+      "id": "writing-preparation-questionnaires",
+      "title": "Writing Preparation Questionnaires",
+      "section": "Working with SMEs"
+    },
+    {
+      "id": "extracting-implicit-knowledge",
+      "title": "Extracting Implicit Knowledge",
+      "section": "Working with SMEs"
+    },
+    {
+      "id": "managing-technical-reviews-pushback",
+      "title": "Managing Technical Reviews & Pushback",
+      "section": "Working with SMEs"
+    },
+    {
+      "id": "documenting-unreleased-features-in-sprints",
+      "title": "Documenting Unreleased Features in Sprints",
+      "section": "Working with SMEs"
+    },
+    {
+      "id": "joining-architecture-product-design-reviews",
+      "title": "Joining Architecture & Product Design Reviews",
+      "section": "Working with SMEs"
+    },
+    {
+      "id": "unblocking-stalled-reviews-escalation",
+      "title": "Unblocking Stalled Reviews & Escalation",
+      "section": "Working with SMEs"
+    },
+    {
+      "id": "building-trust-with-engineering-teams",
+      "title": "Building Trust with Engineering Teams",
+      "section": "Working with SMEs"
+    },
+    {
+      "id": "style-guides-standards",
+      "title": "Style Guides & Standards",
+      "section": "Review, Editing & SME Collaboration"
+    },
+    {
+      "id": "industry-style-guides",
+      "title": "Industry Style Guides",
+      "section": "Style Guides & Standards"
+    },
+    {
+      "id": "google-developer-documentation-style-guide",
+      "title": "Google Developer Documentation Style Guide",
+      "section": "Style Guides & Standards"
+    },
+    {
+      "id": "microsoft-writing-style-guide",
+      "title": "Microsoft Writing Style Guide",
+      "section": "Style Guides & Standards"
+    },
+    {
+      "id": "the-chicago-manual-of-style-cmos",
+      "title": "The Chicago Manual of Style (CMOS)",
+      "section": "Style Guides & Standards"
+    },
+    {
+      "id": "ap-stylebook-for-press-public-comms",
+      "title": "AP Stylebook (for Press & Public comms)",
+      "section": "Style Guides & Standards"
+    },
+    {
+      "id": "creating-a-company-style-guide",
+      "title": "Creating a Company Style Guide",
+      "section": "Style Guides & Standards"
+    },
+    {
+      "id": "approved-terminology-glossary-management",
+      "title": "Approved Terminology & Glossary Management",
+      "section": "Style Guides & Standards"
+    },
+    {
+      "id": "brand-voice-tone-guidelines",
+      "title": "Brand Voice & Tone Guidelines",
+      "section": "Style Guides & Standards"
+    },
+    {
+      "id": "codifying-rules-into-custom-vale-styles",
+      "title": "Codifying Rules into Custom Vale Styles",
+      "section": "Style Guides & Standards"
+    },
+    {
+      "id": "editing-review-processes",
+      "title": "Editing & Review Processes",
+      "section": "Review, Editing & SME Collaboration"
+    },
+    {
+      "id": "developmental-structural-editing",
+      "title": "Developmental & Structural Editing",
+      "section": "Editing & Review Processes"
+    },
+    {
+      "id": "technical-accuracy-reviews-with-engineers",
+      "title": "Technical Accuracy Reviews with Engineers",
+      "section": "Editing & Review Processes"
+    },
+    {
+      "id": "copyediting-mechanical-editing",
+      "title": "Copyediting & Mechanical Editing",
+      "section": "Editing & Review Processes"
+    },
+    {
+      "id": "proofreading-final-polish",
+      "title": "Proofreading & Final Polish",
+      "section": "Editing & Review Processes"
+    },
+    {
+      "id": "peer-reviews-among-technical-writers",
+      "title": "Peer Reviews among Technical Writers",
+      "section": "Editing & Review Processes"
+    },
+    {
+      "id": "usability-testing-docs-with-beta-users",
+      "title": "Usability Testing Docs with Beta Users",
+      "section": "Editing & Review Processes"
+    },
+    {
+      "id": "managing-style-exceptions-deprecations",
+      "title": "Managing Style Exceptions & Deprecations",
+      "section": "Editing & Review Processes"
+    },
+    {
+      "id": "editorial-checklists-before-publishing",
+      "title": "Editorial Checklists before Publishing",
+      "section": "Editing & Review Processes"
+    },
+    {
+      "id": "content-maintenance-lifecycle",
+      "title": "Content Maintenance & Lifecycle",
+      "section": "Publishing, Maintenance & Metrics"
+    },
+    {
+      "id": "content-audits-information-pruning",
+      "title": "Content Audits & Information Pruning",
+      "section": "Content Maintenance & Lifecycle"
+    },
+    {
+      "id": "versioning-docs-across-product-releases",
+      "title": "Versioning Docs Across Product Releases",
+      "section": "Content Maintenance & Lifecycle"
+    },
+    {
+      "id": "deprecation-notices-migration-guides",
+      "title": "Deprecation Notices & Migration Guides",
+      "section": "Content Maintenance & Lifecycle"
+    },
+    {
+      "id": "release-notes-changelog-best-practices-keep-a-changelog",
+      "title": "Release Notes & Changelog Best Practices (Keep a Changelog)",
+      "section": "Content Maintenance & Lifecycle"
+    },
+    {
+      "id": "handling-documentation-debt",
+      "title": "Handling Documentation Debt",
+      "section": "Content Maintenance & Lifecycle"
+    },
+    {
+      "id": "automated-content-expiry-alerts",
+      "title": "Automated Content Expiry Alerts",
+      "section": "Content Maintenance & Lifecycle"
+    },
+    {
+      "id": "archiving-legacy-products-versions",
+      "title": "Archiving Legacy Products & Versions",
+      "section": "Content Maintenance & Lifecycle"
+    },
+    {
+      "id": "managing-community-contributions-hackathons",
+      "title": "Managing Community Contributions & Hackathons",
+      "section": "Content Maintenance & Lifecycle"
+    },
+    {
+      "id": "accessibility-localization",
+      "title": "Accessibility & Localization",
+      "section": "Publishing, Maintenance & Metrics"
+    },
+    {
+      "id": "accessibility-a11y",
+      "title": "Accessibility (a11y)",
+      "section": "Accessibility & Localization"
+    },
+    {
+      "id": "accessible-alt-text-for-screenshots-diagrams",
+      "title": "Accessible Alt Text for Screenshots & Diagrams",
+      "section": "Accessibility & Localization"
+    },
+    {
+      "id": "accessible-tables-meaningful-link-text",
+      "title": "Accessible Tables & Meaningful Link Text",
+      "section": "Accessibility & Localization"
+    },
+    {
+      "id": "wcag-contrast-readability-guidelines",
+      "title": "WCAG Contrast & Readability Guidelines",
+      "section": "Accessibility & Localization"
+    },
+    {
+      "id": "screen-reader-navigation-considerations",
+      "title": "Screen Reader Navigation Considerations",
+      "section": "Accessibility & Localization"
+    },
+    {
+      "id": "localization-l10n",
+      "title": "Localization (l10n)",
+      "section": "Accessibility & Localization"
+    },
+    {
+      "id": "writing-for-translation-avoiding-idioms-slang",
+      "title": "Writing for Translation: Avoiding Idioms & Slang",
+      "section": "Accessibility & Localization"
+    },
+    {
+      "id": "internationalization-i18n-frameworks",
+      "title": "Internationalization (i18n) Frameworks",
+      "section": "Accessibility & Localization"
+    },
+    {
+      "id": "localization-l10n-pipelines-crowdin-transifex",
+      "title": "Localization (l10n) Pipelines (Crowdin, Transifex)",
+      "section": "Accessibility & Localization"
+    },
+    {
+      "id": "cultural-sensitivities-regional-formatting",
+      "title": "Cultural Sensitivities & Regional Formatting",
+      "section": "Accessibility & Localization"
+    },
+    {
+      "id": "metrics-continuous-improvement",
+      "title": "Metrics & Continuous Improvement",
+      "section": "Publishing, Maintenance & Metrics"
+    },
+    {
+      "id": "search-query-analysis-zero-result-searches",
+      "title": "Search Query Analysis & Zero-Result Searches",
+      "section": "Metrics & Continuous Improvement"
+    },
+    {
+      "id": "pageviews-dwell-time-scroll-depth",
+      "title": "Pageviews, Dwell Time & Scroll Depth",
+      "section": "Metrics & Continuous Improvement"
+    },
+    {
+      "id": "user-feedback-widgets-was-this-page-helpful",
+      "title": "User Feedback Widgets ('Was this page helpful?')",
+      "section": "Metrics & Continuous Improvement"
+    },
+    {
+      "id": "collecting-qualitative-user-comments",
+      "title": "Collecting Qualitative User Comments",
+      "section": "Metrics & Continuous Improvement"
+    },
+    {
+      "id": "support-ticket-deflection-analysis",
+      "title": "Support Ticket Deflection Analysis",
+      "section": "Metrics & Continuous Improvement"
+    },
+    {
+      "id": "api-time-to-first-call-ttfc-metric",
+      "title": "API Time-to-First-Call (TTFC) Metric",
+      "section": "Metrics & Continuous Improvement"
+    },
+    {
+      "id": "documentation-csat-nps-surveys",
+      "title": "Documentation CSAT / NPS Surveys",
+      "section": "Metrics & Continuous Improvement"
+    },
+    {
+      "id": "data-driven-content-optimization-roadmap",
+      "title": "Data-Driven Content Optimization Roadmap",
+      "section": "Metrics & Continuous Improvement"
+    }
+  ]
+}

@@ -1,0 +1,601 @@
+{
+  "roadmapId": "skill-mongodb",
+  "roadmapTitle": "MongoDB",
+  "nodes": [
+    {
+      "id": "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps",
+      "title": "Find the detailed version of this roadmap along with other similar roadmaps",
+      "section": "Phase 1 — Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "related-roadmaps",
+      "title": "Related Roadmaps",
+      "section": "Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "bson-vs-json",
+      "title": "BSON vs JSON",
+      "section": "Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "sql-vs-nosql",
+      "title": "SQL vs NoSQL",
+      "section": "Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "mongodb-basics",
+      "title": "MongoDB Basics",
+      "section": "Phase 1 — Find the detailed version of this roadmap along with other similar roadmaps"
+    },
+    {
+      "id": "embedded-objects-arrays",
+      "title": "Embedded Objects & Arrays",
+      "section": "MongoDB Basics"
+    },
+    {
+      "id": "string",
+      "title": "String",
+      "section": "MongoDB Basics"
+    },
+    {
+      "id": "double",
+      "title": "Double",
+      "section": "MongoDB Basics"
+    },
+    {
+      "id": "object",
+      "title": "Object",
+      "section": "MongoDB Basics"
+    },
+    {
+      "id": "array",
+      "title": "Array",
+      "section": "MongoDB Basics"
+    },
+    {
+      "id": "undefined",
+      "title": "Undefined",
+      "section": "MongoDB Basics"
+    },
+    {
+      "id": "binary-data",
+      "title": "Binary Data",
+      "section": "MongoDB Basics"
+    },
+    {
+      "id": "boolean",
+      "title": "Boolean",
+      "section": "MongoDB Basics"
+    },
+    {
+      "id": "object-id",
+      "title": "Object ID",
+      "section": "MongoDB Basics"
+    },
+    {
+      "id": "null",
+      "title": "Null",
+      "section": "MongoDB Basics"
+    },
+    {
+      "id": "date",
+      "title": "Date",
+      "section": "MongoDB Basics"
+    },
+    {
+      "id": "data-model-data-types",
+      "title": "Data Model & Data Types",
+      "section": "MongoDB Basics"
+    },
+    {
+      "id": "what-is-mongodb",
+      "title": "What is MongoDB?",
+      "section": "MongoDB Basics"
+    },
+    {
+      "id": "when-to-use-mongodb",
+      "title": "When to use MongoDB?",
+      "section": "MongoDB Basics"
+    },
+    {
+      "id": "what-is-mongodb-atlas",
+      "title": "What is MongoDB Atlas?",
+      "section": "MongoDB Basics"
+    },
+    {
+      "id": "mongodb-terminology",
+      "title": "MongoDB Terminology",
+      "section": "MongoDB Basics"
+    },
+    {
+      "id": "counting-documents",
+      "title": "Counting Documents",
+      "section": "MongoDB Basics"
+    },
+    {
+      "id": "regular-expression",
+      "title": "Regular Expression",
+      "section": "Data Model & Data Types"
+    },
+    {
+      "id": "symbol",
+      "title": "Symbol",
+      "section": "Data Model & Data Types"
+    },
+    {
+      "id": "javascript",
+      "title": "JavaScript",
+      "section": "Data Model & Data Types"
+    },
+    {
+      "id": "collections-methods",
+      "title": "Collections & Methods",
+      "section": "Data Model & Data Types"
+    },
+    {
+      "id": "insert-and-relevant",
+      "title": "insert() and relevant",
+      "section": "Data Model & Data Types"
+    },
+    {
+      "id": "find-and-relevant",
+      "title": "find() and relevant",
+      "section": "Data Model & Data Types"
+    },
+    {
+      "id": "int32-int",
+      "title": "Int32/Int",
+      "section": "Collections & Methods"
+    },
+    {
+      "id": "int64-long",
+      "title": "Int64 / Long",
+      "section": "Collections & Methods"
+    },
+    {
+      "id": "decimal128",
+      "title": "Decimal128",
+      "section": "Collections & Methods"
+    },
+    {
+      "id": "timestamp",
+      "title": "Timestamp",
+      "section": "Collections & Methods"
+    },
+    {
+      "id": "max-key",
+      "title": "Max Key",
+      "section": "Collections & Methods"
+    },
+    {
+      "id": "min-key",
+      "title": "Min Key",
+      "section": "Collections & Methods"
+    },
+    {
+      "id": "useful-concepts",
+      "title": "Useful concepts",
+      "section": "Collections & Methods"
+    },
+    {
+      "id": "update-and-relevant",
+      "title": "update() and relevant",
+      "section": "Collections & Methods"
+    },
+    {
+      "id": "delete-and-relevant",
+      "title": "delete() and relevant",
+      "section": "Collections & Methods"
+    },
+    {
+      "id": "bulkwrite-and-relevant",
+      "title": "bulkWrite() and relevant",
+      "section": "Collections & Methods"
+    },
+    {
+      "id": "validate",
+      "title": "validate()",
+      "section": "Collections & Methods"
+    },
+    {
+      "id": "read-write-concerns",
+      "title": "Read / Write Concerns",
+      "section": "Useful concepts"
+    },
+    {
+      "id": "cursors",
+      "title": "Cursors",
+      "section": "Useful concepts"
+    },
+    {
+      "id": "retryable-reads-writes",
+      "title": "Retryable Reads / Writes",
+      "section": "Useful concepts"
+    },
+    {
+      "id": "performance-optimization",
+      "title": "Performance Optimization",
+      "section": "Useful concepts"
+    },
+    {
+      "id": "array-operators",
+      "title": "Array Operators",
+      "section": "Useful concepts"
+    },
+    {
+      "id": "projection-operators",
+      "title": "Projection Operators",
+      "section": "Useful concepts"
+    },
+    {
+      "id": "project",
+      "title": "$project",
+      "section": "Useful concepts"
+    },
+    {
+      "id": "include",
+      "title": "$include",
+      "section": "Useful concepts"
+    },
+    {
+      "id": "in",
+      "title": "$in",
+      "section": "Useful concepts"
+    },
+    {
+      "id": "nin",
+      "title": "$nin",
+      "section": "Useful concepts"
+    },
+    {
+      "id": "all",
+      "title": "$all",
+      "section": "Useful concepts"
+    },
+    {
+      "id": "exclude",
+      "title": "$exclude",
+      "section": "Useful concepts"
+    },
+    {
+      "id": "slice",
+      "title": "$slice",
+      "section": "Useful concepts"
+    },
+    {
+      "id": "elemmatch",
+      "title": "$elemMatch",
+      "section": "Useful concepts"
+    },
+    {
+      "id": "size",
+      "title": "$size",
+      "section": "Useful concepts"
+    },
+    {
+      "id": "query-operators",
+      "title": "Query Operators",
+      "section": "Useful concepts"
+    },
+    {
+      "id": "creating-indexes",
+      "title": "Creating Indexes",
+      "section": "Phase 2 — Useful concepts"
+    },
+    {
+      "id": "single-field",
+      "title": "Single Field",
+      "section": "Creating Indexes"
+    },
+    {
+      "id": "compound",
+      "title": "Compound",
+      "section": "Creating Indexes"
+    },
+    {
+      "id": "text",
+      "title": "Text",
+      "section": "Creating Indexes"
+    },
+    {
+      "id": "expiring",
+      "title": "Expiring",
+      "section": "Creating Indexes"
+    },
+    {
+      "id": "geospatial-indexes",
+      "title": "Geospatial Indexes",
+      "section": "Creating Indexes"
+    },
+    {
+      "id": "comparison-operators",
+      "title": "Comparison Operators",
+      "section": "Creating Indexes"
+    },
+    {
+      "id": "element-operators",
+      "title": "Element Operators",
+      "section": "Creating Indexes"
+    },
+    {
+      "id": "eq",
+      "title": "$eq",
+      "section": "Creating Indexes"
+    },
+    {
+      "id": "gt",
+      "title": "$gt",
+      "section": "Creating Indexes"
+    },
+    {
+      "id": "lt",
+      "title": "$lt",
+      "section": "Creating Indexes"
+    },
+    {
+      "id": "exists",
+      "title": "$exists",
+      "section": "Creating Indexes"
+    },
+    {
+      "id": "type",
+      "title": "$type",
+      "section": "Creating Indexes"
+    },
+    {
+      "id": "lte",
+      "title": "$lte",
+      "section": "Creating Indexes"
+    },
+    {
+      "id": "gte",
+      "title": "$gte",
+      "section": "Creating Indexes"
+    },
+    {
+      "id": "ne",
+      "title": "$ne",
+      "section": "Creating Indexes"
+    },
+    {
+      "id": "regex",
+      "title": "$regex",
+      "section": "Creating Indexes"
+    },
+    {
+      "id": "atlas-search-indexes",
+      "title": "Atlas Search Indexes",
+      "section": "Performance Optimization"
+    },
+    {
+      "id": "query-optimization",
+      "title": "Query Optimization",
+      "section": "Performance Optimization"
+    },
+    {
+      "id": "aggregation",
+      "title": "Aggregation",
+      "section": "Performance Optimization"
+    },
+    {
+      "id": "and",
+      "title": "$and",
+      "section": "Performance Optimization"
+    },
+    {
+      "id": "or",
+      "title": "$or",
+      "section": "Performance Optimization"
+    },
+    {
+      "id": "not",
+      "title": "$not",
+      "section": "Performance Optimization"
+    },
+    {
+      "id": "nor",
+      "title": "$nor",
+      "section": "Performance Optimization"
+    },
+    {
+      "id": "logical-operators",
+      "title": "Logical Operators",
+      "section": "Performance Optimization"
+    },
+    {
+      "id": "pipelines-stages-and-operators",
+      "title": "Pipelines, Stages and Operators",
+      "section": "Performance Optimization"
+    },
+    {
+      "id": "common-operators",
+      "title": "Common Operators",
+      "section": "Performance Optimization"
+    },
+    {
+      "id": "match",
+      "title": "$match",
+      "section": "Performance Optimization"
+    },
+    {
+      "id": "group",
+      "title": "$group",
+      "section": "Performance Optimization"
+    },
+    {
+      "id": "sort",
+      "title": "$sort",
+      "section": "Performance Optimization"
+    },
+    {
+      "id": "language-drivers",
+      "title": "Language Drivers",
+      "section": "Aggregation"
+    },
+    {
+      "id": "mongodb-connectors",
+      "title": "MongoDB Connectors",
+      "section": "Aggregation"
+    },
+    {
+      "id": "transactions",
+      "title": "Transactions",
+      "section": "Aggregation"
+    },
+    {
+      "id": "skip",
+      "title": "$skip",
+      "section": "Aggregation"
+    },
+    {
+      "id": "limit",
+      "title": "$limit",
+      "section": "Aggregation"
+    },
+    {
+      "id": "unwind",
+      "title": "$unwind",
+      "section": "Aggregation"
+    },
+    {
+      "id": "lookup",
+      "title": "$lookup",
+      "section": "Aggregation"
+    },
+    {
+      "id": "sum",
+      "title": "$sum",
+      "section": "Aggregation"
+    },
+    {
+      "id": "kafka",
+      "title": "Kafka",
+      "section": "Transactions"
+    },
+    {
+      "id": "spark",
+      "title": "Spark",
+      "section": "Transactions"
+    },
+    {
+      "id": "elastic-search",
+      "title": "Elastic Search",
+      "section": "Transactions"
+    },
+    {
+      "id": "developer-tools",
+      "title": "Developer Tools",
+      "section": "Transactions"
+    },
+    {
+      "id": "replicasets",
+      "title": "Replicasets",
+      "section": "Transactions"
+    },
+    {
+      "id": "backup-recovery",
+      "title": "Backup & Recovery",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "mongodump",
+      "title": "mongodump",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "mongorestore",
+      "title": "mongorestore",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "scaling-mongodb",
+      "title": "Scaling MongoDB",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "sharded-clusters",
+      "title": "Sharded Clusters",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "tuning-configuration",
+      "title": "Tuning Configuration",
+      "section": "Developer Tools"
+    },
+    {
+      "id": "role-based-access-control",
+      "title": "Role-based Access Control",
+      "section": "Scaling MongoDB"
+    },
+    {
+      "id": "x-509-certificate-auth",
+      "title": "X.509 Certificate Auth",
+      "section": "Scaling MongoDB"
+    },
+    {
+      "id": "kerberos-authentication",
+      "title": "Kerberos Authentication",
+      "section": "Scaling MongoDB"
+    },
+    {
+      "id": "mongodb-security",
+      "title": "MongoDB Security",
+      "section": "Scaling MongoDB"
+    },
+    {
+      "id": "indexing",
+      "title": "Indexing",
+      "section": "Scaling MongoDB"
+    },
+    {
+      "id": "encryption",
+      "title": "Encryption",
+      "section": "Scaling MongoDB"
+    },
+    {
+      "id": "ldap-proxy-auth",
+      "title": "LDAP Proxy Auth",
+      "section": "MongoDB Security"
+    },
+    {
+      "id": "mongodb-audit",
+      "title": "MongoDB Audit",
+      "section": "MongoDB Security"
+    },
+    {
+      "id": "for-ecosystem-and-more-check-these-other-tracks-involving-graphql",
+      "title": "For ecosystem and more, check these other tracks involving GraphQL",
+      "section": "MongoDB Security"
+    },
+    {
+      "id": "frontend-roadmap",
+      "title": "Frontend Roadmap",
+      "section": "MongoDB Security"
+    },
+    {
+      "id": "encryption-at-rest",
+      "title": "Encryption at Rest",
+      "section": "MongoDB Security"
+    },
+    {
+      "id": "queryable-encryption",
+      "title": "Queryable Encryption",
+      "section": "MongoDB Security"
+    },
+    {
+      "id": "client-side-field-level",
+      "title": "Client-Side Field Level",
+      "section": "MongoDB Security"
+    },
+    {
+      "id": "tls-ssl-encryption",
+      "title": "TLS / SSL Encryption",
+      "section": "MongoDB Security"
+    },
+    {
+      "id": "backend-roadmap",
+      "title": "Backend Roadmap",
+      "section": "MongoDB Security"
+    }
+  ]
+}

@@ -1,0 +1,2167 @@
+{
+  "introduction-to-angular": {
+    "description": "Angular is a TypeScript-based web application framework maintained by Google for building scalable single-page and hybrid-rendered apps. It bundles components, signals, routing, forms, HTTP communication, and dependency injection into one cohesive platform with official CLI tooling.",
+    "resources": [
+      {
+        "title": "What is Angular?",
+        "url": "https://angular.dev/overview",
+        "kind": "official"
+      },
+      {
+        "title": "Angular Home",
+        "url": "https://angular.dev/",
+        "kind": "official"
+      }
+    ]
+  },
+  "prerequisites": {
+    "description": "Before building with Angular, you should be comfortable with modern HTML, CSS, ES6+ JavaScript, and basic TypeScript syntax. Understanding modules, classes, generics, promises, and DOM events makes Angular decorators, templates, and reactive streams much easier to pick up.",
+    "resources": [
+      {
+        "title": "What is Angular?",
+        "url": "https://angular.dev/overview",
+        "kind": "official"
+      },
+      {
+        "title": "JavaScript - MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+        "kind": "docs"
+      }
+    ]
+  },
+  "javascript-roadmap": {
+    "description": "Angular builds directly on modern JavaScript features including arrow functions, destructuring, spread syntax, ES modules, classes, and async/await. Solid fluency with closures, prototypes, and array methods helps you write clean component logic and debug runtime behavior effectively.",
+    "resources": [
+      {
+        "title": "JavaScript - MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+        "kind": "docs"
+      }
+    ]
+  },
+  "typescript-basics": {
+    "description": "Angular is authored in TypeScript and uses static types, interfaces, generics, union types, and decorators throughout its APIs. Strong typing enables strict template checking, safer refactoring, and rich IDE autocompletion across components, services, and reactive forms.",
+    "resources": [
+      {
+        "title": "TypeScript Documentation",
+        "url": "https://www.typescriptlang.org/docs/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "getting-started": {
+    "description": "Getting started with Angular involves installing Node.js and the Angular CLI, scaffolding a new workspace, and exploring the root component and bootstrap configuration. Starting with the official overview and standalone components gives you the modern workflow from day one.",
+    "resources": [
+      {
+        "title": "Angular Home",
+        "url": "https://angular.dev/",
+        "kind": "official"
+      },
+      {
+        "title": "Angular CLI Overview",
+        "url": "https://angular.dev/tools/cli",
+        "kind": "docs"
+      }
+    ]
+  },
+  "angular-and-history": {
+    "description": "Angular evolved from the original AngularJS (1.x) into a complete TypeScript rewrite starting with Angular 2, later introducing the Ivy compiler, standalone components, built-in control flow, signals, and zoneless change detection. Understanding this evolution helps you navigate legacy codebases alongside modern patterns.",
+    "resources": [
+      {
+        "title": "What is Angular?",
+        "url": "https://angular.dev/overview",
+        "kind": "official"
+      }
+    ]
+  },
+  "angular-architecture": {
+    "description": "An Angular application is structured as a tree of components backed by injectable services, declarative templates, and a hierarchical dependency injection system. The compiler turns templates into optimized JavaScript instructions, while the router and signals coordinate navigation and reactive UI updates.",
+    "resources": [
+      {
+        "title": "What is Angular?",
+        "url": "https://angular.dev/overview",
+        "kind": "official"
+      },
+      {
+        "title": "Composition with Components",
+        "url": "https://angular.dev/essentials/components",
+        "kind": "docs"
+      }
+    ]
+  },
+  "setting-up-a-new-project": {
+    "description": "Running ng new scaffolds a complete Angular workspace with TypeScript configuration, Vite and esbuild bundling, routing, styling options, and unit testing wired up out of the box. You can start a live-reloading local dev server immediately with ng serve.",
+    "resources": [
+      {
+        "title": "Angular CLI Overview",
+        "url": "https://angular.dev/tools/cli",
+        "kind": "docs"
+      },
+      {
+        "title": "CLI Command Reference",
+        "url": "https://angular.dev/cli",
+        "kind": "docs"
+      }
+    ]
+  },
+  "components": {
+    "description": "Components are the primary UI building blocks of every Angular application, encapsulating a TypeScript class, an HTML template, scoped CSS styles, and a CSS selector. Composing small, focused components into a tree keeps large interfaces modular and maintainable.",
+    "resources": [
+      {
+        "title": "Anatomy of Components",
+        "url": "https://angular.dev/guide/components",
+        "kind": "docs"
+      },
+      {
+        "title": "Composition with Components",
+        "url": "https://angular.dev/essentials/components",
+        "kind": "docs"
+      }
+    ]
+  },
+  "component-anatomy": {
+    "description": "Every Angular component pairs a @Component decorator with a TypeScript class that holds state and behavior, an HTML template defining its rendered view, and optional scoped styles. The decorator metadata tells the compiler how to match the component selector and resolve its template dependencies.",
+    "resources": [
+      {
+        "title": "Anatomy of Components",
+        "url": "https://angular.dev/guide/components",
+        "kind": "docs"
+      }
+    ]
+  },
+  "creating-components": {
+    "description": "You can create components manually with a @Component-decorated class or scaffold them quickly using ng generate component. Each component can inline its template and styles or keep them in sibling HTML and CSS files referenced via templateUrl and styleUrl.",
+    "resources": [
+      {
+        "title": "Composition with Components",
+        "url": "https://angular.dev/essentials/components",
+        "kind": "docs"
+      },
+      {
+        "title": "CLI Command Reference",
+        "url": "https://angular.dev/cli",
+        "kind": "docs"
+      }
+    ]
+  },
+  "metadata": {
+    "description": "The @Component decorator attaches configuration metadata to a component class, specifying its selector, template or templateUrl, styles or styleUrl, imports, providers, encapsulation mode, and change detection strategy. Angular reads this metadata statically at compile time.",
+    "resources": [
+      {
+        "title": "Anatomy of Components",
+        "url": "https://angular.dev/guide/components",
+        "kind": "docs"
+      }
+    ]
+  },
+  "selector": {
+    "description": "A component selector is a CSS selector string such as app-user-card that tells Angular which HTML elements in a parent template should instantiate the component. Selectors commonly use a hyphenated custom element name, though attribute and class selectors are also supported.",
+    "resources": [
+      {
+        "title": "Anatomy of Components",
+        "url": "https://angular.dev/guide/components",
+        "kind": "docs"
+      }
+    ]
+  },
+  "template": {
+    "description": "A component template defines the HTML structure rendered inside the component host element, enhanced with Angular bindings, control flow blocks, pipes, and child components. Templates can be written inline via the template property or in an external file via templateUrl.",
+    "resources": [
+      {
+        "title": "Templates Overview",
+        "url": "https://angular.dev/guide/templates",
+        "kind": "docs"
+      },
+      {
+        "title": "Composition with Components",
+        "url": "https://angular.dev/essentials/components",
+        "kind": "docs"
+      }
+    ]
+  },
+  "styles": {
+    "description": "Component styles can be declared inline through the styles property or in external CSS, Sass, or Less files referenced with styleUrl or styleUrls. Angular bundles these styles with the component and scopes them to its view by default so rules do not leak globally.",
+    "resources": [
+      {
+        "title": "Styling Components",
+        "url": "https://angular.dev/guide/components/styling",
+        "kind": "docs"
+      },
+      {
+        "title": "Component Styles Guide",
+        "url": "https://angular.io/guide/component-styles",
+        "kind": "docs"
+      }
+    ]
+  },
+  "standalone": {
+    "description": "Standalone components manage their own template dependencies directly through their imports array without needing to be declared in an NgModule. Standalone is the default in modern Angular, simplifying lazy loading, tree-shaking, and application bootstrapping.",
+    "resources": [
+      {
+        "title": "Composition with Components",
+        "url": "https://angular.dev/essentials/components",
+        "kind": "docs"
+      }
+    ]
+  },
+  "imports": {
+    "description": "The imports array in a standalone @Component decorator lists the standalone components, directives, pipes, and NgModules available inside that component's template. Declaring imports explicitly makes template dependencies self-contained and lets the compiler report unused or missing references.",
+    "resources": [
+      {
+        "title": "Composition with Components",
+        "url": "https://angular.dev/essentials/components",
+        "kind": "docs"
+      }
+    ]
+  },
+  "provider": {
+    "description": "Configuring the providers array in a @Component decorator registers services at that component's element injector level rather than the application root. Each component instance gets its own service instance, which is shared with both its template children and projected content.",
+    "resources": [
+      {
+        "title": "Dependency Injection Overview",
+        "url": "https://angular.dev/guide/di",
+        "kind": "docs"
+      },
+      {
+        "title": "Understanding Dependency Injection",
+        "url": "https://angular.io/guide/dependency-injection",
+        "kind": "docs"
+      }
+    ]
+  },
+  "viewprovider": {
+    "description": "The viewProviders metadata array registers dependencies that are visible only to the component itself and elements declared in its own template, hiding them from projected ng-content children. Library authors use viewProviders to keep internal helper services private from consumers.",
+    "resources": [
+      {
+        "title": "Dependency Injection Overview",
+        "url": "https://angular.dev/guide/di",
+        "kind": "docs"
+      }
+    ]
+  },
+  "encapsulation": {
+    "description": "View encapsulation controls how component CSS is scoped to the DOM. Emulated mode (the default) rewrites selectors with unique attributes, ShadowDom uses native browser Shadow DOM, and None applies component styles globally across the document.",
+    "resources": [
+      {
+        "title": "Styling Components",
+        "url": "https://angular.dev/guide/components/styling",
+        "kind": "docs"
+      },
+      {
+        "title": "Component Styles Guide",
+        "url": "https://angular.io/guide/component-styles",
+        "kind": "docs"
+      }
+    ]
+  },
+  "changedetection": {
+    "description": "The changeDetection option in @Component metadata selects between Default (or Eager) checking and ChangeDetectionStrategy.OnPush. OnPush skips checking a component subtree unless an input reference changes, a DOM event fires inside it, an async pipe emits, or a tracked signal updates.",
+    "resources": [
+      {
+        "title": "Performance Overview",
+        "url": "https://angular.dev/best-practices/performance",
+        "kind": "docs"
+      },
+      {
+        "title": "Zoneless Angular",
+        "url": "https://angular.dev/guide/zoneless",
+        "kind": "docs"
+      }
+    ]
+  },
+  "communication-lifecycle": {
+    "description": "Angular components collaborate across the tree through inputs, outputs, model signals, view and content queries, and shared services, while lifecycle hooks let you react to initialization, input updates, view rendering, and teardown cleanly.",
+    "resources": [
+      {
+        "title": "Component Lifecycle",
+        "url": "https://angular.dev/guide/components/lifecycle",
+        "kind": "docs"
+      },
+      {
+        "title": "Accepting Data with Input Properties",
+        "url": "https://angular.dev/guide/components/inputs",
+        "kind": "docs"
+      }
+    ]
+  },
+  "parent-child-interaction": {
+    "description": "Parents pass data down to child components via input bindings and listen for child events via output bindings, or synchronize state bidirectionally with model inputs. Keeping data flow unidirectional by default prevents tangled state and simplifies testing.",
+    "resources": [
+      {
+        "title": "Accepting Data with Input Properties",
+        "url": "https://angular.dev/guide/components/inputs",
+        "kind": "docs"
+      },
+      {
+        "title": "Angular output() API",
+        "url": "https://angular.dev/api/core/output",
+        "kind": "docs"
+      }
+    ]
+  },
+  "viewchild": {
+    "description": "ViewChild (and the signal-based viewChild query) locates the first child component, directive, or DOM element inside a component's own template. It is commonly used to focus an input element, measure a canvas, or call a method on a child component after the view initializes.",
+    "resources": [
+      {
+        "title": "ViewChild API Reference",
+        "url": "https://angular.dev/api/core/ViewChild",
+        "kind": "docs"
+      }
+    ]
+  },
+  "contentchild": {
+    "description": "ContentChild (and the signal-based contentChild query) retrieves the first directive, component, or template reference projected into a component via ng-content from its parent. It resolves before ngAfterContentInit and does not pierce into nested child templates.",
+    "resources": [
+      {
+        "title": "ContentChild API Reference",
+        "url": "https://angular.dev/api/core/ContentChild",
+        "kind": "docs"
+      }
+    ]
+  },
+  "component-lifecycle": {
+    "description": "Angular invokes lifecycle hooks at defined stages from creation to destruction, including ngOnChanges, ngOnInit, ngAfterContentInit, ngAfterViewInit, ngOnDestroy, and browser-only render hooks like afterNextRender. Injecting DestroyRef also lets you register cleanup callbacks without implementing ngOnDestroy.",
+    "resources": [
+      {
+        "title": "Component Lifecycle",
+        "url": "https://angular.dev/guide/components/lifecycle",
+        "kind": "docs"
+      },
+      {
+        "title": "Lifecycle Hooks Guide",
+        "url": "https://angular.io/guide/lifecycle-hooks",
+        "kind": "docs"
+      }
+    ]
+  },
+  "dynamic-components": {
+    "description": "Dynamic components let you instantiate and insert components at runtime when the exact component type is not known at compile time, such as modals, dashboards, or plugin widgets. Angular supports this declaratively with NgComponentOutlet or imperatively via ViewContainerRef.createComponent.",
+    "resources": [
+      {
+        "title": "Anatomy of Components",
+        "url": "https://angular.dev/guide/components",
+        "kind": "docs"
+      }
+    ]
+  },
+  "modules": {
+    "description": "NgModules are classes decorated with @NgModule that historically grouped related components, directives, pipes, and service providers into cohesive compilation units. While standalone components are preferred for new code, understanding NgModules remains important for maintaining existing Angular applications and libraries.",
+    "resources": [
+      {
+        "title": "NgModules Overview",
+        "url": "https://angular.dev/guide/ngmodules/overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ngmodules-legacy-interop": {
+    "description": "Standalone components and NgModules interoperate seamlessly: standalone components can import existing NgModules, and NgModules can import standalone components, directives, and pipes. This lets teams migrate large codebases incrementally without rewriting everything at once.",
+    "resources": [
+      {
+        "title": "NgModules Overview",
+        "url": "https://angular.dev/guide/ngmodules/overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "module-architecture": {
+    "description": "In NgModule-based applications, code is organized into a root AppModule, domain feature modules, a shared module for reusable UI primitives, and a core module for singleton services. Clear module boundaries prevent circular imports and duplicate service instances.",
+    "resources": [
+      {
+        "title": "NgModules Overview",
+        "url": "https://angular.dev/guide/ngmodules/overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "creating-modules": {
+    "description": "An NgModule is defined by decorating a class with @NgModule and configuring its declarations, imports, exports, and providers arrays. Any component, directive, or pipe listed in declarations must set standalone: false so the compiler binds it to that module.",
+    "resources": [
+      {
+        "title": "NgModules Overview",
+        "url": "https://angular.dev/guide/ngmodules/overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "feature-modules": {
+    "description": "Feature modules group the components, routes, and services belonging to a specific business domain such as billing or user settings. Encapsulating a domain behind an explicit exports list keeps the rest of the application decoupled from internal implementation details.",
+    "resources": [
+      {
+        "title": "NgModules Overview",
+        "url": "https://angular.dev/guide/ngmodules/overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "lazy-loading-modules": {
+    "description": "Lazy-loading an NgModule defers downloading and compiling a feature's JavaScript bundle until the user navigates to its route via loadChildren. Modern apps achieve the same bundle splitting more directly with standalone routes and loadComponent.",
+    "resources": [
+      {
+        "title": "Routing Overview",
+        "url": "https://angular.dev/guide/routing",
+        "kind": "docs"
+      },
+      {
+        "title": "Common Routing Tasks",
+        "url": "https://angular.io/guide/router",
+        "kind": "docs"
+      }
+    ]
+  },
+  "dependencies": {
+    "description": "An NgModule resolves template and injector dependencies through its imports and providers arrays, using patterns like forRoot and forChild to configure singleton services once at startup while exposing directives or routes to feature modules.",
+    "resources": [
+      {
+        "title": "NgModules Overview",
+        "url": "https://angular.dev/guide/ngmodules/overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "templates-data-binding": {
+    "description": "Angular templates connect component state to the rendered DOM using interpolation, property and attribute bindings, event listeners, and two-way bindings. Because templates compile into strongly typed TypeScript checks, binding errors are caught at build time.",
+    "resources": [
+      {
+        "title": "Templates Overview",
+        "url": "https://angular.dev/guide/templates",
+        "kind": "docs"
+      },
+      {
+        "title": "Binding Dynamic Text, Properties and Attributes",
+        "url": "https://angular.dev/guide/templates/binding",
+        "kind": "docs"
+      }
+    ]
+  },
+  "understand-binding": {
+    "description": "Data binding establishes a live link between component state and template elements across three directions: source-to-view with interpolation or square brackets, view-to-source with parentheses, and two-way synchronization with banana-in-a-box syntax [()].",
+    "resources": [
+      {
+        "title": "Binding Dynamic Text, Properties and Attributes",
+        "url": "https://angular.dev/guide/templates/binding",
+        "kind": "docs"
+      },
+      {
+        "title": "Binding Syntax Guide",
+        "url": "https://v17.angular.io/guide/binding-syntax",
+        "kind": "docs"
+      }
+    ]
+  },
+  "interpolation": {
+    "description": "Text interpolation uses double curly braces {{ expression }} to evaluate a component expression, convert the result to a string, and render it directly into the template text or an element property. Angular automatically escapes interpolated text to prevent HTML injection.",
+    "resources": [
+      {
+        "title": "Binding Dynamic Text, Properties and Attributes",
+        "url": "https://angular.dev/guide/templates/binding",
+        "kind": "docs"
+      }
+    ]
+  },
+  "template-statements": {
+    "description": "Template statements are methods or expressions executed in response to user events like (click)=\"save($event)\". They run in the component context and intentionally restrict JavaScript features such as bitwise operators and increment operators to keep templates readable and predictable.",
+    "resources": [
+      {
+        "title": "Adding Event Listeners",
+        "url": "https://angular.dev/guide/templates/event-listeners",
+        "kind": "docs"
+      },
+      {
+        "title": "Binding Syntax Guide",
+        "url": "https://v17.angular.io/guide/binding-syntax",
+        "kind": "docs"
+      }
+    ]
+  },
+  "data-binding": {
+    "description": "Angular data binding updates the DOM automatically whenever bound signals or component properties change, eliminating manual querySelector and DOM mutation boilerplate. Understanding the distinction between HTML attributes and DOM properties avoids subtle form and state bugs.",
+    "resources": [
+      {
+        "title": "Binding Dynamic Text, Properties and Attributes",
+        "url": "https://angular.dev/guide/templates/binding",
+        "kind": "docs"
+      },
+      {
+        "title": "Binding Syntax Guide",
+        "url": "https://v17.angular.io/guide/binding-syntax",
+        "kind": "docs"
+      }
+    ]
+  },
+  "property-binding": {
+    "description": "Property binding uses square brackets like [disabled]=\"isSaving()\" or [user]=\"selectedUser()\" to write values directly to a DOM element property, directive property, or child component input. Unlike interpolation, it preserves non-string types such as booleans, numbers, and objects.",
+    "resources": [
+      {
+        "title": "Binding Dynamic Text, Properties and Attributes",
+        "url": "https://angular.dev/guide/templates/binding",
+        "kind": "docs"
+      }
+    ]
+  },
+  "attribute-binding": {
+    "description": "Attribute binding uses the [attr.name] syntax to set HTML attributes that have no corresponding DOM property, such as ARIA labels, colspan, or SVG attributes. Binding null or undefined automatically removes the attribute from the rendered element.",
+    "resources": [
+      {
+        "title": "Binding Dynamic Text, Properties and Attributes",
+        "url": "https://angular.dev/guide/templates/binding",
+        "kind": "docs"
+      },
+      {
+        "title": "Binding Syntax Guide",
+        "url": "https://v17.angular.io/guide/binding-syntax",
+        "kind": "docs"
+      }
+    ]
+  },
+  "event-binding": {
+    "description": "Event binding wraps a native DOM or custom component event name in parentheses, such as (click) or (keyup.enter), to invoke a handler when the event fires. Angular exposes the emitted payload through the $event variable and supports keyboard modifier filtering.",
+    "resources": [
+      {
+        "title": "Adding Event Listeners",
+        "url": "https://angular.dev/guide/templates/event-listeners",
+        "kind": "docs"
+      },
+      {
+        "title": "HostListener API Reference",
+        "url": "https://angular.dev/api/core/HostListener",
+        "kind": "docs"
+      }
+    ]
+  },
+  "two-way-binding": {
+    "description": "Two-way binding combines property and event binding with the [()] banana-in-a-box syntax, synchronizing a value between a parent and a form control via [(ngModel)] or a child component's model() input. Changes flow in both directions automatically.",
+    "resources": [
+      {
+        "title": "Two-way Binding",
+        "url": "https://angular.dev/guide/templates/two-way-binding",
+        "kind": "docs"
+      },
+      {
+        "title": "Two-way Binding Guide",
+        "url": "https://v17.angular.io/guide/two-way-binding",
+        "kind": "docs"
+      }
+    ]
+  },
+  "template-syntax-control-flow": {
+    "description": "Angular's built-in template control flow provides native @if, @for, @switch, @defer, and @let blocks directly in template syntax without importing CommonModule directives. These compiler-backed blocks offer better type narrowing, mandatory list tracking, and smaller bundle sizes.",
+    "resources": [
+      {
+        "title": "Control Flow",
+        "url": "https://angular.dev/guide/templates/control-flow",
+        "kind": "docs"
+      },
+      {
+        "title": "Built-in Control Flow Guide",
+        "url": "https://v17.angular.io/guide/control_flow",
+        "kind": "docs"
+      }
+    ]
+  },
+  "control-flow": {
+    "description": "Built-in control flow blocks (@if, @for, @switch) replace legacy structural directives like *ngIf, *ngFor, and *ngSwitch with ergonomic block syntax. They require no directive imports, eliminate extra wrapper elements, and integrate tightly with TypeScript type checking.",
+    "resources": [
+      {
+        "title": "Control Flow",
+        "url": "https://angular.dev/guide/templates/control-flow",
+        "kind": "docs"
+      }
+    ]
+  },
+  "if": {
+    "description": "The @if block conditionally renders a template section only when its expression evaluates to truthy, destroying and recreating the inner views as the condition flips. You can also alias the evaluated result using @if (expr; as value) for reuse inside the block.",
+    "resources": [
+      {
+        "title": "Control Flow",
+        "url": "https://angular.dev/guide/templates/control-flow",
+        "kind": "docs"
+      }
+    ]
+  },
+  "else": {
+    "description": "An @else block pairs directly with a preceding @if or @else if block to render fallback markup when none of the earlier conditions are truthy. Unlike legacy *ngIf else syntax, it requires no separate ng-template reference variable.",
+    "resources": [
+      {
+        "title": "Control Flow",
+        "url": "https://angular.dev/guide/templates/control-flow",
+        "kind": "docs"
+      }
+    ]
+  },
+  "else-if": {
+    "description": "You can chain one or more @else if blocks after an @if block to evaluate mutually exclusive branches in order. Angular renders only the first branch whose condition is truthy and narrows TypeScript types across each subsequent branch.",
+    "resources": [
+      {
+        "title": "Control Flow",
+        "url": "https://angular.dev/guide/templates/control-flow",
+        "kind": "docs"
+      }
+    ]
+  },
+  "switch": {
+    "description": "The @switch block selects one template branch by comparing a value against @case expressions using strict equality (===), without fallthrough. It supports TypeScript type narrowing inside each branch and optional exhaustiveness checks.",
+    "resources": [
+      {
+        "title": "Built-in Control Flow Guide",
+        "url": "https://v17.angular.io/guide/control_flow",
+        "kind": "docs"
+      }
+    ]
+  },
+  "case": {
+    "description": "Each @case block inside a @switch defines a value to compare against the switch expression and renders its template content on an exact match. Because @switch never falls through, you do not need break statements between cases.",
+    "resources": [
+      {
+        "title": "Built-in Control Flow Guide",
+        "url": "https://v17.angular.io/guide/control_flow",
+        "kind": "docs"
+      }
+    ]
+  },
+  "default": {
+    "description": "The optional @default block inside a @switch renders whenever none of the preceding @case expressions match the switch value. Omitting @default renders nothing if no case matches, or you can use @default never for compile-time exhaustiveness checking.",
+    "resources": [
+      {
+        "title": "Control Flow",
+        "url": "https://angular.dev/guide/templates/control-flow",
+        "kind": "docs"
+      }
+    ]
+  },
+  "for": {
+    "description": "The @for block repeats a template for every item in an iterable and requires a track expression (such as track item.id) so Angular can reuse DOM nodes efficiently during updates. It also provides contextual variables like $index, $first, $last, and an optional @empty fallback block.",
+    "resources": [
+      {
+        "title": "Built-in Control Flow Guide",
+        "url": "https://v17.angular.io/guide/control_flow",
+        "kind": "docs"
+      }
+    ]
+  },
+  "defer": {
+    "description": "The @defer block lazily loads standalone components, directives, and pipes inside its body into separate JavaScript chunks when a trigger fires, such as on viewport, on interaction, on hover, on idle, or when a condition becomes true. Optional @placeholder, @loading, and @error blocks control intermediate states.",
+    "resources": [
+      {
+        "title": "Deferred Loading with @defer",
+        "url": "https://angular.dev/guide/templates/defer",
+        "kind": "docs"
+      }
+    ]
+  },
+  "let": {
+    "description": "The @let declaration defines a read-only local template variable computed from a template expression, such as @let fullName = user().first + ' ' + user().last. It avoids repeating complex expressions or multiple async pipe subscriptions within the same template scope.",
+    "resources": [
+      {
+        "title": "Variables in Templates",
+        "url": "https://angular.dev/guide/templates/variables",
+        "kind": "docs"
+      }
+    ]
+  },
+  "template-ref-vars": {
+    "description": "Template reference variables declared with a hash prefix like #emailInput give you a direct handle to a DOM element, component instance, directive (via exportAs), or TemplateRef within the template. You can pass them to event handlers or query them in TypeScript with viewChild.",
+    "resources": [
+      {
+        "title": "Variables in Templates",
+        "url": "https://angular.dev/guide/templates/variables",
+        "kind": "docs"
+      }
+    ]
+  },
+  "input-output": {
+    "description": "Inputs and outputs define a component's public API for parent-child communication. Modern Angular provides signal-based input() and functional output() APIs alongside the classic @Input and @Output decorators, with compile-time checks for required inputs and event payload types.",
+    "resources": [
+      {
+        "title": "Accepting Data with Input Properties",
+        "url": "https://angular.dev/guide/components/inputs",
+        "kind": "docs"
+      },
+      {
+        "title": "Angular output() API",
+        "url": "https://angular.dev/api/core/output",
+        "kind": "docs"
+      }
+    ]
+  },
+  "pipes-directives": {
+    "description": "Pipes transform displayed values declaratively inside template expressions, while directives attach reusable behavior or DOM transformations to existing elements and components. Together they keep presentation logic clean and reusable across templates.",
+    "resources": [
+      {
+        "title": "Pipes",
+        "url": "https://angular.dev/guide/templates/pipes",
+        "kind": "docs"
+      },
+      {
+        "title": "Directives Overview",
+        "url": "https://angular.dev/guide/directives",
+        "kind": "docs"
+      }
+    ]
+  },
+  "pipes": {
+    "description": "Pipes are template operators invoked with the | character to format dates, currencies, numbers, strings, or observables directly in HTML bindings. You can chain multiple pipes left to right and pass colon-separated configuration parameters.",
+    "resources": [
+      {
+        "title": "Pipes",
+        "url": "https://angular.dev/guide/templates/pipes",
+        "kind": "docs"
+      }
+    ]
+  },
+  "common-pipes": {
+    "description": "Angular's @angular/common package ships built-in pipes including DatePipe, CurrencyPipe, DecimalPipe, PercentPipe, UpperCasePipe, LowerCasePipe, JsonPipe, and AsyncPipe. Each locale-aware pipe also has a matching standalone formatting function for use in TypeScript services.",
+    "resources": [
+      {
+        "title": "Pipes",
+        "url": "https://angular.dev/guide/templates/pipes",
+        "kind": "docs"
+      }
+    ]
+  },
+  "custom-pipes": {
+    "description": "You build a custom pipe by decorating a class with @Pipe({ name: 'myPipe' }) and implementing the PipeTransform interface's transform method. Keeping pipes pure and stateless lets Angular cache their output whenever input references remain unchanged.",
+    "resources": [
+      {
+        "title": "Pipes",
+        "url": "https://angular.dev/guide/templates/pipes",
+        "kind": "docs"
+      }
+    ]
+  },
+  "pipes-precedence": {
+    "description": "The Angular pipe operator (|) has higher precedence than the ternary conditional operator (? :) and lower precedence than arithmetic and concatenation operators. Wrapping ternary expressions in parentheses like (isReady ? 'yes' : 'no') | uppercase avoids unexpected evaluation order.",
+    "resources": [
+      {
+        "title": "Pipes",
+        "url": "https://angular.dev/guide/templates/pipes",
+        "kind": "docs"
+      }
+    ]
+  },
+  "change-detection": {
+    "description": "Change detection synchronizes component state with the rendered DOM whenever application state updates. Pure pipes only re-run when primitive inputs or object references change, so replacing arrays or objects immutably ensures predictable updates without expensive impure checks.",
+    "resources": [
+      {
+        "title": "Pipes",
+        "url": "https://angular.dev/guide/templates/pipes",
+        "kind": "docs"
+      },
+      {
+        "title": "Performance Overview",
+        "url": "https://angular.dev/best-practices/performance",
+        "kind": "docs"
+      }
+    ]
+  },
+  "directives": {
+    "description": "Directives attach reusable behavior to DOM elements and components without introducing a new template of their own. Angular categorizes them into components (directives with templates), attribute directives that modify appearance or behavior, and structural directives that reshape DOM layout.",
+    "resources": [
+      {
+        "title": "Directives Overview",
+        "url": "https://angular.dev/guide/directives",
+        "kind": "docs"
+      }
+    ]
+  },
+  "structural-directives": {
+    "description": "Structural directives add, remove, or repeat DOM elements by manipulating an embedded TemplateRef inside a ViewContainerRef, using asterisk shorthand such as *ngIf or *ngFor. Built-in @if and @for control flow now replace most common structural directives, though custom ones remain useful for permission gates or virtual scrolling.",
+    "resources": [
+      {
+        "title": "Directives Overview",
+        "url": "https://angular.dev/guide/directives",
+        "kind": "docs"
+      }
+    ]
+  },
+  "attribute-directives": {
+    "description": "Attribute directives alter the appearance, styling, or interaction behavior of an existing element or component, such as NgClass, NgStyle, or a custom tooltip or highlight directive. They bind to host events and properties via the host metadata object.",
+    "resources": [
+      {
+        "title": "Directives Overview",
+        "url": "https://angular.dev/guide/directives",
+        "kind": "docs"
+      },
+      {
+        "title": "HostListener API Reference",
+        "url": "https://angular.dev/api/core/HostListener",
+        "kind": "docs"
+      }
+    ]
+  },
+  "custom-directives": {
+    "description": "You create a custom directive with the @Directive decorator, an attribute selector such as [appAutofocus], and optional signal inputs and host bindings. Encapsulating cross-cutting DOM behavior in directives keeps component classes focused on domain logic.",
+    "resources": [
+      {
+        "title": "Directives Overview",
+        "url": "https://angular.dev/guide/directives",
+        "kind": "docs"
+      }
+    ]
+  },
+  "routing": {
+    "description": "Angular Router (@angular/router) maps browser URLs to component views in a single-page application without full-page reloads. It supports nested child routes, route parameters, query strings, resolvers, view transitions, lazy loading, and navigation guards.",
+    "resources": [
+      {
+        "title": "Routing Overview",
+        "url": "https://angular.dev/guide/routing",
+        "kind": "docs"
+      },
+      {
+        "title": "Common Routing Tasks",
+        "url": "https://angular.io/guide/router",
+        "kind": "docs"
+      }
+    ]
+  },
+  "navigation-guards": {
+    "description": "Navigation guards are functions registered on route definitions that run before activating, matching, or leaving a route. They return a boolean, UrlTree, RedirectCommand, Promise, or Observable to allow navigation, block it, or redirect the user.",
+    "resources": [
+      {
+        "title": "Control Route Access with Guards",
+        "url": "https://angular.dev/guide/routing/route-guards",
+        "kind": "docs"
+      }
+    ]
+  },
+  "configuration": {
+    "description": "Routes are configured as an ordered array of Route objects passed to provideRouter(routes) in your application config. Because the router uses a first-match-wins strategy, static paths should come before parameterized routes, with wildcard ** routes placed last.",
+    "resources": [
+      {
+        "title": "Routing Overview",
+        "url": "https://angular.dev/guide/routing",
+        "kind": "docs"
+      },
+      {
+        "title": "Common Routing Tasks",
+        "url": "https://angular.io/guide/router",
+        "kind": "docs"
+      }
+    ]
+  },
+  "router-links": {
+    "description": "The RouterLink directive turns anchor tags or buttons into SPA navigation links that update the URL via the History API without reloading the page. Pairing it with RouterLinkActive automatically applies CSS classes and aria-current attributes to the active link.",
+    "resources": [
+      {
+        "title": "Routing Overview",
+        "url": "https://angular.dev/guide/routing",
+        "kind": "docs"
+      }
+    ]
+  },
+  "router-outlets": {
+    "description": "The <router-outlet> directive marks the placeholder in a template where Angular renders the component matched by the active route. Applications can nest outlets for layout shells and even define named auxiliary outlets for sidebars or popups.",
+    "resources": [
+      {
+        "title": "Routing Overview",
+        "url": "https://angular.dev/guide/routing",
+        "kind": "docs"
+      }
+    ]
+  },
+  "router-events": {
+    "description": "The Router service exposes an events observable emitting lifecycle notifications such as NavigationStart, RoutesRecognized, ResolveStart, NavigationEnd, and NavigationError. Subscribing to these events is useful for loading spinners, analytics tracking, and post-navigation focus management.",
+    "resources": [
+      {
+        "title": "Common Routing Tasks",
+        "url": "https://angular.io/guide/router",
+        "kind": "docs"
+      }
+    ]
+  },
+  "lazy-loading": {
+    "description": "Route-level lazy loading splits feature code into separate chunks using loadComponent or loadChildren with dynamic import() calls. Browsers only download a feature's bundle when the user navigates to it, shrinking initial JavaScript payloads and speeding up startup.",
+    "resources": [
+      {
+        "title": "Routing Overview",
+        "url": "https://angular.dev/guide/routing",
+        "kind": "docs"
+      },
+      {
+        "title": "Performance Overview",
+        "url": "https://angular.dev/best-practices/performance",
+        "kind": "docs"
+      }
+    ]
+  },
+  "guards": {
+    "description": "Angular provides four functional route guard types: CanActivate, CanActivateChild, CanDeactivate, and CanMatch. They protect routes based on authentication, prevent accidental loss of unsaved form edits, and conditionally select routes for feature flags—while server-side checks remain mandatory for real security.",
+    "resources": [
+      {
+        "title": "Control Route Access with Guards",
+        "url": "https://angular.dev/guide/routing/route-guards",
+        "kind": "docs"
+      },
+      {
+        "title": "Angular CLI generate guard",
+        "url": "https://angular.dev/cli/generate/guard",
+        "kind": "docs"
+      }
+    ]
+  },
+  "services-remote-data": {
+    "description": "Services encapsulate business logic, shared state, and backend API communication outside UI components. Combining Angular's dependency injection with HttpClient keeps components lean and makes remote data access straightforward to mock in tests.",
+    "resources": [
+      {
+        "title": "Dependency Injection Overview",
+        "url": "https://angular.dev/guide/di",
+        "kind": "docs"
+      },
+      {
+        "title": "HTTP Client Overview",
+        "url": "https://angular.dev/guide/http",
+        "kind": "docs"
+      }
+    ]
+  },
+  "dependency-injection": {
+    "description": "Dependency injection (DI) supplies classes, configuration tokens, and factories to components and services from a hierarchical injector tree rather than instantiating them manually. Using providedIn: 'root' registers tree-shakeable singletons, and inject() retrieves dependencies cleanly in injection contexts.",
+    "resources": [
+      {
+        "title": "Dependency Injection Overview",
+        "url": "https://angular.dev/guide/di",
+        "kind": "docs"
+      },
+      {
+        "title": "Understanding Dependency Injection",
+        "url": "https://angular.io/guide/dependency-injection",
+        "kind": "docs"
+      }
+    ]
+  },
+  "http-client": {
+    "description": "Angular's HttpClient service in @angular/common/http handles backend API requests with typed JSON responses, RxJS observable streams, request/response interceptors, progress events, and built-in HTTP testing utilities.",
+    "resources": [
+      {
+        "title": "HTTP Client Overview",
+        "url": "https://angular.dev/guide/http",
+        "kind": "docs"
+      },
+      {
+        "title": "Add HTTP Communication Tutorial",
+        "url": "https://angular.dev/tutorials/first-app/14-http",
+        "kind": "docs"
+      }
+    ]
+  },
+  "setting-up-the-client": {
+    "description": "Register HttpClient in standalone applications by adding provideHttpClient() to your application providers, optionally enabling modern features such as withFetch() for the Fetch API backend and withInterceptors() for middleware.",
+    "resources": [
+      {
+        "title": "HTTP Client Overview",
+        "url": "https://angular.dev/guide/http",
+        "kind": "docs"
+      }
+    ]
+  },
+  "making-requests": {
+    "description": "HttpClient exposes verb methods like get, post, put, patch, and delete that return cold RxJS Observables—no network request fires until subscribed. You can type responses with generics, pass query params and headers, monitor upload/download progress, and handle HttpErrorResponse errors.",
+    "resources": [
+      {
+        "title": "Making HTTP Requests",
+        "url": "https://angular.dev/guide/http/making-requests",
+        "kind": "docs"
+      }
+    ]
+  },
+  "writing-interceptors": {
+    "description": "Functional HTTP interceptors act as middleware around every outgoing request and incoming response, enabling centralized auth token injection, logging, retries, and response caching. Because HttpRequest objects are immutable, interceptors call req.clone() to modify headers or metadata.",
+    "resources": [
+      {
+        "title": "Intercepting Requests and Responses",
+        "url": "https://angular.dev/guide/http/interceptors",
+        "kind": "docs"
+      }
+    ]
+  },
+  "forms": {
+    "description": "Angular offers two form paradigms—reactive forms and template-driven forms—that share underlying FormControl primitives for tracking user input, dirty/touched states, and synchronous or asynchronous validation rules.",
+    "resources": [
+      {
+        "title": "Forms Overview",
+        "url": "https://angular.dev/guide/forms",
+        "kind": "docs"
+      },
+      {
+        "title": "Learn Angular: Forms",
+        "url": "https://angular.dev/tutorials/learn-angular/15-forms",
+        "kind": "docs"
+      }
+    ]
+  },
+  "form-models": {
+    "description": "Angular form models represent input hierarchies with FormControl for individual fields, FormGroup for fixed sets of controls, FormRecord for dynamic key-value groups, and FormArray for variable-length lists. Every model exposes value, status, validity, and change observables.",
+    "resources": [
+      {
+        "title": "Forms Overview",
+        "url": "https://angular.dev/guide/forms",
+        "kind": "docs"
+      },
+      {
+        "title": "Reactive Forms",
+        "url": "https://angular.dev/guide/forms/reactive-forms",
+        "kind": "docs"
+      }
+    ]
+  },
+  "reactive-forms": {
+    "description": "Reactive forms define the form model explicitly in TypeScript using FormControl, FormGroup, FormArray, and FormBuilder. Because updates are synchronous and immutable, reactive forms scale cleanly to complex workflows, dynamic field lists, and straightforward unit testing.",
+    "resources": [
+      {
+        "title": "Reactive Forms",
+        "url": "https://angular.dev/guide/forms/reactive-forms",
+        "kind": "docs"
+      }
+    ]
+  },
+  "typed-forms": {
+    "description": "Angular reactive forms are strictly typed by default, inferring types like FormControl<string | null> from initial values or enforcing non-nullable values with NonNullableFormBuilder. Compile-time checking catches mismatched field names and invalid setValue payloads before runtime.",
+    "resources": [
+      {
+        "title": "Strictly Typed Reactive Forms",
+        "url": "https://angular.dev/guide/forms/typed-forms",
+        "kind": "docs"
+      }
+    ]
+  },
+  "template-driven-forms": {
+    "description": "Template-driven forms import FormsModule and use directives like ngModel and ngForm directly in HTML templates to build the form model implicitly. They require minimal TypeScript boilerplate for simple inputs like search bars or newsletter signups.",
+    "resources": [
+      {
+        "title": "Forms Overview",
+        "url": "https://angular.dev/guide/forms",
+        "kind": "docs"
+      },
+      {
+        "title": "Learn Angular: Forms",
+        "url": "https://angular.dev/tutorials/learn-angular/15-forms",
+        "kind": "docs"
+      }
+    ]
+  },
+  "dynamic-forms": {
+    "description": "Dynamic forms generate controls and sections at runtime from metadata schemas or user actions using FormArray and FormRecord. This pattern powers configurable surveys, multi-row line items, and admin editors without hardcoding every field in advance.",
+    "resources": [
+      {
+        "title": "Reactive Forms",
+        "url": "https://angular.dev/guide/forms/reactive-forms",
+        "kind": "docs"
+      },
+      {
+        "title": "Strictly Typed Reactive Forms",
+        "url": "https://angular.dev/guide/forms/typed-forms",
+        "kind": "docs"
+      }
+    ]
+  },
+  "validation-custom-controls": {
+    "description": "Angular validates form inputs through built-in validators, custom synchronous or asynchronous validator functions, and cross-field group validators, while ControlValueAccessor lets custom UI widgets integrate seamlessly with both reactive and template-driven forms.",
+    "resources": [
+      {
+        "title": "Validate Form Input",
+        "url": "https://angular.dev/guide/forms/form-validation",
+        "kind": "docs"
+      }
+    ]
+  },
+  "custom-validators": {
+    "description": "A custom validator is a function that inspects an AbstractControl and returns either an error object or null when valid; async validators return a Promise or Observable and run only after all sync validators pass. Wrapping a validator function in a directive exposes it to template-driven forms as well.",
+    "resources": [
+      {
+        "title": "Validate Form Input",
+        "url": "https://angular.dev/guide/forms/form-validation",
+        "kind": "docs"
+      }
+    ]
+  },
+  "control-value-accessor": {
+    "description": "Implementing the ControlValueAccessor interface (writeValue, registerOnChange, registerOnTouched, and optional setDisabledState) bridges any custom component—such as a star rating or date picker—with Angular's formControlName and ngModel directives via NG_VALUE_ACCESSOR.",
+    "resources": [
+      {
+        "title": "Forms Overview",
+        "url": "https://angular.dev/guide/forms",
+        "kind": "docs"
+      }
+    ]
+  },
+  "reactivity-rxjs-signals": {
+    "description": "Modern Angular pairs fine-grained Signals for synchronous UI state and derived computations with RxJS Observables for asynchronous event streams, HTTP pipelines, and WebSockets. First-party interop utilities convert cleanly between both models.",
+    "resources": [
+      {
+        "title": "Angular Signals Overview",
+        "url": "https://angular.dev/guide/signals",
+        "kind": "docs"
+      },
+      {
+        "title": "RxJS Interop with Angular Signals",
+        "url": "https://angular.dev/ecosystem/rxjs-interop",
+        "kind": "docs"
+      }
+    ]
+  },
+  "signals": {
+    "description": "A signal is a reactive wrapper around a value that notifies consumers automatically when its value changes. Writable signals update via set() or update(), computed() derives cached read-only values, and effect() runs side effects when tracked signals change.",
+    "resources": [
+      {
+        "title": "Angular Signals Overview",
+        "url": "https://angular.dev/guide/signals",
+        "kind": "docs"
+      }
+    ]
+  },
+  "inputs-as-signals": {
+    "description": "Signal inputs declared with input() and input.required() expose incoming component properties as read-only InputSignal values. Because they are signals, you can derive state with computed() or react with effect() without writing ngOnChanges boilerplate.",
+    "resources": [
+      {
+        "title": "Accepting Data with Input Properties",
+        "url": "https://angular.dev/guide/components/inputs",
+        "kind": "docs"
+      }
+    ]
+  },
+  "queries-as-signals": {
+    "description": "Signal-based view and content queries (viewChild, viewChildren, contentChild, contentChildren) return reactive signals that automatically update when matching elements or directives appear or disappear in the DOM, replacing decorator-based queries and manual lifecycle timing.",
+    "resources": [
+      {
+        "title": "ViewChild API Reference",
+        "url": "https://angular.dev/api/core/ViewChild",
+        "kind": "docs"
+      },
+      {
+        "title": "ContentChild API Reference",
+        "url": "https://angular.dev/api/core/ContentChild",
+        "kind": "docs"
+      }
+    ]
+  },
+  "model-inputs": {
+    "description": "Model inputs created with model() are writable signals that automatically expose a matching Change output for two-way binding via [(prop)]. Updating the model inside a child component propagates the new value back to the parent's bound signal or property.",
+    "resources": [
+      {
+        "title": "Two-way Binding",
+        "url": "https://angular.dev/guide/templates/two-way-binding",
+        "kind": "docs"
+      },
+      {
+        "title": "Accepting Data with Input Properties",
+        "url": "https://angular.dev/guide/components/inputs",
+        "kind": "docs"
+      }
+    ]
+  },
+  "rxjs-interop": {
+    "description": "The @angular/core/rxjs-interop package bridges Observables and Signals with toSignal(), toObservable(), rxResource(), outputFromObservable(), outputToObservable(), and takeUntilDestroyed() so asynchronous streams integrate safely with signal-driven components.",
+    "resources": [
+      {
+        "title": "RxJS Interop with Angular Signals",
+        "url": "https://angular.dev/ecosystem/rxjs-interop",
+        "kind": "docs"
+      },
+      {
+        "title": "Component Output Interop",
+        "url": "https://angular.dev/ecosystem/rxjs-interop/output-interop",
+        "kind": "docs"
+      }
+    ]
+  },
+  "rxjs-basics": {
+    "description": "RxJS (Reactive Extensions for JavaScript) models asynchronous events and data streams as composable collections using Observables, Observers, Subscriptions, Subjects, and pure pipeable operators. Angular relies on RxJS in HttpClient, Router, and Reactive Forms.",
+    "resources": [
+      {
+        "title": "RxJS Introduction",
+        "url": "https://rxjs.dev/guide/overview",
+        "kind": "docs"
+      },
+      {
+        "title": "RxJS Home",
+        "url": "https://rxjs.dev/",
+        "kind": "official"
+      }
+    ]
+  },
+  "observable-pattern": {
+    "description": "An Observable is a lazy push-based stream that delivers zero or more next values over time, followed optionally by an error or complete notification. Unlike Promises, Observables are unicast by default, cancellable, and do not execute until subscribed.",
+    "resources": [
+      {
+        "title": "RxJS Observable Guide",
+        "url": "https://rxjs.dev/guide/observable",
+        "kind": "docs"
+      }
+    ]
+  },
+  "observable-lifecycle": {
+    "description": "Every Observable execution moves through four phases: creation, subscription, execution (emitting next notifications), and teardown via complete, error, or unsubscribe(). Properly tearing down subscriptions with AsyncPipe, toSignal, or takeUntilDestroyed prevents memory leaks.",
+    "resources": [
+      {
+        "title": "RxJS Observable Guide",
+        "url": "https://rxjs.dev/guide/observable",
+        "kind": "docs"
+      },
+      {
+        "title": "RxJS Subscription Guide",
+        "url": "https://rxjs.dev/guide/subscription",
+        "kind": "docs"
+      }
+    ]
+  },
+  "rxjs-vs-promises": {
+    "description": "Promises resolve eagerly to a single asynchronous value and cannot be cancelled, whereas Observables are lazy, emit multiple values over time, support cancellation via unsubscribe(), and compose cleanly through pipeable operators for retries, debouncing, and stream switching.",
+    "resources": [
+      {
+        "title": "RxJS Observable Guide",
+        "url": "https://rxjs.dev/guide/observable",
+        "kind": "docs"
+      }
+    ]
+  },
+  "operators": {
+    "description": "RxJS pipeable operators are pure functions passed to observable.pipe(...) that transform, filter, combine, or control timing on streams without mutating the source observable. Chaining small operators builds readable declarative async pipelines.",
+    "resources": [
+      {
+        "title": "RxJS Operators",
+        "url": "https://rxjs.dev/guide/operators",
+        "kind": "docs"
+      }
+    ]
+  },
+  "filtering": {
+    "description": "Filtering operators selectively forward emissions from a source observable based on predicates, counts, or uniqueness, including filter, take, first, skip, takeUntil, and distinctUntilChanged. They prevent redundant UI renders and unnecessary API calls.",
+    "resources": [
+      {
+        "title": "RxJS Operators",
+        "url": "https://rxjs.dev/guide/operators",
+        "kind": "docs"
+      }
+    ]
+  },
+  "rate-limiting": {
+    "description": "Rate-limiting operators control how frequently values pass through a noisy stream—debounceTime waits for a pause in typing before searching, throttleTime emits at most once per interval, and auditTime emits the latest value after a window closes.",
+    "resources": [
+      {
+        "title": "RxJS Introduction",
+        "url": "https://rxjs.dev/guide/overview",
+        "kind": "docs"
+      },
+      {
+        "title": "RxJS Operators",
+        "url": "https://rxjs.dev/guide/operators",
+        "kind": "docs"
+      }
+    ]
+  },
+  "transformation": {
+    "description": "Transformation operators reshape emitted values or map them into inner observables, from map and scan for synchronous projections to higher-order flattening operators—switchMap cancels prior requests, concatMap queues sequentially, mergeMap runs concurrently, and exhaustMap ignores overlapping triggers.",
+    "resources": [
+      {
+        "title": "RxJS Operators",
+        "url": "https://rxjs.dev/guide/operators",
+        "kind": "docs"
+      }
+    ]
+  },
+  "combination": {
+    "description": "Combination operators join multiple observables into a single stream: combineLatest emits whenever any input updates after all have emitted, forkJoin waits for all to complete (ideal for parallel HTTP calls), merge interleaves emissions concurrently, and concat runs streams sequentially.",
+    "resources": [
+      {
+        "title": "RxJS Operators",
+        "url": "https://rxjs.dev/guide/operators",
+        "kind": "docs"
+      },
+      {
+        "title": "RxJS Subject Guide",
+        "url": "https://rxjs.dev/guide/subject",
+        "kind": "docs"
+      }
+    ]
+  },
+  "state-management-zones": {
+    "description": "Scaling Angular applications requires choosing an appropriate state architecture—from signal-backed services to structured stores like NgRx or NGXS—and understanding how Zone.js historically triggered change detection versus modern zoneless reactivity.",
+    "resources": [
+      {
+        "title": "Angular Signals Overview",
+        "url": "https://angular.dev/guide/signals",
+        "kind": "docs"
+      },
+      {
+        "title": "Zoneless Angular",
+        "url": "https://angular.dev/guide/zoneless",
+        "kind": "docs"
+      }
+    ]
+  },
+  "state-management": {
+    "description": "Application state spans local component state, shared feature state, server cache, and URL state. Simple apps often use injectable services with signals or BehaviorSubjects, while large multi-team apps adopt predictable store libraries for strict unidirectional flow and time-travel debugging.",
+    "resources": [
+      {
+        "title": "RxJS Subject Guide",
+        "url": "https://rxjs.dev/guide/subject",
+        "kind": "docs"
+      },
+      {
+        "title": "Learn RxJS: Subjects",
+        "url": "https://www.learnrxjs.io/learn-rxjs/subjects",
+        "kind": "article"
+      }
+    ]
+  },
+  "ngrx": {
+    "description": "NgRx is a Redux-inspired state management suite for Angular built around immutable global state, Actions, pure Reducers, memoized Selectors, and Effects for side effects—alongside NgRx SignalStore for lightweight signal-native state management.",
+    "resources": [
+      {
+        "title": "NgRx Store Guide",
+        "url": "https://ngrx.io/guide/store",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ngxs": {
+    "description": "NGXS is a CQRS-inspired state management library for Angular that uses TypeScript classes, decorators, and dependency injection to reduce boilerplate compared to classic Redux setups while maintaining a single predictable source of truth.",
+    "resources": [
+      {
+        "title": "NGXS Documentation",
+        "url": "https://www.ngxs.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "zones-change-detection": {
+    "description": "Historically, Angular relied on Zone.js to monkey-patch browser async APIs like setTimeout, Promises, and DOM events so the framework knew when to run top-down change detection. Running non-UI work outside NgZone avoided unnecessary check cycles.",
+    "resources": [
+      {
+        "title": "Zoneless Angular",
+        "url": "https://angular.dev/guide/zoneless",
+        "kind": "docs"
+      }
+    ]
+  },
+  "zoneless-applications": {
+    "description": "Zoneless Angular removes Zone.js completely, shrinking bundle size, cleaning up stack traces, and scheduling change detection only when signals update, template events fire, AsyncPipe emits, or markForCheck() is called. Zoneless is now the default for new Angular applications.",
+    "resources": [
+      {
+        "title": "Zoneless Angular",
+        "url": "https://angular.dev/guide/zoneless",
+        "kind": "docs"
+      }
+    ]
+  },
+  "developer-tools": {
+    "description": "Angular ships an integrated developer toolchain covering the Angular CLI, Vite/esbuild production builds, schematics, custom builders, Ahead-of-Time compilation, the browser DevTools extension, the IDE Language Service, and library packaging.",
+    "resources": [
+      {
+        "title": "Angular CLI Overview",
+        "url": "https://angular.dev/tools/cli",
+        "kind": "docs"
+      },
+      {
+        "title": "Angular Language Service",
+        "url": "https://angular.dev/tools/language-service",
+        "kind": "docs"
+      }
+    ]
+  },
+  "cli-build-tooling": {
+    "description": "The Angular CLI orchestrates workspace creation, code generation, local dev serving, production bundling with esbuild and Vite, testing, linting, and automated version migrations through angular.json configuration.",
+    "resources": [
+      {
+        "title": "Angular CLI Overview",
+        "url": "https://angular.dev/tools/cli",
+        "kind": "docs"
+      },
+      {
+        "title": "Building Angular Apps",
+        "url": "https://angular.dev/tools/cli/build",
+        "kind": "docs"
+      }
+    ]
+  },
+  "angular-cli": {
+    "description": "Published as @angular/cli with the ng binary, the Angular CLI standardizes everyday tasks—ng new, ng serve, ng generate, ng build, ng test, ng add, and ng update—following consistent POSIX option syntax across teams.",
+    "resources": [
+      {
+        "title": "CLI Command Reference",
+        "url": "https://angular.dev/cli",
+        "kind": "docs"
+      }
+    ]
+  },
+  "local-setup": {
+    "description": "Setting up a local Angular environment requires a supported LTS version of Node.js, npm (or pnpm/yarn), and installing @angular/cli globally or running it via npx. Running ng serve compiles the workspace in memory and reloads the browser automatically on save.",
+    "resources": [
+      {
+        "title": "Angular CLI Overview",
+        "url": "https://angular.dev/tools/cli",
+        "kind": "docs"
+      }
+    ]
+  },
+  "deployment": {
+    "description": "Building for production with ng build outputs optimized, hashed static bundles (and an optional Node SSR server) into dist/. You can host static output on any CDN or static host with SPA fallback routing, or use ng deploy builders for platforms like Firebase or Netlify.",
+    "resources": [
+      {
+        "title": "Building Angular Apps",
+        "url": "https://angular.dev/tools/cli/build",
+        "kind": "docs"
+      },
+      {
+        "title": "CLI Command Reference",
+        "url": "https://angular.dev/cli",
+        "kind": "docs"
+      }
+    ]
+  },
+  "schematics": {
+    "description": "Schematics are template-based code generators and AST transformers invoked by ng generate, ng add, and ng update. Teams and library authors write custom schematics to enforce folder conventions, scaffold domain features, and automate breaking-change migrations.",
+    "resources": [
+      {
+        "title": "Generating Code Using Schematics",
+        "url": "https://angular.dev/tools/cli/schematics",
+        "kind": "docs"
+      }
+    ]
+  },
+  "build-environments": {
+    "description": "Angular workspaces define named build configurations in angular.json (such as development, staging, and production) with file replacements, bundle size budgets, source map toggles, and optimization flags selected via ng build --configuration.",
+    "resources": [
+      {
+        "title": "Building Angular Apps",
+        "url": "https://angular.dev/tools/cli/build",
+        "kind": "docs"
+      }
+    ]
+  },
+  "cli-builders": {
+    "description": "CLI builders power Architect targets like build, serve, test, lint, and deploy in angular.json—for example @angular/build:application for esbuild apps and @angular/build:library for packages. You can also write custom builders for specialized build pipelines.",
+    "resources": [
+      {
+        "title": "Building Angular Apps",
+        "url": "https://angular.dev/tools/cli/build",
+        "kind": "docs"
+      }
+    ]
+  },
+  "aot-compilation": {
+    "description": "Ahead-of-Time (AOT) compilation compiles Angular HTML templates and decorator metadata into executable JavaScript at build time rather than in the browser. AOT delivers faster startup, smaller bundles by omitting the runtime compiler, strict template type-checking, and stronger security.",
+    "resources": [
+      {
+        "title": "Ahead-of-Time (AOT) Compilation",
+        "url": "https://angular.dev/tools/cli/aot-compiler",
+        "kind": "docs"
+      },
+      {
+        "title": "Angular Compiler Options",
+        "url": "https://angular.dev/reference/configs/angular-compiler-options",
+        "kind": "docs"
+      }
+    ]
+  },
+  "devtools-libraries": {
+    "description": "Beyond the CLI, Angular's ecosystem includes Angular DevTools for runtime inspection and profiling, the Language Service for template intelligence in editors, and first-class tooling for authoring and consuming reusable npm libraries.",
+    "resources": [
+      {
+        "title": "Overview of Angular Libraries",
+        "url": "https://angular.dev/tools/libraries",
+        "kind": "docs"
+      },
+      {
+        "title": "Angular Language Service",
+        "url": "https://angular.dev/tools/language-service",
+        "kind": "docs"
+      }
+    ]
+  },
+  "devtools": {
+    "description": "Angular DevTools is an official browser extension that inspects the live component hierarchy, visualizes the dependency injection tree, displays signal dependency graphs, highlights hydration mismatches, and profiles change detection flame charts.",
+    "resources": [
+      {
+        "title": "Angular DevTools - Chrome Web Store",
+        "url": "https://chromewebstore.google.com/detail/angular-devtools/ienfalfjdbdpebioblfackkekamfmbnh",
+        "kind": "official"
+      }
+    ]
+  },
+  "language-service": {
+    "description": "The Angular Language Service powers IDE features inside inline and external HTML templates, offering context-aware autocompletion, AOT diagnostic errors, quick-info hover tooltips, inlay type hints, and go-to-definition navigation across components and pipes.",
+    "resources": [
+      {
+        "title": "Angular Language Service",
+        "url": "https://angular.dev/tools/language-service",
+        "kind": "docs"
+      },
+      {
+        "title": "Angular Language Service for VS Code",
+        "url": "https://marketplace.visualstudio.com/items?itemName=Angular.ng-template",
+        "kind": "official"
+      }
+    ]
+  },
+  "libraries": {
+    "description": "Angular libraries package reusable components, directives, pipes, and services into distributable npm modules built in the Angular Package Format. Unlike standalone apps, libraries cannot run on their own and are imported by host applications.",
+    "resources": [
+      {
+        "title": "Overview of Angular Libraries",
+        "url": "https://angular.dev/tools/libraries",
+        "kind": "docs"
+      }
+    ]
+  },
+  "using-libraries": {
+    "description": "Consuming an Angular library involves installing it via npm or ng add (which can run automated setup schematics) and importing its standalone components, directives, pipes, or provider functions directly into your application.",
+    "resources": [
+      {
+        "title": "Overview of Angular Libraries",
+        "url": "https://angular.dev/tools/libraries",
+        "kind": "docs"
+      },
+      {
+        "title": "Generating Code Using Schematics",
+        "url": "https://angular.dev/tools/cli/schematics",
+        "kind": "docs"
+      }
+    ]
+  },
+  "creating-libraries": {
+    "description": "Running ng generate library scaffolds a library project configured with @angular/build:library, a public-api.ts entry point, and partial compilation mode for cross-version Angular compatibility. Build with ng build my-lib and publish the dist output to npm.",
+    "resources": [
+      {
+        "title": "Creating Libraries",
+        "url": "https://angular.dev/tools/libraries/creating-libraries",
+        "kind": "docs"
+      },
+      {
+        "title": "Angular Compiler Options",
+        "url": "https://angular.dev/reference/configs/angular-compiler-options",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ssr-ssg": {
+    "description": "Angular's @angular/ssr package enables server-side rendering (SSR), static site generation (SSG), and hybrid per-route rendering alongside full and incremental DOM hydration so pages paint quickly and remain indexable by search engines.",
+    "resources": [
+      {
+        "title": "Server-side and Hybrid Rendering",
+        "url": "https://angular.dev/guide/ssr",
+        "kind": "docs"
+      },
+      {
+        "title": "Hydration Guide",
+        "url": "https://angular.dev/guide/hydration",
+        "kind": "docs"
+      }
+    ]
+  },
+  "rendering-modes": {
+    "description": "Angular hybrid rendering lets you pick a RenderMode per route: Client (CSR) for interactive offline-first apps, Server (SSR) for dynamic per-request HTML, or Prerender (SSG) for build-time static HTML served straight from a CDN.",
+    "resources": [
+      {
+        "title": "Server-side and Hybrid Rendering",
+        "url": "https://angular.dev/guide/ssr",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ssr": {
+    "description": "Server-side rendering executes your Angular app on a Node or edge server for each incoming request, returning populated HTML immediately for faster First Contentful Paint and strong SEO before hydrating interactivity in the browser.",
+    "resources": [
+      {
+        "title": "Server-side and Hybrid Rendering",
+        "url": "https://angular.dev/guide/ssr",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ssg": {
+    "description": "Static site generation (prerendering) renders routes into static HTML files at build time via outputMode: 'static' or RenderMode.Prerender. It pairs CDN-speed delivery and crawlability with zero runtime server rendering cost.",
+    "resources": [
+      {
+        "title": "Server-side and Hybrid Rendering",
+        "url": "https://angular.dev/guide/ssr",
+        "kind": "docs"
+      }
+    ]
+  },
+  "full-stack-angular": {
+    "description": "Full-stack Angular combines server-rendered Angular views with co-located server API endpoints, database access, and deployment adapters—either through Angular SSR's Express/server routes or meta-frameworks like Analog.",
+    "resources": [
+      {
+        "title": "Server-side and Hybrid Rendering",
+        "url": "https://angular.dev/guide/ssr",
+        "kind": "docs"
+      },
+      {
+        "title": "Analog Documentation",
+        "url": "https://analogjs.org/docs",
+        "kind": "docs"
+      }
+    ]
+  },
+  "analogjs": {
+    "description": "Analog is a full-stack meta-framework built on top of Angular, Vite, and Nitro that adds file-based routing, Markdown content routes, server API routes, hybrid SSR/SSG, and Vitest/Playwright integration.",
+    "resources": [
+      {
+        "title": "Analog Documentation",
+        "url": "https://analogjs.org/docs",
+        "kind": "docs"
+      }
+    ]
+  },
+  "security": {
+    "description": "Angular incorporates security-by-default protections against common web attacks, including context-aware HTML/URL sanitization, AOT template compilation, Content Security Policy nonce support, Trusted Types enforcement, and XSRF token handling.",
+    "resources": [
+      {
+        "title": "Angular Security Guide",
+        "url": "https://angular.dev/best-practices/security",
+        "kind": "docs"
+      }
+    ]
+  },
+  "cross-site-scripting-xss": {
+    "description": "Cross-site scripting (XSS) occurs when attackers inject malicious executable scripts into a trusted page. Angular mitigates XSS automatically by treating all bound values as untrusted and escaping or sanitizing them according to DOM context.",
+    "resources": [
+      {
+        "title": "Angular Security Guide",
+        "url": "https://angular.dev/best-practices/security",
+        "kind": "docs"
+      }
+    ]
+  },
+  "cross-site-scripting": {
+    "description": "Preventing XSS in Angular means avoiding direct innerHTML or native DOM manipulation, compiling templates with AOT so user data never becomes template code, and deploying strict Content Security Policy headers with unique per-request nonces.",
+    "resources": [
+      {
+        "title": "Angular Security Guide",
+        "url": "https://angular.dev/best-practices/security",
+        "kind": "docs"
+      },
+      {
+        "title": "Ahead-of-Time (AOT) Compilation",
+        "url": "https://angular.dev/tools/cli/aot-compiler",
+        "kind": "docs"
+      }
+    ]
+  },
+  "sanitization": {
+    "description": "Angular's built-in sanitizer inspects untrusted values bound to HTML, Style, URL, and Resource URL contexts and strips dangerous tags, event handlers, or javascript: protocols before inserting them into the DOM.",
+    "resources": [
+      {
+        "title": "Angular Security Guide",
+        "url": "https://angular.dev/best-practices/security",
+        "kind": "docs"
+      }
+    ]
+  },
+  "trusting-safe-values": {
+    "description": "When an application genuinely must render vetted rich HTML or embed a trusted iframe URL, DomSanitizer provides bypassSecurityTrustHtml, bypassSecurityTrustUrl, and related methods that wrap the value in a SafeValue type after careful server-side validation.",
+    "resources": [
+      {
+        "title": "Angular Security Guide",
+        "url": "https://angular.dev/best-practices/security",
+        "kind": "docs"
+      }
+    ]
+  },
+  "enforce-trusted-types": {
+    "description": "Enforcing the browser Trusted Types CSP header blocks unsafe DOM injection sinks unless values pass through an explicit policy such as Angular's angular or angular#bundler policies, closing DOM-based XSS vectors at the browser level.",
+    "resources": [
+      {
+        "title": "Angular Security Guide",
+        "url": "https://angular.dev/best-practices/security",
+        "kind": "docs"
+      }
+    ]
+  },
+  "network-vulnerabilities": {
+    "description": "Network-level web vulnerabilities target authenticated HTTP requests and JSON responses between the browser and backend APIs, most notably Cross-Site Request Forgery (CSRF/XSRF) and Cross-Site Script Inclusion (XSSI).",
+    "resources": [
+      {
+        "title": "Cross-site Request Forgery (CSRF) - MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF",
+        "kind": "docs"
+      }
+    ]
+  },
+  "http-vulnerabilities": {
+    "description": "Securing HTTP traffic in Angular combines SameSite session cookies, anti-CSRF headers, strict CORS policies, HTTPS transport, and server-side authorization checks so forged cross-origin requests cannot mutate backend state.",
+    "resources": [
+      {
+        "title": "Cross-site Request Forgery (CSRF) - MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF",
+        "kind": "docs"
+      },
+      {
+        "title": "HTTP Client Overview",
+        "url": "https://angular.dev/guide/http",
+        "kind": "docs"
+      }
+    ]
+  },
+  "cross-site-request-forgery": {
+    "description": "In a CSRF attack, a malicious site tricks a logged-in user's browser into sending an authenticated state-changing HTTP request using stored session cookies. Defenses include synchronizer or double-submit CSRF tokens, Fetch Metadata checks, and SameSite cookies.",
+    "resources": [
+      {
+        "title": "Cross-site Request Forgery (CSRF) - MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF",
+        "kind": "docs"
+      }
+    ]
+  },
+  "httpclient-csrf": {
+    "description": "Angular's HttpClient includes built-in XSRF protection that reads an authentication token from a server-set cookie (XSRF-TOKEN by default) and attaches it to same-origin mutating requests via an X-XSRF-TOKEN header.",
+    "resources": [
+      {
+        "title": "HTTP Client Overview",
+        "url": "https://angular.dev/guide/http",
+        "kind": "docs"
+      },
+      {
+        "title": "Cross-site Request Forgery (CSRF) - MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF",
+        "kind": "docs"
+      }
+    ]
+  },
+  "xsrf-protection": {
+    "description": "You can customize Angular's XSRF cookie and header names with withXsrfConfiguration({ cookieName, headerName }) inside provideHttpClient(), or disable it with withNoXsrfProtection() when using non-cookie bearer authentication.",
+    "resources": [
+      {
+        "title": "Making HTTP Requests",
+        "url": "https://angular.dev/guide/http/making-requests",
+        "kind": "docs"
+      }
+    ]
+  },
+  "cross-site-script-inclusion": {
+    "description": "Cross-Site Script Inclusion (XSSI) exploits JSON APIs by loading them via a <script> tag on an attacker's page. Servers mitigate XSSI by prepending a non-executable prefix like )]}',\\n to JSON responses, which Angular's HttpClient strips automatically before parsing.",
+    "resources": [
+      {
+        "title": "Making HTTP Requests",
+        "url": "https://angular.dev/guide/http/making-requests",
+        "kind": "docs"
+      }
+    ]
+  },
+  "accessibility": {
+    "description": "Building accessible Angular applications ensures keyboard users and people relying on screen readers or assistive technologies can navigate, understand, and operate every view through semantic HTML, ARIA bindings, and focus management.",
+    "resources": [
+      {
+        "title": "Angular Accessibility Best Practices",
+        "url": "https://angular.dev/best-practices/a11y",
+        "kind": "docs"
+      },
+      {
+        "title": "ARIA - MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA",
+        "kind": "docs"
+      }
+    ]
+  },
+  "accessibility-a11y": {
+    "description": "Angular supports accessibility (a11y) across templates, routing, and UI libraries—providing ARIA attribute binding syntax, post-navigation focus hooks via Router events, and the @angular/cdk/a11y utilities like LiveAnnouncer and cdkTrapFocus.",
+    "resources": [
+      {
+        "title": "Angular Accessibility Best Practices",
+        "url": "https://angular.dev/best-practices/a11y",
+        "kind": "docs"
+      }
+    ]
+  },
+  "attributes": {
+    "description": "When semantic HTML alone cannot convey widget state, Angular lets you bind ARIA attributes dynamically with [attr.aria-*] or host bindings—such as aria-valuenow, aria-expanded, and aria-label—while preferring native HTML elements whenever available.",
+    "resources": [
+      {
+        "title": "Angular Accessibility Best Practices",
+        "url": "https://angular.dev/best-practices/a11y",
+        "kind": "docs"
+      },
+      {
+        "title": "ARIA - MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ui-components": {
+    "description": "Accessible UI components augment native controls like <button> and <a> using attribute selectors rather than reimplementing keyboard and screen-reader semantics on <div> elements. Angular CDK and Angular Aria supply tested primitives for focus trapping, roving tabindex, and live announcements.",
+    "resources": [
+      {
+        "title": "Angular Accessibility Best Practices",
+        "url": "https://angular.dev/best-practices/a11y",
+        "kind": "docs"
+      }
+    ]
+  },
+  "containers": {
+    "description": "When a custom component wraps a native form control or interactive element, use content projection or semantic container patterns so labels, focus outlines, and native browser accessibility properties remain intact without nested interactive elements.",
+    "resources": [
+      {
+        "title": "Angular Accessibility Best Practices",
+        "url": "https://angular.dev/best-practices/a11y",
+        "kind": "docs"
+      }
+    ]
+  },
+  "link-identification": {
+    "description": "Combining RouterLink with routerLinkActive and ariaCurrentWhenActive=\"page\" identifies the active navigation link both visually and programmatically for screen readers, while moving focus to the main heading on NavigationEnd keeps keyboard users oriented.",
+    "resources": [
+      {
+        "title": "Angular Accessibility Best Practices",
+        "url": "https://angular.dev/best-practices/a11y",
+        "kind": "docs"
+      }
+    ]
+  },
+  "performance": {
+    "description": "Angular performance optimization targets both initial load metrics (LCP, TTFB, bundle size) through lazy routing, @defer, SSR/hydration, and NgOptimizedImage, and runtime responsiveness through zoneless change detection, signals, and OnPush components.",
+    "resources": [
+      {
+        "title": "Performance Overview",
+        "url": "https://angular.dev/best-practices/performance",
+        "kind": "docs"
+      }
+    ]
+  },
+  "performance-optimizations": {
+    "description": "Before optimizing an Angular app, profile real bottlenecks using Chrome DevTools' Angular performance track and Angular DevTools' profiler. Prioritize high-impact wins: splitting large bundles, tracking list items with stable IDs, removing slow template expressions, and adopting OnPush or zoneless mode.",
+    "resources": [
+      {
+        "title": "Performance Overview",
+        "url": "https://angular.dev/best-practices/performance",
+        "kind": "docs"
+      },
+      {
+        "title": "Angular DevTools - Chrome Web Store",
+        "url": "https://chromewebstore.google.com/detail/angular-devtools/ienfalfjdbdpebioblfackkekamfmbnh",
+        "kind": "official"
+      }
+    ]
+  },
+  "deferrable-views": {
+    "description": "Deferrable views powered by @defer move below-the-fold or heavy interactive components into lazy-loaded chunks triggered on viewport entry, hover, interaction, timer, or idle time—reducing initial JavaScript parsing and improving Core Web Vitals.",
+    "resources": [
+      {
+        "title": "Deferred Loading with @defer",
+        "url": "https://angular.dev/guide/templates/defer",
+        "kind": "docs"
+      }
+    ]
+  },
+  "image-optimization": {
+    "description": "The NgOptimizedImage directive (ngSrc) enforces image performance best practices by prioritizing LCP hero images with fetchpriority=\"high\" and preload hints, lazy-loading offscreen images, preventing layout shift with required dimensions, and generating responsive srcset URLs.",
+    "resources": [
+      {
+        "title": "Optimizing Images with NgOptimizedImage",
+        "url": "https://angular.dev/guide/image-optimization",
+        "kind": "docs"
+      },
+      {
+        "title": "Learn Angular: Optimizing Images",
+        "url": "https://angular.dev/tutorials/learn-angular/11-optimizing-images",
+        "kind": "docs"
+      }
+    ]
+  },
+  "zone-pollution": {
+    "description": "Zone pollution happens in Zone.js-based apps when high-frequency async events from timers, WebSockets, or third-party chart/map libraries trigger redundant change detection cycles. Running such work inside NgZone.runOutsideAngular() or migrating to zoneless Angular eliminates the overhead.",
+    "resources": [
+      {
+        "title": "Performance Overview",
+        "url": "https://angular.dev/best-practices/performance",
+        "kind": "docs"
+      },
+      {
+        "title": "Zoneless Angular",
+        "url": "https://angular.dev/guide/zoneless",
+        "kind": "docs"
+      }
+    ]
+  },
+  "slow-computations": {
+    "description": "Expensive sorting, filtering, or formatting executed directly inside template expressions or ngDoCheck hooks slows down every change detection cycle. Memoizing derived values with computed() signals or pure pipes ensures work runs only when inputs actually change.",
+    "resources": [
+      {
+        "title": "Angular Signals Overview",
+        "url": "https://angular.dev/guide/signals",
+        "kind": "docs"
+      }
+    ]
+  },
+  "hydration": {
+    "description": "Full DOM hydration reuses server-rendered HTML nodes on the client instead of destroying and re-rendering the page, preserving state and preventing flicker. Angular also supports Event Replay for early clicks and Incremental Hydration for @defer blocks.",
+    "resources": [
+      {
+        "title": "Hydration Guide",
+        "url": "https://angular.dev/guide/hydration",
+        "kind": "docs"
+      }
+    ]
+  },
+  "testing": {
+    "description": "Angular testing covers isolated unit tests for services and pipes, DOM integration tests for components and directives using TestBed and Vitest (or Karma), HTTP request mocking, and full browser end-to-end suites via ng e2e.",
+    "resources": [
+      {
+        "title": "Testing Overview",
+        "url": "https://angular.dev/guide/testing",
+        "kind": "docs"
+      }
+    ]
+  },
+  "unit-integration-testing": {
+    "description": "Unit tests verify individual classes like pure pipes and services in isolation, while integration tests use TestBed to exercise components together with their templates, bindings, child components, and injected dependencies.",
+    "resources": [
+      {
+        "title": "Testing Overview",
+        "url": "https://angular.dev/guide/testing",
+        "kind": "docs"
+      },
+      {
+        "title": "Basics of Testing Components",
+        "url": "https://angular.dev/guide/testing/components-basics",
+        "kind": "docs"
+      }
+    ]
+  },
+  "testing-services": {
+    "description": "Services can be tested directly by instantiating them or through TestBed.inject(), allowing Angular's DI system to wire up dependencies and substitute stubs or spies when isolating business logic.",
+    "resources": [
+      {
+        "title": "Testing Services",
+        "url": "https://angular.dev/guide/testing/services",
+        "kind": "docs"
+      }
+    ]
+  },
+  "testing-pipes": {
+    "description": "Because pure pipes are stateless classes with a transform() method, you can unit-test them directly with new MyPipe().transform(input) without TestBed overhead, adding lightweight host-component DOM tests when verifying template integration.",
+    "resources": [
+      {
+        "title": "Testing Pipes",
+        "url": "https://angular.dev/guide/testing/pipes",
+        "kind": "docs"
+      }
+    ]
+  },
+  "testing-requests": {
+    "description": "Testing HttpClient services uses provideHttpClientTesting() and HttpTestingController to assert outgoing request URLs, methods, and headers, flush synthetic responses or errors, and call verify() to ensure no unexpected requests remain.",
+    "resources": [
+      {
+        "title": "Testing Services",
+        "url": "https://angular.dev/guide/testing/services",
+        "kind": "docs"
+      },
+      {
+        "title": "HTTP Client Overview",
+        "url": "https://angular.dev/guide/http",
+        "kind": "docs"
+      }
+    ]
+  },
+  "testing-directives": {
+    "description": "Attribute and structural directives are tested by mounting a minimal host component template in TestBed that applies the directive, dispatching DOM events, and asserting expected class, style, attribute, or structural changes via DebugElement.",
+    "resources": [
+      {
+        "title": "Basics of Testing Components",
+        "url": "https://angular.dev/guide/testing/components-basics",
+        "kind": "docs"
+      }
+    ]
+  },
+  "services-with-dependencies": {
+    "description": "When testing a service that injects collaborators, configure TestBed.configureTestingModule({ providers: [{ provide: Dep, useValue: stub }] }) and use spies such as vi.fn() to control return values and assert interactions cleanly.",
+    "resources": [
+      {
+        "title": "Testing Services",
+        "url": "https://angular.dev/guide/testing/services",
+        "kind": "docs"
+      }
+    ]
+  },
+  "component-e2e-testing": {
+    "description": "Component tests validate template rendering, inputs, outputs, and user interactions quickly in jsdom or headless Chromium, while end-to-end tests verify complete user journeys across routes and real APIs.",
+    "resources": [
+      {
+        "title": "Basics of Testing Components",
+        "url": "https://angular.dev/guide/testing/components-basics",
+        "kind": "docs"
+      },
+      {
+        "title": "End-to-End Testing",
+        "url": "https://angular.dev/tools/cli/end-to-end",
+        "kind": "docs"
+      }
+    ]
+  },
+  "component-bindings": {
+    "description": "To test component inputs and outputs, create a ComponentFixture via TestBed.createComponent(), update signal inputs using fixture.componentRef.setInput(), await fixture.whenStable(), and assert both rendered DOM text and emitted output payloads.",
+    "resources": [
+      {
+        "title": "Basics of Testing Components",
+        "url": "https://angular.dev/guide/testing/components-basics",
+        "kind": "docs"
+      }
+    ]
+  },
+  "component-templates": {
+    "description": "Component template tests query rendered elements through fixture.nativeElement or fixture.debugElement.query(By.css(...)), trigger simulated clicks or input events, and confirm that conditional blocks, loops, and bindings update the DOM accurately.",
+    "resources": [
+      {
+        "title": "Basics of Testing Components",
+        "url": "https://angular.dev/guide/testing/components-basics",
+        "kind": "docs"
+      }
+    ]
+  },
+  "debugging-tests": {
+    "description": "You can debug failing Angular unit tests by running ng test with browser mode or IDE breakpoints, inspecting rendered fixture.nativeElement markup, and isolating flaky specs while running single-pass CI checks with --no-watch.",
+    "resources": [
+      {
+        "title": "Testing Overview",
+        "url": "https://angular.dev/guide/testing",
+        "kind": "docs"
+      }
+    ]
+  },
+  "code-coverage": {
+    "description": "Enabling coverage in angular.json or passing --code-coverage to ng test generates line, branch, and function coverage reports that highlight untested code paths and can enforce minimum thresholds in continuous integration.",
+    "resources": [
+      {
+        "title": "Testing Overview",
+        "url": "https://angular.dev/guide/testing",
+        "kind": "docs"
+      }
+    ]
+  },
+  "end-to-end-testing": {
+    "description": "End-to-end (E2E) testing automates a real browser to verify critical flows like login, checkout, and navigation from the user's perspective. Running ng e2e integrates directly with frameworks such as Playwright, Cypress, WebdriverIO, or Nightwatch.",
+    "resources": [
+      {
+        "title": "End-to-End Testing",
+        "url": "https://angular.dev/tools/cli/end-to-end",
+        "kind": "docs"
+      }
+    ]
+  },
+  "internationalization-animation": {
+    "description": "Polishing production Angular apps for global audiences combines build-time internationalization (@angular/localize) for multi-locale translations and formatting with smooth CSS and Angular animations for UI feedback and view transitions.",
+    "resources": [
+      {
+        "title": "Internationalization Overview",
+        "url": "https://angular.dev/guide/i18n",
+        "kind": "docs"
+      },
+      {
+        "title": "Introduction to Angular Animations",
+        "url": "https://angular.io/guide/animations",
+        "kind": "docs"
+      }
+    ]
+  },
+  "internationalization-i18n": {
+    "description": "Angular internationalization (i18n) prepares an application for multiple languages and regions by marking template text with the i18n attribute, formatting dates, numbers, and currencies via locale pipes, and supporting ICU plural and select syntax.",
+    "resources": [
+      {
+        "title": "Internationalization Overview",
+        "url": "https://angular.dev/guide/i18n",
+        "kind": "docs"
+      }
+    ]
+  },
+  "localize-package": {
+    "description": "Adding @angular/localize via ng add @angular/localize installs the $localize tagged template function for translating TypeScript strings alongside template i18n markers, supporting custom message IDs, descriptions, and named placeholders.",
+    "resources": [
+      {
+        "title": "$localize API Reference",
+        "url": "https://angular.dev/api/localize/init/$localize",
+        "kind": "docs"
+      }
+    ]
+  },
+  "locales-by-id": {
+    "description": "Angular identifies languages and regional variants with Unicode BCP 47 locale IDs such as en-US, fr-CA, or hi-IN. Setting the active locale configures date, time, currency, decimal, and pluralization rules across the application.",
+    "resources": [
+      {
+        "title": "Internationalization Overview",
+        "url": "https://angular.dev/guide/i18n",
+        "kind": "docs"
+      }
+    ]
+  },
+  "translation-files": {
+    "description": "Running ng extract-i18n scans templates and $localize strings to export source translation catalogs in XLIFF, XMB, or JSON formats. Translators fill in target-language copies that Angular merges directly into localized builds.",
+    "resources": [
+      {
+        "title": "Internationalization Overview",
+        "url": "https://angular.dev/guide/i18n",
+        "kind": "docs"
+      },
+      {
+        "title": "$localize API Reference",
+        "url": "https://angular.dev/api/localize/init/$localize",
+        "kind": "docs"
+      }
+    ]
+  },
+  "multiple-locales": {
+    "description": "Configuring i18n.locales in angular.json instructs ng build --localize to compile a separate, optimized bundle per target locale in dist/, which web servers or CDNs then serve by language path or Accept-Language header.",
+    "resources": [
+      {
+        "title": "Internationalization Overview",
+        "url": "https://angular.dev/guide/i18n",
+        "kind": "docs"
+      }
+    ]
+  },
+  "animations": {
+    "description": "Angular supports animating enter, leave, and state transitions using native CSS animations/transitions as well as the @angular/animations DSL built on the Web Animations API for coordinated motion.",
+    "resources": [
+      {
+        "title": "Introduction to Angular Animations",
+        "url": "https://angular.io/guide/animations",
+        "kind": "docs"
+      }
+    ]
+  },
+  "transitions-triggers": {
+    "description": "In @angular/animations, trigger() defines a named animation attached to an element via [@triggerName], state() declares target CSS styles for named states, and transition() specifies timing curves like ease-in-out between states including :enter and :leave.",
+    "resources": [
+      {
+        "title": "Introduction to Angular Animations",
+        "url": "https://angular.io/guide/animations",
+        "kind": "docs"
+      }
+    ]
+  },
+  "complex-sequences": {
+    "description": "Complex motion sequences combine query() to target child elements, stagger() to cascade list item entrances, group() to run animations in parallel, sequence() to chain steps, and animateChild() to coordinate parent-child timelines.",
+    "resources": [
+      {
+        "title": "Introduction to Angular Animations",
+        "url": "https://angular.io/guide/animations",
+        "kind": "docs"
+      }
+    ]
+  },
+  "reusable-animations": {
+    "description": "Using animation() with parameter defaults and invoking it via useAnimation() lets teams extract shared fade, slide, or collapse motions into standalone modules that components customize with different durations or distances.",
+    "resources": [
+      {
+        "title": "Introduction to Angular Animations",
+        "url": "https://angular.io/guide/animations",
+        "kind": "docs"
+      }
+    ]
+  },
+  "route-transitions": {
+    "description": "Route transitions animate navigation between views—either natively via Angular Router's withViewTransitions() backed by the browser View Transitions API, or by binding an animation trigger to router outlet route data.",
+    "resources": [
+      {
+        "title": "Introduction to Angular Animations",
+        "url": "https://angular.io/guide/animations",
+        "kind": "docs"
+      },
+      {
+        "title": "Common Routing Tasks",
+        "url": "https://angular.io/guide/router",
+        "kind": "docs"
+      }
+    ]
+  }
+}

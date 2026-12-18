@@ -1,0 +1,321 @@
+{
+  "roadmapId": "best-practice-backend-performance",
+  "roadmapTitle": "best-practice-backend-performance",
+  "nodes": [
+    {
+      "id": "n-1-prevention-query-execution-plans",
+      "title": "N+1 Prevention & Query Execution Plans",
+      "section": "Database Query & Index Optimization"
+    },
+    {
+      "id": "query-hygiene",
+      "title": "Query Hygiene",
+      "section": "N+1 Prevention & Query Execution Plans"
+    },
+    {
+      "id": "eliminate-n-1-queries-with-eager-loading-dataloader",
+      "title": "Eliminate N+1 Queries with Eager Loading & DataLoader",
+      "section": "N+1 Prevention & Query Execution Plans"
+    },
+    {
+      "id": "profile-queries-using-explain-analyze-buffers",
+      "title": "Profile Queries using EXPLAIN (ANALYZE, BUFFERS)",
+      "section": "N+1 Prevention & Query Execution Plans"
+    },
+    {
+      "id": "prevent-full-table-scans-on-filtered-columns",
+      "title": "Prevent Full Table Scans on Filtered Columns",
+      "section": "N+1 Prevention & Query Execution Plans"
+    },
+    {
+      "id": "indexing-strategy",
+      "title": "Indexing Strategy",
+      "section": "N+1 Prevention & Query Execution Plans"
+    },
+    {
+      "id": "design-compound-covering-indexes-index-only-scan",
+      "title": "Design Compound & Covering Indexes (INDEX ONLY SCAN)",
+      "section": "N+1 Prevention & Query Execution Plans"
+    },
+    {
+      "id": "use-partial-filtered-indexes-for-sparse-flags",
+      "title": "Use Partial / Filtered Indexes for Sparse Flags",
+      "section": "N+1 Prevention & Query Execution Plans"
+    },
+    {
+      "id": "avoid-wildcard-select-project-needed-columns",
+      "title": "Avoid Wildcard SELECT * (Project Needed Columns)",
+      "section": "N+1 Prevention & Query Execution Plans"
+    },
+    {
+      "id": "connection-pooling-database-scaling",
+      "title": "Connection Pooling & Database Scaling",
+      "section": "Database Query & Index Optimization"
+    },
+    {
+      "id": "connection-pooling",
+      "title": "Connection Pooling",
+      "section": "Connection Pooling & Database Scaling"
+    },
+    {
+      "id": "configure-connection-poolers-hikaricp-pgbouncer",
+      "title": "Configure Connection Poolers (HikariCP / PgBouncer)",
+      "section": "Connection Pooling & Database Scaling"
+    },
+    {
+      "id": "right-size-pool-limits-to-match-db-core-count",
+      "title": "Right-Size Pool Limits to Match DB Core Count",
+      "section": "Connection Pooling & Database Scaling"
+    },
+    {
+      "id": "set-aggressive-idle-max-lifetime-timeouts",
+      "title": "Set Aggressive Idle & Max Lifetime Timeouts",
+      "section": "Connection Pooling & Database Scaling"
+    },
+    {
+      "id": "scaling-partitioning",
+      "title": "Scaling & Partitioning",
+      "section": "Connection Pooling & Database Scaling"
+    },
+    {
+      "id": "read-replicas-with-read-write-connection-splitting",
+      "title": "Read Replicas with Read/Write Connection Splitting",
+      "section": "Connection Pooling & Database Scaling"
+    },
+    {
+      "id": "implement-table-partitioning-for-high-volume-time-series",
+      "title": "Implement Table Partitioning for High-Volume Time-Series",
+      "section": "Connection Pooling & Database Scaling"
+    },
+    {
+      "id": "sharding-distributed-dbs-vitess-cockroachdb",
+      "title": "Sharding & Distributed DBs (Vitess / CockroachDB)",
+      "section": "Connection Pooling & Database Scaling"
+    },
+    {
+      "id": "multi-tier-caching-invalidation-patterns",
+      "title": "Multi-Tier Caching & Invalidation Patterns",
+      "section": "Caching Strategies & Architecture"
+    },
+    {
+      "id": "caching-topologies",
+      "title": "Caching Topologies",
+      "section": "Multi-Tier Caching & Invalidation Patterns"
+    },
+    {
+      "id": "cache-aside-lazy-loading-for-high-read-ratios",
+      "title": "Cache-Aside (Lazy Loading) for High Read Ratios",
+      "section": "Multi-Tier Caching & Invalidation Patterns"
+    },
+    {
+      "id": "write-through-write-behind-for-high-write-throughput",
+      "title": "Write-Through & Write-Behind for High Write Throughput",
+      "section": "Multi-Tier Caching & Invalidation Patterns"
+    },
+    {
+      "id": "l1-in-memory-cache-caffeine-lru-l2-redis-cluster",
+      "title": "L1 In-Memory Cache (Caffeine/LRU) + L2 Redis Cluster",
+      "section": "Multi-Tier Caching & Invalidation Patterns"
+    },
+    {
+      "id": "invalidation-stampede",
+      "title": "Invalidation & Stampede",
+      "section": "Multi-Tier Caching & Invalidation Patterns"
+    },
+    {
+      "id": "event-driven-invalidation-cdc-pubsub",
+      "title": "Event-Driven Invalidation (CDC / PubSub)",
+      "section": "Multi-Tier Caching & Invalidation Patterns"
+    },
+    {
+      "id": "deterministic-cache-keys-semantic-namespacing",
+      "title": "Deterministic Cache Keys & Semantic Namespacing",
+      "section": "Multi-Tier Caching & Invalidation Patterns"
+    },
+    {
+      "id": "mitigate-cache-stampede-with-mutex-locks-probabilistic-early-expiry",
+      "title": "Mitigate Cache Stampede with Mutex Locks / Probabilistic Early Expiry",
+      "section": "Multi-Tier Caching & Invalidation Patterns"
+    },
+    {
+      "id": "background-worker-queues-event-driven-design",
+      "title": "Background Worker Queues & Event-Driven Design",
+      "section": "Asynchronous Processing & Decoupling"
+    },
+    {
+      "id": "task-queues",
+      "title": "Task Queues",
+      "section": "Background Worker Queues & Event-Driven Design"
+    },
+    {
+      "id": "offload-non-blocking-i-o-to-background-queues",
+      "title": "Offload Non-Blocking I/O to Background Queues",
+      "section": "Background Worker Queues & Event-Driven Design"
+    },
+    {
+      "id": "deploy-distributed-task-workers-bullmq-celery-sidekiq",
+      "title": "Deploy Distributed Task Workers (BullMQ, Celery, Sidekiq)",
+      "section": "Background Worker Queues & Event-Driven Design"
+    },
+    {
+      "id": "idempotent-consumer-processing-with-de-duplication-keys",
+      "title": "Idempotent Consumer Processing with De-duplication Keys",
+      "section": "Background Worker Queues & Event-Driven Design"
+    },
+    {
+      "id": "streaming-resilience",
+      "title": "Streaming & Resilience",
+      "section": "Background Worker Queues & Event-Driven Design"
+    },
+    {
+      "id": "event-driven-streaming-apache-kafka-rabbitmq-sqs",
+      "title": "Event-Driven Streaming (Apache Kafka, RabbitMQ, SQS)",
+      "section": "Background Worker Queues & Event-Driven Design"
+    },
+    {
+      "id": "dead-letter-queues-dlq-with-exponential-backoff-retries",
+      "title": "Dead Letter Queues (DLQ) with Exponential Backoff Retries",
+      "section": "Background Worker Queues & Event-Driven Design"
+    },
+    {
+      "id": "transactional-outbox-pattern-for-guaranteed-delivery",
+      "title": "Transactional Outbox Pattern for Guaranteed Delivery",
+      "section": "Background Worker Queues & Event-Driven Design"
+    },
+    {
+      "id": "protocols-compression-payload-sizing",
+      "title": "Protocols, Compression & Payload Sizing",
+      "section": "Network & Serialization Efficiency"
+    },
+    {
+      "id": "transport-protocols",
+      "title": "Transport Protocols",
+      "section": "Protocols, Compression & Payload Sizing"
+    },
+    {
+      "id": "grpc-protocol-buffers-for-low-latency-microservices",
+      "title": "gRPC & Protocol Buffers for Low-Latency Microservices",
+      "section": "Protocols, Compression & Payload Sizing"
+    },
+    {
+      "id": "http-2-http-3-multiplexing-with-persistent-connections",
+      "title": "HTTP/2 & HTTP/3 Multiplexing with Persistent Connections",
+      "section": "Protocols, Compression & Payload Sizing"
+    },
+    {
+      "id": "keep-alive-connection-reuse-across-http-clients",
+      "title": "Keep-Alive Connection Reuse across HTTP Clients",
+      "section": "Protocols, Compression & Payload Sizing"
+    },
+    {
+      "id": "payload-optimization",
+      "title": "Payload Optimization",
+      "section": "Protocols, Compression & Payload Sizing"
+    },
+    {
+      "id": "enable-gzip-brotli-compression-for-large-payloads",
+      "title": "Enable Gzip / Brotli Compression for Large Payloads",
+      "section": "Protocols, Compression & Payload Sizing"
+    },
+    {
+      "id": "cursor-based-pagination-over-offset-based-pagination",
+      "title": "Cursor-Based Pagination over Offset-Based Pagination",
+      "section": "Protocols, Compression & Payload Sizing"
+    },
+    {
+      "id": "sparse-fieldsets-field-projection-avoid-bloat",
+      "title": "Sparse Fieldsets & Field Projection (Avoid Bloat)",
+      "section": "Protocols, Compression & Payload Sizing"
+    },
+    {
+      "id": "non-blocking-i-o-runtime-resource-profiling",
+      "title": "Non-Blocking I/O & Runtime Resource Profiling",
+      "section": "Concurrency, Threading & Memory Profiling"
+    },
+    {
+      "id": "runtime-concurrency",
+      "title": "Runtime Concurrency",
+      "section": "Non-Blocking I/O & Runtime Resource Profiling"
+    },
+    {
+      "id": "async-non-blocking-event-loops-node-js-tokio-netty",
+      "title": "Async Non-Blocking Event Loops (Node.js, Tokio, Netty)",
+      "section": "Non-Blocking I/O & Runtime Resource Profiling"
+    },
+    {
+      "id": "worker-thread-pool-sizing-cpu-bound-vs-i-o-bound",
+      "title": "Worker Thread Pool Sizing (CPU-bound vs I/O-bound)",
+      "section": "Non-Blocking I/O & Runtime Resource Profiling"
+    },
+    {
+      "id": "avoid-event-loop-starvation-with-chunked-iterations",
+      "title": "Avoid Event Loop Starvation with Chunked Iterations",
+      "section": "Non-Blocking I/O & Runtime Resource Profiling"
+    },
+    {
+      "id": "memory-garbage-collection",
+      "title": "Memory & Garbage Collection",
+      "section": "Non-Blocking I/O & Runtime Resource Profiling"
+    },
+    {
+      "id": "continuous-cpu-profiling-flamegraphs-pprof",
+      "title": "Continuous CPU Profiling (Flamegraphs & pprof)",
+      "section": "Non-Blocking I/O & Runtime Resource Profiling"
+    },
+    {
+      "id": "detect-heap-memory-leaks-gc-pause-optimization",
+      "title": "Detect Heap Memory Leaks & GC Pause Optimization",
+      "section": "Non-Blocking I/O & Runtime Resource Profiling"
+    },
+    {
+      "id": "stream-large-files-data-avoid-buffer-allocations",
+      "title": "Stream Large Files & Data (Avoid Buffer Allocations)",
+      "section": "Non-Blocking I/O & Runtime Resource Profiling"
+    },
+    {
+      "id": "apm-tracing-golden-signals-latency-budgets",
+      "title": "APM Tracing, Golden Signals & Latency Budgets",
+      "section": "Observability & Performance SLAs"
+    },
+    {
+      "id": "distributed-tracing",
+      "title": "Distributed Tracing",
+      "section": "APM Tracing, Golden Signals & Latency Budgets"
+    },
+    {
+      "id": "distributed-apm-tracing-opentelemetry-datadog",
+      "title": "Distributed APM Tracing (OpenTelemetry, Datadog)",
+      "section": "APM Tracing, Golden Signals & Latency Budgets"
+    },
+    {
+      "id": "monitor-4-golden-signals-latency-traffic-errors-saturation",
+      "title": "Monitor 4 Golden Signals: Latency, Traffic, Errors, Saturation",
+      "section": "APM Tracing, Golden Signals & Latency Budgets"
+    },
+    {
+      "id": "correlate-spans-across-microservice-boundaries",
+      "title": "Correlate Spans Across Microservice Boundaries",
+      "section": "APM Tracing, Golden Signals & Latency Budgets"
+    },
+    {
+      "id": "slas-benchmarking",
+      "title": "SLAs & Benchmarking",
+      "section": "APM Tracing, Golden Signals & Latency Budgets"
+    },
+    {
+      "id": "enforce-p95-p99-latency-budgets-in-ci-performance-tests",
+      "title": "Enforce p95 & p99 Latency Budgets in CI Performance Tests",
+      "section": "APM Tracing, Golden Signals & Latency Budgets"
+    },
+    {
+      "id": "automated-canary-deployments-with-rollback-on-regression",
+      "title": "Automated Canary Deployments with Rollback on Regression",
+      "section": "APM Tracing, Golden Signals & Latency Budgets"
+    },
+    {
+      "id": "continuous-synthetic-health-sla-probes",
+      "title": "Continuous Synthetic Health & SLA Probes",
+      "section": "APM Tracing, Golden Signals & Latency Budgets"
+    }
+  ]
+}

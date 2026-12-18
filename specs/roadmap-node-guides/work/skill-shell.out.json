@@ -1,0 +1,1652 @@
+{
+  "terminal-basics-shell-types": {
+    "description": "Terminal Basics & Shell Types is a core concept in Shell Fundamentals & Terminal Essentials for shell scripting and command-line workflows. Understanding how Terminal Basics & Shell Types behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "POSIX Shell Command Language",
+        "url": "https://pubs.opengroup.org/onlinepubs/9799919799.2024edition/utilities/V3_chap02.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "shell-flavors-environments": {
+    "description": "Shell Flavors & Environments is a core concept in Terminal Basics & Shell Types for shell scripting and command-line workflows. Understanding how Shell Flavors & Environments behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Bash Manual",
+        "url": "https://www.gnu.org/software/bash/manual/",
+        "kind": "official"
+      }
+    ]
+  },
+  "terminal-emulator-vs-shell": {
+    "description": "Terminal Emulator vs Shell is a core concept in Terminal Basics & Shell Types for shell scripting and command-line workflows. Understanding how Terminal Emulator vs Shell behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Zsh User Documentation",
+        "url": "https://zsh.sourceforge.io/Doc/Release/index.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "bourne-shell-sh-standard": {
+    "description": "Bourne Shell (sh) Standard is a core concept in Terminal Basics & Shell Types for shell scripting and command-line workflows. Understanding how Bourne Shell (sh) Standard behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Starship Prompt Guide",
+        "url": "https://starship.rs/guide/",
+        "kind": "official"
+      }
+    ]
+  },
+  "bourne-again-shell-bash": {
+    "description": "Bourne-Again Shell (bash) is a core concept in Terminal Basics & Shell Types for shell scripting and command-line workflows. Understanding how Bourne-Again Shell (bash) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "ShellCheck Static Analysis",
+        "url": "https://www.shellcheck.net/",
+        "kind": "official"
+      }
+    ]
+  },
+  "z-shell-zsh-modern-shells": {
+    "description": "Z Shell (zsh) & modern shells is a core concept in Terminal Basics & Shell Types for shell scripting and command-line workflows. Understanding how Z Shell (zsh) & modern shells behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Startup Files",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "configuration-profiles": {
+    "description": "Configuration & Profiles is a core concept in Terminal Basics & Shell Types for shell scripting and command-line workflows. Understanding how Configuration & Profiles behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Redirections",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "startup-files-bashrc-bash-profile": {
+    "description": "Startup Files: ~/.bashrc & ~/.bash_profile is a core concept in Terminal Basics & Shell Types for shell scripting and command-line workflows. Understanding how Startup Files: ~/.bashrc & ~/.bash_profile behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Pipelines",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Pipelines.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "login-vs-non-login-shells": {
+    "description": "Login vs Non-Login Shells is a core concept in Terminal Basics & Shell Types for shell scripting and command-line workflows. Understanding how Login vs Non-Login Shells behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Shell Parameters",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameters.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "interactive-vs-non-interactive-shells": {
+    "description": "Interactive vs Non-Interactive Shells is a core concept in Terminal Basics & Shell Types for shell scripting and command-line workflows. Understanding how Interactive vs Non-Interactive Shells behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Shell Expansions",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Expansions.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "prompt-customization-ps1-starship": {
+    "description": "Prompt Customization (PS1, starship) is a core concept in Terminal Basics & Shell Types for shell scripting and command-line workflows. Understanding how Prompt Customization (PS1, starship) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Quoting",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Quoting.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "navigation-file-operations": {
+    "description": "Navigation & File Operations is a core concept in Shell Fundamentals & Terminal Essentials for shell scripting and command-line workflows. Understanding how Navigation & File Operations behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Brace Expansion",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Brace-Expansion.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "directory-navigation": {
+    "description": "Directory Navigation is a core concept in Navigation & File Operations for shell scripting and command-line workflows. Understanding how Directory Navigation behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Parameter Expansion",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "pwd-cd-pushd-popd": {
+    "description": "pwd, cd & pushd / popd is a core concept in Navigation & File Operations for shell scripting and command-line workflows. Understanding how pwd, cd & pushd / popd behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Process Substitution",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Process-Substitution.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "ls-la-hidden-files-detailed-listing": {
+    "description": "ls -la (Hidden files & detailed listing) is a core concept in Navigation & File Operations for shell scripting and command-line workflows. Understanding how ls -la (Hidden files & detailed listing) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Arithmetic Expansion",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Arithmetic-Expansion.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "absolute-vs-relative-paths": {
+    "description": "Absolute vs Relative Paths is a core concept in Navigation & File Operations for shell scripting and command-line workflows. Understanding how Absolute vs Relative Paths behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Conditional Constructs",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "wildcards-globbing-a-z": {
+    "description": "Wildcards & Globbing (*, ?, [a-z]) is a core concept in Navigation & File Operations for shell scripting and command-line workflows. Understanding how Wildcards & Globbing (*, ?, [a-z]) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Looping Constructs",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "file-operations-permissions": {
+    "description": "File Operations & Permissions is a core concept in Navigation & File Operations for shell scripting and command-line workflows. Understanding how File Operations & Permissions behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Conditional Expressions",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "mkdir-p-touch": {
+    "description": "mkdir -p & touch is a core concept in Navigation & File Operations for shell scripting and command-line workflows. Understanding how mkdir -p & touch behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Shell Functions",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "cp-r-mv-rm-rf": {
+    "description": "cp -r, mv & rm -rf is a core concept in Navigation & File Operations for shell scripting and command-line workflows. Understanding how cp -r, mv & rm -rf behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Arrays",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Arrays.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "chmod-octal-symbolic-permissions": {
+    "description": "chmod (Octal & Symbolic Permissions) is a core concept in Navigation & File Operations for shell scripting and command-line workflows. Understanding how chmod (Octal & Symbolic Permissions) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bourne Shell Builtins",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "chown-chgrp-ownership": {
+    "description": "chown & chgrp ownership is a core concept in Navigation & File Operations for shell scripting and command-line workflows. Understanding how chown & chgrp ownership behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Builtins",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "standard-streams-redirection": {
+    "description": "Standard Streams & Redirection is a core concept in Streams, Redirection & Pipes for shell scripting and command-line workflows. Understanding how Standard Streams & Redirection behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "The Set Builtin",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "i-o-redirection": {
+    "description": "I/O Redirection is a core concept in Standard Streams & Redirection for shell scripting and command-line workflows. Understanding how I/O Redirection behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Exit Status",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "file-descriptors-stdin-0-stdout-1-stderr-2": {
+    "description": "File Descriptors: stdin (0), stdout (1), stderr (2) is a core concept in Standard Streams & Redirection for shell scripting and command-line workflows. Understanding how File Descriptors: stdin (0), stdout (1), stderr (2) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Directory Stack Builtins",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Directory-Stack-Builtins.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "output-redirection-overwrite-append": {
+    "description": "Output Redirection (> overwrite, >> append) is a core concept in Standard Streams & Redirection for shell scripting and command-line workflows. Understanding how Output Redirection (> overwrite, >> append) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Job Control Basics",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Job-Control-Basics.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "input-redirection-file": {
+    "description": "Input Redirection (< file) is a core concept in Standard Streams & Redirection for shell scripting and command-line workflows. Understanding how Input Redirection (< file) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Job Control Builtins",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Job-Control-Builtins.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "redirecting-stderr-2-file-2-1": {
+    "description": "Redirecting stderr (2> file, 2>&1) is a core concept in Standard Streams & Redirection for shell scripting and command-line workflows. Understanding how Redirecting stderr (2> file, 2>&1) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Coreutils Manual",
+        "url": "https://www.gnu.org/software/coreutils/manual/coreutils.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "advanced-redirection": {
+    "description": "Advanced Redirection is a core concept in Standard Streams & Redirection for shell scripting and command-line workflows. Understanding how Advanced Redirection behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Grep Manual",
+        "url": "https://www.gnu.org/software/grep/manual/grep.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "discarding-output-to-dev-null": {
+    "description": "Discarding Output to /dev/null is a core concept in Standard Streams & Redirection for shell scripting and command-line workflows. Understanding how Discarding Output to /dev/null behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Sed Manual",
+        "url": "https://www.gnu.org/software/sed/manual/sed.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "redirecting-stdout-and-stderr-file": {
+    "description": "Redirecting stdout and stderr (&> file) is a core concept in Standard Streams & Redirection for shell scripting and command-line workflows. Understanding how Redirecting stdout and stderr (&> file) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Awk Manual",
+        "url": "https://www.gnu.org/software/gawk/manual/gawk.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "custom-file-descriptors-exec-3-file": {
+    "description": "Custom File Descriptors (exec 3< file) is a core concept in Standard Streams & Redirection for shell scripting and command-line workflows. Understanding how Custom File Descriptors (exec 3< file) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Findutils Manual",
+        "url": "https://www.gnu.org/software/findutils/manual/find.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "subshells-redirection-grouping": {
+    "description": "Subshells & Redirection grouping is a core concept in Standard Streams & Redirection for shell scripting and command-line workflows. Understanding how Subshells & Redirection grouping behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "mkfifo(1) Linux Man Page",
+        "url": "https://man7.org/linux/man-pages/man1/mkfifo.1.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "pipes-splitting-here-documents": {
+    "description": "Pipes, Splitting & Here-Documents is a core concept in Streams, Redirection & Pipes for shell scripting and command-line workflows. Understanding how Pipes, Splitting & Here-Documents behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "crontab(1) Linux Man Page",
+        "url": "https://man7.org/linux/man-pages/man1/crontab.1.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "pipes-tee": {
+    "description": "Pipes & tee is a core concept in Pipes, Splitting & Here-Documents for shell scripting and command-line workflows. Understanding how Pipes & tee behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "signal(7) Linux Man Page",
+        "url": "https://man7.org/linux/man-pages/man7/signal.7.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "pipe-operator": {
+    "description": "Pipe Operator (|) is a core concept in Pipes, Splitting & Here-Documents for shell scripting and command-line workflows. Understanding how Pipe Operator (|) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "jq Manual",
+        "url": "https://jqlang.org/manual/",
+        "kind": "official"
+      }
+    ]
+  },
+  "pipeline-flow-buffer-mechanics": {
+    "description": "Pipeline Flow & Buffer Mechanics is a core concept in Pipes, Splitting & Here-Documents for shell scripting and command-line workflows. Understanding how Pipeline Flow & Buffer Mechanics behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "tmux Wiki",
+        "url": "https://github.com/tmux/tmux/wiki",
+        "kind": "official"
+      }
+    ]
+  },
+  "exit-code-in-pipelines-pipestatus": {
+    "description": "Exit Code in Pipelines (${PIPESTATUS[@]}) is a core concept in Pipes, Splitting & Here-Documents for shell scripting and command-line workflows. Understanding how Exit Code in Pipelines (${PIPESTATUS[@]}) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "POSIX Shell Command Language",
+        "url": "https://pubs.opengroup.org/onlinepubs/9799919799.2024edition/utilities/V3_chap02.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "tee-command-duplicate-stream-to-file-stdout": {
+    "description": "tee Command (Duplicate stream to file & stdout) is a core concept in Pipes, Splitting & Here-Documents for shell scripting and command-line workflows. Understanding how tee Command (Duplicate stream to file & stdout) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Bash Manual",
+        "url": "https://www.gnu.org/software/bash/manual/",
+        "kind": "official"
+      }
+    ]
+  },
+  "heredocs-process-substitution": {
+    "description": "Heredocs & Process Substitution is a core concept in Pipes, Splitting & Here-Documents for shell scripting and command-line workflows. Understanding how Heredocs & Process Substitution behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Zsh User Documentation",
+        "url": "https://zsh.sourceforge.io/Doc/Release/index.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "here-documents-eof-eof": {
+    "description": "Here-Documents (<<EOF ... EOF) is a core concept in Pipes, Splitting & Here-Documents for shell scripting and command-line workflows. Understanding how Here-Documents (<<EOF ... EOF) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Starship Prompt Guide",
+        "url": "https://starship.rs/guide/",
+        "kind": "official"
+      }
+    ]
+  },
+  "here-strings-data": {
+    "description": "Here-Strings (<<< \"data\") is a core concept in Pipes, Splitting & Here-Documents for shell scripting and command-line workflows. Understanding how Here-Strings (<<< \"data\") behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "ShellCheck Static Analysis",
+        "url": "https://www.shellcheck.net/",
+        "kind": "official"
+      }
+    ]
+  },
+  "process-substitution-cmd-and-cmd": {
+    "description": "Process Substitution (<(cmd) and >(cmd)) is a core concept in Pipes, Splitting & Here-Documents for shell scripting and command-line workflows. Understanding how Process Substitution (<(cmd) and >(cmd)) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Startup Files",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "named-pipes-mkfifo": {
+    "description": "Named Pipes (mkfifo) is a core concept in Pipes, Splitting & Here-Documents for shell scripting and command-line workflows. Understanding how Named Pipes (mkfifo) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Redirections",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "search-extraction-utilities": {
+    "description": "Search & Extraction Utilities is a core concept in Text Processing Utilities for shell scripting and command-line workflows. Understanding how Search & Extraction Utilities behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Pipelines",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Pipelines.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "grep-pattern-search": {
+    "description": "grep & Pattern Search is a core concept in Search & Extraction Utilities for shell scripting and command-line workflows. Understanding how grep & Pattern Search behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Shell Parameters",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameters.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "grep-egrep-fgrep": {
+    "description": "grep, egrep & fgrep is a core concept in Search & Extraction Utilities for shell scripting and command-line workflows. Understanding how grep, egrep & fgrep behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Shell Expansions",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Expansions.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "grep-flags-i-v-r-n-e": {
+    "description": "grep Flags: -i, -v, -r, -n, -E is a core concept in Search & Extraction Utilities for shell scripting and command-line workflows. Understanding how grep Flags: -i, -v, -r, -n, -E behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Quoting",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Quoting.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "context-flags-a-b-c": {
+    "description": "Context Flags: -A, -B, -C is a core concept in Search & Extraction Utilities for shell scripting and command-line workflows. Understanding how Context Flags: -A, -B, -C behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Brace Expansion",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Brace-Expansion.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "regular-expressions-in-grep": {
+    "description": "Regular Expressions in grep is a core concept in Search & Extraction Utilities for shell scripting and command-line workflows. Understanding how Regular Expressions in grep behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Parameter Expansion",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "extraction-inspection": {
+    "description": "Extraction & Inspection is a core concept in Search & Extraction Utilities for shell scripting and command-line workflows. Understanding how Extraction & Inspection behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Process Substitution",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Process-Substitution.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "cut-d-delimiter-f-fields": {
+    "description": "cut (-d delimiter, -f fields) is a core concept in Search & Extraction Utilities for shell scripting and command-line workflows. Understanding how cut (-d delimiter, -f fields) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Arithmetic Expansion",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Arithmetic-Expansion.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "tr-translate-delete-characters": {
+    "description": "tr (Translate & delete characters) is a core concept in Search & Extraction Utilities for shell scripting and command-line workflows. Understanding how tr (Translate & delete characters) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Conditional Constructs",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "head-tail-n-f-for-live-follow": {
+    "description": "head & tail (-n, -f for live follow) is a core concept in Search & Extraction Utilities for shell scripting and command-line workflows. Understanding how head & tail (-n, -f for live follow) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Looping Constructs",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "wc-word-line-and-byte-count": {
+    "description": "wc (Word, line, and byte count) is a core concept in Search & Extraction Utilities for shell scripting and command-line workflows. Understanding how wc (Word, line, and byte count) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Conditional Expressions",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "stream-editing-with-sed-awk": {
+    "description": "Stream Editing with sed & awk is a core concept in Text Processing Utilities for shell scripting and command-line workflows. Understanding how Stream Editing with sed & awk behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Shell Functions",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "sed-stream-editor": {
+    "description": "sed Stream Editor is a core concept in Stream Editing with sed & awk for shell scripting and command-line workflows. Understanding how sed Stream Editor behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Arrays",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Arrays.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "sed-substitution-s-pattern-replacement-g": {
+    "description": "sed Substitution (s/pattern/replacement/g) is a core concept in Stream Editing with sed & awk for shell scripting and command-line workflows. Understanding how sed Substitution (s/pattern/replacement/g) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bourne Shell Builtins",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "in-place-file-editing-sed-i": {
+    "description": "In-place File Editing (sed -i) is a core concept in Stream Editing with sed & awk for shell scripting and command-line workflows. Understanding how In-place File Editing (sed -i) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Builtins",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "address-ranges-line-deletion-pattern-d": {
+    "description": "Address Ranges & Line Deletion (/pattern/d) is a core concept in Stream Editing with sed & awk for shell scripting and command-line workflows. Understanding how Address Ranges & Line Deletion (/pattern/d) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "The Set Builtin",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "hold-space-pattern-space": {
+    "description": "Hold Space & Pattern Space is a core concept in Stream Editing with sed & awk for shell scripting and command-line workflows. Understanding how Hold Space & Pattern Space behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Exit Status",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "awk-pattern-scanning-processing": {
+    "description": "awk Pattern Scanning & Processing is a core concept in Stream Editing with sed & awk for shell scripting and command-line workflows. Understanding how awk Pattern Scanning & Processing behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Directory Stack Builtins",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Directory-Stack-Builtins.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "awk-fundamentals-1-2-0": {
+    "description": "awk Fundamentals ($1, $2, $0) is a core concept in Stream Editing with sed & awk for shell scripting and command-line workflows. Understanding how awk Fundamentals ($1, $2, $0) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Job Control Basics",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Job-Control-Basics.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "built-in-variables-nr-nf-fs-ofs": {
+    "description": "Built-in Variables: NR, NF, FS, OFS is a core concept in Stream Editing with sed & awk for shell scripting and command-line workflows. Understanding how Built-in Variables: NR, NF, FS, OFS behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Job Control Builtins",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Job-Control-Builtins.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "begin-and-end-action-blocks": {
+    "description": "BEGIN and END Action Blocks is a core concept in Stream Editing with sed & awk for shell scripting and command-line workflows. Understanding how BEGIN and END Action Blocks behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Coreutils Manual",
+        "url": "https://www.gnu.org/software/coreutils/manual/coreutils.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "conditional-formatting-arithmetic-in-awk": {
+    "description": "Conditional Formatting & Arithmetic in awk is a core concept in Stream Editing with sed & awk for shell scripting and command-line workflows. Understanding how Conditional Formatting & Arithmetic in awk behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Grep Manual",
+        "url": "https://www.gnu.org/software/grep/manual/grep.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "sorting-uniqueness-batching": {
+    "description": "Sorting, Uniqueness & Batching is a core concept in Text Processing Utilities for shell scripting and command-line workflows. Understanding how Sorting, Uniqueness & Batching behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Sed Manual",
+        "url": "https://www.gnu.org/software/sed/manual/sed.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "sorting-de-duplication": {
+    "description": "Sorting & De-duplication is a core concept in Sorting, Uniqueness & Batching for shell scripting and command-line workflows. Understanding how Sorting & De-duplication behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Awk Manual",
+        "url": "https://www.gnu.org/software/gawk/manual/gawk.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "sort-n-numeric-r-reverse-k-column": {
+    "description": "sort (-n numeric, -r reverse, -k column) is a core concept in Sorting, Uniqueness & Batching for shell scripting and command-line workflows. Understanding how sort (-n numeric, -r reverse, -k column) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Findutils Manual",
+        "url": "https://www.gnu.org/software/findutils/manual/find.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "uniq-c-count-d-duplicates-only": {
+    "description": "uniq (-c count, -d duplicates only) is a core concept in Sorting, Uniqueness & Batching for shell scripting and command-line workflows. Understanding how uniq (-c count, -d duplicates only) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "mkfifo(1) Linux Man Page",
+        "url": "https://man7.org/linux/man-pages/man1/mkfifo.1.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "sort-uniq-idiom": {
+    "description": "sort | uniq Idiom is a core concept in Sorting, Uniqueness & Batching for shell scripting and command-line workflows. Understanding how sort | uniq Idiom behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "crontab(1) Linux Man Page",
+        "url": "https://man7.org/linux/man-pages/man1/crontab.1.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "comm-diff-file-comparison": {
+    "description": "comm & diff file comparison is a core concept in Sorting, Uniqueness & Batching for shell scripting and command-line workflows. Understanding how comm & diff file comparison behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "signal(7) Linux Man Page",
+        "url": "https://man7.org/linux/man-pages/man7/signal.7.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "xargs-batch-processing": {
+    "description": "xargs & Batch Processing is a core concept in Sorting, Uniqueness & Batching for shell scripting and command-line workflows. Understanding how xargs & Batch Processing behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "jq Manual",
+        "url": "https://jqlang.org/manual/",
+        "kind": "official"
+      }
+    ]
+  },
+  "xargs-command-construction": {
+    "description": "xargs Command Construction is a core concept in Sorting, Uniqueness & Batching for shell scripting and command-line workflows. Understanding how xargs Command Construction behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "tmux Wiki",
+        "url": "https://github.com/tmux/tmux/wiki",
+        "kind": "official"
+      }
+    ]
+  },
+  "xargs-i-placeholder-replacement": {
+    "description": "xargs -I {} Placeholder replacement is a core concept in Sorting, Uniqueness & Batching for shell scripting and command-line workflows. Understanding how xargs -I {} Placeholder replacement behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "POSIX Shell Command Language",
+        "url": "https://pubs.opengroup.org/onlinepubs/9799919799.2024edition/utilities/V3_chap02.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "xargs-p-parallel-execution": {
+    "description": "xargs -P Parallel execution is a core concept in Sorting, Uniqueness & Batching for shell scripting and command-line workflows. Understanding how xargs -P Parallel execution behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Bash Manual",
+        "url": "https://www.gnu.org/software/bash/manual/",
+        "kind": "official"
+      }
+    ]
+  },
+  "find-exec-vs-find-print0-xargs-0": {
+    "description": "find -exec vs find -print0 | xargs -0 is a core concept in Sorting, Uniqueness & Batching for shell scripting and command-line workflows. Understanding how find -exec vs find -print0 | xargs -0 behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Zsh User Documentation",
+        "url": "https://zsh.sourceforge.io/Doc/Release/index.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "script-anatomy-shebang": {
+    "description": "Script Anatomy & Shebang is a core concept in Bash Scripting Fundamentals for shell scripting and command-line workflows. Understanding how Script Anatomy & Shebang behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Starship Prompt Guide",
+        "url": "https://starship.rs/guide/",
+        "kind": "official"
+      }
+    ]
+  },
+  "script-initialization": {
+    "description": "Script Initialization is a core concept in Script Anatomy & Shebang for shell scripting and command-line workflows. Understanding how Script Initialization behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "ShellCheck Static Analysis",
+        "url": "https://www.shellcheck.net/",
+        "kind": "official"
+      }
+    ]
+  },
+  "usr-bin-env-bash-portable-shebang": {
+    "description": "#!/usr/bin/env bash (Portable Shebang) is a core concept in Script Anatomy & Shebang for shell scripting and command-line workflows. Understanding how #!/usr/bin/env bash (Portable Shebang) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Startup Files",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "chmod-x-script-sh-executable-bit": {
+    "description": "chmod +x script.sh (Executable bit) is a core concept in Script Anatomy & Shebang for shell scripting and command-line workflows. Understanding how chmod +x script.sh (Executable bit) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Redirections",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "execution-script-sh-vs-source-script-sh": {
+    "description": "Execution: ./script.sh vs source script.sh is a core concept in Script Anatomy & Shebang for shell scripting and command-line workflows. Understanding how Execution: ./script.sh vs source script.sh behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Pipelines",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Pipelines.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "single-line-multi-line-comments": {
+    "description": "Single-line & Multi-line Comments is a core concept in Script Anatomy & Shebang for shell scripting and command-line workflows. Understanding how Single-line & Multi-line Comments behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Shell Parameters",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameters.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "variables-expansions": {
+    "description": "Variables & Expansions is a core concept in Script Anatomy & Shebang for shell scripting and command-line workflows. Understanding how Variables & Expansions behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Shell Expansions",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Expansions.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "variables-var-value-no-spaces": {
+    "description": "Variables: var=\"value\" (No spaces!) is a core concept in Script Anatomy & Shebang for shell scripting and command-line workflows. Understanding how Variables: var=\"value\" (No spaces!) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Quoting",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Quoting.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "quoting-var-double-vs-var-single": {
+    "description": "Quoting: \"$var\" (double) vs '$var' (single) is a core concept in Script Anatomy & Shebang for shell scripting and command-line workflows. Understanding how Quoting: \"$var\" (double) vs '$var' (single) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Brace Expansion",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Brace-Expansion.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "command-substitution-cmd": {
+    "description": "Command Substitution $(cmd) is a core concept in Script Anatomy & Shebang for shell scripting and command-line workflows. Understanding how Command Substitution $(cmd) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Parameter Expansion",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "arithmetic-expansion-2-2": {
+    "description": "Arithmetic Expansion $((2 + 2)) is a core concept in Script Anatomy & Shebang for shell scripting and command-line workflows. Understanding how Arithmetic Expansion $((2 + 2)) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Process Substitution",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Process-Substitution.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "arguments-exit-codes-testing": {
+    "description": "Arguments, Exit Codes & Testing is a core concept in Bash Scripting Fundamentals for shell scripting and command-line workflows. Understanding how Arguments, Exit Codes & Testing behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Arithmetic Expansion",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Arithmetic-Expansion.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "arguments-status-codes": {
+    "description": "Arguments & Status Codes is a core concept in Arguments, Exit Codes & Testing for shell scripting and command-line workflows. Understanding how Arguments & Status Codes behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Conditional Constructs",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "positional-parameters-0-1-2": {
+    "description": "Positional Parameters: $0, $1, $2 is a core concept in Arguments, Exit Codes & Testing for shell scripting and command-line workflows. Understanding how Positional Parameters: $0, $1, $2 behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Looping Constructs",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "argument-count-pid": {
+    "description": "$# (Argument count) & $$ (PID) is a core concept in Arguments, Exit Codes & Testing for shell scripting and command-line workflows. Understanding how $# (Argument count) & $$ (PID) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Conditional Expressions",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "preserves-spaces-vs": {
+    "description": "\"$@\" (Preserves spaces) vs \"$*\" is a core concept in Arguments, Exit Codes & Testing for shell scripting and command-line workflows. Understanding how \"$@\" (Preserves spaces) vs \"$*\" behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Shell Functions",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "exit-codes-exit-0-vs-exit-1": {
+    "description": "Exit Codes: exit 0 vs exit 1, $? is a core concept in Arguments, Exit Codes & Testing for shell scripting and command-line workflows. Understanding how Exit Codes: exit 0 vs exit 1, $? behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Arrays",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Arrays.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "conditionals-test-operators": {
+    "description": "Conditionals & Test Operators is a core concept in Arguments, Exit Codes & Testing for shell scripting and command-line workflows. Understanding how Conditionals & Test Operators behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bourne Shell Builtins",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "test-command-test-and": {
+    "description": "Test Command: test and [ ] is a core concept in Arguments, Exit Codes & Testing for shell scripting and command-line workflows. Understanding how Test Command: test and [ ] behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Builtins",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "modern-bash-test": {
+    "description": "Modern Bash Test: [[ ]] is a core concept in Arguments, Exit Codes & Testing for shell scripting and command-line workflows. Understanding how Modern Bash Test: [[ ]] behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "The Set Builtin",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "string-tests-z-empty-n-non-empty": {
+    "description": "String Tests (-z empty, -n non-empty, ==) is a core concept in Arguments, Exit Codes & Testing for shell scripting and command-line workflows. Understanding how String Tests (-z empty, -n non-empty, ==) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Exit Status",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "numeric-eq-ne-lt-gt-file-f-d-s": {
+    "description": "Numeric (-eq, -ne, -lt, -gt) & File (-f, -d, -s) is a core concept in Arguments, Exit Codes & Testing for shell scripting and command-line workflows. Understanding how Numeric (-eq, -ne, -lt, -gt) & File (-f, -d, -s) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Directory Stack Builtins",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Directory-Stack-Builtins.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "conditional-branching": {
+    "description": "Conditional Branching is a core concept in Control Flow & Iteration for shell scripting and command-line workflows. Understanding how Conditional Branching behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Job Control Basics",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Job-Control-Basics.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "if-else-statements": {
+    "description": "if-else Statements is a core concept in Conditional Branching for shell scripting and command-line workflows. Understanding how if-else Statements behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Job Control Builtins",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Job-Control-Builtins.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "if-then-elif-else-fi": {
+    "description": "if ... then ... elif ... else ... fi is a core concept in Conditional Branching for shell scripting and command-line workflows. Understanding how if ... then ... elif ... else ... fi behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Coreutils Manual",
+        "url": "https://www.gnu.org/software/coreutils/manual/coreutils.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "logical-and-or-inside": {
+    "description": "Logical AND (&&) & OR (||) inside [[ ]] is a core concept in Conditional Branching for shell scripting and command-line workflows. Understanding how Logical AND (&&) & OR (||) inside [[ ]] behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Grep Manual",
+        "url": "https://www.gnu.org/software/grep/manual/grep.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "short-circuit-evaluation-cmd1-cmd2": {
+    "description": "Short-circuit Evaluation: cmd1 && cmd2 is a core concept in Conditional Branching for shell scripting and command-line workflows. Understanding how Short-circuit Evaluation: cmd1 && cmd2 behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Sed Manual",
+        "url": "https://www.gnu.org/software/sed/manual/sed.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "nested-conditions": {
+    "description": "Nested Conditions is a core concept in Conditional Branching for shell scripting and command-line workflows. Understanding how Nested Conditions behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Awk Manual",
+        "url": "https://www.gnu.org/software/gawk/manual/gawk.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "case-getopts": {
+    "description": "case & getopts is a core concept in Conditional Branching for shell scripting and command-line workflows. Understanding how case & getopts behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Findutils Manual",
+        "url": "https://www.gnu.org/software/findutils/manual/find.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "case-in-esac": {
+    "description": "case ... in ... esac is a core concept in Conditional Branching for shell scripting and command-line workflows. Understanding how case ... in ... esac behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "mkfifo(1) Linux Man Page",
+        "url": "https://man7.org/linux/man-pages/man1/mkfifo.1.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "pattern-matching-in-case-val1-val2": {
+    "description": "Pattern Matching in case (val1 | val2) is a core concept in Conditional Branching for shell scripting and command-line workflows. Understanding how Pattern Matching in case (val1 | val2) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "crontab(1) Linux Man Page",
+        "url": "https://man7.org/linux/man-pages/man1/crontab.1.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "wildcard-default-case": {
+    "description": "Wildcard Default Case (*)) is a core concept in Conditional Branching for shell scripting and command-line workflows. Understanding how Wildcard Default Case (*)) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "signal(7) Linux Man Page",
+        "url": "https://man7.org/linux/man-pages/man7/signal.7.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "getopts-for-command-line-flag-parsing": {
+    "description": "getopts for Command-Line Flag Parsing is a core concept in Conditional Branching for shell scripting and command-line workflows. Understanding how getopts for Command-Line Flag Parsing behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "jq Manual",
+        "url": "https://jqlang.org/manual/",
+        "kind": "official"
+      }
+    ]
+  },
+  "loops-iteration": {
+    "description": "Loops & Iteration is a core concept in Control Flow & Iteration for shell scripting and command-line workflows. Understanding how Loops & Iteration behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "tmux Wiki",
+        "url": "https://github.com/tmux/tmux/wiki",
+        "kind": "official"
+      }
+    ]
+  },
+  "for-loops": {
+    "description": "for Loops is a core concept in Loops & Iteration for shell scripting and command-line workflows. Understanding how for Loops behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "POSIX Shell Command Language",
+        "url": "https://pubs.opengroup.org/onlinepubs/9799919799.2024edition/utilities/V3_chap02.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "for-item-in-list": {
+    "description": "for item in \"${list[@]}\" is a core concept in Loops & Iteration for shell scripting and command-line workflows. Understanding how for item in \"${list[@]}\" behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Bash Manual",
+        "url": "https://www.gnu.org/software/bash/manual/",
+        "kind": "official"
+      }
+    ]
+  },
+  "for-f-in-txt-glob-loops": {
+    "description": "for f in *.txt (Glob loops) is a core concept in Loops & Iteration for shell scripting and command-line workflows. Understanding how for f in *.txt (Glob loops) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Zsh User Documentation",
+        "url": "https://zsh.sourceforge.io/Doc/Release/index.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "range-brace-expansion-1-10": {
+    "description": "Range Brace Expansion {1..10} is a core concept in Loops & Iteration for shell scripting and command-line workflows. Understanding how Range Brace Expansion {1..10} behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Starship Prompt Guide",
+        "url": "https://starship.rs/guide/",
+        "kind": "official"
+      }
+    ]
+  },
+  "c-style-for-i-0-i-10-i": {
+    "description": "C-Style for ((i=0; i<10; i++)) is a core concept in Loops & Iteration for shell scripting and command-line workflows. Understanding how C-Style for ((i=0; i<10; i++)) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "ShellCheck Static Analysis",
+        "url": "https://www.shellcheck.net/",
+        "kind": "official"
+      }
+    ]
+  },
+  "while-until-stream-reading": {
+    "description": "while, until & Stream Reading is a core concept in Loops & Iteration for shell scripting and command-line workflows. Understanding how while, until & Stream Reading behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Startup Files",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "while-condition-do-done": {
+    "description": "while [[ condition ]]; do ... done is a core concept in Loops & Iteration for shell scripting and command-line workflows. Understanding how while [[ condition ]]; do ... done behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Redirections",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "reading-file-line-by-line-while-ifs-read-r": {
+    "description": "Reading File Line-by-Line (while IFS= read -r) is a core concept in Loops & Iteration for shell scripting and command-line workflows. Understanding how Reading File Line-by-Line (while IFS= read -r) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Pipelines",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Pipelines.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "until-loops-loop-until-condition-true": {
+    "description": "until Loops (Loop until condition true) is a core concept in Loops & Iteration for shell scripting and command-line workflows. Understanding how until Loops (Loop until condition true) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Shell Parameters",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameters.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "break-continue-flow-control": {
+    "description": "break & continue flow control is a core concept in Loops & Iteration for shell scripting and command-line workflows. Understanding how break & continue flow control behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Shell Expansions",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Expansions.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "function-definitions-scoping": {
+    "description": "Function Definitions & Scoping is a core concept in Functions & Script Architecture for shell scripting and command-line workflows. Understanding how Function Definitions & Scoping behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Quoting",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Quoting.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "function-mechanics": {
+    "description": "Function Mechanics is a core concept in Function Definitions & Scoping for shell scripting and command-line workflows. Understanding how Function Mechanics behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Brace Expansion",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Brace-Expansion.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "my-func-definition": {
+    "description": "my_func() { ... } Definition is a core concept in Function Definitions & Scoping for shell scripting and command-line workflows. Understanding how my_func() { ... } Definition behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Parameter Expansion",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "passing-arguments-to-functions-1-2": {
+    "description": "Passing Arguments to Functions ($1, $2) is a core concept in Function Definitions & Scoping for shell scripting and command-line workflows. Understanding how Passing Arguments to Functions ($1, $2) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Process Substitution",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Process-Substitution.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "function-return-codes-return-0-255": {
+    "description": "Function Return Codes (return 0..255) is a core concept in Function Definitions & Scoping for shell scripting and command-line workflows. Understanding how Function Return Codes (return 0..255) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Arithmetic Expansion",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Arithmetic-Expansion.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "returning-strings-via-stdout-echo": {
+    "description": "Returning Strings via stdout echo is a core concept in Function Definitions & Scoping for shell scripting and command-line workflows. Understanding how Returning Strings via stdout echo behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Conditional Constructs",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "local-scope-parameter-expansion": {
+    "description": "Local Scope & Parameter Expansion is a core concept in Function Definitions & Scoping for shell scripting and command-line workflows. Understanding how Local Scope & Parameter Expansion behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Looping Constructs",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "local-keyword-prevent-global-contamination": {
+    "description": "local keyword (Prevent global contamination) is a core concept in Function Definitions & Scoping for shell scripting and command-line workflows. Understanding how local keyword (Prevent global contamination) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Conditional Expressions",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "readonly-variables-constants": {
+    "description": "readonly Variables & Constants is a core concept in Function Definitions & Scoping for shell scripting and command-line workflows. Understanding how readonly Variables & Constants behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Shell Functions",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "variable-default-fallback-var-default": {
+    "description": "Variable Default Fallback: ${VAR:-default} is a core concept in Function Definitions & Scoping for shell scripting and command-line workflows. Understanding how Variable Default Fallback: ${VAR:-default} behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Arrays",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Arrays.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "string-manipulation-var-prefix-var-suffix": {
+    "description": "String Manipulation: ${var#prefix}, ${var%suffix} is a core concept in Function Definitions & Scoping for shell scripting and command-line workflows. Understanding how String Manipulation: ${var#prefix}, ${var%suffix} behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bourne Shell Builtins",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "strict-mode-resilient-error-handling": {
+    "description": "Strict Mode & Resilient Error Handling is a core concept in Functions & Script Architecture for shell scripting and command-line workflows. Understanding how Strict Mode & Resilient Error Handling behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Builtins",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "unofficial-bash-strict-mode": {
+    "description": "Unofficial Bash Strict Mode is a core concept in Strict Mode & Resilient Error Handling for shell scripting and command-line workflows. Understanding how Unofficial Bash Strict Mode behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "The Set Builtin",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "strict-mode-set-euo-pipefail": {
+    "description": "Strict Mode: set -euo pipefail is a core concept in Strict Mode & Resilient Error Handling for shell scripting and command-line workflows. Understanding how Strict Mode: set -euo pipefail behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Exit Status",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "set-e-exit-immediately-on-error": {
+    "description": "set -e (Exit immediately on error) is a core concept in Strict Mode & Resilient Error Handling for shell scripting and command-line workflows. Understanding how set -e (Exit immediately on error) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Directory Stack Builtins",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Directory-Stack-Builtins.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "set-u-treat-unset-variables-as-error": {
+    "description": "set -u (Treat unset variables as error) is a core concept in Strict Mode & Resilient Error Handling for shell scripting and command-line workflows. Understanding how set -u (Treat unset variables as error) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Job Control Basics",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Job-Control-Basics.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "set-o-pipefail-fail-on-pipe-errors": {
+    "description": "set -o pipefail (Fail on pipe errors) is a core concept in Strict Mode & Resilient Error Handling for shell scripting and command-line workflows. Understanding how set -o pipefail (Fail on pipe errors) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Job Control Builtins",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Job-Control-Builtins.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "traps-cleanup-debugging": {
+    "description": "Traps, Cleanup & Debugging is a core concept in Strict Mode & Resilient Error Handling for shell scripting and command-line workflows. Understanding how Traps, Cleanup & Debugging behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Coreutils Manual",
+        "url": "https://www.gnu.org/software/coreutils/manual/coreutils.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "trap-cleanup-exit-err-int": {
+    "description": "trap 'cleanup' EXIT ERR INT is a core concept in Strict Mode & Resilient Error Handling for shell scripting and command-line workflows. Understanding how trap 'cleanup' EXIT ERR INT behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Grep Manual",
+        "url": "https://www.gnu.org/software/grep/manual/grep.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "graceful-temp-file-removal-on-exit": {
+    "description": "Graceful Temp File Removal on Exit is a core concept in Strict Mode & Resilient Error Handling for shell scripting and command-line workflows. Understanding how Graceful Temp File Removal on Exit behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Sed Manual",
+        "url": "https://www.gnu.org/software/sed/manual/sed.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "debugging-with-bash-x-set-x": {
+    "description": "Debugging with bash -x / set -x is a core concept in Strict Mode & Resilient Error Handling for shell scripting and command-line workflows. Understanding how Debugging with bash -x / set -x behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Awk Manual",
+        "url": "https://www.gnu.org/software/gawk/manual/gawk.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "modular-script-sourcing-source-lib-sh": {
+    "description": "Modular Script Sourcing (source ./lib.sh) is a core concept in Strict Mode & Resilient Error Handling for shell scripting and command-line workflows. Understanding how Modular Script Sourcing (source ./lib.sh) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Findutils Manual",
+        "url": "https://www.gnu.org/software/findutils/manual/find.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "environment-variables-process-control": {
+    "description": "Environment Variables & Process Control is a core concept in Environment, Job Control & Automation for shell scripting and command-line workflows. Understanding how Environment Variables & Process Control behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "mkfifo(1) Linux Man Page",
+        "url": "https://man7.org/linux/man-pages/man1/mkfifo.1.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "environment-configuration": {
+    "description": "Environment Configuration is a core concept in Environment Variables & Process Control for shell scripting and command-line workflows. Understanding how Environment Configuration behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "crontab(1) Linux Man Page",
+        "url": "https://man7.org/linux/man-pages/man1/crontab.1.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "export-var-value": {
+    "description": "export VAR=\"value\" is a core concept in Environment Variables & Process Control for shell scripting and command-line workflows. Understanding how export VAR=\"value\" behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "signal(7) Linux Man Page",
+        "url": "https://man7.org/linux/man-pages/man7/signal.7.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "env-printenv-inspecting-variables": {
+    "description": "env, printenv & inspecting variables is a core concept in Environment Variables & Process Control for shell scripting and command-line workflows. Understanding how env, printenv & inspecting variables behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "jq Manual",
+        "url": "https://jqlang.org/manual/",
+        "kind": "official"
+      }
+    ]
+  },
+  "manipulating-path-path-home-bin-path": {
+    "description": "Manipulating PATH (PATH=\"$HOME/bin:$PATH\") is a core concept in Environment Variables & Process Control for shell scripting and command-line workflows. Understanding how Manipulating PATH (PATH=\"$HOME/bin:$PATH\") behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "tmux Wiki",
+        "url": "https://github.com/tmux/tmux/wiki",
+        "kind": "official"
+      }
+    ]
+  },
+  "subprocess-inheritance-of-environment": {
+    "description": "Subprocess Inheritance of Environment is a core concept in Environment Variables & Process Control for shell scripting and command-line workflows. Understanding how Subprocess Inheritance of Environment behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "POSIX Shell Command Language",
+        "url": "https://pubs.opengroup.org/onlinepubs/9799919799.2024edition/utilities/V3_chap02.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "job-process-management": {
+    "description": "Job & Process Management is a core concept in Environment Variables & Process Control for shell scripting and command-line workflows. Understanding how Job & Process Management behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "GNU Bash Manual",
+        "url": "https://www.gnu.org/software/bash/manual/",
+        "kind": "official"
+      }
+    ]
+  },
+  "background-operator": {
+    "description": "Background Operator (&) is a core concept in Environment Variables & Process Control for shell scripting and command-line workflows. Understanding how Background Operator (&) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Zsh User Documentation",
+        "url": "https://zsh.sourceforge.io/Doc/Release/index.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "nohup-immunity-to-hangups": {
+    "description": "nohup (Immunity to hangups) is a core concept in Environment Variables & Process Control for shell scripting and command-line workflows. Understanding how nohup (Immunity to hangups) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Starship Prompt Guide",
+        "url": "https://starship.rs/guide/",
+        "kind": "official"
+      }
+    ]
+  },
+  "job-inspection-jobs-fg-bg": {
+    "description": "Job Inspection: jobs, fg, bg is a core concept in Environment Variables & Process Control for shell scripting and command-line workflows. Understanding how Job Inspection: jobs, fg, bg behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "ShellCheck Static Analysis",
+        "url": "https://www.shellcheck.net/",
+        "kind": "official"
+      }
+    ]
+  },
+  "disown-detach-job-from-shell-session": {
+    "description": "disown (Detach job from shell session) is a core concept in Environment Variables & Process Control for shell scripting and command-line workflows. Understanding how disown (Detach job from shell session) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Startup Files",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "signals-scheduled-automation": {
+    "description": "Signals & Scheduled Automation is a core concept in Environment, Job Control & Automation for shell scripting and command-line workflows. Understanding how Signals & Scheduled Automation behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Redirections",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "signals-process-termination": {
+    "description": "Signals & Process Termination is a core concept in Signals & Scheduled Automation for shell scripting and command-line workflows. Understanding how Signals & Process Termination behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Pipelines",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Pipelines.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "posix-signals-sigterm-15-sigkill-9": {
+    "description": "POSIX Signals: SIGTERM (15), SIGKILL (9) is a core concept in Signals & Scheduled Automation for shell scripting and command-line workflows. Understanding how POSIX Signals: SIGTERM (15), SIGKILL (9) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Shell Parameters",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameters.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "sighup-1-sigint-2-ctrl-c": {
+    "description": "SIGHUP (1), SIGINT (2) - Ctrl+C is a core concept in Signals & Scheduled Automation for shell scripting and command-line workflows. Understanding how SIGHUP (1), SIGINT (2) - Ctrl+C behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Shell Expansions",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Expansions.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "kill-kill-9-pkill-killall": {
+    "description": "kill, kill -9, pkill, killall is a core concept in Signals & Scheduled Automation for shell scripting and command-line workflows. Understanding how kill, kill -9, pkill, killall behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Quoting",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Quoting.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "checking-process-status-ps-aux-top-htop": {
+    "description": "Checking Process Status (ps aux, top, htop) is a core concept in Signals & Scheduled Automation for shell scripting and command-line workflows. Understanding how Checking Process Status (ps aux, top, htop) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Brace Expansion",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Brace-Expansion.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "scheduled-automation": {
+    "description": "Scheduled Automation is a core concept in Signals & Scheduled Automation for shell scripting and command-line workflows. Understanding how Scheduled Automation behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Parameter Expansion",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "cron-crontab-e": {
+    "description": "cron & crontab -e is a core concept in Signals & Scheduled Automation for shell scripting and command-line workflows. Understanding how cron & crontab -e behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Process Substitution",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Process-Substitution.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "cron-syntax-schedule": {
+    "description": "Cron Syntax (* * * * * schedule) is a core concept in Signals & Scheduled Automation for shell scripting and command-line workflows. Understanding how Cron Syntax (* * * * * schedule) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Arithmetic Expansion",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Arithmetic-Expansion.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "at-command-one-time-scheduled-tasks": {
+    "description": "at Command (One-time scheduled tasks) is a core concept in Signals & Scheduled Automation for shell scripting and command-line workflows. Understanding how at Command (One-time scheduled tasks) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Conditional Constructs",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "systemd-timers-services-modern-cron": {
+    "description": "systemd Timers & Services (Modern cron) is a core concept in Signals & Scheduled Automation for shell scripting and command-line workflows. Understanding how systemd Timers & Services (Modern cron) behaves in POSIX and Bash environments helps you write reliable, maintainable automation scripts, avoid quoting or subshell pitfalls, and debug terminal pipelines effectively.",
+    "resources": [
+      {
+        "title": "Bash Looping Constructs",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html",
+        "kind": "official"
+      }
+    ]
+  }
+}

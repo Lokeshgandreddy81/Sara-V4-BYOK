@@ -1,0 +1,2737 @@
+{
+  "prerequisites-environment": {
+    "description": "Before building Django applications, you need a solid Python runtime, isolated dependency management, and working familiarity with HTTP and relational databases. Setting up clean local tooling early prevents version conflicts across projects and makes deployment predictable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Python Tutorial",
+        "url": "https://docs.python.org/3/tutorial/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Python venv Documentation",
+        "url": "https://docs.python.org/3/library/venv.html"
+      }
+    ]
+  },
+  "python-tooling": {
+    "description": "Django is written in pure Python, so fluency with modules, packages, virtual environments, and dependency files directly speeds up every stage of development. Reliable tooling keeps local development aligned with CI pipelines and production containers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Python Tutorial",
+        "url": "https://docs.python.org/3/tutorial/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Python Documentation Hub",
+        "url": "https://www.python.org/doc/"
+      }
+    ]
+  },
+  "python-fundamentals-oop": {
+    "description": "Django models, class-based views, forms, and DRF serializers all rely heavily on Python classes, inheritance, mixins, decorators, and dunder methods. Mastering object-oriented Python lets you read Django's source code and override framework hooks cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Python Tutorial",
+        "url": "https://docs.python.org/3/tutorial/index.html"
+      }
+    ]
+  },
+  "virtual-environments-venv-uv-poetry": {
+    "description": "Virtual environments isolate each Django project's Python interpreter and installed packages from the system environment and other apps. Standard venv, fast Rust-based uv, and Poetry all prevent dependency collisions when upgrading Django or third-party libraries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "venv — Creation of Virtual Environments",
+        "url": "https://docs.python.org/3/library/venv.html"
+      }
+    ]
+  },
+  "pip-requirements-txt-pyproject-toml": {
+    "description": "Managing dependencies with pip, pinned requirements.txt files, or modern pyproject.toml manifests ensures every developer and server installs identical package versions. Separating runtime dependencies from dev tools like debuggers and linters keeps production images lean.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Python Tutorial: Virtual Environments and Packages",
+        "url": "https://docs.python.org/3/tutorial/index.html"
+      }
+    ]
+  },
+  "relational-database-basics": {
+    "description": "Django's ORM maps Python classes to relational tables, columns, primary keys, foreign keys, and SQL joins. Understanding normalization, indexes, and basic SQL helps you design clean schemas and diagnose slow ORM queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Models Overview",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/models/"
+      }
+    ]
+  },
+  "web-fundamentals": {
+    "description": "Every Django view receives an HTTP request and returns an HTTP response, making headers, status codes, cookies, and stateless request-response cycles core daily concepts. Knowing how browsers and servers exchange data makes debugging auth, caching, and forms straightforward.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Writing Views in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/http/views/"
+      }
+    ]
+  },
+  "http-protocol-methods-get-post-put-delete": {
+    "description": "HTTP methods communicate intent between clients and Django views: GET retrieves data safely, POST creates resources or submits forms, PUT and PATCH update records, and DELETE removes them. Respecting method semantics keeps HTML forms, CSRF checks, and REST APIs predictable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Writing Views in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/http/views/"
+      }
+    ]
+  },
+  "client-server-architecture": {
+    "description": "In client-server web applications, browsers or mobile clients send HTTP requests over a network to a Django backend that runs business logic, queries a database, and returns HTML or JSON. Separating presentation from server state enables scaling web workers independently of clients.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django URL Dispatcher",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/http/urls/"
+      }
+    ]
+  },
+  "command-line-terminal-basics": {
+    "description": "Working with Django involves running management commands like runserver, makemigrations, migrate, shell, and test from the terminal. Comfort with shell navigation, environment variables, and process management streamlines local debugging and server operations.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MIT Missing Semester: The Shell",
+        "url": "https://missing.csail.mit.edu/2020/course-shell/"
+      }
+    ]
+  },
+  "mvt-pattern-project-architecture": {
+    "description": "Django organizes web applications around the Model-View-Template architecture, splitting database schema, request handling, and HTML rendering into distinct layers. A clear project layout with focused apps and environment-aware settings keeps large codebases maintainable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Settings Guide",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/settings/"
+      }
+    ]
+  },
+  "django-architectural-paradigm": {
+    "description": "Django follows a batteries-included philosophy, bundling an ORM, authentication, admin panel, form handling, and security middleware out of the box. Its loose-coupling design lets you swap components like templates or auth backends without rewriting the rest of the app.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Models Overview",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/models/"
+      }
+    ]
+  },
+  "model-view-template-mvt-vs-mvc": {
+    "description": "Django's Model-View-Template pattern maps closely to MVC, except Django's View acts like a controller that fetches data and selects what to render, while the Template handles HTML presentation. The framework itself handles URL routing and request dispatch between them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Templates in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/templates/"
+      }
+    ]
+  },
+  "django-admin-startproject-manage-py": {
+    "description": "Running django-admin startproject scaffolds the core project package containing settings.py, urls.py, wsgi.py, asgi.py, and manage.py. The generated manage.py script sets DJANGO_SETTINGS_MODULE automatically so you can run migrations, tests, and the dev server.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Settings Guide",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/settings/"
+      }
+    ]
+  },
+  "modular-apps-python-manage-py-startapp": {
+    "description": "Django projects are composed of modular apps created with python manage.py startapp, each encapsulating a focused domain such as accounts, billing, or blog. Keeping models, views, URLs, and tests scoped per app improves reuse and team ownership.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Settings Guide",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/settings/"
+      }
+    ]
+  },
+  "installed-apps-configuration": {
+    "description": "The INSTALLED_APPS list in settings.py registers every built-in contrib module, third-party package, and local app active in your project. Django inspects this ordered list to discover models for migrations, static assets, templates, and management commands.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Settings Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/settings/"
+      }
+    ]
+  },
+  "configuration-environments": {
+    "description": "Production Django deployments require different debug flags, database credentials, allowed hosts, and cache backends than local laptops. Structuring configuration around environment variables prevents secrets from leaking into version control.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Settings Guide",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/settings/"
+      },
+      {
+        "kind": "docs",
+        "title": "django-environ on GitHub",
+        "url": "https://github.com/joke2k/django-environ"
+      }
+    ]
+  },
+  "settings-py-organization": {
+    "description": "A Django settings module is standard Python code defining uppercase configuration variables like DATABASES, MIDDLEWARE, TEMPLATES, and ALLOWED_HOSTS. Grouping related settings logically and keeping defaults clean makes audits and upgrades much easier.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Settings Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/settings/"
+      }
+    ]
+  },
+  "django-environ-python-decouple-for-secrets": {
+    "description": "Libraries like django-environ and python-decouple load typed configuration values and connection URLs from OS environment variables or local .env files. They let you parse DATABASE_URL, REDIS_URL, and boolean flags cleanly without hardcoding secrets in settings.py.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "django-environ on GitHub",
+        "url": "https://github.com/joke2k/django-environ"
+      }
+    ]
+  },
+  "splitting-settings-base-local-production": {
+    "description": "Larger projects replace a monolithic settings.py with a settings package containing base.py, local.py, and production.py modules. Pointing DJANGO_SETTINGS_MODULE to the target module keeps development tools like debug toolbar out of production builds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Settings Guide",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/settings/"
+      }
+    ]
+  },
+  "django-system-check-framework": {
+    "description": "Django's system check framework runs static validations across models, URLs, templates, and security settings before commands like runserver and migrate execute. You can also register custom checks with @register to enforce team conventions in CI.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "System Check Framework",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/checks/"
+      },
+      {
+        "kind": "article",
+        "title": "Automate Checks for Your Django Project",
+        "url": "https://www.jetbrains.com/guide/django/tips/django-system-check-framework/"
+      }
+    ]
+  },
+  "url-routing-request-lifecycle": {
+    "description": "When an HTTP request arrives, Django passes it through a WSGI or ASGI handler, runs request middleware in order, matches the URL path via ROOT_URLCONF, executes the view, and returns the response back up the middleware chain.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django URL Dispatcher",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/http/urls/"
+      },
+      {
+        "kind": "docs",
+        "title": "Django Middleware Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/middleware/"
+      }
+    ]
+  },
+  "url-dispatcher": {
+    "description": "Django's URL dispatcher maps incoming URL paths to view callables using Python urlpatterns lists defined in urls.py. It evaluates patterns top to bottom, stops at the first match, and passes any captured path parameters as view arguments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django URL Dispatcher",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/http/urls/"
+      }
+    ]
+  },
+  "urls-py-path-function": {
+    "description": "The path() function in urls.py registers clean, human-readable routes without raw regex boilerplate, connecting a route string to a view and optional name. You can compose modular app routes into the root URLconf using include().",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django URL Dispatcher",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/http/urls/"
+      }
+    ]
+  },
+  "path-converters-str-int-slug-uuid": {
+    "description": "Built-in path converters like <int:id>, <slug:slug>, <uuid:token>, and <str:name> match typed URL segments and automatically convert them to Python objects before calling your view. Invalid segments fail to match and trigger a 404 unless another pattern catches them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django URL Dispatcher",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/http/urls/"
+      }
+    ]
+  },
+  "re-path-for-regex-patterns": {
+    "description": "When standard path converters are not expressive enough, re_path() lets you match URLs with Python regular expressions and named capture groups like (?P<year>[0-9]{4}). Every captured value from re_path() arrives in the view as a string.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django URL Dispatcher",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/http/urls/"
+      }
+    ]
+  },
+  "url-namespacing-app-name-with-reverse": {
+    "description": "Setting app_name in an app's urls.py namespaces its route names so multiple apps can safely define routes like detail or list without colliding. Using reverse('blog:detail', kwargs={'pk': 1}) or the {% url %} tag avoids hardcoding URL paths.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Django URLs Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/urls/"
+      }
+    ]
+  },
+  "request-response-lifecycle": {
+    "description": "Every request moves from the web server through WSGI or ASGI into Django's handler, traverses middleware hooks, invokes the resolved view, and flows back through response middleware. Understanding this pipeline clarifies where auth, sessions, CSRF, and caching execute.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Middleware Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/middleware/"
+      }
+    ]
+  },
+  "httprequest-httpresponse-objects": {
+    "description": "Django wraps incoming HTTP data in an HttpRequest object exposing method, GET, POST, headers, cookies, user, and body attributes. Views return an HttpResponse or subclass such as HttpResponseRedirect or JsonResponse with status codes and headers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Writing Views in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/http/views/"
+      }
+    ]
+  },
+  "wsgi-wsgi-py-asgi-asgi-py-handlers": {
+    "description": "Django exposes a synchronous WSGI callable in wsgi.py for servers like Gunicorn and an asynchronous ASGI callable in asgi.py for Uvicorn or Daphne. Choosing ASGI unlocks async views, streaming responses, and WebSockets alongside regular HTTP traffic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Asynchronous Support in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/async/"
+      },
+      {
+        "kind": "article",
+        "title": "Difference Between ASGI and WSGI in Django",
+        "url": "https://www.geeksforgeeks.org/python/difference-between-asgi-and-wsgi-in-django/"
+      }
+    ]
+  },
+  "middleware-pipeline-architecture": {
+    "description": "Middleware classes wrap the entire view layer in an onion-like chain configured by the MIDDLEWARE setting. Request logic runs top to bottom while response logic unwinds bottom to top, so ordering security, session, cache, and CSRF middleware correctly matters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Middleware Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/middleware/"
+      }
+    ]
+  },
+  "custom-middleware-creation-call-process-view": {
+    "description": "Custom middleware is a callable initialized with get_response that implements __call__(self, request) to inspect or modify requests and responses globally. Optional hooks like process_view, process_exception, and process_template_response add fine-grained interception.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Middleware Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/middleware/"
+      }
+    ]
+  },
+  "model-fields-schema-definition": {
+    "description": "Django models subclass django.db.models.Model and declare typed field attributes that define database column types, default form widgets, and validation constraints. Careful field selection enforces data integrity at both the Python and SQL layers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Django Model Field Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/models/fields/"
+      }
+    ]
+  },
+  "core-model-fields": {
+    "description": "Django ships with built-in field classes covering text, numbers, booleans, dates, UUIDs, files, and structured JSON across supported database backends. Picking the exact field type gives you automatic type casting, admin widgets, and appropriate SQL storage.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Django Model Field Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/models/fields/"
+      }
+    ]
+  },
+  "charfield-textfield-slugfield": {
+    "description": "CharField stores short bounded strings requiring max_length, TextField holds arbitrary long text without a fixed length cap, and SlugField validates URL-safe letters, numbers, underscores, and hyphens while adding a database index by default.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Django Model Field Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/models/fields/"
+      }
+    ]
+  },
+  "integerfield-decimalfield-floatfield": {
+    "description": "IntegerField stores whole numbers, FloatField stores binary floating-point values for scientific measurements, and DecimalField stores exact fixed-precision numbers using max_digits and decimal_places—making DecimalField mandatory for prices and financial totals.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Django Model Field Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/models/fields/"
+      }
+    ]
+  },
+  "datetimefield-auto-now-auto-now-add": {
+    "description": "DateTimeField stores Python datetime values with timezone support when USE_TZ is enabled. Passing auto_now_add=True records creation time once on insert, while auto_now=True refreshes the timestamp on every Model.save() call (though not on QuerySet.update()).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Django Model Field Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/models/fields/"
+      }
+    ]
+  },
+  "booleanfield-emailfield-uuidfield": {
+    "description": "BooleanField stores true or false flags, EmailField validates email syntax via EmailValidator on top of a CharField, and UUIDField stores globally unique 128-bit identifiers using native UUID columns on PostgreSQL for non-guessable resource IDs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Django Model Field Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/models/fields/"
+      }
+    ]
+  },
+  "jsonfield-postgresql-sqlite": {
+    "description": "JSONField stores semi-structured dictionaries and lists natively using JSONB on PostgreSQL and JSON on SQLite or MySQL. Django's ORM supports key, path, and containment lookups directly inside JSONField values without deserializing rows in Python.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL Docs: JSON Types",
+        "url": "https://www.postgresql.org/docs/current/datatype-json.html"
+      }
+    ]
+  },
+  "field-attributes-model-meta": {
+    "description": "Field options control nullability, defaults, uniqueness, and indexing at the column level, while an inner Meta class configures table-wide settings like default ordering, constraints, indexes, and human-readable names.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Django Model Meta Options",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/models/options/"
+      }
+    ]
+  },
+  "field-options-null-blank-default-choices": {
+    "description": "Setting null=True allows SQL NULL in the database, whereas blank=True permits empty values during form and admin validation; for string fields, prefer blank=True with default='' to avoid two representations of empty. Choices restricts values to labeled constants.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Models Overview",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/models/"
+      }
+    ]
+  },
+  "primary-keys-db-index-true": {
+    "description": "Django adds an automatic BigAutoField primary key unless you explicitly set primary_key=True on another field like UUIDField. Adding db_index=True or Meta.indexes creates database indexes that speed up frequent filter and order_by lookups.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Django Model Meta Options",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/models/options/"
+      }
+    ]
+  },
+  "unique-true-uniqueconstraint": {
+    "description": "Setting unique=True enforces column uniqueness in the database and automatically creates an index. For multi-column, conditional, or case-insensitive uniqueness rules, declare UniqueConstraint entries inside Meta.constraints.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Django Model Meta Options",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/models/options/"
+      }
+    ]
+  },
+  "model-meta-options-ordering-verbose-name-db-table": {
+    "description": "The inner Meta class customizes non-field model metadata: ordering sets default sort order, verbose_name and verbose_name_plural control admin labels, and db_table overrides the auto-generated app_model SQL table name.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Django Model Meta Options",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/models/options/"
+      }
+    ]
+  },
+  "str-method-representation": {
+    "description": "Defining __str__(self) on every model returns a concise human-readable string displayed in the Django admin, shell output, and foreign-key select dropdowns. Always keep __str__ lightweight so it never triggers unexpected database queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Models Overview",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/models/"
+      }
+    ]
+  },
+  "database-relationships": {
+    "description": "Django models relational links using ForeignKey, OneToOneField, and ManyToManyField, generating both database foreign-key constraints and Python descriptors for traversing related records in either direction.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Making Queries in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/queries/"
+      }
+    ]
+  },
+  "hierarchical-relations": {
+    "description": "One-to-many, one-to-one, and self-referential foreign keys model parent-child trees, user profile extensions, and ownership hierarchies cleanly in SQL while letting Django enforce referential integrity on deletion.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Making Queries in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/queries/"
+      }
+    ]
+  },
+  "one-to-many-foreignkey-with-related-name": {
+    "description": "ForeignKey defines a many-to-one relationship from a child model to a parent model. Specifying related_name (such as 'articles' instead of the default 'article_set') makes reverse lookups like author.articles.all() clear and self-documenting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Making Queries in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/queries/"
+      }
+    ]
+  },
+  "on-delete-behaviors-cascade-protect-set-null": {
+    "description": "Every ForeignKey requires an explicit on_delete policy: CASCADE deletes dependent rows, PROTECT raises ProtectedError to block deletion while children exist, and SET_NULL clears the reference on nullable fields to preserve historical records.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Docs: Many-to-One Relationships",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/examples/many_to_one/"
+      }
+    ]
+  },
+  "one-to-one-onetoonefield-user-profiles": {
+    "description": "OneToOneField enforces a unique foreign key linking one record to at most one partner record, commonly used to attach optional UserProfile details to AUTH_USER_MODEL without bloating the core authentication table.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Customizing Authentication in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/auth/customizing/"
+      }
+    ]
+  },
+  "self-referential-relationships-tree-structures": {
+    "description": "Pointing ForeignKey('self', null=True, blank=True, on_delete=models.CASCADE) lets a model reference itself to represent nested categories, org charts, or threaded comments without creating separate tables per depth level.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Making Queries in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/queries/"
+      }
+    ]
+  },
+  "many-to-many-polymorphic": {
+    "description": "Many-to-many fields connect records across a join table when both sides can link to multiple instances, while Django's contenttypes framework enables generic polymorphic associations when a model must point to several different target models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Making Queries in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/queries/"
+      }
+    ]
+  },
+  "many-to-many-manytomanyfield": {
+    "description": "ManyToManyField automatically creates a hidden join table and exposes a related manager with add(), remove(), set(), and clear() methods. Place the field on whichever model makes form editing and semantic ownership most natural.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Models Overview",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/models/"
+      }
+    ]
+  },
+  "intermediary-through-table-models": {
+    "description": "Passing through='Membership' on a ManyToManyField replaces the automatic join table with an explicit model where you can store extra attributes like role, joined_at, or sort order, and attach custom constraints or indexes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Models Overview",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/models/"
+      }
+    ]
+  },
+  "forward-reverse-relation-queries": {
+    "description": "Django's double-underscore lookup syntax spans relationships in both directions, allowing queries like Order.objects.filter(customer__email__endswith='@corp.com') forward or Customer.objects.filter(orders__total__gt=100) in reverse.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Making Queries in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/queries/"
+      }
+    ]
+  },
+  "generic-foreign-keys-with-contenttypes": {
+    "description": "Using django.contrib.contenttypes, a GenericForeignKey combines a ForeignKey to ContentType with an object_id integer field so models like tags or comments can attach to any model class, trading database-level foreign-key enforcement for flexibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Authentication & ContentTypes Overview",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/auth/"
+      }
+    ]
+  },
+  "database-migrations": {
+    "description": "Django's migration system tracks model changes as version-controlled Python files that alter your database schema safely across environments. Treat migrations like production code and review generated operations before deploying.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Migrations Guide",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/migrations/"
+      }
+    ]
+  },
+  "migration-workflow": {
+    "description": "The core migration loop edits models.py, generates declarative migration files with makemigrations, inspects the SQL when needed, and applies changes with migrate. Keeping migrations atomic and sequential prevents schema drift between teammates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Migrations Guide",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/migrations/"
+      }
+    ]
+  },
+  "python-manage-py-makemigrations": {
+    "description": "Running python manage.py makemigrations diffs your current model definitions against existing migration files and writes new numbered Python migration scripts. Use --dry-run or --check in CI to catch uncommitted schema changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Migrations Guide",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/migrations/"
+      }
+    ]
+  },
+  "python-manage-py-migrate": {
+    "description": "Running python manage.py migrate executes all unapplied migration files in dependency order and records each applied name in the django_migrations table. On PostgreSQL, DDL migrations run inside a transaction by default for clean rollbacks on failure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Migrations Guide",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/migrations/"
+      }
+    ]
+  },
+  "showmigrations-sqlmigrate-inspection": {
+    "description": "Use python manage.py showmigrations to see which migrations are applied or pending across apps, and sqlmigrate <app> <number> to print the exact DDL statements before running them on a live production database.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Migrations Guide",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/migrations/"
+      }
+    ]
+  },
+  "reversible-migrations-rollbacks": {
+    "description": "Django can unapply migrations by running python manage.py migrate <app> <previous_number> or zero to roll back an entire app. Always supply a reverse_code function for custom RunPython operations so rollbacks do not raise IrreversibleError.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Migrations Guide",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/migrations/"
+      }
+    ]
+  },
+  "advanced-migrations": {
+    "description": "Beyond simple column additions, production teams rely on data migrations, migration squashing, and multi-step expand-and-contract rollouts to evolve large tables without locking traffic or losing existing rows.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Django Migration Operations Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/migration-operations/"
+      },
+      {
+        "kind": "docs",
+        "title": "Database Transactions in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/transactions/"
+      }
+    ]
+  },
+  "data-migrations-with-runpython-runsql": {
+    "description": "Data migrations transform existing rows using migrations.RunPython(func, reverse_func) or migrations.RunSQL() inside an empty migration created with --empty. Always load historical models via apps.get_model() rather than importing live models directly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Database Transactions in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/transactions/"
+      }
+    ]
+  },
+  "squashing-migrations-for-clean-histories": {
+    "description": "Running python manage.py squashmigrations <app> <end_migration> collapses dozens of historical migrations into a single optimized file, speeding up test database creation while keeping compatibility via the replaces attribute until all environments catch up.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Database Transactions in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/transactions/"
+      }
+    ]
+  },
+  "handling-non-nullable-field-additions": {
+    "description": "Adding a non-nullable field to an existing table requires either a one-off default, a database default via db_default, or a three-step rollout: add the column nullable, backfill rows in a data migration, and then alter the column to NOT NULL.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Database Transactions in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/transactions/"
+      }
+    ]
+  },
+  "zero-downtime-migration-strategies": {
+    "description": "Zero-downtime Django migrations split breaking schema changes into backward-compatible expand, backfill, and contract releases so old and new application code run safely side by side. Avoiding long table locks and removing columns only after code stops referencing them keeps deployments outage-free.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Docs: Database Transactions",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/transactions/"
+      }
+    ]
+  },
+  "querysets-managers-advanced-queries": {
+    "description": "Django QuerySets are lazy SQL builders returned by model managers that let you chain filters, annotations, and joins before executing a single database query. Mastering QuerySet evaluation rules and expressions keeps data access expressive and fast.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "QuerySet API Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/models/querysets/"
+      }
+    ]
+  },
+  "queryset-basics-managers": {
+    "description": "Every model exposes an objects Manager as its table-level query entry point, returning lazy QuerySets that only hit the database on iteration, slicing with a step, len(), bool(), or list(). Encapsulating reusable filters in custom managers keeps views thin.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "QuerySet API Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/models/querysets/"
+      }
+    ]
+  },
+  "lazy-evaluation-of-querysets": {
+    "description": "Django QuerySets defer database execution until they are iterated, sliced with a step, converted to a list, or evaluated by methods like count or exists. Chaining filters and annotations before evaluation lets Django compose a single optimized SQL query and cache results across repeated reads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Docs: Managers and QuerySets",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/managers/"
+      }
+    ]
+  },
+  "filter-exclude-get-order-by": {
+    "description": "filter() narrows a QuerySet to matching rows, exclude() removes matching rows, order_by() controls SQL sorting, and get() fetches a single record—raising DoesNotExist if zero rows match or MultipleObjectsReturned if more than one matches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "QuerySet API Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/models/querysets/"
+      }
+    ]
+  },
+  "field-lookups-exact-icontains-in-gt": {
+    "description": "Field lookups append double-underscore operators like __exact, __icontains, __in, __gt, __range, and __isnull to field names inside filter() and exclude(). Django translates these lookups into parameterized SQL WHERE clauses tailored to your database engine.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "QuerySet API Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/models/querysets/"
+      }
+    ]
+  },
+  "values-values-list-flat-true": {
+    "description": "Calling values('id', 'name') returns dictionaries instead of full model instances, while values_list('id', flat=True) returns a flat sequence of scalar values. Both reduce Python object overhead when you only need a few columns.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "QuerySet API Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/models/querysets/"
+      }
+    ]
+  },
+  "custom-models-manager-queryset-methods": {
+    "description": "Subclassing models.QuerySet and attaching it with CustomQuerySet.as_manager() exposes chainable domain methods like Order.objects.paid().recent() on both the manager and subsequent QuerySets, centralizing business rules in one testable place.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "QuerySet API Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/models/querysets/"
+      }
+    ]
+  },
+  "advanced-orm-expressions": {
+    "description": "When basic keyword filters are not enough, Django's expression API—covering Q, F, Subquery, Exists, and aggregations—pushes complex boolean logic, atomic column arithmetic, and correlated subqueries directly into SQL.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Database Access Optimization",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/optimization/"
+      }
+    ]
+  },
+  "q-objects-for-or-and-not-queries": {
+    "description": "Q objects encapsulate filter conditions so you can combine them with | (OR), & (AND), and ~ (NOT) operators inside filter() or exclude(). They are ideal for multi-field search bars and dynamically assembled query predicates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Database Access Optimization",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/optimization/"
+      }
+    ]
+  },
+  "f-expressions-for-atomic-field-updates": {
+    "description": "F() references a model field's value directly in SQL so updates like Product.objects.filter(pk=1).update(stock=F('stock') - 1) run atomically in the database without loading the row into Python or risking lost-update race conditions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Database Access Optimization",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/optimization/"
+      }
+    ]
+  },
+  "annotate-aggregate-with-count-sum-avg": {
+    "description": "aggregate() collapses an entire QuerySet into a single summary dictionary using Count, Sum, Avg, Min, or Max, whereas annotate() attaches a calculated value per row using SQL GROUP BY so you can filter or sort by those computed metrics.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Database Access Optimization",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/optimization/"
+      }
+    ]
+  },
+  "subquery-exists-outerref-expressions": {
+    "description": "Subquery and Exists paired with OuterRef let you run correlated SQL subqueries inside an outer QuerySet—for example, annotating each customer with their latest order date or checking whether an active subscription exists without extra queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Performance and Optimization",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/performance/"
+      }
+    ]
+  },
+  "raw-sql-cursor-execute-fallback": {
+    "description": "For database-specific features or complex window/CTE queries beyond the ORM, Manager.raw() maps raw SQL back to model instances and connection.cursor().execute() runs arbitrary SQL. Always pass parameters separately rather than interpolating strings.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Security in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/security/"
+      }
+    ]
+  },
+  "function-based-views-fbvs-class-based-views-cbvs": {
+    "description": "Django supports both simple function-based views and reusable class-based views for turning an HttpRequest into an HttpResponse. Knowing when to pick an explicit function versus a generic class keeps view code readable and avoids over-abstraction.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Writing Views in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/http/views/"
+      },
+      {
+        "kind": "docs",
+        "title": "Class-Based Views",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/class-based-views/"
+      }
+    ]
+  },
+  "function-based-views": {
+    "description": "Function-based views are plain Python functions accepting a request and optional URL parameters, making control flow, branching on request.method, and decorator stacking completely explicit and easy to trace.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Writing Views in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/http/views/"
+      }
+    ]
+  },
+  "function-based-views-fbvs": {
+    "description": "An FBV takes an HttpRequest as its first argument and returns an HttpResponse, handling GET display and POST submission inline. They shine for custom workflows, multi-form pages, and endpoints that do not fit standard CRUD templates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Built-in Views Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/views/"
+      }
+    ]
+  },
+  "render-redirect-get-object-or-404": {
+    "description": "Django's django.shortcuts module provides render() to combine a template and context into an HttpResponse, redirect() to issue 302/301 redirects by URL name or model, and get_object_or_404() to query a record or cleanly raise Http404.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Built-in Views Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/views/"
+      }
+    ]
+  },
+  "view-decorators-login-required-require-http-methods": {
+    "description": "Decorators wrap function views to enforce cross-cutting rules before view code runs: @login_required redirects anonymous users to LOGIN_URL, while @require_http_methods(['GET', 'POST']) or @require_POST returns 405 Method Not Allowed for other verbs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Built-in Views Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/views/"
+      }
+    ]
+  },
+  "jsonresponse-handling-ajax-requests": {
+    "description": "JsonResponse serializes a Python dictionary (or list when safe=False) directly into an application/json HttpResponse, making it simple to serve lightweight AJAX or HTMX endpoints without pulling in a full REST framework.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Built-in Views Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/views/"
+      }
+    ]
+  },
+  "class-based-views": {
+    "description": "Class-based views organize HTTP method handlers (get, post, delete) as methods on a Python class and connect to urls.py via .as_view(). Inheritance and mixins let teams share pagination, auth, and queryset filtering across many views.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Class-Based Views",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/class-based-views/"
+      }
+    ]
+  },
+  "class-based-views-view-templateview": {
+    "description": "The base View class handles HTTP method dispatch and OPTIONS responses, while TemplateView extends it to render a configured template_name with context data—ideal for static or lightly dynamic pages without custom boilerplate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Class-Based Views",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/class-based-views/"
+      }
+    ]
+  },
+  "generic-cbvs-listview-detailview": {
+    "description": "ListView fetches a model queryset with optional paginate_by and passes object_list to a template, whereas DetailView resolves a single object by pk or slug and automatically returns 404 when no matching record exists.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Class-Based Views",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/class-based-views/"
+      }
+    ]
+  },
+  "editing-cbvs-createview-updateview-deleteview": {
+    "description": "CreateView, UpdateView, and DeleteView automate the GET-form and POST-validate-redirect lifecycle for a model, generating a ModelForm from fields or form_class and redirecting to success_url or get_absolute_url() after saving.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Class-Based Views",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/class-based-views/"
+      }
+    ]
+  },
+  "cbv-mixins-loginrequiredmixin-userpassestestmixin": {
+    "description": "Auth mixins like LoginRequiredMixin, PermissionRequiredMixin, and UserPassesTestMixin must be placed to the left of the main View class in the inheritance list so their dispatch() checks run before the view executes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Class-Based Views",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/class-based-views/"
+      }
+    ]
+  },
+  "overriding-get-queryset-get-context-data": {
+    "description": "Overriding get_queryset() scopes records dynamically to request.user or URL kwargs, while overriding get_context_data(**kwargs) calls super() and injects extra template variables without replacing the generic view's built-in context.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Built-in Views Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/views/"
+      }
+    ]
+  },
+  "django-template-language-dtl": {
+    "description": "Django's built-in template engine renders dynamic HTML from context variables, tags, and filters while intentionally restricting arbitrary Python execution to keep presentation clean and auto-escaped against XSS.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Templates in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/templates/"
+      },
+      {
+        "kind": "docs",
+        "title": "The Django Template Language",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/templates/language/"
+      }
+    ]
+  },
+  "template-structure-inheritance": {
+    "description": "Organizing templates around a shared base.html skeleton with named blocks and reusable partial fragments eliminates duplicated navigation, headers, and scripts across an entire Django application.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Templates in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/templates/"
+      }
+    ]
+  },
+  "template-inheritance-extends-block": {
+    "description": "Child templates start with {% extends 'base.html' %} and override specific {% block content %} regions defined in the parent layout, optionally calling {{ block.super }} to append to rather than replace parent markup.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Django Template Language",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/templates/language/"
+      }
+    ]
+  },
+  "including-partials-include": {
+    "description": "The {% include 'components/card.html' with item=product only %} tag inserts a reusable template snippet into another template, letting you pass explicit variables and isolate scope with the only modifier.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Django Template Language",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/templates/language/"
+      }
+    ]
+  },
+  "template-variables-context-dictionaries": {
+    "description": "Double-brace expressions like {{ user.profile.bio }} resolve context dictionary keys, object attributes, zero-argument methods, and list indexes in order, automatically HTML-escaping output unless marked safe.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Django Template Language",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/templates/language/"
+      }
+    ]
+  },
+  "control-flow-if-for-empty": {
+    "description": "Template control tags use {% if %} / {% elif %} / {% else %} for conditional rendering and {% for item in items %} with an optional {% empty %} branch to render fallback markup cleanly when a queryset is empty.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Django Template Language",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/templates/language/"
+      }
+    ]
+  },
+  "filters-tags-processors": {
+    "description": "Beyond core syntax, Django templates support pipe filters for formatting values, custom Python tag libraries loaded via {% load %}, and context processors that inject global variables into every RequestContext.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Templates Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/templates/"
+      }
+    ]
+  },
+  "built-in-filters-date-truncatewords-default": {
+    "description": "Built-in filters transform variable display inline using pipe syntax, such as {{ post.published|date:'M d, Y' }}, {{ post.body|truncatewords:25 }}, or {{ user.nickname|default:'Guest' }}, keeping formatting out of Python views.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Templates Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/templates/"
+      }
+    ]
+  },
+  "custom-template-filters-register-filter": {
+    "description": "To add domain-specific value formatting, create a templatetags/ module inside an installed app, instantiate template.Library(), and decorate a one- or two-argument function with @register.filter before loading it in templates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Templates Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/templates/"
+      }
+    ]
+  },
+  "custom-simple-inclusion-tags-register-inclusion-tag": {
+    "description": "Use @register.simple_tag when a custom tag computes and returns a string from multiple arguments, and @register.inclusion_tag('snippet.html') when a tag should fetch data and render its own mini-template fragment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Templates Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/templates/"
+      }
+    ]
+  },
+  "context-processors-making-globals-available-across-views": {
+    "description": "Context processors are functions accepting a request and returning a dictionary merged into every template rendered with RequestContext, configured in TEMPLATES OPTIONS. They supply globals like request, user, messages, or site settings.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Templates in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/templates/"
+      }
+    ]
+  },
+  "static-media-file-management": {
+    "description": "Django strictly separates static files (version-controlled CSS, JS, and images bundled with your code) from media files (untrusted files uploaded by users at runtime), because each requires different serving and security strategies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How to Manage Static Files",
+        "url": "https://docs.djangoproject.com/en/6.1/howto/static-files/"
+      },
+      {
+        "kind": "docs",
+        "title": "Managing Files in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/files/"
+      }
+    ]
+  },
+  "static-assets-css-js-fonts": {
+    "description": "Django manages stylesheets, scripts, fonts, and images through the staticfiles app, collecting assets from each installed app into a single directory with collectstatic. Pairing hashed filenames via ManifestStaticFilesStorage with a CDN or reverse proxy enables aggressive browser caching.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Docs: How to Manage Static Files",
+        "url": "https://docs.djangoproject.com/en/6.1/howto/static-files/"
+      }
+    ]
+  },
+  "static-url-staticfiles-dirs": {
+    "description": "STATIC_URL sets the URL prefix used by the {% static %} template tag, while STATICFILES_DIRS lists extra project-level asset directories beyond each app's static/ folder for django.contrib.staticfiles to discover.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How to Manage Static Files",
+        "url": "https://docs.djangoproject.com/en/6.1/howto/static-files/"
+      }
+    ]
+  },
+  "static-root-python-manage-py-collectstatic": {
+    "description": "Running python manage.py collectstatic copies all discovered static assets from installed apps and STATICFILES_DIRS into the single STATIC_ROOT directory so Nginx, WhiteNoise, or a CDN can serve them efficiently in production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How to Manage Static Files",
+        "url": "https://docs.djangoproject.com/en/6.1/howto/static-files/"
+      }
+    ]
+  },
+  "serving-static-in-development-vs-production": {
+    "description": "During local development with DEBUG=True, runserver serves static files automatically, but Django disables this in production because Python app workers are inefficient for static assets; production uses Nginx, WhiteNoise, or a CDN.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How to Deploy Static Files",
+        "url": "https://docs.djangoproject.com/en/6.1/howto/static-files/deployment/"
+      }
+    ]
+  },
+  "whitenoise-for-pure-python-static-serving": {
+    "description": "WhiteNoise is WSGI middleware that lets Django serve its own compressed, content-hashed static files directly with far-future cache headers—ideal for containers and PaaS deploys without maintaining a separate static file server.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WhiteNoise Documentation",
+        "url": "https://whitenoise.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "user-uploaded-media-files": {
+    "description": "User-uploaded documents, avatars, and photos must be stored outside your codebase, validated for type and size, and served via a dedicated domain or object store to prevent stored XSS and disk exhaustion on web servers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Managing Files in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/files/"
+      }
+    ]
+  },
+  "media-url-media-root": {
+    "description": "MEDIA_ROOT defines the filesystem directory where FileSystemStorage saves uploaded files, and MEDIA_URL specifies the public URL prefix used to build file.url links. In production, configure your web server or cloud storage to serve them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How to Manage Static Files",
+        "url": "https://docs.djangoproject.com/en/6.1/howto/static-files/"
+      }
+    ]
+  },
+  "filefield-imagefield-with-pillow": {
+    "description": "FileField stores a relative file path in the database and saves the bytes via the configured storage backend, while ImageField adds Pillow-backed validation confirming the upload is a valid image and exposes width and height metadata.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Managing Files in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/files/"
+      },
+      {
+        "kind": "docs",
+        "title": "Pillow Documentation",
+        "url": "https://pillow.readthedocs.io/"
+      }
+    ]
+  },
+  "file-upload-handlers-custom-storage": {
+    "description": "Django streams incoming uploads through upload handlers (in-memory for small files, temporary disk files for larger ones) and persists them through the Storage API, which you can subclass or configure in STORAGES for custom backends.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "File Storage API Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/files/storage/"
+      }
+    ]
+  },
+  "cloud-storage-with-django-storages-aws-s3-gcs": {
+    "description": "The django-storages library provides drop-in STORAGES backends for Amazon S3, Google Cloud Storage, Azure Blob, and S3-compatible services like Cloudflare R2, keeping stateless container deploys decoupled from local disk.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "django-storages Documentation",
+        "url": "https://django-storages.readthedocs.io/"
+      }
+    ]
+  },
+  "forms-modelforms-validation": {
+    "description": "Django's forms library automates HTML input rendering, server-side type coercion, field and cross-field validation, and error display, turning raw POST dictionaries into safe, normalized Python data.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Working with Forms in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/forms/"
+      }
+    ]
+  },
+  "form-definitions": {
+    "description": "Forms are declared as Python classes with typed field attributes and widgets, either standalone via forms.Form for non-model actions like contact emails or bound directly to a database table via forms.ModelForm.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Working with Forms in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/forms/"
+      }
+    ]
+  },
+  "django-forms-forms-form": {
+    "description": "Subclassing forms.Form defines arbitrary input fields, widgets, initial values, and validation rules independent of any database model—well suited for search filters, login screens, password resets, or multi-step wizards.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Working with Forms in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/forms/"
+      }
+    ]
+  },
+  "modelforms-forms-modelform": {
+    "description": "ModelForm introspects a Django model to generate matching form fields and widgets automatically via Meta.model and Meta.fields, and provides a save(commit=True) method that creates or updates the underlying model instance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Forms API Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/forms/"
+      }
+    ]
+  },
+  "html-widget-customization-css-classes": {
+    "description": "Django form widgets control the rendered HTML input markup and accept an attrs dictionary to attach CSS classes, placeholders, and accessibility attributes. Customizing widgets or overriding widget templates integrates Django forms cleanly with Tailwind, Bootstrap, or custom design systems.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Docs: Form Widgets Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/forms/widgets/"
+      }
+    ]
+  },
+  "form-rendering-csrf-token-form-as-p": {
+    "description": "Templates render forms with {{ form }} or field-by-field loops for custom CSS layouts, and every POST form must include {% csrf_token %} inside the <form> element so Django's CsrfViewMiddleware accepts the submission.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Working with Forms in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/forms/"
+      }
+    ]
+  },
+  "validation-formsets": {
+    "description": "Django validates incoming form payloads through a deterministic cleaning pipeline—field to_python, validators, clean_<field>(), and form-level clean()—and scales to multi-row editing with FormSets and inline formsets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Forms API Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/forms/"
+      }
+    ]
+  },
+  "form-validation-is-valid-cleaned-data": {
+    "description": "Calling form.is_valid() executes all field and form validators on bound data, populating form.cleaned_data with coerced Python values on success or form.errors with structured error messages on failure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Forms API Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/forms/"
+      }
+    ]
+  },
+  "custom-field-validation-clean-fieldname": {
+    "description": "Adding a clean_<fieldname>(self) method on a Form class lets you enforce single-field business rules after built-in validation succeeds; raise forms.ValidationError on invalid input and always return the cleaned value.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Forms API Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/forms/"
+      }
+    ]
+  },
+  "form-level-validation-clean-method": {
+    "description": "Overriding clean(self) validates rules that depend on multiple fields together, such as checking that end_date is after start_date or that password and password_confirm match, attaching errors via add_error() or raising ValidationError.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Forms API Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/forms/"
+      }
+    ]
+  },
+  "formsets-inline-formsets-for-multi-row-forms": {
+    "description": "Formsets created with formset_factory or inlineformset_factory manage multiple instances of a form on one page—such as an Invoice with multiple LineItem rows—tracking total and initial counts through a hidden management_form.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Forms API Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/forms/"
+      }
+    ]
+  },
+  "django-authentication-system": {
+    "description": "Django's built-in authentication framework handles user accounts, password hashing, cookie-backed sessions, groups, and permissions out of the box while allowing custom user models and pluggable authentication backends.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "User Authentication in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/auth/"
+      }
+    ]
+  },
+  "user-model-architecture": {
+    "description": "Designing your user model before the very first migration is one of the highest-leverage decisions in a Django project, because foreign keys across auth, admin, and third-party apps bind tightly to AUTH_USER_MODEL.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Customizing Authentication in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/auth/customizing/"
+      }
+    ]
+  },
+  "django-contrib-auth-module": {
+    "description": "The django.contrib.auth app bundles the User, Group, and Permission models, authentication views and forms, password validators, hashers, and middleware that attaches request.user to every incoming HTTP request.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "django.contrib.auth Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/contrib/auth/"
+      }
+    ]
+  },
+  "default-user-model-limitations": {
+    "description": "Django's default auth.User requires a unique username, allows non-unique emails, and cannot be swapped cleanly after initial migrations are applied—making it awkward for modern apps that log users in by email address.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Creating a Custom User Model in Django",
+        "url": "https://testdriven.io/blog/django-custom-user-model/"
+      }
+    ]
+  },
+  "custom-user-model-abstractuser-vs-abstractbaseuser": {
+    "description": "Subclass AbstractUser when you want Django's default fields and permissions with a few extra columns; subclass AbstractBaseUser (plus PermissionsMixin) when you want full control over fields, such as removing username in favor of email login.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Customizing Authentication in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/auth/customizing/"
+      },
+      {
+        "kind": "article",
+        "title": "Creating a Custom User Model in Django",
+        "url": "https://testdriven.io/blog/django-custom-user-model/"
+      }
+    ]
+  },
+  "auth-user-model-setting-configuration": {
+    "description": "Set AUTH_USER_MODEL = 'accounts.User' in settings.py before running your first migrate, and reference it via settings.AUTH_USER_MODEL in ForeignKey fields or get_user_model() in runtime code to stay decoupled from concrete imports.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Customizing Authentication in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/auth/customizing/"
+      }
+    ]
+  },
+  "auth-flows-password-security": {
+    "description": "Secure Django authentication combines salted slow password hashing, session fixation protection on login, signed token email flows for password resets, and fast server-side session storage.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Password Management in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/auth/passwords/"
+      }
+    ]
+  },
+  "authenticate-login-logout": {
+    "description": "authenticate(request, username=..., password=...) checks credentials against configured backends and returns a User or None; login(request, user) persists the user ID in the session and cycles the session key, while logout(request) flushes it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "User Authentication in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/auth/"
+      }
+    ]
+  },
+  "password-hashing-pbkdf2-argon2-bcrypt": {
+    "description": "Django hashes passwords using the first algorithm in PASSWORD_HASHERS—defaulting to PBKDF2-SHA256—and automatically upgrades older hashes on login when you promote stronger memory-hard hashers like Argon2PasswordHasher or BCryptSHA256PasswordHasher.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Password Management in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/auth/passwords/"
+      }
+    ]
+  },
+  "password-reset-verification-email-flows": {
+    "description": "Django's built-in PasswordResetView and PasswordResetConfirmView generate single-use, time-limited HMAC tokens tied to the user's password hash and last login timestamp, invalidating reset links automatically once the password changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Password Management in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/auth/passwords/"
+      }
+    ]
+  },
+  "session-backends-database-cached-redis": {
+    "description": "SESSION_ENGINE selects where Django persists server-side session payloads: the default database backend stores rows in django_session, cached_db pairs cache reads with DB durability, and pure cache/Redis sessions deliver low-latency lookups at scale.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How to Use Sessions in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/http/sessions/"
+      },
+      {
+        "kind": "article",
+        "title": "Django Sessions Framework (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Django/Sessions"
+      }
+    ]
+  },
+  "authorization-permissions-groups": {
+    "description": "Once Django identifies who a user is, its authorization layer checks model permissions, group memberships, and staff/superuser flags to decide which views, admin actions, and records the user is allowed to access.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "User Authentication in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/auth/"
+      }
+    ]
+  },
+  "rbac-permissions": {
+    "description": "Django implements role-based access control by bundling granular Permission records into named Group objects and assigning users to those groups, letting administrators update role privileges without deploying code changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "django.contrib.auth Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/contrib/auth/"
+      }
+    ]
+  },
+  "default-permissions-add-change-delete-view": {
+    "description": "When you migrate a new model, Django automatically creates four permissions—add, change, delete, and view—named <app_label>.<action>_<modelname>. Both Django Admin and DRF's DjangoModelPermissions evaluate these permissions automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "django.contrib.auth Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/contrib/auth/"
+      }
+    ]
+  },
+  "custom-permissions-via-meta-permissions": {
+    "description": "Adding a permissions list of (codename, description) tuples inside a model's Meta class creates domain-specific permissions like ('publish_article', 'Can publish article') during migrations, checkable with user.has_perm().",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Customizing Authentication in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/auth/customizing/"
+      }
+    ]
+  },
+  "user-has-perm-groups-management": {
+    "description": "Calling user.has_perm('app.codename') evaluates both direct user permissions and inherited group permissions, returning True for active superusers and False for inactive accounts. Grouping permissions by role keeps user onboarding maintainable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "django.contrib.auth Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/contrib/auth/"
+      }
+    ]
+  },
+  "permission-required-user-passes-test-decorators": {
+    "description": "Protect function views with @permission_required('orders.change_order', raise_exception=True) for permission checks or @user_passes_test(lambda u: u.is_staff) for arbitrary predicate checks before the view body executes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "User Authentication in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/auth/"
+      }
+    ]
+  },
+  "django-admin-management": {
+    "description": "Django's built-in admin site reads your model metadata to generate a secure internal back-office for searching, filtering, editing, and auditing database records without writing custom CRUD templates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Django Admin Site",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/contrib/admin/"
+      },
+      {
+        "kind": "article",
+        "title": "Django Admin Site Tutorial (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Django/Admin_site"
+      }
+    ]
+  },
+  "django-admin-panel-django-contrib-admin": {
+    "description": "Enabled via django.contrib.admin in INSTALLED_APPS, the admin panel restricts access to users with is_staff=True and respects per-model view, add, change, and delete permissions. Keep it scoped to trusted internal staff rather than public end users.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Django Admin Site",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/contrib/admin/"
+      }
+    ]
+  },
+  "modeladmin-customization-list-display-search-fields": {
+    "description": "Registering a ModelAdmin subclass with @admin.register(Model) lets you configure list_display columns, list_filter sidebars, search_fields, readonly_fields, and list_select_related so staff can navigate large tables without N+1 slowdowns.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Django Admin Site",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/contrib/admin/"
+      }
+    ]
+  },
+  "admin-inlines-tabularinline-stackedinline": {
+    "description": "InlineModelAdmin subclasses—compact TabularInline rows or full-width StackedInline forms—let staff edit related ForeignKey child objects directly on the parent model's admin page in a single transaction.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Django Admin Site Tutorial (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Django/Admin_site"
+      }
+    ]
+  },
+  "custom-admin-actions-filter-specifiers": {
+    "description": "Decorating functions with @admin.action adds bulk operations (such as approving selected orders) to the changelist dropdown, while subclassing admin.SimpleListFilter creates custom sidebar filter buckets beyond basic field equality.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Django Admin Site",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/contrib/admin/"
+      }
+    ]
+  },
+  "web-security-protections": {
+    "description": "Django ships with built-in defenses against CSRF, XSS, SQL injection, clickjacking, and host header attacks, backed by deployment hardening flags that enforce HTTPS, secure cookies, and strict transport security.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Security in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/security/"
+      },
+      {
+        "kind": "article",
+        "title": "Django Web Application Security (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Django/web_application_security"
+      }
+    ]
+  },
+  "core-vulnerability-defenses": {
+    "description": "Out of the box, Django's middleware, template auto-escaping, and parameterized ORM neutralize the most common OWASP web exploits by default, provided developers avoid bypassing them with mark_safe, raw SQL interpolation, or csrf_exempt.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Security in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/security/"
+      }
+    ]
+  },
+  "csrf-defense-with-csrfviewmiddleware": {
+    "description": "CsrfViewMiddleware protects state-changing POST, PUT, PATCH, and DELETE requests by matching a per-session secret token submitted via {% csrf_token %} or the X-CSRFToken header against the CSRF cookie, blocking cross-site forged requests.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Django Web Application Security (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Django/web_application_security"
+      }
+    ]
+  },
+  "xss-protection-via-template-auto-escaping": {
+    "description": "Django templates automatically escape HTML metacharacters like <, >, &, and quotes in every {{ variable }} expression, neutralizing injected script tags unless explicitly opted out with the |safe filter or mark_safe()—which should only wrap trusted or sanitized HTML.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Django Web Application Security (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Django/web_application_security"
+      }
+    ]
+  },
+  "sql-injection-prevention-via-orm-parameterization": {
+    "description": "Django's ORM separates SQL structure from user values using database driver bind parameters, preventing attackers from altering query logic via input strings. Whenever falling back to raw() or cursor.execute(), always pass values in the params list.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Security in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/security/"
+      }
+    ]
+  },
+  "clickjacking-mitigation-with-x-frame-options": {
+    "description": "XFrameOptionsMiddleware adds an X-Frame-Options header (defaulting to DENY) to responses so malicious sites cannot embed your authenticated pages inside invisible iframes to trick users into clicking unintended buttons.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Middleware Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/middleware/"
+      }
+    ]
+  },
+  "hardening-production-security": {
+    "description": "Moving Django to production requires disabling DEBUG, locking down ALLOWED_HOSTS, injecting SECRET_KEY from environment secrets, enforcing HTTPS with HSTS, marking cookies Secure and HttpOnly, and auditing settings before launch.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Security in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/security/"
+      }
+    ]
+  },
+  "secret-key-protection-environment-injection": {
+    "description": "Django's SECRET_KEY signs sessions, CSRF cookies, password reset tokens, and cryptographic messages. Never commit it to git; load a high-entropy random value from environment variables and use SECRET_KEY_FALLBACKS for zero-downtime key rotation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "django-environ on GitHub",
+        "url": "https://github.com/joke2k/django-environ"
+      }
+    ]
+  },
+  "secure-ssl-redirect-strict-transport-security": {
+    "description": "Enabling SECURE_SSL_REDIRECT redirects plain HTTP requests to HTTPS, while SECURE_HSTS_SECONDS, SECURE_HSTS_INCLUDE_SUBDOMAINS, and SECURE_HSTS_PRELOAD instruct browsers via Strict-Transport-Security to refuse insecure HTTP connections.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Security in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/security/"
+      }
+    ]
+  },
+  "session-cookie-secure-csrf-cookie-httponly": {
+    "description": "Setting SESSION_COOKIE_SECURE and CSRF_COOKIE_SECURE to True guarantees browsers only transmit auth and CSRF cookies over HTTPS, while SESSION_COOKIE_HTTPONLY (True by default) and optional CSRF_COOKIE_HTTPONLY block JavaScript document.cookie access.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Settings Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/settings/"
+      }
+    ]
+  },
+  "content-security-policy-csp-via-django-csp": {
+    "description": "Content Security Policy headers restrict which origins may load scripts, styles, images, and frames, providing strong defense-in-depth against XSS. Django projects configure CSP directives and per-request nonces using django-csp or Django's CSP middleware.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "django-csp Documentation",
+        "url": "https://django-csp.readthedocs.io/"
+      }
+    ]
+  },
+  "python-manage-py-check-deploy-audit": {
+    "description": "Running python manage.py check --deploy audits your active production settings against Django's security checklist, flagging DEBUG=True, weak SECRET_KEY values, missing HSTS or SSL redirects, and insecure cookie settings before traffic hits the server.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "System Check Framework",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/checks/"
+      }
+    ]
+  },
+  "serializers-validation": {
+    "description": "Django REST Framework serializers convert complex Django models and QuerySets into JSON-ready native Python types and validate incoming request payloads back into clean objects, acting as the schema contract for every API endpoint.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Serializers Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/serializers/"
+      }
+    ]
+  },
+  "serializer-architecture": {
+    "description": "DRF provides explicit Serializer classes for arbitrary payloads, ModelSerializer for model-backed CRUD, HyperlinkedModelSerializer for URL-linked resources, and relational or computed fields for shaping nested API responses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Tutorial 1: Serialization",
+        "url": "https://www.django-rest-framework.org/tutorial/1-serialization/"
+      }
+    ]
+  },
+  "serializers-serializer-vs-modelserializer": {
+    "description": "serializers.Serializer requires declaring every field plus create() and update() manually, giving total control for non-model endpoints, whereas ModelSerializer auto-generates fields, validators, and persistence methods directly from a Django model.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Serializers Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/serializers/"
+      }
+    ]
+  },
+  "hyperlinkedmodelserializer": {
+    "description": "HyperlinkedModelSerializer extends ModelSerializer by representing relationships and resource identity with full hyperlinked URLs instead of integer primary keys, requiring the request in serializer context to build absolute links.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Serializer Relations",
+        "url": "https://www.django-rest-framework.org/api-guide/relations/"
+      }
+    ]
+  },
+  "nested-relational-serialization": {
+    "description": "DRF lets you serialize related objects using PrimaryKeyRelatedField, SlugRelatedField, or nested Serializer fields with many=True. Read-only nesting works automatically, while writable nested serializers require overriding create() and update().",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Serializer Relations",
+        "url": "https://www.django-rest-framework.org/api-guide/relations/"
+      }
+    ]
+  },
+  "serializermethodfield-for-computed-fields": {
+    "description": "SerializerMethodField adds a read-only computed attribute to API output by calling a get_<field_name>(self, obj) method on the serializer—useful for derived totals or flags, while watching out for accidental N+1 queries inside the method.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Serializers Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/serializers/"
+      }
+    ]
+  },
+  "validation-serialization-overrides": {
+    "description": "DRF serializers expose a layered validation and representation lifecycle—is_valid(), field validators, object-level validate(), to_internal_value(), and to_representation()—so you can enforce invariants and reshape JSON cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Serializers Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/serializers/"
+      }
+    ]
+  },
+  "is-valid-serializer-errors": {
+    "description": "Calling serializer.is_valid(raise_exception=True) runs all field and object validators on incoming data, populating serializer.validated_data on success or returning a structured 400 Bad Request response built from serializer.errors on failure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Tutorial 1: Serialization",
+        "url": "https://www.django-rest-framework.org/tutorial/1-serialization/"
+      }
+    ]
+  },
+  "field-level-validation-validate-field": {
+    "description": "Defining validate_<field_name>(self, value) on a DRF serializer runs custom validation for that single field after type conversion. Raise serializers.ValidationError for invalid values and return the normalized value otherwise.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Serializers Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/serializers/"
+      }
+    ]
+  },
+  "object-level-validation-validate-method": {
+    "description": "Overriding validate(self, attrs) receives the dictionary of all validated fields so you can enforce cross-field business rules—like verifying start_date precedes end_date or discount never exceeds subtotal—before save() executes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Serializers Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/serializers/"
+      }
+    ]
+  },
+  "to-representation-to-internal-value-overrides": {
+    "description": "Overriding to_representation(self, instance) customizes the outgoing JSON dictionary (such as stripping null keys or nesting metadata), while to_internal_value(self, data) transforms raw incoming payloads before field validation runs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Serializer Relations",
+        "url": "https://www.django-rest-framework.org/api-guide/relations/"
+      }
+    ]
+  },
+  "views-viewsets-routing": {
+    "description": "DRF layers APIView, concrete generic views, ViewSets, and Routers on top of Django's view system, letting you trade explicit per-method handlers for convention-driven CRUD endpoints and automatic URL generation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF ViewSets Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/viewsets/"
+      },
+      {
+        "kind": "docs",
+        "title": "DRF Routers Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/routers/"
+      }
+    ]
+  },
+  "drf-view-architecture": {
+    "description": "DRF views wrap Django's HttpRequest in a parsed Request object (with request.data and request.query_params) and return content-negotiated Response objects, progressively abstracting CRUD from APIView up to GenericAPIView and ModelViewSet.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Generic Views Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/generic-views/"
+      }
+    ]
+  },
+  "apiview-with-get-post-put-delete": {
+    "description": "APIView subclasses Django's View to add DRF authentication, permissions, throttling, parsers, and renderers while letting you implement explicit get(), post(), put(), patch(), and delete() methods for custom non-CRUD endpoints.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Generic Views Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/generic-views/"
+      }
+    ]
+  },
+  "generic-api-views-listcreateapiview-retrievedestroyapiview": {
+    "description": "Concrete generic views like ListCreateAPIView, RetrieveUpdateDestroyAPIView, and RetrieveDestroyAPIView combine GenericAPIView with CRUD mixins so a few lines declaring queryset and serializer_class produce full REST endpoints.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Generic Views Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/generic-views/"
+      },
+      {
+        "kind": "article",
+        "title": "DRF Generic Views Walkthrough",
+        "url": "https://testdriven.io/blog/drf-views-part-2/"
+      }
+    ]
+  },
+  "modelviewset-readonlymodelviewset": {
+    "description": "ModelViewSet combines list, create, retrieve, update, partial_update, and destroy actions into a single class wired to one queryset and serializer, while ReadOnlyModelViewSet restricts the resource to list and retrieve operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF ViewSets Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/viewsets/"
+      }
+    ]
+  },
+  "custom-action-decorators-action": {
+    "description": "Decorating a ViewSet method with @action(detail=True, methods=['post']) exposes extra sub-routes such as /users/{pk}/set-password/ alongside standard CRUD actions, with optional per-action permission_classes and serializer overrides.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF ViewSets Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/viewsets/"
+      }
+    ]
+  },
+  "routers-endpoints": {
+    "description": "DRF routers inspect registered ViewSets and automatically synthesize consistent RESTful URL patterns for list, detail, and custom @action routes, eliminating repetitive manual path() definitions in urls.py.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Routers Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/routers/"
+      }
+    ]
+  },
+  "defaultrouter-simplerouter": {
+    "description": "SimpleRouter generates standard list and detail URL patterns for registered ViewSets, while DefaultRouter extends it by also mounting a browsable API root view and optional format suffixes like .json.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Routers Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/routers/"
+      }
+    ]
+  },
+  "automatic-restful-endpoint-generation": {
+    "description": "Registering router.register(r'orders', OrderViewSet, basename='order') maps GET/POST on /orders/ to list/create and GET/PUT/PATCH/DELETE on /orders/{pk}/ to retrieve/update/destroy automatically, keeping endpoint conventions uniform across services.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Tutorial 6: ViewSets and Routers",
+        "url": "https://www.django-rest-framework.org/tutorial/6-viewsets-and-routers/"
+      }
+    ]
+  },
+  "url-names-reversing-in-drf": {
+    "description": "DRF routers name generated routes using {basename}-list, {basename}-detail, and {basename}-{url_name} for custom actions. Use rest_framework.reverse.reverse() or viewset.reverse_action() to build absolute URLs in tests and serializers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Routers Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/routers/"
+      }
+    ]
+  },
+  "handling-dynamic-querysets-in-get-queryset": {
+    "description": "Overriding get_queryset(self) on a GenericAPIView or ViewSet filters records dynamically per request—such as scoping to self.request.user or applying select_related()—and prevents stale cached querysets across requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Generic Views Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/generic-views/"
+      }
+    ]
+  },
+  "api-authentication-permissions": {
+    "description": "DRF separates authentication (identifying request.user and request.auth from cookies, tokens, or JWTs) from permissions (authorizing whether that caller may invoke the view or mutate a specific model instance).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Authentication Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/authentication/"
+      },
+      {
+        "kind": "docs",
+        "title": "DRF Permissions Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/permissions/"
+      }
+    ]
+  },
+  "api-authentication": {
+    "description": "Configuring DEFAULT_AUTHENTICATION_CLASSES globally or authentication_classes per view lets DRF try each authenticator in order—supporting browser sessions, opaque tokens, or stateless JWTs—before permission checks run.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Authentication Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/authentication/"
+      }
+    ]
+  },
+  "sessionauthentication-basicauthentication": {
+    "description": "SessionAuthentication reuses Django's cookie-based sessions with CSRF enforcement, making it ideal for same-origin SPAs and the browsable API, whereas BasicAuthentication checks HTTP Basic credentials over HTTPS for simple internal or testing clients.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Authentication Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/authentication/"
+      }
+    ]
+  },
+  "tokenauthentication-django-rest-knox": {
+    "description": "DRF's built-in TokenAuthentication stores one unhashed, non-expiring token per user, so production apps often adopt django-rest-knox for multi-device tokens, hashed database storage, configurable expiration, and per-session logout.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "django-rest-knox on GitHub",
+        "url": "https://github.com/django-commons/django-rest-knox"
+      }
+    ]
+  },
+  "jwt-auth-with-djangorestframework-simplejwt": {
+    "description": "djangorestframework-simplejwt adds stateless JSON Web Token authentication to DRF via JWTAuthentication and TokenObtainPairView, allowing APIs to verify signed Bearer access tokens without querying the database on every request.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Simple JWT Documentation",
+        "url": "https://django-rest-framework-simplejwt.readthedocs.io/"
+      }
+    ]
+  },
+  "access-refresh-token-rotation": {
+    "description": "Pair short-lived JWT access tokens (5–15 minutes) with longer-lived refresh tokens, enabling Simple JWT's ROTATE_REFRESH_TOKENS and BLACKLIST_AFTER_ROTATION so stolen refresh tokens cannot be replayed indefinitely after use.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Simple JWT Documentation",
+        "url": "https://django-rest-framework-simplejwt.readthedocs.io/"
+      }
+    ]
+  },
+  "permission-classes": {
+    "description": "DRF evaluates every class listed in permission_classes at the start of view dispatch and again in get_object(), raising 401 Unauthorized or 403 Forbidden immediately if any permission check returns False.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Permissions Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/permissions/"
+      }
+    ]
+  },
+  "isauthenticated-isadminuser": {
+    "description": "IsAuthenticated restricts endpoints to logged-in users and is the safest global DEFAULT_PERMISSION_CLASSES baseline, while IsAdminUser restricts access strictly to users with is_staff=True for internal operational endpoints.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Permissions Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/permissions/"
+      }
+    ]
+  },
+  "allowany-isauthenticatedorreadonly": {
+    "description": "AllowAny explicitly opens public endpoints like login, registration, or health checks when your global default is IsAuthenticated, whereas IsAuthenticatedOrReadOnly permits anonymous GET/HEAD/OPTIONS reads while requiring auth for writes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Permissions Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/permissions/"
+      }
+    ]
+  },
+  "custom-permissions-basepermission-with-has-permission-has-object-permission": {
+    "description": "Subclassing rest_framework.permissions.BasePermission lets you enforce view-level rules in has_permission(request, view) and per-instance rules in has_object_permission(request, view, obj), which DRF invokes inside get_object().",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Tutorial 4: Authentication and Permissions",
+        "url": "https://www.django-rest-framework.org/tutorial/4-authentication-and-permissions/"
+      }
+    ]
+  },
+  "object-level-authorization-rules": {
+    "description": "Object-level authorization ensures users can only read or modify records they own or belong to—such as obj.owner == request.user—while remembering that list endpoints must also scope get_queryset() because has_object_permission() does not run on list views.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Tutorial 4: Authentication and Permissions",
+        "url": "https://www.django-rest-framework.org/tutorial/4-authentication-and-permissions/"
+      }
+    ]
+  },
+  "filtering-pagination-documentation": {
+    "description": "Production DRF APIs bound response sizes with pagination, let clients filter, search, and sort collections safely, protect capacity with rate limits, and publish machine-readable OpenAPI 3 documentation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Settings Reference",
+        "url": "https://www.django-rest-framework.org/api-guide/settings/"
+      }
+    ]
+  },
+  "filtering-pagination": {
+    "description": "Combining pagination classes with django-filter, SearchFilter, OrderingFilter, and throttling keeps list endpoints fast, predictable, and resilient against unbounded queries or abusive client polling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Filtering Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/filtering/"
+      }
+    ]
+  },
+  "pagenumberpagination-limitoffsetpagination": {
+    "description": "PageNumberPagination slices results via ?page=2 with a configured PAGE_SIZE, while LimitOffsetPagination accepts ?limit=20&offset=40 for arbitrary slices; for very large, rapidly changing feeds, CursorPagination avoids slow SQL OFFSET scans.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Settings Reference",
+        "url": "https://www.django-rest-framework.org/api-guide/settings/"
+      }
+    ]
+  },
+  "django-filter-djangofilterbackend": {
+    "description": "Integrating django-filter's DjangoFilterBackend with filterset_fields or a custom FilterSet class maps query parameters like ?status=paid&min_price=50 directly onto validated ORM filters without manual request.query_params parsing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "django-filter Documentation",
+        "url": "https://django-filter.readthedocs.io/"
+      }
+    ]
+  },
+  "searchfilter-orderingfilter": {
+    "description": "DRF's SearchFilter enables full-text-style ?search=term matching across declared search_fields (supporting ^, =, and @ prefixes), while OrderingFilter lets clients sort via ?ordering=-created_at restricted to an explicit ordering_fields allowlist.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Filtering Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/filtering/"
+      }
+    ]
+  },
+  "api-throttling-rate-limiting-anonratethrottle-userratethrottle": {
+    "description": "DRF throttles limit request rates per client using Django's cache backend—AnonRateThrottle keys anonymous traffic by IP address, UserRateThrottle keys authenticated callers by user ID, and ScopedRateThrottle sets stricter limits on sensitive endpoints.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Throttling Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/throttling/"
+      }
+    ]
+  },
+  "openapi-schemas-errors": {
+    "description": "Maintaining accurate OpenAPI 3 schemas, explicit API versioning, and consistent JSON error envelopes lets frontend, mobile, and third-party consumers integrate against your Django API without guesswork.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Documenting Your API (DRF)",
+        "url": "https://www.django-rest-framework.org/topics/documenting-your-api/"
+      }
+    ]
+  },
+  "openapi-3-0-generation-via-drf-spectacular": {
+    "description": "drf-spectacular introspects DRF serializers, ViewSets, filters, and auth classes to generate OpenAPI 3.0 and 3.1 schemas automatically, with @extend_schema decorators for custom request/response examples and client SDK generation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "drf-spectacular Documentation",
+        "url": "https://drf-spectacular.readthedocs.io/"
+      }
+    ]
+  },
+  "interactive-swagger-ui-redoc-documentation": {
+    "description": "Mounting drf-spectacular's SpectacularSwaggerView and SpectacularRedocView alongside SpectacularAPIView serves live, interactive Swagger UI and clean ReDoc API portals directly from your generated OpenAPI schema.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "drf-spectacular Documentation",
+        "url": "https://drf-spectacular.readthedocs.io/"
+      },
+      {
+        "kind": "docs",
+        "title": "Documenting Your API (DRF)",
+        "url": "https://www.django-rest-framework.org/topics/documenting-your-api/"
+      }
+    ]
+  },
+  "api-versioning-urlpathversioning-namespaceversioning": {
+    "description": "DRF versioning populates request.version so breaking schema changes can coexist safely: URLPathVersioning captures /v1/ or /v2/ from the URL path, while NamespaceVersioning ties versions to Django URLconf namespaces.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DRF Versioning Guide",
+        "url": "https://www.django-rest-framework.org/api-guide/versioning/"
+      }
+    ]
+  },
+  "custom-exception-handlers": {
+    "description": "Configuring EXCEPTION_HANDLER in REST_FRAMEWORK lets you wrap DRF's default exception_handler to standardize error payloads across 400, 401, 403, 404, and 500 responses, or use drf-standardized-errors for consistent client parsing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "DRF Standardized Errors Documentation",
+        "url": "https://drf-standardized-errors.readthedocs.io/"
+      }
+    ]
+  },
+  "database-optimization-query-profiling": {
+    "description": "Database round-trips dominate latency in most Django apps. Profiling generated SQL, eliminating N+1 queries, selecting only needed columns, indexing hot lookups, and pooling connections turn sluggish views into sub-50ms endpoints.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Database Access Optimization",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/optimization/"
+      }
+    ]
+  },
+  "orm-query-optimization": {
+    "description": "Django's ORM makes it easy to accidentally trigger dozens of hidden queries when traversing relations in templates or serializers; mastering select_related, prefetch_related, only, and defer keeps SQL counts flat regardless of page size.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Performance and Optimization",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/performance/"
+      }
+    ]
+  },
+  "avoiding-n-1-query-problems": {
+    "description": "An N+1 query occurs when a view fetches N parent rows and then fires an extra SQL query per row to read a related object inside a loop or serializer. Detect N+1 patterns early with django-debug-toolbar or assertNumQueries in tests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Database Access Optimization",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/optimization/"
+      }
+    ]
+  },
+  "select-related-for-foreignkey-onetoone-sql-join": {
+    "description": "Calling select_related('author', 'category') performs a SQL JOIN in the initial query to eagerly populate single-valued ForeignKey and OneToOneField relations, eliminating follow-up queries when accessing related attributes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Performance and Optimization",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/performance/"
+      }
+    ]
+  },
+  "prefetch-related-for-manytomany-reverse-fk": {
+    "description": "prefetch_related('tags', 'comments') executes one separate batched SQL query per many-valued relation (ManyToManyField or reverse ForeignKey) and joins results in Python, supporting custom Prefetch objects to filter or order related rows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Performance and Optimization",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/performance/"
+      }
+    ]
+  },
+  "only-defer-to-limit-selected-columns": {
+    "description": "only('id', 'title') restricts the SQL SELECT list to specific fields while defer('large_body') skips heavy columns until accessed, cutting network and memory overhead—though accessing a deferred attribute later triggers an extra query.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Performance and Optimization",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/performance/"
+      }
+    ]
+  },
+  "profiling-database-tuning": {
+    "description": "Guessing at bottlenecks wastes time; measure query counts and execution plans with django-debug-toolbar and QuerySet.explain(), then pair targeted B-Tree or GIN indexes with PgBouncer connection pooling and read replicas.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Django Debug Toolbar Configuration",
+        "url": "https://django-debug-toolbar.readthedocs.io/en/latest/configuration.html"
+      }
+    ]
+  },
+  "django-debug-toolbar-for-sql-profiling": {
+    "description": "django-debug-toolbar injects a local development sidebar showing every SQL query executed during a request, highlighting duplicate queries, execution times, stack traces, and EXPLAIN plans so N+1 bugs stand out immediately.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Debug Toolbar Installation",
+        "url": "https://django-debug-toolbar.readthedocs.io/en/latest/installation.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Django Debug Toolbar Configuration",
+        "url": "https://django-debug-toolbar.readthedocs.io/en/latest/configuration.html"
+      }
+    ]
+  },
+  "database-indexing-index-btree-ginindex-for-json": {
+    "description": "Declare composite or partial B-Tree indexes in Meta.indexes with models.Index(fields=['tenant', '-created_at']) for frequent filters, and use PostgreSQL GinIndex from django.contrib.postgres.indexes to accelerate JSONField and full-text lookups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Performance and Optimization",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/performance/"
+      }
+    ]
+  },
+  "connection-pooling-with-pgbouncer": {
+    "description": "Because PostgreSQL forks a backend process per connection, high-concurrency Django workers can exhaust max_connections. Running PgBouncer in transaction pooling mode multiplexes hundreds of short-lived Django requests over a small pool of database connections.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PgBouncer Official Site",
+        "url": "https://www.pgbouncer.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "PgBouncer on GitHub",
+        "url": "https://github.com/pgbouncer/pgbouncer"
+      }
+    ]
+  },
+  "read-replicas-multi-database-routing": {
+    "description": "Django supports multiple databases in DATABASES and custom DATABASE_ROUTERS classes that direct read queries to replicas and writes to the primary, while using .using('replica') or transaction pinning to avoid replication-lag races.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Docs: Multiple Databases",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/multi-db/"
+      }
+    ]
+  },
+  "caching-strategies": {
+    "description": "Django's cache framework lets you cache full pages, individual views, template fragments, or arbitrary Python values in Redis or Memcached, reducing repeated database work and shaving hundreds of milliseconds off read-heavy endpoints.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django's Cache Framework",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/cache/"
+      }
+    ]
+  },
+  "cache-backends-scopes": {
+    "description": "Choose between Redis or Memcached in CACHES depending on whether you need persistence, rich data structures, and Celery sharing, then pick the narrowest caching scope—per-view, template fragment, or low-level—that matches your invalidation needs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django's Cache Framework",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/cache/"
+      }
+    ]
+  },
+  "redis-cache-backend-django-redis": {
+    "description": "While Django includes a built-in RedisCache backend, django-redis adds compression, connection pool tuning, glob key deletion, atomic increments, and pluggable JSON or pickle serializers for production Redis clusters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "django-redis on GitHub",
+        "url": "https://github.com/jazzband/django-redis"
+      }
+    ]
+  },
+  "memcached-cache-backend": {
+    "description": "Memcached is a lightweight, multi-threaded, in-memory key-value cache supported natively via PyMemcacheCache. It excels as a pure ephemeral LRU cache for rendered pages and sessions when you do not need Redis persistence or pub/sub.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django's Cache Framework",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/cache/"
+      }
+    ]
+  },
+  "per-view-caching-cache-page": {
+    "description": "Applying @cache_page(60 * 15) to a view or URL pattern caches the entire HTTP response for 15 minutes keyed by URL and Vary headers, skipping view logic and database queries completely for anonymous read-heavy pages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django's Cache Framework",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/cache/"
+      }
+    ]
+  },
+  "template-fragment-caching-cache": {
+    "description": "Wrapping expensive template sections like sidebars or product cards in {% load cache %}{% cache 600 sidebar request.user.id %}...{% endcache %} caches only that HTML fragment while keeping the rest of the page dynamic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django's Cache Framework",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/cache/"
+      }
+    ]
+  },
+  "granular-caching": {
+    "description": "When full-page caching is too coarse for personalized dashboards, use the low-level cache API, signal-driven invalidation, HTTP ETag/Cache-Control headers, and Redis-backed sessions to cache precisely what is safe to reuse.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django's Cache Framework",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/cache/"
+      }
+    ]
+  },
+  "low-level-cache-api-cache-get-cache-set": {
+    "description": "Importing cache from django.core.cache exposes cache.get(), cache.set(), cache.get_or_set(), cache.add(), and cache.delete() so you can memoize expensive aggregations, external API responses, or computed lookups with explicit TTLs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "django-redis on GitHub",
+        "url": "https://github.com/jazzband/django-redis"
+      }
+    ]
+  },
+  "cache-invalidation-strategies-signals": {
+    "description": "Stale cache entries can be avoided through short TTLs, versioned cache keys, or invalidating specific keys on post_save and post_delete signals (or explicitly inside service methods after transaction.on_commit so rollbacks never clear caches prematurely).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Signals Guide",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/signals/"
+      },
+      {
+        "kind": "docs",
+        "title": "Built-in Signals Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/signals/"
+      }
+    ]
+  },
+  "http-caching-headers-cache-control-etag-last-modified": {
+    "description": "Decorators like @cache_control(max_age=300, public=True) and @condition(etag_func=..., last_modified_func=...) let browsers and CDNs reuse cached responses or validate freshness with 304 Not Modified responses without transferring full bodies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Middleware Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/middleware/"
+      }
+    ]
+  },
+  "session-storage-in-redis-cache": {
+    "description": "Setting SESSION_ENGINE = 'django.contrib.sessions.backends.cache' (or cached_db) with a Redis CACHES alias moves session reads and writes off PostgreSQL into sub-millisecond in-memory storage, preventing django_session table bloat.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How to Use Sessions in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/http/sessions/"
+      },
+      {
+        "kind": "docs",
+        "title": "django-redis on GitHub",
+        "url": "https://github.com/jazzband/django-redis"
+      }
+    ]
+  },
+  "background-tasks-message-queues": {
+    "description": "Offloading slow work such as email delivery, report exports, or webhook retries to a message broker and worker pool like Celery keeps Django HTTP views fast and resilient. Workers process queued jobs asynchronously with automatic retries, rate limits, and scheduled periodic execution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Celery Documentation: Introduction",
+        "url": "https://docs.celeryq.dev/en/stable/getting-started/introduction.html"
+      }
+    ]
+  },
+  "celery-workers": {
+    "description": "Celery offloads slow or failure-prone work out of Django's HTTP request cycle into separate worker processes coordinated by a message broker, keeping web response times fast even during traffic spikes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "First Steps with Django — Celery",
+        "url": "https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html"
+      }
+    ]
+  },
+  "celery-distributed-task-queue": {
+    "description": "Configuring a Celery app in proj/celery.py with app.config_from_object('django.conf:settings', namespace='CELERY') and app.autodiscover_tasks() lets Django enqueue background jobs across horizontally scaled worker pools.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "First Steps with Django — Celery",
+        "url": "https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html"
+      }
+    ]
+  },
+  "redis-rabbitmq-as-message-broker": {
+    "description": "Celery relies on a broker to queue task messages between Django web processes and workers: Redis is simple to operate alongside caching, while RabbitMQ offers AMQP routing, delivery acknowledgments, and stronger durability guarantees.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "First Steps with Django — Celery",
+        "url": "https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html"
+      }
+    ]
+  },
+  "shared-task-decorator-asynchronous-execution": {
+    "description": "Decorating functions with @shared_task keeps reusable Django apps decoupled from a concrete Celery app instance; enqueue tasks with .delay() or .apply_async() inside transaction.on_commit() so workers never read uncommitted database rows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "First Steps with Django — Celery",
+        "url": "https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html"
+      }
+    ]
+  },
+  "task-retries-with-exponential-backoff": {
+    "description": "Pass autoretry_for=(RequestException,), retry_backoff=True, retry_jitter=True, and max_retries=5 on @shared_task so transient third-party API or network failures retry automatically with increasing delays instead of hammering downstream services.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "First Steps with Django — Celery",
+        "url": "https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html"
+      }
+    ]
+  },
+  "scheduled-tasks-monitoring": {
+    "description": "Running recurring jobs and tracking background worker health requires a dedicated scheduler like Celery Beat (or Django-Q2 for smaller stacks) paired with live monitoring dashboards and alerting on failed or stalled queues.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Periodic Tasks — Celery Documentation",
+        "url": "https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html"
+      }
+    ]
+  },
+  "celery-beat-for-periodic-scheduled-cron-tasks": {
+    "description": "Celery Beat is a single-instance scheduler process that enqueues periodic tasks on fixed intervals or crontab schedules; pairing it with django-celery-beat stores schedules in the database so operators can adjust cron jobs from Django Admin.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Periodic Tasks — Celery Documentation",
+        "url": "https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html"
+      },
+      {
+        "kind": "docs",
+        "title": "celery.beat Reference",
+        "url": "https://docs.celeryq.dev/en/stable/reference/celery.beat.html"
+      }
+    ]
+  },
+  "django-q2-lightweight-python-native-alternative": {
+    "description": "Django-Q2 is a lightweight multiprocessing task queue for Django that supports async jobs, cron schedules, and Django Admin inspection using Redis, Amazon SQS, or even your existing Django ORM database without running Celery or RabbitMQ.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "django-q2 on GitHub",
+        "url": "https://github.com/django-q2/django-q2"
+      }
+    ]
+  },
+  "flower-dashboard-for-task-monitoring": {
+    "description": "Flower is a web-based monitoring tool for Celery clusters that displays active, queued, succeeded, and failed tasks, worker online status, task runtimes, and retry histories so you can spot stuck queues before backlogs grow.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Periodic Tasks — Celery Documentation",
+        "url": "https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html"
+      }
+    ]
+  },
+  "long-running-reports-emails-image-processing": {
+    "description": "Tasks like sending transactional emails, generating CSV/PDF reports, resizing images with Pillow, or calling external webhooks should run in background workers with idempotent logic and primary-key arguments rather than serialized model objects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "First Steps with Django — Celery",
+        "url": "https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Pillow Documentation",
+        "url": "https://pillow.readthedocs.io/"
+      }
+    ]
+  },
+  "async-django-real-time-websockets": {
+    "description": "Modern Django supports asynchronous views, middleware, and ORM methods over ASGI alongside Django Channels for persistent bidirectional WebSocket connections, enabling high-concurrency I/O and live user updates in Python.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Asynchronous Support in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/async/"
+      },
+      {
+        "kind": "docs",
+        "title": "Django Channels Documentation",
+        "url": "https://channels.readthedocs.io/"
+      }
+    ]
+  },
+  "asynchronous-django": {
+    "description": "Running Django under an ASGI server allows async views to await external HTTP calls, streaming responses, and async ORM queries concurrently on an event loop without blocking worker threads during network waits.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Asynchronous Support in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/async/"
+      }
+    ]
+  },
+  "asgi-architecture-asgiref": {
+    "description": "ASGI (Asynchronous Server Gateway Interface) is the async successor to WSGI, powered in Django by the asgiref package, allowing a single application server to handle HTTP/1.1, HTTP/2, long-polling, and WebSocket scopes natively.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Asynchronous Support in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/async/"
+      }
+    ]
+  },
+  "async-views-async-def-view-request": {
+    "description": "Declaring async def my_view(request) (or async def get() on a CBV) lets Django run the view natively on an ASGI event loop so you can await httpx requests, asyncio.gather(), or async cache calls concurrently.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Writing Views in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/http/views/"
+      }
+    ]
+  },
+  "sync-to-async-async-to-sync-adapters": {
+    "description": "The asgiref.sync adapters bridge synchronous and asynchronous code safely: wrap blocking or async-unsafe Django calls in sync_to_async() inside async views, and invoke async coroutines from sync views or Celery tasks with async_to_sync().",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Asynchronous Support in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/async/"
+      }
+    ]
+  },
+  "async-orm-queries-aall-aget-afilter": {
+    "description": "Django's ORM provides a-prefixed async methods—such as aget(), afirst(), acount(), acreate(), and async for iteration over filter() QuerySets—allowing async views to query the database cleanly without manual sync_to_async wrappers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Asynchronous Support in Django",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/async/"
+      }
+    ]
+  },
+  "channels-real-time": {
+    "description": "Django Channels extends Django's ASGI stack with WebSocket routing, Consumer classes, auth middleware, and Redis-backed channel layers so multiple server instances can push real-time events to connected browsers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Channels Documentation",
+        "url": "https://channels.readthedocs.io/"
+      }
+    ]
+  },
+  "django-channels-for-websockets": {
+    "description": "Django Channels plugs a ProtocolTypeRouter into asgi.py to dispatch standard HTTP requests to Django and ws:// or wss:// WebSocket upgrades to URLRouter consumers with full access to Django's session and user authentication.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Channels Documentation",
+        "url": "https://channels.readthedocs.io/"
+      }
+    ]
+  },
+  "channel-layers-with-redis-channels-redis": {
+    "description": "Channel layers let independent consumer instances and background Celery workers broadcast messages to named groups across processes; channels_redis backs CHANNEL_LAYERS with Redis for reliable multi-worker pub/sub delivery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Channel Layers — Django Channels",
+        "url": "https://channels.readthedocs.io/en/latest/topics/channel_layers.html"
+      },
+      {
+        "kind": "docs",
+        "title": "channels_redis on GitHub",
+        "url": "https://github.com/django/channels_redis/"
+      }
+    ]
+  },
+  "websocketconsumer-asyncwebsocketconsumer": {
+    "description": "Channels consumers structure WebSocket lifecycles around connect(), receive(), and disconnect() handlers; prefer AsyncWebsocketConsumer for high-concurrency non-blocking I/O and WebsocketConsumer when calling synchronous ORM code directly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Channel Layers — Django Channels",
+        "url": "https://channels.readthedocs.io/en/latest/topics/channel_layers.html"
+      }
+    ]
+  },
+  "real-time-chat-notifications-live-updates": {
+    "description": "Combining AsyncWebsocketConsumer with group_add() and group_send() over channels_redis enables chat rooms, live notification badges, and collaborative status dashboards triggered directly from Django views, signals, or Celery tasks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Channel Layers — Django Channels",
+        "url": "https://channels.readthedocs.io/en/latest/topics/channel_layers.html"
+      }
+    ]
+  },
+  "production-deployment-containerization": {
+    "description": "Shipping Django to production replaces runserver and SQLite with containerized builds, multi-worker WSGI or ASGI servers, an Nginx reverse proxy terminating TLS, pooled PostgreSQL connections, and automated error tracking.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Compose Documentation",
+        "url": "https://docs.docker.com/compose/"
+      },
+      {
+        "kind": "docs",
+        "title": "Gunicorn Official Site",
+        "url": "https://gunicorn.org/"
+      }
+    ]
+  },
+  "containerization-app-servers": {
+    "description": "Packaging Django in reproducible Docker images and running it behind Gunicorn (WSGI) or Uvicorn/Daphne (ASGI) ensures consistent Python dependencies, isolated worker processes, and predictable horizontal scaling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Compose File Reference",
+        "url": "https://docs.docker.com/reference/compose-file/"
+      }
+    ]
+  },
+  "docker-multi-stage-dockerfiles": {
+    "description": "Multi-stage Dockerfiles compile Python wheels and dependencies in a builder stage and copy only the virtual environment and app code into a slim non-root runtime image, shrinking container size and removing compilers from production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Compose File Reference",
+        "url": "https://docs.docker.com/reference/compose-file/"
+      }
+    ]
+  },
+  "docker-compose-django-postgres-redis-celery": {
+    "description": "Docker Compose orchestrates Django web, PostgreSQL, Redis, Celery worker, and Celery Beat containers on a shared bridge network with healthchecks and named volumes, mirroring production topology locally with one command.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Compose Documentation",
+        "url": "https://docs.docker.com/compose/"
+      },
+      {
+        "kind": "docs",
+        "title": "Define Services in Docker Compose",
+        "url": "https://docs.docker.com/reference/compose-file/services/"
+      }
+    ]
+  },
+  "gunicorn-wsgi-server": {
+    "description": "Gunicorn is a battle-tested pre-fork WSGI HTTP server for UNIX that manages multiple worker processes (sync, gthread, or gevent) serving Django's wsgi.py application behind a reverse proxy like Nginx.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gunicorn Official Site",
+        "url": "https://gunicorn.org/"
+      }
+    ]
+  },
+  "uvicorn-daphne-asgi-server": {
+    "description": "Uvicorn (powered by uvloop and httptools) and Daphne (created for Django Channels) serve Django's asgi.py callable for async views and WebSockets; in production, run multiple Uvicorn workers via Gunicorn's worker class or a process manager.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Uvicorn Settings Documentation",
+        "url": "https://github.com/encode/uvicorn/blob/master/docs/settings.md"
+      },
+      {
+        "kind": "docs",
+        "title": "Django Channels Documentation",
+        "url": "https://channels.readthedocs.io/"
+      }
+    ]
+  },
+  "reverse-proxy-operations": {
+    "description": "Running Nginx in front of your Python app server handles TLS termination, slow-client buffering, static file serving, and request limits, while PostgreSQL tuning and Sentry error tracking keep production observable and resilient.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Reverse Proxy Guide",
+        "url": "https://docs.f5.com/nginx/admin-guide/web-server/reverse-proxy/"
+      }
+    ]
+  },
+  "nginx-reverse-proxy-ssl-termination": {
+    "description": "Nginx terminates HTTPS connections, buffers slow mobile clients before forwarding clean requests via proxy_pass to Gunicorn or Uvicorn, serves STATIC_ROOT directly, and forwards Host and X-Forwarded-Proto headers accurately.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Reverse Proxy Guide",
+        "url": "https://docs.f5.com/nginx/admin-guide/web-server/reverse-proxy/"
+      }
+    ]
+  },
+  "postgresql-configuration-pgbouncer": {
+    "description": "Production Django apps use PostgreSQL with tuned shared_buffers and work_mem, CONN_MAX_AGE or Django connection pooling, and PgBouncer in transaction mode (with DISABLE_SERVER_SIDE_CURSORS=True) to sustain high concurrency safely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PgBouncer Official Site",
+        "url": "https://www.pgbouncer.org/"
+      }
+    ]
+  },
+  "error-tracking-with-sentry": {
+    "description": "Integrating sentry-sdk in settings.py automatically captures unhandled Django exceptions, SQL query spans, request headers, breadcrumbs, and Celery task failures, grouping regressions by release so teams fix production bugs rapidly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sentry Django Integration Docs",
+        "url": "https://docs.sentry.io/platforms/python/integrations/django/"
+      }
+    ]
+  },
+  "ci-cd-deployments-github-actions-railway-aws-ecs": {
+    "description": "Automated CI/CD pipelines run Django tests, linters, and migration checks on every push before building container images and rolling out releases to hosts like Railway or AWS ECS. Verifying production settings with the deployment checklist ensures debug mode, security headers, and static assets are configured safely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Docs: Deployment Checklist",
+        "url": "https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      }
+    ]
+  }
+}

@@ -1,0 +1,716 @@
+{
+  "roadmapId": "seo",
+  "roadmapTitle": "SEO",
+  "nodes": [
+    {
+      "id": "how-search-engines-work",
+      "title": "How Search Engines Work",
+      "section": "1. Search Engines & AI Discovery"
+    },
+    {
+      "id": "crawling-indexing-serving",
+      "title": "Crawling, Indexing & Serving",
+      "section": "How Search Engines Work"
+    },
+    {
+      "id": "googlebot-crawling-mechanics",
+      "title": "Googlebot & Crawling Mechanics",
+      "section": "How Search Engines Work"
+    },
+    {
+      "id": "document-parsing-the-indexing-pipeline",
+      "title": "Document Parsing & The Indexing Pipeline",
+      "section": "How Search Engines Work"
+    },
+    {
+      "id": "ranking-signals-relevance-scoring",
+      "title": "Ranking Signals & Relevance Scoring",
+      "section": "How Search Engines Work"
+    },
+    {
+      "id": "crawl-budget-server-efficiency",
+      "title": "Crawl Budget & Server Efficiency",
+      "section": "How Search Engines Work"
+    },
+    {
+      "id": "search-intent-serp-features",
+      "title": "Search Intent & SERP Features",
+      "section": "How Search Engines Work"
+    },
+    {
+      "id": "intent-informational-transactional-navigational",
+      "title": "Intent: Informational, Transactional, Navigational",
+      "section": "How Search Engines Work"
+    },
+    {
+      "id": "rich-snippets-people-also-ask-paa",
+      "title": "Rich Snippets & People Also Ask (PAA)",
+      "section": "How Search Engines Work"
+    },
+    {
+      "id": "knowledge-panels-entity-recognition",
+      "title": "Knowledge Panels & Entity Recognition",
+      "section": "How Search Engines Work"
+    },
+    {
+      "id": "local-pack-map-results",
+      "title": "Local Pack & Map Results",
+      "section": "How Search Engines Work"
+    },
+    {
+      "id": "ai-overviews-answer-engines",
+      "title": "AI Overviews & Answer Engines",
+      "section": "2. Generative Engine Optimization (GEO)"
+    },
+    {
+      "id": "ai-search-paradigms",
+      "title": "AI Search Paradigms",
+      "section": "AI Overviews & Answer Engines"
+    },
+    {
+      "id": "google-ai-overviews-sge",
+      "title": "Google AI Overviews (SGE)",
+      "section": "AI Overviews & Answer Engines"
+    },
+    {
+      "id": "chatgpt-search-perplexity-claude",
+      "title": "ChatGPT Search, Perplexity & Claude",
+      "section": "AI Overviews & Answer Engines"
+    },
+    {
+      "id": "lexical-vs-vector-semantic-search",
+      "title": "Lexical vs Vector Semantic Search",
+      "section": "AI Overviews & Answer Engines"
+    },
+    {
+      "id": "retrieval-augmented-generation-rag",
+      "title": "Retrieval-Augmented Generation (RAG)",
+      "section": "AI Overviews & Answer Engines"
+    },
+    {
+      "id": "query-fan-out-multi-step-expansion",
+      "title": "Query Fan-Out & Multi-Step Expansion",
+      "section": "AI Overviews & Answer Engines"
+    },
+    {
+      "id": "geo-optimization-strategies",
+      "title": "GEO Optimization Strategies",
+      "section": "AI Overviews & Answer Engines"
+    },
+    {
+      "id": "direct-answer-formats-summary-blocks",
+      "title": "Direct Answer Formats & Summary Blocks",
+      "section": "AI Overviews & Answer Engines"
+    },
+    {
+      "id": "data-tables-scannable-bullet-points",
+      "title": "Data Tables & Scannable Bullet Points",
+      "section": "AI Overviews & Answer Engines"
+    },
+    {
+      "id": "information-gain-primary-research",
+      "title": "Information Gain & Primary Research",
+      "section": "AI Overviews & Answer Engines"
+    },
+    {
+      "id": "brand-salience-entity-association",
+      "title": "Brand Salience & Entity Association",
+      "section": "AI Overviews & Answer Engines"
+    },
+    {
+      "id": "tracking-ai-citations-answer-share",
+      "title": "Tracking AI Citations & Answer Share",
+      "section": "AI Overviews & Answer Engines"
+    },
+    {
+      "id": "site-architecture-url-design",
+      "title": "Site Architecture & URL Design",
+      "section": "3. Technical SEO & Architecture"
+    },
+    {
+      "id": "url-structure-taxonomy",
+      "title": "URL Structure & Taxonomy",
+      "section": "Site Architecture & URL Design"
+    },
+    {
+      "id": "flat-architecture-max-3-clicks-to-content",
+      "title": "Flat Architecture (Max 3 Clicks to Content)",
+      "section": "Site Architecture & URL Design"
+    },
+    {
+      "id": "clean-human-readable-url-slugs",
+      "title": "Clean, Human-Readable URL Slugs",
+      "section": "Site Architecture & URL Design"
+    },
+    {
+      "id": "internal-linking-contextual-anchor-text",
+      "title": "Internal Linking & Contextual Anchor Text",
+      "section": "Site Architecture & URL Design"
+    },
+    {
+      "id": "breadcrumb-hierarchies",
+      "title": "Breadcrumb Hierarchies",
+      "section": "Site Architecture & URL Design"
+    },
+    {
+      "id": "indexing-controls-directives",
+      "title": "Indexing Controls & Directives",
+      "section": "Site Architecture & URL Design"
+    },
+    {
+      "id": "xml-sitemaps-sitemap-indexes",
+      "title": "XML Sitemaps & Sitemap Indexes",
+      "section": "Site Architecture & URL Design"
+    },
+    {
+      "id": "robots-txt-crawl-rules",
+      "title": "robots.txt & Crawl Rules",
+      "section": "Site Architecture & URL Design"
+    },
+    {
+      "id": "canonical-tags-rel-canonical",
+      "title": "Canonical Tags (rel='canonical')",
+      "section": "Site Architecture & URL Design"
+    },
+    {
+      "id": "pagination-infinite-scroll-handling",
+      "title": "Pagination & Infinite Scroll Handling",
+      "section": "Site Architecture & URL Design"
+    },
+    {
+      "id": "faceted-navigation-url-parameters",
+      "title": "Faceted Navigation & URL Parameters",
+      "section": "Site Architecture & URL Design"
+    },
+    {
+      "id": "core-web-vitals-rendering",
+      "title": "Core Web Vitals & Rendering",
+      "section": "3. Technical SEO & Architecture"
+    },
+    {
+      "id": "core-web-vitals-cwv",
+      "title": "Core Web Vitals (CWV)",
+      "section": "Core Web Vitals & Rendering"
+    },
+    {
+      "id": "largest-contentful-paint-lcp-2-5s",
+      "title": "Largest Contentful Paint (LCP) < 2.5s",
+      "section": "Core Web Vitals & Rendering"
+    },
+    {
+      "id": "interaction-to-next-paint-inp-200ms",
+      "title": "Interaction to Next Paint (INP) < 200ms",
+      "section": "Core Web Vitals & Rendering"
+    },
+    {
+      "id": "cumulative-layout-shift-cls-0-1",
+      "title": "Cumulative Layout Shift (CLS) < 0.1",
+      "section": "Core Web Vitals & Rendering"
+    },
+    {
+      "id": "pagespeed-insights-chrome-ux-report-crux",
+      "title": "PageSpeed Insights & Chrome UX Report (CrUX)",
+      "section": "Core Web Vitals & Rendering"
+    },
+    {
+      "id": "rendering-server-performance",
+      "title": "Rendering & Server Performance",
+      "section": "Core Web Vitals & Rendering"
+    },
+    {
+      "id": "server-side-rendering-ssr-ssg",
+      "title": "Server-Side Rendering (SSR) & SSG",
+      "section": "Core Web Vitals & Rendering"
+    },
+    {
+      "id": "client-side-rendering-csr-hydration-pitfalls",
+      "title": "Client-Side Rendering (CSR) Hydration Pitfalls",
+      "section": "Core Web Vitals & Rendering"
+    },
+    {
+      "id": "mobile-first-indexing-responsive-viewports",
+      "title": "Mobile-First Indexing & Responsive Viewports",
+      "section": "Core Web Vitals & Rendering"
+    },
+    {
+      "id": "https-hsts-tls-security",
+      "title": "HTTPS, HSTS & TLS Security",
+      "section": "Core Web Vitals & Rendering"
+    },
+    {
+      "id": "http-status-codes-301-302-404-410-503",
+      "title": "HTTP Status Codes: 301, 302, 404, 410, 503",
+      "section": "Core Web Vitals & Rendering"
+    },
+    {
+      "id": "on-page-optimization",
+      "title": "On-Page Optimization",
+      "section": "4. On-Page SEO & Semantic HTML"
+    },
+    {
+      "id": "html-head-meta-data",
+      "title": "HTML Head Meta Data",
+      "section": "On-Page Optimization"
+    },
+    {
+      "id": "title-tags-50-60-characters-front-loaded-keyword",
+      "title": "Title Tags (50-60 characters, front-loaded keyword)",
+      "section": "On-Page Optimization"
+    },
+    {
+      "id": "compelling-meta-descriptions-ctr-optimization",
+      "title": "Compelling Meta Descriptions (CTR optimization)",
+      "section": "On-Page Optimization"
+    },
+    {
+      "id": "open-graph-twitter-social-meta-cards",
+      "title": "Open Graph & Twitter Social Meta Cards",
+      "section": "On-Page Optimization"
+    },
+    {
+      "id": "robots-meta-directives-noindex-nofollow",
+      "title": "Robots Meta Directives (noindex, nofollow)",
+      "section": "On-Page Optimization"
+    },
+    {
+      "id": "semantic-body-structure",
+      "title": "Semantic Body Structure",
+      "section": "On-Page Optimization"
+    },
+    {
+      "id": "single-h1-tag-per-page",
+      "title": "Single H1 Tag per Page",
+      "section": "On-Page Optimization"
+    },
+    {
+      "id": "logical-h2-h3-subheading-structure",
+      "title": "Logical H2, H3 Subheading Structure",
+      "section": "On-Page Optimization"
+    },
+    {
+      "id": "image-alt-text-responsive-srcset",
+      "title": "Image Alt Text & Responsive srcset",
+      "section": "On-Page Optimization"
+    },
+    {
+      "id": "semantic-tags-article-section-nav-aside",
+      "title": "Semantic Tags: article, section, nav, aside",
+      "section": "On-Page Optimization"
+    },
+    {
+      "id": "contextual-internal-link-anchors",
+      "title": "Contextual Internal Link Anchors",
+      "section": "On-Page Optimization"
+    },
+    {
+      "id": "schema-markup-knowledge-graphs",
+      "title": "Schema Markup & Knowledge Graphs",
+      "section": "5. Structured Data & Entities"
+    },
+    {
+      "id": "json-ld-structured-data",
+      "title": "JSON-LD Structured Data",
+      "section": "Schema Markup & Knowledge Graphs"
+    },
+    {
+      "id": "organization-localbusiness-schema",
+      "title": "Organization & LocalBusiness Schema",
+      "section": "Schema Markup & Knowledge Graphs"
+    },
+    {
+      "id": "article-newsarticle-blogposting-schema",
+      "title": "Article, NewsArticle & BlogPosting Schema",
+      "section": "Schema Markup & Knowledge Graphs"
+    },
+    {
+      "id": "product-offer-aggregaterating-schema",
+      "title": "Product, Offer & AggregateRating Schema",
+      "section": "Schema Markup & Knowledge Graphs"
+    },
+    {
+      "id": "faqpage-howto-schema",
+      "title": "FAQPage & HowTo Schema",
+      "section": "Schema Markup & Knowledge Graphs"
+    },
+    {
+      "id": "breadcrumblist-schema",
+      "title": "BreadcrumbList Schema",
+      "section": "Schema Markup & Knowledge Graphs"
+    },
+    {
+      "id": "entity-seo-knowledge-graph",
+      "title": "Entity SEO & Knowledge Graph",
+      "section": "Schema Markup & Knowledge Graphs"
+    },
+    {
+      "id": "entities-vs-keywords-entity-salience",
+      "title": "Entities vs Keywords (Entity Salience)",
+      "section": "Schema Markup & Knowledge Graphs"
+    },
+    {
+      "id": "wikidata-wikipedia-sameas-attributes",
+      "title": "Wikidata, Wikipedia & sameAs Attributes",
+      "section": "Schema Markup & Knowledge Graphs"
+    },
+    {
+      "id": "google-knowledge-vault-alignment",
+      "title": "Google Knowledge Vault Alignment",
+      "section": "Schema Markup & Knowledge Graphs"
+    },
+    {
+      "id": "rich-results-test-schema-validator",
+      "title": "Rich Results Test & Schema Validator",
+      "section": "Schema Markup & Knowledge Graphs"
+    },
+    {
+      "id": "keyword-strategy-topic-clusters",
+      "title": "Keyword Strategy & Topic Clusters",
+      "section": "6. Keyword Research & Topic Clustering"
+    },
+    {
+      "id": "keyword-discovery-analysis",
+      "title": "Keyword Discovery & Analysis",
+      "section": "Keyword Strategy & Topic Clusters"
+    },
+    {
+      "id": "search-volume-vs-keyword-difficulty-kd",
+      "title": "Search Volume vs Keyword Difficulty (KD)",
+      "section": "Keyword Strategy & Topic Clusters"
+    },
+    {
+      "id": "long-tail-keyword-identification",
+      "title": "Long-Tail Keyword Identification",
+      "section": "Keyword Strategy & Topic Clusters"
+    },
+    {
+      "id": "competitor-content-gap-analysis",
+      "title": "Competitor Content Gap Analysis",
+      "section": "Keyword Strategy & Topic Clusters"
+    },
+    {
+      "id": "paa-community-mining-reddit-quora",
+      "title": "PAA & Community Mining (Reddit, Quora)",
+      "section": "Keyword Strategy & Topic Clusters"
+    },
+    {
+      "id": "tools-ahrefs-semrush-google-keyword-planner",
+      "title": "Tools: Ahrefs, Semrush, Google Keyword Planner",
+      "section": "Keyword Strategy & Topic Clusters"
+    },
+    {
+      "id": "topic-clusters-pillar-architecture",
+      "title": "Topic Clusters & Pillar Architecture",
+      "section": "Keyword Strategy & Topic Clusters"
+    },
+    {
+      "id": "pillar-pages-authoritative-broad-guides",
+      "title": "Pillar Pages: Authoritative Broad Guides",
+      "section": "Keyword Strategy & Topic Clusters"
+    },
+    {
+      "id": "cluster-content-specific-subtopic-articles",
+      "title": "Cluster Content: Specific Subtopic Articles",
+      "section": "Keyword Strategy & Topic Clusters"
+    },
+    {
+      "id": "bidirectional-internal-linking-mesh",
+      "title": "Bidirectional Internal Linking Mesh",
+      "section": "Keyword Strategy & Topic Clusters"
+    },
+    {
+      "id": "search-intent-matching-answering-the-core-need",
+      "title": "Search Intent Matching: Answering the Core Need",
+      "section": "Keyword Strategy & Topic Clusters"
+    },
+    {
+      "id": "e-e-a-t-editorial-standards",
+      "title": "E-E-A-T & Editorial Standards",
+      "section": "7. Content Quality & E-E-A-T"
+    },
+    {
+      "id": "google-e-e-a-t-principles",
+      "title": "Google E-E-A-T Principles",
+      "section": "E-E-A-T & Editorial Standards"
+    },
+    {
+      "id": "experience-first-hand-real-world-testing-photos",
+      "title": "Experience: First-hand real-world testing & photos",
+      "section": "E-E-A-T & Editorial Standards"
+    },
+    {
+      "id": "expertise-author-bylines-bios-credentials",
+      "title": "Expertise: Author bylines, bios & credentials",
+      "section": "E-E-A-T & Editorial Standards"
+    },
+    {
+      "id": "authoritativeness-industry-citations-awards",
+      "title": "Authoritativeness: Industry citations & awards",
+      "section": "E-E-A-T & Editorial Standards"
+    },
+    {
+      "id": "trust-transparent-editorial-policies-reviews",
+      "title": "Trust: Transparent editorial policies & reviews",
+      "section": "E-E-A-T & Editorial Standards"
+    },
+    {
+      "id": "content-freshness-quality-lifecycle",
+      "title": "Content Freshness & Quality Lifecycle",
+      "section": "E-E-A-T & Editorial Standards"
+    },
+    {
+      "id": "information-gain-proprietary-data-studies",
+      "title": "Information Gain: Proprietary Data & Studies",
+      "section": "E-E-A-T & Editorial Standards"
+    },
+    {
+      "id": "content-pruning-de-indexing-thin-pages",
+      "title": "Content Pruning & De-indexing Thin Pages",
+      "section": "E-E-A-T & Editorial Standards"
+    },
+    {
+      "id": "scheduled-content-refresh-update-cadence",
+      "title": "Scheduled Content Refresh & Update Cadence",
+      "section": "E-E-A-T & Editorial Standards"
+    },
+    {
+      "id": "resolving-keyword-cannibalization",
+      "title": "Resolving Keyword Cannibalization",
+      "section": "E-E-A-T & Editorial Standards"
+    },
+    {
+      "id": "backlinks-digital-pr",
+      "title": "Backlinks & Digital PR",
+      "section": "8. Authority Building & Digital PR"
+    },
+    {
+      "id": "link-earning-digital-pr",
+      "title": "Link Earning & Digital PR",
+      "section": "Backlinks & Digital PR"
+    },
+    {
+      "id": "original-industry-data-studies-surveys",
+      "title": "Original Industry Data Studies & Surveys",
+      "section": "Backlinks & Digital PR"
+    },
+    {
+      "id": "free-interactive-tools-calculators",
+      "title": "Free Interactive Tools & Calculators",
+      "section": "Backlinks & Digital PR"
+    },
+    {
+      "id": "expert-commentary-haro-connectively",
+      "title": "Expert Commentary (HARO / Connectively)",
+      "section": "Backlinks & Digital PR"
+    },
+    {
+      "id": "unlinked-brand-mention-reclamation",
+      "title": "Unlinked Brand Mention Reclamation",
+      "section": "Backlinks & Digital PR"
+    },
+    {
+      "id": "broken-link-building",
+      "title": "Broken Link Building",
+      "section": "Backlinks & Digital PR"
+    },
+    {
+      "id": "link-quality-compliance",
+      "title": "Link Quality & Compliance",
+      "section": "Backlinks & Digital PR"
+    },
+    {
+      "id": "domain-authority-vs-topical-relevance",
+      "title": "Domain Authority vs Topical Relevance",
+      "section": "Backlinks & Digital PR"
+    },
+    {
+      "id": "dofollow-vs-nofollow-sponsored-ugc-links",
+      "title": "Dofollow vs Nofollow, Sponsored, UGC Links",
+      "section": "Backlinks & Digital PR"
+    },
+    {
+      "id": "anchor-text-distribution-natural-profiles",
+      "title": "Anchor Text Distribution & Natural Profiles",
+      "section": "Backlinks & Digital PR"
+    },
+    {
+      "id": "avoiding-link-farms-pbns-paid-link-penalties",
+      "title": "Avoiding Link Farms, PBNs & Paid Link Penalties",
+      "section": "Backlinks & Digital PR"
+    },
+    {
+      "id": "local-multilingual-search",
+      "title": "Local & Multilingual Search",
+      "section": "9. Local & International SEO"
+    },
+    {
+      "id": "local-search-map-packs",
+      "title": "Local Search & Map Packs",
+      "section": "Local & Multilingual Search"
+    },
+    {
+      "id": "google-business-profile-gbp-optimization",
+      "title": "Google Business Profile (GBP) Optimization",
+      "section": "Local & Multilingual Search"
+    },
+    {
+      "id": "nap-consistency-name-address-phone",
+      "title": "NAP Consistency (Name, Address, Phone)",
+      "section": "Local & Multilingual Search"
+    },
+    {
+      "id": "local-business-citations-directories",
+      "title": "Local Business Citations & Directories",
+      "section": "Local & Multilingual Search"
+    },
+    {
+      "id": "review-generation-customer-sentiment",
+      "title": "Review Generation & Customer Sentiment",
+      "section": "Local & Multilingual Search"
+    },
+    {
+      "id": "geo-targeted-landing-pages",
+      "title": "Geo-Targeted Landing Pages",
+      "section": "Local & Multilingual Search"
+    },
+    {
+      "id": "international-seo-localization",
+      "title": "International SEO & Localization",
+      "section": "Local & Multilingual Search"
+    },
+    {
+      "id": "hreflang-tags-language-alternate-targets",
+      "title": "hreflang Tags & Language Alternate Targets",
+      "section": "Local & Multilingual Search"
+    },
+    {
+      "id": "cctlds-vs-subdirectories-vs-subdomains",
+      "title": "ccTLDs vs Subdirectories vs Subdomains",
+      "section": "Local & Multilingual Search"
+    },
+    {
+      "id": "regional-currency-phone-date-localization",
+      "title": "Regional Currency, Phone & Date Localization",
+      "section": "Local & Multilingual Search"
+    },
+    {
+      "id": "geo-targeting-configuration-in-gsc",
+      "title": "Geo-Targeting Configuration in GSC",
+      "section": "Local & Multilingual Search"
+    },
+    {
+      "id": "search-analytics-measurement",
+      "title": "Search Analytics & Measurement",
+      "section": "10. Analytics & Performance Tracking"
+    },
+    {
+      "id": "google-search-console-gsc",
+      "title": "Google Search Console (GSC)",
+      "section": "Search Analytics & Measurement"
+    },
+    {
+      "id": "impressions-clicks-ctr-average-position",
+      "title": "Impressions, Clicks, CTR & Average Position",
+      "section": "Search Analytics & Measurement"
+    },
+    {
+      "id": "page-indexing-coverage-reports",
+      "title": "Page Indexing & Coverage Reports",
+      "section": "Search Analytics & Measurement"
+    },
+    {
+      "id": "core-web-vitals-mobile-usability-reports",
+      "title": "Core Web Vitals & Mobile Usability Reports",
+      "section": "Search Analytics & Measurement"
+    },
+    {
+      "id": "url-inspection-live-testing-tool",
+      "title": "URL Inspection & Live Testing Tool",
+      "section": "Search Analytics & Measurement"
+    },
+    {
+      "id": "crawl-stats-server-response-times",
+      "title": "Crawl Stats & Server Response Times",
+      "section": "Search Analytics & Measurement"
+    },
+    {
+      "id": "web-analytics-ai-visibility",
+      "title": "Web Analytics & AI Visibility",
+      "section": "Search Analytics & Measurement"
+    },
+    {
+      "id": "google-analytics-4-ga4-organic-conversions",
+      "title": "Google Analytics 4 (GA4): Organic Conversions",
+      "section": "Search Analytics & Measurement"
+    },
+    {
+      "id": "microsoft-clarity-hotjar-heatmaps-recordings",
+      "title": "Microsoft Clarity / Hotjar: Heatmaps & Recordings",
+      "section": "Search Analytics & Measurement"
+    },
+    {
+      "id": "daily-rank-tracking-semrush-ahrefs",
+      "title": "Daily Rank Tracking (Semrush / Ahrefs)",
+      "section": "Search Analytics & Measurement"
+    },
+    {
+      "id": "ai-citation-tracking-in-perplexity-chatgpt",
+      "title": "AI Citation Tracking in Perplexity & ChatGPT",
+      "section": "Search Analytics & Measurement"
+    },
+    {
+      "id": "seo-audits-algorithm-governance",
+      "title": "SEO Audits & Algorithm Governance",
+      "section": "11. Audits, Governance & Strategy"
+    },
+    {
+      "id": "algorithm-updates-penalty-recovery",
+      "title": "Algorithm Updates & Penalty Recovery",
+      "section": "SEO Audits & Algorithm Governance"
+    },
+    {
+      "id": "google-core-updates-helpful-content-system",
+      "title": "Google Core Updates & Helpful Content System",
+      "section": "SEO Audits & Algorithm Governance"
+    },
+    {
+      "id": "spam-updates-manual-action-recoveries",
+      "title": "Spam Updates & Manual Action Recoveries",
+      "section": "SEO Audits & Algorithm Governance"
+    },
+    {
+      "id": "server-log-file-analysis-for-bot-crawls",
+      "title": "Server Log File Analysis for Bot Crawls",
+      "section": "SEO Audits & Algorithm Governance"
+    },
+    {
+      "id": "diagnosing-traffic-drops-algorithmic-impact",
+      "title": "Diagnosing Traffic Drops & Algorithmic Impact",
+      "section": "SEO Audits & Algorithm Governance"
+    },
+    {
+      "id": "seo-strategy-project-execution",
+      "title": "SEO Strategy & Project Execution",
+      "section": "SEO Audits & Algorithm Governance"
+    },
+    {
+      "id": "end-to-end-technical-content-audits",
+      "title": "End-to-End Technical & Content Audits",
+      "section": "SEO Audits & Algorithm Governance"
+    },
+    {
+      "id": "prioritization-frameworks-impact-vs-effort",
+      "title": "Prioritization Frameworks (Impact vs Effort)",
+      "section": "SEO Audits & Algorithm Governance"
+    },
+    {
+      "id": "seo-product-requirement-documents-prds",
+      "title": "SEO Product Requirement Documents (PRDs)",
+      "section": "SEO Audits & Algorithm Governance"
+    },
+    {
+      "id": "developer-editorial-cross-team-alignment",
+      "title": "Developer & Editorial Cross-Team Alignment",
+      "section": "SEO Audits & Algorithm Governance"
+    }
+  ]
+}

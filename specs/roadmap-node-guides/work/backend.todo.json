@@ -1,0 +1,101 @@
+{
+  "roadmapId": "backend",
+  "roadmapTitle": "Backend",
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": ""
+    },
+    {
+      "id": "how-does-the-internet-work",
+      "title": "How does the internet work?",
+      "section": "Introduction"
+    },
+    {
+      "id": "browsers-and-how-they-work",
+      "title": "Browsers and how they work?",
+      "section": "Introduction"
+    },
+    {
+      "id": "frontend-basics",
+      "title": "Frontend Basics",
+      "section": ""
+    },
+    {
+      "id": "pick-a-backend-language",
+      "title": "Pick a Backend Language",
+      "section": ""
+    },
+    {
+      "id": "javascript",
+      "title": "JavaScript",
+      "section": "Pick a Backend Language"
+    },
+    {
+      "id": "python",
+      "title": "Python",
+      "section": "Pick a Backend Language"
+    },
+    {
+      "id": "java",
+      "title": "Java",
+      "section": "Pick a Backend Language"
+    },
+    {
+      "id": "go",
+      "title": "Go",
+      "section": "Pick a Backend Language"
+    },
+    {
+      "id": "rust",
+      "title": "Rust",
+      "section": "Pick a Backend Language"
+    },
+    {
+      "id": "postgresql",
+      "title": "PostgreSQL",
+      "section": "Relational Databases"
+    },
+    {
+      "id": "grpc",
+      "title": "gRPC",
+      "section": "Relational Databases"
+    },
+    {
+      "id": "graphql",
+      "title": "GraphQL",
+      "section": "Relational Databases"
+    },
+    {
+      "id": "learn-about-apis",
+      "title": "Learn about APIs",
+      "section": ""
+    },
+    {
+      "id": "how-llms-work",
+      "title": "How LLMs work",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "vectors",
+      "title": "Vectors",
+      "section": "Learn the Basics"
+    },
+    {
+      "id": "documentation-generation",
+      "title": "Documentation Generation",
+      "section": "Applications"
+    },
+    {
+      "id": "ai-agents-roadmap",
+      "title": "AI Agents Roadmap",
+      "section": "Prompting Techniques"
+    },
+    {
+      "id": "ci-cd",
+      "title": "CI / CD",
+      "section": "Advanced Backend"
+    }
+  ]
+}

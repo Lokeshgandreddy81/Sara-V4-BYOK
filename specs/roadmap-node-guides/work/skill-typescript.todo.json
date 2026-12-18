@@ -1,0 +1,496 @@
+{
+  "roadmapId": "skill-typescript",
+  "roadmapTitle": "TypeScript",
+  "nodes": [
+    {
+      "id": "introduction-to-typescript",
+      "title": "Introduction to TypeScript",
+      "section": "Getting Started & Types"
+    },
+    {
+      "id": "typescript-vs-javascript",
+      "title": "TypeScript vs JavaScript",
+      "section": "Introduction to TypeScript"
+    },
+    {
+      "id": "ts-and-js-interoperability",
+      "title": "TS and JS Interoperability",
+      "section": "Introduction to TypeScript"
+    },
+    {
+      "id": "installation-and-configuration",
+      "title": "Installation and Configuration",
+      "section": "Introduction to TypeScript"
+    },
+    {
+      "id": "tsconfig-json",
+      "title": "tsconfig.json",
+      "section": "Introduction to TypeScript"
+    },
+    {
+      "id": "compiler-options",
+      "title": "Compiler Options",
+      "section": "Introduction to TypeScript"
+    },
+    {
+      "id": "running-typescript",
+      "title": "Running TypeScript",
+      "section": "Introduction to TypeScript"
+    },
+    {
+      "id": "tsc",
+      "title": "tsc",
+      "section": "Introduction to TypeScript"
+    },
+    {
+      "id": "ts-node",
+      "title": "ts-node",
+      "section": "Introduction to TypeScript"
+    },
+    {
+      "id": "ts-playground",
+      "title": "TS Playground",
+      "section": "Introduction to TypeScript"
+    },
+    {
+      "id": "typescript-types",
+      "title": "TypeScript Types",
+      "section": "Getting Started & Types"
+    },
+    {
+      "id": "primitive-types",
+      "title": "Primitive Types",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "boolean",
+      "title": "boolean",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "number",
+      "title": "number",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "string",
+      "title": "string",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "void",
+      "title": "void",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "undefined",
+      "title": "undefined",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "null",
+      "title": "null",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "object-types",
+      "title": "Object Types",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "interface",
+      "title": "Interface",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "class",
+      "title": "Class",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "enum",
+      "title": "Enum",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "array",
+      "title": "Array",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "tuple",
+      "title": "Tuple",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "top-types",
+      "title": "Top Types",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "object",
+      "title": "Object",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "unknown",
+      "title": "unknown",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "any",
+      "title": "any",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "bottom-types",
+      "title": "Bottom Types",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "never",
+      "title": "never",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "assertions",
+      "title": "Assertions",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "as-const",
+      "title": "as const",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "as-type",
+      "title": "as [type]",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "as-any",
+      "title": "as any",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "non-null-assertion",
+      "title": "Non-null Assertion",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "satisfies-keyword",
+      "title": "satisfies keyword",
+      "section": "TypeScript Types"
+    },
+    {
+      "id": "type-inference",
+      "title": "Type Inference",
+      "section": "Getting Started & Types"
+    },
+    {
+      "id": "type-compatibility",
+      "title": "Type Compatibility",
+      "section": "Getting Started & Types"
+    },
+    {
+      "id": "combining-types",
+      "title": "Combining Types",
+      "section": "Type Composition & Guards"
+    },
+    {
+      "id": "union-types",
+      "title": "Union Types",
+      "section": "Combining Types"
+    },
+    {
+      "id": "intersection-types",
+      "title": "Intersection Types",
+      "section": "Combining Types"
+    },
+    {
+      "id": "type-aliases",
+      "title": "Type Aliases",
+      "section": "Combining Types"
+    },
+    {
+      "id": "keyof-operator",
+      "title": "keyof Operator",
+      "section": "Combining Types"
+    },
+    {
+      "id": "type-guards-narrowing",
+      "title": "Type Guards / Narrowing",
+      "section": "Type Composition & Guards"
+    },
+    {
+      "id": "typeof",
+      "title": "typeof",
+      "section": "Type Guards / Narrowing"
+    },
+    {
+      "id": "instanceof",
+      "title": "instanceof",
+      "section": "Type Guards / Narrowing"
+    },
+    {
+      "id": "equality",
+      "title": "Equality",
+      "section": "Type Guards / Narrowing"
+    },
+    {
+      "id": "truthiness",
+      "title": "Truthiness",
+      "section": "Type Guards / Narrowing"
+    },
+    {
+      "id": "type-predicates",
+      "title": "Type Predicates",
+      "section": "Type Guards / Narrowing"
+    },
+    {
+      "id": "typescript-functions",
+      "title": "TypeScript Functions",
+      "section": "Type Composition & Guards"
+    },
+    {
+      "id": "typing-functions",
+      "title": "Typing Functions",
+      "section": "TypeScript Functions"
+    },
+    {
+      "id": "function-overloading",
+      "title": "Function Overloading",
+      "section": "TypeScript Functions"
+    },
+    {
+      "id": "typescript-interfaces",
+      "title": "TypeScript Interfaces",
+      "section": "Type Composition & Guards"
+    },
+    {
+      "id": "types-vs-interfaces",
+      "title": "Types vs Interfaces",
+      "section": "TypeScript Interfaces"
+    },
+    {
+      "id": "extending-interfaces",
+      "title": "Extending Interfaces",
+      "section": "TypeScript Interfaces"
+    },
+    {
+      "id": "interface-declaration",
+      "title": "Interface Declaration",
+      "section": "TypeScript Interfaces"
+    },
+    {
+      "id": "hybrid-types",
+      "title": "Hybrid Types",
+      "section": "TypeScript Interfaces"
+    },
+    {
+      "id": "classes",
+      "title": "Classes",
+      "section": "OOP & Generics"
+    },
+    {
+      "id": "constructor-params",
+      "title": "Constructor Params",
+      "section": "Classes"
+    },
+    {
+      "id": "constructor-overloading",
+      "title": "Constructor Overloading",
+      "section": "Classes"
+    },
+    {
+      "id": "access-modifiers",
+      "title": "Access Modifiers",
+      "section": "Classes"
+    },
+    {
+      "id": "abstract-classes",
+      "title": "Abstract Classes",
+      "section": "Classes"
+    },
+    {
+      "id": "inheritance-vs-polymorphism",
+      "title": "Inheritance vs Polymorphism",
+      "section": "Classes"
+    },
+    {
+      "id": "method-overriding",
+      "title": "Method Overriding",
+      "section": "Classes"
+    },
+    {
+      "id": "generics",
+      "title": "Generics",
+      "section": "OOP & Generics"
+    },
+    {
+      "id": "generic-types",
+      "title": "Generic Types",
+      "section": "Generics"
+    },
+    {
+      "id": "generic-constraints",
+      "title": "Generic Constraints",
+      "section": "Generics"
+    },
+    {
+      "id": "decorators",
+      "title": "Decorators",
+      "section": "OOP & Generics"
+    },
+    {
+      "id": "utility-types",
+      "title": "Utility Types",
+      "section": "Utility & Advanced Types"
+    },
+    {
+      "id": "partial",
+      "title": "Partial",
+      "section": "Utility Types"
+    },
+    {
+      "id": "pick",
+      "title": "Pick",
+      "section": "Utility Types"
+    },
+    {
+      "id": "omit",
+      "title": "Omit",
+      "section": "Utility Types"
+    },
+    {
+      "id": "readonly",
+      "title": "Readonly",
+      "section": "Utility Types"
+    },
+    {
+      "id": "record",
+      "title": "Record",
+      "section": "Utility Types"
+    },
+    {
+      "id": "exclude",
+      "title": "Exclude",
+      "section": "Utility Types"
+    },
+    {
+      "id": "extract",
+      "title": "Extract",
+      "section": "Utility Types"
+    },
+    {
+      "id": "nonnullable",
+      "title": "NonNullable",
+      "section": "Utility Types"
+    },
+    {
+      "id": "parameters",
+      "title": "Parameters",
+      "section": "Utility Types"
+    },
+    {
+      "id": "returntype",
+      "title": "ReturnType",
+      "section": "Utility Types"
+    },
+    {
+      "id": "instancetype",
+      "title": "InstanceType",
+      "section": "Utility Types"
+    },
+    {
+      "id": "awaited",
+      "title": "Awaited",
+      "section": "Utility Types"
+    },
+    {
+      "id": "advanced-types",
+      "title": "Advanced Types",
+      "section": "Utility & Advanced Types"
+    },
+    {
+      "id": "mapped-types",
+      "title": "Mapped Types",
+      "section": "Advanced Types"
+    },
+    {
+      "id": "conditional-types",
+      "title": "Conditional Types",
+      "section": "Advanced Types"
+    },
+    {
+      "id": "literal-types",
+      "title": "Literal Types",
+      "section": "Advanced Types"
+    },
+    {
+      "id": "template-literal-types",
+      "title": "Template Literal Types",
+      "section": "Advanced Types"
+    },
+    {
+      "id": "recursive-types",
+      "title": "Recursive Types",
+      "section": "Advanced Types"
+    },
+    {
+      "id": "typescript-modules",
+      "title": "TypeScript Modules",
+      "section": "Modules & Ecosystem"
+    },
+    {
+      "id": "namespaces",
+      "title": "Namespaces",
+      "section": "TypeScript Modules"
+    },
+    {
+      "id": "ambient-modules",
+      "title": "Ambient Modules",
+      "section": "TypeScript Modules"
+    },
+    {
+      "id": "external-modules",
+      "title": "External Modules",
+      "section": "TypeScript Modules"
+    },
+    {
+      "id": "namespace-augmentation",
+      "title": "Namespace Augmentation",
+      "section": "TypeScript Modules"
+    },
+    {
+      "id": "global-augmentation",
+      "title": "Global Augmentation",
+      "section": "TypeScript Modules"
+    },
+    {
+      "id": "ecosystem",
+      "title": "Ecosystem",
+      "section": "Modules & Ecosystem"
+    },
+    {
+      "id": "formatting-prettier",
+      "title": "Formatting (Prettier)",
+      "section": "Ecosystem"
+    },
+    {
+      "id": "linting-eslint-typescript-eslint",
+      "title": "Linting (ESLint / typescript-eslint)",
+      "section": "Ecosystem"
+    },
+    {
+      "id": "useful-packages-zod-ts-pattern",
+      "title": "Useful Packages (zod, ts-pattern)",
+      "section": "Ecosystem"
+    },
+    {
+      "id": "build-tools-tsc-esbuild-swc-vite",
+      "title": "Build Tools (tsc, esbuild, swc, vite)",
+      "section": "Ecosystem"
+    }
+  ]
+}

@@ -1,0 +1,1657 @@
+{
+  "what-is-data-analytics": {
+    "description": "Data analytics is the structured practice of collecting, cleaning, modeling, and interpreting raw operational records to answer concrete business questions and guide decisions. Analysts bridge engineering systems and leadership by turning noisy event logs into measurable insights.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data analysis",
+        "url": "https://en.wikipedia.org/wiki/Business_analysis"
+      }
+    ]
+  },
+  "types-of-data-analytics": {
+    "description": "Analytical work progresses across four complementary maturity stages—descriptive, diagnostic, predictive, and prescriptive—each answering a deeper operational question. Choosing the right tier depends on data quality, decision urgency, and organizational readiness.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Business intelligence",
+        "url": "https://en.wikipedia.org/wiki/Business_intelligence"
+      }
+    ]
+  },
+  "descriptive-what-happened": {
+    "description": "Descriptive analytics summarizes historical performance through KPIs, periodic reports, and trend dashboards to establish an accurate baseline of past outcomes. It relies on clean aggregation and consistent metric definitions across business units.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Business intelligence",
+        "url": "https://en.wikipedia.org/wiki/Business_intelligence"
+      }
+    ]
+  },
+  "diagnostic-why-did-it-happen": {
+    "description": "Diagnostic analytics drills beneath headline changes by segmenting cohorts, comparing control periods, and testing hypotheses to isolate the drivers behind a spike or drop. Strong diagnostic work separates genuine root causes from seasonal noise or tracking bugs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Confirmation bias",
+        "url": "https://en.wikipedia.org/wiki/Confirmation_bias"
+      }
+    ]
+  },
+  "predictive-what-will-happen": {
+    "description": "Predictive analytics applies statistical regression, time-series forecasting, and supervised machine learning to historical patterns to estimate future demand, churn risk, or revenue. Every forecast should communicate uncertainty intervals rather than a single false-precision number.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "prescriptive-what-should-we-do": {
+    "description": "Prescriptive analytics evaluates trade-offs across candidate actions using scenario modeling, experimentation, and optimization constraints to recommend the highest-impact operational decision. It translates analytical findings directly into concrete resource allocation or product changes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Untools — Minto Pyramid",
+        "url": "https://untools.co/minto-pyramid/"
+      }
+    ]
+  },
+  "the-data-analytics-lifecycle": {
+    "description": "End-to-end analytics projects follow an iterative loop: framing the decision, sourcing raw data, cleaning anomalies, exploring relationships, validating findings, and communicating recommendations. Skipping early framing often yields polished charts that fail to move any business decision.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Metabase Learn — Analytics Guides",
+        "url": "https://www.metabase.com/learn"
+      }
+    ]
+  },
+  "problem-definition-business-context": {
+    "description": "Defining the problem starts by clarifying the stakeholder's decision, target metric, constraints, and success criteria before writing a single SQL query. Grounding analysis in domain context ensures numbers reflect real customer and operational mechanics.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Atlassian — Requirements and user stories",
+        "url": "https://www.atlassian.com/agile/product-management/requirements"
+      }
+    ]
+  },
+  "data-extraction-ingestion": {
+    "description": "Data extraction pulls raw records from transactional databases, cloud warehouses, SaaS APIs, or flat files while verifying row counts, schema freshness, and time-zone alignment. Documenting source lineage upfront makes downstream numbers auditable and repeatable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas IO Tools User Guide",
+        "url": "https://pandas.pydata.org/docs/user_guide/io.html"
+      }
+    ]
+  },
+  "data-cleaning-transformation": {
+    "description": "Cleaning and transforming raw tables resolves missing values, duplicate keys, inconsistent text casing, and mismatched date formats before analysis begins. Automating cleaning steps in SQL or Python scripts prevents silent manual spreadsheet errors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas — Working with Missing Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+      }
+    ]
+  },
+  "exploratory-analysis-insights": {
+    "description": "Exploratory analysis combines summary statistics, segmentation, and quick visualizations to uncover distributions, unexpected outliers, and candidate drivers. Treating early patterns as testable hypotheses prevents cherry-picking spurious correlations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas — 10 Minutes to Pandas",
+        "url": "https://pandas.pydata.org/docs/user_guide/10min.html"
+      }
+    ]
+  },
+  "storytelling-stakeholder-reporting": {
+    "description": "Effective reporting structures findings around the audience's decision—leading with the main takeaway, backing it with clean visual evidence, and stating assumptions or caveats transparently. Tailoring depth to executives versus operators maximizes adoption.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Storytelling with Data Blog",
+        "url": "https://www.storytellingwithdata.com/blog"
+      }
+    ]
+  },
+  "descriptive-inferential-statistics": {
+    "description": "Statistics equips analysts both to summarize observed datasets accurately and to quantify whether differences observed in a sample reflect true population effects rather than random chance. Mastering both branches prevents overreacting to noisy daily metrics.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Statistical hypothesis testing",
+        "url": "https://en.wikipedia.org/wiki/Statistical_hypothesis_test"
+      }
+    ]
+  },
+  "descriptive-statistics": {
+    "description": "Descriptive statistics condense raw numerical and categorical columns into central tendency, spread, and shape summaries. Pairing averages with dispersion and quantile metrics reveals skewed or bimodal behavior that single averages conceal.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas — DataFrame.describe API",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html"
+      }
+    ]
+  },
+  "mean-median-mode": {
+    "description": "The arithmetic mean averages all values but shifts heavily under extreme outliers, whereas the median captures the 50th percentile robustly for skewed figures like order value or latency. The mode identifies the most frequent category or discrete value.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas — DataFrame.describe API",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html"
+      }
+    ]
+  },
+  "variance-standard-deviation": {
+    "description": "Variance measures the average squared deviation from the mean, and standard deviation restores the original unit scale to express typical spread around the center. Knowing whether a metric's spread is tight or volatile frames how unusual any new reading really is.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Normal distribution",
+        "url": "https://en.wikipedia.org/wiki/Normal_distribution"
+      }
+    ]
+  },
+  "percentiles-quartiles-iqr": {
+    "description": "Percentiles rank observations along a distribution—such as p50, p90, and p99—while quartiles divide data into four equal bands whose middle spread (Q3 minus Q1) defines the interquartile range. IQR gives a skew-resistant measure of dispersion and outlier thresholds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas — DataFrame.describe API",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html"
+      }
+    ]
+  },
+  "correlation-covariance": {
+    "description": "Covariance indicates whether two variables move in the same or opposite direction, while Pearson and Spearman correlation coefficients normalize that relationship between -1 and +1. Correlation flags candidate associations but never establishes causation on its own.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Pearson correlation coefficient",
+        "url": "https://en.wikipedia.org/wiki/Pearson_correlation_coefficient"
+      }
+    ]
+  },
+  "skewness-kurtosis": {
+    "description": "Skewness quantifies distribution asymmetry—such as long right tails in revenue or session duration—while kurtosis measures tail heaviness and outlier propensity relative to a normal curve. Recognizing heavy skew guides whether to apply log transforms or non-parametric tests.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Normal distribution",
+        "url": "https://en.wikipedia.org/wiki/Normal_distribution"
+      }
+    ]
+  },
+  "inferential-statistics-probability": {
+    "description": "Inferential statistics uses probability distributions and sampling theory to generalize from a finite dataset or A/B experiment to a broader user population. Understanding sampling error and statistical power prevents shipping changes based on underpowered tests.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Statistical hypothesis testing",
+        "url": "https://en.wikipedia.org/wiki/Statistical_hypothesis_test"
+      }
+    ]
+  },
+  "normal-binomial-poisson-distributions": {
+    "description": "Normal distributions model continuous sums and averages via the Central Limit Theorem, binomial distributions model conversion counts across fixed trials, and Poisson distributions model event arrival counts per time interval. Picking the right distribution underpins valid test selection.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Normal distribution",
+        "url": "https://en.wikipedia.org/wiki/Normal_distribution"
+      }
+    ]
+  },
+  "hypothesis-testing-p-values": {
+    "description": "Hypothesis testing frames a null assumption (no effect) against an alternative and computes a p-value measuring how extreme the observed statistic would be under the null. Pair p-values with practical effect sizes and pre-specified sample sizes to avoid p-hacking.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — P-value",
+        "url": "https://en.wikipedia.org/wiki/P-value"
+      }
+    ]
+  },
+  "confidence-intervals-margin-of-error": {
+    "description": "A confidence interval expresses a plausible range around a point estimate—such as conversion lift or survey share—reflecting sample size and variability. Reporting intervals alongside point estimates shows stakeholders both expected impact and estimation precision.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Evan Miller — A/B Testing Sample Size Calculator",
+        "url": "https://www.evanmiller.org/ab-testing/sample-size.html"
+      }
+    ]
+  },
+  "z-tests-t-tests-anova": {
+    "description": "Z-tests and two-sample t-tests compare means or proportions between two groups, while one-way ANOVA tests whether means differ across three or more segments without inflating false-positive rates from repeated pairwise tests.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Analysis of variance",
+        "url": "https://en.wikipedia.org/wiki/Analysis_of_variance"
+      }
+    ]
+  },
+  "chi-square-independence-test": {
+    "description": "The chi-square test of independence evaluates contingency tables of categorical counts—such as signup channel versus plan tier—to determine whether observed frequencies diverge significantly from what independence predicts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Chi-squared test",
+        "url": "https://en.wikipedia.org/wiki/Chi-squared_test"
+      }
+    ]
+  },
+  "spreadsheet-mastery": {
+    "description": "Spreadsheets remain the fastest medium for ad-hoc modeling, financial reconciliations, and stakeholder handoffs across Excel and Google Sheets. Clean tab separation, dynamic formulas, and explicit assumptions turn fragile workbooks into reliable analytical tools.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Support — XLOOKUP Function",
+        "url": "https://support.microsoft.com/en-us/excel/functions/xlookup-function"
+      }
+    ]
+  },
+  "microsoft-excel": {
+    "description": "Microsoft Excel pairs grid formulas, structured Tables, PivotTables, Power Query, and solver add-ins for high-volume desktop financial and operational analysis. Using structured table references instead of hardcoded cell coordinates makes workbooks resilient as rows grow.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Support — XLOOKUP Function",
+        "url": "https://support.microsoft.com/en-us/excel/functions/xlookup-function"
+      }
+    ]
+  },
+  "xlookup-vlookup-index-match": {
+    "description": "Lookup formulas join attributes across spreadsheet tabs by matching a key column. XLOOKUP replaces legacy VLOOKUP by defaulting to exact matches, searching left or right, and handling missing keys cleanly, while INDEX/MATCH remains portable across older Excel versions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Support — XLOOKUP Function",
+        "url": "https://support.microsoft.com/en-us/excel/functions/xlookup-function"
+      }
+    ]
+  },
+  "logical-if-ifs-sumifs-countifs": {
+    "description": "Conditional functions like IF and IFS branch row-level calculations, while SUMIFS, COUNTIFS, and AVERAGEIFS aggregate metrics across multiple criteria without manual filtering. Combining them builds dynamic summary tables that update automatically when source rows change.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Sheets Function List",
+        "url": "https://support.google.com/docs/table/25273?hl=en"
+      }
+    ]
+  },
+  "text-date-manipulation-formulas": {
+    "description": "Text functions (TRIM, SPLIT, TEXTSPLIT, LEFT, SUBSTITUTE) standardize messy identifiers, while date functions (DATE, EDATE, EOMONTH, DATEDIF, NETWORKDAYS) align fiscal periods and calculate cohort ages cleanly across regional formats.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Sheets Function List",
+        "url": "https://support.google.com/docs/table/25273?hl=en"
+      }
+    ]
+  },
+  "conditional-formatting-validation": {
+    "description": "Data validation restricts input cells to allowed dropdown lists or numeric bounds to prevent corrupt entries at the source, while conditional formatting applies color scales, data bars, or threshold highlights so anomalies stand out immediately during review.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Sheets Function List",
+        "url": "https://support.google.com/docs/table/25273?hl=en"
+      }
+    ]
+  },
+  "google-sheets": {
+    "description": "Google Sheets shines for real-time collaborative spreadsheets, live BigQuery Connected Sheets extracts, and powerful array formulas like QUERY, FILTER, and IMPORTRANGE. Built-in revision history and granular sharing simplify cross-functional tracking.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Sheets Function List",
+        "url": "https://support.google.com/docs/table/25273?hl=en"
+      }
+    ]
+  },
+  "pivot-tables-advanced-modeling": {
+    "description": "Beyond basic formulas, PivotTables, Power Query pipelines, scenario tools, and lightweight scripts automate recurring summaries and sensitivity models inside spreadsheets without brittle copy-paste routines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power Query Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-query/"
+      }
+    ]
+  },
+  "pivot-tables-calculated-fields": {
+    "description": "PivotTables slice and aggregate thousands of transactional rows by drag-and-drop dimensions, grouping dates into quarters and computing percent-of-total shares instantly. Calculated fields derive ratios such as gross margin directly inside the pivot summary.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Support — XLOOKUP Function",
+        "url": "https://support.microsoft.com/en-us/excel/functions/xlookup-function"
+      }
+    ]
+  },
+  "pivot-charts-slicers-timelines": {
+    "description": "Linking PivotCharts with visual Slicers and Date Timelines turns static spreadsheet tabs into interactive self-service summaries where stakeholders filter regions or time windows with one click while keeping source tables untouched.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Slicers in Power BI",
+        "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-slicers"
+      }
+    ]
+  },
+  "power-query-for-data-ingestion": {
+    "description": "Power Query connects Excel and Power BI directly to CSV folders, SQL databases, and web feeds, recording repeatable cleaning steps—unpivoting, merging, type casting—in the M language so weekly reports refresh with a single click.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power Query Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-query/"
+      }
+    ]
+  },
+  "what-if-analysis-goal-seek-solver": {
+    "description": "What-If tools test financial and operational sensitivity: Data Tables sweep one or two input assumptions, Goal Seek back-solves the input required for a target metric, and Solver optimizes constrained objectives such as staffing or budget mix.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — What-If Parameters",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-what-if"
+      }
+    ]
+  },
+  "macros-vba-google-apps-script": {
+    "description": "VBA in Excel and JavaScript-based Google Apps Script automate repetitive workbook formatting, scheduled email digests, and custom spreadsheet functions. Keep scripts small, documented, and scoped to tasks that native formulas or Power Query cannot handle cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Sheets Function List",
+        "url": "https://support.google.com/docs/table/25273?hl=en"
+      }
+    ]
+  },
+  "sql-fundamentals": {
+    "description": "Structured Query Language (SQL) is the universal interface for extracting, filtering, and aggregating relational tables across operational databases and cloud warehouses. Writing readable, accurate SQL is the single highest-leverage daily skill for data analysts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — The SQL Language Tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial-sql.html"
+      }
+    ]
+  },
+  "core-sql-querying": {
+    "description": "Core SQL querying translates business questions into declarative SELECT pipelines that filter rows, compute grouped totals, and sort outputs. Understanding logical execution order (FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY) prevents common aggregation mistakes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Queries Overview",
+        "url": "https://www.postgresql.org/docs/current/queries.html"
+      }
+    ]
+  },
+  "select-distinct-where-order-by": {
+    "description": "SELECT chooses output columns and expressions, DISTINCT removes duplicate result rows, WHERE filters records before aggregation, and ORDER BY with LIMIT sorts and slices top-N records cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — SELECT Reference",
+        "url": "https://www.postgresql.org/docs/current/sql-select.html"
+      }
+    ]
+  },
+  "filtering-and-or-between-in-like": {
+    "description": "Combining boolean operators (AND, OR, NOT) with explicit parentheses, inclusive BETWEEN ranges, IN membership lists, LIKE/ILIKE pattern matching, and IS NULL checks ensures queries capture exact cohorts without silent three-valued NULL logic bugs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Queries Overview",
+        "url": "https://www.postgresql.org/docs/current/queries.html"
+      }
+    ]
+  },
+  "aggregations-count-sum-avg-min-max": {
+    "description": "Aggregate functions summarize column sets into counts, sums, averages, and extremes. Watch the distinction between COUNT(*) (all rows) and COUNT(column) (non-null values only), and use COUNT(DISTINCT user_id) when measuring unique entities.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Aggregate Functions",
+        "url": "https://www.postgresql.org/docs/current/functions-aggregate.html"
+      }
+    ]
+  },
+  "grouping-filtering-group-by-having": {
+    "description": "GROUP BY collapses rows into one summary record per dimension combination, while HAVING filters those aggregated groups (such as customers with at least five orders) after WHERE has already pruned raw input rows.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — SELECT Reference",
+        "url": "https://www.postgresql.org/docs/current/sql-select.html"
+      }
+    ]
+  },
+  "database-systems-warehouses": {
+    "description": "Analysts query both row-oriented OLTP databases powering live apps and columnar OLAP cloud warehouses tuned for massive analytical scans. Knowing each engine's SQL dialect, partitioning model, and cost structure avoids slow or expensive queries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Tutorial: Concepts",
+        "url": "https://www.postgresql.org/docs/current/tutorial-concepts.html"
+      }
+    ]
+  },
+  "postgresql": {
+    "description": "PostgreSQL is a leading open-source relational database prized for ANSI SQL compliance, rich window functions, JSONB support, CTEs, and strong indexing. Its dialect serves as an ideal foundation because concepts transfer smoothly to most analytical warehouses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL — What Is PostgreSQL?",
+        "url": "https://www.postgresql.org/docs/current/intro-whatis.html"
+      }
+    ]
+  },
+  "mysql": {
+    "description": "MySQL powers millions of web and e-commerce backends with InnoDB transactional tables and widespread hosting support. Modern MySQL 8+ includes window functions, CTEs, and JSON utilities that bring its analytical querying close to PostgreSQL.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MySQL Tutorial",
+        "url": "https://www.mysqltutorial.org/"
+      }
+    ]
+  },
+  "microsoft-sql-server": {
+    "description": "Microsoft SQL Server uses the T-SQL dialect and integrates tightly with enterprise Windows authentication, Excel, and Power BI. Familiarizing yourself with TOP, DATEADD/DATEDIFF, and execution plans streamlines work in Microsoft-centric enterprises.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Transact-SQL Reference",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-reference"
+      }
+    ]
+  },
+  "sqlite": {
+    "description": "SQLite is a serverless, single-file relational database embedded across mobile apps, browsers, and Python's standard library. It provides a zero-setup local sandbox for practicing SQL queries or storing portable intermediate datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SQLite — Query Language Reference",
+        "url": "https://www.sqlite.org/lang.html"
+      }
+    ]
+  },
+  "data-warehouses-bigquery-snowflake": {
+    "description": "Cloud data warehouses like Google BigQuery and Snowflake decouple columnar storage from elastic compute so analysts scan billions of event rows in seconds. Leveraging date partitioning, clustering keys, and selective column projections keeps query costs predictable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Cloud — BigQuery Documentation",
+        "url": "https://docs.cloud.google.com/bigquery/docs"
+      },
+      {
+        "kind": "official",
+        "title": "Snowflake — SQL Command Reference",
+        "url": "https://docs.snowflake.com/en/sql-reference-commands"
+      }
+    ]
+  },
+  "advanced-sql-analytical-queries": {
+    "description": "Advanced analytical SQL combines multi-table joins, set operations, CTEs, window functions, and conditional logic to compute funnels, retention cohorts, and period-over-period comparisons directly in the warehouse.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Window Functions Reference",
+        "url": "https://www.postgresql.org/docs/current/functions-window.html"
+      }
+    ]
+  },
+  "relational-joins-set-operations": {
+    "description": "Real-world schemas normalize entities across separate tables, requiring joins to enrich facts with dimensions and set operators to stack or compare result sets. Always verify join key cardinality so accidental many-to-many fan-outs do not inflate totals.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Table Expressions and Joins",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+      }
+    ]
+  },
+  "inner-left-right-full-outer-join": {
+    "description": "INNER JOIN keeps only matching rows, LEFT JOIN preserves all rows from the primary table while filling unmatched right columns with NULL, and FULL OUTER JOIN retains unmatched rows from both sides—essential for reconciliation audits.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Table Expressions and Joins",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+      }
+    ]
+  },
+  "self-joins-cross-joins": {
+    "description": "Self joins link a table to itself to compare parent-child hierarchies or consecutive events, while CROSS JOIN produces a Cartesian product useful for generating complete date-by-category calendars before left-joining sparse metrics.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Table Expressions and Joins",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+      }
+    ]
+  },
+  "union-union-all-intersect": {
+    "description": "UNION ALL stacks identically shaped result sets rapidly without deduplicating, UNION removes duplicate rows at extra sort cost, and INTERSECT or EXCEPT find shared or missing keys between two queries cleanly.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      }
+    ]
+  },
+  "subqueries-scalar-correlated": {
+    "description": "Subqueries nest a SELECT inside another query's FROM, WHERE, or SELECT clause: scalar subqueries return a single value, whereas correlated subqueries reference outer-row columns and pair cleanly with EXISTS/NOT EXISTS anti-joins.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Subquery Expressions",
+        "url": "https://www.postgresql.org/docs/current/functions-subquery.html"
+      }
+    ]
+  },
+  "window-functions-ctes": {
+    "description": "Window functions calculate rankings, moving averages, and lagged comparisons across partitions of rows without collapsing row granularity, while CTEs decompose multi-step transformations into readable named stages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Window Function Tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+      }
+    ]
+  },
+  "row-number-rank-dense-rank": {
+    "description": "ROW_NUMBER assigns unique sequential integers per partition (ideal for deduplicating latest records), RANK leaves gaps after ties, and DENSE_RANK keeps consecutive ranks after ties—each controlled by PARTITION BY and ORDER BY inside OVER().",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Window Functions Reference",
+        "url": "https://www.postgresql.org/docs/current/functions-window.html"
+      }
+    ]
+  },
+  "lead-lag-first-value-last-value": {
+    "description": "LAG and LEAD access previous or subsequent rows in an ordered partition to compute week-over-week deltas or session gaps, while FIRST_VALUE and LAST_VALUE pull boundary attributes like a user's initial acquisition channel.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Window Functions Reference",
+        "url": "https://www.postgresql.org/docs/current/functions-window.html"
+      }
+    ]
+  },
+  "ntile-running-cumulative-totals": {
+    "description": "NTILE(n) splits ordered rows into equal-sized buckets such as deciles or quartiles, while SUM(revenue) OVER (PARTITION BY region ORDER BY dt ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) computes running cumulative totals and rolling averages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Window Function Tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+      }
+    ]
+  },
+  "common-table-expressions-ctes": {
+    "description": "CTEs declared with WITH name AS (...) break tangled nested subqueries into sequential, self-documenting building blocks. Chaining clean CTEs makes complex cohort and funnel SQL dramatically easier to review, debug, and test.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — WITH Queries (CTEs)",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html"
+      }
+    ]
+  },
+  "conditional-branching-case-when": {
+    "description": "CASE WHEN evaluates ordered boolean branches inline to bucket continuous metrics, normalize dirty labels, or compute conditional pivots like SUM(CASE WHEN status = 'paid' THEN amount ELSE 0 END) inside a single scan.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — SELECT Reference",
+        "url": "https://www.postgresql.org/docs/current/sql-select.html"
+      }
+    ]
+  },
+  "pick-a-programming-language": {
+    "description": "Adding Python or R alongside SQL unlocks automated data cleaning, statistical testing, custom visualizations, and reproducible workflows that outgrow spreadsheets. Python dominates general production and ML ecosystems, while R excels in statistical modeling and reporting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Python Tutorial",
+        "url": "https://docs.python.org/3/tutorial/"
+      }
+    ]
+  },
+  "python-for-analytics": {
+    "description": "Python pairs clean readable syntax with an unmatched analytical stack—NumPy, Pandas, Matplotlib, Seaborn, and scikit-learn—allowing analysts to ingest APIs, clean messy tables, run statistical tests, and automate recurring reports in one language.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Python Tutorial",
+        "url": "https://docs.python.org/3/tutorial/"
+      }
+    ]
+  },
+  "data-types-lists-dicts-sets": {
+    "description": "Core Python structures—lists for ordered sequences, dictionaries for O(1) key-value lookups, tuples for fixed records, and sets for fast membership and deduplication—form the building blocks behind API JSON parsing and dataframe construction.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Python Tutorial — Data Structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      }
+    ]
+  },
+  "loops-conditionals-comprehensions": {
+    "description": "if/elif/else statements, for loops, and concise list or dictionary comprehensions let analysts filter API payloads, batch file reads, and reshape nested JSON cleanly. Prefer vectorized NumPy or Pandas operations over explicit Python loops on large tables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Python Tutorial — Control Flow Tools",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html"
+      }
+    ]
+  },
+  "functions-modules-exception-handling": {
+    "description": "Encapsulating repeated transformations in pure Python functions, organizing reusable helpers into modules, and guarding I/O or parsing calls with targeted try/except blocks turns fragile one-off scripts into maintainable analytical pipelines.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Python Tutorial — Control Flow Tools",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html"
+      }
+    ]
+  },
+  "jupyter-notebooks-google-colab": {
+    "description": "JupyterLab and hosted Google Colab blend executable code cells, live tables, plots, and Markdown narrative in an interactive document ideal for exploratory analysis. Restarting and running all cells from top to bottom verifies notebook reproducibility before sharing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "JupyterLab Official Documentation",
+        "url": "https://jupyterlab.readthedocs.io/"
+      },
+      {
+        "kind": "official",
+        "title": "Google Colab",
+        "url": "https://colab.research.google.com/"
+      }
+    ]
+  },
+  "r-programming": {
+    "description": "R is a statistical programming language built specifically for data analysis, hypothesis testing, and publication-grade graphics. Its tidyverse ecosystem offers a cohesive, pipe-driven grammar for wrangling and visualizing tabular data.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "R for Data Science (2e)",
+        "url": "https://r4ds.hadley.nz/"
+      }
+    ]
+  },
+  "r-syntax-vectors-factors": {
+    "description": "R operates natively on atomic vectors—numeric, character, and logical—enabling vectorized arithmetic without explicit loops, while factors represent categorical variables with explicit level ordering for charts and regression models.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "R for Data Science (2e)",
+        "url": "https://r4ds.hadley.nz/"
+      }
+    ]
+  },
+  "data-frames-tibbles": {
+    "description": "Base R data frames store heterogeneous tabular columns, while tidyverse tibbles modernize them with cleaner console printing, strict subsetting that avoids partial name matching, and no silent string-to-factor coercion.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "R for Data Science (2e)",
+        "url": "https://r4ds.hadley.nz/"
+      }
+    ]
+  },
+  "rstudio-r-markdown": {
+    "description": "RStudio (Posit) provides an integrated IDE with environment inspectors and plot panes, while R Markdown and Quarto weave R code, tables, and prose into reproducible HTML, PDF, and slide reports refreshed automatically on new data.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "R for Data Science (2e)",
+        "url": "https://r4ds.hadley.nz/"
+      }
+    ]
+  },
+  "data-manipulation-libraries": {
+    "description": "High-level tabular libraries like NumPy, Pandas, and R's tidyverse replace slow row-by-row loops with fast, expressive columnar operations for filtering, joining, aggregating, and reshaping analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas — Intro to Data Structures",
+        "url": "https://pandas.pydata.org/docs/user_guide/dsintro.html"
+      }
+    ]
+  },
+  "numpy-arrays-vectorization": {
+    "description": "NumPy provides contiguous typed ndarrays, broadcasting rules, and C-accelerated universal functions (ufuncs) that execute array arithmetic orders of magnitude faster than native Python loops and form the numerical foundation beneath Pandas and scikit-learn.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NumPy — Universal Functions (ufunc)",
+        "url": "https://numpy.org/doc/2.5/reference/ufuncs.html"
+      }
+    ]
+  },
+  "pandas-dataframes-series": {
+    "description": "Pandas models 1D labeled Series and 2D heterogeneous DataFrames with aligned indexes, rich missing-value semantics, and concise I/O helpers, making it the workhorse library for tabular cleaning and exploratory analysis in Python.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas — Intro to Data Structures",
+        "url": "https://pandas.pydata.org/docs/user_guide/dsintro.html"
+      }
+    ]
+  },
+  "indexing-slicing-filtering": {
+    "description": "Selecting subsets cleanly in Pandas uses label-based .loc[], integer-position .iloc[], boolean masks, and .query() expressions. Using explicit .loc assignments avoids chained-indexing pitfalls and SettingWithCopy warnings.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas — Indexing and Selecting Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/indexing.html"
+      }
+    ]
+  },
+  "groupby-aggregations-pivot-tables": {
+    "description": "Pandas implements split-apply-combine through .groupby().agg(...) for named multi-metric summaries, .transform() for group-relative features, and pd.pivot_table() for cross-tabulated reporting layouts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas — Group By: Split-Apply-Combine",
+        "url": "https://pandas.pydata.org/docs/user_guide/groupby.html"
+      }
+    ]
+  },
+  "merging-joining-reshaping-data": {
+    "description": "pd.merge() executes SQL-style joins with validate='one_to_many' safety checks, pd.concat() stacks frames along rows or columns, and .melt() or .pivot() convert tables between wide reporting layouts and tidy long formats.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas — Merge, Join, Concatenate and Compare",
+        "url": "https://pandas.pydata.org/docs/user_guide/merging.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Pandas — Reshaping and Pivot Tables",
+        "url": "https://pandas.pydata.org/docs/user_guide/reshaping.html"
+      }
+    ]
+  },
+  "r-tidyverse-dplyr-tidyr": {
+    "description": "dplyr provides intuitive verbs—filter(), select(), mutate(), summarize(), and group_by()—chained with pipes (|>), while tidyr reshapes messy tables cleanly via pivot_longer(), pivot_wider(), and separate_wider_delim().",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "dplyr Official Documentation",
+        "url": "https://dplyr.tidyverse.org/"
+      }
+    ]
+  },
+  "data-collection-wrangling": {
+    "description": "Real-world datasets arrive fragmented across files, SQL tables, APIs, and web pages with nulls, duplicates, and inconsistent formats. Systematic ingestion and wrangling turn messy raw inputs into trustworthy analysis-ready tables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas IO Tools User Guide",
+        "url": "https://pandas.pydata.org/docs/user_guide/io.html"
+      }
+    ]
+  },
+  "data-ingestion-sourcing": {
+    "description": "Sourcing data reliably requires matching the connector to the origin—reading local flat files, querying SQL databases, paginating REST APIs, or responsibly scraping public pages—while recording timestamps and schema assumptions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas IO Tools User Guide",
+        "url": "https://pandas.pydata.org/docs/user_guide/io.html"
+      }
+    ]
+  },
+  "flat-files-csv-excel-json-parquet": {
+    "description": "CSV and Excel files are universal for business exchange, JSON handles nested API records, and columnar Parquet preserves strict data types with high compression for fast analytical reads via Pandas or DuckDB.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Input/Output API Reference",
+        "url": "https://pandas.pydata.org/docs/reference/io.html"
+      }
+    ]
+  },
+  "connecting-to-sql-databases-sqlalchemy": {
+    "description": "SQLAlchemy manages database connection engines and pools cleanly in Python, pairing with pd.read_sql() to pull parameterized query results directly into DataFrames without hardcoding credentials in notebooks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SQLAlchemy Official Documentation",
+        "url": "https://docs.sqlalchemy.org/"
+      }
+    ]
+  },
+  "consuming-rest-apis-requests-library": {
+    "description": "Python's requests library sends authenticated HTTP GET/POST calls to REST endpoints, checks status codes, handles rate limits and pagination cursors, and normalizes nested JSON responses into tabular DataFrames with pd.json_normalize().",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Requests Quickstart Documentation",
+        "url": "https://requests.readthedocs.io/en/latest/user/quickstart/"
+      }
+    ]
+  },
+  "web-scraping-with-beautifulsoup": {
+    "description": "BeautifulSoup parses HTML DOM trees using CSS selectors and tag filters to extract structured tables or listings from public web pages when no official API exists. Always respect robots.txt, rate limits, and site terms of service.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Requests Quickstart Documentation",
+        "url": "https://requests.readthedocs.io/en/latest/user/quickstart/"
+      }
+    ]
+  },
+  "handling-missing-data-imputation": {
+    "description": "Diagnose whether missing values are random or structurally meaningful before acting: drop sparse records only when safe, flag missingness explicitly, or impute with group medians, forward-fill for time series, or model-based imputers without leaking target data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas — Working with Missing Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+      },
+      {
+        "kind": "docs",
+        "title": "scikit-learn — Imputation of Missing Values",
+        "url": "https://scikit-learn.org/stable/modules/impute.html"
+      }
+    ]
+  },
+  "detecting-removing-duplicates": {
+    "description": "Duplicate records inflate revenue, user counts, and conversion metrics silently. Inspect both exact row duplicates and business-key collisions via .duplicated(subset=[...]) and deduplicate deterministically by keeping the latest timestamped record.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas — DataFrame.drop_duplicates API",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html"
+      }
+    ]
+  },
+  "data-type-casting-parsing-dates": {
+    "description": "Coercing string-encoded numbers with pd.to_numeric(errors='coerce'), parsing ISO or locale dates with pd.to_datetime(), and converting low-cardinality strings to category dtype prevent broken sorts and cut memory footprint dramatically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas — Time Series / Date Functionality",
+        "url": "https://pandas.pydata.org/docs/user_guide/timeseries.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Pandas — to_numeric API Reference",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html"
+      }
+    ]
+  },
+  "string-cleaning-regex-matching": {
+    "description": "Vectorized .str methods trim whitespace, standardize casing, strip currency symbols, and apply regular expressions (.str.extract, .str.replace) to pull structured codes or domains out of messy free-text fields.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas — Working with Text Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/text.html"
+      }
+    ]
+  },
+  "outlier-detection-iqr-z-score": {
+    "description": "Flag extreme values using the 1.5x IQR fence for skewed distributions or z-scores (and robust modified z-scores via MAD) for roughly symmetric data. Always investigate whether outliers reflect data-entry errors or genuine high-value whales before capping or excluding them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas — Working with Missing Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+      }
+    ]
+  },
+  "exploratory-data-analysis": {
+    "description": "Exploratory Data Analysis (EDA) systematically interrogates a dataset's shape, quality, distributions, and pairwise relationships before modeling or dashboarding. Thorough EDA catches schema quirks and surfaces the highest-signal questions early.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas — 10 Minutes to Pandas",
+        "url": "https://pandas.pydata.org/docs/user_guide/10min.html"
+      }
+    ]
+  },
+  "statistical-profiling": {
+    "description": "Statistical profiling audits every column's data type, null percentage, min/max range, quantiles, and distinct value count right after loading so hidden corruption or truncated extracts never slip into downstream reports.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas — DataFrame.describe API",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html"
+      }
+    ]
+  },
+  "summary-statistics-describe-info": {
+    "description": "Calling df.info() checks row counts, non-null totals, and column dtypes, while df.describe(include='all') summarizes means, quartiles, extremes, and top categories in seconds to orient any new analysis.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas — 10 Minutes to Pandas",
+        "url": "https://pandas.pydata.org/docs/user_guide/10min.html"
+      }
+    ]
+  },
+  "categorical-frequency-distributions": {
+    "description": "Inspecting .value_counts(normalize=True, dropna=False) reveals class imbalance, unexpected 'Other' or 'Unknown' buckets, and inconsistent spelling variants across dimensions like country, plan, or acquisition channel.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas — Categorical Data User Guide",
+        "url": "https://pandas.pydata.org/docs/user_guide/categorical.html"
+      }
+    ]
+  },
+  "skewness-anomaly-identification": {
+    "description": "Checking numeric skewness alongside sudden zero-spikes, negative durations, or impossible future timestamps uncovers upstream logging regressions before they distort KPI averages or model coefficients.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data dredging",
+        "url": "https://en.wikipedia.org/wiki/Data_dredging"
+      }
+    ]
+  },
+  "cardinality-uniqueness-checks": {
+    "description": "Verifying .nunique() against total row counts confirms whether candidate join keys are truly unique primary keys and flags high-cardinality dimensions that may blow up pivot tables or one-hot encoded feature matrices.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas — Categorical Data User Guide",
+        "url": "https://pandas.pydata.org/docs/user_guide/categorical.html"
+      }
+    ]
+  },
+  "multivariate-relationship-analysis": {
+    "description": "Examining how two or more variables interact—across segments, time periods, and confounders—uncovers non-linear relationships and Simpson's paradox reversals that single-variable summaries completely miss.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Scatter plot",
+        "url": "https://en.wikipedia.org/wiki/Scatter_plot"
+      }
+    ]
+  },
+  "correlation-matrices-heatmaps": {
+    "description": "Computing pairwise correlation matrices and rendering annotated heatmaps highlights strongly co-moving features, redundant predictors, and unexpected inverse relationships across numerical columns at a glance.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Heatmap",
+        "url": "https://en.wikipedia.org/wiki/Heatmap"
+      }
+    ]
+  },
+  "scatter-plots-feature-interactions": {
+    "description": "Scatter plots expose linear trends, curved saturation effects, distinct clusters, and bivariate outliers directly. Encoding a third variable by color or small-multiple facets reveals how relationships shift across customer segments.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Scatter plot",
+        "url": "https://en.wikipedia.org/wiki/Scatter_plot"
+      }
+    ]
+  },
+  "distribution-plots-histograms-box-plots": {
+    "description": "Histograms and kernel density curves reveal multimodality and tail shape, while side-by-side box plots or violin plots compare medians, IQRs, and outliers compactly across multiple categories.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Matplotlib Tutorials",
+        "url": "https://matplotlib.org/stable/tutorials/index.html"
+      }
+    ]
+  },
+  "time-series-trends-seasonality": {
+    "description": "Plotting metrics over time with rolling averages separates long-term secular trends from weekly or annual seasonality and one-off shocks. Comparing year-over-year or same-weekday periods prevents mistaking normal calendar cycles for real growth.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas — Rolling Window API",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rolling.html"
+      }
+    ]
+  },
+  "data-visualization": {
+    "description": "Data visualization encodes quantitative comparisons into visual channels—position, length, slope, and color—so humans spot patterns, outliers, and trends far faster than scanning raw tables.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Storytelling with Data Blog",
+        "url": "https://www.storytellingwithdata.com/blog"
+      }
+    ]
+  },
+  "python-plotting-libraries": {
+    "description": "Python's visualization stack spans Matplotlib for granular publication control, Seaborn for concise statistical charts, and Plotly for interactive browser-based exploration with hover tooltips and zoom.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Matplotlib Official Documentation",
+        "url": "https://matplotlib.org/stable/index.html"
+      }
+    ]
+  },
+  "matplotlib-subplots-line-bar-charts": {
+    "description": "Matplotlib's object-oriented API (fig, ax = plt.subplots()) gives full control over multi-panel grids, axis formatting, shared scales, annotations, and high-DPI exports for line, bar, and scatter charts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Matplotlib — pyplot.subplots Reference",
+        "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html"
+      }
+    ]
+  },
+  "seaborn-statistical-plots-heatmaps": {
+    "description": "Seaborn builds on Matplotlib to render DataFrame-aware statistical graphics—box plots, pair plots, regression bands, faceted catplots, and annotated correlation heatmaps—with clean default styling in a few lines of code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Matplotlib Tutorials",
+        "url": "https://matplotlib.org/stable/tutorials/index.html"
+      }
+    ]
+  },
+  "plotly-interactive-dashboards": {
+    "description": "Plotly Express and Graph Objects generate interactive HTML/JavaScript charts with hover inspection, legend toggling, and range sliders that embed cleanly into notebooks, Streamlit apps, and executive HTML briefs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Matplotlib Official Documentation",
+        "url": "https://matplotlib.org/stable/index.html"
+      }
+    ]
+  },
+  "r-visualization": {
+    "description": "R's visualization ecosystem centers on ggplot2 and complementary packages like patchwork and scales, enabling analysts to compose layered, publication-ready charts with consistent visual grammar.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ggplot2 Official Documentation",
+        "url": "https://ggplot2.tidyverse.org/"
+      }
+    ]
+  },
+  "ggplot2-grammar-of-graphics": {
+    "description": "ggplot2 implements Leland Wilkinson's Grammar of Graphics by separating data, aesthetic mappings, geometric layers, statistical transforms, coordinate systems, and themes into composable + layers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ggplot2 Official Documentation",
+        "url": "https://ggplot2.tidyverse.org/"
+      }
+    ]
+  },
+  "aesthetics-geoms-faceting": {
+    "description": "In ggplot2, aes() binds columns to x, y, color, or size, geom_* layers draw points, bars, or smoothed lines, and facet_wrap() or facet_grid() splits crowded plots into clean small multiples sharing aligned axes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Matplotlib — pyplot.subplots Reference",
+        "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html"
+      }
+    ]
+  },
+  "visual-storytelling-best-practices": {
+    "description": "Great charts guide the reader's eye straight to the insight by stripping clutter, using action-oriented titles, highlighting the focal series, and keeping scales honest so comparisons never mislead.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Storytelling with Data Blog",
+        "url": "https://www.storytellingwithdata.com/blog"
+      }
+    ]
+  },
+  "selecting-the-right-chart-type": {
+    "description": "Match chart geometry to the analytical question: bar charts for categorical comparisons (always starting at zero), line charts for continuous time trends, scatter plots for correlations, and histograms or box plots for distributions—avoiding cluttered pie or dual-axis charts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Metabase Learn — Visualizing Data",
+        "url": "https://www.metabase.com/learn"
+      }
+    ]
+  },
+  "maximizing-data-to-ink-ratio": {
+    "description": "Removing heavy gridlines, redundant legends, 3D effects, and repetitive axis labels directs visual attention onto the actual data marks. Direct end-of-line labels and muted neutral framing make charts immediately scannable.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Storytelling with Data Blog",
+        "url": "https://www.storytellingwithdata.com/blog"
+      }
+    ]
+  },
+  "color-theory-palettes-contrast": {
+    "description": "Use sequential palettes for ordered magnitudes, diverging palettes centered on a meaningful midpoint (like zero growth), and muted gray plus one accent hue to spotlight a key series while verifying colorblind-safe contrast.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Storytelling with Data Blog",
+        "url": "https://www.storytellingwithdata.com/blog"
+      }
+    ]
+  },
+  "callouts-annotations-key-milestones": {
+    "description": "Adding brief text annotations directly on inflection points—such as a pricing change, product launch, or outage—eliminates guesswork and connects statistical shifts directly to real business events.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data storytelling",
+        "url": "https://en.wikipedia.org/wiki/Data_storytelling"
+      }
+    ]
+  },
+  "accessibility-clear-executive-takeaways": {
+    "description": "Accessible charts pair colorblind-friendly palettes with clear typography, direct labels, and descriptive takeaway headlines rather than generic labels like 'Sales by Month', ensuring every reader grasps the conclusion in seconds.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data storytelling",
+        "url": "https://en.wikipedia.org/wiki/Data_storytelling"
+      }
+    ]
+  },
+  "bi-platforms-modeling": {
+    "description": "Business Intelligence platforms connect governed semantic models to interactive self-service dashboards so stakeholders monitor KPIs continuously without filing ad-hoc SQL requests for routine slices.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — What is Power BI?",
+        "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview"
+      }
+    ]
+  },
+  "microsoft-power-bi": {
+    "description": "Microsoft Power BI combines Power Query ingestion, a VertiPaq in-memory columnar semantic model, DAX calculations, and cloud report sharing across Desktop and the Power BI Service.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — What is Power BI Desktop?",
+        "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-what-is-desktop"
+      }
+    ]
+  },
+  "power-query-etl-m-transformations": {
+    "description": "Power Query shapes raw tables into clean star-schema dimensions and facts using the M formula language, pushing transformations back to source SQL databases via query folding whenever possible for fast refreshes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power Query Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-query/"
+      }
+    ]
+  },
+  "data-modeling-star-schema-relationships": {
+    "description": "Organizing BI semantic models as a star schema—central numeric fact tables linked via one-to-many single-direction relationships to descriptive dimension tables—yields simpler DAX formulas, faster queries, and accurate filter propagation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Understand Star Schema for Power BI",
+        "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
+      }
+    ]
+  },
+  "dax-formulas-measures-calculated-columns": {
+    "description": "DAX measures evaluate dynamically at query time under active filter context (using CALCULATE, SUMX, and time-intelligence functions), whereas calculated columns materialize per row during refresh; prefer explicit measures for aggregations and ratios.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — DAX Reference",
+        "url": "https://learn.microsoft.com/en-us/dax/"
+      }
+    ]
+  },
+  "interactive-reports-slicers-tooltips": {
+    "description": "Well-designed Power BI pages pair clean KPI cards with synchronized slicers, cross-filtering visuals, drillthrough detail pages, and custom report-page tooltips so users explore questions without overcrowded canvases.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Use Drillthrough in Power BI",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-drillthrough"
+      }
+    ]
+  },
+  "power-bi-service-scheduled-refreshes": {
+    "description": "Publishing models to the Power BI Service enables workspace access control, row-level security (RLS), on-premises gateway connections, scheduled dataset refreshes, and automated threshold alerts for business owners.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Get Started with Power BI Service",
+        "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/service-get-started"
+      }
+    ]
+  },
+  "tableau": {
+    "description": "Tableau is a visual analytics platform built around rapid drag-and-drop exploration of dimensions and measures across worksheets, coordinated dashboards, and narrative stories connected live or via Hyper extracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Get Started with Tableau Desktop",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/gettingstarted_overview.htm"
+      }
+    ]
+  },
+  "worksheets-dashboards-stories": {
+    "description": "Individual Tableau worksheets hold single focused visuals, dashboards compose related worksheets into synchronized interactive layouts, and stories sequence annotated views to walk stakeholders through a structured analytical argument.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Get Started with Tableau Desktop",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/gettingstarted_overview.htm"
+      }
+    ]
+  },
+  "calculated-fields-lod-expressions": {
+    "description": "Calculated fields derive custom metrics and table calculations, while Level of Detail (LOD) expressions—FIXED, INCLUDE, and EXCLUDE—compute aggregations at a chosen granularity independent of the chart's current view dimensions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Level of Detail Expressions",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_lod.htm"
+      },
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Create Calculated Fields",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_formulas.htm"
+      }
+    ]
+  },
+  "parameters-filters-actions": {
+    "description": "Parameters let viewers toggle dynamic metrics, top-N thresholds, or what-if assumptions, while context filters and dashboard filter/highlight actions coordinate interactive drill-downs across multiple charts smoothly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Dashboard Actions",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/actions.htm"
+      }
+    ]
+  },
+  "tableau-server-tableau-cloud": {
+    "description": "Tableau Server (self-hosted) and Tableau Cloud (managed SaaS) distribute published workbooks with scheduled extract refreshes, certified data sources, row-level permissions, and email subscriptions across an organization.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Publish a Workbook",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_howto.htm"
+      }
+    ]
+  },
+  "google-looker-studio": {
+    "description": "Google Looker Studio is a free, browser-based reporting tool that connects directly to BigQuery, Google Analytics, Google Sheets, and marketing connectors to share lightweight live dashboards with minimal setup.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Cloud — Looker Documentation",
+        "url": "https://docs.cloud.google.com/looker/docs"
+      }
+    ]
+  },
+  "looker-lookml": {
+    "description": "Enterprise Looker defines dimensions, measures, and table joins as version-controlled LookML code, establishing a governed semantic layer that generates consistent SQL against cloud warehouses so every team computes identical KPIs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Looker — LookML Terms and Concepts",
+        "url": "https://cloud.google.com/looker/docs/lookml-terms-and-concepts"
+      }
+    ]
+  },
+  "metabase": {
+    "description": "Metabase is an open-source BI tool that pairs a friendly visual query builder for non-technical teams with native SQL questions, dashboard cross-filtering, and Slack or email alerts—making it popular with fast-moving product teams.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Metabase Learn — Tutorials & Guides",
+        "url": "https://www.metabase.com/learn"
+      }
+    ]
+  },
+  "git-project-reproducibility": {
+    "description": "Treating SQL scripts, notebooks, and data models as versioned software projects makes analytical work auditable, collaborative, and easy to showcase in a public portfolio.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book",
+        "url": "https://git-scm.com/book/en/v2"
+      }
+    ]
+  },
+  "version-control-with-git": {
+    "description": "Git tracks every change to queries, cleaning pipelines, and dashboard definitions with full commit history, letting analysts experiment safely on branches and roll back broken logic without keeping 'final_v3_fixed' file copies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book",
+        "url": "https://git-scm.com/book/en/v2"
+      }
+    ]
+  },
+  "git-basics-clone-branch-commit-push": {
+    "description": "Daily Git fluency centers on cloning repositories, isolating work on feature branches, staging focused changes with git add, writing descriptive commit messages, and syncing with remotes via git pull and git push.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Git Documentation — git-commit",
+        "url": "https://git-scm.com/docs/git-commit"
+      }
+    ]
+  },
+  "managing-jupyter-notebooks-with-git": {
+    "description": "Raw .ipynb JSON files produce noisy diffs because embedded output images and execution counts change on every run. Clear outputs before committing (or use nbstripout/Jupytext) and exclude large raw CSVs via .gitignore.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "JupyterLab Official Documentation",
+        "url": "https://jupyterlab.readthedocs.io/"
+      }
+    ]
+  },
+  "pull-requests-code-reviews": {
+    "description": "Pull requests invite peers to review SQL join logic, metric definitions, and edge-case filters before changes merge to main. Reviewing analytical PRs catches subtle denominator bugs and builds shared institutional knowledge.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitLab Docs — Merge Requests",
+        "url": "https://docs.gitlab.com/user/project/merge_requests/"
+      }
+    ]
+  },
+  "reproducibility-portfolio": {
+    "description": "A strong analyst portfolio demonstrates real business framing, clean reproducible code, and clear visual communication—letting hiring managers verify both technical rigor and decision-oriented thinking in minutes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kaggle Notebooks",
+        "url": "https://www.kaggle.com/code"
+      }
+    ]
+  },
+  "clear-readme-project-documentation": {
+    "description": "Every analytical repository should open with a concise README stating the business question, data source, key findings with embedded charts, methodology assumptions, and exact commands to reproduce results locally.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Actions Quickstart",
+        "url": "https://docs.github.com/en/actions/writing-workflows/quickstart"
+      }
+    ]
+  },
+  "requirements-txt-virtual-environments": {
+    "description": "Isolating project dependencies with python -m venv or Conda and pinning package versions in requirements.txt or pyproject.toml ensures notebooks run identically months later or on a teammate's machine.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python venv Documentation",
+        "url": "https://docs.python.org/3/library/venv.html"
+      }
+    ]
+  },
+  "publishing-portfolios-on-github-kaggle": {
+    "description": "Hosting cleaned end-to-end projects on GitHub and interactive notebooks on Kaggle showcases SQL, Python, and visualization depth on realistic messy datasets rather than overused toy examples.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kaggle Notebooks",
+        "url": "https://www.kaggle.com/code"
+      }
+    ]
+  },
+  "hosting-public-dashboards-tableau-public-streamlit": {
+    "description": "Tableau Public hosts interactive BI workbooks for free, while Streamlit turns Python analytical scripts into live web apps with filters and charts—giving stakeholders and recruiters an immediate interactive demo.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Publish a Workbook",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_howto.htm"
+      }
+    ]
+  },
+  "applied-machine-learning-basics": {
+    "description": "While data analysts do not build deep learning infrastructure, knowing foundational supervised and unsupervised models lets you forecast demand, score churn risk, and segment customers pragmatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "predictive-modeling-fundamentals": {
+    "description": "Predictive modeling frames a clear target variable, engineers leak-free features available at prediction time, fits interpretable baselines first, and evaluates out-of-sample generalization on unseen data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "linear-regression-for-forecasting": {
+    "description": "Linear regression models a continuous outcome—such as monthly revenue or pricing elasticity—as a weighted linear combination of predictors, providing transparent coefficients and residual diagnostics for baseline forecasting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "logistic-regression-for-classification": {
+    "description": "Logistic regression predicts calibrated probabilities for binary outcomes such as churn, conversion, or fraud via the sigmoid function. Its interpretable log-odds weights make it a strong baseline for business classification problems.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "k-means-clustering-for-customer-segmentation": {
+    "description": "K-Means partitions unlabeled observations into k centroids minimizing within-cluster variance—commonly applied to scaled RFM (recency, frequency, monetary) features to identify distinct customer personas for targeted marketing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "decision-trees-random-forests": {
+    "description": "Decision trees capture non-linear feature thresholds transparently, while Random Forests average many bootstrapped trees to cut overfitting and deliver strong tabular accuracy plus feature-importance rankings.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "scikit-learn — Imputation & Modeling Docs",
+        "url": "https://scikit-learn.org/stable/modules/impute.html"
+      }
+    ]
+  },
+  "model-evaluation-r-rmse-precision-recall": {
+    "description": "Choose evaluation metrics aligned to business cost: RMSE, MAE, and R² measure regression error, whereas precision, recall, F1, and PR-AUC evaluate imbalanced classifiers far more honestly than raw accuracy.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "scikit-learn — Imputation & Evaluation Reference",
+        "url": "https://scikit-learn.org/stable/api/sklearn.impute.html"
+      }
+    ]
+  },
+  "scikit-learn-toolkit": {
+    "description": "scikit-learn provides a consistent fit/transform/predict API across preprocessing transformers, cross-validation splitters, and classical ML estimators so analysts iterate cleanly from baseline to validated model.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "scikit-learn — Imputation & Preprocessing Docs",
+        "url": "https://scikit-learn.org/stable/modules/impute.html"
+      }
+    ]
+  },
+  "data-preprocessing-standardscaler-onehotencoder": {
+    "description": "StandardScaler normalizes numerical features for distance- and gradient-based models like K-Means or logistic regression, while OneHotEncoder converts nominal categories into binary indicators—always fit strictly on training data to avoid leakage.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "scikit-learn — Imputation & Preprocessing Docs",
+        "url": "https://scikit-learn.org/stable/modules/impute.html"
+      }
+    ]
+  },
+  "train-test-splits-cross-validation": {
+    "description": "Holding out a test set (or using chronological time-based splits for forecasting) plus k-fold cross-validation estimates how reliably a model generalizes to new customers instead of memorizing historical noise.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "scikit-learn — API Reference",
+        "url": "https://scikit-learn.org/stable/api/sklearn.impute.html"
+      }
+    ]
+  },
+  "scikit-learn-model-pipelines": {
+    "description": "Wrapping ColumnTransformer preprocessing steps and the estimator inside a scikit-learn Pipeline ensures every cross-validation fold and production prediction applies identical scaling, encoding, and imputation with zero leakage.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "scikit-learn — API Reference",
+        "url": "https://scikit-learn.org/stable/api/sklearn.impute.html"
+      }
+    ]
+  },
+  "business-strategy-communication": {
+    "description": "Technical accuracy only creates value when tied to commercial levers and communicated clearly to decision-makers. Strong business acumen helps analysts prioritize high-impact questions and translate data into concrete action.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Domain knowledge",
+        "url": "https://en.wikipedia.org/wiki/Domain_knowledge"
+      }
+    ]
+  },
+  "key-business-metrics-kpis": {
+    "description": "Well-chosen KPIs measure progress toward strategic goals while pairing growth targets with guardrail metrics—such as conversion alongside refund rate—so teams never optimize a vanity number at the expense of long-term health.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Business analysis",
+        "url": "https://en.wikipedia.org/wiki/Business_analysis"
+      }
+    ]
+  },
+  "financial-revenue-gmv-cogs-ebitda": {
+    "description": "Distinguishing Gross Merchandise Value (total marketplace volume) from recognized net revenue, subtracting Cost of Goods Sold (COGS) for gross margin, and tracking operating profitability via EBITDA anchors analysis in P&L reality.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Income statement",
+        "url": "https://en.wikipedia.org/wiki/Income_statement"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Gross margin",
+        "url": "https://en.wikipedia.org/wiki/Gross_margin"
+      }
+    ]
+  },
+  "saas-arr-mrr-churn-rate-ltv-cac": {
+    "description": "Subscription businesses track recurring revenue (MRR/ARR), logo and net revenue churn, Customer Acquisition Cost (CAC), and Lifetime Value (LTV). Comparing LTV:CAC ratio and CAC payback period evaluates unit-economics sustainability.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Annual recurring revenue",
+        "url": "https://en.wikipedia.org/wiki/Annual_recurring_revenue"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Churn rate",
+        "url": "https://en.wikipedia.org/wiki/Churn_rate"
+      }
+    ]
+  },
+  "product-dau-mau-retention-rate-nps": {
+    "description": "Product analytics measures engagement stickiness (DAU/MAU), cohort retention curves over days or months, and customer sentiment via Net Promoter Score (NPS) to verify whether users experience sustained value after signup.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Retention rate",
+        "url": "https://en.wikipedia.org/wiki/Retention_rate"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Cohort analysis",
+        "url": "https://en.wikipedia.org/wiki/Cohort_analysis"
+      }
+    ]
+  },
+  "stakeholder-management-strategy": {
+    "description": "Managing stakeholders effectively means surfacing the underlying decision behind vague data requests, aligning on scope and timelines early, and flagging data caveats proactively before meetings.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — User Interviews",
+        "url": "https://www.nngroup.com/articles/user-interviews/"
+      }
+    ]
+  },
+  "translating-business-questions-into-queries": {
+    "description": "Turning an open-ended question like 'why did Q3 sales dip?' into SQL requires decomposing the metric into an equation (traffic x conversion x AOV), defining exact table grains, and checking each component systematically.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Atlassian — Requirements and User Stories",
+        "url": "https://www.atlassian.com/agile/product-management/requirements"
+      }
+    ]
+  },
+  "structuring-executive-slide-decks": {
+    "description": "Executive decks follow the Pyramid Principle: state the recommendation and quantified impact on slide one, support each pillar with one focused chart and takeaway title per slide, and move raw methodology tables to the appendix.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Untools — Minto Pyramid",
+        "url": "https://untools.co/minto-pyramid/"
+      }
+    ]
+  },
+  "root-cause-analysis-anomaly-investigation": {
+    "description": "When a KPI breaks unexpectedly, first rule out instrumentation or ETL pipeline delays, then slice by platform, geography, channel, and cohort to isolate whether the shift is concentrated in one segment or systemic.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Confirmation bias",
+        "url": "https://en.wikipedia.org/wiki/Confirmation_bias"
+      }
+    ]
+  },
+  "delivering-clear-actionable-recommendations": {
+    "description": "Close every analysis with specific next steps—what to change, estimated upside or risk range, required trade-offs, and how to measure success after rollout—so insights convert into measurable business outcomes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Untools — Minto Pyramid",
+        "url": "https://untools.co/minto-pyramid/"
+      }
+    ]
+  }
+}

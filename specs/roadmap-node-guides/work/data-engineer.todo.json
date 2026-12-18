@@ -1,0 +1,686 @@
+{
+  "roadmapId": "data-engineer",
+  "roadmapTitle": "Data Engineer",
+  "nodes": [
+    {
+      "id": "computer-science-the-command-line",
+      "title": "Computer Science & the Command Line",
+      "section": "Foundations"
+    },
+    {
+      "id": "linux",
+      "title": "Linux",
+      "section": "Computer Science & the Command Line"
+    },
+    {
+      "id": "files-processes-permissions",
+      "title": "Files, Processes & Permissions",
+      "section": "Computer Science & the Command Line"
+    },
+    {
+      "id": "shell-navigation-pipelines",
+      "title": "Shell Navigation & Pipelines",
+      "section": "Computer Science & the Command Line"
+    },
+    {
+      "id": "networking-basics",
+      "title": "Networking Basics",
+      "section": "Computer Science & the Command Line"
+    },
+    {
+      "id": "developer-tools",
+      "title": "Developer Tools",
+      "section": "Computer Science & the Command Line"
+    },
+    {
+      "id": "git-basics",
+      "title": "Git Basics",
+      "section": "Computer Science & the Command Line"
+    },
+    {
+      "id": "branches-pull-requests",
+      "title": "Branches & Pull Requests",
+      "section": "Computer Science & the Command Line"
+    },
+    {
+      "id": "containers-with-docker",
+      "title": "Containers with Docker",
+      "section": "Computer Science & the Command Line"
+    },
+    {
+      "id": "choose-a-programming-language",
+      "title": "Choose a Programming Language",
+      "section": "Foundations"
+    },
+    {
+      "id": "python",
+      "title": "Python",
+      "section": "Choose a Programming Language"
+    },
+    {
+      "id": "python-syntax-data-structures",
+      "title": "Python Syntax & Data Structures",
+      "section": "Choose a Programming Language"
+    },
+    {
+      "id": "functions-modules-packages",
+      "title": "Functions, Modules & Packages",
+      "section": "Choose a Programming Language"
+    },
+    {
+      "id": "exceptions-logging",
+      "title": "Exceptions & Logging",
+      "section": "Choose a Programming Language"
+    },
+    {
+      "id": "virtual-environments",
+      "title": "Virtual Environments",
+      "section": "Choose a Programming Language"
+    },
+    {
+      "id": "other-options",
+      "title": "Other Options",
+      "section": "Choose a Programming Language"
+    },
+    {
+      "id": "java-or-scala",
+      "title": "Java or Scala",
+      "section": "Choose a Programming Language"
+    },
+    {
+      "id": "type-hints-testing",
+      "title": "Type Hints & Testing",
+      "section": "Choose a Programming Language"
+    },
+    {
+      "id": "working-with-apis-and-files",
+      "title": "Working with APIs and Files",
+      "section": "Choose a Programming Language"
+    },
+    {
+      "id": "sql-relational-databases",
+      "title": "SQL & Relational Databases",
+      "section": "Foundations"
+    },
+    {
+      "id": "sql",
+      "title": "SQL",
+      "section": "SQL & Relational Databases"
+    },
+    {
+      "id": "select-join-aggregations",
+      "title": "SELECT, JOIN & Aggregations",
+      "section": "SQL & Relational Databases"
+    },
+    {
+      "id": "ctes-window-functions",
+      "title": "CTEs & Window Functions",
+      "section": "SQL & Relational Databases"
+    },
+    {
+      "id": "indexes-query-plans",
+      "title": "Indexes & Query Plans",
+      "section": "SQL & Relational Databases"
+    },
+    {
+      "id": "database-essentials",
+      "title": "Database Essentials",
+      "section": "SQL & Relational Databases"
+    },
+    {
+      "id": "tables-keys-constraints",
+      "title": "Tables, Keys & Constraints",
+      "section": "SQL & Relational Databases"
+    },
+    {
+      "id": "transactions-isolation",
+      "title": "Transactions & Isolation",
+      "section": "SQL & Relational Databases"
+    },
+    {
+      "id": "postgresql",
+      "title": "PostgreSQL",
+      "section": "SQL & Relational Databases"
+    },
+    {
+      "id": "data-modeling",
+      "title": "Data Modeling",
+      "section": "Storage & Data Modeling"
+    },
+    {
+      "id": "model-the-data",
+      "title": "Model the Data",
+      "section": "Data Modeling"
+    },
+    {
+      "id": "conceptual-logical-physical-models",
+      "title": "Conceptual, Logical & Physical Models",
+      "section": "Data Modeling"
+    },
+    {
+      "id": "normalization-relationships",
+      "title": "Normalization & Relationships",
+      "section": "Data Modeling"
+    },
+    {
+      "id": "dimensional-modeling",
+      "title": "Dimensional Modeling",
+      "section": "Data Modeling"
+    },
+    {
+      "id": "analytics-models",
+      "title": "Analytics Models",
+      "section": "Data Modeling"
+    },
+    {
+      "id": "fact-and-dimension-tables",
+      "title": "Fact and Dimension Tables",
+      "section": "Data Modeling"
+    },
+    {
+      "id": "star-and-snowflake-schemas",
+      "title": "Star and Snowflake Schemas",
+      "section": "Data Modeling"
+    },
+    {
+      "id": "slowly-changing-dimensions",
+      "title": "Slowly Changing Dimensions",
+      "section": "Data Modeling"
+    },
+    {
+      "id": "warehouses-lakes-lakehouses",
+      "title": "Warehouses, Lakes & Lakehouses",
+      "section": "Storage & Data Modeling"
+    },
+    {
+      "id": "warehouses",
+      "title": "Warehouses",
+      "section": "Warehouses, Lakes & Lakehouses"
+    },
+    {
+      "id": "oltp-vs-olap",
+      "title": "OLTP vs OLAP",
+      "section": "Warehouses, Lakes & Lakehouses"
+    },
+    {
+      "id": "columnar-storage-partitioning",
+      "title": "Columnar Storage & Partitioning",
+      "section": "Warehouses, Lakes & Lakehouses"
+    },
+    {
+      "id": "warehouse-design",
+      "title": "Warehouse Design",
+      "section": "Warehouses, Lakes & Lakehouses"
+    },
+    {
+      "id": "lakes-formats",
+      "title": "Lakes & Formats",
+      "section": "Warehouses, Lakes & Lakehouses"
+    },
+    {
+      "id": "object-storage-s3-gcs-azure",
+      "title": "Object Storage: S3 / GCS / Azure",
+      "section": "Warehouses, Lakes & Lakehouses"
+    },
+    {
+      "id": "parquet-avro-json",
+      "title": "Parquet, Avro & JSON",
+      "section": "Warehouses, Lakes & Lakehouses"
+    },
+    {
+      "id": "lakehouse-table-formats",
+      "title": "Lakehouse Table Formats",
+      "section": "Warehouses, Lakes & Lakehouses"
+    },
+    {
+      "id": "data-ingestion-integration",
+      "title": "Data Ingestion & Integration",
+      "section": "Storage & Data Modeling"
+    },
+    {
+      "id": "sources-ingestion",
+      "title": "Sources & Ingestion",
+      "section": "Data Ingestion & Integration"
+    },
+    {
+      "id": "batch-loads",
+      "title": "Batch Loads",
+      "section": "Data Ingestion & Integration"
+    },
+    {
+      "id": "apis-files-databases",
+      "title": "APIs, Files & Databases",
+      "section": "Data Ingestion & Integration"
+    },
+    {
+      "id": "change-data-capture",
+      "title": "Change Data Capture",
+      "section": "Data Ingestion & Integration"
+    },
+    {
+      "id": "reliable-ingestion",
+      "title": "Reliable Ingestion",
+      "section": "Data Ingestion & Integration"
+    },
+    {
+      "id": "full-vs-incremental-loads",
+      "title": "Full vs Incremental Loads",
+      "section": "Data Ingestion & Integration"
+    },
+    {
+      "id": "idempotency-deduplication",
+      "title": "Idempotency & Deduplication",
+      "section": "Data Ingestion & Integration"
+    },
+    {
+      "id": "schema-evolution",
+      "title": "Schema Evolution",
+      "section": "Data Ingestion & Integration"
+    },
+    {
+      "id": "transformations-pipeline-design",
+      "title": "Transformations & Pipeline Design",
+      "section": "Batch & Streaming Processing"
+    },
+    {
+      "id": "pipeline-patterns",
+      "title": "Pipeline Patterns",
+      "section": "Transformations & Pipeline Design"
+    },
+    {
+      "id": "extract-transform-load-elt",
+      "title": "Extract, Transform, Load / ELT",
+      "section": "Transformations & Pipeline Design"
+    },
+    {
+      "id": "reusable-pipeline-components",
+      "title": "Reusable Pipeline Components",
+      "section": "Transformations & Pipeline Design"
+    },
+    {
+      "id": "data-contracts",
+      "title": "Data Contracts",
+      "section": "Transformations & Pipeline Design"
+    },
+    {
+      "id": "processing-semantics",
+      "title": "Processing Semantics",
+      "section": "Transformations & Pipeline Design"
+    },
+    {
+      "id": "structured-streaming-concepts",
+      "title": "Structured Streaming Concepts",
+      "section": "Transformations & Pipeline Design"
+    },
+    {
+      "id": "event-time-late-data",
+      "title": "Event Time & Late Data",
+      "section": "Transformations & Pipeline Design"
+    },
+    {
+      "id": "exactly-once-trade-offs",
+      "title": "Exactly-Once Trade-offs",
+      "section": "Transformations & Pipeline Design"
+    },
+    {
+      "id": "distributed-processing-with-apache-spark",
+      "title": "Distributed Processing with Apache Spark",
+      "section": "Batch & Streaming Processing"
+    },
+    {
+      "id": "spark",
+      "title": "Spark",
+      "section": "Distributed Processing with Apache Spark"
+    },
+    {
+      "id": "dataframes-spark-sql",
+      "title": "DataFrames & Spark SQL",
+      "section": "Distributed Processing with Apache Spark"
+    },
+    {
+      "id": "partitions-shuffles-joins",
+      "title": "Partitions, Shuffles & Joins",
+      "section": "Distributed Processing with Apache Spark"
+    },
+    {
+      "id": "catalyst-plans-optimization",
+      "title": "Catalyst Plans & Optimization",
+      "section": "Distributed Processing with Apache Spark"
+    },
+    {
+      "id": "scale-the-work",
+      "title": "Scale the Work",
+      "section": "Distributed Processing with Apache Spark"
+    },
+    {
+      "id": "memory-cluster-tuning",
+      "title": "Memory & Cluster Tuning",
+      "section": "Distributed Processing with Apache Spark"
+    },
+    {
+      "id": "structured-streaming",
+      "title": "Structured Streaming",
+      "section": "Distributed Processing with Apache Spark"
+    },
+    {
+      "id": "managed-spark-platforms",
+      "title": "Managed Spark Platforms",
+      "section": "Distributed Processing with Apache Spark"
+    },
+    {
+      "id": "streaming-event-platforms",
+      "title": "Streaming & Event Platforms",
+      "section": "Batch & Streaming Processing"
+    },
+    {
+      "id": "kafka-or-compatible-broker",
+      "title": "Kafka or Compatible Broker",
+      "section": "Streaming & Event Platforms"
+    },
+    {
+      "id": "topics-partitions-consumer-groups",
+      "title": "Topics, Partitions & Consumer Groups",
+      "section": "Streaming & Event Platforms"
+    },
+    {
+      "id": "offsets-retention-replay",
+      "title": "Offsets, Retention & Replay",
+      "section": "Streaming & Event Platforms"
+    },
+    {
+      "id": "schema-registry-compatibility",
+      "title": "Schema Registry & Compatibility",
+      "section": "Streaming & Event Platforms"
+    },
+    {
+      "id": "stream-processing",
+      "title": "Stream Processing",
+      "section": "Streaming & Event Platforms"
+    },
+    {
+      "id": "event-driven-design",
+      "title": "Event-Driven Design",
+      "section": "Streaming & Event Platforms"
+    },
+    {
+      "id": "stream-table-joins",
+      "title": "Stream/Table Joins",
+      "section": "Streaming & Event Platforms"
+    },
+    {
+      "id": "flink-or-spark-streaming",
+      "title": "Flink or Spark Streaming",
+      "section": "Streaming & Event Platforms"
+    },
+    {
+      "id": "workflow-orchestration",
+      "title": "Workflow Orchestration",
+      "section": "Orchestration, Transformation & Quality"
+    },
+    {
+      "id": "airflow-or-similar-orchestrator",
+      "title": "Airflow or Similar Orchestrator",
+      "section": "Workflow Orchestration"
+    },
+    {
+      "id": "dags-dependencies-scheduling",
+      "title": "DAGs, Dependencies & Scheduling",
+      "section": "Workflow Orchestration"
+    },
+    {
+      "id": "retries-timeouts-backfills",
+      "title": "Retries, Timeouts & Backfills",
+      "section": "Workflow Orchestration"
+    },
+    {
+      "id": "sensors-data-aware-runs",
+      "title": "Sensors & Data-Aware Runs",
+      "section": "Workflow Orchestration"
+    },
+    {
+      "id": "operate-workflows",
+      "title": "Operate Workflows",
+      "section": "Workflow Orchestration"
+    },
+    {
+      "id": "asset-based-orchestration",
+      "title": "Asset-Based Orchestration",
+      "section": "Workflow Orchestration"
+    },
+    {
+      "id": "local-development-deployment",
+      "title": "Local Development & Deployment",
+      "section": "Workflow Orchestration"
+    },
+    {
+      "id": "secrets-and-connections",
+      "title": "Secrets and Connections",
+      "section": "Workflow Orchestration"
+    },
+    {
+      "id": "analytics-engineering-with-dbt",
+      "title": "Analytics Engineering with dbt",
+      "section": "Orchestration, Transformation & Quality"
+    },
+    {
+      "id": "dbt",
+      "title": "dbt",
+      "section": "Analytics Engineering with dbt"
+    },
+    {
+      "id": "models-sources-seeds",
+      "title": "Models, Sources & Seeds",
+      "section": "Analytics Engineering with dbt"
+    },
+    {
+      "id": "incremental-models-snapshots",
+      "title": "Incremental Models & Snapshots",
+      "section": "Analytics Engineering with dbt"
+    },
+    {
+      "id": "jinja-macros",
+      "title": "Jinja Macros",
+      "section": "Analytics Engineering with dbt"
+    },
+    {
+      "id": "maintainable-analytics",
+      "title": "Maintainable Analytics",
+      "section": "Analytics Engineering with dbt"
+    },
+    {
+      "id": "tests-documentation",
+      "title": "Tests & Documentation",
+      "section": "Analytics Engineering with dbt"
+    },
+    {
+      "id": "lineage-model-contracts",
+      "title": "Lineage & Model Contracts",
+      "section": "Analytics Engineering with dbt"
+    },
+    {
+      "id": "reviewable-transformations",
+      "title": "Reviewable Transformations",
+      "section": "Analytics Engineering with dbt"
+    },
+    {
+      "id": "data-quality-observability",
+      "title": "Data Quality & Observability",
+      "section": "Orchestration, Transformation & Quality"
+    },
+    {
+      "id": "quality",
+      "title": "Quality",
+      "section": "Data Quality & Observability"
+    },
+    {
+      "id": "schema-and-freshness-checks",
+      "title": "Schema and Freshness Checks",
+      "section": "Data Quality & Observability"
+    },
+    {
+      "id": "null-uniqueness-referential-tests",
+      "title": "Null, Uniqueness & Referential Tests",
+      "section": "Data Quality & Observability"
+    },
+    {
+      "id": "anomaly-detection",
+      "title": "Anomaly Detection",
+      "section": "Data Quality & Observability"
+    },
+    {
+      "id": "observability",
+      "title": "Observability",
+      "section": "Data Quality & Observability"
+    },
+    {
+      "id": "logs-metrics-alerts",
+      "title": "Logs, Metrics & Alerts",
+      "section": "Data Quality & Observability"
+    },
+    {
+      "id": "lineage-impact-analysis",
+      "title": "Lineage & Impact Analysis",
+      "section": "Data Quality & Observability"
+    },
+    {
+      "id": "slas-and-incident-response",
+      "title": "SLAs and Incident Response",
+      "section": "Data Quality & Observability"
+    },
+    {
+      "id": "cloud-data-platforms",
+      "title": "Cloud Data Platforms",
+      "section": "Cloud, Governance & Production Practice"
+    },
+    {
+      "id": "cloud-fundamentals",
+      "title": "Cloud Fundamentals",
+      "section": "Cloud Data Platforms"
+    },
+    {
+      "id": "managed-storage-warehouses",
+      "title": "Managed Storage & Warehouses",
+      "section": "Cloud Data Platforms"
+    },
+    {
+      "id": "identity-access-management",
+      "title": "Identity & Access Management",
+      "section": "Cloud Data Platforms"
+    },
+    {
+      "id": "networking-and-private-access",
+      "title": "Networking and Private Access",
+      "section": "Cloud Data Platforms"
+    },
+    {
+      "id": "operate-securely",
+      "title": "Operate Securely",
+      "section": "Cloud Data Platforms"
+    },
+    {
+      "id": "cost-controls-resource-sizing",
+      "title": "Cost Controls & Resource Sizing",
+      "section": "Cloud Data Platforms"
+    },
+    {
+      "id": "infrastructure-as-code",
+      "title": "Infrastructure as Code",
+      "section": "Cloud Data Platforms"
+    },
+    {
+      "id": "secrets-and-encryption",
+      "title": "Secrets and Encryption",
+      "section": "Cloud Data Platforms"
+    },
+    {
+      "id": "security-privacy-governance",
+      "title": "Security, Privacy & Governance",
+      "section": "Cloud, Governance & Production Practice"
+    },
+    {
+      "id": "data-protection",
+      "title": "Data Protection",
+      "section": "Security, Privacy & Governance"
+    },
+    {
+      "id": "least-privilege-access",
+      "title": "Least-Privilege Access",
+      "section": "Security, Privacy & Governance"
+    },
+    {
+      "id": "pii-classification-masking",
+      "title": "PII Classification & Masking",
+      "section": "Security, Privacy & Governance"
+    },
+    {
+      "id": "retention-deletion-policies",
+      "title": "Retention & Deletion Policies",
+      "section": "Security, Privacy & Governance"
+    },
+    {
+      "id": "governance",
+      "title": "Governance",
+      "section": "Security, Privacy & Governance"
+    },
+    {
+      "id": "catalogs-and-metadata",
+      "title": "Catalogs and Metadata",
+      "section": "Security, Privacy & Governance"
+    },
+    {
+      "id": "ownership-stewardship",
+      "title": "Ownership & Stewardship",
+      "section": "Security, Privacy & Governance"
+    },
+    {
+      "id": "auditability-and-compliance",
+      "title": "Auditability and Compliance",
+      "section": "Security, Privacy & Governance"
+    },
+    {
+      "id": "capstone-production-data-platform",
+      "title": "Capstone — Production Data Platform",
+      "section": "Cloud, Governance & Production Practice"
+    },
+    {
+      "id": "build",
+      "title": "Build",
+      "section": "Capstone — Production Data Platform"
+    },
+    {
+      "id": "ingest-batch-and-event-data",
+      "title": "Ingest batch and event data",
+      "section": "Capstone — Production Data Platform"
+    },
+    {
+      "id": "store-raw-and-curated-layers",
+      "title": "Store raw and curated layers",
+      "section": "Capstone — Production Data Platform"
+    },
+    {
+      "id": "publish-tested-analytics-models",
+      "title": "Publish tested analytics models",
+      "section": "Capstone — Production Data Platform"
+    },
+    {
+      "id": "operate-explain",
+      "title": "Operate & Explain",
+      "section": "Capstone — Production Data Platform"
+    },
+    {
+      "id": "schedule-and-monitor-workflows",
+      "title": "Schedule and monitor workflows",
+      "section": "Capstone — Production Data Platform"
+    },
+    {
+      "id": "document-lineage-and-recovery",
+      "title": "Document lineage and recovery",
+      "section": "Capstone — Production Data Platform"
+    },
+    {
+      "id": "present-cost-quality-and-freshness",
+      "title": "Present cost, quality and freshness",
+      "section": "Capstone — Production Data Platform"
+    }
+  ]
+}

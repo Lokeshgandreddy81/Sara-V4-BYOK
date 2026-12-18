@@ -1,0 +1,401 @@
+{
+  "roadmapId": "product-manager",
+  "roadmapTitle": "Product Manager",
+  "nodes": [
+    {
+      "id": "product-management-foundations",
+      "title": "Product Management Foundations",
+      "section": ""
+    },
+    {
+      "id": "core-concepts",
+      "title": "Core Concepts",
+      "section": "Product Management Foundations"
+    },
+    {
+      "id": "product-vs-project-vs-program",
+      "title": "Product vs Project vs Program",
+      "section": "Product Management Foundations"
+    },
+    {
+      "id": "the-product-triad-product-tech-design",
+      "title": "The Product Triad (Product, Tech, Design)",
+      "section": "Product Management Foundations"
+    },
+    {
+      "id": "product-lifecycle-stages-0-to-1-vs-growth",
+      "title": "Product Lifecycle Stages (0-to-1 vs Growth)",
+      "section": "Product Management Foundations"
+    },
+    {
+      "id": "product-thinking-problem-solving",
+      "title": "Product Thinking & Problem Solving",
+      "section": "Product Management Foundations"
+    },
+    {
+      "id": "business-acumen-commercial-awareness",
+      "title": "Business Acumen & Commercial Awareness",
+      "section": "Product Management Foundations"
+    },
+    {
+      "id": "technical-fluency-for-pms",
+      "title": "Technical Fluency for PMs",
+      "section": "Product Management Foundations"
+    },
+    {
+      "id": "user-research-insights",
+      "title": "User Research & Insights",
+      "section": "Product Discovery & User Research"
+    },
+    {
+      "id": "qualitative-research",
+      "title": "Qualitative Research",
+      "section": "User Research & Insights"
+    },
+    {
+      "id": "customer-interview-techniques",
+      "title": "Customer Interview Techniques",
+      "section": "User Research & Insights"
+    },
+    {
+      "id": "survey-design-quantitative-feedback",
+      "title": "Survey Design & Quantitative Feedback",
+      "section": "User Research & Insights"
+    },
+    {
+      "id": "user-personas-empathy-maps",
+      "title": "User Personas & Empathy Maps",
+      "section": "User Research & Insights"
+    },
+    {
+      "id": "jobs-to-be-done-jtbd-framework",
+      "title": "Jobs To Be Done (JTBD) Framework",
+      "section": "User Research & Insights"
+    },
+    {
+      "id": "customer-journey-mapping",
+      "title": "Customer Journey Mapping",
+      "section": "User Research & Insights"
+    },
+    {
+      "id": "continuous-discovery-habits",
+      "title": "Continuous Discovery Habits",
+      "section": "User Research & Insights"
+    },
+    {
+      "id": "market-competitive-strategy",
+      "title": "Market & Competitive Strategy",
+      "section": "Product Discovery & User Research"
+    },
+    {
+      "id": "tam-sam-som-sizing",
+      "title": "TAM, SAM, SOM Sizing",
+      "section": "Market & Competitive Strategy"
+    },
+    {
+      "id": "competitive-benchmarking-matrix",
+      "title": "Competitive Benchmarking Matrix",
+      "section": "Market & Competitive Strategy"
+    },
+    {
+      "id": "swot-five-forces-analysis",
+      "title": "SWOT & Five Forces Analysis",
+      "section": "Market & Competitive Strategy"
+    },
+    {
+      "id": "blue-ocean-strategy",
+      "title": "Blue Ocean Strategy",
+      "section": "Market & Competitive Strategy"
+    },
+    {
+      "id": "value-proposition-design",
+      "title": "Value Proposition Design",
+      "section": "Market & Competitive Strategy"
+    },
+    {
+      "id": "business-model-canvas",
+      "title": "Business Model Canvas",
+      "section": "Market & Competitive Strategy"
+    },
+    {
+      "id": "product-strategy-vision",
+      "title": "Product Strategy & Vision",
+      "section": "Strategy, Metrics & Prioritization"
+    },
+    {
+      "id": "north-star-metric-definition",
+      "title": "North Star Metric Definition",
+      "section": "Product Strategy & Vision"
+    },
+    {
+      "id": "input-vs-output-metrics",
+      "title": "Input vs Output Metrics",
+      "section": "Product Strategy & Vision"
+    },
+    {
+      "id": "strategic-pillars-bet-formulation",
+      "title": "Strategic Pillars & Bet Formulation",
+      "section": "Product Strategy & Vision"
+    },
+    {
+      "id": "okrs-goal-setting",
+      "title": "OKRs & Goal Setting",
+      "section": "Product Strategy & Vision"
+    },
+    {
+      "id": "product-vision-statement",
+      "title": "Product Vision Statement",
+      "section": "Product Strategy & Vision"
+    },
+    {
+      "id": "aligning-strategy-with-business-goals",
+      "title": "Aligning Strategy with Business Goals",
+      "section": "Product Strategy & Vision"
+    },
+    {
+      "id": "prioritization-frameworks",
+      "title": "Prioritization Frameworks",
+      "section": "Strategy, Metrics & Prioritization"
+    },
+    {
+      "id": "rice-scoring-reach-impact-confidence-effort",
+      "title": "RICE Scoring (Reach, Impact, Confidence, Effort)",
+      "section": "Prioritization Frameworks"
+    },
+    {
+      "id": "moscow-method-must-should-could-won-t",
+      "title": "MoSCoW Method (Must, Should, Could, Won't)",
+      "section": "Prioritization Frameworks"
+    },
+    {
+      "id": "value-vs-complexity-matrix",
+      "title": "Value vs Complexity Matrix",
+      "section": "Prioritization Frameworks"
+    },
+    {
+      "id": "kano-model-delighters-vs-basics",
+      "title": "Kano Model (Delighters vs Basics)",
+      "section": "Prioritization Frameworks"
+    },
+    {
+      "id": "opportunity-solution-trees",
+      "title": "Opportunity Solution Trees",
+      "section": "Prioritization Frameworks"
+    },
+    {
+      "id": "cost-of-delay-wsjf",
+      "title": "Cost of Delay (WSJF)",
+      "section": "Prioritization Frameworks"
+    },
+    {
+      "id": "roadmap-planning-specs",
+      "title": "Roadmap Planning & Specs",
+      "section": "Execution, Roadmapping & Agile Delivery"
+    },
+    {
+      "id": "outcome-based-vs-feature-roadmaps",
+      "title": "Outcome-based vs Feature Roadmaps",
+      "section": "Roadmap Planning & Specs"
+    },
+    {
+      "id": "theme-based-roadmap-formatting-now-next-later",
+      "title": "Theme-based Roadmap Formatting (Now, Next, Later)",
+      "section": "Roadmap Planning & Specs"
+    },
+    {
+      "id": "communicating-the-roadmap-to-stakeholders",
+      "title": "Communicating the Roadmap to Stakeholders",
+      "section": "Roadmap Planning & Specs"
+    },
+    {
+      "id": "writing-effective-prds-product-requirement-docs",
+      "title": "Writing Effective PRDs (Product Requirement Docs)",
+      "section": "Roadmap Planning & Specs"
+    },
+    {
+      "id": "user-story-mapping-epics",
+      "title": "User Story Mapping & Epics",
+      "section": "Roadmap Planning & Specs"
+    },
+    {
+      "id": "acceptance-criteria-gherkin-bdd",
+      "title": "Acceptance Criteria (Gherkin/BDD)",
+      "section": "Roadmap Planning & Specs"
+    },
+    {
+      "id": "agile-execution-backlog-management",
+      "title": "Agile Execution & Backlog Management",
+      "section": "Execution, Roadmapping & Agile Delivery"
+    },
+    {
+      "id": "scrum-vs-kanban-vs-shape-up",
+      "title": "Scrum vs Kanban vs Shape Up",
+      "section": "Agile Execution & Backlog Management"
+    },
+    {
+      "id": "sprint-planning-backlog-grooming",
+      "title": "Sprint Planning & Backlog Grooming",
+      "section": "Agile Execution & Backlog Management"
+    },
+    {
+      "id": "sprint-demos-retrospectives",
+      "title": "Sprint Demos & Retrospectives",
+      "section": "Agile Execution & Backlog Management"
+    },
+    {
+      "id": "technical-debt-allocation-20-rule",
+      "title": "Technical Debt Allocation (20% rule)",
+      "section": "Agile Execution & Backlog Management"
+    },
+    {
+      "id": "managing-blockers-dependencies",
+      "title": "Managing Blockers & Dependencies",
+      "section": "Agile Execution & Backlog Management"
+    },
+    {
+      "id": "definition-of-ready-vs-done",
+      "title": "Definition of Ready vs Done",
+      "section": "Agile Execution & Backlog Management"
+    },
+    {
+      "id": "metrics-kpi-frameworks",
+      "title": "Metrics & KPI Frameworks",
+      "section": "Product Analytics & Experimentation"
+    },
+    {
+      "id": "pirate-metrics-aarrr-acquisition-to-referral",
+      "title": "Pirate Metrics (AARRR: Acquisition to Referral)",
+      "section": "Metrics & KPI Frameworks"
+    },
+    {
+      "id": "customer-lifetime-value-ltv-cac",
+      "title": "Customer Lifetime Value (LTV) & CAC",
+      "section": "Metrics & KPI Frameworks"
+    },
+    {
+      "id": "churn-rate-retention-cohorts",
+      "title": "Churn Rate & Retention Cohorts",
+      "section": "Metrics & KPI Frameworks"
+    },
+    {
+      "id": "feature-adoption-engagement-depth",
+      "title": "Feature Adoption & Engagement Depth",
+      "section": "Metrics & KPI Frameworks"
+    },
+    {
+      "id": "nps-csat-ces-customer-scoring",
+      "title": "NPS, CSAT & CES Customer Scoring",
+      "section": "Metrics & KPI Frameworks"
+    },
+    {
+      "id": "active-users-dau-wau-mau-ratios",
+      "title": "Active Users (DAU, WAU, MAU ratios)",
+      "section": "Metrics & KPI Frameworks"
+    },
+    {
+      "id": "experimentation-a-b-testing",
+      "title": "Experimentation & A/B Testing",
+      "section": "Product Analytics & Experimentation"
+    },
+    {
+      "id": "formulating-falsifiable-hypotheses",
+      "title": "Formulating Falsifiable Hypotheses",
+      "section": "Experimentation & A/B Testing"
+    },
+    {
+      "id": "statistical-significance-sample-sizes",
+      "title": "Statistical Significance & Sample Sizes",
+      "section": "Experimentation & A/B Testing"
+    },
+    {
+      "id": "multivariate-vs-split-testing",
+      "title": "Multivariate vs Split Testing",
+      "section": "Experimentation & A/B Testing"
+    },
+    {
+      "id": "analytics-platforms-amplitude-mixpanel-ga4",
+      "title": "Analytics Platforms (Amplitude, Mixpanel, GA4)",
+      "section": "Experimentation & A/B Testing"
+    },
+    {
+      "id": "event-tracking-plan-taxonomy",
+      "title": "Event Tracking Plan & Taxonomy",
+      "section": "Experimentation & A/B Testing"
+    },
+    {
+      "id": "feature-flagging-phased-rollouts",
+      "title": "Feature Flagging & Phased Rollouts",
+      "section": "Experimentation & A/B Testing"
+    },
+    {
+      "id": "go-to-market-gtm-launch",
+      "title": "Go-To-Market (GTM) & Launch",
+      "section": "Go-To-Market & Leadership Skills"
+    },
+    {
+      "id": "positioning-messaging-frameworks",
+      "title": "Positioning & Messaging Frameworks",
+      "section": "Go-To-Market (GTM) & Launch"
+    },
+    {
+      "id": "pricing-packaging-models-freemium-tiered",
+      "title": "Pricing & Packaging Models (Freemium, Tiered)",
+      "section": "Go-To-Market (GTM) & Launch"
+    },
+    {
+      "id": "internal-enablement-sales-cs-marketing",
+      "title": "Internal Enablement (Sales, CS, Marketing)",
+      "section": "Go-To-Market (GTM) & Launch"
+    },
+    {
+      "id": "alpha-beta-pilot-programs",
+      "title": "Alpha / Beta Pilot Programs",
+      "section": "Go-To-Market (GTM) & Launch"
+    },
+    {
+      "id": "launch-checklist-post-launch-reviews",
+      "title": "Launch Checklist & Post-Launch Reviews",
+      "section": "Go-To-Market (GTM) & Launch"
+    },
+    {
+      "id": "feedback-loops-rapid-iteration",
+      "title": "Feedback Loops & Rapid Iteration",
+      "section": "Go-To-Market (GTM) & Launch"
+    },
+    {
+      "id": "stakeholder-alignment-influence",
+      "title": "Stakeholder Alignment & Influence",
+      "section": "Go-To-Market & Leadership Skills"
+    },
+    {
+      "id": "influence-without-authority",
+      "title": "Influence Without Authority",
+      "section": "Stakeholder Alignment & Influence"
+    },
+    {
+      "id": "managing-up-to-executives",
+      "title": "Managing Up to Executives",
+      "section": "Stakeholder Alignment & Influence"
+    },
+    {
+      "id": "conflict-resolution-consensus-building",
+      "title": "Conflict Resolution & Consensus Building",
+      "section": "Stakeholder Alignment & Influence"
+    },
+    {
+      "id": "ai-in-product-management-ai-prds-synthetic-personas",
+      "title": "AI in Product Management (AI PRDs, Synthetic Personas)",
+      "section": "Stakeholder Alignment & Influence"
+    },
+    {
+      "id": "evaluating-ai-llm-feature-feasibility",
+      "title": "Evaluating AI & LLM Feature Feasibility",
+      "section": "Stakeholder Alignment & Influence"
+    },
+    {
+      "id": "ethical-responsible-product-design",
+      "title": "Ethical & Responsible Product Design",
+      "section": "Stakeholder Alignment & Influence"
+    }
+  ]
+}

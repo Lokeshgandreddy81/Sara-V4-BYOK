@@ -1,0 +1,487 @@
+{
+  "structs-implementation": {
+    "description": "This section covers the three struct forms, how impl blocks attach methods and associated functions, and the update syntax that fills remaining fields from another value.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Using Structs to Structure Related Data",
+        "url": "https://doc.rust-lang.org/book/ch05-00-structs.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Structs",
+        "url": "https://doc.rust-lang.org/rust-by-example/custom_types/structs.html"
+      }
+    ]
+  },
+  "struct-types": {
+    "description": "Rust has named-field structs, tuple structs and unit structs, all product types whose size is the sum of their fields in declaration order unless repr(C) or repr(align) says otherwise. Which form you pick is mostly about whether field names carry meaning.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Defining and Instantiating Structs",
+        "url": "https://doc.rust-lang.org/book/ch05-01-defining-structs.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Type Layout",
+        "url": "https://doc.rust-lang.org/reference/type-layout.html"
+      }
+    ]
+  },
+  "named-field-structs": {
+    "description": "Named-field structs give every field a name and a type, and construction must set all of them unless ..base fills the rest. Field order in the definition affects the default memory layout, so reordering fields can change the struct's size.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Defining and Instantiating Structs",
+        "url": "https://doc.rust-lang.org/book/ch05-01-defining-structs.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Structs",
+        "url": "https://doc.rust-lang.org/rust-by-example/custom_types/structs.html"
+      }
+    ]
+  },
+  "tuple-structs-struct-color-i32-i32-i32": {
+    "description": "struct Color(i32, i32, i32); creates a distinct type with positional fields reached as .0, .1, .2, which is ideal for newtypes that must not be confused with their inner type. A single-field tuple struct is a zero-cost wrapper unless you add Drop or other state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Defining and Instantiating Structs",
+        "url": "https://doc.rust-lang.org/book/ch05-01-defining-structs.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Structs",
+        "url": "https://doc.rust-lang.org/rust-by-example/custom_types/structs.html"
+      }
+    ]
+  },
+  "unit-like-structs-struct-marker": {
+    "description": "A struct with no fields, such as struct Marker;, occupies zero bytes and is useful for implementing a trait without storing any data. It also serves as a type-level token that generic code can instantiate when only behavior matters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Defining and Instantiating Structs",
+        "url": "https://doc.rust-lang.org/book/ch05-01-defining-structs.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Type Layout",
+        "url": "https://doc.rust-lang.org/reference/type-layout.html"
+      }
+    ]
+  },
+  "struct-update-syntax-base": {
+    "description": "..base fills every field you did not name from another instance, so User { email, ..user1 } avoids repeating unchanged values. It moves non-Copy fields out of base, which leaves base partially moved and unusable afterwards.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Defining and Instantiating Structs",
+        "url": "https://doc.rust-lang.org/book/ch05-01-defining-structs.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Expressions",
+        "url": "https://doc.rust-lang.org/reference/expressions.html"
+      }
+    ]
+  },
+  "methods-associated-functions": {
+    "description": "Methods take self, &self or &mut self and are called with dot syntax, while associated functions have no self and are called as Type::function. Both live in impl blocks, and the receiver decides whether a call borrows the value or consumes it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Method Syntax",
+        "url": "https://doc.rust-lang.org/book/ch05-03-method-syntax.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Keyword impl",
+        "url": "https://doc.rust-lang.org/std/keyword.impl.html"
+      }
+    ]
+  },
+  "impl-blocks": {
+    "description": "An impl block attaches inherent methods to a type, and you may write several blocks for the same type within the crate that defines it. Trait implementations use impl Trait for Type, where the orphan rule requires the trait or the type to be local.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Method Syntax",
+        "url": "https://doc.rust-lang.org/book/ch05-03-method-syntax.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Keyword impl",
+        "url": "https://doc.rust-lang.org/std/keyword.impl.html"
+      }
+    ]
+  },
+  "methods-self-mut-self-self": {
+    "description": "&self borrows for reading, &mut self borrows exclusively and needs a mutable binding, and self takes ownership so the value is consumed. Choose self for builder-style chaining that returns a new value, and &mut self for in-place updates that avoid clones.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Method Syntax",
+        "url": "https://doc.rust-lang.org/book/ch05-03-method-syntax.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Keyword self",
+        "url": "https://doc.rust-lang.org/std/keyword.self.html"
+      }
+    ]
+  },
+  "associated-functions-self-new-constructor": {
+    "description": "Self::new() is a convention rather than a language rule: an associated function with no receiver that returns Self, often filling private fields. Returning Self makes it usable from generic code, and Default::default is the trait-based alternative when no validation is needed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Method Syntax",
+        "url": "https://doc.rust-lang.org/book/ch05-03-method-syntax.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Trait Default",
+        "url": "https://doc.rust-lang.org/std/default/trait.Default.html"
+      }
+    ]
+  },
+  "multiple-impl-blocks": {
+    "description": "Splitting a type's methods across several impl blocks is legal, and it pays off when different blocks carry different generic bounds or cfg attributes. Each block is checked separately, so a method only exists when its block's bounds are satisfied.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Method Syntax",
+        "url": "https://doc.rust-lang.org/book/ch05-03-method-syntax.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Keyword impl",
+        "url": "https://doc.rust-lang.org/std/keyword.impl.html"
+      }
+    ]
+  },
+  "enums-null-safety": {
+    "description": "Rust enums are tagged unions that carry different data per variant. This section covers algebraic data types, modeling state machines, and how Option replaces null so absence must be handled explicitly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Enums and Pattern Matching",
+        "url": "https://doc.rust-lang.org/book/ch06-00-enums.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Enums",
+        "url": "https://doc.rust-lang.org/rust-by-example/custom_types/enum.html"
+      }
+    ]
+  },
+  "algebraic-data-types": {
+    "description": "Sum types (enums) and product types (structs) compose so a value is exactly one variant holding exactly its fields, which lets a protocol or result shape be modeled directly in the type. Pattern matching then guarantees every variant is handled somewhere.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Enums and Pattern Matching",
+        "url": "https://doc.rust-lang.org/book/ch06-00-enums.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Tagged union",
+        "url": "https://en.wikipedia.org/wiki/Tagged_union"
+      }
+    ]
+  },
+  "enums-with-data-tagged-unions": {
+    "description": "Each variant may hold different fields, so enum Shape { Circle(f64), Rect { w: f64, h: f64 } } stores a discriminant plus space for the largest variant. The enum's size is that tag plus payload, and match is how you recover the data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Defining an Enum",
+        "url": "https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Enums",
+        "url": "https://doc.rust-lang.org/rust-by-example/custom_types/enum.html"
+      }
+    ]
+  },
+  "state-machines-modeled-with-enums": {
+    "description": "Encoding each state as a variant that only carries data valid in that state makes illegal transitions unrepresentable, and match forces every state to be handled. This replaces the drifting boolean flags and nullable fields of flag-based designs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Defining an Enum",
+        "url": "https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Book — Object-Oriented Programming Features",
+        "url": "https://doc.rust-lang.org/book/ch18-00-oop.html"
+      }
+    ]
+  },
+  "option-t-some-v-vs-none": {
+    "description": "Option<T> is an enum with Some(T) and None, so absence is part of the type rather than a special pointer value. The compiler will not let you reach the inner value without matching, unwrapping or mapping, which is why null dereferences do not exist in safe Rust.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Option",
+        "url": "https://doc.rust-lang.org/std/option/enum.Option.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Defining an Enum",
+        "url": "https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html"
+      }
+    ]
+  },
+  "no-null-pointer-exceptions-in-safe-rust": {
+    "description": "Rust has no null: a reference is always valid, and optionality is spelled Option<&T>. Because None is a variant rather than a zero address, forgetting to handle it is a compile error instead of a crash in production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Defining an Enum",
+        "url": "https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Option",
+        "url": "https://doc.rust-lang.org/std/option/enum.Option.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Memory safety",
+        "url": "https://en.wikipedia.org/wiki/Memory_safety"
+      }
+    ]
+  },
+  "option-result-types": {
+    "description": "Option models presence or absence, while Result<T, E> models success or failure with an error payload, and both are ordinary enums. Use Option when nothing went wrong, and Result when the caller needs to know why it failed.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Result",
+        "url": "https://doc.rust-lang.org/std/result/enum.Result.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Option",
+        "url": "https://doc.rust-lang.org/std/option/enum.Option.html"
+      }
+    ]
+  },
+  "result-t-e-ok-v-vs-err-e": {
+    "description": "Result has Ok(T) and Err(E) variants, and the ? operator returns early on Err after converting it with From. Returning Result lets callers retry, log or propagate, instead of the library deciding on their behalf to abort.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Result",
+        "url": "https://doc.rust-lang.org/std/result/enum.Result.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Recoverable Errors with Result",
+        "url": "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
+      }
+    ]
+  },
+  "option-result-combinators-map-and-then-unwrap-or": {
+    "description": "map transforms the success value, and_then chains a fallible next step, and unwrap_or supplies a fallback without panicking. Chaining these keeps error handling inside expressions, while unwrap and expect are reserved for cases where failure really is a bug.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Option",
+        "url": "https://doc.rust-lang.org/std/option/enum.Option.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Result",
+        "url": "https://doc.rust-lang.org/std/result/enum.Result.html"
+      }
+    ]
+  },
+  "is-some-is-none-is-ok-is-err-checks": {
+    "description": "is_some, is_none, is_ok and is_err are cheap predicates for branching without extracting a payload, useful in guards and filter closures. If you find yourself testing is_some and then unwrapping, if let or a combinator expresses the same logic more safely.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Option",
+        "url": "https://doc.rust-lang.org/std/option/enum.Option.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Result",
+        "url": "https://doc.rust-lang.org/std/result/enum.Result.html"
+      }
+    ]
+  },
+  "pattern-matching": {
+    "description": "Patterns appear in match, if let, while let, let-else and function parameters. This section covers exhaustiveness, guards, or-patterns, destructuring and the catch-all arm.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — match Control Flow",
+        "url": "https://doc.rust-lang.org/book/ch06-02-match.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Patterns",
+        "url": "https://doc.rust-lang.org/reference/patterns.html"
+      }
+    ]
+  },
+  "exhaustive-matching": {
+    "description": "The compiler requires every possible value to be covered, so adding an enum variant breaks every match that does not handle it, pointing at the code that needs updating. A trailing _ arm silences that check, so reserve it for genuinely open sets such as integers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — match Control Flow",
+        "url": "https://doc.rust-lang.org/book/ch06-02-match.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Patterns",
+        "url": "https://doc.rust-lang.org/reference/patterns.html"
+      }
+    ]
+  },
+  "match-keyword-with-exhaustiveness-check": {
+    "description": "match tests a value against arms in order, runs the first that fits, and must be exhaustive; if the match yields a value, every arm must share a type. Arms can bind by reference, by move or by mutable reference depending on the pattern.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Keyword match",
+        "url": "https://doc.rust-lang.org/std/keyword.match.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — match Control Flow",
+        "url": "https://doc.rust-lang.org/book/ch06-02-match.html"
+      }
+    ]
+  },
+  "matching-literals-ranges-multiple-patterns-1-2": {
+    "description": "Arms can match literal values, inclusive ranges like 1..=5, and alternatives written with |, which makes a compact classifier without chained comparisons. Range bounds must be non-empty and of a type the compiler can compare, such as integers or chars.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Reference — Patterns",
+        "url": "https://doc.rust-lang.org/reference/patterns.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — match",
+        "url": "https://doc.rust-lang.org/rust-by-example/flow_control/match.html"
+      }
+    ]
+  },
+  "match-guards-if-condition": {
+    "description": "An if condition after a pattern adds an extra test that can use bound variables, as in Some(n) if n > 0 => .... Guards do not count toward exhaustiveness, so the compiler still demands an arm covering the pattern without the guard.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Reference — Patterns",
+        "url": "https://doc.rust-lang.org/reference/patterns.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — match",
+        "url": "https://doc.rust-lang.org/rust-by-example/flow_control/match.html"
+      }
+    ]
+  },
+  "the-catch-all-pattern": {
+    "description": "The _ pattern matches anything without binding it, while a named binding like other also matches anything but keeps the value usable. A catch-all placed above other arms makes them unreachable, which the compiler reports as a warning.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — match Control Flow",
+        "url": "https://doc.rust-lang.org/book/ch06-02-match.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Patterns",
+        "url": "https://doc.rust-lang.org/reference/patterns.html"
+      }
+    ]
+  },
+  "pattern-destructuring": {
+    "description": "Patterns pull apart structs, tuples and enums in place, binding fields by name or position and using .. to ignore the rest. Destructuring in a plain let needs an irrefutable pattern, which is why refutable patterns belong in match or if let.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — match Control Flow",
+        "url": "https://doc.rust-lang.org/book/ch06-02-match.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Patterns",
+        "url": "https://doc.rust-lang.org/reference/patterns.html"
+      }
+    ]
+  },
+  "if-let-expressions": {
+    "description": "if let Some(x) = opt { ... } runs the block only when the pattern matches, and an optional else handles the rest. It is concise for one interesting case, but it silently ignores other variants, so use match when every case matters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Concise Control Flow with if let",
+        "url": "https://doc.rust-lang.org/book/ch06-03-if-let.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Expressions",
+        "url": "https://doc.rust-lang.org/reference/expressions.html"
+      }
+    ]
+  },
+  "while-let-loops": {
+    "description": "while let Some(item) = stack.pop() loops as long as the pattern matches, which suits APIs that return Option from a pull method. With an iterator, for is shorter; while let earns its place when the loop condition is itself a match.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Concise Control Flow with if let",
+        "url": "https://doc.rust-lang.org/book/ch06-03-if-let.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Expressions",
+        "url": "https://doc.rust-lang.org/reference/expressions.html"
+      }
+    ]
+  },
+  "let-else-statements-early-return": {
+    "description": "let Some(x) = opt else { return; }; binds on success and requires the else block to diverge with return, break, continue or panic. It keeps the happy path flat instead of nesting the rest of the function inside an if let.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Concise Control Flow with if let",
+        "url": "https://doc.rust-lang.org/book/ch06-03-if-let.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Expressions",
+        "url": "https://doc.rust-lang.org/reference/expressions.html"
+      }
+    ]
+  },
+  "destructuring-structs-tuples-and-enums": {
+    "description": "let Point { x, y } = p; binds fields directly, and nested patterns such as Some(Point { x: 0, .. }) match inner structure. Using .. for the fields you do not care about keeps patterns compiling when the struct gains fields.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rust by Example — match",
+        "url": "https://doc.rust-lang.org/rust-by-example/flow_control/match.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — match Control Flow",
+        "url": "https://doc.rust-lang.org/book/ch06-02-match.html"
+      }
+    ]
+  }
+}

@@ -1,0 +1,792 @@
+{
+  "support-vector-machines": {
+    "description": "Support Vector Machines find the maximum-margin hyperplane separating classes, using the kernel trick (RBF, polynomial) to model non-linear boundaries in high-dimensional spaces. SVMs excel on medium-sized, high-dimensional datasets once features are standardized.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Support Vector Machines — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/svm.html"
+      }
+    ]
+  },
+  "decision-trees-random-forest": {
+    "description": "Decision Trees recursively partition feature space by minimizing Gini impurity or entropy, capturing non-linear interactions intuitively but overfitting easily. Random Forests average many bootstrapped, feature-subsampled trees (bagging) to slash variance without tuning fragile hyperparameters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Decision Trees — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/tree.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Ensemble Methods (Random Forests) — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/ensemble.html#forest"
+      }
+    ]
+  },
+  "gradient-boosting-machines": {
+    "description": "Gradient Boosted Decision Trees (XGBoost, LightGBM, CatBoost, HistGradientBoosting) build trees sequentially so each new tree fits the negative gradient residuals of the ensemble. They consistently dominate structured tabular benchmarks when regularized with shrinkage and early stopping.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "XGBoost Documentation",
+        "url": "https://xgboost.readthedocs.io/"
+      },
+      {
+        "kind": "official",
+        "title": "LightGBM Documentation",
+        "url": "https://lightgbm.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "regression": {
+    "description": "Regression models predict continuous numeric outcomes—prices, demand, latency, or sensor readings—by minimizing objectives like MSE, RMSE, MAE, or Huber loss while checking residual plots for non-linearity and heteroscedasticity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ordinary Least Squares — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/linear_model.html#ordinary-least-squares"
+      }
+    ]
+  },
+  "linear-regression": {
+    "description": "Ordinary Least Squares (OLS) fits a linear combination of features minimizing sum of squared residuals, offering closed-form solutions and direct coefficient interpretability when linearity, low multicollinearity, and homoscedastic noise hold.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ordinary Least Squares — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/linear_model.html#ordinary-least-squares"
+      }
+    ]
+  },
+  "polynomial-regression": {
+    "description": "Polynomial regression expands input features into degree-d powers and pairwise interaction terms (PolynomialFeatures) before fitting a linear model, capturing smooth curves while requiring regularization to prevent wild extrapolation at data boundaries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ordinary Least Squares & Polynomial Features — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/linear_model.html#ordinary-least-squares"
+      }
+    ]
+  },
+  "ridge": {
+    "description": "Ridge regression adds an L2 penalty (alpha * ||w||_2^2) to OLS, shrinking correlated coefficients smoothly toward zero without eliminating them. It stabilizes estimates under multicollinearity and reduces prediction variance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Regularized Linear Models (Ridge & Lasso) — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/linear_model.html"
+      }
+    ]
+  },
+  "lasso": {
+    "description": "Lasso regression applies an L1 penalty (alpha * ||w||_1) whose diamond-shaped constraint drives irrelevant feature weights to exact zero, performing embedded feature selection alongside shrinkage in high-dimensional sparse problems.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Regularized Linear Models (Ridge & Lasso) — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/linear_model.html"
+      }
+    ]
+  },
+  "elasticnet-regularization": {
+    "description": "ElasticNet blends L1 and L2 penalties via l1_ratio, combining Lasso's sparsity with Ridge's grouping effect so correlated predictive features are kept together rather than arbitrarily picking one and zeroing the rest.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Regularized Linear Models — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/linear_model.html"
+      }
+    ]
+  },
+  "what-is-unsupervised-learning": {
+    "description": "Unsupervised learning discovers latent groupings, low-dimensional manifolds, and anomalous samples from unlabeled feature matrices without ground-truth targets, often serving as exploratory analysis or feature generation before supervised training.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unsupervised Learning — scikit-learn",
+        "url": "https://scikit-learn.org/stable/unsupervised_learning.html"
+      }
+    ]
+  },
+  "clustering": {
+    "description": "Clustering partitions unlabeled observations into coherent groups based on distance, density, or likelihood—using algorithms like K-Means, DBSCAN/HDBSCAN, agglomerative trees, and Gaussian Mixture Models evaluated with silhouette scores.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Clustering Algorithms — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/clustering.html"
+      }
+    ]
+  },
+  "unsup-dim-reduction": {
+    "description": "Unsupervised dimensionality reduction compresses high-dimensional observations into orthogonal principal axes or non-linear latent embeddings for 2D/3D visualization, noise filtering, and compact downstream storage.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PCA Decomposition Guide — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/decomposition.html#pca"
+      }
+    ]
+  },
+  "principal-component-analysis": {
+    "description": "Principal Component Analysis (PCA) finds orthogonal unit directions maximizing projected variance via SVD of the centered (and typically standardized) feature matrix, choosing component counts by cumulative explained variance ratio.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PCA Decomposition Guide — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/decomposition.html#pca"
+      }
+    ]
+  },
+  "dim-reduction-autoencoders": {
+    "description": "Autoencoders train an encoder-decoder neural network to reconstruct inputs through a narrow latent bottleneck, learning non-linear manifold compressions that outperform linear PCA on images, audio, and complex sensor data.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PyTorch: Build the Neural Network (nn.Module)",
+        "url": "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html"
+      }
+    ]
+  },
+  "exclusive": {
+    "description": "Exclusive (hard) clustering—exemplified by K-Means and K-Medoids—assigns every observation to exactly one cluster centroid by minimizing within-cluster squared distance, assuming roughly spherical, similarly sized clusters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Clustering Algorithms — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/clustering.html"
+      }
+    ]
+  },
+  "overlapping": {
+    "description": "Overlapping (fuzzy or soft) clustering allows a single data point to hold partial membership across multiple clusters simultaneously—useful for multi-genre movies, multi-topic documents, or blended customer personas.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Clustering Algorithms — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/clustering.html"
+      }
+    ]
+  },
+  "hierarchical": {
+    "description": "Hierarchical clustering builds a nested dendrogram either bottom-up (agglomerative merging via Ward, complete, or average linkage) or top-down (divisive), letting analysts cut the tree at any granularity without fixing K upfront.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Clustering Algorithms — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/clustering.html"
+      }
+    ]
+  },
+  "probabilistic": {
+    "description": "Probabilistic clustering models data as a mixture of parametric distributions—most commonly Gaussian Mixture Models fitted via Expectation-Maximization—yielding soft posterior cluster responsibilities and elliptical cluster shapes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "DBSCAN & Density/Mixture Clustering — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/clustering.html#dbscan"
+      }
+    ]
+  },
+  "what-is-reinforcement-learning": {
+    "description": "Reinforcement learning frames sequential decision-making as an agent interacting with an environment over states, actions, transitions, and scalar rewards to learn a policy maximizing expected cumulative discounted return.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gymnasium Documentation",
+        "url": "https://gymnasium.farama.org/"
+      }
+    ]
+  },
+  "deep-q-networks": {
+    "description": "Deep Q-Networks (DQN) approximate the action-value function Q(s, a) with a neural network, stabilizing off-policy TD updates via experience replay buffers and periodically synced target networks on high-dimensional discrete action spaces.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gymnasium Documentation",
+        "url": "https://gymnasium.farama.org/"
+      }
+    ]
+  },
+  "policy-gradient": {
+    "description": "Policy gradient methods (REINFORCE, PPO) directly parameterize and optimize a stochastic policy pi(a|s) by ascending expected return gradients, naturally handling continuous action spaces and stochastic optimal strategies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hugging Face TRL (Transformer Reinforcement Learning)",
+        "url": "https://huggingface.co/docs/trl/index"
+      }
+    ]
+  },
+  "actor-critic-methods": {
+    "description": "Actor-Critic algorithms (A2C, PPO, SAC) pair a policy network (actor) with a learned value estimator (critic) that supplies low-variance advantage baselines, combining the continuous-control flexibility of policy gradients with TD bootstrapping efficiency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Illustrating RLHF (PPO & Actor-Critic) — Hugging Face",
+        "url": "https://huggingface.co/blog/rlhf"
+      }
+    ]
+  },
+  "q-learning": {
+    "description": "Q-Learning is a model-free, off-policy temporal-difference algorithm that iteratively updates Q(s, a) toward reward plus discounted max future Q-value via the Bellman optimality equation, converging to optimal tabular policies under sufficient exploration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gymnasium Documentation",
+        "url": "https://gymnasium.farama.org/"
+      }
+    ]
+  },
+  "what-is-model-evaluation": {
+    "description": "Model evaluation quantifies how accurately and reliably a trained estimator performs on unseen data using out-of-sample splits, domain-aligned metrics, calibration checks, and slice-level error analysis.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Model Selection & Evaluation — scikit-learn",
+        "url": "https://scikit-learn.org/stable/model_selection.html"
+      }
+    ]
+  },
+  "why-is-it-important": {
+    "description": "Training error alone hides memorization, data leakage, and silent failures on minority subgroups. Disciplined evaluation catches overfitting early and verifies that a candidate model actually beats a simple heuristic in production conditions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cross-Validation Guide — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+      }
+    ]
+  },
+  "validation-techniques": {
+    "description": "Validation schemes—holdout splits, stratified K-fold, grouped K-fold (preventing user/patient leakage), and expanding-window time-series splits—match the sampling structure of deployment so validation scores reflect live generalization.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cross-Validation Guide — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+      }
+    ]
+  },
+  "k-fold-cross-validation": {
+    "description": "K-Fold cross-validation partitions data into K equal folds (commonly 5 or 10), training on K-1 folds and validating on the remaining fold across K rounds to report mean and variance of performance while using every sample for validation once.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cross-Validation Guide — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+      }
+    ]
+  },
+  "loocv": {
+    "description": "Leave-One-Out Cross-Validation (LOOCV) sets K equal to dataset size N, training N models each holding out a single observation. It minimizes training-set bias on tiny datasets but is computationally costly and can exhibit high variance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cross-Validation Guide — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+      }
+    ]
+  },
+  "metrics-to-evaluate": {
+    "description": "Metric choice must reflect task and business cost: classification relies on precision, recall, F1, PR-AUC, ROC-AUC, and log loss, while regression evaluates RMSE, MAE, MAPE, and R-squared depending on outlier sensitivity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Classification Metrics & Scoring — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics"
+      }
+    ]
+  },
+  "accuracy": {
+    "description": "Accuracy measures the fraction of all predictions that match ground truth ((TP + TN) / Total). While intuitive on balanced classes, it is dangerously misleading under class imbalance—predicting 'no fraud' on 99.9% legitimate traffic yields 99.9% accuracy with zero utility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Classification Metrics & Scoring — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics"
+      }
+    ]
+  },
+  "precision": {
+    "description": "Precision (TP / (TP + FP)) measures what fraction of predicted positives are genuinely positive. Prioritize high precision when false alarms are expensive, such as spam filtering, automated account bans, or top-ranked search recommendations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Classification Metrics & Scoring — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics"
+      }
+    ]
+  },
+  "recall": {
+    "description": "Recall or sensitivity (TP / (TP + FN)) measures what fraction of actual positives the model successfully catches. Prioritize high recall when missed positives are costly, such as cancer screening, fraud detection, or safety alerts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Classification Metrics & Scoring — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics"
+      }
+    ]
+  },
+  "f1-score": {
+    "description": "The F1-score is the harmonic mean of precision and recall (2PR / (P + R)), penalizing extreme imbalance between the two. For multiclass problems, distinguish macro-F1 (equal weight per class) from micro-F1 and weighted-F1.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Classification Metrics & Scoring — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics"
+      }
+    ]
+  },
+  "roc-auc": {
+    "description": "ROC-AUC integrates True Positive Rate against False Positive Rate across all classification thresholds, measuring the probability that a random positive ranks above a random negative. Under severe class imbalance, complement ROC-AUC with Precision-Recall AUC.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Model Selection & Evaluation — scikit-learn",
+        "url": "https://scikit-learn.org/stable/model_selection.html"
+      }
+    ]
+  },
+  "log-loss": {
+    "description": "Log loss (binary or categorical cross-entropy) evaluates predicted class probabilities rather than hard labels, heavily penalizing confident wrong predictions and encouraging well-calibrated probability estimates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PyTorch Loss Functions Reference",
+        "url": "https://pytorch.org/docs/stable/nn.html#loss-functions"
+      }
+    ]
+  },
+  "confusion-matrix": {
+    "description": "A confusion matrix tabulates true versus predicted classes across TP, FP, FN, and TN cells (or an N-by-N grid for multiclass), immediately revealing which specific classes a classifier confuses most often.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Model Selection & Evaluation — scikit-learn",
+        "url": "https://scikit-learn.org/stable/model_selection.html"
+      }
+    ]
+  },
+  "neural-network-nn-basics": {
+    "description": "Artificial neural networks compose parameterized linear layers with non-linear activation functions to learn hierarchical feature representations directly from raw inputs via gradient-based optimization.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Neural Networks Series — 3Blue1Brown",
+        "url": "https://www.3blue1brown.com/topics/neural-networks"
+      }
+    ]
+  },
+  "perceptron-multi-layer-perceptrons": {
+    "description": "A single perceptron computes a linear threshold and cannot solve non-linearly separable problems like XOR, whereas a Multi-Layer Perceptron (MLP) stacks hidden layers with non-linear activations to approximate arbitrary continuous functions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Neural Network Models (MLP) — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/neural_networks_supervised.html"
+      }
+    ]
+  },
+  "forward-propagation": {
+    "description": "Forward propagation passes an input batch sequentially through affine transformations (Wx + b), normalization layers, and non-linear activations to produce output logits and compute the scalar training loss.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PyTorch: Build the Neural Network (nn.Module)",
+        "url": "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html"
+      }
+    ]
+  },
+  "back-propagation": {
+    "description": "Backpropagation applies reverse-mode automatic differentiation from the scalar loss backward through cached forward activations, computing exact gradients for every weight tensor so optimizers like SGD or AdamW can update parameters.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Neural Networks Series — 3Blue1Brown",
+        "url": "https://www.3blue1brown.com/topics/neural-networks"
+      },
+      {
+        "kind": "docs",
+        "title": "PyTorch torch.optim Documentation",
+        "url": "https://pytorch.org/docs/stable/optim.html"
+      }
+    ]
+  },
+  "activation-functions": {
+    "description": "Activation functions—ReLU, GELU, SiLU/Swish, sigmoid, tanh, and softmax—introduce non-linearity so stacked layers do not collapse into a single linear map, while shaping gradient flow to mitigate vanishing or dying neurons.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Non-Linear Activations Reference",
+        "url": "https://pytorch.org/docs/stable/nn.html#non-linear-activations-weighted-sum-nonlinearity"
+      }
+    ]
+  },
+  "loss-functions": {
+    "description": "Loss functions—CrossEntropyLoss for classification, MSE/Huber for regression, BCEWithLogitsLoss for multilabel, and contrastive InfoNCE for embeddings—define the differentiable objective minimized during neural network training.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Loss Functions Reference",
+        "url": "https://pytorch.org/docs/stable/nn.html#loss-functions"
+      }
+    ]
+  },
+  "deep-learning-libraries": {
+    "description": "Modern deep learning frameworks automate reverse-mode autodiff, GPU/TPU kernel execution, mixed-precision training, and distributed multi-node parallelism so engineers focus on architectures and data pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Documentation",
+        "url": "https://docs.pytorch.org/docs/stable/index.html"
+      }
+    ]
+  },
+  "tensorflow": {
+    "description": "TensorFlow is Google's end-to-end machine learning ecosystem combining eager execution, XLA graph compilation (tf.function), tf.data pipelines, TensorBoard profiling, and production serving via TensorFlow Serving and LiteRT.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TensorFlow Core Tutorials",
+        "url": "https://www.tensorflow.org/tutorials"
+      }
+    ]
+  },
+  "keras": {
+    "description": "Keras 3 provides a high-level, multi-backend deep learning API (Sequential, Functional, and Model subclassing) that runs identically across JAX, PyTorch, and TensorFlow backends with clean fit()/evaluate() training loops.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Keras 3 Official Documentation",
+        "url": "https://keras.io/getting_started/"
+      }
+    ]
+  },
+  "pytorch": {
+    "description": "PyTorch dominates deep learning research and production with Pythonic define-by-run autograd, nn.Module composition, torch.compile graph acceleration, and distributed DDP/FSDP scaling across GPU clusters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Learn the Basics Tutorial",
+        "url": "https://pytorch.org/tutorials/beginner/basics/intro.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PyTorch Documentation",
+        "url": "https://docs.pytorch.org/docs/stable/index.html"
+      }
+    ]
+  },
+  "dl-scikit-learn": {
+    "description": "scikit-learn offers lightweight CPU-only MLPClassifier and MLPRegressor estimators for quick tabular baselines, while pairing cleanly with PyTorch or Keras models via standard preprocessing pipelines and evaluation utilities.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Neural Network Models (Supervised) — scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/neural_networks_supervised.html"
+      }
+    ]
+  },
+  "deep-learning-architectures": {
+    "description": "Specialized neural architectures encode inductive biases for each modality: convolutions exploit spatial translation equivariance in images, recurrences step through sequential state, and self-attention models global token interactions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      }
+    ]
+  },
+  "recurrent-neural-networks": {
+    "description": "Recurrent neural networks process variable-length sequences step-by-step while updating a hidden state vector carrying historical context, historically powering speech, time-series forecasting, and early language modeling.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PyTorch Tutorials (Sequence & NLP)",
+        "url": "https://docs.pytorch.org/tutorials/index.html"
+      }
+    ]
+  },
+  "rnn": {
+    "description": "Vanilla RNNs apply the same weight matrices to the current token and previous hidden state at every time step, trained via Backpropagation Through Time (BPTT). Long sequences suffer from vanishing or exploding gradients unless clipped or gated.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PyTorch Tutorials (RNNs from Scratch)",
+        "url": "https://docs.pytorch.org/tutorials/index.html"
+      }
+    ]
+  },
+  "gru": {
+    "description": "Gated Recurrent Units (GRUs) simplify LSTMs into two gates—reset and update—merged directly into the hidden state without a separate cell state, delivering comparable sequence accuracy with fewer parameters and faster training.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PyTorch Documentation",
+        "url": "https://docs.pytorch.org/docs/stable/index.html"
+      }
+    ]
+  },
+  "lstm": {
+    "description": "Long Short-Term Memory networks maintain an additive cell-state highway controlled by input, forget, and output gates, preserving gradient flow across hundreds of time steps to capture long-range temporal dependencies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PyTorch Documentation",
+        "url": "https://docs.pytorch.org/docs/stable/index.html"
+      }
+    ]
+  },
+  "attention-mechanisms": {
+    "description": "Attention lets a neural network dynamically weight every element of an input sequence when producing each output, eliminating the fixed-size bottleneck vector of classic encoder-decoder RNNs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Attention Is All You Need — arXiv",
+        "url": "https://arxiv.org/abs/1706.03762"
+      }
+    ]
+  },
+  "self-attention": {
+    "description": "Scaled dot-product self-attention projects every token into Query, Key, and Value vectors and computes softmax(QK^T / sqrt(d_k))V so every position directly attends to all other positions in O(1) sequential depth (with O(N^2) sequence cost).",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Illustrated Transformer — Jay Alammar",
+        "url": "https://jalammar.github.io/illustrated-transformer/"
+      }
+    ]
+  },
+  "transformers": {
+    "description": "Transformers replace recurrence entirely with stacked multi-head self-attention, position encodings, residual connections, layer normalization, and feed-forward blocks—enabling massive parallel pretraining across text, vision, and multimodal LLMs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Attention Is All You Need — arXiv",
+        "url": "https://arxiv.org/abs/1706.03762"
+      },
+      {
+        "kind": "docs",
+        "title": "Hugging Face Transformers Documentation",
+        "url": "https://huggingface.co/docs/transformers/index"
+      }
+    ]
+  },
+  "multi-head-attention": {
+    "description": "Multi-head attention runs several parallel attention heads in separate lower-dimensional projections and concatenates their outputs, letting different heads simultaneously track syntactic structure, coreference, and positional locality.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Illustrated Transformer — Jay Alammar",
+        "url": "https://jalammar.github.io/illustrated-transformer/"
+      }
+    ]
+  },
+  "generative-autoencoders": {
+    "description": "Variational Autoencoders (VAEs) regularize an autoencoder's latent space toward a smooth prior distribution (typically unit Gaussian) via KL divergence so sampling new latent vectors generates coherent synthetic images, audio, or molecular graphs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Keras 3 Official Documentation",
+        "url": "https://keras.io/"
+      }
+    ]
+  },
+  "generative-adversarial-networks": {
+    "description": "Generative Adversarial Networks pit a Generator network creating synthetic samples against a Discriminator network distinguishing real from fake data in a minimax game, producing sharp imagery though requiring careful stabilization against mode collapse.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TensorFlow Core Tutorials",
+        "url": "https://www.tensorflow.org/tutorials"
+      }
+    ]
+  },
+  "convolutional-neural-network": {
+    "description": "Convolutional Neural Networks stack learned spatial filters, non-linearities, and downsampling layers to extract hierarchical visual features—from edges and textures to object parts—with far fewer parameters than fully connected layers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PyTorch Transfer Learning for Computer Vision",
+        "url": "https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html"
+      }
+    ]
+  },
+  "convolution": {
+    "description": "A 2D convolution slides small shared-weight kernels (commonly 3x3) across input feature maps, computing local dot products to detect translation-equivariant spatial patterns across every channel.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Keras 3 Official Documentation",
+        "url": "https://keras.io/"
+      }
+    ]
+  },
+  "padding": {
+    "description": "Zero-padding adds a border of zeros around feature maps ('same' padding) so output height and width stay preserved across deep layers and edge pixels receive equal representation instead of shrinking away.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Keras 3 Official Documentation",
+        "url": "https://keras.io/"
+      }
+    ]
+  },
+  "pooling": {
+    "description": "Max pooling and average pooling downsample spatial resolution over local neighborhoods to widen receptive fields, reduce computation, and add modest translation invariance; global average pooling collapses final feature maps before classification heads.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Keras 3 Official Documentation",
+        "url": "https://keras.io/"
+      }
+    ]
+  },
+  "strides": {
+    "description": "Stride sets the horizontal and vertical step size by which a convolution or pooling kernel shifts across the input grid; setting stride=2 halves spatial dimensions directly without a separate pooling layer.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Keras 3 Official Documentation",
+        "url": "https://keras.io/"
+      }
+    ]
+  },
+  "applications-of-cnns": {
+    "description": "CNNs power real-time computer vision pipelines across image classification, bounding-box object detection, pixel-wise segmentation, medical imaging, OCR, and video action recognition—often fine-tuned from pretrained backbones.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "timm (PyTorch Image Models) Documentation",
+        "url": "https://huggingface.co/docs/timm/index"
+      }
+    ]
+  },
+  "image-video-recognition": {
+    "description": "Image and video recognition extends spatial 2D CNNs and Vision Transformers across temporal frames using 3D convolutions, optical flow, or temporal attention to identify actions, track objects, and detect events in video streams.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Torchvision Object Detection Finetuning Tutorial",
+        "url": "https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html"
+      }
+    ]
+  },
+  "image-classification": {
+    "description": "Image classification assigns a whole-image label using pretrained CNN or ViT backbones (ResNet, ConvNeXt, EfficientNet, ViT) fine-tuned with data augmentation, transfer learning, and cross-entropy loss.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PyTorch Transfer Learning for Computer Vision",
+        "url": "https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html"
+      }
+    ]
+  },
+  "image-segmentation": {
+    "description": "Image segmentation predicts per-pixel class masks (semantic segmentation via U-Net/DeepLab) or distinct object masks (instance/panoptic segmentation via Mask R-CNN or SAM), evaluated with mean Intersection-over-Union (mIoU) or Dice score.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Torchvision Object Detection Finetuning Tutorial",
+        "url": "https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html"
+      }
+    ]
+  },
+  "recommendation-systems": {
+    "description": "Recommender systems rank personalized items using collaborative filtering (matrix factorization, two-tower neural retrieval), content-based embeddings, and multi-stage candidate generation plus ranking models evaluated via NDCG and Recall@K.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TensorFlow Core Tutorials",
+        "url": "https://www.tensorflow.org/tutorials"
+      }
+    ]
+  },
+  "explainable-ai": {
+    "description": "Explainable AI (XAI) attributes predictions to input features using model-agnostic SHAP Shapley values, LIME local surrogates, partial dependence plots, and neural Integrated Gradients (Captum) for auditing, debugging, and regulatory compliance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SHAP Documentation",
+        "url": "https://shap.readthedocs.io/"
+      },
+      {
+        "kind": "docs",
+        "title": "Model Understanding with Captum — PyTorch",
+        "url": "https://docs.pytorch.org/tutorials/beginner/introyt/captumyt.html"
+      }
+    ]
+  },
+  "natural-language-processing": {
+    "description": "Natural Language Processing enables machines to parse, classify, summarize, translate, and generate human text—evolving from TF-IDF and word embeddings to pretrained Transformer encoders and large language models.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course",
+        "url": "https://huggingface.co/learn/llm-course"
+      }
+    ]
+  },
+  "tokenization": {
+    "description": "Tokenization splits raw text into discrete integer IDs for models—using whitespace/regex tokens in classical NLP or subword algorithms like Byte-Pair Encoding (BPE), WordPiece, and Unigram SentencePiece in modern Transformers to handle rare words without OOV gaps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Summary of the Tokenizers — Hugging Face",
+        "url": "https://huggingface.co/docs/transformers/main/en/tokenizer_summary"
+      },
+      {
+        "kind": "docs",
+        "title": "Hugging Face Tokenizers Documentation",
+        "url": "https://huggingface.co/docs/tokenizers/index"
+      }
+    ]
+  },
+  "lemmatization": {
+    "description": "Lemmatization uses morphological dictionaries and part-of-speech context to reduce inflected words ('better' -> 'good', 'running' -> 'run') to valid canonical base forms, improving recall in classical search and bag-of-words pipelines.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hugging Face Tasks: Text Classification",
+        "url": "https://huggingface.co/tasks/text-classification"
+      }
+    ]
+  },
+  "stemming": {
+    "description": "Stemming applies fast, rule-based suffix stripping (such as Porter or Snowball stemmers) to collapse word variants to a common root ('studies' -> 'studi'). It is faster than lemmatization but can over-stem unrelated words and is largely replaced by subword tokenization in neural NLP.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hugging Face Tasks",
+        "url": "https://huggingface.co/tasks"
+      }
+    ]
+  },
+  "embeddings": {
+    "description": "Dense vector embeddings map words, sentences, or documents into continuous geometric spaces where semantic similarity corresponds to cosine proximity—progressing from static Word2Vec/GloVe to contextual Transformer sentence encoders powering semantic search and RAG.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Getting Started with Embeddings — Hugging Face",
+        "url": "https://huggingface.co/blog/getting-started-with-embeddings"
+      },
+      {
+        "kind": "article",
+        "title": "The Illustrated Word2vec — Jay Alammar",
+        "url": "https://jalammar.github.io/illustrated-word2vec/"
+      }
+    ]
+  },
+  "attention-models": {
+    "description": "Attention-based architectures span encoder-only models (BERT/RoBERTa for classification and embeddings), decoder-only autoregressive models (GPT/Llama/Gemma for generation), and encoder-decoder models (T5/BART for translation and summarization).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hugging Face Transformers Documentation",
+        "url": "https://huggingface.co/docs/transformers/index"
+      }
+    ]
+  }
+}

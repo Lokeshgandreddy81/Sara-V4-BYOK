@@ -6,7 +6,7 @@
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "build": "esbuild src/index.ts --bundle --platform=node --target=node24 --format=esm --packages=external --outfile=dist/server.js && esbuild src/scheduledWorker.ts --bundle --platform=node --target=node24 --format=esm --packages=external --outfile=dist/scheduled-worker.js && esbuild src/uploadCleanupWorker.ts --bundle --platform=node --target=node24 --format=esm --packages=external --outfile=dist/upload-cleanup-worker.js",
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node24 --format=esm --packages=external --outfile=dist/server.js && esbuild src/scheduledWorker.ts --bundle --platform=node --target=node24 --format=esm --packages=external --outfile=dist/scheduled-worker.js && esbuild src/uploadCleanupWorker.ts --bundle --platform=node --target=node24 --format=esm --packages=external --outfile=dist/upload-cleanup-worker.js && node scripts/copyKnowledgeGroundingSnapshot.mjs",
     "build:feedback": "esbuild src/feedbackServer.ts --bundle --platform=node --target=node24 --format=esm --packages=external --outfile=dist/feedback-server.js",
     "start": "node dist/server.js",
     "start:scheduled-worker": "node dist/scheduled-worker.js",

@@ -1,0 +1,276 @@
+{
+  "roadmapId": "best-practice-frontend-performance",
+  "roadmapTitle": "best-practice-frontend-performance",
+  "nodes": [
+    {
+      "id": "core-web-vitals-field-telemetry",
+      "title": "Core Web Vitals & Field Telemetry",
+      "section": "Core Web Vitals & Real User Monitoring (RUM)"
+    },
+    {
+      "id": "google-web-vitals-thresholds",
+      "title": "Google Web Vitals Thresholds",
+      "section": "Core Web Vitals & Field Telemetry"
+    },
+    {
+      "id": "largest-contentful-paint-lcp-2-5s",
+      "title": "Largest Contentful Paint (LCP) < 2.5s",
+      "section": "Core Web Vitals & Field Telemetry"
+    },
+    {
+      "id": "interaction-to-next-paint-inp-200ms",
+      "title": "Interaction to Next Paint (INP) < 200ms",
+      "section": "Core Web Vitals & Field Telemetry"
+    },
+    {
+      "id": "cumulative-layout-shift-cls-0-1",
+      "title": "Cumulative Layout Shift (CLS) < 0.1",
+      "section": "Core Web Vitals & Field Telemetry"
+    },
+    {
+      "id": "continuous-telemetry",
+      "title": "Continuous Telemetry",
+      "section": "Core Web Vitals & Field Telemetry"
+    },
+    {
+      "id": "real-user-monitoring-rum-via-web-vitals-lib",
+      "title": "Real User Monitoring (RUM) via web-vitals lib",
+      "section": "Core Web Vitals & Field Telemetry"
+    },
+    {
+      "id": "performance-budgets-in-ci-bundlesize-lighthouse-ci",
+      "title": "Performance Budgets in CI (Bundlesize / Lighthouse CI)",
+      "section": "Core Web Vitals & Field Telemetry"
+    },
+    {
+      "id": "synthetic-monitoring-speedcurve-calibre-alerts",
+      "title": "Synthetic Monitoring & SpeedCurve / Calibre alerts",
+      "section": "Core Web Vitals & Field Telemetry"
+    },
+    {
+      "id": "modern-media-typography-loading",
+      "title": "Modern Media & Typography Loading",
+      "section": "Asset Optimization & Modern Media"
+    },
+    {
+      "id": "image-vector-delivery",
+      "title": "Image & Vector Delivery",
+      "section": "Modern Media & Typography Loading"
+    },
+    {
+      "id": "next-gen-formats-avif-and-webp-with-fallback",
+      "title": "Next-Gen Formats: AVIF and WebP with fallback",
+      "section": "Modern Media & Typography Loading"
+    },
+    {
+      "id": "responsive-images-with-srcset-and-sizes-attribute",
+      "title": "Responsive Images with srcset and sizes attribute",
+      "section": "Modern Media & Typography Loading"
+    },
+    {
+      "id": "svgo-optimization-modern-vector-sprite-sheets",
+      "title": "SVGO optimization & modern vector sprite sheets",
+      "section": "Modern Media & Typography Loading"
+    },
+    {
+      "id": "font-loading-strategy",
+      "title": "Font & Loading Strategy",
+      "section": "Modern Media & Typography Loading"
+    },
+    {
+      "id": "preload-critical-webfonts-font-display-swap",
+      "title": "Preload Critical Webfonts (font-display: swap)",
+      "section": "Modern Media & Typography Loading"
+    },
+    {
+      "id": "self-host-variable-fonts-in-woff2-format",
+      "title": "Self-host Variable Fonts in WOFF2 format",
+      "section": "Modern Media & Typography Loading"
+    },
+    {
+      "id": "lazy-load-below-the-fold-images-loading-lazy",
+      "title": "Lazy-load Below-the-Fold images (loading='lazy')",
+      "section": "Modern Media & Typography Loading"
+    },
+    {
+      "id": "bundle-splitting-main-thread-responsiveness",
+      "title": "Bundle Splitting & Main Thread Responsiveness",
+      "section": "JavaScript Execution & Bundle Optimization"
+    },
+    {
+      "id": "bundle-strategy",
+      "title": "Bundle Strategy",
+      "section": "Bundle Splitting & Main Thread Responsiveness"
+    },
+    {
+      "id": "route-based-code-splitting-react-lazy-dynamic-import",
+      "title": "Route-based Code Splitting (React.lazy / dynamic import)",
+      "section": "Bundle Splitting & Main Thread Responsiveness"
+    },
+    {
+      "id": "tree-shaking-with-esm-sideeffects-false",
+      "title": "Tree-shaking with ESM & sideEffects: false",
+      "section": "Bundle Splitting & Main Thread Responsiveness"
+    },
+    {
+      "id": "audit-dependencies-bundlephobia-depcheck",
+      "title": "Audit Dependencies (bundlephobia & depcheck)",
+      "section": "Bundle Splitting & Main Thread Responsiveness"
+    },
+    {
+      "id": "execution-scheduling",
+      "title": "Execution & Scheduling",
+      "section": "Bundle Splitting & Main Thread Responsiveness"
+    },
+    {
+      "id": "avoid-long-tasks-50ms-blocking-main-thread",
+      "title": "Avoid Long Tasks (> 50ms) blocking Main Thread",
+      "section": "Bundle Splitting & Main Thread Responsiveness"
+    },
+    {
+      "id": "yield-to-main-thread-with-scheduler-yield-requestidlecallback",
+      "title": "Yield to main thread with scheduler.yield() / requestIdleCallback",
+      "section": "Bundle Splitting & Main Thread Responsiveness"
+    },
+    {
+      "id": "offload-compute-to-web-workers-comlink",
+      "title": "Offload compute to Web Workers (Comlink)",
+      "section": "Bundle Splitting & Main Thread Responsiveness"
+    },
+    {
+      "id": "css-delivery-layout-shift-elimination",
+      "title": "CSS Delivery & Layout Shift Elimination",
+      "section": "CSS & Rendering Pipeline Performance"
+    },
+    {
+      "id": "rendering-engine-tuning",
+      "title": "Rendering Engine Tuning",
+      "section": "CSS Delivery & Layout Shift Elimination"
+    },
+    {
+      "id": "critical-css-inlining-for-above-the-fold-render",
+      "title": "Critical CSS inlining for above-the-fold render",
+      "section": "CSS Delivery & Layout Shift Elimination"
+    },
+    {
+      "id": "avoid-layout-thrashing-forced-synchronous-layouts",
+      "title": "Avoid Layout Thrashing / Forced Synchronous Layouts",
+      "section": "CSS Delivery & Layout Shift Elimination"
+    },
+    {
+      "id": "content-visibility-auto-for-offscreen-components",
+      "title": "content-visibility: auto for offscreen components",
+      "section": "CSS Delivery & Layout Shift Elimination"
+    },
+    {
+      "id": "compositing-layer-management",
+      "title": "Compositing & Layer Management",
+      "section": "CSS Delivery & Layout Shift Elimination"
+    },
+    {
+      "id": "gpu-composited-transforms-translate3d-scale-opacity",
+      "title": "GPU-composited transforms (translate3d, scale, opacity)",
+      "section": "CSS Delivery & Layout Shift Elimination"
+    },
+    {
+      "id": "use-will-change-sparingly-on-animating-layers",
+      "title": "Use will-change sparingly on animating layers",
+      "section": "CSS Delivery & Layout Shift Elimination"
+    },
+    {
+      "id": "purge-unused-css-with-purgecss-tailwind-jit",
+      "title": "Purge unused CSS with PurgeCSS / Tailwind JIT",
+      "section": "CSS Delivery & Layout Shift Elimination"
+    },
+    {
+      "id": "dom-tree-depth-react-re-render-hygiene",
+      "title": "DOM Tree Depth & React Re-render Hygiene",
+      "section": "DOM Virtualization & State Efficiency"
+    },
+    {
+      "id": "dom-virtualization",
+      "title": "DOM Virtualization",
+      "section": "DOM Tree Depth & React Re-render Hygiene"
+    },
+    {
+      "id": "virtual-scrolling-with-tanstack-virtual-react-window",
+      "title": "Virtual Scrolling with TanStack Virtual / react-window",
+      "section": "DOM Tree Depth & React Re-render Hygiene"
+    },
+    {
+      "id": "keep-dom-tree-depth-32-nodes-total-elements-1500",
+      "title": "Keep DOM tree depth < 32 nodes & total elements < 1500",
+      "section": "DOM Tree Depth & React Re-render Hygiene"
+    },
+    {
+      "id": "windowing-long-dropdown-menus-and-data-grids",
+      "title": "Windowing long dropdown menus and data grids",
+      "section": "DOM Tree Depth & React Re-render Hygiene"
+    },
+    {
+      "id": "state-reactivity-scope",
+      "title": "State Reactivity Scope",
+      "section": "DOM Tree Depth & React Re-render Hygiene"
+    },
+    {
+      "id": "memoize-costly-calculations-with-usememo-usecallback",
+      "title": "Memoize costly calculations with useMemo & useCallback",
+      "section": "DOM Tree Depth & React Re-render Hygiene"
+    },
+    {
+      "id": "atomic-state-management-to-isolate-re-render-scope",
+      "title": "Atomic state management to isolate re-render scope",
+      "section": "DOM Tree Depth & React Re-render Hygiene"
+    },
+    {
+      "id": "react-compiler-memo-for-component-pure-trees",
+      "title": "React Compiler / memo for component pure trees",
+      "section": "DOM Tree Depth & React Re-render Hygiene"
+    },
+    {
+      "id": "edge-delivery-http-caching-protocols",
+      "title": "Edge Delivery & HTTP Caching Protocols",
+      "section": "Caching, Service Workers & Edge Delivery"
+    },
+    {
+      "id": "http-edge-caching",
+      "title": "HTTP & Edge Caching",
+      "section": "Edge Delivery & HTTP Caching Protocols"
+    },
+    {
+      "id": "cache-control-immutable-for-content-hashed-assets",
+      "title": "Cache-Control: immutable for content-hashed assets",
+      "section": "Edge Delivery & HTTP Caching Protocols"
+    },
+    {
+      "id": "stale-while-revalidate-for-dynamic-api-endpoints",
+      "title": "stale-while-revalidate for dynamic API endpoints",
+      "section": "Edge Delivery & HTTP Caching Protocols"
+    },
+    {
+      "id": "global-cdn-delivery-with-http-2-or-http-3-quic",
+      "title": "Global CDN delivery with HTTP/2 or HTTP/3 (QUIC)",
+      "section": "Edge Delivery & HTTP Caching Protocols"
+    },
+    {
+      "id": "pwa-network-resiliency",
+      "title": "PWA & Network Resiliency",
+      "section": "Edge Delivery & HTTP Caching Protocols"
+    },
+    {
+      "id": "service-worker-precaching-with-workbox",
+      "title": "Service Worker precaching with Workbox",
+      "section": "Edge Delivery & HTTP Caching Protocols"
+    },
+    {
+      "id": "offline-fallback-shell-with-cachefirst-strategy",
+      "title": "Offline fallback shell with CacheFirst strategy",
+      "section": "Edge Delivery & HTTP Caching Protocols"
+    },
+    {
+      "id": "brotli-br-compression-over-gzip-for-static-assets",
+      "title": "Brotli (br) compression over Gzip for static assets",
+      "section": "Edge Delivery & HTTP Caching Protocols"
+    }
+  ]
+}

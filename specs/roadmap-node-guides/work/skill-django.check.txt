@@ -1,0 +1,3 @@
+skill-django: 252/252 nodes, 94 distinct urls, 2 problems
+ - url 429: https://docs.djangoproject.com/en/6.1/ref/forms/
+ - url 429: https://docs.djangoproject.com/en/6.1/ref/contrib/auth/

@@ -1,0 +1,862 @@
+{
+  "introduction": {
+    "description": "Prompt engineering is the discipline of crafting, structuring, and iteratively evaluating inputs for large language models to steer accuracy, format, and safety reliably. Learning core model mechanics and testing practices turns ad-hoc chatting into repeatable software engineering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Prompting Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      },
+      {
+        "kind": "docs",
+        "title": "Claude Platform Docs: Prompt Engineering Overview",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "common-terminology": {
+    "description": "Working effectively with generative AI requires fluency in core vocabulary including tokens, context windows, embeddings, temperature, hallucinations, RAG, and agents. Shared terminology makes diagnosing model behavior and reading provider API documentation unambiguous.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API Documentation",
+        "url": "https://ai.google.dev/gemini-api/docs"
+      }
+    ]
+  },
+  "llm": {
+    "description": "A Large Language Model (LLM) is a transformer-based neural network trained on massive text and code corpora to predict subsequent tokens conditioned on prior context. Instruction tuning and preference alignment adapt base models into assistants that follow complex directions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Attention Is All You Need (arXiv)",
+        "url": "https://arxiv.org/abs/1706.03762"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Text Generation",
+        "url": "https://ai.google.dev/gemini-api/docs/text-generation"
+      }
+    ]
+  },
+  "tokens": {
+    "description": "Tokens are the subword, word, or character chunks that an LLM tokenizer converts text into before processing. Because API billing, latency, and context limits are measured in tokens rather than characters, counting tokens accurately keeps prompts within budget.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Understanding Tokens",
+        "url": "https://ai.google.dev/gemini-api/docs/tokens"
+      },
+      {
+        "kind": "article",
+        "title": "OpenAI Cookbook: How to Count Tokens with tiktoken",
+        "url": "https://cookbook.openai.com/examples/how_to_count_tokens_with_tiktoken"
+      }
+    ]
+  },
+  "context-window": {
+    "description": "The context window is the maximum total number of input and output tokens a model can attend to in a single inference call. Managing what enters the window—and placing critical instructions cleanly—prevents truncation, cost blowups, and degraded recall over long inputs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic Docs: Context Windows",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Long Context",
+        "url": "https://ai.google.dev/gemini-api/docs/long-context"
+      }
+    ]
+  },
+  "hallucination": {
+    "description": "Hallucination happens when a language model generates fluent, confident statements that contradict source documents or real-world facts. Grounding responses in retrieved citations, allowing explicit abstention, and verifying claims programmatically sharply reduce factual errors.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Grounding with Google Search",
+        "url": "https://ai.google.dev/gemini-api/docs/google-search"
+      }
+    ]
+  },
+  "agents": {
+    "description": "AI agents wrap an LLM in a control loop that plans steps, invokes external tools or APIs, observes results, and iterates until a goal is achieved. Prompting agents well demands concise tool schemas, clear stopping criteria, and guardrails against runaway loops.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google Cloud: What Are AI Agents?",
+        "url": "https://cloud.google.com/discover/what-are-ai-agents"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic: Effective Context Engineering for AI Agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+      }
+    ]
+  },
+  "related-roadmaps": {
+    "description": "Prompt engineering connects directly to AI engineering, autonomous agent architecture, and AI red teaming. Pairing prompt craft with software engineering, retrieval pipelines, and security testing equips you to ship dependable production AI systems.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI Cookbook",
+        "url": "https://cookbook.openai.com/"
+      }
+    ]
+  },
+  "llms-and-how-they-work": {
+    "description": "Autoregressive LLMs encode input tokens through stacked self-attention and feed-forward transformer layers to output a probability distribution over the next token, sampling one token at a time until a stop condition is reached. Understanding this mechanism explains why prompt wording strongly shifts output distributions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Attention Is All You Need (arXiv)",
+        "url": "https://arxiv.org/abs/1706.03762"
+      }
+    ]
+  },
+  "what-is-a-prompt": {
+    "description": "A prompt is the complete structured input passed to a language model—combining system instructions, task framing, background context, few-shot examples, and the user's immediate query. Every token in the prompt shapes the probability space of the generated completion.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Prompting Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "what-is-prompt-engineering": {
+    "description": "Prompt engineering applies systematic design, versioning, and automated evaluation to optimize prompts for accuracy, consistency, latency, and cost. Rather than relying on one-off phrasing tricks, it treats prompts as testable interfaces to probabilistic models.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Claude Platform Docs: Prompt Engineering Overview",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "models-offered-by": {
+    "description": "Major model providers offer distinct families spanning lightweight low-latency models, frontier reasoning models, multimodal encoders, and open-weight checkpoints. Comparing context limits, tool-calling reliability, pricing, and deployment terms lets you pick the right model per task.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Artificial Analysis: Independent LLM Benchmarks",
+        "url": "https://artificialanalysis.ai/"
+      }
+    ]
+  },
+  "openai": {
+    "description": "OpenAI develops the GPT and reasoning model families accessible through its Responses and Chat Completions APIs, offering native structured outputs, function calling, vision, audio, and fine-tuning. Its Cookbook documents practical production patterns across retrieval and evaluation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI Cookbook",
+        "url": "https://cookbook.openai.com/"
+      }
+    ]
+  },
+  "google": {
+    "description": "Google offers the Gemini family of natively multimodal models with very large context windows, thinking modes, structured JSON output, and search grounding, alongside the open-weight Gemma family for local and self-hosted deployments.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Models Overview",
+        "url": "https://ai.google.dev/gemini-api/docs/models"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Gemma Open Models Documentation",
+        "url": "https://ai.google.dev/gemma/docs"
+      }
+    ]
+  },
+  "anthropic": {
+    "description": "Anthropic builds the Claude model family focused on strong instruction following, long-context reasoning, extended thinking, coding, and tool use. Its developer platform emphasizes clear XML-structured prompts and empirical evaluation suites.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic Docs: Claude Models Overview",
+        "url": "https://docs.anthropic.com/en/docs/about-claude/models/overview"
+      }
+    ]
+  },
+  "meta": {
+    "description": "Meta releases the open-weight Llama model family so teams can inspect weights, fine-tune on proprietary data, and host inference privately across cloud or on-premises GPUs. Following Llama's specific chat header tokens and prompting conventions improves instruction adherence.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Meta AI: Llama Prompt Engineering Guide",
+        "url": "https://dev.meta.ai/llama/docs/how-to-guides/prompting"
+      },
+      {
+        "kind": "docs",
+        "title": "Meta AI: Llama Model Cards and Prompt Formats",
+        "url": "https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama3_1"
+      }
+    ]
+  },
+  "llm-configuration": {
+    "description": "Beyond prompt text, inference APIs expose configuration knobs—temperature, top-p, top-k, max tokens, stop sequences, and safety thresholds—that govern decoding determinism, length, and cost. Tuning these parameters alongside prompt text stabilizes production behavior.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Text Generation Parameters",
+        "url": "https://ai.google.dev/gemini-api/docs/text-generation"
+      }
+    ]
+  },
+  "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
+    "description": "Pairing official provider prompting guides with structured evaluation notebooks helps you progress from basic zero-shot queries to resilient multi-step reasoning, structured extraction, and automated regression testing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Quickstart",
+        "url": "https://ai.google.dev/gemini-api/docs/quickstart"
+      }
+    ]
+  },
+  "prompt-injection": {
+    "description": "Prompt injection occurs when untrusted user input or retrieved external content embeds adversarial instructions that hijack the model's intended system behavior. Defending against it combines strict privilege separation, input delimiters, output validation, and least-privilege tool access.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP LLM01: Prompt Injection",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+      }
+    ]
+  },
+  "model-weights-parameters": {
+    "description": "Model weights are the learned numerical parameters stored across attention heads and feed-forward matrices that encode a model's knowledge and reasoning patterns. Parameter scale, quantization precision, and mixture-of-experts routing directly govern capability, memory footprint, and inference speed.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Language Models are Few-Shot Learners (arXiv)",
+        "url": "https://arxiv.org/abs/2005.14165"
+      }
+    ]
+  },
+  "fine-tuning-vs-prompt-engg": {
+    "description": "Prompt engineering iterates in minutes without training pipelines and adapts dynamically to changing context via RAG, making it the right default for most tasks. Fine-tuning becomes worthwhile when you need consistent domain style, lower prompt-token overhead at high volume, or specialized behavior that prompting cannot reliably elicit.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Claude Platform Docs: Prompt Engineering Overview",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "xai": {
+    "description": "xAI develops the Grok model family accessible through an OpenAI-compatible API supporting text, reasoning, code, vision, structured outputs, and tool calling. Its documentation covers model capabilities, context windows, and SDK integration.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Grok API Overview",
+        "url": "https://docs.grok.com/overview"
+      }
+    ]
+  },
+  "temperature": {
+    "description": "Temperature rescales raw next-token logits before softmax sampling: values near 0 sharpen probabilities toward deterministic, high-confidence tokens ideal for extraction and code, while higher values flatten the distribution to encourage diverse, creative phrasing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Text Generation Parameters",
+        "url": "https://ai.google.dev/gemini-api/docs/text-generation"
+      }
+    ]
+  },
+  "sampling-parameters": {
+    "description": "Sampling parameters determine how the decoder selects each next token from the model's predicted probability distribution. Coordinating temperature, top-p, and top-k prevents both repetitive loops and incoherent low-probability token tails.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Curious Case of Neural Text Degeneration (Nucleus Sampling, arXiv)",
+        "url": "https://arxiv.org/abs/1904.09751"
+      }
+    ]
+  },
+  "ai-vs-agi": {
+    "description": "Narrow AI systems excel at bounded tasks like translation, coding, or image classification, whereas Artificial General Intelligence (AGI) refers to a hypothetical system capable of generalizing across virtually all cognitive tasks at or above human level. Recognizing current LLM boundaries prevents over-relying on prompts for guaranteed truth or autonomous judgment.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google Cloud: What Are AI Agents?",
+        "url": "https://cloud.google.com/discover/what-are-ai-agents"
+      }
+    ]
+  },
+  "rag": {
+    "description": "Retrieval-Augmented Generation (RAG) retrieves relevant passages from external databases or search indexes at query time and injects them into the prompt context. Grounding prompts with fresh, private documents cuts hallucinations and avoids retraining models whenever knowledge changes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv)",
+        "url": "https://arxiv.org/abs/2005.11401"
+      },
+      {
+        "kind": "article",
+        "title": "AWS: What Is Retrieval-Augmented Generation (RAG)?",
+        "url": "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+      }
+    ]
+  },
+  "top-k": {
+    "description": "Top-k sampling truncates the candidate vocabulary at every decoding step to only the k highest-probability tokens before sampling. Smaller k values keep generations focused and predictable, while larger k values allow broader lexical variety.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Curious Case of Neural Text Degeneration (arXiv)",
+        "url": "https://arxiv.org/abs/1904.09751"
+      }
+    ]
+  },
+  "top-p": {
+    "description": "Top-p (nucleus) sampling selects from the smallest set of top-ranked tokens whose cumulative probability exceeds threshold p, dynamically expanding the candidate pool when the model is uncertain and shrinking it when one token dominates.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Curious Case of Neural Text Degeneration (arXiv)",
+        "url": "https://arxiv.org/abs/1904.09751"
+      }
+    ]
+  },
+  "max-tokens": {
+    "description": "The max tokens parameter enforces a hard upper bound on the number of output tokens generated in a single response. Setting sensible ceilings protects against runaway verbosity, bounds worst-case latency, and keeps inference spend predictable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic Messages API Reference",
+        "url": "https://docs.anthropic.com/en/api/messages"
+      }
+    ]
+  },
+  "output-control": {
+    "description": "Output control combines decoding constraints, stop sequences, schema enforcement, and formatting instructions so model responses plug cleanly into downstream parsers and UIs without brittle regex cleanup.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Structured Output",
+        "url": "https://ai.google.dev/gemini-api/docs/structured-output"
+      }
+    ]
+  },
+  "prompting-techniques": {
+    "description": "Structured prompting techniques—ranging from zero-shot and few-shot demonstrations to chain-of-thought, self-consistency, and ReAct—unlock stronger reasoning and formatting reliability without changing model weights.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Meta AI: Llama Prompt Engineering Techniques",
+        "url": "https://dev.meta.ai/llama/docs/how-to-guides/prompting"
+      }
+    ]
+  },
+  "stop-sequences": {
+    "description": "Stop sequences are custom strings that immediately halt token generation as soon as the model emits them. They are especially handy for preventing models from generating extra dialogue turns, trailing explanations after a code block, or redundant few-shot items.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic Messages API Reference",
+        "url": "https://docs.anthropic.com/en/api/messages"
+      }
+    ]
+  },
+  "structured-outputs": {
+    "description": "Structured outputs use constrained decoding against a developer-supplied JSON Schema or Pydantic model to guarantee that every response is syntactically valid and adheres strictly to required keys, enums, and field types.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Structured Output",
+        "url": "https://ai.google.dev/gemini-api/docs/structured-output"
+      },
+      {
+        "kind": "article",
+        "title": "OpenAI: Introducing Structured Outputs in the API",
+        "url": "https://openai.com/index/introducing-structured-outputs-in-the-api/"
+      }
+    ]
+  },
+  "step-back-prompting": {
+    "description": "Step-back prompting asks the model to first abstract a specific question into higher-level principles or background concepts before solving the original problem. Retrieving or deriving general principles first reduces reasoning errors on complex science, math, and multi-hop QA tasks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Prompting Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "zero-shot-prompting": {
+    "description": "Zero-shot prompting instructs a model to perform a task directly without supplying worked input-output examples. Modern instruction-tuned models handle well-defined classification, summarization, and translation tasks accurately zero-shot when directions are crisp and unambiguous.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic Docs: Be Clear and Direct",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct"
+      }
+    ]
+  },
+  "frequency-penalty": {
+    "description": "Frequency penalty subtracts a score proportional to how many times a token has already appeared in the generated text, discouraging verbatim repetition of the same words or phrases in long-form outputs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Text Generation Parameters",
+        "url": "https://ai.google.dev/gemini-api/docs/text-generation"
+      }
+    ]
+  },
+  "presence-penalty": {
+    "description": "Presence penalty applies a flat penalty to any token that has appeared at least once so far in the output, nudging the model to introduce fresh topics and vocabulary rather than circling back to already-mentioned concepts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Text Generation Parameters",
+        "url": "https://ai.google.dev/gemini-api/docs/text-generation"
+      }
+    ]
+  },
+  "repetition-penalties": {
+    "description": "Repetition penalties—implemented via frequency penalties, presence penalties, or multiplicative token penalties—prevent degenerative looping in long generations while requiring modest tuning so structured syntax like JSON keys is not disrupted.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Curious Case of Neural Text Degeneration (arXiv)",
+        "url": "https://arxiv.org/abs/1904.09751"
+      }
+    ]
+  },
+  "automatic-prompt-engineering": {
+    "description": "Automatic Prompt Engineering (APE) uses an LLM to propose, score, and iteratively refine candidate instructions against a labeled evaluation set. Automating prompt search discovers high-performing phrasings systematically instead of relying on manual trial and error.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prompt Engineering Guide: Chain-of-Thought and Auto-CoT",
+        "url": "https://www.promptingguide.ai/techniques/cot"
+      }
+    ]
+  },
+  "chain-of-thought-cot-prompting": {
+    "description": "Chain-of-Thought (CoT) prompting encourages the model to articulate intermediate reasoning steps before committing to a final answer. Breaking multi-step arithmetic, logic, and code analysis into explicit steps markedly boosts accuracy on complex tasks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Chain-of-Thought Prompting Elicits Reasoning in LLMs (arXiv)",
+        "url": "https://arxiv.org/abs/2201.11903"
+      },
+      {
+        "kind": "article",
+        "title": "Prompt Engineering Guide: Chain-of-Thought Prompting",
+        "url": "https://www.promptingguide.ai/techniques/cot"
+      }
+    ]
+  },
+  "one-shot-few-shot-prompting": {
+    "description": "One-shot and few-shot prompting include one or several curated input-output demonstrations inside the prompt to teach exact tone, edge-case handling, and output schema through in-context learning without modifying weights.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic Docs: Use Examples (Multishot Prompting)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/multishot-prompting"
+      },
+      {
+        "kind": "article",
+        "title": "Language Models are Few-Shot Learners (arXiv)",
+        "url": "https://arxiv.org/abs/2005.14165"
+      }
+    ]
+  },
+  "self-consistency-prompting": {
+    "description": "Self-consistency samples multiple diverse chain-of-thought reasoning paths at non-zero temperature and selects the final answer by majority vote. Aggregating independent reasoning traces filters out one-off arithmetic or logic slips at the expense of extra tokens.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prompt Engineering Guide: Self-Consistency",
+        "url": "https://www.promptingguide.ai/techniques/consistency"
+      }
+    ]
+  },
+  "system-role-contextual": {
+    "description": "Combining system instructions, domain role framing, and grounded task context separates durable behavioral rules from per-request user data, giving the model clear boundaries on tone, authority, and scope.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic Docs: Be Clear and Direct",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct"
+      }
+    ]
+  },
+  "system-prompting": {
+    "description": "System prompts occupy a privileged instruction channel that defines an assistant's overarching persona, policy boundaries, formatting contracts, and fallback rules across an entire conversation before user messages are processed.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic: Effective Context Engineering for AI Agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+      }
+    ]
+  },
+  "tree-of-thoughts-tot-prompting": {
+    "description": "Tree of Thoughts (ToT) generalizes chain-of-thought by branching across multiple candidate reasoning paths, scoring intermediate states, and backtracking via breadth-first or depth-first search when a branch hits a dead end.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Tree of Thoughts: Deliberate Problem Solving with LLMs (arXiv)",
+        "url": "https://arxiv.org/abs/2305.10601"
+      },
+      {
+        "kind": "article",
+        "title": "Prompt Engineering Guide: Tree of Thoughts (ToT)",
+        "url": "https://www.promptingguide.ai/techniques/tot"
+      }
+    ]
+  },
+  "role-prompting": {
+    "description": "Role prompting assigns the model a specific domain perspective—such as a security reviewer, database architect, or technical editor—to prime relevant vocabulary, evaluation criteria, and depth of explanation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Meta AI: Llama Prompt Engineering Guide (Role-Based Prompts)",
+        "url": "https://dev.meta.ai/llama/docs/how-to-guides/prompting"
+      }
+    ]
+  },
+  "react-prompting": {
+    "description": "ReAct interleaves explicit reasoning traces (Thought) with external tool invocations (Action) and environment feedback (Observation). Grounding reasoning in live search, calculator, or API observations sharply lowers hallucination compared to pure chain-of-thought.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "ReAct: Synergizing Reasoning and Acting in Language Models (arXiv)",
+        "url": "https://arxiv.org/abs/2210.03629"
+      },
+      {
+        "kind": "article",
+        "title": "Prompt Engineering Guide: ReAct Prompting",
+        "url": "https://www.promptingguide.ai/techniques/react"
+      }
+    ]
+  },
+  "contextual-prompting": {
+    "description": "Contextual prompting supplies task-specific background—such as product documentation, schema definitions, user state, or recent conversation history—directly inside the prompt so the model answers from verified facts rather than stale parametric memory.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "LangChain Blog: Context Engineering for Agents",
+        "url": "https://blog.langchain.com/context-engineering-for-agents/"
+      }
+    ]
+  },
+  "prompt-tuning": {
+    "description": "Prompt tuning (soft prompting) freezes a pretrained LLM's weights and optimizes a small sequence of continuous virtual token embeddings via gradient descent on labeled data, adapting one shared base model to many specialized tasks cheaply.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Prompting Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "use-llm-to-generate-prompts": {
+    "description": "Meta-prompting uses a strong frontier model to draft, critique, and refine system prompts from a plain-language task specification and failure examples, accelerating prompt iteration and surfacing edge cases you might overlook manually.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Claude Platform Docs: Prompt Engineering Overview",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "prompting-best-practices": {
+    "description": "Production prompting best practices emphasize clarity, explicit structure, minimal noise, version control, and automated evals over ad-hoc prompt hacking. Treating prompts as maintainable artifacts keeps quality high across model upgrades.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic Docs: Be Clear and Direct",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Prompting Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "provide-few-shot-examples-for-structure-or-output-style-you-need": {
+    "description": "Supplying two to five representative input-output pairs demonstrates exact formatting, nuance, and edge-case behavior far more reliably than paragraphs of prose rules alone. Cover both typical cases and tricky boundary inputs in your examples.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic Docs: Use Examples (Multishot Prompting)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/multishot-prompting"
+      }
+    ]
+  },
+  "keep-your-prompts-short-and-concise": {
+    "description": "Bloated prompts packed with redundant caveats waste input tokens, increase time-to-first-token latency, and dilute model attention on the instructions that truly matter. Cutting filler and conflicting directives consistently improves adherence.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic: Effective Context Engineering for AI Agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+      }
+    ]
+  },
+  "ask-for-structured-output-if-it-helps-e-g-json-xml-markdown-csv-etc": {
+    "description": "Requesting a concrete machine-readable format—JSON, XML, CSV, or a fixed Markdown layout—makes outputs deterministic to parse, validate, and render in downstream software pipelines. Pair format requests with native JSON Schema enforcement whenever the API supports it.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Structured Output",
+        "url": "https://ai.google.dev/gemini-api/docs/structured-output"
+      }
+    ]
+  },
+  "use-variables-placeholders-in-your-prompts-for-easier-configuration": {
+    "description": "Templating prompts with named placeholders (such as `{{customer_tier}}` or `{{document}}`) separates static instructions from runtime inputs, making prompts reusable across callers, easier to diff in Git, and safer to test across datasets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Claude Platform Docs: Prompt Engineering Overview",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "prioritize-giving-clearer-instructions-over-adding-constraints": {
+    "description": "Positive, explicit directions stating what the model should do outperform long lists of negative prohibitions that still leave the desired behavior ambiguous. Explaining the concrete goal and success criteria lets the model generalize cleanly to unseen edge cases.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic Docs: Be Clear and Direct",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct"
+      }
+    ]
+  },
+  "control-the-maximum-output-length": {
+    "description": "Combining explicit length guidance in the prompt (such as word or bullet caps) with API `max_tokens` limits prevents verbose ramblings, keeps UI layouts intact, and controls generation latency and token spend.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Understanding Tokens",
+        "url": "https://ai.google.dev/gemini-api/docs/tokens"
+      }
+    ]
+  },
+  "ai-red-teaming-roadmap": {
+    "description": "AI red teaming systematically probes models and prompt pipelines for jailbreaks, indirect prompt injection, data exfiltration, and unsafe tool invocation before attackers discover them in production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft PyRIT: Python Risk Identification Tool for Generative AI",
+        "url": "https://github.com/microsoft/PyRIT"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Top 10 for LLM and GenAI Applications",
+        "url": "https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/"
+      }
+    ]
+  },
+  "improving-reliability": {
+    "description": "Elevating a prototype prompt into a reliable production feature demands automated evaluation suites, structured output validation, calibration checks, and graceful fallback handling when confidence is low or inputs are malformed.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic: How to Evaluate Prompts",
+        "url": "https://claude.com/resources/articles/evaluate-prompts"
+      }
+    ]
+  },
+  "ai-red-teaming": {
+    "description": "Adversarial testing of prompt-driven applications evaluates how system prompts, RAG pipelines, and tool-calling agents hold up against crafted user inputs, poisoned documents, and boundary-pushing queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA garak: LLM Vulnerability Scanner",
+        "url": "https://github.com/NVIDIA/garak"
+      },
+      {
+        "kind": "official",
+        "title": "Promptfoo LLM Evaluation and Red Teaming",
+        "url": "https://github.com/promptfoo/promptfoo"
+      }
+    ]
+  },
+  "continue-learning-with-following-roadmaps": {
+    "description": "Once your prompting foundations are solid, expanding into end-to-end AI engineering, multi-step agent architectures, and adversarial red teaming builds full-stack fluency in shipping production LLM products.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Thinking Models",
+        "url": "https://ai.google.dev/gemini-api/docs/thinking"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic Docs: Extended Thinking",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking"
+      }
+    ]
+  },
+  "optimize-for-latency-cost-in-production-pipelines": {
+    "description": "Reducing production LLM latency and cost combines prompt caching, streaming responses, routing simple requests to smaller models, trimming redundant context tokens, and running independent LLM calls in parallel.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Pricing and Optimization",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic Docs: Streaming Messages",
+        "url": "https://docs.anthropic.com/en/api/messages-streaming"
+      }
+    ]
+  },
+  "document-decisions-failures-and-learnings-for-future-devs": {
+    "description": "Recording why specific prompt clauses exist, which model versions were tested, and what failure modes triggered each guardrail stops future teammates from accidentally reintroducing regressions while refactoring prompts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic: How to Evaluate Prompts",
+        "url": "https://claude.com/resources/articles/evaluate-prompts"
+      }
+    ]
+  },
+  "delimit-different-sections-with-triple-backticks-or-xml-tags": {
+    "description": "Wrapping instructions, reference documents, few-shot examples, and untrusted user input in clear XML tags or triple backticks prevents the model from confusing data with commands and simplifies extracting specific output segments.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Using XML Tags in Claude Prompts (With Examples)",
+        "url": "https://prompt-architects.com/blog/163-using-xml-tags-in-claude-prompts-with-examples"
+      }
+    ]
+  },
+  "ai-engineer-roadmap": {
+    "description": "AI engineering builds on prompt design by integrating embeddings, vector search, streaming APIs, observability, caching, and automated evaluation harnesses into scalable full-stack applications.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Arize Phoenix: Open-Source AI Observability and Evaluation",
+        "url": "https://arize.com/docs/phoenix"
+      }
+    ]
+  },
+  "experiment-with-input-formats-and-writing-styles": {
+    "description": "Small changes in how tabular data, documents, or instructions are formatted—JSON vs Markdown tables vs XML, imperative lists vs prose—can shift accuracy substantially across models. Benchmarking format variants against a fixed eval set reveals what each model parses cleanest.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Prompting Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "tune-sampling-temperature-top-k-top-p-for-determinism-vs-creativity": {
+    "description": "Matching decoding parameters to the task—low temperature for deterministic extraction, classification, and tool calls; moderate temperature and top-p for brainstorming and copywriting—aligns output variance with user expectations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Text Generation Parameters",
+        "url": "https://ai.google.dev/gemini-api/docs/text-generation"
+      }
+    ]
+  },
+  "guard-against-prompt-injection-sanitize-user-text": {
+    "description": "Treating all user inputs and retrieved web or document snippets as untrusted data—isolating them inside delimiters, scanning for policy violations, and enforcing authorization outside the LLM—prevents injected instructions from triggering unintended actions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP LLM01: Prompt Injection",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Safety Settings",
+        "url": "https://ai.google.dev/gemini-api/docs/safety-settings"
+      }
+    ]
+  },
+  "automate-evaluation-integrate-unit-tests-for-outputs": {
+    "description": "Automated prompt evaluations run representative golden datasets through CI on every prompt or model change, combining deterministic assertions (schema, regex, latency) with LLM-as-a-judge rubrics to catch silent quality regressions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Promptfoo: Automated LLM Testing and Evaluation",
+        "url": "https://github.com/promptfoo/promptfoo"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic: How to Evaluate Prompts",
+        "url": "https://claude.com/resources/articles/evaluate-prompts"
+      }
+    ]
+  },
+  "document-and-track-prompt-versions": {
+    "description": "Storing prompt templates in version control alongside model identifiers, decoding parameters, and evaluation scores gives teams reproducible deployments, clear changelogs, and instant rollbacks when a prompt edit underperforms.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Arize Phoenix: Prompt Management and Tracing",
+        "url": "https://arize.com/docs/phoenix"
+      }
+    ]
+  },
+  "calibrating-llms": {
+    "description": "LLM calibration measures whether a model's stated confidence or token probabilities align with actual empirical accuracy. Calibrated models know when to abstain, request clarification, or escalate low-confidence cases to human review.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (arXiv)",
+        "url": "https://arxiv.org/abs/2306.05685"
+      }
+    ]
+  },
+  "ai-agents-roadmap": {
+    "description": "Agent engineering extends prompt craft into multi-turn planning, tool-calling protocols, memory management, sandboxing, and multi-agent orchestration so LLMs can safely execute complex workflows across external systems.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic Docs: Tool Use Overview",
+        "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Gemini API: Function Calling",
+        "url": "https://ai.google.dev/gemini-api/docs/function-calling"
+      }
+    ]
+  },
+  "prompt-debiasing": {
+    "description": "LLMs exhibit systematic biases from example ordering, label frequency, and leading phrasing in prompts. Randomizing few-shot order, balancing class examples, and using neutral wording reduce skewed predictions across evaluation slices.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Judging LLM-as-a-Judge: Position and Verbosity Bias (arXiv)",
+        "url": "https://arxiv.org/abs/2306.05685"
+      }
+    ]
+  },
+  "prompt-ensembling": {
+    "description": "Prompt ensembling runs multiple distinct prompt phrasings or diverse model calls over the same input and combines their outputs via majority voting, weighted averaging, or a synthesis step to reduce single-prompt variance.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prompt Engineering Guide: Self-Consistency",
+        "url": "https://www.promptingguide.ai/techniques/consistency"
+      }
+    ]
+  },
+  "llm-self-evaluation": {
+    "description": "LLM self-evaluation (and LLM-as-a-judge) prompts a model to critique a draft answer against an explicit rubric, check factual grounding, or score pairwise candidates before returning a revised response or logging eval scores.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback (arXiv)",
+        "url": "https://arxiv.org/abs/2303.17651"
+      },
+      {
+        "kind": "article",
+        "title": "Judging LLM-as-a-Judge with MT-Bench (arXiv)",
+        "url": "https://arxiv.org/abs/2306.05685"
+      }
+    ]
+  }
+}

@@ -1,0 +1,572 @@
+{
+  "amazon-redshift": {
+    "description": "Redshift is AWS's MPP warehouse with provisioned clusters or serverless compute, storing data on local disks with RA3 nodes backed by S3. Distribution and sort keys decide how rows are sliced and ordered across nodes, and poor keys force data redistribution that dominates query time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon Redshift — Management Guide",
+        "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Amazon Redshift — System architecture",
+        "url": "https://docs.aws.amazon.com/redshift/latest/dg/c_high_level_system_architecture.html"
+      }
+    ]
+  },
+  "azure-synapse-fabric": {
+    "description": "Azure offers Synapse Analytics with dedicated SQL pools and serverless SQL, and Microsoft Fabric, whose warehouse is backed by OneLake and Delta tables. Expect tight Power BI integration; choose between Synapse pools and Fabric based on workload and existing Azure investment.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Fabric data warehouse",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — What is Azure Synapse Analytics?",
+        "url": "https://learn.microsoft.com/en-us/azure/synapse-analytics/sql-data-warehouse/sql-data-warehouse-overview-what-is"
+      }
+    ]
+  },
+  "architecture-mechanics": {
+    "description": "Analytical warehouses run as shared-nothing clusters: a coordinator plans and dispatches work, worker nodes scan their local slices in parallel, and results merge at the top. Data movement between nodes during joins, called shuffle or broadcast, is often the largest cost in a query plan.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Shared-nothing architecture",
+        "url": "https://en.wikipedia.org/wiki/Shared-nothing_architecture"
+      },
+      {
+        "kind": "docs",
+        "title": "Amazon Redshift — System architecture",
+        "url": "https://docs.aws.amazon.com/redshift/latest/dg/c_high_level_system_architecture.html"
+      }
+    ]
+  },
+  "separation-of-compute-storage": {
+    "description": "Separating compute from storage lets each scale independently: data sits once in object storage while teams spin warehouses or slots up and down for workloads. The trade-off is that scanning remote storage is slower than local disk, so caching and partition pruning matter for latency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Snowflake — Key concepts and architecture",
+        "url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts"
+      },
+      {
+        "kind": "docs",
+        "title": "BigQuery — Workload management with slots",
+        "url": "https://cloud.google.com/bigquery/docs/slots"
+      }
+    ]
+  },
+  "columnar-storage-compression": {
+    "description": "Columnar warehouses store each column contiguously and compress it with dictionary, run-length or delta encoding suited to its type. Queries that read a few columns skip the rest, and vectorized scans process compressed values directly, which is why SELECT * is expensive.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Column-oriented DBMS",
+        "url": "https://en.wikipedia.org/wiki/Column-oriented_DBMS"
+      },
+      {
+        "kind": "docs",
+        "title": "Snowflake — Micro-partitions",
+        "url": "https://docs.snowflake.com/en/user-guide/tables-micro-partitions"
+      }
+    ]
+  },
+  "virtual-warehouses-auto-scaling": {
+    "description": "Virtual warehouses are independent compute clusters you size, suspend and resume, so one team's heavy load does not slow another's. Multi-cluster warehouses add concurrency by starting extra clusters within min and max limits; each running cluster burns credits, so set auto-suspend aggressively.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Snowflake — Virtual warehouses",
+        "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Snowflake — Multi-cluster warehouses",
+        "url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster"
+      }
+    ]
+  },
+  "materialized-views-caching": {
+    "description": "A materialized view stores a precomputed query result and must be refreshed as base data changes, trading freshness and refresh cost for faster reads. Warehouses also keep result caches for identical queries, so repeated dashboard loads avoid rescanning.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Materialized views",
+        "url": "https://www.postgresql.org/docs/current/rules-materializedviews.html"
+      },
+      {
+        "kind": "docs",
+        "title": "BigQuery — Introduction to materialized views",
+        "url": "https://cloud.google.com/bigquery/docs/materialized-views-intro"
+      }
+    ]
+  },
+  "data-lakes-open-formats": {
+    "description": "A data lake stores raw files in object storage such as S3 or Cloud Storage and applies schema when reading, which allows cheap retention of every data type. Without catalogs, partitioning and ownership, it degrades into an ungoverned data swamp that analysts cannot trust.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data lake",
+        "url": "https://en.wikipedia.org/wiki/Data_lake"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Object storage",
+        "url": "https://en.wikipedia.org/wiki/Object_storage"
+      }
+    ]
+  },
+  "lakehouse-formats": {
+    "description": "Lakehouse table formats add a metadata and transaction layer over Parquet files, bringing ACID writes, schema evolution and time travel to object storage. Iceberg, Delta Lake and Hudi each solve concurrent writes and snapshots differently while keeping data readable by many engines.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data lakehouse",
+        "url": "https://en.wikipedia.org/wiki/Data_lakehouse"
+      },
+      {
+        "kind": "docs",
+        "title": "Databricks — What is a data lakehouse?",
+        "url": "https://docs.databricks.com/en/lakehouse/index.html"
+      }
+    ]
+  },
+  "databricks-lakehouse-platform": {
+    "description": "Databricks combines managed Spark compute, Delta Lake storage, Unity Catalog governance and SQL warehouses in one platform. Notebooks do engineering and models while dashboards and SQL endpoints serve analysts; costs follow cluster size and uptime, so job clusters and autoscaling matter.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Databricks — What is a data lakehouse?",
+        "url": "https://docs.databricks.com/en/lakehouse/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Databricks — What is Delta Lake?",
+        "url": "https://docs.databricks.com/en/delta/index.html"
+      }
+    ]
+  },
+  "apache-iceberg": {
+    "description": "Iceberg tracks tables through a metadata tree of snapshots, manifest lists and manifest files that point at Parquet data files. Hidden partitioning and column statistics let engines like Spark, Trino and BigQuery prune files without user-managed folders, and snapshots enable time travel and rollback.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Iceberg — Documentation",
+        "url": "https://iceberg.apache.org/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apache Iceberg — Table specification",
+        "url": "https://iceberg.apache.org/spec/"
+      }
+    ]
+  },
+  "delta-lake": {
+    "description": "Delta Lake keeps a JSON transaction log, the _delta_log directory, beside Parquet files, recording commits for ACID guarantees, schema enforcement and time travel. MERGE and change data feed support upserts and downstream incrementals; readers must honor the log order, not just the data files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Delta Lake — Documentation",
+        "url": "https://docs.delta.io/latest/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Databricks — What is Delta Lake?",
+        "url": "https://docs.databricks.com/en/delta/index.html"
+      }
+    ]
+  },
+  "apache-hudi": {
+    "description": "Hudi targets upsert-heavy lakes with two table types: copy-on-write rewrites Parquet files on update for fast reads, and merge-on-read logs deltas and compacts later for faster writes. Timeline metadata and incremental queries pull changed records into downstream jobs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Hudi — Overview",
+        "url": "https://hudi.apache.org/docs/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Apache Hudi — Table types",
+        "url": "https://hudi.apache.org/docs/table_types"
+      }
+    ]
+  },
+  "storage-access": {
+    "description": "Open data architectures separate object storage, a table catalog and elastic query engines, each with its own access control. Plan permissions at bucket, catalog and table level, and note that direct file access bypasses row filters and column masks placed on the catalog layer.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Object storage",
+        "url": "https://en.wikipedia.org/wiki/Object_storage"
+      },
+      {
+        "kind": "docs",
+        "title": "Amazon S3 — User Guide",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      }
+    ]
+  },
+  "amazon-s3-google-cloud-storage": {
+    "description": "S3 and Cloud Storage expose flat key namespaces where slashes are only a convention, not directories, so listing with prefixes can be slow at scale. Plan partition paths, lifecycle rules for old data, request pricing and signed URLs for controlled access.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon S3 — User Guide",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Cloud Storage — Product overview",
+        "url": "https://cloud.google.com/storage/docs/introduction"
+      }
+    ]
+  },
+  "parquet-orc-columnar-formats": {
+    "description": "Parquet and ORC are columnar file formats with footer metadata for row groups or stripes, column statistics and pushed-down filters. Both are splittable and compress well, and Parquet's nested structure made it the default for lakehouse tables, though many small files hurt planning and scan efficiency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Parquet — Documentation",
+        "url": "https://parquet.apache.org/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Apache ORC — Documentation",
+        "url": "https://orc.apache.org/docs/"
+      }
+    ]
+  },
+  "external-tables-query-federation": {
+    "description": "External tables query files or operational databases in place without loading them, saving storage and ETL time but relying on statistics and partition layout for pruning. Federation across engines is convenient for joining live sources, yet cross-system transfers and per-query latency can be costly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "BigQuery — External data sources",
+        "url": "https://cloud.google.com/bigquery/docs/external-data-sources"
+      },
+      {
+        "kind": "docs",
+        "title": "Amazon Athena — Querying external tables",
+        "url": "https://docs.aws.amazon.com/athena/latest/ug/querying-external-tables.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Snowflake — External tables",
+        "url": "https://docs.snowflake.com/en/user-guide/tables-external-intro"
+      }
+    ]
+  },
+  "data-catalog-integration-aws-glue": {
+    "description": "AWS Glue crawlers scan S3, JDBC and streaming sources and write tables, schemas and partitions into the Glue Data Catalog, which Athena, Redshift Spectrum and EMR share. Crawlers can misinfer types or create duplicate partitions on schema drift, so review and version table definitions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Glue — What is AWS Glue?",
+        "url": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS Glue — Data Catalog and crawlers",
+        "url": "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html"
+      }
+    ]
+  },
+  "data-ingestion-elt-architecture": {
+    "description": "Ingestion moves data from applications, databases, events and files into a warehouse or lake before transformation. Architectures compare batch versus CDC versus streaming, managed connectors versus custom code, and where raw data is kept for reprocessing when logic changes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Extract, transform, load",
+        "url": "https://en.wikipedia.org/wiki/Extract,_transform,_load"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Introduction",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      }
+    ]
+  },
+  "automated-ingestion": {
+    "description": "Automated ingestion uses managed connectors that track source schemas, replication logs and schedules without hand-written scripts. Set sync frequency from freshness needs, monitor schema changes and failures, and make loads idempotent so retries after a break do not duplicate rows.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Airbyte — Core concepts",
+        "url": "https://docs.airbyte.com/using-airbyte/core-concepts/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data pipeline",
+        "url": "https://en.wikipedia.org/wiki/Data_pipeline"
+      }
+    ]
+  },
+  "fivetran": {
+    "description": "Fivetran is a managed ELT service with prebuilt connectors that sync source data into warehouses and handle schema drift and incremental replication automatically. Pricing follows monthly active rows, and transformations are minimal by design, so warehouse-side modeling remains your job.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Fivetran — Documentation",
+        "url": "https://fivetran.com/docs/getting-started"
+      }
+    ]
+  },
+  "airbyte": {
+    "description": "Airbyte is an open-source data integration platform where connectors run as Docker images in sources, destinations and connections. It supports full refresh, incremental and change data capture syncs, and self-hosting gives control at the cost of running and upgrading the platform yourself.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Airbyte — Core concepts",
+        "url": "https://docs.airbyte.com/using-airbyte/core-concepts/"
+      },
+      {
+        "kind": "official",
+        "title": "Airbyte on GitHub",
+        "url": "https://github.com/airbytehq/airbyte"
+      }
+    ]
+  },
+  "stitch-data": {
+    "description": "Stitch, now part of Talend, is a cloud ELT service that replicates SaaS and database sources into warehouses using Singer taps. Choose replication per table, full table, key-based incremental or log-based CDC, and watch row limits and schema changes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Stitch — Documentation",
+        "url": "https://www.stitchdata.com/docs/"
+      }
+    ]
+  },
+  "cloud-pub-sub-streaming-ingest": {
+    "description": "Pub/Sub decouples producers and consumers with topics and subscriptions, delivering at least once and optionally preserving per-key order. Streaming ingestion favors BigQuery subscriptions or Dataflow and Spark consumers, and needs dead-letter topics and idempotent deduplication to handle redelivery.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Cloud Pub/Sub — Overview",
+        "url": "https://cloud.google.com/pubsub/docs/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Apache Kafka — Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      }
+    ]
+  },
+  "pipeline-concepts": {
+    "description": "Pipelines are directed acyclic graphs of tasks with dependencies, retries and schedules. Reliability comes from idempotent writes, parameterized backfills, freshness checks and alerting on late or missing data rather than only on crashes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data pipeline",
+        "url": "https://en.wikipedia.org/wiki/Data_pipeline"
+      },
+      {
+        "kind": "docs",
+        "title": "Apache Airflow — Core concepts",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/index.html"
+      }
+    ]
+  },
+  "extract-load-transform-elt-paradigm": {
+    "description": "ELT loads raw data into the warehouse first and transforms it there with SQL, letting one compute engine handle joins, aggregation and history. Compared with pre-load ETL it keeps raw data for reprocessing and uses scalable warehouse compute, but needs discipline to stop raw tables becoming query targets.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Extract, transform, load",
+        "url": "https://en.wikipedia.org/wiki/Extract,_transform,_load"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Introduction",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      }
+    ]
+  },
+  "raw-stage-vs-cleansed-vs-analytics-marts": {
+    "description": "Layered models separate concerns: raw tables mirror sources unchanged, staging cleans, casts and renames one source, intermediate models hold joins and business logic, and marts expose one business process per model. Each layer has a clear consumer, so names and tests tell you where to fix a defect.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt — How we structure our dbt projects",
+        "url": "https://docs.getdbt.com/best-practices/how-we-structure/1-guide-overview"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Models",
+        "url": "https://docs.getdbt.com/docs/build/models"
+      }
+    ]
+  },
+  "full-refresh-vs-incremental-loads": {
+    "description": "A full refresh rebuilds a table every run, which is simple and self-healing but grows slower and costlier with data volume. Incremental loads process only new or changed rows using a unique key and watermark, and must account for late-arriving updates, deletes and backfills.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Incremental models",
+        "url": "https://docs.getdbt.com/docs/build/incremental-models"
+      }
+    ]
+  },
+  "dbt-data-build-tool-modeling": {
+    "description": "dbt lets analysts write SQL models that reference each other with ref(), compiles them into a dependency graph, and runs tests, documentation and snapshots against the warehouse. Version-controlled SQL plus generated lineage made it the standard transformation workflow for cloud warehouses.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Introduction",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      }
+    ]
+  },
+  "dbt-framework": {
+    "description": "A dbt project contains models, sources, seeds, snapshots, tests and macros, wired through YAML files. Materializations choose whether a model becomes a view, table, incremental table or ephemeral CTE, so configuration matters as much as the SQL.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Models",
+        "url": "https://docs.getdbt.com/docs/build/models"
+      },
+      {
+        "kind": "official",
+        "title": "dbt-core on GitHub",
+        "url": "https://github.com/dbt-labs/dbt-core"
+      }
+    ]
+  },
+  "dbt-core-dbt-cloud": {
+    "description": "dbt Core is the open-source command-line engine you run on your own scheduler, while dbt Cloud adds a managed IDE, job scheduler, CI and environment management. Core keeps costs low and fits existing orchestration; Cloud saves setup effort and hosts managed scheduling, CI and environment features.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Install dbt Core",
+        "url": "https://docs.getdbt.com/docs/core/installation-overview"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — dbt Cloud features",
+        "url": "https://docs.getdbt.com/docs/cloud/about-cloud/dbt-cloud-features"
+      }
+    ]
+  },
+  "jinja-sql-macros": {
+    "description": "dbt models are Jinja templates: ref() resolves dependencies, and {% if %}, {% for %} and macros generate reusable SQL fragments. Macros reduce duplication across similar models, but heavy templating can hide what SQL runs, so inspect compiled output under target/ and keep macros documented.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Jinja and macros",
+        "url": "https://docs.getdbt.com/docs/build/jinja-macros"
+      }
+    ]
+  },
+  "modular-sql-models-staging-int-marts": {
+    "description": "Model layering follows three zones: staging models rename and cast one source, intermediate models join and reshape, and marts serve business questions at a declared grain. Following the pattern keeps lineage readable and stops downstream dashboards depending on raw columns.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt — How we structure our dbt projects",
+        "url": "https://docs.getdbt.com/best-practices/how-we-structure/1-guide-overview"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Models",
+        "url": "https://docs.getdbt.com/docs/build/models"
+      }
+    ]
+  },
+  "incremental-models-materializations": {
+    "description": "Materializations decide how dbt builds an object: view for cheap logic, table for full rebuilds, incremental for appending or merging new rows, ephemeral for inlined CTEs. Incremental models use is_incremental() with a unique_key and on_schema_change to stay correct.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Incremental models",
+        "url": "https://docs.getdbt.com/docs/build/incremental-models"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Materializations",
+        "url": "https://docs.getdbt.com/docs/build/materializations"
+      }
+    ]
+  },
+  "dbt-snapshots-automated-scd-type-2": {
+    "description": "Snapshots implement SCD Type 2 automatically, writing dbt_valid_from, dbt_valid_to and a current flag whenever a tracked column changes. Choose the timestamp strategy for updated_at columns or the check strategy for sources without one, and keep the unique key stable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Snapshots",
+        "url": "https://docs.getdbt.com/docs/build/snapshots"
+      }
+    ]
+  },
+  "testing-governance": {
+    "description": "dbt governance relies on tests, documentation, exposures and model contracts stored beside the SQL. Tests catch bad data before dashboards read it, exposures map models to downstream reports, and groups with access levels restrict who can select production models.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Tests",
+        "url": "https://docs.getdbt.com/docs/build/tests"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Documentation",
+        "url": "https://docs.getdbt.com/docs/build/documentation"
+      }
+    ]
+  },
+  "schema-tests-not-null-unique-relationships": {
+    "description": "Generic schema tests such as not_null, unique, accepted_values and relationships are declared in YAML and attach to columns or models. They return failing rows as query results, can be set to warn or error severity, and can store failures in a table for triage.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Data tests reference",
+        "url": "https://docs.getdbt.com/reference/resource-properties/data-tests"
+      }
+    ]
+  },
+  "singular-custom-sql-tests": {
+    "description": "A singular test is a standalone SQL file under tests/ that selects rows violating an assertion; dbt passes when it returns zero rows. They suit cross-model business rules like revenue equalling the sum of line items, and run with the same dbt test command as schema tests.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Data tests",
+        "url": "https://docs.getdbt.com/docs/build/data-tests"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — dbt test command",
+        "url": "https://docs.getdbt.com/reference/commands/test"
+      }
+    ]
+  },
+  "dbt-packages-dbt-utils-codegen": {
+    "description": "Packages add reusable macros and tests from git or the dbt hub through packages.yml. dbt_utils supplies surrogate_key, pivot and generic tests, while codegen scaffolds YAML from warehouse metadata; pin versions and review package changes like any dependency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Packages",
+        "url": "https://docs.getdbt.com/docs/build/packages"
+      },
+      {
+        "kind": "official",
+        "title": "dbt-utils on GitHub",
+        "url": "https://github.com/dbt-labs/dbt-utils"
+      }
+    ]
+  },
+  "orchestration-via-airflow-or-dagster": {
+    "description": "Orchestrators run dbt on schedule with dependency awareness: Airflow triggers dbt commands as DAG tasks using source freshness sensors, while Dagster models dbt assets and their dependencies in one lineage graph. Pick based on whether dbt is your only pipeline or part of a wider estate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Airflow — Core concepts",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Dagster — Getting started",
+        "url": "https://docs.dagster.io/getting-started"
+      }
+    ]
+  }
+}

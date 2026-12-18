@@ -1,0 +1,1757 @@
+{
+  "introduction-setup": {
+    "description": "Getting started with Ruby begins by installing a current interpreter, choosing a version manager, and learning the interactive REPL workflow. A clean local setup lets you run scripts, switch Ruby releases per project, and inspect objects live.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Installing Ruby",
+        "url": "https://www.ruby-lang.org/en/documentation/installation/"
+      },
+      {
+        "kind": "official",
+        "title": "Ruby in Twenty Minutes",
+        "url": "https://www.ruby-lang.org/en/documentation/quickstart/"
+      }
+    ]
+  },
+  "version-managers-repl": {
+    "description": "Ruby projects often pin specific interpreter versions, making version managers indispensable for isolating binaries and gem sets across repositories. Pairing a version manager with an interactive REPL speeds up experimentation and debugging.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Documentation: Installation Managers",
+        "url": "https://www.ruby-lang.org/en/documentation/installation/#managers"
+      }
+    ]
+  },
+  "rbenv": {
+    "description": "rbenv manages multiple Ruby installations using lightweight PATH shims that resolve the active version from a local .ruby-version file or global default. Together with ruby-build, it compiles interpreters cleanly without modifying shell built-ins.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "rbenv GitHub Repository",
+        "url": "https://github.com/rbenv/rbenv"
+      },
+      {
+        "kind": "official",
+        "title": "ruby-build Plugin",
+        "url": "https://github.com/rbenv/ruby-build"
+      }
+    ]
+  },
+  "asdf": {
+    "description": "asdf is a unified runtime version manager that handles Ruby alongside Node.js, Python, and other toolchains through a single .tool-versions file. Its plugin architecture lets teams standardize interpreter versions across polyglot codebases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "asdf Version Manager Documentation",
+        "url": "https://asdf-vm.com/guide/getting-started.html"
+      },
+      {
+        "kind": "official",
+        "title": "asdf-ruby Plugin",
+        "url": "https://github.com/asdf-vm/asdf-ruby"
+      }
+    ]
+  },
+  "rvm": {
+    "description": "Ruby Version Manager (RVM) installs and switches Ruby interpreters while offering isolated gemsets to separate dependency graphs per project. It hooks into shell sessions to automatically load the interpreter specified by .ruby-version.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RVM Official Site",
+        "url": "https://rvm.io/"
+      },
+      {
+        "kind": "docs",
+        "title": "RVM Basics Guide",
+        "url": "https://rvm.io/rvm/basics"
+      }
+    ]
+  },
+  "irb-pry-repl": {
+    "description": "IRB ships with Ruby as the default interactive console with syntax highlighting, autocomplete, and debugging commands, while Pry extends REPL workflows with runtime source browsing and object-context navigation via cd and ls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby IRB Standard Library Documentation",
+        "url": "https://github.com/ruby/irb"
+      },
+      {
+        "kind": "official",
+        "title": "Pry GitHub Repository",
+        "url": "https://github.com/pry/pry"
+      }
+    ]
+  },
+  "ruby-philosophy": {
+    "description": "Created by Yukihiro Matsumoto, Ruby prioritizes human readability, expressive syntax, and low ceremony over rigid boilerplate. Its design balances functional idioms with pure object orientation so code reads close to natural intent.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "About Ruby",
+        "url": "https://www.ruby-lang.org/en/about/"
+      }
+    ]
+  },
+  "designed-for-programmer-happiness": {
+    "description": "Ruby follows the principle of optimizing for developer joy and minimizing cognitive friction rather than chasing raw machine efficiency first. Expressive method names, optional parentheses, and clean blocks reflect this ergonomic focus.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "About Ruby: The Creator's Philosophy",
+        "url": "https://www.ruby-lang.org/en/about/"
+      }
+    ]
+  },
+  "everything-is-an-object": {
+    "description": "In Ruby, integers, booleans, nil, classes, and modules are all first-class objects that respond to method calls. Even arithmetic operators like 1 + 2 are syntactic sugar for invoking the + method on an Integer instance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Object Class Reference",
+        "url": "https://docs.ruby-lang.org/en/master/Object.html"
+      },
+      {
+        "kind": "official",
+        "title": "BasicObject Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/BasicObject.html"
+      }
+    ]
+  },
+  "dynamic-interpreted": {
+    "description": "Ruby compiles source code to YARV bytecode at runtime and resolves types dynamically through duck typing rather than static declarations. This enables flexible APIs, runtime introspection, and rapid prototyping without a separate build step.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Execution Model & Syntax Overview",
+        "url": "https://docs.ruby-lang.org/en/master/syntax_rdoc.html"
+      }
+    ]
+  },
+  "pure-object-oriented-language": {
+    "description": "Unlike hybrid languages that separate primitive scalars from heap objects, Ruby models every value as an instance of a class inheriting from BasicObject. Every operation executes by sending a message to a receiver object.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Object Model & Classes",
+        "url": "https://docs.ruby-lang.org/en/master/Class.html"
+      }
+    ]
+  },
+  "variables-types": {
+    "description": "Ruby variables store references to dynamically typed objects and declare their scope directly through naming prefixes. Understanding scope sigils and core value classes prevents unintended state sharing and memory waste.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Syntax: Assignment & Variables",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/assignment_rdoc.html"
+      }
+    ]
+  },
+  "variable-scopes": {
+    "description": "Ruby distinguishes five variable scopes syntactically using prefixes and capitalization: local, instance (@), class (@@), global ($), and constants (UPPERCASE). Scope boundaries are created by class, module, and method definitions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Assignment and Variable Scope Rules",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/assignment_rdoc.html"
+      }
+    ]
+  },
+  "local-variables-name": {
+    "description": "Local variables start with a lowercase letter or underscore and live only within the enclosing method, block, class body, or top-level script. Referencing an unassigned local variable raises a NameError instead of returning nil.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Local Variables in Ruby Syntax Docs",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/assignment_rdoc.html#label-Local+Variables"
+      }
+    ]
+  },
+  "instance-variables-name": {
+    "description": "Instance variables begin with a single @ sign and hold per-object state accessible across all instance methods of that object. Reading an uninitialized instance variable evaluates to nil rather than raising an exception.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Instance Variables in Ruby Syntax Docs",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/assignment_rdoc.html#label-Instance+Variables"
+      }
+    ]
+  },
+  "class-variables-name": {
+    "description": "Class variables use a @@ prefix and share a single value across a class and all of its subclasses. Because subclasses can overwrite the parent's value unexpectedly, Rubyists often prefer class instance variables instead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Class Variables in Ruby Syntax Docs",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/assignment_rdoc.html#label-Class+Variables"
+      }
+    ]
+  },
+  "global-variables-name": {
+    "description": "Global variables start with $ and can be read or mutated from anywhere in a Ruby process. Custom globals are discouraged because they introduce hidden coupling, though built-in globals like $LOAD_PATH and $stdout serve runtime configuration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Global Variables Reference",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/assignment_rdoc.html"
+      }
+    ]
+  },
+  "constants-uppercase": {
+    "description": "Constants begin with an uppercase letter and represent fixed configuration values, classes, or modules scoped lexically within their defining namespace. Ruby allows reassigning a constant with a warning, so call freeze to protect mutable values.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Constants in Ruby Syntax Docs",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/assignment_rdoc.html#label-Constants"
+      }
+    ]
+  },
+  "core-data-types": {
+    "description": "Ruby's built-in core classes cover text (String), interned identifiers (Symbol), exact and floating numbers (Integer, Float), booleans, and NilClass. Each type ships with a rich method suite for expressive transformations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Core Literals Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/literals_rdoc.html"
+      }
+    ]
+  },
+  "symbols-symbol": {
+    "description": "Symbols are lightweight, immutable identifiers written with a leading colon like :status. Because identical symbols share a single object identity in memory, they excel as hash keys, method names, and state tags.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Symbol Class Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Symbol.html"
+      }
+    ]
+  },
+  "strings-vs-symbols-immutability-memory": {
+    "description": "Strings are mutable sequences of encoded bytes that allocate a fresh object per literal unless frozen, whereas symbols are immutable singletons compared by pointer equality. Use strings for user text and symbols for fixed internal labels.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby String Class Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/String.html"
+      },
+      {
+        "kind": "official",
+        "title": "Ruby Symbol Class Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Symbol.html"
+      }
+    ]
+  },
+  "integers-floats": {
+    "description": "Ruby Integers automatically scale to arbitrary precision without overflow, while Floats follow IEEE 754 double-precision arithmetic. For exact decimal currency calculations where binary floating-point rounding fails, use BigDecimal.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Integer Class Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Integer.html"
+      },
+      {
+        "kind": "official",
+        "title": "Ruby Float Class Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Float.html"
+      }
+    ]
+  },
+  "booleans-true-false": {
+    "description": "Ruby represents truth values with singleton instances true (TrueClass) and false (FalseClass) rather than a shared Boolean parent class. Every object except false and nil is truthy, including 0 and empty strings.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby TrueClass Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/TrueClass.html"
+      },
+      {
+        "kind": "official",
+        "title": "Ruby FalseClass Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/FalseClass.html"
+      }
+    ]
+  },
+  "nilclass-nil-is-an-object": {
+    "description": "nil is the sole instance of NilClass and denotes the absence of a value while still behaving as a full object supporting methods like nil?, to_s, and to_a. The safe navigation operator (&.) short-circuits method chains cleanly on nil.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby NilClass Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/NilClass.html"
+      }
+    ]
+  },
+  "control-flow": {
+    "description": "Control flow in Ruby treats conditionals and branches as expressions that return the value of their last evaluated statement. Combining readable branch keywords with iterator methods keeps logic flat and expressive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Control Expressions Reference",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/control_expressions_rdoc.html"
+      }
+    ]
+  },
+  "conditionals": {
+    "description": "Ruby provides if, elsif, else, unless, case/when, and the ternary operator to branch execution based on truthiness. Every conditional evaluates to a value, letting you assign results directly without temporary mutations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Control Expressions: Conditionals",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/control_expressions_rdoc.html#label-if+Expression"
+      }
+    ]
+  },
+  "if-elsif-else": {
+    "description": "The if/elsif/else construct evaluates conditions sequentially and executes the first truthy branch, returning nil when no branch matches and no else clause is supplied. Notice Ruby spells the secondary keyword elsif without an e.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby if / elsif / else Syntax",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/control_expressions_rdoc.html#label-if+Expression"
+      }
+    ]
+  },
+  "unless-statement": {
+    "description": "unless runs its body when a condition evaluates to false or nil, serving as a readable inverse of if not. Avoid pairing unless with else or complex compound negations, where a standard if branch is clearer.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby unless Expression Syntax",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/control_expressions_rdoc.html#label-unless+Expression"
+      }
+    ]
+  },
+  "ternary-operator": {
+    "description": "The ternary operator (condition ? truthy_val : falsy_val) condenses a simple two-branch conditional into a single inline expression. Reserve it for short, side-effect-free selections and avoid nesting multiple ternaries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Ternary Expression Syntax",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/control_expressions_rdoc.html#label-Ternary+if"
+      }
+    ]
+  },
+  "case-when-with-matching": {
+    "description": "Ruby's case/when expression compares the target against each branch using the case equality operator (===), which matches classes by type, ranges by inclusion, regexes by pattern, and procs by invocation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby case Expression Syntax",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/control_expressions_rdoc.html#label-case+Expression"
+      }
+    ]
+  },
+  "modifier-syntax-puts-x-if-condition": {
+    "description": "Trailing modifier syntax places if or unless after a single statement, such as return if invalid? or puts x if debug. It shines for early guard clauses at the top of methods while keeping the main body unindented.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Modifier if and unless",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/control_expressions_rdoc.html#label-Modifier+if+and+unless"
+      }
+    ]
+  },
+  "loops-iterators": {
+    "description": "While Ruby offers classic while, until, and for loops, idiomatic code favors block-based iterators like each, times, and loop do. Iterators encapsulate traversal mechanics and prevent off-by-one indexing bugs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Loop Control Expressions",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/control_expressions_rdoc.html#label-while+Loop"
+      }
+    ]
+  },
+  "while-and-until": {
+    "description": "while repeats a block as long as its condition stays truthy, whereas until repeats until the condition becomes truthy. Both also support single-line modifier forms for compact polling or queue-draining loops.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby while and until Loops",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/control_expressions_rdoc.html#label-until+Loop"
+      }
+    ]
+  },
+  "for-loop": {
+    "description": "Ruby's for item in collection syntax delegates internally to collection.each without introducing a new local variable scope. Because loop variables leak outside the loop body, Rubyists strongly prefer calling each with a block.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby for Loop Syntax",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/control_expressions_rdoc.html#label-for+Loop"
+      }
+    ]
+  },
+  "loop-do-with-break-next-redo": {
+    "description": "Kernel#loop creates an unconditional loop that exits via break (optionally returning a value) and automatically rescues StopIteration from external enumerators. Inside any loop, next skips to the next iteration and redo restarts the current one.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kernel#loop Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Kernel.html#method-i-loop"
+      },
+      {
+        "kind": "official",
+        "title": "break, next, and redo Control Expressions",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/control_expressions_rdoc.html#label-break+Statement"
+      }
+    ]
+  },
+  "times-upto-downto-iterators": {
+    "description": "Integer provides expressive numeric iterators: n.times yields 0 through n-1, a.upto(b) counts upward inclusively, and a.downto(b) counts downward. Calling them without a block returns an Enumerator for chaining.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Integer#times Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Integer.html#method-i-times"
+      },
+      {
+        "kind": "official",
+        "title": "Integer#upto Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Integer.html#method-i-upto"
+      }
+    ]
+  },
+  "arrays-hashes": {
+    "description": "Arrays and Hashes are Ruby's primary built-in collections for ordered sequences and key-value maps. Both mix in Enumerable and preserve insertion order, enabling expressive data pipelines without external libraries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Array Class Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Array.html"
+      },
+      {
+        "kind": "official",
+        "title": "Ruby Hash Class Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Hash.html"
+      }
+    ]
+  },
+  "arrays": {
+    "description": "A Ruby Array is a dynamically resizable, heterogeneous ordered list indexed by integers. Arrays support slicing, stack and queue operations, set algebra, and non-destructive or bang (!) in-place transformations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Array Class Reference",
+        "url": "https://docs.ruby-lang.org/en/master/Array.html"
+      }
+    ]
+  },
+  "zero-indexed-negative-indexing": {
+    "description": "Array positions start at index 0 from the front and -1 from the tail, making arr[-1] equivalent to arr.last. Out-of-bounds lookups with [] return nil, whereas fetch raises IndexError unless you supply a default fallback.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Array#[] Indexing Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Array.html#method-i-5B-5D"
+      }
+    ]
+  },
+  "push-pop-shift-unshift": {
+    "description": "Ruby arrays act as stacks or queues using push (or the shovel operator <<) and pop at the tail, alongside unshift (prepend) and shift at the head. Keep in mind that shifting or unshifting large arrays can incur shifting overhead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Array#push and Stack Operations",
+        "url": "https://docs.ruby-lang.org/en/master/Array.html#method-i-push"
+      }
+    ]
+  },
+  "array-slicing-flattening": {
+    "description": "Extract subarrays using range syntax (arr[1..3]) or start-length pairs (arr[1, 2]), and collapse nested arrays into a single dimension with flatten or flatten(depth). Both return new arrays unless you invoke the bang variant flatten!.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Array#flatten Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Array.html#method-i-flatten"
+      }
+    ]
+  },
+  "set-operations": {
+    "description": "Ruby arrays implement set intersection (&), union (|), and difference (-) directly as operators, deduplicating results automatically. For frequent membership checks on large collections, convert to the Set class for O(1) lookups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Array Set Operators (&, |, -)",
+        "url": "https://docs.ruby-lang.org/en/master/Array.html#method-i-26"
+      },
+      {
+        "kind": "official",
+        "title": "Ruby Set Class Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Set.html"
+      }
+    ]
+  },
+  "w-i-literal-syntax": {
+    "description": "Percent literals reduce quoting clutter when writing word lists: %w(foo bar baz) builds an array of strings and %i(foo bar baz) builds an array of symbols. Uppercase %W and %I enable string interpolation inside elements.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Percent Literals Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/literals_rdoc.html#label-Percent+Literals"
+      }
+    ]
+  },
+  "hashes": {
+    "description": "A Ruby Hash maps arbitrary object keys to values while preserving insertion order since Ruby 1.9. Hashes power keyword-style options, lookup tables, frequency counters, and JSON serialization across Ruby applications.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Hash Class Reference",
+        "url": "https://docs.ruby-lang.org/en/master/Hash.html"
+      }
+    ]
+  },
+  "key-value-pairs-symbol-keys": {
+    "description": "Hashes accept either classic hash-rocket syntax ({ 'a' => 1 }) for arbitrary keys or concise JSON-like symbol syntax ({ a: 1 }). Ruby 3.1 also added value omission ({ x:, y: }) when local variable names match symbol keys.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hash Literals in Ruby Syntax Docs",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/literals_rdoc.html#label-Hash+Literals"
+      }
+    ]
+  },
+  "hash-default-values-hash-new": {
+    "description": "Hash.new(0) sets a static default value for missing keys, while Hash.new { |h, k| h[k] = [] } computes a fresh mutable object per key. Never pass a mutable object like [] directly to Hash.new([]) or every missing key will share it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hash.new Default Values Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Hash.html#method-c-new"
+      }
+    ]
+  },
+  "transform-keys-transform-values": {
+    "description": "transform_keys and transform_values return a new hash after applying a block to every key or value, while their bang counterparts mutate the hash in place. They cleanly replace verbose each_with_object boilerplate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hash#transform_keys Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Hash.html#method-i-transform_keys"
+      },
+      {
+        "kind": "official",
+        "title": "Hash#transform_values Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Hash.html#method-i-transform_values"
+      }
+    ]
+  },
+  "merge-merge": {
+    "description": "Hash#merge combines two or more hashes into a new hash where later keys overwrite earlier ones, whereas merge! updates the receiver in place. Supplying a block (|key, old_val, new_val|) lets you define custom conflict resolution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hash#merge Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Hash.html#method-i-merge"
+      }
+    ]
+  },
+  "digging-nested-keys-dig": {
+    "description": "Hash#dig and Array#dig traverse deeply nested data structures by key or index path and return nil cleanly if any intermediate step is nil. This eliminates brittle chains of nil checks when parsing API payloads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hash#dig Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Hash.html#method-i-dig"
+      }
+    ]
+  },
+  "enumerable-module": {
+    "description": "The Enumerable mixin equips any class that implements each with dozens of traversal, filtering, mapping, grouping, and aggregation methods. Defining <=> additionally unlocks sorting and min/max comparisons.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Enumerable Module Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Enumerable.html"
+      }
+    ]
+  },
+  "core-iterators": {
+    "description": "Core Enumerable methods—each, map, select, reject, reduce, and each_with_object—form the backbone of idiomatic Ruby data processing. Chaining them replaces imperative loop state with readable functional pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Enumerable Core Traversal Methods",
+        "url": "https://docs.ruby-lang.org/en/master/Enumerable.html"
+      }
+    ]
+  },
+  "each-and-each-with-index": {
+    "description": "each yields every element to a block for side effects and returns the original collection, whereas each_with_index passes both the element and its zero-based position. Chain .with_index(1) on any enumerator for custom starting offsets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Enumerable#each_with_index Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Enumerable.html#method-i-each_with_index"
+      }
+    ]
+  },
+  "map-collect": {
+    "description": "map (aliased as collect) transforms each element using a block and returns a new array of equal length containing the block results. Use flat_map when each input element maps to a collection that should be flattened one level.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Enumerable#map Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Enumerable.html#method-i-map"
+      }
+    ]
+  },
+  "select-filter-reject": {
+    "description": "select (aliased as filter) returns a new collection holding only elements for which the block is truthy, while reject returns the complement where the block is falsy. Hash variants preserve key-value pairs as a Hash.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Enumerable#select Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Enumerable.html#method-i-select"
+      },
+      {
+        "kind": "official",
+        "title": "Enumerable#reject Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Enumerable.html#method-i-reject"
+      }
+    ]
+  },
+  "reduce-inject": {
+    "description": "reduce (aliased as inject) folds a collection into a single accumulated value by passing an accumulator and each element to a block or symbol operator like reduce(:+). Always pass an explicit initial value to handle empty inputs safely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Enumerable#inject / reduce Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Enumerable.html#method-i-inject"
+      }
+    ]
+  },
+  "each-with-object": {
+    "description": "each_with_object initializes a mutable accumulator—commonly a Hash or Array—yields each element alongside it, and automatically returns the accumulator. Unlike reduce, you do not have to return the accumulator at the end of every block iteration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Enumerable#each_with_object Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Enumerable.html#method-i-each_with_object"
+      }
+    ]
+  },
+  "search-grouping-lazy": {
+    "description": "Beyond basic mapping and filtering, Enumerable provides short-circuiting predicates, grouping, Schwartzian sorting, and lazy evaluation for large or infinite streams without allocating intermediate arrays.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Enumerator::Lazy Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Enumerator/Lazy.html"
+      }
+    ]
+  },
+  "find-detect": {
+    "description": "find (aliased as detect) returns the first element for which the block evaluates to truthy, short-circuiting traversal immediately on a match. Pass a callable as its optional first argument to customize the fallback value when nothing matches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Enumerable#find Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Enumerable.html#method-i-find"
+      }
+    ]
+  },
+  "any-all-none-one": {
+    "description": "Predicate iterators test collection invariants with short-circuit evaluation: any? checks for at least one match, all? requires every element to match, none? verifies zero matches, and one? confirms exactly one match.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Enumerable#any? Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Enumerable.html#method-i-any-3F"
+      },
+      {
+        "kind": "official",
+        "title": "Enumerable#all? Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Enumerable.html#method-i-all-3F"
+      }
+    ]
+  },
+  "group-by-partition": {
+    "description": "group_by buckets elements into a Hash keyed by the block's return value, while partition splits a collection into a two-element array of [matching, non_matching] items in a single pass.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Enumerable#group_by Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Enumerable.html#method-i-group_by"
+      },
+      {
+        "kind": "official",
+        "title": "Enumerable#partition Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Enumerable.html#method-i-partition"
+      }
+    ]
+  },
+  "sort-sort-by": {
+    "description": "sort orders elements using the spaceship operator (<=>) or a two-argument comparator block, whereas sort_by computes a sort key once per element via a Schwartzian transform for cleaner code and faster expensive key lookups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Enumerable#sort_by Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Enumerable.html#method-i-sort_by"
+      }
+    ]
+  },
+  "lazy-enumerators-enumerator-lazy": {
+    "description": "Calling .lazy on an Enumerable wraps transformations like map and select in an Enumerator::Lazy pipeline that pulls elements on demand. This lets you process massive log files or infinite ranges with constant memory until calling force or first(n).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Enumerator::Lazy Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Enumerator/Lazy.html"
+      }
+    ]
+  },
+  "blocks-yield": {
+    "description": "Blocks are anonymous chunks of code passed directly to Ruby methods for callbacks, resource scoping, and custom iteration. Because every method accepts an implicit block, Ruby APIs stay concise without wrapping closures in objects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Method Calling & Blocks Syntax",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/calling_methods_rdoc.html"
+      }
+    ]
+  },
+  "implicit-blocks": {
+    "description": "Any Ruby method can receive a trailing block without declaring a block parameter in its signature. Inside the method, you detect and execute that implicit block using block_given? and yield.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Blocks and Yield Syntax",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/methods_rdoc.html"
+      }
+    ]
+  },
+  "do-end-vs-conventions": {
+    "description": "Ruby blocks use either do...end or curly braces { ... }, which differ in operator precedence: braces bind more tightly to the rightmost argument. By convention, use braces for single-line blocks and do...end for multi-line blocks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ruby Style Guide: Blocks",
+        "url": "https://rubystyle.guide/#syntax"
+      }
+    ]
+  },
+  "yield-keyword": {
+    "description": "The yield keyword transfers control from a method directly to its attached block and evaluates to the block's final expression. Invoking yield when no block was passed raises a LocalJumpError.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby yield Control Expression",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/control_expressions_rdoc.html#label-yield+Expression"
+      }
+    ]
+  },
+  "yield-with-arguments": {
+    "description": "Passing values to yield—such as yield(item, index)—binds them to the block's pipe parameters (|item, index|). This lets methods manage setup and teardown (like opening and closing a file) while handing the resource to caller code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Passing Arguments to Blocks in Ruby",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/calling_methods_rdoc.html#label-Block+Argument"
+      }
+    ]
+  },
+  "block-given-check": {
+    "description": "Kernel#block_given? returns true if the current method invocation includes a block, enabling methods to guard yield calls or return an Enumerator when called without a block.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kernel#block_given? Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Kernel.html#method-i-block_given-3F"
+      }
+    ]
+  },
+  "block-conversions": {
+    "description": "Ruby converts between implicit blocks and first-class Proc objects using the unary & operator in both method definitions and call sites. This bridges lightweight block syntax with storable, reusable callables.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Proc Class Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Proc.html"
+      }
+    ]
+  },
+  "block-argument-parameter": {
+    "description": "Prefixing the final parameter of a method with & (def run(&block)) captures an incoming block as a Proc object that you can store, inspect, or invoke via block.call. Using yield is slightly faster when you do not need to reify the Proc.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Block Parameters in Method Definitions",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/methods_rdoc.html#label-Block+Parameter"
+      }
+    ]
+  },
+  "symbol-to-proc-shorthand-method": {
+    "description": "Writing items.map(&:upcase) invokes Symbol#to_proc via the & operator, producing a block that calls the named method on each yielded object. It works with any object implementing to_proc, including Method and Hash instances.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Symbol#to_proc Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Symbol.html#method-i-to_proc"
+      }
+    ]
+  },
+  "passing-blocks-between-methods": {
+    "description": "Forward a block from a wrapper method to an inner call by capturing &block and passing &block along, or in Ruby 3.1+ using anonymous block forwarding (def wrap(&) inner(&) end) without allocating a Proc object.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anonymous Block Forwarding in Ruby",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/methods_rdoc.html#label-Block+Parameter"
+      }
+    ]
+  },
+  "procs-vs-lambdas": {
+    "description": "Procs and lambdas are both instances of Proc that package executable blocks as objects, yet they behave differently on argument count validation and return statements. Choosing the right one prevents subtle control-flow surprises.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Proc & Lambda Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Proc.html"
+      }
+    ]
+  },
+  "callable-objects": {
+    "description": "Ruby treats Procs, lambdas, Method objects, and any custom class implementing call as callable objects. You can invoke them with .call, .(), or .[], and check whether a Proc is a lambda via .lambda?.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Proc#call Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Proc.html#method-i-call"
+      }
+    ]
+  },
+  "proc-new-proc-method": {
+    "description": "Proc.new { ... } and Kernel#proc { ... } construct standard (non-lambda) Proc objects that behave like stored blocks. Inside a method receiving an implicit block, Proc.new without a block captures that caller block.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kernel#proc Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Kernel.html#method-i-proc"
+      }
+    ]
+  },
+  "lambda-literal-syntax": {
+    "description": "Stabby lambda syntax (->(x, y) { x + y }) creates a lambda Proc concisely and supports default values, keyword arguments, and splats just like regular methods. Use do...end instead of braces for multi-line lambdas.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Lambda Literal Syntax",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/literals_rdoc.html#label-Lambda+Proc+Literals"
+      }
+    ]
+  },
+  "first-class-functions-in-ruby": {
+    "description": "Although Ruby methods are not bare values, wrapping behavior in lambdas, Procs, or Method objects gives you first-class functions that can be stored in hashes, passed as arguments, and returned from factories.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Method Class Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Method.html"
+      }
+    ]
+  },
+  "closures-lexical-scoping": {
+    "description": "Blocks, Procs, and lambdas are true closures that capture local variables from the lexical scope where they were defined, not where they are later invoked. Mutating a captured variable updates the shared binding across calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Binding Class Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Binding.html"
+      }
+    ]
+  },
+  "key-differences": {
+    "description": "Lambdas behave like anonymous methods with strict argument checking and local returns, whereas standard Procs act like detached blocks with lenient argument binding and non-local returns from their defining method.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Lambda vs Non-Lambda Semantics in Ruby",
+        "url": "https://docs.ruby-lang.org/en/master/Proc.html#class-Proc-label-Lambda+and+non-lambda+semantics"
+      }
+    ]
+  },
+  "arity-checking-strict-vs-lenient": {
+    "description": "Calling a lambda with too few or too many arguments raises an ArgumentError immediately, matching standard method calls. A non-lambda Proc silently ignores extra arguments and fills missing parameters with nil.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Proc#arity Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Proc.html#method-i-arity"
+      }
+    ]
+  },
+  "return-semantics-enclosing-method-vs-local": {
+    "description": "A return inside a lambda exits only the lambda itself and hands control back to the caller. A return inside a standard Proc attempts to return from the lexically enclosing method, raising LocalJumpError if that method already exited.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Proc Return Semantics Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Proc.html#class-Proc-label-Lambda+and+non-lambda+semantics"
+      }
+    ]
+  },
+  "method-objects-method-foo": {
+    "description": "Calling obj.method(:foo) captures a bound Method object tied to its receiver, letting you pass existing methods into map(&method(:parse)) or inspect their source_location and parameters at runtime.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Object#method Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Object.html#method-i-method"
+      }
+    ]
+  },
+  "currying-composition": {
+    "description": "Proc#curry partially applies arguments to create specialized functions, while >> and << compose two callables into a single left-to-right or right-to-left pipeline (e.g., (parse >> validate).call(input)).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Proc#curry Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Proc.html#method-i-curry"
+      },
+      {
+        "kind": "official",
+        "title": "Proc#>> Composition Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Proc.html#method-i-3E-3E"
+      }
+    ]
+  },
+  "classes-objects": {
+    "description": "Ruby classes act as blueprints and runtime objects that bundle instance state with behavior. Because classes remain open after definition, you can refine behavior, control encapsulation, and organize domain models cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Modules and Classes Syntax",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/modules_and_classes_rdoc.html"
+      }
+    ]
+  },
+  "class-primitives": {
+    "description": "Every Ruby class starts with a class Name block, an optional initialize constructor, attribute accessors, explicit receiver references via self, and method visibility controls to separate public APIs from internal helpers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Class Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Class.html"
+      }
+    ]
+  },
+  "class-definitions-initialize": {
+    "description": "Calling MyClass.new allocates an instance and automatically invokes its private initialize method with the supplied arguments. Inside initialize, assign instance variables to establish the object's valid initial state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Class#new and Object Initialization",
+        "url": "https://docs.ruby-lang.org/en/master/Class.html#method-i-new"
+      }
+    ]
+  },
+  "attr-reader-attr-writer-attr-accessor": {
+    "description": "Ruby encapsulates instance variables completely by default, so Module provides attr_reader, attr_writer, and attr_accessor class macros to generate getter and setter methods cleanly without repetitive boilerplate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Module#attr_accessor Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Module.html#method-i-attr_accessor"
+      }
+    ]
+  },
+  "self-keyword": {
+    "description": "self always points to the current default receiver: the instance inside instance methods, and the class or module object inside class bodies and class methods. Use self.attr= explicitly when calling setters so Ruby does not create a local variable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby self Keyword in Method Calls",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/calling_methods_rdoc.html#label-Receiver"
+      }
+    ]
+  },
+  "public-private-protected-visibility": {
+    "description": "Public methods form an object's external interface, private methods can only be called without an explicit receiver (or on self since Ruby 2.7), and protected methods allow explicit calls between instances of the same class hierarchy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Method Visibility in Ruby Modules and Classes",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/modules_and_classes_rdoc.html#label-Visibility"
+      }
+    ]
+  },
+  "inheritance-polymorphism": {
+    "description": "Ruby supports single class inheritance alongside duck-typed polymorphism, allowing any object that responds to the expected messages to stand in without sharing an ancestor class or formal interface.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Inheritance in Ruby Modules and Classes",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/modules_and_classes_rdoc.html#label-Inheritance"
+      }
+    ]
+  },
+  "single-inheritance-superclass": {
+    "description": "A class inherits from at most one parent via class Dog < Animal, defaulting to Object when omitted. Inspect the resulting hierarchy at runtime with MyClass.superclass and MyClass.ancestors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Class#superclass Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Class.html#method-i-superclass"
+      }
+    ]
+  },
+  "super-keyword-arguments": {
+    "description": "Inside an overridden method, bare super forwards all received arguments to the parent implementation, super() sends zero arguments, and super(a, b) passes explicit values. All three forward any attached block unless suppressed with super(&nil).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby super Keyword Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/calling_methods_rdoc.html#label-super"
+      }
+    ]
+  },
+  "class-methods-vs-instance-methods": {
+    "description": "Instance methods operate on individual objects and access @instance_vars, while class methods live on the class's singleton class (defined via def self.foo or class << self) for factories, queries, and class-level configuration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Singleton Methods in Ruby",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/modules_and_classes_rdoc.html#label-Singleton+Classes"
+      }
+    ]
+  },
+  "operator-overloading-def-other": {
+    "description": "Because most Ruby operators (+, -, ==, <=>, []) are ordinary methods, custom value classes like Money or Vector can override them cleanly. Implement coerce when supporting commutative arithmetic with built-in numbers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Method Names & Operators",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/methods_rdoc.html#label-Method+Names"
+      }
+    ]
+  },
+  "modules-mixins": {
+    "description": "Modules serve two distinct purposes in Ruby: grouping constants and classes into clean namespaces, and sharing reusable behavior across unrelated classes via mixins instead of multiple inheritance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Module Class Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Module.html"
+      }
+    ]
+  },
+  "mixins": {
+    "description": "Mixins inject a module's methods into a class's method lookup chain using include, extend, or prepend. Standard library modules like Comparable and Enumerable showcase how tiny mixins unlock rich behavior.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Comparable Mixin Example",
+        "url": "https://docs.ruby-lang.org/en/master/Comparable.html"
+      }
+    ]
+  },
+  "include-adds-to-ancestor-chain": {
+    "description": "include inserts a module into the class's ancestor chain immediately above the class itself, making its methods available as instance methods that the class can override and call via super.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Module#include Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Module.html#method-i-include"
+      }
+    ]
+  },
+  "extend-adds-to-singleton-class": {
+    "description": "extend mixes a module's methods into the receiver's singleton class. Called inside a class body, extend adds class methods; called on an individual object, it augments only that single instance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Object#extend Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Object.html#method-i-extend"
+      }
+    ]
+  },
+  "prepend-overrides-class-methods": {
+    "description": "prepend places a module before the class in the ancestor chain so the module's methods intercept calls first. Calling super from the prepended module delegates cleanly to the class's original method, ideal for decorators and instrumentation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Module#prepend Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Module.html#method-i-prepend"
+      }
+    ]
+  },
+  "composition-over-inheritance": {
+    "description": "Favoring small collaborating objects and focused mixins over deep class hierarchies keeps Ruby code decoupled and easier to test. Delegate behavior explicitly using Forwardable or dependency injection rather than inheriting unrelated state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Forwardable Delegation Library",
+        "url": "https://docs.ruby-lang.org/en/master/Forwardable.html"
+      }
+    ]
+  },
+  "namespaces-utilities": {
+    "description": "Wrapping related classes, errors, and helper functions inside a top-level module prevents constant name collisions across gems and application domains. Combined with module_function or Concern, modules double as stateless utility containers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Module Nesting and Constant Lookup",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/modules_and_classes_rdoc.html#label-Nesting"
+      }
+    ]
+  },
+  "namespacing-module-class": {
+    "description": "Nested modules isolate identifiers under qualified paths like Payments::Stripe::Client, avoiding global constant clashes. Prefer explicit nested module blocks over compact :: shorthand when relying on lexical constant resolution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Constant Lookup Rules in Ruby",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/modules_and_classes_rdoc.html#label-Constant+Lookup"
+      }
+    ]
+  },
+  "module-function": {
+    "description": "Declaring module_function makes a module's methods callable directly on the module (Math.sqrt) while keeping them private if the module is included into a class. It is the standard pattern for stateless utility libraries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Module#module_function Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Module.html#method-i-module_function"
+      }
+    ]
+  },
+  "activesupport-concern-pattern": {
+    "description": "ActiveSupport::Concern simplifies Rails mixins by automatically handling dependency ordering between nested modules and providing clean included and class_methods blocks instead of manual self.included hooks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ActiveSupport::Concern API Documentation",
+        "url": "https://api.rubyonrails.org/classes/ActiveSupport/Concern.html"
+      }
+    ]
+  },
+  "metaprogramming": {
+    "description": "Metaprogramming writes Ruby code that generates methods, inspects objects, and reshapes classes at runtime. Used judiciously, it powers expressive DSLs like RSpec and ActiveRecord without obscuring stack traces.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby ObjectSpace & Reflection Tools",
+        "url": "https://docs.ruby-lang.org/en/master/ObjectSpace.html"
+      }
+    ]
+  },
+  "dynamic-methods-dispatch": {
+    "description": "Ruby lets you invoke methods by computed names, define methods programmatically, intercept unknown calls, and resolve constants dynamically. Always pair dynamic dispatch with clear boundaries so tooling and readers can trace calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Object Reflection Methods",
+        "url": "https://docs.ruby-lang.org/en/master/Object.html"
+      }
+    ]
+  },
+  "send-and-public-send": {
+    "description": "public_send invokes a named method while respecting visibility rules, whereas send bypasses private and protected boundaries. Never pass unsanitized user input to either method to prevent arbitrary method execution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Object#public_send Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Object.html#method-i-public_send"
+      },
+      {
+        "kind": "official",
+        "title": "Object#send Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Object.html#method-i-send"
+      }
+    ]
+  },
+  "method-missing-respond-to-missing": {
+    "description": "Overriding BasicObject#method_missing intercepts calls to undefined methods, enabling dynamic proxies and builders. Always implement respond_to_missing? alongside it and call super for unhandled names so respond_to? and method() stay accurate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "BasicObject#method_missing Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/BasicObject.html#method-i-method_missing"
+      },
+      {
+        "kind": "official",
+        "title": "Object#respond_to_missing? Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Object.html#method-i-respond_to_missing-3F"
+      }
+    ]
+  },
+  "define-method-dynamically": {
+    "description": "Module#define_method creates instance methods programmatically at runtime using a block closure that can capture outer local variables. Prefer define_method over method_missing when the set of method names is known up front.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Module#define_method Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Module.html#method-i-define_method"
+      }
+    ]
+  },
+  "const-get-const-set-const-defined": {
+    "description": "Module provides const_get, const_set, and const_defined? to look up, create, and check constants dynamically by name or qualified path. Pass inherit = false to const_defined? when checking only the current namespace.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Module#const_get Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Module.html#method-i-const_get"
+      }
+    ]
+  },
+  "reflection-evaluation": {
+    "description": "Ruby exposes its runtime object model through singleton classes, ancestor chains, evaluation scopes, and bindings. Mastering these primitives demystifies how frameworks build DSLs and class macros.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Kernel Evaluation Methods",
+        "url": "https://docs.ruby-lang.org/en/master/Kernel.html"
+      }
+    ]
+  },
+  "singleton-class-eigenclass-metaclass": {
+    "description": "Every Ruby object has a hidden singleton class (eigenclass) that stores methods specific to that single instance—including class methods on Class objects. Access it via obj.singleton_class or open it with class << obj.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Object#singleton_class Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Object.html#method-i-singleton_class"
+      }
+    ]
+  },
+  "class-eval-and-instance-eval": {
+    "description": "instance_eval evaluates a block with self set to the receiver object (ideal for object-scoped DSLs), whereas class_eval (module_eval) executes in the context of a class or module so def creates instance methods.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Module#class_eval Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Module.html#method-i-class_eval"
+      },
+      {
+        "kind": "official",
+        "title": "BasicObject#instance_eval Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/BasicObject.html#method-i-instance_eval"
+      }
+    ]
+  },
+  "method-lookup-chain": {
+    "description": "When you call a method, Ruby searches the receiver's singleton class, prepended modules, the class itself, included modules in reverse order, and then each superclass up to BasicObject before falling back to method_missing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Module#ancestors Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Module.html#method-i-ancestors"
+      }
+    ]
+  },
+  "binding-eval": {
+    "description": "A Binding object encapsulates the execution context—local variables, self, and method stack—at a specific point in code, which Kernel#eval or ERB can use to evaluate expressions dynamically. Avoid eval on untrusted strings.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Binding Class Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Binding.html"
+      },
+      {
+        "kind": "official",
+        "title": "Kernel#eval Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Kernel.html#method-i-eval"
+      }
+    ]
+  },
+  "exception-handling": {
+    "description": "Ruby signals unexpected failures by raising Exception objects that unwind the call stack until a matching rescue clause catches them. Structured rescue boundaries keep error recovery targeted and prevent silent failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Exceptions Syntax Reference",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/exceptions_rdoc.html"
+      }
+    ]
+  },
+  "handling-exceptions": {
+    "description": "Handling failures reliably means catching narrow, recoverable exception classes, guaranteeing cleanup in ensure blocks, and letting unexpected bugs surface cleanly instead of swallowing every error.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Exception Handling Guide",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/exceptions_rdoc.html"
+      }
+    ]
+  },
+  "begin-rescue-ensure-else": {
+    "description": "begin...rescue catches specified errors, else runs only when no exception occurred, and ensure always runs for deterministic cleanup like closing sockets. Method and block bodies act as implicit begin blocks, saving an indentation level.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "begin / rescue / else / ensure Syntax",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/exceptions_rdoc.html"
+      }
+    ]
+  },
+  "raising-exceptions-raise-standarderror": {
+    "description": "Use raise to signal failures: raise 'message' creates a RuntimeError, raise ArgumentError, 'msg' throws a specific class, and bare raise inside a rescue block re-raises the active exception without losing its backtrace.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kernel#raise Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Kernel.html#method-i-raise"
+      }
+    ]
+  },
+  "custom-exception-classes-standarderror": {
+    "description": "Define domain-specific error hierarchies by subclassing StandardError (class PaymentDeclined < StandardError; end), optionally storing extra context attributes like HTTP status codes. Always inherit from StandardError, never Exception directly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby StandardError Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/StandardError.html"
+      }
+    ]
+  },
+  "retry-statement": {
+    "description": "Inside a rescue clause, retry jumps back to the start of the enclosing begin block to reattempt transient operations like network calls. Always bound retries with a counter and backoff delay to avoid infinite loops.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby retry Statement in Exceptions",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/exceptions_rdoc.html#label-Retrying+Execution"
+      }
+    ]
+  },
+  "exception-hierarchy": {
+    "description": "Ruby's exception tree separates fatal interpreter signals (NoMemoryError, SystemExit, Interrupt) directly under Exception from application errors under StandardError. Knowing this split ensures you never block Ctrl-C or VM shutdown.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Exception Class Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Exception.html"
+      }
+    ]
+  },
+  "standarderror-vs-exception-hierarchy": {
+    "description": "A bare rescue catches StandardError and its subclasses while deliberately letting fatal Exception subclasses like Interrupt, SignalException, and SyntaxError propagate. Writing rescue Exception is an anti-pattern that traps process termination.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Exception Hierarchy Overview",
+        "url": "https://docs.ruby-lang.org/en/master/Exception.html"
+      }
+    ]
+  },
+  "catch-and-throw-control-jump": {
+    "description": "Kernel#catch and Kernel#throw provide structured non-local jumps out of deeply nested loops using a matching symbol tag. Unlike raise/rescue, they carry no error semantics and skip building an expensive stack backtrace.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kernel#catch Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Kernel.html#method-i-catch"
+      },
+      {
+        "kind": "official",
+        "title": "Kernel#throw Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Kernel.html#method-i-throw"
+      }
+    ]
+  },
+  "exception-causality-backtrace": {
+    "description": "Every rescued exception records its call stack in backtrace and backtrace_locations, and Ruby automatically chains wrapped exceptions in exception.cause when a new error is raised inside a rescue block.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Exception#cause Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Exception.html#method-i-cause"
+      },
+      {
+        "kind": "official",
+        "title": "Exception#backtrace_locations Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Exception.html#method-i-backtrace_locations"
+      }
+    ]
+  },
+  "concurrency-modern-ruby": {
+    "description": "Modern Ruby 3+ offers multiple concurrency models tailored to different workloads: OS threads for blocking I/O, non-blocking Fibers for high-concurrency networking, and Ractors for true multi-core CPU parallelism.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Concurrency: Thread Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Thread.html"
+      }
+    ]
+  },
+  "threading-synchronization": {
+    "description": "Because threads share heap memory inside a Ruby process, coordinating access to mutable state requires synchronization primitives like Mutex, ConditionVariable, and thread-safe Queue structures to prevent race conditions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Thread Synchronization Guide",
+        "url": "https://docs.ruby-lang.org/en/master/Thread.html"
+      }
+    ]
+  },
+  "threads-thread-new": {
+    "description": "Thread.new spawns a native OS thread that executes concurrently and returns its final expression when joined via thread.value. Threads excel at overlapping database queries and HTTP calls, while abort_on_exception surfaces background crashes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Thread.new Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Thread.html#method-c-new"
+      }
+    ]
+  },
+  "global-vm-lock-gvl-gil": {
+    "description": "CRuby's Global VM Lock (GVL) allows only one thread to execute Ruby bytecode at a time per Ractor, protecting internal VM structures. Blocking I/O and well-behaved C extensions release the GVL, enabling real I/O concurrency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Threading & GVL Overview",
+        "url": "https://docs.ruby-lang.org/en/master/Thread.html"
+      }
+    ]
+  },
+  "mutex-and-conditionvariable": {
+    "description": "Thread::Mutex enforces mutual exclusion around critical sections via mutex.synchronize { ... }, preventing interleaved mutations. Thread::ConditionVariable pairs with a Mutex so threads can sleep efficiently until a shared condition changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Thread::Mutex Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Thread/Mutex.html"
+      },
+      {
+        "kind": "official",
+        "title": "Thread::ConditionVariable Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Thread/ConditionVariable.html"
+      }
+    ]
+  },
+  "queue-sizedqueue": {
+    "description": "Thread::Queue provides a lock-safe FIFO channel for producer-consumer workflows where pop blocks until an item arrives. Thread::SizedQueue adds a bounded capacity so fast producers block automatically for backpressure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Thread::Queue Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Thread/Queue.html"
+      },
+      {
+        "kind": "official",
+        "title": "Thread::SizedQueue Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Thread/SizedQueue.html"
+      }
+    ]
+  },
+  "ruby-3-features": {
+    "description": "Ruby 3 introduced major ergonomic and performance advances, including non-blocking Fiber schedulers, Ractor actors, structural pattern matching, numbered block parameters, YJIT compilation, and endless method definitions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby 3.0 Release Announcement",
+        "url": "https://www.ruby-lang.org/en/news/2020/12/25/ruby-3-0-0-released/"
+      }
+    ]
+  },
+  "fibers-async-fiber-scheduler": {
+    "description": "Fibers are lightweight cooperative coroutines that pause and resume explicitly with far less memory overhead than OS threads. Plugging in a Fiber::Scheduler (such as the async gem) transparently turns blocking I/O into non-blocking evented concurrency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Fiber Class Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Fiber.html"
+      },
+      {
+        "kind": "official",
+        "title": "Fiber::Scheduler Interface Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Fiber/Scheduler.html"
+      }
+    ]
+  },
+  "ractors-parallel-actor-model": {
+    "description": "Ractors implement an actor-style concurrency model where each Ractor holds its own GVL, enabling true multi-core parallel execution of Ruby code. Ractors communicate via message passing and restrict shared mutable objects to prevent data races.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Ractor Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Ractor.html"
+      }
+    ]
+  },
+  "pattern-matching-in-case-syntax": {
+    "description": "Structural pattern matching uses case...in or standalone rightward matching (data => { name:, age: }) to destructure nested arrays and hashes while asserting shape and types simultaneously. Failed matches raise NoMatchingPatternError.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Pattern Matching Syntax Reference",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/pattern_matching_rdoc.html"
+      }
+    ]
+  },
+  "number-block-parameters-1-2": {
+    "description": "Numbered parameters (_1, _2, ...) let short blocks reference positional arguments without declaring pipe variables, such as [1, 2, 3].map { _1 * 2 }. Ruby 3.4 also introduced the single-argument shorthand it for even cleaner blocks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Numbered Block Parameters in Ruby Docs",
+        "url": "https://docs.ruby-lang.org/en/master/syntax/methods_rdoc.html#label-Numbered+Parameters"
+      }
+    ]
+  },
+  "package-management": {
+    "description": "Ruby packages libraries as gems distributed through RubyGems.org and locks reproducible dependency trees with Bundler. Mastering gem tooling keeps project dependencies isolated and deployments deterministic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RubyGems Guides",
+        "url": "https://guides.rubygems.org/"
+      },
+      {
+        "kind": "official",
+        "title": "Bundler Official Documentation",
+        "url": "https://bundler.io/docs.html"
+      }
+    ]
+  },
+  "bundler-rubygems": {
+    "description": "RubyGems handles packaging, installing, and hosting Ruby libraries, while Bundler resolves compatible version constraints across an entire application so every developer and server loads identical gem versions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Bundler Getting Started",
+        "url": "https://bundler.io/"
+      }
+    ]
+  },
+  "rubygems-gem-install": {
+    "description": "The gem CLI installs, updates, lists, and uninstalls Ruby packages directly from RubyGems.org or private gem servers. Use gem install for standalone CLI tools and Bundler for application dependencies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RubyGems Basics Guide",
+        "url": "https://guides.rubygems.org/rubygems-basics/"
+      }
+    ]
+  },
+  "gemfile-and-gemfile-lock": {
+    "description": "A Gemfile declares a project's required gems, sources, version constraints, and environment groups, while Gemfile.lock pins the exact resolved graph of transitive dependencies. Commit Gemfile.lock for applications so builds stay reproducible.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Bundler Gemfile Reference",
+        "url": "https://bundler.io/man/gemfile.5.html"
+      }
+    ]
+  },
+  "bundle-exec-command": {
+    "description": "Running commands with bundle exec activates only the exact gem versions recorded in Gemfile.lock before loading Ruby. This prevents version conflicts when newer copies of a gem are installed globally on your machine.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "bundle exec Manual Page",
+        "url": "https://bundler.io/man/bundle-exec.1.html"
+      }
+    ]
+  },
+  "creating-your-own-gem-gemspec": {
+    "description": "Create reusable Ruby libraries with bundle gem my_gem, defining metadata, required Ruby versions, files, and runtime dependencies inside a .gemspec file. Build and publish releases using gem build and gem push.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Make Your Own Gem Guide",
+        "url": "https://guides.rubygems.org/make-your-own-gem/"
+      },
+      {
+        "kind": "official",
+        "title": "RubyGems Specification Reference",
+        "url": "https://guides.rubygems.org/specification-reference/"
+      }
+    ]
+  },
+  "build-tools-utilities": {
+    "description": "Beyond package management, everyday Ruby projects rely on standard automation and formatting utilities—Rake for build tasks, Thor for subcommand CLIs, dotenv for local config, and ERB for text templating.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Standard Library Overview",
+        "url": "https://docs.ruby-lang.org/en/master/"
+      }
+    ]
+  },
+  "rake-tasks-rakefile": {
+    "description": "Rake is Ruby's Make-inspired build tool that defines named tasks, file prerequisites, and namespaces inside a Rakefile using pure Ruby syntax. Rails and most Ruby gems expose test, migration, and release workflows as Rake tasks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Rake Official Documentation",
+        "url": "https://ruby.github.io/rake/"
+      }
+    ]
+  },
+  "thor-cli-builder": {
+    "description": "Thor builds structured command-line interfaces with subcommands, typed option parsing, automatic help menus, and file-generator actions. It powers major Ruby CLIs including Bundler and Rails generators.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Thor GitHub Repository",
+        "url": "https://github.com/rails/thor"
+      }
+    ]
+  },
+  "dotenv-for-environment-management": {
+    "description": "The dotenv gem loads key-value pairs from a local .env file into Ruby's ENV hash during development and test runs, keeping API keys and database URLs out of version control while mirroring production environment variables.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "dotenv GitHub Repository",
+        "url": "https://github.com/bkeepers/dotenv"
+      }
+    ]
+  },
+  "erb-templating-engine": {
+    "description": "ERB (Embedded Ruby) ships in the standard library and embeds Ruby expressions (<%= ... %>) and control flow (<% ... %>) directly inside HTML, YAML, SQL, or plain-text templates. Trim mode controls trailing whitespace cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby ERB Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/ERB.html"
+      }
+    ]
+  },
+  "testing-code-quality": {
+    "description": "Ruby's dynamic nature makes automated testing, linting, and optional static type checking vital for confident refactoring. Mature tools like RSpec, Minitest, RuboCop, and Sorbet keep large Ruby codebases reliable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RSpec Official Site",
+        "url": "https://rspec.info/"
+      },
+      {
+        "kind": "official",
+        "title": "RuboCop Documentation",
+        "url": "https://docs.rubocop.org/rubocop/index.html"
+      }
+    ]
+  },
+  "testing-frameworks": {
+    "description": "Rubyists mainly choose between RSpec's expressive BDD DSL and Minitest's lightweight, plain-Ruby assertions, pairing either framework with factories and HTTP stubbing to keep test suites fast and deterministic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RSpec Documentation",
+        "url": "https://rspec.info/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "Minitest GitHub Repository",
+        "url": "https://github.com/minitest/minitest"
+      }
+    ]
+  },
+  "rspec-describe-it-expect": {
+    "description": "RSpec organizes behavior-driven tests using nested describe and context blocks, individual it examples, and readable expect(...).to matchers. Lazy let helpers and shared examples reduce duplication while keeping specs readable as living documentation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RSpec Core Documentation",
+        "url": "https://rspec.info/"
+      },
+      {
+        "kind": "docs",
+        "title": "Better Specs RSpec Guidelines",
+        "url": "https://www.betterspecs.org/"
+      }
+    ]
+  },
+  "minitest-built-into-ruby": {
+    "description": "Minitest is a fast, minimal testing suite bundled with Ruby that supports classic assert_* unit tests, spec-style expectations, mocks, and benchmarks. Its small footprint and plain Ruby classes make it Rails' default test framework.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Minitest GitHub & API Guide",
+        "url": "https://github.com/minitest/minitest"
+      }
+    ]
+  },
+  "factorybot-for-test-data": {
+    "description": "FactoryBot replaces rigid static fixtures with composable Ruby factories, traits, and sequences that build or persist valid test objects on demand. Prefer build or build_stubbed over create whenever database persistence is unnecessary.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "FactoryBot Getting Started Guide",
+        "url": "https://github.com/thoughtbot/factory_bot/blob/main/GETTING_STARTED.md"
+      }
+    ]
+  },
+  "webmock-vcr-for-http-stubs": {
+    "description": "WebMock intercepts outbound HTTP requests in tests so you can stub responses and block accidental live network calls, while VCR records real HTTP interactions into replayable YAML cassettes for fast, offline integration tests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WebMock GitHub Repository",
+        "url": "https://github.com/bblimke/webmock"
+      },
+      {
+        "kind": "official",
+        "title": "VCR GitHub Repository",
+        "url": "https://github.com/vcr/vcr"
+      }
+    ]
+  },
+  "static-analysis-types": {
+    "description": "Static analysis tools catch style drift, subtle bugs, and type mismatches before code ever runs. Combining RuboCop with gradual type systems like Sorbet or RBS gives Ruby teams safety at scale.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sorbet Official Documentation",
+        "url": "https://sorbet.org/docs/overview"
+      }
+    ]
+  },
+  "rubocop-linter-formatter": {
+    "description": "RuboCop enforces the community Ruby Style Guide, detects code smells and security pitfalls, and auto-corrects formatting via rubocop -A. Extensions like rubocop-rspec and rubocop-rails add framework-specific rules.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RuboCop Official Documentation",
+        "url": "https://docs.rubocop.org/rubocop/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "The Ruby Style Guide",
+        "url": "https://rubystyle.guide/"
+      }
+    ]
+  },
+  "sorbet-static-type-checker": {
+    "description": "Sorbet is a fast, gradual static type checker for Ruby developed by Stripe that validates inline sig annotations and RBI interface files. Per-file typed strictness levels (# typed: true or strict) let teams adopt typing incrementally.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sorbet Overview & Adoption Guide",
+        "url": "https://sorbet.org/docs/overview"
+      }
+    ]
+  },
+  "rbs-typeprof-ruby-3-types": {
+    "description": "RBS is Ruby 3's official type signature language stored in separate .rbs files alongside Ruby source, while TypeProf analyzes unannotated Ruby code via abstract interpretation to infer RBS signatures and surface type errors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RBS GitHub Repository & Guide",
+        "url": "https://github.com/ruby/rbs"
+      },
+      {
+        "kind": "official",
+        "title": "TypeProf GitHub Repository",
+        "url": "https://github.com/ruby/typeprof"
+      }
+    ]
+  },
+  "simplecov-code-coverage": {
+    "description": "SimpleCov hooks into Ruby's built-in Coverage library during test runs to generate HTML line and branch coverage reports. It supports merging parallel CI results and enforcing minimum coverage thresholds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SimpleCov GitHub Repository",
+        "url": "https://github.com/simplecov-ruby/simplecov"
+      }
+    ]
+  }
+}

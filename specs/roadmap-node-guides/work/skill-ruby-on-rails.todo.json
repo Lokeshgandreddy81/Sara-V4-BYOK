@@ -1,0 +1,941 @@
+{
+  "roadmapId": "skill-ruby-on-rails",
+  "roadmapTitle": "Ruby on Rails",
+  "nodes": [
+    {
+      "id": "philosophy-principles",
+      "title": "Philosophy & Principles",
+      "section": "Rails Philosophy & MVC"
+    },
+    {
+      "id": "the-rails-doctrine",
+      "title": "The Rails Doctrine",
+      "section": "Philosophy & Principles"
+    },
+    {
+      "id": "convention-over-configuration-coc",
+      "title": "Convention over Configuration (CoC)",
+      "section": "Philosophy & Principles"
+    },
+    {
+      "id": "don-t-repeat-yourself-dry",
+      "title": "Don't Repeat Yourself (DRY)",
+      "section": "Philosophy & Principles"
+    },
+    {
+      "id": "the-majestic-monolith",
+      "title": "The Majestic Monolith",
+      "section": "Philosophy & Principles"
+    },
+    {
+      "id": "omakase-software-stack",
+      "title": "Omakase Software Stack",
+      "section": "Philosophy & Principles"
+    },
+    {
+      "id": "prerequisites",
+      "title": "Prerequisites",
+      "section": "Philosophy & Principles"
+    },
+    {
+      "id": "ruby-language-proficiency",
+      "title": "Ruby Language Proficiency",
+      "section": "Philosophy & Principles"
+    },
+    {
+      "id": "http-rest-fundamentals",
+      "title": "HTTP & REST Fundamentals",
+      "section": "Philosophy & Principles"
+    },
+    {
+      "id": "relational-db-basics-sql",
+      "title": "Relational DB Basics (SQL)",
+      "section": "Philosophy & Principles"
+    },
+    {
+      "id": "mvc-architecture",
+      "title": "MVC Architecture",
+      "section": "Rails Philosophy & MVC"
+    },
+    {
+      "id": "three-tier-pattern",
+      "title": "Three-Tier Pattern",
+      "section": "MVC Architecture"
+    },
+    {
+      "id": "model-data-business-logic",
+      "title": "Model (Data & Business Logic)",
+      "section": "MVC Architecture"
+    },
+    {
+      "id": "view-html-json-templates",
+      "title": "View (HTML & JSON Templates)",
+      "section": "MVC Architecture"
+    },
+    {
+      "id": "controller-request-orchestrator",
+      "title": "Controller (Request Orchestrator)",
+      "section": "MVC Architecture"
+    },
+    {
+      "id": "request-lifecycle",
+      "title": "Request Lifecycle",
+      "section": "MVC Architecture"
+    },
+    {
+      "id": "browser-request-rack-handler",
+      "title": "Browser Request -> Rack Handler",
+      "section": "MVC Architecture"
+    },
+    {
+      "id": "router-maps-path-to-controller-action",
+      "title": "Router maps path to Controller action",
+      "section": "MVC Architecture"
+    },
+    {
+      "id": "controller-queries-model",
+      "title": "Controller queries Model",
+      "section": "MVC Architecture"
+    },
+    {
+      "id": "model-interacts-with-database",
+      "title": "Model interacts with Database",
+      "section": "MVC Architecture"
+    },
+    {
+      "id": "view-renders-response-payload",
+      "title": "View renders response payload",
+      "section": "MVC Architecture"
+    },
+    {
+      "id": "application-setup-generators",
+      "title": "Application Setup & Generators",
+      "section": "Rails Philosophy & MVC"
+    },
+    {
+      "id": "rails-cli",
+      "title": "Rails CLI",
+      "section": "Application Setup & Generators"
+    },
+    {
+      "id": "rails-new-my-app-d-postgresql",
+      "title": "rails new my_app -d postgresql",
+      "section": "Application Setup & Generators"
+    },
+    {
+      "id": "rails-server-bin-rails-s",
+      "title": "rails server (bin/rails s)",
+      "section": "Application Setup & Generators"
+    },
+    {
+      "id": "rails-console-bin-rails-c",
+      "title": "rails console (bin/rails c)",
+      "section": "Application Setup & Generators"
+    },
+    {
+      "id": "rails-runner",
+      "title": "rails runner",
+      "section": "Application Setup & Generators"
+    },
+    {
+      "id": "code-generators",
+      "title": "Code Generators",
+      "section": "Application Setup & Generators"
+    },
+    {
+      "id": "rails-generate-model",
+      "title": "rails generate model",
+      "section": "Application Setup & Generators"
+    },
+    {
+      "id": "rails-generate-controller",
+      "title": "rails generate controller",
+      "section": "Application Setup & Generators"
+    },
+    {
+      "id": "rails-generate-migration",
+      "title": "rails generate migration",
+      "section": "Application Setup & Generators"
+    },
+    {
+      "id": "rails-generate-scaffold",
+      "title": "rails generate scaffold",
+      "section": "Application Setup & Generators"
+    },
+    {
+      "id": "routing-engine",
+      "title": "Routing Engine",
+      "section": "Routing & Controllers"
+    },
+    {
+      "id": "restful-resources",
+      "title": "RESTful Resources",
+      "section": "Routing Engine"
+    },
+    {
+      "id": "resources-posts-7-restful-routes",
+      "title": "resources :posts (7 RESTful routes)",
+      "section": "Routing Engine"
+    },
+    {
+      "id": "index-show-new-create-edit-update-destroy",
+      "title": "index, show, new, create, edit, update, destroy",
+      "section": "Routing Engine"
+    },
+    {
+      "id": "custom-member-collection-routes",
+      "title": "Custom member & collection routes",
+      "section": "Routing Engine"
+    },
+    {
+      "id": "nested-resources-e-g-posts-1-comments",
+      "title": "Nested Resources (e.g. posts/1/comments)",
+      "section": "Routing Engine"
+    },
+    {
+      "id": "advanced-routing",
+      "title": "Advanced Routing",
+      "section": "Routing Engine"
+    },
+    {
+      "id": "root-to-home-index",
+      "title": "root to: 'home#index'",
+      "section": "Routing Engine"
+    },
+    {
+      "id": "namespaces-namespace-admin",
+      "title": "Namespaces (namespace :admin)",
+      "section": "Routing Engine"
+    },
+    {
+      "id": "route-scopes-constraints",
+      "title": "Route Scopes & Constraints",
+      "section": "Routing Engine"
+    },
+    {
+      "id": "path-url-helpers-path-vs-url",
+      "title": "Path & URL Helpers (_path vs _url)",
+      "section": "Routing Engine"
+    },
+    {
+      "id": "actioncontroller",
+      "title": "ActionController",
+      "section": "Routing & Controllers"
+    },
+    {
+      "id": "request-handling-response",
+      "title": "Request Handling & Response",
+      "section": "ActionController"
+    },
+    {
+      "id": "params-hash",
+      "title": "params hash",
+      "section": "ActionController"
+    },
+    {
+      "id": "render-vs-redirect-to",
+      "title": "render vs redirect_to",
+      "section": "ActionController"
+    },
+    {
+      "id": "flash-messages-notice-alert",
+      "title": "Flash messages (notice & alert)",
+      "section": "ActionController"
+    },
+    {
+      "id": "head-send-data-send-file",
+      "title": "head, send_data, send_file",
+      "section": "ActionController"
+    },
+    {
+      "id": "filters-security",
+      "title": "Filters & Security",
+      "section": "ActionController"
+    },
+    {
+      "id": "before-action-around-action-after-action",
+      "title": "before_action, around_action, after_action",
+      "section": "ActionController"
+    },
+    {
+      "id": "strong-parameters-require-permit",
+      "title": "Strong Parameters (require & permit)",
+      "section": "ActionController"
+    },
+    {
+      "id": "session-cookie-storage",
+      "title": "Session & Cookie Storage",
+      "section": "ActionController"
+    },
+    {
+      "id": "csrf-protection-protect-from-forgery",
+      "title": "CSRF Protection (protect_from_forgery)",
+      "section": "ActionController"
+    },
+    {
+      "id": "activerecord-models-migrations",
+      "title": "ActiveRecord Models & Migrations",
+      "section": "ActiveRecord ORM"
+    },
+    {
+      "id": "activerecord-basics",
+      "title": "ActiveRecord Basics",
+      "section": "ActiveRecord Models & Migrations"
+    },
+    {
+      "id": "activerecord-base-inheritance",
+      "title": "ActiveRecord::Base inheritance",
+      "section": "ActiveRecord Models & Migrations"
+    },
+    {
+      "id": "table-to-class-convention-users-user",
+      "title": "Table-to-Class convention (users -> User)",
+      "section": "ActiveRecord Models & Migrations"
+    },
+    {
+      "id": "crud-create-all-find-find-by-update-destroy",
+      "title": "CRUD: create, all, find, find_by, update, destroy",
+      "section": "ActiveRecord Models & Migrations"
+    },
+    {
+      "id": "attribute-accessors-dirty-tracking",
+      "title": "Attribute accessors & dirty tracking",
+      "section": "ActiveRecord Models & Migrations"
+    },
+    {
+      "id": "database-migrations",
+      "title": "Database Migrations",
+      "section": "ActiveRecord Models & Migrations"
+    },
+    {
+      "id": "rails-db-migrate-rails-db-rollback",
+      "title": "rails db:migrate & rails db:rollback",
+      "section": "ActiveRecord Models & Migrations"
+    },
+    {
+      "id": "schema-rb-db-migrate-files",
+      "title": "Schema.rb & db/migrate files",
+      "section": "ActiveRecord Models & Migrations"
+    },
+    {
+      "id": "adding-columns-indexes-foreign-keys",
+      "title": "Adding columns, indexes & foreign keys",
+      "section": "ActiveRecord Models & Migrations"
+    },
+    {
+      "id": "database-seeds-db-seeds-rb",
+      "title": "Database seeds (db/seeds.rb)",
+      "section": "ActiveRecord Models & Migrations"
+    },
+    {
+      "id": "associations-queries",
+      "title": "Associations & Queries",
+      "section": "ActiveRecord ORM"
+    },
+    {
+      "id": "associations",
+      "title": "Associations",
+      "section": "Associations & Queries"
+    },
+    {
+      "id": "belongs-to-has-one",
+      "title": "belongs_to & has_one",
+      "section": "Associations & Queries"
+    },
+    {
+      "id": "has-many-has-many-through",
+      "title": "has_many & has_many :through",
+      "section": "Associations & Queries"
+    },
+    {
+      "id": "has-and-belongs-to-many-habtm",
+      "title": "has_and_belongs_to_many (HABTM)",
+      "section": "Associations & Queries"
+    },
+    {
+      "id": "polymorphic-associations",
+      "title": "Polymorphic Associations",
+      "section": "Associations & Queries"
+    },
+    {
+      "id": "dependent-destroy-nullify",
+      "title": "dependent: :destroy / :nullify",
+      "section": "Associations & Queries"
+    },
+    {
+      "id": "activerecord-query-interface",
+      "title": "ActiveRecord Query Interface",
+      "section": "Associations & Queries"
+    },
+    {
+      "id": "where-not-or-conditions",
+      "title": "where, not, or conditions",
+      "section": "Associations & Queries"
+    },
+    {
+      "id": "order-limit-offset-pluck-pick",
+      "title": "order, limit, offset, pluck, pick",
+      "section": "Associations & Queries"
+    },
+    {
+      "id": "named-scopes-scope-published",
+      "title": "Named Scopes (scope :published, -> {})",
+      "section": "Associations & Queries"
+    },
+    {
+      "id": "eager-loading-includes-preload-eager-load",
+      "title": "Eager Loading (includes / preload / eager_load)",
+      "section": "Associations & Queries"
+    },
+    {
+      "id": "preventing-n-1-queries-with-bullet",
+      "title": "Preventing N+1 Queries with Bullet",
+      "section": "Associations & Queries"
+    },
+    {
+      "id": "validations-callbacks",
+      "title": "Validations & Callbacks",
+      "section": "ActiveRecord ORM"
+    },
+    {
+      "id": "validations",
+      "title": "Validations",
+      "section": "Validations & Callbacks"
+    },
+    {
+      "id": "validates-presence-uniqueness-length",
+      "title": "validates :presence, :uniqueness, :length",
+      "section": "Validations & Callbacks"
+    },
+    {
+      "id": "custom-validation-methods-validate-custom",
+      "title": "Custom validation methods (validate :custom)",
+      "section": "Validations & Callbacks"
+    },
+    {
+      "id": "custom-validator-classes-activemodel-validator",
+      "title": "Custom Validator classes (< ActiveModel::Validator)",
+      "section": "Validations & Callbacks"
+    },
+    {
+      "id": "errors-add-and-error-messages",
+      "title": "errors.add and error messages",
+      "section": "Validations & Callbacks"
+    },
+    {
+      "id": "callbacks-transactions",
+      "title": "Callbacks & Transactions",
+      "section": "Validations & Callbacks"
+    },
+    {
+      "id": "before-validation-after-validation",
+      "title": "before_validation, after_validation",
+      "section": "Validations & Callbacks"
+    },
+    {
+      "id": "before-save-around-save-after-save",
+      "title": "before_save, around_save, after_save",
+      "section": "Validations & Callbacks"
+    },
+    {
+      "id": "after-commit-after-create-commit",
+      "title": "after_commit & after_create_commit",
+      "section": "Validations & Callbacks"
+    },
+    {
+      "id": "database-transactions-activerecord-base-transaction",
+      "title": "Database Transactions (ActiveRecord::Base.transaction)",
+      "section": "Validations & Callbacks"
+    },
+    {
+      "id": "optimistic-vs-pessimistic-locking",
+      "title": "Optimistic vs Pessimistic Locking",
+      "section": "Validations & Callbacks"
+    },
+    {
+      "id": "actionview-templates",
+      "title": "ActionView & Templates",
+      "section": "Views & Modern Frontend"
+    },
+    {
+      "id": "erb-layouts",
+      "title": "ERB & Layouts",
+      "section": "ActionView & Templates"
+    },
+    {
+      "id": "embedded-ruby-erb-vs",
+      "title": "Embedded Ruby (ERB: <%= %> vs <% %>)",
+      "section": "ActionView & Templates"
+    },
+    {
+      "id": "layouts-layouts-application-html-erb",
+      "title": "Layouts (layouts/application.html.erb)",
+      "section": "ActionView & Templates"
+    },
+    {
+      "id": "partials-item-html-erb-with-render",
+      "title": "Partials (_item.html.erb with render)",
+      "section": "ActionView & Templates"
+    },
+    {
+      "id": "content-for-and-yield",
+      "title": "content_for and yield",
+      "section": "ActionView & Templates"
+    },
+    {
+      "id": "view-helpers-components",
+      "title": "View Helpers & Components",
+      "section": "ActionView & Templates"
+    },
+    {
+      "id": "form-helpers-form-with-model-model",
+      "title": "Form Helpers (form_with model: @model)",
+      "section": "ActionView & Templates"
+    },
+    {
+      "id": "link-path-helpers-link-to-button-to",
+      "title": "Link & Path Helpers (link_to, button_to)",
+      "section": "ActionView & Templates"
+    },
+    {
+      "id": "custom-helper-modules-app-helpers",
+      "title": "Custom Helper Modules (app/helpers)",
+      "section": "ActionView & Templates"
+    },
+    {
+      "id": "viewcomponent-reusable-ruby-ui-components",
+      "title": "ViewComponent (reusable Ruby UI components)",
+      "section": "ActionView & Templates"
+    },
+    {
+      "id": "asset-pipeline-modern-js",
+      "title": "Asset Pipeline & Modern JS",
+      "section": "Views & Modern Frontend"
+    },
+    {
+      "id": "asset-management",
+      "title": "Asset Management",
+      "section": "Asset Pipeline & Modern JS"
+    },
+    {
+      "id": "propshaft-modern-rails-asset-pipeline",
+      "title": "Propshaft (Modern Rails asset pipeline)",
+      "section": "Asset Pipeline & Modern JS"
+    },
+    {
+      "id": "sprockets-legacy-asset-pipeline",
+      "title": "Sprockets (Legacy asset pipeline)",
+      "section": "Asset Pipeline & Modern JS"
+    },
+    {
+      "id": "tailwind-css-for-rails",
+      "title": "Tailwind CSS for Rails",
+      "section": "Asset Pipeline & Modern JS"
+    },
+    {
+      "id": "javascript-bundling",
+      "title": "JavaScript Bundling",
+      "section": "Asset Pipeline & Modern JS"
+    },
+    {
+      "id": "importmaps-no-node-js-build-step",
+      "title": "Importmaps (No Node.js build step)",
+      "section": "Asset Pipeline & Modern JS"
+    },
+    {
+      "id": "jsbundling-rails-esbuild-rollup-webpack",
+      "title": "jsbundling-rails (esbuild / rollup / webpack)",
+      "section": "Asset Pipeline & Modern JS"
+    },
+    {
+      "id": "cssbundling-rails",
+      "title": "cssbundling-rails",
+      "section": "Asset Pipeline & Modern JS"
+    },
+    {
+      "id": "hotwire-turbo-stimulus",
+      "title": "Hotwire (Turbo & Stimulus)",
+      "section": "Views & Modern Frontend"
+    },
+    {
+      "id": "turbo-suite",
+      "title": "Turbo Suite",
+      "section": "Hotwire (Turbo & Stimulus)"
+    },
+    {
+      "id": "turbo-drive-fast-page-navigations-via-fetch",
+      "title": "Turbo Drive (Fast page navigations via fetch)",
+      "section": "Hotwire (Turbo & Stimulus)"
+    },
+    {
+      "id": "turbo-frames-decompose-pages-into-scoped-contexts",
+      "title": "Turbo Frames (Decompose pages into scoped contexts)",
+      "section": "Hotwire (Turbo & Stimulus)"
+    },
+    {
+      "id": "turbo-streams-deliver-live-html-partial-diffs",
+      "title": "Turbo Streams (Deliver live HTML partial diffs)",
+      "section": "Hotwire (Turbo & Stimulus)"
+    },
+    {
+      "id": "turbo-stream-from-websocket-live-streams",
+      "title": "turbo_stream_from (WebSocket live streams)",
+      "section": "Hotwire (Turbo & Stimulus)"
+    },
+    {
+      "id": "stimulus-js",
+      "title": "Stimulus JS",
+      "section": "Hotwire (Turbo & Stimulus)"
+    },
+    {
+      "id": "stimulus-controllers-data-controller",
+      "title": "Stimulus Controllers (data-controller)",
+      "section": "Hotwire (Turbo & Stimulus)"
+    },
+    {
+      "id": "targets-data-target",
+      "title": "Targets (data-*-target)",
+      "section": "Hotwire (Turbo & Stimulus)"
+    },
+    {
+      "id": "actions-data-action-click",
+      "title": "Actions (data-action='click->...')",
+      "section": "Hotwire (Turbo & Stimulus)"
+    },
+    {
+      "id": "values-classes-api",
+      "title": "Values & Classes API",
+      "section": "Hotwire (Turbo & Stimulus)"
+    },
+    {
+      "id": "asynchronous-jobs",
+      "title": "Asynchronous Jobs",
+      "section": "Background Jobs & WebSockets"
+    },
+    {
+      "id": "activejob",
+      "title": "ActiveJob",
+      "section": "Asynchronous Jobs"
+    },
+    {
+      "id": "activejob-abstraction-applicationjob",
+      "title": "ActiveJob abstraction (< ApplicationJob)",
+      "section": "Asynchronous Jobs"
+    },
+    {
+      "id": "perform-later-perform-now",
+      "title": "perform_later & perform_now",
+      "section": "Asynchronous Jobs"
+    },
+    {
+      "id": "retry-on-and-discard-on-error-handling",
+      "title": "retry_on and discard_on error handling",
+      "section": "Asynchronous Jobs"
+    },
+    {
+      "id": "queue-prioritization-queue-as-critical",
+      "title": "Queue prioritization (queue_as :critical)",
+      "section": "Asynchronous Jobs"
+    },
+    {
+      "id": "queue-adapters",
+      "title": "Queue Adapters",
+      "section": "Asynchronous Jobs"
+    },
+    {
+      "id": "sidekiq-with-redis",
+      "title": "Sidekiq with Redis",
+      "section": "Asynchronous Jobs"
+    },
+    {
+      "id": "solid-queue-rails-8-db-backed-queue",
+      "title": "Solid Queue (Rails 8 DB-backed queue)",
+      "section": "Asynchronous Jobs"
+    },
+    {
+      "id": "goodjob-postgres-advisory-lock-queue",
+      "title": "GoodJob (Postgres advisory lock queue)",
+      "section": "Asynchronous Jobs"
+    },
+    {
+      "id": "sidekiq-cron-recurring-tasks",
+      "title": "Sidekiq-Cron / Recurring Tasks",
+      "section": "Asynchronous Jobs"
+    },
+    {
+      "id": "real-time-websockets",
+      "title": "Real-Time WebSockets",
+      "section": "Background Jobs & WebSockets"
+    },
+    {
+      "id": "actioncable",
+      "title": "ActionCable",
+      "section": "Real-Time WebSockets"
+    },
+    {
+      "id": "actioncable-channels-subscriptions",
+      "title": "ActionCable Channels & Subscriptions",
+      "section": "Real-Time WebSockets"
+    },
+    {
+      "id": "connection-authentication-applicationcable-connection",
+      "title": "Connection authentication (ApplicationCable::Connection)",
+      "section": "Real-Time WebSockets"
+    },
+    {
+      "id": "actioncable-server-broadcast",
+      "title": "ActionCable.server.broadcast",
+      "section": "Real-Time WebSockets"
+    },
+    {
+      "id": "streaming-from-specific-streams",
+      "title": "Streaming from specific streams",
+      "section": "Real-Time WebSockets"
+    },
+    {
+      "id": "cable-backends-solid-cable",
+      "title": "Cable Backends & Solid Cable",
+      "section": "Real-Time WebSockets"
+    },
+    {
+      "id": "solid-cable-database-backed-pub-sub",
+      "title": "Solid Cable (Database-backed Pub/Sub)",
+      "section": "Real-Time WebSockets"
+    },
+    {
+      "id": "redis-adapter-for-actioncable",
+      "title": "Redis adapter for ActionCable",
+      "section": "Real-Time WebSockets"
+    },
+    {
+      "id": "anycable-high-performance-go-grpc-cable",
+      "title": "AnyCable (High-performance Go/gRPC cable)",
+      "section": "Real-Time WebSockets"
+    },
+    {
+      "id": "turbo-streams-over-actioncable",
+      "title": "Turbo Streams over ActionCable",
+      "section": "Real-Time WebSockets"
+    },
+    {
+      "id": "rails-as-an-api",
+      "title": "Rails as an API",
+      "section": "APIs & Application Architecture"
+    },
+    {
+      "id": "api-only-mode",
+      "title": "API-Only Mode",
+      "section": "Rails as an API"
+    },
+    {
+      "id": "rails-new-app-api",
+      "title": "rails new app --api",
+      "section": "Rails as an API"
+    },
+    {
+      "id": "actioncontroller-api-slim-stack",
+      "title": "ActionController::API slim stack",
+      "section": "Rails as an API"
+    },
+    {
+      "id": "jwt-authentication",
+      "title": "JWT Authentication",
+      "section": "Rails as an API"
+    },
+    {
+      "id": "devise-devise-jwt-rodauth",
+      "title": "Devise / Devise-JWT / Rodauth",
+      "section": "Rails as an API"
+    },
+    {
+      "id": "serialization-cors",
+      "title": "Serialization & CORS",
+      "section": "Rails as an API"
+    },
+    {
+      "id": "jbuilder-json-templates",
+      "title": "Jbuilder (JSON templates)",
+      "section": "Rails as an API"
+    },
+    {
+      "id": "alba-blueprinter-fast-serializers",
+      "title": "Alba / Blueprinter (Fast serializers)",
+      "section": "Rails as an API"
+    },
+    {
+      "id": "rack-cors-configuration",
+      "title": "rack-cors configuration",
+      "section": "Rails as an API"
+    },
+    {
+      "id": "openapi-swagger-documentation",
+      "title": "OpenAPI / Swagger documentation",
+      "section": "Rails as an API"
+    },
+    {
+      "id": "domain-architecture-storage",
+      "title": "Domain Architecture & Storage",
+      "section": "APIs & Application Architecture"
+    },
+    {
+      "id": "design-patterns",
+      "title": "Design Patterns",
+      "section": "Domain Architecture & Storage"
+    },
+    {
+      "id": "service-objects-poros-interactors",
+      "title": "Service Objects (POROs / Interactors)",
+      "section": "Domain Architecture & Storage"
+    },
+    {
+      "id": "form-objects-activemodel-model",
+      "title": "Form Objects (ActiveModel::Model)",
+      "section": "Domain Architecture & Storage"
+    },
+    {
+      "id": "query-objects",
+      "title": "Query Objects",
+      "section": "Domain Architecture & Storage"
+    },
+    {
+      "id": "policy-objects-pundit-actionpolicy",
+      "title": "Policy Objects (Pundit / ActionPolicy)",
+      "section": "Domain Architecture & Storage"
+    },
+    {
+      "id": "mailers-storage-caching",
+      "title": "Mailers, Storage & Caching",
+      "section": "Domain Architecture & Storage"
+    },
+    {
+      "id": "actionmailer-transactional-emails",
+      "title": "ActionMailer (Transactional emails)",
+      "section": "Domain Architecture & Storage"
+    },
+    {
+      "id": "activestorage-direct-upload-to-s3-r2",
+      "title": "ActiveStorage (Direct upload to S3 / R2)",
+      "section": "Domain Architecture & Storage"
+    },
+    {
+      "id": "image-processing-with-libvips",
+      "title": "Image processing with libvips",
+      "section": "Domain Architecture & Storage"
+    },
+    {
+      "id": "solid-cache-memorystore-redis-cache",
+      "title": "Solid Cache / MemoryStore / Redis cache",
+      "section": "Domain Architecture & Storage"
+    },
+    {
+      "id": "testing-rails",
+      "title": "Testing Rails",
+      "section": "Testing & Deployment"
+    },
+    {
+      "id": "test-frameworks",
+      "title": "Test Frameworks",
+      "section": "Testing Rails"
+    },
+    {
+      "id": "rspec-rails-rspec",
+      "title": "RSpec-Rails (rspec)",
+      "section": "Testing Rails"
+    },
+    {
+      "id": "minitest-rails-default",
+      "title": "Minitest (Rails default)",
+      "section": "Testing Rails"
+    },
+    {
+      "id": "factorybot-faker-for-test-factories",
+      "title": "FactoryBot & Faker for test factories",
+      "section": "Testing Rails"
+    },
+    {
+      "id": "databasecleaner-transactional-fixtures",
+      "title": "DatabaseCleaner / transactional fixtures",
+      "section": "Testing Rails"
+    },
+    {
+      "id": "integration-system-testing",
+      "title": "Integration & System Testing",
+      "section": "Testing Rails"
+    },
+    {
+      "id": "capybara-with-selenium-cuprite-system-tests",
+      "title": "Capybara with Selenium / Cuprite (System tests)",
+      "section": "Testing Rails"
+    },
+    {
+      "id": "request-specs-testing-json-apis",
+      "title": "Request Specs (Testing JSON APIs)",
+      "section": "Testing Rails"
+    },
+    {
+      "id": "webmock-vcr-for-external-http",
+      "title": "WebMock & VCR for external HTTP",
+      "section": "Testing Rails"
+    },
+    {
+      "id": "simplecov-coverage-reporting",
+      "title": "SimpleCov (Coverage reporting)",
+      "section": "Testing Rails"
+    },
+    {
+      "id": "deployment-production",
+      "title": "Deployment & Production",
+      "section": "Testing & Deployment"
+    },
+    {
+      "id": "production-servers",
+      "title": "Production Servers",
+      "section": "Deployment & Production"
+    },
+    {
+      "id": "puma-application-server",
+      "title": "Puma Application Server",
+      "section": "Deployment & Production"
+    },
+    {
+      "id": "falcon-async-http-2-web-server",
+      "title": "Falcon (Async HTTP/2 web server)",
+      "section": "Deployment & Production"
+    },
+    {
+      "id": "thruster-http-caching-reverse-proxy",
+      "title": "Thruster (HTTP caching reverse proxy)",
+      "section": "Deployment & Production"
+    },
+    {
+      "id": "rails-credentials-env-configuration",
+      "title": "Rails Credentials & ENV Configuration",
+      "section": "Deployment & Production"
+    },
+    {
+      "id": "deployment-hosting",
+      "title": "Deployment & Hosting",
+      "section": "Deployment & Production"
+    },
+    {
+      "id": "kamal-docker-based-zero-downtime-deploy",
+      "title": "Kamal (Docker-based zero-downtime deploy)",
+      "section": "Deployment & Production"
+    },
+    {
+      "id": "docker-multi-stage-dockerfiles",
+      "title": "Docker & multi-stage Dockerfiles",
+      "section": "Deployment & Production"
+    },
+    {
+      "id": "render-heroku-fly-io",
+      "title": "Render / Heroku / Fly.io",
+      "section": "Deployment & Production"
+    },
+    {
+      "id": "postgresql-connection-pooling-pgbouncer",
+      "title": "PostgreSQL & Connection Pooling (PgBouncer)",
+      "section": "Deployment & Production"
+    }
+  ]
+}

@@ -1,0 +1,677 @@
+{
+  "auth-strategies": {
+    "description": "Choosing authentication and authorization strategies matches client trust models: HTTP-only cookie sessions for browser apps, OAuth 2.0/OIDC with PKCE for delegated identity and SSO, SAML for legacy enterprise federation, and short-lived JWTs or mTLS for microservice calls—paired with RBAC or ABAC authorization enforcement.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authorization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "working-with-data": {
+    "description": "Data architecture separates transactional OLTP databases optimized for low-latency writes from analytical OLAP warehouses and streaming pipelines built for large-scale aggregations. Defining clear data ownership, retention policies, schema evolution rules, and backup/recovery drills protects an organization's most durable asset.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL WAL & Durability Architecture",
+        "url": "https://dev.to/mohhddhassan/how-postgresql-wal-actually-works-and-why-everything-depends-on-it-2g81"
+      }
+    ]
+  },
+  "analytics": {
+    "description": "Analytical systems transform raw product events and operational records into executive KPIs, funnel diagnostics, anomaly alerts, and machine-learning features without degrading live transactional databases. Architects decouple analytics via change-data capture (CDC) or event streams into columnar stores tuned for high-scan queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Analytics Engine Docs",
+        "url": "https://developers.cloudflare.com/analytics/analytics-engine/"
+      }
+    ]
+  },
+  "apache-spark": {
+    "description": "Apache Spark is a unified distributed compute engine for large-scale batch ETL, SQL analytics, streaming (Structured Streaming), and distributed ML over data lakes. By keeping intermediate datasets in memory and optimizing physical plans via the Catalyst optimizer, Spark dramatically outperforms disk-bound legacy MapReduce jobs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Streams Documentation",
+        "url": "https://kafka.apache.org/documentation/streams/"
+      }
+    ]
+  },
+  "hadoop": {
+    "description": "Apache Hadoop pioneered commodity-cluster big data processing through the Hadoop Distributed File System (HDFS) for replicated block storage and YARN for cluster resource scheduling. While modern cloud architectures largely replace HDFS with object storage (S3/GCS) and Parquet/Iceberg tables, Hadoop's data-locality and partitioning principles still underpin analytics design.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      }
+    ]
+  },
+  "datawarehouse-principles": {
+    "description": "Data warehouse architecture consolidates subject-oriented, historical enterprise data into governed dimensional models (star or snowflake schemas of facts and dimensions) on columnar MPP engines. Separating storage from elastic compute and enforcing data quality contracts prevent metric drift across BI dashboards.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL ROLLUP Analytics Tutorial",
+        "url": "https://neon.com/postgresql/tutorial/rollup"
+      }
+    ]
+  },
+  "hadoop-spark-mapreduce": {
+    "description": "MapReduce established the paradigm of parallelizing massive batch transformations into map (partitioned filter/transform) and reduce (shuffled aggregation) phases across fault-tolerant worker nodes. Apache Spark generalized that model into directed acyclic graphs (DAGs) with in-memory RDD/DataFrame execution to eliminate redundant disk shuffles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Introduction",
+        "url": "https://kafka.apache.org/intro"
+      }
+    ]
+  },
+  "etl-datawarehouses": {
+    "description": "ETL (Extract-Transform-Load) cleans and reshapes records before landing them in a warehouse, whereas modern ELT loads raw immutable data first and transforms it inside elastic cloud warehouses using versioned SQL models. Designing idempotent, backfillable pipelines with schema-drift alerts keeps analytical tables trustworthy.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Backup and Data Lifecycle",
+        "url": "https://neon.com/postgresql/administration/backup-database"
+      }
+    ]
+  },
+  "sql-databases": {
+    "description": "Relational SQL databases—such as PostgreSQL, MySQL, and SQL Server—enforce strict schemas, foreign-key integrity, and ACID transactions with rich indexing and join optimizers. Architects scale SQL systems through read replicas, connection pooling, table partitioning, and automated failover (e.g., Patroni) before considering sharding.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Indexes Guide",
+        "url": "https://neon.com/postgresql/indexes"
+      },
+      {
+        "kind": "docs",
+        "title": "Patroni High Availability for PostgreSQL",
+        "url": "https://docs.percona.com/postgresql/18/solutions/patroni-info.html"
+      }
+    ]
+  },
+  "nosql-databases": {
+    "description": "NoSQL databases span document (MongoDB), key-value (Redis), wide-column, and graph engines designed for flexible schemas, sub-millisecond lookups, or horizontal write partitioning. Because NoSQL engines often trade away multi-record joins or strict cross-partition ACID transactions, architects model collections directly around known query access patterns.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Learn Portal",
+        "url": "https://learn.mongodb.com/"
+      }
+    ]
+  },
+  "apis-integrations": {
+    "description": "API and integration architecture governs how internal services, partner platforms, and client apps exchange data reliably across synchronous (REST, GraphQL, gRPC) and asynchronous (message brokers, webhooks) channels. Explicit versioning, idempotency keys, rate limits, and backward-compatible contract evolution prevent cascading client breakages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP API Security Top 10",
+        "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+      }
+    ]
+  },
+  "grpc": {
+    "description": "gRPC is a high-performance RPC framework built on HTTP/2 and strongly typed Protocol Buffers (Protobuf), supporting unary calls plus client, server, and bidirectional streaming with automatic code generation across languages. Its compact binary framing and built-in deadlines make it ideal for low-latency internal microservice meshes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "gRPC Documentation",
+        "url": "https://grpc.io/docs/"
+      }
+    ]
+  },
+  "esb-soap": {
+    "description": "Enterprise Service Buses (ESBs) and SOAP (Simple Object Access Protocol) use XML envelopes, WSDL service contracts, and WS-Security standards to route and transform messages across heterogeneous legacy enterprise systems. Architects maintaining SOAP estates often wrap them behind modern API gateways during incremental cloud modernization.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS API Gateway Overview",
+        "url": "https://aws.amazon.com/api-gateway/"
+      }
+    ]
+  },
+  "rest": {
+    "description": "REST (Representational State Transfer) models APIs around addressable resources manipulated via standard HTTP verbs, status codes, content negotiation, and cacheable stateless responses. Documenting REST contracts with OpenAPI specs enables automated client generation, request validation, and predictable public developer experiences.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP REST Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "graphql": {
+    "description": "GraphQL exposes a strongly typed schema graph that lets clients request the exact fields and nested relationships they need in a single round trip, eliminating over-fetching across diverse web and mobile views. Production GraphQL gateways require query depth/complexity limits, persisted queries, and DataLoader batching to prevent N+1 database meltdowns.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to GraphQL",
+        "url": "https://graphql.org/learn/introduction/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP GraphQL Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "bpm-bpel": {
+    "description": "Business Process Management (BPM) and WS-BPEL model long-running, multi-step enterprise workflows—combining human approval tasks, automated service calls, timers, and compensating rollbacks—as executable process definitions. Modern cloud equivalents include durable workflow orchestrators and enterprise platforms like IBM Business Automation Workflow.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "IBM Business Automation Workflow",
+        "url": "https://www.ibm.com/products/business-automation-workflow"
+      }
+    ]
+  },
+  "messaging-queues": {
+    "description": "Message queues and event-streaming brokers—such as RabbitMQ, Amazon SQS, and Apache Kafka—decouple producers from consumers, absorb traffic spikes, and enable reliable asynchronous background processing. Architects design for at-least-once delivery with idempotent consumers, dead-letter queues (DLQs), and schema registries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      }
+    ]
+  },
+  "web-mobile": {
+    "description": "Client platform architecture balances rich interactive UX with network latency, offline resilience, bundle budgets, and release-cycle constraints across browsers, iOS, and Android. Deciding where rendering, state caching, and API aggregation live (such as Backend-for-Frontend layers) keeps mobile and web apps fast.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/"
+      }
+    ]
+  },
+  "reactive-programming": {
+    "description": "Reactive programming models asynchronous data streams—user events, WebSocket frames, or telemetry feeds—as composable observables with backpressure, filtering, and error-recovery operators. It simplifies complex concurrent event coordination when used selectively for streaming flows rather than simple one-shot CRUD calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "HTML Living Standard: Server-Sent Events",
+        "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html"
+      }
+    ]
+  },
+  "functional-programming": {
+    "description": "Functional programming emphasizes pure functions, immutable data structures, higher-order composition, and explicit handling of side effects, making concurrent and distributed logic far easier to test and reason about. Even in multi-paradigm languages like TypeScript, Kotlin, or C#, functional core / imperative shell architectures reduce shared-state bugs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TypeScript Functions Handbook",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+      }
+    ]
+  },
+  "react-vue-angular": {
+    "description": "Modern frontend frameworks—React, Vue, and Angular—structure browser applications around declarative component trees, unidirectional data flow, and modular state management. Architects evaluate bundle size, TypeScript ergonomics, SSR/meta-framework ecosystems, and long-term enterprise stability when standardizing across web teams.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Angular Documentation",
+        "url": "https://angular.dev/"
+      }
+    ]
+  },
+  "spa-ssr-ssg": {
+    "description": "Web rendering architectures trade off interactivity, SEO, and infrastructure cost: SPAs render client-side for app-like transitions, SSR renders fresh HTML per request on the server for fast first paint and dynamic SEO, and SSG pre-builds static pages at deploy time for global CDN caching. Hybrid frameworks let teams pick the optimal strategy per route.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CDN Glossary - MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/CDN"
+      }
+    ]
+  },
+  "microfrontends": {
+    "description": "Microfrontends extend vertical team autonomy into the browser by splitting a large web application into independently built and deployed UI slices composed via Module Federation, server-side includes, or route-level shells. Adopt them only when large multi-team orgs hit release bottlenecks, as shared design systems and duplicate bundle weights add real complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Webpack Tree Shaking & Bundling",
+        "url": "https://webpack.js.org/guides/tree-shaking/"
+      }
+    ]
+  },
+  "w3c-and-whatwg": {
+    "description": "The W3C and WHATWG maintain the open web standards—HTML, DOM, Fetch, Streams, CSS, WebAuthn, and WCAG accessibility guidelines—that ensure cross-browser interoperability and long-term durability. Grounding web architectures on native platform standards reduces framework lock-in and improves accessibility and security.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WHATWG HTML Living Standard",
+        "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html"
+      }
+    ]
+  },
+  "frameworks": {
+    "description": "Enterprise and modeling frameworks—including TOGAF, UML, IAF, and BABOK—provide standardized notation, governance lifecycles, and stakeholder viewpoints for large-scale system transformations. Pragmatic architects adopt the lightweight subset of artifacts that clarifies risk instead of filling out templates for compliance theater.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The TOGAF Standard - The Open Group",
+        "url": "https://www.opengroup.org/togaf"
+      }
+    ]
+  },
+  "babok": {
+    "description": "The Business Analysis Body of Knowledge (BABOK) published by IIBA defines six core knowledge areas and elicitation techniques for translating business needs into verifiable solution requirements. Architects draw on BABOK stakeholder analysis and capability modeling to ensure technical designs solve the right organizational problem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "BABOK Guide - IIBA",
+        "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/"
+      }
+    ]
+  },
+  "iaf": {
+    "description": "Capgemini's Integrated Architecture Framework (IAF) structures enterprise architecture across four aspect areas—Business, Information, Information Systems, and Technology Infrastructure—evaluated through contextual, conceptual, logical, and physical abstraction levels. It integrates closely with TOGAF to align security and governance across multi-year programs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TOGAF Library - The Open Group",
+        "url": "https://www.opengroup.org/togaf%C2%AE-library"
+      }
+    ]
+  },
+  "uml": {
+    "description": "Unified Modeling Language (UML), standardized by OMG, defines formal structural diagrams (class, component, deployment) and behavioral diagrams (sequence, state machine, activity) for specifying software systems. Most modern teams pair selective UML sequence and state diagrams with C4 diagrams for clear, focused communication.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "UML Specification - Object Management Group",
+        "url": "https://www.omg.org/uml/"
+      }
+    ]
+  },
+  "togaf": {
+    "description": "TOGAF (The Open Group Architecture Framework) centers on the Architecture Development Method (ADM), an iterative cycle covering Architecture Vision, Business, Information Systems, and Technology architectures alongside governance and migration planning. Large enterprises use TOGAF and ArchiMate to coordinate portfolio-wide modernization.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The TOGAF Standard - The Open Group",
+        "url": "https://www.opengroup.org/togaf"
+      }
+    ]
+  },
+  "management": {
+    "description": "Software architects partner closely with delivery and IT service management practices—spanning Agile, Scrum, Kanban, ITIL, and formal program governance—to align architectural milestones with release cadences, risk gates, and operational readiness.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PMBOK Guide - PMI",
+        "url": "https://www.pmi.org/standards/pmbok"
+      }
+    ]
+  },
+  "certifications": {
+    "description": "Architecture and delivery certifications—such as AWS Solutions Architect, CKA, TOGAF, PMP, ITIL, and PRINCE2—provide structured curricula for learning cloud, governance, and service-management vocabulary. Treat certifications as a baseline learning milestone rather than a substitute for hands-on production delivery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PRINCE2 & Management Certifications - PeopleCert",
+        "url": "https://www.peoplecert.org/browse-certifications/project-programme-and-portfolio-management"
+      }
+    ]
+  },
+  "pmi": {
+    "description": "The Project Management Institute (PMI) maintains the PMBOK Guide, establishing global standards across governance, scope, schedule, cost, stakeholder, and risk performance domains for both predictive and agile delivery. Understanding PMI governance helps architects align technical milestones with enterprise PMO reporting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PMBOK Guide - PMI",
+        "url": "https://www.pmi.org/standards/pmbok"
+      }
+    ]
+  },
+  "itil": {
+    "description": "ITIL (Information Technology Infrastructure Library) defines IT service management practices—incident management, problem root-cause analysis, change enablement, and service-level agreements—that keep production platforms reliable after launch. Architects design observability, runbooks, and automated change gates to satisfy ITIL operational controls smoothly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PRINCE2 & ITIL Certifications - PeopleCert",
+        "url": "https://www.peoplecert.org/browse-certifications/project-programme-and-portfolio-management"
+      }
+    ]
+  },
+  "rup": {
+    "description": "The Rational Unified Process (RUP) is an iterative, architecture-centric development framework organized into four lifecycle phases—Inception, Elaboration, Construction, and Transition—designed to retire technical risk early through executable architectural prototypes. Many of its iterative risk-first principles carried directly into modern agile engineering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "UML Specification - Object Management Group",
+        "url": "https://www.omg.org/uml/"
+      }
+    ]
+  },
+  "prince2": {
+    "description": "PRINCE2 (Projects IN Controlled Environments) is a structured, stage-gated project management method emphasizing continued business justification, defined governance roles, management by exception, and product-based planning. Architects working in PRINCE2 programs deliver clear stage-gate design artifacts and risk assessments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PRINCE2 Certifications - PeopleCert",
+        "url": "https://www.peoplecert.org/browse-certifications/project-programme-and-portfolio-management"
+      }
+    ]
+  },
+  "agile-model": {
+    "description": "Agile software delivery favors iterative increments, continuous customer feedback, cross-functional collaboration, and evolutionary architecture over rigid upfront specification. Architects in agile teams build an intentional architectural runway just ahead of delivery sprints while refactoring continuously as requirements clarify.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Manifesto for Agile Software Development",
+        "url": "https://agilemanifesto.org/"
+      }
+    ]
+  },
+  "less": {
+    "description": "Large-Scale Scrum (LeSS) scales Scrum to multiple feature teams working from a single Product Backlog on one shared product without adding heavy coordination layers or specialized component silos. It emphasizes cross-component feature teams and shared architectural ownership to minimize handoff delays.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "LeSS (Large-Scale Scrum) Framework",
+        "url": "https://less.works/"
+      }
+    ]
+  },
+  "safe": {
+    "description": "The Scaled Agile Framework (SAFe) coordinates dozens of agile teams in large enterprises through Agile Release Trains (ARTs), quarterly Program Increment (PI) planning, Lean Portfolio Management, and dedicated System and Enterprise Architect roles. Watch for process rigidity and ensure architectural runway stays lightweight and feedback-driven.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scaled Agile Framework (SAFe)",
+        "url": "https://framework.scaledagile.com/"
+      }
+    ]
+  },
+  "xp": {
+    "description": "Extreme Programming (XP) pairs agile planning with disciplined engineering practices—test-driven development, continuous integration, pair programming, small releases, simple design, and merciless refactoring. XP's technical practices remain the bedrock of sustainable high-velocity software architecture.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Extreme Programming - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Extreme_programming"
+      }
+    ]
+  },
+  "kanban": {
+    "description": "Kanban optimizes continuous delivery flow by visualizing work stages on a board, enforcing strict Work-In-Progress (WIP) limits to expose bottlenecks, and measuring cycle time and throughput. It fits platform, SRE, and architecture support teams whose incoming work arrives continuously rather than in fixed sprints.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kanban Boards Guide - Atlassian",
+        "url": "https://www.atlassian.com/software/jira/features/kanban-boards"
+      }
+    ]
+  },
+  "scrum": {
+    "description": "Scrum organizes empirical product delivery into time-boxed Sprints (typically 1–4 weeks) with clear accountabilities—Product Owner, Scrum Master, and Developers—plus Planning, Daily Scrum, Review, and Retrospective events. Architects ensure technical enablers and non-functional acceptance criteria are visible inside the shared Product Backlog.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Official Scrum Guide",
+        "url": "https://scrumguides.org/"
+      }
+    ]
+  },
+  "networks": {
+    "description": "Networking fundamentals underpin every distributed architecture: understanding DNS resolution, routing, TLS handshakes, load balancing, VPC segmentation, and cross-zone latency prevents performance bottlenecks and lateral-movement security exposures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX HTTP Load Balancing Guide",
+        "url": "https://nginx.org/en/docs/http/load_balancing.html"
+      }
+    ]
+  },
+  "osi": {
+    "description": "The seven-layer OSI reference model—Physical, Data Link, Network, Transport, Session, Presentation, and Application—gives architects a crisp diagnostic framework for isolating connectivity bugs and distinguishing L4 TCP/UDP load balancers from L7 HTTP-aware reverse proxies and WAFs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Load Balancer Admin Guide",
+        "url": "https://docs.f5.com/nginx/admin-guide/load-balancer/http-load-balancer/"
+      }
+    ]
+  },
+  "tcp-ip-model": {
+    "description": "The four-layer TCP/IP suite (Link, Internet/IP, Transport TCP/UDP, Application) powers the real internet and cloud VPCs. Architects tune TCP keep-alives, connection pooling, congestion behavior, and UDP-based QUIC (HTTP/3) to minimize tail latency across high-traffic distributed services.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Reverse Proxy Admin Guide",
+        "url": "https://docs.f5.com/nginx/admin-guide/web-server/reverse-proxy/"
+      }
+    ]
+  },
+  "http-https": {
+    "description": "HTTP/1.1, multiplexed HTTP/2, and QUIC-based HTTP/3 carry most modern web and API traffic, while HTTPS wraps HTTP in TLS 1.3 to guarantee confidentiality, integrity, and server authentication. Architects configure HSTS, strict TLS ciphers, cache-control headers, and compression at the edge.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP HTTP Headers Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "proxies": {
+    "description": "Forward proxies mediate outbound client traffic for policy enforcement and caching, while reverse proxies (NGINX, Envoy, Traefik) sit in front of backend pools to terminate TLS, balance load, enforce rate limits, and hide internal topology. Layering edge CDNs with regional reverse proxies absorbs DDoS spikes cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Reverse Proxy Guide",
+        "url": "https://docs.f5.com/nginx/admin-guide/web-server/reverse-proxy/"
+      },
+      {
+        "kind": "official",
+        "title": "NGINX Proxy Module Reference",
+        "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+      }
+    ]
+  },
+  "firewalls": {
+    "description": "Network firewalls, cloud security groups, NACLs, and L7 Web Application Firewalls (WAFs) enforce default-deny traffic segmentation between public edge tiers, private application subnets, and isolated database enclaves. Pairing perimeter firewalls with zero-trust service identity blocks lateral movement if one workload is compromised.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare Developer Docs",
+        "url": "https://developers.cloudflare.com/"
+      }
+    ]
+  },
+  "operations-knowledge": {
+    "description": "Operational fluency—covering Linux fundamentals, Infrastructure as Code, CI/CD, container orchestration, service meshes, and cloud resiliency—ensures architectures are not just elegant on whiteboards but observable, repeatable, and recoverable under real production load.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Concepts Documentation",
+        "url": "https://kubernetes.io/docs/concepts/"
+      }
+    ]
+  },
+  "infrastructure-as-code": {
+    "description": "Infrastructure as Code (IaC) tools like Terraform, OpenTofu, and AWS CloudFormation declare networks, IAM policies, databases, and clusters in version-controlled templates so environments stay reproducible and auditable. Running plan previews in pull requests catches destructive infrastructure drift before apply.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform CLI Apply Documentation",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/apply"
+      },
+      {
+        "kind": "official",
+        "title": "AWS CloudFormation User Guide",
+        "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      }
+    ]
+  },
+  "cloud-providers": {
+    "description": "Major hyperscalers—AWS, Microsoft Azure, and Google Cloud—provide global regions, isolated availability zones, managed databases, IAM, and serverless primitives. Architects design across multiple AZs for high availability and evaluate managed-service velocity against multi-cloud portability costs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Regions and Availability Zones",
+        "url": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"
+      },
+      {
+        "kind": "official",
+        "title": "AWS, Azure, and GCP Service Comparison",
+        "url": "https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison"
+      }
+    ]
+  },
+  "serverless-concepts": {
+    "description": "Designing effective serverless workloads hinges on event-driven triggers, idempotent stateless handlers, provisioned concurrency for latency-sensitive paths, dead-letter queues, and fine-grained per-function IAM roles. Keep functions focused and avoid synchronous fan-out chains that amplify tail latency and billing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hono on Cloudflare Workers",
+        "url": "https://hono.dev/docs/getting-started/cloudflare-workers"
+      }
+    ]
+  },
+  "linux-unix": {
+    "description": "Because nearly all cloud VMs and containers run Linux, architects need working fluency with processes, cgroups, namespaces, systemd, file descriptors, TCP socket limits, and diagnostic utilities (ss, strace, top, journalctl) to reason accurately about container isolation and runtime bottlenecks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Amazon EC2 Concepts",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+      }
+    ]
+  },
+  "service-mesh": {
+    "description": "A service mesh such as Istio or Linkerd offloads cross-cutting microservice networking—mutual TLS encryption, retries, circuit breaking, canary traffic splitting, and L7 telemetry—into transparent sidecar or ambient proxies. Adopt a mesh once microservice count justifies its control-plane complexity and memory footprint.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Istio Service Mesh Overview",
+        "url": "https://istio.io/latest/about/service-mesh/"
+      },
+      {
+        "kind": "official",
+        "title": "Istio Traffic Management Concepts",
+        "url": "https://istio.io/latest/docs/concepts/traffic-management/"
+      }
+    ]
+  },
+  "ci-cd": {
+    "description": "Continuous Integration and Continuous Delivery pipelines automate linting, tests, container builds, security scans, and progressive rollouts (blue-green or canary) on every commit. Shortening lead time from commit to verified production deploy lowers batch risk and accelerates incident recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Security Hardening",
+        "url": "https://docs.github.com/actions/security-guides"
+      }
+    ]
+  },
+  "containers": {
+    "description": "Containers package applications and their exact runtime dependencies into immutable OCI images isolated via Linux namespaces and cgroups, orchestrated at scale by Kubernetes. Using multi-stage Docker builds, minimal base images, non-root users, and strict resource limits keeps container fleets secure and predictable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Multi-Stage Builds",
+        "url": "https://docs.docker.com/build/building/multi-stage/"
+      },
+      {
+        "kind": "official",
+        "title": "Kubernetes Concepts",
+        "url": "https://kubernetes.io/docs/concepts/"
+      }
+    ]
+  },
+  "cloud-design-patterns": {
+    "description": "Cloud design patterns—Circuit Breaker, Bulkhead, Retry with exponential backoff, Strangler Fig, Outbox, Cache-Aside, and CQRS—codify proven solutions for resiliency, elasticity, and zero-downtime migrations in unreliable cloud networks. Select patterns to mitigate specific measured failure modes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Polly .NET Resilience Patterns",
+        "url": "https://github.com/App-vNext/Polly"
+      },
+      {
+        "kind": "docs",
+        "title": "API Gateway Pattern",
+        "url": "https://microservices.io/patterns/apigateway.html"
+      }
+    ]
+  },
+  "visit-devops-roadmap": {
+    "description": "Deepening DevOps mastery strengthens every architectural decision by connecting system design directly to release automation, observability, incident response, and immutable cloud infrastructure. Pairing architecture skills with DevOps practices eliminates the handoff gap between design diagrams and reliable production operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      }
+    ]
+  },
+  "enterprise-software": {
+    "description": "Enterprise software platforms—ERP, CRM, document management, and BPM suites—anchor core finance, supply chain, HR, and compliance operations across large organizations. Architects focus on clean API integration, master data governance, and avoiding brittle point-to-point customizations that block vendor upgrades.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Documentation",
+        "url": "https://learn.microsoft.com/en-us/azure/"
+      }
+    ]
+  },
+  "ms-dynamics": {
+    "description": "Microsoft Dynamics 365 unifies cloud ERP and CRM applications—spanning Sales, Customer Service, Finance, and Supply Chain—built on Microsoft Dataverse and Power Platform. Architects integrate Dynamics 365 with enterprise estates using Dataverse Web APIs, Azure Service Bus events, and Entra ID governance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Dynamics 365 Documentation",
+        "url": "https://learn.microsoft.com/en-us/dynamics365/"
+      }
+    ]
+  },
+  "sap-erp-hana-business-objects": {
+    "description": "SAP ERP and SAP S/4HANA run mission-critical finance, procurement, and manufacturing on the in-memory SAP HANA columnar database, paired with SAP BusinessObjects for enterprise reporting. Modern SAP architects preserve a 'clean core' by building custom extensions side-by-side via APIs rather than modifying core ERP tables.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SAP HANA Platform Documentation",
+        "url": "https://help.sap.com/docs/SAP_HANA_PLATFORM/b3ee5778bc2e4a089d3299b82ec762a7/8b802ee620c64e7ea0ee1125646a7a66.html"
+      }
+    ]
+  },
+  "emc-dms": {
+    "description": "Documentum (originally EMC Documentum, now OpenText Documentum) is an enterprise content and document management platform providing versioned repositories, retention policies, access control, and regulatory compliance workflows. Architects integrate Documentum into modern cloud apps through its language-agnostic Documentum REST Services API.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenText Documentum Developer Portal",
+        "url": "https://developer.opentext.com/ce/products/documentum"
+      }
+    ]
+  },
+  "ibm-bpm": {
+    "description": "IBM Business Automation Workflow (the successor to IBM BPM) orchestrates structured enterprise business processes and unstructured case management with human task portals, decision rules, and audit trails. Architects expose its process APIs alongside event buses so long-running approvals integrate cleanly with modern microservices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "IBM Business Automation Workflow",
+        "url": "https://www.ibm.com/products/business-automation-workflow"
+      }
+    ]
+  },
+  "salesforce": {
+    "description": "Salesforce is a multi-tenant cloud CRM and application platform combining declarative automation, Apex server logic, Lightning Web Components, and REST/Bulk/Platform Event APIs. Architects designing Salesforce landscapes govern governor limits, data skew, sandbox CI/CD pipelines, and clean master-data sync with ERP backends.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Salesforce Developer Documentation",
+        "url": "https://developer.salesforce.com/docs"
+      }
+    ]
+  }
+}

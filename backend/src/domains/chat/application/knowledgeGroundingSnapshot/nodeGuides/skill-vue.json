@@ -1,0 +1,962 @@
+{
+  "components": {
+    "description": "Vue applications are structured as nested trees of self-contained components that encapsulate template markup, reactive state, and scoped styles. Each instance maintains isolated state and communicates through explicit props down and custom events up, preventing tight coupling across views. Splitting UI by responsibility keeps re-renders localized because Vue tracks reactive dependencies per component render effect.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Components Basics",
+        "url": "https://vuejs.org/guide/essentials/component-basics.html"
+      }
+    ]
+  },
+  "single-file-components-sfc": {
+    "description": "Single File Components group a component's template, script, and style blocks inside a single .vue file compiled by @vitejs/plugin-vue or vue-loader. Colocating markup, Composition API logic, and scoped CSS simplifies refactoring and enables IDE type checking via vue-tsc. Pre-compiled templates also skip shipping the runtime template compiler to browsers, reducing production bundle size.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Single-File Components",
+        "url": "https://vuejs.org/guide/scaling-up/sfc.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Vue 3 API: SFC Syntax Specification",
+        "url": "https://vuejs.org/api/sfc-spec.html"
+      }
+    ]
+  },
+  "create-vue": {
+    "description": "The official create-vue scaffolding tool initializes Vite-powered Vue 3 projects via npm create vue@latest with interactive prompts for TypeScript, Vue Router, Pinia, Vitest, and ESLint. Unlike the legacy webpack-based Vue CLI, it delivers instant dev server startup and fast Hot Module Replacement out of the box. Selecting only the features you need avoids carrying unused configuration and dependencies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Quick Start",
+        "url": "https://vuejs.org/guide/quick-start.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Vite Guide: Getting Started",
+        "url": "https://vite.dev/guide/"
+      }
+    ]
+  },
+  "component-registration": {
+    "description": "Components can be registered globally via app.component() or imported locally inside script setup, where every imported component is automatically available in the template. Local registration is strongly preferred because it makes dependency relationships explicit and allows bundlers to tree-shake unused components. Reserve global registration for tiny base primitives like icons or buttons used across nearly every view.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Component Registration",
+        "url": "https://vuejs.org/guide/components/registration.html"
+      }
+    ]
+  },
+  "props-events": {
+    "description": "Parent components pass read-only data downward using defineProps(), while children notify parents of state changes with defineEmits(). Enforcing one-way data flow prevents children from mutating parent state directly, which would otherwise trigger runtime warnings and hard-to-trace bugs. TypeScript generic signatures on defineProps and defineEmits validate payload shapes at compile time without runtime overhead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Props",
+        "url": "https://vuejs.org/guide/components/props.html"
+      },
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Component Events",
+        "url": "https://vuejs.org/guide/components/events.html"
+      }
+    ]
+  },
+  "v-model-binding": {
+    "description": "Custom components support two-way binding through v-model, which compiles to a modelValue prop paired with an update:modelValue event, or named variants like v-model:title. Since Vue 3.4, the defineModel() compiler macro replaces repetitive prop and emit boilerplate with a single writable ref synced with the parent. Be cautious when binding nested object properties directly, as mutating them bypasses the emit contract.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Component v-model",
+        "url": "https://vuejs.org/guide/components/v-model.html"
+      }
+    ]
+  },
+  "attribute-inheritance": {
+    "description": "Attributes and listeners passed to a component that are not declared in defineProps or defineEmits automatically fall through to its single root element, merging class and style values. Setting defineOptions({ inheritAttrs: false }) disables automatic fallthrough so you can bind useAttrs() onto a specific inner element like an input inside a wrapper. Multi-root fragments emit a runtime warning unless $attrs is explicitly bound.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Fallthrough Attributes",
+        "url": "https://vuejs.org/guide/components/attrs.html"
+      }
+    ]
+  },
+  "templates": {
+    "description": "Vue templates extend valid HTML with declarative bindings that compile into highly optimized Virtual DOM render functions during the build step. Because templates are statically analyzable, the Vue 3 compiler hoists static nodes and emits patch flags so updates only inspect dynamic bindings. Developers who need full programmatic control can still drop down to h() render functions or JSX when dynamic tag trees become unwieldy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Template Syntax",
+        "url": "https://vuejs.org/guide/essentials/template-syntax.html"
+      },
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Rendering Mechanism",
+        "url": "https://vuejs.org/guide/extras/rendering-mechanism.html"
+      }
+    ]
+  },
+  "template-syntax": {
+    "description": "Template syntax combines mustache text interpolation, v-bind attribute bindings, v-on event listeners, and structural directives inside declarative HTML. Each binding accepts a single JavaScript expression evaluated against the component instance with access to a restricted set of safe globals like Math and Date. Keeping expressions simple and moving multi-step transformations into computed properties prevents noisy, fragile templates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Template Syntax",
+        "url": "https://vuejs.org/guide/essentials/template-syntax.html"
+      }
+    ]
+  },
+  "interpolation": {
+    "description": "Double curly braces like {{ message }} render reactive values as plain text nodes and automatically HTML-escape special characters to guard against XSS injection. Text interpolation works only inside element content and cannot be placed inside HTML attributes, where v-bind or its colon shorthand is required instead. Complex formatting inside braces should be extracted into a computed() ref so values stay cached across renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Text Interpolation",
+        "url": "https://vuejs.org/guide/essentials/template-syntax.html#text-interpolation"
+      }
+    ]
+  },
+  "v-once": {
+    "description": "Adding v-once instructs Vue to render an element or component once and treat its entire subtree as static content on every subsequent update. This optimization is useful for large, immutable read-only blocks that depend on initial props but never need reactive patching afterward. Overusing v-once can create confusing stale UI bugs when a developer later expects a descendant binding to react to state changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 API: v-once Directive",
+        "url": "https://vuejs.org/api/built-in-directives.html#v-once"
+      }
+    ]
+  },
+  "v-pre": {
+    "description": "The v-pre directive tells the Vue template compiler to skip compilation for an element and all of its children, outputting raw mustache braces literally. It is handy for displaying template syntax examples in documentation or bypassing compilation on huge blocks of pure static HTML. Because directives inside a v-pre block are completely ignored, no reactive bindings or event listeners will activate within it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 API: v-pre Directive",
+        "url": "https://vuejs.org/api/built-in-directives.html#v-pre"
+      }
+    ]
+  },
+  "v-cloak": {
+    "description": "When mounting Vue directly on in-DOM templates without a build step, raw {{ mustache }} tags can flash briefly before JavaScript executes. Pairing the v-cloak attribute with a CSS rule like [v-cloak] { display: none; } hides uncompiled markup until the component instance finishes mounting and strips the attribute. Projects built with Single File Components and Vite rarely need v-cloak because templates are pre-compiled.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 API: v-cloak Directive",
+        "url": "https://vuejs.org/api/built-in-directives.html#v-cloak"
+      }
+    ]
+  },
+  "optimizing-renders": {
+    "description": "Rendering performance in Vue 3 improves when you keep prop identities stable, use v-memo on heavy list rows, and wrap large immutable datasets in shallowRef() or shallowReactive(). Avoiding deep reactivity on massive arrays eliminates proxy traversal overhead, while list virtualization limits DOM node counts for thousands of items. Always profile with Vue DevTools before adding manual optimizations like v-memo, which can introduce stale UI if dependency arrays are incomplete.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Performance",
+        "url": "https://vuejs.org/guide/best-practices/performance.html"
+      },
+      {
+        "kind": "official",
+        "title": "Vue 3 API: v-memo Directive",
+        "url": "https://vuejs.org/api/built-in-directives.html#v-memo"
+      }
+    ]
+  },
+  "directives": {
+    "description": "Directives are special v-prefixed attributes that apply reactive side effects to the DOM whenever their bound expression changes. They support arguments such as v-bind:href, dynamic arguments in square brackets, and dot-chained modifiers like .prevent that alter behavior without extra handler code. Vue ships with built-in directives for common DOM tasks and lets teams author custom directives for low-level element manipulation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Directives Syntax",
+        "url": "https://vuejs.org/guide/essentials/template-syntax.html#directives"
+      }
+    ]
+  },
+  "built-in-directives": {
+    "description": "Vue provides a core set of built-in directives including v-if, v-show, v-for, v-bind, v-on, v-model, v-slot, v-text, v-html, v-once, v-pre, v-cloak, and v-memo. The compiler recognizes these directives directly and generates specialized, lightweight render code rather than generic runtime hooks. Learning when to use shorthand forms like :, @, and # keeps templates concise while preserving clear intent.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 API: Built-in Directives",
+        "url": "https://vuejs.org/api/built-in-directives.html"
+      }
+    ]
+  },
+  "v-if-v-else-v-else-if": {
+    "description": "Conditional rendering with v-if, v-else-if, and v-else truly mounts and destroys DOM elements and child component instances as conditions toggle. Because inactive branches are not rendered at all, v-if has lower initial render cost than v-show but higher toggle cost when switched frequently. Never place v-if and v-for on the same element in Vue 3, since v-if evaluates first and cannot access the loop variable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Conditional Rendering",
+        "url": "https://vuejs.org/guide/essentials/conditional.html"
+      }
+    ]
+  },
+  "v-show": {
+    "description": "Unlike v-if, v-show always renders the element into the DOM and simply toggles its CSS display property between its original value and none. It excels for tabs, drawers, or panels that users toggle repeatedly because component state and DOM nodes stay preserved without teardown overhead. Note that v-show cannot be placed on a virtual template wrapper and does not pair with v-else.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: v-show vs v-if",
+        "url": "https://vuejs.org/guide/essentials/conditional.html#v-show"
+      }
+    ]
+  },
+  "v-for-lists": {
+    "description": "The v-for directive iterates over arrays, objects, ranges, or iterables to render repeated elements or components. Providing a unique, stable :key such as a database ID lets Vue's diffing algorithm reorder DOM nodes accurately instead of patching them in place and scrambling child input state. Avoid using array indices as keys whenever list items can be inserted, removed, or sorted.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: List Rendering",
+        "url": "https://vuejs.org/guide/essentials/list.html"
+      }
+    ]
+  },
+  "v-bind": {
+    "description": "Reactive HTML attributes and component props are bound with v-bind or its colon shorthand, supporting boolean attributes, object spreading via v-bind=\"attrs\", and special object/array syntax for class and style. Vue 3.4 also introduced same-name shorthand such as :id when the attribute matches a local variable name. Boolean attributes are omitted automatically when bound to false, null, or undefined.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Class and Style Bindings",
+        "url": "https://vuejs.org/guide/essentials/class-and-style.html"
+      },
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Attribute Bindings",
+        "url": "https://vuejs.org/guide/essentials/template-syntax.html#attribute-bindings"
+      }
+    ]
+  },
+  "v-on": {
+    "description": "The v-on directive, typically written with the @ shorthand, attaches DOM event listeners to elements and listens for custom events emitted by child components. It accepts method references, inline statements, and dynamic event names like @[eventName] while automatically cleaning up listeners when the component unmounts. Chaining built-in modifiers keeps DOM concerns like preventDefault out of your business logic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Event Handling",
+        "url": "https://vuejs.org/guide/essentials/event-handling.html"
+      }
+    ]
+  },
+  "v-model": {
+    "description": "On native form controls, v-model creates a two-way binding that pairs the right DOM property and event automatically, such as value plus input for text fields or checked plus change for checkboxes. It also respects IME composition for CJK languages so partial characters do not prematurely update reactive refs. On custom components, v-model wires up props and emitted update events cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Form Input Bindings",
+        "url": "https://vuejs.org/guide/essentials/forms.html"
+      }
+    ]
+  },
+  "v-slot": {
+    "description": "Named and scoped slots are targeted from a parent component using v-slot or its # shorthand on a template wrapper or directly on a component with a single default slot. Scoped slots expose child data through destructured slot props like #item=\"{ row }\", inverting template control without duplicating state logic. Shorthand syntax always requires an explicit slot name such as #default.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Slots",
+        "url": "https://vuejs.org/guide/components/slots.html"
+      }
+    ]
+  },
+  "v-html-v-text": {
+    "description": "The v-text directive updates an element's textContent safely, replacing all child content with a stringified value, whereas v-html injects raw HTML via innerHTML. Rendering untrusted user input with v-html creates severe Cross-Site Scripting (XSS) vulnerabilities unless the markup is sanitized beforehand with a library like DOMPurify. Also note that Vue does not compile directives or components inside strings passed to v-html.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 API: v-html and v-text",
+        "url": "https://vuejs.org/api/built-in-directives.html#v-html"
+      },
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Security Best Practices",
+        "url": "https://vuejs.org/guide/best-practices/security.html"
+      }
+    ]
+  },
+  "api-styles": {
+    "description": "Vue 3 supports two authoring styles on the exact same reactivity system: the Options API, which organizes code by option buckets like data and methods, and the Composition API, which groups logic by feature using imported functions. Both styles can coexist across components in one app, though mixing them heavily inside a single component hurts readability. Most new Vue 3 applications standardize on Composition API with script setup for superior TypeScript inference.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: API Styles Introduction",
+        "url": "https://vuejs.org/guide/introduction.html#api-styles"
+      },
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Composition API FAQ",
+        "url": "https://vuejs.org/guide/extras/composition-api-faq.html"
+      }
+    ]
+  },
+  "composition-api-script-setup": {
+    "description": "Using script setup provides compile-time syntactic sugar for the Composition API where top-level refs, computed properties, functions, and imported components are exposed to the template automatically. Compiler macros like defineProps(), defineEmits(), and defineExpose() eliminate boilerplate return objects and unlock full TypeScript type inference. Extracting shared stateful logic into reusable composables (useX functions) avoids the namespace collisions of Vue 2 mixins.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 API: <script setup>",
+        "url": "https://vuejs.org/api/sfc-script-setup.html"
+      },
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Composables",
+        "url": "https://vuejs.org/guide/reusability/composables.html"
+      }
+    ]
+  },
+  "options-api": {
+    "description": "The Options API defines a component through a declarative configuration object with sections for data, props, computed, methods, watch, and lifecycle hooks bound to this. Its structured layout feels approachable for developers coming from object-oriented backgrounds or maintaining legacy Vue 2 codebases. However, large components scatter related feature logic across multiple option blocks and offer weaker TypeScript inference than script setup.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 API: Options State",
+        "url": "https://vuejs.org/api/options-state.html"
+      },
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Composition API FAQ",
+        "url": "https://vuejs.org/guide/extras/composition-api-faq.html"
+      }
+    ]
+  },
+  "app-configurations": {
+    "description": "Every Vue 3 application starts with createApp(RootComponent), which returns an isolated app instance exposing app.config for customizing runtime behavior before calling app.mount(). Keeping settings on the app instance instead of a global Vue constructor prevents configuration leaks across multiple apps or unit test runs. Common options include errorHandler, warnHandler, globalProperties, and compilerOptions for custom web components.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Creating a Vue Application",
+        "url": "https://vuejs.org/guide/essentials/application.html"
+      },
+      {
+        "kind": "official",
+        "title": "Vue 3 API: Application Config",
+        "url": "https://vuejs.org/api/application.html#app-config"
+      }
+    ]
+  },
+  "error-warn-handler": {
+    "description": "Assigning app.config.errorHandler creates a centralized fallback that catches uncaught exceptions from component renders, watchers, lifecycle hooks, and event handlers so you can forward them to tools like Sentry. Its companion app.config.warnHandler intercepts development-mode runtime warnings for custom logging or strict test assertions, though it is stripped in production builds. Pair global handlers with local onErrorCaptured hooks when specific subtrees need fallback UI.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 API: app.config.errorHandler",
+        "url": "https://vuejs.org/api/application.html#app-config-errorhandler"
+      }
+    ]
+  },
+  "global-properties": {
+    "description": "Adding entries to app.config.globalProperties makes utilities or formatting helpers accessible on every component instance and directly inside templates, replacing Vue 2's Vue.prototype pattern. Overusing global properties obscures where dependencies originate and requires augmenting ComponentCustomProperties in TypeScript for type safety. Prefer provide/inject or explicit ES module imports inside script setup for clearer, tree-shakeable dependencies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 API: app.config.globalProperties",
+        "url": "https://vuejs.org/api/application.html#app-config-globalproperties"
+      }
+    ]
+  },
+  "performance-tracing": {
+    "description": "Enabling app.config.performance = true in development records component init, compile, render, and patch timings directly in the browser Performance timeline. Combined with the Vue DevTools performance tab, it helps pinpoint slow component mounts, excessive re-renders, and reactive churn without instrumenting code manually. Keep this flag disabled in production builds to avoid unnecessary mark and measure overhead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 API: app.config.performance",
+        "url": "https://vuejs.org/api/application.html#app-config-performance"
+      },
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Performance Profiling",
+        "url": "https://vuejs.org/guide/best-practices/performance.html"
+      }
+    ]
+  },
+  "lifecycle-hooks": {
+    "description": "Lifecycle hooks let components run code at well-defined stages from setup and mounting through reactive updates and final teardown. In the Composition API, hooks like onMounted, onUpdated, and onUnmounted must be registered synchronously inside setup() or a composable called during setup so Vue can bind them to the active instance. Failing to register hooks synchronously after an await expression causes Vue to ignore them with a warning.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Lifecycle Hooks",
+        "url": "https://vuejs.org/guide/essentials/lifecycle.html"
+      },
+      {
+        "kind": "official",
+        "title": "Vue 3 API: Composition Lifecycle Hooks",
+        "url": "https://vuejs.org/api/composition-api-lifecycle.html"
+      }
+    ]
+  },
+  "onmounted-onunmounted": {
+    "description": "The onMounted hook fires after a component's DOM subtree has been created and inserted, making it the right place for template ref measurements, third-party DOM widgets, and browser-only event listeners. Pairing it with onUnmounted ensures timers, WebSockets, ResizeObservers, and window listeners are torn down cleanly to prevent memory leaks. Neither hook runs during Server-Side Rendering, so browser globals like window are safe inside them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 API: onMounted & onUnmounted",
+        "url": "https://vuejs.org/api/composition-api-lifecycle.html#onmounted"
+      }
+    ]
+  },
+  "onupdated": {
+    "description": "The onUpdated hook executes after Vue finishes patching the DOM in response to any reactive state change in that component. Mutating reactive state inside onUpdated risks triggering an infinite update loop, so avoid state writes there and use watchers or computed properties instead. When you only need to inspect the DOM after a single specific state mutation, awaiting nextTick() is safer and more targeted.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 API: onUpdated",
+        "url": "https://vuejs.org/api/composition-api-lifecycle.html#onupdated"
+      }
+    ]
+  },
+  "onerrorcaptured": {
+    "description": "Registering onErrorCaptured lets a parent component intercept errors thrown by any descendant's render function, watcher, lifecycle hook, or event handler. Returning false from the hook stops the error from propagating further up the component tree or reaching app.config.errorHandler, enabling React-style error boundary components that render fallback UI. Remember that onErrorCaptured only catches descendant errors, not exceptions thrown inside the boundary component itself.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 API: onErrorCaptured",
+        "url": "https://vuejs.org/api/composition-api-lifecycle.html#onerrorcaptured"
+      }
+    ]
+  },
+  "event-handling": {
+    "description": "Vue handles DOM interactions declaratively with v-on or @ listeners that bind directly to reactive component state and automatically detach when elements unmount. Listeners support both native browser events and custom events emitted by child components, while modifiers streamline common DOM boilerplate like stopping propagation. Keeping event handlers thin and delegating complex logic to composable functions makes behavior straightforward to unit test.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Event Handling",
+        "url": "https://vuejs.org/guide/essentials/event-handling.html"
+      }
+    ]
+  },
+  "binding-events": {
+    "description": "Attaching listeners with @click, @input, or dynamic @[event] binds callbacks to native DOM elements or custom component emits defined via defineEmits(). Vue compiles event bindings into cached handler functions when possible, avoiding unnecessary child re-renders on parent updates. Multiple listeners can also be bound together or chained cleanly on the same element without manual addEventListener calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Listening to Events",
+        "url": "https://vuejs.org/guide/essentials/event-handling.html#listening-to-events"
+      }
+    ]
+  },
+  "inline-method-handlers": {
+    "description": "Method handlers like @click=\"save\" automatically receive the native DOM Event object, while inline handlers such as @click=\"remove(item.id, $event)\" let you pass custom arguments or run short expressions directly in the template. Vue distinguishes the two by inspecting whether the attribute value is a valid property path or an invocation expression. Avoid stuffing multi-line branching logic into inline handlers, as it obscures intent and complicates debugging.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Method vs Inline Handlers",
+        "url": "https://vuejs.org/guide/essentials/event-handling.html#method-handlers"
+      }
+    ]
+  },
+  "event-modifiers-prevent-stop": {
+    "description": "Event modifiers like .prevent, .stop, .self, .capture, .once, and .passive execute standard DOM event controls declaratively right on the listener attribute. Modifiers apply strictly in left-to-right order, so @click.prevent.self behaves differently from @click.self.prevent when clicks originate on child elements. Never combine .passive with .prevent on scroll or touch listeners, because browsers ignore preventDefault on passive handlers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Event Modifiers",
+        "url": "https://vuejs.org/guide/essentials/event-handling.html#event-modifiers"
+      }
+    ]
+  },
+  "key-mouse-modifiers": {
+    "description": "Keyboard and pointer modifiers filter events before invoking your handler, supporting kebab-case KeyboardEvent.key names like @keyup.page-down, aliases like .enter and .esc, system keys (.ctrl, .alt, .shift, .meta), and mouse buttons (.left, .right, .middle). Adding .exact ensures a shortcut fires only when no extra modifier keys are held down. Checking keyboard accessibility alongside custom shortcuts guarantees users navigating without a mouse stay supported.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Key and Mouse Modifiers",
+        "url": "https://vuejs.org/guide/essentials/event-handling.html#key-modifiers"
+      }
+    ]
+  },
+  "forms-handling": {
+    "description": "Form handling in Vue centers on synchronizing native HTML inputs with reactive refs via v-model, validating user input, and submitting structured payloads without full page reloads using @submit.prevent. For simple login or filter forms, native bindings and computed validation messages keep bundle size minimal. Larger multi-step workflows with async validation and nested arrays benefit from dedicated form libraries or schema validators.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Form Input Bindings",
+        "url": "https://vuejs.org/guide/essentials/forms.html"
+      }
+    ]
+  },
+  "input-bindings": {
+    "description": "Binding inputs with v-model handles text fields, textareas, single or array-backed checkboxes, radio groups, and single or multiple select elements seamlessly. Value bindings like :value, :true-value, and :false-value allow binding non-string objects or custom booleans instead of plain strings. Because v-model ignores initial value, checked, or selected HTML attributes, always declare the starting value inside your reactive state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Value Bindings",
+        "url": "https://vuejs.org/guide/essentials/forms.html#value-bindings"
+      }
+    ]
+  },
+  "modifiers-lazy-number-trim": {
+    "description": "Form modifiers customize how v-model updates reactive state: .lazy defers synchronization from the input event to the change event, .number parses numeric input with parseFloat when valid, and .trim strips leading and trailing whitespace automatically. These modifiers can be chained together, such as v-model.lazy.trim, to reduce noisy updates on every keystroke. Remember that .number falls back to the raw string if the value cannot be parsed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Form Input Modifiers",
+        "url": "https://vuejs.org/guide/essentials/forms.html#modifiers"
+      }
+    ]
+  },
+  "computed-properties": {
+    "description": "The computed() function derives reactive state from other refs or reactive objects and caches its result until one of its tracked dependencies actually changes. Computed getters should remain pure and free of side effects like network calls or DOM mutations, keeping data flow predictable. When a derived value also needs two-way binding, you can pass a { get, set } object to create a writable computed ref.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Computed Properties",
+        "url": "https://vuejs.org/guide/essentials/computed.html"
+      },
+      {
+        "kind": "official",
+        "title": "Vue 3 API: Reactivity Core",
+        "url": "https://vuejs.org/api/reactivity-core.html#computed"
+      }
+    ]
+  },
+  "computed-vs-methods": {
+    "description": "Calling a plain method inside a template re-executes it on every single component re-render, whereas a computed() property caches its output and recomputes only when its reactive dependencies change. Use computed properties for expensive filtering, sorting, or derived formatting that multiple parts of a template read. Choose a method when you must pass per-item arguments inside a v-for loop or rely on non-reactive values like Date.now().",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Computed Caching vs Methods",
+        "url": "https://vuejs.org/guide/essentials/computed.html#computed-caching-vs-methods"
+      }
+    ]
+  },
+  "watch-watcheffect": {
+    "description": "Use watch() to observe explicit reactive sources lazily and run side effects with access to both new and previous values, or watchEffect() to run immediately and auto-track every reactive dependency read synchronously during execution. Watchers support options like flush: 'post' for post-DOM reads, deep: true for nested mutations, and onCleanup or onWatcherCleanup() to cancel stale requests. Avoid deep watching huge objects when a targeted getter function suffices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Watchers",
+        "url": "https://vuejs.org/guide/essentials/watchers.html"
+      },
+      {
+        "kind": "official",
+        "title": "Vue 3 API: watch and watchEffect",
+        "url": "https://vuejs.org/api/reactivity-core.html#watch"
+      }
+    ]
+  },
+  "provide-inject": {
+    "description": "Dependency injection via provide() and inject() passes data or services from an ancestor component to deeply nested descendants without prop drilling through intermediate layers. Using Symbol keys typed with Vue's InjectionKey<T> avoids naming collisions and preserves strict TypeScript checking across large apps. When providing reactive state, expose readonly() refs alongside explicit mutator functions so descendants cannot mutate shared state unpredictably.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Provide / Inject",
+        "url": "https://vuejs.org/guide/components/provide-inject.html"
+      },
+      {
+        "kind": "official",
+        "title": "Vue 3 API: Dependency Injection",
+        "url": "https://vuejs.org/api/composition-api-dependency-injection.html"
+      }
+    ]
+  },
+  "custom-directives": {
+    "description": "Custom directives encapsulate reusable low-level DOM manipulation such as auto-focusing inputs, click-outside detection, or attaching tooltips through hooks like mounted, updated, and beforeUnmount. Inside script setup, any camelCase variable starting with v (like vFocus) registers automatically as a local directive. Prefer standard components and composables for general UI reuse, reserving custom directives strictly for direct DOM element access.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Custom Directives",
+        "url": "https://vuejs.org/guide/reusability/custom-directives.html"
+      }
+    ]
+  },
+  "slots-scoped-slots": {
+    "description": "Slots allow parent components to inject arbitrary template fragments into designated outlets inside a child component, supporting default content, named outlets, and fallback markup. Scoped slots elevate composition by passing internal child state back to the parent's slot template, enabling headless components like data tables, virtual lists, or comboboxes. Using defineSlots() in TypeScript enforces exact slot names and prop types at compile time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Slots",
+        "url": "https://vuejs.org/guide/components/slots.html"
+      }
+    ]
+  },
+  "vueuse-utility-collection": {
+    "description": "VueUse is a tree-shakeable collection of over 200 Composition API utilities covering browser APIs, sensors, state persistence, debouncing, and animations through composables like useLocalStorage, useDebounceFn, and useIntersectionObserver. Each composable handles SSR safety and automatic event cleanup on scope disposal, preventing common memory leaks. Because helpers are individually importable, bundlers ship only the exact utilities your app uses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "VueUse Guide",
+        "url": "https://vueuse.org/guide/"
+      }
+    ]
+  },
+  "routing": {
+    "description": "Client-side routing maps URL paths, query strings, and dynamic parameters to Vue components without triggering full browser page reloads. Proper route design supports lazy-loaded route chunks via dynamic import(), bookmarkable state in query params, and smooth scroll restoration. For simple widgets or multi-page apps, you may not need a router at all, whereas SPAs rely on dedicated routing to manage navigation lifecycles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Routing",
+        "url": "https://vuejs.org/guide/scaling-up/routing.html"
+      }
+    ]
+  },
+  "vue-router-official": {
+    "description": "Vue Router is the official router for Vue 3, providing createRouter(), history modes like createWebHistory(), RouterLink, RouterView, and Composition API helpers useRouter() and useRoute(). It integrates tightly with Vue's reactivity system so route params and query changes trigger reactive updates automatically. When deploying HTML5 history mode to static hosts, configure a server fallback to index.html so direct deep links do not 404.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue Router Guide",
+        "url": "https://router.vuejs.org/guide/"
+      }
+    ]
+  },
+  "nested-routes": {
+    "description": "Nested routes model hierarchical layouts by declaring a children array on a parent route whose component renders an inner RouterView outlet. This lets shared chrome such as navigation sidebars, tabs, or user headers remain mounted while child views swap cleanly across sub-paths. Omit the leading slash on child path definitions unless you intentionally want the child route to match from the root URL.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue Router Guide: Nested Routes",
+        "url": "https://router.vuejs.org/guide/essentials/nested-routes.html"
+      }
+    ]
+  },
+  "navigation-guards": {
+    "description": "Navigation guards intercept route transitions globally via router.beforeEach(), per route via beforeEnter, or inside components via onBeforeRouteLeave and onBeforeRouteUpdate. They power authentication checks, role-based redirects, unsaved-form prompts, and analytics logging by returning false or a target route location. Guard against infinite redirect loops by ensuring your redirect target does not trigger the same failing condition.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue Router Guide: Navigation Guards",
+        "url": "https://router.vuejs.org/guide/advanced/navigation-guards.html"
+      }
+    ]
+  },
+  "route-meta-fields": {
+    "description": "Route meta fields attach arbitrary metadata like requiresAuth, page titles, transition names, or breadcrumbs to route records. Reading to.matched inside a global navigation guard inspects meta properties across both parent and child routes, making nested authorization rules concise. In TypeScript projects, augmenting the RouteMeta interface provides autocomplete and type checking wherever route.meta is accessed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue Router Guide: Route Meta Fields",
+        "url": "https://router.vuejs.org/guide/advanced/meta.html"
+      }
+    ]
+  },
+  "state-management": {
+    "description": "Shared state across unrelated components can start as lightweight reactive() or ref() modules, then graduate to a dedicated store once DevTools inspection, SSR hydration, and modular actions matter. Keeping server cache in a data-fetching library and local UI toggles inside components prevents your global store from turning into an unmaintainable dumping ground. During SSR, state must always be instantiated per request to avoid cross-user data leaks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: State Management",
+        "url": "https://vuejs.org/guide/scaling-up/state-management.html"
+      }
+    ]
+  },
+  "pinia-official-recommendation": {
+    "description": "Pinia is Vue's official state management library, replacing Vuex with a flat, modular architecture, zero mutation boilerplate, and first-class TypeScript inference. Stores defined with defineStore() support both Option Stores and Composition API Setup Stores while offering automatic code splitting and Vue DevTools timeline support. Destructuring a store directly breaks reactivity unless you wrap reactive properties with storeToRefs().",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pinia Introduction",
+        "url": "https://pinia.vuejs.org/introduction.html"
+      },
+      {
+        "kind": "official",
+        "title": "Pinia Core Concepts",
+        "url": "https://pinia.vuejs.org/core-concepts/"
+      }
+    ]
+  },
+  "state-getters-actions": {
+    "description": "Every Pinia store organizes shared logic into state (reactive data), getters (cached computed values derived from state or other stores), and actions (synchronous or async methods that mutate state directly or call APIs). Setup Stores map these concepts naturally onto ref(), computed(), and regular functions inside defineStore(). Use store.$patch() to batch multiple state updates cleanly and store.$reset() to restore initial defaults in Option Stores.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pinia: State",
+        "url": "https://pinia.vuejs.org/core-concepts/state.html"
+      },
+      {
+        "kind": "official",
+        "title": "Pinia: Actions",
+        "url": "https://pinia.vuejs.org/core-concepts/actions.html"
+      }
+    ]
+  },
+  "plugins-persistence": {
+    "description": "Pinia plugins hook into store creation via pinia.use() to inject shared properties, subscribe to state changes with $subscribe, wrap actions with $onAction, or persist state across reloads. Packages like pinia-plugin-persistedstate sync selected store fields to localStorage, sessionStorage, or cookies automatically. When building SSR apps, restrict storage writes to the client and avoid persisting sensitive auth tokens in plain localStorage.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pinia: Plugins",
+        "url": "https://pinia.vuejs.org/core-concepts/plugins.html"
+      }
+    ]
+  },
+  "forms-ecosystem": {
+    "description": "Beyond raw v-model bindings, the Vue forms ecosystem offers dedicated libraries for schema validation, field-level dirty and touched tracking, dynamic field arrays, and accessible error markup. Choosing between headless validators like VeeValidate or Vuelidate and an all-in-one form framework like FormKit depends on whether you already have a UI component library. Standardizing on one form layer prevents duplicated validation rules across complex multi-step flows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Form Input Bindings",
+        "url": "https://vuejs.org/guide/essentials/forms.html"
+      },
+      {
+        "kind": "docs",
+        "title": "VeeValidate v4 Documentation",
+        "url": "https://vee-validate.logaretm.com/v4/"
+      }
+    ]
+  },
+  "veevalidate": {
+    "description": "VeeValidate provides a headless form validation layer for Vue 3 via composables like useForm() and useField() or template components, pairing seamlessly with Zod, Yup, or Valibot schemas. It tracks touched, dirty, validating, and submission states without dictating your HTML markup or CSS framework. Using defineField() streamlines binding third-party UI inputs while minimizing boilerplate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "VeeValidate v4 Guide",
+        "url": "https://vee-validate.logaretm.com/v4/"
+      }
+    ]
+  },
+  "formkit": {
+    "description": "FormKit is a full-featured Vue 3 form framework centered on a single FormKit component that bundles accessible HTML markup, built-in validation rules, error messages, and automatic nested form data trees. Its JSON-serializable schema format can generate entire dynamic forms from backend definitions without hand-wiring v-model bindings. Because FormKit owns the rendered input structure, styling it to match an existing component library requires configuring its theme or class overrides.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "FormKit: What is FormKit?",
+        "url": "https://formkit.com/getting-started/what-is-formkit"
+      }
+    ]
+  },
+  "vuelidate": {
+    "description": "Vuelidate is a lightweight, model-based validation library for Vue 3 driven by the useVuelidate(rules, state) composable that keeps validation logic completely decoupled from your template markup. It evaluates built-in, custom, and async rules reactively against your existing refs or reactive objects and exposes $invalid, $dirty, and $errors flags. Unlike schema-first tools, Vuelidate requires you to manage form submission and field UI wiring yourself.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vuelidate Documentation",
+        "url": "https://vuelidate-next.netlify.app/"
+      }
+    ]
+  },
+  "ssr-ssg-frameworks": {
+    "description": "Server-Side Rendering (SSR) and Static Site Generation (SSG) pre-render Vue components into HTML ahead of hydration, improving First Contentful Paint and search engine crawlability over pure SPAs. Frameworks built atop Vue handle tricky SSR concerns like per-request state isolation, payload serialization, and client hydration mismatches automatically. Choosing between SSR, SSG, and SPA depends on how frequently your content changes and whether pages are user-specific.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Server-Side Rendering (SSR)",
+        "url": "https://vuejs.org/guide/scaling-up/ssr.html"
+      }
+    ]
+  },
+  "nuxt-js-fullstack-ssr": {
+    "description": "Nuxt is the premier full-stack Vue framework, pairing file-based routing, auto-imported composables, and the Nitro server engine to support SSR, static pre-rendering, and hybrid routeRules in one codebase. Composables like useFetch() and useAsyncData() serialize server responses into the HTML payload so the client does not re-fetch identical data during hydration. Avoid touching browser-only globals outside onMounted or client-only blocks to prevent hydration mismatches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Nuxt Documentation: Introduction",
+        "url": "https://nuxt.com/docs/4.x/getting-started/introduction"
+      }
+    ]
+  },
+  "vitepress-ssg-docs": {
+    "description": "VitePress is a Vite-powered Static Site Generator built on Vue 3 that compiles Markdown files into pre-rendered HTML pages that hydrate into a fast SPA after initial load. Because every Markdown file is processed as a Vue SFC, you can embed interactive Vue components directly inside documentation while Vue's compiler strips static text from the JS payload. It is ideal for docs, blogs, and marketing sites whose data is known at build time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "VitePress: What is VitePress?",
+        "url": "https://vitepress.dev/guide/what-is-vitepress"
+      }
+    ]
+  },
+  "quasar-cross-platform": {
+    "description": "Quasar is an MIT-licensed Vue 3 framework combining over 120 accessible UI components, directives, and a Vite-based CLI that compiles a single codebase to SPA, SSR, PWA, Electron desktop, and Capacitor mobile targets. Each build mode tree-shakes platform-specific code so web deployments never carry mobile runtime overhead. Adopting Quasar works best when you want an all-inclusive Material-inspired ecosystem rather than assembling separate UI and build tools.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Quasar: Introduction",
+        "url": "https://quasar.dev/introduction-to-quasar/"
+      }
+    ]
+  },
+  "api-data-fetching": {
+    "description": "Fetching remote data in Vue 3 involves coordinating reactive loading, error, and data states while handling race conditions, request cancellation via AbortController, and caching across component mounts. Simple views can fetch inside composables or watchEffect with cleanup hooks, whereas data-heavy apps benefit from dedicated server-state caches like TanStack Vue Query. Separating server state from Pinia client state avoids stale manual cache synchronization.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Composables (Async State)",
+        "url": "https://vuejs.org/guide/reusability/composables.html#async-state-example"
+      }
+    ]
+  },
+  "tanstack-query-vue-query": {
+    "description": "TanStack Query for Vue manages asynchronous server state through useQuery() and useMutation(), delivering automatic caching, request deduplication, background refetching, pagination, and optimistic updates. Passing reactive refs or getter functions inside queryKey automatically re-triggers queries whenever parameters change. Moving API responses out of Pinia into Vue Query eliminates repetitive loading flags and stale-cache invalidation bugs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TanStack Query: Vue Overview",
+        "url": "https://tanstack.com/query/latest/docs/framework/vue/overview"
+      }
+    ]
+  },
+  "axios": {
+    "description": "Axios is a promise-based HTTP client popular in Vue projects for its automatic JSON parsing, request and response interceptors, configurable timeouts, and centralized axios.create() instances. Interceptors make attaching auth headers, refreshing expired tokens, and normalizing API errors straightforward across an entire app. Unlike Fetch, Axios rejects promises automatically on non-2xx HTTP statuses, though it adds a small bundle footprint.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Axios Documentation: Getting Started",
+        "url": "https://axios-http.com/docs/intro"
+      }
+    ]
+  },
+  "native-fetch": {
+    "description": "The built-in browser Fetch API performs HTTP requests with zero external dependencies and supports streaming responses plus cancellation via AbortSignal. Because fetch() only rejects on network failures and resolves normally on 404 or 500 responses, always check response.ok before calling response.json(). Wrapping fetch in a small typed composable or helper standardizes base URLs, auth headers, and error parsing across your Vue app.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using the Fetch API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+      }
+    ]
+  },
+  "apollo-client-graphql": {
+    "description": "Vue Apollo integrates Apollo Client's normalized GraphQL cache with Vue 3 through composables like useQuery(), useMutation(), and useSubscription(). Query variables can be passed as reactive refs so Apollo refetches or reads from its cache automatically whenever inputs change, updating every component displaying that normalized entity. Remember to call provideApolloClient or register DefaultApolloClient in app setup so composables resolve the client instance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue Apollo Composable API",
+        "url": "https://v5.apollo.vuejs.org/api/composable/"
+      }
+    ]
+  },
+  "testing-styling": {
+    "description": "Shipping reliable, maintainable Vue 3 interfaces requires pairing automated tests across unit, component, and end-to-end layers with a consistent styling architecture. Modern Vue tooling converges on Vite-native runners like Vitest alongside scoped SFC styles, utility-first CSS, or accessible component libraries. Defining clear testing boundaries and design tokens early keeps refactors safe as the component tree grows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Testing",
+        "url": "https://vuejs.org/guide/scaling-up/testing.html"
+      },
+      {
+        "kind": "official",
+        "title": "Vue 3 API: SFC CSS Features",
+        "url": "https://vuejs.org/api/sfc-css-features.html"
+      }
+    ]
+  },
+  "testing": {
+    "description": "Vue applications benefit from a layered testing strategy: fast unit tests for pure functions and composables, mounted component tests verifying props, slots, and emitted events, and browser E2E tests covering critical user flows. Test public behavior—rendered output, user interactions, and emitted events—rather than asserting against private internal refs so refactors do not break brittle specs. Official @vue/test-utils powers both Vitest and higher-level testing wrappers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Testing",
+        "url": "https://vuejs.org/guide/scaling-up/testing.html"
+      },
+      {
+        "kind": "official",
+        "title": "Vue Test Utils Guide",
+        "url": "https://test-utils.vuejs.org/guide/"
+      }
+    ]
+  },
+  "vitest": {
+    "description": "Vitest is the recommended unit and component test runner for Vue 3 because it shares your existing vite.config.ts, plugins, and path aliases with zero duplicate bundler setup. It offers Jest-compatible expect assertions, built-in mocking, watch mode with instant HMR-style re-runs, and browser or jsdom/happy-dom environments. Pair Vitest with @vue/test-utils mount() to test Single File Components and composables rapidly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Guide: Getting Started",
+        "url": "https://vitest.dev/guide/"
+      }
+    ]
+  },
+  "vue-testing-library": {
+    "description": "Vue Testing Library wraps @vue/test-utils with user-centric DOM queries like getByRole, getByLabelText, and findByText so tests interact with components the same way real users and assistive technologies do. By intentionally discouraging inspection of component internals or private refs, it catches accessibility regressions and survives internal refactors cleanly. Pair it with @testing-library/user-event to simulate realistic typing and pointer sequences.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue Testing Library: Introduction",
+        "url": "https://testing-library.com/docs/vue-testing-library/intro/"
+      }
+    ]
+  },
+  "playwright-cypress-e2e": {
+    "description": "End-to-end frameworks like Playwright and Cypress drive real browsers against a running Vue build to verify routing, authentication, API integration, and visual flows that jsdom unit tests cannot replicate. Playwright excels at fast parallel execution across Chromium, Firefox, and WebKit with trace viewer debugging, while Cypress offers an interactive time-travel runner and component testing mode. Keep E2E suites focused on high-value journeys to avoid slow, flaky CI pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Playwright Documentation: Introduction",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: E2E Testing",
+        "url": "https://vuejs.org/guide/scaling-up/testing.html#e2e-testing"
+      }
+    ]
+  },
+  "ui-libraries": {
+    "description": "Vue 3 UI libraries span opinionated design systems like Vuetify and Element Plus, styled utility kits, and headless accessible primitives such as Reka UI or PrimeVue unstyled mode. Adopting a full component suite accelerates dashboards and admin tools with ready-made tables, dialogs, and date pickers, whereas headless primitives plus custom CSS fit bespoke brand systems better. Always verify Vue 3 tree-shaking, SSR compatibility, and keyboard accessibility before committing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue 3 Guide: Class and Style Bindings",
+        "url": "https://vuejs.org/guide/essentials/class-and-style.html"
+      }
+    ]
+  },
+  "tailwind-css": {
+    "description": "Tailwind CSS is a utility-first CSS framework that pairs cleanly with Vue SFCs by styling elements directly via composable class names and tree-shaking unused rules at build time via Vite. It eliminates naming collisions and context-switching between template and style blocks while enforcing consistent spacing, typography, and color tokens. For reusable UI variants, encapsulate utility combinations inside small Vue components rather than overusing @apply.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tailwind CSS Documentation",
+        "url": "https://tailwindcss.com/docs/styling-with-utility-classes"
+      }
+    ]
+  },
+  "vuetify": {
+    "description": "Vuetify is a comprehensive Material Design component framework for Vue 3 offering dozens of accessible, responsive components, a 12-column grid system, theming, and built-in RTL support. Using vite-plugin-vuetify enables automatic component imports and tree-shaking so production bundles include only the v-btn or v-data-table widgets you actually render. Overriding Material defaults heavily can fight the framework, so it fits best when Material ergonomics match your product.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vuetify: Installation & Getting Started",
+        "url": "https://vuetifyjs.com/en/getting-started/installation/"
+      }
+    ]
+  },
+  "element-plus": {
+    "description": "Element Plus is a Vue 3 component library tailored for desktop web applications and enterprise admin dashboards, featuring rich data tables, trees, forms, and date pickers written in TypeScript. Configuring unplugin-vue-components and unplugin-auto-import lets Vite import components and styles on demand instead of bundling the entire library. Theme customization works cleanly through CSS variables or Sass variable overrides.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Element Plus: Installation Guide",
+        "url": "https://element-plus.org/en-US/guide/installation"
+      }
+    ]
+  },
+  "mobile-apps": {
+    "description": "Vue developers can ship iOS and Android apps without rewriting in Swift or Kotlin by choosing either a WebView native container like Capacitor or a native-view renderer like NativeScript-Vue. WebView approaches maximize code sharing with an existing Vue web app and CSS ecosystem, while native renderers trade web DOM compatibility for platform-native UI widgets. Evaluating offline storage, animation smoothness, and native SDK access early guides the right pick.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Capacitor Documentation",
+        "url": "https://capacitorjs.com/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "NativeScript-Vue Documentation",
+        "url": "https://nativescript-vue.org/"
+      }
+    ]
+  },
+  "capacitor": {
+    "description": "Capacitor wraps any compiled Vite and Vue 3 web bundle inside native iOS and Android shells while exposing JavaScript plugin APIs for camera, push notifications, biometrics, and filesystem access. Because your UI runs in a modern WebView, existing Vue Router, Pinia, Tailwind, and UI libraries work largely unchanged with minimal platform-specific branching. Native Xcode and Android Studio projects remain checked into your repo so teams can drop into Swift or Kotlin whenever needed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Capacitor Documentation: Introduction",
+        "url": "https://capacitorjs.com/docs/"
+      }
+    ]
+  },
+  "nativescript-vue": {
+    "description": "NativeScript-Vue uses a custom Vue 3 renderer to map template elements like StackLayout, Label, and Button directly to real iOS UIKit and Android View widgets without a WebView. Your Vue Composition API logic runs in an embedded V8 engine with direct access to native iOS and Android SDKs and CocoaPods or Gradle libraries. Because there is no browser DOM, standard HTML tags and web CSS libraries do not work out of the box.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NativeScript-Vue Official Site",
+        "url": "https://nativescript-vue.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "NativeScript Documentation",
+        "url": "https://docs.nativescript.org/"
+      }
+    ]
+  }
+}

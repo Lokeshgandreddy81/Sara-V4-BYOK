@@ -1,0 +1,602 @@
+{
+  "interfaces-and-navigation": {
+    "description": "These nodes cover how SwiftUI screens move from one to another: navigation stacks, the older NavigationView, value-based NavigationLink, pushing versus presenting, and dismissing modals. The central idea is that navigation is derived from state rather than triggered by imperative push calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Navigation",
+        "url": "https://developer.apple.com/documentation/swiftui/navigation"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — NavigationStack",
+        "url": "https://developer.apple.com/documentation/swiftui/navigationstack"
+      }
+    ]
+  },
+  "swiftui-nav-stacks": {
+    "description": "NavigationStack takes a binding to a NavigationPath or typed array, and navigationDestination(for:) declares which view renders each value type. This makes deep linking and state restoration a matter of writing the path, though path types must be Hashable and destinations should not be registered inside lazy containers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — NavigationStack",
+        "url": "https://developer.apple.com/documentation/swiftui/navigationstack"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Navigation",
+        "url": "https://developer.apple.com/documentation/swiftui/navigation"
+      }
+    ]
+  },
+  "navigation-view": {
+    "description": "NavigationView was SwiftUI's first container for a root screen and detail pushes, with NavigationLink(isActive:) driving navigation before NavigationStack existed. It still appears in older codebases, where doubled navigation bars on iPad and fragile programmatic back are the usual reasons to migrate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — NavigationView",
+        "url": "https://developer.apple.com/documentation/swiftui/navigationview"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — NavigationStack",
+        "url": "https://developer.apple.com/documentation/swiftui/navigationstack"
+      }
+    ]
+  },
+  "navigationlink": {
+    "description": "NavigationLink has a destination-based form and a value-based form: the value form appends to the enclosing stack's path, while the destination form constructs the target view immediately. Destination links inside a lazy list can build expensive views eagerly, so value links with lazy destination registration are preferred.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — NavigationLink",
+        "url": "https://developer.apple.com/documentation/swiftui/navigationlink"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — List",
+        "url": "https://developer.apple.com/documentation/swiftui/list"
+      }
+    ]
+  },
+  "pushing-presenting": {
+    "description": "Pushing places a screen on a navigation stack with a back button, while presenting shows a sheet or cover on top of the stack and needs an explicit dismiss. On iPhone sheets cover nearly full height and on iPad they can become formsheets or popovers, so flows should not depend on one presentation style.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Modal Presentations",
+        "url": "https://developer.apple.com/documentation/swiftui/modal-presentations"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — sheet(isPresented:onDismiss:content:)",
+        "url": "https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)"
+      }
+    ]
+  },
+  "modals-and-navigation": {
+    "description": "Modals interrupt the current flow, so they suit focused tasks and confirmations that require explicit action. SwiftUI supplies alerts, confirmation dialogs, sheets, full-screen covers and popovers, each driven by a Boolean binding or an optional item that controls visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Alert",
+        "url": "https://developer.apple.com/documentation/swiftui/alert"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Modal Presentations",
+        "url": "https://developer.apple.com/documentation/swiftui/modal-presentations"
+      }
+    ]
+  },
+  "presenting-dismissing-views": {
+    "description": "A SwiftUI modal is shown by binding a sheet or fullScreenCover to a Boolean or selected optional item and hidden by clearing it. Inside the presented view, the dismiss environment action closes it without threading the binding back down, and interactive dismissal can be disabled when data would be lost.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — sheet(isPresented:onDismiss:content:)",
+        "url": "https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Environment",
+        "url": "https://developer.apple.com/documentation/swiftui/environment"
+      }
+    ]
+  },
+  "ui-design": {
+    "description": "UI design for Apple platforms starts from the Human Interface Guidelines, which describe layout, colour, typography and motion across devices. These nodes cover the guidelines, the HIG itself and the visual foundations that make an app feel native rather than merely functional.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple — Human Interface Guidelines",
+        "url": "https://developer.apple.com/design/human-interface-guidelines"
+      },
+      {
+        "kind": "official",
+        "title": "Apple — HIG Layout",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/layout"
+      }
+    ]
+  },
+  "design-guidelines": {
+    "description": "Apple's design guidance is organised into foundations such as colour and typography, patterns for tasks like onboarding and search, and components such as buttons and navigation bars. Reading it alongside platform differences avoids importing Android-style patterns or assuming one screen size.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple — Human Interface Guidelines",
+        "url": "https://developer.apple.com/design/human-interface-guidelines"
+      },
+      {
+        "kind": "official",
+        "title": "Apple — HIG Layout",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/layout"
+      }
+    ]
+  },
+  "hig": {
+    "description": "The Human Interface Guidelines state Apple's principles of clarity, deference and depth and give concrete rules such as 44-point minimum tap targets, safe areas and semantic colours. Following them is a practical shortcut to accessibility and reviewer expectations, not only a stylistic preference.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple — Human Interface Guidelines",
+        "url": "https://developer.apple.com/design/human-interface-guidelines"
+      },
+      {
+        "kind": "official",
+        "title": "Apple — HIG Typography",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/typography"
+      }
+    ]
+  },
+  "sub-ui-design": {
+    "description": "The visual side of Apple design rests on colour, typography, layout and motion working together: semantic colours adapt to appearances, text styles respond to Dynamic Type, and motion clarifies hierarchy. These foundations apply equally to UIKit and SwiftUI screens.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple — HIG Color",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/color"
+      },
+      {
+        "kind": "official",
+        "title": "Apple — HIG Motion",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/motion"
+      }
+    ]
+  },
+  "core-animation": {
+    "description": "Core Animation is the layer-backed animation system behind UIKit and SwiftUI transitions, handling timing, layer properties and motion effects. These nodes cover how to create animations, tune their curves and add rendered motion graphics, and when a simpler view animation is enough.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Core Animation",
+        "url": "https://developer.apple.com/documentation/quartzcore"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — CALayer",
+        "url": "https://developer.apple.com/documentation/quartzcore/calayer"
+      }
+    ]
+  },
+  "motion-effects": {
+    "description": "Good motion explains cause and effect, so Apple's guidance favours short, interruptible animations with spring curves that respond to velocity. Core Animation provides spring, keyframe and transition animations on layers, while UIView.animate covers many cases with less code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple — HIG Motion",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/motion"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — CASpringAnimation",
+        "url": "https://developer.apple.com/documentation/quartzcore/caspringanimation"
+      }
+    ]
+  },
+  "basics-creating-animations": {
+    "description": "A CABasicAnimation interpolates one key path such as opacity or transform.scale from a start to an end value and is added to a layer for a key. It animates the presentation layer rather than the model, so the property snaps back unless you set the final value or disable removal on completion.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — CABasicAnimation",
+        "url": "https://developer.apple.com/documentation/quartzcore/cabasicanimation"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — CATransaction",
+        "url": "https://developer.apple.com/documentation/quartzcore/catransaction"
+      }
+    ]
+  },
+  "lottie": {
+    "description": "Lottie plays animations exported from After Effects as JSON through a lightweight runtime, and lottie-ios is Airbnb's player for it. Vector animations stay small and scale cleanly, but complex files still consume CPU or GPU time, so precompose layers and test on older devices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Lottie for iOS (GitHub)",
+        "url": "https://github.com/airbnb/lottie-ios"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Core Animation",
+        "url": "https://developer.apple.com/documentation/quartzcore"
+      }
+    ]
+  },
+  "architectural-patterns": {
+    "description": "Architecture patterns divide an app into responsibilities with clear boundaries: MVC, MVP, MVVM, MVVM-C, VIPER and the Composable Architecture. They differ in how much testable logic sits outside UIKit and who owns navigation, and none replaces simple, well-factored code.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Model-View-Controller",
+        "url": "https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Model-View-ViewModel",
+        "url": "https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel"
+      }
+    ]
+  },
+  "design-architecture": {
+    "description": "Designing an app's architecture means deciding dependency direction, module boundaries and testability: features depend on abstractions while networking and persistence sit behind protocols. Choosing the simplest structure that keeps views free of business logic usually outlives any single pattern.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Model-View-ViewModel",
+        "url": "https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Don't repeat yourself",
+        "url": "https://en.wikipedia.org/wiki/Don%27t_repeat_yourself"
+      }
+    ]
+  },
+  "mvc": {
+    "description": "Model-View-Controller splits data, presentation and event handling and is UIKit's native design. In practice a UIViewController often absorbs networking, layout and navigation, producing the massive view controller problem, so MVC works best when controllers delegate real work.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Model-View-Controller",
+        "url": "https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — View Controllers",
+        "url": "https://developer.apple.com/documentation/uikit/view_controllers"
+      }
+    ]
+  },
+  "mvp": {
+    "description": "Model-View-Presenter moves presentation logic into a presenter that talks to a passive view through a protocol. The view only forwards user events and renders what it is told, which makes presenters straightforward to unit test without a simulator or storyboard.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Model-View-Presenter",
+        "url": "https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93presenter"
+      }
+    ]
+  },
+  "mvvm": {
+    "description": "Model-View-ViewModel exposes view-ready state from a view model with no UIKit dependency, and the view observes and binds to it. In Swift this pairs with observable properties or Combine, making formatting and validation logic testable while keeping the view layer thin.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Model-View-ViewModel",
+        "url": "https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Managing model data in your app",
+        "url": "https://developer.apple.com/documentation/swiftui/managing-model-data-in-your-app"
+      }
+    ]
+  },
+  "mvvm-c": {
+    "description": "MVVM with Coordinators moves navigation out of view controllers into coordinator objects that own child flows and choose which screen appears next. View models emit navigation intent instead of pushing controllers, which makes deep links, reusable feature flows and navigation tests much easier.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Model-View-ViewModel",
+        "url": "https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — NavigationStack",
+        "url": "https://developer.apple.com/documentation/swiftui/navigationstack"
+      }
+    ]
+  },
+  "tca": {
+    "description": "The Composable Architecture from Point-Free models features as State, Action and a pure reducer that returns effects, with a Store driving the view. Side effects become values that can be tested deterministically, at the cost of extra boilerplate and a third-party dependency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Composable Architecture (GitHub)",
+        "url": "https://github.com/pointfreeco/swift-composable-architecture"
+      }
+    ]
+  },
+  "viper": {
+    "description": "VIPER divides a module into View, Interactor, Presenter, Entity and Router, each with a single role and communication through protocols. It suits large teams and features with heavy business rules, but the number of types per screen makes it cumbersome for small apps.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Model-View-Presenter",
+        "url": "https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93presenter"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Model-View-Controller",
+        "url": "https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller"
+      }
+    ]
+  },
+  "patterns-and-techniques": {
+    "description": "These nodes cover everyday code-sharing and asynchronous patterns in Swift: delegates, closures and escaping callbacks, capture rules and the callback nesting that async/await and reactive frameworks were designed to remove. They are the vocabulary behind most Cocoa APIs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Callback (computer programming)",
+        "url": "https://en.wikipedia.org/wiki/Callback_(computer_programming)"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — Closures",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/closures/"
+      }
+    ]
+  },
+  "delegate-pattern": {
+    "description": "The delegate pattern lets one object hand decisions or callbacks to another through a protocol, keeping the delegating class reusable. A delegate is usually weak to avoid a retain cycle, and it fits one-to-one relationships where closures suit one-off completion and notifications suit one-to-many broadcasts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UITableViewDataSource",
+        "url": "https://developer.apple.com/documentation/uikit/uitableviewdatasource"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — Protocols",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/"
+      }
+    ]
+  },
+  "implementing-delegates": {
+    "description": "Implementing a delegate means declaring a protocol with the events you need, exposing a weak delegate property, and conforming in the receiving type. Optional requirements use @objc and optional, though splitting into several smaller protocols is often cleaner than many optional methods.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — Protocols",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UITableViewDataSource",
+        "url": "https://developer.apple.com/documentation/uikit/uitableviewdatasource"
+      }
+    ]
+  },
+  "callbacks": {
+    "description": "A callback is a function passed to code that invokes it when work completes, such as a completion handler taking a result and an error. In Swift callbacks are closures, and if the caller stores them beyond the current scope they must be marked @escaping, which changes what self capture implies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — Closures",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/closures/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Callback (computer programming)",
+        "url": "https://en.wikipedia.org/wiki/Callback_(computer_programming)"
+      }
+    ]
+  },
+  "closures": {
+    "description": "Closures capture constants and variables from their surrounding context and can be passed around, returned or stored. Swift distinguishes escaping from non-escaping closures, supports trailing and shorthand argument syntax, and uses capture lists to control how references are held.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — Closures",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/closures/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Swift",
+        "url": "https://developer.apple.com/documentation/swift"
+      }
+    ]
+  },
+  "understanding-and-using-closures": {
+    "description": "Reading a closure means knowing what it captures and when it runs: a stored completion handler outlives the call that created it, so capturing self strongly can keep the object alive indefinitely. Writing [weak self] and safely unwrapping inside is the standard fix for asynchronous work.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — Closures",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/closures/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — Automatic Reference Counting",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/"
+      }
+    ]
+  },
+  "capturing-values-memory-mgmt": {
+    "description": "Capture lists snapshot references or values when a closure is created: [weak self] avoids a strong cycle, while [unowned self] assumes the object outlives the closure and traps otherwise. Capturing a value type copies it, whereas capturing a reference type shares the same object.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — Automatic Reference Counting",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — Memory Safety",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/memorysafety/"
+      }
+    ]
+  },
+  "callback-hell": {
+    "description": "Nested completion handlers indent deeper with each dependent request and make error handling and cancellation hard to follow. Swift concurrency's async/await and Combine pipelines flatten these chains and let failures propagate from one place instead of every callback.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language — Concurrency",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Callback (computer programming)",
+        "url": "https://en.wikipedia.org/wiki/Callback_(computer_programming)"
+      }
+    ]
+  },
+  "reactive-programming": {
+    "description": "Reactive programming models asynchronous events as streams that emit values over time, transformed by operators and consumed by observers. Rather than wiring callbacks manually, you declare how data flows, which helps with search debouncing, form validation and combining multiple network responses.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Reactive programming",
+        "url": "https://en.wikipedia.org/wiki/Reactive_programming"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Combine",
+        "url": "https://developer.apple.com/documentation/combine"
+      }
+    ]
+  },
+  "combine": {
+    "description": "Combine is Apple's framework for processing values over time: publishers emit, operators transform, and subscribers receive values or a completion. It integrates with SwiftUI through @Published and ObservableObject, and built-in publishers cover notifications, timers and URLSession responses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Combine",
+        "url": "https://developer.apple.com/documentation/combine"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Receiving and Handling Events with Combine",
+        "url": "https://developer.apple.com/documentation/combine/receiving-and-handling-events-with-combine"
+      }
+    ]
+  },
+  "publishers-subscribers": {
+    "description": "A Publisher declares Output and Failure types, accepts a subscriber's demand, and later sends values followed by at most one completion. Subscription is a protocol with request and cancel, and operators return new publishers, so nothing executes until a sink or assign subscriber is attached.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Publisher",
+        "url": "https://developer.apple.com/documentation/combine/publisher"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Subscriber",
+        "url": "https://developer.apple.com/documentation/combine/subscriber"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — AnyPublisher",
+        "url": "https://developer.apple.com/documentation/combine/anypublisher"
+      }
+    ]
+  },
+  "operators-pipelines": {
+    "description": "Combine operators such as map, filter, flatMap, combineLatest, debounce and catch form a pipeline from a source publisher to a subscriber. Each operator returns a new publisher type, and AnyPublisher erases it when a function must expose a pipeline without leaking nested generics.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Publishers",
+        "url": "https://developer.apple.com/documentation/combine/publishers"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Just",
+        "url": "https://developer.apple.com/documentation/combine/just"
+      }
+    ]
+  },
+  "combine-and-mvvm": {
+    "description": "Combining Combine with MVVM means a view model exposes @Published properties or a CurrentValueSubject output, and the view subscribes through sink or SwiftUI's @ObservedObject. Storing every Cancellable is essential, because dropping the subscription cancels the pipeline immediately.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — ObservableObject",
+        "url": "https://developer.apple.com/documentation/combine/observableobject"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — CurrentValueSubject",
+        "url": "https://developer.apple.com/documentation/combine/currentvaluesubject"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Receiving and Handling Events with Combine",
+        "url": "https://developer.apple.com/documentation/combine/receiving-and-handling-events-with-combine"
+      }
+    ]
+  },
+  "rxswift": {
+    "description": "RxSwift brings ReactiveX to Swift and Objective-C through Observable sequences, operators and schedulers that work across Apple platforms. It predates Combine and remains common in existing projects, offering a larger operator set but no built-in SwiftUI integration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RxSwift (GitHub)",
+        "url": "https://github.com/ReactiveX/RxSwift"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Reactive programming",
+        "url": "https://en.wikipedia.org/wiki/Reactive_programming"
+      }
+    ]
+  },
+  "observables-observers": {
+    "description": "In RxSwift an Observable is a sequence of events: next values, an error or a completion, and observers subscribe with onNext, onError and onCompleted closures. Cold observables create their work per subscriber, while hot observables share live events with existing subscribers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RxSwift (GitHub)",
+        "url": "https://github.com/ReactiveX/RxSwift"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Reactive programming",
+        "url": "https://en.wikipedia.org/wiki/Reactive_programming"
+      }
+    ]
+  },
+  "subjects": {
+    "description": "Subjects are both observable and observer, so values can be pushed in and subscribed to elsewhere. PublishSubject delivers only to current subscribers, BehaviorSubject replays the latest value, ReplaySubject replays a buffer, and Relays are wrappers that never terminate with an error.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RxSwift (GitHub)",
+        "url": "https://github.com/ReactiveX/RxSwift"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Reactive programming",
+        "url": "https://en.wikipedia.org/wiki/Reactive_programming"
+      }
+    ]
+  },
+  "operators": {
+    "description": "Rx operators are pure functions on sequences: map and compactMap transform values, flatMapLatest cancels previous inner work, combineLatest pairs the newest emissions, and throttle and debounce control timing. Marble diagrams show each operator's behaviour over time, which is the quickest way to choose between them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RxSwift (GitHub)",
+        "url": "https://github.com/ReactiveX/RxSwift"
+      },
+      {
+        "kind": "official",
+        "title": "ReactiveX — Operators",
+        "url": "https://reactivex.io/documentation/operators.html"
+      }
+    ]
+  }
+}

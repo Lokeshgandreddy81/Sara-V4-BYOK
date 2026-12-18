@@ -1,0 +1,3227 @@
+{
+  "time-complexity-of-python-built-ins": {
+    "description": "Asymptotic complexity (Big-O, Big-Theta, Big-Omega) quantifies how an algorithm's runtime and memory scale as input size grows—letting you compare solutions objectively before writing a single line of code.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MIT OpenCourseWare — Introduction to Algorithms",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Introduction to Computer Science (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "introduction-setup": {
+    "description": "Getting a working Python install and a place to write code: choosing a runtime, installing a recent 3.x release from python.org or a package manager, and picking an editor. On Windows the py launcher selects between installed versions; on macOS and Linux avoid modifying the system Python and install your own.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Using Python (installation and setup)",
+        "url": "https://docs.python.org/3/using/index.html"
+      }
+    ]
+  },
+  "editors-ides": {
+    "description": "The program you write Python in shapes how fast you find errors. Lightweight editors rely on plugins and a language server (such as Pylance or pyright) for completion, while full IDEs bundle a debugger, test runner and refactoring tools; either way, point the tool at your project's virtual environment so imports resolve.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Python editors and IDEs (Python wiki)",
+        "url": "https://wiki.python.org/moin/PythonEditors"
+      }
+    ]
+  },
+  "vs-code": {
+    "description": "Visual Studio Code becomes a Python IDE through Microsoft's Python extension, which adds IntelliSense via Pylance, debugging, testing and Jupyter support. Use the 'Python: Select Interpreter' command to bind the workspace to a venv; most 'module not found' confusion comes from the wrong interpreter being selected.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python in Visual Studio Code",
+        "url": "https://code.visualstudio.com/docs/python/python-tutorial"
+      },
+      {
+        "kind": "docs",
+        "title": "Using Python environments in VS Code",
+        "url": "https://code.visualstudio.com/docs/python/environments"
+      }
+    ]
+  },
+  "pycharm": {
+    "description": "JetBrains' dedicated Python IDE, with deep static analysis, safe refactorings, an integrated debugger and test runner, and per-project interpreter configuration that can create venvs or conda environments for you. It is heavier than an editor but catches type and import problems as you type.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyCharm documentation",
+        "url": "https://www.jetbrains.com/help/pycharm/getting-started.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Configure a Python interpreter in PyCharm",
+        "url": "https://www.jetbrains.com/help/pycharm/configuring-python-interpreter.html"
+      }
+    ]
+  },
+  "neovim-vim": {
+    "description": "Modal terminal editors that turn into capable Python environments once you add a language server (pyright or python-lsp-server), a formatter hook such as ruff, and optionally nvim-dap for debugging. Neovim has a built-in LSP client configured in Lua, which is why most modern Python setups target it rather than classic Vim.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Neovim LSP documentation",
+        "url": "https://neovim.io/doc/user/lsp.html"
+      },
+      {
+        "kind": "docs",
+        "title": "nvim-lspconfig server configurations",
+        "url": "https://github.com/neovim/nvim-lspconfig"
+      }
+    ]
+  },
+  "python-runtimes": {
+    "description": "Python is a language specification with several implementations that execute it: CPython is the reference, PyPy adds a JIT, and others target the JVM, .NET or microcontrollers. The choice matters mainly for C-extension compatibility and raw speed; sys.implementation.name tells you which one is running.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Alternate Python implementations",
+        "url": "https://docs.python.org/3/reference/introduction.html#alternate-implementations"
+      },
+      {
+        "kind": "docs",
+        "title": "sys.implementation",
+        "url": "https://docs.python.org/3/library/sys.html#sys.implementation"
+      }
+    ]
+  },
+  "cpython-standard": {
+    "description": "CPython is the reference interpreter written in C, the one you get from python.org. It compiles source to bytecode (cached in __pycache__ .pyc files) and runs it in a stack-based virtual machine, and its C API is what lets NumPy and other compiled extensions plug in. New language features land here first.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CPython source and developer guide",
+        "url": "https://devguide.python.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "dis: disassembler for Python bytecode",
+        "url": "https://docs.python.org/3/library/dis.html"
+      }
+    ]
+  },
+  "pypy-jit-accelerated": {
+    "description": "PyPy is an alternative implementation with a tracing just-in-time compiler that can make long-running pure-Python loops several times faster than CPython. The trade-offs are slower startup, higher memory use, lag behind the newest Python version, and weaker support for C extensions that rely heavily on the CPython C API.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyPy documentation",
+        "url": "https://doc.pypy.org/en/latest/"
+      }
+    ]
+  },
+  "interactive-repl-ipython": {
+    "description": "The REPL (run python with no arguments) evaluates expressions line by line and is ideal for trying out APIs; Python 3.13 added a new REPL with multiline editing and colour. IPython extends this with tab completion, ? and ?? for help and source, %timeit and other magic commands, and is the kernel behind Jupyter.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Using the Python interpreter",
+        "url": "https://docs.python.org/3/tutorial/interpreter.html"
+      },
+      {
+        "kind": "docs",
+        "title": "IPython tutorial",
+        "url": "https://ipython.readthedocs.io/en/stable/interactive/tutorial.html"
+      }
+    ]
+  },
+  "variables-data-types": {
+    "description": "How Python names values and what kinds of values exist. A variable is a name bound to an object; the object, not the name, carries the type. Knowing the built-in types, which ones are mutable, and how identity differs from equality prevents most beginner bugs around copying and comparing data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Built-in Types",
+        "url": "https://docs.python.org/3/library/stdtypes.html"
+      }
+    ]
+  },
+  "primitive-types": {
+    "description": "Python's simple scalar types are int, float, complex, bool, str and NoneType. Unlike Java or C there are no true primitives: each is a full object with methods, so (5).bit_length() works. All of these are immutable, which is why operations like x += 1 create a new object rather than changing one in place.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Numeric types: int, float, complex",
+        "url": "https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex"
+      }
+    ]
+  },
+  "integers-int": {
+    "description": "Python ints have arbitrary precision, so 2**1000 is exact and there is no overflow. Know the difference between / (always returns a float) and // (floor division, rounds toward negative infinity, so -7 // 2 is -4), and that % follows the sign of the divisor. Underscores like 1_000_000 improve readability.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Numeric types (int)",
+        "url": "https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex"
+      },
+      {
+        "kind": "docs",
+        "title": "Additional methods on integer types",
+        "url": "https://docs.python.org/3/library/stdtypes.html#additional-methods-on-integer-types"
+      }
+    ]
+  },
+  "floating-point-float": {
+    "description": "float is an IEEE 754 double, so values like 0.1 cannot be stored exactly and 0.1 + 0.2 == 0.3 is False. Compare with math.isclose() instead of ==, use decimal.Decimal for money, and be aware of special values float('inf') and float('nan'), where nan is not equal even to itself.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Floating-point arithmetic: issues and limitations",
+        "url": "https://docs.python.org/3/tutorial/floatingpoint.html"
+      },
+      {
+        "kind": "docs",
+        "title": "math.isclose",
+        "url": "https://docs.python.org/3/library/math.html#math.isclose"
+      }
+    ]
+  },
+  "booleans-bool-true-false": {
+    "description": "bool has exactly two values, True and False, and is a subclass of int, so True + True == 2 and sum() over a list of booleans counts the true ones. The operators and/or short-circuit and return one of their operands rather than a bool, which is why x or default is a common idiom.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Boolean type: bool",
+        "url": "https://docs.python.org/3/library/stdtypes.html#boolean-type-bool"
+      }
+    ]
+  },
+  "strings-str-unicode": {
+    "description": "str is an immutable sequence of Unicode code points, not bytes; encoding to bytes happens explicitly with .encode('utf-8'). Strings support slicing, many methods (split, join, strip, replace, startswith) and several literal forms: single, double, triple-quoted for multiline, and raw r'' strings that leave backslashes alone.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Text sequence type: str",
+        "url": "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+      },
+      {
+        "kind": "docs",
+        "title": "Tutorial: text",
+        "url": "https://docs.python.org/3/tutorial/introduction.html#text"
+      }
+    ]
+  },
+  "nonetype-none": {
+    "description": "None is the single instance of NoneType and represents the absence of a value; functions without a return statement return it. Test for it with 'is None' rather than == because it is a singleton and == can be overridden. Watch out for code that treats None and other falsy values like 0 or '' the same by accident.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The None constant",
+        "url": "https://docs.python.org/3/library/constants.html#None"
+      }
+    ]
+  },
+  "variables-identity": {
+    "description": "Assignment binds a name to an object; it never copies. After b = a both names refer to the same object, which id() and the is operator reveal. With mutable objects this means a change through one name is visible through the other, so use copy.copy or copy.deepcopy when you need an independent value.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Naming and binding",
+        "url": "https://docs.python.org/3/reference/executionmodel.html#naming-and-binding"
+      },
+      {
+        "kind": "docs",
+        "title": "copy: shallow and deep copy operations",
+        "url": "https://docs.python.org/3/library/copy.html"
+      }
+    ]
+  },
+  "dynamic-typing-re-binding": {
+    "description": "Names in Python have no declared type: x = 1 and later x = 'one' is legal because rebinding just points the name at a different object. Types are checked at runtime when an operation is attempted, so '1' + 1 raises TypeError. Type hints plus a checker like mypy add static checking without changing this runtime behaviour.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Objects, values and types",
+        "url": "https://docs.python.org/3/reference/datamodel.html#objects-values-and-types"
+      }
+    ]
+  },
+  "type-casting-int-float-str": {
+    "description": "Conversion between types is explicit: int('42'), float('3.5'), str(10). int() truncates floats toward zero and raises ValueError on strings like '3.5', and int() accepts a base argument such as int('ff', 16). Python does few implicit conversions, mainly widening int to float in mixed arithmetic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "int() built-in",
+        "url": "https://docs.python.org/3/library/functions.html#int"
+      },
+      {
+        "kind": "docs",
+        "title": "float() built-in",
+        "url": "https://docs.python.org/3/library/functions.html#float"
+      },
+      {
+        "kind": "docs",
+        "title": "str() built-in",
+        "url": "https://docs.python.org/3/library/stdtypes.html#str"
+      }
+    ]
+  },
+  "mutable-vs-immutable-objects": {
+    "description": "Immutable objects (int, float, str, tuple, frozenset, bytes) cannot change after creation, while lists, dicts, sets and most user objects can. This determines what can be a dict key or set member (it must be hashable), and why passing a list into a function lets the function modify the caller's data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Data model: mutability",
+        "url": "https://docs.python.org/3/reference/datamodel.html#objects-values-and-types"
+      }
+    ]
+  },
+  "identity-is-vs-equality": {
+    "description": "== asks whether two objects have equal values by calling __eq__, while is asks whether two names refer to the very same object. Use is only for singletons such as None; small-integer and string interning can make 'is' appear to work on numbers or strings by coincidence, which is a classic bug.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Identity comparisons",
+        "url": "https://docs.python.org/3/reference/expressions.html#is-not"
+      }
+    ]
+  },
+  "control-flow": {
+    "description": "The statements that decide which code runs and how often: if/elif/else for branching, for and while for repetition, break and continue to steer loops, and match for structural pattern matching. Python delimits blocks with indentation rather than braces, so consistent four-space indentation is part of the syntax.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "More control flow tools",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Compound statements reference",
+        "url": "https://docs.python.org/3/reference/compound_stmts.html"
+      }
+    ]
+  },
+  "conditionals": {
+    "description": "Conditionals choose between code paths based on expressions evaluated for truthiness. Python offers if statements, the inline x if cond else y expression, and match for shape-based dispatch; chained comparisons like 0 < x < 10 read naturally and evaluate x only once.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "if statements (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html#if-statements"
+      }
+    ]
+  },
+  "if-elif-else-branches": {
+    "description": "An if statement runs the first branch whose condition is truthy, checking elif clauses in order and falling back to else. Only one branch executes, so order the most specific conditions first. Long elif chains that compare one value against constants are often clearer as a dict lookup or a match statement.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The if statement",
+        "url": "https://docs.python.org/3/reference/compound_stmts.html#the-if-statement"
+      },
+      {
+        "kind": "docs",
+        "title": "Tutorial: if statements",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html#if-statements"
+      }
+    ]
+  },
+  "ternary-conditional-expressions": {
+    "description": "Python's conditional expression is written value_if_true if condition else value_if_false, for example label = 'even' if n % 2 == 0 else 'odd'. Only the selected branch is evaluated. It suits short assignments and arguments; nesting several of them quickly becomes unreadable compared with a normal if statement.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Conditional expressions",
+        "url": "https://docs.python.org/3/reference/expressions.html#conditional-expressions"
+      }
+    ]
+  },
+  "truthy-falsy-evaluation": {
+    "description": "Any object can be used in a condition: None, False, zero of any numeric type, and empty containers ('', [], {}, set()) are falsy, everything else is truthy by default. Classes control this with __bool__ or __len__. Idiomatic code writes 'if items:' rather than 'if len(items) > 0', but be careful when 0 is a valid value.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Truth value testing",
+        "url": "https://docs.python.org/3/library/stdtypes.html#truth-value-testing"
+      },
+      {
+        "kind": "docs",
+        "title": "object.__bool__",
+        "url": "https://docs.python.org/3/reference/datamodel.html#object.__bool__"
+      }
+    ]
+  },
+  "loops-matching": {
+    "description": "Python's tools for repetition and dispatch: for loops iterate over any iterable, while loops repeat until a condition fails, and match-case (3.10+) branches on the structure of a value. Most counting loops in other languages become for loops over range(), enumerate() or zip() in Python.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "for statements (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html#for-statements"
+      },
+      {
+        "kind": "docs",
+        "title": "match statements (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html#match-statements"
+      }
+    ]
+  },
+  "for-in-loops": {
+    "description": "A for loop pulls items from an iterable one at a time via the iterator protocol, so it works on lists, strings, dicts (keys), files (lines) and generators alike. Use enumerate() when you need the index and zip() to walk sequences in parallel; avoid adding or removing items from a list while iterating over it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The for statement",
+        "url": "https://docs.python.org/3/reference/compound_stmts.html#the-for-statement"
+      }
+    ]
+  },
+  "while-loops": {
+    "description": "A while loop repeats its body as long as its condition stays truthy, which suits loops whose iteration count is not known up front, such as polling or reading until a sentinel. Make sure something in the body changes the condition; while True with an explicit break is the idiom for loop-and-a-half patterns.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The while statement",
+        "url": "https://docs.python.org/3/reference/compound_stmts.html#the-while-statement"
+      }
+    ]
+  },
+  "break-continue-and-else-in-loops": {
+    "description": "break exits the innermost loop immediately and continue skips to the next iteration. A loop's else clause runs only when the loop finishes without hitting break, which makes search loops neat: break when found, handle 'not found' in else. Python has no labelled break, so exiting nested loops usually means a function and return.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "break and continue statements, else clauses on loops",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html#break-and-continue-statements"
+      },
+      {
+        "kind": "docs",
+        "title": "The break statement",
+        "url": "https://docs.python.org/3/reference/simple_stmts.html#the-break-statement"
+      }
+    ]
+  },
+  "structural-pattern-matching-match-case": {
+    "description": "match (Python 3.10+) compares a subject against patterns that can destructure sequences, mappings and class instances and bind names, e.g. case {'type': 'move', 'x': x}. It is not just a switch: a bare name in a case captures rather than compares, so match against constants with dotted names like Color.RED, and use guards with if.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PEP 636: Structural Pattern Matching tutorial",
+        "url": "https://peps.python.org/pep-0636/"
+      },
+      {
+        "kind": "docs",
+        "title": "The match statement",
+        "url": "https://docs.python.org/3/reference/compound_stmts.html#the-match-statement"
+      }
+    ]
+  },
+  "functions-scope": {
+    "description": "Functions package reusable logic and are first-class objects that can be passed around, returned and stored. This stage covers defining them, the different ways arguments bind to parameters, how Python resolves names across nested scopes, closures, lambdas, and documenting functions with docstrings.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Defining functions (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+      },
+      {
+        "kind": "docs",
+        "title": "Function definitions reference",
+        "url": "https://docs.python.org/3/reference/compound_stmts.html#function-definitions"
+      }
+    ]
+  },
+  "function-basics": {
+    "description": "The mechanics of writing and calling functions: the def statement, parameters versus arguments, return values, and the fact that every call gets a fresh local namespace. Arguments are passed by object reference, so a function can mutate a list you pass in but rebinding the parameter does not affect the caller.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Defining functions",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+      }
+    ]
+  },
+  "def-keyword-return-statements": {
+    "description": "def creates a function object at runtime and binds it to a name. return ends the call and hands back a value; a bare return or falling off the end returns None, and returning several values actually returns a tuple you can unpack, as in lo, hi = bounds(data). Early returns keep nested conditionals flat.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The return statement",
+        "url": "https://docs.python.org/3/reference/simple_stmts.html#the-return-statement"
+      }
+    ]
+  },
+  "positional-keyword-arguments": {
+    "description": "Arguments can be matched by position or by name (f(1, b=2)); keyword arguments make calls self-documenting and order-independent. A / in the signature makes earlier parameters positional-only and a bare * makes later ones keyword-only, as in def f(a, /, b, *, c), which lets library authors rename or reorder safely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Keyword arguments and special parameters",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html#keyword-arguments"
+      },
+      {
+        "kind": "docs",
+        "title": "Special parameters (/ and *)",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html#special-parameters"
+      }
+    ]
+  },
+  "arbitrary-arguments-args-kwargs": {
+    "description": "*args collects extra positional arguments into a tuple and **kwargs collects extra keyword arguments into a dict, letting a function accept a variable number of inputs. The same * and ** operators unpack sequences and dicts at the call site, which is how wrappers and decorators forward arguments with f(*args, **kwargs).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Arbitrary argument lists",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html#arbitrary-argument-lists"
+      },
+      {
+        "kind": "docs",
+        "title": "Unpacking argument lists",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html#unpacking-argument-lists"
+      }
+    ]
+  },
+  "default-parameter-gotchas-mutable-defaults": {
+    "description": "Default values are evaluated once, when def runs, not on each call. A mutable default such as def add(item, items=[]) is therefore shared across calls and accumulates data. The standard fix is a None sentinel: items=None, then items = [] if items is None inside the body.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Default argument values (tutorial warning)",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html#default-argument-values"
+      },
+      {
+        "kind": "docs",
+        "title": "Why are default values shared between objects? (FAQ)",
+        "url": "https://docs.python.org/3/faq/programming.html#why-are-default-values-shared-between-objects"
+      }
+    ]
+  },
+  "scope-closures": {
+    "description": "Scope rules decide which binding a name refers to, and closures are inner functions that keep access to variables of the enclosing function after it returns. Together they enable factories, callbacks and decorators; the classic pitfall is late binding, where lambdas created in a loop all see the loop variable's final value.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python scopes and namespaces",
+        "url": "https://docs.python.org/3/tutorial/classes.html#python-scopes-and-namespaces"
+      }
+    ]
+  },
+  "legb-scope-local-enclosing-global-built-in": {
+    "description": "Python resolves a name by searching Local, then Enclosing function scopes, then the module's Global scope, then Built-ins. Any assignment to a name inside a function makes it local for the whole function, which is why reading a global and then assigning to it raises UnboundLocalError.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Resolution of names",
+        "url": "https://docs.python.org/3/reference/executionmodel.html#resolution-of-names"
+      },
+      {
+        "kind": "docs",
+        "title": "Why UnboundLocalError? (FAQ)",
+        "url": "https://docs.python.org/3/faq/programming.html#why-am-i-getting-an-unboundlocalerror-when-the-variable-has-a-value"
+      }
+    ]
+  },
+  "global-nonlocal-keywords": {
+    "description": "global x inside a function makes assignments rebind the module-level x, and nonlocal x rebinds a variable in the nearest enclosing function, for example a counter inside a closure. Neither is needed just to read or mutate an outer object; they matter only for rebinding. Heavy use of global usually signals state that belongs in a class or argument.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The global statement",
+        "url": "https://docs.python.org/3/reference/simple_stmts.html#the-global-statement"
+      },
+      {
+        "kind": "docs",
+        "title": "The nonlocal statement",
+        "url": "https://docs.python.org/3/reference/simple_stmts.html#the-nonlocal-statement"
+      }
+    ]
+  },
+  "lambda-functions": {
+    "description": "lambda creates a small anonymous function limited to a single expression, such as key=lambda p: p.age in sorted(). It cannot contain statements or annotations. PEP 8 discourages assigning a lambda to a name; use def for anything reused, and consider operator.itemgetter or attrgetter for simple key functions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Lambda expressions (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html#lambda-expressions"
+      }
+    ]
+  },
+  "docstrings-pep-257": {
+    "description": "A docstring is a string literal as the first statement of a module, class or function; it is stored in __doc__ and shown by help(). PEP 257 sets conventions: triple double quotes, a one-line summary ending in a period, then a blank line before details. Projects often layer Google, NumPy or reST styles on top for parameters and returns.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PEP 257: Docstring Conventions",
+        "url": "https://peps.python.org/pep-0257/"
+      },
+      {
+        "kind": "docs",
+        "title": "Documentation strings (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html#documentation-strings"
+      }
+    ]
+  },
+  "exception-handling": {
+    "description": "Python signals errors by raising exception objects that unwind the call stack until a matching except clause handles them, otherwise the program exits with a traceback. The language favours EAFP (try it and handle failure) over LBYL (check first), so knowing how to catch narrowly, clean up, and define your own exceptions matters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Errors and exceptions (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/errors.html"
+      }
+    ]
+  },
+  "handling-errors": {
+    "description": "The everyday mechanics of dealing with failures: wrapping risky operations in try, catching the specific exception types you can recover from, guaranteeing cleanup, and raising errors with useful messages. Reading a traceback bottom-up, from the exception type to the line that raised it, is the first debugging skill to build.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Handling exceptions",
+        "url": "https://docs.python.org/3/tutorial/errors.html#handling-exceptions"
+      }
+    ]
+  },
+  "try-except-else-finally-blocks": {
+    "description": "try runs code that might fail; except clauses handle matching exceptions; else runs only if no exception occurred, which keeps the try block minimal; finally always runs, even after return or an unhandled error, so it suits releasing resources. For files and locks, a with statement is usually cleaner than finally.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The try statement",
+        "url": "https://docs.python.org/3/reference/compound_stmts.html#the-try-statement"
+      },
+      {
+        "kind": "docs",
+        "title": "Defining clean-up actions",
+        "url": "https://docs.python.org/3/tutorial/errors.html#defining-clean-up-actions"
+      }
+    ]
+  },
+  "catching-specific-exceptions": {
+    "description": "Catch the narrowest exception type you can actually handle, such as except FileNotFoundError or except (KeyError, IndexError) as e. A bare except: or except Exception: hides bugs and even swallows KeyboardInterrupt in the bare case. Order clauses from most to least specific, since the first matching class wins.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Handling exceptions (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/errors.html#handling-exceptions"
+      },
+      {
+        "kind": "docs",
+        "title": "Concrete exception classes",
+        "url": "https://docs.python.org/3/library/exceptions.html#concrete-exceptions"
+      }
+    ]
+  },
+  "raise-statement": {
+    "description": "raise throws an exception, either a class (raise ValueError) or an instance with a message (raise ValueError('age must be positive')). Inside an except block, a bare raise re-raises the current exception with its original traceback, which is the right way to log and propagate. Raise early with precise types to make failures obvious.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The raise statement",
+        "url": "https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement"
+      },
+      {
+        "kind": "docs",
+        "title": "Raising exceptions (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/errors.html#raising-exceptions"
+      }
+    ]
+  },
+  "built-in-exception-hierarchy-baseexception": {
+    "description": "All exceptions derive from BaseException. Exception is the base for ordinary errors, while SystemExit, KeyboardInterrupt and GeneratorExit inherit directly from BaseException so that except Exception does not trap them. Knowing families such as LookupError (KeyError, IndexError) and OSError (FileNotFoundError, PermissionError) lets you catch groups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Exception hierarchy",
+        "url": "https://docs.python.org/3/library/exceptions.html#exception-hierarchy"
+      },
+      {
+        "kind": "docs",
+        "title": "Base classes",
+        "url": "https://docs.python.org/3/library/exceptions.html#base-classes"
+      }
+    ]
+  },
+  "advanced-exception-patterns": {
+    "description": "Beyond basic try/except: designing an exception hierarchy for a library, preserving causes with raise ... from, adding context with add_note() (3.11+), handling several concurrent failures with ExceptionGroup and except*, and issuing warnings instead of errors for deprecations. These make failures diagnosable in larger systems.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Raising and handling multiple unrelated exceptions",
+        "url": "https://docs.python.org/3/tutorial/errors.html#raising-and-handling-multiple-unrelated-exceptions"
+      },
+      {
+        "kind": "docs",
+        "title": "Enriching exceptions with notes",
+        "url": "https://docs.python.org/3/tutorial/errors.html#enriching-exceptions-with-notes"
+      }
+    ]
+  },
+  "custom-exception-classes": {
+    "description": "Define your own exceptions by subclassing Exception (not BaseException), usually with a package-level base class like class AppError(Exception) and specific subclasses beneath it. Callers can then catch everything from your library at once or one case precisely. Add attributes for context, and name them with an Error suffix.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "User-defined exceptions",
+        "url": "https://docs.python.org/3/tutorial/errors.html#user-defined-exceptions"
+      }
+    ]
+  },
+  "exception-chaining-raise-from": {
+    "description": "When translating a low-level error into a domain error, raise NewError(...) from exc stores the original in __cause__ and the traceback shows both, joined by 'The above exception was the direct cause'. Raising inside an except block without from sets __context__ implicitly; raise ... from None suppresses the chain when it is just noise.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Exception chaining (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/errors.html#exception-chaining"
+      },
+      {
+        "kind": "docs",
+        "title": "Exception context",
+        "url": "https://docs.python.org/3/library/exceptions.html#exception-context"
+      }
+    ]
+  },
+  "warnings-module": {
+    "description": "warnings.warn() reports conditions that should not stop the program, typically deprecations via DeprecationWarning. Unlike exceptions, warnings are filtered: by default some categories are hidden, duplicates are shown once, and python -W error or filterwarnings() can turn them into exceptions, which test suites use to catch deprecated calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "warnings: warning control",
+        "url": "https://docs.python.org/3/library/warnings.html"
+      },
+      {
+        "kind": "docs",
+        "title": "The warnings filter",
+        "url": "https://docs.python.org/3/library/warnings.html#the-warnings-filter"
+      }
+    ]
+  },
+  "built-in-collections": {
+    "description": "Python's core container types are list, tuple, str, range, dict, set and frozenset, all built into the language with literal syntax. Choosing the right one is about access pattern: ordered and indexable sequences versus hash-based lookup by key or membership, and whether the data should be mutable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Data structures (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Built-in types: sequences, mappings and sets",
+        "url": "https://docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range"
+      }
+    ]
+  },
+  "sequence-types": {
+    "description": "Sequences are ordered collections indexed by integers: list, tuple, range, str, bytes. They share common operations, including indexing with negative positions, slicing s[start:stop:step], len(), in, concatenation with + and repetition with *. Mutable sequences (list, bytearray) add in-place methods like append and sort.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Common sequence operations",
+        "url": "https://docs.python.org/3/library/stdtypes.html#common-sequence-operations"
+      },
+      {
+        "kind": "docs",
+        "title": "Mutable sequence types",
+        "url": "https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types"
+      }
+    ]
+  },
+  "lists-dynamic-arrays-indexing-slicing": {
+    "description": "A list is a mutable dynamic array of references: append and indexing are O(1) amortised, but insert(0, x) and pop(0) are O(n), so use collections.deque for queues. Slicing returns a shallow copy (a[:]), slice assignment can replace ranges in place, and list.sort() sorts in place while sorted() returns a new list.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "More on lists (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html#more-on-lists"
+      },
+      {
+        "kind": "docs",
+        "title": "Lists",
+        "url": "https://docs.python.org/3/library/stdtypes.html#lists"
+      }
+    ]
+  },
+  "tuples-immutable-sequences-unpacking": {
+    "description": "Tuples are immutable sequences, often used for fixed-shape records such as (x, y) and as dict keys when their contents are hashable. Unpacking assigns elements to names (a, b = pair), supports star targets (first, *rest = items), and powers the swap idiom a, b = b, a. A one-element tuple needs a trailing comma: (1,).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tuples and sequences (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences"
+      },
+      {
+        "kind": "docs",
+        "title": "Tuples",
+        "url": "https://docs.python.org/3/library/stdtypes.html#tuples"
+      }
+    ]
+  },
+  "strings-as-immutable-sequences": {
+    "description": "Strings support all sequence operations (indexing, slicing, iteration, in) but cannot be changed in place, so s[0] = 'x' fails and every edit builds a new string. Building text with += in a loop can be slow; collect pieces in a list and call ''.join(parts). Slicing like s[::-1] reverses a string.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Text sequence type: str",
+        "url": "https://docs.python.org/3/library/stdtypes.html#textseq"
+      },
+      {
+        "kind": "docs",
+        "title": "String methods",
+        "url": "https://docs.python.org/3/library/stdtypes.html#string-methods"
+      }
+    ]
+  },
+  "range-generator-objects": {
+    "description": "range(start, stop, step) produces an immutable sequence of integers lazily: it stores only three numbers, so range(10**12) costs no memory. Despite often being called a generator it is a real sequence supporting len(), indexing, slicing and fast 'in' checks. The stop value is excluded, matching slice semantics.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ranges",
+        "url": "https://docs.python.org/3/library/stdtypes.html#ranges"
+      }
+    ]
+  },
+  "mapping-set-types": {
+    "description": "Hash-based containers: dict maps keys to values and set/frozenset store unique members, both offering average O(1) lookup, insertion and membership tests. Keys and members must be hashable, which in practice means immutable built-ins or objects with consistent __hash__ and __eq__.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Mapping types: dict",
+        "url": "https://docs.python.org/3/library/stdtypes.html#mapping-types-dict"
+      },
+      {
+        "kind": "docs",
+        "title": "Set types: set, frozenset",
+        "url": "https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset"
+      }
+    ]
+  },
+  "dictionaries-key-value-hash-maps-dict-methods": {
+    "description": "dict is a hash map that preserves insertion order (guaranteed since 3.7). Key methods: get(k, default) avoids KeyError, setdefault inserts if missing, items() yields pairs for looping, update() and the | operator (3.9+) merge, and pop() removes. Iterating over a dict while adding or removing keys raises RuntimeError.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dictionaries (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries"
+      },
+      {
+        "kind": "docs",
+        "title": "dict methods",
+        "url": "https://docs.python.org/3/library/stdtypes.html#dict"
+      }
+    ]
+  },
+  "sets-frozensets-hash-sets-set-operations": {
+    "description": "A set holds unique hashable items with fast membership tests and supports algebra: union (|), intersection (&), difference (-) and symmetric difference (^). frozenset is the immutable version, usable as a dict key or a member of another set. Note that {} creates an empty dict; use set() for an empty set.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sets (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html#sets"
+      },
+      {
+        "kind": "docs",
+        "title": "Set types: set, frozenset",
+        "url": "https://docs.python.org/3/library/stdtypes.html#set"
+      }
+    ]
+  },
+  "comprehensions-iterators": {
+    "description": "Python's declarative way to build collections and stream data: comprehensions express map-and-filter in one expression, while the iterator protocol, generators and itertools let you process sequences lazily, one item at a time, without materialising everything in memory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Iterators (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/classes.html#iterators"
+      },
+      {
+        "kind": "docs",
+        "title": "Functional programming HOWTO",
+        "url": "https://docs.python.org/3/howto/functional.html"
+      }
+    ]
+  },
+  "comprehensions": {
+    "description": "Comprehensions build a list, dict or set from an iterable in one expression: [expr for x in items if cond]. They run in their own scope, so the loop variable does not leak, and are typically faster and clearer than an equivalent loop with append. If you need side effects or complex logic, a regular loop is more readable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Displays for lists, sets and dictionaries",
+        "url": "https://docs.python.org/3/reference/expressions.html#comprehensions"
+      }
+    ]
+  },
+  "list-comprehensions": {
+    "description": "[f(x) for x in data if pred(x)] creates a new list by transforming and filtering an iterable. The filter if goes at the end, while a conditional value uses a ternary at the front: [x if x > 0 else 0 for x in data]. For huge inputs where you only iterate once, a generator expression avoids building the list.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "List comprehensions (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions"
+      }
+    ]
+  },
+  "dictionary-comprehensions": {
+    "description": "{key_expr: value_expr for item in iterable} builds a dict in one expression, for example inverting a mapping with {v: k for k, v in d.items()} or indexing records by id. Later duplicates of a key overwrite earlier ones silently, which can hide data loss when inverting non-unique values.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dictionaries (tutorial, dict comprehensions)",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries"
+      }
+    ]
+  },
+  "set-comprehensions": {
+    "description": "{expr for x in iterable} builds a set, deduplicating results automatically, such as {word.lower() for word in words} to collect unique words. Because sets are unordered, do not rely on the result's iteration order. Remember that empty braces are a dict; a set comprehension always has an expression inside.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sets (tutorial, set comprehensions)",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html#sets"
+      }
+    ]
+  },
+  "nested-comprehensions": {
+    "description": "Comprehensions can contain several for clauses, read left to right like nested loops: [x for row in matrix for x in row] flattens a matrix. A comprehension inside another, [[row[i] for row in m] for i in range(n)], builds nested structures such as a transpose. Beyond two levels, plain loops are usually clearer.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Nested list comprehensions (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html#nested-list-comprehensions"
+      }
+    ]
+  },
+  "generators-iteration": {
+    "description": "How Python produces values on demand. Iterables hand out iterators, iterators yield items until StopIteration, and generator functions and expressions create iterators with almost no boilerplate. Lazy pipelines can process files or streams far larger than memory, but they can only be consumed once.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Generators (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/classes.html#generators"
+      }
+    ]
+  },
+  "iterators-iterables-iter-next": {
+    "description": "An iterable has __iter__ returning an iterator; an iterator has __next__ returning the next item and raising StopIteration when exhausted, and its __iter__ returns itself. A list is iterable but not an iterator, so you can loop over it repeatedly, whereas an iterator such as a file object or map() is used up after one pass.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Iterator types",
+        "url": "https://docs.python.org/3/library/stdtypes.html#iterator-types"
+      },
+      {
+        "kind": "docs",
+        "title": "Iterators (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/classes.html#iterators"
+      }
+    ]
+  },
+  "generator-functions-yield-keyword": {
+    "description": "A function containing yield returns a generator object when called; each next() runs it to the next yield and pauses, preserving local state. That makes infinite sequences and streaming pipelines easy. yield from delegates to a sub-iterator, and send() can push values back in, the mechanism early coroutines were built on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Yield expressions",
+        "url": "https://docs.python.org/3/reference/expressions.html#yield-expressions"
+      },
+      {
+        "kind": "docs",
+        "title": "Generators (functional HOWTO)",
+        "url": "https://docs.python.org/3/howto/functional.html#generators"
+      }
+    ]
+  },
+  "generator-expressions-lazy-evaluation": {
+    "description": "(expr for x in data) looks like a list comprehension in parentheses but yields items lazily instead of building a list, so sum(x*x for x in range(10**8)) uses constant memory. When it is the sole argument the extra parentheses can be dropped. It can be iterated only once, and errors surface during iteration, not creation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Generator expressions",
+        "url": "https://docs.python.org/3/reference/expressions.html#generator-expressions"
+      },
+      {
+        "kind": "docs",
+        "title": "Generator expressions (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/classes.html#generator-expressions"
+      }
+    ]
+  },
+  "itertools-module-chain-cycle-islice": {
+    "description": "itertools offers fast, memory-efficient iterator building blocks. chain() concatenates iterables without copying, cycle() repeats one forever, and islice() takes a slice of any iterator, the safe way to take the first n items of an infinite generator. Also worth knowing: groupby (needs pre-sorted input), accumulate, batched (3.12+).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "itertools: functions creating iterators",
+        "url": "https://docs.python.org/3/library/itertools.html"
+      },
+      {
+        "kind": "docs",
+        "title": "itertools.islice",
+        "url": "https://docs.python.org/3/library/itertools.html#itertools.islice"
+      }
+    ]
+  },
+  "collections-module-specialized-structures": {
+    "description": "The standard library's specialised containers and algorithms beyond the built-ins: collections (deque, Counter, defaultdict, namedtuple, OrderedDict, ChainMap), dataclasses for record classes, heapq for priority queues and bisect for searching sorted lists. They often replace dozens of lines of hand-written bookkeeping.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "collections: container datatypes",
+        "url": "https://docs.python.org/3/library/collections.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Data types (standard library index)",
+        "url": "https://docs.python.org/3/library/datatypes.html"
+      }
+    ]
+  },
+  "collections-module": {
+    "description": "collections provides drop-in alternatives to dict, list and tuple tuned for specific jobs: counting (Counter), missing-key defaults (defaultdict), fast appends and pops at both ends (deque), lightweight records (namedtuple), and layered lookups (ChainMap). It also hosts UserDict and UserList for safer subclassing of built-ins.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "collections module",
+        "url": "https://docs.python.org/3/library/collections.html"
+      }
+    ]
+  },
+  "collections-defaultdict": {
+    "description": "defaultdict(factory) calls factory() to create a value the first time a missing key is accessed, so grouping becomes groups[key].append(item) with no existence check. Common factories are list, int and set. Be aware that merely reading a missing key inserts it; use 'in' or .get() when you do not want that side effect.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "defaultdict objects",
+        "url": "https://docs.python.org/3/library/collections.html#collections.defaultdict"
+      }
+    ]
+  },
+  "collections-counter": {
+    "description": "Counter is a dict subclass for tallying hashable items: Counter(words) counts occurrences, most_common(n) returns the top entries, and missing keys report 0 instead of raising. Counters support arithmetic (+, -, &, |) to combine or compare tallies, and update() adds counts rather than replacing them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Counter objects",
+        "url": "https://docs.python.org/3/library/collections.html#collections.Counter"
+      }
+    ]
+  },
+  "collections-deque-double-ended-queue": {
+    "description": "deque supports O(1) append and pop at both ends, unlike a list where pop(0) is O(n), making it the right type for queues and BFS. Passing maxlen creates a bounded buffer that discards from the opposite end, handy for 'last N items'. Indexing into the middle is O(n), so it is not a list replacement for random access.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "deque objects",
+        "url": "https://docs.python.org/3/library/collections.html#collections.deque"
+      }
+    ]
+  },
+  "collections-ordereddict": {
+    "description": "OrderedDict remembers insertion order, which plain dicts also do since 3.7, so today it is used for its extras: move_to_end() and popitem(last=False) make it a natural basis for an LRU cache, and equality between two OrderedDicts is order-sensitive. For simple ordered mappings, a regular dict is enough.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OrderedDict objects",
+        "url": "https://docs.python.org/3/library/collections.html#collections.OrderedDict"
+      }
+    ]
+  },
+  "specialized-structures": {
+    "description": "Purpose-built structures for records and ordered data: namedtuple and dataclasses define lightweight classes for structured values, heapq keeps the smallest item accessible for priority queues, and bisect maintains and searches sorted lists in O(log n). Picking these over ad-hoc lists and dicts makes intent explicit.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "heapq: heap queue algorithm",
+        "url": "https://docs.python.org/3/library/heapq.html"
+      },
+      {
+        "kind": "docs",
+        "title": "dataclasses module",
+        "url": "https://docs.python.org/3/library/dataclasses.html"
+      }
+    ]
+  },
+  "collections-namedtuple": {
+    "description": "namedtuple('Point', ['x', 'y']) creates a tuple subclass whose fields are accessible by name as well as index, with no per-instance dict and a readable repr. Instances are immutable; _replace() returns a modified copy and _asdict() converts to a dict. typing.NamedTuple offers the same with class syntax and type hints.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "namedtuple factory function",
+        "url": "https://docs.python.org/3/library/collections.html#collections.namedtuple"
+      },
+      {
+        "kind": "docs",
+        "title": "typing.NamedTuple",
+        "url": "https://docs.python.org/3/library/typing.html#typing.NamedTuple"
+      }
+    ]
+  },
+  "dataclasses-module-python-3-7": {
+    "description": "@dataclass generates __init__, __repr__ and __eq__ from annotated class fields, removing boilerplate for data-holding classes. Options include frozen=True for immutability, order=True for comparisons and slots=True (3.10+). Mutable defaults must use field(default_factory=list), and __post_init__ handles validation or derived fields.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "dataclasses: data classes",
+        "url": "https://docs.python.org/3/library/dataclasses.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Mutable default values",
+        "url": "https://docs.python.org/3/library/dataclasses.html#mutable-default-values"
+      }
+    ]
+  },
+  "heapq-priority-queue-algorithm": {
+    "description": "heapq turns a plain list into a binary min-heap: heappush and heappop run in O(log n) and heap[0] is always the smallest item. There is no max-heap API, so negate keys or store (priority, counter, item) tuples to break ties and avoid comparing items. nlargest() and nsmallest() find top-k values efficiently.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "heapq: heap queue algorithm",
+        "url": "https://docs.python.org/3/library/heapq.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Priority queue implementation notes",
+        "url": "https://docs.python.org/3/library/heapq.html#priority-queue-implementation-notes"
+      }
+    ]
+  },
+  "bisect-array-bisection-binary-search": {
+    "description": "bisect performs binary search on an already-sorted list: bisect_left and bisect_right return insertion points in O(log n), and insort inserts while keeping order (the insertion itself is O(n)). Since 3.10 these accept a key function. Typical uses include grade cutoffs, finding ranges and maintaining a sorted collection.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "bisect: array bisection algorithm",
+        "url": "https://docs.python.org/3/library/bisect.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Searching sorted lists",
+        "url": "https://docs.python.org/3/library/bisect.html#searching-sorted-lists"
+      }
+    ]
+  },
+  "classes-inheritance": {
+    "description": "Classes bundle data and behaviour into new types. This stage covers defining classes and constructors, how attribute lookup works between instances and classes, method kinds, Python's convention-based privacy, inheritance including multiple inheritance and the MRO, and interface-style design with duck typing and abstract base classes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Classes (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/classes.html"
+      }
+    ]
+  },
+  "oop-foundations": {
+    "description": "The core pieces of a Python class: the class statement, instances created by calling the class, self as the explicit first parameter of methods, and attributes stored in per-instance and per-class namespaces. Python has no access modifiers or method overloading, relying instead on naming conventions and flexible arguments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A first look at classes",
+        "url": "https://docs.python.org/3/tutorial/classes.html#a-first-look-at-classes"
+      }
+    ]
+  },
+  "class-syntax-init-constructor": {
+    "description": "class Name: defines a class, and calling Name(...) creates an instance by running __new__ (allocation) and then __init__ (initialisation), which receives the new object as self. __init__ must return None; set every instance attribute there so objects have a consistent shape. Methods are plain functions bound to the instance on access.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Class objects and __init__",
+        "url": "https://docs.python.org/3/tutorial/classes.html#class-objects"
+      },
+      {
+        "kind": "docs",
+        "title": "object.__init__",
+        "url": "https://docs.python.org/3/reference/datamodel.html#object.__init__"
+      }
+    ]
+  },
+  "instance-vs-class-attributes": {
+    "description": "Attributes assigned in the class body are shared by all instances, while those set on self belong to one object. Reads look at the instance first and fall back to the class, but assignment through self creates a new instance attribute that shadows the class one. A mutable class attribute like a list is shared and a common source of bugs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Class and instance variables",
+        "url": "https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables"
+      }
+    ]
+  },
+  "classmethod-staticmethod": {
+    "description": "@classmethod methods receive the class as cls, which makes them ideal for alternative constructors such as Date.from_string(s) that also work correctly for subclasses. @staticmethod methods receive neither self nor cls and are ordinary functions namespaced in the class. Use plain methods when you need instance state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "classmethod built-in",
+        "url": "https://docs.python.org/3/library/functions.html#classmethod"
+      },
+      {
+        "kind": "docs",
+        "title": "staticmethod built-in",
+        "url": "https://docs.python.org/3/library/functions.html#staticmethod"
+      }
+    ]
+  },
+  "private-protected-conventions-vs-name-mangling": {
+    "description": "Python has no enforced privacy. A single leading underscore (_cache) marks an attribute as internal by convention. Two leading underscores (__token) trigger name mangling to _ClassName__token, which exists to avoid clashes with subclass attributes rather than to hide data; it can still be reached from outside.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Private variables (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/classes.html#private-variables"
+      },
+      {
+        "kind": "docs",
+        "title": "Identifiers: private name mangling",
+        "url": "https://docs.python.org/3/reference/expressions.html#private-name-mangling"
+      }
+    ]
+  },
+  "inheritance-abstraction": {
+    "description": "Reusing and specialising behaviour across classes: subclasses inherit and override methods, super() delegates up the hierarchy, and abstract base classes or protocols describe the interface that implementations must offer. Python culture favours shallow hierarchies and composition, with duck typing covering much of what interfaces do elsewhere.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Inheritance (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/classes.html#inheritance"
+      }
+    ]
+  },
+  "single-multiple-inheritance": {
+    "description": "class Child(Parent) inherits Parent's attributes and can override methods; class C(A, B) inherits from several bases. Multiple inheritance works well for small mixins that add one capability, such as a JSON-serialisation mixin, but deep diamond hierarchies get hard to reason about. isinstance and issubclass respect the full hierarchy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Multiple inheritance (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/classes.html#multiple-inheritance"
+      }
+    ]
+  },
+  "super-mro-method-resolution-order": {
+    "description": "The MRO is the linear order Python searches classes for an attribute, computed by the C3 algorithm and visible as Class.__mro__. super() returns a proxy to the next class in that order, not necessarily the parent, which is what makes cooperative multiple inheritance work, provided every class calls super() with compatible arguments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "super() built-in",
+        "url": "https://docs.python.org/3/library/functions.html#super"
+      },
+      {
+        "kind": "docs",
+        "title": "The Python 2.3 Method Resolution Order",
+        "url": "https://docs.python.org/3/howto/mro.html"
+      }
+    ]
+  },
+  "duck-typing-polymorphism": {
+    "description": "Polymorphism in Python rarely needs a shared base class: any object with the right methods works, so a function that calls .read() accepts files, StringIO or a custom class. This is duck typing. It favours calling methods and handling AttributeError or using typing.Protocol for static checks over isinstance checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Glossary: duck-typing",
+        "url": "https://docs.python.org/3/glossary.html#term-duck-typing"
+      },
+      {
+        "kind": "docs",
+        "title": "typing.Protocol",
+        "url": "https://docs.python.org/3/library/typing.html#typing.Protocol"
+      }
+    ]
+  },
+  "abc-module-abstract-base-classes": {
+    "description": "abc lets you declare an interface: subclass ABC and mark methods with @abstractmethod, and Python refuses to instantiate any subclass that has not implemented them all. collections.abc provides ready-made ABCs like Mapping and Iterable whose mixin methods you get for free. register() declares virtual subclasses without inheritance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "abc: abstract base classes",
+        "url": "https://docs.python.org/3/library/abc.html"
+      },
+      {
+        "kind": "docs",
+        "title": "collections.abc",
+        "url": "https://docs.python.org/3/library/collections.abc.html"
+      }
+    ]
+  },
+  "dunder-methods-data-model": {
+    "description": "The data model is the set of special double-underscore methods that let your objects work with Python syntax and built-ins: len(), iteration, comparison, arithmetic, attribute access, with and calls. Implementing them makes custom types feel native, and the interpreter calls them on the type, not the instance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Data model",
+        "url": "https://docs.python.org/3/reference/datamodel.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Special method names",
+        "url": "https://docs.python.org/3/reference/datamodel.html#special-method-names"
+      }
+    ]
+  },
+  "magic-dunder-methods": {
+    "description": "Dunder methods such as __init__, __len__, __add__ and __iter__ are hooks the interpreter invokes implicitly: a + b calls a.__add__(b), and if that returns NotImplemented Python tries b.__radd__(a). You define them to plug into operators and protocols, but should not call them directly when a built-in like len() exists.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Emulating numeric types",
+        "url": "https://docs.python.org/3/reference/datamodel.html#emulating-numeric-types"
+      }
+    ]
+  },
+  "str-vs-repr-representation": {
+    "description": "__repr__ should give an unambiguous, developer-facing representation, ideally valid code like Point(x=1, y=2), and is used by the REPL, debuggers and containers. __str__ gives a readable form for end users via print() and str(). If only __repr__ is defined, str() falls back to it, so implement __repr__ first; f'{x!r}' forces repr.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "object.__repr__",
+        "url": "https://docs.python.org/3/reference/datamodel.html#object.__repr__"
+      },
+      {
+        "kind": "docs",
+        "title": "object.__str__",
+        "url": "https://docs.python.org/3/reference/datamodel.html#object.__str__"
+      }
+    ]
+  },
+  "eq-hash-lt-comparisons": {
+    "description": "__eq__ defines ==, and defining it sets __hash__ to None, making instances unhashable unless you also define __hash__ consistently: equal objects must have equal hashes, and the hash must not change while the object is in a set or dict. __lt__ enables < and sorting; functools.total_ordering fills in the remaining comparisons.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Rich comparison methods",
+        "url": "https://docs.python.org/3/reference/datamodel.html#object.__lt__"
+      },
+      {
+        "kind": "docs",
+        "title": "object.__hash__",
+        "url": "https://docs.python.org/3/reference/datamodel.html#object.__hash__"
+      },
+      {
+        "kind": "docs",
+        "title": "functools.total_ordering",
+        "url": "https://docs.python.org/3/library/functools.html#functools.total_ordering"
+      }
+    ]
+  },
+  "len-getitem-setitem-sequences": {
+    "description": "Implementing __len__ and __getitem__ makes an object work with len(), indexing, slicing (the key is a slice object) and even iteration via the legacy sequence protocol. __setitem__ and __delitem__ add mutation. Raising IndexError or KeyError correctly matters, since for loops and 'in' rely on those signals.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Emulating container types",
+        "url": "https://docs.python.org/3/reference/datamodel.html#emulating-container-types"
+      },
+      {
+        "kind": "docs",
+        "title": "object.__getitem__",
+        "url": "https://docs.python.org/3/reference/datamodel.html#object.__getitem__"
+      }
+    ]
+  },
+  "call-callable-class-instances": {
+    "description": "Defining __call__ lets an instance be invoked like a function, obj(args). This is useful when a function needs persistent state or configuration, such as a counter, a memoising wrapper or a configured validator, and it is how class-based decorators work. callable(obj) reports whether something can be called.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "object.__call__",
+        "url": "https://docs.python.org/3/reference/datamodel.html#object.__call__"
+      }
+    ]
+  },
+  "descriptors-attribute-access": {
+    "description": "How Python resolves obj.attr: it checks data descriptors on the type, then the instance __dict__, then non-data descriptors and class attributes, then __getattr__. Descriptors are the machinery behind methods, property, classmethod and __slots__, and you can hook attribute access with properties, descriptors or __getattr__.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Descriptor HowTo Guide",
+        "url": "https://docs.python.org/3/howto/descriptor.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Customizing attribute access",
+        "url": "https://docs.python.org/3/reference/datamodel.html#customizing-attribute-access"
+      }
+    ]
+  },
+  "properties-property-setter-deleter": {
+    "description": "@property turns a method into a computed attribute read with obj.area, and @area.setter / @area.deleter add validation on assignment and deletion. This lets you start with a plain public attribute and later add logic without changing callers, so Java-style get_x/set_x methods are unnecessary. functools.cached_property caches a computed value.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "property built-in",
+        "url": "https://docs.python.org/3/library/functions.html#property"
+      }
+    ]
+  },
+  "descriptor-protocol-get-set-delete": {
+    "description": "A descriptor is a class attribute whose type defines __get__, and optionally __set__ or __delete__, intercepting access on instances. Data descriptors (with __set__) take priority over the instance dict, non-data ones do not. __set_name__ tells the descriptor its attribute name, which makes reusable validated fields easy to write.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Implementing descriptors",
+        "url": "https://docs.python.org/3/reference/datamodel.html#implementing-descriptors"
+      },
+      {
+        "kind": "docs",
+        "title": "Descriptor HowTo: primer",
+        "url": "https://docs.python.org/3/howto/descriptor.html#primer"
+      }
+    ]
+  },
+  "getattr-vs-getattribute": {
+    "description": "__getattribute__ runs on every attribute access, so overriding it is powerful but easy to get wrong; inside it you must call object.__getattribute__(self, name) to avoid infinite recursion. __getattr__ runs only when normal lookup fails, which makes it the safer hook for proxies, lazy loading and delegation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "object.__getattr__",
+        "url": "https://docs.python.org/3/reference/datamodel.html#object.__getattr__"
+      },
+      {
+        "kind": "docs",
+        "title": "object.__getattribute__",
+        "url": "https://docs.python.org/3/reference/datamodel.html#object.__getattribute__"
+      }
+    ]
+  },
+  "slots-memory-attribute-optimization": {
+    "description": "Declaring __slots__ = ('x', 'y') replaces the per-instance __dict__ with fixed storage, cutting memory noticeably when you create millions of small objects and slightly speeding attribute access. The cost: you cannot add attributes not listed, weak references need '__weakref__' in slots, and every class in the hierarchy needs slots to get the benefit.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "__slots__",
+        "url": "https://docs.python.org/3/reference/datamodel.html#slots"
+      }
+    ]
+  },
+  "decorators-context-managers": {
+    "description": "Two tools for wrapping behaviour around code. Decorators wrap functions or classes at definition time to add logging, caching, access control or registration. Context managers wrap a block at runtime via with, guaranteeing setup and teardown such as closing files or releasing locks even when exceptions occur.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Glossary: decorator",
+        "url": "https://docs.python.org/3/glossary.html#term-decorator"
+      },
+      {
+        "kind": "docs",
+        "title": "Glossary: context manager",
+        "url": "https://docs.python.org/3/glossary.html#term-context-manager"
+      }
+    ]
+  },
+  "decorators": {
+    "description": "A decorator is a callable that takes a function (or class) and returns a replacement, usually a wrapper that runs extra code around the original. Because functions are objects and closures capture state, decorators can add timing, retries, caching or registration without touching the function body. functools.lru_cache is a standard example.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Function definitions: decorators",
+        "url": "https://docs.python.org/3/reference/compound_stmts.html#function-definitions"
+      }
+    ]
+  },
+  "function-decorators-syntax-decorator": {
+    "description": "Writing @log above def f is shorthand for f = log(f), applied once when the def executes. Stacked decorators apply bottom-up, so the one nearest the def wraps first. A typical wrapper is def wrapper(*args, **kwargs): ...; return func(*args, **kwargs), and forgetting to return the result is a common bug.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PEP 318: Decorators for functions and methods",
+        "url": "https://peps.python.org/pep-0318/"
+      }
+    ]
+  },
+  "decorators-with-arguments-closure-factories": {
+    "description": "A decorator that takes parameters, like @retry(times=3), is really a function that returns a decorator, so there are three layers: the factory taking options, the decorator taking the function, and the wrapper taking call arguments. Each layer closes over the previous one's variables. Supporting both @retry and @retry() needs extra checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Decorator expressions (reference)",
+        "url": "https://docs.python.org/3/reference/compound_stmts.html#function-definitions"
+      }
+    ]
+  },
+  "functools-wraps-metadata-preservation": {
+    "description": "Without care, a decorated function's __name__, __doc__ and signature become the wrapper's, which breaks help(), logging and introspection. Applying @functools.wraps(func) to the wrapper copies that metadata and sets __wrapped__, letting inspect.signature and tools see the original function.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "functools.wraps",
+        "url": "https://docs.python.org/3/library/functools.html#functools.wraps"
+      },
+      {
+        "kind": "docs",
+        "title": "functools.update_wrapper",
+        "url": "https://docs.python.org/3/library/functools.html#functools.update_wrapper"
+      }
+    ]
+  },
+  "class-based-decorators": {
+    "description": "Decorators can be classes: __init__ receives the function and __call__ runs on each call, which keeps state such as call counts in plain attributes. Use functools.update_wrapper(self, func) to keep metadata. A plain class instance does not bind self when used on methods unless it implements __get__. Decorators can also decorate classes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "object.__call__",
+        "url": "https://docs.python.org/3/reference/datamodel.html#emulating-callable-objects"
+      }
+    ]
+  },
+  "context-managers": {
+    "description": "A context manager sets something up on entering a with block and tears it down on exit, however the block ends. Files, locks, database transactions, temporary directories and decimal contexts all use the pattern. You write one either as a class with __enter__/__exit__ or with contextlib.contextmanager.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "With statement context managers",
+        "url": "https://docs.python.org/3/reference/datamodel.html#with-statement-context-managers"
+      }
+    ]
+  },
+  "with-statement-context-protocol": {
+    "description": "with expr as name: calls expr.__enter__() and binds its result to name, then always calls __exit__ when the block ends, passing exception details if one occurred. Multiple managers can share one statement, and since 3.10 they can be grouped in parentheses across lines. async with is the asynchronous equivalent.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The with statement",
+        "url": "https://docs.python.org/3/reference/compound_stmts.html#the-with-statement"
+      },
+      {
+        "kind": "docs",
+        "title": "PEP 343: The with statement",
+        "url": "https://peps.python.org/pep-0343/"
+      }
+    ]
+  },
+  "enter-and-exit-methods": {
+    "description": "__enter__(self) runs on entering the block and its return value is what 'as' binds, often self. __exit__(self, exc_type, exc, tb) runs on exit with None values if the block succeeded; returning a truthy value suppresses the exception, so return None or False unless swallowing errors is intended.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "object.__enter__ and object.__exit__",
+        "url": "https://docs.python.org/3/reference/datamodel.html#object.__enter__"
+      }
+    ]
+  },
+  "contextlib-contextmanager-generator-utility": {
+    "description": "@contextlib.contextmanager turns a generator function into a context manager: code before yield is setup, the yielded value is bound by 'as', and code after is teardown. Wrap the yield in try/finally so cleanup runs even when the block raises. contextlib also has suppress(), closing() and redirect_stdout().",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "contextlib.contextmanager",
+        "url": "https://docs.python.org/3/library/contextlib.html#contextlib.contextmanager"
+      },
+      {
+        "kind": "docs",
+        "title": "contextlib.suppress",
+        "url": "https://docs.python.org/3/library/contextlib.html#contextlib.suppress"
+      }
+    ]
+  },
+  "contextlib-exitstack": {
+    "description": "ExitStack manages a variable number of context managers, for example opening a list of files whose length is known only at runtime: stack.enter_context(open(p)) for each, and all are closed in reverse order on exit. callback() registers arbitrary cleanup functions, and pop_all() transfers ownership out of the with block.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "contextlib.ExitStack",
+        "url": "https://docs.python.org/3/library/contextlib.html#contextlib.ExitStack"
+      },
+      {
+        "kind": "docs",
+        "title": "ExitStack examples and recipes",
+        "url": "https://docs.python.org/3/library/contextlib.html#examples-and-recipes"
+      }
+    ]
+  },
+  "metaclasses-type-hinting": {
+    "description": "Two advanced layers of Python's type system. Metaprogramming covers code that creates or modifies classes at runtime: type(), metaclasses, __init_subclass__ and introspection with inspect. Type hinting adds static annotations that tools like mypy and libraries like Pydantic use to check and validate code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Metaclasses (data model)",
+        "url": "https://docs.python.org/3/reference/datamodel.html#metaclasses"
+      },
+      {
+        "kind": "docs",
+        "title": "typing: support for type hints",
+        "url": "https://docs.python.org/3/library/typing.html"
+      }
+    ]
+  },
+  "metaprogramming": {
+    "description": "Writing code that manipulates code: generating classes dynamically, customising how classes are created, registering subclasses automatically, or inspecting functions to build CLIs and APIs. Python offers decorators, descriptors, __init_subclass__ and metaclasses, roughly in increasing power and complexity, so reach for the simplest that works.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Customizing class creation",
+        "url": "https://docs.python.org/3/reference/datamodel.html#customizing-class-creation"
+      }
+    ]
+  },
+  "type-as-a-class-factory": {
+    "description": "type has two roles: type(obj) returns an object's class, and type(name, bases, namespace) creates a new class at runtime, which is exactly what a class statement does internally. That makes it possible to generate classes from data, and since type is itself a class, it is the default metaclass of every class.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "type() built-in",
+        "url": "https://docs.python.org/3/library/functions.html#type"
+      },
+      {
+        "kind": "docs",
+        "title": "types.new_class",
+        "url": "https://docs.python.org/3/library/types.html#types.new_class"
+      }
+    ]
+  },
+  "custom-metaclasses-new-init": {
+    "description": "A metaclass is the class of a class; subclassing type and overriding __new__ or __init__ lets you intercept class creation, for example to validate attributes, register classes or inject methods. Use class Base(metaclass=Meta). Metaclass conflicts arise when combining bases with different metaclasses, so prefer simpler hooks when possible.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Metaclasses",
+        "url": "https://docs.python.org/3/reference/datamodel.html#metaclasses"
+      },
+      {
+        "kind": "docs",
+        "title": "Determining the appropriate metaclass",
+        "url": "https://docs.python.org/3/reference/datamodel.html#determining-the-appropriate-metaclass"
+      }
+    ]
+  },
+  "init-subclass-hook-python-3-6": {
+    "description": "Defining __init_subclass__(cls, **kwargs) on a base class runs code whenever it is subclassed, without a metaclass. It is ideal for plugin registries (add each subclass to a dict) or enforcing that subclasses define required attributes, and it can accept keyword arguments from the class statement, such as class Json(Codec, fmt='json').",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "object.__init_subclass__",
+        "url": "https://docs.python.org/3/reference/datamodel.html#object.__init_subclass__"
+      },
+      {
+        "kind": "docs",
+        "title": "PEP 487: Simpler customisation of class creation",
+        "url": "https://peps.python.org/pep-0487/"
+      }
+    ]
+  },
+  "inspect-module-runtime-introspection": {
+    "description": "inspect examines live objects: signature() returns parameters and defaults (used by frameworks to map requests to functions), getsource() retrieves source code, getmembers() lists attributes, and isfunction/isclass/iscoroutinefunction classify objects. It also exposes stack frames for debugging tools, though frames should be released promptly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "inspect: inspect live objects",
+        "url": "https://docs.python.org/3/library/inspect.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Introspecting callables with the Signature object",
+        "url": "https://docs.python.org/3/library/inspect.html#introspecting-callables-with-the-signature-object"
+      }
+    ]
+  },
+  "type-hinting": {
+    "description": "Optional annotations describing the expected types of variables, parameters and return values. Python ignores them at runtime, but type checkers like mypy and pyright catch mismatches before execution, IDEs use them for completion, and libraries like Pydantic and FastAPI read them to validate data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "typing module",
+        "url": "https://docs.python.org/3/library/typing.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Static typing with Python (typing.python.org)",
+        "url": "https://typing.python.org/en/latest/"
+      }
+    ]
+  },
+  "type-annotations-pep-484": {
+    "description": "PEP 484 defines the annotation syntax: def greet(name: str) -> str and count: int = 0. Built-in generics like list[int] and dict[str, float] work since 3.9 and X | None since 3.10. Annotations are stored in __annotations__ and not enforced; from __future__ import annotations defers their evaluation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PEP 484: Type Hints",
+        "url": "https://peps.python.org/pep-0484/"
+      },
+      {
+        "kind": "docs",
+        "title": "Annotations best practices",
+        "url": "https://docs.python.org/3/howto/annotations.html"
+      }
+    ]
+  },
+  "typing-module-union-optional-any-callable": {
+    "description": "typing provides the vocabulary for hints: Union[int, str] (or int | str) for alternatives, Optional[T] meaning T | None, Any to opt out of checking, and Callable[[int, str], bool] for function types. Prefer the narrowest type that works; overusing Any silently disables the checker for everything it touches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "typing.Union and typing.Optional",
+        "url": "https://docs.python.org/3/library/typing.html#typing.Union"
+      },
+      {
+        "kind": "docs",
+        "title": "typing.Callable / annotating callables",
+        "url": "https://docs.python.org/3/library/typing.html#annotating-callable-objects"
+      },
+      {
+        "kind": "docs",
+        "title": "typing.Any",
+        "url": "https://docs.python.org/3/library/typing.html#the-any-type"
+      }
+    ]
+  },
+  "generics-typevar-generic-t": {
+    "description": "Generics let a type stay linked across a signature: with T = TypeVar('T'), def first(xs: list[T]) -> T tells the checker the return type matches the element type. Classes subclass Generic[T] to become parameterisable, as in Stack[int]. Python 3.12 added the shorter syntax def first[T](xs: list[T]) -> T and class Stack[T].",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Generics (typing docs)",
+        "url": "https://docs.python.org/3/library/typing.html#generics"
+      },
+      {
+        "kind": "docs",
+        "title": "Type parameter lists (3.12+)",
+        "url": "https://docs.python.org/3/reference/compound_stmts.html#type-params"
+      },
+      {
+        "kind": "docs",
+        "title": "Generics (typing.python.org)",
+        "url": "https://typing.python.org/en/latest/reference/generics.html"
+      }
+    ]
+  },
+  "pydantic-for-schema-validation": {
+    "description": "Pydantic uses type hints to validate and parse data at runtime: subclass BaseModel, declare annotated fields, and model_validate() or the constructor coerces input, raising ValidationError with detailed messages on failure. It powers FastAPI request handling and handles JSON serialisation via model_dump_json(). Version 2 has a Rust-based core.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pydantic documentation: Models",
+        "url": "https://docs.pydantic.dev/latest/concepts/models/"
+      },
+      {
+        "kind": "docs",
+        "title": "Pydantic: Validators",
+        "url": "https://docs.pydantic.dev/latest/concepts/validators/"
+      }
+    ]
+  },
+  "filesystem-system-utilities": {
+    "description": "The standard-library modules for interacting with the operating system: pathlib, os and shutil for files and directories, sys for interpreter state, argparse for command-line interfaces, subprocess for running other programs, and tempfile and glob for scratch files and pattern matching. They make scripts portable across Windows, macOS and Linux.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "File and directory access",
+        "url": "https://docs.python.org/3/library/filesys.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Generic operating system services",
+        "url": "https://docs.python.org/3/library/allos.html"
+      }
+    ]
+  },
+  "filesystem-os": {
+    "description": "Working with paths, files and directories in a cross-platform way. Modern code uses pathlib.Path for path manipulation and simple reads and writes, os for environment variables, permissions and low-level calls, and shutil for higher-level operations like copying trees. Always open text files with an explicit encoding.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Reading and writing files (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files"
+      },
+      {
+        "kind": "docs",
+        "title": "open() built-in",
+        "url": "https://docs.python.org/3/library/functions.html#open"
+      }
+    ]
+  },
+  "pathlib-path-modern-object-oriented-paths": {
+    "description": "pathlib.Path represents filesystem paths as objects: join with the / operator (base / 'data' / 'x.csv'), inspect parts with .name, .stem, .suffix and .parent, and act with .exists(), .mkdir(parents=True, exist_ok=True), .glob('*.py'), .read_text() and .write_text(). It replaces most os.path string juggling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pathlib: object-oriented filesystem paths",
+        "url": "https://docs.python.org/3/library/pathlib.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Corresponding tools in os and os.path",
+        "url": "https://docs.python.org/3/library/pathlib.html#corresponding-tools"
+      }
+    ]
+  },
+  "os-os-path-modules": {
+    "description": "os exposes operating-system services: environment variables (os.environ, os.getenv), the working directory, os.walk() for recursive traversal, os.scandir() for fast directory listing, permissions and process info. os.path provides string-based path functions like join, exists and splitext, still common in older code and where strings are expected.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "os: miscellaneous OS interfaces",
+        "url": "https://docs.python.org/3/library/os.html"
+      },
+      {
+        "kind": "docs",
+        "title": "os.path: common pathname manipulations",
+        "url": "https://docs.python.org/3/library/os.path.html"
+      }
+    ]
+  },
+  "shutil-copying-moving-archiving-files": {
+    "description": "shutil handles high-level file operations: copy2() copies a file with metadata, copytree() and rmtree() copy or delete whole directory trees, move() works across filesystems, make_archive() creates zip or tar archives, and which() locates executables on PATH. rmtree is irreversible, so double-check the path it receives.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "shutil: high-level file operations",
+        "url": "https://docs.python.org/3/library/shutil.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Archiving operations",
+        "url": "https://docs.python.org/3/library/shutil.html#archiving-operations"
+      }
+    ]
+  },
+  "sys-argv-exit-path-platform": {
+    "description": "sys exposes interpreter state: sys.argv holds command-line arguments with the script name at index 0, sys.exit(code) ends the program by raising SystemExit, sys.path is the module search list that explains import errors, and sys.platform and sys.version_info let code branch by OS or Python version. sys.stdin/stdout/stderr are the standard streams.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "sys: system-specific parameters and functions",
+        "url": "https://docs.python.org/3/library/sys.html"
+      },
+      {
+        "kind": "docs",
+        "title": "The module search path (sys.path)",
+        "url": "https://docs.python.org/3/tutorial/modules.html#the-module-search-path"
+      }
+    ]
+  },
+  "cli-subprocesses": {
+    "description": "Building command-line tools and calling other programs. argparse, click or typer turn sys.argv into typed options with generated help text, and subprocess runs external commands and captures their output. A good CLI returns meaningful exit codes, writes errors to stderr and avoids passing untrusted input to a shell.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command-line interface libraries",
+        "url": "https://docs.python.org/3/library/cmdlinelibs.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Argparse tutorial",
+        "url": "https://docs.python.org/3/howto/argparse.html"
+      }
+    ]
+  },
+  "argparse-standard-cli-argument-parser": {
+    "description": "argparse builds CLIs from declarations: ArgumentParser, add_argument() for positionals and --options with type, default, choices and action='store_true', then parse_args(). It generates --help automatically and reports usage errors with exit code 2. Subcommands like git-style 'tool add' use add_subparsers().",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "argparse: parser for command-line options",
+        "url": "https://docs.python.org/3/library/argparse.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Argparse tutorial (HOWTO)",
+        "url": "https://docs.python.org/3/howto/argparse.html"
+      }
+    ]
+  },
+  "click-typer-ergonomic-cli-frameworks": {
+    "description": "click builds CLIs with decorators such as @click.command() and @click.option(), with good support for nested command groups, prompts and colours. typer, built on click, derives options and arguments from function type hints, so a typed def main(name: str, count: int = 1) becomes a CLI. Both are third-party packages installed with pip.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Click documentation: Quickstart",
+        "url": "https://click.palletsprojects.com/en/stable/quickstart/"
+      },
+      {
+        "kind": "docs",
+        "title": "Typer tutorial: first steps",
+        "url": "https://typer.tiangolo.com/tutorial/first-steps/"
+      }
+    ]
+  },
+  "subprocess-spawning-processes-run-popen": {
+    "description": "subprocess.run(['git', 'status'], capture_output=True, text=True, check=True) runs a command and returns a CompletedProcess; check=True raises on non-zero exit. Pass arguments as a list and avoid shell=True with untrusted input to prevent command injection. Popen gives lower-level control for streaming output or interacting with a running process.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "subprocess: subprocess management",
+        "url": "https://docs.python.org/3/library/subprocess.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Security considerations",
+        "url": "https://docs.python.org/3/library/subprocess.html#security-considerations"
+      }
+    ]
+  },
+  "tempfile-glob-modules": {
+    "description": "tempfile creates temporary files and directories safely, avoiding name collisions: TemporaryDirectory() and NamedTemporaryFile() work as context managers that clean up on exit. glob finds paths matching shell-style patterns, with ** for recursive search when recursive=True; note it returns results in arbitrary order, so sort if order matters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "tempfile: temporary files and directories",
+        "url": "https://docs.python.org/3/library/tempfile.html"
+      },
+      {
+        "kind": "docs",
+        "title": "glob: Unix-style pathname pattern expansion",
+        "url": "https://docs.python.org/3/library/glob.html"
+      }
+    ]
+  },
+  "data-serialization-text-processing": {
+    "description": "Converting data to and from external formats and working with text. It covers JSON, CSV, pickle and config formats such as TOML and YAML, plus regular expressions, string formatting and Unicode handling. Most real programs spend much of their time parsing input and producing output in these forms.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Internet data handling (json and friends)",
+        "url": "https://docs.python.org/3/library/netdata.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Text processing services",
+        "url": "https://docs.python.org/3/library/text.html"
+      }
+    ]
+  },
+  "serialization-configs": {
+    "description": "Serialisation turns in-memory objects into bytes or text for storage or transport, and back. Pick the format by audience: JSON for interoperable APIs, CSV for tabular exchange, TOML or YAML for human-edited configuration, and pickle only for trusted Python-to-Python data. Validate deserialised input before trusting it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Data persistence",
+        "url": "https://docs.python.org/3/library/persistence.html"
+      },
+      {
+        "kind": "docs",
+        "title": "File formats",
+        "url": "https://docs.python.org/3/library/fileformats.html"
+      }
+    ]
+  },
+  "json-module-loads-dumps-load-dump": {
+    "description": "json converts between JSON text and Python dicts, lists, strings, numbers, booleans and None. loads/dumps work with strings while load/dump read and write file objects. dumps(obj, indent=2) pretty-prints; non-serialisable types such as datetime need a default= function or custom encoder, and tuples come back as lists.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "json: JSON encoder and decoder",
+        "url": "https://docs.python.org/3/library/json.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Saving structured data with json (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/inputoutput.html#saving-structured-data-with-json"
+      }
+    ]
+  },
+  "csv-module-reader-writer-dictreader": {
+    "description": "csv parses and writes delimited files while handling quoting and embedded commas correctly. csv.reader yields lists of strings, DictReader yields dicts keyed by the header row, and writer/DictWriter produce output. Open files with newline='' as the docs require, and convert numeric fields yourself since everything is read as text.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "csv: CSV file reading and writing",
+        "url": "https://docs.python.org/3/library/csv.html"
+      },
+      {
+        "kind": "docs",
+        "title": "csv.DictReader",
+        "url": "https://docs.python.org/3/library/csv.html#csv.DictReader"
+      }
+    ]
+  },
+  "pickle-python-object-serialization": {
+    "description": "pickle serialises almost any Python object graph, including custom class instances, to bytes with dumps/dump and restores it with loads/load. It is Python-specific and tied to your class definitions. Never unpickle untrusted data: loading a crafted pickle can execute arbitrary code. Prefer JSON for anything crossing a trust boundary.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pickle: Python object serialization",
+        "url": "https://docs.python.org/3/library/pickle.html"
+      },
+      {
+        "kind": "docs",
+        "title": "What can be pickled and unpickled?",
+        "url": "https://docs.python.org/3/library/pickle.html#what-can-be-pickled-and-unpickled"
+      }
+    ]
+  },
+  "tomllib-pyyaml-config-formats": {
+    "description": "tomllib (standard library since 3.11) parses TOML, the format of pyproject.toml; open files in binary mode and call tomllib.load(f). It is read-only, so writing TOML needs a third-party package such as tomli-w. PyYAML parses YAML; use yaml.safe_load rather than yaml.load on untrusted input to avoid constructing arbitrary objects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "tomllib: parse TOML files",
+        "url": "https://docs.python.org/3/library/tomllib.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PyYAML documentation",
+        "url": "https://pyyaml.org/wiki/PyYAMLDocumentation"
+      }
+    ]
+  },
+  "regex-text-tools": {
+    "description": "Tools for searching, transforming and formatting text: regular expressions for pattern matching, f-strings and str.format for building output, string.Template for user-supplied templates, and unicodedata and codecs for handling characters and encodings correctly. Plain str methods often suffice before reaching for regex.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Text processing services",
+        "url": "https://docs.python.org/3/library/text.html"
+      },
+      {
+        "kind": "docs",
+        "title": "String methods",
+        "url": "https://docs.python.org/3/library/stdtypes.html#string-methods"
+      }
+    ]
+  },
+  "re-module-regular-expressions-pattern-matching": {
+    "description": "re provides Perl-style regular expressions. re.search finds a match anywhere while re.match anchors at the start and re.fullmatch requires the whole string; findall, finditer, sub and split cover the rest. Write patterns as raw strings (r'\\d+'), use named groups (?P<name>...), and compile patterns reused in loops.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "re: regular expression operations",
+        "url": "https://docs.python.org/3/library/re.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Regular expression HOWTO",
+        "url": "https://docs.python.org/3/howto/regex.html"
+      }
+    ]
+  },
+  "formatted-string-literals-f-strings": {
+    "description": "f-strings embed expressions directly in string literals: f'{name} has {count:,} items'. A format spec after a colon controls width, alignment, precision and number formatting (f'{price:.2f}', f'{n:>8}'), !r applies repr, and f'{x=}' prints the expression and its value for debugging. Python 3.12 relaxed quoting rules inside them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Formatted string literals (reference)",
+        "url": "https://docs.python.org/3/reference/lexical_analysis.html#f-strings"
+      },
+      {
+        "kind": "docs",
+        "title": "Format specification mini-language",
+        "url": "https://docs.python.org/3/library/string.html#formatspec"
+      },
+      {
+        "kind": "docs",
+        "title": "Formatted string literals (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals"
+      }
+    ]
+  },
+  "string-module-template-strings": {
+    "description": "The string module provides constants such as ascii_letters, digits and punctuation, plus Template for $-style substitution: Template('Hello $name').substitute(name='Ada'). Templates are safer than format() for user-supplied format strings because they cannot access attributes or run expressions; safe_substitute leaves missing keys in place.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "string: common string operations",
+        "url": "https://docs.python.org/3/library/string.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Template strings",
+        "url": "https://docs.python.org/3/library/string.html#template-strings"
+      }
+    ]
+  },
+  "unicodedata-encodings-utf-8": {
+    "description": "Text in Python is Unicode str, and bytes become text only through an encoding, almost always UTF-8; decode on input, encode on output, and pass encoding='utf-8' to open(). unicodedata looks up character names and categories and normalises text, since 'é' can be one code point or two (NFC vs NFD) and should be normalised before comparing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unicode HOWTO",
+        "url": "https://docs.python.org/3/howto/unicode.html"
+      },
+      {
+        "kind": "docs",
+        "title": "unicodedata: Unicode database",
+        "url": "https://docs.python.org/3/library/unicodedata.html"
+      },
+      {
+        "kind": "docs",
+        "title": "codecs: standard encodings",
+        "url": "https://docs.python.org/3/library/codecs.html#standard-encodings"
+      }
+    ]
+  },
+  "date-time-functional-tools": {
+    "description": "Standard-library modules for time and for functional-style programming: datetime and zoneinfo for dates, times and time zones, time and calendar for lower-level clocks and calendars, functools and itertools for higher-order function utilities and combinatorics, and math, cmath and statistics for numerical work.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Data types (datetime, calendar, zoneinfo)",
+        "url": "https://docs.python.org/3/library/datatypes.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Functional programming modules",
+        "url": "https://docs.python.org/3/library/functional.html"
+      }
+    ]
+  },
+  "date-time-handling": {
+    "description": "Representing and computing with dates and times correctly. The key distinction is naive datetimes (no time zone) versus aware ones; store and compute in UTC with aware datetimes and convert to local zones only for display. Daylight-saving transitions and parsing ambiguous strings are where most bugs come from.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Aware and naive objects",
+        "url": "https://docs.python.org/3/library/datetime.html#aware-and-naive-objects"
+      },
+      {
+        "kind": "docs",
+        "title": "datetime: basic date and time types",
+        "url": "https://docs.python.org/3/library/datetime.html"
+      }
+    ]
+  },
+  "datetime-module-date-time-datetime": {
+    "description": "datetime provides date (calendar day), time (time of day), datetime (both), timedelta (duration) and timezone. Create the current aware time with datetime.now(timezone.utc) rather than the deprecated utcnow(), parse ISO 8601 with fromisoformat(), and remember datetime objects are immutable, so replace() returns a new one.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "datetime objects",
+        "url": "https://docs.python.org/3/library/datetime.html#datetime-objects"
+      },
+      {
+        "kind": "docs",
+        "title": "date objects",
+        "url": "https://docs.python.org/3/library/datetime.html#date-objects"
+      }
+    ]
+  },
+  "zoneinfo-iana-time-zone-support": {
+    "description": "zoneinfo (3.9+) supplies real time zones from the IANA database: datetime(2024, 3, 10, tzinfo=ZoneInfo('America/New_York')) handles daylight-saving rules correctly, and astimezone() converts between zones. On Windows, install the tzdata package to provide the database. It replaces the third-party pytz for most uses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "zoneinfo: IANA time zone support",
+        "url": "https://docs.python.org/3/library/zoneinfo.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Data sources for zoneinfo",
+        "url": "https://docs.python.org/3/library/zoneinfo.html#data-sources"
+      }
+    ]
+  },
+  "timedelta-arithmetic-strftime-strptime": {
+    "description": "Subtracting datetimes gives a timedelta, and adding a timedelta shifts a datetime; timedelta has no months because their length varies. strftime(fmt) formats a datetime to text using codes like %Y-%m-%d %H:%M, and datetime.strptime(s, fmt) parses text back. For ISO 8601, isoformat() and fromisoformat() are simpler and less error-prone.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "timedelta objects",
+        "url": "https://docs.python.org/3/library/datetime.html#timedelta-objects"
+      },
+      {
+        "kind": "docs",
+        "title": "strftime() and strptime() format codes",
+        "url": "https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes"
+      }
+    ]
+  },
+  "calendar-time-modules": {
+    "description": "time provides low-level clocks: time.time() for wall-clock epoch seconds, time.perf_counter() for measuring durations, time.monotonic() for timeouts that must not jump when the system clock changes, and time.sleep(). calendar computes month layouts, leap years and weekdays, for example calendar.monthrange(2024, 2).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "time: time access and conversions",
+        "url": "https://docs.python.org/3/library/time.html"
+      },
+      {
+        "kind": "docs",
+        "title": "calendar: general calendar-related functions",
+        "url": "https://docs.python.org/3/library/calendar.html"
+      }
+    ]
+  },
+  "functional-math-tools": {
+    "description": "Higher-order and numeric helpers in the standard library: functools for caching, partial application and reductions, itertools for combinatorial iterators, and math, cmath and statistics for floating-point maths, complex numbers and descriptive statistics. They avoid re-implementing well-tested algorithms by hand.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "functools: higher-order functions",
+        "url": "https://docs.python.org/3/library/functools.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Numeric and mathematical modules",
+        "url": "https://docs.python.org/3/library/numeric.html"
+      }
+    ]
+  },
+  "functools-partial-lru-cache": {
+    "description": "functools.partial(func, *args, **kwargs) pre-fills arguments to create a new callable, handy for callbacks. @lru_cache(maxsize=128) memoises a function's results by arguments, turning exponential recursion like naive Fibonacci into linear; arguments must be hashable, and @cache (3.9+) is the unbounded variant. cache_info() shows hit rates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "functools.partial",
+        "url": "https://docs.python.org/3/library/functools.html#functools.partial"
+      },
+      {
+        "kind": "docs",
+        "title": "functools.lru_cache",
+        "url": "https://docs.python.org/3/library/functools.html#functools.lru_cache"
+      }
+    ]
+  },
+  "functools-reduce-cmp-to-key": {
+    "description": "reduce(func, iterable, initial) folds a sequence into one value by applying a two-argument function cumulatively; for sums, products or joins, sum(), math.prod() or str.join are clearer. cmp_to_key adapts an old-style comparison function returning negative, zero or positive into a key= function for sorted(), for orderings that cannot be expressed as a key.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "functools.reduce",
+        "url": "https://docs.python.org/3/library/functools.html#functools.reduce"
+      },
+      {
+        "kind": "docs",
+        "title": "functools.cmp_to_key",
+        "url": "https://docs.python.org/3/library/functools.html#functools.cmp_to_key"
+      },
+      {
+        "kind": "docs",
+        "title": "Sorting techniques HOWTO",
+        "url": "https://docs.python.org/3/howto/sorting.html"
+      }
+    ]
+  },
+  "itertools-product-permutations-combinations": {
+    "description": "itertools' combinatoric iterators generate arrangements lazily: product(a, b) is the Cartesian product (equivalent to nested loops, with repeat= for powers), permutations(items, r) gives ordered arrangements, combinations(items, r) unordered selections, and combinations_with_replacement allows repeats. Output sizes grow factorially, so iterate rather than list them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "itertools.product",
+        "url": "https://docs.python.org/3/library/itertools.html#itertools.product"
+      },
+      {
+        "kind": "docs",
+        "title": "itertools.combinations",
+        "url": "https://docs.python.org/3/library/itertools.html#itertools.combinations"
+      },
+      {
+        "kind": "docs",
+        "title": "itertools.permutations",
+        "url": "https://docs.python.org/3/library/itertools.html#itertools.permutations"
+      }
+    ]
+  },
+  "math-cmath-statistics-modules": {
+    "description": "math provides fast float functions (sqrt, log, floor, ceil, isclose, gcd, comb) and constants like pi and inf; it does not accept complex numbers, which cmath handles. statistics offers mean, median, mode, stdev, quantiles and correlation for small datasets in pure Python; for large arrays, NumPy is far faster.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "math: mathematical functions",
+        "url": "https://docs.python.org/3/library/math.html"
+      },
+      {
+        "kind": "docs",
+        "title": "statistics: mathematical statistics functions",
+        "url": "https://docs.python.org/3/library/statistics.html"
+      },
+      {
+        "kind": "docs",
+        "title": "cmath: functions for complex numbers",
+        "url": "https://docs.python.org/3/library/cmath.html"
+      }
+    ]
+  },
+  "virtual-environments-dependency-managers": {
+    "description": "How Python projects isolate their dependencies and record exact versions. A virtual environment gives each project its own site-packages so upgrades for one cannot break another, and dependency managers like pip-tools, Poetry, conda or uv resolve, lock and install those packages reproducibly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Install packages in a virtual environment using pip and venv",
+        "url": "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/"
+      },
+      {
+        "kind": "docs",
+        "title": "Tool recommendations (PyPA)",
+        "url": "https://packaging.python.org/en/latest/guides/tool-recommendations/"
+      }
+    ]
+  },
+  "virtual-environments": {
+    "description": "A virtual environment is a directory containing a Python interpreter link and its own site-packages, activated so that python and pip refer to it. It prevents version conflicts between projects and keeps the system Python clean. Environments are disposable and not portable, so commit a requirements or lock file, not the .venv folder.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Virtual environments and packages (tutorial)",
+        "url": "https://docs.python.org/3/tutorial/venv.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Virtual environments (PyPA glossary topic)",
+        "url": "https://packaging.python.org/en/latest/tutorials/installing-packages/#creating-virtual-environments"
+      }
+    ]
+  },
+  "venv-standard-library-virtualenv": {
+    "description": "venv ships with Python: python -m venv .venv creates an environment, then source .venv/bin/activate (or .venv\\Scripts\\activate on Windows) activates it. You can also skip activation and call .venv/bin/python directly, which is handy in scripts and CI. The environment is tied to the Python version that created it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "venv: creation of virtual environments",
+        "url": "https://docs.python.org/3/library/venv.html"
+      },
+      {
+        "kind": "docs",
+        "title": "How venvs work",
+        "url": "https://docs.python.org/3/library/venv.html#how-venvs-work"
+      }
+    ]
+  },
+  "virtualenv": {
+    "description": "virtualenv is the third-party predecessor of venv that is still maintained. It creates environments faster through cached seed packages, can target any installed Python version with -p, and supports older Pythons. tox and other tools use it internally; for most new projects the built-in venv or uv venv is sufficient.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "virtualenv: Getting started",
+        "url": "https://virtualenv.pypa.io/en/latest/tutorial/getting-started.html"
+      },
+      {
+        "kind": "docs",
+        "title": "virtualenv CLI reference",
+        "url": "https://virtualenv.pypa.io/en/latest/reference/cli.html"
+      }
+    ]
+  },
+  "conda-miniconda-environments": {
+    "description": "conda is a cross-language package and environment manager popular in data science because it installs compiled non-Python dependencies such as CUDA, MKL or GDAL, and even Python itself. Miniconda is the minimal installer. Create environments with conda create -n name python=3.12 and export them to environment.yml; mixing pip and conda installs should be done carefully.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Managing environments (conda docs)",
+        "url": "https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Miniconda",
+        "url": "https://docs.anaconda.com/miniconda/"
+      }
+    ]
+  },
+  "package-dependency-managers": {
+    "description": "Tools that install packages and keep dependency sets reproducible. pip installs from PyPI, pip-tools compiles pinned requirement files, Poetry and uv manage pyproject.toml dependencies with lock files, and pipx installs standalone CLI apps. The core trade-off is flexibility versus a single opinionated workflow.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tool recommendations",
+        "url": "https://packaging.python.org/en/latest/guides/tool-recommendations/"
+      },
+      {
+        "kind": "docs",
+        "title": "Managing application dependencies",
+        "url": "https://packaging.python.org/en/latest/tutorials/managing-dependencies/"
+      }
+    ]
+  },
+  "poetry-dependency-packaging-manager": {
+    "description": "Poetry manages a project's dependencies, virtual environment, lock file and packaging from pyproject.toml. poetry add requests resolves and records a version constraint, poetry.lock pins the full tree for reproducible installs, poetry install recreates the environment, and poetry build and publish produce and upload distributions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Poetry: Basic usage",
+        "url": "https://python-poetry.org/docs/basic-usage/"
+      },
+      {
+        "kind": "docs",
+        "title": "Poetry: Managing dependencies",
+        "url": "https://python-poetry.org/docs/managing-dependencies/"
+      }
+    ]
+  },
+  "pip-pip-tools-requirements-txt": {
+    "description": "pip installs packages from PyPI or other sources, and pip install -r requirements.txt installs a listed set. pip-tools separates intent from result: you list top-level dependencies in requirements.in and pip-compile writes a fully pinned requirements.txt, which pip-sync then installs exactly. Always run pip as python -m pip to hit the right interpreter.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pip user guide",
+        "url": "https://pip.pypa.io/en/stable/user_guide/"
+      },
+      {
+        "kind": "docs",
+        "title": "Requirements file format",
+        "url": "https://pip.pypa.io/en/stable/reference/requirements-file-format/"
+      },
+      {
+        "kind": "docs",
+        "title": "pip-tools documentation",
+        "url": "https://pip-tools.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "pipx-isolated-cli-application-runner": {
+    "description": "pipx installs Python command-line applications such as black, httpie or poetry each into its own hidden virtual environment and puts their entry points on your PATH, so they never conflict with project dependencies. pipx run executes a tool once without permanent installation. Use it for tools, not for libraries you import.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pipx documentation",
+        "url": "https://pipx.pypa.io/stable/"
+      },
+      {
+        "kind": "docs",
+        "title": "Installing stand-alone command line tools",
+        "url": "https://packaging.python.org/en/latest/guides/installing-stand-alone-command-line-tools/"
+      }
+    ]
+  },
+  "packaging-builds-pypi-distribution": {
+    "description": "Turning your code into an installable package and sharing it. You describe metadata in pyproject.toml, a build backend produces a wheel and an sdist, and a tool like twine or uv publish uploads them to PyPI, ideally after a rehearsal on TestPyPI. Getting the metadata right determines how pip installs your project.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Packaging Python projects (tutorial)",
+        "url": "https://packaging.python.org/en/latest/tutorials/packaging-projects/"
+      },
+      {
+        "kind": "docs",
+        "title": "Overview of Python packaging",
+        "url": "https://packaging.python.org/en/latest/overview/"
+      }
+    ]
+  },
+  "package-configuration": {
+    "description": "Declaring what your package is and how to build it: name, version, dependencies, optional extras, entry points and the build backend. The modern place for all of this is pyproject.toml; older projects use setup.py or setup.cfg. Choosing a src/ layout prevents tests from accidentally importing the uninstalled source tree.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Writing your pyproject.toml",
+        "url": "https://packaging.python.org/en/latest/guides/writing-pyproject-toml/"
+      },
+      {
+        "kind": "docs",
+        "title": "src layout vs flat layout",
+        "url": "https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/"
+      }
+    ]
+  },
+  "pyproject-toml-pep-517-518-621-standard": {
+    "description": "pyproject.toml is the standard project configuration file. PEP 518 added the [build-system] table naming build requirements, PEP 517 defined the interface between frontends like pip and backends, and PEP 621 standardised the [project] table for metadata such as name, version, dependencies and scripts. Tools like ruff and pytest read their own [tool.*] tables from it too.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pyproject.toml specification",
+        "url": "https://packaging.python.org/en/latest/specifications/pyproject-toml/"
+      },
+      {
+        "kind": "docs",
+        "title": "Writing your pyproject.toml",
+        "url": "https://packaging.python.org/en/latest/guides/writing-pyproject-toml/"
+      },
+      {
+        "kind": "docs",
+        "title": "PEP 621: Storing project metadata in pyproject.toml",
+        "url": "https://peps.python.org/pep-0621/"
+      }
+    ]
+  },
+  "setup-py-setup-cfg-legacy-setup-tools": {
+    "description": "Before pyproject.toml, setuptools projects declared metadata by calling setup() in an executable setup.py, later moving static values into setup.cfg. Running python setup.py install or sdist directly is deprecated; build with python -m build instead. You will still meet these files in older code and when a package needs custom compiled extensions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Is setup.py deprecated? (PyPA)",
+        "url": "https://packaging.python.org/en/latest/discussions/setup-py-deprecated/"
+      },
+      {
+        "kind": "docs",
+        "title": "Configuring setuptools using setup.cfg",
+        "url": "https://setuptools.pypa.io/en/latest/userguide/declarative_config.html"
+      }
+    ]
+  },
+  "build-backends-hatchling-flit-setuptools": {
+    "description": "A build backend is the library named in [build-system] that turns source into a wheel and sdist. setuptools is the long-standing default and handles C extensions; hatchling, from the Hatch project, is a modern pure-Python default with flexible file selection; flit-core is minimal and suits simple pure-Python packages. Frontends like pip, build and uv call whichever you choose.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hatch build configuration",
+        "url": "https://hatch.pypa.io/latest/config/build/"
+      },
+      {
+        "kind": "docs",
+        "title": "Flit documentation",
+        "url": "https://flit.pypa.io/en/stable/"
+      },
+      {
+        "kind": "docs",
+        "title": "setuptools: Configuring via pyproject.toml",
+        "url": "https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html"
+      }
+    ]
+  },
+  "distribution-pypi": {
+    "description": "Publishing packages to the Python Package Index so others can pip install them. It involves building distributions, uploading with an API token or Trusted Publishing from CI, and versioning carefully because a released file can never be re-uploaded with the same name and version. TestPyPI exists for practice runs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Publishing package distribution releases using GitHub Actions",
+        "url": "https://packaging.python.org/en/latest/guides/publishing-package-distribution-releases-using-github-actions-ci-cd-workflows/"
+      },
+      {
+        "kind": "docs",
+        "title": "PyPI help",
+        "url": "https://pypi.org/help/"
+      }
+    ]
+  },
+  "building-wheels-whl-source-distributions-tar-gz": {
+    "description": "A wheel (.whl) is a pre-built zip that pip installs by copying files, fast and with no build step; platform-specific wheels carry compiled code tagged for an OS and Python version. A source distribution (.tar.gz) contains the source and must be built on install. python -m build produces both into dist/; publish both so users without a matching wheel can still install.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Package formats (wheel vs sdist)",
+        "url": "https://packaging.python.org/en/latest/discussions/package-formats/"
+      },
+      {
+        "kind": "docs",
+        "title": "build: a PEP 517 build frontend",
+        "url": "https://build.pypa.io/en/stable/"
+      },
+      {
+        "kind": "docs",
+        "title": "Binary distribution format specification",
+        "url": "https://packaging.python.org/en/latest/specifications/binary-distribution-format/"
+      }
+    ]
+  },
+  "twine-uv-publish-publishing-to-pypi": {
+    "description": "twine upload dist/* uploads built distributions to PyPI over HTTPS and validates metadata first with twine check. uv publish does the same within the uv toolchain. Authenticate with a scoped API token (username __token__) or, better, Trusted Publishing from GitHub Actions, which avoids storing long-lived secrets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Twine documentation",
+        "url": "https://twine.readthedocs.io/en/stable/"
+      },
+      {
+        "kind": "docs",
+        "title": "uv: Building and publishing a package",
+        "url": "https://docs.astral.sh/uv/guides/package/"
+      },
+      {
+        "kind": "docs",
+        "title": "PyPI Trusted Publishers",
+        "url": "https://docs.pypi.org/trusted-publishers/"
+      }
+    ]
+  },
+  "testpypi-staging-workflow": {
+    "description": "TestPyPI (test.pypi.org) is a separate index for rehearsing releases: upload with twine upload --repository testpypi dist/*, then install with pip install --index-url https://test.pypi.org/simple/ your-package to confirm metadata and packaging. It needs its own account and token, and its database may be pruned periodically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Using TestPyPI",
+        "url": "https://packaging.python.org/en/latest/guides/using-testpypi/"
+      },
+      {
+        "kind": "docs",
+        "title": "Uploading the distribution archives (tutorial)",
+        "url": "https://packaging.python.org/en/latest/tutorials/packaging-projects/#uploading-the-distribution-archives"
+      }
+    ]
+  },
+  "concurrency-models-the-gil": {
+    "description": "Python offers several ways to do more than one thing at a time: threads, processes and asyncio coroutines. Which one helps depends on whether work is CPU-bound or I/O-bound and on the Global Interpreter Lock, which in standard CPython stops threads from executing Python bytecode in parallel. Free-threaded builds are changing that picture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Concurrent execution (library index)",
+        "url": "https://docs.python.org/3/library/concurrency.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Glossary: global interpreter lock",
+        "url": "https://docs.python.org/3/glossary.html#term-global-interpreter-lock"
+      }
+    ]
+  },
+  "python-runtime-gil": {
+    "description": "How CPython's runtime shapes concurrency: reference counting manages memory, and the GIL protects interpreter state by letting one thread run Python bytecode at a time. C extensions and blocking I/O can release the GIL, which is why NumPy and network-bound threads still speed up while pure-Python number crunching in threads does not.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Thread state and the GIL (C API)",
+        "url": "https://docs.python.org/3/c-api/init.html#thread-state-and-the-global-interpreter-lock"
+      },
+      {
+        "kind": "docs",
+        "title": "Glossary: GIL",
+        "url": "https://docs.python.org/3/glossary.html#term-GIL"
+      }
+    ]
+  },
+  "global-interpreter-lock-gil-mechanics": {
+    "description": "The GIL is a mutex that a thread must hold to execute Python bytecode. CPython makes the running thread release it at a switch interval (default 5 ms, see sys.setswitchinterval) and around blocking system calls. It makes single operations like list.append effectively atomic, but compound operations such as x += 1 are still not thread-safe.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "sys.setswitchinterval",
+        "url": "https://docs.python.org/3/library/sys.html#sys.setswitchinterval"
+      },
+      {
+        "kind": "docs",
+        "title": "Glossary: global interpreter lock",
+        "url": "https://docs.python.org/3/glossary.html#term-global-interpreter-lock"
+      },
+      {
+        "kind": "docs",
+        "title": "Can't we get rid of the GIL? (FAQ)",
+        "url": "https://docs.python.org/3/faq/library.html#can-t-we-get-rid-of-the-global-interpreter-lock"
+      }
+    ]
+  },
+  "cpu-bound-vs-i-o-bound-bottlenecks": {
+    "description": "I/O-bound programs spend time waiting on networks, disks or databases and benefit from threads or asyncio, which overlap the waiting. CPU-bound programs spend time computing and need multiple processes, vectorised libraries or free-threaded Python to use more cores. Profile first with cProfile or timing to know which you have.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "concurrent.futures (threads vs processes)",
+        "url": "https://docs.python.org/3/library/concurrent.futures.html"
+      },
+      {
+        "kind": "docs",
+        "title": "The Python profilers",
+        "url": "https://docs.python.org/3/library/profile.html"
+      }
+    ]
+  },
+  "free-threaded-python-pep-703-python-3-13": {
+    "description": "PEP 703 makes the GIL optional. Python 3.13 shipped an experimental free-threaded build (python3.13t) where threads run Python code truly in parallel, and 3.14 made it officially supported though still not the default. Single-threaded code runs somewhat slower, and C extensions must declare compatibility or the GIL is re-enabled at import.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python support for free threading (HOWTO)",
+        "url": "https://docs.python.org/3/howto/free-threading-python.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PEP 703: Making the GIL optional",
+        "url": "https://peps.python.org/pep-0703/"
+      },
+      {
+        "kind": "docs",
+        "title": "Python free-threading guide",
+        "url": "https://py-free-threading.github.io/"
+      }
+    ]
+  },
+  "multithreading": {
+    "description": "Running several threads inside one process that share memory. Threads are cheap to start and useful for I/O-bound work such as concurrent HTTP requests or keeping a GUI responsive, but shared state needs locks, and under the GIL they do not speed up pure-Python computation. Thread pools usually beat managing threads by hand.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "threading: thread-based parallelism",
+        "url": "https://docs.python.org/3/library/threading.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Multi-threading (tutorial tour)",
+        "url": "https://docs.python.org/3/tutorial/stdlib2.html#multi-threading"
+      }
+    ]
+  },
+  "threading-module": {
+    "description": "threading.Thread(target=fn, args=(...)) creates a thread, start() launches it and join() waits for it. daemon=True threads are killed abruptly at exit. The module also supplies synchronisation primitives (Lock, Event, Condition, Semaphore, Barrier) and threading.local() for per-thread data; queue.Queue is the safe way to pass work between threads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Thread objects",
+        "url": "https://docs.python.org/3/library/threading.html#thread-objects"
+      },
+      {
+        "kind": "docs",
+        "title": "queue: a synchronized queue class",
+        "url": "https://docs.python.org/3/library/queue.html"
+      }
+    ]
+  },
+  "concurrent-futures-threadpoolexecutor": {
+    "description": "ThreadPoolExecutor runs callables on a reusable pool of threads: with ThreadPoolExecutor(max_workers=8) as ex: results = list(ex.map(fetch, urls)). submit() returns a Future, and as_completed() yields futures as they finish. Exceptions raised in a worker resurface when you call future.result(), so do not let futures go unchecked.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ThreadPoolExecutor",
+        "url": "https://docs.python.org/3/library/concurrent.futures.html#threadpoolexecutor"
+      },
+      {
+        "kind": "docs",
+        "title": "Future objects",
+        "url": "https://docs.python.org/3/library/concurrent.futures.html#future-objects"
+      }
+    ]
+  },
+  "thread-safety-synchronization-lock-rlock-semaphore": {
+    "description": "When threads share mutable state, protect critical sections with a Lock, ideally via with lock:. An RLock can be re-acquired by the thread that holds it, which helps recursive code. A Semaphore(n) caps how many threads use a resource at once, such as concurrent connections. Prefer queues or immutable data to minimise locking.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Lock objects",
+        "url": "https://docs.python.org/3/library/threading.html#lock-objects"
+      },
+      {
+        "kind": "docs",
+        "title": "RLock objects",
+        "url": "https://docs.python.org/3/library/threading.html#rlock-objects"
+      },
+      {
+        "kind": "docs",
+        "title": "Semaphore objects",
+        "url": "https://docs.python.org/3/library/threading.html#semaphore-objects"
+      }
+    ]
+  },
+  "race-conditions-deadlocks": {
+    "description": "A race condition happens when the result depends on thread timing, such as two threads doing a read-modify-write on a counter and losing updates. A deadlock happens when threads wait forever for locks each other holds; prevent it by always acquiring locks in a consistent order, using timeouts on acquire(), or avoiding nested locks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Using locks, conditions and semaphores in the with statement",
+        "url": "https://docs.python.org/3/library/threading.html#using-locks-conditions-and-semaphores-in-the-with-statement"
+      },
+      {
+        "kind": "docs",
+        "title": "What kinds of global value mutation are thread-safe? (FAQ)",
+        "url": "https://docs.python.org/3/faq/library.html#what-kinds-of-global-value-mutation-are-thread-safe"
+      }
+    ]
+  },
+  "multiprocessing-asynchronous-i-o": {
+    "description": "Two concurrency models that sidestep the GIL differently: multiprocessing runs separate interpreter processes for true CPU parallelism at the cost of serialising data between them, while asyncio runs many cooperative tasks on a single thread for high-concurrency I/O. Choose processes for computation and asyncio for thousands of connections.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "multiprocessing: process-based parallelism",
+        "url": "https://docs.python.org/3/library/multiprocessing.html"
+      },
+      {
+        "kind": "docs",
+        "title": "asyncio: asynchronous I/O",
+        "url": "https://docs.python.org/3/library/asyncio.html"
+      }
+    ]
+  },
+  "multiprocessing": {
+    "description": "Using multiple processes so CPU-bound Python code can use several cores. Each process has its own interpreter and memory, so data must be pickled across boundaries and start-up is slower than threads. Guard the entry point with if __name__ == '__main__': because the spawn start method (default on Windows and macOS) re-imports your main module.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "multiprocessing introduction",
+        "url": "https://docs.python.org/3/library/multiprocessing.html#introduction"
+      },
+      {
+        "kind": "docs",
+        "title": "Programming guidelines",
+        "url": "https://docs.python.org/3/library/multiprocessing.html#multiprocessing-programming"
+      }
+    ]
+  },
+  "multiprocessing-module": {
+    "description": "multiprocessing mirrors the threading API with Process objects plus Pool for parallel map, and offers Queue, Pipe, Manager and shared Value/Array for communication. Start methods (spawn, fork, forkserver) control how children are created; fork is fast but unsafe with threads, so spawn is the portable choice. Functions sent to workers must be picklable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Contexts and start methods",
+        "url": "https://docs.python.org/3/library/multiprocessing.html#contexts-and-start-methods"
+      },
+      {
+        "kind": "docs",
+        "title": "Process pools",
+        "url": "https://docs.python.org/3/library/multiprocessing.html#module-multiprocessing.pool"
+      }
+    ]
+  },
+  "concurrent-futures-processpoolexecutor": {
+    "description": "ProcessPoolExecutor offers the same Future-based API as ThreadPoolExecutor but runs work in separate processes, giving real parallelism for CPU-bound functions. Arguments and results are pickled, so pass small inputs and avoid lambdas. Use chunksize in map() for many small tasks to cut inter-process overhead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ProcessPoolExecutor",
+        "url": "https://docs.python.org/3/library/concurrent.futures.html#processpoolexecutor"
+      },
+      {
+        "kind": "docs",
+        "title": "Executor.map and chunksize",
+        "url": "https://docs.python.org/3/library/concurrent.futures.html#concurrent.futures.Executor.map"
+      }
+    ]
+  },
+  "ipc-queues-pipes": {
+    "description": "Processes cannot share Python objects directly, so they communicate by message passing. multiprocessing.Queue is a process-safe FIFO for many producers and consumers, while Pipe() returns two connected endpoints for fast two-party exchange. Everything sent is pickled, and a process that has put items on a queue must have them consumed before it can be joined.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Exchanging objects between processes",
+        "url": "https://docs.python.org/3/library/multiprocessing.html#exchanging-objects-between-processes"
+      },
+      {
+        "kind": "docs",
+        "title": "Pipes and queues",
+        "url": "https://docs.python.org/3/library/multiprocessing.html#pipes-and-queues"
+      }
+    ]
+  },
+  "shared-memory-multiprocessing-shared-memory": {
+    "description": "multiprocessing.shared_memory (3.8+) lets processes access the same block of memory without pickling, which suits large arrays: create a SharedMemory, wrap its buf in a NumPy array, and attach from other processes by name. You must close() it in every process and unlink() once, and coordinate writes yourself since there is no locking.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "multiprocessing.shared_memory",
+        "url": "https://docs.python.org/3/library/multiprocessing.shared_memory.html"
+      },
+      {
+        "kind": "docs",
+        "title": "SharedMemoryManager",
+        "url": "https://docs.python.org/3/library/multiprocessing.shared_memory.html#multiprocessing.managers.SharedMemoryManager"
+      }
+    ]
+  },
+  "asyncio-async-i-o": {
+    "description": "asyncio is Python's built-in framework for single-threaded concurrency: coroutines declared with async def yield control at each await, so one thread can juggle thousands of network connections. It requires async-aware libraries such as httpx or asyncpg; a single blocking call like time.sleep or requests.get stalls every task.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "asyncio: asynchronous I/O",
+        "url": "https://docs.python.org/3/library/asyncio.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Developing with asyncio",
+        "url": "https://docs.python.org/3/library/asyncio-dev.html"
+      }
+    ]
+  },
+  "asyncio-event-loop-architecture": {
+    "description": "The event loop is the scheduler at asyncio's core: it runs ready tasks until they await, then polls the OS (via selectors or IOCP) for I/O readiness and resumes waiting tasks. asyncio.run() creates and closes a loop for you. Offload blocking or CPU-heavy calls with asyncio.to_thread() or run_in_executor() so the loop keeps responding.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Event loop",
+        "url": "https://docs.python.org/3/library/asyncio-eventloop.html"
+      },
+      {
+        "kind": "docs",
+        "title": "asyncio.to_thread",
+        "url": "https://docs.python.org/3/library/asyncio-task.html#asyncio.to_thread"
+      }
+    ]
+  },
+  "async-def-await-syntax": {
+    "description": "async def defines a coroutine function; calling it returns a coroutine object that does nothing until awaited or wrapped in a task. await suspends the current coroutine until the awaitable completes. async with and async for use asynchronous context managers and iterators. Forgetting await produces a 'coroutine was never awaited' warning.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Coroutines and tasks",
+        "url": "https://docs.python.org/3/library/asyncio-task.html#coroutines"
+      },
+      {
+        "kind": "docs",
+        "title": "Coroutine function definition (reference)",
+        "url": "https://docs.python.org/3/reference/compound_stmts.html#coroutine-function-definition"
+      }
+    ]
+  },
+  "asyncio-gather-taskgroup-python-3-11": {
+    "description": "asyncio.gather(*coros) runs awaitables concurrently and returns results in order; with return_exceptions=True failures come back as values instead of propagating. TaskGroup (3.11+) offers structured concurrency: async with asyncio.TaskGroup() as tg: tg.create_task(...), and if one task fails the rest are cancelled and errors surface as an ExceptionGroup.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "asyncio.gather",
+        "url": "https://docs.python.org/3/library/asyncio-task.html#asyncio.gather"
+      },
+      {
+        "kind": "docs",
+        "title": "Task groups",
+        "url": "https://docs.python.org/3/library/asyncio-task.html#task-groups"
+      }
+    ]
+  },
+  "testing-frameworks": {
+    "description": "Automated tests check that code behaves as intended and keep it that way as it changes. Python's ecosystem centres on pytest and the built-in unittest, supported by mocking to isolate dependencies, coverage measurement to find untested code, and property-based testing to generate inputs you would not think of.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Development tools (unittest, doctest, mock)",
+        "url": "https://docs.python.org/3/library/development.html"
+      },
+      {
+        "kind": "docs",
+        "title": "pytest: Get started",
+        "url": "https://docs.pytest.org/en/stable/getting-started.html"
+      }
+    ]
+  },
+  "test-frameworks": {
+    "description": "The runners and APIs used to write tests. unittest ships with Python and uses xUnit-style TestCase classes, while pytest discovers plain test_ functions, uses bare assert statements with detailed failure introspection, and can also run unittest suites, which makes migrating gradual. doctest checks examples embedded in docstrings.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "unittest: unit testing framework",
+        "url": "https://docs.python.org/3/library/unittest.html"
+      },
+      {
+        "kind": "docs",
+        "title": "doctest: test interactive Python examples",
+        "url": "https://docs.python.org/3/library/doctest.html"
+      }
+    ]
+  },
+  "pytest-de-facto-standard-test-runner": {
+    "description": "pytest finds files named test_*.py and functions named test_*, and rewrites plain assert statements so failures show the values involved. Useful flags include -k to select by name, -x to stop at the first failure and -q for quiet output; configuration lives in pyproject.toml under [tool.pytest.ini_options], and a large plugin ecosystem extends it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pytest: Get started",
+        "url": "https://docs.pytest.org/en/stable/getting-started.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Assertions in tests",
+        "url": "https://docs.pytest.org/en/stable/how-to/assert.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Test discovery conventions",
+        "url": "https://docs.pytest.org/en/stable/explanation/goodpractices.html#conventions-for-python-test-discovery"
+      }
+    ]
+  },
+  "pytest-fixtures-autouse-fixtures": {
+    "description": "Fixtures are functions decorated with @pytest.fixture that provide test dependencies; a test requests one by naming it as a parameter. Code after a yield runs as teardown, scope='module' or 'session' shares expensive setup, and fixtures in conftest.py are available to every test in that directory. autouse=True applies a fixture to all tests without requesting it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How to use fixtures",
+        "url": "https://docs.pytest.org/en/stable/how-to/fixtures.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Autouse fixtures",
+        "url": "https://docs.pytest.org/en/stable/how-to/fixtures.html#autouse-fixtures-fixtures-you-don-t-have-to-request"
+      }
+    ]
+  },
+  "parametrized-tests-pytest-mark-parametrize": {
+    "description": "@pytest.mark.parametrize('value,expected', [(1, 2), (3, 4)]) runs one test function once per input tuple, each reported as a separate test with its own ID. This replaces loops inside tests, which stop at the first failure. Use ids= or pytest.param(..., id='name') for readable names and marks=pytest.mark.xfail for known-bad cases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How to parametrize fixtures and test functions",
+        "url": "https://docs.pytest.org/en/stable/how-to/parametrize.html"
+      },
+      {
+        "kind": "docs",
+        "title": "pytest.param reference",
+        "url": "https://docs.pytest.org/en/stable/reference/reference.html#pytest-param"
+      }
+    ]
+  },
+  "unittest-built-in-framework": {
+    "description": "unittest is the standard library's xUnit framework: subclass TestCase, write methods starting with test, and use assertions like assertEqual, assertRaises and assertAlmostEqual. setUp and tearDown run around each test, and python -m unittest discover finds tests automatically. It needs no installation, which is why CPython and many older projects use it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "unittest: basic example",
+        "url": "https://docs.python.org/3/library/unittest.html#basic-example"
+      },
+      {
+        "kind": "docs",
+        "title": "Assert methods",
+        "url": "https://docs.python.org/3/library/unittest.html#unittest.TestCase.assertEqual"
+      }
+    ]
+  },
+  "mocking-test-strategies": {
+    "description": "Techniques for testing code that depends on slow, external or non-deterministic things like networks, clocks and databases. Mocks and fakes replace those dependencies so tests are fast and repeatable, but over-mocking couples tests to implementation details; designing code to accept dependencies as arguments often removes the need.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "unittest.mock: getting started",
+        "url": "https://docs.python.org/3/library/unittest.mock-examples.html"
+      },
+      {
+        "kind": "docs",
+        "title": "pytest: How to monkeypatch/mock modules and environments",
+        "url": "https://docs.pytest.org/en/stable/how-to/monkeypatch.html"
+      }
+    ]
+  },
+  "mocking-monkeypatching-pytest-mock-unittest-mock": {
+    "description": "unittest.mock provides Mock and MagicMock objects that record calls, and patch() to swap an attribute temporarily. Patch where the name is looked up, not where it is defined: patch('myapp.api.requests.get'), not 'requests.get'. pytest's monkeypatch fixture sets attributes, env vars and dict items with automatic undo, and pytest-mock exposes patch as a mocker fixture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "unittest.mock: where to patch",
+        "url": "https://docs.python.org/3/library/unittest.mock.html#where-to-patch"
+      },
+      {
+        "kind": "docs",
+        "title": "pytest monkeypatch fixture",
+        "url": "https://docs.pytest.org/en/stable/how-to/monkeypatch.html"
+      },
+      {
+        "kind": "docs",
+        "title": "pytest-mock documentation",
+        "url": "https://pytest-mock.readthedocs.io/en/latest/usage.html"
+      }
+    ]
+  },
+  "coverage-py-pytest-cov-code-coverage-reports": {
+    "description": "coverage.py measures which lines (and with --branch, which branches) ran during tests: coverage run -m pytest, then coverage report or coverage html. pytest-cov integrates it as pytest --cov=mypackage. A fail_under threshold can enforce a minimum in CI, but high coverage shows code was executed, not that its behaviour was checked.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Coverage.py documentation",
+        "url": "https://coverage.readthedocs.io/en/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "Branch coverage measurement",
+        "url": "https://coverage.readthedocs.io/en/latest/branch.html"
+      },
+      {
+        "kind": "docs",
+        "title": "pytest-cov documentation",
+        "url": "https://pytest-cov.readthedocs.io/en/latest/"
+      }
+    ]
+  },
+  "hypothesis-property-based-testing": {
+    "description": "Hypothesis generates test inputs from strategies such as st.integers() or st.lists(st.text()) and checks that a property holds for all of them, for example that decode(encode(x)) == x. When it finds a failure it shrinks the input to a minimal counterexample and remembers it in a local database so the failure replays on the next run.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hypothesis: Quickstart",
+        "url": "https://hypothesis.readthedocs.io/en/latest/quickstart.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Hypothesis strategies reference",
+        "url": "https://hypothesis.readthedocs.io/en/latest/data.html"
+      }
+    ]
+  },
+  "code-quality-linting-formatting": {
+    "description": "Automated tools that keep a codebase consistent and catch bugs before runtime: formatters rewrite code into one style, linters flag likely errors and style violations, type checkers verify annotations, and security scanners look for dangerous patterns and vulnerable dependencies. Run them in pre-commit hooks and CI so they never depend on memory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PEP 8: Style Guide for Python Code",
+        "url": "https://peps.python.org/pep-0008/"
+      },
+      {
+        "kind": "docs",
+        "title": "pre-commit framework",
+        "url": "https://pre-commit.com/"
+      }
+    ]
+  },
+  "linters-formatters": {
+    "description": "A formatter (black, ruff format) rewrites code to a single deterministic style so reviews stop debating whitespace. A linter (ruff, flake8, pylint) analyses code without running it to find unused imports, undefined names, shadowed variables and PEP 8 violations. Many teams now use ruff for both, configured in pyproject.toml.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruff: The Ruff linter",
+        "url": "https://docs.astral.sh/ruff/linter/"
+      },
+      {
+        "kind": "docs",
+        "title": "PEP 8: code lay-out",
+        "url": "https://peps.python.org/pep-0008/#code-lay-out"
+      }
+    ]
+  },
+  "ruff-blazing-fast-linter-code-formatter": {
+    "description": "Ruff is a linter and formatter written in Rust that runs orders of magnitude faster than the Python tools it replaces. It reimplements rules from flake8 and its plugins, isort, pyupgrade and more, selected by code prefixes in [tool.ruff.lint] select = ['E', 'F', 'I']; ruff check --fix applies safe fixes and ruff format is a black-compatible formatter.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruff documentation",
+        "url": "https://docs.astral.sh/ruff/"
+      },
+      {
+        "kind": "docs",
+        "title": "Ruff: Configuring Ruff",
+        "url": "https://docs.astral.sh/ruff/configuration/"
+      },
+      {
+        "kind": "docs",
+        "title": "Ruff: The Ruff formatter",
+        "url": "https://docs.astral.sh/ruff/formatter/"
+      }
+    ]
+  },
+  "black-the-uncompromising-python-code-formatter": {
+    "description": "black reformats code to one fixed style with almost no options, the main one being line length (default 88). Determinism is the point: it ends style debates and produces minimal diffs. It checks that the reformatted AST is equivalent to the original, and black --check fails CI without modifying files. The 'magic trailing comma' keeps collections exploded one per line.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Black documentation",
+        "url": "https://black.readthedocs.io/en/stable/"
+      },
+      {
+        "kind": "docs",
+        "title": "The Black code style",
+        "url": "https://black.readthedocs.io/en/stable/the_black_code_style/current_style.html"
+      }
+    ]
+  },
+  "flake8-pylint": {
+    "description": "flake8 combines pyflakes (logic errors like unused imports or undefined names), pycodestyle (PEP 8) and mccabe complexity checks, and is extended via plugins. pylint goes deeper with type inference across modules and checks for design smells like too many arguments, but is slower and noisier, so it usually needs a tuned config. Ruff now covers much of both.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "flake8 documentation",
+        "url": "https://flake8.pycqa.org/en/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "Pylint user guide",
+        "url": "https://pylint.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "isort-import-sorting": {
+    "description": "isort sorts imports alphabetically and groups them into sections: standard library, third-party, then first-party, separated by blank lines, as PEP 8 recommends. Set profile = 'black' so its output does not fight with black's formatting. Ruff's I rules implement the same sorting if you prefer one tool.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "isort documentation",
+        "url": "https://pycqa.github.io/isort/"
+      },
+      {
+        "kind": "docs",
+        "title": "isort: Compatibility with black",
+        "url": "https://pycqa.github.io/isort/docs/configuration/black_compatibility.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PEP 8: Imports",
+        "url": "https://peps.python.org/pep-0008/#imports"
+      }
+    ]
+  },
+  "static-analysis-ci-cd": {
+    "description": "Running analysis tools automatically on every change: type checking with mypy, security scanning with bandit and pip-audit, plus linters and tests, wired into pre-commit hooks locally and a CI pipeline such as GitHub Actions remotely. Failing the build on new findings keeps standards from eroding without relying on reviewers to notice.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Building and testing Python (GitHub Actions)",
+        "url": "https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-python"
+      },
+      {
+        "kind": "docs",
+        "title": "pre-commit: Usage",
+        "url": "https://pre-commit.com/#usage"
+      }
+    ]
+  },
+  "mypy-static-type-checker": {
+    "description": "mypy reads type annotations and reports mismatches without running code, such as passing str where int is expected or forgetting to handle None from an Optional. Unannotated functions are skipped by default, so adoption can be gradual; --strict enables the full set of checks. Missing stubs for third-party libraries are a common first hurdle.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "mypy: Getting started",
+        "url": "https://mypy.readthedocs.io/en/stable/getting_started.html"
+      },
+      {
+        "kind": "docs",
+        "title": "mypy: Using mypy with an existing codebase",
+        "url": "https://mypy.readthedocs.io/en/stable/existing_code.html"
+      },
+      {
+        "kind": "docs",
+        "title": "mypy: Missing imports",
+        "url": "https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports"
+      }
+    ]
+  },
+  "security-scanning-with-bandit-pip-audit": {
+    "description": "bandit scans your source code for insecure patterns such as subprocess with shell=True, hard-coded passwords, pickle or yaml.load on untrusted data, and weak hashes, reporting severity and confidence. pip-audit checks installed packages or a requirements file against known vulnerability databases. Together they cover your code and your dependencies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Bandit documentation",
+        "url": "https://bandit.readthedocs.io/en/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "pip-audit (PyPA)",
+        "url": "https://github.com/pypa/pip-audit"
+      }
+    ]
+  },
+  "uv-ultra-fast-rust-package-manager": {
+    "description": "uv is a Rust-based Python package and project manager from Astral that replaces pip, venv, pip-tools, and pyenv with one fast binary. It resolves dependency graphs in milliseconds, writes cross-platform uv.lock files for reproducible builds, manages Python interpreters automatically, and runs isolated scripts with inline metadata.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "uv Documentation",
+        "url": "https://docs.astral.sh/uv/"
+      }
+    ]
+  },
+  "semantic-versioning-semver": {
+    "description": "Semantic Versioning encodes compatibility in MAJOR.MINOR.PATCH numbers—bumping major for breaking API changes, minor for backward-compatible additions, and patch for bug fixes. Python packaging builds on PEP 440, which maps SemVer cleanly while standardizing pre-release (1.2.0rc1) and post-release specifiers for PyPI resolvers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Semantic Versioning 2.0.0",
+        "url": "https://semver.org/"
+      }
+    ]
+  },
+  "httpx-aiohttp-asynchronous-http-clients": {
+    "description": "Standard requests calls block the asyncio event loop, so async Python services use httpx or aiohttp instead. httpx offers a familiar requests-like API supporting both sync and async clients plus HTTP/2 and ASGI app testing, while aiohttp provides mature high-concurrency ClientSession pooling and WebSocket support; always reuse one session across requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "HTTPX: Async Support",
+        "url": "https://www.python-httpx.org/async/"
+      },
+      {
+        "kind": "official",
+        "title": "aiohttp: Client Quickstart",
+        "url": "https://docs.aiohttp.org/en/stable/client_quickstart.html"
+      }
+    ]
+  },
+  "integration-end-to-end-testing": {
+    "description": "Integration and end-to-end tests verify that Python routes, ORMs, migrations, background workers, and external boundaries cooperate against real services instead of over-mocked units. Use pytest fixtures with transactional rollbacks, ASGI clients like httpx.AsyncClient, and Dockerized databases to catch SQL, serialization, and config bugs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pytest Documentation: About fixtures",
+        "url": "https://docs.pytest.org/en/stable/explanation/fixtures.html"
+      },
+      {
+        "kind": "official",
+        "title": "HTTPX: Advanced Clients",
+        "url": "https://www.python-httpx.org/advanced/clients/"
+      }
+    ]
+  },
+  "pre-commit-hooks-configuration": {
+    "description": "The pre-commit framework runs automated linters, formatters, and checks—such as Ruff, mypy, YAML validators, and secret detectors—automatically on staged files before each Git commit. Defining pinned hook revisions in .pre-commit-config.yaml keeps every contributor on identical tool versions and catches trivial failures before CI.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pre-commit Documentation",
+        "url": "https://pre-commit.com/"
+      },
+      {
+        "kind": "official",
+        "title": "Poetry Docs: pre-commit hooks",
+        "url": "https://python-poetry.org/docs/pre-commit-hooks/"
+      }
+    ]
+  },
+  "github-actions-ci-pipeline-for-python": {
+    "description": "A Python CI workflow in .github/workflows uses actions/setup-python (or setup-uv) with a version matrix and dependency caching to run Ruff linting, mypy type-checking, and pytest on every pull request. Uploading coverage reports and requiring these jobs to pass via branch protection keeps main continuously releasable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Docs: Building and testing Python",
+        "url": "https://docs.github.com/actions/guides/building-and-testing-python"
+      },
+      {
+        "kind": "official",
+        "title": "uv Documentation",
+        "url": "https://docs.astral.sh/uv/"
+      }
+    ]
+  }
+}

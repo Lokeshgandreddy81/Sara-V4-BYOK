@@ -1,0 +1,556 @@
+{
+  "roadmapId": "skill-terraform",
+  "roadmapTitle": "Terraform",
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": ""
+    },
+    {
+      "id": "what-is-terraform",
+      "title": "What is Terraform?",
+      "section": "Introduction"
+    },
+    {
+      "id": "usecases-and-benefits",
+      "title": "Usecases and Benefits",
+      "section": "Introduction"
+    },
+    {
+      "id": "installing-terraform",
+      "title": "Installing Terraform",
+      "section": "Introduction"
+    },
+    {
+      "id": "cac-vs-iac",
+      "title": "CaC vs IaC",
+      "section": "Introduction"
+    },
+    {
+      "id": "project-initialization",
+      "title": "Project Initialization",
+      "section": ""
+    },
+    {
+      "id": "providers",
+      "title": "Providers",
+      "section": ""
+    },
+    {
+      "id": "terraform-registry",
+      "title": "Terraform Registry",
+      "section": "Providers"
+    },
+    {
+      "id": "configuring-providers",
+      "title": "Configuring Providers",
+      "section": "Providers"
+    },
+    {
+      "id": "versions",
+      "title": "Versions",
+      "section": "Providers"
+    },
+    {
+      "id": "hashicorp-config-language-hcl",
+      "title": "Hashicorp Config. Language (HCL)",
+      "section": ""
+    },
+    {
+      "id": "what-is-infrastructure-as-code",
+      "title": "What is Infrastructure as Code?",
+      "section": "Hashicorp Config. Language (HCL)"
+    },
+    {
+      "id": "what-is-hcl",
+      "title": "What is HCL?",
+      "section": "Hashicorp Config. Language (HCL)"
+    },
+    {
+      "id": "basic-syntax",
+      "title": "Basic Syntax",
+      "section": "Hashicorp Config. Language (HCL)"
+    },
+    {
+      "id": "resources",
+      "title": "Resources",
+      "section": "Core Concepts"
+    },
+    {
+      "id": "resource-behavior",
+      "title": "Resource Behavior",
+      "section": "Resources"
+    },
+    {
+      "id": "resource-lifecycle",
+      "title": "Resource Lifecycle",
+      "section": "Resources"
+    },
+    {
+      "id": "resource-meta-arguments",
+      "title": "Resource Meta Arguments",
+      "section": "Resources"
+    },
+    {
+      "id": "meta-arguments",
+      "title": "Meta Arguments",
+      "section": "Resources"
+    },
+    {
+      "id": "depends-on",
+      "title": "depends_on",
+      "section": "Resources"
+    },
+    {
+      "id": "count",
+      "title": "count",
+      "section": "Resources"
+    },
+    {
+      "id": "for-each",
+      "title": "for_each",
+      "section": "Resources"
+    },
+    {
+      "id": "provider",
+      "title": "provider",
+      "section": "Resources"
+    },
+    {
+      "id": "lifecycle",
+      "title": "lifecycle",
+      "section": "Resources"
+    },
+    {
+      "id": "variables",
+      "title": "Variables",
+      "section": "Core Concepts"
+    },
+    {
+      "id": "input-variables",
+      "title": "Input Variables",
+      "section": "Variables"
+    },
+    {
+      "id": "type-constraints",
+      "title": "Type Constraints",
+      "section": "Variables"
+    },
+    {
+      "id": "environment-variables",
+      "title": "Environment Variables",
+      "section": "Variables"
+    },
+    {
+      "id": "variable-definition-file",
+      "title": "Variable Definition File",
+      "section": "Variables"
+    },
+    {
+      "id": "validation-rules",
+      "title": "Validation Rules",
+      "section": "Variables"
+    },
+    {
+      "id": "local-values",
+      "title": "Local Values",
+      "section": "Variables"
+    },
+    {
+      "id": "outputs",
+      "title": "Outputs",
+      "section": "Core Concepts"
+    },
+    {
+      "id": "output-syntax",
+      "title": "Output Syntax",
+      "section": "Outputs"
+    },
+    {
+      "id": "sensitive-outputs",
+      "title": "Sensitive Outputs",
+      "section": "Outputs"
+    },
+    {
+      "id": "preconditions",
+      "title": "Preconditions",
+      "section": "Outputs"
+    },
+    {
+      "id": "format-validate",
+      "title": "Format & Validate",
+      "section": "Core Concepts"
+    },
+    {
+      "id": "terraform-fmt",
+      "title": "terraform fmt",
+      "section": "Format & Validate"
+    },
+    {
+      "id": "terraform-validate",
+      "title": "terraform validate",
+      "section": "Format & Validate"
+    },
+    {
+      "id": "tflint",
+      "title": "TFLint",
+      "section": "Format & Validate"
+    },
+    {
+      "id": "deployment",
+      "title": "Deployment",
+      "section": "Deployment & State"
+    },
+    {
+      "id": "terraform-plan",
+      "title": "terraform plan",
+      "section": "Deployment"
+    },
+    {
+      "id": "terraform-apply",
+      "title": "terraform apply",
+      "section": "Deployment"
+    },
+    {
+      "id": "inspect-modify-state",
+      "title": "Inspect / Modify State",
+      "section": "Deployment & State"
+    },
+    {
+      "id": "graph",
+      "title": "graph",
+      "section": "Inspect / Modify State"
+    },
+    {
+      "id": "list",
+      "title": "list",
+      "section": "Inspect / Modify State"
+    },
+    {
+      "id": "output",
+      "title": "output",
+      "section": "Inspect / Modify State"
+    },
+    {
+      "id": "clean-up",
+      "title": "Clean Up",
+      "section": "Deployment & State"
+    },
+    {
+      "id": "terraform-destroy",
+      "title": "terraform destroy",
+      "section": "Clean Up"
+    },
+    {
+      "id": "state",
+      "title": "State",
+      "section": "Deployment & State"
+    },
+    {
+      "id": "remote-state",
+      "title": "Remote State",
+      "section": "State"
+    },
+    {
+      "id": "state-locking",
+      "title": "State Locking",
+      "section": "State"
+    },
+    {
+      "id": "import-existing-resources",
+      "title": "Import Existing Resources",
+      "section": "State"
+    },
+    {
+      "id": "splitting-state-files",
+      "title": "Splitting State Files",
+      "section": "State"
+    },
+    {
+      "id": "versioning",
+      "title": "Versioning",
+      "section": "State"
+    },
+    {
+      "id": "sensitive-data",
+      "title": "Sensitive Data",
+      "section": "State"
+    },
+    {
+      "id": "best-practices-for-state",
+      "title": "Best Practices for State",
+      "section": "Deployment & State"
+    },
+    {
+      "id": "basic-advanced-commands",
+      "title": "Basic / Advanced Commands",
+      "section": "Best Practices for State"
+    },
+    {
+      "id": "replace-option-in-apply",
+      "title": "-replace option in apply",
+      "section": "Best Practices for State"
+    },
+    {
+      "id": "show",
+      "title": "show",
+      "section": "Best Practices for State"
+    },
+    {
+      "id": "rm",
+      "title": "rm",
+      "section": "Best Practices for State"
+    },
+    {
+      "id": "mv",
+      "title": "mv",
+      "section": "Best Practices for State"
+    },
+    {
+      "id": "state-pull-push",
+      "title": "state pull / push",
+      "section": "Best Practices for State"
+    },
+    {
+      "id": "state-replace-provider",
+      "title": "state replace-provider",
+      "section": "Best Practices for State"
+    },
+    {
+      "id": "state-force-unlock",
+      "title": "state force-unlock",
+      "section": "Best Practices for State"
+    },
+    {
+      "id": "modules",
+      "title": "Modules",
+      "section": "Advanced"
+    },
+    {
+      "id": "root-vs-child-modules",
+      "title": "Root vs Child Modules",
+      "section": "Modules"
+    },
+    {
+      "id": "published-modules-usage",
+      "title": "Published Modules Usage",
+      "section": "Modules"
+    },
+    {
+      "id": "creating-local-modules",
+      "title": "Creating Local Modules",
+      "section": "Modules"
+    },
+    {
+      "id": "inputs-outputs",
+      "title": "Inputs / Outputs",
+      "section": "Modules"
+    },
+    {
+      "id": "modules-best-practices",
+      "title": "Modules Best Practices",
+      "section": "Modules"
+    },
+    {
+      "id": "provisioners",
+      "title": "Provisioners",
+      "section": "Advanced"
+    },
+    {
+      "id": "when-to-use",
+      "title": "When to Use?",
+      "section": "Provisioners"
+    },
+    {
+      "id": "creation-destroy-time",
+      "title": "Creation / Destroy Time",
+      "section": "Provisioners"
+    },
+    {
+      "id": "file-provisioner",
+      "title": "file provisioner",
+      "section": "Provisioners"
+    },
+    {
+      "id": "local-exec-provisioner",
+      "title": "local-exec provisioner",
+      "section": "Provisioners"
+    },
+    {
+      "id": "remote-exec-provisioner",
+      "title": "remote-exec provisioner",
+      "section": "Provisioners"
+    },
+    {
+      "id": "custom-provisioners",
+      "title": "Custom Provisioners",
+      "section": "Provisioners"
+    },
+    {
+      "id": "data-sources",
+      "title": "Data Sources",
+      "section": "Advanced"
+    },
+    {
+      "id": "template-files",
+      "title": "Template Files",
+      "section": "Advanced"
+    },
+    {
+      "id": "workspaces",
+      "title": "Workspaces",
+      "section": "Advanced"
+    },
+    {
+      "id": "ci-cd-integration",
+      "title": "CI / CD Integration",
+      "section": "CI/CD & Testing"
+    },
+    {
+      "id": "github-actions",
+      "title": "GitHub Actions",
+      "section": "CI / CD Integration"
+    },
+    {
+      "id": "circle-ci",
+      "title": "Circle CI",
+      "section": "CI / CD Integration"
+    },
+    {
+      "id": "gitlab-ci",
+      "title": "GitLab CI",
+      "section": "CI / CD Integration"
+    },
+    {
+      "id": "jenkins",
+      "title": "Jenkins",
+      "section": "CI / CD Integration"
+    },
+    {
+      "id": "testing",
+      "title": "Testing",
+      "section": "CI/CD & Testing"
+    },
+    {
+      "id": "unit-testing",
+      "title": "Unit Testing",
+      "section": "Testing"
+    },
+    {
+      "id": "contract-testing",
+      "title": "Contract Testing",
+      "section": "Testing"
+    },
+    {
+      "id": "integration-testing",
+      "title": "Integration Testing",
+      "section": "Testing"
+    },
+    {
+      "id": "end-to-end-testing",
+      "title": "End to End Testing",
+      "section": "Testing"
+    },
+    {
+      "id": "testing-modules",
+      "title": "Testing Modules",
+      "section": "Testing"
+    },
+    {
+      "id": "scaling-terraform",
+      "title": "Scaling Terraform",
+      "section": "Scaling & Security"
+    },
+    {
+      "id": "splitting-large-state",
+      "title": "Splitting Large State",
+      "section": "Scaling Terraform"
+    },
+    {
+      "id": "parallelism",
+      "title": "Parallelism",
+      "section": "Scaling Terraform"
+    },
+    {
+      "id": "deployment-workflow",
+      "title": "Deployment Workflow",
+      "section": "Scaling Terraform"
+    },
+    {
+      "id": "terragrunt",
+      "title": "Terragrunt",
+      "section": "Scaling Terraform"
+    },
+    {
+      "id": "infracost",
+      "title": "Infracost",
+      "section": "Scaling Terraform"
+    },
+    {
+      "id": "secret-management",
+      "title": "Secret Management",
+      "section": "Scaling Terraform"
+    },
+    {
+      "id": "compliance-sentinel",
+      "title": "Compliance / Sentinel",
+      "section": "Scaling Terraform"
+    },
+    {
+      "id": "trivy",
+      "title": "Trivy",
+      "section": "Scaling Terraform"
+    },
+    {
+      "id": "kics",
+      "title": "KICS",
+      "section": "Scaling Terraform"
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "section": "Scaling & Security"
+    },
+    {
+      "id": "terrascan",
+      "title": "Terrascan",
+      "section": "Security"
+    },
+    {
+      "id": "checkov",
+      "title": "Checkov",
+      "section": "Security"
+    },
+    {
+      "id": "hcp",
+      "title": "HCP",
+      "section": "Scaling & Security"
+    },
+    {
+      "id": "what-and-when-to-use-hcp",
+      "title": "What and when to use HCP?",
+      "section": "HCP"
+    },
+    {
+      "id": "enterprise-features",
+      "title": "Enterprise Features",
+      "section": "HCP"
+    },
+    {
+      "id": "authentication",
+      "title": "Authentication",
+      "section": "HCP"
+    },
+    {
+      "id": "vcs-integration",
+      "title": "VCS Integration",
+      "section": "HCP"
+    },
+    {
+      "id": "run-tasks",
+      "title": "Run Tasks",
+      "section": "HCP"
+    }
+  ]
+}

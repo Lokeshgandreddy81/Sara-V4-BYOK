@@ -1,0 +1,97 @@
+{
+  "rust-modern-high-concurrency": {
+    "description": "Rust combines C++-grade execution speed and zero-cost abstractions with compile-time memory safety and fearless concurrency, eliminating data races and garbage-collection pauses on busy game servers. Paired with async runtimes like Tokio, a single Rust process can multiplex tens of thousands of simultaneous player connections with predictable frame-tick latency. Studios adopt Rust for authoritative simulation servers, matchmaking proxies, and packet relays where tail latency matters.",
+    "resources": [
+      {
+        "title": "Tokio Asynchronous Rust Runtime",
+        "url": "https://tokio.rs/",
+        "kind": "official"
+      },
+      {
+        "title": "Tokio API Documentation",
+        "url": "https://docs.rs/tokio",
+        "kind": "docs"
+      }
+    ]
+  },
+  "node-js-typescript-casual-turn-based": {
+    "description": "Node.js with TypeScript enables rapid iteration for turn-based, social, and lobby-driven multiplayer backends where event-driven I/O matters more than heavy per-tick physics simulation. Sharing TypeScript schemas and validation logic between browser or mobile clients and the server reduces serialization bugs and accelerates feature delivery. Its non-blocking event loop handles chat, matchmaking queues, and asynchronous game state updates cleanly.",
+    "resources": [
+      {
+        "title": "Learn Node.js Official Guides",
+        "url": "https://nodejs.org/learn",
+        "kind": "official"
+      }
+    ]
+  },
+  "java-kotlin-legacy-mmo-infrastructure": {
+    "description": "The JVM ecosystem powers many long-running MMORPG backends and persistent world services thanks to mature multithreading, profiling tools, and high-throughput networking libraries. Kotlin brings null safety, concise data classes, and structured coroutines onto existing Java server stacks without sacrificing binary interoperability. Teams maintaining large JVM game clusters tune garbage collectors carefully to avoid world-tick stop-the-world pauses.",
+    "resources": [
+      {
+        "title": "Kotlin Documentation",
+        "url": "https://kotlinlang.org/docs/home.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "websockets-browser-html5-multiplayer": {
+    "description": "WebSockets establish a persistent, full-duplex TCP connection upgraded from HTTP, giving browser-based HTML5 multiplayer games low-overhead bidirectional messaging without repeated HTTP handshakes. Supporting both text and compact binary ArrayBuffer frames, WebSockets work reliably through corporate firewalls and standard web load balancers. Developers must still account for TCP head-of-line blocking when designing fast-action browser games.",
+    "resources": [
+      {
+        "title": "WebSocket API (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket",
+        "kind": "docs"
+      }
+    ]
+  },
+  "bit-packing-quantization-float-to-int": {
+    "description": "Bit-packing writes fields using only the exact number of bits their valid range requires rather than byte-aligning every variable, while quantization maps bounded floating-point coordinates or rotations into compact integers at a chosen precision. Combining both shrinks snapshot packets dramatically so high-tick-rate servers stay within strict per-player bandwidth budgets. Bounds-checked serialize functions prevent malformed client packets from crashing the server.",
+    "resources": [
+      {
+        "title": "Serialization Strategies (Gaffer On Games)",
+        "url": "https://gafferongames.com/post/serialization_strategies/",
+        "kind": "article"
+      }
+    ]
+  },
+  "player-sharding-seamless-zoning": {
+    "description": "Player sharding splits large populations across independent world instances or parallel server processes, while seamless zoning hands off player authority between adjacent spatial server nodes as characters cross map boundaries. Orchestrating dedicated game server fleets lets studios spin up extra zones dynamically when a region gets crowded. Designing clean entity handoff protocols keeps combat, physics, and chat uninterrupted during border transitions.",
+    "resources": [
+      {
+        "title": "Agones Dedicated Game Server Orchestration",
+        "url": "https://agones.dev/",
+        "kind": "official"
+      }
+    ]
+  },
+  "ping-regional-latency-clustering": {
+    "description": "Regional latency clustering measures round-trip times from each player to globally distributed server fleets and groups candidates with compatible ping profiles into the same match. Balancing tight latency caps against acceptable queue wait times prevents unfair peeker's advantage and rubber-banding while keeping lobbies filling quickly. Fleet allocators then place the match on the optimal region for the assembled group.",
+    "resources": [
+      {
+        "title": "Agones Fleet Allocation & Multi-Cluster Repository",
+        "url": "https://github.com/agones-dev/agones",
+        "kind": "docs"
+      }
+    ]
+  },
+  "session-token-validation-jwt": {
+    "description": "JSON Web Tokens (RFC 7519) let authentication services issue cryptographically signed, self-contained session credentials containing player IDs, entitlements, and expiration timestamps. Dedicated game servers can verify incoming JWT signatures locally using cached public keys without querying a central database on every reconnect or match handoff. Enforcing strict algorithm checks, short lifetimes, and revocation lists protects against token forgery and replay.",
+    "resources": [
+      {
+        "title": "RFC 7519: JSON Web Token (JWT)",
+        "url": "https://www.rfc-editor.org/info/rfc7519/",
+        "kind": "official"
+      }
+    ]
+  },
+  "valve-anti-ddos-sdr-steam-datagram-relay": {
+    "description": "Steam Datagram Relay routes player UDP traffic through Valve's globally distributed edge relay backbone rather than exposing the dedicated game server's real IP address directly to clients. Because players only talk to authenticated relays, volumetric DDoS attacks are absorbed at the network edge and traffic can even take faster private backbone paths than default ISP routing. Valve's open-source GameNetworkingSockets library implements the underlying encrypted message transport.",
+    "resources": [
+      {
+        "title": "ValveSoftware GameNetworkingSockets (GitHub)",
+        "url": "https://github.com/valvesoftware/gamenetworkingsockets",
+        "kind": "official"
+      }
+    ]
+  }
+}

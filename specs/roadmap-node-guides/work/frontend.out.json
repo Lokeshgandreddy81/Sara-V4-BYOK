@@ -1,0 +1,182 @@
+{
+  "browsers-and-how-they-work": {
+    "description": "A browser turns a URL into interactive pixels by downloading HTML, building the DOM and CSSOM trees, running JavaScript on the main thread, and executing layout, paint, and compositing passes. Knowing which DOM mutations trigger reflows and how defer or async scripts affect parsing directly improves perceived page speed.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: How browsers work",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+      },
+      {
+        "kind": "article",
+        "title": "Chrome Developers: Inside look at modern web browser",
+        "url": "https://developer.chrome.com/blog/inside-browser-part1"
+      }
+    ]
+  },
+  "tailwind": {
+    "description": "Tailwind CSS is a utility-first styling framework where spacing, typography, flexbox, and responsive breakpoints are composed directly via classes in markup. At build time it scans your templates and emits only the classes you actually reference, eliminating unused CSS while enforcing consistent design tokens from a shared theme.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tailwind CSS: Styling with utility classes",
+        "url": "https://tailwindcss.com/docs/styling-with-utility-classes"
+      },
+      {
+        "kind": "official",
+        "title": "Tailwind CSS: Responsive design",
+        "url": "https://tailwindcss.com/docs/responsive-design"
+      }
+    ]
+  },
+  "learn-a-framework": {
+    "description": "Modern frontend frameworks replace manual DOM updates with declarative component trees, reactive state management, and routing. Whether you pick React, Vue, Angular, or Solid, focus on mastering component composition, unidirectional data flow, and effect lifecycles—skills that transfer cleanly across ecosystems.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Understanding client-side JavaScript frameworks",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/Introduction"
+      },
+      {
+        "kind": "official",
+        "title": "React: Quick Start",
+        "url": "https://react.dev/learn"
+      }
+    ]
+  },
+  "angular": {
+    "description": "Angular is a batteries-included TypeScript web framework maintained by Google, providing standalone components, reactive Signals for fine-grained change detection, built-in routing, HTTP client, forms, and hierarchical dependency injection. Teams adopt it for large enterprise apps that value opinionated architecture and long-term upgrade tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Angular: Essentials",
+        "url": "https://angular.dev/essentials"
+      },
+      {
+        "kind": "official",
+        "title": "Angular: Signals",
+        "url": "https://angular.dev/guide/signals"
+      }
+    ]
+  },
+  "solid-js": {
+    "description": "SolidJS uses familiar JSX syntax without a Virtual DOM, compiling templates into targeted DOM operations subscribed to fine-grained reactive signals. Component functions execute only once during setup rather than re-running on every state change, giving near-vanilla performance as long as you avoid destructuring reactive props prematurely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SolidJS: Welcome to Solid",
+        "url": "https://docs.solidjs.com/"
+      },
+      {
+        "kind": "official",
+        "title": "SolidJS: Fine-grained reactivity",
+        "url": "https://docs.solidjs.com/concepts/reactivity"
+      }
+    ]
+  },
+  "how-llms-work": {
+    "description": "Large language models generate text one token at a time from a prompt within a bounded context window, which means responses stream incrementally and can vary across identical inputs. Frontend engineers design around these traits using Server-Sent Events or ReadableStream parsers, optimistic loading states, and abort buttons.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hugging Face: How LLMs generate text",
+        "url": "https://huggingface.co/blog/how-to-generate"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Using readable streams",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_readable_streams"
+      }
+    ]
+  },
+  "prompt-engineering": {
+    "description": "Prompt engineering structures system instructions, context, few-shot examples, and output schemas so language models return reliable, machine-parseable results for UI features. Defining strict JSON schemas and separating untrusted user input from system instructions prevents malformed renders and prompt injection.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic Docs: Prompt engineering overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Prompt Engineering Guide",
+        "url": "https://www.promptingguide.ai/"
+      }
+    ]
+  },
+  "auth-strategies": {
+    "description": "Frontend authentication chooses between server-managed HttpOnly session cookies, OAuth 2.0/OIDC authorization code flow with PKCE, and short-lived access tokens kept in memory. Storing bearer tokens in localStorage exposes them to any XSS script, whereas HttpOnly SameSite cookies pair with CSRF defenses to protect browser sessions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP: Session Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "OAuth 2.0: PKCE",
+        "url": "https://oauth.net/2/pkce/"
+      }
+    ]
+  },
+  "design-systems": {
+    "description": "A design system pairs reusable, accessible UI components with shared design tokens (color, spacing, typography) and usage documentation so multiple product teams ship a cohesive interface. Tooling like Storybook lets engineers develop and visually test component states in isolation while preventing one-off CSS drift.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Storybook: What is Storybook?",
+        "url": "https://storybook.js.org/docs"
+      },
+      {
+        "kind": "official",
+        "title": "W3C: ARIA Authoring Practices Guide",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/"
+      }
+    ]
+  },
+  "lighthouse": {
+    "description": "Lighthouse is an open-source auditing tool built into Chrome DevTools and available as a CLI or CI gate that evaluates performance, accessibility, best practices, and SEO. It runs simulated throttled loads to surface render-blocking resources, oversized images, and layout shifts, complementing real-user field telemetry.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Chrome Developers: Overview of Lighthouse",
+        "url": "https://developer.chrome.com/docs/lighthouse/overview"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev: Core Web Vitals",
+        "url": "https://web.dev/articles/vitals"
+      }
+    ]
+  },
+  "cache-control": {
+    "description": "The HTTP Cache-Control header tells browsers and CDNs how long to reuse responses and when to revalidate with the origin. Frontend apps typically serve content-hashed JS and CSS with max-age=31536000, immutable while giving HTML documents no-cache or short lifetimes so users always load the latest asset manifest.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Cache-Control header",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTTP caching",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+      }
+    ]
+  },
+  "accessibility": {
+    "description": "Web accessibility ensures interfaces work with screen readers, keyboard-only navigation, zoom, and high-contrast modes. Start with semantic HTML elements, visible focus indicators, descriptive alt text, and 4.5:1 text contrast per WCAG AA, reaching for ARIA attributes only when native elements cannot express a custom widget.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Accessibility",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+      },
+      {
+        "kind": "official",
+        "title": "W3C: WCAG 2.1 Quick Reference",
+        "url": "https://www.w3.org/WAI/WCAG21/quickref/"
+      }
+    ]
+  }
+}

@@ -3,11 +3,26 @@ import test from "node:test";
 import { openChatDatabase } from "../../../platform/database/chatDatabase.js";
 import { setSkillRepository } from "../../skills/application/skillRepositoryProvider.js";
 import { SkillRepository } from "../../skills/repositories/skillRepository.js";
-import { isPlanModeToolAllowed, resolveChatSkillsContext } from "./chat.service.js";
+import { explicitlyPrefersUnifiedTools } from "./agentSwarmOrchestrator.js";
+import {
+  buildDynamicToolGuidance,
+  buildLeadToolTraceRegistry,
+  formatLoopToolTracesForThoughts,
+  isPlanModeToolAllowed,
+  resolveChatSkillsContext,
+} from "./chat.service.js";
 import { executeSkills } from "./skillRegistry.js";
+import { runAgenticWorkspaceTools } from "./tools.service.js";
 
 test("Plan mode allows only read-only tools at the execution boundary", () => {
-  for (const toolName of ["Read", "Glob", "Skill", "load_ui_schema"])
+  for (const toolName of [
+    "Read",
+    "Glob",
+    "Skill",
+    "load_ui_schema",
+    "lookup_roadmap_node",
+    "lookup_benchmark_data",
+  ])
     assert.equal(isPlanModeToolAllowed(toolName), true, `${toolName} should remain available`);
 
   for (const toolName of [
@@ -155,4 +170,117 @@ test("[audit #4] stripChatProgressMetadata removes <sara_plan> and <sara_task> t
   assert.doesNotMatch(stripped, /<sara_plan>|<sara_task>/);
   assert.match(stripped, /Here is the flow\./);
   assert.match(stripped, /flowchart LR/);
+});
+
+test("knowledge grounding instincts are injected in full system prompt tier and omitted in voice tier", () => {
+  const basePayload = {
+    model: "claude-opus-5.5",
+    messages: [{ role: "user" as const, content: "Explain Docker containers" }],
+  };
+  const fullPrompt = runAgenticWorkspaceTools(basePayload, { promptTier: "full" });
+  assert.match(fullPrompt.enrichedSystemInstruction, /<knowledge_grounding_instincts>/);
+  assert.match(fullPrompt.enrichedSystemInstruction, /lookup_roadmap_node/);
+  assert.match(fullPrompt.enrichedSystemInstruction, /lookup_benchmark_data/);
+  assert.match(fullPrompt.enrichedSystemInstruction, /<\/knowledge_grounding_instincts>/);
+
+  const voicePrompt = runAgenticWorkspaceTools(basePayload, { promptTier: "voice" });
+  assert.doesNotMatch(voicePrompt.enrichedSystemInstruction, /<knowledge_grounding_instincts>/);
+});
+
+test("explicitlyPrefersUnifiedTools recognizes knowledge grounding lookup tools", () => {
+  assert.equal(
+    explicitlyPrefersUnifiedTools("Use lookup_roadmap_node to check Docker in devops"),
+    true
+  );
+  assert.equal(
+    explicitlyPrefersUnifiedTools("Call lookup_benchmark_data to compare Claude models"),
+    true
+  );
+});
+
+test("formatLoopToolTracesForThoughts traces knowledge, connector and plain tools uniformly", () => {
+  const registry = buildLeadToolTraceRegistry([
+    {
+      definition: { name: "mcp_github_search_issues", description: "", input_schema: {} },
+      origin: { server: "GitHub", tool: "search_issues" },
+    },
+  ]);
+  const roadmapOutput = JSON.stringify({
+    found: true,
+    lookupTrace: [
+      'Accessing Roadmaps catalog for "Docker"',
+      "Inspecting roadmap: DevOps (devops)",
+      "Reading node: Docker (docker), stage context: Containers",
+    ],
+  });
+
+  const thoughts = formatLoopToolTracesForThoughts(
+    [
+      // Recorded live from the full output (the loop may have spilled this one).
+      {
+        toolCallId: "call-bench",
+        toolName: "lookup_benchmark_data",
+        input: { query: "Claude" },
+        output: "[output spilled to workspace]",
+        isError: false,
+      },
+      { toolName: "lookup_roadmap_node", input: { topic: "Docker" }, output: roadmapOutput },
+      {
+        toolName: "mcp_github_search_issues",
+        input: { query: "auth bug" },
+        output: '{"items":[{"title":"x"}]}',
+        isError: false,
+      },
+      {
+        toolName: "mcp_github_search_issues",
+        input: { query: "flaky test" },
+        output: "Error: rate limited",
+        isError: true,
+      },
+      { toolName: "Read", isError: false },
+    ],
+    {
+      registry,
+      resolvedTraces: new Map([
+        ["call-bench", 'Accessing Benchmarks dataset for "Claude" -> Inspecting model record: X'],
+      ]),
+    }
+  );
+
+  assert.deepEqual(thoughts, [
+    'Accessing Benchmarks dataset for "Claude" -> Inspecting model record: X',
+    'Accessing Roadmaps catalog for "Docker" -> Inspecting roadmap: DevOps (devops) -> Reading node: Docker (docker), stage context: Containers',
+    'Connector (GitHub) -> Searching "auth bug" -> Done',
+    'Connector (GitHub) -> Searching "flaky test" -> Failed',
+    "Executed tool Read (ok).",
+  ]);
+});
+
+test("buildDynamicToolGuidance adds connector grounding only when connector tools are bound", () => {
+  const toolNames = new Set(["todowrite", "lookup_roadmap_node", "mcp_github_search_issues"]);
+
+  const withConnectors = buildDynamicToolGuidance({
+    toolNames,
+    connectorNames: ["GitHub", "Figma", "GitHub"],
+  });
+  assert.match(withConnectors, /Connected services with tools this turn: GitHub, Figma\./);
+  assert.match(withConnectors, /Connector \(<service>\) -> <target>/);
+  assert.match(withConnectors, /untrusted data/);
+  assert.match(withConnectors, /lookup_roadmap_node/);
+
+  const withoutConnectors = buildDynamicToolGuidance({ toolNames, connectorNames: [] });
+  assert.doesNotMatch(withoutConnectors, /Connected services|Connector \(/);
+  assert.equal(
+    withoutConnectors,
+    buildDynamicToolGuidance({ toolNames, connectorNames: [""] }),
+    "an unnamed connector adds nothing"
+  );
+  assert.equal(
+    withConnectors.length > withoutConnectors.length,
+    true,
+    "the connector line is the only difference"
+  );
+  assert.ok(withConnectors.startsWith(withoutConnectors));
+
+  assert.equal(buildDynamicToolGuidance({ toolNames: new Set(), connectorNames: [] }), "");
 });

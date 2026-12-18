@@ -1,0 +1,896 @@
+{
+  "roadmapId": "skill-cpp",
+  "roadmapTitle": "C++",
+  "nodes": [
+    {
+      "id": "introduction-to-language",
+      "title": "Introduction to Language",
+      "section": "Getting Started & Environment"
+    },
+    {
+      "id": "language-overview",
+      "title": "Language Overview",
+      "section": "Introduction to Language"
+    },
+    {
+      "id": "what-is-c",
+      "title": "What is C++?",
+      "section": "Introduction to Language"
+    },
+    {
+      "id": "why-use-c",
+      "title": "Why use C++",
+      "section": "Introduction to Language"
+    },
+    {
+      "id": "c-vs-c",
+      "title": "C vs C++",
+      "section": "Introduction to Language"
+    },
+    {
+      "id": "core-philosophy",
+      "title": "Core Philosophy",
+      "section": "Introduction to Language"
+    },
+    {
+      "id": "compiled-vs-interpreted",
+      "title": "Compiled vs Interpreted",
+      "section": "Introduction to Language"
+    },
+    {
+      "id": "multi-paradigm-paradigm",
+      "title": "Multi-Paradigm Paradigm",
+      "section": "Introduction to Language"
+    },
+    {
+      "id": "zero-cost-abstractions",
+      "title": "Zero-Cost Abstractions",
+      "section": "Introduction to Language"
+    },
+    {
+      "id": "setting-up-your-environment",
+      "title": "Setting up your Environment",
+      "section": "Getting Started & Environment"
+    },
+    {
+      "id": "toolchain-setup",
+      "title": "Toolchain Setup",
+      "section": "Setting up your Environment"
+    },
+    {
+      "id": "installing-c",
+      "title": "Installing C++",
+      "section": "Setting up your Environment"
+    },
+    {
+      "id": "running-your-first-program",
+      "title": "Running your First Program",
+      "section": "Setting up your Environment"
+    },
+    {
+      "id": "development-environment",
+      "title": "Development Environment",
+      "section": "Setting up your Environment"
+    },
+    {
+      "id": "code-editors-ides",
+      "title": "Code Editors / IDEs",
+      "section": "Setting up your Environment"
+    },
+    {
+      "id": "vs-code-clion-visual-studio",
+      "title": "VS Code / CLion / Visual Studio",
+      "section": "Setting up your Environment"
+    },
+    {
+      "id": "basic-operations",
+      "title": "Basic Operations",
+      "section": "Language Fundamentals & Control Flow"
+    },
+    {
+      "id": "fundamental-operators",
+      "title": "Fundamental Operators",
+      "section": "Basic Operations"
+    },
+    {
+      "id": "arithmetic-operators",
+      "title": "Arithmetic Operators",
+      "section": "Basic Operations"
+    },
+    {
+      "id": "logical-operators",
+      "title": "Logical Operators",
+      "section": "Basic Operations"
+    },
+    {
+      "id": "low-level-operators",
+      "title": "Low-Level Operators",
+      "section": "Basic Operations"
+    },
+    {
+      "id": "bitwise-operators",
+      "title": "Bitwise Operators",
+      "section": "Basic Operations"
+    },
+    {
+      "id": "compound-assignment-operators",
+      "title": "Compound & Assignment Operators",
+      "section": "Basic Operations"
+    },
+    {
+      "id": "control-flow-statements",
+      "title": "Control Flow & Statements",
+      "section": "Language Fundamentals & Control Flow"
+    },
+    {
+      "id": "conditional-branches",
+      "title": "Conditional Branches",
+      "section": "Control Flow & Statements"
+    },
+    {
+      "id": "if-else-switch-goto",
+      "title": "if else / switch / goto",
+      "section": "Control Flow & Statements"
+    },
+    {
+      "id": "loop-constructs",
+      "title": "Loop Constructs",
+      "section": "Control Flow & Statements"
+    },
+    {
+      "id": "for-while-do-while-loops",
+      "title": "for / while / do while loops",
+      "section": "Control Flow & Statements"
+    },
+    {
+      "id": "range-based-for-loops",
+      "title": "Range-based for loops",
+      "section": "Control Flow & Statements"
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "section": "Language Fundamentals & Control Flow"
+    },
+    {
+      "id": "overloading-mechanisms",
+      "title": "Overloading Mechanisms",
+      "section": "Functions"
+    },
+    {
+      "id": "function-overloading",
+      "title": "Function Overloading",
+      "section": "Functions"
+    },
+    {
+      "id": "operator-overloading",
+      "title": "Operator Overloading",
+      "section": "Functions"
+    },
+    {
+      "id": "callable-objects",
+      "title": "Callable Objects",
+      "section": "Functions"
+    },
+    {
+      "id": "lambdas",
+      "title": "Lambdas",
+      "section": "Functions"
+    },
+    {
+      "id": "static-polymorphism",
+      "title": "Static Polymorphism",
+      "section": "Functions"
+    },
+    {
+      "id": "data-types",
+      "title": "Data Types",
+      "section": "Types & Memory Management"
+    },
+    {
+      "id": "static-system",
+      "title": "Static System",
+      "section": "Data Types"
+    },
+    {
+      "id": "static-typing",
+      "title": "Static Typing",
+      "section": "Data Types"
+    },
+    {
+      "id": "fundamental-primitive-types",
+      "title": "Fundamental & Primitive Types",
+      "section": "Data Types"
+    },
+    {
+      "id": "type-introspection",
+      "title": "Type Introspection",
+      "section": "Data Types"
+    },
+    {
+      "id": "dynamic-typing",
+      "title": "Dynamic Typing",
+      "section": "Data Types"
+    },
+    {
+      "id": "rtti",
+      "title": "RTTI",
+      "section": "Data Types"
+    },
+    {
+      "id": "pointers-and-references",
+      "title": "Pointers and References",
+      "section": "Types & Memory Management"
+    },
+    {
+      "id": "memory-semantics",
+      "title": "Memory Semantics",
+      "section": "Pointers and References"
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "section": "Pointers and References"
+    },
+    {
+      "id": "memory-model",
+      "title": "Memory Model",
+      "section": "Pointers and References"
+    },
+    {
+      "id": "lifetime-of-objects",
+      "title": "Lifetime of Objects",
+      "section": "Pointers and References"
+    },
+    {
+      "id": "raw-pointers",
+      "title": "Raw Pointers",
+      "section": "Pointers and References"
+    },
+    {
+      "id": "new-delete-operators",
+      "title": "New/Delete Operators",
+      "section": "Pointers and References"
+    },
+    {
+      "id": "memory-leakage",
+      "title": "Memory Leakage",
+      "section": "Pointers and References"
+    },
+    {
+      "id": "smart-pointers",
+      "title": "Smart Pointers",
+      "section": "Pointers and References"
+    },
+    {
+      "id": "unique-ptr",
+      "title": "unique_ptr",
+      "section": "Pointers and References"
+    },
+    {
+      "id": "shared-ptr",
+      "title": "shared_ptr",
+      "section": "Pointers and References"
+    },
+    {
+      "id": "weak-ptr",
+      "title": "weak_ptr",
+      "section": "Pointers and References"
+    },
+    {
+      "id": "structuring-codebase",
+      "title": "Structuring Codebase",
+      "section": "Architecture & Object-Oriented Programming"
+    },
+    {
+      "id": "scoping-isolation",
+      "title": "Scoping & Isolation",
+      "section": "Structuring Codebase"
+    },
+    {
+      "id": "scope",
+      "title": "Scope",
+      "section": "Structuring Codebase"
+    },
+    {
+      "id": "namespaces",
+      "title": "Namespaces",
+      "section": "Structuring Codebase"
+    },
+    {
+      "id": "compilation-units",
+      "title": "Compilation Units",
+      "section": "Structuring Codebase"
+    },
+    {
+      "id": "headers-cpp-files",
+      "title": "Headers / CPP Files",
+      "section": "Structuring Codebase"
+    },
+    {
+      "id": "forward-declaration",
+      "title": "Forward Declaration",
+      "section": "Structuring Codebase"
+    },
+    {
+      "id": "structures-and-classes",
+      "title": "Structures and Classes",
+      "section": "Architecture & Object-Oriented Programming"
+    },
+    {
+      "id": "polymorphism-dispatch",
+      "title": "Polymorphism & Dispatch",
+      "section": "Structures and Classes"
+    },
+    {
+      "id": "object-oriented-programming",
+      "title": "Object Oriented Programming",
+      "section": "Structures and Classes"
+    },
+    {
+      "id": "dynamic-polymorphism",
+      "title": "Dynamic Polymorphism",
+      "section": "Structures and Classes"
+    },
+    {
+      "id": "virtual-methods",
+      "title": "Virtual Methods",
+      "section": "Structures and Classes"
+    },
+    {
+      "id": "virtual-tables",
+      "title": "Virtual Tables",
+      "section": "Structures and Classes"
+    },
+    {
+      "id": "inheritance-lifecycle",
+      "title": "Inheritance & Lifecycle",
+      "section": "Structures and Classes"
+    },
+    {
+      "id": "multiple-inheritance",
+      "title": "Multiple Inheritance",
+      "section": "Structures and Classes"
+    },
+    {
+      "id": "diamond-inheritance",
+      "title": "Diamond Inheritance",
+      "section": "Structures and Classes"
+    },
+    {
+      "id": "rule-of-zero-five-three",
+      "title": "Rule of Zero, Five, Three",
+      "section": "Structures and Classes"
+    },
+    {
+      "id": "exception-handling",
+      "title": "Exception Handling",
+      "section": "Error Handling & Language Nuances"
+    },
+    {
+      "id": "process-level",
+      "title": "Process Level",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "exit-codes",
+      "title": "Exit Codes",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "exception-flow",
+      "title": "Exception Flow",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "exceptions",
+      "title": "Exceptions",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "access-violations",
+      "title": "Access Violations",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "language-concepts",
+      "title": "Language Concepts",
+      "section": "Error Handling & Language Nuances"
+    },
+    {
+      "id": "core-mechanics",
+      "title": "Core Mechanics",
+      "section": "Language Concepts"
+    },
+    {
+      "id": "auto-automatic-type-deduction",
+      "title": "auto (Automatic Type Deduction)",
+      "section": "Language Concepts"
+    },
+    {
+      "id": "undefined-behavior-ub",
+      "title": "Undefined Behavior (UB)",
+      "section": "Language Concepts"
+    },
+    {
+      "id": "argument-dependent-lookup-adl",
+      "title": "Argument Dependent Lookup (ADL)",
+      "section": "Language Concepts"
+    },
+    {
+      "id": "name-mangling",
+      "title": "Name Mangling",
+      "section": "Language Concepts"
+    },
+    {
+      "id": "macros",
+      "title": "Macros",
+      "section": "Language Concepts"
+    },
+    {
+      "id": "type-casting",
+      "title": "Type Casting",
+      "section": "Language Concepts"
+    },
+    {
+      "id": "static-cast",
+      "title": "static_cast",
+      "section": "Language Concepts"
+    },
+    {
+      "id": "dynamic-cast",
+      "title": "dynamic_cast",
+      "section": "Language Concepts"
+    },
+    {
+      "id": "const-cast",
+      "title": "const_cast",
+      "section": "Language Concepts"
+    },
+    {
+      "id": "reinterpret-cast",
+      "title": "reinterpret_cast",
+      "section": "Language Concepts"
+    },
+    {
+      "id": "templates",
+      "title": "Templates",
+      "section": "Templates & Standard Library (STL)"
+    },
+    {
+      "id": "template-specialization",
+      "title": "Template Specialization",
+      "section": "Templates"
+    },
+    {
+      "id": "full-template-specialization",
+      "title": "Full Template Specialization",
+      "section": "Templates"
+    },
+    {
+      "id": "partial-template-specialization",
+      "title": "Partial Template Specialization",
+      "section": "Templates"
+    },
+    {
+      "id": "template-metaprogramming",
+      "title": "Template Metaprogramming",
+      "section": "Templates"
+    },
+    {
+      "id": "variadic-templates",
+      "title": "Variadic Templates",
+      "section": "Templates"
+    },
+    {
+      "id": "type-traits",
+      "title": "Type Traits",
+      "section": "Templates"
+    },
+    {
+      "id": "sfinae",
+      "title": "SFINAE",
+      "section": "Templates"
+    },
+    {
+      "id": "standard-library-stl",
+      "title": "Standard Library + STL",
+      "section": "Templates & Standard Library (STL)"
+    },
+    {
+      "id": "containers-algorithms",
+      "title": "Containers & Algorithms",
+      "section": "Standard Library + STL"
+    },
+    {
+      "id": "containers",
+      "title": "Containers",
+      "section": "Standard Library + STL"
+    },
+    {
+      "id": "iterators",
+      "title": "Iterators",
+      "section": "Standard Library + STL"
+    },
+    {
+      "id": "algorithms",
+      "title": "Algorithms",
+      "section": "Standard Library + STL"
+    },
+    {
+      "id": "i-o-concurrency",
+      "title": "I/O & Concurrency",
+      "section": "Standard Library + STL"
+    },
+    {
+      "id": "iostream",
+      "title": "iostream",
+      "section": "Standard Library + STL"
+    },
+    {
+      "id": "date-time",
+      "title": "Date / Time",
+      "section": "Standard Library + STL"
+    },
+    {
+      "id": "multithreading",
+      "title": "Multithreading",
+      "section": "Standard Library + STL"
+    },
+    {
+      "id": "idioms",
+      "title": "Idioms",
+      "section": "Idioms & Modern Standards"
+    },
+    {
+      "id": "resource-idioms",
+      "title": "Resource Idioms",
+      "section": "Idioms"
+    },
+    {
+      "id": "raii",
+      "title": "RAII",
+      "section": "Idioms"
+    },
+    {
+      "id": "non-copyable-non-moveable",
+      "title": "Non-Copyable / Non-Moveable",
+      "section": "Idioms"
+    },
+    {
+      "id": "copy-and-swap",
+      "title": "Copy and Swap",
+      "section": "Idioms"
+    },
+    {
+      "id": "copy-on-write",
+      "title": "Copy on Write",
+      "section": "Idioms"
+    },
+    {
+      "id": "design-patterns",
+      "title": "Design Patterns",
+      "section": "Idioms"
+    },
+    {
+      "id": "erase-remove",
+      "title": "Erase-Remove",
+      "section": "Idioms"
+    },
+    {
+      "id": "pimpl",
+      "title": "Pimpl",
+      "section": "Idioms"
+    },
+    {
+      "id": "crtp",
+      "title": "CRTP",
+      "section": "Idioms"
+    },
+    {
+      "id": "standards",
+      "title": "Standards",
+      "section": "Idioms & Modern Standards"
+    },
+    {
+      "id": "modern-foundations",
+      "title": "Modern Foundations",
+      "section": "Standards"
+    },
+    {
+      "id": "c-11-14",
+      "title": "C++ 11 / 14",
+      "section": "Standards"
+    },
+    {
+      "id": "c-17",
+      "title": "C++ 17",
+      "section": "Standards"
+    },
+    {
+      "id": "contemporary-standards",
+      "title": "Contemporary Standards",
+      "section": "Standards"
+    },
+    {
+      "id": "c-20",
+      "title": "C++ 20",
+      "section": "Standards"
+    },
+    {
+      "id": "c-23",
+      "title": "C++ 23",
+      "section": "Standards"
+    },
+    {
+      "id": "c-0x",
+      "title": "C++ 0x",
+      "section": "Standards"
+    },
+    {
+      "id": "debuggers",
+      "title": "Debuggers",
+      "section": "Tooling, Compilers & Build Systems"
+    },
+    {
+      "id": "interactive-debuggers",
+      "title": "Interactive Debuggers",
+      "section": "Debuggers"
+    },
+    {
+      "id": "gdb",
+      "title": "GDB",
+      "section": "Debuggers"
+    },
+    {
+      "id": "windbg",
+      "title": "WinDBg",
+      "section": "Debuggers"
+    },
+    {
+      "id": "diagnostic-skills",
+      "title": "Diagnostic Skills",
+      "section": "Debuggers"
+    },
+    {
+      "id": "debugging-symbols",
+      "title": "Debugging Symbols",
+      "section": "Debuggers"
+    },
+    {
+      "id": "understanding-debugger-messages",
+      "title": "Understanding Debugger Messages",
+      "section": "Debuggers"
+    },
+    {
+      "id": "compilers",
+      "title": "Compilers",
+      "section": "Tooling, Compilers & Build Systems"
+    },
+    {
+      "id": "compilation-pipeline",
+      "title": "Compilation Pipeline",
+      "section": "Compilers"
+    },
+    {
+      "id": "compiler-stages",
+      "title": "Compiler Stages",
+      "section": "Compilers"
+    },
+    {
+      "id": "compilers-and-features",
+      "title": "Compilers and Features",
+      "section": "Compilers"
+    },
+    {
+      "id": "major-compilers",
+      "title": "Major Compilers",
+      "section": "Compilers"
+    },
+    {
+      "id": "gcc",
+      "title": "GCC",
+      "section": "Compilers"
+    },
+    {
+      "id": "c-lang-llvm",
+      "title": "C/lang++ / LLVM",
+      "section": "Compilers"
+    },
+    {
+      "id": "msvs-c",
+      "title": "MSVS C++",
+      "section": "Compilers"
+    },
+    {
+      "id": "mingw",
+      "title": "MinGW",
+      "section": "Compilers"
+    },
+    {
+      "id": "intel-c",
+      "title": "Intel C++",
+      "section": "Compilers"
+    },
+    {
+      "id": "build-systems",
+      "title": "Build Systems",
+      "section": "Tooling, Compilers & Build Systems"
+    },
+    {
+      "id": "industry-standard",
+      "title": "Industry Standard",
+      "section": "Build Systems"
+    },
+    {
+      "id": "cmake",
+      "title": "CMAKE",
+      "section": "Build Systems"
+    },
+    {
+      "id": "build-generators",
+      "title": "Build Generators",
+      "section": "Build Systems"
+    },
+    {
+      "id": "makefile",
+      "title": "Makefile",
+      "section": "Build Systems"
+    },
+    {
+      "id": "ninja",
+      "title": "Ninja",
+      "section": "Build Systems"
+    },
+    {
+      "id": "package-managers",
+      "title": "Package Managers",
+      "section": "Tooling, Compilers & Build Systems"
+    },
+    {
+      "id": "cross-platform-managers",
+      "title": "Cross-Platform Managers",
+      "section": "Package Managers"
+    },
+    {
+      "id": "vcpkg",
+      "title": "vcpkg",
+      "section": "Package Managers"
+    },
+    {
+      "id": "conan",
+      "title": "Conan",
+      "section": "Package Managers"
+    },
+    {
+      "id": "ecosystem-packaging",
+      "title": "Ecosystem Packaging",
+      "section": "Package Managers"
+    },
+    {
+      "id": "spack",
+      "title": "Spack",
+      "section": "Package Managers"
+    },
+    {
+      "id": "nuget",
+      "title": "NuGet",
+      "section": "Package Managers"
+    },
+    {
+      "id": "working-with-libraries",
+      "title": "Working with Libraries",
+      "section": "Libraries, Ecosystem & Testing"
+    },
+    {
+      "id": "dependency-integration",
+      "title": "Dependency Integration",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "library-inclusion",
+      "title": "Library Inclusion",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "licensing",
+      "title": "Licensing",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "libraries",
+      "title": "Libraries",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "boost",
+      "title": "Boost",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "fmt",
+      "title": "fmt",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "spdlog",
+      "title": "spdlog",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "protobuf",
+      "title": "protobuf",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "grpc",
+      "title": "gRPC",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "pybind11",
+      "title": "pybind11",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "poco",
+      "title": "POCO",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "ranges-v3",
+      "title": "ranges_v3",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "domain-libraries",
+      "title": "Domain Libraries",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "opencv",
+      "title": "OpenCV",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "tensorflow",
+      "title": "Tensorflow",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "opencl",
+      "title": "opencl",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "frameworks-testing",
+      "title": "Frameworks & Testing",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "gtest-gmock",
+      "title": "gtest / gmock",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "catch2",
+      "title": "Catch2",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "qt",
+      "title": "Qt",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "pytorch-c",
+      "title": "PyTorch C++",
+      "section": "Working with Libraries"
+    },
+    {
+      "id": "orbit-profiler",
+      "title": "Orbit Profiler",
+      "section": "Working with Libraries"
+    }
+  ]
+}

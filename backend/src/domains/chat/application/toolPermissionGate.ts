@@ -185,6 +185,8 @@ const READ_ONLY_TOOLS = new Set([
   "list_scratch",
   "swarm_board_read",
   "read_board",
+  "lookup_roadmap_node",
+  "lookup_benchmark_data",
 ]);
 
 const ORCHESTRATION_CONTROL_TOOLS = new Set([
@@ -492,6 +494,15 @@ function classifyReadOnlyResource(toolName: string, input: Record<string, unknow
   }
   if (toolName === "load_ui_schema") {
     return firstString(input, ["schema", "kind", "name", "type"]) ?? "ui_schema";
+  }
+  if (toolName === "lookup_roadmap_node") {
+    return firstString(input, ["topic", "query", "nodeId", "roadmapId"]) ?? "roadmaps";
+  }
+  if (toolName === "lookup_benchmark_data") {
+    return (
+      firstString(input, ["modelId", "evaluationId", "query", "model", "evaluation", "creator"]) ??
+      "benchmarks"
+    );
   }
   if (toolName === "swarm_board_read" || toolName === "read_board") {
     return firstString(input, ["from", "channel"]) ?? "swarm_board";

@@ -1,0 +1,321 @@
+{
+  "roadmapId": "skill-code-review",
+  "roadmapTitle": "Code Review",
+  "nodes": [
+    {
+      "id": "code-styles",
+      "title": "Code Styles",
+      "section": "Automate Here (Smaller Effort for Changes Later On)"
+    },
+    {
+      "id": "linters-formatters",
+      "title": "Linters & Formatters",
+      "section": "Code Styles"
+    },
+    {
+      "id": "prettier-formatting",
+      "title": "Prettier & Formatting",
+      "section": "Code Styles"
+    },
+    {
+      "id": "eslint-static-analysis",
+      "title": "ESLint & Static Analysis",
+      "section": "Code Styles"
+    },
+    {
+      "id": "language-linters-clippy-ruff-flake8",
+      "title": "Language Linters (Clippy, Ruff, Flake8)",
+      "section": "Code Styles"
+    },
+    {
+      "id": "automation-conventions",
+      "title": "Automation & Conventions",
+      "section": "Code Styles"
+    },
+    {
+      "id": "pre-commit-hooks-husky",
+      "title": "Pre-commit Hooks & Husky",
+      "section": "Code Styles"
+    },
+    {
+      "id": "naming-conventions-consistency",
+      "title": "Naming Conventions & Consistency",
+      "section": "Code Styles"
+    },
+    {
+      "id": "automated-ci-checks",
+      "title": "Automated CI Checks",
+      "section": "Code Styles"
+    },
+    {
+      "id": "tests",
+      "title": "Tests",
+      "section": "Automate Here (Smaller Effort for Changes Later On)"
+    },
+    {
+      "id": "automated-test-suites",
+      "title": "Automated Test Suites",
+      "section": "Tests"
+    },
+    {
+      "id": "fast-unit-test-suites",
+      "title": "Fast Unit Test Suites",
+      "section": "Tests"
+    },
+    {
+      "id": "integration-contract-tests",
+      "title": "Integration & Contract Tests",
+      "section": "Tests"
+    },
+    {
+      "id": "e2e-regression-testing",
+      "title": "E2E Regression Testing",
+      "section": "Tests"
+    },
+    {
+      "id": "reviewing-test-quality",
+      "title": "Reviewing Test Quality",
+      "section": "Tests"
+    },
+    {
+      "id": "edge-cases-boundary-values",
+      "title": "Edge Cases & Boundary Values",
+      "section": "Tests"
+    },
+    {
+      "id": "test-determinism-flakiness-prevention",
+      "title": "Test Determinism & Flakiness Prevention",
+      "section": "Tests"
+    },
+    {
+      "id": "meaningful-assertions-quality",
+      "title": "Meaningful Assertions Quality",
+      "section": "Tests"
+    },
+    {
+      "id": "documentation",
+      "title": "Documentation",
+      "section": "Focus on These (Higher Effort for Changes Later On)"
+    },
+    {
+      "id": "in-code-documentation",
+      "title": "In-Code Documentation",
+      "section": "Documentation"
+    },
+    {
+      "id": "self-documenting-code-clarity",
+      "title": "Self-Documenting Code & Clarity",
+      "section": "Documentation"
+    },
+    {
+      "id": "comments-explaining-why-not-what",
+      "title": "Comments Explaining 'Why' not 'What'",
+      "section": "Documentation"
+    },
+    {
+      "id": "docstrings-public-tsdoc",
+      "title": "Docstrings & Public TSDoc",
+      "section": "Documentation"
+    },
+    {
+      "id": "context-system-documentation",
+      "title": "Context & System Documentation",
+      "section": "Documentation"
+    },
+    {
+      "id": "comprehensive-pr-descriptions",
+      "title": "Comprehensive PR Descriptions",
+      "section": "Documentation"
+    },
+    {
+      "id": "architecture-decision-records-adrs",
+      "title": "Architecture Decision Records (ADRs)",
+      "section": "Documentation"
+    },
+    {
+      "id": "openapi-contract-specs",
+      "title": "OpenAPI & Contract Specs",
+      "section": "Documentation"
+    },
+    {
+      "id": "implementation-semantics",
+      "title": "Implementation Semantics",
+      "section": "Focus on These (Higher Effort for Changes Later On)"
+    },
+    {
+      "id": "correctness-security",
+      "title": "Correctness & Security",
+      "section": "Implementation Semantics"
+    },
+    {
+      "id": "business-logic-correctness",
+      "title": "Business Logic Correctness",
+      "section": "Implementation Semantics"
+    },
+    {
+      "id": "error-handling-failure-modes",
+      "title": "Error Handling & Failure Modes",
+      "section": "Implementation Semantics"
+    },
+    {
+      "id": "security-vulnerability-analysis",
+      "title": "Security & Vulnerability Analysis",
+      "section": "Implementation Semantics"
+    },
+    {
+      "id": "performance-simplicity",
+      "title": "Performance & Simplicity",
+      "section": "Implementation Semantics"
+    },
+    {
+      "id": "algorithmic-efficiency-big-o",
+      "title": "Algorithmic Efficiency & Big-O",
+      "section": "Implementation Semantics"
+    },
+    {
+      "id": "concurrency-race-conditions",
+      "title": "Concurrency & Race Conditions",
+      "section": "Implementation Semantics"
+    },
+    {
+      "id": "code-simplicity-maintainability",
+      "title": "Code Simplicity & Maintainability",
+      "section": "Implementation Semantics"
+    },
+    {
+      "id": "api-semantics",
+      "title": "API Semantics",
+      "section": "Focus on These (Higher Effort for Changes Later On)"
+    },
+    {
+      "id": "contract-evolution",
+      "title": "Contract Evolution",
+      "section": "API Semantics"
+    },
+    {
+      "id": "backward-compatibility-guarantees",
+      "title": "Backward Compatibility Guarantees",
+      "section": "API Semantics"
+    },
+    {
+      "id": "non-breaking-schema-changes",
+      "title": "Non-Breaking Schema Changes",
+      "section": "API Semantics"
+    },
+    {
+      "id": "sensible-defaults-nullability",
+      "title": "Sensible Defaults & Nullability",
+      "section": "API Semantics"
+    },
+    {
+      "id": "interface-design-dx",
+      "title": "Interface Design & DX",
+      "section": "API Semantics"
+    },
+    {
+      "id": "consistency-with-existing-endpoints",
+      "title": "Consistency with Existing Endpoints",
+      "section": "API Semantics"
+    },
+    {
+      "id": "domain-boundaries-dtos",
+      "title": "Domain Boundaries & DTOs",
+      "section": "API Semantics"
+    },
+    {
+      "id": "error-schemas-idempotency",
+      "title": "Error Schemas & Idempotency",
+      "section": "API Semantics"
+    },
+    {
+      "id": "review-etiquette",
+      "title": "Review Etiquette",
+      "section": "Review Etiquette, Culture & Workflow"
+    },
+    {
+      "id": "for-reviewers",
+      "title": "For Reviewers",
+      "section": "Review Etiquette"
+    },
+    {
+      "id": "distinguish-nits-vs-blockers",
+      "title": "Distinguish Nits vs Blockers",
+      "section": "Review Etiquette"
+    },
+    {
+      "id": "ask-questions-over-demands",
+      "title": "Ask Questions Over Demands",
+      "section": "Review Etiquette"
+    },
+    {
+      "id": "fast-turnaround-within-24h",
+      "title": "Fast Turnaround Within 24h",
+      "section": "Review Etiquette"
+    },
+    {
+      "id": "for-pr-authors",
+      "title": "For PR Authors",
+      "section": "Review Etiquette"
+    },
+    {
+      "id": "keep-prs-small-400-lines",
+      "title": "Keep PRs Small (< 400 Lines)",
+      "section": "Review Etiquette"
+    },
+    {
+      "id": "self-review-before-requesting",
+      "title": "Self-Review Before Requesting",
+      "section": "Review Etiquette"
+    },
+    {
+      "id": "receptive-to-constructive-feedback",
+      "title": "Receptive to Constructive Feedback",
+      "section": "Review Etiquette"
+    },
+    {
+      "id": "modern-review-tooling",
+      "title": "Modern Review Tooling",
+      "section": "Review Etiquette, Culture & Workflow"
+    },
+    {
+      "id": "review-platforms",
+      "title": "Review Platforms",
+      "section": "Modern Review Tooling"
+    },
+    {
+      "id": "github-pull-requests",
+      "title": "GitHub Pull Requests",
+      "section": "Modern Review Tooling"
+    },
+    {
+      "id": "gitlab-merge-requests",
+      "title": "GitLab Merge Requests",
+      "section": "Modern Review Tooling"
+    },
+    {
+      "id": "pr-checklists-templates",
+      "title": "PR Checklists & Templates",
+      "section": "Modern Review Tooling"
+    },
+    {
+      "id": "modern-automation",
+      "title": "Modern Automation",
+      "section": "Modern Review Tooling"
+    },
+    {
+      "id": "ai-assisted-code-reviews",
+      "title": "AI-Assisted Code Reviews",
+      "section": "Modern Review Tooling"
+    },
+    {
+      "id": "automated-security-sast-scanners",
+      "title": "Automated Security SAST Scanners",
+      "section": "Modern Review Tooling"
+    },
+    {
+      "id": "ephemeral-preview-environments",
+      "title": "Ephemeral Preview Environments",
+      "section": "Modern Review Tooling"
+    }
+  ]
+}

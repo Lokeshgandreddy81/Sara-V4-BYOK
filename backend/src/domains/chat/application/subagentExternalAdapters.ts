@@ -24,6 +24,8 @@ export interface McpToolBinding {
     signal: AbortSignal
   ) => Promise<{ content: string; isError?: boolean }>;
   close?: () => Promise<void>;
+  /** The connector server and its own name for the tool, for activity traces. */
+  origin?: { server: string; tool: string };
 }
 
 export type McpFetch = (url: string, init: RequestInit) => Promise<Response>;
@@ -861,6 +863,7 @@ export async function discoverMcpToolBindings(
               }
             },
             close,
+            origin: { server: server.name, tool: remoteName },
           };
           origins.set(binding, { server: server.name, tool: remoteName });
           bindings.push(binding);

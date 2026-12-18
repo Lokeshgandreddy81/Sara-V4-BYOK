@@ -1,0 +1,1531 @@
+{
+  "roadmap": "skill-design-system",
+  "count": 305,
+  "nodes": [
+    {
+      "id": "foundational-overview",
+      "title": "Foundational Overview",
+      "section": "Design System Foundations"
+    },
+    {
+      "id": "concepts-principles",
+      "title": "Concepts & Principles",
+      "section": "Foundational Overview"
+    },
+    {
+      "id": "what-is-a-design-system",
+      "title": "What is a Design System?",
+      "section": "Foundational Overview"
+    },
+    {
+      "id": "core-design-principles",
+      "title": "Core Design Principles",
+      "section": "Foundational Overview"
+    },
+    {
+      "id": "brand-identity-voice",
+      "title": "Brand Identity & Voice",
+      "section": "Foundational Overview"
+    },
+    {
+      "id": "atomic-design-methodology",
+      "title": "Atomic Design Methodology",
+      "section": "Foundational Overview"
+    },
+    {
+      "id": "prerequisites",
+      "title": "Prerequisites",
+      "section": "Foundational Overview"
+    },
+    {
+      "id": "html-semantics",
+      "title": "HTML Semantics",
+      "section": "Foundational Overview"
+    },
+    {
+      "id": "modern-css-flexbox-grid",
+      "title": "Modern CSS & Flexbox/Grid",
+      "section": "Foundational Overview"
+    },
+    {
+      "id": "figma-ui-fundamentals",
+      "title": "Figma UI Fundamentals",
+      "section": "Foundational Overview"
+    },
+    {
+      "id": "design-tokens",
+      "title": "Design Tokens",
+      "section": "Design System Foundations"
+    },
+    {
+      "id": "token-architecture-hierarchy",
+      "title": "Token Architecture & Hierarchy",
+      "section": "Design Tokens"
+    },
+    {
+      "id": "global-base-tokens-colors-raw-values",
+      "title": "Global / Base Tokens (Colors, Raw Values)",
+      "section": "Design Tokens"
+    },
+    {
+      "id": "alias-semantic-tokens-primary-surface-text",
+      "title": "Alias / Semantic Tokens (Primary, Surface, Text)",
+      "section": "Design Tokens"
+    },
+    {
+      "id": "component-specific-tokens-button-bg-card-radius",
+      "title": "Component-Specific Tokens (Button-bg, Card-radius)",
+      "section": "Design Tokens"
+    },
+    {
+      "id": "dark-mode-theming-tiers",
+      "title": "Dark Mode & Theming Tiers",
+      "section": "Design Tokens"
+    },
+    {
+      "id": "token-formats-tooling",
+      "title": "Token Formats & Tooling",
+      "section": "Design Tokens"
+    },
+    {
+      "id": "w3c-dtcg-format-specification",
+      "title": "W3C DTCG Format Specification",
+      "section": "Design Tokens"
+    },
+    {
+      "id": "style-dictionary-token-transform",
+      "title": "Style Dictionary (Token Transform)",
+      "section": "Design Tokens"
+    },
+    {
+      "id": "token-studio-for-figma",
+      "title": "Token Studio for Figma",
+      "section": "Design Tokens"
+    },
+    {
+      "id": "tokens-in-json-yaml",
+      "title": "Tokens in JSON / YAML",
+      "section": "Design Tokens"
+    },
+    {
+      "id": "typography",
+      "title": "Typography",
+      "section": "Design System Foundations"
+    },
+    {
+      "id": "type-system-scales",
+      "title": "Type System Scales",
+      "section": "Typography"
+    },
+    {
+      "id": "font-families-primary-display-mono",
+      "title": "Font Families (Primary, Display, Mono)",
+      "section": "Typography"
+    },
+    {
+      "id": "modular-type-scale-1-25-major-third-1-125-major-second",
+      "title": "Modular Type Scale (1.25 Major Third / 1.125 Major Second)",
+      "section": "Typography"
+    },
+    {
+      "id": "line-heights-relative-leading",
+      "title": "Line Heights & Relative Leading",
+      "section": "Typography"
+    },
+    {
+      "id": "font-weights-hierarchy",
+      "title": "Font Weights & Hierarchy",
+      "section": "Typography"
+    },
+    {
+      "id": "responsive-performance",
+      "title": "Responsive & Performance",
+      "section": "Typography"
+    },
+    {
+      "id": "fluid-typography-with-clamp",
+      "title": "Fluid Typography with clamp()",
+      "section": "Typography"
+    },
+    {
+      "id": "web-font-loading-subsetting-woff2",
+      "title": "Web Font Loading & Subsetting (WOFF2)",
+      "section": "Typography"
+    },
+    {
+      "id": "text-truncation-line-clamping",
+      "title": "Text Truncation & Line Clamping",
+      "section": "Typography"
+    },
+    {
+      "id": "font-metrics-override-fout-foit-prevention",
+      "title": "Font Metrics Override & FOUT/FOIT Prevention",
+      "section": "Typography"
+    },
+    {
+      "id": "color-palettes",
+      "title": "Color Palettes",
+      "section": "Design System Foundations"
+    },
+    {
+      "id": "palette-architecture",
+      "title": "Palette Architecture",
+      "section": "Color Palettes"
+    },
+    {
+      "id": "primary-secondary-neutral-palettes",
+      "title": "Primary, Secondary & Neutral Palettes",
+      "section": "Color Palettes"
+    },
+    {
+      "id": "semantic-colors-success-warning-danger-info",
+      "title": "Semantic Colors (Success, Warning, Danger, Info)",
+      "section": "Color Palettes"
+    },
+    {
+      "id": "color-scales-50-to-950-steps",
+      "title": "Color Scales (50 to 950 steps)",
+      "section": "Color Palettes"
+    },
+    {
+      "id": "surface-background-border-tokens",
+      "title": "Surface, Background & Border Tokens",
+      "section": "Color Palettes"
+    },
+    {
+      "id": "accessibility-contrast",
+      "title": "Accessibility & Contrast",
+      "section": "Color Palettes"
+    },
+    {
+      "id": "apca-wcag-contrast-rules-4-5-1-3-1",
+      "title": "APCA & WCAG Contrast Rules (4.5:1 / 3:1)",
+      "section": "Color Palettes"
+    },
+    {
+      "id": "oklch-hsl-color-spaces",
+      "title": "OKLCH & HSL Color Spaces",
+      "section": "Color Palettes"
+    },
+    {
+      "id": "color-blindness-simulation-auditing",
+      "title": "Color Blindness Simulation & Auditing",
+      "section": "Color Palettes"
+    },
+    {
+      "id": "high-contrast-mode-themes",
+      "title": "High Contrast Mode Themes",
+      "section": "Color Palettes"
+    },
+    {
+      "id": "spacing-grid",
+      "title": "Spacing & Grid",
+      "section": "Design System Foundations"
+    },
+    {
+      "id": "spatial-systems",
+      "title": "Spatial Systems",
+      "section": "Spacing & Grid"
+    },
+    {
+      "id": "8-point-4-point-spatial-grid",
+      "title": "8-Point / 4-Point Spatial Grid",
+      "section": "Spacing & Grid"
+    },
+    {
+      "id": "spacing-tokens-4px-8px-12px-16px-24px-32px-48px-64px",
+      "title": "Spacing Tokens (4px, 8px, 12px, 16px, 24px, 32px, 48px, 64px)",
+      "section": "Spacing & Grid"
+    },
+    {
+      "id": "negative-spacing-tokens",
+      "title": "Negative Spacing Tokens",
+      "section": "Spacing & Grid"
+    },
+    {
+      "id": "layout-container-widths",
+      "title": "Layout Container Widths",
+      "section": "Spacing & Grid"
+    },
+    {
+      "id": "grid-layout-primitives",
+      "title": "Grid & Layout Primitives",
+      "section": "Spacing & Grid"
+    },
+    {
+      "id": "responsive-breakpoints-mobile-tablet-desktop-wide",
+      "title": "Responsive Breakpoints (Mobile, Tablet, Desktop, Wide)",
+      "section": "Spacing & Grid"
+    },
+    {
+      "id": "12-column-responsive-grid",
+      "title": "12-Column Responsive Grid",
+      "section": "Spacing & Grid"
+    },
+    {
+      "id": "flexbox-layout-primitives-stack-inline-box",
+      "title": "Flexbox Layout Primitives (Stack, Inline, Box)",
+      "section": "Spacing & Grid"
+    },
+    {
+      "id": "css-grid-template-primitives",
+      "title": "CSS Grid Template Primitives",
+      "section": "Spacing & Grid"
+    },
+    {
+      "id": "elevation-shadows",
+      "title": "Elevation & Shadows",
+      "section": "Design System Foundations"
+    },
+    {
+      "id": "elevation-layers",
+      "title": "Elevation Layers",
+      "section": "Elevation & Shadows"
+    },
+    {
+      "id": "elevation-levels-flat-raised-floating-overlay",
+      "title": "Elevation Levels (Flat, Raised, Floating, Overlay)",
+      "section": "Elevation & Shadows"
+    },
+    {
+      "id": "composite-shadows-ambient-directional",
+      "title": "Composite Shadows (Ambient + Directional)",
+      "section": "Elevation & Shadows"
+    },
+    {
+      "id": "inner-inset-shadows-borders",
+      "title": "Inner Inset Shadows & Borders",
+      "section": "Elevation & Shadows"
+    },
+    {
+      "id": "dark-mode-elevation-with-surface-tints",
+      "title": "Dark Mode Elevation with Surface Tints",
+      "section": "Elevation & Shadows"
+    },
+    {
+      "id": "z-index-surface-treatments",
+      "title": "Z-Index & Surface Treatments",
+      "section": "Elevation & Shadows"
+    },
+    {
+      "id": "z-index-scale-dropdowns-sticky-modals-tooltips-toasts",
+      "title": "Z-Index Scale (Dropdowns, Sticky, Modals, Tooltips, Toasts)",
+      "section": "Elevation & Shadows"
+    },
+    {
+      "id": "backdrop-blur-frost-glass-effects",
+      "title": "Backdrop Blur & Frost Glass Effects",
+      "section": "Elevation & Shadows"
+    },
+    {
+      "id": "focus-ring-shadows-outlines",
+      "title": "Focus Ring Shadows & Outlines",
+      "section": "Elevation & Shadows"
+    },
+    {
+      "id": "buttons-interactive-primitives",
+      "title": "Buttons & Interactive Primitives",
+      "section": "Core UI Components"
+    },
+    {
+      "id": "button-architecture",
+      "title": "Button Architecture",
+      "section": "Buttons & Interactive Primitives"
+    },
+    {
+      "id": "primary-secondary-tertiary-ghost-variants",
+      "title": "Primary, Secondary, Tertiary & Ghost Variants",
+      "section": "Buttons & Interactive Primitives"
+    },
+    {
+      "id": "icon-buttons-sizing-scales-sm-md-lg",
+      "title": "Icon Buttons & Sizing Scales (sm, md, lg)",
+      "section": "Buttons & Interactive Primitives"
+    },
+    {
+      "id": "loading-spinner-state-disabled-behavior",
+      "title": "Loading Spinner State & Disabled Behavior",
+      "section": "Buttons & Interactive Primitives"
+    },
+    {
+      "id": "split-buttons-dropdown-triggers",
+      "title": "Split Buttons & Dropdown Triggers",
+      "section": "Buttons & Interactive Primitives"
+    },
+    {
+      "id": "button-behaviors",
+      "title": "Button Behaviors",
+      "section": "Buttons & Interactive Primitives"
+    },
+    {
+      "id": "link-vs-button-semantics",
+      "title": "Link vs Button Semantics",
+      "section": "Buttons & Interactive Primitives"
+    },
+    {
+      "id": "keyboard-interaction-enter-space",
+      "title": "Keyboard Interaction (Enter & Space)",
+      "section": "Buttons & Interactive Primitives"
+    },
+    {
+      "id": "focus-visible-states-active-cues",
+      "title": "Focus Visible States & Active Cues",
+      "section": "Buttons & Interactive Primitives"
+    },
+    {
+      "id": "form-controls-inputs",
+      "title": "Form Controls & Inputs",
+      "section": "Core UI Components"
+    },
+    {
+      "id": "input-elements",
+      "title": "Input Elements",
+      "section": "Form Controls & Inputs"
+    },
+    {
+      "id": "text-input-with-leading-trailing-adornments",
+      "title": "Text Input with Leading/Trailing Adornments",
+      "section": "Form Controls & Inputs"
+    },
+    {
+      "id": "textarea-auto-resize-inputs",
+      "title": "Textarea & Auto-resize Inputs",
+      "section": "Form Controls & Inputs"
+    },
+    {
+      "id": "select-dropdown-combobox-autocomplete",
+      "title": "Select Dropdown & Combobox Autocomplete",
+      "section": "Form Controls & Inputs"
+    },
+    {
+      "id": "checkbox-radio-groups-segmented-controls",
+      "title": "Checkbox, Radio Groups & Segmented Controls",
+      "section": "Form Controls & Inputs"
+    },
+    {
+      "id": "toggle-switch-range-slider",
+      "title": "Toggle Switch & Range Slider",
+      "section": "Form Controls & Inputs"
+    },
+    {
+      "id": "field-labeling-validation",
+      "title": "Field Labeling & Validation",
+      "section": "Form Controls & Inputs"
+    },
+    {
+      "id": "floating-vs-static-labels",
+      "title": "Floating vs Static Labels",
+      "section": "Form Controls & Inputs"
+    },
+    {
+      "id": "helper-text-error-messages-field-validation",
+      "title": "Helper Text, Error Messages & Field Validation",
+      "section": "Form Controls & Inputs"
+    },
+    {
+      "id": "required-field-markers",
+      "title": "Required Field Markers",
+      "section": "Form Controls & Inputs"
+    },
+    {
+      "id": "input-masking-phone-currency-dates",
+      "title": "Input Masking (Phone, Currency, Dates)",
+      "section": "Form Controls & Inputs"
+    },
+    {
+      "id": "overlays-modals",
+      "title": "Overlays & Modals",
+      "section": "Core UI Components"
+    },
+    {
+      "id": "modal-sheet-containers",
+      "title": "Modal & Sheet Containers",
+      "section": "Overlays & Modals"
+    },
+    {
+      "id": "modal-dialogs-confirmation-prompts",
+      "title": "Modal Dialogs & Confirmation Prompts",
+      "section": "Overlays & Modals"
+    },
+    {
+      "id": "drawers-slide-over-sheets",
+      "title": "Drawers & Slide-over Sheets",
+      "section": "Overlays & Modals"
+    },
+    {
+      "id": "alert-dialogs-for-destructive-actions",
+      "title": "Alert Dialogs for Destructive Actions",
+      "section": "Overlays & Modals"
+    },
+    {
+      "id": "popovers-contextual-flyouts",
+      "title": "Popovers & Contextual Flyouts",
+      "section": "Overlays & Modals"
+    },
+    {
+      "id": "overlay-accessibility",
+      "title": "Overlay Accessibility",
+      "section": "Overlays & Modals"
+    },
+    {
+      "id": "focus-trap-within-modals",
+      "title": "Focus Trap within Modals",
+      "section": "Overlays & Modals"
+    },
+    {
+      "id": "escape-key-to-close-click-outside-dismiss",
+      "title": "Escape Key to Close & Click Outside Dismiss",
+      "section": "Overlays & Modals"
+    },
+    {
+      "id": "backdrop-scrim-scroll-lock",
+      "title": "Backdrop Scrim & Scroll Lock",
+      "section": "Overlays & Modals"
+    },
+    {
+      "id": "initial-focus-return-focus-management",
+      "title": "Initial Focus & Return Focus Management",
+      "section": "Overlays & Modals"
+    },
+    {
+      "id": "tooltips-feedback",
+      "title": "Tooltips & Feedback",
+      "section": "Core UI Components"
+    },
+    {
+      "id": "feedback-elements",
+      "title": "Feedback Elements",
+      "section": "Tooltips & Feedback"
+    },
+    {
+      "id": "instant-vs-delayed-tooltips",
+      "title": "Instant vs Delayed Tooltips",
+      "section": "Tooltips & Feedback"
+    },
+    {
+      "id": "interactive-toggletips-info-badges",
+      "title": "Interactive Toggletips / Info Badges",
+      "section": "Tooltips & Feedback"
+    },
+    {
+      "id": "toast-notifications-snackbars",
+      "title": "Toast Notifications & Snackbars",
+      "section": "Tooltips & Feedback"
+    },
+    {
+      "id": "inline-banner-alerts-callouts",
+      "title": "Inline Banner Alerts & Callouts",
+      "section": "Tooltips & Feedback"
+    },
+    {
+      "id": "positioning-screen-readers",
+      "title": "Positioning & Screen Readers",
+      "section": "Tooltips & Feedback"
+    },
+    {
+      "id": "floating-ui-popper-anchor-positioning",
+      "title": "Floating UI / Popper Anchor Positioning",
+      "section": "Tooltips & Feedback"
+    },
+    {
+      "id": "collision-detection-flip-behavior",
+      "title": "Collision Detection & Flip Behavior",
+      "section": "Tooltips & Feedback"
+    },
+    {
+      "id": "aria-live-regions-for-toasts",
+      "title": "ARIA Live Regions for Toasts",
+      "section": "Tooltips & Feedback"
+    },
+    {
+      "id": "touch-device-fallbacks-non-hover",
+      "title": "Touch Device Fallbacks (Non-hover)",
+      "section": "Tooltips & Feedback"
+    },
+    {
+      "id": "navigation-primitives",
+      "title": "Navigation Primitives",
+      "section": "Core UI Components"
+    },
+    {
+      "id": "navigation-components",
+      "title": "Navigation Components",
+      "section": "Navigation Primitives"
+    },
+    {
+      "id": "navbar-app-shell-headers",
+      "title": "Navbar & App Shell Headers",
+      "section": "Navigation Primitives"
+    },
+    {
+      "id": "responsive-sidebar-navigation-collapsing",
+      "title": "Responsive Sidebar Navigation & Collapsing",
+      "section": "Navigation Primitives"
+    },
+    {
+      "id": "breadcrumbs-navigation",
+      "title": "Breadcrumbs Navigation",
+      "section": "Navigation Primitives"
+    },
+    {
+      "id": "tabs-segmented-view-switchers",
+      "title": "Tabs & Segmented View Switchers",
+      "section": "Navigation Primitives"
+    },
+    {
+      "id": "pagination-infinite-scroll-indicators",
+      "title": "Pagination & Infinite Scroll Indicators",
+      "section": "Navigation Primitives"
+    },
+    {
+      "id": "navigational-semantics",
+      "title": "Navigational Semantics",
+      "section": "Navigation Primitives"
+    },
+    {
+      "id": "aria-role-tablist-role-tabpanel",
+      "title": "ARIA role='tablist' & role='tabpanel'",
+      "section": "Navigation Primitives"
+    },
+    {
+      "id": "arrow-key-navigation-for-tabs-home-end-left-right",
+      "title": "Arrow Key Navigation for Tabs (Home, End, Left, Right)",
+      "section": "Navigation Primitives"
+    },
+    {
+      "id": "skip-navigation-links-for-screen-readers",
+      "title": "Skip Navigation Links for Screen Readers",
+      "section": "Navigation Primitives"
+    },
+    {
+      "id": "active-page-link-aria-current-page",
+      "title": "Active Page Link aria-current='page'",
+      "section": "Navigation Primitives"
+    },
+    {
+      "id": "data-display-tables",
+      "title": "Data Display & Tables",
+      "section": "Core UI Components"
+    },
+    {
+      "id": "table-primitives",
+      "title": "Table Primitives",
+      "section": "Data Display & Tables"
+    },
+    {
+      "id": "data-tables-with-sortable-headers",
+      "title": "Data Tables with Sortable Headers",
+      "section": "Data Display & Tables"
+    },
+    {
+      "id": "column-resizing-virtualized-rows",
+      "title": "Column Resizing & Virtualized Rows",
+      "section": "Data Display & Tables"
+    },
+    {
+      "id": "table-row-selection-bulk-actions",
+      "title": "Table Row Selection & Bulk Actions",
+      "section": "Data Display & Tables"
+    },
+    {
+      "id": "empty-states-loading-skeleton-rows",
+      "title": "Empty States & Loading Skeleton Rows",
+      "section": "Data Display & Tables"
+    },
+    {
+      "id": "display-content-cards",
+      "title": "Display & Content Cards",
+      "section": "Data Display & Tables"
+    },
+    {
+      "id": "avatar-avatar-groups",
+      "title": "Avatar & Avatar Groups",
+      "section": "Data Display & Tables"
+    },
+    {
+      "id": "badges-status-pills",
+      "title": "Badges & Status Pills",
+      "section": "Data Display & Tables"
+    },
+    {
+      "id": "card-layouts-media-objects",
+      "title": "Card Layouts & Media Objects",
+      "section": "Data Display & Tables"
+    },
+    {
+      "id": "accordion-panels-collapsible-sections",
+      "title": "Accordion Panels & Collapsible Sections",
+      "section": "Data Display & Tables"
+    },
+    {
+      "id": "accessibility-standards-wcag-aria",
+      "title": "Accessibility Standards (WCAG & ARIA)",
+      "section": "Component Architecture & Accessibility"
+    },
+    {
+      "id": "accessibility-guidelines",
+      "title": "Accessibility Guidelines",
+      "section": "Accessibility Standards (WCAG & ARIA)"
+    },
+    {
+      "id": "wcag-2-1-2-2-aa-conformance",
+      "title": "WCAG 2.1 / 2.2 AA Conformance",
+      "section": "Accessibility Standards (WCAG & ARIA)"
+    },
+    {
+      "id": "wcag-aaa-targets-for-contrast-typography",
+      "title": "WCAG AAA Targets for Contrast & Typography",
+      "section": "Accessibility Standards (WCAG & ARIA)"
+    },
+    {
+      "id": "pour-principles-perceivable-operable-understandable-robust",
+      "title": "POUR Principles (Perceivable, Operable, Understandable, Robust)",
+      "section": "Accessibility Standards (WCAG & ARIA)"
+    },
+    {
+      "id": "section-508-en-301-549-compliance",
+      "title": "Section 508 & EN 301 549 Compliance",
+      "section": "Accessibility Standards (WCAG & ARIA)"
+    },
+    {
+      "id": "wai-aria-authoring-practices",
+      "title": "WAI-ARIA Authoring Practices",
+      "section": "Accessibility Standards (WCAG & ARIA)"
+    },
+    {
+      "id": "wai-aria-1-2-roles-states",
+      "title": "WAI-ARIA 1.2 Roles & States",
+      "section": "Accessibility Standards (WCAG & ARIA)"
+    },
+    {
+      "id": "aria-attributes-aria-expanded-aria-controls-aria-hidden",
+      "title": "ARIA Attributes (aria-expanded, aria-controls, aria-hidden)",
+      "section": "Accessibility Standards (WCAG & ARIA)"
+    },
+    {
+      "id": "accessible-names-aria-labelledby-aria-describedby",
+      "title": "Accessible Names & aria-labelledby / aria-describedby",
+      "section": "Accessibility Standards (WCAG & ARIA)"
+    },
+    {
+      "id": "live-regions-aria-live-polite-assertive",
+      "title": "Live Regions (aria-live='polite' | 'assertive')",
+      "section": "Accessibility Standards (WCAG & ARIA)"
+    },
+    {
+      "id": "keyboard-navigation-focus-management",
+      "title": "Keyboard Navigation & Focus Management",
+      "section": "Component Architecture & Accessibility"
+    },
+    {
+      "id": "focus-management",
+      "title": "Focus Management",
+      "section": "Keyboard Navigation & Focus Management"
+    },
+    {
+      "id": "tab-order-sequential-navigation-tabindex-0-vs-1",
+      "title": "Tab Order & Sequential Navigation (tabindex 0 vs -1)",
+      "section": "Keyboard Navigation & Focus Management"
+    },
+    {
+      "id": "roving-tabindex-for-menus-toolbars-grids",
+      "title": "Roving Tabindex for Menus, Toolbars & Grids",
+      "section": "Keyboard Navigation & Focus Management"
+    },
+    {
+      "id": "focus-trapping-in-modals-dialogs",
+      "title": "Focus Trapping in Modals & Dialogs",
+      "section": "Keyboard Navigation & Focus Management"
+    },
+    {
+      "id": "return-focus-on-element-dismissal",
+      "title": "Return Focus on Element Dismissal",
+      "section": "Keyboard Navigation & Focus Management"
+    },
+    {
+      "id": "focus-styling-touch-targets",
+      "title": "Focus Styling & Touch Targets",
+      "section": "Keyboard Navigation & Focus Management"
+    },
+    {
+      "id": "focus-visible-outlines-prevent-mouse-focus-rings",
+      "title": ":focus-visible Outlines (Prevent mouse focus rings)",
+      "section": "Keyboard Navigation & Focus Management"
+    },
+    {
+      "id": "high-contrast-focus-indicators-minimum-3-1-contrast",
+      "title": "High Contrast Focus Indicators (Minimum 3:1 contrast)",
+      "section": "Keyboard Navigation & Focus Management"
+    },
+    {
+      "id": "keyboard-shortcuts-access-keys",
+      "title": "Keyboard Shortcuts & Access Keys",
+      "section": "Keyboard Navigation & Focus Management"
+    },
+    {
+      "id": "target-size-minimums-wcag-2-5-8-24x24px-44x44px",
+      "title": "Target Size Minimums (WCAG 2.5.8 - 24x24px / 44x44px)",
+      "section": "Keyboard Navigation & Focus Management"
+    },
+    {
+      "id": "component-api-design-patterns",
+      "title": "Component API Design & Patterns",
+      "section": "Component Architecture & Accessibility"
+    },
+    {
+      "id": "composition-patterns",
+      "title": "Composition Patterns",
+      "section": "Component API Design & Patterns"
+    },
+    {
+      "id": "compound-components-pattern",
+      "title": "Compound Components Pattern",
+      "section": "Component API Design & Patterns"
+    },
+    {
+      "id": "slot-children-composition-pattern",
+      "title": "Slot & Children Composition Pattern",
+      "section": "Component API Design & Patterns"
+    },
+    {
+      "id": "polymorphic-components-as-aschild-props",
+      "title": "Polymorphic Components ('as' / 'asChild' props)",
+      "section": "Component API Design & Patterns"
+    },
+    {
+      "id": "controlled-vs-uncontrolled-state-patterns",
+      "title": "Controlled vs Uncontrolled State Patterns",
+      "section": "Component API Design & Patterns"
+    },
+    {
+      "id": "api-ergonomics",
+      "title": "API Ergonomics",
+      "section": "Component API Design & Patterns"
+    },
+    {
+      "id": "consistent-prop-naming-conventions",
+      "title": "Consistent Prop Naming Conventions",
+      "section": "Component API Design & Patterns"
+    },
+    {
+      "id": "strict-typescript-prop-types-generics",
+      "title": "Strict TypeScript Prop Types & Generics",
+      "section": "Component API Design & Patterns"
+    },
+    {
+      "id": "render-props-custom-hook-primitives",
+      "title": "Render Props & Custom Hook Primitives",
+      "section": "Component API Design & Patterns"
+    },
+    {
+      "id": "ref-forwarding-with-forwardref",
+      "title": "Ref Forwarding with forwardRef",
+      "section": "Component API Design & Patterns"
+    },
+    {
+      "id": "motion-sensory-accessibility",
+      "title": "Motion & Sensory Accessibility",
+      "section": "Component Architecture & Accessibility"
+    },
+    {
+      "id": "motion-tokens-reduction",
+      "title": "Motion Tokens & Reduction",
+      "section": "Motion & Sensory Accessibility"
+    },
+    {
+      "id": "prefers-reduced-motion-media-queries",
+      "title": "prefers-reduced-motion Media Queries",
+      "section": "Motion & Sensory Accessibility"
+    },
+    {
+      "id": "duration-tokens-100ms-200ms-300ms-500ms",
+      "title": "Duration Tokens (100ms, 200ms, 300ms, 500ms)",
+      "section": "Motion & Sensory Accessibility"
+    },
+    {
+      "id": "easing-curves-ease-in-ease-out-spring-curves",
+      "title": "Easing Curves (Ease-in, Ease-out, Spring curves)",
+      "section": "Motion & Sensory Accessibility"
+    },
+    {
+      "id": "flip-animation-technique",
+      "title": "FLIP Animation Technique",
+      "section": "Motion & Sensory Accessibility"
+    },
+    {
+      "id": "assistive-technology-testing",
+      "title": "Assistive Technology Testing",
+      "section": "Motion & Sensory Accessibility"
+    },
+    {
+      "id": "screen-reader-audits-voiceover-nvda-jaws",
+      "title": "Screen Reader Audits (VoiceOver, NVDA, JAWS)",
+      "section": "Motion & Sensory Accessibility"
+    },
+    {
+      "id": "non-color-dependent-state-indicators",
+      "title": "Non-color Dependent State Indicators",
+      "section": "Motion & Sensory Accessibility"
+    },
+    {
+      "id": "zoom-200-text-scaling-support",
+      "title": "Zoom & 200% Text Scaling Support",
+      "section": "Motion & Sensory Accessibility"
+    },
+    {
+      "id": "design-hand-off-token-syncing",
+      "title": "Design Hand-off & Token Syncing",
+      "section": "Implementation & Tooling"
+    },
+    {
+      "id": "figma-design-tools",
+      "title": "Figma & Design Tools",
+      "section": "Design Hand-off & Token Syncing"
+    },
+    {
+      "id": "figma-variables-token-studio",
+      "title": "Figma Variables & Token Studio",
+      "section": "Design Hand-off & Token Syncing"
+    },
+    {
+      "id": "figma-component-sets-variants",
+      "title": "Figma Component Sets & Variants",
+      "section": "Design Hand-off & Token Syncing"
+    },
+    {
+      "id": "design-token-sync-via-github-webhooks-actions",
+      "title": "Design Token Sync via GitHub Webhooks / Actions",
+      "section": "Design Hand-off & Token Syncing"
+    },
+    {
+      "id": "figma-code-connect-dev-mode",
+      "title": "Figma Code Connect / Dev Mode",
+      "section": "Design Hand-off & Token Syncing"
+    },
+    {
+      "id": "token-transformation-pipelines",
+      "title": "Token Transformation Pipelines",
+      "section": "Design Hand-off & Token Syncing"
+    },
+    {
+      "id": "automated-style-dictionary-build-pipeline",
+      "title": "Automated Style Dictionary Build Pipeline",
+      "section": "Design Hand-off & Token Syncing"
+    },
+    {
+      "id": "css-custom-properties-generation-root-variables",
+      "title": "CSS Custom Properties Generation (:root variables)",
+      "section": "Design Hand-off & Token Syncing"
+    },
+    {
+      "id": "typescript-types-const-enums-generation",
+      "title": "TypeScript Types & Const Enums Generation",
+      "section": "Design Hand-off & Token Syncing"
+    },
+    {
+      "id": "ios-android-platform-token-exports",
+      "title": "iOS & Android Platform Token Exports",
+      "section": "Design Hand-off & Token Syncing"
+    },
+    {
+      "id": "component-catalogs-workbenches",
+      "title": "Component Catalogs & Workbenches",
+      "section": "Implementation & Tooling"
+    },
+    {
+      "id": "component-catalogs",
+      "title": "Component Catalogs",
+      "section": "Component Catalogs & Workbenches"
+    },
+    {
+      "id": "storybook-csf-3-format",
+      "title": "Storybook (CSF 3 Format)",
+      "section": "Component Catalogs & Workbenches"
+    },
+    {
+      "id": "ladle-fast-vite-native-alternative",
+      "title": "Ladle (Fast Vite-native alternative)",
+      "section": "Component Catalogs & Workbenches"
+    },
+    {
+      "id": "storybook-controls-args",
+      "title": "Storybook Controls & Args",
+      "section": "Component Catalogs & Workbenches"
+    },
+    {
+      "id": "storybook-viewport-dark-mode-addons",
+      "title": "Storybook Viewport & Dark Mode Addons",
+      "section": "Component Catalogs & Workbenches"
+    },
+    {
+      "id": "storybook-addons-testing",
+      "title": "Storybook Addons & Testing",
+      "section": "Component Catalogs & Workbenches"
+    },
+    {
+      "id": "mdx-documentation-pages-in-storybook",
+      "title": "MDX Documentation Pages in Storybook",
+      "section": "Component Catalogs & Workbenches"
+    },
+    {
+      "id": "interactive-component-playgrounds",
+      "title": "Interactive Component Playgrounds",
+      "section": "Component Catalogs & Workbenches"
+    },
+    {
+      "id": "mock-service-worker-msw-in-stories",
+      "title": "Mock Service Worker (MSW) in Stories",
+      "section": "Component Catalogs & Workbenches"
+    },
+    {
+      "id": "storybook-test-runner",
+      "title": "Storybook Test Runner",
+      "section": "Component Catalogs & Workbenches"
+    },
+    {
+      "id": "styling-strategies-css-architecture",
+      "title": "Styling Strategies & CSS Architecture",
+      "section": "Implementation & Tooling"
+    },
+    {
+      "id": "styling-solutions",
+      "title": "Styling Solutions",
+      "section": "Styling Strategies & CSS Architecture"
+    },
+    {
+      "id": "tailwind-css-with-custom-theme-tokens",
+      "title": "Tailwind CSS with Custom Theme Tokens",
+      "section": "Styling Strategies & CSS Architecture"
+    },
+    {
+      "id": "css-modules-modern-native-css-nesting",
+      "title": "CSS Modules & Modern Native CSS Nesting",
+      "section": "Styling Strategies & CSS Architecture"
+    },
+    {
+      "id": "css-in-js-emotion-styled-components",
+      "title": "CSS-in-JS (Emotion / styled-components)",
+      "section": "Styling Strategies & CSS Architecture"
+    },
+    {
+      "id": "zero-runtime-css-vanilla-extract-panda-css",
+      "title": "Zero-Runtime CSS (Vanilla Extract, Panda CSS)",
+      "section": "Styling Strategies & CSS Architecture"
+    },
+    {
+      "id": "utility-variant-management",
+      "title": "Utility & Variant Management",
+      "section": "Styling Strategies & CSS Architecture"
+    },
+    {
+      "id": "css-custom-properties-architecture",
+      "title": "CSS Custom Properties Architecture",
+      "section": "Styling Strategies & CSS Architecture"
+    },
+    {
+      "id": "class-variance-authority-cva",
+      "title": "Class Variance Authority (CVA)",
+      "section": "Styling Strategies & CSS Architecture"
+    },
+    {
+      "id": "tailwind-merge-clsx-utilities",
+      "title": "Tailwind Merge & clsx Utilities",
+      "section": "Styling Strategies & CSS Architecture"
+    },
+    {
+      "id": "css-layering-layer-base-components-utilities",
+      "title": "CSS Layering (@layer base, components, utilities)",
+      "section": "Styling Strategies & CSS Architecture"
+    },
+    {
+      "id": "headless-unstyled-ui-primitives",
+      "title": "Headless & Unstyled UI Primitives",
+      "section": "Implementation & Tooling"
+    },
+    {
+      "id": "headless-frameworks",
+      "title": "Headless Frameworks",
+      "section": "Headless & Unstyled UI Primitives"
+    },
+    {
+      "id": "radix-ui-primitives",
+      "title": "Radix UI Primitives",
+      "section": "Headless & Unstyled UI Primitives"
+    },
+    {
+      "id": "zag-js-state-machine-based",
+      "title": "Zag.js (State Machine Based)",
+      "section": "Headless & Unstyled UI Primitives"
+    },
+    {
+      "id": "headless-ui",
+      "title": "Headless UI",
+      "section": "Headless & Unstyled UI Primitives"
+    },
+    {
+      "id": "react-aria-components-adobe",
+      "title": "React Aria Components (Adobe)",
+      "section": "Headless & Unstyled UI Primitives"
+    },
+    {
+      "id": "ark-ui-chakra-ui-ecosystem",
+      "title": "Ark UI (Chakra UI ecosystem)",
+      "section": "Headless & Unstyled UI Primitives"
+    },
+    {
+      "id": "headless-benefits",
+      "title": "Headless Benefits",
+      "section": "Headless & Unstyled UI Primitives"
+    },
+    {
+      "id": "decoupling-behavior-from-appearance",
+      "title": "Decoupling Behavior from Appearance",
+      "section": "Headless & Unstyled UI Primitives"
+    },
+    {
+      "id": "portability-across-frontend-frameworks",
+      "title": "Portability across Frontend Frameworks",
+      "section": "Headless & Unstyled UI Primitives"
+    },
+    {
+      "id": "built-in-keyboard-aria-handlers",
+      "title": "Built-in Keyboard & ARIA Handlers",
+      "section": "Headless & Unstyled UI Primitives"
+    },
+    {
+      "id": "custom-styling-on-headless-primitives",
+      "title": "Custom Styling on Headless Primitives",
+      "section": "Headless & Unstyled UI Primitives"
+    },
+    {
+      "id": "monorepo-architecture-packaging",
+      "title": "Monorepo Architecture & Packaging",
+      "section": "Implementation & Tooling"
+    },
+    {
+      "id": "monorepo-infrastructure",
+      "title": "Monorepo Infrastructure",
+      "section": "Monorepo Architecture & Packaging"
+    },
+    {
+      "id": "turborepo-nx-monorepo-setup",
+      "title": "Turborepo / Nx Monorepo Setup",
+      "section": "Monorepo Architecture & Packaging"
+    },
+    {
+      "id": "pnpm-workspaces",
+      "title": "pnpm Workspaces",
+      "section": "Monorepo Architecture & Packaging"
+    },
+    {
+      "id": "package-separation-tokens-core-icons-docs",
+      "title": "Package Separation: @tokens, @core, @icons, @docs",
+      "section": "Monorepo Architecture & Packaging"
+    },
+    {
+      "id": "distribution-bundling",
+      "title": "Distribution & Bundling",
+      "section": "Monorepo Architecture & Packaging"
+    },
+    {
+      "id": "tsup-vite-rollup-bundling",
+      "title": "tsup / Vite / Rollup Bundling",
+      "section": "Monorepo Architecture & Packaging"
+    },
+    {
+      "id": "dual-esm-cjs-module-exports-package-json-exports",
+      "title": "Dual ESM & CJS Module Exports (package.json exports)",
+      "section": "Monorepo Architecture & Packaging"
+    },
+    {
+      "id": "tree-shaking-bundle-size-budgets",
+      "title": "Tree-Shaking & Bundle Size Budgets",
+      "section": "Monorepo Architecture & Packaging"
+    },
+    {
+      "id": "changesets-for-multi-package-versioning",
+      "title": "Changesets for Multi-Package Versioning",
+      "section": "Monorepo Architecture & Packaging"
+    },
+    {
+      "id": "documentation-hubs-content",
+      "title": "Documentation Hubs & Content",
+      "section": "Documentation & Governance"
+    },
+    {
+      "id": "documentation-platforms",
+      "title": "Documentation Platforms",
+      "section": "Documentation Hubs & Content"
+    },
+    {
+      "id": "storybook-docs-mdx",
+      "title": "Storybook Docs / MDX",
+      "section": "Documentation Hubs & Content"
+    },
+    {
+      "id": "zeroheight-platform",
+      "title": "Zeroheight Platform",
+      "section": "Documentation Hubs & Content"
+    },
+    {
+      "id": "docusaurus-nextra-docs-portals",
+      "title": "Docusaurus / Nextra Docs Portals",
+      "section": "Documentation Hubs & Content"
+    },
+    {
+      "id": "figma-to-docs-embeds",
+      "title": "Figma-to-Docs Embeds",
+      "section": "Documentation Hubs & Content"
+    },
+    {
+      "id": "component-documentation-standard",
+      "title": "Component Documentation Standard",
+      "section": "Documentation Hubs & Content"
+    },
+    {
+      "id": "anatomy-breakdowns-with-diagrams",
+      "title": "Anatomy Breakdowns with Diagrams",
+      "section": "Documentation Hubs & Content"
+    },
+    {
+      "id": "do-s-and-don-ts-usage-guides",
+      "title": "Do's and Don'ts Usage Guides",
+      "section": "Documentation Hubs & Content"
+    },
+    {
+      "id": "interactive-live-code-editors",
+      "title": "Interactive Live Code Editors",
+      "section": "Documentation Hubs & Content"
+    },
+    {
+      "id": "props-reference-tables-with-defaults",
+      "title": "Props Reference Tables with Defaults",
+      "section": "Documentation Hubs & Content"
+    },
+    {
+      "id": "governance-models-team-structures",
+      "title": "Governance Models & Team Structures",
+      "section": "Documentation & Governance"
+    },
+    {
+      "id": "organizational-models",
+      "title": "Organizational Models",
+      "section": "Governance Models & Team Structures"
+    },
+    {
+      "id": "centralized-core-design-system-team",
+      "title": "Centralized Core Design System Team",
+      "section": "Governance Models & Team Structures"
+    },
+    {
+      "id": "federated-distributed-model",
+      "title": "Federated / Distributed Model",
+      "section": "Governance Models & Team Structures"
+    },
+    {
+      "id": "hybrid-governance-model-recommended-for-scale",
+      "title": "Hybrid Governance Model (Recommended for Scale)",
+      "section": "Governance Models & Team Structures"
+    },
+    {
+      "id": "design-system-council-champions",
+      "title": "Design System Council / Champions",
+      "section": "Governance Models & Team Structures"
+    },
+    {
+      "id": "contribution-intake",
+      "title": "Contribution & Intake",
+      "section": "Governance Models & Team Structures"
+    },
+    {
+      "id": "rfc-request-for-comments-process",
+      "title": "RFC (Request for Comments) Process",
+      "section": "Governance Models & Team Structures"
+    },
+    {
+      "id": "component-intake-decision-tree",
+      "title": "Component Intake Decision Tree",
+      "section": "Governance Models & Team Structures"
+    },
+    {
+      "id": "figma-github-contribution-guidelines",
+      "title": "Figma & GitHub Contribution Guidelines",
+      "section": "Governance Models & Team Structures"
+    },
+    {
+      "id": "design-system-sla-office-hours",
+      "title": "Design System SLA & Office Hours",
+      "section": "Governance Models & Team Structures"
+    },
+    {
+      "id": "versioning-deprecation-migration",
+      "title": "Versioning, Deprecation & Migration",
+      "section": "Documentation & Governance"
+    },
+    {
+      "id": "release-management",
+      "title": "Release Management",
+      "section": "Versioning, Deprecation & Migration"
+    },
+    {
+      "id": "semantic-versioning-major-minor-patch",
+      "title": "Semantic Versioning (MAJOR.MINOR.PATCH)",
+      "section": "Versioning, Deprecation & Migration"
+    },
+    {
+      "id": "automated-changelogs-with-changesets",
+      "title": "Automated Changelogs with Changesets",
+      "section": "Versioning, Deprecation & Migration"
+    },
+    {
+      "id": "github-releases-npm-tagging",
+      "title": "GitHub Releases & npm Tagging",
+      "section": "Versioning, Deprecation & Migration"
+    },
+    {
+      "id": "deprecations-codemods",
+      "title": "Deprecations & Codemods",
+      "section": "Versioning, Deprecation & Migration"
+    },
+    {
+      "id": "component-deprecation-strategy-soft-vs-hard-deprecation",
+      "title": "Component Deprecation Strategy (Soft vs Hard deprecation)",
+      "section": "Versioning, Deprecation & Migration"
+    },
+    {
+      "id": "runtime-console-deprecation-warnings",
+      "title": "Runtime Console Deprecation Warnings",
+      "section": "Versioning, Deprecation & Migration"
+    },
+    {
+      "id": "automated-codemods-with-jscodeshift-ast-grep",
+      "title": "Automated Codemods with jscodeshift / ast-grep",
+      "section": "Versioning, Deprecation & Migration"
+    },
+    {
+      "id": "migration-guides-step-by-step-upgrades",
+      "title": "Migration Guides & Step-by-Step Upgrades",
+      "section": "Versioning, Deprecation & Migration"
+    },
+    {
+      "id": "visual-regression-testing",
+      "title": "Visual Regression Testing",
+      "section": "Testing & Automation"
+    },
+    {
+      "id": "visual-diffs",
+      "title": "Visual Diffs",
+      "section": "Visual Regression Testing"
+    },
+    {
+      "id": "chromatic-for-storybook-git-integrated",
+      "title": "Chromatic for Storybook (Git-integrated)",
+      "section": "Visual Regression Testing"
+    },
+    {
+      "id": "percy-applitools",
+      "title": "Percy / Applitools",
+      "section": "Visual Regression Testing"
+    },
+    {
+      "id": "playwright-screenshot-visual-comparisons",
+      "title": "Playwright Screenshot Visual Comparisons",
+      "section": "Visual Regression Testing"
+    },
+    {
+      "id": "cross-browser-cross-device-snapshot-testing",
+      "title": "Cross-Browser & Cross-Device Snapshot Testing",
+      "section": "Visual Regression Testing"
+    },
+    {
+      "id": "visual-quality-gates",
+      "title": "Visual Quality Gates",
+      "section": "Visual Regression Testing"
+    },
+    {
+      "id": "thresholds-pixel-anti-aliasing-handling",
+      "title": "Thresholds & Pixel Anti-Aliasing Handling",
+      "section": "Visual Regression Testing"
+    },
+    {
+      "id": "dark-mode-hover-state-snapshots",
+      "title": "Dark Mode & Hover State Snapshots",
+      "section": "Visual Regression Testing"
+    },
+    {
+      "id": "responsive-breakpoint-snapshots",
+      "title": "Responsive Breakpoint Snapshots",
+      "section": "Visual Regression Testing"
+    },
+    {
+      "id": "pr-approval-gatekeeping",
+      "title": "PR Approval Gatekeeping",
+      "section": "Visual Regression Testing"
+    },
+    {
+      "id": "component-unit-integration-testing",
+      "title": "Component Unit & Integration Testing",
+      "section": "Testing & Automation"
+    },
+    {
+      "id": "component-testing",
+      "title": "Component Testing",
+      "section": "Component Unit & Integration Testing"
+    },
+    {
+      "id": "vitest-jest-test-runners",
+      "title": "Vitest / Jest Test Runners",
+      "section": "Component Unit & Integration Testing"
+    },
+    {
+      "id": "react-testing-library-user-event",
+      "title": "React Testing Library (User-Event)",
+      "section": "Component Unit & Integration Testing"
+    },
+    {
+      "id": "playwright-cypress-component-testing",
+      "title": "Playwright / Cypress Component Testing",
+      "section": "Component Unit & Integration Testing"
+    },
+    {
+      "id": "keyboard-event-simulation-tests",
+      "title": "Keyboard Event Simulation Tests",
+      "section": "Component Unit & Integration Testing"
+    },
+    {
+      "id": "test-scenarios",
+      "title": "Test Scenarios",
+      "section": "Component Unit & Integration Testing"
+    },
+    {
+      "id": "testing-aria-state-changes",
+      "title": "Testing ARIA State Changes",
+      "section": "Component Unit & Integration Testing"
+    },
+    {
+      "id": "form-validation-submission-testing",
+      "title": "Form Validation & Submission Testing",
+      "section": "Component Unit & Integration Testing"
+    },
+    {
+      "id": "testing-controlled-vs-uncontrolled-props",
+      "title": "Testing Controlled vs Uncontrolled Props",
+      "section": "Component Unit & Integration Testing"
+    },
+    {
+      "id": "coverage-thresholds-for-ui-libraries",
+      "title": "Coverage Thresholds for UI Libraries",
+      "section": "Component Unit & Integration Testing"
+    },
+    {
+      "id": "accessibility-automated-audits",
+      "title": "Accessibility Automated Audits",
+      "section": "Testing & Automation"
+    },
+    {
+      "id": "automated-a11y-audits",
+      "title": "Automated a11y Audits",
+      "section": "Accessibility Automated Audits"
+    },
+    {
+      "id": "axe-core-test-suite-integration",
+      "title": "axe-core Test Suite Integration",
+      "section": "Accessibility Automated Audits"
+    },
+    {
+      "id": "jest-axe-vitest-axe-automated-matchers",
+      "title": "jest-axe / vitest-axe Automated Matchers",
+      "section": "Accessibility Automated Audits"
+    },
+    {
+      "id": "storybook-a11y-addon-axe-powered",
+      "title": "Storybook a11y Addon (axe-powered)",
+      "section": "Accessibility Automated Audits"
+    },
+    {
+      "id": "lighthouse-ci-audits",
+      "title": "Lighthouse CI Audits",
+      "section": "Accessibility Automated Audits"
+    },
+    {
+      "id": "manual-triage-practices",
+      "title": "Manual & Triage Practices",
+      "section": "Accessibility Automated Audits"
+    },
+    {
+      "id": "manual-screen-reader-audits-jaws-nvda-voiceover",
+      "title": "Manual Screen Reader Audits (JAWS, NVDA, VoiceOver)",
+      "section": "Accessibility Automated Audits"
+    },
+    {
+      "id": "keyboard-only-user-testing-sessions",
+      "title": "Keyboard-Only User Testing Sessions",
+      "section": "Accessibility Automated Audits"
+    },
+    {
+      "id": "color-contrast-automated-regression-tests",
+      "title": "Color Contrast Automated Regression Tests",
+      "section": "Accessibility Automated Audits"
+    },
+    {
+      "id": "accessibility-issue-severity-triage",
+      "title": "Accessibility Issue Severity Triage",
+      "section": "Accessibility Automated Audits"
+    },
+    {
+      "id": "ci-cd-pipeline-delivery",
+      "title": "CI/CD Pipeline & Delivery",
+      "section": "Testing & Automation"
+    },
+    {
+      "id": "continuous-integration",
+      "title": "Continuous Integration",
+      "section": "CI/CD Pipeline & Delivery"
+    },
+    {
+      "id": "github-actions-workflow-matrix",
+      "title": "GitHub Actions Workflow Matrix",
+      "section": "CI/CD Pipeline & Delivery"
+    },
+    {
+      "id": "automated-token-build-on-commit",
+      "title": "Automated Token Build on Commit",
+      "section": "CI/CD Pipeline & Delivery"
+    },
+    {
+      "id": "storybook-build-cloud-deployment-vercel-cloudflare",
+      "title": "Storybook Build & Cloud Deployment (Vercel / Cloudflare)",
+      "section": "CI/CD Pipeline & Delivery"
+    },
+    {
+      "id": "bundlephobia-size-limit-pr-bot",
+      "title": "Bundlephobia / size-limit PR Bot",
+      "section": "CI/CD Pipeline & Delivery"
+    },
+    {
+      "id": "continuous-delivery-metrics",
+      "title": "Continuous Delivery & Metrics",
+      "section": "CI/CD Pipeline & Delivery"
+    },
+    {
+      "id": "automated-npm-publishing-via-changesets",
+      "title": "Automated npm Publishing via Changesets",
+      "section": "CI/CD Pipeline & Delivery"
+    },
+    {
+      "id": "provenance-2fa-npm-publishing-security",
+      "title": "Provenance & 2FA npm Publishing Security",
+      "section": "CI/CD Pipeline & Delivery"
+    },
+    {
+      "id": "telemetry-for-component-adoption-tracking",
+      "title": "Telemetry for Component Adoption Tracking",
+      "section": "CI/CD Pipeline & Delivery"
+    },
+    {
+      "id": "design-system-adoption-dashboards",
+      "title": "Design System Adoption Dashboards",
+      "section": "CI/CD Pipeline & Delivery"
+    }
+  ]
+}

@@ -1,0 +1,1001 @@
+{
+  "roadmap": "skill-dsa",
+  "count": 199,
+  "nodes": [
+    {
+      "id": "big-o-notation",
+      "title": "Big-O Notation",
+      "section": "Asymptotic Analysis & Big-O Notation"
+    },
+    {
+      "id": "asymptotic-bounds",
+      "title": "Asymptotic Bounds",
+      "section": "Big-O Notation"
+    },
+    {
+      "id": "worst-case-big-o-o",
+      "title": "Worst Case — Big O (O)",
+      "section": "Big-O Notation"
+    },
+    {
+      "id": "average-case-big-theta",
+      "title": "Average Case — Big Theta (Θ)",
+      "section": "Big-O Notation"
+    },
+    {
+      "id": "best-case-big-omega",
+      "title": "Best Case — Big Omega (Ω)",
+      "section": "Big-O Notation"
+    },
+    {
+      "id": "little-o-and-little-omega-o",
+      "title": "Little o and Little Omega (o, ω)",
+      "section": "Big-O Notation"
+    },
+    {
+      "id": "resource-complexities",
+      "title": "Resource Complexities",
+      "section": "Big-O Notation"
+    },
+    {
+      "id": "time-complexity",
+      "title": "Time Complexity",
+      "section": "Big-O Notation"
+    },
+    {
+      "id": "space-complexity",
+      "title": "Space Complexity",
+      "section": "Big-O Notation"
+    },
+    {
+      "id": "auxiliary-space-vs-input-space",
+      "title": "Auxiliary Space vs Input Space",
+      "section": "Big-O Notation"
+    },
+    {
+      "id": "amortized-analysis",
+      "title": "Amortized Analysis",
+      "section": "Big-O Notation"
+    },
+    {
+      "id": "complexity-classes",
+      "title": "Complexity Classes",
+      "section": "Asymptotic Analysis & Big-O Notation"
+    },
+    {
+      "id": "sub-linear-linear-growth",
+      "title": "Sub-linear & Linear Growth",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "constant-time-o-1",
+      "title": "Constant Time — O(1)",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "logarithmic-time-o-log-n",
+      "title": "Logarithmic Time — O(log n)",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "linear-time-o-n",
+      "title": "Linear Time — O(n)",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "linearithmic-time-o-n-log-n",
+      "title": "Linearithmic Time — O(n log n)",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "polynomial-non-polynomial",
+      "title": "Polynomial & Non-Polynomial",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "quadratic-time-o-n",
+      "title": "Quadratic Time — O(n²)",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "cubic-time-o-n",
+      "title": "Cubic Time — O(n³)",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "exponential-time-o-2",
+      "title": "Exponential Time — O(2ⁿ)",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "factorial-time-o-n",
+      "title": "Factorial Time — O(n!)",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "arrays-dynamic-arrays",
+      "title": "Arrays & Dynamic Arrays",
+      "section": "Core Data Structures"
+    },
+    {
+      "id": "array-fundamentals",
+      "title": "Array Fundamentals",
+      "section": "Arrays & Dynamic Arrays"
+    },
+    {
+      "id": "static-arrays-fixed-size",
+      "title": "Static Arrays (Fixed Size)",
+      "section": "Arrays & Dynamic Arrays"
+    },
+    {
+      "id": "dynamic-arrays-vector-arraylist",
+      "title": "Dynamic Arrays (Vector / ArrayList)",
+      "section": "Arrays & Dynamic Arrays"
+    },
+    {
+      "id": "memory-contiguity-cpu-caching",
+      "title": "Memory Contiguity & CPU Caching",
+      "section": "Arrays & Dynamic Arrays"
+    },
+    {
+      "id": "amortized-o-1-push-back",
+      "title": "Amortized O(1) Push Back",
+      "section": "Arrays & Dynamic Arrays"
+    },
+    {
+      "id": "essential-array-techniques",
+      "title": "Essential Array Techniques",
+      "section": "Arrays & Dynamic Arrays"
+    },
+    {
+      "id": "two-pointers-technique",
+      "title": "Two Pointers Technique",
+      "section": "Arrays & Dynamic Arrays"
+    },
+    {
+      "id": "sliding-window-technique",
+      "title": "Sliding Window Technique",
+      "section": "Arrays & Dynamic Arrays"
+    },
+    {
+      "id": "prefix-sum-difference-arrays",
+      "title": "Prefix Sum & Difference Arrays",
+      "section": "Arrays & Dynamic Arrays"
+    },
+    {
+      "id": "kadane-s-algorithm-max-subarray",
+      "title": "Kadane's Algorithm (Max Subarray)",
+      "section": "Arrays & Dynamic Arrays"
+    },
+    {
+      "id": "linked-lists",
+      "title": "Linked Lists",
+      "section": "Core Data Structures"
+    },
+    {
+      "id": "linked-list-variants",
+      "title": "Linked List Variants",
+      "section": "Linked Lists"
+    },
+    {
+      "id": "singly-linked-list",
+      "title": "Singly Linked List",
+      "section": "Linked Lists"
+    },
+    {
+      "id": "doubly-linked-list",
+      "title": "Doubly Linked List",
+      "section": "Linked Lists"
+    },
+    {
+      "id": "circular-linked-list",
+      "title": "Circular Linked List",
+      "section": "Linked Lists"
+    },
+    {
+      "id": "skip-lists",
+      "title": "Skip Lists",
+      "section": "Linked Lists"
+    },
+    {
+      "id": "core-list-algorithms",
+      "title": "Core List Algorithms",
+      "section": "Linked Lists"
+    },
+    {
+      "id": "floyd-s-tortoise-and-hare-cycle-detection",
+      "title": "Floyd's Tortoise and Hare (Cycle Detection)",
+      "section": "Linked Lists"
+    },
+    {
+      "id": "in-place-list-reversal",
+      "title": "In-place List Reversal",
+      "section": "Linked Lists"
+    },
+    {
+      "id": "dummy-sentinel-nodes-technique",
+      "title": "Dummy / Sentinel Nodes Technique",
+      "section": "Linked Lists"
+    },
+    {
+      "id": "fast-and-slow-pointer-median-finding",
+      "title": "Fast and Slow Pointer Median Finding",
+      "section": "Linked Lists"
+    },
+    {
+      "id": "stacks-queues",
+      "title": "Stacks & Queues",
+      "section": "Core Data Structures"
+    },
+    {
+      "id": "stack-primitives",
+      "title": "Stack Primitives",
+      "section": "Stacks & Queues"
+    },
+    {
+      "id": "stack-invariant-lifo",
+      "title": "Stack Invariant (LIFO)",
+      "section": "Stacks & Queues"
+    },
+    {
+      "id": "array-node-implementations",
+      "title": "Array & Node Implementations",
+      "section": "Stacks & Queues"
+    },
+    {
+      "id": "monotonic-stack",
+      "title": "Monotonic Stack",
+      "section": "Stacks & Queues"
+    },
+    {
+      "id": "balanced-parentheses-rpn-evaluator",
+      "title": "Balanced Parentheses & RPN Evaluator",
+      "section": "Stacks & Queues"
+    },
+    {
+      "id": "queue-deque-primitives",
+      "title": "Queue & Deque Primitives",
+      "section": "Stacks & Queues"
+    },
+    {
+      "id": "queue-invariant-fifo",
+      "title": "Queue Invariant (FIFO)",
+      "section": "Stacks & Queues"
+    },
+    {
+      "id": "circular-buffer-queue",
+      "title": "Circular Buffer Queue",
+      "section": "Stacks & Queues"
+    },
+    {
+      "id": "deque-double-ended-queue",
+      "title": "Deque (Double-Ended Queue)",
+      "section": "Stacks & Queues"
+    },
+    {
+      "id": "monotonic-deque-sliding-window-maximum",
+      "title": "Monotonic Deque (Sliding Window Maximum)",
+      "section": "Stacks & Queues"
+    },
+    {
+      "id": "hash-tables-hashing",
+      "title": "Hash Tables & Hashing",
+      "section": "Core Data Structures"
+    },
+    {
+      "id": "hashing-mechanics",
+      "title": "Hashing Mechanics",
+      "section": "Hash Tables & Hashing"
+    },
+    {
+      "id": "hash-function-properties-uniformity",
+      "title": "Hash Function Properties & Uniformity",
+      "section": "Hash Tables & Hashing"
+    },
+    {
+      "id": "hash-collisions-birthday-paradox",
+      "title": "Hash Collisions & Birthday Paradox",
+      "section": "Hash Tables & Hashing"
+    },
+    {
+      "id": "load-factor-dynamic-rehashing",
+      "title": "Load Factor & Dynamic Rehashing",
+      "section": "Hash Tables & Hashing"
+    },
+    {
+      "id": "bloom-filters",
+      "title": "Bloom Filters",
+      "section": "Hash Tables & Hashing"
+    },
+    {
+      "id": "collision-resolution-strategies",
+      "title": "Collision Resolution Strategies",
+      "section": "Hash Tables & Hashing"
+    },
+    {
+      "id": "separate-chaining-lists-red-black-trees",
+      "title": "Separate Chaining (Lists / Red-Black Trees)",
+      "section": "Hash Tables & Hashing"
+    },
+    {
+      "id": "open-addressing-linear-probing",
+      "title": "Open Addressing (Linear Probing)",
+      "section": "Hash Tables & Hashing"
+    },
+    {
+      "id": "quadratic-probing-double-hashing",
+      "title": "Quadratic Probing & Double Hashing",
+      "section": "Hash Tables & Hashing"
+    },
+    {
+      "id": "robin-hood-hashing-cuckoo-hashing",
+      "title": "Robin Hood Hashing & Cuckoo Hashing",
+      "section": "Hash Tables & Hashing"
+    },
+    {
+      "id": "binary-trees-bst",
+      "title": "Binary Trees & BST",
+      "section": "Tree Data Structures"
+    },
+    {
+      "id": "binary-tree-fundamentals",
+      "title": "Binary Tree Fundamentals",
+      "section": "Binary Trees & BST"
+    },
+    {
+      "id": "binary-tree-node-edge-properties",
+      "title": "Binary Tree Node & Edge Properties",
+      "section": "Binary Trees & BST"
+    },
+    {
+      "id": "depth-height-diameter",
+      "title": "Depth, Height & Diameter",
+      "section": "Binary Trees & BST"
+    },
+    {
+      "id": "traversals-inorder-preorder-postorder",
+      "title": "Traversals: Inorder, Preorder, Postorder",
+      "section": "Binary Trees & BST"
+    },
+    {
+      "id": "level-order-traversal-bfs",
+      "title": "Level-order Traversal (BFS)",
+      "section": "Binary Trees & BST"
+    },
+    {
+      "id": "binary-search-tree-bst",
+      "title": "Binary Search Tree (BST)",
+      "section": "Binary Trees & BST"
+    },
+    {
+      "id": "bst-invariant-property",
+      "title": "BST Invariant Property",
+      "section": "Binary Trees & BST"
+    },
+    {
+      "id": "bst-search-insert-delete-o-h",
+      "title": "BST Search, Insert & Delete O(h)",
+      "section": "Binary Trees & BST"
+    },
+    {
+      "id": "lowest-common-ancestor-lca",
+      "title": "Lowest Common Ancestor (LCA)",
+      "section": "Binary Trees & BST"
+    },
+    {
+      "id": "inorder-successor-predecessor",
+      "title": "Inorder Successor & Predecessor",
+      "section": "Binary Trees & BST"
+    },
+    {
+      "id": "self-balancing-trees-heaps",
+      "title": "Self-Balancing Trees & Heaps",
+      "section": "Tree Data Structures"
+    },
+    {
+      "id": "balanced-search-trees",
+      "title": "Balanced Search Trees",
+      "section": "Self-Balancing Trees & Heaps"
+    },
+    {
+      "id": "avl-trees-balance-factor-rotations",
+      "title": "AVL Trees (Balance Factor & Rotations)",
+      "section": "Self-Balancing Trees & Heaps"
+    },
+    {
+      "id": "red-black-trees-color-invariants",
+      "title": "Red-Black Trees (Color Invariants)",
+      "section": "Self-Balancing Trees & Heaps"
+    },
+    {
+      "id": "b-trees-and-b-trees-database-indexing",
+      "title": "B-Trees and B+ Trees (Database Indexing)",
+      "section": "Self-Balancing Trees & Heaps"
+    },
+    {
+      "id": "treap-splay-trees",
+      "title": "Treap & Splay Trees",
+      "section": "Self-Balancing Trees & Heaps"
+    },
+    {
+      "id": "heaps-priority-queues",
+      "title": "Heaps & Priority Queues",
+      "section": "Self-Balancing Trees & Heaps"
+    },
+    {
+      "id": "min-heap-max-heap-properties",
+      "title": "Min-Heap & Max-Heap Properties",
+      "section": "Self-Balancing Trees & Heaps"
+    },
+    {
+      "id": "binary-heap-in-array-representation",
+      "title": "Binary Heap in Array Representation",
+      "section": "Self-Balancing Trees & Heaps"
+    },
+    {
+      "id": "heapify-in-o-n-push-pop-in-o-log-n",
+      "title": "Heapify in O(n) & Push/Pop in O(log n)",
+      "section": "Self-Balancing Trees & Heaps"
+    },
+    {
+      "id": "priority-queue-top-k-elements-pattern",
+      "title": "Priority Queue & Top-K Elements Pattern",
+      "section": "Self-Balancing Trees & Heaps"
+    },
+    {
+      "id": "tries-advanced-trees",
+      "title": "Tries & Advanced Trees",
+      "section": "Tree Data Structures"
+    },
+    {
+      "id": "trie-string-trees",
+      "title": "Trie & String Trees",
+      "section": "Tries & Advanced Trees"
+    },
+    {
+      "id": "trie-prefix-tree-structure",
+      "title": "Trie (Prefix Tree) Structure",
+      "section": "Tries & Advanced Trees"
+    },
+    {
+      "id": "word-insertion-prefix-search-o-l",
+      "title": "Word Insertion & Prefix Search O(L)",
+      "section": "Tries & Advanced Trees"
+    },
+    {
+      "id": "bitwise-trie-xor-maximum",
+      "title": "Bitwise Trie (XOR Maximum)",
+      "section": "Tries & Advanced Trees"
+    },
+    {
+      "id": "compressed-trie-radix-tree-patricia",
+      "title": "Compressed Trie (Radix Tree / Patricia)",
+      "section": "Tries & Advanced Trees"
+    },
+    {
+      "id": "range-query-disjoint-structures",
+      "title": "Range Query & Disjoint Structures",
+      "section": "Tries & Advanced Trees"
+    },
+    {
+      "id": "segment-tree-range-queries-updates",
+      "title": "Segment Tree (Range Queries & Updates)",
+      "section": "Tries & Advanced Trees"
+    },
+    {
+      "id": "lazy-propagation-in-segment-trees",
+      "title": "Lazy Propagation in Segment Trees",
+      "section": "Tries & Advanced Trees"
+    },
+    {
+      "id": "fenwick-tree-binary-indexed-tree-bit",
+      "title": "Fenwick Tree (Binary Indexed Tree / BIT)",
+      "section": "Tries & Advanced Trees"
+    },
+    {
+      "id": "disjoint-set-union-dsu-union-find",
+      "title": "Disjoint Set Union (DSU / Union-Find)",
+      "section": "Tries & Advanced Trees"
+    },
+    {
+      "id": "searching-binary-search",
+      "title": "Searching & Binary Search",
+      "section": "Fundamental Algorithms"
+    },
+    {
+      "id": "discrete-searching",
+      "title": "Discrete Searching",
+      "section": "Searching & Binary Search"
+    },
+    {
+      "id": "linear-search-o-n",
+      "title": "Linear Search — O(n)",
+      "section": "Searching & Binary Search"
+    },
+    {
+      "id": "binary-search-o-log-n",
+      "title": "Binary Search — O(log n)",
+      "section": "Searching & Binary Search"
+    },
+    {
+      "id": "binary-search-on-sorted-arrays",
+      "title": "Binary Search on Sorted Arrays",
+      "section": "Searching & Binary Search"
+    },
+    {
+      "id": "lower-bound-upper-bound-bisect",
+      "title": "Lower Bound & Upper Bound (Bisect)",
+      "section": "Searching & Binary Search"
+    },
+    {
+      "id": "advanced-binary-search-patterns",
+      "title": "Advanced Binary Search Patterns",
+      "section": "Searching & Binary Search"
+    },
+    {
+      "id": "binary-search-on-answer-space",
+      "title": "Binary Search on Answer Space",
+      "section": "Searching & Binary Search"
+    },
+    {
+      "id": "search-in-rotated-sorted-array",
+      "title": "Search in Rotated Sorted Array",
+      "section": "Searching & Binary Search"
+    },
+    {
+      "id": "peak-index-mountain-arrays",
+      "title": "Peak Index & Mountain Arrays",
+      "section": "Searching & Binary Search"
+    },
+    {
+      "id": "ternary-search-unimodal-functions",
+      "title": "Ternary Search (Unimodal Functions)",
+      "section": "Searching & Binary Search"
+    },
+    {
+      "id": "sorting-algorithms",
+      "title": "Sorting Algorithms",
+      "section": "Fundamental Algorithms"
+    },
+    {
+      "id": "comparison-based-sorts",
+      "title": "Comparison-Based Sorts",
+      "section": "Sorting Algorithms"
+    },
+    {
+      "id": "quicksort-lomuto-hoare-partition",
+      "title": "QuickSort (Lomuto & Hoare Partition)",
+      "section": "Sorting Algorithms"
+    },
+    {
+      "id": "mergesort-stable-o-n-log-n",
+      "title": "MergeSort (Stable O(n log n))",
+      "section": "Sorting Algorithms"
+    },
+    {
+      "id": "heapsort-in-place-o-n-log-n",
+      "title": "HeapSort (In-place O(n log n))",
+      "section": "Sorting Algorithms"
+    },
+    {
+      "id": "insertion-selection-bubble-sort",
+      "title": "Insertion, Selection & Bubble Sort",
+      "section": "Sorting Algorithms"
+    },
+    {
+      "id": "linear-time-sorts-selection",
+      "title": "Linear-Time Sorts & Selection",
+      "section": "Sorting Algorithms"
+    },
+    {
+      "id": "counting-sort-non-comparison",
+      "title": "Counting Sort (Non-comparison)",
+      "section": "Sorting Algorithms"
+    },
+    {
+      "id": "radix-sort-digit-by-digit",
+      "title": "Radix Sort (Digit by Digit)",
+      "section": "Sorting Algorithms"
+    },
+    {
+      "id": "bucket-sort-uniform-distribution",
+      "title": "Bucket Sort (Uniform Distribution)",
+      "section": "Sorting Algorithms"
+    },
+    {
+      "id": "quickselect-o-n-median-order-statistic",
+      "title": "Quickselect (O(n) Median / Order Statistic)",
+      "section": "Sorting Algorithms"
+    },
+    {
+      "id": "recursion-backtracking",
+      "title": "Recursion & Backtracking",
+      "section": "Fundamental Algorithms"
+    },
+    {
+      "id": "recursion-primitives",
+      "title": "Recursion Primitives",
+      "section": "Recursion & Backtracking"
+    },
+    {
+      "id": "call-stack-base-cases",
+      "title": "Call Stack & Base Cases",
+      "section": "Recursion & Backtracking"
+    },
+    {
+      "id": "recurrence-relations-recursion-trees",
+      "title": "Recurrence Relations & Recursion Trees",
+      "section": "Recursion & Backtracking"
+    },
+    {
+      "id": "tail-call-optimization",
+      "title": "Tail Call Optimization",
+      "section": "Recursion & Backtracking"
+    },
+    {
+      "id": "stack-overflow-prevention",
+      "title": "Stack Overflow Prevention",
+      "section": "Recursion & Backtracking"
+    },
+    {
+      "id": "backtracking-strategies",
+      "title": "Backtracking Strategies",
+      "section": "Recursion & Backtracking"
+    },
+    {
+      "id": "generate-subsets-power-set",
+      "title": "Generate Subsets & Power Set",
+      "section": "Recursion & Backtracking"
+    },
+    {
+      "id": "permutations-combinations",
+      "title": "Permutations & Combinations",
+      "section": "Recursion & Backtracking"
+    },
+    {
+      "id": "n-queens-sudoku-solver",
+      "title": "N-Queens & Sudoku Solver",
+      "section": "Recursion & Backtracking"
+    },
+    {
+      "id": "pruning-branch-and-bound",
+      "title": "Pruning & Branch-and-Bound",
+      "section": "Recursion & Backtracking"
+    },
+    {
+      "id": "graph-representations-traversals",
+      "title": "Graph Representations & Traversals",
+      "section": "Graph Data Structures & Representations"
+    },
+    {
+      "id": "graph-representations",
+      "title": "Graph Representations",
+      "section": "Graph Representations & Traversals"
+    },
+    {
+      "id": "adjacency-matrix-vs-adjacency-list",
+      "title": "Adjacency Matrix vs Adjacency List",
+      "section": "Graph Representations & Traversals"
+    },
+    {
+      "id": "edge-list-representation",
+      "title": "Edge List Representation",
+      "section": "Graph Representations & Traversals"
+    },
+    {
+      "id": "directed-vs-undirected-graphs",
+      "title": "Directed vs Undirected Graphs",
+      "section": "Graph Representations & Traversals"
+    },
+    {
+      "id": "weighted-cyclic-bipartite-graphs",
+      "title": "Weighted, Cyclic & Bipartite Graphs",
+      "section": "Graph Representations & Traversals"
+    },
+    {
+      "id": "core-graph-traversals",
+      "title": "Core Graph Traversals",
+      "section": "Graph Representations & Traversals"
+    },
+    {
+      "id": "breadth-first-search-bfs-o-v-e",
+      "title": "Breadth-First Search (BFS) O(V + E)",
+      "section": "Graph Representations & Traversals"
+    },
+    {
+      "id": "depth-first-search-dfs-o-v-e",
+      "title": "Depth-First Search (DFS) O(V + E)",
+      "section": "Graph Representations & Traversals"
+    },
+    {
+      "id": "connected-components-flood-fill",
+      "title": "Connected Components & Flood Fill",
+      "section": "Graph Representations & Traversals"
+    },
+    {
+      "id": "cycle-detection-directed-undirected",
+      "title": "Cycle Detection (Directed & Undirected)",
+      "section": "Graph Representations & Traversals"
+    },
+    {
+      "id": "topological-sort-connectivity",
+      "title": "Topological Sort & Connectivity",
+      "section": "Graph Data Structures & Representations"
+    },
+    {
+      "id": "topological-sorting",
+      "title": "Topological Sorting",
+      "section": "Topological Sort & Connectivity"
+    },
+    {
+      "id": "directed-acyclic-graph-dag-properties",
+      "title": "Directed Acyclic Graph (DAG) Properties",
+      "section": "Topological Sort & Connectivity"
+    },
+    {
+      "id": "kahn-s-algorithm-in-degree-queue",
+      "title": "Kahn's Algorithm (In-degree Queue)",
+      "section": "Topological Sort & Connectivity"
+    },
+    {
+      "id": "dfs-based-topological-sort",
+      "title": "DFS-Based Topological Sort",
+      "section": "Topological Sort & Connectivity"
+    },
+    {
+      "id": "course-schedule-task-dependency-resolution",
+      "title": "Course Schedule / Task Dependency Resolution",
+      "section": "Topological Sort & Connectivity"
+    },
+    {
+      "id": "strong-connectivity-cuts",
+      "title": "Strong Connectivity & Cuts",
+      "section": "Topological Sort & Connectivity"
+    },
+    {
+      "id": "kosaraju-s-algorithm-for-scc",
+      "title": "Kosaraju's Algorithm for SCC",
+      "section": "Topological Sort & Connectivity"
+    },
+    {
+      "id": "tarjan-s-strongly-connected-components",
+      "title": "Tarjan's Strongly Connected Components",
+      "section": "Topological Sort & Connectivity"
+    },
+    {
+      "id": "bridges-articulation-points-tarjan",
+      "title": "Bridges & Articulation Points (Tarjan)",
+      "section": "Topological Sort & Connectivity"
+    },
+    {
+      "id": "bipartite-graph-verification-2-coloring",
+      "title": "Bipartite Graph Verification (2-Coloring)",
+      "section": "Topological Sort & Connectivity"
+    },
+    {
+      "id": "shortest-path-spanning-trees",
+      "title": "Shortest Path & Spanning Trees",
+      "section": "Graph Data Structures & Representations"
+    },
+    {
+      "id": "shortest-path-algorithms",
+      "title": "Shortest Path Algorithms",
+      "section": "Shortest Path & Spanning Trees"
+    },
+    {
+      "id": "dijkstra-s-algorithm-priority-queue",
+      "title": "Dijkstra's Algorithm (Priority Queue)",
+      "section": "Shortest Path & Spanning Trees"
+    },
+    {
+      "id": "bellman-ford-algorithm-negative-weights",
+      "title": "Bellman-Ford Algorithm (Negative Weights)",
+      "section": "Shortest Path & Spanning Trees"
+    },
+    {
+      "id": "floyd-warshall-all-pairs-o-v",
+      "title": "Floyd-Warshall (All-Pairs O(V³))",
+      "section": "Shortest Path & Spanning Trees"
+    },
+    {
+      "id": "a-search-algorithm-heuristic",
+      "title": "A* Search Algorithm (Heuristic)",
+      "section": "Shortest Path & Spanning Trees"
+    },
+    {
+      "id": "minimum-spanning-trees",
+      "title": "Minimum Spanning Trees",
+      "section": "Shortest Path & Spanning Trees"
+    },
+    {
+      "id": "minimum-spanning-tree-mst-concept",
+      "title": "Minimum Spanning Tree (MST) Concept",
+      "section": "Shortest Path & Spanning Trees"
+    },
+    {
+      "id": "kruskal-s-algorithm-with-dsu",
+      "title": "Kruskal's Algorithm (with DSU)",
+      "section": "Shortest Path & Spanning Trees"
+    },
+    {
+      "id": "prim-s-algorithm-with-min-heap",
+      "title": "Prim's Algorithm (with Min-Heap)",
+      "section": "Shortest Path & Spanning Trees"
+    },
+    {
+      "id": "cut-property-cycle-property",
+      "title": "Cut Property & Cycle Property",
+      "section": "Shortest Path & Spanning Trees"
+    },
+    {
+      "id": "divide-conquer-greedy",
+      "title": "Divide & Conquer & Greedy",
+      "section": "Advanced Algorithmic Paradigms"
+    },
+    {
+      "id": "divide-conquer",
+      "title": "Divide & Conquer",
+      "section": "Divide & Conquer & Greedy"
+    },
+    {
+      "id": "master-theorem-for-recurrences",
+      "title": "Master Theorem for Recurrences",
+      "section": "Divide & Conquer & Greedy"
+    },
+    {
+      "id": "binary-exponentiation-o-log-n",
+      "title": "Binary Exponentiation O(log n)",
+      "section": "Divide & Conquer & Greedy"
+    },
+    {
+      "id": "strassen-s-matrix-multiplication",
+      "title": "Strassen's Matrix Multiplication",
+      "section": "Divide & Conquer & Greedy"
+    },
+    {
+      "id": "karatsuba-integer-multiplication",
+      "title": "Karatsuba Integer Multiplication",
+      "section": "Divide & Conquer & Greedy"
+    },
+    {
+      "id": "greedy-algorithms",
+      "title": "Greedy Algorithms",
+      "section": "Divide & Conquer & Greedy"
+    },
+    {
+      "id": "greedy-choice-property-optimal-substructure",
+      "title": "Greedy Choice Property & Optimal Substructure",
+      "section": "Divide & Conquer & Greedy"
+    },
+    {
+      "id": "activity-selection-interval-scheduling",
+      "title": "Activity Selection / Interval Scheduling",
+      "section": "Divide & Conquer & Greedy"
+    },
+    {
+      "id": "huffman-coding-data-compression",
+      "title": "Huffman Coding (Data Compression)",
+      "section": "Divide & Conquer & Greedy"
+    },
+    {
+      "id": "fractional-knapsack-problem",
+      "title": "Fractional Knapsack Problem",
+      "section": "Divide & Conquer & Greedy"
+    },
+    {
+      "id": "dynamic-programming-dp",
+      "title": "Dynamic Programming (DP)",
+      "section": "Advanced Algorithmic Paradigms"
+    },
+    {
+      "id": "dp-foundations",
+      "title": "DP Foundations",
+      "section": "Dynamic Programming (DP)"
+    },
+    {
+      "id": "overlapping-subproblems-optimal-substructure",
+      "title": "Overlapping Subproblems & Optimal Substructure",
+      "section": "Dynamic Programming (DP)"
+    },
+    {
+      "id": "memoization-top-down-approach",
+      "title": "Memoization (Top-Down Approach)",
+      "section": "Dynamic Programming (DP)"
+    },
+    {
+      "id": "tabulation-bottom-up-approach",
+      "title": "Tabulation (Bottom-Up Approach)",
+      "section": "Dynamic Programming (DP)"
+    },
+    {
+      "id": "space-optimization-rolling-arrays",
+      "title": "Space Optimization & Rolling Arrays",
+      "section": "Dynamic Programming (DP)"
+    },
+    {
+      "id": "core-dp-patterns",
+      "title": "Core DP Patterns",
+      "section": "Dynamic Programming (DP)"
+    },
+    {
+      "id": "0-1-knapsack-unbounded-knapsack",
+      "title": "0/1 Knapsack & Unbounded Knapsack",
+      "section": "Dynamic Programming (DP)"
+    },
+    {
+      "id": "longest-common-subsequence-lcs",
+      "title": "Longest Common Subsequence (LCS)",
+      "section": "Dynamic Programming (DP)"
+    },
+    {
+      "id": "longest-increasing-subsequence-lis",
+      "title": "Longest Increasing Subsequence (LIS)",
+      "section": "Dynamic Programming (DP)"
+    },
+    {
+      "id": "matrix-chain-multiplication-interval-dp",
+      "title": "Matrix Chain Multiplication & Interval DP",
+      "section": "Dynamic Programming (DP)"
+    },
+    {
+      "id": "digit-dp-bitmask-dp",
+      "title": "Digit DP & Bitmask DP",
+      "section": "Dynamic Programming (DP)"
+    },
+    {
+      "id": "bit-manipulation-advanced-topics",
+      "title": "Bit Manipulation & Advanced Topics",
+      "section": "Advanced Algorithmic Paradigms"
+    },
+    {
+      "id": "bitwise-primitives",
+      "title": "Bitwise Primitives",
+      "section": "Bit Manipulation & Advanced Topics"
+    },
+    {
+      "id": "bitwise-operators-and-or-xor-not",
+      "title": "Bitwise Operators: AND, OR, XOR, NOT",
+      "section": "Bit Manipulation & Advanced Topics"
+    },
+    {
+      "id": "left-and-right-bit-shifts",
+      "title": "Left and Right Bit Shifts (<<, >>)",
+      "section": "Bit Manipulation & Advanced Topics"
+    },
+    {
+      "id": "two-s-complement-sign-bit",
+      "title": "Two's Complement & Sign Bit",
+      "section": "Bit Manipulation & Advanced Topics"
+    },
+    {
+      "id": "check-set-clear-toggle-k-th-bit",
+      "title": "Check / Set / Clear / Toggle k-th Bit",
+      "section": "Bit Manipulation & Advanced Topics"
+    },
+    {
+      "id": "bit-manipulation-tricks",
+      "title": "Bit Manipulation & Tricks",
+      "section": "Bit Manipulation & Advanced Topics"
+    },
+    {
+      "id": "bitmasking-for-combinatorics-subsets",
+      "title": "Bitmasking for Combinatorics & Subsets",
+      "section": "Bit Manipulation & Advanced Topics"
+    },
+    {
+      "id": "brian-kernighan-s-algorithm-count-set-bits",
+      "title": "Brian Kernighan's Algorithm (Count Set Bits)",
+      "section": "Bit Manipulation & Advanced Topics"
+    },
+    {
+      "id": "meet-in-the-middle-technique",
+      "title": "Meet in the Middle Technique",
+      "section": "Bit Manipulation & Advanced Topics"
+    },
+    {
+      "id": "monotonic-queue-matrix-exponentiation",
+      "title": "Monotonic Queue & Matrix Exponentiation",
+      "section": "Bit Manipulation & Advanced Topics"
+    }
+  ]
+}

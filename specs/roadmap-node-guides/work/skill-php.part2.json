@@ -1,0 +1,1092 @@
+{
+  "xss-prevention": {
+    "description": "Cross-Site Scripting injects malicious JavaScript into rendered HTML pages when untrusted data is echoed without context-aware encoding. Always escape HTML output with htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') or auto-escaping template engines like Twig and Blade, and pair that with a strict Content-Security-Policy header.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP XSS Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "file-uploads": {
+    "description": "Handling multipart/form-data uploads via $_FILES requires checking $_FILES[...]['error'] === UPLOAD_ERR_OK, enforcing size caps alongside upload_max_filesize and post_max_size, and inspecting real MIME types with finfo rather than trusting browser headers. Generate random filenames, move files with move_uploaded_file(), and store them outside the web root.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Handling File Uploads",
+        "url": "https://www.php.net/manual/en/features.file-upload.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: POST Method Uploads",
+        "url": "https://www.php.net/manual/en/features.file-upload.post-method.php"
+      }
+    ]
+  },
+  "working-with-databases": {
+    "description": "PHP connects to relational engines like MySQL, PostgreSQL, and SQLite through PDO or vendor-specific drivers like MySQLi, as well as query builders and ORMs. Using parameterized queries, explicit UTF-8mb4 charsets, and exception error modes keeps data access secure, portable, and easy to diagnose.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: PDO",
+        "url": "https://www.php.net/manual/en/book.pdo.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: MySQLi",
+        "url": "https://www.php.net/manual/en/book.mysqli.php"
+      }
+    ]
+  },
+  "object-relational-mapping-orm": {
+    "description": "ORMs map database tables to PHP domain objects, automating SQL generation, relationship hydration, and change tracking. PHP's ecosystem spans both Active Record (Laravel's Eloquent) and Data Mapper (Doctrine ORM), where avoiding N+1 queries via eager loading is critical for production latency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Doctrine ORM Documentation",
+        "url": "https://www.doctrine-project.org/projects/doctrine-orm/en/3.8/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Documentation",
+        "url": "https://laravel.com/docs"
+      }
+    ]
+  },
+  "pdo": {
+    "description": "PHP Data Objects (PDO) provides a consistent object-oriented interface across MySQL, PostgreSQL, SQLite, and SQL Server drivers with native prepared statements and transaction support. Configure new PDO connections with ERRMODE_EXCEPTION, FETCH_ASSOC, and ATTR_EMULATE_PREPARES set to false for strict, safe query execution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: PDO",
+        "url": "https://www.php.net/manual/en/book.pdo.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: The PDO Class",
+        "url": "https://www.php.net/manual/en/class.pdo.php"
+      }
+    ]
+  },
+  "mysqli": {
+    "description": "MySQLi is PHP's dedicated MySQL and MariaDB extension offering both object-oriented and procedural APIs, prepared statements, stored procedures, and asynchronous mysqlnd queries. PHP 8.2's mysqli::execute_query() streamlines parameter binding into a single safe call while exposing MySQL-specific features unavailable in generic PDO.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: MySQLi",
+        "url": "https://www.php.net/manual/en/book.mysqli.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: The mysqli Class",
+        "url": "https://www.php.net/manual/en/class.mysqli.php"
+      }
+    ]
+  },
+  "database-transactions": {
+    "description": "Transactions group multiple SQL writes into an atomic unit using PDO::beginTransaction(), commit(), and rollBack() inside a try/catch block so partial failures leave data consistent. Keep transactions short to minimize row lock contention, and handle serialization or deadlock retries explicitly under high write concurrency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: The PDO Class",
+        "url": "https://www.php.net/manual/en/class.pdo.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: The mysqli Class",
+        "url": "https://www.php.net/manual/en/class.mysqli.php"
+      }
+    ]
+  },
+  "database-connectivity": {
+    "description": "Establishing reliable database connections in PHP involves constructing driver-specific DSN strings (including host, port, database, and charset), loading credentials from environment variables, and configuring connection timeouts and TLS certificates. Reuse a single connection instance per request via dependency injection rather than opening new handles per query.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: PDO",
+        "url": "https://www.php.net/manual/en/book.pdo.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: mysqli::query",
+        "url": "https://www.php.net/manual/en/mysqli.query.php"
+      }
+    ]
+  },
+  "connection-pooling": {
+    "description": "Because traditional PHP-FPM workers tear down state after each request, high-throughput apps avoid TCP and TLS handshake overhead using external connection poolers such as PgBouncer or ProxySQL rather than relying solely on PDO::ATTR_PERSISTENT. Persistent PHP connections bind one DB slot per worker and require careful transaction cleanup.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Features (Persistent Connections)",
+        "url": "https://www.php.net/manual/en/features.php"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Wiki: Number of Database Connections",
+        "url": "https://wiki.postgresql.org/wiki/Number_Of_Database_Connections"
+      }
+    ]
+  },
+  "auth-mechanisms": {
+    "description": "Authentication in PHP verifies user identity using server-side session cookies for browser apps or bearer tokens (OAuth 2.0, OpenID Connect, or short-lived JWTs) for stateless APIs. Combine password_verify() with rate limiting, account lockout protection, MFA, and session ID regeneration on every login event.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Sessions",
+        "url": "https://www.php.net/manual/en/book.session.php"
+      }
+    ]
+  },
+  "password-hashing": {
+    "description": "Never store plaintext, MD5, or SHA-256 passwords; use PHP's built-in password_hash() with PASSWORD_DEFAULT or PASSWORD_ARGON2ID, which automatically generates a cryptographically secure per-password salt. Verify logins with password_verify() and transparently upgrade older hashes whenever password_needs_rehash() returns true.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: password_hash",
+        "url": "https://www.php.net/manual/en/function.password-hash.php"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Password Storage Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "sanitization-techniques": {
+    "description": "Sanitization normalizes or strips unwanted characters from input, but it never replaces context-specific output escaping or parameterized SQL queries. Prefer strict validation (filter_var with FILTER_VALIDATE_*) on intake, prepared statements for SQL, and htmlspecialchars() or HTML Purifier when rendering user-authored markup.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: filter_var",
+        "url": "https://www.php.net/manual/en/function.filter-var.php"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Input Validation Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "basics-of-security": {
+    "description": "Securing a PHP application requires defense in depth: parameterized SQL, context-aware output encoding, CSRF tokens, secure session cookies, hardened php.ini defaults (display_errors=Off, expose_php=Off), and timely Composer dependency audits. Treat every external header, form field, file upload, and cookie as hostile.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "PHP: The Right Way",
+        "url": "https://phptherightway.com/"
+      }
+    ]
+  },
+  "oop-fundamentals": {
+    "description": "PHP's object-oriented model encapsulates state and behavior inside classes with typed properties, constructors, visibility modifiers, inheritance, interfaces, and traits. Structuring domain logic with clear object boundaries enables dependency injection, polymorphism, and isolated unit testing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Classes and Objects Basics",
+        "url": "https://www.php.net/manual/en/language.oop5.basic.php"
+      },
+      {
+        "kind": "docs",
+        "title": "PHP OOP Tutorial",
+        "url": "https://www.phptutorial.net/php-oop/"
+      }
+    ]
+  },
+  "performance-optimization": {
+    "description": "Optimizing PHP starts with measuring before guessing: enable OPcache and Composer's optimized classmap autoloader, eliminate N+1 database queries, add proper SQL indexes, and cache expensive computations in Redis. Profile hot paths with Xdebug or Blackfire rather than micro-optimizing syntax.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: OPcache",
+        "url": "https://www.php.net/manual/en/book.opcache.php"
+      },
+      {
+        "kind": "official",
+        "title": "PostgreSQL Performance Tips",
+        "url": "https://www.postgresql.org/docs/current/performance-tips.html"
+      }
+    ]
+  },
+  "database-migrations": {
+    "description": "Database migrations version-control schema changes—tables, indexes, foreign keys, and constraints—as ordered PHP or SQL scripts executed automatically during deployment. Tools like Doctrine Migrations, Phinx, and Laravel Migrations ensure every developer and environment runs an identical, auditable schema history.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Doctrine ORM Documentation",
+        "url": "https://www.doctrine-project.org/projects/doctrine-orm/en/3.8/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Documentation",
+        "url": "https://laravel.com/docs"
+      }
+    ]
+  },
+  "advanced-database-techniques": {
+    "description": "Scaling database-backed PHP services relies on composite indexing, EXPLAIN query-plan analysis, keyset pagination instead of deep OFFSET scans, read-replica routing, and proper transaction isolation. Batch bulk inserts and stream large result sets with unbuffered cursors to avoid exhausting worker memory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL Performance Tips",
+        "url": "https://www.postgresql.org/docs/current/performance-tips.html"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: PDO::prepare",
+        "url": "https://www.php.net/manual/en/pdo.prepare.php"
+      }
+    ]
+  },
+  "object-oriented-programming": {
+    "description": "Object-oriented programming in PHP models software around collaborating objects that hide internal state behind well-defined methods and interfaces. Modern PHP 8 enhances OOP with readonly classes, enums, constructor property promotion, and property hooks for concise, immutable value objects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Classes and Objects Basics",
+        "url": "https://www.php.net/manual/en/language.oop5.basic.php"
+      },
+      {
+        "kind": "docs",
+        "title": "PHP OOP Tutorial",
+        "url": "https://www.phptutorial.net/php-oop/"
+      }
+    ]
+  },
+  "polymorphism": {
+    "description": "Polymorphism allows PHP code to invoke the same method signature across different concrete classes that implement a shared interface or extend a common abstract parent. Relying on interfaces rather than concrete types decouples callers from implementations and makes swapping payment gateways or storage adapters seamless.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Object Interfaces",
+        "url": "https://www.php.net/manual/en/language.oop5.interfaces.php"
+      },
+      {
+        "kind": "docs",
+        "title": "PHP OOP Tutorial",
+        "url": "https://www.phptutorial.net/php-oop/"
+      }
+    ]
+  },
+  "abstract-classes": {
+    "description": "An abstract class cannot be instantiated directly and mixes shared concrete methods or properties with abstract method signatures that subclasses must implement. Use abstract classes for template-method patterns sharing common state, and prefer interfaces when unrelated classes only need to satisfy a behavioral contract.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Object Inheritance",
+        "url": "https://www.php.net/manual/en/language.oop5.inheritance.php"
+      },
+      {
+        "kind": "docs",
+        "title": "PHP OOP Tutorial",
+        "url": "https://www.phptutorial.net/php-oop/"
+      }
+    ]
+  },
+  "interfaces": {
+    "description": "Interfaces define public method (and since PHP 8.4, property) contracts that classes fulfill via implements, supporting multiple interface implementation unlike single class inheritance. Interfaces adhere to covariance on return types and contravariance on parameter types, powering PSR interoperability across the PHP ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Object Interfaces",
+        "url": "https://www.php.net/manual/en/language.oop5.interfaces.php"
+      }
+    ]
+  },
+  "more-oop-concepts": {
+    "description": "Beyond basic classes and inheritance, production PHP code leverages traits for horizontal reuse, namespaces for symbol organization, magic methods for serialization or proxying, and dependency injection for decoupled architecture. Understanding how these features interact with static analysis keeps large codebases maintainable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Traits",
+        "url": "https://www.php.net/manual/en/language.oop5.traits.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Namespaces",
+        "url": "https://www.php.net/manual/en/language.namespaces.php"
+      }
+    ]
+  },
+  "classes-and-objects": {
+    "description": "A class declares a blueprint of typed properties, constants, and methods, while new ClassName() allocates an object instance in memory referenced via an object handle. Assigning an object variable copies the handle rather than cloning the object, so use clone when you need an independent copy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Classes and Objects Basics",
+        "url": "https://www.php.net/manual/en/language.oop5.basic.php"
+      }
+    ]
+  },
+  "constructor-destructor": {
+    "description": "__construct() initializes an object upon instantiation and supports PHP 8 constructor property promotion (public readonly string $id) to eliminate boilerplate assignments. __destruct() runs when an object's reference count drops to zero or at script shutdown, though explicit close() calls are safer for deterministic resource cleanup.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PHP OOP Tutorial",
+        "url": "https://www.phptutorial.net/php-oop/"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Classes and Objects Basics",
+        "url": "https://www.php.net/manual/en/language.oop5.basic.php"
+      }
+    ]
+  },
+  "properties-and-methods": {
+    "description": "Class properties store instance state with explicit type declarations, optional readonly immutability, and PHP 8.4 get/set property hooks, while methods define operations receiving the current instance via $this. Avoid dynamic undeclared properties (deprecated in PHP 8.2) so object shapes remain predictable and memory-efficient.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Classes and Objects Basics",
+        "url": "https://www.php.net/manual/en/language.oop5.basic.php"
+      },
+      {
+        "kind": "docs",
+        "title": "PHP OOP Tutorial",
+        "url": "https://www.phptutorial.net/php-oop/"
+      }
+    ]
+  },
+  "access-specifiers": {
+    "description": "PHP controls encapsulation with public (accessible anywhere), protected (accessible within the declaring class and subclasses), and private (restricted to the declaring class only) visibility modifiers. PHP 8.4 adds asymmetric visibility (public private(set)), letting callers read a property directly while restricting writes to internal methods.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Object Inheritance",
+        "url": "https://www.php.net/manual/en/language.oop5.inheritance.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Constants",
+        "url": "https://www.php.net/manual/en/language.constants.php"
+      }
+    ]
+  },
+  "static-methods-and-properties": {
+    "description": "Static members belong to the class itself rather than any instance and are accessed with the scope resolution operator (::), using self:: for lexical binding or static:: for late static binding. Reserve static methods for pure helpers or named constructors, and avoid mutable static properties that create hidden global state across tests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Object Inheritance",
+        "url": "https://www.php.net/manual/en/language.oop5.inheritance.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Classes and Objects Basics",
+        "url": "https://www.php.net/manual/en/language.oop5.basic.php"
+      }
+    ]
+  },
+  "inheritance": {
+    "description": "PHP supports single class inheritance via extends, allowing a child class to reuse and override non-final parent methods while invoking parent::method() when extending behavior. Prefer shallow inheritance hierarchies and composition over deep subclass chains, and mark classes final when they are not designed for extension.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Object Inheritance",
+        "url": "https://www.php.net/manual/en/language.oop5.inheritance.php"
+      }
+    ]
+  },
+  "traits": {
+    "description": "Traits enable horizontal code reuse across unrelated classes using the use keyword inside a class body, sidestepping PHP's single-inheritance restriction. Method name collisions between traits are resolved explicitly with insteadof and as aliases, though overusing traits can obscure dependencies compared to composed services.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Traits",
+        "url": "https://www.php.net/manual/en/language.oop5.traits.php"
+      }
+    ]
+  },
+  "namespaces": {
+    "description": "Namespaces encapsulate classes, interfaces, traits, functions, and constants under backslash-separated hierarchies (e.g., App\\Billing\\Invoice) to prevent naming collisions across third-party libraries. Importing symbols with use statements and aligning namespace paths with directory layouts enables automatic PSR-4 class loading.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Namespaces",
+        "url": "https://www.php.net/manual/en/language.namespaces.php"
+      }
+    ]
+  },
+  "magic-methods": {
+    "description": "Magic methods prefixed with double underscores—such as __toString(), __invoke(), __get(), __set(), __call(), __clone(), and __serialize()—hook into PHP object lifecycle and operator events. Use them sparingly and document dynamic properties or calls with @property and @method PHPDocs so IDEs and PHPStan retain type safety.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHPStan: PHPDocs Basics",
+        "url": "https://phpstan.org/writing-php-code/phpdocs-basics"
+      },
+      {
+        "kind": "docs",
+        "title": "PHP OOP Tutorial",
+        "url": "https://www.phptutorial.net/php-oop/"
+      }
+    ]
+  },
+  "dependency-injection": {
+    "description": "Dependency injection supplies an object's collaborators through its constructor (or method arguments) rather than instantiating them internally with new or calling global singletons. Type-hinting injected dependencies against interfaces lets PSR-11 containers autowire production graphs while tests pass lightweight fakes or mocks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Symfony Documentation",
+        "url": "https://symfony.com/doc"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: PHP Standard Recommendation (PSR-11)",
+        "url": "https://en.wikipedia.org/wiki/PHP_Standard_Recommendation"
+      }
+    ]
+  },
+  "composer": {
+    "description": "Composer is PHP's standard dependency manager, reading version constraints from composer.json, pinning exact resolved commits in composer.lock, and generating a PSR-4 autoloader in vendor/autoload.php. Commit composer.lock for applications, run composer audit for known CVEs, and deploy with --no-dev --optimize-autoloader.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Composer Dependency Manager",
+        "url": "https://getcomposer.org/"
+      },
+      {
+        "kind": "official",
+        "title": "Packagist PSR Packages",
+        "url": "https://packagist.org/packages/psr/"
+      }
+    ]
+  },
+  "type-declarations": {
+    "description": "PHP supports native type declarations on parameters, return values, properties, and class constants, covering scalars, classes, nullable (?T), union (A|B), intersection (A&B), DNF, mixed, void, and never types. Adding declare(strict_types=1) per file enforces exact scalar types at call sites instead of silently coercing strings and integers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Types",
+        "url": "https://www.php.net/manual/en/language.types.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHPStan: PHPDocs Basics",
+        "url": "https://phpstan.org/writing-php-code/phpdocs-basics"
+      }
+    ]
+  },
+  "frameworks-tools": {
+    "description": "Production PHP projects rely on mature frameworks and ecosystem tooling—Composer for packages, Laravel or Symfony for web architecture, PHPUnit or Pest for tests, and PHPStan or Psalm for static analysis. Choosing standardized PSR-compliant components prevents lock-in and accelerates onboarding.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "Symfony Documentation",
+        "url": "https://symfony.com/doc"
+      }
+    ]
+  },
+  "laravel": {
+    "description": "Laravel is a full-stack PHP framework emphasizing developer ergonomics with Eloquent ORM, Blade templates, Artisan CLI, service container autowiring, queues, and first-party auth and billing packages. Its convention-over-configuration design lets teams ship web apps and APIs rapidly while remaining testable with built-in HTTP and database assertions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Homepage",
+        "url": "https://laravel.com/"
+      }
+    ]
+  },
+  "yii": {
+    "description": "Yii is a high-performance, component-based PHP framework featuring Active Record, Gii code generation, role-based access control, and built-in caching and REST scaffolding. Its modular extension architecture and strict MVC conventions make it a practical choice for data-heavy portals and CRUD-driven enterprise applications.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Definitive Guide to Yii 2.0",
+        "url": "https://www.yiiframework.com/doc/guide/2.0/en"
+      }
+    ]
+  },
+  "symfony": {
+    "description": "Symfony is a modular PHP framework and set of decoupled components—such as HttpFoundation, Console, Routing, Messenger, and DependencyInjection—used directly by Drupal, Laravel, and Composer. Its explicit configuration, compiled DI container, and predictable LTS release schedule suit long-lived enterprise backends.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Symfony Documentation",
+        "url": "https://symfony.com/doc"
+      },
+      {
+        "kind": "official",
+        "title": "Symfony Framework",
+        "url": "https://symfony.com/"
+      }
+    ]
+  },
+  "popular-frameworks": {
+    "description": "Laravel, Symfony, and Yii represent the major PHP web frameworks, trading off rapid convention-driven ergonomics (Laravel) against explicit modular architecture and LTS guarantees (Symfony) or lightweight component-based scaffolding (Yii). Evaluate ecosystem packages, team familiarity, and long-term maintenance cadence when picking one.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "Symfony Documentation",
+        "url": "https://symfony.com/doc"
+      }
+    ]
+  },
+  "php-fig": {
+    "description": "The PHP Framework Interop Group (PHP-FIG) brings framework maintainers and community representatives together to publish PHP Standards Recommendations (PSRs). By standardizing autoloading, logging, HTTP messages, caching, and containers, PHP-FIG lets libraries interoperate across Laravel, Symfony, and custom applications.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP-FIG PSR Standards",
+        "url": "https://www.php-fig.org/psr/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: PHP Standard Recommendation",
+        "url": "https://en.wikipedia.org/wiki/PHP_Standard_Recommendation"
+      }
+    ]
+  },
+  "packagist": {
+    "description": "Packagist is the primary public package repository for Composer, indexing open-source PHP libraries from Git repositories along with semantic version metadata and download statistics. When evaluating a Packagist package, inspect PHP 8 compatibility, maintenance activity, license terms, and transitive dependency footprint.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Packagist PSR Packages",
+        "url": "https://packagist.org/packages/psr/"
+      },
+      {
+        "kind": "official",
+        "title": "Composer Dependency Manager",
+        "url": "https://getcomposer.org/"
+      }
+    ]
+  },
+  "autoloading": {
+    "description": "Autoloading registers a callback via spl_autoload_register() so PHP loads class files on demand when a symbol is first referenced instead of manually requiring hundreds of files. Composer's PSR-4 autoloader maps namespace prefixes to directories, and running composer dump-autoload --classmap-authoritative eliminates filesystem stat calls in production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Composer Dependency Manager",
+        "url": "https://getcomposer.org/"
+      },
+      {
+        "kind": "official",
+        "title": "PHP-FIG PSR Standards",
+        "url": "https://www.php-fig.org/psr/"
+      }
+    ]
+  },
+  "package-management": {
+    "description": "Effective PHP package management combines Composer semantic version constraints (^ for non-breaking minor updates), locked installs (composer install) in CI and production, and separate require-dev entries for test and static-analysis tools. Regularly run composer outdated and composer audit to patch security advisories promptly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Composer Dependency Manager",
+        "url": "https://getcomposer.org/"
+      },
+      {
+        "kind": "official",
+        "title": "Packagist PSR Packages",
+        "url": "https://packagist.org/packages/psr/"
+      }
+    ]
+  },
+  "psr-standards": {
+    "description": "Key accepted PSRs include PSR-4 (autoloading), PSR-3 (logger interface), PSR-7/PSR-15/PSR-17/PSR-18 (HTTP messages, middleware, factories, and clients), PSR-11 (DI container), PSR-12/PER (coding style), and PSR-20 (clock). Coding against PSR interfaces decouples your domain logic from vendor-specific concrete libraries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP-FIG PSR Standards",
+        "url": "https://www.php-fig.org/psr/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: PHP Standard Recommendation",
+        "url": "https://en.wikipedia.org/wiki/PHP_Standard_Recommendation"
+      }
+    ]
+  },
+  "external-integrations": {
+    "description": "Integrating PHP services with third-party REST APIs, webhooks, and payment gateways requires explicit connect and request timeouts, TLS certificate verification, exponential backoff retries on transient 5xx errors, and idempotency keys. Prefer PSR-18 HTTP clients like Guzzle or Symfony HttpClient over bare file_get_contents() calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Guzzle Documentation",
+        "url": "https://docs.guzzlephp.org/"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: cURL",
+        "url": "https://www.php.net/manual/en/book.curl.php"
+      }
+    ]
+  },
+  "curl": {
+    "description": "PHP's cURL extension wraps libcurl for outbound HTTP, HTTPS, and FTP transfers with fine-grained control over headers, timeouts, client certificates, and concurrent requests via curl_multi_*. Always set CURLOPT_RETURNTRANSFER, CURLOPT_TIMEOUT, and keep CURLOPT_SSL_VERIFYPEER enabled in production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: cURL",
+        "url": "https://www.php.net/manual/en/book.curl.php"
+      }
+    ]
+  },
+  "guzzle": {
+    "description": "Guzzle is PHP's most widely adopted PSR-7 and PSR-18 HTTP client, offering immutable clients, composable middleware stacks, streaming bodies, promise-based concurrent requests, and built-in MockHandler support for unit tests. Always configure timeout and connect_timeout options on every client instance to prevent hung PHP-FPM workers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Guzzle Documentation",
+        "url": "https://docs.guzzlephp.org/"
+      },
+      {
+        "kind": "official",
+        "title": "Guzzle Quickstart",
+        "url": "https://docs.guzzlephp.org/en/stable/quickstart.html"
+      }
+    ]
+  },
+  "advanced-php-topics": {
+    "description": "Operating PHP at scale demands fluency with Zend Engine memory management, OPcache preloading, PHP-FPM process pools, asynchronous CLI workers, profiling, and OS-level process control. Mastering these internals lets you diagnose latency spikes, memory leaks in long-running workers, and concurrency bottlenecks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: OPcache",
+        "url": "https://www.php.net/manual/en/book.opcache.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Garbage Collection",
+        "url": "https://www.php.net/manual/en/features.gc.php"
+      }
+    ]
+  },
+  "profiling-techniques": {
+    "description": "Profiling pinpoints exact CPU time, wall-clock I/O waits, and peak memory allocations across function call graphs instead of guessing bottlenecks. Use Xdebug's profiler with Cachegrind or QCacheGrind locally, and low-overhead sampling profilers like Excimer or Blackfire in staging and production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Xdebug Documentation",
+        "url": "https://xdebug.org/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Xdebug Profiler & Debugger",
+        "url": "https://xdebug.org/"
+      }
+    ]
+  },
+  "executing-system-commands": {
+    "description": "PHP invokes external binaries via exec(), system(), passthru(), shell_exec(), or proc_open() (with bypass_shell or argument arrays to skip /bin/sh completely). Whenever dynamic values reach a shell command, wrap arguments with escapeshellarg()—or better yet pass an argument array to proc_open() or Symfony Process—to block command injection.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: exec",
+        "url": "https://www.php.net/manual/en/function.exec.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Program Execution Functions",
+        "url": "https://www.php.net/manual/en/ref.exec.php"
+      }
+    ]
+  },
+  "caching-strategies": {
+    "description": "Layered caching accelerates PHP workloads across bytecode (OPcache), application data (APCu for local shared memory, Redis or Memcached for distributed cache-aside via PSR-6/PSR-16), and HTTP responses (ETag, Cache-Control, Varnish/CDN). Pair TTL expiration with explicit invalidation keys and stampede protection to avoid stale reads and thundering herds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS Caching Overview",
+        "url": "https://aws.amazon.com/caching/"
+      }
+    ]
+  },
+  "process-control": {
+    "description": "The Unix-only PCNTL extension enables PHP CLI scripts to fork child workers (pcntl_fork), reap children (pcntl_waitpid), replace process images (pcntl_exec), and install graceful shutdown signal handlers (pcntl_signal with pcntl_async_signals). Never use PCNTL inside web SAPI requests; reserve it for daemons and queue workers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: PCNTL",
+        "url": "https://www.php.net/manual/en/book.pcntl.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: pcntl_exec",
+        "url": "https://www.php.net/manual/en/function.pcntl-exec.php"
+      }
+    ]
+  },
+  "memory-management": {
+    "description": "PHP manages memory through copy-on-write zvals, reference counting, and a cycle-collecting garbage collector that reclaims circular object graphs within the configured memory_limit. Stream large datasets with generators (yield) instead of loading entire result sets into arrays, and monitor memory_get_peak_usage() in long-lived CLI workers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Garbage Collection",
+        "url": "https://www.php.net/manual/en/features.gc.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: List of php.ini Directives",
+        "url": "https://www.php.net/manual/en/ini.list.php"
+      }
+    ]
+  },
+  "environment-variables": {
+    "description": "Externalizing secrets and per-environment config—database DSNs, API keys, debug flags—into environment variables follows Twelve-Factor principles and keeps credentials out of Git. Read them via $_ENV or getenv(), use vlucas/phpdotenv only for local development, and ensure php.ini variables_order includes E when relying on $_ENV.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Twelve-Factor App: Config",
+        "url": "https://12factor.net/config"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: List of php.ini Directives",
+        "url": "https://www.php.net/manual/en/ini.list.php"
+      }
+    ]
+  },
+  "phpunit": {
+    "description": "PHPUnit is the standard xUnit testing framework for PHP, providing test cases, rich assertions, data providers, test doubles (stubs and mocks), and code coverage integration via Xdebug or PCOV. Organize tests in phpunit.xml with strict warning and deprecation reporting so regressions fail CI immediately.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHPUnit",
+        "url": "https://phpunit.de/"
+      },
+      {
+        "kind": "official",
+        "title": "PHPUnit Documentation",
+        "url": "https://phpunit.de/documentation.html"
+      }
+    ]
+  },
+  "pest": {
+    "description": "Pest is a modern PHP testing framework built on PHPUnit that replaces boilerplate test classes with concise test()/it() closures, fluent expect() assertions, datasets, parallel runs, and architecture testing. Because it remains 100% compatible with existing PHPUnit suites, teams can adopt it incrementally.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pest PHP Testing Framework",
+        "url": "https://pestphp.com/"
+      },
+      {
+        "kind": "official",
+        "title": "Pest Installation & Docs",
+        "url": "https://pestphp.com/docs/installation"
+      }
+    ]
+  },
+  "phpcodesniffer": {
+    "description": "PHP_CodeSniffer tokenizes PHP files via phpcs to flag coding standard violations (such as PSR-12 or custom XML rulesets) and ships with phpcbf to automatically fix eligible formatting issues. Integrating phpcs into pre-commit hooks and CI pipelines keeps style consistent across large contributor teams.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP_CodeSniffer on GitHub",
+        "url": "https://github.com/squizlabs/php_codesniffer"
+      }
+    ]
+  },
+  "php-cs-fixer": {
+    "description": "PHP CS Fixer automatically reformats PHP codebases to conform to PER Coding Style, PSR-12, Symfony, or custom rule sets defined in .php-cs-fixer.dist.php. It also offers migration rulesets that modernize legacy syntax—such as short array syntax and strict comparisons—safely across repositories.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP-CS-Fixer on GitHub",
+        "url": "https://github.com/php-cs-fixer/php-cs-fixer"
+      }
+    ]
+  },
+  "psalm": {
+    "description": "Psalm is a static analysis tool for PHP that performs deep type inference, strict mixed-type tracking, property initialization checks, and security taint analysis to trace untrusted user input into SQL or HTML sinks. It also supports automated code fixes via Psalter and IDE language-server integration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Psalm Documentation",
+        "url": "https://psalm.dev/docs/"
+      }
+    ]
+  },
+  "phan": {
+    "description": "Phan is a static analyzer for PHP powered by the php-ast extension that prioritizes minimizing false positives while catching type mismatches, unreachable code, invalid method calls, and undeclared symbols. Its configurable plugin ecosystem lets teams add custom architectural and security checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Phan Static Analyzer",
+        "url": "https://phan.github.io/"
+      },
+      {
+        "kind": "official",
+        "title": "Phan on GitHub",
+        "url": "https://github.com/phan/phan"
+      }
+    ]
+  },
+  "xdebug": {
+    "description": "Xdebug is a Zend extension delivering IDE step debugging (via DBGp), profiling, function traces, enhanced var_dump() output, and PHPUnit code coverage. Configure xdebug.mode=debug with trigger-based activation in development, and never leave Xdebug enabled on production PHP-FPM servers due to its runtime overhead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Xdebug",
+        "url": "https://xdebug.org/"
+      },
+      {
+        "kind": "official",
+        "title": "Xdebug Documentation",
+        "url": "https://xdebug.org/docs/"
+      }
+    ]
+  },
+  "zend-debugger": {
+    "description": "Zend Debugger is an alternative PHP debugging extension historically paired with Zend Studio and Zend Server for remote step debugging, variable inspection, and code profiling. Modern PHP teams predominantly standardize on Xdebug 3 because of its open-source maintenance and broad IDE support across PhpStorm and VS Code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Xdebug Documentation",
+        "url": "https://xdebug.org/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual Preface (Debugging)",
+        "url": "https://www.php.net/manual/en/index.php"
+      }
+    ]
+  },
+  "visit-the-following-relevant-tracks-to-learn-more": {
+    "description": "After building solid fluency in PHP language mechanics, frameworks, and testing, expanding into complementary engineering tracks deepens production readiness. Exploring backend architecture, DevOps automation, and distributed system design prepares you to ship resilient, high-traffic PHP platforms.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DevOps Roadmap",
+        "url": "https://roadmap.sh/devops"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://aws.amazon.com/architecture/well-architected/"
+      }
+    ]
+  },
+  "php-fpm": {
+    "description": "PHP-FPM (FastCGI Process Manager) runs pools of persistent PHP worker processes behind Nginx or Apache, supporting adaptive process spawning (dynamic, static, or ondemand), slowlog diagnostics, and graceful zero-downtime reloads. Size pm.max_children based on available RAM divided by average worker memory to avoid OOM kills.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: FastCGI Process Manager",
+        "url": "https://www.php.net/manual/en/book.fpm.php"
+      },
+      {
+        "kind": "official",
+        "title": "Nginx Reverse Proxy Module",
+        "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+      }
+    ]
+  },
+  "visit-devops-beginner-roadmap": {
+    "description": "DevOps skills complement PHP development by automating container builds, zero-downtime PHP-FPM deployments, TLS termination, CI test pipelines, and centralized logging. Learning Linux administration, Docker, Nginx, and CI/CD lets you own PHP services reliably from commit to production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DevOps Roadmap",
+        "url": "https://roadmap.sh/devops"
+      },
+      {
+        "kind": "docs",
+        "title": "The Twelve-Factor App: Config",
+        "url": "https://12factor.net/config"
+      }
+    ]
+  },
+  "backend": {
+    "description": "Backend engineering with PHP encompasses REST and GraphQL API design, relational schema modeling, background job queues, caching layers, and observability. Pairing PHP frameworks with message brokers and proper HTTP semantics lets services scale cleanly beyond single-server web apps.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Client-Server Overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://aws.amazon.com/architecture/well-architected/"
+      }
+    ]
+  },
+  "system-design": {
+    "description": "System design translates PHP application code into horizontally scalable architectures using stateless web tiers, load balancers, shared Redis session and cache clusters, database read replicas, and asynchronous worker pools. Planning for backpressure, rate limiting, and fault isolation keeps services available under traffic spikes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://aws.amazon.com/architecture/well-architected/"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS Caching Overview",
+        "url": "https://aws.amazon.com/caching/"
+      }
+    ]
+  },
+  "configuration-tuning": {
+    "description": "Tuning a production PHP runtime balances php.ini limits (memory_limit, max_execution_time, realpath_cache_size), OPcache memory and interned strings buffers, and PHP-FPM pool sizing against host CPU and RAM. Validate every tuning change with realistic load tests and status metrics rather than copying generic defaults.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: OPcache",
+        "url": "https://www.php.net/manual/en/book.opcache.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: FastCGI Process Manager",
+        "url": "https://www.php.net/manual/en/book.fpm.php"
+      }
+    ]
+  },
+  "configuration-files": {
+    "description": "PHP reads its runtime settings from php.ini (often separate for CLI and FPM SAPIs), supplemental conf.d/*.ini drop-ins, and per-directory .user.ini files under FastCGI. Run php --ini or inspect phpinfo() in non-production environments to verify which configuration files and overrides are actually loaded.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Core php.ini Directives",
+        "url": "https://www.php.net/manual/en/ini.core.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: List of php.ini Directives",
+        "url": "https://www.php.net/manual/en/ini.list.php"
+      }
+    ]
+  },
+  "opcode-caching": {
+    "description": "OPcache compiles PHP scripts into Zend opcodes once and stores them in shared memory, eliminating repeated disk reads, lexing, and parsing on every HTTP request. In production, set opcache.validate_timestamps=0 (reloading PHP-FPM on deploy) and size opcache.memory_consumption and opcache.max_accelerated_files to prevent cache evictions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: OPcache",
+        "url": "https://www.php.net/manual/en/book.opcache.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: OPcache Functions",
+        "url": "https://www.php.net/manual/en/ref.opcache.php"
+      }
+    ]
+  },
+  "system-interactions": {
+    "description": "PHP CLI scripts and services interact with the host operating system via filesystem APIs, POSIX signals, environment variables, standard I/O streams (php://stdin, php://stdout, php://stderr), and subprocess execution. Always validate paths, enforce timeouts, and drop unnecessary OS privileges when automating system tasks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Program Execution Functions",
+        "url": "https://www.php.net/manual/en/ref.exec.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: PCNTL",
+        "url": "https://www.php.net/manual/en/book.pcntl.php"
+      }
+    ]
+  },
+  "nginx": {
+    "description": "Nginx is an event-driven web server and reverse proxy that serves static assets directly at high concurrency while forwarding PHP requests to PHP-FPM via fastcgi_pass. Always route through a single front controller (try_files $uri /index.php?$query_string) and restrict PHP execution to intended paths to block arbitrary uploaded script execution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Nginx Beginner's Guide",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "official",
+        "title": "Nginx Reverse Proxy Module",
+        "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+      }
+    ]
+  },
+  "web-servers": {
+    "description": "Web servers terminate TLS, compress static assets, enforce request body and header limits, and forward dynamic PHP routes to PHP-FPM workers over Unix sockets or TCP. Choosing Nginx or Apache event MPM with PHP-FPM decouples slow HTTP clients from precious PHP worker processes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: What is a Web Server?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server"
+      },
+      {
+        "kind": "official",
+        "title": "Nginx Beginner's Guide",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      }
+    ]
+  },
+  "devops": {
+    "description": "DevOps practices for PHP teams standardize reproducible Docker images, automated PHPUnit and PHPStan CI gates, zero-downtime symlink or container rollouts, and structured JSON logging with health checks. Treating infrastructure and php.ini configuration as versioned code eliminates environment drift.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DevOps Roadmap",
+        "url": "https://roadmap.sh/devops"
+      },
+      {
+        "kind": "docs",
+        "title": "The Twelve-Factor App: Config",
+        "url": "https://12factor.net/config"
+      }
+    ]
+  },
+  "debugging-tools": {
+    "description": "Effective PHP debugging combines Xdebug step debugging for interactive breakpoints, framework debug bars or Symfony VarDumper for request inspection, and structured Monolog logs for production diagnostics. Pair local step debuggers with reproducible failing PHPUnit tests to lock in fixes permanently.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Xdebug",
+        "url": "https://xdebug.org/"
+      },
+      {
+        "kind": "official",
+        "title": "Xdebug Documentation",
+        "url": "https://xdebug.org/docs/"
+      }
+    ]
+  },
+  "apache": {
+    "description": "Apache HTTP Server 2.4 hosts PHP applications via virtual hosts, flexible URL rewriting (.htaccess or server-level RewriteRule), and mod_proxy_fcgi connected to PHP-FPM. Moving rewrite rules out of per-directory .htaccess files into VirtualHost blocks eliminates per-request directory scans and improves throughput.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache HTTP Server 2.4 Documentation",
+        "url": "https://httpd.apache.org/docs/2.4/"
+      },
+      {
+        "kind": "official",
+        "title": "Apache Virtual Host Documentation",
+        "url": "https://httpd.apache.org/docs/2.4/vhosts/"
+      }
+    ]
+  }
+}

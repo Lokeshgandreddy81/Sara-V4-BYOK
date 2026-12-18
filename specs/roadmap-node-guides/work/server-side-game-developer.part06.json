@@ -1,0 +1,524 @@
+{
+  "relational-databases": {
+    "description": "Relational databases store player accounts, inventories, purchases, and currencies in normalized tables with constraints and joins. They guarantee transactions and referential integrity, which matters for anything a player owns, though horizontal scaling requires sharding or careful schema design.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL — Documentation",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Relational database",
+        "url": "https://en.wikipedia.org/wiki/Relational_database"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — PostgreSQL",
+        "url": "https://en.wikipedia.org/wiki/PostgreSQL"
+      }
+    ]
+  },
+  "postgresql-player-accounts-currency-ledgers": {
+    "description": "PostgreSQL stores authoritative player accounts and currency balances, with row-level locking and serializable isolation preventing double-spends. Check constraints, foreign keys, and advisory locks make it a common backbone for economies and inventories.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL — Transactions Tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+      },
+      {
+        "kind": "official",
+        "title": "PostgreSQL — Transaction Isolation",
+        "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — PostgreSQL",
+        "url": "https://en.wikipedia.org/wiki/PostgreSQL"
+      }
+    ]
+  },
+  "acid-transactions-for-virtual-currency-items": {
+    "description": "ACID transactions group currency debits, item grants, and ledger entries so either all changes commit or none do. Wrapping trades and purchases in one transaction with row locks on balance rows prevents duplication and negative balances under concurrent requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL — Transaction Isolation",
+        "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+      },
+      { "kind": "docs", "title": "Wikipedia — ACID", "url": "https://en.wikipedia.org/wiki/ACID" },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Database transaction",
+        "url": "https://en.wikipedia.org/wiki/Database_transaction"
+      }
+    ]
+  },
+  "read-replicas-connection-pooling-pgbouncer": {
+    "description": "Read replicas serve leaderboards, profiles, and analytics without loading the primary, while PgBouncer pools many client connections onto few PostgreSQL backends. Replicas lag the primary, so reads that must reflect a just-completed purchase should go to the primary.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PgBouncer — Configuration",
+        "url": "https://www.pgbouncer.org/config.html"
+      },
+      {
+        "kind": "official",
+        "title": "PgBouncer — Features",
+        "url": "https://www.pgbouncer.org/features.html"
+      },
+      {
+        "kind": "official",
+        "title": "PostgreSQL — Warm Standby (replication)",
+        "url": "https://www.postgresql.org/docs/current/warm-standby.html"
+      }
+    ]
+  },
+  "nosql-blob-storage": {
+    "description": "NoSQL databases trade strict relational joins for flexible documents or key-value lookups at scale, while blob stores hold files such as replays and assets. They fit high-volume profiles and telemetry, but application code must enforce invariants relational constraints would give free.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — NoSQL",
+        "url": "https://en.wikipedia.org/wiki/NoSQL"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Object storage",
+        "url": "https://en.wikipedia.org/wiki/Object_storage"
+      }
+    ]
+  },
+  "dynamodb-mongodb-player-profiles-loadouts": {
+    "description": "DynamoDB and MongoDB store player profiles and loadouts as documents keyed by player id, with DynamoDB offering predictable partition throughput and MongoDB richer queries. Both need deliberate access-pattern design to avoid hot partitions or unbounded document growth.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS — Amazon DynamoDB Introduction",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "MongoDB Manual — Documents",
+        "url": "https://www.mongodb.com/docs/manual/core/document/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Amazon DynamoDB",
+        "url": "https://en.wikipedia.org/wiki/Amazon_DynamoDB"
+      }
+    ]
+  },
+  "blob-storage-for-match-replays-aws-s3-minio": {
+    "description": "Match replays and screenshots are large, write-once files, so they go to object storage such as S3 or MinIO rather than a database. Servers upload with a content key, then clients fetch a time-limited signed URL, keeping binary data out of request paths.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Amazon S3 — User Guide",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "MinIO — Documentation",
+        "url": "https://min.io/docs/minio/linux/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Object storage",
+        "url": "https://en.wikipedia.org/wiki/Object_storage"
+      }
+    ]
+  },
+  "time-series-db-for-telemetry-clickhouse-timescaledb": {
+    "description": "Metrics, telemetry, and economy events arrive at high volume with timestamps, and columnar or time-series databases such as ClickHouse and TimescaleDB compress and downsample them efficiently. They suit aggregate queries over time windows rather than transactional lookups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ClickHouse — Introduction",
+        "url": "https://clickhouse.com/docs/en/intro"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub — TimescaleDB",
+        "url": "https://github.com/timescale/timescaledb"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Time series database",
+        "url": "https://en.wikipedia.org/wiki/Time_series_database"
+      }
+    ]
+  },
+  "containerization-orchestration": {
+    "description": "Containers package a game server with its runtime so it runs identically on a laptop and in a cluster, and orchestrators schedule, scale, and replace them. This section covers Docker builds, image size, networking modes, port allocation, and Agones on Kubernetes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker — Get Started",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Containerization (computing)",
+        "url": "https://en.wikipedia.org/wiki/Containerization_(computing)"
+      }
+    ]
+  },
+  "docker-linux-containers": {
+    "description": "Docker images bundle an application and its libraries into layers that run as isolated processes sharing the host kernel. For game servers a container needs only the runtime and server binary, and CPU and memory limits stop one match from starving others on the node.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker — Get Started",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Docker (software)",
+        "url": "https://en.wikipedia.org/wiki/Docker_(software)"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — OS-level virtualization",
+        "url": "https://en.wikipedia.org/wiki/OS-level_virtualization"
+      }
+    ]
+  },
+  "headless-linux-game-server-docker-builds": {
+    "description": "A headless server image usually uses a multi-stage build: compile the server with full toolchains, then copy only the binary and runtime libraries into a slim base. The entrypoint reads port and match settings from environment variables and handles signals for graceful shutdown.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unity Manual — Dedicated Server",
+        "url": "https://docs.unity3d.com/Manual/dedicated-server.html"
+      },
+      {
+        "kind": "official",
+        "title": "Docker — Multi-stage builds",
+        "url": "https://docs.docker.com/build/building/multi-stage/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker — Building best practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "minimizing-container-image-footprint": {
+    "description": "Small images pull and start faster, directly reducing the time to scale out a new match server. Multi-stage builds, slim or distroless base images, and stripped debug symbols cut hundreds of megabytes, but must keep the libraries the server dynamically loads.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub — Distroless",
+        "url": "https://github.com/GoogleContainerTools/distroless"
+      },
+      {
+        "kind": "official",
+        "title": "Docker — Multi-stage builds",
+        "url": "https://docs.docker.com/build/building/multi-stage/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker — Building best practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "host-networking-hostnetwork-true-in-k8s": {
+    "description": "Setting hostNetwork: true on a Kubernetes pod shares the node's network namespace, so the game server binds ports directly and avoids NAT overhead. It simplifies UDP traffic, but removes network isolation and requires the scheduler to place pods so ports do not collide.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes — Pods",
+        "url": "https://kubernetes.io/docs/concepts/workloads/pods/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — Best Practices",
+        "url": "https://agones.dev/site/docs/guides/best-practices/"
+      },
+      {
+        "kind": "official",
+        "title": "Kubernetes — Services, Load Balancing, and Networking",
+        "url": "https://kubernetes.io/docs/concepts/services-networking/"
+      }
+    ]
+  },
+  "udp-port-allocation-ranges-per-node": {
+    "description": "Each game server needs a UDP port, so nodes reserve a range such as 7000-8000 and the scheduler records which ports are in use. Without allocation tracking, two pods can claim the same port once host networking exposes them directly on the node.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes — Service",
+        "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — Best Practices",
+        "url": "https://agones.dev/site/docs/guides/best-practices/"
+      }
+    ]
+  },
+  "agones-kubernetes": {
+    "description": "Agones extends Kubernetes with GameServer, Fleet, and GameServerAllocation resources so containerised servers can be scheduled, health-checked, and allocated to players. It turns a Kubernetes cluster into a pooled dedicated-server fleet with autoscaling and drain support.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Agones — Overview",
+        "url": "https://agones.dev/site/docs/overview/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — Getting Started",
+        "url": "https://agones.dev/site/docs/getting-started/"
+      }
+    ]
+  },
+  "agones-google-cloud-kubernetes-for-game-servers": {
+    "description": "Agones runs on any conformant Kubernetes, with Google Cloud's GKE a common target because game server nodes can use node pools tuned for CPU, GPU, or network throughput. Installation uses Helm, and cluster autoscaling adds nodes when fleets grow.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Agones — Installation",
+        "url": "https://agones.dev/site/docs/installation/install-agones/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — Creating a Cluster (GKE)",
+        "url": "https://agones.dev/site/docs/installation/creating-cluster/gke/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — Getting Started",
+        "url": "https://agones.dev/site/docs/getting-started/"
+      }
+    ]
+  },
+  "agones-sdk-ready-allocate-health-shutdown": {
+    "description": "The Agones SDK, available in several languages, lets a server call Ready when it can accept players, Health periodically to report liveness, and Shutdown on exit. Allocation signals that the server has been assigned to a match, while the sidecar translates calls into Kubernetes state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Agones — Client SDKs",
+        "url": "https://agones.dev/site/docs/guides/client-sdks/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — GameServer Reference",
+        "url": "https://agones.dev/site/docs/reference/gameserver/"
+      }
+    ]
+  },
+  "custom-resource-definitions-fleet-gameserverallocation": {
+    "description": "A Fleet declares a desired count of GameServer replicas, while a GameServerAllocation requests one ready server from a fleet with optional selectors and metadata. Reading these custom resources, or calling the allocator service, decouples matchmaking from individual pods.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Agones — Fleet Reference",
+        "url": "https://agones.dev/site/docs/reference/fleet/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — GameServerAllocation Reference",
+        "url": "https://agones.dev/site/docs/reference/gameserverallocation/"
+      },
+      {
+        "kind": "official",
+        "title": "Kubernetes — Custom Resources",
+        "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/"
+      }
+    ]
+  },
+  "graceful-termination-drain-cycles": {
+    "description": "Draining marks a GameServer unschedulable for new allocations while existing matches finish, then Shutdown tells the process to exit. Kubernetes termination grace periods, lifecycle hooks, and signal handlers let the server save state and disconnect clients cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Agones — Controlling Disruption",
+        "url": "https://agones.dev/site/docs/advanced/controlling-disruption/"
+      },
+      {
+        "kind": "official",
+        "title": "Kubernetes — Container Lifecycle Hooks",
+        "url": "https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — Best Practices",
+        "url": "https://agones.dev/site/docs/guides/best-practices/"
+      }
+    ]
+  },
+  "cloud-game-hosting-solutions": {
+    "description": "Cloud game hosting spans managed dedicated fleets, serverless match servers, and self-managed clusters across regions. This section compares GameLift, PlayFab Multiplayer Servers, and Nakama alongside the scaling, cost, and failover patterns they share.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS — Amazon GameLift Developer Guide",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/developerguide/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Multiplayer Servers",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/multiplayer/servers/"
+      },
+      {
+        "kind": "official",
+        "title": "Heroic Labs — Nakama Documentation",
+        "url": "https://heroiclabs.com/docs/nakama/"
+      }
+    ]
+  },
+  "managed-game-server-platforms": {
+    "description": "Managed platforms rent dedicated game servers per match and handle provisioning, scaling, health checks, and often matchmaking. They remove cluster operations from the team, but cap server customisation and log access, and pricing models vary with instance-hours and bandwidth.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS — Amazon GameLift Developer Guide",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/developerguide/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Multiplayer Servers",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/multiplayer/servers/"
+      }
+    ]
+  },
+  "aws-gamelift-fleetiq-managed-servers": {
+    "description": "Amazon GameLift manages fleets of game servers and, with FlexMatch, builds matchmakers on top. FleetIQ balances Spot and On-Demand instances to lower cost while steering players away from interrupted instances, and the SDK lets servers report sessions and readiness.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Amazon GameLift — Developer Guide",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/developerguide/"
+      },
+      {
+        "kind": "official",
+        "title": "Amazon GameLift — Fleets",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/developerguide/fleets-intro.html"
+      },
+      {
+        "kind": "official",
+        "title": "Amazon GameLift — Product Overview",
+        "url": "https://aws.amazon.com/gamelift/"
+      }
+    ]
+  },
+  "azure-playfab-multiplayer-servers-mps": {
+    "description": "PlayFab Multiplayer Servers runs Linux and Windows game servers on Azure VM pools under your title, with builds uploaded as assets and configured through game server settings. It integrates with PlayFab matchmaking and party services and supports standing and dynamic standby capacity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Multiplayer Servers",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/multiplayer/servers/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Documentation",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/"
+      }
+    ]
+  },
+  "nakama-open-source-game-server-platform": {
+    "description": "Nakama is an open-source game server with accounts, storage, leaderboards, friends, chat, parties, and authoritative match handlers written in Go, Lua, or TypeScript. It replaces a custom social backend, though fast action gameplay still usually runs in a separate dedicated server.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Heroic Labs — Nakama Documentation",
+        "url": "https://heroiclabs.com/docs/nakama/"
+      },
+      { "kind": "docs", "title": "GitHub — Nakama", "url": "https://github.com/heroiclabs/nakama" },
+      {
+        "kind": "official",
+        "title": "Heroic Labs — Nakama Concepts",
+        "url": "https://heroiclabs.com/docs/nakama/concepts/"
+      }
+    ]
+  },
+  "fleet-scaling-cost-control": {
+    "description": "Fleet scaling adjusts the number of warm servers to match demand, and cost control comes from keeping buffers small while still absorbing spikes. Minimum and maximum counts, standing capacity, and scale-down cooldowns all affect how much idle capacity you pay for.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Amazon GameLift — Auto-Scaling Fleets",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/developerguide/fleets-auto-scaling.html"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — Scheduling and Autoscaling",
+        "url": "https://agones.dev/site/docs/advanced/scheduling-and-autoscaling/"
+      }
+    ]
+  },
+  "multi-region-edge-deployments": {
+    "description": "Placing game servers in multiple regions cuts player latency, but each region needs its own fleet and the matchmaker must route by ping and capacity. Account and inventory data stays central or replicated, while gameplay state remains region-local.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Amazon GameLift — Fleet Locations",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/developerguide/fleet-locations.html"
+      },
+      {
+        "kind": "official",
+        "title": "AWS — Global Cloud Infrastructure",
+        "url": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"
+      }
+    ]
+  },
+  "warm-standby-instance-pools": {
+    "description": "Warm standby servers are already booted and running so new matches allocate in seconds instead of waiting for a cold start. Fleet minimums and buffers keep a few servers ready per region, trading idle instance-hours for fast match starts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Multiplayer Servers",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/multiplayer/servers/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — Create a Fleet",
+        "url": "https://agones.dev/site/docs/getting-started/create-fleet/"
+      }
+    ]
+  },
+  "spot-preemptible-instance-cost-optimization": {
+    "description": "Spot and preemptible instances cost far less than on-demand but can be reclaimed with short notice. Game servers can run on interruptible capacity if they catch the termination signal and drain players to replacements, or reserve on-demand for critical matches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Amazon EC2 — Spot Instances",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+      },
+      {
+        "kind": "official",
+        "title": "Amazon GameLift — Spot Instance Troubleshooting",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/developerguide/spot-troubleshooting.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud — Spot VMs",
+        "url": "https://cloud.google.com/compute/docs/instances/spot"
+      }
+    ]
+  },
+  "game-server-matchmaker-integration": {
+    "description": "The matchmaker chooses a grouping, then must reserve a server from the fleet and hand players connection details. This two-phase flow needs idempotent allocation, timeouts that release unused servers, and a fallback when the chosen region is full.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS GameLift — FlexMatch Matchmaker Overview",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/flexmatchguide/matchmaker-overview.html"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — Allocator Service",
+        "url": "https://agones.dev/site/docs/advanced/allocator-service/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Matchmaking",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/multiplayer/matchmaking/"
+      }
+    ]
+  }
+}

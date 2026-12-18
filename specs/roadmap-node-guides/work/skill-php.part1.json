@@ -1,0 +1,1112 @@
+{
+  "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
+    "description": "Modern PHP engineering spans language fundamentals, strict type systems, Composer dependency management, PSR interoperability, database access, and production runtime tuning with PHP-FPM and OPcache. Organizing your study from core syntax through frameworks, static analysis, and deployment builds reliable server-side applications.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PHP: The Right Way",
+        "url": "https://phptherightway.com/"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual Preface",
+        "url": "https://www.php.net/manual/en/index.php"
+      }
+    ]
+  },
+  "related-roadmaps": {
+    "description": "PHP backends rarely operate in isolation; production systems pair PHP application code with relational databases, HTTP reverse proxies, Linux process management, and distributed caching. Branching into backend architecture, DevOps, and system design strengthens how you deploy, scale, and observe PHP services.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PHP: The Right Way",
+        "url": "https://phptherightway.com/"
+      },
+      {
+        "kind": "official",
+        "title": "DevOps Roadmap",
+        "url": "https://roadmap.sh/devops"
+      }
+    ]
+  },
+  "constants": {
+    "description": "Constants bind immutable scalar or array values to uppercase identifiers without a leading dollar sign, remaining accessible across all scopes without global declarations. Use compile-time const declarations for class and namespace constants, and define() when values must be computed dynamically at runtime.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Constants",
+        "url": "https://www.php.net/manual/en/language.constants.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Constant Syntax",
+        "url": "https://www.php.net/manual/en/language.constants.syntax.php"
+      }
+    ]
+  },
+  "testing-tools": {
+    "description": "Automated testing in PHP verifies business logic, HTTP controllers, and database interactions before changes reach production. PHPUnit provides the xUnit foundation with assertions, mocks, and data providers, while Pest layers an expressive closure-based syntax and architecture tests on top.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHPUnit Documentation",
+        "url": "https://phpunit.de/documentation.html"
+      },
+      {
+        "kind": "official",
+        "title": "Pest PHP Testing Framework",
+        "url": "https://pestphp.com/"
+      }
+    ]
+  },
+  "static-analysis": {
+    "description": "Static analyzers inspect PHP abstract syntax trees and PHPDoc annotations without executing code, catching null dereferences, mismatched union types, dead branches, and undefined properties at CI time. Running PHPStan, Psalm, or Phan at progressive strictness levels prevents entire classes of runtime TypeError bugs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHPStan Documentation",
+        "url": "https://phpstan.org/documentation"
+      },
+      {
+        "kind": "official",
+        "title": "Psalm Documentation",
+        "url": "https://psalm.dev/docs/"
+      }
+    ]
+  },
+  "what-is-php": {
+    "description": "PHP (Hypertext Preprocessor) is a general-purpose, server-side scripting language originally built for dynamic HTML generation and now powering REST APIs, CLI tooling, and enterprise web backends. Each HTTP request executes in a shared-nothing lifecycle by default, isolating memory between requests while OPcache keeps compiled bytecode resident.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Getting Started",
+        "url": "https://www.php.net/manual/en/getting-started.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Documentation Portal",
+        "url": "https://www.php.net/docs.php"
+      }
+    ]
+  },
+  "evolution-and-history": {
+    "description": "Created by Rasmus Lerdorf in 1994 as Personal Home Page Tools, PHP evolved from procedural CGI scripts through Zend Engine 2's object model in PHP 5 to PHP 7's massive AST-driven speedup. Modern PHP 8 releases added JIT compilation, union and intersection types, attributes, enums, fibers, and readonly classes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual Preface",
+        "url": "https://www.php.net/manual/en/index.php"
+      },
+      {
+        "kind": "docs",
+        "title": "PHP: The Right Way",
+        "url": "https://phptherightway.com/"
+      }
+    ]
+  },
+  "php-versions-and-features": {
+    "description": "PHP follows an annual minor release cadence with two years of active bug fixes and additional security support, making regular upgrades vital for both performance and CVE protection. PHP 8.x introduced constructor property promotion, match expressions, enums, readonly properties, typed class constants, and property hooks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual Preface",
+        "url": "https://www.php.net/manual/en/index.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Language Reference",
+        "url": "https://www.php.net/manual/en/langref.php"
+      }
+    ]
+  },
+  "phpstan": {
+    "description": "PHPStan analyzes PHP codebases across rule levels 0 through 10, inferring types from native signatures, control-flow narrowing, and PHPDoc generics such as @template and array shapes. Teams adopting PHPStan on legacy code can generate a baseline file to freeze existing issues while enforcing strict checks on all new code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHPStan Documentation",
+        "url": "https://phpstan.org/documentation"
+      },
+      {
+        "kind": "official",
+        "title": "PHPStan: PHPDocs Basics",
+        "url": "https://phpstan.org/writing-php-code/phpdocs-basics"
+      }
+    ]
+  },
+  "style-tools": {
+    "description": "Automated code style tools enforce PSR-12 and PER Coding Style rules across teams so pull requests focus on logic rather than brace placement or import sorting. Pair PHP_CodeSniffer for sniff-based reporting with PHP CS Fixer for deterministic, CI-verified formatting fixes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP-CS-Fixer on GitHub",
+        "url": "https://github.com/php-cs-fixer/php-cs-fixer"
+      },
+      {
+        "kind": "official",
+        "title": "PHP_CodeSniffer on GitHub",
+        "url": "https://github.com/squizlabs/php_codesniffer"
+      }
+    ]
+  },
+  "introduction-to-php": {
+    "description": "Starting with PHP means understanding how the Zend Engine parses scripts delimited by <?php tags, evaluates expressions, and streams output to either a web server SAPI or the CLI. Setting up a modern PHP 8 runtime locally lets you experiment immediately with built-in server mode and interactive REPL sessions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Getting Started",
+        "url": "https://www.php.net/manual/en/getting-started.php"
+      },
+      {
+        "kind": "docs",
+        "title": "PHP: The Right Way",
+        "url": "https://phptherightway.com/"
+      }
+    ]
+  },
+  "basic-php-syntax": {
+    "description": "PHP scripts open with <?php, terminate statements with semicolons, and omit the closing ?> tag in pure PHP files to prevent accidental trailing whitespace from corrupting HTTP headers. Variable names are case-sensitive and prefixed with $, whereas keywords, function names, and class names are case-insensitive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Language Reference",
+        "url": "https://www.php.net/manual/en/langref.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Getting Started",
+        "url": "https://www.php.net/manual/en/getting-started.php"
+      }
+    ]
+  },
+  "variables-and-scope": {
+    "description": "PHP uses function-level lexical scoping: variables declared outside functions live in the global scope and are not automatically visible inside functions unless explicitly imported with global or accessed via $GLOBALS. Local static variables preserve their value across repeated calls to the same function.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Variable Scope",
+        "url": "https://www.php.net/manual/en/language.variables.scope.php"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Glossary: Scope",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Scope"
+      }
+    ]
+  },
+  "development-environment": {
+    "description": "A reproducible PHP development environment matches production PHP version, loaded extensions, and php.ini settings while providing fast local HTTP serving and database access. Developers choose between native installs with php -S, bundled stacks like XAMPP or MAMP, or Docker Compose containers for parity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PHP: The Right Way",
+        "url": "https://phptherightway.com/"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Features",
+        "url": "https://www.php.net/manual/en/features.php"
+      }
+    ]
+  },
+  "wamp": {
+    "description": "WAMP bundles Windows, Apache, MySQL, and PHP into a single local web stack with a tray manager for toggling PHP versions, Apache modules, and virtual hosts. It provides a quick way to test PHP and MySQL apps on Windows, though default credentials and permissive settings should never be exposed publicly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache HTTP Server 2.4 Documentation",
+        "url": "https://httpd.apache.org/docs/2.4/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: XAMPP and WAMP Stacks",
+        "url": "https://en.wikipedia.org/wiki/XAMPP"
+      }
+    ]
+  },
+  "xampp": {
+    "description": "XAMPP is Apache Friends' cross-platform distribution packaging Apache, MariaDB, PHP, and Perl for Windows, macOS, and Linux with zero manual compilation. Its control panel starts and stops services quickly for local prototyping, while its intentionally relaxed security defaults make it unsuitable for public production hosting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Friends: XAMPP",
+        "url": "https://www.apachefriends.org/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: XAMPP",
+        "url": "https://en.wikipedia.org/wiki/XAMPP"
+      }
+    ]
+  },
+  "mamp": {
+    "description": "MAMP packages macOS (and Windows), Apache or Nginx, MySQL, and PHP into a self-contained local server suite that leaves system binaries untouched. Developers can switch between multiple PHP versions per host and inspect databases via phpMyAdmin without configuring Homebrew services manually.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache HTTP Server 2.4 Documentation",
+        "url": "https://httpd.apache.org/docs/2.4/"
+      },
+      {
+        "kind": "official",
+        "title": "Nginx Beginner's Guide",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      }
+    ]
+  },
+  "data-types": {
+    "description": "PHP expressions evaluate to built-in types spanning scalars (bool, int, float, string), compound types (array, object), special types (null, resource), and callable or iterable pseudo-types. Use get_debug_type() or is_* checks when inspecting values, and enable declare(strict_types=1) to prevent silent coercions across function boundaries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Types",
+        "url": "https://www.php.net/manual/en/language.types.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Types Introduction",
+        "url": "https://www.php.net/manual/en/language.types.intro.php"
+      }
+    ]
+  },
+  "casting-data-types": {
+    "description": "Explicit type casts such as (int), (float), (string), (bool), and (array) convert values predictably instead of relying on PHP's context-dependent type juggling. Watch for subtle edge cases like casting the string '0' to bool (false) or non-numeric strings to int (0), and validate untrusted input before casting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Types Introduction",
+        "url": "https://www.php.net/manual/en/language.types.intro.php"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Glossary: Type Conversion",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Type_Conversion"
+      }
+    ]
+  },
+  "lamp": {
+    "description": "The LAMP stack pairs Linux, Apache HTTP Server, MySQL or MariaDB, and PHP as a battle-tested architecture for serving dynamic web applications. Running PHP via mod_proxy_fcgi to PHP-FPM instead of legacy prefork mod_php lets Apache use event MPM for substantially lower memory usage under concurrency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache HTTP Server 2.4 Documentation",
+        "url": "https://httpd.apache.org/docs/2.4/"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: FastCGI Process Manager",
+        "url": "https://www.php.net/manual/en/book.fpm.php"
+      }
+    ]
+  },
+  "local-server": {
+    "description": "PHP ships with a built-in single-threaded development web server launched via php -S localhost:8000 -t public, eliminating the need to install Apache or Nginx for quick local testing. You can pass a router script to emulate URL rewriting, but never use this server in production because it handles one request at a time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Features",
+        "url": "https://www.php.net/manual/en/features.php"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: What is a Web Server?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server"
+      }
+    ]
+  },
+  "installing-php": {
+    "description": "Installing PHP cleanly depends on your platform: Homebrew on macOS, Ondrej Sury's APT repositories or Remi RPMs on Linux, official thread-safe or non-thread-safe builds on Windows, or official php:8.x-fpm Docker images. Always verify your active binary and loaded extensions with php -v, php -m, and php --ini.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Getting Started",
+        "url": "https://www.php.net/manual/en/getting-started.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Documentation Portal",
+        "url": "https://www.php.net/docs.php"
+      }
+    ]
+  },
+  "learn-the-fundamentals": {
+    "description": "Mastering PHP's core language constructs—variables, scalar types, control flow, arrays, functions, and file inclusion—establishes the mental model needed for frameworks and OOP. Solid fundamentals prevent common pitfalls around loose equality, reference semantics, and array key coercion.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Language Reference",
+        "url": "https://www.php.net/manual/en/langref.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Getting Started",
+        "url": "https://www.php.net/manual/en/getting-started.php"
+      }
+    ]
+  },
+  "echo": {
+    "description": "echo is a language construct rather than a true function, accepting one or more comma-separated string expressions and writing them directly to the output buffer with no return value. Because it avoids concatenation overhead when given multiple arguments, echo is the standard choice for emitting text and template output.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Language Reference",
+        "url": "https://www.php.net/manual/en/langref.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Getting Started",
+        "url": "https://www.php.net/manual/en/getting-started.php"
+      }
+    ]
+  },
+  "print": {
+    "description": "print is a language construct that outputs a single string argument and always returns the integer 1, allowing it to appear inside expressions such as ternary operators. Compared to echo, print cannot take multiple comma-separated arguments and carries negligible extra overhead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Language Reference",
+        "url": "https://www.php.net/manual/en/langref.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Documentation Portal",
+        "url": "https://www.php.net/docs.php"
+      }
+    ]
+  },
+  "var-dump": {
+    "description": "var_dump() prints structured diagnostic output showing the exact type, byte length, and value of one or more expressions, recursively expanding arrays and private object properties. Unlike echo or print_r(), it distinguishes null, false, empty strings, and integer 0 unambiguously during debugging.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Types Introduction",
+        "url": "https://www.php.net/manual/en/language.types.intro.php"
+      },
+      {
+        "kind": "official",
+        "title": "Xdebug Documentation",
+        "url": "https://xdebug.org/docs/"
+      }
+    ]
+  },
+  "print-r": {
+    "description": "print_r() formats arrays and objects into a human-readable layout without type annotations, making nested structures easier to scan quickly than raw var_dump() output. Passing true as the second argument returns the formatted string instead of echoing it so you can write it to a log file safely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Array Functions",
+        "url": "https://www.php.net/manual/en/ref.array.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Types Introduction",
+        "url": "https://www.php.net/manual/en/language.types.intro.php"
+      }
+    ]
+  },
+  "if-else": {
+    "description": "Conditional branching with if, elseif, and else evaluates boolean expressions to route execution across mutually exclusive code paths. Prefer strict identity operators (=== and !==) inside conditions to avoid PHP's loose-comparison surprises like '0' == false or '' == 0.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Language Reference",
+        "url": "https://www.php.net/manual/en/langref.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: switch Control Structure",
+        "url": "https://www.php.net/manual/en/control-structures.switch.php"
+      }
+    ]
+  },
+  "switch": {
+    "description": "switch compares a subject expression against multiple case labels using loose equality (==) and falls through subsequent cases unless terminated by break or return. Remember that inside a loop, continue inside a switch behaves like break—use continue 2 to advance the enclosing loop.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: switch",
+        "url": "https://www.php.net/manual/en/control-structures.switch.php"
+      }
+    ]
+  },
+  "match": {
+    "description": "Introduced in PHP 8.0, match is an expression that compares arms using strict identity (===), returns a value directly, never falls through, and throws UnhandledMatchError if no arm or default matches. Comma-separated arm conditions make match a safer, terser replacement for value-mapping switch blocks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: match",
+        "url": "https://www.php.net/manual/en/control-structures.match.php"
+      }
+    ]
+  },
+  "null-coalescing-operator": {
+    "description": "The null coalescing operator (??) returns its left operand if it exists and is not null, otherwise evaluating and returning its right operand without emitting an undefined-key warning. PHP 7.4 added the null coalescing assignment operator (??=) to assign a fallback only when a variable or array key is unset or null.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Types",
+        "url": "https://www.php.net/manual/en/language.types.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Superglobals",
+        "url": "https://www.php.net/manual/en/language.variables.superglobals.php"
+      }
+    ]
+  },
+  "arrays": {
+    "description": "A PHP array is an ordered hash map that unifies lists, dictionaries, stacks, queues, and trees under one copy-on-write data structure. PHP's standard library provides dozens of array_* helpers including array_map, array_filter, array_reduce, array_column, and array_is_list for expressive data transformations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Arrays Book",
+        "url": "https://www.php.net/manual/en/book.array.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Array Functions",
+        "url": "https://www.php.net/manual/en/ref.array.php"
+      }
+    ]
+  },
+  "indexed-arrays": {
+    "description": "Indexed arrays use sequential integer keys starting at 0, behaving like ordered lists that can be checked with array_is_list() and iterated with foreach. Removing middle elements with unset() leaves gaps in numeric keys, so call array_values() when you need contiguous re-indexed lists for JSON serialization.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Arrays Book",
+        "url": "https://www.php.net/manual/en/book.array.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Array Functions",
+        "url": "https://www.php.net/manual/en/ref.array.php"
+      }
+    ]
+  },
+  "output-and-debugging": {
+    "description": "Quick inspection starts with var_dump(), print_r(), and error_log() paired with display_errors disabled in production and E_ALL enabled in development. For complex control flow, step debugging with Xdebug or framework dump servers reveals call stacks and variable state without cluttering HTTP responses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Xdebug Documentation",
+        "url": "https://xdebug.org/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Core php.ini Directives",
+        "url": "https://www.php.net/manual/en/ini.core.php"
+      }
+    ]
+  },
+  "associative-arrays": {
+    "description": "Associative arrays map string keys to arbitrary values, serving as PHP's primary dictionary structure for configuration maps, JSON payloads, and database rows. Note that numeric string keys like '42' are automatically cast to integers, and use array_key_exists() instead of isset() when distinguishing null values from missing keys.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Arrays Book",
+        "url": "https://www.php.net/manual/en/book.array.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Array Functions",
+        "url": "https://www.php.net/manual/en/ref.array.php"
+      }
+    ]
+  },
+  "multi-dimensional-arrays": {
+    "description": "Multi-dimensional arrays nest arrays inside other arrays to model tabular datasets, matrices, and hierarchical JSON or XML trees. Functions like array_column(), array_walk_recursive(), and array_multisort() extract, transform, and sort nested records cleanly without deeply nested manual loops.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Arrays Book",
+        "url": "https://www.php.net/manual/en/book.array.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Array Functions",
+        "url": "https://www.php.net/manual/en/ref.array.php"
+      }
+    ]
+  },
+  "null-safe-operator": {
+    "description": "Added in PHP 8.0, the nullsafe operator (?->) short-circuits chains of property reads and method calls to null whenever an intermediate receiver evaluates to null. Unlike the null coalescing operator, ?-> skips evaluating arguments of subsequent method calls in the chain and cannot be used on the left side of an assignment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Classes and Objects Basics",
+        "url": "https://www.php.net/manual/en/language.oop5.basic.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Types",
+        "url": "https://www.php.net/manual/en/language.types.php"
+      }
+    ]
+  },
+  "conditionals": {
+    "description": "PHP provides if/elseif/else, ternary (?:), Elvis (?:), null coalescing (??), switch, and match to express branching logic cleanly. Choosing match for exhaustive strict value mapping and guard clauses with early returns keeps nested business rules readable and testable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: match",
+        "url": "https://www.php.net/manual/en/control-structures.match.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: switch",
+        "url": "https://www.php.net/manual/en/control-structures.switch.php"
+      }
+    ]
+  },
+  "function-declaration": {
+    "description": "User-defined functions are declared with the function keyword, a valid identifier, typed parameter lists, and an optional return type declaration. Functions live in the global or current namespace, are hoisted within the file when declared at top level, and should encapsulate single cohesive operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Language Reference",
+        "url": "https://www.php.net/manual/en/langref.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Variable Scope",
+        "url": "https://www.php.net/manual/en/language.variables.scope.php"
+      }
+    ]
+  },
+  "parameters-return-values": {
+    "description": "PHP passes scalars and arrays by value (using copy-on-write) and object handles by value unless a parameter is prefixed with & for pass-by-reference. Declaring explicit parameter and return types—including nullable (?string), union (int|float), void, and never—lets the engine and static analyzers enforce contracts at runtime and CI.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Types",
+        "url": "https://www.php.net/manual/en/language.types.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Types Introduction",
+        "url": "https://www.php.net/manual/en/language.types.intro.php"
+      }
+    ]
+  },
+  "default-optional-params": {
+    "description": "Parameters with default values must be constant expressions (or new object initializers since PHP 8.1) and should appear after all required parameters to avoid deprecation warnings. Combining optional parameters with named arguments lets callers override a single trailing option without passing every preceding default.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Constants Syntax",
+        "url": "https://www.php.net/manual/en/language.constants.syntax.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Anonymous Functions",
+        "url": "https://www.php.net/manual/en/functions.anonymous.php"
+      }
+    ]
+  },
+  "named-arguments": {
+    "description": "Introduced in PHP 8.0, named arguments pass values by parameter name (e.g., setcookie(name: 'sid', httponly: true)) rather than position, making boolean flags self-documenting and allowing optional parameters to be skipped. Be mindful that parameter names become part of your public API contract for library consumers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Object Interfaces",
+        "url": "https://www.php.net/manual/en/language.oop5.interfaces.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Arrow Functions",
+        "url": "https://www.php.net/manual/en/functions.arrow.php"
+      }
+    ]
+  },
+  "anonymous-functions": {
+    "description": "Anonymous functions (closures) are unnamed function expressions implemented via the Closure class and commonly passed as callbacks to array_map, route handlers, or middleware. Outer variables must be explicitly imported via a use ($var) clause (by value or &$var by reference), and static closures skip automatic $this binding.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Anonymous Functions",
+        "url": "https://www.php.net/manual/en/functions.anonymous.php"
+      }
+    ]
+  },
+  "file-handling": {
+    "description": "PHP's filesystem extension supports both one-shot helpers (file_get_contents, file_put_contents) and streaming file pointers (fopen, fgets, fwrite, fclose) for large files that cannot fit in memory. Always check return values, use flock() for concurrent writes, and resolve user-influenced paths with realpath() to block directory traversal.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Filesystem",
+        "url": "https://www.php.net/manual/en/book.filesystem.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Filesystem Functions",
+        "url": "https://www.php.net/manual/en/ref.filesystem.php"
+      }
+    ]
+  },
+  "loops": {
+    "description": "PHP offers foreach for iterating arrays and Traversable objects, alongside for, while, and do-while for index- or condition-driven iteration. When iterating with foreach ($items as &$item) by reference, always call unset($item) afterward so the dangling reference cannot silently overwrite the final element later.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Arrays Book",
+        "url": "https://www.php.net/manual/en/book.array.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: switch Control Structure",
+        "url": "https://www.php.net/manual/en/control-structures.switch.php"
+      }
+    ]
+  },
+  "functions": {
+    "description": "Functions organize reusable PHP logic with support for typed signatures, variadic arguments, closures, arrow functions, and first-class callable syntax (strlen(...)). Favor pure, well-typed functions over mutating global state so individual units remain straightforward to test and statically analyze.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Anonymous Functions",
+        "url": "https://www.php.net/manual/en/functions.anonymous.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Arrow Functions",
+        "url": "https://www.php.net/manual/en/functions.arrow.php"
+      }
+    ]
+  },
+  "callback-functions": {
+    "description": "A callable in PHP can be a closure, arrow function, function name string, [$object, 'method'] array, invokable object implementing __invoke(), or PHP 8.1 first-class callable syntax. Callbacks power higher-order utilities like usort(), array_filter(), and preg_replace_callback() as well as event listeners.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Anonymous Functions",
+        "url": "https://www.php.net/manual/en/functions.anonymous.php"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Glossary: Callback Function",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Callback_function"
+      }
+    ]
+  },
+  "arrow-functions": {
+    "description": "Introduced in PHP 7.4, arrow functions use fn($x) => $expr for concise single-expression closures that automatically capture outer variables by value without a use clause. Because binding is strictly by value, arrow functions cannot mutate outer scalar variables and cannot declare a void return type.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Arrow Functions",
+        "url": "https://www.php.net/manual/en/functions.arrow.php"
+      }
+    ]
+  },
+  "http-methods": {
+    "description": "PHP web applications inspect $_SERVER['REQUEST_METHOD'] to distinguish safe, idempotent reads (GET, HEAD) from state-changing operations (POST, PUT, PATCH, DELETE). Since HTML forms only submit GET and POST natively, frameworks and REST endpoints inspect request bodies via php://input or method-override fields.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Superglobals",
+        "url": "https://www.php.net/manual/en/language.variables.superglobals.php"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Client-Server Overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview"
+      }
+    ]
+  },
+  "get": {
+    "description": "The $_GET superglobal holds URL query string parameters decoded into an associative array, ideal for idempotent search, filtering, and pagination inputs. Never use GET requests to mutate server state or transmit secrets, because query strings are cached, bookmarked, and recorded in web server access logs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Superglobals",
+        "url": "https://www.php.net/manual/en/language.variables.superglobals.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: filter_var",
+        "url": "https://www.php.net/manual/en/function.filter-var.php"
+      }
+    ]
+  },
+  "post": {
+    "description": "The $_POST superglobal parses form-encoded (application/x-www-form-urlencoded) and multipart/form-data HTTP POST bodies up to post_max_size in php.ini. For application/json API payloads, $_POST stays empty and you must decode file_get_contents('php://input') with json_decode() instead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Superglobals",
+        "url": "https://www.php.net/manual/en/language.variables.superglobals.php"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Sending and Retrieving Form Data",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data"
+      }
+    ]
+  },
+  "recursion": {
+    "description": "Recursive PHP functions call themselves with smaller subproblems until hitting a base case, naturally fitting tree traversal, nested category menus, and directory walks. Because PHP does not perform tail-call optimization and has a finite call stack (especially with Xdebug's nesting limit), prefer iterative stacks or SPL RecursiveIteratorIterator for deep hierarchies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Glossary: Recursion",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Recursion"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Variable Scope",
+        "url": "https://www.php.net/manual/en/language.variables.scope.php"
+      }
+    ]
+  },
+  "request": {
+    "description": "The $_REQUEST superglobal merges $_GET, $_POST, and optionally $_COOKIE in the precedence order defined by request_order in php.ini. Avoid $_REQUEST in production code because accepting parameters from ambiguous sources weakens CSRF defenses and lets cookies or query parameters unexpectedly override form fields.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Superglobals",
+        "url": "https://www.php.net/manual/en/language.variables.superglobals.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Core php.ini Directives",
+        "url": "https://www.php.net/manual/en/ini.core.php"
+      }
+    ]
+  },
+  "variadic-functions": {
+    "description": "Variadic functions use the ...$args splat token to collect an arbitrary number of trailing arguments into a typed array, replacing legacy func_get_args() calls. The same ... operator unpacks arrays or Traversables into argument lists at call sites, including string-keyed arrays as named arguments since PHP 8.1.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Arrow Functions",
+        "url": "https://www.php.net/manual/en/functions.arrow.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Array Functions",
+        "url": "https://www.php.net/manual/en/ref.array.php"
+      }
+    ]
+  },
+  "server": {
+    "description": "The $_SERVER superglobal exposes SAPI-populated request and server metadata such as REQUEST_METHOD, REQUEST_URI, REMOTE_ADDR, and HTTP_* headers. Treat client-supplied headers like HTTP_HOST, HTTP_USER_AGENT, and X-Forwarded-For as untrusted input unless validated against trusted proxy configurations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Superglobals",
+        "url": "https://www.php.net/manual/en/language.variables.superglobals.php"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Input Validation Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "require": {
+    "description": "require evaluates a specified PHP file in the current variable scope and halts execution with a fatal E_COMPILE_ERROR if the file cannot be found or read. Use require for mandatory bootstrap files and configuration where continuing without the file would leave the application in a broken state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Variable Scope",
+        "url": "https://www.php.net/manual/en/language.variables.scope.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Core php.ini Directives",
+        "url": "https://www.php.net/manual/en/ini.core.php"
+      }
+    ]
+  },
+  "require-once": {
+    "description": "require_once behaves like require—throwing a fatal error if the target file is missing—while tracking canonicalized paths so the file is evaluated at most once per request. It prevents duplicate function or class redeclaration errors in entry points such as loading vendor/autoload.php.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Core php.ini Directives",
+        "url": "https://www.php.net/manual/en/ini.core.php"
+      },
+      {
+        "kind": "official",
+        "title": "Composer Dependency Manager",
+        "url": "https://getcomposer.org/"
+      }
+    ]
+  },
+  "include": {
+    "description": "include evaluates a target PHP file in the caller's scope and emits only an E_WARNING if the file is missing, allowing the script to continue running. It is typically used for optional view partials, though passing user-controlled paths to include creates critical Local or Remote File Inclusion vulnerabilities.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Variable Scope",
+        "url": "https://www.php.net/manual/en/language.variables.scope.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Core php.ini Directives",
+        "url": "https://www.php.net/manual/en/ini.core.php"
+      }
+    ]
+  },
+  "include-once": {
+    "description": "include_once loads and executes a file only if it has not already been included during the current request, emitting an E_WARNING rather than a fatal error if the file does not exist. In modern PSR-4 codebases, Composer autoloading replaces manual include_once chains for class definitions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Core php.ini Directives",
+        "url": "https://www.php.net/manual/en/ini.core.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP-FIG PSR Standards",
+        "url": "https://www.php-fig.org/psr/"
+      }
+    ]
+  },
+  "include-and-require-files": {
+    "description": "PHP's include, include_once, require, and require_once statements compose scripts across files using include_path or __DIR__-anchored absolute paths. Prefer __DIR__-based paths for deterministic resolution and OPcache realpath hits, and rely on PSR-4 autoloading for classes instead of manual requires.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Variable Scope",
+        "url": "https://www.php.net/manual/en/language.variables.scope.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: List of php.ini Directives",
+        "url": "https://www.php.net/manual/en/ini.list.php"
+      }
+    ]
+  },
+  "form-processing": {
+    "description": "Processing HTML forms in PHP involves reading submitted fields from $_POST or $_GET, verifying CSRF tokens, validating and normalizing every field on the server, and redirecting after successful POSTs (Post/Redirect/Get) to prevent duplicate submissions. Escape all re-rendered user values with htmlspecialchars() before echoing them back into form inputs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Sending and Retrieving Form Data",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: filter_var",
+        "url": "https://www.php.net/manual/en/function.filter-var.php"
+      }
+    ]
+  },
+  "csv-processing": {
+    "description": "PHP reads and writes RFC-compliant CSV streams using fgetcsv() and fputcsv() on open file handles, handling quoted fields and embedded newlines far more reliably than explode(). Always pass an explicit escape parameter (such as '') in PHP 8.4+ to avoid deprecation warnings and neutralize formula-injection prefixes when exporting spreadsheets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Filesystem Functions",
+        "url": "https://www.php.net/manual/en/ref.filesystem.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Filesystem",
+        "url": "https://www.php.net/manual/en/book.filesystem.php"
+      }
+    ]
+  },
+  "json-processing": {
+    "description": "PHP's bundled JSON extension converts values with json_encode() and json_decode(), and validates syntax without allocating decoded structures via json_validate() in PHP 8.3+. Pass JSON_THROW_ON_ERROR to catch malformed payloads with JsonException instead of manually polling json_last_error(), and implement JsonSerializable for custom object formatting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: JSON",
+        "url": "https://www.php.net/manual/en/book.json.php"
+      }
+    ]
+  },
+  "http-request-handling": {
+    "description": "Handling HTTP requests cleanly means inspecting method, headers, query parameters, and body streams, then returning explicit status codes and Content-Type headers before any body output is flushed. Modern PHP frameworks wrap raw superglobals in PSR-7 ServerRequestInterface and ResponseInterface objects or Symfony HttpFoundation for testability.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Client-Server Overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview"
+      },
+      {
+        "kind": "official",
+        "title": "PHP-FIG PSR Standards",
+        "url": "https://www.php-fig.org/psr/"
+      }
+    ]
+  },
+  "xml-processing": {
+    "description": "PHP parses and generates XML through SimpleXML for concise object-style reads, DOMDocument and DOMXPath for full W3C tree manipulation, and XMLReader for low-memory streaming of huge feeds. Because PHP 8 disables external entity loading by default, keep LIBXML_NOENT off to prevent XXE vulnerabilities when parsing untrusted XML.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Preface and Extensions",
+        "url": "https://www.php.net/manual/en/index.php"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "super-global-variables": {
+    "description": "Superglobals ($_GET, $_POST, $_COOKIE, $_FILES, $_SESSION, $_SERVER, $_ENV, $_REQUEST, and $GLOBALS) are predefined arrays accessible in every scope without global keywords. Never trust superglobal contents directly; wrap them in request abstractions and validate every key before touching databases or templates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Superglobals",
+        "url": "https://www.php.net/manual/en/language.variables.superglobals.php"
+      }
+    ]
+  },
+  "reading-files": {
+    "description": "Use file_get_contents() for small local files, or stream large logs and datasets line-by-line with fopen(), fgets(), and fclose() (or SplFileObject) to stay well under memory_limit. Check is_readable() and handle false return values explicitly so missing files do not cascade into silent empty strings.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Filesystem",
+        "url": "https://www.php.net/manual/en/book.filesystem.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Filesystem Functions",
+        "url": "https://www.php.net/manual/en/ref.filesystem.php"
+      }
+    ]
+  },
+  "writing-files": {
+    "description": "file_put_contents() writes strings atomically with LOCK_EX or appends with FILE_APPEND, while fopen()/fwrite()/fflush()/fsync() give fine-grained control over streaming writes and durability. For crash-safe updates, write to a temporary file in the same directory and swap it into place with rename().",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Filesystem",
+        "url": "https://www.php.net/manual/en/book.filesystem.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Filesystem Functions",
+        "url": "https://www.php.net/manual/en/ref.filesystem.php"
+      }
+    ]
+  },
+  "file-permissions": {
+    "description": "PHP scripts run under the web server or PHP-FPM pool user, so POSIX permissions managed via chmod(), chown(), chgrp(), and umask() govern which directories can be read or written. Keep application source files read-only to the PHP-FPM user (0644/0755) and grant write access only to isolated storage or cache directories—never 0777.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Filesystem Functions",
+        "url": "https://www.php.net/manual/en/ref.filesystem.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Filesystem",
+        "url": "https://www.php.net/manual/en/book.filesystem.php"
+      }
+    ]
+  },
+  "file-operations": {
+    "description": "Routine filesystem maintenance in PHP covers copying, renaming, deleting, and inspecting paths with copy(), rename(), unlink(), mkdir(), glob(), pathinfo(), and realpath(). Call clearstatcache() if your script checks file_exists() or filesize() repeatedly on a file modified during the same request.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Filesystem",
+        "url": "https://www.php.net/manual/en/book.filesystem.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Filesystem Functions",
+        "url": "https://www.php.net/manual/en/ref.filesystem.php"
+      }
+    ]
+  },
+  "cookies": {
+    "description": "Cookies persist small client-side key-value pairs across HTTP requests via setcookie(), which must be called before any response body is sent, and are read back through $_COOKIE. Always set secure, httponly, and samesite ('Lax' or 'Strict') options to protect session identifiers and preferences from theft and CSRF.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Cookies",
+        "url": "https://www.php.net/manual/en/features.cookies.php"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Session Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "sessions": {
+    "description": "PHP sessions store per-user state server-side in $_SESSION keyed by an opaque session ID cookie initialized via session_start(). Enable session.use_strict_mode, call session_regenerate_id(true) on login or privilege escalation, release file locks early with session_write_close(), and back multi-server deployments with Redis or a database handler.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Sessions",
+        "url": "https://www.php.net/manual/en/book.session.php"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Session Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "input-validation": {
+    "description": "Server-side input validation verifies that external data conforms to strict type, length, range, and format rules using filter_var(), allow-lists, or framework validator schemas before processing. Always check filter_var() strictly against false (=== false) so legitimate falsy values like '0' are not mistakenly rejected.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: filter_var",
+        "url": "https://www.php.net/manual/en/function.filter-var.php"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Input Validation Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "sql-injection": {
+    "description": "SQL injection occurs when untrusted input is concatenated into SQL strings, letting attackers alter query structure to read, modify, or drop database records. Prevent it reliably in PHP by binding all data values through PDO or MySQLi prepared statements (with PDO::ATTR_EMULATE_PREPARES disabled) and allow-listing dynamic column or table identifiers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP SQL Injection Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: PDO::prepare",
+        "url": "https://www.php.net/manual/en/pdo.prepare.php"
+      }
+    ]
+  },
+  "state-management": {
+    "description": "Because HTTP is stateless and PHP's shared-nothing execution resets memory after every request, state management relies on cookies, server-side sessions, databases, or Redis caches. Choose client-side cookies only for non-sensitive preferences, and keep authenticated user state in signed tokens or server-side session stores.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual: Sessions",
+        "url": "https://www.php.net/manual/en/book.session.php"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Cookies",
+        "url": "https://www.php.net/manual/en/features.cookies.php"
+      }
+    ]
+  },
+  "csrf-protection": {
+    "description": "Cross-Site Request Forgery tricks an authenticated user's browser into submitting unintended state-changing requests to your PHP app. Defend against CSRF by embedding per-session cryptographically random tokens (random_bytes) verified with hash_equals() on every non-GET request, reinforced by SameSite=Lax or Strict session cookies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP CSRF Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Manual: Sessions",
+        "url": "https://www.php.net/manual/en/book.session.php"
+      }
+    ]
+  }
+}

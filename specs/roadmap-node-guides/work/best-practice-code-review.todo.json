@@ -1,0 +1,231 @@
+{
+  "roadmapId": "best-practice-code-review",
+  "roadmapTitle": "Code Review",
+  "nodes": [
+    {
+      "id": "bite-sized-diffs-pr-context",
+      "title": "Bite-Sized Diffs & PR Context",
+      "section": "Pull Request Preparation & Sizing"
+    },
+    {
+      "id": "diff-granularity",
+      "title": "Diff Granularity",
+      "section": "Bite-Sized Diffs & PR Context"
+    },
+    {
+      "id": "small-prs-under-400-lines-of-code-loc",
+      "title": "Small PRs under 400 lines of code (LOC)",
+      "section": "Bite-Sized Diffs & PR Context"
+    },
+    {
+      "id": "atomic-commits-with-clear-semantic-git-messages",
+      "title": "Atomic commits with clear semantic git messages",
+      "section": "Bite-Sized Diffs & PR Context"
+    },
+    {
+      "id": "stacked-prs-feature-flags-for-large-features",
+      "title": "Stacked PRs / Feature flags for large features",
+      "section": "Bite-Sized Diffs & PR Context"
+    },
+    {
+      "id": "author-preparation",
+      "title": "Author Preparation",
+      "section": "Bite-Sized Diffs & PR Context"
+    },
+    {
+      "id": "comprehensive-pr-description-context-why",
+      "title": "Comprehensive PR description: Context & 'Why'",
+      "section": "Bite-Sized Diffs & PR Context"
+    },
+    {
+      "id": "include-visual-proof-ui-screenshots-recordings-or-api-curl",
+      "title": "Include visual proof: UI screenshots, recordings, or API cURL",
+      "section": "Bite-Sized Diffs & PR Context"
+    },
+    {
+      "id": "self-review-your-own-diff-before-requesting-review",
+      "title": "Self-review your own diff before requesting review",
+      "section": "Bite-Sized Diffs & PR Context"
+    },
+    {
+      "id": "automated-quality-pre-commit-gates",
+      "title": "Automated Quality & Pre-Commit Gates",
+      "section": "Automated Review Gates & CI Checks"
+    },
+    {
+      "id": "local-pre-commit",
+      "title": "Local & Pre-Commit",
+      "section": "Automated Quality & Pre-Commit Gates"
+    },
+    {
+      "id": "pre-commit-hooks-with-husky-and-lint-staged",
+      "title": "Pre-commit hooks with Husky and lint-staged",
+      "section": "Automated Quality & Pre-Commit Gates"
+    },
+    {
+      "id": "automate-code-formatting-with-prettier-biome",
+      "title": "Automate code formatting with Prettier / Biome",
+      "section": "Automated Quality & Pre-Commit Gates"
+    },
+    {
+      "id": "zero-tolerance-lint-gates-eslint-ruff-clippy",
+      "title": "Zero-tolerance lint gates: ESLint / Ruff / Clippy",
+      "section": "Automated Quality & Pre-Commit Gates"
+    },
+    {
+      "id": "ci-pipeline-gates",
+      "title": "CI Pipeline Gates",
+      "section": "Automated Quality & Pre-Commit Gates"
+    },
+    {
+      "id": "block-pr-on-failing-unit-and-integration-tests",
+      "title": "Block PR on failing unit and integration tests",
+      "section": "Automated Quality & Pre-Commit Gates"
+    },
+    {
+      "id": "automated-sast-scans-secret-detection-gitleaks-semgrep",
+      "title": "Automated SAST scans & secret detection (Gitleaks, Semgrep)",
+      "section": "Automated Quality & Pre-Commit Gates"
+    },
+    {
+      "id": "automated-dependency-vulnerability-audits-dependabot-snyk",
+      "title": "Automated dependency vulnerability audits (Dependabot, Snyk)",
+      "section": "Automated Quality & Pre-Commit Gates"
+    },
+    {
+      "id": "constructive-reviewing-psychological-safety",
+      "title": "Constructive Reviewing & Psychological Safety",
+      "section": "Reviewer Mindset & Collaborative Communication"
+    },
+    {
+      "id": "review-intent-taxonomy",
+      "title": "Review Intent & Taxonomy",
+      "section": "Constructive Reviewing & Psychological Safety"
+    },
+    {
+      "id": "review-for-architecture-intent-and-maintainability",
+      "title": "Review for architecture, intent, and maintainability",
+      "section": "Constructive Reviewing & Psychological Safety"
+    },
+    {
+      "id": "distinguish-blocking-defects-from-subjective-preferences",
+      "title": "Distinguish blocking defects from subjective preferences",
+      "section": "Constructive Reviewing & Psychological Safety"
+    },
+    {
+      "id": "adopt-conventional-comments-nit-suggestion-chore",
+      "title": "Adopt Conventional Comments (nit:, suggestion:, chore:)",
+      "section": "Constructive Reviewing & Psychological Safety"
+    },
+    {
+      "id": "empathy-collaboration",
+      "title": "Empathy & Collaboration",
+      "section": "Constructive Reviewing & Psychological Safety"
+    },
+    {
+      "id": "frame-feedback-as-questions-rather-than-demands",
+      "title": "Frame feedback as questions rather than demands",
+      "section": "Constructive Reviewing & Psychological Safety"
+    },
+    {
+      "id": "offer-praise-and-recognize-elegant-solutions",
+      "title": "Offer praise and recognize elegant solutions",
+      "section": "Constructive Reviewing & Psychological Safety"
+    },
+    {
+      "id": "hop-on-a-quick-huddle-if-review-exceeds-2-rounds",
+      "title": "Hop on a quick huddle if review exceeds 2 rounds",
+      "section": "Constructive Reviewing & Psychological Safety"
+    },
+    {
+      "id": "defensive-verification-edge-case-auditing",
+      "title": "Defensive Verification & Edge Case Auditing",
+      "section": "Verification, Security & Correctness"
+    },
+    {
+      "id": "correctness-robustness",
+      "title": "Correctness & Robustness",
+      "section": "Defensive Verification & Edge Case Auditing"
+    },
+    {
+      "id": "verify-edge-cases-nullability-error-boundary-states",
+      "title": "Verify edge cases, nullability & error boundary states",
+      "section": "Defensive Verification & Edge Case Auditing"
+    },
+    {
+      "id": "inspect-database-migrations-for-backward-compatibility",
+      "title": "Inspect database migrations for backward compatibility",
+      "section": "Defensive Verification & Edge Case Auditing"
+    },
+    {
+      "id": "check-concurrency-race-conditions-idempotency",
+      "title": "Check concurrency, race conditions & idempotency",
+      "section": "Defensive Verification & Edge Case Auditing"
+    },
+    {
+      "id": "security-observability",
+      "title": "Security & Observability",
+      "section": "Defensive Verification & Edge Case Auditing"
+    },
+    {
+      "id": "security-review-injection-idor-bola-auth-checks",
+      "title": "Security review: Injection, IDOR / BOLA & auth checks",
+      "section": "Defensive Verification & Edge Case Auditing"
+    },
+    {
+      "id": "verify-telemetry-structured-logs-metrics-tracing",
+      "title": "Verify telemetry: Structured logs, metrics & tracing",
+      "section": "Defensive Verification & Edge Case Auditing"
+    },
+    {
+      "id": "validate-api-documentation-and-schema-synchronization",
+      "title": "Validate API documentation and schema synchronization",
+      "section": "Defensive Verification & Edge Case Auditing"
+    },
+    {
+      "id": "prompt-slas-clean-branch-merging",
+      "title": "Prompt SLAs & Clean Branch Merging",
+      "section": "Turnaround SLA & Merge Hygiene"
+    },
+    {
+      "id": "turnaround-sla",
+      "title": "Turnaround SLA",
+      "section": "Prompt SLAs & Clean Branch Merging"
+    },
+    {
+      "id": "aim-for-first-pass-review-turnaround-under-24-hours",
+      "title": "Aim for first-pass review turnaround under 24 hours",
+      "section": "Prompt SLAs & Clean Branch Merging"
+    },
+    {
+      "id": "prioritize-unblocking-team-prs-at-the-start-of-your-day",
+      "title": "Prioritize unblocking team PRs at the start of your day",
+      "section": "Prompt SLAs & Clean Branch Merging"
+    },
+    {
+      "id": "fast-follow-up-prs-for-non-critical-improvements",
+      "title": "Fast follow-up PRs for non-critical improvements",
+      "section": "Prompt SLAs & Clean Branch Merging"
+    },
+    {
+      "id": "repository-hygiene",
+      "title": "Repository Hygiene",
+      "section": "Prompt SLAs & Clean Branch Merging"
+    },
+    {
+      "id": "clear-merge-strategies-squash-vs-semi-linear-rebase",
+      "title": "Clear merge strategies: Squash vs Semi-linear Rebase",
+      "section": "Prompt SLAs & Clean Branch Merging"
+    },
+    {
+      "id": "auto-delete-merged-feature-branches",
+      "title": "Auto-delete merged feature branches",
+      "section": "Prompt SLAs & Clean Branch Merging"
+    },
+    {
+      "id": "linear-git-history-and-concise-squash-commit-summaries",
+      "title": "Linear git history and concise squash commit summaries",
+      "section": "Prompt SLAs & Clean Branch Merging"
+    }
+  ]
+}

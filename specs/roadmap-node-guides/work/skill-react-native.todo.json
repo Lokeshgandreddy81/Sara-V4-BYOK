@@ -1,0 +1,676 @@
+{
+  "roadmapId": "skill-react-native",
+  "roadmapTitle": "React Native",
+  "nodes": [
+    {
+      "id": "prerequisites",
+      "title": "Prerequisites",
+      "section": "React Native Core & Architecture"
+    },
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "section": "Prerequisites"
+    },
+    {
+      "id": "react-component-model-hooks",
+      "title": "React Component Model & Hooks",
+      "section": "Prerequisites"
+    },
+    {
+      "id": "typescript-in-mobile-dev",
+      "title": "TypeScript in Mobile Dev",
+      "section": "Prerequisites"
+    },
+    {
+      "id": "javascript-core-es6",
+      "title": "JavaScript Core (ES6+)",
+      "section": "Prerequisites"
+    },
+    {
+      "id": "mobile-fundamentals",
+      "title": "Mobile Fundamentals",
+      "section": "Prerequisites"
+    },
+    {
+      "id": "mobile-os-concepts-ios-android",
+      "title": "Mobile OS Concepts (iOS & Android)",
+      "section": "Prerequisites"
+    },
+    {
+      "id": "app-lifecycle-active-background-inactive",
+      "title": "App Lifecycle (Active, Background, Inactive)",
+      "section": "Prerequisites"
+    },
+    {
+      "id": "command-line-tools-package-managers",
+      "title": "Command Line Tools & Package Managers",
+      "section": "Prerequisites"
+    },
+    {
+      "id": "the-architecture-runtimes",
+      "title": "The Architecture & Runtimes",
+      "section": "React Native Core & Architecture"
+    },
+    {
+      "id": "javascript-engine",
+      "title": "JavaScript Engine",
+      "section": "The Architecture & Runtimes"
+    },
+    {
+      "id": "hermes-js-engine-fast-startup-low-memory",
+      "title": "Hermes JS Engine (Fast startup & low memory)",
+      "section": "The Architecture & Runtimes"
+    },
+    {
+      "id": "v8-javascriptcore-jsc",
+      "title": "V8 / JavaScriptCore (JSC)",
+      "section": "The Architecture & Runtimes"
+    },
+    {
+      "id": "just-in-time-vs-ahead-of-time-aot-bytecode",
+      "title": "Just-In-Time vs Ahead-Of-Time (AOT) bytecode",
+      "section": "The Architecture & Runtimes"
+    },
+    {
+      "id": "native-interop-architecture",
+      "title": "Native Interop & Architecture",
+      "section": "The Architecture & Runtimes"
+    },
+    {
+      "id": "new-architecture-jsi-javascript-interface",
+      "title": "New Architecture: JSI (JavaScript Interface)",
+      "section": "The Architecture & Runtimes"
+    },
+    {
+      "id": "fabric-renderer-concurrent-native-ui",
+      "title": "Fabric Renderer (Concurrent Native UI)",
+      "section": "The Architecture & Runtimes"
+    },
+    {
+      "id": "turbomodules-lazy-native-modules",
+      "title": "TurboModules (Lazy Native Modules)",
+      "section": "The Architecture & Runtimes"
+    },
+    {
+      "id": "codegen-type-safe-c-bindings",
+      "title": "Codegen (Type-safe C++ bindings)",
+      "section": "The Architecture & Runtimes"
+    },
+    {
+      "id": "legacy-async-bridge-json-serialization",
+      "title": "Legacy Async Bridge (JSON Serialization)",
+      "section": "The Architecture & Runtimes"
+    },
+    {
+      "id": "core-ui-primitives",
+      "title": "Core UI Primitives",
+      "section": "Native Components & Layout"
+    },
+    {
+      "id": "standard-primitives",
+      "title": "Standard Primitives",
+      "section": "Core UI Primitives"
+    },
+    {
+      "id": "view-native-container-primitive",
+      "title": "View (Native container primitive)",
+      "section": "Core UI Primitives"
+    },
+    {
+      "id": "text-typography-nesting",
+      "title": "Text (Typography & nesting)",
+      "section": "Core UI Primitives"
+    },
+    {
+      "id": "image-imagebackground",
+      "title": "Image & ImageBackground",
+      "section": "Core UI Primitives"
+    },
+    {
+      "id": "textinput-keyboardavoidingview",
+      "title": "TextInput & KeyboardAvoidingView",
+      "section": "Core UI Primitives"
+    },
+    {
+      "id": "pressable-gesture-response",
+      "title": "Pressable (Gesture response)",
+      "section": "Core UI Primitives"
+    },
+    {
+      "id": "touchableopacity-touchablehighlight",
+      "title": "TouchableOpacity / TouchableHighlight",
+      "section": "Core UI Primitives"
+    },
+    {
+      "id": "interactive-controls",
+      "title": "Interactive Controls",
+      "section": "Core UI Primitives"
+    },
+    {
+      "id": "modal-native-presentation-dialogs",
+      "title": "Modal (Native presentation dialogs)",
+      "section": "Core UI Primitives"
+    },
+    {
+      "id": "activityindicator-loading-spinners",
+      "title": "ActivityIndicator (Loading spinners)",
+      "section": "Core UI Primitives"
+    },
+    {
+      "id": "statusbar-control",
+      "title": "StatusBar control",
+      "section": "Core UI Primitives"
+    },
+    {
+      "id": "switch-slider",
+      "title": "Switch & Slider",
+      "section": "Core UI Primitives"
+    },
+    {
+      "id": "flexbox-styling",
+      "title": "Flexbox & Styling",
+      "section": "Native Components & Layout"
+    },
+    {
+      "id": "layout-styling-engine",
+      "title": "Layout & Styling Engine",
+      "section": "Flexbox & Styling"
+    },
+    {
+      "id": "yoga-layout-engine-flexbox-default-column",
+      "title": "Yoga Layout Engine (Flexbox default column)",
+      "section": "Flexbox & Styling"
+    },
+    {
+      "id": "stylesheet-create-cached-styles",
+      "title": "StyleSheet.create (Cached styles)",
+      "section": "Flexbox & Styling"
+    },
+    {
+      "id": "dimensions-usewindowdimensions",
+      "title": "Dimensions & useWindowDimensions",
+      "section": "Flexbox & Styling"
+    },
+    {
+      "id": "safeareaview-react-native-safe-area-context",
+      "title": "SafeAreaView / react-native-safe-area-context",
+      "section": "Flexbox & Styling"
+    },
+    {
+      "id": "modern-styling-platform-specifics",
+      "title": "Modern Styling & Platform Specifics",
+      "section": "Flexbox & Styling"
+    },
+    {
+      "id": "nativewind-tailwind-for-react-native",
+      "title": "NativeWind / Tailwind for React Native",
+      "section": "Flexbox & Styling"
+    },
+    {
+      "id": "restyle-shopify-typed-ui-library",
+      "title": "Restyle (Shopify typed UI library)",
+      "section": "Flexbox & Styling"
+    },
+    {
+      "id": "platform-specific-extensions-ios-js-android-js",
+      "title": "Platform-specific extensions (.ios.js / .android.js)",
+      "section": "Flexbox & Styling"
+    },
+    {
+      "id": "platform-select-platform-os-conditionals",
+      "title": "Platform.select & Platform.OS conditionals",
+      "section": "Flexbox & Styling"
+    },
+    {
+      "id": "high-performance-lists",
+      "title": "High-Performance Lists",
+      "section": "Native Components & Layout"
+    },
+    {
+      "id": "built-in-scroll-containers",
+      "title": "Built-in Scroll Containers",
+      "section": "High-Performance Lists"
+    },
+    {
+      "id": "flatlist-virtualization-windowing",
+      "title": "FlatList (Virtualization & windowing)",
+      "section": "High-Performance Lists"
+    },
+    {
+      "id": "sectionlist-grouped-sections-headers",
+      "title": "SectionList (Grouped sections & headers)",
+      "section": "High-Performance Lists"
+    },
+    {
+      "id": "scrollview-small-scrolling-containers",
+      "title": "ScrollView (Small scrolling containers)",
+      "section": "High-Performance Lists"
+    },
+    {
+      "id": "optimized-list-solutions",
+      "title": "Optimized List Solutions",
+      "section": "High-Performance Lists"
+    },
+    {
+      "id": "flashlist-by-shopify-recycled-cell-rendering",
+      "title": "FlashList by Shopify (Recycled cell rendering)",
+      "section": "High-Performance Lists"
+    },
+    {
+      "id": "list-optimization-getitemlayout-maxtorenderperbatch",
+      "title": "List optimization: getItemLayout & maxToRenderPerBatch",
+      "section": "High-Performance Lists"
+    },
+    {
+      "id": "pull-to-refresh-refreshcontrol",
+      "title": "Pull-to-refresh (RefreshControl)",
+      "section": "High-Performance Lists"
+    },
+    {
+      "id": "end-reached-pagination-triggers",
+      "title": "End-reached pagination triggers",
+      "section": "High-Performance Lists"
+    },
+    {
+      "id": "react-navigation",
+      "title": "React Navigation",
+      "section": "Navigation & Routing"
+    },
+    {
+      "id": "navigation-paradigms",
+      "title": "Navigation Paradigms",
+      "section": "React Navigation"
+    },
+    {
+      "id": "native-stack-navigator-react-navigation-native-stack",
+      "title": "Native Stack Navigator (@react-navigation/native-stack)",
+      "section": "React Navigation"
+    },
+    {
+      "id": "bottom-tabs-navigator",
+      "title": "Bottom Tabs Navigator",
+      "section": "React Navigation"
+    },
+    {
+      "id": "drawer-navigator",
+      "title": "Drawer Navigator",
+      "section": "React Navigation"
+    },
+    {
+      "id": "navigator-control-lifecycle",
+      "title": "Navigator Control & Lifecycle",
+      "section": "React Navigation"
+    },
+    {
+      "id": "navigation-lifecycle-focus-blur-beforeremove",
+      "title": "Navigation Lifecycle (focus, blur, beforeRemove)",
+      "section": "React Navigation"
+    },
+    {
+      "id": "passing-type-safe-route-params",
+      "title": "Passing Type-Safe Route Params",
+      "section": "React Navigation"
+    },
+    {
+      "id": "header-customization-transitions",
+      "title": "Header customization & transitions",
+      "section": "React Navigation"
+    },
+    {
+      "id": "custom-back-handler-android-hardware-back",
+      "title": "Custom Back Handler (Android Hardware Back)",
+      "section": "React Navigation"
+    },
+    {
+      "id": "file-based-routing-deep-linking",
+      "title": "File-Based Routing & Deep Linking",
+      "section": "Navigation & Routing"
+    },
+    {
+      "id": "file-based-routing",
+      "title": "File-Based Routing",
+      "section": "File-Based Routing & Deep Linking"
+    },
+    {
+      "id": "expo-router-file-based-routes-tabs",
+      "title": "Expo Router (File-based routes & tabs)",
+      "section": "File-Based Routing & Deep Linking"
+    },
+    {
+      "id": "nested-layouts-stack-slots",
+      "title": "Nested Layouts & Stack Slots",
+      "section": "File-Based Routing & Deep Linking"
+    },
+    {
+      "id": "modal-presentation-intercepting-routes",
+      "title": "Modal Presentation & Intercepting Routes",
+      "section": "File-Based Routing & Deep Linking"
+    },
+    {
+      "id": "universal-deep-links",
+      "title": "Universal & Deep Links",
+      "section": "File-Based Routing & Deep Linking"
+    },
+    {
+      "id": "deep-linking-schemes-custom-scheme",
+      "title": "Deep Linking Schemes (custom-scheme://)",
+      "section": "File-Based Routing & Deep Linking"
+    },
+    {
+      "id": "universal-links-ios-app-links-android",
+      "title": "Universal Links (iOS) & App Links (Android)",
+      "section": "File-Based Routing & Deep Linking"
+    },
+    {
+      "id": "linking-api-url-parsing",
+      "title": "Linking API & URL parsing",
+      "section": "File-Based Routing & Deep Linking"
+    },
+    {
+      "id": "push-notification-deep-link-routing",
+      "title": "Push Notification deep link routing",
+      "section": "File-Based Routing & Deep Linking"
+    },
+    {
+      "id": "hardware-permissions",
+      "title": "Hardware & Permissions",
+      "section": "Native Device APIs & Modules"
+    },
+    {
+      "id": "device-hardware",
+      "title": "Device Hardware",
+      "section": "Hardware & Permissions"
+    },
+    {
+      "id": "expo-camera-react-native-vision-camera",
+      "title": "Expo Camera / react-native-vision-camera",
+      "section": "Hardware & Permissions"
+    },
+    {
+      "id": "location-gps-expo-location",
+      "title": "Location & GPS (expo-location)",
+      "section": "Hardware & Permissions"
+    },
+    {
+      "id": "sensors-accelerometer-gyroscope",
+      "title": "Sensors (Accelerometer, Gyroscope)",
+      "section": "Hardware & Permissions"
+    },
+    {
+      "id": "haptics-feedback-expo-haptics",
+      "title": "Haptics Feedback (expo-haptics)",
+      "section": "Hardware & Permissions"
+    },
+    {
+      "id": "permissions-security",
+      "title": "Permissions & Security",
+      "section": "Hardware & Permissions"
+    },
+    {
+      "id": "system-permissions-flow-ios-info-plist-android-manifest",
+      "title": "System Permissions Flow (iOS Info.plist & Android Manifest)",
+      "section": "Hardware & Permissions"
+    },
+    {
+      "id": "permission-state-handling-granted-denied-blocked",
+      "title": "Permission state handling (granted, denied, blocked)",
+      "section": "Hardware & Permissions"
+    },
+    {
+      "id": "biometrics-expo-local-authentication-faceid",
+      "title": "Biometrics (expo-local-authentication / FaceID)",
+      "section": "Hardware & Permissions"
+    },
+    {
+      "id": "storage-notifications",
+      "title": "Storage & Notifications",
+      "section": "Native Device APIs & Modules"
+    },
+    {
+      "id": "offline-storage-persistence",
+      "title": "Offline Storage & Persistence",
+      "section": "Storage & Notifications"
+    },
+    {
+      "id": "react-native-mmkv-ultra-fast-synchronous-kv",
+      "title": "react-native-mmkv (Ultra fast synchronous KV)",
+      "section": "Storage & Notifications"
+    },
+    {
+      "id": "asyncstorage-legacy-async-kv",
+      "title": "AsyncStorage (Legacy async KV)",
+      "section": "Storage & Notifications"
+    },
+    {
+      "id": "expo-secure-store-keychain-keystore-tokens",
+      "title": "expo-secure-store (Keychain / Keystore tokens)",
+      "section": "Storage & Notifications"
+    },
+    {
+      "id": "watermelondb-op-sqlite-offline-relational",
+      "title": "WatermelonDB / OP-SQLite (Offline relational)",
+      "section": "Storage & Notifications"
+    },
+    {
+      "id": "push-background-notifications",
+      "title": "Push & Background Notifications",
+      "section": "Storage & Notifications"
+    },
+    {
+      "id": "expo-notifications-push-local",
+      "title": "Expo Notifications (Push & Local)",
+      "section": "Storage & Notifications"
+    },
+    {
+      "id": "apple-push-notification-service-apns",
+      "title": "Apple Push Notification service (APNs)",
+      "section": "Storage & Notifications"
+    },
+    {
+      "id": "firebase-cloud-messaging-fcm",
+      "title": "Firebase Cloud Messaging (FCM)",
+      "section": "Storage & Notifications"
+    },
+    {
+      "id": "background-tasks-headless-js",
+      "title": "Background Tasks & Headless JS",
+      "section": "Storage & Notifications"
+    },
+    {
+      "id": "debugging-tooling",
+      "title": "Debugging Tooling",
+      "section": "Native Performance & Debugging"
+    },
+    {
+      "id": "inspectors-tooling",
+      "title": "Inspectors & Tooling",
+      "section": "Debugging Tooling"
+    },
+    {
+      "id": "react-native-devtools-hermes-debugger",
+      "title": "React Native DevTools (Hermes debugger)",
+      "section": "Debugging Tooling"
+    },
+    {
+      "id": "reactotron-state-network-inspection",
+      "title": "Reactotron (State & network inspection)",
+      "section": "Debugging Tooling"
+    },
+    {
+      "id": "flipper-native-debugging-suite",
+      "title": "Flipper (Native debugging suite)",
+      "section": "Debugging Tooling"
+    },
+    {
+      "id": "development-velocity",
+      "title": "Development Velocity",
+      "section": "Debugging Tooling"
+    },
+    {
+      "id": "fast-refresh-hot-reloading-internals",
+      "title": "Fast Refresh & Hot Reloading internals",
+      "section": "Debugging Tooling"
+    },
+    {
+      "id": "network-traffic-inspection",
+      "title": "Network Traffic Inspection",
+      "section": "Debugging Tooling"
+    },
+    {
+      "id": "redux-zustand-state-debugging",
+      "title": "Redux / Zustand state debugging",
+      "section": "Debugging Tooling"
+    },
+    {
+      "id": "profiling-fluid-animations",
+      "title": "Profiling & Fluid Animations",
+      "section": "Native Performance & Debugging"
+    },
+    {
+      "id": "declarative-gestures-animations",
+      "title": "Declarative Gestures & Animations",
+      "section": "Profiling & Fluid Animations"
+    },
+    {
+      "id": "react-native-reanimated-ui-thread-animations",
+      "title": "React Native Reanimated (UI thread animations)",
+      "section": "Profiling & Fluid Animations"
+    },
+    {
+      "id": "react-native-gesture-handler-native-touch-events",
+      "title": "react-native-gesture-handler (Native touch events)",
+      "section": "Profiling & Fluid Animations"
+    },
+    {
+      "id": "layoutanimation-animated-api",
+      "title": "LayoutAnimation & Animated API",
+      "section": "Profiling & Fluid Animations"
+    },
+    {
+      "id": "frame-rate-profiling",
+      "title": "Frame Rate & Profiling",
+      "section": "Profiling & Fluid Animations"
+    },
+    {
+      "id": "memory-leak-profiling-instruments-android-studio",
+      "title": "Memory Leak Profiling (Instruments & Android Studio)",
+      "section": "Profiling & Fluid Animations"
+    },
+    {
+      "id": "systrace-hermes-sampling-profiler",
+      "title": "Systrace & Hermes sampling profiler",
+      "section": "Profiling & Fluid Animations"
+    },
+    {
+      "id": "image-caching-expo-image-fastimage",
+      "title": "Image Caching (expo-image / FastImage)",
+      "section": "Profiling & Fluid Animations"
+    },
+    {
+      "id": "interactionmanager-requestanimationframe",
+      "title": "InteractionManager & requestAnimationFrame",
+      "section": "Profiling & Fluid Animations"
+    },
+    {
+      "id": "build-configurations-ci-cd",
+      "title": "Build Configurations & CI/CD",
+      "section": "Deployment & App Stores"
+    },
+    {
+      "id": "build-automation",
+      "title": "Build Automation",
+      "section": "Build Configurations & CI/CD"
+    },
+    {
+      "id": "eas-build-expo-application-services",
+      "title": "EAS Build (Expo Application Services)",
+      "section": "Build Configurations & CI/CD"
+    },
+    {
+      "id": "fastlane-automated-screenshot-release-pipelines",
+      "title": "Fastlane (Automated screenshot & release pipelines)",
+      "section": "Build Configurations & CI/CD"
+    },
+    {
+      "id": "github-actions-for-mobile-ci-cd",
+      "title": "GitHub Actions for Mobile CI/CD",
+      "section": "Build Configurations & CI/CD"
+    },
+    {
+      "id": "native-project-configuration",
+      "title": "Native Project Configuration",
+      "section": "Build Configurations & CI/CD"
+    },
+    {
+      "id": "ios-xcode-schemes-provisioning-profiles",
+      "title": "iOS Xcode Schemes & Provisioning Profiles",
+      "section": "Build Configurations & CI/CD"
+    },
+    {
+      "id": "android-gradle-flavors-keystore-signing",
+      "title": "Android Gradle Flavors & Keystore Signing",
+      "section": "Build Configurations & CI/CD"
+    },
+    {
+      "id": "expo-config-plugins-app-json-app-config-js",
+      "title": "Expo Config Plugins (app.json / app.config.js)",
+      "section": "Build Configurations & CI/CD"
+    },
+    {
+      "id": "native-pods-cocoapods-management",
+      "title": "Native Pods & CocoaPods management",
+      "section": "Build Configurations & CI/CD"
+    },
+    {
+      "id": "app-store-distribution-updates",
+      "title": "App Store Distribution & Updates",
+      "section": "Deployment & App Stores"
+    },
+    {
+      "id": "store-publishing",
+      "title": "Store Publishing",
+      "section": "App Store Distribution & Updates"
+    },
+    {
+      "id": "apple-app-store-testflight-distribution",
+      "title": "Apple App Store & TestFlight distribution",
+      "section": "App Store Distribution & Updates"
+    },
+    {
+      "id": "google-play-console-internal-testing-tracks",
+      "title": "Google Play Console & Internal Testing tracks",
+      "section": "App Store Distribution & Updates"
+    },
+    {
+      "id": "store-review-guidelines-metadata",
+      "title": "Store Review Guidelines & Metadata",
+      "section": "App Store Distribution & Updates"
+    },
+    {
+      "id": "post-launch-maintenance",
+      "title": "Post-Launch Maintenance",
+      "section": "App Store Distribution & Updates"
+    },
+    {
+      "id": "eas-update-over-the-air-ota-updates",
+      "title": "EAS Update (Over-the-Air OTA updates)",
+      "section": "App Store Distribution & Updates"
+    },
+    {
+      "id": "microsoft-codepush-ota-alternative",
+      "title": "Microsoft CodePush (OTA alternative)",
+      "section": "App Store Distribution & Updates"
+    },
+    {
+      "id": "sentry-bugsnag-crash-reporting",
+      "title": "Sentry / Bugsnag Crash Reporting",
+      "section": "App Store Distribution & Updates"
+    },
+    {
+      "id": "app-size-reduction-hermes-bytecode-splitting",
+      "title": "App size reduction & Hermes bytecode splitting",
+      "section": "App Store Distribution & Updates"
+    }
+  ]
+}

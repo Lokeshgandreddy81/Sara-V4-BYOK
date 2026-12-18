@@ -1,0 +1,731 @@
+{
+  "roadmapId": "inference-engineering",
+  "roadmapTitle": "Inference Engineering",
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": ""
+    },
+    {
+      "id": "basic-terminology",
+      "title": "Basic Terminology",
+      "section": "Introduction"
+    },
+    {
+      "id": "time-to-first-token",
+      "title": "Time to First Token",
+      "section": "Introduction"
+    },
+    {
+      "id": "tokens-per-second",
+      "title": "Tokens Per Second",
+      "section": "Introduction"
+    },
+    {
+      "id": "open-vs-closed-models",
+      "title": "Open vs Closed Models",
+      "section": "Introduction"
+    },
+    {
+      "id": "inference-vs-training",
+      "title": "Inference vs. Training",
+      "section": "Introduction"
+    },
+    {
+      "id": "shared-vs-dedicated-inf",
+      "title": "Shared vs. Dedicated Inf.",
+      "section": "Introduction"
+    },
+    {
+      "id": "the-inference-stack",
+      "title": "The Inference Stack",
+      "section": "Introduction"
+    },
+    {
+      "id": "neural-networks",
+      "title": "Neural Networks",
+      "section": "Models & Performance"
+    },
+    {
+      "id": "inter-token-latency",
+      "title": "Inter-Token Latency",
+      "section": "Neural Networks"
+    },
+    {
+      "id": "latency-vs-throughput",
+      "title": "Latency vs. Throughput",
+      "section": "Neural Networks"
+    },
+    {
+      "id": "latency-percentiles",
+      "title": "Latency Percentiles",
+      "section": "Neural Networks"
+    },
+    {
+      "id": "end-to-end-metrics",
+      "title": "End-to-End Metrics",
+      "section": "Neural Networks"
+    },
+    {
+      "id": "encoder-decoder-arch",
+      "title": "Encoder-Decoder Arch.",
+      "section": "Neural Networks"
+    },
+    {
+      "id": "large-language-models",
+      "title": "Large Language Models",
+      "section": "Models & Performance"
+    },
+    {
+      "id": "real-time-factor",
+      "title": "Real-Time Factor",
+      "section": "Large Language Models"
+    },
+    {
+      "id": "latency-metrics",
+      "title": "Latency Metrics",
+      "section": "Large Language Models"
+    },
+    {
+      "id": "prefill-decode-phases",
+      "title": "Prefill & Decode Phases",
+      "section": "Large Language Models"
+    },
+    {
+      "id": "online-vs-offline-inf",
+      "title": "Online vs. Offline Inf.",
+      "section": "Large Language Models"
+    },
+    {
+      "id": "transformer-blocks",
+      "title": "Transformer Blocks",
+      "section": "Large Language Models"
+    },
+    {
+      "id": "attention-mechanism",
+      "title": "Attention Mechanism",
+      "section": "Large Language Models"
+    },
+    {
+      "id": "kv-cache",
+      "title": "KV Cache",
+      "section": "Large Language Models"
+    },
+    {
+      "id": "mixture-of-experts-moe",
+      "title": "Mixture of Experts (MoE)",
+      "section": "Large Language Models"
+    },
+    {
+      "id": "image-video-models",
+      "title": "Image & Video Models",
+      "section": "Models & Performance"
+    },
+    {
+      "id": "asynchronous-inference",
+      "title": "Asynchronous Inference",
+      "section": "Image & Video Models"
+    },
+    {
+      "id": "inference-phases",
+      "title": "Inference Phases",
+      "section": "Image & Video Models"
+    },
+    {
+      "id": "ai-native-applications",
+      "title": "AI-Native Applications",
+      "section": "Image & Video Models"
+    },
+    {
+      "id": "consumer-vs-b2b",
+      "title": "Consumer vs. B2B",
+      "section": "Image & Video Models"
+    },
+    {
+      "id": "reasoning-models",
+      "title": "Reasoning Models",
+      "section": "Image & Video Models"
+    },
+    {
+      "id": "diffusion-models",
+      "title": "Diffusion Models",
+      "section": "Image & Video Models"
+    },
+    {
+      "id": "image-generation-arch",
+      "title": "Image Generation Arch.",
+      "section": "Image & Video Models"
+    },
+    {
+      "id": "few-step-image-generation",
+      "title": "Few-Step Image Generation",
+      "section": "Image & Video Models"
+    },
+    {
+      "id": "video-generation-models",
+      "title": "Video Generation Models",
+      "section": "Image & Video Models"
+    },
+    {
+      "id": "bottleneck-analysis",
+      "title": "Bottleneck Analysis",
+      "section": "Models & Performance"
+    },
+    {
+      "id": "application-context",
+      "title": "Application Context",
+      "section": "Bottleneck Analysis"
+    },
+    {
+      "id": "model-selection",
+      "title": "Model Selection",
+      "section": "Bottleneck Analysis"
+    },
+    {
+      "id": "model-evaluation",
+      "title": "Model Evaluation",
+      "section": "Bottleneck Analysis"
+    },
+    {
+      "id": "fine-tuning",
+      "title": "Fine-Tuning",
+      "section": "Bottleneck Analysis"
+    },
+    {
+      "id": "ops-byte-ratio",
+      "title": "Ops:Byte Ratio",
+      "section": "Bottleneck Analysis"
+    },
+    {
+      "id": "arithmetic-intensity",
+      "title": "Arithmetic Intensity",
+      "section": "Bottleneck Analysis"
+    },
+    {
+      "id": "roofline-model",
+      "title": "Roofline Model",
+      "section": "Bottleneck Analysis"
+    },
+    {
+      "id": "llm-bottlenecks",
+      "title": "LLM Bottlenecks",
+      "section": "Bottleneck Analysis"
+    },
+    {
+      "id": "attention-optimization",
+      "title": "Attention Optimization",
+      "section": "Models & Performance"
+    },
+    {
+      "id": "distillation",
+      "title": "Distillation",
+      "section": "Attention Optimization"
+    },
+    {
+      "id": "image-video-bottlenecks",
+      "title": "Image & Video Bottlenecks",
+      "section": "Attention Optimization"
+    },
+    {
+      "id": "flashattention",
+      "title": "FlashAttention",
+      "section": "Attention Optimization"
+    },
+    {
+      "id": "pagedattention",
+      "title": "PagedAttention",
+      "section": "Attention Optimization"
+    },
+    {
+      "id": "attention-variants",
+      "title": "Attention Variants",
+      "section": "Attention Optimization"
+    },
+    {
+      "id": "gpu-architecture",
+      "title": "GPU Architecture",
+      "section": "Hardware"
+    },
+    {
+      "id": "model-strategy",
+      "title": "Model Strategy",
+      "section": "GPU Architecture"
+    },
+    {
+      "id": "compute",
+      "title": "Compute",
+      "section": "GPU Architecture"
+    },
+    {
+      "id": "memory",
+      "title": "Memory",
+      "section": "GPU Architecture"
+    },
+    {
+      "id": "instances-interconnects",
+      "title": "Instances & Interconnects",
+      "section": "GPU Architecture"
+    },
+    {
+      "id": "sizing-procurement",
+      "title": "Sizing & Procurement",
+      "section": "GPU Architecture"
+    },
+    {
+      "id": "hopper",
+      "title": "Hopper",
+      "section": "GPU Architecture"
+    },
+    {
+      "id": "blackwell",
+      "title": "Blackwell",
+      "section": "GPU Architecture"
+    },
+    {
+      "id": "grace-vera",
+      "title": "Grace & Vera",
+      "section": "GPU Architecture"
+    },
+    {
+      "id": "gpu-models",
+      "title": "GPU Models",
+      "section": "Hardware"
+    },
+    {
+      "id": "desktop-inference",
+      "title": "Desktop Inference",
+      "section": "GPU Models"
+    },
+    {
+      "id": "nvidia",
+      "title": "NVIDIA",
+      "section": "GPU Models"
+    },
+    {
+      "id": "local-edge-inference",
+      "title": "Local & Edge Inference",
+      "section": "Hardware"
+    },
+    {
+      "id": "mobile-inference",
+      "title": "Mobile Inference",
+      "section": "Local & Edge Inference"
+    },
+    {
+      "id": "other-accelerators",
+      "title": "Other Accelerators",
+      "section": "Local & Edge Inference"
+    },
+    {
+      "id": "cuda",
+      "title": "CUDA",
+      "section": "Software"
+    },
+    {
+      "id": "kernel-selection-fusion",
+      "title": "Kernel Selection & Fusion",
+      "section": "CUDA"
+    },
+    {
+      "id": "writing-custom-kernels",
+      "title": "Writing Custom Kernels",
+      "section": "CUDA"
+    },
+    {
+      "id": "frameworks-libraries",
+      "title": "Frameworks & Libraries",
+      "section": "Software"
+    },
+    {
+      "id": "safetensors",
+      "title": "safetensors",
+      "section": "Frameworks & Libraries"
+    },
+    {
+      "id": "tensorrt",
+      "title": "TensorRT",
+      "section": "Frameworks & Libraries"
+    },
+    {
+      "id": "pytorch",
+      "title": "PyTorch",
+      "section": "Frameworks & Libraries"
+    },
+    {
+      "id": "model-formats-runtimes",
+      "title": "Model Formats & Runtimes",
+      "section": "Software"
+    },
+    {
+      "id": "onnx-runtime",
+      "title": "ONNX Runtime",
+      "section": "Model Formats & Runtimes"
+    },
+    {
+      "id": "transformers-diffusers",
+      "title": "Transformers & Diffusers",
+      "section": "Model Formats & Runtimes"
+    },
+    {
+      "id": "vllm",
+      "title": "vLLM",
+      "section": "Model Formats & Runtimes"
+    },
+    {
+      "id": "sglang",
+      "title": "SGLang",
+      "section": "Model Formats & Runtimes"
+    },
+    {
+      "id": "inference-engines",
+      "title": "Inference Engines",
+      "section": "Software"
+    },
+    {
+      "id": "aiperf",
+      "title": "AIPerf",
+      "section": "Inference Engines"
+    },
+    {
+      "id": "locust",
+      "title": "Locust",
+      "section": "Inference Engines"
+    },
+    {
+      "id": "sglang-genai-bench",
+      "title": "SGLang Genai-bench",
+      "section": "Inference Engines"
+    },
+    {
+      "id": "tensorrt-llm",
+      "title": "TensorRT-LLM",
+      "section": "Inference Engines"
+    },
+    {
+      "id": "nvidia-dynamo",
+      "title": "NVIDIA Dynamo",
+      "section": "Inference Engines"
+    },
+    {
+      "id": "benchmarking-profiling",
+      "title": "Benchmarking & Profiling",
+      "section": "Software"
+    },
+    {
+      "id": "performance-benchmarking",
+      "title": "Performance Benchmarking",
+      "section": "Benchmarking & Profiling"
+    },
+    {
+      "id": "profiling-performance",
+      "title": "Profiling Performance",
+      "section": "Benchmarking & Profiling"
+    },
+    {
+      "id": "quantization",
+      "title": "Quantization",
+      "section": "Inference Techniques"
+    },
+    {
+      "id": "quantization-approaches",
+      "title": "Quantization Approaches",
+      "section": "Quantization"
+    },
+    {
+      "id": "quantization-aware-training",
+      "title": "Quantization-Aware Training",
+      "section": "Quantization"
+    },
+    {
+      "id": "post-training-quantization",
+      "title": "Post-Training Quantization",
+      "section": "Quantization"
+    },
+    {
+      "id": "modelopt",
+      "title": "ModelOpt",
+      "section": "Quantization"
+    },
+    {
+      "id": "measuring-quality-impact",
+      "title": "Measuring Quality Impact",
+      "section": "Quantization"
+    },
+    {
+      "id": "speculative-decoding",
+      "title": "Speculative Decoding",
+      "section": "Inference Techniques"
+    },
+    {
+      "id": "structured-outputs",
+      "title": "Structured Outputs",
+      "section": "Speculative Decoding"
+    },
+    {
+      "id": "constrained-decoding",
+      "title": "Constrained Decoding",
+      "section": "Speculative Decoding"
+    },
+    {
+      "id": "speculation-algorithms",
+      "title": "Speculation Algorithms",
+      "section": "Speculative Decoding"
+    },
+    {
+      "id": "draft-target-decoding",
+      "title": "Draft-Target Decoding",
+      "section": "Speculative Decoding"
+    },
+    {
+      "id": "eagle",
+      "title": "EAGLE",
+      "section": "Speculative Decoding"
+    },
+    {
+      "id": "n-gram",
+      "title": "N-gram",
+      "section": "Speculative Decoding"
+    },
+    {
+      "id": "caching",
+      "title": "Caching",
+      "section": "Inference Techniques"
+    },
+    {
+      "id": "caching-approaches",
+      "title": "Caching Approaches",
+      "section": "Caching"
+    },
+    {
+      "id": "kv-cache-storage",
+      "title": "KV Cache Storage",
+      "section": "Caching"
+    },
+    {
+      "id": "cache-aware-routing",
+      "title": "Cache-Aware Routing",
+      "section": "Caching"
+    },
+    {
+      "id": "pipeline-parallelism",
+      "title": "Pipeline Parallelism",
+      "section": "Caching"
+    },
+    {
+      "id": "model-parallelism",
+      "title": "Model Parallelism",
+      "section": "Inference Techniques"
+    },
+    {
+      "id": "long-context-handling",
+      "title": "Long Context Handling",
+      "section": "Model Parallelism"
+    },
+    {
+      "id": "tensor-parallelism",
+      "title": "Tensor Parallelism",
+      "section": "Model Parallelism"
+    },
+    {
+      "id": "expert-parallelism",
+      "title": "Expert Parallelism",
+      "section": "Model Parallelism"
+    },
+    {
+      "id": "disaggregation",
+      "title": "Disaggregation",
+      "section": "Inference Techniques"
+    },
+    {
+      "id": "multi-node-inference",
+      "title": "Multi-Node Inference",
+      "section": "Disaggregation"
+    },
+    {
+      "id": "vision-language-models",
+      "title": "Vision Language Models",
+      "section": "Inference Beyond LLMs"
+    },
+    {
+      "id": "embedding-architectures",
+      "title": "Embedding Architectures",
+      "section": "Vision Language Models"
+    },
+    {
+      "id": "bert-style-models",
+      "title": "BERT-style models",
+      "section": "Vision Language Models"
+    },
+    {
+      "id": "video-processing-for-vlms",
+      "title": "Video Processing for VLMs",
+      "section": "Vision Language Models"
+    },
+    {
+      "id": "omni-modal-models",
+      "title": "Omni-Modal Models",
+      "section": "Vision Language Models"
+    },
+    {
+      "id": "embedding-models",
+      "title": "Embedding Models",
+      "section": "Inference Beyond LLMs"
+    },
+    {
+      "id": "llm-based-models",
+      "title": "LLM-based models",
+      "section": "Embedding Models"
+    },
+    {
+      "id": "embedding-model-inference",
+      "title": "Embedding Model Inference",
+      "section": "Embedding Models"
+    },
+    {
+      "id": "speech",
+      "title": "Speech",
+      "section": "Inference Beyond LLMs"
+    },
+    {
+      "id": "image-generation-inference",
+      "title": "Image Generation Inference",
+      "section": "Speech"
+    },
+    {
+      "id": "voice-activity-detection",
+      "title": "Voice Activity Detection",
+      "section": "Speech"
+    },
+    {
+      "id": "auto-speech-recognition",
+      "title": "Auto. Speech Recognition",
+      "section": "Speech"
+    },
+    {
+      "id": "image-video-generation",
+      "title": "Image & Video Generation",
+      "section": "Inference Beyond LLMs"
+    },
+    {
+      "id": "video-generation-inference",
+      "title": "Video Generation Inference",
+      "section": "Image & Video Generation"
+    },
+    {
+      "id": "text-to-speech-tts",
+      "title": "Text-to-Speech (TTS)",
+      "section": "Image & Video Generation"
+    },
+    {
+      "id": "streaming-tts",
+      "title": "Streaming TTS",
+      "section": "Image & Video Generation"
+    },
+    {
+      "id": "speech-to-speech-models",
+      "title": "Speech-to-Speech Models",
+      "section": "Image & Video Generation"
+    },
+    {
+      "id": "containerization",
+      "title": "Containerization",
+      "section": "Production"
+    },
+    {
+      "id": "dependency-management",
+      "title": "Dependency Management",
+      "section": "Containerization"
+    },
+    {
+      "id": "nims",
+      "title": "NIMs",
+      "section": "Containerization"
+    },
+    {
+      "id": "autoscaling",
+      "title": "Autoscaling",
+      "section": "Production"
+    },
+    {
+      "id": "continuous-batching",
+      "title": "Continuous Batching",
+      "section": "Autoscaling"
+    },
+    {
+      "id": "cold-starts",
+      "title": "Cold Starts",
+      "section": "Autoscaling"
+    },
+    {
+      "id": "routing-load-balancing",
+      "title": "Routing & Load Balancing",
+      "section": "Autoscaling"
+    },
+    {
+      "id": "multi-cloud",
+      "title": "Multi-Cloud",
+      "section": "Production"
+    },
+    {
+      "id": "gpu-procurement",
+      "title": "GPU Procurement",
+      "section": "Multi-Cloud"
+    },
+    {
+      "id": "capacity-management",
+      "title": "Capacity Management",
+      "section": "Multi-Cloud"
+    },
+    {
+      "id": "geo-aware-load-balancing",
+      "title": "Geo-Aware Load Balancing",
+      "section": "Multi-Cloud"
+    },
+    {
+      "id": "lora-aware-routing",
+      "title": "LoRA-Aware Routing",
+      "section": "Multi-Cloud"
+    },
+    {
+      "id": "request-queueing",
+      "title": "Request Queueing",
+      "section": "Multi-Cloud"
+    },
+    {
+      "id": "scale-to-zero",
+      "title": "Scale to Zero",
+      "section": "Multi-Cloud"
+    },
+    {
+      "id": "testing-deployment",
+      "title": "Testing & Deployment",
+      "section": "Production"
+    },
+    {
+      "id": "security-and-compliance",
+      "title": "Security and Compliance",
+      "section": "Testing & Deployment"
+    },
+    {
+      "id": "zero-downtime-deplo",
+      "title": "Zero-Downtime Deplo.",
+      "section": "Testing & Deployment"
+    },
+    {
+      "id": "cost-estimation",
+      "title": "Cost Estimation",
+      "section": "Testing & Deployment"
+    },
+    {
+      "id": "observability",
+      "title": "Observability",
+      "section": "Testing & Deployment"
+    },
+    {
+      "id": "indep-component-scaling",
+      "title": "Indep. Component Scaling",
+      "section": "Testing & Deployment"
+    }
+  ]
+}

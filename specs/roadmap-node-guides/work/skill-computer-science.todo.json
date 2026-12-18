@@ -1,0 +1,1156 @@
+{
+  "roadmap": "skill-computer-science",
+  "count": 230,
+  "nodes": [
+    {
+      "id": "pick-a-language",
+      "title": "Pick a Language",
+      "section": "Programming & Language Foundations"
+    },
+    {
+      "id": "systems-languages",
+      "title": "Systems Languages",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "lang-c",
+      "title": "C",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "lang-cpp",
+      "title": "C++",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "lang-rust",
+      "title": "Rust",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "lang-go",
+      "title": "Go",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "application-languages",
+      "title": "Application Languages",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "lang-python",
+      "title": "Python",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "lang-java",
+      "title": "Java",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "lang-csharp",
+      "title": "C#",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "data-structures",
+      "title": "Data Structures",
+      "section": "Data Structures"
+    },
+    {
+      "id": "linear-data-structures",
+      "title": "Linear Data Structures",
+      "section": "Data Structures"
+    },
+    {
+      "id": "array",
+      "title": "Array",
+      "section": "Data Structures"
+    },
+    {
+      "id": "linked-list",
+      "title": "Linked List",
+      "section": "Data Structures"
+    },
+    {
+      "id": "stack",
+      "title": "Stack",
+      "section": "Data Structures"
+    },
+    {
+      "id": "queue",
+      "title": "Queue",
+      "section": "Data Structures"
+    },
+    {
+      "id": "hash-table",
+      "title": "Hash Table",
+      "section": "Data Structures"
+    },
+    {
+      "id": "trees",
+      "title": "Trees",
+      "section": "Data Structures"
+    },
+    {
+      "id": "tree",
+      "title": "Tree",
+      "section": "Data Structures"
+    },
+    {
+      "id": "binary-tree",
+      "title": "Binary Tree",
+      "section": "Data Structures"
+    },
+    {
+      "id": "binary-search-tree",
+      "title": "Binary Search Tree",
+      "section": "Data Structures"
+    },
+    {
+      "id": "full-binary-tree",
+      "title": "Full Binary Tree",
+      "section": "Data Structures"
+    },
+    {
+      "id": "complete-binary-tree",
+      "title": "Complete Binary Tree",
+      "section": "Data Structures"
+    },
+    {
+      "id": "balanced-tree",
+      "title": "Balanced Tree",
+      "section": "Data Structures"
+    },
+    {
+      "id": "unbalanced-tree",
+      "title": "Unbalanced Tree",
+      "section": "Data Structures"
+    },
+    {
+      "id": "graphs",
+      "title": "Graphs",
+      "section": "Data Structures"
+    },
+    {
+      "id": "graph",
+      "title": "Graph",
+      "section": "Data Structures"
+    },
+    {
+      "id": "directed-graph",
+      "title": "Directed Graph",
+      "section": "Data Structures"
+    },
+    {
+      "id": "undirected-graph",
+      "title": "Undirected Graph",
+      "section": "Data Structures"
+    },
+    {
+      "id": "spanning-tree",
+      "title": "Spanning Tree",
+      "section": "Data Structures"
+    },
+    {
+      "id": "representation",
+      "title": "Representation",
+      "section": "Data Structures"
+    },
+    {
+      "id": "adjacency-matrix",
+      "title": "Adjacency Matrix",
+      "section": "Data Structures"
+    },
+    {
+      "id": "adjacency-list",
+      "title": "Adjacency List",
+      "section": "Data Structures"
+    },
+    {
+      "id": "priority-queues-heaps",
+      "title": "Priority Queues & Heaps",
+      "section": "Data Structures"
+    },
+    {
+      "id": "heap",
+      "title": "Heap",
+      "section": "Data Structures"
+    },
+    {
+      "id": "asymptotic-notation",
+      "title": "Asymptotic Notation",
+      "section": "Algorithms & Asymptotic Analysis"
+    },
+    {
+      "id": "asymptotic-bounds",
+      "title": "Asymptotic Bounds",
+      "section": "Asymptotic Notation"
+    },
+    {
+      "id": "big-o",
+      "title": "Big O",
+      "section": "Asymptotic Notation"
+    },
+    {
+      "id": "big-theta",
+      "title": "Big-Theta",
+      "section": "Asymptotic Notation"
+    },
+    {
+      "id": "big-omega",
+      "title": "Big Omega",
+      "section": "Asymptotic Notation"
+    },
+    {
+      "id": "small-o",
+      "title": "Small O",
+      "section": "Asymptotic Notation"
+    },
+    {
+      "id": "small-omega",
+      "title": "Small Omega",
+      "section": "Asymptotic Notation"
+    },
+    {
+      "id": "common-runtimes",
+      "title": "Common Runtimes",
+      "section": "Asymptotic Notation"
+    },
+    {
+      "id": "constant",
+      "title": "Constant",
+      "section": "Asymptotic Notation"
+    },
+    {
+      "id": "logarithmic",
+      "title": "Logarithmic",
+      "section": "Asymptotic Notation"
+    },
+    {
+      "id": "linear",
+      "title": "Linear",
+      "section": "Asymptotic Notation"
+    },
+    {
+      "id": "polynomial",
+      "title": "Polynomial",
+      "section": "Asymptotic Notation"
+    },
+    {
+      "id": "exponential",
+      "title": "Exponential",
+      "section": "Asymptotic Notation"
+    },
+    {
+      "id": "factorial",
+      "title": "Factorial",
+      "section": "Asymptotic Notation"
+    },
+    {
+      "id": "common-algorithms",
+      "title": "Common Algorithms",
+      "section": "Algorithms & Asymptotic Analysis"
+    },
+    {
+      "id": "sorting",
+      "title": "Sorting",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "quick-sort",
+      "title": "Quick Sort",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "merge-sort",
+      "title": "Merge Sort",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "heap-sort",
+      "title": "Heap Sort",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "insertion-sort",
+      "title": "Insertion Sort",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "bubble-sort",
+      "title": "Bubble Sort",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "selection-sort",
+      "title": "Selection Sort",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "searching-recursion",
+      "title": "Searching & Recursion",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "binary-search",
+      "title": "Binary Search",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "linear-search",
+      "title": "Linear Search",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "tail-recursion",
+      "title": "Tail Recursion",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "non-tail-recursion",
+      "title": "Non-Tail Recursion",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "tree-traversals",
+      "title": "Tree Traversals",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "pre-order-traversal",
+      "title": "Pre-Order Traversal",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "in-order-traversal",
+      "title": "In-Order Traversal",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "post-order-traversal",
+      "title": "Post Order Traversal",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "tree-bfs",
+      "title": "Breadth First Search",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "tree-dfs",
+      "title": "Depth First Search",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "graph-algorithms",
+      "title": "Graph Algorithms",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "graph-bfs",
+      "title": "Breadth First Search",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "graph-dfs",
+      "title": "Depth First Search",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "graph-dijkstra",
+      "title": "Dijkstra's Algorithm",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "bellman-ford-s-algorithm",
+      "title": "Bellman Ford's Algorithm",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "a-algorithm",
+      "title": "A* Algorithm",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "greedy-algorithms",
+      "title": "Greedy Algorithms",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "greedy-dijkstra",
+      "title": "Dijkstra's Algorithm",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "kruskal-s-algorithm",
+      "title": "Kruskal's Algorithm",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "prim-s-algorithm",
+      "title": "Prim's Algorithm",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "huffman-coding",
+      "title": "Huffman Coding",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "ford-fulkerson-algorithm",
+      "title": "Ford-Fulkerson Algorithm",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "back-tracking",
+      "title": "Back Tracking",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "solving-n-queen-problem",
+      "title": "Solving N Queen Problem",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "finding-hamiltonian-paths",
+      "title": "Finding Hamiltonian Paths",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "maze-solving-problem",
+      "title": "Maze Solving Problem",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "the-knight-s-tour-problem",
+      "title": "The Knight's Tour Problem",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "caches",
+      "title": "Caches",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "lru-cache",
+      "title": "LRU Cache",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "lfu-cache",
+      "title": "LFU Cache",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "mfu-cache",
+      "title": "MFU Cache",
+      "section": "Common Algorithms"
+    },
+    {
+      "id": "low-level-computational-primitives",
+      "title": "Low-Level Computational Primitives",
+      "section": "Computer Architecture & String Algorithms"
+    },
+    {
+      "id": "endianess",
+      "title": "Endianess",
+      "section": "Low-Level Computational Primitives"
+    },
+    {
+      "id": "big-endian",
+      "title": "Big Endian",
+      "section": "Low-Level Computational Primitives"
+    },
+    {
+      "id": "little-endian",
+      "title": "Little Endian",
+      "section": "Low-Level Computational Primitives"
+    },
+    {
+      "id": "character-encodings",
+      "title": "Character Encodings",
+      "section": "Low-Level Computational Primitives"
+    },
+    {
+      "id": "ascii",
+      "title": "ASCII",
+      "section": "Low-Level Computational Primitives"
+    },
+    {
+      "id": "unicode",
+      "title": "Unicode",
+      "section": "Low-Level Computational Primitives"
+    },
+    {
+      "id": "bit-manipulation",
+      "title": "Bit Manipulation",
+      "section": "Low-Level Computational Primitives"
+    },
+    {
+      "id": "bitwise-operators",
+      "title": "Bitwise Operators",
+      "section": "Low-Level Computational Primitives"
+    },
+    {
+      "id": "numerical-representation",
+      "title": "Numerical Representation",
+      "section": "Low-Level Computational Primitives"
+    },
+    {
+      "id": "floating-point-math",
+      "title": "Floating Point Math",
+      "section": "Low-Level Computational Primitives"
+    },
+    {
+      "id": "string-search-manipulations",
+      "title": "String Search & Manipulations",
+      "section": "Computer Architecture & String Algorithms"
+    },
+    {
+      "id": "text-pattern-processing",
+      "title": "Text & Pattern Processing",
+      "section": "String Search & Manipulations"
+    },
+    {
+      "id": "substring-search",
+      "title": "Substring Search",
+      "section": "String Search & Manipulations"
+    },
+    {
+      "id": "brute-force-search",
+      "title": "Brute Force Search",
+      "section": "String Search & Manipulations"
+    },
+    {
+      "id": "search-pattern-in-text",
+      "title": "Search Pattern in Text",
+      "section": "String Search & Manipulations"
+    },
+    {
+      "id": "suffix-arrays",
+      "title": "Suffix Arrays",
+      "section": "String Search & Manipulations"
+    },
+    {
+      "id": "string-matching-algorithms",
+      "title": "String Matching Algorithms",
+      "section": "String Search & Manipulations"
+    },
+    {
+      "id": "knuth-morris-pratt",
+      "title": "Knuth-Morris Pratt",
+      "section": "String Search & Manipulations"
+    },
+    {
+      "id": "boyer-moore",
+      "title": "Boyer-Moore",
+      "section": "String Search & Manipulations"
+    },
+    {
+      "id": "robin-karp",
+      "title": "Robin-Karp",
+      "section": "String Search & Manipulations"
+    },
+    {
+      "id": "rabin-karp-full",
+      "title": "Rabin-Karp Algorithm",
+      "section": "String Search & Manipulations"
+    },
+    {
+      "id": "design-patterns-uml",
+      "title": "Design Patterns & UML",
+      "section": "Software Design & Modeling"
+    },
+    {
+      "id": "common-uml-diagrams",
+      "title": "Common UML Diagrams",
+      "section": "Design Patterns & UML"
+    },
+    {
+      "id": "class-diagrams",
+      "title": "Class Diagrams",
+      "section": "Design Patterns & UML"
+    },
+    {
+      "id": "sequence-diagrams",
+      "title": "Sequence Diagrams",
+      "section": "Design Patterns & UML"
+    },
+    {
+      "id": "usecase-diagrams",
+      "title": "Usecase Diagrams",
+      "section": "Design Patterns & UML"
+    },
+    {
+      "id": "activity-diagrams",
+      "title": "Activity Diagrams",
+      "section": "Design Patterns & UML"
+    },
+    {
+      "id": "statemachine-diagrams",
+      "title": "Statemachine Diagrams",
+      "section": "Design Patterns & UML"
+    },
+    {
+      "id": "design-patterns",
+      "title": "Design Patterns",
+      "section": "Design Patterns & UML"
+    },
+    {
+      "id": "gof-design-patterns",
+      "title": "GoF Design Patterns",
+      "section": "Design Patterns & UML"
+    },
+    {
+      "id": "architectural-patterns",
+      "title": "Architectural Patterns",
+      "section": "Design Patterns & UML"
+    },
+    {
+      "id": "dependency-injection",
+      "title": "Dependency Injection",
+      "section": "Design Patterns & UML"
+    },
+    {
+      "id": "null-object-pattern",
+      "title": "Null Object Pattern",
+      "section": "Design Patterns & UML"
+    },
+    {
+      "id": "type-object-pattern",
+      "title": "Type Object Pattern",
+      "section": "Design Patterns & UML"
+    },
+    {
+      "id": "basic-math-skills",
+      "title": "Basic Math Skills",
+      "section": "Theory of Computation & Mathematics"
+    },
+    {
+      "id": "discrete-mathematics",
+      "title": "Discrete Mathematics",
+      "section": "Basic Math Skills"
+    },
+    {
+      "id": "probability",
+      "title": "Probability",
+      "section": "Basic Math Skills"
+    },
+    {
+      "id": "combinatorics",
+      "title": "Combinatorics",
+      "section": "Basic Math Skills"
+    },
+    {
+      "id": "prefix-trees-retrieval",
+      "title": "Prefix Trees & Retrieval",
+      "section": "Basic Math Skills"
+    },
+    {
+      "id": "tries",
+      "title": "Tries",
+      "section": "Basic Math Skills"
+    },
+    {
+      "id": "complexity-classes",
+      "title": "Complexity Classes",
+      "section": "Theory of Computation & Mathematics"
+    },
+    {
+      "id": "core-complexity-classes",
+      "title": "Core Complexity Classes",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "p",
+      "title": "P",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "np",
+      "title": "NP",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "p-np",
+      "title": "P = NP",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "np-hard",
+      "title": "NP Hard",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "co-np",
+      "title": "Co-NP",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "np-complete",
+      "title": "NP Complete",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "travelling-salesman-problem",
+      "title": "Travelling Salesman Problem",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "knapsack-problem",
+      "title": "Knapsack Problem",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "longest-path-problem",
+      "title": "Longest Path Problem",
+      "section": "Complexity Classes"
+    },
+    {
+      "id": "networking",
+      "title": "Networking",
+      "section": "Systems, Databases & Networking"
+    },
+    {
+      "id": "network-protocols-models",
+      "title": "Network Protocols & Models",
+      "section": "Networking"
+    },
+    {
+      "id": "osi-model",
+      "title": "OSI Model",
+      "section": "Networking"
+    },
+    {
+      "id": "tcp-ip-model",
+      "title": "TCP/IP Model",
+      "section": "Networking"
+    },
+    {
+      "id": "dns",
+      "title": "DNS",
+      "section": "Networking"
+    },
+    {
+      "id": "http",
+      "title": "HTTP",
+      "section": "Networking"
+    },
+    {
+      "id": "tls-https",
+      "title": "TLS & HTTPS",
+      "section": "Networking"
+    },
+    {
+      "id": "sockets",
+      "title": "Sockets",
+      "section": "Networking"
+    },
+    {
+      "id": "specialized-networking",
+      "title": "Specialized Networking",
+      "section": "Networking"
+    },
+    {
+      "id": "network-engineer-track",
+      "title": "Network Engineer Track",
+      "section": "Networking"
+    },
+    {
+      "id": "databases",
+      "title": "Databases",
+      "section": "Systems, Databases & Networking"
+    },
+    {
+      "id": "data-modeling",
+      "title": "Data Modeling",
+      "section": "Databases"
+    },
+    {
+      "id": "sql-vs-nosql-databases",
+      "title": "SQL vs NoSQL Databases",
+      "section": "Databases"
+    },
+    {
+      "id": "normalization-denormalization",
+      "title": "Normalization / Denormalization",
+      "section": "Databases"
+    },
+    {
+      "id": "entity-relationship-model",
+      "title": "Entity-Relationship Model",
+      "section": "Databases"
+    },
+    {
+      "id": "sql-sublanguages",
+      "title": "SQL Sublanguages",
+      "section": "Databases"
+    },
+    {
+      "id": "ddl",
+      "title": "DDL",
+      "section": "Databases"
+    },
+    {
+      "id": "dml",
+      "title": "DML",
+      "section": "Databases"
+    },
+    {
+      "id": "dql",
+      "title": "DQL",
+      "section": "Databases"
+    },
+    {
+      "id": "dcl",
+      "title": "DCL",
+      "section": "Databases"
+    },
+    {
+      "id": "transactions-internals",
+      "title": "Transactions & Internals",
+      "section": "Databases"
+    },
+    {
+      "id": "locking",
+      "title": "Locking",
+      "section": "Databases"
+    },
+    {
+      "id": "acid-model",
+      "title": "ACID Model",
+      "section": "Databases"
+    },
+    {
+      "id": "transactions",
+      "title": "Transactions",
+      "section": "Databases"
+    },
+    {
+      "id": "indexes",
+      "title": "Indexes",
+      "section": "Databases"
+    },
+    {
+      "id": "views",
+      "title": "Views",
+      "section": "Databases"
+    },
+    {
+      "id": "stored-procedures",
+      "title": "Stored Procedures",
+      "section": "Databases"
+    },
+    {
+      "id": "base",
+      "title": "BASE",
+      "section": "Databases"
+    },
+    {
+      "id": "distributed-systems",
+      "title": "Distributed Systems",
+      "section": "Databases"
+    },
+    {
+      "id": "cap-theorem",
+      "title": "CAP Theorem",
+      "section": "Databases"
+    },
+    {
+      "id": "pacelc",
+      "title": "PACELC",
+      "section": "Databases"
+    },
+    {
+      "id": "database-federation",
+      "title": "Database Federation",
+      "section": "Databases"
+    },
+    {
+      "id": "replication",
+      "title": "Replication",
+      "section": "Databases"
+    },
+    {
+      "id": "sharding",
+      "title": "Sharding",
+      "section": "Databases"
+    },
+    {
+      "id": "system-design",
+      "title": "System Design",
+      "section": "Systems, Databases & Networking"
+    },
+    {
+      "id": "scalability-resilience",
+      "title": "Scalability & Resilience",
+      "section": "System Design"
+    },
+    {
+      "id": "horizontal-vs-vertical-scaling",
+      "title": "Horizontal vs Vertical Scaling",
+      "section": "System Design"
+    },
+    {
+      "id": "load-balancing",
+      "title": "Load Balancing",
+      "section": "System Design"
+    },
+    {
+      "id": "clustering",
+      "title": "Clustering",
+      "section": "System Design"
+    },
+    {
+      "id": "caching",
+      "title": "Caching",
+      "section": "System Design"
+    },
+    {
+      "id": "cdn",
+      "title": "CDN",
+      "section": "System Design"
+    },
+    {
+      "id": "queues",
+      "title": "Queues",
+      "section": "System Design"
+    },
+    {
+      "id": "proxy",
+      "title": "Proxy",
+      "section": "System Design"
+    },
+    {
+      "id": "apis-integration",
+      "title": "APIs & Integration",
+      "section": "System Design"
+    },
+    {
+      "id": "architectural-styles",
+      "title": "Architectural Styles",
+      "section": "System Design"
+    },
+    {
+      "id": "rest",
+      "title": "REST",
+      "section": "System Design"
+    },
+    {
+      "id": "graphql",
+      "title": "GraphQL",
+      "section": "System Design"
+    },
+    {
+      "id": "grpc",
+      "title": "gRPC",
+      "section": "System Design"
+    },
+    {
+      "id": "cloud-design-patterns",
+      "title": "Cloud Design Patterns",
+      "section": "System Design"
+    },
+    {
+      "id": "real-time-communication",
+      "title": "Real-Time Communication",
+      "section": "System Design"
+    },
+    {
+      "id": "long-polling",
+      "title": "Long Polling",
+      "section": "System Design"
+    },
+    {
+      "id": "short-polling",
+      "title": "Short Polling",
+      "section": "System Design"
+    },
+    {
+      "id": "web-sockets",
+      "title": "Web Sockets",
+      "section": "System Design"
+    },
+    {
+      "id": "sse",
+      "title": "SSE",
+      "section": "System Design"
+    },
+    {
+      "id": "balanced-search-trees",
+      "title": "Balanced Search Trees",
+      "section": "System Design"
+    },
+    {
+      "id": "avl-trees",
+      "title": "AVL Trees",
+      "section": "System Design"
+    },
+    {
+      "id": "red-black-trees",
+      "title": "Red / Black Trees",
+      "section": "System Design"
+    },
+    {
+      "id": "b-tree",
+      "title": "B-Tree",
+      "section": "System Design"
+    },
+    {
+      "id": "2-3-search-trees",
+      "title": "2 3 Search Trees",
+      "section": "System Design"
+    },
+    {
+      "id": "2-3-4-trees",
+      "title": "2 3 4 Trees",
+      "section": "System Design"
+    },
+    {
+      "id": "k-ary-m-ary-tree",
+      "title": "K-ary / M-ary Tree",
+      "section": "System Design"
+    },
+    {
+      "id": "k-d-trees",
+      "title": "K-D Trees",
+      "section": "System Design"
+    },
+    {
+      "id": "skip-lists",
+      "title": "Skip Lists",
+      "section": "System Design"
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "section": "Security & Operating Systems"
+    },
+    {
+      "id": "cryptography-web-security",
+      "title": "Cryptography & Web Security",
+      "section": "Security"
+    },
+    {
+      "id": "owasp-top-10",
+      "title": "OWASP Top 10",
+      "section": "Security"
+    },
+    {
+      "id": "public-key-cryptography",
+      "title": "Public Key Cryptography",
+      "section": "Security"
+    },
+    {
+      "id": "hashing-encryption-encoding",
+      "title": "Hashing / Encryption / Encoding",
+      "section": "Security"
+    },
+    {
+      "id": "hashing-algorithms",
+      "title": "Hashing Algorithms",
+      "section": "Security"
+    },
+    {
+      "id": "security-specialization",
+      "title": "Security Specialization",
+      "section": "Security"
+    },
+    {
+      "id": "cyber-security-track",
+      "title": "Cyber Security Track",
+      "section": "Security"
+    },
+    {
+      "id": "how-computers-work",
+      "title": "How Computers Work",
+      "section": "Security & Operating Systems"
+    },
+    {
+      "id": "computer-hardware-architecture",
+      "title": "Computer Hardware & Architecture",
+      "section": "How Computers Work"
+    },
+    {
+      "id": "how-cpu-executes-programs",
+      "title": "How CPU Executes Programs",
+      "section": "How Computers Work"
+    },
+    {
+      "id": "registers-and-ram",
+      "title": "Registers and RAM",
+      "section": "How Computers Work"
+    },
+    {
+      "id": "instructions-and-programs",
+      "title": "Instructions and Programs",
+      "section": "How Computers Work"
+    },
+    {
+      "id": "cpu-cache",
+      "title": "CPU Cache",
+      "section": "How Computers Work"
+    },
+    {
+      "id": "how-computers-calculate",
+      "title": "How Computers Calculate",
+      "section": "How Computers Work"
+    },
+    {
+      "id": "hardware-interrupts",
+      "title": "Hardware Interrupts",
+      "section": "How Computers Work"
+    },
+    {
+      "id": "cpu-interrupts",
+      "title": "CPU Interrupts",
+      "section": "How Computers Work"
+    },
+    {
+      "id": "processes-and-threads",
+      "title": "Processes and Threads",
+      "section": "Security & Operating Systems"
+    },
+    {
+      "id": "os-process-model",
+      "title": "OS Process Model",
+      "section": "Processes and Threads"
+    },
+    {
+      "id": "processes-vs-threads",
+      "title": "Processes vs Threads",
+      "section": "Processes and Threads"
+    },
+    {
+      "id": "process-forking",
+      "title": "Process Forking",
+      "section": "Processes and Threads"
+    },
+    {
+      "id": "memory-management",
+      "title": "Memory Management",
+      "section": "Processes and Threads"
+    },
+    {
+      "id": "concurrency-synchronization",
+      "title": "Concurrency & Synchronization",
+      "section": "Processes and Threads"
+    },
+    {
+      "id": "lock-mutex-semaphore",
+      "title": "Lock / Mutex / Semaphore",
+      "section": "Processes and Threads"
+    },
+    {
+      "id": "concurrency-in-multiple-cores",
+      "title": "Concurrency in Multiple Cores",
+      "section": "Processes and Threads"
+    },
+    {
+      "id": "scheduling-algorithms",
+      "title": "Scheduling Algorithms",
+      "section": "Processes and Threads"
+    }
+  ]
+}

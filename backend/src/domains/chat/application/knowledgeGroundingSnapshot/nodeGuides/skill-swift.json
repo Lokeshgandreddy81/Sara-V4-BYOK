@@ -1,0 +1,1827 @@
+{
+  "variables-constants-types": {
+    "description": "Swift is a statically typed, type-safe language where every value has a concrete type checked at compile time. This section covers declaring immutable and mutable bindings, leveraging type inference, working with built-in scalar and string types, and branching or iterating safely with Swift's control flow constructs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: The Basics",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/"
+      }
+    ]
+  },
+  "variables-declaration": {
+    "description": "Swift requires every constant or variable to be declared with let or var before use and initialized before it is read. Preferring let by default signals intent to both readers and the compiler, enabling extra optimizations and preventing accidental state mutation across scopes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Constants and Variables",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/#Constants-and-Variables"
+      }
+    ]
+  },
+  "let-immutable-constants": {
+    "description": "Declaring a binding with let creates an immutable constant whose value can be assigned once and never reassigned afterward. For value types like structs and arrays, let also locks down all stored properties and elements; for class instances, it prevents reassigning the reference while still allowing mutable properties on the object to change.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Declaring Constants and Variables",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/#Declaring-Constants-and-Variables"
+      }
+    ]
+  },
+  "var-mutable-variables": {
+    "description": "The var keyword declares a mutable binding whose value can be reassigned throughout its lifetime. Swift warns whenever a var is never mutated so you can tighten it to let, and computed properties always use var because their returned value is recalculated rather than stored once.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: The Basics",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/"
+      }
+    ]
+  },
+  "type-inference-type-annotation": {
+    "description": "Swift infers types automatically from initial values—treating integer literals as Int and floating-point literals as Double—so redundant annotations stay out of the way. Explicit type annotations like let ratio: Float = 0.5 remain necessary when declaring uninitialized variables, choosing a narrower numeric type, or clarifying protocol existential types.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Type Safety and Type Inference",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/#Type-Safety-and-Type-Inference"
+      }
+    ]
+  },
+  "primitive-types-int-double-float-bool-string": {
+    "description": "Swift's core scalar types are implemented as structs in the standard library rather than special compiler primitives: Int matches the platform word size (64-bit on modern Apple silicon), Double provides 64-bit IEEE 754 precision over 32-bit Float, Bool only accepts true or false, and String stores Unicode-correct extended grapheme clusters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Integers and Floating-Point Numbers",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/#Integers"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Swift Standard Library",
+        "url": "https://developer.apple.com/documentation/swift"
+      }
+    ]
+  },
+  "string-interpolation-multiline-strings": {
+    "description": "String interpolation embeds any expression inside \\(...) within a string literal, backed by the extensible StringInterpolationProtocol. Triple-quoted literals (\"\"\"...\"\"\") preserve line breaks while automatically stripping indentation aligned with the closing delimiter, making embedded JSON, SQL, or prompts easy to read.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Strings and Characters",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/stringsandcharacters/"
+      }
+    ]
+  },
+  "control-flow-conditionals": {
+    "description": "Swift's control flow constructs include if/else expressions, exhaustive switch statements with pattern matching, guard early-exit checks, and structured loops. Parentheses around conditions are optional, but curly braces around branch bodies are always mandatory to eliminate dangling-else bugs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Control Flow",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/controlflow/"
+      }
+    ]
+  },
+  "if-else-if-else": {
+    "description": "Swift's if, else if, and else branches require strictly Boolean conditions—integers or non-nil references never coerce to true. Since Swift 5.9, if/else can also act as an expression to assign a constant directly or return a value from a function without declaring a temporary variable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Conditional Statements",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/controlflow/#Conditional-Statements"
+      }
+    ]
+  },
+  "switch-advanced-pattern-matching": {
+    "description": "Swift switch statements must be exhaustive across all possible values and do not fall through implicitly between cases. Cases can match ranges, tuples, enum associated values, type casts, and where clauses, letting you decompose complex state cleanly while the compiler catches unhandled enum cases automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Switch",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/controlflow/#Switch"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Patterns",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/patterns/"
+      }
+    ]
+  },
+  "guard-statements-early-return": {
+    "description": "A guard statement checks a precondition and requires its else block to exit the current scope via return, throw, break, or continue. Any constants bound inside guard let remain in scope for the rest of the enclosing block, flattening nested pyramids of doom and keeping the happy path unindented.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Early Exit",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/controlflow/#Early-Exit"
+      }
+    ]
+  },
+  "loops-for-in-while-repeat-while": {
+    "description": "Swift offers for-in loops to iterate over any Sequence (arrays, dictionaries, ranges, or stride steps), while loops that test a condition before each iteration, and repeat-while loops that execute at least once before checking. Labeled break and continue statements let you exit or skip outer nested loops cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: For-In Loops",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/controlflow/#For-In-Loops"
+      }
+    ]
+  },
+  "range-operators-1-5-0-count": {
+    "description": "Closed ranges (1...5) include both bounds, half-open ranges (0..<count) exclude the upper bound to match zero-based array indexing, and one-sided ranges (2..., ..<5) slice collections concisely. Ranges conform to Sequence when their bounds are strideable integers, making them idiomatic in both for-in loops and switch cases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Range Operators",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/basicoperators/#Range-Operators"
+      }
+    ]
+  },
+  "optionals-safety": {
+    "description": "Swift eliminates null-pointer crashes at compile time by encoding the possible absence of a value directly in the type system via Optionals, paired with structured do-catch error handling. Learning safe unwrapping, optional chaining, and typed error propagation is fundamental to writing crash-free Swift code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Optionals",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/#Optionals"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Error Handling",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/errorhandling/"
+      }
+    ]
+  },
+  "handling-optionals": {
+    "description": "Working safely with Optionals means unwrapping values through if let, guard let, or the nil-coalescing operator rather than reaching for force-unwrap. Choosing the right unwrapping tool communicates whether a missing value is a normal fallback case, an early-return precondition, or a programmer invariant.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Optionals",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/#Optionals"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Optional",
+        "url": "https://developer.apple.com/documentation/swift/optional"
+      }
+    ]
+  },
+  "optional-types-type": {
+    "description": "An optional type written as T? is syntactic sugar for the enum Optional<T> with two cases: .none (represented by nil) and .some(T). Because String and String? are completely distinct types, the compiler forbids passing an optional where a non-optional value is required until you explicitly unwrap it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Optional",
+        "url": "https://developer.apple.com/documentation/swift/optional"
+      }
+    ]
+  },
+  "optional-binding-if-let-guard-let": {
+    "description": "Optional binding safely checks whether an optional holds a value and binds it to a non-optional constant or variable using if let user = maybeUser (or Swift 5.7+ shorthand if let user). Use if let when nil has an alternative branch and guard let when the rest of the function cannot proceed without the value.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Optional Binding",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/#Optional-Binding"
+      }
+    ]
+  },
+  "nil-coalescing-operator": {
+    "description": "The nil-coalescing operator (a ?? b) unwraps optional a if it contains a value, or evaluates and returns default expression b when a is nil. Because the right-hand operand is captured via @autoclosure, Swift evaluates b lazily only when a is actually nil, avoiding unnecessary work.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Nil-Coalescing Operator",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/basicoperators/#Nil-Coalescing-Operator"
+      }
+    ]
+  },
+  "forced-unwrapping-safety-hazards": {
+    "description": "Appending ! to an optional forcefully extracts its wrapped value and immediately traps with a fatal runtime crash if the value is nil. Reserve forced unwrapping for provable compile-time invariants (such as a known-valid static URL in tests) and avoid it on network responses, user input, or dictionary lookups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Forced Unwrapping",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/#Forced-Unwrapping"
+      }
+    ]
+  },
+  "implicitly-unwrapped-optionals": {
+    "description": "Declared with T! (such as @IBOutlet var titleLabel: UILabel!), an implicitly unwrapped optional behaves as an optional that automatically force-unwraps when read as a non-optional. It exists primarily for two-phase initialization in UIKit storyboards and Objective-C bridging; accessing one before it is populated crashes just like explicit !.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Implicitly Unwrapped Optionals",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/#Implicitly-Unwrapped-Optionals"
+      }
+    ]
+  },
+  "optional-chaining-errors": {
+    "description": "Optional chaining lets you navigate deep nullable object graphs gracefully, while Swift's throwing error model forces callers to handle recoverable failures explicitly with do-catch, try?, or propagation. Together they replace silent failures and unchecked exceptions with compiler-enforced control flow.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Optional Chaining",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/optionalchaining/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Error Handling",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/errorhandling/"
+      }
+    ]
+  },
+  "optional-chaining": {
+    "description": "Optional chaining queries properties, subscripts, and methods on an optional value with ?. (for example, order?.customer?.address?.zipCode), short-circuiting immediately to nil if any link in the chain is nil. The entire chain always produces an optional result, even if the final property itself is non-optional.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Optional Chaining",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/optionalchaining/"
+      }
+    ]
+  },
+  "error-handling-do-catch-blocks": {
+    "description": "A do-catch block executes throwing calls marked with try inside do and matches thrown errors across one or more catch clauses using pattern matching. You can bind specific enum cases with associated values, filter with where clauses, and include a catch-all clause for exhaustive handling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Handling Errors Using Do-Catch",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/errorhandling/#Handling-Errors-Using-Do-Catch"
+      }
+    ]
+  },
+  "throwing-functions-throws-async-throws": {
+    "description": "Marking a function throws (or async throws for asynchronous work) indicates it can exit early with an Error instead of returning a value. Swift 6 also supports typed throws (throws(MyError)) for embedded or performance-sensitive APIs where callers benefit from knowing the exact error type at compile time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Propagating Errors Using Throwing Functions",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/errorhandling/#Propagating-Errors-Using-Throwing-Functions"
+      }
+    ]
+  },
+  "try-try-and-try": {
+    "description": "Swift requires every throwing call site to be marked explicitly: try propagates the error to an enclosing catch or throwing function, try? converts a thrown error into nil (discarding error details), and try! asserts the call cannot fail and crashes the process if an error is ever thrown.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Converting Errors to Optional Values",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/errorhandling/#Converting-Errors-to-Optional-Values"
+      }
+    ]
+  },
+  "custom-error-enums": {
+    "description": "Swift models domain errors idiomatically as enums conforming to the Error protocol—often with associated values like case httpFailure(statusCode: Int). Conforming to LocalizedError lets you supply user-facing errorDescription strings while keeping switch-based recovery logic cleanly structured.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Representing and Throwing Errors",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/errorhandling/#Representing-and-Throwing-Errors"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Error",
+        "url": "https://developer.apple.com/documentation/swift/error"
+      }
+    ]
+  },
+  "collections-tuples": {
+    "description": "Swift's standard collection types—Array, Dictionary, and Set—are generic value types backed by copy-on-write storage, complemented by lightweight tuples and algebraic enums. Together with functional sequence transforms, they let you model and transform domain data concisely and safely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Collection Types",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/collectiontypes/"
+      }
+    ]
+  },
+  "standard-collections": {
+    "description": "Swift provides three primary generic collections: ordered Arrays, unordered key-value Dictionaries, and unique-element Sets. Declaring a collection with let makes it completely immutable, whereas var allows in-place appends, removals, and updates without exposing shared-reference aliasing bugs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Collection Types",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/collectiontypes/"
+      }
+    ]
+  },
+  "arrays-element": {
+    "description": "Array<Element> (shorthand [Element]) stores an ordered, contiguous list of values with O(1) random access by integer index and amortized O(1) append. Out-of-bounds subscripting traps at runtime, so check indices.contains(i) or iterate directly with for-in when traversing elements.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Array",
+        "url": "https://developer.apple.com/documentation/swift/array"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Arrays",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/collectiontypes/#Arrays"
+      }
+    ]
+  },
+  "dictionaries-key-value": {
+    "description": "Dictionary<Key, Value> (shorthand [Key: Value]) maps Hashable keys to values with average O(1) lookup, insertion, and removal. Subscripting returns an optional Value? because a key may be absent; use dict[key, default: 0] += 1 for clean in-place counting or grouping without extra unwrapping.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Dictionary",
+        "url": "https://developer.apple.com/documentation/swift/dictionary"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Dictionaries",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/collectiontypes/#Dictionaries"
+      }
+    ]
+  },
+  "sets-set-element": {
+    "description": "Set<Element> stores unordered, distinct Hashable values with average O(1) membership checks via contains(_:), making it far faster than linear Array scans for deduplication and lookups. It also provides built-in algebraic operations: union, intersection, subtracting, and symmetricDifference.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Set",
+        "url": "https://developer.apple.com/documentation/swift/set"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Sets",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/collectiontypes/#Sets"
+      }
+    ]
+  },
+  "higher-order-functions-map-filter-reduce-compactmap-flatmap": {
+    "description": "Sequence methods transform collections declaratively: map projects every element, filter selects matching items, reduce folds elements into one result (prefer reduce(into:) to avoid repeated array copies), compactMap transforms while dropping nil results, and flatMap flattens nested sequences into a single level.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Sequence",
+        "url": "https://developer.apple.com/documentation/swift/sequence"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Closures",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/closures/"
+      }
+    ]
+  },
+  "tuples-enums": {
+    "description": "Tuples group multiple values ad hoc without defining a named type, while Swift enums are full algebraic sum types that can carry per-case associated values, computed properties, and methods. Choosing structs/tuples for product types and enums for mutually exclusive states makes illegal states unrepresentable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Enumerations",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/enumerations/"
+      }
+    ]
+  },
+  "tuples-named-unnamed": {
+    "description": "Tuples bundle heterogeneous values such as (status: 200, body: \"OK\") and support destructuring via let (code, _) = response. They are handy for returning multiple values from a helper function, though any data structure shared across APIs or needing protocol conformance should become a named struct instead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Tuples",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/#Tuples"
+      }
+    ]
+  },
+  "swift-enums-with-associated-values": {
+    "description": "Swift enums can attach distinct typed payloads to each case—such as case loading, case loaded([Item]), or case failed(Error)—making them true algebraic data types. Exhaustive switch statements bind those associated values safely so UI or parser logic never checks mismatched fields.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Associated Values",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/enumerations/#Associated-Values"
+      }
+    ]
+  },
+  "raw-representable-enums-int-string": {
+    "description": "Giving an enum a raw type such as enum Theme: String or Int assigns each case a fixed underlying rawValue and synthesizes a failable initializer init?(rawValue:). Raw-representable enums interoperate cleanly with Codable JSON strings, UserDefaults, and C integer constants.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Raw Values",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/enumerations/#Raw-Values"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: RawRepresentable",
+        "url": "https://developer.apple.com/documentation/swift/rawrepresentable"
+      }
+    ]
+  },
+  "caseiterable-comparable-enums": {
+    "description": "Conforming a simple enum (without associated values) to CaseIterable automatically synthesizes static var allCases for iterating over every option in SwiftUI Pickers or menus. Conforming to Comparable synthesizes < based on declaration order—even for enums with Comparable associated values.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: CaseIterable",
+        "url": "https://developer.apple.com/documentation/swift/caseiterable"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Comparable",
+        "url": "https://developer.apple.com/documentation/swift/comparable"
+      }
+    ]
+  },
+  "structs-vs-classes": {
+    "description": "Choosing between value-type structs and reference-type classes shapes memory ownership, thread safety, and API semantics in Swift. Apple recommends defaulting to structs for models and views, reserving classes for shared mutable identity, Objective-C interoperability, or managed resource lifecycles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Structures and Classes",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Choosing Between Structures and Classes",
+        "url": "https://developer.apple.com/documentation/swift/choosing-between-structures-and-classes"
+      }
+    ]
+  },
+  "structs-value-types": {
+    "description": "A Swift struct is a value type copied on assignment and function argument passing, so mutating one copy never unexpectedly alters another variable elsewhere in the app. Structs support properties, methods, subscripts, initializers, extensions, and protocol conformance without heap-allocation overhead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Structures and Enumerations Are Value Types",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures/#Structures-and-Enumerations-Are-Value-Types"
+      }
+    ]
+  },
+  "value-semantics-copy-on-write": {
+    "description": "Value semantics guarantee that two variables never share observable mutable state, making code dramatically easier to reason about under concurrency. Standard collections like Array, Dictionary, and String preserve value semantics efficiently via copy-on-write: they share an underlying buffer until a mutation occurs while isKnownUniquelyReferenced is false.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Choosing Between Structures and Classes",
+        "url": "https://developer.apple.com/documentation/swift/choosing-between-structures-and-classes"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: isKnownUniquelyReferenced",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/"
+      }
+    ]
+  },
+  "memberwise-initializers": {
+    "description": "If a struct defines no custom initializers inside its body, Swift automatically synthesizes an internal memberwise initializer accepting each stored property in declaration order (with defaults for properties that have initial values). Placing custom initializers inside an extension preserves the synthesized memberwise initializer.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Memberwise Initializers for Structure Types",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures/#Memberwise-Initializers-for-Structure-Types"
+      }
+    ]
+  },
+  "mutating-methods-in-structs": {
+    "description": "Because structs are value types, their methods cannot modify stored properties or reassign self unless explicitly marked mutating. The compiler forbids calling mutating methods on let constants, guaranteeing immutability at compile time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Modifying Value Types from Within Instance Methods",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/methods/#Modifying-Value-Types-from-Within-Instance-Methods"
+      }
+    ]
+  },
+  "structs-as-first-class-citizens-in-swift": {
+    "description": "Unlike languages where structs are passive data bags, Swift structs are full first-class types that power Int, String, Array, and every SwiftUI View. Combined with protocol extensions and generics, structs replace deep class hierarchies with stack-friendly, statically dispatched composition.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Structures and Classes",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures/"
+      }
+    ]
+  },
+  "classes-reference-types": {
+    "description": "Classes are heap-allocated reference types managed by Automatic Reference Counting, so assigning a class instance shares a pointer to the exact same object. Use classes when you need shared mutable state (such as @Observable view models), inheritance, deinitializers, or Objective-C interoperability.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Classes Are Reference Types",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures/#Classes-Are-Reference-Types"
+      }
+    ]
+  },
+  "reference-semantics-identity": {
+    "description": "With reference semantics, mutating a property through one reference is immediately visible through every other reference pointing to that instance. Swift provides the identity operators === and !== to test whether two class references point to the exact same heap object, distinct from value equality ==.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Identity Operators",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures/#Identity-Operators"
+      }
+    ]
+  },
+  "inheritance-subclassing": {
+    "description": "Swift supports single-class inheritance, allowing a subclass to inherit stored properties and methods, override behavior explicitly with the override keyword, and call super. Marking classes or methods final prevents further subclassing and enables the compiler to devirtualize calls for better performance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Inheritance",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/inheritance/"
+      }
+    ]
+  },
+  "designated-vs-convenience-initializers": {
+    "description": "Every class has at least one designated initializer that initializes all of its own stored properties and delegates up to a superclass designated initializer. Convenience initializers are secondary helpers marked convenience that must delegate horizontally to another initializer in the same class, eventually calling a designated initializer.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Initialization",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/initialization/"
+      }
+    ]
+  },
+  "deinit-arc-automatic-reference-counting": {
+    "description": "Swift manages class memory deterministically at compile time through Automatic Reference Counting (ARC) rather than a tracing garbage collector. When an instance's strong reference count reaches zero, Swift invokes its deinit method immediately to release file handles, observers, or sockets before freeing the memory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Automatic Reference Counting",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Deinitialization",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/deinitialization/"
+      }
+    ]
+  },
+  "weak-and-unowned-references-retain-cycle-prevention": {
+    "description": "Strong reference cycles occur when two class instances or an object and an escaping closure hold strong references to each other, leaking memory forever. Break cycles by declaring one side weak (an optional var that automatically becomes nil on deallocation) or unowned (non-optional when the referenced object is guaranteed to outlive the holder).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Resolving Strong Reference Cycles",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/#Resolving-Strong-Reference-Cycles-Between-Class-Instances"
+      }
+    ]
+  },
+  "protocol-oriented-programming": {
+    "description": "Protocol-Oriented Programming favors small, composable protocol contracts and default extension implementations over rigid class inheritance trees. Because structs, enums, and classes can all conform to multiple protocols, you gain polymorphism while keeping value semantics and compile-time static dispatch.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Protocols",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/"
+      }
+    ]
+  },
+  "protocol-fundamentals": {
+    "description": "Protocols declare blueprints of properties, methods, initializers, and associated types that conforming types must satisfy. Designing around narrow protocols like Identifiable, Hashable, and Codable decouples modules and makes dependencies trivial to stub in unit tests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Protocols",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/"
+      }
+    ]
+  },
+  "defining-protocols-contract-requirements": {
+    "description": "Defining a protocol specifies what capabilities a type must offer without dictating how it stores data or whether it is a struct, enum, or class. Keep protocols focused on a single behavioral contract so types can adopt them retro-actively through extensions without carrying unused requirements.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Protocol Syntax",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/#Protocol-Syntax"
+      }
+    ]
+  },
+  "property-method-requirements": {
+    "description": "Protocol property requirements always use var with { get } (satisfiable by a let constant or computed property) or { get set } (requiring a mutable stored or get/set computed property). Method requirements omit bodies and mark value-mutating operations with mutating so structs can conform.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Property Requirements",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/#Property-Requirements"
+      }
+    ]
+  },
+  "protocol-inheritance-conformance": {
+    "description": "A protocol can inherit from one or more parent protocols (such as protocol Comparable: Equatable), requiring conforming types to fulfill every combined contract. Organizing each conformance into its own extension file block keeps large types readable and supports retroactive conformance on third-party types.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Protocol Inheritance",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/#Protocol-Inheritance"
+      }
+    ]
+  },
+  "protocol-composition-syntax": {
+    "description": "Protocol composition combines multiple protocols inline using &—such as func save(_ item: Identifiable & Codable)—without defining a throwaway wrapper protocol. You can even combine one class type with protocols (UIViewController & Refreshable) to express exact parameter requirements at the call site.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Protocol Composition",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/#Protocol-Composition"
+      }
+    ]
+  },
+  "extensions-opaque-types": {
+    "description": "Extensions add computed properties, methods, and protocol conformances to existing types—even standard library types you do not own—while opaque (some) and existential (any) types let you abstract concrete types cleanly across module and UI boundaries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Extensions",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/extensions/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Opaque and Boxed Protocol Types",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/opaquetypes/"
+      }
+    ]
+  },
+  "protocol-extensions-default-implementations": {
+    "description": "Protocol extensions provide shared default method and computed-property implementations to every conforming type automatically, eliminating boilerplate. Be mindful of dispatch: methods declared in the protocol itself dispatch dynamically, whereas helper methods defined only in an extension dispatch statically based on the compile-time type.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Protocol Extensions",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/#Protocol-Extensions"
+      }
+    ]
+  },
+  "conditional-conformance-extension-array-where-element-equatable": {
+    "description": "Conditional conformance lets a generic type conform to a protocol only when its type parameters meet constraints—for example, Array conforms to Equatable, Hashable, and Codable only when its Element does. You can write your own with extension Box: Equatable where Value: Equatable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Conditionally Conforming to a Protocol",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/#Conditionally-Conforming-to-a-Protocol"
+      }
+    ]
+  },
+  "some-opaque-return-types": {
+    "description": "An opaque type (some Protocol) hides the concrete return or parameter type from callers while still guaranteeing the compiler knows one fixed underlying type. Unlike existential boxes, some preserves static dispatch, type identity, and associated types—which is why SwiftUI's body returns some View.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Opaque Types",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/opaquetypes/"
+      }
+    ]
+  },
+  "any-existential-types-performance-cost": {
+    "description": "An existential type written any Protocol boxes heterogeneous conforming values dynamically—useful for arrays like [any Shape] holding mixed concrete types. Because existentials require runtime witness tables and heap allocation for larger values, Swift requires the explicit any keyword to signal their overhead relative to some or generics.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Boxed Protocol Types",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/opaquetypes/#Boxed-Protocol-Types"
+      }
+    ]
+  },
+  "generics-associated-types": {
+    "description": "Generics let you write reusable, type-safe algorithms and containers parameterized by placeholder types, while associated types bring the same flexibility to protocols. Mastering constraints, where clauses, primary associated types, and type erasure unlocks expressive, zero-overhead Swift abstractions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Generics",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/generics/"
+      }
+    ]
+  },
+  "generic-programming": {
+    "description": "Generic programming abstracts algorithms and data structures over concrete types while preserving full compile-time type checking and specialization. Rather than casting to Any and risking runtime failures, Swift specializes generic code so it runs as fast as hand-written type-specific implementations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Generics",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/generics/"
+      }
+    ]
+  },
+  "generic-functions-generic-types-t": {
+    "description": "Generic functions like func swapValues<T>(_ a: inout T, _ b: inout T) and generic types like struct Stack<Element> parameterize behavior over caller-chosen types. Swift infers generic function type arguments automatically from the values passed at the call site.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Generic Functions and Generic Types",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/generics/#Generic-Functions"
+      }
+    ]
+  },
+  "type-constraints-t-numeric": {
+    "description": "Type constraints restrict a generic placeholder to types conforming to specific protocols or inheriting from a base class, such as func sum<T: Numeric>(_ values: [T]) -> T. Constraining T unlocks the protocol's operators and methods inside the generic body while rejecting incompatible types at compile time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Type Constraints",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/generics/#Type-Constraints"
+      }
+    ]
+  },
+  "generic-where-clauses": {
+    "description": "A generic where clause expresses complex relationships across multiple type parameters and associated types—such as requiring two sequences to share the same Element type (where S1.Element == S2.Element, S1.Element: Equatable). You can attach where clauses to functions, types, extensions, and individual methods.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Generic Where Clauses",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/generics/#Generic-Where-Clauses"
+      }
+    ]
+  },
+  "standard-generic-collections": {
+    "description": "Swift's Array<Element>, Dictionary<Key, Value>, Set<Element>, Optional<Wrapped>, and Result<Success, Failure> are all standard library generic types conforming to protocols like Collection and Sequence. Writing functions against Collection or Sequence instead of concrete Array lets callers pass slices, sets, or lazy views seamlessly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Collection",
+        "url": "https://developer.apple.com/documentation/swift/collection"
+      }
+    ]
+  },
+  "associated-types-erasure": {
+    "description": "Associated types let protocols declare placeholder types determined by each conforming type, such as Collection.Element. Modern Swift pairs primary associated types with some and any so you rarely need manual type-erasure wrappers, though legacy and UIKit/SwiftUI APIs still expose wrappers like AnyView and AnyCancellable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Associated Types",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/generics/#Associated-Types"
+      }
+    ]
+  },
+  "associatedtype-in-protocols": {
+    "description": "An associatedtype inside a protocol acts as a type placeholder that each conforming type binds via a typealias or compiler inference—for example, associatedtype Item in a Container protocol. You can constrain associated types directly (associatedtype ID: Hashable) to guarantee capabilities across every conformance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Associated Types",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/generics/#Associated-Types"
+      }
+    ]
+  },
+  "primary-associated-types-protocol-element": {
+    "description": "Introduced in Swift 5.7, primary associated types appear in angle brackets on the protocol declaration (protocol Collection<Element>) so callers can write concise constrained types like some Sequence<String> or any Collection<Int> instead of verbose generic where clauses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Swift Evolution SE-0346: Lightweight same-type requirements for primary associated types",
+        "url": "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0346-light-weight-same-type-syntax.md"
+      }
+    ]
+  },
+  "type-erasure-anyview-anycancellable": {
+    "description": "Type erasure wraps a concrete generic type inside a uniform container (like AnyView or Combine's AnyCancellable) to hide its underlying type when storing heterogeneous items. In SwiftUI, avoid AnyView in hot lists because it destroys structural view identity and degrades diffing performance—prefer @ViewBuilder or Group instead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: AnyView",
+        "url": "https://developer.apple.com/documentation/swiftui/anyview"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: AnyCancellable",
+        "url": "https://developer.apple.com/documentation/combine/anycancellable"
+      }
+    ]
+  },
+  "async-await-structured-concurrency": {
+    "description": "Swift's structured concurrency model replaces nested completion handlers and manual DispatchQueue juggling with async/await, async let, and TaskGroup. Child tasks inherit priority, task-local values, and cancellation from their parent scope and are guaranteed to finish before the scope exits.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Concurrency",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/"
+      }
+    ]
+  },
+  "async-primitives": {
+    "description": "Swift's asynchronous primitives let functions suspend without blocking OS threads, iterate over asynchronous event streams, run fixed parallel bindings with async let, and bridge legacy completion-handler APIs safely into async/await.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Defining and Calling Asynchronous Functions",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/#Defining-and-Calling-Asynchronous-Functions"
+      }
+    ]
+  },
+  "async-await-syntax": {
+    "description": "Marking a function async allows it to suspend execution at await points while freeing the underlying thread for other work in Swift's cooperative thread pool. Code after await may resume on a different thread unless isolated to an actor such as @MainActor.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Defining and Calling Asynchronous Functions",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/#Defining-and-Calling-Asynchronous-Functions"
+      }
+    ]
+  },
+  "async-properties-async-sequences": {
+    "description": "Read-only computed properties can be marked async (and throws) to fetch values on demand, while AsyncSequence delivers elements over time consumed with for await item in stream. AsyncStream and URLSession.bytes let you turn delegates, notifications, or chunked HTTP downloads into clean async loops.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Asynchronous Sequences",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/#Asynchronous-Sequences"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: AsyncSequence",
+        "url": "https://developer.apple.com/documentation/swift/asyncsequence"
+      }
+    ]
+  },
+  "async-let-bindings-async-let-x": {
+    "description": "Using async let starts a fixed number of child tasks concurrently right away instead of awaiting them sequentially, and you later await their results when needed. If the enclosing scope exits early or throws an error, Swift automatically cancels and awaits any unfinished async let child tasks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Calling Asynchronous Functions in Parallel",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/#Calling-Asynchronous-Functions-in-Parallel"
+      }
+    ]
+  },
+  "bridging-callback-apis-with-withcheckedcontinuation": {
+    "description": "withCheckedContinuation and withCheckedThrowingContinuation wrap legacy completion-handler or delegate APIs into async functions. You must resume the continuation exactly once on every code path; resuming zero times leaks the task forever, and resuming twice triggers a runtime trap in checked continuations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: withCheckedContinuation",
+        "url": "https://developer.apple.com/documentation/swift/withcheckedcontinuation(isolation:function:_:)"
+      }
+    ]
+  },
+  "tasks-task-groups": {
+    "description": "Tasks represent units of asynchronous work scheduled on Swift's cooperative executor. Understanding unstructured Task creation, priorities, cooperative cancellation, and dynamic TaskGroup fan-out ensures concurrent pipelines stay responsive and leak-free.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Tasks and Task Groups",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/#Tasks-and-Task-Groups"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Task",
+        "url": "https://developer.apple.com/documentation/swift/task"
+      }
+    ]
+  },
+  "task-and-task-detached": {
+    "description": "Task { ... } bridges from synchronous code into an async context while inheriting the caller's actor isolation, priority, and task-local values. Task.detached { ... } inherits none of those—use it sparingly, and always store and cancel unstructured Task handles when a view or controller disappears (or prefer SwiftUI's .task modifier).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Unstructured Concurrency",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/#Unstructured-Concurrency"
+      }
+    ]
+  },
+  "task-priority-sleep-task-sleep": {
+    "description": "TaskPriority (.userInitiated, .medium, .utility, .background) hints scheduling importance to the cooperative executor and automatically escalates when a high-priority task awaits a lower-priority one. Use try await Task.sleep(for: .seconds(1)) instead of Thread.sleep so the thread is suspended cooperatively and wakes immediately on cancellation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: TaskPriority",
+        "url": "https://developer.apple.com/documentation/swift/taskpriority"
+      }
+    ]
+  },
+  "cooperative-cancellation-task-iscancelled": {
+    "description": "Swift task cancellation is cooperative: calling task.cancel() sets a flag rather than forcibly killing a thread mid-operation. Long-running loops should check Task.isCancelled or call try Task.checkCancellation() to abort promptly, and wrap non-Swift APIs with withTaskCancellationHandler to clean up active requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Task Cancellation",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/#Task-Cancellation"
+      }
+    ]
+  },
+  "withtaskgroup-withthrowingtaskgroup-concurrent-fan-out": {
+    "description": "withTaskGroup and withThrowingTaskGroup spawn a dynamic number of concurrent child tasks (such as fetching a variable list of image URLs) and collect results as they finish via for await. Limit concurrency by awaiting one result before adding the next when fanning out over thousands of items.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: withTaskGroup",
+        "url": "https://developer.apple.com/documentation/swift/withtaskgroup(of:returning:isolation:body:)"
+      }
+    ]
+  },
+  "actors-thread-safety": {
+    "description": "Swift replaces error-prone locks and manual dispatch queues with actors and compile-time Sendable checking to prevent data races before code ever ships. Actors isolate mutable state, @MainActor safeguards UI updates, and Swift 6 elevates data-race safety checks to compiler errors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Actors",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/#Actors"
+      },
+      {
+        "kind": "official",
+        "title": "Swift 6 Concurrency Migration Guide",
+        "url": "https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/dataracesafety"
+      }
+    ]
+  },
+  "actor-model": {
+    "description": "Swift's actor model encapsulates mutable state inside isolated reference types that process one task at a time without blocking OS threads. External callers interact with an actor asynchronously using await, letting the runtime serialize access safely without manual NSLock or DispatchSemaphore plumbing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Actors",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/#Actors"
+      }
+    ]
+  },
+  "actor-keyword-isolation": {
+    "description": "Declaring actor Cache { ... } creates a reference type whose mutable properties and methods are actor-isolated: code inside the actor accesses them synchronously, while outside callers must await them. Immutable let properties and nonisolated methods can still be accessed synchronously without hopping executors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Actors",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/#Actors"
+      }
+    ]
+  },
+  "actor-reentrancy-suspension-points": {
+    "description": "Swift actors are reentrant: whenever an actor method suspends at an await point, another caller can enter the actor and mutate its state before the first method resumes. Never assume invariants checked before an await still hold afterward—re-check state or store an in-flight Task handle to deduplicate concurrent work.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Swift Evolution SE-0306: Actors (Actor Reentrancy)",
+        "url": "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0306-actors.md"
+      }
+    ]
+  },
+  "mainactor-ui-thread-safety-annotation": {
+    "description": "@MainActor is a built-in global actor bound to the main thread, ensuring UIKit and SwiftUI state mutations happen safely on the UI thread. Annotating view models or functions with @MainActor lets the compiler enforce thread hops automatically instead of scattering DispatchQueue.main.async calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: MainActor",
+        "url": "https://developer.apple.com/documentation/swift/mainactor"
+      }
+    ]
+  },
+  "global-actors": {
+    "description": "A @globalActor defines a singleton actor type whose annotation can isolate types, properties, and functions spread across multiple files onto one shared serial executor. Besides @MainActor, custom global actors are useful for isolating a dedicated database or audio-processing subsystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Global Actors",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/#Global-Actors"
+      }
+    ]
+  },
+  "data-race-safety-sendable": {
+    "description": "Isolating state inside actors is only half of data-race safety: values crossing isolation boundaries must also be safe to share across threads. Swift enforces this through the Sendable protocol, @Sendable closures, and region-based isolation in Swift 6.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Swift 6 Concurrency Migration Guide: Data Race Safety",
+        "url": "https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/dataracesafety"
+      }
+    ]
+  },
+  "sendable-protocol-conformance": {
+    "description": "The Sendable marker protocol indicates that a type's values can safely cross concurrency domains without causing data races. Value types whose stored properties are Sendable conform implicitly (or via explicit Sendable for public types), actors are always Sendable, and final classes with only immutable Sendable properties can conform safely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Sendable Types",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/#Sendable-Types"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Sendable",
+        "url": "https://developer.apple.com/documentation/swift/sendable"
+      }
+    ]
+  },
+  "sendable-closures": {
+    "description": "A @Sendable closure can be safely transferred across actor or task boundaries, so the compiler forbids it from capturing mutable local var variables or non-Sendable state. Task { ... } and TaskGroup.addTask require @Sendable closures to guarantee captured data cannot race with the caller.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language: Sendable Types",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/#Sendable-Types"
+      }
+    ]
+  },
+  "swift-6-strict-concurrency-checking": {
+    "description": "Swift 6 language mode upgrades concurrency warnings into compile-time errors, verifying actor isolation, Sendable conformance, and global mutable state across the entire program. Teams migrating from Swift 5 can adopt strict checking incrementally per target using targeted or complete checking flags first.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Migrating to Swift 6",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/"
+      }
+    ]
+  },
+  "data-race-safety-by-compiler-guarantee": {
+    "description": "Unlike runtime sanitizers that only catch races actually triggered during testing, Swift 6 proves data-race freedom statically using actor isolation, Sendable checking, and region-based isolation (SE-0414), which even allows transferring non-Sendable values when the compiler proves the sender never accesses them again.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Swift 6 Concurrency Migration Guide: Data Race Safety",
+        "url": "https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/dataracesafety"
+      }
+    ]
+  },
+  "view-protocol-primitives": {
+    "description": "SwiftUI builds user interfaces declaratively: every screen and control is a lightweight struct conforming to View that describes what should appear for the current state. Mastering the View protocol, modifier ordering, core controls, and Xcode Previews forms the foundation of SwiftUI development.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: SwiftUI",
+        "url": "https://developer.apple.com/documentation/swiftui"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Tutorials: Introducing SwiftUI",
+        "url": "https://developer.apple.com/tutorials/swiftui"
+      }
+    ]
+  },
+  "declarative-view-hierarchy": {
+    "description": "Instead of imperatively creating, mutating, and removing UIViews, SwiftUI computes a lightweight value-type description of the UI tree whenever state changes and diffs it to update the screen efficiently. Keeping view structs cheap and side-effect-free lets SwiftUI re-evaluate body frequently without jank.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Views",
+        "url": "https://developer.apple.com/documentation/swiftui/view"
+      }
+    ]
+  },
+  "view-protocol-body-property": {
+    "description": "Every custom SwiftUI component conforms to View by implementing a single computed property, var body: some View, decorated implicitly with @ViewBuilder. Keep body pure and fast—never launch network requests or perform heavy disk I/O synchronously inside body.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: View",
+        "url": "https://developer.apple.com/documentation/swiftui/view"
+      }
+    ]
+  },
+  "some-view-opaque-return-type": {
+    "description": "Returning some View lets SwiftUI preserve the exact nested generic type of your view hierarchy (such as VStack<TupleView<(Text, Button<Text>)>>) at compile time without forcing you to spell it out. Because the type structure is static, SwiftUI can diff updates rapidly and maintain stable view identity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: View",
+        "url": "https://developer.apple.com/documentation/swiftui/view"
+      }
+    ]
+  },
+  "view-modifiers-order-of-execution": {
+    "description": "Each SwiftUI modifier wraps the preceding view in a new ModifiedContent view, so order directly changes visual output: .padding().background(.blue) paints blue behind the padding, whereas .background(.blue).padding() adds transparent padding outside the blue box. Understanding this wrapping model prevents layout and tap-target surprises.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Configuring Views",
+        "url": "https://developer.apple.com/documentation/swiftui/configuring-views"
+      }
+    ]
+  },
+  "custom-reusable-view-modifiers-modifier": {
+    "description": "Conform a struct to ViewModifier and implement func body(content: Content) -> some View to package recurring styling or behavior (like card elevation or validation banners), applied via .modifier(...) or a clean View extension method. Custom modifiers can even hold their own @State or @Environment properties.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: ViewModifier",
+        "url": "https://developer.apple.com/documentation/swiftui/viewmodifier"
+      }
+    ]
+  },
+  "core-controls-previews": {
+    "description": "SwiftUI ships built-in cross-platform controls for typography, vector icons, buttons, text entry, toggles, sliders, and pickers that automatically adapt to Dynamic Type, Dark Mode, and VoiceOver. Pairing them with live Xcode Previews gives instant visual feedback as you iterate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Controls and Indicators",
+        "url": "https://developer.apple.com/documentation/swiftui/controls-and-indicators"
+      }
+    ]
+  },
+  "text-image-sf-symbols": {
+    "description": "Text renders localized, Dynamic Type-aware strings and Markdown inline formatting, Image displays asset-catalog bitmaps or resizable vectors, and Image(systemName:) renders Apple's SF Symbols library. SF Symbols scale automatically with font weight and text size and support hierarchical, palette, and multicolor rendering modes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Text",
+        "url": "https://developer.apple.com/documentation/swiftui/text"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Image",
+        "url": "https://developer.apple.com/documentation/swiftui/image"
+      }
+    ]
+  },
+  "button-textfield-securefield": {
+    "description": "Button triggers actions with built-in roles (.destructive, .cancel) and styles (.borderedProminent), TextField binds editable plain text to a @State string with configurable keyboard types and submit actions, and SecureField masks sensitive input such as passwords while integrating with AutoFill.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Button",
+        "url": "https://developer.apple.com/documentation/swiftui/button"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: TextField",
+        "url": "https://developer.apple.com/documentation/swiftui/textfield"
+      }
+    ]
+  },
+  "toggle-slider-picker": {
+    "description": "Toggle binds a Bool to a switch or checkbox, Slider maps a continuous numeric binding across a ClosedRange with optional step increments, and Picker selects from discrete options (commonly iterated over a CaseIterable enum with .tag(_:)) adapting automatically to menu, wheel, or segmented styles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Toggle",
+        "url": "https://developer.apple.com/documentation/swiftui/toggle"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Picker",
+        "url": "https://developer.apple.com/documentation/swiftui/picker"
+      }
+    ]
+  },
+  "preview-macro-xcode-previews": {
+    "description": "The #Preview macro (introduced in Xcode 15) renders live interactive SwiftUI, UIKit, and AppKit previews right inside the canvas without writing PreviewProvider boilerplate. Use @Previewable @State inside #Preview blocks to test interactive bindings and sample data variations quickly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Previewing your app's interface in Xcode",
+        "url": "https://developer.apple.com/documentation/xcode/previewing-your-apps-interface-in-xcode"
+      }
+    ]
+  },
+  "state-management-data-flow": {
+    "description": "SwiftUI is state-driven: whenever observed data changes, SwiftUI invalidates only the views that read that data and recomputes their bodies. Choosing correctly between @State, @Binding, @Observable, and @Environment keeps data flow unidirectional and prevents stale UI.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Model Data",
+        "url": "https://developer.apple.com/documentation/swiftui/model-data"
+      }
+    ]
+  },
+  "local-view-state": {
+    "description": "Transient UI state belonging to a single view or tight parent-child pair—such as a search query, expanded toggle, or modal flag—should live locally with @State and flow down as read-only values or two-way @Binding references. Keeping ownership localized minimizes unnecessary re-renders across unrelated subtrees.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Managing User Interface State",
+        "url": "https://developer.apple.com/documentation/swiftui/managing-user-interface-state"
+      }
+    ]
+  },
+  "state-local-view-state": {
+    "description": "@State tells SwiftUI to store and preserve a value (or an @Observable object instance) outside the ephemeral view struct across body re-evaluations. Mark @State properties private so parent views cannot accidentally overwrite them during struct initialization.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: State",
+        "url": "https://developer.apple.com/documentation/swiftui/state"
+      }
+    ]
+  },
+  "binding-two-way-parent-child-binding": {
+    "description": "@Binding gives a child view read-and-write access to state owned by an ancestor without duplicating the data. Pass a binding using the $ prefix on a @State or @Bindable property ($isEnabled), so edits inside the child immediately update the parent's single source of truth.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Binding",
+        "url": "https://developer.apple.com/documentation/swiftui/binding"
+      }
+    ]
+  },
+  "binding-constant-constant": {
+    "description": "Binding.constant(_:) creates an immutable Binding wrapping a fixed literal value—such as Toggle(\"Airplane Mode\", isOn: .constant(true)). It is primarily used in Xcode #Preview blocks, static design-system showcases, or unit tests where a control requires a Binding parameter without live mutation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Binding.constant(_:)",
+        "url": "https://developer.apple.com/documentation/swiftui/binding/constant(_:)"
+      }
+    ]
+  },
+  "single-source-of-truth-principle": {
+    "description": "Every piece of mutable data in SwiftUI should have exactly one authoritative owner; other views either read a derived value or mutate it through a Binding or model method. Duplicating a parent's state into a child's @State causes the two copies to diverge as soon as the parent updates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Managing User Interface State",
+        "url": "https://developer.apple.com/documentation/swiftui/managing-user-interface-state"
+      }
+    ]
+  },
+  "shared-app-wide-state": {
+    "description": "State shared across distant screens—like user sessions, shopping carts, or theme preferences—belongs in reference-type models injected through the SwiftUI environment. Modern iOS 17+ apps use the @Observable macro with @Environment, while older targets rely on Combine's ObservableObject family.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Managing Model Data in Your App",
+        "url": "https://developer.apple.com/documentation/swiftui/managing-model-data-in-your-app"
+      }
+    ]
+  },
+  "observable-macro-swift-5-9-ios-17": {
+    "description": "The @Observable macro (from the Observation framework) automatically tracks per-property reads inside SwiftUI views, re-rendering a view only when a property it actually read changes—unlike ObservableObject, which invalidates on any @Published change. Pair @Observable models with @State for ownership and @Bindable when creating bindings to their properties.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Observation",
+        "url": "https://developer.apple.com/documentation/observation"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Migrating from the Observable Object protocol to the Observable macro",
+        "url": "https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro"
+      }
+    ]
+  },
+  "environment-custom-environmentkeys": {
+    "description": "@Environment reads system values (such as \\.colorScheme, \\.dismiss, or \\.locale) and app-defined dependencies injected higher in the view hierarchy via .environment(_:). The @Entry macro simplifies defining custom EnvironmentValues without manually writing boilerplate EnvironmentKey structs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Environment",
+        "url": "https://developer.apple.com/documentation/swiftui/environment"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: EnvironmentValues",
+        "url": "https://developer.apple.com/documentation/swiftui/environmentvalues"
+      }
+    ]
+  },
+  "legacy-stateobject-observedobject-combine": {
+    "description": "Before @Observable, SwiftUI observed classes conforming to Combine's ObservableObject with @Published properties. Use @StateObject when the view creates and owns the model's lifetime so SwiftUI does not recreate it on re-render, and @ObservedObject when the model is passed in from a parent.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: StateObject",
+        "url": "https://developer.apple.com/documentation/swiftui/stateobject"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: ObservedObject",
+        "url": "https://developer.apple.com/documentation/swiftui/observedobject"
+      }
+    ]
+  },
+  "legacy-environmentobject": {
+    "description": "@EnvironmentObject injects an ObservableObject reference down an entire view subtree via .environmentObject(_:), avoiding manual prop threading. Its main hazard is runtime crashes if a preview or child view reads @EnvironmentObject without an ancestor supplying that exact type.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: EnvironmentObject",
+        "url": "https://developer.apple.com/documentation/swiftui/environmentobject"
+      }
+    ]
+  },
+  "layout-containers-grids": {
+    "description": "SwiftUI's layout engine negotiates sizes in three steps: parent proposes a size, child chooses its own size, and parent positions the child. Mastering stacks, frames, lazy scrollable containers, and grids lets you build adaptive layouts across iPhone, iPad, and macOS.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Layout",
+        "url": "https://developer.apple.com/documentation/swiftui/layout"
+      }
+    ]
+  },
+  "stack-layouts-sizing": {
+    "description": "Stacks, spacers, padding, frames, and GeometryReader form the core layout primitives in SwiftUI. Knowing which views hug their content (like Text) versus expand greedily (like Color or Spacer) eliminates trial-and-error frame tweaking.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Building Layouts with Stack Views",
+        "url": "https://developer.apple.com/documentation/swiftui/building-layouts-with-stack-views"
+      }
+    ]
+  },
+  "vstack-hstack-zstack": {
+    "description": "VStack arranges children vertically, HStack arranges them horizontally, and ZStack overlays them along the depth axis. All three accept alignment and spacing parameters (except ZStack, which takes alignment only) and evaluate every child eagerly, making them ideal for small bounded layouts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: VStack",
+        "url": "https://developer.apple.com/documentation/swiftui/vstack"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: HStack",
+        "url": "https://developer.apple.com/documentation/swiftui/hstack"
+      }
+    ]
+  },
+  "spacer-divider": {
+    "description": "Spacer expands along a stack's primary axis to push sibling views apart (with an optional minLength), while Divider draws a thin platform-appropriate separator line perpendicular to the stack's axis. Inside a ZStack, Spacer has no effect on alignment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Spacer",
+        "url": "https://developer.apple.com/documentation/swiftui/spacer"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Divider",
+        "url": "https://developer.apple.com/documentation/swiftui/divider"
+      }
+    ]
+  },
+  "padding-alignment-frame": {
+    "description": ".padding() adds adaptive system insets around a view, while .frame(width:height:) or .frame(maxWidth: .infinity, alignment: .leading) wraps a view in a container of the requested size and aligns the child inside it. Remember .frame does not resize the child itself—it proposes a new size and positions the child's chosen bounds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: frame(minWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:alignment:)",
+        "url": "https://developer.apple.com/documentation/swiftui/view/frame(minwidth:idealwidth:maxwidth:minheight:idealheight:maxheight:alignment:)"
+      }
+    ]
+  },
+  "geometryreader-coordinate-space-sizing": {
+    "description": "GeometryReader exposes a GeometryProxy containing the parent's proposed size, safe-area insets, and frame coordinates in local, global, or named coordinate spaces. Because GeometryReader greedily expands to fill all available space, place it inside .background or .overlay (or use .containerRelativeFrame / .onGeometryChange on newer OSes) to avoid breaking surrounding layout.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: GeometryReader",
+        "url": "https://developer.apple.com/documentation/swiftui/geometryreader"
+      }
+    ]
+  },
+  "scrollable-lists-grids": {
+    "description": "When displaying dynamic or large datasets, SwiftUI offers List for platform-native rows and swipe actions, ScrollView paired with LazyVStack/LazyHStack for custom feeds, LazyVGrid/LazyHGrid for scrolling tiles, and static Grid for two-dimensional table alignment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Lists",
+        "url": "https://developer.apple.com/documentation/swiftui/lists"
+      }
+    ]
+  },
+  "scrollview-scrollviewreader": {
+    "description": "ScrollView enables vertical or horizontal scrolling over arbitrary content, and wrapping it in ScrollViewReader provides a ScrollViewProxy whose scrollTo(_:anchor:) method jumps smoothly to any child tagged with .id(_:). On iOS 17+, .scrollPosition(id:) also binds the currently visible item declaratively.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: ScrollView",
+        "url": "https://developer.apple.com/documentation/swiftui/scrollview"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: ScrollViewReader",
+        "url": "https://developer.apple.com/documentation/swiftui/scrollviewreader"
+      }
+    ]
+  },
+  "list-foreach-identifiable-collections": {
+    "description": "List renders lazily recycled, platform-styled rows with built-in selection, swipeActions, pull-to-refresh, and reordering, while ForEach generates views dynamically from any RandomAccessCollection whose elements conform to Identifiable (or supply an explicit id key path). Never use array indices as IDs for mutable lists, as insertions break row animations and state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: List",
+        "url": "https://developer.apple.com/documentation/swiftui/list"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: ForEach",
+        "url": "https://developer.apple.com/documentation/swiftui/foreach"
+      }
+    ]
+  },
+  "lazyvstack-lazyhstack": {
+    "description": "LazyVStack and LazyHStack instantiate child views on demand as they scroll into view inside a ScrollView, keeping memory usage low for feeds with hundreds or thousands of custom cards. Unlike VStack, a LazyVStack always stretches to the full available width along its cross axis.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: LazyVStack",
+        "url": "https://developer.apple.com/documentation/swiftui/lazyvstack"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: LazyHStack",
+        "url": "https://developer.apple.com/documentation/swiftui/lazyhstack"
+      }
+    ]
+  },
+  "lazyvgrid-lazyhgrid": {
+    "description": "LazyVGrid and LazyHGrid arrange scrolling items in multi-column or multi-row layouts configured by an array of GridItem descriptors—.fixed(size), .flexible(minimum:maximum:), or .adaptive(minimum:) to automatically fit as many columns as the screen width allows. They instantiate cells lazily inside a ScrollView.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: LazyVGrid",
+        "url": "https://developer.apple.com/documentation/swiftui/lazyvgrid"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: GridItem",
+        "url": "https://developer.apple.com/documentation/swiftui/griditem"
+      }
+    ]
+  },
+  "grid-gridrow-ios-16": {
+    "description": "Grid and GridRow (introduced in iOS 16) align a fixed set of cells across both rows and columns simultaneously—sizing each column to its widest cell—and support multi-column spanning via .gridCellColumns(_:). Because Grid loads all cells eagerly, use it for scoreboards, settings matrices, or forms rather than infinite feeds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Grid",
+        "url": "https://developer.apple.com/documentation/swiftui/grid"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: GridRow",
+        "url": "https://developer.apple.com/documentation/swiftui/gridrow"
+      }
+    ]
+  },
+  "navigation-modal-presentation": {
+    "description": "SwiftUI separates hierarchical drill-down navigation (NavigationStack and NavigationSplitView) from temporary modal presentations (sheets, full-screen covers, alerts, confirmation dialogs, and popovers). Driving both from declarative state makes deep linking, state restoration, and dismissal predictable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Navigation",
+        "url": "https://developer.apple.com/documentation/swiftui/navigation"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Modal Presentations",
+        "url": "https://developer.apple.com/documentation/swiftui/modal-presentations"
+      }
+    ]
+  },
+  "navigation-systems": {
+    "description": "Modern SwiftUI navigation replaces the deprecated NavigationView with data-driven NavigationStack for single-column push hierarchies and NavigationSplitView for multi-column iPad and macOS interfaces. Decoupling navigation links from destination view creation prevents eager view instantiation and enables programmatic routing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Migrating to New Navigation Types",
+        "url": "https://developer.apple.com/documentation/swiftui/migrating-to-new-navigation-types"
+      }
+    ]
+  },
+  "navigationstack-ios-16-value-based": {
+    "description": "NavigationStack manages a push-and-pop stack of views driven by Hashable route values rather than inline destination closures. Binding its path parameter lets code push multiple screens at once, pop to root by clearing the array, or restore navigation state after app relaunch.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: NavigationStack",
+        "url": "https://developer.apple.com/documentation/swiftui/navigationstack"
+      }
+    ]
+  },
+  "navigationdestination-for": {
+    "description": ".navigationDestination(for: Route.self) { route in ... } registers the destination view builder for a specific Hashable data type pushed by NavigationLink(value:) or a path binding. Always attach it outside lazy containers like List rows or ForEach loops—typically on the root content inside NavigationStack.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: navigationDestination(for:destination:)",
+        "url": "https://developer.apple.com/documentation/swiftui/view/navigationdestination(for:destination:)"
+      }
+    ]
+  },
+  "navigationpath-programmatic-deep-linking": {
+    "description": "NavigationPath is a type-erased stack container that holds heterogeneous Hashable route values (such as a Category followed by a Product and Review) in one NavigationStack. Its CodableRepresentation lets you serialize the entire navigation stack for state restoration or build deep-link routes programmatically from universal links.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: NavigationPath",
+        "url": "https://developer.apple.com/documentation/swiftui/navigationpath"
+      }
+    ]
+  },
+  "navigationsplitview-ipad-macos-support": {
+    "description": "NavigationSplitView builds adaptive two- or three-column interfaces (sidebar, optional content list, and detail pane) that display side-by-side on iPad and macOS while collapsing automatically into a single-column push stack on iPhone. Bind columnVisibility to control sidebar toggling cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: NavigationSplitView",
+        "url": "https://developer.apple.com/documentation/swiftui/navigationsplitview"
+      }
+    ]
+  },
+  "sheets-modals": {
+    "description": "Modal presentations temporarily interrupt the current workflow for focused tasks like composing an item, confirming a destructive action, or displaying contextual controls. SwiftUI drives them from Boolean flags or optional Identifiable items and exposes \\.dismiss in the environment for clean closure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Modal Presentations",
+        "url": "https://developer.apple.com/documentation/swiftui/modal-presentations"
+      }
+    ]
+  },
+  "sheet-ispresented": {
+    "description": ".sheet(isPresented:) presents a dismissible modal card over the current view, while .sheet(item:) binds directly to an optional Identifiable value so the sheet's payload is guaranteed non-nil when presented. Customize partial heights on iOS 16+ with .presentationDetents([.medium, .large]).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: sheet(isPresented:onDismiss:content:)",
+        "url": "https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)"
+      }
+    ]
+  },
+  "fullscreencover": {
+    "description": ".fullScreenCover(isPresented:) (or item:) presents a modal view that covers the entire screen with no interactive swipe-to-dismiss gesture, requiring an explicit close action via @Environment(\\.dismiss). Use it for immersive media players, onboarding flows, or camera capture on iOS (note it is unavailable on macOS).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: fullScreenCover(isPresented:onDismiss:content:)",
+        "url": "https://developer.apple.com/documentation/swiftui/view/fullscreencover(ispresented:ondismiss:content:)"
+      }
+    ]
+  },
+  "alert-and-confirmationdialogs": {
+    "description": ".alert displays a centered modal dialog for brief critical messages or binary confirmations, whereas .confirmationDialog renders an action sheet on iPhone or popover on iPad when offering multiple contextual actions (especially destructive ones). Both supply action buttons via a ViewBuilder with Button roles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: alert(_:isPresented:actions:)",
+        "url": "https://developer.apple.com/documentation/swiftui/modal-presentations"
+      }
+    ]
+  },
+  "popover-custom-overlays": {
+    "description": ".popover anchors floating content to a source view on iPad and macOS (adapting automatically to a sheet on compact iPhone screens unless .presentationCompactAdaptation(.popover) is set). For custom banners, badges, or toast overlays that stay within layout bounds, attach .overlay(alignment:) instead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: popover(isPresented:attachmentAnchor:arrowEdge:content:)",
+        "url": "https://developer.apple.com/documentation/swiftui/view/popover(ispresented:attachmentanchor:arrowedge:content:)"
+      }
+    ]
+  },
+  "urlsession-codable-networking": {
+    "description": "Apple's Foundation framework provides everything needed for modern REST networking without third-party dependencies: async/await URLSession APIs handle HTTP transport, caching, and TLS, while Codable with JSONDecoder and JSONEncoder maps payloads directly to strongly typed Swift structs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: URLSession",
+        "url": "https://developer.apple.com/documentation/foundation/urlsession"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Encoding and Decoding Custom Types",
+        "url": "https://developer.apple.com/documentation/foundation/archives_and_serialization/encoding_and_decoding_custom_types"
+      }
+    ]
+  },
+  "modern-networking": {
+    "description": "Modern Swift networking combines async/await URLSession calls with explicit URLRequest configuration, auth headers, and HTTP status-code checks. Running requests inside SwiftUI's .task modifier automatically cancels in-flight network calls if the user navigates away.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Fetching Website Data into Memory",
+        "url": "https://developer.apple.com/documentation/foundation/url_loading_system/fetching_website_data_into_memory"
+      }
+    ]
+  },
+  "urlsession-shared-data-from": {
+    "description": "let (data, response) = try await URLSession.shared.data(from: url) performs an asynchronous GET request and returns the raw response body alongside a URLResponse. For custom timeouts, caching policies, or background transfers, instantiate a dedicated URLSession with a custom URLSessionConfiguration instead of using .shared.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: URLSession.data(from:delegate:)",
+        "url": "https://developer.apple.com/documentation/foundation/urlsession/3767352-data"
+      }
+    ]
+  },
+  "urlrequest-http-methods-get-post-put-delete": {
+    "description": "When an endpoint needs a method other than GET, custom headers, or a JSON body, build a URLRequest, set request.httpMethod = \"POST\" (or \"PUT\", \"PATCH\", \"DELETE\"), attach encoded Data to request.httpBody, and execute it with URLSession.shared.data(for: request).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: URLRequest",
+        "url": "https://developer.apple.com/documentation/foundation/urlrequest"
+      }
+    ]
+  },
+  "http-headers-bearer-token-authentication": {
+    "description": "Attach headers on a URLRequest using setValue(_:forHTTPHeaderField:)—for example, setting Content-Type and Accept to application/json and Authorization to \"Bearer \\(token)\". Store bearer and refresh tokens in Keychain Services rather than UserDefaults, and intercept 401 responses to refresh credentials cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: URLRequest.setValue(_:forHTTPHeaderField:)",
+        "url": "https://developer.apple.com/documentation/foundation/urlrequest"
+      }
+    ]
+  },
+  "httpurlresponse-status-code-validation": {
+    "description": "URLSession only throws errors for transport failures like offline networks or DNS timeouts—HTTP 404 or 500 responses still succeed as normal calls. Always cast response to HTTPURLResponse and verify (200...299).contains(httpResponse.statusCode) before attempting to decode the response body.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: HTTPURLResponse",
+        "url": "https://developer.apple.com/documentation/foundation/httpurlresponse"
+      }
+    ]
+  },
+  "json-serialization": {
+    "description": "Swift's Codable system eliminates brittle string-keyed dictionary parsing by synthesizing compile-time JSON encoders and decoders for your structs and enums. Configuring key and date strategies plus custom CodingKeys handles real-world API quirks without polluting Swift property names.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Encoding and Decoding Custom Types",
+        "url": "https://developer.apple.com/documentation/foundation/archives_and_serialization/encoding_and_decoding_custom_types"
+      }
+    ]
+  },
+  "codable-encodable-decodable": {
+    "description": "Codable is a typealias for Decodable & Encodable. Whenever all stored properties of a struct or class are themselves Codable, the compiler synthesizes init(from:) and encode(to:) automatically; conform only to Decodable for read-only API response models to keep intent minimal.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Codable",
+        "url": "https://developer.apple.com/documentation/swift/codable"
+      }
+    ]
+  },
+  "jsondecoder-jsonencoder": {
+    "description": "JSONDecoder transforms UTF-8 JSON Data into Decodable Swift values via decode(Model.self, from: data), while JSONEncoder serializes Encodable values into Data with optional .prettyPrinted or .sortedKeys formatting. Catch DecodingError cases (.keyNotFound, .typeMismatch, .valueNotFound) to diagnose API schema drift quickly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: JSONDecoder",
+        "url": "https://developer.apple.com/documentation/foundation/jsondecoder"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: JSONEncoder",
+        "url": "https://developer.apple.com/documentation/foundation/jsonencoder"
+      }
+    ]
+  },
+  "keydecodingstrategy-convertfromsnakecase": {
+    "description": "Setting decoder.keyDecodingStrategy = .convertFromSnakeCase automatically maps JSON keys like created_at and user_id to Swift camelCase properties createdAt and userId without writing boilerplate CodingKeys enums. Pair it with encoder.keyEncodingStrategy = .convertToSnakeCase when posting payloads back to snake_case APIs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: JSONDecoder.KeyDecodingStrategy",
+        "url": "https://developer.apple.com/documentation/foundation/jsondecoder/keydecodingstrategy"
+      }
+    ]
+  },
+  "datedecodingstrategy-iso8601": {
+    "description": "By default JSONDecoder expects numeric Apple reference-date seconds, which rarely matches web APIs. Setting decoder.dateDecodingStrategy = .iso8601 parses standard ISO 8601 strings; if an API includes fractional seconds, supply a .custom strategy using ISO8601DateFormatter with .withFractionalSeconds enabled.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: JSONDecoder.DateDecodingStrategy",
+        "url": "https://developer.apple.com/documentation/foundation/jsondecoder/datedecodingstrategy"
+      }
+    ]
+  },
+  "custom-codingkeys-enum": {
+    "description": "Defining a nested enum CodingKeys: String, CodingKey inside a Codable type lets you rename mismatched JSON keys (case postalCode = \"zip\"), omit transient local properties from serialization, or handle reserved Swift keywords like description without writing a full custom init(from:) implementation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: CodingKey",
+        "url": "https://developer.apple.com/documentation/swift/codingkey"
+      }
+    ]
+  },
+  "data-persistence-swiftdata-core-data": {
+    "description": "Persisting data across app launches on Apple platforms ranges from lightweight preferences in UserDefaults and encrypted secrets in Keychain to structured relational object graphs in SwiftData or Core Data and raw blobs via FileManager. Matching storage to data sensitivity and query complexity keeps apps fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: SwiftData",
+        "url": "https://developer.apple.com/documentation/swiftdata"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Core Data",
+        "url": "https://developer.apple.com/documentation/coredata"
+      }
+    ]
+  },
+  "swiftdata-modern-persistence": {
+    "description": "SwiftData (introduced in iOS 17) is Apple's Swift-native persistence framework built on top of Core Data's proven SQLite storage engine. It replaces .xcdatamodeld visual schema files with Swift macros (@Model, @Query, #Predicate) and integrates natively with SwiftUI and @Observable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: SwiftData",
+        "url": "https://developer.apple.com/documentation/swiftdata"
+      }
+    ]
+  },
+  "model-macro-swiftdata": {
+    "description": "Annotating a Swift class with @Model transforms it into a persistent, observable SwiftData entity backed by SQLite, tracking changes automatically. Use @Attribute(.unique) for uniqueness constraints and @Transient for computed or ephemeral properties that should not be written to disk.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Model()",
+        "url": "https://developer.apple.com/documentation/swiftdata/model()"
+      }
+    ]
+  },
+  "modelcontainer-modelcontext": {
+    "description": "ModelContainer configures the persistent schema, storage URL (or in-memory store for tests and previews), and CloudKit sync, attached to a SwiftUI hierarchy via .modelContainer(for:). ModelContext tracks in-memory inserts, updates, and deletes—accessed via @Environment(\\.modelContext) on the main actor or created inside a @ModelActor for background work.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: ModelContainer",
+        "url": "https://developer.apple.com/documentation/swiftdata/modelcontainer"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: ModelContext",
+        "url": "https://developer.apple.com/documentation/swiftdata/modelcontext"
+      }
+    ]
+  },
+  "query-macro-in-swiftui": {
+    "description": "@Query fetches SwiftData models directly inside a SwiftUI view and automatically re-renders the view whenever matching records are inserted, modified, or deleted in the ModelContext. Pass a #Predicate filter and SortDescriptor array to sort and filter in SQLite rather than loading entire tables into memory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Query",
+        "url": "https://developer.apple.com/documentation/swiftdata/query"
+      }
+    ]
+  },
+  "predicate-sortdescriptor": {
+    "description": "The #Predicate<Item> { $0.isCompleted == false } macro builds type-checked, compile-time-verified filter expressions that SwiftData translates into SQLite queries, replacing stringly-typed NSPredicate. Pair it with SortDescriptor(\\.createdAt, order: .reverse) for safe, refactor-friendly sorting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Predicate",
+        "url": "https://developer.apple.com/documentation/foundation/predicate"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: SortDescriptor",
+        "url": "https://developer.apple.com/documentation/foundation/sortdescriptor"
+      }
+    ]
+  },
+  "swiftdata-relationships-cascading": {
+    "description": "SwiftData infers one-to-one and one-to-many relationships between @Model classes automatically, and the @Relationship(deleteRule:inverse:) macro configures explicit inverse links and delete behavior. Use .cascade to delete child records when a parent is removed, .nullify (the default) to detach them, or .deny to block deletion while children exist.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Relationship",
+        "url": "https://developer.apple.com/documentation/swiftdata/relationship(_:deleterule:minimummodelcount:maximummodelcount:originalname:inverse:hashmodifier:)"
+      }
+    ]
+  },
+  "alternative-keychain-storage": {
+    "description": "Not every piece of app data belongs in a relational database: small user preferences fit UserDefaults/@AppStorage, credentials and auth tokens belong in encrypted Keychain Services, legacy or complex object graphs use Core Data, and large media or cache files belong on disk via FileManager.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: File System",
+        "url": "https://developer.apple.com/documentation/foundation/file_system"
+      }
+    ]
+  },
+  "appstorage-userdefaults": {
+    "description": "@AppStorage(\"theme\") binds a SwiftUI view directly to a UserDefaults key so preference changes persist across launches and refresh the UI automatically. Limit UserDefaults to small scalar settings—never store large binary blobs or unencrypted passwords and tokens there.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: AppStorage",
+        "url": "https://developer.apple.com/documentation/swiftui/appstorage"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: UserDefaults",
+        "url": "https://developer.apple.com/documentation/foundation/userdefaults"
+      }
+    ]
+  },
+  "keychain-services-secure-tokens": {
+    "description": "Keychain Services stores small secrets—OAuth tokens, API keys, and cryptographic keys—in an OS-encrypted database backed by the Secure Enclave. Configure kSecAttrAccessible (such as AfterFirstUnlockThisDeviceOnly) to control when items can be read and whether they migrate across device backups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Keychain Services",
+        "url": "https://developer.apple.com/documentation/security/keychain_services"
+      }
+    ]
+  },
+  "core-data-nspersistentcontainer-nsfetchrequest": {
+    "description": "Core Data is Apple's mature object-graph and persistence framework used in apps supporting older OS versions or needing fine-grained control over NSManagedObjectContext concurrency, batch updates, and custom migrations. NSPersistentContainer encapsulates the model, store coordinator, and viewContext, while NSFetchRequest queries SQLite with predicates and sort descriptors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: Core Data",
+        "url": "https://developer.apple.com/documentation/coredata"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: NSPersistentContainer",
+        "url": "https://developer.apple.com/documentation/coredata/nspersistentcontainer"
+      }
+    ]
+  },
+  "file-manager-disk-storage": {
+    "description": "FileManager reads, writes, and manages files inside your app's sandboxed directories—Documents (user-created data backed up to iCloud), Application Support (internal app data), Caches (evictable downloads), and tmp. Resolve paths with URL.documentsDirectory rather than hardcoded strings, and apply file protection attributes for sensitive files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation: FileManager",
+        "url": "https://developer.apple.com/documentation/foundation/filemanager"
+      }
+    ]
+  }
+}

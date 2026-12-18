@@ -1,0 +1,1172 @@
+{
+  "what-is-developer-relations": {
+    "description": "Developer Relations (DevRel) is the practice of building sustained, mutually beneficial relationships between a technical product organization and external software developers through advocacy, education, community engagement, and product feedback.",
+    "resources": [
+      {
+        "title": "About the Developer Advocacy Handbook",
+        "url": "https://developer-advocacy.com/about",
+        "kind": "article"
+      },
+      {
+        "title": "Open Source Guides \u2014 Building Welcoming Communities",
+        "url": "https://opensource.guide/building-community/",
+        "kind": "article"
+      }
+    ]
+  },
+  "the-3-pillars-of-devrel": {
+    "description": "DevRel programs typically operate across three interconnected pillars\u2014Community, Content, and Product\u2014balancing outbound developer enablement with inbound technical insights that shape the roadmap.",
+    "resources": [
+      {
+        "title": "The Developer Advocacy Handbook \u2014 Table of Contents",
+        "url": "https://developer-advocacy.com/toc",
+        "kind": "article"
+      }
+    ]
+  },
+  "community-connecting-nurturing-developers": {
+    "description": "The community pillar focuses on creating welcoming spaces where developers share knowledge, troubleshoot together, and form peer networks around a platform, language, or open-source ecosystem.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Building Welcoming Communities",
+        "url": "https://opensource.guide/building-community/",
+        "kind": "article"
+      }
+    ]
+  },
+  "content-educating-enabling-builders": {
+    "description": "The content pillar equips developers to evaluate and adopt a product through accurate documentation, runnable tutorials, architectural guides, and multimedia walkthroughs tailored to real engineering workflows.",
+    "resources": [
+      {
+        "title": "Di\u00e1taxis Documentation Framework",
+        "url": "https://diataxis.fr/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "product-code-sdks-samples-feedback-loops": {
+    "description": "The product and code pillar bridges engineering teams and external users by maintaining idiomatic SDKs, sample repositories, and structured feedback channels that turn field friction into prioritized product fixes.",
+    "resources": [
+      {
+        "title": "ReadMe Documentation Platform",
+        "url": "https://docs.readme.com/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "advocacy-vs-evangelism-vs-developer-marketing": {
+    "description": "Developer advocacy emphasizes two-way representation between builders and engineering teams, evangelism focuses on outbound awareness and inspiration, and developer marketing drives acquisition funnels, positioning, and launch campaigns.",
+    "resources": [
+      {
+        "title": "About the Developer Advocacy Handbook",
+        "url": "https://developer-advocacy.com/about",
+        "kind": "article"
+      }
+    ]
+  },
+  "devrel-personas-roles": {
+    "description": "Modern DevRel organizations divide responsibilities across specialized roles\u2014including advocates, DX engineers, community managers, and developer marketers\u2014so technical depth, community care, and growth execution scale together.",
+    "resources": [
+      {
+        "title": "The Developer Advocacy Handbook \u2014 Table of Contents",
+        "url": "https://developer-advocacy.com/toc",
+        "kind": "article"
+      }
+    ]
+  },
+  "developer-advocate-da": {
+    "description": "Developer Advocates represent external builders inside the company while educating audiences through technical talks, sample code, blog posts, and direct troubleshooting in public forums.",
+    "resources": [
+      {
+        "title": "About the Developer Advocacy Handbook",
+        "url": "https://developer-advocacy.com/about",
+        "kind": "article"
+      }
+    ]
+  },
+  "developer-experience-dx-engineer": {
+    "description": "Developer Experience (DX) Engineers focus on the end-to-end ergonomics of APIs, CLIs, SDKs, documentation sites, and onboarding flows, removing technical friction that slows adoption.",
+    "resources": [
+      {
+        "title": "Command Line Interface Guidelines",
+        "url": "https://clig.dev/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "developer-community-manager": {
+    "description": "Developer Community Managers design engagement programs, moderate forums and chat servers, enforce codes of conduct, and cultivate ambassador networks that sustain healthy peer-to-peer support.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Building Welcoming Communities",
+        "url": "https://opensource.guide/building-community/",
+        "kind": "article"
+      }
+    ]
+  },
+  "developer-marketer-technical-growth": {
+    "description": "Developer Marketers craft technical positioning, product launch campaigns, documentation SEO, and activation funnels that attract engineering evaluators without resorting to non-technical hype.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Finding Users for Your Project",
+        "url": "https://opensource.guide/finding-users/",
+        "kind": "article"
+      }
+    ]
+  },
+  "developer-experience-dx-onboarding": {
+    "description": "Developer Experience encompasses every touchpoint a builder encounters\u2014from discovering docs and provisioning credentials to making their first successful API call and debugging errors in production.",
+    "resources": [
+      {
+        "title": "ReadMe Documentation Platform",
+        "url": "https://docs.readme.com/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "frictionless-onboarding": {
+    "description": "Frictionless onboarding eliminates unnecessary setup hurdles\u2014such as manual approval gates, missing prerequisites, or broken starter commands\u2014so new developers reach a working integration in minutes.",
+    "resources": [
+      {
+        "title": "Di\u00e1taxis \u2014 Start Here",
+        "url": "https://diataxis.fr/start-here/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "time-to-first-hello-world-ttfhw-optimization": {
+    "description": "Time to First 'Hello World' (TTFHW) measures how long a developer takes from landing on documentation to executing a successful request or build, serving as a concrete benchmark for onboarding speed.",
+    "resources": [
+      {
+        "title": "ReadMe Documentation Platform",
+        "url": "https://docs.readme.com/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "conducting-developer-friction-audits": {
+    "description": "Developer friction audits document every snag, ambiguous error message, dead link, and confusing step encountered while completing a realistic integration from scratch, producing prioritized tickets for product and docs teams.",
+    "resources": [
+      {
+        "title": "Google Technical Writing Courses",
+        "url": "https://developers.google.com/tech-writing",
+        "kind": "course"
+      }
+    ]
+  },
+  "interactive-sandboxes-web-playgrounds-stackblitz-codesandbox": {
+    "description": "Browser-based sandboxes and WebContainer playgrounds let developers run live code, tweak API parameters, and inspect responses immediately without cloning repositories or configuring local runtimes.",
+    "resources": [
+      {
+        "title": "StackBlitz WebContainer API Documentation",
+        "url": "https://developer.stackblitz.com/platform/api/webcontainer-api",
+        "kind": "docs"
+      }
+    ]
+  },
+  "instant-sign-up-zero-friction-api-key-provisioning": {
+    "description": "Self-serve sign-up flows with OAuth login, generous free tiers, and one-click scoped API key generation let builders test endpoints right away instead of waiting on sales calls or manual provisioning.",
+    "resources": [
+      {
+        "title": "Stripe API Versioning & Workbench Overview",
+        "url": "https://docs.stripe.com/api/versioning",
+        "kind": "docs"
+      }
+    ]
+  },
+  "api-sdk-ergonomics": {
+    "description": "API and SDK ergonomics ensure resource naming, pagination, authentication headers, and typed client methods feel predictable and idiomatic across every supported programming language.",
+    "resources": [
+      {
+        "title": "Stripe API Versioning Reference",
+        "url": "https://docs.stripe.com/api/versioning",
+        "kind": "docs"
+      }
+    ]
+  },
+  "idempotency-clear-http-status-codes-intuitive-error-messages": {
+    "description": "Reliable APIs support idempotency keys for safe retries, return semantically accurate HTTP status codes, and include structured error payloads with machine-readable codes and actionable remediation links.",
+    "resources": [
+      {
+        "title": "Stripe API Reference \u2014 Idempotent Requests",
+        "url": "https://docs.stripe.com/api/idempotent_requests",
+        "kind": "docs"
+      },
+      {
+        "title": "MDN Web Docs \u2014 HTTP Response Status Codes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+        "kind": "docs"
+      }
+    ]
+  },
+  "multi-language-sdk-generation-openapi-fern-speakeasy": {
+    "description": "Generating client libraries from an OpenAPI specification via tools like Fern or Speakeasy keeps TypeScript, Python, Go, and Java SDKs synchronized with backend endpoints automatically in CI.",
+    "resources": [
+      {
+        "title": "Fern vs Speakeasy SDK Generator Comparison",
+        "url": "https://buildwithfern.com/post/fern-vs-speakeasy-sdk-generator",
+        "kind": "article"
+      }
+    ]
+  },
+  "copy-pasteable-quickstarts-snippet-testing": {
+    "description": "Effective quickstarts provide self-contained, copy-pasteable code blocks with clear imports and environment placeholders, backed by automated tests that verify snippets still compile and pass on every release.",
+    "resources": [
+      {
+        "title": "Google Developer Documentation Style Guide \u2014 Highlights",
+        "url": "https://developers.google.com/style/highlights",
+        "kind": "docs"
+      }
+    ]
+  },
+  "cli-tools-modern-terminal-user-experience": {
+    "description": "Well-designed CLIs pair discoverable subcommands, concise help output, sensible flags, and machine-readable JSON modes with clear exit codes and non-intrusive color formatting.",
+    "resources": [
+      {
+        "title": "Command Line Interface Guidelines",
+        "url": "https://clig.dev/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "developer-advocacy-internal-feedback-loops": {
+    "description": "Internal feedback loops channel real-world developer pain points, integration edge cases, and adoption blockers from community spaces back to product management and core engineering teams.",
+    "resources": [
+      {
+        "title": "GitHub Docs \u2014 Tracking Your Work with Issues",
+        "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues",
+        "kind": "docs"
+      }
+    ]
+  },
+  "voice-of-the-developer": {
+    "description": "Voice of the Developer (VoD) practices systematically capture, categorize, and quantify qualitative sentiment from GitHub issues, forums, support tickets, and interviews so product decisions reflect actual builder needs.",
+    "resources": [
+      {
+        "title": "GitHub Docs \u2014 Tracking Your Work with Issues",
+        "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues",
+        "kind": "docs"
+      }
+    ]
+  },
+  "synthesizing-external-developer-feedback-for-product": {
+    "description": "Synthesizing developer feedback clusters recurring complaints by persona, severity, and revenue or adoption impact, distilling noisy threads into clear problem statements rather than isolated anecdotes.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Open Source Metrics",
+        "url": "https://opensource.guide/metrics/",
+        "kind": "article"
+      }
+    ]
+  },
+  "structuring-voice-of-developer-vod-reports": {
+    "description": "Structured VoD reports pair frequency metrics and representative verbatim quotes with concrete reproduction context and recommended product or documentation fixes for quarterly roadmap reviews.",
+    "resources": [
+      {
+        "title": "Google Technical Writing Overview",
+        "url": "https://developers.google.com/tech-writing/overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "filing-detailed-actionable-bug-reports-with-repros": {
+    "description": "Actionable bug reports include exact SDK versions, minimal reproduction repositories, observed versus expected behavior, and full request or stack trace logs so engineers can isolate root causes quickly.",
+    "resources": [
+      {
+        "title": "GitHub Docs \u2014 About Issue and Pull Request Templates",
+        "url": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates",
+        "kind": "docs"
+      }
+    ]
+  },
+  "prioritizing-community-feature-requests-with-engineering": {
+    "description": "Prioritizing community requests requires weighing developer demand, ecosystem leverage, and workaround cost against engineering effort, while communicating transparent status updates back to requesters.",
+    "resources": [
+      {
+        "title": "GitHub Docs \u2014 Tracking Your Work with Issues",
+        "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues",
+        "kind": "docs"
+      }
+    ]
+  },
+  "customer-zero-early-access": {
+    "description": "Acting as Customer Zero and managing early access programs lets DevRel teams validate new APIs, docs, and migration guides with real sample apps before general availability.",
+    "resources": [
+      {
+        "title": "The Developer Advocacy Handbook \u2014 Table of Contents",
+        "url": "https://developer-advocacy.com/toc",
+        "kind": "article"
+      }
+    ]
+  },
+  "being-customer-zero-for-internal-releases": {
+    "description": "Being Customer Zero means building end-to-end applications against pre-release endpoints and draft docs, catching awkward ergonomics and missing edge cases before external developers see them.",
+    "resources": [
+      {
+        "title": "Stripe API Versioning Reference",
+        "url": "https://docs.stripe.com/api/versioning",
+        "kind": "docs"
+      }
+    ]
+  },
+  "running-developer-alpha-beta-early-access-programs": {
+    "description": "Developer alpha and beta programs recruit representative builders under clear stability expectations, collecting structured telemetry and design feedback while iterating rapidly on breaking changes.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Finding Users for Your Project",
+        "url": "https://opensource.guide/finding-users/",
+        "kind": "article"
+      }
+    ]
+  },
+  "developer-advisory-boards-technical-councils": {
+    "description": "Developer Advisory Boards bring together experienced practitioners and ecosystem leaders in recurring sessions to critique architecture proposals, long-term roadmaps, and developer tooling priorities.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Leadership and Governance",
+        "url": "https://opensource.guide/leadership-and-governance/",
+        "kind": "article"
+      }
+    ]
+  },
+  "dogfooding-upcoming-sdks-apis-breaking-changes": {
+    "description": "Dogfooding upcoming SDK releases and deprecation migrations on real sample repositories verifies upgrade paths, codemods, and changelog clarity before announcing breaking changes publicly.",
+    "resources": [
+      {
+        "title": "Stripe API Versioning Reference",
+        "url": "https://docs.stripe.com/api/versioning",
+        "kind": "docs"
+      }
+    ]
+  },
+  "written-content-documentation": {
+    "description": "Written developer content spans structured product documentation, conceptual explainers, migration guides, and technical blog posts that help engineers evaluate and build confidently.",
+    "resources": [
+      {
+        "title": "Di\u00e1taxis Documentation Framework",
+        "url": "https://diataxis.fr/",
+        "kind": "docs"
+      },
+      {
+        "title": "Google Developer Documentation Style Guide",
+        "url": "https://developers.google.com/style",
+        "kind": "docs"
+      }
+    ]
+  },
+  "technical-writing": {
+    "description": "Technical writing prioritizes precision, active voice, consistent terminology, and clear structural hierarchy so busy engineers can scan, understand, and apply instructions without ambiguity.",
+    "resources": [
+      {
+        "title": "Google Technical Writing Courses",
+        "url": "https://developers.google.com/tech-writing",
+        "kind": "course"
+      },
+      {
+        "title": "Digital.gov Plain Language Guide Series",
+        "url": "https://digital.gov/guides/plain-language",
+        "kind": "docs"
+      }
+    ]
+  },
+  "step-by-step-tutorials-how-to-guides-cookbooks": {
+    "description": "Tutorials guide learners safely from zero to a working result, whereas how-to guides and cookbooks provide concise, task-oriented recipes for competent developers solving specific production problems.",
+    "resources": [
+      {
+        "title": "Di\u00e1taxis \u2014 How-to Guides",
+        "url": "https://diataxis.fr/how-to-guides/",
+        "kind": "docs"
+      },
+      {
+        "title": "Di\u00e1taxis \u2014 Tutorials vs How-to Guides",
+        "url": "https://diataxis.fr/tutorials-how-to/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "architectural-deep-dives-real-world-patterns": {
+    "description": "Architectural deep dives explain system trade-offs, data flows, and failure modes using layered diagrams and production benchmarks so senior engineers can evaluate fit for their own stacks.",
+    "resources": [
+      {
+        "title": "C4 Model \u2014 Introduction",
+        "url": "https://c4model.com/introduction",
+        "kind": "docs"
+      },
+      {
+        "title": "C4 Model \u2014 Diagrams",
+        "url": "https://c4model.com/diagrams",
+        "kind": "docs"
+      }
+    ]
+  },
+  "living-documentation-automated-snippet-ci-verification": {
+    "description": "Docs-as-code workflows store documentation alongside source code and run automated link checkers, linters, and snippet compilation tests in CI so examples never silently rot across releases.",
+    "resources": [
+      {
+        "title": "Docusaurus Documentation Platform",
+        "url": "https://docusaurus.io/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "technical-seo-keyword-intent-for-developer-queries": {
+    "description": "Technical SEO aligns page titles, semantic headings, clean URLs, and code-rich explanations with the exact error messages and integration queries developers type into search engines.",
+    "resources": [
+      {
+        "title": "Google Search Central \u2014 SEO Starter Guide",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+        "kind": "docs"
+      }
+    ]
+  },
+  "code-repositories-sample-apps": {
+    "description": "Well-maintained sample repositories demonstrate realistic integration patterns, authentication flows, and error handling that developers can clone, inspect, and adapt directly into production.",
+    "resources": [
+      {
+        "title": "GitHub Docs \u2014 Setting Up Your Project for Healthy Contributions",
+        "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions",
+        "kind": "docs"
+      }
+    ]
+  },
+  "production-ready-starter-kits-templates": {
+    "description": "Starter kits and templates bundle sensible defaults\u2014such as typed clients, environment validation, linting, and deployment configs\u2014so teams skip repetitive boilerplate on new projects.",
+    "resources": [
+      {
+        "title": "Docusaurus Documentation Platform",
+        "url": "https://docusaurus.io/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "clean-well-commented-reference-architectures": {
+    "description": "Reference architectures pair clean modular code with concise inline comments and C4-style system diagrams that explain why each component exists and how services interact at scale.",
+    "resources": [
+      {
+        "title": "C4 Model \u2014 Introduction",
+        "url": "https://c4model.com/introduction",
+        "kind": "docs"
+      }
+    ]
+  },
+  "github-repository-hygiene-readme-license-ci-checks": {
+    "description": "Repository hygiene combines a clear README with quickstart commands, an explicit open-source LICENSE, automated CI checks, and dependency updates to signal active maintenance to evaluators.",
+    "resources": [
+      {
+        "title": "GitHub Docs \u2014 Setting Up Your Project for Healthy Contributions",
+        "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions",
+        "kind": "docs"
+      },
+      {
+        "title": "Choose an Open Source License",
+        "url": "https://choosealicense.com/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "interactive-notebooks-runnable-full-stack-demos": {
+    "description": "Interactive notebooks and browser-hosted full-stack demos combine explanatory prose with live executable cells or preview servers, letting developers experiment without local setup overhead.",
+    "resources": [
+      {
+        "title": "Project Jupyter Documentation",
+        "url": "https://docs.jupyter.org/",
+        "kind": "docs"
+      },
+      {
+        "title": "StackBlitz WebContainer API Documentation",
+        "url": "https://developer.stackblitz.com/platform/api/webcontainer-api",
+        "kind": "docs"
+      }
+    ]
+  },
+  "multimedia-video-live-streaming": {
+    "description": "Video tutorials, screencasts, podcasts, and live coding streams reach developers who prefer visual walkthroughs and real-time Q&A over reading long written manuals.",
+    "resources": [
+      {
+        "title": "OBS Studio \u2014 Open Broadcaster Software",
+        "url": "https://obsproject.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "video-production": {
+    "description": "Developer video production plans tight scripts, legible editor font sizes, clean scene switching, and brisk pacing so viewers follow code changes effortlessly across desktop and mobile screens.",
+    "resources": [
+      {
+        "title": "OBS Studio \u2014 Open Broadcaster Software",
+        "url": "https://obsproject.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "short-form-developer-video-walkthroughs": {
+    "description": "Short-form walkthroughs focus on a single API feature, CLI workflow, or debugging tip in one to three minutes, opening immediately with the problem and showing the working result without filler.",
+    "resources": [
+      {
+        "title": "asciinema Player API Documentation",
+        "url": "https://docs.asciinema.org/manual/player/api/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "high-production-youtube-tutorials-courses": {
+    "description": "Long-form YouTube tutorials and structured video courses use chapter markers, companion GitHub repositories, crisp zooms on terminal output, and edited pacing to teach complete workflows.",
+    "resources": [
+      {
+        "title": "OBS Studio \u2014 Open Broadcaster Software",
+        "url": "https://obsproject.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "audio-quality-screencasting-best-practices": {
+    "description": "Clear voice audio with a dedicated microphone, noise suppression, consistent gain, and crisp 1080p screen or terminal recordings keeps viewers engaged far more than flashy visual effects.",
+    "resources": [
+      {
+        "title": "OBS Studio \u2014 Open Broadcaster Software",
+        "url": "https://obsproject.com/",
+        "kind": "official"
+      },
+      {
+        "title": "asciinema Player API Documentation",
+        "url": "https://docs.asciinema.org/manual/player/api/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "byte-sized-social-code-tips-animated-diagrams": {
+    "description": "Concise social code clips, terminal casts, and animated architecture diagrams distill complex concepts into shareable visual artifacts that spark technical discussion and drive docs discovery.",
+    "resources": [
+      {
+        "title": "asciinema Player API Documentation",
+        "url": "https://docs.asciinema.org/manual/player/api/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "interactive-streaming": {
+    "description": "Interactive live streams combine real-time coding, chat-driven Q&A, and guest collaborations to build authentic rapport with developers while demonstrating tools in unscripted conditions.",
+    "resources": [
+      {
+        "title": "OBS Studio \u2014 Open Broadcaster Software",
+        "url": "https://obsproject.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "live-coding-pair-programming-streams-youtube-twitch": {
+    "description": "Live coding and pair programming streams invite engineers to build features together on YouTube or Twitch, narrating design decisions, inspecting docs aloud, and answering chat questions in real time.",
+    "resources": [
+      {
+        "title": "OBS Studio \u2014 Open Broadcaster Software",
+        "url": "https://obsproject.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "hosting-technical-podcast-interviews-with-builders": {
+    "description": "Technical podcast interviews spotlight real practitioners discussing production lessons, trade-offs, and open-source stories, requiring thoughtful research, active listening, and clean audio editing.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Finding Users for Your Project",
+        "url": "https://opensource.guide/finding-users/",
+        "kind": "article"
+      }
+    ]
+  },
+  "live-amas-ask-me-anything-office-hours": {
+    "description": "Scheduled Ask-Me-Anything sessions and weekly office hours give developers direct access to engineers and advocates for architecture advice, unblocking bugs, and open roadmap discussions.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Building Welcoming Communities",
+        "url": "https://opensource.guide/building-community/",
+        "kind": "article"
+      }
+    ]
+  },
+  "gracefully-handling-unexpected-bugs-during-live-demos": {
+    "description": "Handling live demo failures calmly\u2014by narrating debugging steps, switching to pre-recorded fallback branches, and logging real bugs transparently\u2014builds more credibility than hiding errors.",
+    "resources": [
+      {
+        "title": "The Developer Advocacy Handbook \u2014 Table of Contents",
+        "url": "https://developer-advocacy.com/toc",
+        "kind": "article"
+      }
+    ]
+  },
+  "developer-communities-programs": {
+    "description": "Developer community programs combine thoughtful platform design, proactive moderation, and structured recognition systems so members transition from newcomers to regular contributors.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Building Welcoming Communities",
+        "url": "https://opensource.guide/building-community/",
+        "kind": "article"
+      }
+    ]
+  },
+  "community-platforms-moderation": {
+    "description": "Running a healthy community space requires choosing channels that fit synchronous or asynchronous discussions, publishing clear norms, and moderating consistently to protect psychological safety.",
+    "resources": [
+      {
+        "title": "Contributor Covenant Code of Conduct v2.0",
+        "url": "https://www.contributor-covenant.org/version/2/0/code_of_conduct/",
+        "kind": "official"
+      }
+    ]
+  },
+  "discord-vs-slack-vs-discourse-forums-architecture": {
+    "description": "Discord and Slack excel at real-time chat and quick back-and-forth troubleshooting, while Discourse forums provide indexable, searchable Q&A archives that compound value through search engines.",
+    "resources": [
+      {
+        "title": "Discourse API Documentation",
+        "url": "https://docs.discourse.org/",
+        "kind": "docs"
+      },
+      {
+        "title": "Discord Developer Platform Documentation",
+        "url": "https://docs.discord.com/developers/intro",
+        "kind": "docs"
+      }
+    ]
+  },
+  "enforcing-code-of-conduct-coc-anti-harassment": {
+    "description": "Effective Code of Conduct enforcement pairs explicit behavioral standards with private reporting channels, documented escalation ladders, and consistent follow-through from trained moderators.",
+    "resources": [
+      {
+        "title": "Contributor Covenant Code of Conduct v2.0",
+        "url": "https://www.contributor-covenant.org/version/2/0/code_of_conduct/",
+        "kind": "official"
+      }
+    ]
+  },
+  "automated-welcoming-bots-role-based-access": {
+    "description": "Onboarding bots greet new members, link quickstart docs, and assign topic or contributor roles via interactive prompts, reducing repetitive manual triage while protecting private channels.",
+    "resources": [
+      {
+        "title": "Discord Developer Platform Documentation",
+        "url": "https://docs.discord.com/developers/intro",
+        "kind": "docs"
+      }
+    ]
+  },
+  "community-support-slas-technical-escalation-paths": {
+    "description": "Defining response-time targets and clear escalation paths from community forums to support engineers and core maintainers prevents critical user blockers from languishing unanswered.",
+    "resources": [
+      {
+        "title": "Discourse API Documentation",
+        "url": "https://docs.discourse.org/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "advocacy-champion-programs": {
+    "description": "Champion and ambassador programs formally recognize external developers who teach, answer questions, and build ecosystem tooling, amplifying authentic peer-to-peer advocacy.",
+    "resources": [
+      {
+        "title": "GitHub Stars Program",
+        "url": "https://stars.github.com/program",
+        "kind": "official"
+      }
+    ]
+  },
+  "ambassador-champions-programs-e-g-github-stars": {
+    "description": "Structured ambassador programs like GitHub Stars define transparent nomination criteria and offer early product access, engineering briefings, speaking support, and public recognition in return.",
+    "resources": [
+      {
+        "title": "GitHub Stars Program",
+        "url": "https://stars.github.com/program",
+        "kind": "official"
+      }
+    ]
+  },
+  "developer-swag-strategy-rewarding-contributions": {
+    "description": "Thoughtful swag programs reward meaningful milestones\u2014such as merged pull requests, accepted talks, or hackathon demos\u2014with high-quality items rather than wasteful untargeted giveaways.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Building Welcoming Communities",
+        "url": "https://opensource.guide/building-community/",
+        "kind": "article"
+      }
+    ]
+  },
+  "community-member-spotlights-showcase-builds": {
+    "description": "Highlighting community-built apps, blog posts, and plugins in newsletters, release notes, and showcase galleries celebrates contributors and inspires other developers with real-world examples.",
+    "resources": [
+      {
+        "title": "GitHub Stars Program",
+        "url": "https://stars.github.com/program",
+        "kind": "official"
+      }
+    ]
+  },
+  "student-hackathon-academic-developer-outreach": {
+    "description": "Academic and student outreach lowers barriers for emerging developers through free pro tiers, campus workshops, and hackathon sponsorships that introduce tools early in their careers.",
+    "resources": [
+      {
+        "title": "GitHub Education",
+        "url": "https://github.com/education",
+        "kind": "official"
+      },
+      {
+        "title": "GitHub Student Developer Pack",
+        "url": "https://education.github.com/pack",
+        "kind": "official"
+      }
+    ]
+  },
+  "hackathons-developer-events": {
+    "description": "Hackathons and grassroots developer events compress learning, prototyping, and networking into focused hands-on experiences that generate product feedback and lasting community bonds.",
+    "resources": [
+      {
+        "title": "MLH Hackathon Organizer Guide",
+        "url": "https://guide.mlh.com/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "hackathon-management": {
+    "description": "Managing a hackathon involves coordinating timelines, themes, starter templates, mentor schedules, judging logistics, and post-event follow-ups so participants spend maximum time building.",
+    "resources": [
+      {
+        "title": "MLH Hackathon Organizer Guide",
+        "url": "https://guide.mlh.com/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "organizing-virtual-in-person-hackathons": {
+    "description": "In-person hackathons require reliable Wi-Fi, power distribution, meals, and venue safety, whereas virtual hackathons rely on async team formation, timezone-friendly checkpoints, and video demos.",
+    "resources": [
+      {
+        "title": "MLH Hackathon Organizer Guide",
+        "url": "https://guide.mlh.com/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "designing-meaningful-hackathon-bounties-judging-rubrics": {
+    "description": "Well-scoped hackathon bounties pair clear technical problem statements with transparent rubrics\u2014weighting originality, execution, and usability\u2014so teams know exactly how submissions are evaluated.",
+    "resources": [
+      {
+        "title": "MLH Hackathon Organizer Guide",
+        "url": "https://guide.mlh.com/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "mentoring-participants-real-time-troubleshooting": {
+    "description": "Active hackathon mentoring unblocks environment setup, API authentication, and scoping pitfalls in real time while capturing firsthand observations of where documentation or SDKs trip builders up.",
+    "resources": [
+      {
+        "title": "MLH Hackathon Organizer Guide",
+        "url": "https://guide.mlh.com/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "project-showcases-transparent-prize-distributions": {
+    "description": "Publishing demo recordings, open-source repositories, and clear prize payout timelines honors every team's effort and turns weekend prototypes into lasting community case studies.",
+    "resources": [
+      {
+        "title": "MLH Hackathon Organizer Guide",
+        "url": "https://guide.mlh.com/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "meetups-user-groups": {
+    "description": "Local meetups and regional user groups foster recurring in-person peer learning through lightning talks, live demos, and informal discussions around shared technical ecosystems.",
+    "resources": [
+      {
+        "title": "CNCF Community Groups",
+        "url": "https://community.cncf.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "sponsoring-organizing-local-tech-meetups": {
+    "description": "Supporting local tech meetups\u2014whether by funding food and venues or organizing monthly chapters\u2014builds grassroots goodwill when talks prioritize technical value over product pitches.",
+    "resources": [
+      {
+        "title": "CNCF Community Groups",
+        "url": "https://community.cncf.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "venue-logistics-local-community-co-hosting": {
+    "description": "Co-hosting events with established local organizers streamlines venue accessibility, check-in, A/V testing, and Code of Conduct coverage while tapping into trusted regional developer circles.",
+    "resources": [
+      {
+        "title": "CNCF Community Groups",
+        "url": "https://community.cncf.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "hands-on-coding-workshops-lab-exercises": {
+    "description": "Hands-on workshops break complex topics into checkpointed lab exercises with pre-tested branches or browser sandboxes, ensuring attendees leave with working code rather than passive notes.",
+    "resources": [
+      {
+        "title": "StackBlitz WebContainer API Documentation",
+        "url": "https://developer.stackblitz.com/platform/api/webcontainer-api",
+        "kind": "docs"
+      }
+    ]
+  },
+  "fostering-organic-local-developer-networks": {
+    "description": "Organic local networks thrive when organizers empower community volunteers to lead chapters, choose talk topics, and welcome newcomers across experience levels.",
+    "resources": [
+      {
+        "title": "CNCF Community Groups",
+        "url": "https://community.cncf.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "conferences-workshops": {
+    "description": "Technical conferences and workshops position advocates on stage and in hallway conversations to share engineering lessons, gather candid market feedback, and deepen ecosystem ties.",
+    "resources": [
+      {
+        "title": "CNCF Community Groups",
+        "url": "https://community.cncf.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "cfps-talk-preparation": {
+    "description": "Conference talk preparation spans researching event themes, writing focused CFP abstracts, crafting narrative slide decks, and rehearsing timing and backup demos well before travel.",
+    "resources": [
+      {
+        "title": "The Developer Advocacy Handbook \u2014 Table of Contents",
+        "url": "https://developer-advocacy.com/toc",
+        "kind": "article"
+      }
+    ]
+  },
+  "writing-compelling-call-for-proposals-cfps": {
+    "description": "Strong CFP submissions state a concrete engineering problem, outline clear audience takeaways, match the conference's technical depth, and avoid sounding like veiled product advertisements.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Finding Users for Your Project",
+        "url": "https://opensource.guide/finding-users/",
+        "kind": "article"
+      }
+    ]
+  },
+  "technical-keynote-storytelling-arcs-narrative-tension": {
+    "description": "Memorable technical talks follow a clear narrative arc\u2014introducing a relatable engineering bottleneck, exploring failed approaches, demonstrating the solution, and closing with actionable takeaways.",
+    "resources": [
+      {
+        "title": "Google Technical Writing Overview",
+        "url": "https://developers.google.com/tech-writing/overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "slide-design-high-visual-impact-low-text-clutter": {
+    "description": "Effective conference slides use high-contrast typography, minimal text per slide, focused code highlights, and clean architectural diagrams so the audience listens to the speaker instead of reading walls of bullets.",
+    "resources": [
+      {
+        "title": "C4 Model \u2014 Diagrams",
+        "url": "https://c4model.com/diagrams",
+        "kind": "docs"
+      }
+    ]
+  },
+  "rehearsing-timing-contingency-plans-for-live-demos": {
+    "description": "Rehearsing with a strict timer, checking projector resolution, and preparing offline local servers or fallback recordings ensures talks finish on schedule even when conference Wi-Fi fails.",
+    "resources": [
+      {
+        "title": "The Developer Advocacy Handbook \u2014 Table of Contents",
+        "url": "https://developer-advocacy.com/toc",
+        "kind": "article"
+      }
+    ]
+  },
+  "event-presence-hallway-track": {
+    "description": "Maximizing conference presence extends beyond the stage to interactive booth conversations, hallway track discussions, and organized follow-ups that turn brief encounters into ongoing relationships.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Finding Users for Your Project",
+        "url": "https://opensource.guide/finding-users/",
+        "kind": "article"
+      }
+    ]
+  },
+  "engaging-non-salesy-interactive-booth-demos": {
+    "description": "Interactive booth demos invite passing engineers to inspect real code, try quick technical challenges, or debug architecture questions with knowledgeable staff instead of enduring scripted sales pitches.",
+    "resources": [
+      {
+        "title": "ReadMe Documentation Platform",
+        "url": "https://docs.readme.com/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "hallway-track-networking-building-peer-trust": {
+    "description": "Hallway track networking focuses on genuine curiosity\u2014asking developers what they are building, listening to their challenges, and connecting peers\u2014rather than collecting badge scans.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Finding Users for Your Project",
+        "url": "https://opensource.guide/finding-users/",
+        "kind": "article"
+      }
+    ]
+  },
+  "live-conference-coverage-social-engagement": {
+    "description": "Sharing concise session takeaways, slide links, demo clips, and speaker credit during conferences extends the value of in-person events to remote community members.",
+    "resources": [
+      {
+        "title": "Google Search Central \u2014 Documentation to Improve SEO",
+        "url": "https://developers.google.com/search/docs",
+        "kind": "docs"
+      }
+    ]
+  },
+  "post-event-community-follow-up-relationship-tracking": {
+    "description": "Post-event follow-ups publish promised slides, sample repos, and answers to unanswered Q&A within days while logging product feedback and key contacts for future collaboration.",
+    "resources": [
+      {
+        "title": "The Orbit Model Framework",
+        "url": "https://github.com/orbit-love/orbit-model",
+        "kind": "docs"
+      }
+    ]
+  },
+  "measuring-impact-community-roi": {
+    "description": "Measuring DevRel impact connects community engagement, documentation usage, and developer activation to business outcomes so leadership understands how advocacy drives adoption and retention.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Open Source Metrics",
+        "url": "https://opensource.guide/metrics/",
+        "kind": "article"
+      },
+      {
+        "title": "The Orbit Model Framework",
+        "url": "https://github.com/orbit-love/orbit-model",
+        "kind": "docs"
+      }
+    ]
+  },
+  "the-orbit-model": {
+    "description": "The Orbit Model treats a developer community as a gravitational system rather than a linear sales funnel, modeling how member engagement deepens and attracts new participants organically.",
+    "resources": [
+      {
+        "title": "The Orbit Model Framework",
+        "url": "https://github.com/orbit-love/orbit-model",
+        "kind": "docs"
+      }
+    ]
+  },
+  "the-orbit-model-love-reach-gravity-presence": {
+    "description": "In the Orbit Model, Love measures a member's engagement depth, Reach reflects their external influence, and Gravity quantifies the community's overall power to attract and retain builders.",
+    "resources": [
+      {
+        "title": "The Orbit Model Framework",
+        "url": "https://github.com/orbit-love/orbit-model",
+        "kind": "docs"
+      }
+    ]
+  },
+  "orbit-levels-l1-observers-to-l4-insiders": {
+    "description": "Orbit levels segment members from outer-ring observers and explorers to inner-ring contributors and builders, helping teams tailor onboarding, content, and ambassador outreach to each cohort.",
+    "resources": [
+      {
+        "title": "The Orbit Model Framework",
+        "url": "https://github.com/orbit-love/orbit-model",
+        "kind": "docs"
+      }
+    ]
+  },
+  "tracking-member-journeys-progression": {
+    "description": "Tracking member progression across docs visits, forum posts, sample clones, and merged PRs reveals which educational touchpoints actually move developers toward deeper adoption.",
+    "resources": [
+      {
+        "title": "The Orbit Model Framework",
+        "url": "https://github.com/orbit-love/orbit-model",
+        "kind": "docs"
+      }
+    ]
+  },
+  "community-health-vs-vanity-subscriber-counts": {
+    "description": "Meaningful community health tracks active contributors, peer-answered questions, median response times, and repeat participation rather than raw follower counts or passive sign-up totals.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Open Source Metrics",
+        "url": "https://opensource.guide/metrics/",
+        "kind": "article"
+      }
+    ]
+  },
+  "funnel-business-metrics": {
+    "description": "Pairing community health indicators with developer funnel metrics\u2014such as sign-ups, first API call rates, and self-serve upgrades\u2014links DevRel investments directly to product growth.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Open Source Metrics",
+        "url": "https://opensource.guide/metrics/",
+        "kind": "article"
+      }
+    ]
+  },
+  "community-qualified-leads-cqls-vs-mqls": {
+    "description": "Community Qualified Leads (CQLs) identify high-intent organizations showing authentic technical engagement\u2014like active API usage or architecture questions\u2014unlike traditional MQLs based on gated downloads.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Open Source Metrics",
+        "url": "https://opensource.guide/metrics/",
+        "kind": "article"
+      }
+    ]
+  },
+  "developer-activation-rates-30-day-retention": {
+    "description": "Activation rates track the share of new sign-ups reaching a meaningful milestone such as a first deployed app or API call, while 30-day retention measures whether those developers stay active.",
+    "resources": [
+      {
+        "title": "Google Search Central \u2014 Documentation to Improve SEO",
+        "url": "https://developers.google.com/search/docs",
+        "kind": "docs"
+      }
+    ]
+  },
+  "api-consumption-sdk-package-download-trends": {
+    "description": "Monitoring SDK downloads on npm or PyPI alongside active API request volume distinguishes genuine production adoption from one-off tutorial runs or CI bot traffic.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Open Source Metrics",
+        "url": "https://opensource.guide/metrics/",
+        "kind": "article"
+      }
+    ]
+  },
+  "demonstrating-devrel-roi-business-impact-to-leadership": {
+    "description": "Executive DevRel reporting translates activities into business outcomes\u2014such as reduced support deflection cost, faster developer activation, product defects caught early, and influenced pipeline.",
+    "resources": [
+      {
+        "title": "About the Developer Advocacy Handbook",
+        "url": "https://developer-advocacy.com/about",
+        "kind": "article"
+      }
+    ]
+  },
+  "open-source-ecosystem-partnerships": {
+    "description": "Open-source strategy and ecosystem partnerships expand a platform's reach through transparent governance, interoperable integrations, and collaboration with complementary tools and foundations.",
+    "resources": [
+      {
+        "title": "Open Source Guides",
+        "url": "https://opensource.guide/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "open-source-governance": {
+    "description": "Open-source governance defines how technical decisions, maintainer nominations, RFC reviews, and conflict resolution work, giving external contributors confidence to invest in a project.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Leadership and Governance",
+        "url": "https://opensource.guide/leadership-and-governance/",
+        "kind": "article"
+      }
+    ]
+  },
+  "open-source-licensing-mit-apache-2-0-bsd": {
+    "description": "Permissive licenses like MIT, BSD, and Apache 2.0 allow commercial adoption with minimal friction, with Apache 2.0 additionally providing an explicit patent grant for enterprise legal teams.",
+    "resources": [
+      {
+        "title": "Choose a License \u2014 MIT License",
+        "url": "https://choosealicense.com/licenses/mit/",
+        "kind": "docs"
+      },
+      {
+        "title": "Choose a License \u2014 Apache License 2.0",
+        "url": "https://choosealicense.com/licenses/apache-2.0/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "contributor-license-agreements-clas-dco": {
+    "description": "Contributor License Agreements (CLAs) grant formal licensing rights to a project steward, while a Developer Certificate of Origin (DCO) uses lightweight Git sign-off commits to certify authorship.",
+    "resources": [
+      {
+        "title": "Developer Certificate of Origin (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Developer_Certificate_of_Origin",
+        "kind": "article"
+      }
+    ]
+  },
+  "writing-contributing-md-issue-templates-triage-workflows": {
+    "description": "Clear CONTRIBUTING.md guides, structured YAML issue forms, PR templates, and consistent triage labels lower onboarding friction for first-time open-source contributors and reduce maintainer overhead.",
+    "resources": [
+      {
+        "title": "GitHub Docs \u2014 Configuring Issue Templates",
+        "url": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository",
+        "kind": "docs"
+      },
+      {
+        "title": "GitHub Docs \u2014 About Issue and Pull Request Templates",
+        "url": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates",
+        "kind": "docs"
+      }
+    ]
+  },
+  "nurturing-and-recognizing-external-oss-maintainers": {
+    "description": "Sustaining external maintainers involves timely PR reviews, clear paths to commit access, public release acknowledgments, and direct sponsorship or funding so vital community contributors avoid burnout.",
+    "resources": [
+      {
+        "title": "Open Source Guides \u2014 Leadership and Governance",
+        "url": "https://opensource.guide/leadership-and-governance/",
+        "kind": "article"
+      }
+    ]
+  },
+  "ecosystem-partnerships": {
+    "description": "Ecosystem partnerships co-build integrations, joint technical content, and shared starter templates with complementary platforms so developers experience seamless interoperability across their stack.",
+    "resources": [
+      {
+        "title": "Explore All CNCF Sites & Ecosystem Resources",
+        "url": "https://www.cncf.io/all-cncf/",
+        "kind": "official"
+      }
+    ]
+  },
+  "partner-integrations-developer-marketplace-extensions": {
+    "description": "Partner integrations and marketplace extensions embed a platform directly into tools developers already use\u2014such as IDEs, CI providers, and cloud registries\u2014driving organic discovery at the point of need.",
+    "resources": [
+      {
+        "title": "Explore All CNCF Sites & Ecosystem Resources",
+        "url": "https://www.cncf.io/all-cncf/",
+        "kind": "official"
+      }
+    ]
+  },
+  "developer-grant-programs-venture-ecosystem-grants": {
+    "description": "Developer grant programs fund community-built libraries, plugins, and open-source integrations with milestone-based stipends, accelerating ecosystem coverage faster than internal teams can build alone.",
+    "resources": [
+      {
+        "title": "Open Source Guides",
+        "url": "https://opensource.guide/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "participation-in-industry-working-groups-w3c-cncf-linux-foundation": {
+    "description": "Active participation in standards bodies and foundations such as W3C, CNCF, and the Linux Foundation aligns a product with emerging specifications while earning technical trust across the industry.",
+    "resources": [
+      {
+        "title": "Explore All CNCF Sites & Technical Advisory Groups",
+        "url": "https://www.cncf.io/all-cncf/",
+        "kind": "official"
+      }
+    ]
+  },
+  "ecosystem-interoperability-open-standard-evangelism": {
+    "description": "Championing open standards like OpenAPI, OpenTelemetry, and OCI specifications reduces vendor lock-in concerns and makes it straightforward for engineering teams to adopt a platform alongside existing tools.",
+    "resources": [
+      {
+        "title": "Explore All CNCF Sites & Ecosystem Resources",
+        "url": "https://www.cncf.io/all-cncf/",
+        "kind": "official"
+      }
+    ]
+  }
+}

@@ -1,0 +1,566 @@
+{
+  "roadmapId": "forward-deployed-engineer",
+  "roadmapTitle": "FDE",
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": ""
+    },
+    {
+      "id": "from-x-to-fde",
+      "title": "From X to FDE",
+      "section": "Introduction"
+    },
+    {
+      "id": "roles-responsabilities",
+      "title": "Roles & Responsabilities",
+      "section": "Introduction"
+    },
+    {
+      "id": "fde-tiers",
+      "title": "FDE Tiers",
+      "section": "Introduction"
+    },
+    {
+      "id": "learn-a-language",
+      "title": "Learn a Language",
+      "section": "Computer Science Basics"
+    },
+    {
+      "id": "python",
+      "title": "Python",
+      "section": "Learn a Language"
+    },
+    {
+      "id": "javascript-typescript",
+      "title": "JavaScript / TypeScript",
+      "section": "Learn a Language"
+    },
+    {
+      "id": "java-scala",
+      "title": "Java / Scala",
+      "section": "Learn a Language"
+    },
+    {
+      "id": "go",
+      "title": "Go",
+      "section": "Learn a Language"
+    },
+    {
+      "id": "rust",
+      "title": "Rust",
+      "section": "Learn a Language"
+    },
+    {
+      "id": "c",
+      "title": "C++",
+      "section": "Learn a Language"
+    },
+    {
+      "id": "dsa-system-design",
+      "title": "DSA & System Design",
+      "section": "Computer Science Basics"
+    },
+    {
+      "id": "dsa-roadmap",
+      "title": "DSA Roadmap",
+      "section": "DSA & System Design"
+    },
+    {
+      "id": "system-design-roadmap",
+      "title": "System Design Roadmap",
+      "section": "DSA & System Design"
+    },
+    {
+      "id": "git-github",
+      "title": "Git & GitHub",
+      "section": "Computer Science Basics"
+    },
+    {
+      "id": "git-github-roadmap",
+      "title": "Git & GitHub Roadmap",
+      "section": "Git & GitHub"
+    },
+    {
+      "id": "linux-skills",
+      "title": "Linux Skills",
+      "section": "Computer Science Basics"
+    },
+    {
+      "id": "linux-roadmap",
+      "title": "Linux Roadmap",
+      "section": "Linux Skills"
+    },
+    {
+      "id": "shell-bash-roadmap",
+      "title": "Shell & Bash Roadmap",
+      "section": "Linux Skills"
+    },
+    {
+      "id": "frontend-skills",
+      "title": "Frontend Skills",
+      "section": "Full Stack Development"
+    },
+    {
+      "id": "css",
+      "title": "CSS",
+      "section": "Frontend Skills"
+    },
+    {
+      "id": "html",
+      "title": "HTML",
+      "section": "Frontend Skills"
+    },
+    {
+      "id": "javascript",
+      "title": "JavaScript",
+      "section": "Frontend Skills"
+    },
+    {
+      "id": "react",
+      "title": "React",
+      "section": "Frontend Skills"
+    },
+    {
+      "id": "frontend-project-ideas",
+      "title": "Frontend Project Ideas",
+      "section": "Frontend Skills"
+    },
+    {
+      "id": "frontend-roadmap",
+      "title": "Frontend Roadmap",
+      "section": "Frontend Skills"
+    },
+    {
+      "id": "backend-skills",
+      "title": "Backend Skills",
+      "section": "Full Stack Development"
+    },
+    {
+      "id": "node-js",
+      "title": "Node.js",
+      "section": "Backend Skills"
+    },
+    {
+      "id": "postgresql",
+      "title": "PostgreSQL",
+      "section": "Backend Skills"
+    },
+    {
+      "id": "nosql-dbs",
+      "title": "NoSQL DBs",
+      "section": "Backend Skills"
+    },
+    {
+      "id": "graphql",
+      "title": "GraphQL",
+      "section": "Backend Skills"
+    },
+    {
+      "id": "apis-design",
+      "title": "APIs Design",
+      "section": "Backend Skills"
+    },
+    {
+      "id": "backend-project-ideas",
+      "title": "Backend Project Ideas",
+      "section": "Backend Skills"
+    },
+    {
+      "id": "backend-roadmap",
+      "title": "Backend Roadmap",
+      "section": "Backend Skills"
+    },
+    {
+      "id": "data-engineering-skills",
+      "title": "Data Engineering Skills",
+      "section": "Data Engineering"
+    },
+    {
+      "id": "data-modeling",
+      "title": "Data Modeling",
+      "section": "Data Engineering Skills"
+    },
+    {
+      "id": "data-pipelines",
+      "title": "Data Pipelines",
+      "section": "Data Engineering Skills"
+    },
+    {
+      "id": "data-warehouses",
+      "title": "Data Warehouses",
+      "section": "Data Engineering Skills"
+    },
+    {
+      "id": "spark",
+      "title": "Spark",
+      "section": "Data Engineering Skills"
+    },
+    {
+      "id": "airflow",
+      "title": "Airflow",
+      "section": "Data Engineering Skills"
+    },
+    {
+      "id": "data-engineer-roadmap",
+      "title": "Data Engineer Roadmap",
+      "section": "Data Engineering Skills"
+    },
+    {
+      "id": "ai-engineering-skills",
+      "title": "AI Engineering Skills",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "llm-fundamentals",
+      "title": "LLM Fundamentals",
+      "section": "AI Engineering Skills"
+    },
+    {
+      "id": "prompt-engineering",
+      "title": "Prompt Engineering",
+      "section": "AI Engineering Skills"
+    },
+    {
+      "id": "context-engineering",
+      "title": "Context Engineering",
+      "section": "AI Engineering Skills"
+    },
+    {
+      "id": "rags",
+      "title": "RAGs",
+      "section": "AI Engineering Skills"
+    },
+    {
+      "id": "vector-dbs",
+      "title": "Vector DBs",
+      "section": "AI Engineering Skills"
+    },
+    {
+      "id": "choosing-model-providers",
+      "title": "Choosing Model Providers",
+      "section": "AI Engineering Skills"
+    },
+    {
+      "id": "prompt-management",
+      "title": "Prompt Management",
+      "section": "AI Engineering Skills"
+    },
+    {
+      "id": "ai-engineer-roadmap",
+      "title": "AI Engineer Roadmap",
+      "section": "AI Engineering Skills"
+    },
+    {
+      "id": "ai-agents",
+      "title": "AI Agents",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "ai-agents-roadmap",
+      "title": "AI Agents Roadmap",
+      "section": "AI Agents"
+    },
+    {
+      "id": "agent-architectures",
+      "title": "Agent Architectures",
+      "section": "AI Agents"
+    },
+    {
+      "id": "tools-functions",
+      "title": "Tools & Functions",
+      "section": "AI Agents"
+    },
+    {
+      "id": "memory-state",
+      "title": "Memory & State",
+      "section": "AI Agents"
+    },
+    {
+      "id": "mcp",
+      "title": "MCP",
+      "section": "AI Agents"
+    },
+    {
+      "id": "multi-agents",
+      "title": "Multi-Agents",
+      "section": "AI Agents"
+    },
+    {
+      "id": "vibe-coding",
+      "title": "Vibe Coding",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "ai-assisted-coding-tools",
+      "title": "AI-Assisted Coding Tools",
+      "section": "Vibe Coding"
+    },
+    {
+      "id": "claude-code",
+      "title": "Claude Code",
+      "section": "Vibe Coding"
+    },
+    {
+      "id": "gemini",
+      "title": "Gemini",
+      "section": "Vibe Coding"
+    },
+    {
+      "id": "openclaw",
+      "title": "OpenClaw",
+      "section": "Vibe Coding"
+    },
+    {
+      "id": "codex",
+      "title": "Codex",
+      "section": "Vibe Coding"
+    },
+    {
+      "id": "cursor",
+      "title": "Cursor",
+      "section": "Vibe Coding"
+    },
+    {
+      "id": "opencode",
+      "title": "OpenCode",
+      "section": "Vibe Coding"
+    },
+    {
+      "id": "vibe-coding-roadmap",
+      "title": "Vibe Coding Roadmap",
+      "section": "Vibe Coding"
+    },
+    {
+      "id": "integration-engineering",
+      "title": "Integration Engineering",
+      "section": "AI Engineering"
+    },
+    {
+      "id": "working-with-legacy-systems",
+      "title": "Working with Legacy Systems",
+      "section": "Integration Engineering"
+    },
+    {
+      "id": "cloud-platforms",
+      "title": "Cloud Platforms",
+      "section": "DevOps & Cloud Skills"
+    },
+    {
+      "id": "aws",
+      "title": "AWS",
+      "section": "Cloud Platforms"
+    },
+    {
+      "id": "terraform",
+      "title": "Terraform",
+      "section": "Cloud Platforms"
+    },
+    {
+      "id": "gcp",
+      "title": "GCP",
+      "section": "Cloud Platforms"
+    },
+    {
+      "id": "azure",
+      "title": "Azure",
+      "section": "Cloud Platforms"
+    },
+    {
+      "id": "containers",
+      "title": "Containers",
+      "section": "DevOps & Cloud Skills"
+    },
+    {
+      "id": "docker",
+      "title": "Docker",
+      "section": "Containers"
+    },
+    {
+      "id": "kubernetes",
+      "title": "Kubernetes",
+      "section": "Containers"
+    },
+    {
+      "id": "devops-skills",
+      "title": "DevOps Skills",
+      "section": "DevOps & Cloud Skills"
+    },
+    {
+      "id": "devops-roadmap",
+      "title": "DevOps Roadmap",
+      "section": "DevOps Skills"
+    },
+    {
+      "id": "observability",
+      "title": "Observability",
+      "section": "Production AI Systems"
+    },
+    {
+      "id": "inference-optimization",
+      "title": "Inference Optimization",
+      "section": "Observability"
+    },
+    {
+      "id": "inference-engineering",
+      "title": "Inference Engineering",
+      "section": "Observability"
+    },
+    {
+      "id": "building-eval-pipelines",
+      "title": "Building Eval Pipelines",
+      "section": "Observability"
+    },
+    {
+      "id": "debugging-agent-logic",
+      "title": "Debugging Agent Logic",
+      "section": "Observability"
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "section": "Production AI Systems"
+    },
+    {
+      "id": "devsecops",
+      "title": "DevSecOps",
+      "section": "Security"
+    },
+    {
+      "id": "api-security",
+      "title": "API Security",
+      "section": "Security"
+    },
+    {
+      "id": "authentication",
+      "title": "Authentication",
+      "section": "Security"
+    },
+    {
+      "id": "ai-governance",
+      "title": "AI Governance",
+      "section": "Security"
+    },
+    {
+      "id": "data-privacy-compliance",
+      "title": "Data Privacy & Compliance",
+      "section": "Security"
+    },
+    {
+      "id": "mlops",
+      "title": "MLOps",
+      "section": "Production AI Systems"
+    },
+    {
+      "id": "mlops-roadmap",
+      "title": "MLOps Roadmap",
+      "section": "MLOps"
+    },
+    {
+      "id": "discovery-scoping",
+      "title": "Discovery & Scoping",
+      "section": "Customer Delivery & Field Skills"
+    },
+    {
+      "id": "requirements-gathering",
+      "title": "Requirements Gathering",
+      "section": "Discovery & Scoping"
+    },
+    {
+      "id": "scoping-sequencing",
+      "title": "Scoping & Sequencing",
+      "section": "Discovery & Scoping"
+    },
+    {
+      "id": "scope-speed-quality",
+      "title": "Scope, Speed, Quality",
+      "section": "Discovery & Scoping"
+    },
+    {
+      "id": "business-acumen",
+      "title": "Business Acumen",
+      "section": "Customer Delivery & Field Skills"
+    },
+    {
+      "id": "enterprise-workflow",
+      "title": "Enterprise Workflow",
+      "section": "Business Acumen"
+    },
+    {
+      "id": "roi-ai-impact",
+      "title": "ROI & AI Impact",
+      "section": "Business Acumen"
+    },
+    {
+      "id": "stakeholder-management",
+      "title": "Stakeholder Management",
+      "section": "Business Acumen"
+    },
+    {
+      "id": "product-feedback-loop",
+      "title": "Product Feedback Loop",
+      "section": "Business Acumen"
+    },
+    {
+      "id": "time-to-value",
+      "title": "Time-to-Value",
+      "section": "Business Acumen"
+    },
+    {
+      "id": "communication",
+      "title": "Communication",
+      "section": "Customer Delivery & Field Skills"
+    },
+    {
+      "id": "technical-writing",
+      "title": "Technical Writing",
+      "section": "Communication"
+    },
+    {
+      "id": "executive-reporting",
+      "title": "Executive Reporting",
+      "section": "Communication"
+    },
+    {
+      "id": "field-engineering-vocabulary",
+      "title": "Field Engineering Vocabulary",
+      "section": "Glossary"
+    },
+    {
+      "id": "key-terms",
+      "title": "Key Terms",
+      "section": "Field Engineering Vocabulary"
+    },
+    {
+      "id": "delta",
+      "title": "Delta",
+      "section": "Field Engineering Vocabulary"
+    },
+    {
+      "id": "last-mile-integration",
+      "title": "Last-Mile Integration",
+      "section": "Field Engineering Vocabulary"
+    },
+    {
+      "id": "day-2-operations",
+      "title": "Day 2 Operations",
+      "section": "Field Engineering Vocabulary"
+    },
+    {
+      "id": "productized-consulting",
+      "title": "Productized Consulting",
+      "section": "Field Engineering Vocabulary"
+    },
+    {
+      "id": "embedded-engineering",
+      "title": "Embedded Engineering",
+      "section": "Field Engineering Vocabulary"
+    },
+    {
+      "id": "uat",
+      "title": "UAT",
+      "section": "Field Engineering Vocabulary"
+    }
+  ]
+}

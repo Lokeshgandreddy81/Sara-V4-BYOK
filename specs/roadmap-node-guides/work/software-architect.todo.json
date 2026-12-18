@@ -1,0 +1,641 @@
+{
+  "roadmapId": "software-architect",
+  "roadmapTitle": "Software Architect",
+  "nodes": [
+    {
+      "id": "understand-the-basics",
+      "title": "Understand the Basics",
+      "section": "Foundations & Basics"
+    },
+    {
+      "id": "what-is-software-architecture",
+      "title": "What is Software Architecture",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "what-is-a-software-architect",
+      "title": "What is a Software Architect",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "levels-of-architecture",
+      "title": "Levels of Architecture",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "application-architecture",
+      "title": "Application Architecture",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "solution-architecture",
+      "title": "Solution Architecture",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "enterprise-architecture",
+      "title": "Enterprise Architecture",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "software-architecture",
+      "title": "Software Architecture",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "describes-how-an-application-is-built-including-its-components-how-they-interact-with-each-other-environment-in-which-they-operate-and-so-on",
+      "title": "Describes how an application is built including its components, how they interact with each other, environment in which they operate and so on.",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "software-architect",
+      "title": "Software Architect",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "a-software-expert-who-makes-high-level-software-design-choices-including-technical-standards-tools-design-principles-platforms-to-be-used-etc",
+      "title": "A software expert who makes high level software design choices, including technical standards, tools, design principles, platforms to be used, etc.",
+      "section": "Understand the Basics"
+    },
+    {
+      "id": "responsibilities",
+      "title": "Responsibilities",
+      "section": "Responsibilities & Skills"
+    },
+    {
+      "id": "tech-decisions",
+      "title": "Tech Decisions",
+      "section": "Responsibilities"
+    },
+    {
+      "id": "design-architecture-decisions",
+      "title": "Design & Architecture Decisions",
+      "section": "Responsibilities"
+    },
+    {
+      "id": "requirements-elicitation",
+      "title": "Requirements Elicitation",
+      "section": "Responsibilities"
+    },
+    {
+      "id": "resp-documentation",
+      "title": "Documentation",
+      "section": "Responsibilities"
+    },
+    {
+      "id": "enforcing-standards",
+      "title": "Enforcing Standards",
+      "section": "Responsibilities"
+    },
+    {
+      "id": "collaborate-with-others",
+      "title": "Collaborate with Others",
+      "section": "Responsibilities"
+    },
+    {
+      "id": "consult-coach-developers",
+      "title": "Consult & Coach Developers",
+      "section": "Responsibilities"
+    },
+    {
+      "id": "important-skills-to-learn",
+      "title": "Important Skills to Learn",
+      "section": "Responsibilities"
+    },
+    {
+      "id": "design-architecture",
+      "title": "Design & Architecture",
+      "section": "Responsibilities"
+    },
+    {
+      "id": "decision-making",
+      "title": "Decision Making",
+      "section": "Responsibilities"
+    },
+    {
+      "id": "simplifying-things",
+      "title": "Simplifying Things",
+      "section": "Responsibilities"
+    },
+    {
+      "id": "how-to-code",
+      "title": "How to Code",
+      "section": "Responsibilities"
+    },
+    {
+      "id": "skills-documentation",
+      "title": "Documentation",
+      "section": "Responsibilities"
+    },
+    {
+      "id": "communication",
+      "title": "Communication",
+      "section": "Responsibilities"
+    },
+    {
+      "id": "estimate-and-evaluate",
+      "title": "Estimate and Evaluate",
+      "section": "Responsibilities"
+    },
+    {
+      "id": "balance",
+      "title": "Balance",
+      "section": "Responsibilities"
+    },
+    {
+      "id": "consult-coach",
+      "title": "Consult & Coach",
+      "section": "Responsibilities"
+    },
+    {
+      "id": "marketing-skills",
+      "title": "Marketing Skills",
+      "section": "Responsibilities"
+    },
+    {
+      "id": "technical-skills",
+      "title": "Technical Skills",
+      "section": "Technical Skills & Tools"
+    },
+    {
+      "id": "programming-languages",
+      "title": "Programming Languages",
+      "section": "Technical Skills"
+    },
+    {
+      "id": "java-kotlin-scala-swift",
+      "title": "Java / Kotlin / Scala / Swift",
+      "section": "Technical Skills"
+    },
+    {
+      "id": "python",
+      "title": "Python",
+      "section": "Technical Skills"
+    },
+    {
+      "id": "ruby",
+      "title": "Ruby",
+      "section": "Technical Skills"
+    },
+    {
+      "id": "go",
+      "title": "Go",
+      "section": "Technical Skills"
+    },
+    {
+      "id": "javascript-typescript",
+      "title": "JavaScript / TypeScript",
+      "section": "Technical Skills"
+    },
+    {
+      "id": "net-framework-based",
+      "title": ".NET Framework Based",
+      "section": "Technical Skills"
+    },
+    {
+      "id": "tools",
+      "title": "Tools",
+      "section": "Technical Skills"
+    },
+    {
+      "id": "git",
+      "title": "Git",
+      "section": "Technical Skills"
+    },
+    {
+      "id": "github",
+      "title": "GitHub",
+      "section": "Technical Skills"
+    },
+    {
+      "id": "slack",
+      "title": "Slack",
+      "section": "Technical Skills"
+    },
+    {
+      "id": "trello",
+      "title": "Trello",
+      "section": "Technical Skills"
+    },
+    {
+      "id": "atlassian-tools",
+      "title": "Atlassian Tools",
+      "section": "Technical Skills"
+    },
+    {
+      "id": "patterns-design-principles",
+      "title": "Patterns & Design Principles",
+      "section": "Patterns & Architecture"
+    },
+    {
+      "id": "mvc-mvp-mvvm",
+      "title": "MVC, MVP, MVVM",
+      "section": "Patterns & Design Principles"
+    },
+    {
+      "id": "cqrs-eventual-consistency",
+      "title": "CQRS, Eventual Consistency",
+      "section": "Patterns & Design Principles"
+    },
+    {
+      "id": "oop",
+      "title": "OOP",
+      "section": "Patterns & Design Principles"
+    },
+    {
+      "id": "actors",
+      "title": "Actors",
+      "section": "Patterns & Design Principles"
+    },
+    {
+      "id": "acid-cap-theorem",
+      "title": "ACID, CAP Theorem",
+      "section": "Patterns & Design Principles"
+    },
+    {
+      "id": "solid",
+      "title": "SOLID",
+      "section": "Patterns & Design Principles"
+    },
+    {
+      "id": "tdd",
+      "title": "TDD",
+      "section": "Patterns & Design Principles"
+    },
+    {
+      "id": "ddd",
+      "title": "DDD",
+      "section": "Patterns & Design Principles"
+    },
+    {
+      "id": "architecture",
+      "title": "Architecture",
+      "section": "Patterns & Architecture"
+    },
+    {
+      "id": "microservices",
+      "title": "Microservices",
+      "section": "Architecture"
+    },
+    {
+      "id": "serverless",
+      "title": "Serverless",
+      "section": "Architecture"
+    },
+    {
+      "id": "client-server",
+      "title": "Client / Server",
+      "section": "Architecture"
+    },
+    {
+      "id": "layered",
+      "title": "Layered",
+      "section": "Architecture"
+    },
+    {
+      "id": "distributed-systems",
+      "title": "Distributed Systems",
+      "section": "Architecture"
+    },
+    {
+      "id": "service-oriented",
+      "title": "Service Oriented",
+      "section": "Architecture"
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "section": "Security"
+    },
+    {
+      "id": "hashing-algorithms",
+      "title": "Hashing Algorithms",
+      "section": "Security"
+    },
+    {
+      "id": "pki",
+      "title": "PKI",
+      "section": "Security"
+    },
+    {
+      "id": "owasp",
+      "title": "OWASP",
+      "section": "Security"
+    },
+    {
+      "id": "auth-strategies",
+      "title": "Auth Strategies",
+      "section": "Security"
+    },
+    {
+      "id": "working-with-data",
+      "title": "Working with Data",
+      "section": "Data & APIs"
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics",
+      "section": "Working with Data"
+    },
+    {
+      "id": "apache-spark",
+      "title": "Apache Spark",
+      "section": "Working with Data"
+    },
+    {
+      "id": "hadoop",
+      "title": "Hadoop",
+      "section": "Working with Data"
+    },
+    {
+      "id": "datawarehouse-principles",
+      "title": "Datawarehouse Principles",
+      "section": "Working with Data"
+    },
+    {
+      "id": "hadoop-spark-mapreduce",
+      "title": "Hadoop, Spark, MapReduce",
+      "section": "Working with Data"
+    },
+    {
+      "id": "etl-datawarehouses",
+      "title": "ETL, Datawarehouses",
+      "section": "Working with Data"
+    },
+    {
+      "id": "sql-databases",
+      "title": "SQL Databases",
+      "section": "Working with Data"
+    },
+    {
+      "id": "nosql-databases",
+      "title": "NoSQL Databases",
+      "section": "Working with Data"
+    },
+    {
+      "id": "apis-integrations",
+      "title": "APIs & Integrations",
+      "section": "Data & APIs"
+    },
+    {
+      "id": "grpc",
+      "title": "gRPC",
+      "section": "APIs & Integrations"
+    },
+    {
+      "id": "esb-soap",
+      "title": "ESB, SOAP",
+      "section": "APIs & Integrations"
+    },
+    {
+      "id": "rest",
+      "title": "REST",
+      "section": "APIs & Integrations"
+    },
+    {
+      "id": "graphql",
+      "title": "GraphQL",
+      "section": "APIs & Integrations"
+    },
+    {
+      "id": "bpm-bpel",
+      "title": "BPM, BPEL",
+      "section": "APIs & Integrations"
+    },
+    {
+      "id": "messaging-queues",
+      "title": "Messaging Queues",
+      "section": "APIs & Integrations"
+    },
+    {
+      "id": "web-mobile",
+      "title": "Web, Mobile",
+      "section": "Web & Mobile Platforms"
+    },
+    {
+      "id": "reactive-programming",
+      "title": "Reactive Programming",
+      "section": "Web, Mobile"
+    },
+    {
+      "id": "functional-programming",
+      "title": "Functional Programming",
+      "section": "Web, Mobile"
+    },
+    {
+      "id": "react-vue-angular",
+      "title": "React, Vue, Angular",
+      "section": "Web, Mobile"
+    },
+    {
+      "id": "spa-ssr-ssg",
+      "title": "SPA, SSR, SSG",
+      "section": "Web, Mobile"
+    },
+    {
+      "id": "microfrontends",
+      "title": "Microfrontends",
+      "section": "Web, Mobile"
+    },
+    {
+      "id": "w3c-and-whatwg",
+      "title": "W3C and WHATWG",
+      "section": "Web, Mobile"
+    },
+    {
+      "id": "frameworks",
+      "title": "Frameworks",
+      "section": "Frameworks & Methodologies"
+    },
+    {
+      "id": "babok",
+      "title": "BABOK",
+      "section": "Frameworks"
+    },
+    {
+      "id": "iaf",
+      "title": "IAF",
+      "section": "Frameworks"
+    },
+    {
+      "id": "uml",
+      "title": "UML",
+      "section": "Frameworks"
+    },
+    {
+      "id": "togaf",
+      "title": "TOGAF",
+      "section": "Frameworks"
+    },
+    {
+      "id": "management",
+      "title": "Management",
+      "section": "Frameworks & Methodologies"
+    },
+    {
+      "id": "certifications",
+      "title": "Certifications",
+      "section": "Management"
+    },
+    {
+      "id": "pmi",
+      "title": "PMI",
+      "section": "Management"
+    },
+    {
+      "id": "itil",
+      "title": "ITIL",
+      "section": "Management"
+    },
+    {
+      "id": "rup",
+      "title": "RUP",
+      "section": "Management"
+    },
+    {
+      "id": "prince2",
+      "title": "Prince2",
+      "section": "Management"
+    },
+    {
+      "id": "agile-model",
+      "title": "Agile Model",
+      "section": "Management"
+    },
+    {
+      "id": "less",
+      "title": "LeSS",
+      "section": "Management"
+    },
+    {
+      "id": "safe",
+      "title": "SaFE",
+      "section": "Management"
+    },
+    {
+      "id": "xp",
+      "title": "XP",
+      "section": "Management"
+    },
+    {
+      "id": "kanban",
+      "title": "Kanban",
+      "section": "Management"
+    },
+    {
+      "id": "scrum",
+      "title": "Scrum",
+      "section": "Management"
+    },
+    {
+      "id": "networks",
+      "title": "Networks",
+      "section": "Networks & Operations"
+    },
+    {
+      "id": "osi",
+      "title": "OSI",
+      "section": "Networks"
+    },
+    {
+      "id": "tcp-ip-model",
+      "title": "TCP/IP Model",
+      "section": "Networks"
+    },
+    {
+      "id": "http-https",
+      "title": "HTTP, HTTPS",
+      "section": "Networks"
+    },
+    {
+      "id": "proxies",
+      "title": "Proxies",
+      "section": "Networks"
+    },
+    {
+      "id": "firewalls",
+      "title": "Firewalls",
+      "section": "Networks"
+    },
+    {
+      "id": "operations-knowledge",
+      "title": "Operations Knowledge",
+      "section": "Networks & Operations"
+    },
+    {
+      "id": "infrastructure-as-code",
+      "title": "Infrastructure as Code",
+      "section": "Operations Knowledge"
+    },
+    {
+      "id": "cloud-providers",
+      "title": "Cloud Providers",
+      "section": "Operations Knowledge"
+    },
+    {
+      "id": "serverless-concepts",
+      "title": "Serverless Concepts",
+      "section": "Operations Knowledge"
+    },
+    {
+      "id": "linux-unix",
+      "title": "Linux / Unix",
+      "section": "Operations Knowledge"
+    },
+    {
+      "id": "service-mesh",
+      "title": "Service Mesh",
+      "section": "Operations Knowledge"
+    },
+    {
+      "id": "ci-cd",
+      "title": "CI / CD",
+      "section": "Operations Knowledge"
+    },
+    {
+      "id": "containers",
+      "title": "Containers",
+      "section": "Operations Knowledge"
+    },
+    {
+      "id": "cloud-design-patterns",
+      "title": "Cloud Design Patterns",
+      "section": "Operations Knowledge"
+    },
+    {
+      "id": "visit-devops-roadmap",
+      "title": "Visit DevOps Roadmap",
+      "section": "Operations Knowledge"
+    },
+    {
+      "id": "enterprise-software",
+      "title": "Enterprise Software",
+      "section": "Enterprise Software"
+    },
+    {
+      "id": "ms-dynamics",
+      "title": "MS Dynamics",
+      "section": "Enterprise Software"
+    },
+    {
+      "id": "sap-erp-hana-business-objects",
+      "title": "SAP ERP, HANA, Business Objects",
+      "section": "Enterprise Software"
+    },
+    {
+      "id": "emc-dms",
+      "title": "EMC DMS",
+      "section": "Enterprise Software"
+    },
+    {
+      "id": "ibm-bpm",
+      "title": "IBM BPM",
+      "section": "Enterprise Software"
+    },
+    {
+      "id": "salesforce",
+      "title": "Salesforce",
+      "section": "Enterprise Software"
+    }
+  ]
+}

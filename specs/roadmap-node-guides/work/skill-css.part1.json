@@ -1,0 +1,792 @@
+{
+  "introduction": {
+    "description": "Cascading Style Sheets control visual presentation, layout, typography, and motion for web documents independently from HTML structure. Mastering how browsers parse stylesheets into the CSSOM and combine rules through the cascade makes styling predictable across viewports and devices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      }
+    ]
+  },
+  "frontend-development": {
+    "description": "Frontend development integrates semantic HTML structure, CSS layout and visual design, and JavaScript interactivity to deliver fast, accessible browser experiences. Understanding how the critical rendering path turns markup and stylesheets into painted pixels helps avoid layout shifts and sluggish frames.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — How Browsers Work",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+      }
+    ]
+  },
+  "html": {
+    "description": "HTML supplies the semantic document tree—landmarks, headings, forms, and interactive controls—that CSS selectors target and assistive technologies announce. Clean, meaningful markup reduces wrapper divs and lets stylesheets focus purely on layout and visual styling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — HTML: HyperText Markup Language",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+      }
+    ]
+  },
+  "css": {
+    "description": "CSS is a declarative stylesheet language that maps selectors to property-value declarations governing color, spacing, layout grids, and transitions. Because rules inherit and override one another by origin, cascade layer, specificity, and source order, small architectural choices shape whole applications.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      }
+    ]
+  },
+  "javascript": {
+    "description": "JavaScript handles dynamic state, DOM updates, and user events, complementing CSS by toggling classes, updating custom properties, or triggering animations via the Web Animations API. Keeping visual state transitions in CSS while reserving JavaScript for logic produces smoother, easier-to-maintain UIs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — JavaScript Documentation",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+      }
+    ]
+  },
+  "css-basics": {
+    "description": "CSS basics cover how stylesheets attach to HTML documents, how rule sets pair selectors with declarations, and how the cascade resolves competing styles. Grasping these fundamentals prevents common pitfalls like unexpected overrides and unmaintainable inline styles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      }
+    ]
+  },
+  "ways-to-include-css": {
+    "description": "CSS can be loaded externally via <link rel=\"stylesheet\">, embedded internally inside a <style> tag, or attached inline via an element's style attribute. Production apps favor cacheable external stylesheets, using inline styles mainly for dynamic values like computed coordinates or custom properties.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — HTML: HyperText Markup Language",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+      }
+    ]
+  },
+  "external-css": {
+    "description": "External CSS lives in separate .css files referenced with <link rel=\"stylesheet\" href=\"...\"> in the document head, allowing browsers to cache styles across page navigations. Because external stylesheets are render-blocking by default, keeping bundles lean improves First Contentful Paint.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — How Browsers Work",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+      }
+    ]
+  },
+  "internal-css": {
+    "description": "Internal CSS is placed inside a <style> element within the HTML document, avoiding an extra network round-trip for small pages or above-the-fold critical CSS. Overusing internal blocks across multi-page sites forfeits browser stylesheet caching and duplicates style bytes on every HTML response.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — HTML: HyperText Markup Language",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+      }
+    ]
+  },
+  "inline-css": {
+    "description": "Inline CSS applies declarations directly on an HTML element's style attribute, giving those rules higher cascade priority than author stylesheet selectors. Because inline styles cannot use pseudo-classes, media queries, or shared caching, reserve them for runtime-computed values or CSS variables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Specificity",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity"
+      }
+    ]
+  },
+  "cascading-order": {
+    "description": "When multiple rules target the same property on an element, the browser resolves winners by origin and importance, then cascade layers (@layer), then selector specificity, and finally source order. Declaring explicit @layer groups lets design systems control overrides cleanly without escalating selector weights.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Cascade Layers",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Cascade_layers"
+      },
+      {
+        "kind": "official",
+        "title": "MDN — @layer CSS At-Rule",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer"
+      }
+    ]
+  },
+  "syntax-basics": {
+    "description": "CSS syntax consists of rule sets—a selector list followed by curly braces containing semicolon-separated property-value declarations—alongside at-rules like @media, @keyframes, and @layer. Browsers gracefully ignore unrecognized properties or invalid values, enabling progressive enhancement.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      }
+    ]
+  },
+  "rules": {
+    "description": "A CSS rule binds one or more selectors to a declaration block that styles every matching element in the DOM. At-rules such as @media, @supports, and @container wrap conditional rule sets so styles adapt to viewport sizes, feature support, or parent container dimensions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Selectors",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors"
+      }
+    ]
+  },
+  "properties-values": {
+    "description": "Each CSS declaration pairs a case-insensitive property identifier (like margin-inline or background-color) with a typed value such as a keyword, length, color, or function. Invalid values cause only that single declaration to be dropped while surrounding declarations remain active.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Values and Units",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Values_and_units"
+      }
+    ]
+  },
+  "selector-declaration": {
+    "description": "The selector specifies which DOM nodes a rule targets, while each declaration inside the braces sets a single property: value pair. Grouping shared declarations under a comma-separated selector list reduces repetition, though one invalid selector in a standard list invalidates the whole rule.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Selectors and Combinators",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors/Selectors_and_combinators"
+      }
+    ]
+  },
+  "comments": {
+    "description": "CSS comments are wrapped in /* ... */ delimiters, work across single or multiple lines, and cannot be nested. Use comments to document non-obvious layout hacks, z-index scales, or browser workarounds, knowing that production minifiers strip them automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      }
+    ]
+  },
+  "simple-attribute-selectors": {
+    "description": "Simple and attribute selectors match elements directly by tag name, class, ID, universal wildcard, or HTML attribute presence and substrings. Favoring class and attribute selectors over deeply nested tags keeps specificity flat and decouples styling from HTML hierarchy changes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Selectors and Combinators",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors/Selectors_and_combinators"
+      }
+    ]
+  },
+  "attribute-selectors": {
+    "description": "Attribute selectors target elements based on HTML attributes—such as [disabled], [type=\"email\"], [href^=\"https\"], or [data-state*=\"open\"]—with optional i or s case-sensitivity flags. They are ideal for styling semantic ARIA states like [aria-expanded=\"true\"] without duplicating state in extra classes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — Attribute Selectors",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Attribute_selectors"
+      }
+    ]
+  },
+  "simple-selectors": {
+    "description": "Simple selectors—type, class, ID, and universal—form the atomic units combined into compound and complex selectors. Keeping most component rules anchored on single classes maintains predictable specificity and makes styles easy to override when variants are needed.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Selectors",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors"
+      }
+    ]
+  },
+  "element": {
+    "description": "Type (element) selectors match all elements of a given HTML tag such as h1, p, or button with minimal specificity (0-0-1). They work best in base reset or typography layers so component classes can override defaults effortlessly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Selectors and Combinators",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors/Selectors_and_combinators"
+      }
+    ]
+  },
+  "class": {
+    "description": "Class selectors (.card, .btn-primary) match any element listing that token in its class attribute and carry medium specificity (0-1-0). Because an element can compose multiple reusable classes, class selectors are the primary building block of scalable CSS architectures.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Selectors and Combinators",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors/Selectors_and_combinators"
+      }
+    ]
+  },
+  "id": {
+    "description": "ID selectors (#header) target the unique element with a matching id attribute and carry high specificity (1-0-0) that overrides any number of classes. Most teams reserve IDs for anchor links, form labels, and ARIA references while styling via classes to avoid specificity wars.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Specificity",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity"
+      }
+    ]
+  },
+  "universal": {
+    "description": "The universal selector (*) matches every element in the document and contributes zero specificity (0-0-0). It is widely used for global box-sizing resets (*, *::before, *::after { box-sizing: border-box; }) without making downstream overrides harder.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Selectors and Combinators",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors/Selectors_and_combinators"
+      }
+    ]
+  },
+  "grouping": {
+    "description": "Selector grouping joins multiple selectors with commas (h1, h2, .title) so they share one declaration block without duplicating properties. Wrapping groups in :is() or :where() adds forgiving parsing so one unsupported selector does not discard the entire rule.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Selectors",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors"
+      }
+    ]
+  },
+  "combinator-selectors": {
+    "description": "Combinators express structural relationships between elements in the DOM tree—descendants, direct children, adjacent siblings, and subsequent siblings. Using combinators intentionally avoids extra wrapper classes while keeping selectors resilient to minor markup refactoring.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Selectors and Combinators",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors/Selectors_and_combinators"
+      }
+    ]
+  },
+  "combinator-types": {
+    "description": "CSS defines four core combinators: whitespace for any descendant, > for direct children, + for the immediately following sibling, and ~ for any later sibling sharing the same parent. Browsers evaluate complex selectors right-to-left, so keeping the rightmost key selector specific aids clarity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Selectors",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors"
+      }
+    ]
+  },
+  "descendant-space": {
+    "description": "The descendant combinator (A B) matches every B nested at any depth inside A. While convenient for styling rich-text article content (.prose p), deeply chained descendant selectors raise specificity and can accidentally leak into nested subcomponents.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Selectors",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors"
+      }
+    ]
+  },
+  "child": {
+    "description": "The child combinator (A > B) matches only direct children of A rather than deeper descendants. It is especially useful in navigation menus, accordions, and nested lists where top-level items need distinct spacing or borders from inner sublists.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Selectors",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors"
+      }
+    ]
+  },
+  "next-sibling": {
+    "description": "The next-sibling combinator (A + B) matches B only when it immediately follows A under the same parent. Common patterns include spacing stacked items (.stack > * + *), tightening heading-to-paragraph gaps, and styling custom checkboxes via input:checked + label.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Selectors and Combinators",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors/Selectors_and_combinators"
+      }
+    ]
+  },
+  "subsequent-sibling": {
+    "description": "The subsequent-sibling combinator (A ~ B) matches every B that appears anywhere after A within the same parent element, even with other siblings in between. It enables pure-CSS state styling when a toggle input or heading precedes multiple related sibling elements.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Selectors",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors"
+      }
+    ]
+  },
+  "specificity-rules": {
+    "description": "Specificity is a three-column weight tuple (ID, class/attribute/pseudo-class, type/pseudo-element) that breaks ties between competing selectors inside the same cascade layer. Understanding how combinators contribute zero weight while :where() zeroes its arguments prevents fragile override chains.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Specificity",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity"
+      }
+    ]
+  },
+  "css-specificity-hierarchy": {
+    "description": "Specificity compares weights column by column from highest to lowest: a single ID (1-0-0) always outranks any number of class selectors (0-12-0), and a single class outranks any number of tag selectors. Equal-specificity rules fall back to whichever declaration appears later in source order.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Specificity",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity"
+      }
+    ]
+  },
+  "inline-id-class-element": {
+    "description": "In unlayered author CSS, inline style attributes take precedence over ID selectors, which beat class, attribute, and pseudo-class selectors, which in turn beat element and pseudo-element selectors. Keeping selectors in the class column avoids escalation traps across large teams.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Specificity",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity"
+      }
+    ]
+  },
+  "important-rule-usage": {
+    "description": "Appending !important promotes a declaration above normal rules in the cascade and reverses layer priority so earlier layers win for important declarations. Reserve !important for intentional utility overrides or accessibility rules like prefers-reduced-motion rather than patching specificity bugs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Cascade Layers",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Cascade_layers"
+      }
+    ]
+  },
+  "text-styling": {
+    "description": "CSS typography controls typeface selection, sizing, weight, line spacing, alignment, and text direction to make content scannable and comfortable to read. Strong typographic hierarchy guides user attention without relying on heavy borders or excessive color.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — font CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Best Practices for Fonts",
+        "url": "https://web.dev/articles/font-best-practices"
+      }
+    ]
+  },
+  "fonts": {
+    "description": "Font properties select typefaces, weights, styles, and OpenType variants while fallback stacks and font-display rules control rendering while web fonts download. Variable fonts bundle continuous weight and width axes into one file, trimming HTTP requests and layout shift.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — font-family CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-family"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Best Practices for Fonts",
+        "url": "https://web.dev/articles/font-best-practices"
+      }
+    ]
+  },
+  "font-families": {
+    "description": "The font-family property defines an ordered fallback stack of named fonts ending in a generic keyword like sans-serif, serif, monospace, or system-ui. Browsers match per glyph, falling down the stack when a primary font lacks a requested character or script.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — font-family CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-family"
+      }
+    ]
+  },
+  "font-size": {
+    "description": "The font-size property sets glyph height and scales best with rem units so user browser text-size preferences remain respected. Combining rem with clamp() creates smooth fluid type scales without hard breakpoint jumps.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Values and Units",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units"
+      }
+    ]
+  },
+  "font-weight": {
+    "description": "The font-weight property adjusts stroke thickness using keywords (normal, bold) or numeric values from 100 to 900 (or continuous ranges 1–1000 for variable fonts). If a requested weight is missing from the loaded font files, browsers either pick the nearest weight or synthesize faux bold.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — font CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font"
+      }
+    ]
+  },
+  "font-style": {
+    "description": "The font-style property switches between normal, true italic glyphs designed by the typeface author, and mechanically slanted oblique faces (with optional angles). Loading true italic font files prevents awkward browser-slanted synthesis on headings and quotes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — font CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font"
+      }
+    ]
+  },
+  "font-shorthand": {
+    "description": "The font shorthand sets font-style, font-variant, font-weight, font-size/line-height, and font-family in one declaration, requiring at least font-size and font-family at the end. Any omitted sub-property resets to its initial value, which can unintentionally wipe inherited font-weight or line-height.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — font CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font"
+      }
+    ]
+  },
+  "font-variant": {
+    "description": "The font-variant shorthand unlocks OpenType typographic features including small-caps, tabular-nums for aligned financial tables, oldstyle figures, and discretionary ligatures. Enabling font-variant-numeric: tabular-nums stops counters and prices from jittering horizontally as digits update.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — font CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font"
+      }
+    ]
+  },
+  "google-fonts": {
+    "description": "Google Fonts serves optimized WOFF2 web fonts via stylesheet embeds or self-hosted packages with Unicode range subsetting. Pair preconnect hints, font-display: swap, and metric-matched fallback stacks—or self-host fonts—to eliminate render blocking and minimize Cumulative Layout Shift.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "web.dev — Best Practices for Fonts",
+        "url": "https://web.dev/articles/font-best-practices"
+      }
+    ]
+  },
+  "text-properties": {
+    "description": "Text properties govern how rendered lines and characters appear—foreground color, alignment, underlines, capitalization, letter/word spacing, line height, shadows, and writing direction. Tuning these properties cleanly boosts legibility across both dense dashboards and long-form articles.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Introduction to Text Shadows",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Text_decoration/Text_shadows"
+      }
+    ]
+  },
+  "color": {
+    "description": "The color property sets the foreground text color and defines the currentcolor keyword inherited by borders, icons, and text decorations. Always verify WCAG contrast ratios—at least 4.5:1 for normal body text and 3:1 for large headings—against the effective background.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — oklch() CSS Color Function",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch"
+      }
+    ]
+  },
+  "text-alignment": {
+    "description": "The text-align property aligns inline content within a block container using logical values (start, end), center, or justify. Prefer start and end over left and right so layouts automatically mirror cleanly in right-to-left languages like Arabic and Hebrew.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — line-clamp CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/line-clamp"
+      }
+    ]
+  },
+  "text-decoration": {
+    "description": "The text-decoration shorthand controls underline, overline, and line-through styling along with color, style, thickness, and text-underline-offset. Keeping distinct underlines or non-color cues on inline links ensures color-blind users can distinguish links from surrounding prose.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Introduction to Text Shadows",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Text_decoration/Text_shadows"
+      }
+    ]
+  },
+  "text-transform": {
+    "description": "The text-transform property visually converts text to uppercase, lowercase, or capitalize without altering the underlying HTML string or copy-pasted text. Styling uppercase labels in CSS rather than typing ALL CAPS keeps markup semantic and prevents some screen readers from spelling words out.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Web Accessibility Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+      }
+    ]
+  },
+  "text-spacing": {
+    "description": "Letter-spacing and word-spacing adjust tracking between characters and spaces, while text-indent offsets the opening line of a block. Slightly widening letter-spacing improves legibility on small uppercase badges, whereas tightening display headings makes large type feel cohesive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — font-family CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-family"
+      }
+    ]
+  },
+  "line-height": {
+    "description": "The line-height property sets the vertical height of line boxes; use unitless multipliers like 1.5 for body text and 1.15–1.25 for headings so child elements inherit the ratio rather than a frozen pixel value. Adequate line spacing dramatically improves readability across multi-line paragraphs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — font CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font"
+      }
+    ]
+  },
+  "text-shadows": {
+    "description": "The text-shadow property paints one or more comma-separated shadows defined by x-offset, y-offset, optional blur radius, and color without affecting layout dimensions. Subtle shadows can lift white text over photographic hero banners, though excessive blur degrades crispness.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Introduction to Text Shadows",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Text_decoration/Text_shadows"
+      }
+    ]
+  },
+  "direction": {
+    "description": "The direction property sets inline text progression (ltr or rtl) for bidirectional layouts, complementing the HTML dir attribute which should remain the primary source of truth for document semantics. Pairing dir with CSS logical properties (margin-inline-start) adapts spacing automatically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — HTML: HyperText Markup Language",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+      }
+    ]
+  },
+  "colors-background": {
+    "description": "CSS color models and background layers establish visual depth, branding, and surface hierarchy across cards, banners, and controls. Modern CSS supports layered images, gradients, wide-gamut perceptual color spaces like OKLCH, and fine-grained alpha transparency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Backgrounds and Borders",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Backgrounds_and_borders"
+      },
+      {
+        "kind": "official",
+        "title": "MDN — background CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background"
+      }
+    ]
+  },
+  "background": {
+    "description": "The background shorthand configures color, stacked images or gradients, position, size, repeat, origin, clip, and attachment in one rule. Comma-separated layers paint top-to-bottom with the solid background-color restricted to the final layer, resetting any omitted sub-properties to defaults.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — background CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background"
+      }
+    ]
+  },
+  "background-color": {
+    "description": "The background-color property fills an element's content and padding boxes (and behind transparent borders unless clipped via background-clip) with a solid or translucent color. Always set a fallback background-color behind background images so text stays readable before images load.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Backgrounds and Borders",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Backgrounds_and_borders"
+      }
+    ]
+  },
+  "background-image": {
+    "description": "The background-image property renders one or more comma-separated URL images or CSS gradients behind an element's content, typically paired with background-size: cover or contain and background-repeat: no-repeat. Decorative imagery belongs in CSS, whereas meaningful content images belong in HTML <img> with alt text.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — background-image CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-image"
+      }
+    ]
+  },
+  "background-gradient": {
+    "description": "CSS gradients—linear-gradient(), radial-gradient(), conic-gradient(), and their repeating variants—generate resolution-independent images directly in stylesheets with zero network requests. Interpolating in oklch (linear-gradient(in oklch, ...)) avoids muddy gray midpoints common in sRGB.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using CSS Gradients",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Images/Using_gradients"
+      },
+      {
+        "kind": "official",
+        "title": "MDN — linear-gradient() CSS Function",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/linear-gradient"
+      }
+    ]
+  },
+  "background-position": {
+    "description": "The background-position property anchors each background image within the element's positioning area using keywords (center, top right), percentages, or lengths. Setting edge-relative offsets like right 1rem center keeps icons cleanly aligned inside buttons and inputs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — background CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background"
+      }
+    ]
+  },
+  "background-attachment": {
+    "description": "The background-attachment property determines whether a background scrolls with the viewport (scroll), stays pinned to the viewport (fixed), or scrolls with the element's internal overflow content (local). Because fixed backgrounds can trigger repaints on mobile browsers, test scroll performance carefully.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — background CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background"
+      }
+    ]
+  },
+  "colors": {
+    "description": "CSS color notation spans hex codes, RGB, HSL, named keywords, and modern perceptual spaces like OKLCH for predictable lightness and wide P3 gamut support. Storing semantic color tokens in custom properties makes light and dark themes trivial to maintain.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OKLCH in CSS: Why We Moved from RGB and HSL — Evil Martians",
+        "url": "https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl"
+      }
+    ]
+  },
+  "hex-rrggbb": {
+    "description": "Hexadecimal colors encode red, green, and blue sRGB channels in base-16 as #rrggbb (or shorthand #rgb), with optional 8-digit #rrggbbaa and 4-digit #rgba forms for alpha transparency. Hex is compact for handoff from design tools, though harder to adjust light/dark ramps mentally than HSL or OKLCH.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Values and Units",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units"
+      }
+    ]
+  },
+  "rgb": {
+    "description": "The rgb() function specifies sRGB colors using red, green, and blue channels from 0 to 255 or 0% to 100%, with modern space-separated syntax supporting inline alpha via a slash (rgb(15 23 42 / 80%)). It maps directly to display subpixels and integrates cleanly with CSS variables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Values and Units",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units"
+      }
+    ]
+  },
+  "hsl": {
+    "description": "The hsl() function models color by hue angle (0–360deg), saturation percentage, and lightness percentage, making hover tints and shade adjustments intuitive to read. Note that HSL lightness is not perceptually uniform across hues—yellow at 50% looks far brighter than blue at 50%—which OKLCH solves.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OKLCH in CSS: Why We Moved from RGB and HSL — Evil Martians",
+        "url": "https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl"
+      }
+    ]
+  },
+  "rgba-hsla": {
+    "description": "The rgba() and hsla() functions add an alpha channel (0 to 1 or 0% to 100%) to control transparency on a single color property without fading child elements. In CSS Color Level 4, rgb() and hsl() accept the exact same optional slash-alpha syntax, making rgba() and hsla() legacy aliases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — opacity CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/opacity"
+      }
+    ]
+  },
+  "named-colors": {
+    "description": "CSS includes 148 standard named color keywords (such as rebeccapurple, slategray, and crimson) plus special keywords transparent and currentcolor. Named colors are handy for quick prototypes and debugging borders, while production design systems favor explicit tokens.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Backgrounds and Borders",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Backgrounds_and_borders"
+      }
+    ]
+  },
+  "opacity": {
+    "description": "The opacity property blends an entire element and all of its descendants as a single composited group from 0 (fully transparent) to 1 (opaque), creating a new stacking context whenever below 1. Elements with opacity: 0 remain in the DOM and clickable, so pair with pointer-events or visibility when hiding controls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — opacity CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/opacity"
+      }
+    ]
+  },
+  "box-model": {
+    "description": "Every rendered element in CSS generates a rectangular box layered from innermost content outward through padding, border, and margin. Understanding how box-sizing, margin collapsing, and intrinsic sizing interact eliminates unexpected overflow and alignment bugs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — The Box Model",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Box Model Module",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model"
+      }
+    ]
+  },
+  "box-dimensions-spacing": {
+    "description": "Box dimensions and spacing combine width, height, min/max constraints, inner padding, borders, and outer margins to govern element geometry and breathing room. Using min-width, max-width, and aspect-ratio keeps components fluid across screen sizes without hardcoding brittle pixel heights.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — The Box Model",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model"
+      }
+    ]
+  },
+  "width-height": {
+    "description": "Width and height set an element's box dimensions using lengths, percentages, or intrinsic keywords like min-content, max-content, and fit-content. Prefer max-width and min-height over fixed sizes so text wrapping and user font scaling never cause clipped or overlapping content.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Box Model Module",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model"
+      }
+    ]
+  },
+  "padding": {
+    "description": "Padding adds internal breathing room between an element's content box and its border, inheriting the element's background color and expanding its clickable hit target. Unlike margins, padding cannot be negative and never collapses with adjacent elements.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — The Box Model",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model"
+      }
+    ]
+  },
+  "border": {
+    "description": "The border shorthand defines stroke width, style (solid, dashed, dotted), and color around the padding box, while border-radius rounds corners cleanly. Because borders consume layout space under content-box and inset space under border-box, hover state changes can use transparent base borders to avoid jitter.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Backgrounds and Borders",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Backgrounds_and_borders"
+      }
+    ]
+  },
+  "margin": {
+    "description": "Margin creates transparent space outside an element's border, supports auto centering (margin-inline: auto), and accepts negative values for intentional overlaps. In normal block flow, adjacent vertical margins collapse to the larger value—a behavior that does not occur inside flex or grid containers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Box Model Module",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model"
+      }
+    ]
+  },
+  "box-sizing-border-box": {
+    "description": "Setting box-sizing: border-box makes declared width and height include both padding and border rather than adding them on top of the content box. Applying border-box globally via a reset makes percentage columns and full-width padded inputs behave intuitively without overflowing parents.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — box-sizing CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing"
+      }
+    ]
+  },
+  "outline": {
+    "description": "The outline property draws a line outside the border edge without consuming layout space or shifting neighboring elements, with outline-offset controlling spacing from the box. It is the standard accessible mechanism for keyboard focus rings paired with :focus-visible.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — :focus-visible CSS Pseudo-class",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible"
+      }
+    ]
+  },
+  "box-shadows": {
+    "description": "The box-shadow property paints one or more outer or inset shadows with x/y offsets, blur radius, spread radius, and color without altering box geometry. Layering subtle low-opacity shadows conveys elevation naturally, and zero-blur spread shadows can simulate multi-ring focus indicators.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — box-shadow CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-shadow"
+      }
+    ]
+  },
+  "css-units": {
+    "description": "CSS provides absolute units (px, pt, cm), font-relative units (rem, em, ch, lh), viewport units (vw, vh, dvh, svh), and container query units (cqi, cqw). Picking the right unit lets interfaces scale smoothly with user font settings and dynamic mobile viewports.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Values and Units",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Values_and_units"
+      }
+    ]
+  }
+}

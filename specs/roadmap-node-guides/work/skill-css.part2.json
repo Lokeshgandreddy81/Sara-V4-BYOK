@@ -1,0 +1,857 @@
+{
+  "absolute-vs-relative": {
+    "description": "Absolute units like px represent fixed reference pixels (useful for crisp 1px hairline borders), whereas relative units scale from the root font size, parent dimensions, or viewport. Favoring relative units for typography and spacing honors user zoom and browser default font preferences.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Values and Units",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units"
+      }
+    ]
+  },
+  "relative-units-rem-em": {
+    "description": "The rem unit scales relative to the root <html> font size (typically 16px), preventing compounding drift across nested components, while em scales relative to the element's own font size (ideal for button padding that scales with label text). Percentages resolve relative to the containing block or font size depending on the property.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Values and Units",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Values_and_units"
+      }
+    ]
+  },
+  "viewport-units-vw-vh": {
+    "description": "Viewport units represent 1% of viewport width (vw), height (vh), or smaller/larger axis (vmin, vmax). On mobile browsers where address bars collapse during scrolling, prefer dynamic (dvh) or small (svh) viewport height units over 100vh to avoid clipped bottom navigation bars.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Values and Units",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Values_and_units"
+      }
+    ]
+  },
+  "units-with-functions-calc-clamp": {
+    "description": "Math functions like calc(), min(), max(), and clamp(min, preferred, max) mix incompatible units dynamically—for example width: calc(100% - 2rem) or font-size: clamp(1rem, 2.5vw + 0.5rem, 2rem). Always include spaces around + and - inside calc() and keep a rem term inside fluid typography so browser zoom still works.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — clamp() CSS Function",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp"
+      }
+    ]
+  },
+  "display": {
+    "description": "The display property controls both an element's outer participation in normal flow (block or inline) and the inner layout algorithm governing its children (flow, flow-root, flex, grid, or table). Setting display: none removes the element from both visual layout and the accessibility tree.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — display CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Display Module",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Display"
+      }
+    ]
+  },
+  "display-values": {
+    "description": "Core display values—inline, block, inline-block, flex, grid, flow-root, and none—determine line breaks, width sizing, and formatting contexts. Modern multi-keyword syntax (such as display: inline flex) makes the outer-versus-inner distinction explicit.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — display CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display"
+      }
+    ]
+  },
+  "inline": {
+    "description": "Inline elements (like <span>, <a>, and <strong>) flow horizontally within a line box, wrap across lines, and ignore explicit width, height, and vertical margin properties. Vertical padding and borders paint visually without pushing adjacent lines apart.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Display Module",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Display"
+      }
+    ]
+  },
+  "block": {
+    "description": "Block-level elements (like <div>, <p>, and <section>) start on a new line, expand by default to fill the available inline width of their parent, and respect width, height, padding, and vertical margins. Adjacent block siblings stack vertically along the block axis.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Display Module",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Display"
+      }
+    ]
+  },
+  "inline-block": {
+    "description": "An inline-block element sits inline alongside text and neighboring items while internally establishing a block formatting context that honors width, height, and vertical margins. Keep in mind that HTML whitespace between inline-block siblings renders as a small gap unless using flex or grid.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — display CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display"
+      }
+    ]
+  },
+  "none": {
+    "description": "Setting display: none completely removes an element and its subtree from layout, visual rendering, keyboard tab order, and screen readers. When hiding text visually while keeping it readable for assistive technology, use a visually-hidden clip utility instead of display: none.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — display CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display"
+      }
+    ]
+  },
+  "visibility": {
+    "description": "Setting visibility: hidden hides an element visually and removes it from screen readers and pointer events while preserving its reserved layout box so surrounding content does not shift. Child elements can override it with visibility: visible, unlike display: none.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Display Module",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Display"
+      }
+    ]
+  },
+  "content-presentation": {
+    "description": "Styling structured content—lists, data tables, and media elements—requires balancing crisp visual hierarchy with semantic HTML accessibility. CSS provides specialized properties for markers, table border models, object fitting, and GPU-accelerated visual filters.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — HTML: A Good Basis for Accessibility",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML"
+      }
+    ]
+  },
+  "lists": {
+    "description": "List styling uses list-style-type, list-style-position, and the ::marker pseudo-element to customize bullets and counters cleanly. Note that removing bullets with list-style: none in Safari can strip list semantics in VoiceOver unless preserved appropriately when list role matters.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Pseudo-elements",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements"
+      }
+    ]
+  },
+  "tables": {
+    "description": "CSS table layout relies on border-collapse: collapse for crisp shared gridlines, table-layout: fixed for predictable column widths on large datasets, and responsive horizontal scroll wrappers on small screens. Align numeric columns to the end with tabular-nums for fast scanning.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — HTML: HyperText Markup Language",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+      }
+    ]
+  },
+  "images-and-filters": {
+    "description": "Responsive images pair max-width: 100%, height: auto, aspect-ratio, and object-fit: cover to prevent distortion and layout shift. CSS filter and backdrop-filter apply blur, brightness, grayscale, or frosted-glass effects directly in the compositor without exporting extra image variants.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — backdrop-filter CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter"
+      }
+    ]
+  },
+  "position": {
+    "description": "The position property controls whether an element participates in normal document flow or anchors to an offset reference—its own box, a positioned ancestor, the viewport, or a scroll container—using top, right, bottom, left, or logical inset properties.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — position CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Positioning",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Positioning"
+      }
+    ]
+  },
+  "positioning-modes": {
+    "description": "CSS defines five positioning modes: static, relative, absolute, fixed, and sticky. Choosing the narrowest mode that achieves the layout—preferring sticky headers or grid overlap over brittle absolute coordinates—keeps pages resilient when content grows or wraps.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Positioning",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Positioning"
+      }
+    ]
+  },
+  "static": {
+    "description": "Static is the default position value for every element, placing it strictly in normal document flow. Inset properties (top, right, bottom, left) and z-index have no effect on statically positioned boxes unless they are flex or grid items.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — position CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position"
+      }
+    ]
+  },
+  "relative": {
+    "description": "Relative positioning keeps the element's original footprint in normal flow while visually nudging it by top/left/right/bottom offsets. Its most frequent real-world use is establishing a containing block for absolutely positioned child badges, tooltips, or overlays.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — position CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position"
+      }
+    ]
+  },
+  "absolute": {
+    "description": "Absolute positioning pulls an element out of normal flow so sibling elements close the gap, anchoring it to the nearest ancestor with position other than static (or the initial containing block). Use inset: 0 for full-bleed overlays inside a relatively positioned parent.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Positioning",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Positioning"
+      }
+    ]
+  },
+  "fixed": {
+    "description": "Fixed positioning removes an element from flow and anchors it to the browser viewport so it stays visible during scrolling, common for modals, toast notifications, and floating action buttons. Beware that an ancestor with transform, filter, or perspective traps fixed descendants inside that ancestor instead of the viewport.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — position CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position"
+      }
+    ]
+  },
+  "sticky": {
+    "description": "Sticky positioning acts like relative flow until the scroll container reaches a declared threshold (such as top: 0), then pins the element until it hits the opposite edge of its parent container. Sticky fails silently if any ancestor between it and the scrollport sets overflow: hidden instead of overflow: clip.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Positioning",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Positioning"
+      }
+    ]
+  },
+  "stacking-layers": {
+    "description": "Stacking layers determine paint order along the z-axis when overlays, dropdowns, modals, and sticky headers overlap. Managing stacking contexts deliberately—often with isolation: isolate and a small token scale for z-index—prevents mysterious z-index: 9999 bugs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Stacking Context",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context"
+      }
+    ]
+  },
+  "z-index-stacking-context": {
+    "description": "The z-index property orders positioned, flex, or grid elements within their current stacking context, never globally across separate contexts. Properties like opacity < 1, transform, filter, isolation: isolate, and positioned elements with non-auto z-index each create a new isolated stacking context.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Stacking Context",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context"
+      }
+    ]
+  },
+  "stacking-context-order": {
+    "description": "Within a stacking context, browsers paint in a fixed back-to-front order: root background/borders, negative z-index children, normal-flow blocks, floats, inline content, z-index: 0/auto positioned boxes, and finally positive z-index children in ascending order. Children can never escape above a sibling of their parent's lower stacking context.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Stacking Context",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context"
+      }
+    ]
+  },
+  "overflow-hidden-scroll-auto": {
+    "description": "The overflow property controls content exceeding an element's padding box: visible allows spillover, hidden clips and creates a scroll container, clip cuts cleanly without breaking position: sticky, scroll always shows scrollbars, and auto adds scrollbars only when content overflows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — overflow CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow"
+      }
+    ]
+  },
+  "pseudo-classes-elements": {
+    "description": "Pseudo-classes (single colon) target dynamic states, DOM positions, or selector logic without adding classes, while pseudo-elements (double colon) style sub-parts of an element or inject decorative generated boxes. Together they keep markup clean and responsive to user interaction.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — Pseudo-classes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes"
+      },
+      {
+        "kind": "official",
+        "title": "MDN — Pseudo-elements",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements"
+      }
+    ]
+  },
+  "pseudo-classes": {
+    "description": "Pseudo-classes match elements based on state not stored in static markup—such as pointer hover, keyboard focus, form validity, sibling index, or relational :has() matches. They carry the same specificity weight (0-1-0) as a regular class selector.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — Pseudo-classes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes"
+      }
+    ]
+  },
+  "user-actions-hover-focus-active": {
+    "description": "User-action pseudo-classes style interactive feedback: :hover on pointer entry, :focus and :focus-visible on keyboard/programmatic focus, and :active while pressed. Prefer :focus-visible over suppressing :focus outlines so mouse clicks stay clean while keyboard navigation remains clearly visible.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — :focus-visible CSS Pseudo-class",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible"
+      }
+    ]
+  },
+  "structural-first-child-last-child-nth-child": {
+    "description": "Tree-structural pseudo-classes—:first-child, :last-child, :nth-child(An+B), and :nth-of-type()—select elements by sibling position for zebra-striped tables, grid edge margins, or removing trailing dividers. Modern :nth-child(2n of .visible) even filters by selector before counting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — Pseudo-classes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes"
+      }
+    ]
+  },
+  "state-pseudo-classes-disabled-checked": {
+    "description": "Form state pseudo-classes such as :disabled, :enabled, :checked, :indeterminate, :required, and :user-invalid reflect live control states straight from the browser. Styling :user-invalid instead of :invalid waits until the user interacts before showing red error borders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — Pseudo-classes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes"
+      }
+    ]
+  },
+  "functional-not-is-where": {
+    "description": "Functional pseudo-classes simplify complex selectors: :not() excludes matches, :is() groups selectors taking the highest argument specificity, and :where() behaves like :is() but always contributes zero specificity (0-0-0). Using :where() in base component styles makes overrides effortless.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — Pseudo-classes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes"
+      }
+    ]
+  },
+  "pseudo-elements": {
+    "description": "Pseudo-elements use double colons (::) to target virtual boxes or text fragments—including ::before, ::after, ::placeholder, ::first-line, ::selection, and ::marker—that do not exist as separate HTML nodes. Only one pseudo-element typically appears at the end of a selector.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — Pseudo-elements",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements"
+      }
+    ]
+  },
+  "before": {
+    "description": "The ::before pseudo-element inserts a virtual first child inside the selected element whenever its content property is set (even content: \"\"). It is widely used for decorative icons, badges, and accent bars—never for essential text that screen readers or copy-paste must reliably access.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — ::before CSS Pseudo-element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::before"
+      }
+    ]
+  },
+  "after": {
+    "description": "The ::after pseudo-element inserts a virtual last child inside the originating element when content is declared, painting above ::before by default. Common uses include external-link arrows, underline hover animations, and expanded clickable hit overlays on cards.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — ::after CSS Pseudo-element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::after"
+      }
+    ]
+  },
+  "placeholder": {
+    "description": "The ::placeholder pseudo-element styles hint text inside <input> and <textarea> controls before a value is entered. Keep placeholder contrast legible (at least 4.5:1) and never use placeholders as a substitute for persistent <label> elements.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — Pseudo-elements",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements"
+      }
+    ]
+  },
+  "first-letter-first-line": {
+    "description": "The ::first-letter and ::first-line pseudo-elements apply editorial typography—such as drop caps or small-caps lead-in lines—dynamically to the first rendered glyph or line of a block container. Because ::first-line adapts automatically as text reflows, only a restricted set of typography and color properties apply.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — Pseudo-elements",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements"
+      }
+    ]
+  },
+  "selection": {
+    "description": "The ::selection pseudo-element customizes background-color and foreground color for user-highlighted text on the page. Applying it on :root::selection rather than *::selection preserves highlight inheritance while ensuring selected text maintains strong readability.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — Pseudo-elements",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements"
+      }
+    ]
+  },
+  "layouts": {
+    "description": "CSS layout algorithms arrange boxes in one or two dimensions—spanning normal document flow, floats, multi-column text, Flexbox, and CSS Grid. Picking the native layout system designed for each job produces cleaner responsive pages with far fewer media queries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Layout",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout"
+      }
+    ]
+  },
+  "core-legacy-layouts": {
+    "description": "Normal flow, floats, and multi-column layout form the foundation of document-style web pages. While Flexbox and Grid have replaced float-based page grids, understanding block formatting contexts and floats remains essential for text wrapping around images and maintaining older stylesheets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Introduction to CSS Layout",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Introduction"
+      }
+    ]
+  },
+  "flow-layout": {
+    "description": "Normal flow is the browser's default layout engine where block boxes stack vertically and inline boxes wrap horizontally inside line boxes. Establishing a new Block Formatting Context (via display: flow-root) cleanly contains floats and stops unwanted vertical margin collapsing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Block Formatting Context",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Display/Block_formatting_context"
+      }
+    ]
+  },
+  "floating-elements": {
+    "description": "The float property shifts an element to the left, right, inline-start, or inline-end edge of its container so surrounding text and inline boxes wrap smoothly around it. Modern CSS uses float strictly for editorial text wrap rather than page grids, containing floats cleanly with display: flow-root on the parent.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — float CSS Property",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/float"
+      }
+    ]
+  },
+  "multicolumn-layout": {
+    "description": "CSS Multi-column layout flows continuous text or cards across balanced newspaper-style columns using column-count, column-width, gap, and column-rule. Pairing break-inside: avoid on cards or figures stops individual items from splitting awkwardly across column boundaries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Multi-column Layout",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Multicol_layout"
+      }
+    ]
+  },
+  "modern-layout-systems": {
+    "description": "Flexbox and CSS Grid are the twin pillars of modern responsive layout: Flexbox excels at one-dimensional content-driven rows or columns, while Grid handles two-dimensional page tracks, overlapping regions, and subgrid alignment simultaneously.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Flexible Box Layout",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Grid Layout",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout"
+      }
+    ]
+  },
+  "flexbox": {
+    "description": "Flexbox distributes space and aligns items along a configurable main axis (row or column) with flex-grow, flex-shrink, flex-basis, and flex-wrap. It is ideal for navbars, toolbars, button groups, and card internals where item sizes should adapt organically to content.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Basic Concepts of Flexbox",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — A Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "grid": {
+    "description": "CSS Grid defines explicit two-dimensional row and column tracks with fr units, minmax(), repeat(auto-fit, ...), named template areas, and subgrid. It builds full-page dashboards and responsive card galleries cleanly without nested wrapper divs or manual width calculations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Grid Layout",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — A Complete Guide to CSS Grid",
+        "url": "https://css-tricks.com/snippets/css/complete-guide-grid/"
+      }
+    ]
+  },
+  "gap-alignment-properties": {
+    "description": "Box Alignment properties—gap (row-gap, column-gap), justify-content, align-items, place-items, and align-self—provide consistent spacing and centering across both Flexbox and Grid. Using gap replaces brittle :last-child margin resets because gutters only appear between sibling tracks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Flexbox",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Grids",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids"
+      }
+    ]
+  },
+  "transitions-animations": {
+    "description": "CSS transitions and keyframe animations add purposeful motion that clarifies state changes, spatial continuity, and loading feedback. Animating compositor-friendly properties like transform and opacity preserves 60fps performance without triggering expensive main-thread layout recalculations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using CSS Transitions",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Using CSS Animations",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using"
+      }
+    ]
+  },
+  "smooth-transitions": {
+    "description": "Smooth CSS transitions interpolate between an element's start and end property values whenever a class toggle, hover, or focus state changes. Keeping micro-interactions brisk (150–250ms) with ease-out curves makes interfaces feel responsive rather than sluggish.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using CSS Transitions",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using"
+      }
+    ]
+  },
+  "transitions": {
+    "description": "The transition shorthand specifies the target property (prefer explicit properties like transform, opacity over transition: all), duration, easing curve, and optional delay. Explicitly listing animated properties avoids accidentally transitioning layout dimensions during viewport resizes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using CSS Transitions",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using"
+      }
+    ]
+  },
+  "transition-timing-duration": {
+    "description": "Transition-duration controls total elapsed time (e.g., 200ms), while transition-timing-function shapes velocity with ease-out for entering elements, ease-in for exits, custom cubic-bezier() curves, or linear() springs. Matching easing to physical deceleration makes UI motion feel natural.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using CSS Transitions",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using"
+      }
+    ]
+  },
+  "transition-delay": {
+    "description": "Transition-delay postpones the start of a transition by a positive time (handy for hover-intent tooltips or staggered list reveals) or starts partway through with a negative offset. Keep hover delays short so interactive controls never feel broken or unresponsive.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using CSS Transitions",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using"
+      }
+    ]
+  },
+  "animations": {
+    "description": "CSS animations go beyond two-state transitions by running multi-step @keyframes timelines automatically on mount, looping infinitely, pausing, or alternating direction. Combine them with GPU-composited transforms and reduced-motion safeguards for smooth, accessible motion.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using CSS Animations",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using"
+      }
+    ]
+  },
+  "transforms-2d-3d": {
+    "description": "CSS transforms—translate(), scale(), rotate(), skew(), and 3D perspective()—move, resize, and tilt elements visually on the GPU compositor without disturbing surrounding layout flow. Standalone translate, scale, and rotate properties also let you animate each transform independently.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using CSS Animations",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using"
+      }
+    ]
+  },
+  "keyframe-animations": {
+    "description": "The @keyframes at-rule defines named waypoints (from/to or 0%–100%) executed via the animation shorthand's duration, timing function, iteration count, and fill-mode (such as forwards). Use animation-fill-mode: both carefully so elements do not flash unstyled before a delayed entrance starts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using CSS Animations",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using"
+      }
+    ]
+  },
+  "prefers-reduced-motion": {
+    "description": "The @media (prefers-reduced-motion: reduce) feature detects users who requested reduced OS motion to avoid vestibular discomfort. Replace large slides, zooms, and parallax with instant changes or gentle opacity fades rather than stripping all helpful state feedback.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — prefers-reduced-motion",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — prefers-reduced-motion",
+        "url": "https://web.dev/articles/prefers-reduced-motion"
+      }
+    ]
+  },
+  "reponsiveness": {
+    "description": "Responsive web design adapts layouts, typography, and media seamlessly across phones, tablets, desktops, and foldables from a single codebase. Combining intrinsic Flexbox/Grid sizing, media queries, and container queries removes the need to target specific device widths.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Responsive Web Design",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design"
+      }
+    ]
+  },
+  "responsive-techniques": {
+    "description": "Modern responsive design starts mobile-first with fluid layouts and adds targeted breakpoints only where content actually feels cramped or overly wide. Pairing viewport media queries for page shells with container queries for reusable cards handles arbitrary sidebar and grid placements.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Responsive Web Design",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design"
+      }
+    ]
+  },
+  "media-queries": {
+    "description": "Media queries (@media) apply styles conditionally based on viewport width (range syntax like width >= 48rem), pointer precision (hover: hover), color scheme (prefers-color-scheme: dark), or print media. Writing mobile-first min-width breakpoints keeps base styles lean and overrides additive.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using Media Queries",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using"
+      }
+    ]
+  },
+  "container-queries": {
+    "description": "Container queries (@container) let a component adapt its layout to the inline size or style of its nearest container-type: inline-size ancestor rather than the global viewport. A single card component can automatically switch between stacked and horizontal layouts whether placed in a narrow sidebar or wide hero grid.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Container Queries",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries"
+      }
+    ]
+  },
+  "responsive-typography": {
+    "description": "Responsive typography scales headings and body copy smoothly across viewports using clamp() with rem + vw expressions while keeping line lengths around 45–75 characters (max-width: 65ch). Always test 200% browser zoom to confirm clamped text still enlarges for low-vision readers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — clamp() CSS Function",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp"
+      }
+    ]
+  },
+  "modern-css-features": {
+    "description": "Modern native CSS includes custom properties, math and comparison functions, native selector nesting, cascade layers, and relative color manipulation—eliminating many build-time preprocessor dependencies while remaining dynamically updatable at runtime in the browser.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Nesting",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Nesting"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Using CSS Custom Properties",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties"
+      }
+    ]
+  },
+  "css-variables": {
+    "description": "CSS custom properties (--brand-color) cascade through the DOM tree, resolve via var(--brand-color, fallback), and can be overridden per theme, media query, or component scope at runtime. Unlike Sass variables, they respond live to JavaScript and container or dark-mode changes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using CSS Custom Properties",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties"
+      },
+      {
+        "kind": "official",
+        "title": "MDN — Custom Properties (--*)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/--*"
+      }
+    ]
+  },
+  "css-functions": {
+    "description": "Built-in CSS functions compute values dynamically at layout or paint time—including math (calc(), min(), max(), clamp()), references (var(), attr()), grid sizing (minmax(), repeat()), and color transforms. Combining var() with calc() powers compact, token-driven spacing and typography scales.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — clamp() CSS Function",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Values and Units",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Values_and_units"
+      }
+    ]
+  },
+  "color-mixing-relative-colors": {
+    "description": "CSS color-mix() blends two colors in a chosen perceptual space like oklch, while relative color syntax (oklch(from var(--accent) calc(l - 0.1) c h)) derives hover shades, borders, and translucent surfaces directly from a single brand token without duplicating hex palettes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MDN — oklch() CSS Color Function",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch"
+      },
+      {
+        "kind": "article",
+        "title": "OKLCH in CSS: Why We Moved from RGB and HSL — Evil Martians",
+        "url": "https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl"
+      }
+    ]
+  },
+  "best-practices": {
+    "description": "Maintainable CSS combines lean render performance, WCAG-compliant accessibility, flat specificity, and a consistent styling methodology matched to team size. Clear conventions stop stylesheets from becoming append-only graveyards where engineers fear deleting dead rules.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Web Performance",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Web Accessibility Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+      }
+    ]
+  },
+  "standards-quality": {
+    "description": "High-quality stylesheets meet measurable budgets for render speed, color contrast, keyboard focus visibility, and predictable cascade layering. Automated linting (Stylelint), Lighthouse audits, and visual regression checks catch regressions before code reaches production.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Web Performance",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance"
+      }
+    ]
+  },
+  "performance": {
+    "description": "CSS performance centers on minimizing render-blocking stylesheet bytes, avoiding layout thrashing from animated width/top changes, reserving media dimensions to keep CLS near zero, and using content-visibility: auto on long pages to skip off-screen rendering work.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "web.dev — Avoid Large, Complex Layouts and Layout Thrashing",
+        "url": "https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Web Performance",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance"
+      }
+    ]
+  },
+  "accessibility": {
+    "description": "Accessible CSS maintains sufficient text and UI contrast, preserves clear :focus-visible indicators, respects prefers-reduced-motion and forced-colors high-contrast mode, and avoids visual reordering (flex/grid order) that diverges from logical DOM tab order.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Web Accessibility Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+      },
+      {
+        "kind": "official",
+        "title": "MDN — forced-colors CSS Media Feature",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors"
+      }
+    ]
+  },
+  "specificity-management": {
+    "description": "Keeping specificity low and predictable relies on single-class selectors, @layer buckets (reset, base, components, utilities), and :where() for zero-specificity defaults. Avoiding ID selectors, deep nesting, and reactive !important flags makes component overrides straightforward.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Cascade Layers",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Cascade_layers"
+      },
+      {
+        "kind": "official",
+        "title": "MDN — @layer CSS At-Rule",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer"
+      }
+    ]
+  },
+  "methodologies": {
+    "description": "CSS methodologies and tooling—such as BEM naming, Sass preprocessors, PostCSS pipelines, CSS Modules, utility frameworks, and zero-runtime CSS-in-JS—solve global namespace collisions and design-token reuse at scale. Pick one coherent approach per app rather than mixing conflicting paradigms.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "BEM — Introduction",
+        "url": "https://getbem.com/introduction/"
+      },
+      {
+        "kind": "docs",
+        "title": "Tailwind CSS — Styling with Utility Classes",
+        "url": "https://tailwindcss.com/docs/styling-with-utility-classes"
+      }
+    ]
+  },
+  "bem": {
+    "description": "BEM (Block, Element, Modifier) structures class names as .block__element--modifier so every rule targets a single flat class with (0-1-0) specificity. Explicit scoping prevents accidental style leaks across unrelated components without requiring build-time CSS tooling.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "BEM — Introduction",
+        "url": "https://getbem.com/introduction/"
+      }
+    ]
+  },
+  "sass": {
+    "description": "Sass (SCSS) is a mature CSS preprocessor adding @use/@forward module encapsulation, mixins, loops, and compile-time functions via Dart Sass. While native CSS now covers variables and nesting, Sass remains widely used in large design systems for programmatic utility generation and legacy codebases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sass Documentation",
+        "url": "https://sass-lang.com/documentation/"
+      }
+    ]
+  },
+  "postcss": {
+    "description": "PostCSS parses CSS into an AST and transforms it through composable JavaScript plugins such as Autoprefixer, Tailwind CSS, Lightning CSS integrations, and minifiers. It integrates directly into Vite, Webpack, and Next.js pipelines to polyfill modern syntax for target browsers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostCSS on GitHub",
+        "url": "https://github.com/postcss/postcss"
+      }
+    ]
+  },
+  "css-modules": {
+    "description": "CSS Modules automatically hash class names in *.module.css files at build time so styles are locally scoped to the importing component by default. Developers write standard CSS with zero runtime overhead while eliminating global selector collisions across large codebases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CSS Modules Specification",
+        "url": "https://github.com/css-modules/css-modules"
+      },
+      {
+        "kind": "docs",
+        "title": "Vite — CSS Modules",
+        "url": "https://vite.dev/guide/features#css-modules"
+      }
+    ]
+  },
+  "css-in-js": {
+    "description": "CSS-in-JS colocates styles inside JavaScript or TypeScript modules, enabling type-safe tokens and prop-driven variants. Because runtime style injection adds JS execution overhead and complicates React Server Components, modern teams increasingly favor zero-runtime build-time extractors like Panda CSS.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Panda CSS Documentation",
+        "url": "https://panda-css.com/docs"
+      }
+    ]
+  }
+}

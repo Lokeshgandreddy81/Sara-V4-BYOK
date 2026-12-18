@@ -1,0 +1,1266 @@
+{
+  "roadmap": "network-engineer",
+  "count": 252,
+  "nodes": [
+    {
+      "id": "osi-tcp-ip-reference-models",
+      "title": "OSI & TCP/IP Reference Models",
+      "section": "Networking Fundamentals & Protocols"
+    },
+    {
+      "id": "7-layer-osi-model",
+      "title": "7-Layer OSI Model",
+      "section": "OSI & TCP/IP Reference Models"
+    },
+    {
+      "id": "layer-7-application-http-dns-ssh",
+      "title": "Layer 7 - Application (HTTP, DNS, SSH)",
+      "section": "OSI & TCP/IP Reference Models"
+    },
+    {
+      "id": "layer-6-presentation-tls-ssl-formatting",
+      "title": "Layer 6 - Presentation (TLS/SSL, Formatting)",
+      "section": "OSI & TCP/IP Reference Models"
+    },
+    {
+      "id": "layer-5-session-rpc-netbios",
+      "title": "Layer 5 - Session (RPC, NetBIOS)",
+      "section": "OSI & TCP/IP Reference Models"
+    },
+    {
+      "id": "layer-4-transport-tcp-udp",
+      "title": "Layer 4 - Transport (TCP, UDP)",
+      "section": "OSI & TCP/IP Reference Models"
+    },
+    {
+      "id": "layer-3-network-ip-icmp-routing",
+      "title": "Layer 3 - Network (IP, ICMP, Routing)",
+      "section": "OSI & TCP/IP Reference Models"
+    },
+    {
+      "id": "layer-2-data-link-ethernet-mac-frames",
+      "title": "Layer 2 - Data Link (Ethernet, MAC, Frames)",
+      "section": "OSI & TCP/IP Reference Models"
+    },
+    {
+      "id": "layer-1-physical-bits-cables-rf",
+      "title": "Layer 1 - Physical (Bits, Cables, RF)",
+      "section": "OSI & TCP/IP Reference Models"
+    },
+    {
+      "id": "tcp-ip-encapsulation",
+      "title": "TCP/IP & Encapsulation",
+      "section": "OSI & TCP/IP Reference Models"
+    },
+    {
+      "id": "tcp-ip-4-layer-architecture",
+      "title": "TCP/IP 4-Layer Architecture",
+      "section": "OSI & TCP/IP Reference Models"
+    },
+    {
+      "id": "data-encapsulation-pdu-formats",
+      "title": "Data Encapsulation & PDU Formats",
+      "section": "OSI & TCP/IP Reference Models"
+    },
+    {
+      "id": "headers-payload-breakdown",
+      "title": "Headers & Payload Breakdown",
+      "section": "OSI & TCP/IP Reference Models"
+    },
+    {
+      "id": "mtu-maximum-transmission-unit-mss",
+      "title": "MTU (Maximum Transmission Unit) & MSS",
+      "section": "OSI & TCP/IP Reference Models"
+    },
+    {
+      "id": "transport-core-application-protocols",
+      "title": "Transport & Core Application Protocols",
+      "section": "Networking Fundamentals & Protocols"
+    },
+    {
+      "id": "transport-layer-l4",
+      "title": "Transport Layer (L4)",
+      "section": "Transport & Core Application Protocols"
+    },
+    {
+      "id": "tcp-three-way-handshake-syn-syn-ack-ack",
+      "title": "TCP Three-Way Handshake (SYN, SYN-ACK, ACK)",
+      "section": "Transport & Core Application Protocols"
+    },
+    {
+      "id": "tcp-flow-control-sliding-window",
+      "title": "TCP Flow Control & Sliding Window",
+      "section": "Transport & Core Application Protocols"
+    },
+    {
+      "id": "congestion-control-cubic-bbr",
+      "title": "Congestion Control (CUBIC, BBR)",
+      "section": "Transport & Core Application Protocols"
+    },
+    {
+      "id": "udp-datagrams-low-latency-use-cases",
+      "title": "UDP Datagrams & Low Latency Use Cases",
+      "section": "Transport & Core Application Protocols"
+    },
+    {
+      "id": "quic-http-3-over-udp",
+      "title": "QUIC / HTTP/3 over UDP",
+      "section": "Transport & Core Application Protocols"
+    },
+    {
+      "id": "core-network-services",
+      "title": "Core Network Services",
+      "section": "Transport & Core Application Protocols"
+    },
+    {
+      "id": "dns-a-aaaa-cname-mx-recursive-resolvers",
+      "title": "DNS (A, AAAA, CNAME, MX, Recursive Resolvers)",
+      "section": "Transport & Core Application Protocols"
+    },
+    {
+      "id": "dhcp-dora-process-option-43-60-relays",
+      "title": "DHCP (DORA Process, Option 43/60, Relays)",
+      "section": "Transport & Core Application Protocols"
+    },
+    {
+      "id": "ntp-time-synchronization-stratum",
+      "title": "NTP (Time Synchronization & Stratum)",
+      "section": "Transport & Core Application Protocols"
+    },
+    {
+      "id": "icmp-echo-destination-unreachable-ttl-expired",
+      "title": "ICMP (Echo, Destination Unreachable, TTL Expired)",
+      "section": "Transport & Core Application Protocols"
+    },
+    {
+      "id": "arp-gratuitous-arp",
+      "title": "ARP & Gratuitous ARP",
+      "section": "Transport & Core Application Protocols"
+    },
+    {
+      "id": "management-protocols",
+      "title": "Management Protocols",
+      "section": "Transport & Core Application Protocols"
+    },
+    {
+      "id": "ssh-telnet-remote-access",
+      "title": "SSH & Telnet Remote Access",
+      "section": "Transport & Core Application Protocols"
+    },
+    {
+      "id": "tls-1-3-encryption-handshakes",
+      "title": "TLS 1.3 Encryption & Handshakes",
+      "section": "Transport & Core Application Protocols"
+    },
+    {
+      "id": "snmp-v2c-vs-v3-authentication",
+      "title": "SNMP (v2c vs v3 Authentication)",
+      "section": "Transport & Core Application Protocols"
+    },
+    {
+      "id": "ipv4-architecture-subnetting",
+      "title": "IPv4 Architecture & Subnetting",
+      "section": "IP Addressing & Subnetting"
+    },
+    {
+      "id": "ipv4-foundations",
+      "title": "IPv4 Foundations",
+      "section": "IPv4 Architecture & Subnetting"
+    },
+    {
+      "id": "32-bit-dotted-decimal-structure",
+      "title": "32-Bit Dotted Decimal Structure",
+      "section": "IPv4 Architecture & Subnetting"
+    },
+    {
+      "id": "classes-a-b-c-d-multicast-e",
+      "title": "Classes A, B, C, D (Multicast), E",
+      "section": "IPv4 Architecture & Subnetting"
+    },
+    {
+      "id": "rfc-1918-private-ranges-10-x-172-16-x-192-168-x",
+      "title": "RFC 1918 Private Ranges (10.x, 172.16.x, 192.168.x)",
+      "section": "IPv4 Architecture & Subnetting"
+    },
+    {
+      "id": "loopback-127-0-0-1-apipa-169-254-x-x",
+      "title": "Loopback (127.0.0.1) & APIPA (169.254.x.x)",
+      "section": "IPv4 Architecture & Subnetting"
+    },
+    {
+      "id": "subnet-math-vlsm",
+      "title": "Subnet Math & VLSM",
+      "section": "IPv4 Architecture & Subnetting"
+    },
+    {
+      "id": "cidr-notation-8-to-32",
+      "title": "CIDR Notation (/8 to /32)",
+      "section": "IPv4 Architecture & Subnetting"
+    },
+    {
+      "id": "binary-to-decimal-subnet-masks",
+      "title": "Binary to Decimal Subnet Masks",
+      "section": "IPv4 Architecture & Subnetting"
+    },
+    {
+      "id": "variable-length-subnet-masking-vlsm",
+      "title": "Variable Length Subnet Masking (VLSM)",
+      "section": "IPv4 Architecture & Subnetting"
+    },
+    {
+      "id": "network-broadcast-usable-host-calculation",
+      "title": "Network, Broadcast & Usable Host Calculation",
+      "section": "IPv4 Architecture & Subnetting"
+    },
+    {
+      "id": "supernetting-route-summarization",
+      "title": "Supernetting & Route Summarization",
+      "section": "IPv4 Architecture & Subnetting"
+    },
+    {
+      "id": "nat-pat",
+      "title": "NAT & PAT",
+      "section": "IPv4 Architecture & Subnetting"
+    },
+    {
+      "id": "static-nat-dynamic-nat",
+      "title": "Static NAT & Dynamic NAT",
+      "section": "IPv4 Architecture & Subnetting"
+    },
+    {
+      "id": "pat-port-address-translation-nat-overload",
+      "title": "PAT (Port Address Translation / NAT Overload)",
+      "section": "IPv4 Architecture & Subnetting"
+    },
+    {
+      "id": "carrier-grade-nat-cgnat",
+      "title": "Carrier-Grade NAT (CGNAT)",
+      "section": "IPv4 Architecture & Subnetting"
+    },
+    {
+      "id": "ipv6-architecture-transition",
+      "title": "IPv6 Architecture & Transition",
+      "section": "IP Addressing & Subnetting"
+    },
+    {
+      "id": "ipv6-addressing",
+      "title": "IPv6 Addressing",
+      "section": "IPv6 Architecture & Transition"
+    },
+    {
+      "id": "128-bit-hexadecimal-format",
+      "title": "128-Bit Hexadecimal Format",
+      "section": "IPv6 Architecture & Transition"
+    },
+    {
+      "id": "global-unicast-addresses-2000-3",
+      "title": "Global Unicast Addresses (2000::/3)",
+      "section": "IPv6 Architecture & Transition"
+    },
+    {
+      "id": "link-local-addresses-fe80-10",
+      "title": "Link-Local Addresses (fe80::/10)",
+      "section": "IPv6 Architecture & Transition"
+    },
+    {
+      "id": "unique-local-fc00-7-multicast-ff00-8",
+      "title": "Unique Local (fc00::/7) & Multicast (ff00::/8)",
+      "section": "IPv6 Architecture & Transition"
+    },
+    {
+      "id": "subnetting-ipv6-64-standard-prefix",
+      "title": "Subnetting IPv6 (/64 standard prefix)",
+      "section": "IPv6 Architecture & Transition"
+    },
+    {
+      "id": "configuration-migration",
+      "title": "Configuration & Migration",
+      "section": "IPv6 Architecture & Transition"
+    },
+    {
+      "id": "slaac-stateless-address-autoconfiguration",
+      "title": "SLAAC (Stateless Address Autoconfiguration)",
+      "section": "IPv6 Architecture & Transition"
+    },
+    {
+      "id": "neighbor-discovery-protocol-ndp-rs-ra",
+      "title": "Neighbor Discovery Protocol (NDP / RS & RA)",
+      "section": "IPv6 Architecture & Transition"
+    },
+    {
+      "id": "stateful-vs-stateless-dhcpv6",
+      "title": "Stateful vs Stateless DHCPv6",
+      "section": "IPv6 Architecture & Transition"
+    },
+    {
+      "id": "dual-stack-implementation",
+      "title": "Dual-Stack Implementation",
+      "section": "IPv6 Architecture & Transition"
+    },
+    {
+      "id": "ipv6-tunneling-6to4-teredo-gre",
+      "title": "IPv6 Tunneling (6to4, Teredo, GRE)",
+      "section": "IPv6 Architecture & Transition"
+    },
+    {
+      "id": "ethernet-switching-vlans",
+      "title": "Ethernet Switching & VLANs",
+      "section": "Switching & Layer 2 Technologies"
+    },
+    {
+      "id": "switch-fundamentals",
+      "title": "Switch Fundamentals",
+      "section": "Ethernet Switching & VLANs"
+    },
+    {
+      "id": "mac-address-table-learning-aging",
+      "title": "MAC Address Table Learning & Aging",
+      "section": "Ethernet Switching & VLANs"
+    },
+    {
+      "id": "frame-forwarding-unicast-unknown-unicast-broadcast",
+      "title": "Frame Forwarding: Unicast, Unknown Unicast, Broadcast",
+      "section": "Ethernet Switching & VLANs"
+    },
+    {
+      "id": "collision-domains-vs-broadcast-domains",
+      "title": "Collision Domains vs Broadcast Domains",
+      "section": "Ethernet Switching & VLANs"
+    },
+    {
+      "id": "full-duplex-vs-half-duplex-csma-cd",
+      "title": "Full-Duplex vs Half-Duplex & CSMA/CD",
+      "section": "Ethernet Switching & VLANs"
+    },
+    {
+      "id": "vlans-segmentation",
+      "title": "VLANs & Segmentation",
+      "section": "Ethernet Switching & VLANs"
+    },
+    {
+      "id": "ieee-802-1q-vlan-tagging",
+      "title": "IEEE 802.1Q VLAN Tagging",
+      "section": "Ethernet Switching & VLANs"
+    },
+    {
+      "id": "access-ports-vs-trunk-ports",
+      "title": "Access Ports vs Trunk Ports",
+      "section": "Ethernet Switching & VLANs"
+    },
+    {
+      "id": "native-vlan-security-considerations",
+      "title": "Native VLAN Security Considerations",
+      "section": "Ethernet Switching & VLANs"
+    },
+    {
+      "id": "inter-vlan-routing-router-on-a-stick",
+      "title": "Inter-VLAN Routing (Router-on-a-Stick)",
+      "section": "Ethernet Switching & VLANs"
+    },
+    {
+      "id": "layer-3-switches-svi-switch-virtual-interface",
+      "title": "Layer 3 Switches & SVI (Switch Virtual Interface)",
+      "section": "Ethernet Switching & VLANs"
+    },
+    {
+      "id": "private-vlans-promiscuous-community-isolated",
+      "title": "Private VLANs (Promiscuous, Community, Isolated)",
+      "section": "Ethernet Switching & VLANs"
+    },
+    {
+      "id": "spanning-tree-high-availability",
+      "title": "Spanning Tree & High Availability",
+      "section": "Switching & Layer 2 Technologies"
+    },
+    {
+      "id": "spanning-tree-protocol-stp",
+      "title": "Spanning Tree Protocol (STP)",
+      "section": "Spanning Tree & High Availability"
+    },
+    {
+      "id": "layer-2-broadcast-storms-loops",
+      "title": "Layer 2 Broadcast Storms & Loops",
+      "section": "Spanning Tree & High Availability"
+    },
+    {
+      "id": "stp-802-1d-root-bridge-election",
+      "title": "STP (802.1D) Root Bridge Election",
+      "section": "Spanning Tree & High Availability"
+    },
+    {
+      "id": "port-states-blocking-listening-learning-forwarding",
+      "title": "Port States (Blocking, Listening, Learning, Forwarding)",
+      "section": "Spanning Tree & High Availability"
+    },
+    {
+      "id": "rapid-stp-rstp-802-1w",
+      "title": "Rapid STP (RSTP 802.1w)",
+      "section": "Spanning Tree & High Availability"
+    },
+    {
+      "id": "multiple-stp-mstp-802-1s",
+      "title": "Multiple STP (MSTP 802.1s)",
+      "section": "Spanning Tree & High Availability"
+    },
+    {
+      "id": "bpdu-guard-root-guard-loop-guard",
+      "title": "BPDU Guard, Root Guard & Loop Guard",
+      "section": "Spanning Tree & High Availability"
+    },
+    {
+      "id": "link-aggregation-fhrp",
+      "title": "Link Aggregation & FHRP",
+      "section": "Spanning Tree & High Availability"
+    },
+    {
+      "id": "lacp-802-3ad-static-etherchannel",
+      "title": "LACP (802.3ad) & Static EtherChannel",
+      "section": "Spanning Tree & High Availability"
+    },
+    {
+      "id": "multi-chassis-etherchannel-vpc-mlag",
+      "title": "Multi-Chassis EtherChannel (vPC / MLAG)",
+      "section": "Spanning Tree & High Availability"
+    },
+    {
+      "id": "hsrp-hot-standby-router-protocol",
+      "title": "HSRP (Hot Standby Router Protocol)",
+      "section": "Spanning Tree & High Availability"
+    },
+    {
+      "id": "vrrp-virtual-router-redundancy-protocol",
+      "title": "VRRP (Virtual Router Redundancy Protocol)",
+      "section": "Spanning Tree & High Availability"
+    },
+    {
+      "id": "glbp-gateway-load-balancing-protocol",
+      "title": "GLBP (Gateway Load Balancing Protocol)",
+      "section": "Spanning Tree & High Availability"
+    },
+    {
+      "id": "routing-fundamentals-ospf",
+      "title": "Routing Fundamentals & OSPF",
+      "section": "Routing & Layer 3 Technologies"
+    },
+    {
+      "id": "routing-foundations",
+      "title": "Routing Foundations",
+      "section": "Routing Fundamentals & OSPF"
+    },
+    {
+      "id": "routing-table-lookup-longest-prefix-match",
+      "title": "Routing Table Lookup & Longest Prefix Match",
+      "section": "Routing Fundamentals & OSPF"
+    },
+    {
+      "id": "administrative-distance-ad-metric",
+      "title": "Administrative Distance (AD) & Metric",
+      "section": "Routing Fundamentals & OSPF"
+    },
+    {
+      "id": "static-routes-floating-static-routes",
+      "title": "Static Routes & Floating Static Routes",
+      "section": "Routing Fundamentals & OSPF"
+    },
+    {
+      "id": "default-gateway-0-0-0-0-0-quads",
+      "title": "Default Gateway & 0.0.0.0/0 Quads",
+      "section": "Routing Fundamentals & OSPF"
+    },
+    {
+      "id": "distance-vector-vs-link-state-routing",
+      "title": "Distance Vector vs Link-State Routing",
+      "section": "Routing Fundamentals & OSPF"
+    },
+    {
+      "id": "ospf-interior-gateway",
+      "title": "OSPF (Interior Gateway)",
+      "section": "Routing Fundamentals & OSPF"
+    },
+    {
+      "id": "ospfv2-ipv4-ospfv3-ipv6",
+      "title": "OSPFv2 (IPv4) & OSPFv3 (IPv6)",
+      "section": "Routing Fundamentals & OSPF"
+    },
+    {
+      "id": "single-area-vs-multi-area-architecture-area-0",
+      "title": "Single Area vs Multi-Area Architecture (Area 0)",
+      "section": "Routing Fundamentals & OSPF"
+    },
+    {
+      "id": "router-ids-hello-dead-timers-dr-bdr-election",
+      "title": "Router IDs, Hello/Dead Timers, DR/BDR Election",
+      "section": "Routing Fundamentals & OSPF"
+    },
+    {
+      "id": "lsa-types-1-2-3-4-5-7",
+      "title": "LSA Types (1, 2, 3, 4, 5, 7)",
+      "section": "Routing Fundamentals & OSPF"
+    },
+    {
+      "id": "stub-totally-stubby-nssa-areas",
+      "title": "Stub, Totally Stubby & NSSA Areas",
+      "section": "Routing Fundamentals & OSPF"
+    },
+    {
+      "id": "dijkstra-shortest-path-first-spf-algorithm",
+      "title": "Dijkstra Shortest Path First (SPF) Algorithm",
+      "section": "Routing Fundamentals & OSPF"
+    },
+    {
+      "id": "other-igps",
+      "title": "Other IGPs",
+      "section": "Routing Fundamentals & OSPF"
+    },
+    {
+      "id": "eigrp-dual-algorithm-feasible-successors",
+      "title": "EIGRP (DUAL Algorithm, Feasible Successors)",
+      "section": "Routing Fundamentals & OSPF"
+    },
+    {
+      "id": "is-is-protocol-for-service-providers",
+      "title": "IS-IS Protocol for Service Providers",
+      "section": "Routing Fundamentals & OSPF"
+    },
+    {
+      "id": "border-gateway-protocol-bgp",
+      "title": "Border Gateway Protocol (BGP)",
+      "section": "Routing & Layer 3 Technologies"
+    },
+    {
+      "id": "bgp-architecture",
+      "title": "BGP Architecture",
+      "section": "Border Gateway Protocol (BGP)"
+    },
+    {
+      "id": "autonomous-systems-as-asn-16-32-bit",
+      "title": "Autonomous Systems (AS) & ASN (16/32-bit)",
+      "section": "Border Gateway Protocol (BGP)"
+    },
+    {
+      "id": "external-bgp-ebgp-vs-internal-bgp-ibgp",
+      "title": "External BGP (eBGP) vs Internal BGP (iBGP)",
+      "section": "Border Gateway Protocol (BGP)"
+    },
+    {
+      "id": "bgp-neighbor-states-peering-establishment",
+      "title": "BGP Neighbor States & Peering Establishment",
+      "section": "Border Gateway Protocol (BGP)"
+    },
+    {
+      "id": "full-mesh-ibgp-vs-route-reflectors",
+      "title": "Full Mesh iBGP vs Route Reflectors",
+      "section": "Border Gateway Protocol (BGP)"
+    },
+    {
+      "id": "bgp-confederation",
+      "title": "BGP Confederation",
+      "section": "Border Gateway Protocol (BGP)"
+    },
+    {
+      "id": "path-attributes-advanced-routing",
+      "title": "Path Attributes & Advanced Routing",
+      "section": "Border Gateway Protocol (BGP)"
+    },
+    {
+      "id": "path-selection-algorithm-weight-local-pref-as-path-med",
+      "title": "Path Selection Algorithm (Weight, Local_Pref, AS_Path, MED)",
+      "section": "Border Gateway Protocol (BGP)"
+    },
+    {
+      "id": "route-filtering-prefix-lists-route-maps",
+      "title": "Route Filtering (Prefix Lists, Route Maps)",
+      "section": "Border Gateway Protocol (BGP)"
+    },
+    {
+      "id": "bgp-communities",
+      "title": "BGP Communities",
+      "section": "Border Gateway Protocol (BGP)"
+    },
+    {
+      "id": "mpls-multiprotocol-label-switching",
+      "title": "MPLS (Multiprotocol Label Switching)",
+      "section": "Border Gateway Protocol (BGP)"
+    },
+    {
+      "id": "vrf-virtual-routing-and-forwarding",
+      "title": "VRF (Virtual Routing and Forwarding)",
+      "section": "Border Gateway Protocol (BGP)"
+    },
+    {
+      "id": "route-redistribution-mutual-redistribution",
+      "title": "Route Redistribution & Mutual Redistribution",
+      "section": "Border Gateway Protocol (BGP)"
+    },
+    {
+      "id": "firewalls-access-control",
+      "title": "Firewalls & Access Control",
+      "section": "Network Security & Edge Defense"
+    },
+    {
+      "id": "firewall-systems",
+      "title": "Firewall Systems",
+      "section": "Firewalls & Access Control"
+    },
+    {
+      "id": "standard-vs-extended-access-control-lists-acls",
+      "title": "Standard vs Extended Access Control Lists (ACLs)",
+      "section": "Firewalls & Access Control"
+    },
+    {
+      "id": "stateful-packet-inspection-vs-stateless-filtering",
+      "title": "Stateful Packet Inspection vs Stateless Filtering",
+      "section": "Firewalls & Access Control"
+    },
+    {
+      "id": "next-gen-firewalls-palo-alto-fortinet-cisco-secure",
+      "title": "Next-Gen Firewalls (Palo Alto, Fortinet, Cisco Secure)",
+      "section": "Firewalls & Access Control"
+    },
+    {
+      "id": "deep-packet-inspection-dpi-application-id",
+      "title": "Deep Packet Inspection (DPI) & Application ID",
+      "section": "Firewalls & Access Control"
+    },
+    {
+      "id": "intrusion-detection-prevention-ids-ips",
+      "title": "Intrusion Detection & Prevention (IDS / IPS)",
+      "section": "Firewalls & Access Control"
+    },
+    {
+      "id": "switch-access-hardening",
+      "title": "Switch & Access Hardening",
+      "section": "Firewalls & Access Control"
+    },
+    {
+      "id": "port-security-sticky-mac-violation-modes",
+      "title": "Port Security (Sticky MAC, Violation Modes)",
+      "section": "Firewalls & Access Control"
+    },
+    {
+      "id": "dhcp-snooping-dynamic-arp-inspection-dai",
+      "title": "DHCP Snooping & Dynamic ARP Inspection (DAI)",
+      "section": "Firewalls & Access Control"
+    },
+    {
+      "id": "ip-source-guard",
+      "title": "IP Source Guard",
+      "section": "Firewalls & Access Control"
+    },
+    {
+      "id": "aaa-framework-authentication-authorization-accounting",
+      "title": "AAA Framework (Authentication, Authorization, Accounting)",
+      "section": "Firewalls & Access Control"
+    },
+    {
+      "id": "radius-tacacs-servers",
+      "title": "RADIUS & TACACS+ Servers",
+      "section": "Firewalls & Access Control"
+    },
+    {
+      "id": "ieee-802-1x-port-based-network-access-control",
+      "title": "IEEE 802.1X Port-Based Network Access Control",
+      "section": "Firewalls & Access Control"
+    },
+    {
+      "id": "vpns-zero-trust-architecture",
+      "title": "VPNs & Zero Trust Architecture",
+      "section": "Network Security & Edge Defense"
+    },
+    {
+      "id": "virtual-private-networks",
+      "title": "Virtual Private Networks",
+      "section": "VPNs & Zero Trust Architecture"
+    },
+    {
+      "id": "ipsec-architecture-ah-vs-esp",
+      "title": "IPsec Architecture (AH vs ESP)",
+      "section": "VPNs & Zero Trust Architecture"
+    },
+    {
+      "id": "ikev1-vs-ikev2-phase-1-phase-2",
+      "title": "IKEv1 vs IKEv2 Phase 1 & Phase 2",
+      "section": "VPNs & Zero Trust Architecture"
+    },
+    {
+      "id": "site-to-site-ipsec-vpn-tunnels",
+      "title": "Site-to-Site IPsec VPN Tunnels",
+      "section": "VPNs & Zero Trust Architecture"
+    },
+    {
+      "id": "remote-access-ssl-tls-vpns-anyconnect-openvpn",
+      "title": "Remote Access SSL/TLS VPNs (AnyConnect, OpenVPN)",
+      "section": "VPNs & Zero Trust Architecture"
+    },
+    {
+      "id": "wireguard-vpn-protocol",
+      "title": "WireGuard VPN Protocol",
+      "section": "VPNs & Zero Trust Architecture"
+    },
+    {
+      "id": "dmvpn-dynamic-multipoint-vpn",
+      "title": "DMVPN (Dynamic Multipoint VPN)",
+      "section": "VPNs & Zero Trust Architecture"
+    },
+    {
+      "id": "modern-zero-trust",
+      "title": "Modern Zero Trust",
+      "section": "VPNs & Zero Trust Architecture"
+    },
+    {
+      "id": "zero-trust-network-access-ztna",
+      "title": "Zero Trust Network Access (ZTNA)",
+      "section": "VPNs & Zero Trust Architecture"
+    },
+    {
+      "id": "micro-segmentation-policies",
+      "title": "Micro-Segmentation Policies",
+      "section": "VPNs & Zero Trust Architecture"
+    },
+    {
+      "id": "sase-secure-access-service-edge",
+      "title": "SASE (Secure Access Service Edge)",
+      "section": "VPNs & Zero Trust Architecture"
+    },
+    {
+      "id": "software-defined-perimeter-sdp",
+      "title": "Software-Defined Perimeter (SDP)",
+      "section": "VPNs & Zero Trust Architecture"
+    },
+    {
+      "id": "rf-fundamentals-802-11-standards",
+      "title": "RF Fundamentals & 802.11 Standards",
+      "section": "Wireless Networking (Wi-Fi)"
+    },
+    {
+      "id": "rf-physics",
+      "title": "RF Physics",
+      "section": "RF Fundamentals & 802.11 Standards"
+    },
+    {
+      "id": "radio-frequency-rf-propagation-attenuation",
+      "title": "Radio Frequency (RF) Propagation & Attenuation",
+      "section": "RF Fundamentals & 802.11 Standards"
+    },
+    {
+      "id": "frequency-bands-2-4-ghz-5-ghz-6-ghz",
+      "title": "Frequency Bands: 2.4 GHz, 5 GHz, 6 GHz",
+      "section": "RF Fundamentals & 802.11 Standards"
+    },
+    {
+      "id": "channel-widths-20-40-80-160-mhz",
+      "title": "Channel Widths (20, 40, 80, 160 MHz)",
+      "section": "RF Fundamentals & 802.11 Standards"
+    },
+    {
+      "id": "non-overlapping-channels-1-6-11-on-2-4ghz",
+      "title": "Non-Overlapping Channels (1, 6, 11 on 2.4GHz)",
+      "section": "RF Fundamentals & 802.11 Standards"
+    },
+    {
+      "id": "rssi-snr-noise-floor",
+      "title": "RSSI, SNR & Noise Floor",
+      "section": "RF Fundamentals & 802.11 Standards"
+    },
+    {
+      "id": "antennas-omni-directional-vs-directional",
+      "title": "Antennas (Omni-directional vs Directional)",
+      "section": "RF Fundamentals & 802.11 Standards"
+    },
+    {
+      "id": "wi-fi-standards",
+      "title": "Wi-Fi Standards",
+      "section": "RF Fundamentals & 802.11 Standards"
+    },
+    {
+      "id": "802-11ac-wi-fi-5-256-qam",
+      "title": "802.11ac (Wi-Fi 5) & 256-QAM",
+      "section": "RF Fundamentals & 802.11 Standards"
+    },
+    {
+      "id": "802-11ax-wi-fi-6-6e-1024-qam",
+      "title": "802.11ax (Wi-Fi 6 / 6E) & 1024-QAM",
+      "section": "RF Fundamentals & 802.11 Standards"
+    },
+    {
+      "id": "802-11be-wi-fi-7-4096-qam-320-mhz",
+      "title": "802.11be (Wi-Fi 7) & 4096-QAM / 320 MHz",
+      "section": "RF Fundamentals & 802.11 Standards"
+    },
+    {
+      "id": "ofdma-orthogonal-frequency-division-multiple-access",
+      "title": "OFDMA (Orthogonal Frequency Division Multiple Access)",
+      "section": "RF Fundamentals & 802.11 Standards"
+    },
+    {
+      "id": "mu-mimo-multi-user-mimo-beamforming",
+      "title": "MU-MIMO (Multi-User MIMO) & Beamforming",
+      "section": "RF Fundamentals & 802.11 Standards"
+    },
+    {
+      "id": "bss-color-target-wake-time-twt",
+      "title": "BSS Color & Target Wake Time (TWT)",
+      "section": "RF Fundamentals & 802.11 Standards"
+    },
+    {
+      "id": "enterprise-wireless-architecture",
+      "title": "Enterprise Wireless Architecture",
+      "section": "Wireless Networking (Wi-Fi)"
+    },
+    {
+      "id": "wireless-architecture",
+      "title": "Wireless Architecture",
+      "section": "Enterprise Wireless Architecture"
+    },
+    {
+      "id": "autonomous-aps-vs-controller-based-aps",
+      "title": "Autonomous APs vs Controller-Based APs",
+      "section": "Enterprise Wireless Architecture"
+    },
+    {
+      "id": "wireless-lan-controllers-wlc-capwap",
+      "title": "Wireless LAN Controllers (WLC) & CAPWAP",
+      "section": "Enterprise Wireless Architecture"
+    },
+    {
+      "id": "cloud-managed-wi-fi-cisco-meraki-aruba-central",
+      "title": "Cloud-Managed Wi-Fi (Cisco Meraki, Aruba Central)",
+      "section": "Enterprise Wireless Architecture"
+    },
+    {
+      "id": "roaming-standards-802-11r-802-11k-802-11v",
+      "title": "Roaming Standards (802.11r, 802.11k, 802.11v)",
+      "section": "Enterprise Wireless Architecture"
+    },
+    {
+      "id": "security-site-surveys",
+      "title": "Security & Site Surveys",
+      "section": "Enterprise Wireless Architecture"
+    },
+    {
+      "id": "wpa2-vs-wpa3-personal-enterprise-sae-192-bit",
+      "title": "WPA2 vs WPA3 Personal & Enterprise (SAE, 192-bit)",
+      "section": "Enterprise Wireless Architecture"
+    },
+    {
+      "id": "eap-types-eap-tls-peap-eap-fast",
+      "title": "EAP Types (EAP-TLS, PEAP, EAP-FAST)",
+      "section": "Enterprise Wireless Architecture"
+    },
+    {
+      "id": "guest-wi-fi-captive-portals",
+      "title": "Guest Wi-Fi Captive Portals",
+      "section": "Enterprise Wireless Architecture"
+    },
+    {
+      "id": "rf-site-surveys-passive-active-predictive",
+      "title": "RF Site Surveys (Passive, Active, Predictive)",
+      "section": "Enterprise Wireless Architecture"
+    },
+    {
+      "id": "survey-tools-ekahau-netspot",
+      "title": "Survey Tools (Ekahau, NetSpot)",
+      "section": "Enterprise Wireless Architecture"
+    },
+    {
+      "id": "packet-capture-protocol-analysis",
+      "title": "Packet Capture & Protocol Analysis",
+      "section": "Network Monitoring & Troubleshooting"
+    },
+    {
+      "id": "wireshark-deep-packet-inspection",
+      "title": "Wireshark & Deep Packet Inspection",
+      "section": "Packet Capture & Protocol Analysis"
+    },
+    {
+      "id": "wireshark-capture-filters-bpf-syntax",
+      "title": "Wireshark Capture Filters (BPF Syntax)",
+      "section": "Packet Capture & Protocol Analysis"
+    },
+    {
+      "id": "wireshark-display-filters",
+      "title": "Wireshark Display Filters",
+      "section": "Packet Capture & Protocol Analysis"
+    },
+    {
+      "id": "tcpdump-on-linux-cli",
+      "title": "tcpdump on Linux CLI",
+      "section": "Packet Capture & Protocol Analysis"
+    },
+    {
+      "id": "analyzing-tcp-retransmissions-zero-windows",
+      "title": "Analyzing TCP Retransmissions & Zero Windows",
+      "section": "Packet Capture & Protocol Analysis"
+    },
+    {
+      "id": "dns-tls-handshake-inspection",
+      "title": "DNS & TLS Handshake Inspection",
+      "section": "Packet Capture & Protocol Analysis"
+    },
+    {
+      "id": "span-port-mirroring-rspan",
+      "title": "SPAN / Port Mirroring & RSPAN",
+      "section": "Packet Capture & Protocol Analysis"
+    },
+    {
+      "id": "troubleshooting-methodology",
+      "title": "Troubleshooting Methodology",
+      "section": "Packet Capture & Protocol Analysis"
+    },
+    {
+      "id": "structured-troubleshooting-top-down-bottom-up-divide-conquer",
+      "title": "Structured Troubleshooting (Top-down, Bottom-up, Divide & Conquer)",
+      "section": "Packet Capture & Protocol Analysis"
+    },
+    {
+      "id": "icmp-diagnostics-ping-traceroute-tracert-mtr",
+      "title": "ICMP Diagnostics (ping, traceroute / tracert, mtr)",
+      "section": "Packet Capture & Protocol Analysis"
+    },
+    {
+      "id": "iperf3-bandwidth-throughput-testing",
+      "title": "iperf3 Bandwidth & Throughput Testing",
+      "section": "Packet Capture & Protocol Analysis"
+    },
+    {
+      "id": "cisco-ios-verification-commands-show-ip-route-show-int",
+      "title": "Cisco IOS verification commands (show ip route, show int)",
+      "section": "Packet Capture & Protocol Analysis"
+    },
+    {
+      "id": "cable-testers-tdr-transceiver-diagnostics",
+      "title": "Cable Testers, TDR & Transceiver Diagnostics",
+      "section": "Packet Capture & Protocol Analysis"
+    },
+    {
+      "id": "network-telemetry-observability",
+      "title": "Network Telemetry & Observability",
+      "section": "Network Monitoring & Troubleshooting"
+    },
+    {
+      "id": "telemetry-protocols",
+      "title": "Telemetry Protocols",
+      "section": "Network Telemetry & Observability"
+    },
+    {
+      "id": "snmp-v2c-v3-polling-traps",
+      "title": "SNMP v2c/v3 Polling & Traps",
+      "section": "Network Telemetry & Observability"
+    },
+    {
+      "id": "netflow-v5-v9-ipfix",
+      "title": "NetFlow v5 / v9 & IPFIX",
+      "section": "Network Telemetry & Observability"
+    },
+    {
+      "id": "sflow-sampled-flow-tracking",
+      "title": "sFlow Sampled Flow Tracking",
+      "section": "Network Telemetry & Observability"
+    },
+    {
+      "id": "streaming-telemetry-gnmi-grpc",
+      "title": "Streaming Telemetry (gNMI / gRPC)",
+      "section": "Network Telemetry & Observability"
+    },
+    {
+      "id": "syslog-centralization-severity-levels",
+      "title": "Syslog Centralization & Severity Levels",
+      "section": "Network Telemetry & Observability"
+    },
+    {
+      "id": "nms-monitoring-platforms",
+      "title": "NMS & Monitoring Platforms",
+      "section": "Network Telemetry & Observability"
+    },
+    {
+      "id": "zabbix-nagios",
+      "title": "Zabbix & Nagios",
+      "section": "Network Telemetry & Observability"
+    },
+    {
+      "id": "prtg-network-monitor",
+      "title": "PRTG Network Monitor",
+      "section": "Network Telemetry & Observability"
+    },
+    {
+      "id": "solarwinds-npm",
+      "title": "SolarWinds NPM",
+      "section": "Network Telemetry & Observability"
+    },
+    {
+      "id": "datadog-network-performance-monitoring",
+      "title": "Datadog Network Performance Monitoring",
+      "section": "Network Telemetry & Observability"
+    },
+    {
+      "id": "prometheus-grafana-for-network-metrics",
+      "title": "Prometheus & Grafana for Network Metrics",
+      "section": "Network Telemetry & Observability"
+    },
+    {
+      "id": "python-scripting-network-libraries",
+      "title": "Python Scripting & Network Libraries",
+      "section": "Network Automation & Programmability"
+    },
+    {
+      "id": "python-for-networking",
+      "title": "Python for Networking",
+      "section": "Python Scripting & Network Libraries"
+    },
+    {
+      "id": "python-fundamentals-data-types-loops-functions",
+      "title": "Python Fundamentals (Data types, loops, functions)",
+      "section": "Python Scripting & Network Libraries"
+    },
+    {
+      "id": "regular-expressions-re-module-for-cli-parsing",
+      "title": "Regular Expressions (re module for CLI parsing)",
+      "section": "Python Scripting & Network Libraries"
+    },
+    {
+      "id": "netmiko-multi-vendor-ssh-automation",
+      "title": "Netmiko (Multi-vendor SSH automation)",
+      "section": "Python Scripting & Network Libraries"
+    },
+    {
+      "id": "paramiko-low-level-ssh",
+      "title": "Paramiko (Low-level SSH)",
+      "section": "Python Scripting & Network Libraries"
+    },
+    {
+      "id": "scrapli-high-speed-screen-scraper",
+      "title": "Scrapli (High-speed screen scraper)",
+      "section": "Python Scripting & Network Libraries"
+    },
+    {
+      "id": "nornir-pythonic-automation-framework",
+      "title": "Nornir (Pythonic automation framework)",
+      "section": "Python Scripting & Network Libraries"
+    },
+    {
+      "id": "data-models-apis",
+      "title": "Data Models & APIs",
+      "section": "Python Scripting & Network Libraries"
+    },
+    {
+      "id": "json-yaml-serialization",
+      "title": "JSON & YAML Serialization",
+      "section": "Python Scripting & Network Libraries"
+    },
+    {
+      "id": "xml-data-representation",
+      "title": "XML Data Representation",
+      "section": "Python Scripting & Network Libraries"
+    },
+    {
+      "id": "yang-data-modeling-language-rfc-6020",
+      "title": "YANG Data Modeling Language (RFC 6020)",
+      "section": "Python Scripting & Network Libraries"
+    },
+    {
+      "id": "restconf-http-rest-for-network-config",
+      "title": "RESTCONF (HTTP REST for Network Config)",
+      "section": "Python Scripting & Network Libraries"
+    },
+    {
+      "id": "netconf-ssh-xml-network-management",
+      "title": "NETCONF (SSH/XML Network Management)",
+      "section": "Python Scripting & Network Libraries"
+    },
+    {
+      "id": "infrastructure-as-code-linux",
+      "title": "Infrastructure as Code & Linux",
+      "section": "Network Automation & Programmability"
+    },
+    {
+      "id": "config-management-iac",
+      "title": "Config Management & IaC",
+      "section": "Infrastructure as Code & Linux"
+    },
+    {
+      "id": "ansible-core-network-collections-cisco-ios-arista-eos",
+      "title": "Ansible Core & Network Collections (cisco.ios, arista.eos)",
+      "section": "Infrastructure as Code & Linux"
+    },
+    {
+      "id": "ansible-playbooks-jinja2-templates",
+      "title": "Ansible Playbooks & Jinja2 Templates",
+      "section": "Infrastructure as Code & Linux"
+    },
+    {
+      "id": "terraform-for-cloud-virtual-networks",
+      "title": "Terraform for Cloud & Virtual Networks",
+      "section": "Infrastructure as Code & Linux"
+    },
+    {
+      "id": "git-for-network-configurations-gitops",
+      "title": "Git for Network Configurations (GitOps)",
+      "section": "Infrastructure as Code & Linux"
+    },
+    {
+      "id": "ci-cd-pipelines-for-network-changes",
+      "title": "CI/CD Pipelines for Network Changes",
+      "section": "Infrastructure as Code & Linux"
+    },
+    {
+      "id": "linux-networking-essentials",
+      "title": "Linux Networking Essentials",
+      "section": "Infrastructure as Code & Linux"
+    },
+    {
+      "id": "iproute2-ip-addr-ip-route-ip-link",
+      "title": "iproute2 (ip addr, ip route, ip link)",
+      "section": "Infrastructure as Code & Linux"
+    },
+    {
+      "id": "iptables-nftables-firewalling",
+      "title": "iptables & nftables Firewalling",
+      "section": "Infrastructure as Code & Linux"
+    },
+    {
+      "id": "network-namespaces-virtual-ethernet-veth",
+      "title": "Network Namespaces & Virtual Ethernet (veth)",
+      "section": "Infrastructure as Code & Linux"
+    },
+    {
+      "id": "linux-bridge-bonding-interfaces",
+      "title": "Linux Bridge & Bonding Interfaces",
+      "section": "Infrastructure as Code & Linux"
+    },
+    {
+      "id": "dns-resolver-configuration-systemd-resolved",
+      "title": "DNS Resolver configuration (systemd-resolved)",
+      "section": "Infrastructure as Code & Linux"
+    },
+    {
+      "id": "public-cloud-virtual-networks",
+      "title": "Public Cloud Virtual Networks",
+      "section": "Cloud & Hybrid Networking"
+    },
+    {
+      "id": "aws-cloud-networking",
+      "title": "AWS Cloud Networking",
+      "section": "Public Cloud Virtual Networks"
+    },
+    {
+      "id": "aws-vpc-virtual-private-cloud",
+      "title": "AWS VPC (Virtual Private Cloud)",
+      "section": "Public Cloud Virtual Networks"
+    },
+    {
+      "id": "public-vs-private-subnets",
+      "title": "Public vs Private Subnets",
+      "section": "Public Cloud Virtual Networks"
+    },
+    {
+      "id": "internet-gateways-igw-nat-gateways",
+      "title": "Internet Gateways (IGW) & NAT Gateways",
+      "section": "Public Cloud Virtual Networks"
+    },
+    {
+      "id": "route-tables-vpc-peering",
+      "title": "Route Tables & VPC Peering",
+      "section": "Public Cloud Virtual Networks"
+    },
+    {
+      "id": "security-groups-vs-network-acls-nacls",
+      "title": "Security Groups vs Network ACLs (NACLs)",
+      "section": "Public Cloud Virtual Networks"
+    },
+    {
+      "id": "aws-transit-gateway",
+      "title": "AWS Transit Gateway",
+      "section": "Public Cloud Virtual Networks"
+    },
+    {
+      "id": "azure-multi-cloud",
+      "title": "Azure & Multi-Cloud",
+      "section": "Public Cloud Virtual Networks"
+    },
+    {
+      "id": "azure-virtual-network-vnet",
+      "title": "Azure Virtual Network (VNet)",
+      "section": "Public Cloud Virtual Networks"
+    },
+    {
+      "id": "vnet-peering-subnets",
+      "title": "VNet Peering & Subnets",
+      "section": "Public Cloud Virtual Networks"
+    },
+    {
+      "id": "network-security-groups-nsgs",
+      "title": "Network Security Groups (NSGs)",
+      "section": "Public Cloud Virtual Networks"
+    },
+    {
+      "id": "azure-virtual-wan",
+      "title": "Azure Virtual WAN",
+      "section": "Public Cloud Virtual Networks"
+    },
+    {
+      "id": "gcp-vpc-network-global-vpcs",
+      "title": "GCP VPC Network (Global VPCs)",
+      "section": "Public Cloud Virtual Networks"
+    },
+    {
+      "id": "hybrid-connectivity-sd-wan",
+      "title": "Hybrid Connectivity & SD-WAN",
+      "section": "Cloud & Hybrid Networking"
+    },
+    {
+      "id": "hybrid-interconnects",
+      "title": "Hybrid Interconnects",
+      "section": "Hybrid Connectivity & SD-WAN"
+    },
+    {
+      "id": "aws-direct-connect-dx",
+      "title": "AWS Direct Connect (DX)",
+      "section": "Hybrid Connectivity & SD-WAN"
+    },
+    {
+      "id": "azure-expressroute",
+      "title": "Azure ExpressRoute",
+      "section": "Hybrid Connectivity & SD-WAN"
+    },
+    {
+      "id": "cloud-to-on-premises-ipsec-vpn",
+      "title": "Cloud-to-On-Premises IPsec VPN",
+      "section": "Hybrid Connectivity & SD-WAN"
+    },
+    {
+      "id": "bgp-over-direct-connect-expressroute",
+      "title": "BGP over Direct Connect / ExpressRoute",
+      "section": "Hybrid Connectivity & SD-WAN"
+    },
+    {
+      "id": "sd-wan-modern-overlays",
+      "title": "SD-WAN & Modern Overlays",
+      "section": "Hybrid Connectivity & SD-WAN"
+    },
+    {
+      "id": "sd-wan-architecture-control-data-orchestration-planes",
+      "title": "SD-WAN Architecture (Control, Data, Orchestration planes)",
+      "section": "Hybrid Connectivity & SD-WAN"
+    },
+    {
+      "id": "cisco-catalyst-sd-wan-viptela",
+      "title": "Cisco Catalyst SD-WAN (Viptela)",
+      "section": "Hybrid Connectivity & SD-WAN"
+    },
+    {
+      "id": "vmware-sd-wan-velocloud",
+      "title": "VMware SD-WAN (VeloCloud)",
+      "section": "Hybrid Connectivity & SD-WAN"
+    },
+    {
+      "id": "fortinet-secure-sd-wan",
+      "title": "Fortinet Secure SD-WAN",
+      "section": "Hybrid Connectivity & SD-WAN"
+    },
+    {
+      "id": "overlay-networks-vxlan-evpn",
+      "title": "Overlay Networks, VXLAN & EVPN",
+      "section": "Hybrid Connectivity & SD-WAN"
+    }
+  ]
+}

@@ -1,0 +1,590 @@
+{
+  "definition-scope": {
+    "description": "Before prompting any model or writing code, define the user problem, target workflow, and hard boundaries for the first release. Clear product definition prevents AI builders from drifting into bloated scaffolds, mismatched data models, or unverified assumptions. Anchor the spec with concrete user inputs, expected outputs, and non-goals so every iteration can be evaluated against real utility.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google PAIR People + AI Guidebook: User Needs + Defining Success",
+        "url": "https://pair.withgoogle.com/chapter/user-needs/"
+      }
+    ]
+  },
+  "scope-feasibility": {
+    "description": "Assess whether a product idea can be reliably delivered within model capabilities, latency budgets, and unit economics before committing to a build. Map each proposed capability to deterministic code versus probabilistic AI inference, flagging edge cases where hallucinations or API rate limits would break user trust. Early feasibility checks save cycles by cutting speculative features that require unavailable data or unmaintainable pipelines.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic Docs: Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "docs",
+        "title": "NIST AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+    ]
+  },
+  "problem-definition": {
+    "description": "Translate vague product ideas into a sharp statement of who experiences the pain, how they solve it today, and what measurable outcome defines success. Strong problem framing separates genuine user friction from solutions looking for a use case, especially when deciding whether AI adds real leverage over simple automation. Capture concrete failure scenarios and user constraints upfront so prototypes test the right hypothesis.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google PAIR Guidebook: User Needs + Defining Success",
+        "url": "https://pair.withgoogle.com/chapter/user-needs/"
+      }
+    ]
+  },
+  "app-anatomy": {
+    "description": "Understand how modern web applications divide responsibilities across client UI, API routes, authentication, background jobs, and persistent storage. Knowing these structural seams lets you direct AI coding tools cleanly instead of letting generated code tangle UI state with database queries or expose secret keys in the browser. A clear mental map of app anatomy also makes debugging and handoff far faster as complexity grows.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs: Client-Server Overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview"
+      }
+    ]
+  },
+  "feature-scoping": {
+    "description": "Cut the initial build down to a single vertical slice that delivers end-to-end value on one core user journey. Over-scoping prompts causes AI generators to produce brittle boilerplate, half-wired forms, and inconsistent state across too many screens. Prioritize must-have flows, defer secondary settings and admin panels, and lock acceptance criteria for each slice before expanding.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google PAIR Guidebook: Mental Models",
+        "url": "https://pair.withgoogle.com/chapter/mental-models/"
+      }
+    ]
+  },
+  "tech-stack-constraints": {
+    "description": "Choose mainstream frameworks, libraries, and hosting targets that AI models know deeply and that match your team's maintenance capacity. Exotic dependencies or conflicting package versions increase hallucinated APIs and slow down debugging during rapid generation. Document hard constraints such as browser support, compliance boundaries, budget caps, and authentication requirements before scaffolding begins.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Top 10 for Large Language Model Applications",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs: Web Development Tools and Frameworks",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/Introduction"
+      }
+    ]
+  },
+  "1-prototyping": {
+    "description": "Prototyping turns a product spec into a clickable, testable experience in hours rather than weeks so you can validate assumptions before investing in production architecture. Use AI app builders and design canvases to explore layout, copy, and user flows cheaply while keeping code disposable if the concept pivots. The goal is rapid learning with real users, not premature optimization or permanent backend engineering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google PAIR Guidebook: Errors + Graceful Failure",
+        "url": "https://pair.withgoogle.com/chapter/errors-failing/"
+      }
+    ]
+  },
+  "validation-speed": {
+    "description": "Optimize early iterations for time-to-signal by shipping rough interactive slices that test the riskiest product assumption first. Polishing animations, custom themes, or edge-case settings before confirming demand wastes build credits and hides whether users actually understand the workflow. Set short timeboxes, mock slow integrations where needed, and measure user comprehension early.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google PAIR Guidebook: Feedback + Control",
+        "url": "https://pair.withgoogle.com/chapter/feedback-controls/"
+      }
+    ]
+  },
+  "choose-a-prototype-tool": {
+    "description": "Select a prototyping tool based on your target fidelity, stack familiarity, and whether you plan to export the generated code into a real repository. Prompt-to-UI tools shine for rapid visual exploration, while full-stack cloud builders help validate live data flows, authentication, and deployments in one workspace. Evaluate code ownership, Git sync, and lock-in trade-offs before building beyond a throwaway demo.",
+    "resources": [
+      { "kind": "docs", "title": "v0 Documentation: What is v0?", "url": "https://v0.app/docs" },
+      {
+        "kind": "docs",
+        "title": "Lovable Documentation: Quick Start",
+        "url": "https://docs.lovable.dev/introduction/getting-started"
+      }
+    ]
+  },
+  "feedback-validation": {
+    "description": "Put interactive prototypes in front of target users early to observe where they hesitate, misread labels, or abandon tasks. Behavioral observation and concrete task completion reveal far more than hypothetical opinions or internal stakeholder reviews. Capture structured notes after each session and convert recurring friction into targeted prompt revisions or scope cuts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google PAIR Guidebook: Explainability + Trust",
+        "url": "https://pair.withgoogle.com/chapter/explainability-trust/"
+      }
+    ]
+  },
+  "ai-app-builders-know-your-options": {
+    "description": "AI app builders differ sharply in how they handle frontend frameworks, built-in backends, component reuse, and code export. Some prioritize browser-based full-stack sandboxes with instant hosting, whereas others focus on design-system fidelity or seamless handoff to local Git repositories and coding agents. Knowing each platform's strengths prevents hitting ceiling limits halfway through validation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lovable Documentation: Import Projects",
+        "url": "https://docs.lovable.dev/features/projects/import-project"
+      },
+      { "kind": "docs", "title": "Bolt Help Center", "url": "https://support.bolt.new/" }
+    ]
+  },
+  "lovable": {
+    "description": "Lovable generates full-stack React and TypeScript web applications from natural language prompts, pairing a live preview with visual element selection and a built-in backend for auth and data. It works well for product builders who want rapid end-to-end prototypes with one-click publishing and version snapshots. Watch for context drift in long chats by using Plan mode and exporting clean checkpoints to GitHub.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lovable Documentation: Quick Start",
+        "url": "https://docs.lovable.dev/introduction/getting-started"
+      },
+      {
+        "kind": "docs",
+        "title": "Lovable Documentation: FAQ",
+        "url": "https://docs.lovable.dev/introduction/faq"
+      }
+    ]
+  },
+  "v0": {
+    "description": "Vercel's v0 translates prompts, screenshots, and wireframes into responsive React, Tailwind CSS, and shadcn/ui interfaces with optional full-stack Next.js wiring and one-click Vercel deployment. It excels when you want high-craft UI components, accessible defaults, and clean GitHub pull request workflows. Keep complex backend logic modular and verify generated server actions before shipping to production.",
+    "resources": [{ "kind": "docs", "title": "v0 Documentation", "url": "https://v0.app/docs" }]
+  },
+  "replit": {
+    "description": "Replit combines an autonomous AI Agent, a multi-language browser IDE, managed databases, and instant cloud hosting inside a single collaborative workspace. Unlike frontend-only generators, it lets you inspect and edit backend scripts, packages, and shell processes directly alongside agent runs. Monitor usage credits and checkpoint working states before asking the agent to refactor core routes or schemas.",
+    "resources": [
+      { "kind": "docs", "title": "Replit Documentation", "url": "https://docs.replit.com/" }
+    ]
+  },
+  "claude-design": {
+    "description": "Claude Design pairs conversational prompting with an interactive visual canvas built into Claude so teams can generate on-brand mockups, clickable flows, and prototypes directly from their existing design system or codebase. Builders can tweak spacing, copy, and layouts inline with direct controls and hand off a structured bundle straight to Claude Code for implementation. Keep design tokens and component references explicit to avoid off-brand drift.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Claude Design Product Overview",
+        "url": "https://claude.com/product/design"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic: Introducing Claude Design",
+        "url": "https://www.anthropic.com/news/claude-design-anthropic-labs"
+      }
+    ]
+  },
+  "bolt": {
+    "description": "Bolt runs full-stack web projects directly in the browser, letting builders prompt, preview, edit code, wire databases, and publish live apps without local environment setup. Its fast feedback loop makes it effective for interactive demos, landing pages, and small internal tools. Manage token consumption by working one feature layer at a time and pruning stale conversation context when iterating.",
+    "resources": [
+      { "kind": "docs", "title": "Bolt Help Center", "url": "https://support.bolt.new/" }
+    ]
+  },
+  "hope": {
+    "description": "Hope AI is Bit Cloud's composable AI app builder that generates and updates applications by reusing an organization's existing design system, versioned components, and services rather than writing everything from scratch. This component-first architecture keeps diffs small, improves reviewability, and lets builders hand off work seamlessly to local editors or coding agents. Maintain clean component boundaries so generated changes stay isolated and testable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Bit Cloud: Hope AI",
+        "url": "https://bit.cloud/products/hope-ai"
+      },
+      {
+        "kind": "docs",
+        "title": "Bit Documentation: AI Native Workflow",
+        "url": "https://bit.dev/docs/ai-native/"
+      }
+    ]
+  },
+  "2-generation": {
+    "description": "The generation phase moves a validated prototype into a maintainable codebase using AI-assisted editors, terminal agents, and structured specifications. Instead of regenerating entire apps in one prompt, break features into small, verifiable tasks with explicit file targets, schema contracts, and acceptance checks. Disciplined context management prevents regressions and keeps generated code aligned with your architecture.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic Docs: Claude Code Overview",
+        "url": "https://docs.anthropic.com/en/docs/claude-code"
+      }
+    ]
+  },
+  "ai-assisted-coding-tools": {
+    "description": "AI-assisted coding tools span inline autocomplete, multi-file IDE agents, and autonomous terminal workflows that read repositories, edit files, and run tests. Matching the tool mode to task complexity avoids both micromanaging boilerplate and delegating risky architectural changes without review. Always pair generation with diff inspection and automated checks so subtle bugs do not compound silently.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Copilot Documentation",
+        "url": "https://docs.github.com/en/copilot"
+      },
+      { "kind": "docs", "title": "Cursor Documentation", "url": "https://docs.cursor.com/" }
+    ]
+  },
+  "claude-code": {
+    "description": "Claude Code is Anthropic's agentic coding tool for the terminal and desktop that inspects full repositories, plans multi-file edits, executes shell commands, and verifies changes against tests or dev servers. Use Plan mode for structural work and project instruction files to enforce repository conventions across sessions. Review command permissions and diffs carefully before letting autonomous runs modify migrations or production configs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Claude Code Documentation",
+        "url": "https://docs.anthropic.com/en/docs/claude-code"
+      }
+    ]
+  },
+  "cursor": {
+    "description": "Cursor is an AI-native code editor built around codebase indexing, inline diff edits, and multi-file agent sessions that keep humans tightly in the loop. You can attach specific files, docs, or rules to constrain style and architecture while iterating quickly across frontend and backend code. Keep prompts scoped to small diffs and revert cleanly when an agent starts thrashing on a stubborn error.",
+    "resources": [
+      { "kind": "docs", "title": "Cursor Documentation", "url": "https://docs.cursor.com/" }
+    ]
+  },
+  "copilot": {
+    "description": "GitHub Copilot embeds AI completions, chat, and coding agent workflows directly into editors like VS Code as well as GitHub issues and pull requests. It fits teams already standardized on GitHub permissions, enterprise policies, and PR review pipelines. Guide it with clear repository instructions and verify suggested library APIs against installed package versions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Copilot Documentation",
+        "url": "https://docs.github.com/en/copilot"
+      }
+    ]
+  },
+  "codex": {
+    "description": "OpenAI Codex provides an open-source terminal coding agent and cloud task runner designed to read repositories, edit code, run test suites, and propose pull requests inside sandboxed environments. Its approval modes let builders balance rapid autonomous execution against explicit sign-off for file writes and network commands. Clear task prompts with reproducible test commands yield the most reliable patches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAI Codex CLI on GitHub",
+        "url": "https://github.com/openai/codex"
+      }
+    ]
+  },
+  "vibe-coding": {
+    "description": "Vibe coding prioritizes high-speed, prompt-driven creation where you steer behavior through natural language and visual output rather than authoring every line manually. It is powerful for early exploration, internal utilities, and disposable prototypes, but uninspected code quickly accumulates security holes, duplicated state, and fragile dependencies. Transition out of pure vibe coding once real users, sensitive data, or recurring maintenance enter the picture.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Vibe Coding",
+        "url": "https://en.wikipedia.org/wiki/Vibe_coding"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Top 10 for Large Language Model Applications",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+      }
+    ]
+  },
+  "technical-cli-direct-tools": {
+    "description": "Command-line agents and direct developer tools operate straight inside your local shell, Git repository, and build scripts without browser sandbox limits. They compose naturally with linters, test runners, package managers, and Model Context Protocol servers for repeatable engineering workflows. Understanding basic shell navigation, environment variables, and Git rollbacks makes CLI-driven generation dramatically safer and faster.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Model Context Protocol Documentation",
+        "url": "https://modelcontextprotocol.io/docs/getting-started/intro"
+      }
+    ]
+  },
+  "gemini-cli": {
+    "description": "Gemini CLI is Google's open-source terminal agent that connects Gemini models directly to your local codebase, shell commands, and MCP tools for interactive coding and automation. Its large context window helps analyze sprawling repositories, trace cross-file bugs, and generate structured refactors from the command line. Pair it with project instruction files and clean Git checkpoints to keep edits focused and reversible.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gemini CLI on GitHub",
+        "url": "https://github.com/google-gemini/gemini-cli"
+      }
+    ]
+  },
+  "3-refinement": {
+    "description": "Refinement turns a working AI-generated build into a dependable product by fixing edge cases, tightening UX polish, and replacing brittle shortcuts with tested behavior. Rather than re-prompting whole pages when something breaks, diagnose root causes in the browser or server logs and apply surgical edits. Automated tests and user feedback loops ensure each fix improves stability without introducing regressions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs: Debugging and Troubleshooting",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_went_wrong"
+      }
+    ]
+  },
+  "targeted-change-learn-by-need": {
+    "description": "AI product builders do not need to master every web API upfront, but you do need enough technical fluency to inspect failures and request surgical fixes. Learn concepts on demand when you hit a concrete layout bug, state mismatch, or API error so your mental model compounds alongside the product. Targeted changes avoid the destructive prompt loops that break working screens while fixing a single button.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs: Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      }
+    ]
+  },
+  "html-css-javascript": {
+    "description": "HTML structures semantic content, CSS controls responsive layout and visual hierarchy, and JavaScript drives interactivity, asynchronous requests, and browser state. Even when AI generates your components, recognizing semantic tags, Flexbox or Grid rules, and async promise errors lets you pinpoint UI bugs in seconds. Clean fundamentals also prevent accessibility regressions and brittle CSS overrides.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs: HTML, CSS, and JavaScript",
+        "url": "https://developer.mozilla.org/en-US/docs/Web"
+      }
+    ]
+  },
+  "react": {
+    "description": "React models user interfaces as composable components driven by declarative state and props, making it the default target for most AI app builders. Understanding component trees, hooks, effect dependencies, and controlled inputs helps you eliminate infinite render loops, stale closures, and unnecessary re-renders. Keep state lifted only as high as needed so generated components stay predictable and easy to modify.",
+    "resources": [
+      { "kind": "docs", "title": "React Official Documentation", "url": "https://react.dev/learn" }
+    ]
+  },
+  "browsers-devtools": {
+    "description": "Browser DevTools expose the live DOM, computed CSS, JavaScript console errors, network payloads, and performance timelines directly inside Chrome or Firefox. Inspecting failing HTTP status codes, CORS headers, or layout box models gives you exact evidence to paste into an AI coding prompt instead of guessing what broke. Regular network and console checks also catch leaked keys or sluggish assets before launch.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Chrome DevTools Documentation",
+        "url": "https://developer.chrome.com/docs/devtools"
+      }
+    ]
+  },
+  "node-js": {
+    "description": "Node.js runs JavaScript and TypeScript on the server, powering API routes, build toolchains, package scripts, and AI SDK integrations across modern web apps. Familiarity with npm scripts, environment variables, module resolution, and async error handling lets you troubleshoot server crashes and dependency conflicts quickly. Always isolate secret credentials in server-side runtime config rather than client bundles.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Node.js Official Documentation",
+        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+      }
+    ]
+  },
+  "testing-feedback": {
+    "description": "Combining automated test suites with structured user feedback creates a safety net that lets AI coding agents move quickly without breaking shipped features. Automated checks verify deterministic logic, API contracts, and critical user journeys on every change, while real users expose confusing copy and workflow gaps. Treat recurring bug reports as new regression tests so resolved issues stay fixed.",
+    "resources": [
+      { "kind": "docs", "title": "Vitest Guide", "url": "https://vitest.dev/guide/" },
+      {
+        "kind": "docs",
+        "title": "Playwright Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      }
+    ]
+  },
+  "new-feature-structural-change": {
+    "description": "Adding a major feature or altering core data models requires deliberate architectural planning rather than ad-hoc prompt tweaks. Audit affected database tables, API contracts, auth checks, and UI state before editing so migrations remain backward-compatible and rollback-safe. Stage structural changes behind small commits or feature flags to isolate risk during rollout.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: About Pull Requests",
+        "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+      }
+    ]
+  },
+  "user-testing": {
+    "description": "User testing evaluates whether real people can complete core tasks cleanly without guidance, exposing mental-model mismatches that unit tests cannot detect. Give participants realistic goals, stay silent while they navigate, and note every hesitation, misclick, or unexpected AI response. Prioritize fixes that remove repeated friction in onboarding and primary value flows.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google PAIR Guidebook: Feedback + Control",
+        "url": "https://pair.withgoogle.com/chapter/feedback-controls/"
+      }
+    ]
+  },
+  "unit-testing": {
+    "description": "Unit tests verify small, isolated functions such as pricing calculators, input validators, prompt formatters, and data transformers in milliseconds. They give AI coding tools immediate pass-or-fail feedback during refactoring and prevent subtle edge-case regressions. Focus assertions on observable outputs and boundary conditions rather than brittle internal implementation details.",
+    "resources": [
+      { "kind": "docs", "title": "Vitest Getting Started", "url": "https://vitest.dev/guide/" }
+    ]
+  },
+  "integration-testing": {
+    "description": "Integration tests verify that multiple layers work together properly, such as an API route validating inputs, querying a test database, and returning expected JSON responses. They catch schema mismatches, broken auth middleware, and serialization bugs that isolated unit tests miss. Use ephemeral test databases or controlled mocks for external third-party APIs to keep runs fast and deterministic.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Testing Library Documentation",
+        "url": "https://testing-library.com/docs/"
+      }
+    ]
+  },
+  "e2e-testing": {
+    "description": "End-to-end tests drive a real browser through critical user journeys like sign-up, checkout, or creating and saving a record from start to finish. Tools like Playwright catch broken routing, hydration failures, and cross-service regressions before users encounter them in production. Keep E2E suites lean and focused on revenue or mission-critical flows so they stay fast and non-flaky in CI.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Playwright Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      }
+    ]
+  },
+  "4-collaboration": {
+    "description": "Once multiple builders, designers, or AI agents edit the same product, version control and review workflows prevent overwritten work and silent regressions. Shared branches, pull requests, and automated checks turn individual prompting sessions into an auditable team process. Clear commit history also makes it trivial to roll back an unexpected AI-generated refactor.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: GitHub Flow",
+        "url": "https://docs.github.com/en/get-started/using-github/github-flow"
+      }
+    ]
+  },
+  "change-management-ci": {
+    "description": "Continuous integration runs linting, type checking, build verification, and automated tests on every pull request before code reaches the main branch. This gate is especially valuable in AI-assisted workflows where rapid multi-file edits can accidentally introduce type errors or broken imports. Pair CI with branch protection and preview environments so reviewers inspect both diffs and live behavior.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      }
+    ]
+  },
+  "github": {
+    "description": "GitHub hosts Git repositories alongside pull requests, issue tracking, code review tools, and GitHub Actions CI/CD pipelines. Most AI app builders and coding agents integrate natively with GitHub for branch syncing, automated PR creation, and deployment triggers. Configure branch protection rules and required status checks early so main always stays deployable.",
+    "resources": [
+      { "kind": "docs", "title": "GitHub Documentation", "url": "https://docs.github.com/en" }
+    ]
+  },
+  "gitlab": {
+    "description": "GitLab delivers an integrated DevSecOps platform combining Git repositories, merge requests, issue boards, container registries, and built-in CI/CD pipelines in a single application. Teams choose it for self-hosted control, granular compliance controls, and unified security scanning across code and dependencies. Define pipeline stages in a versioned configuration file to automate testing and deployments consistently.",
+    "resources": [
+      { "kind": "docs", "title": "GitLab Documentation", "url": "https://docs.gitlab.com/" }
+    ]
+  },
+  "bit-cloud": {
+    "description": "Bit Cloud is a composable software platform for hosting, versioning, reviewing, and releasing independent UI components and backend modules across multiple apps. Combined with Ripple CI and Hope AI, it lets product teams share design systems and ship targeted component updates without monolithic repository bottlenecks. Scope ownership cleanly so dependent apps consume tested semantic versions safely.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Bit Documentation: Introduction",
+        "url": "https://bit.dev/docs/intro/"
+      }
+    ]
+  },
+  "azure-devops": {
+    "description": "Azure DevOps provides enterprise work tracking through Azure Boards, Git hosting in Azure Repos, automated build and release workflows in Azure Pipelines, and package feeds in Azure Artifacts. Organizations standardized on Microsoft Entra ID and Azure cloud infrastructure use it to enforce approval gates, audit trails, and release governance. Structure YAML pipelines cleanly to validate AI-generated changes before production rollout.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: Azure DevOps Documentation",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/"
+      }
+    ]
+  },
+  "5-deployment": {
+    "description": "Deployment moves your tested application from local or sandbox previews onto reliable public infrastructure with custom domains, HTTPS, environment secrets, and observability. Choosing the right hosting tier balances operational simplicity against runtime flexibility, cold-start latency, and long-running AI streaming requirements. Always separate staging and production environments and verify rollback procedures before onboarding real users.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vercel Documentation: Deployments Overview",
+        "url": "https://vercel.com/docs/deployments"
+      }
+    ]
+  },
+  "serverless-providers": {
+    "description": "Serverless platforms run frontend assets and event-driven backend functions on demand, scaling automatically to zero when idle without server patching. They suit web apps and APIs with bursty traffic, though builders must account for execution timeouts, cold starts, and stateless memory limits during long LLM calls. Use streaming responses or background queues when AI tasks exceed standard function durations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cloudflare Workers Documentation",
+        "url": "https://developers.cloudflare.com/workers/"
+      },
+      {
+        "kind": "docs",
+        "title": "Vercel Functions Documentation",
+        "url": "https://vercel.com/docs/functions"
+      }
+    ]
+  },
+  "cloudflare": {
+    "description": "Cloudflare runs globally distributed edge compute via Workers, static and full-stack hosting via Pages, object storage in R2, and D1 SQLite databases close to end users. Its low-latency edge runtime and generous egress pricing make it compelling for AI gateways, caching, and API proxies. Note that Workers run on a lightweight V8 isolate rather than full Node.js, so check library compatibility before migrating.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cloudflare Developer Docs",
+        "url": "https://developers.cloudflare.com/"
+      }
+    ]
+  },
+  "vercel": {
+    "description": "Vercel offers zero-config Git deployments, per-pull-request preview URLs, edge caching, and serverless functions tailored closely to Next.js and modern frontend frameworks. Its AI SDK and tight v0 integration streamline shipping streaming chat interfaces and generative UI apps. Watch serverless function duration limits, bandwidth usage, and fluid compute settings as traffic and AI payloads scale.",
+    "resources": [
+      { "kind": "docs", "title": "Vercel Documentation", "url": "https://vercel.com/docs" },
+      {
+        "kind": "docs",
+        "title": "Vercel AI SDK Documentation",
+        "url": "https://ai-sdk.dev/docs/introduction"
+      }
+    ]
+  },
+  "platform-as-a-service-paas": {
+    "description": "Platform as a Service providers abstract away server provisioning, TLS certificates, and container orchestration while still supporting persistent web servers, background workers, and WebSockets. Compared to serverless platforms, PaaS makes long-running AI agent loops, Python backends, and stateful services straightforward to host. Trade-offs include predictable baseline monthly costs and less granular networking control than raw cloud infrastructure.",
+    "resources": [
+      { "kind": "docs", "title": "Render Documentation", "url": "https://render.com/docs" },
+      { "kind": "docs", "title": "Railway Documentation", "url": "https://docs.railway.com/" }
+    ]
+  },
+  "digitalocean": {
+    "description": "DigitalOcean provides developer-friendly cloud hosting spanning App Platform for Git-based PaaS deploys, Droplets for virtual machines, and managed PostgreSQL or Redis databases. Its straightforward pricing and predictable resource tiers appeal to small teams graduating from hobby hosting without enterprise cloud complexity. Enable automated backups, firewall rules, and health checks when running production workloads.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "DigitalOcean Documentation",
+        "url": "https://docs.digitalocean.com/"
+      }
+    ]
+  },
+  "railway": {
+    "description": "Railway deploys full-stack apps, Docker containers, background workers, and managed databases from GitHub with minimal configuration and usage-based billing. Its visual project canvas makes connecting services, sharing private environment variables, and spinning up PR environments effortless for fast-moving AI product teams. Set usage alerts and resource limits early to prevent runaway loops from inflating compute bills.",
+    "resources": [
+      { "kind": "docs", "title": "Railway Documentation", "url": "https://docs.railway.com/" }
+    ]
+  },
+  "render": {
+    "description": "Render hosts static sites, persistent web services, background workers, cron jobs, and managed PostgreSQL databases with automated Git deploys and declarative Blueprint files. It handles Node.js and Python AI backends smoothly without requiring Kubernetes expertise. Review instance sleep behavior on free tiers and configure zero-downtime health checks before serving production traffic.",
+    "resources": [
+      { "kind": "docs", "title": "Render Documentation", "url": "https://render.com/docs" }
+    ]
+  },
+  "cloud-providers": {
+    "description": "Hyperscale cloud providers offer full control over compute, private networking, IAM security boundaries, GPU clusters, and enterprise compliance certifications. They become necessary when products outgrow PaaS limits, require strict data residency, or integrate deeply with managed AI model platforms. Expect steeper setup overhead and invest in infrastructure as code and billing alerts to avoid misconfiguration.",
+    "resources": [
+      { "kind": "docs", "title": "AWS Documentation", "url": "https://docs.aws.amazon.com/" },
+      {
+        "kind": "docs",
+        "title": "Google Cloud Documentation",
+        "url": "https://cloud.google.com/docs"
+      }
+    ]
+  },
+  "aws": {
+    "description": "Amazon Web Services offers the broadest catalog of infrastructure services, including EC2, Lambda, ECS, S3, RDS, and Amazon Bedrock for managed foundation models. Teams adopt AWS for mature IAM controls, global regional coverage, and enterprise procurement compatibility. Guard against sprawling permissions and unexpected NAT or egress charges by starting with least-privilege roles and budget alarms.",
+    "resources": [
+      { "kind": "docs", "title": "AWS Documentation", "url": "https://docs.aws.amazon.com/" }
+    ]
+  },
+  "azure": {
+    "description": "Microsoft Azure integrates cloud compute, managed databases, and Azure AI Foundry with Microsoft Entra ID, Microsoft 365, and enterprise governance tooling. It is a common choice for B2B products deploying into corporate environments that require private endpoints, regional compliance, and unified identity management. Standardize deployments with Bicep or Terraform and monitor quota limits on hosted model endpoints.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Azure Documentation",
+        "url": "https://learn.microsoft.com/en-us/azure/"
+      }
+    ]
+  },
+  "gcp": {
+    "description": "Google Cloud Platform pairs container-first services like Cloud Run and GKE with BigQuery analytics and Vertex AI for hosting and tuning foundation models. Cloud Run in particular lets AI product builders deploy containerized Python or Node.js services that autoscale cleanly without managing servers. Configure IAM service accounts tightly and separate staging and production into distinct projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Cloud Documentation",
+        "url": "https://cloud.google.com/docs"
+      }
+    ]
+  },
+  "connect-to-a-database": {
+    "description": "Connecting an application to a persistent database replaces ephemeral browser or memory state with durable, queryable user records. Use server-side connection strings stored in environment variables, enable TLS, and apply connection pooling so serverless functions do not exhaust database limits. Track schema evolution through versioned migrations rather than manual dashboard edits to keep staging and production in sync.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Supabase Docs: Connecting to Postgres",
+        "url": "https://supabase.com/docs/guides/database/connecting-to-postgres"
+      }
+    ]
+  },
+  "postgresql-mysql": {
+    "description": "PostgreSQL and MySQL are mature relational databases that enforce structured schemas, foreign-key integrity, and ACID transactions for core business data like users, billing, and permissions. PostgreSQL is especially popular in AI products thanks to native JSONB support and the pgvector extension for hybrid semantic and structured search. Index frequent query columns early and run migrations safely to avoid table locks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Official Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  "mongodb-atlas": {
+    "description": "MongoDB Atlas is a managed document database storing flexible JSON-like BSON records, well suited for rapidly evolving payloads, nested content trees, and heterogeneous AI metadata. It also offers built-in Atlas Vector Search so teams can combine document filtering with embedding retrieval in one platform. Define schema validation rules and proper compound indexes early to prevent inconsistent documents and slow collection scans.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MongoDB Atlas Documentation",
+        "url": "https://www.mongodb.com/docs/atlas/"
+      }
+    ]
+  },
+  "supabase": {
+    "description": "Supabase bundles managed PostgreSQL with authentication, file storage, realtime subscriptions, edge functions, and pgvector support behind an approachable developer workflow. Its instant APIs and native integrations with AI app builders accelerate moving from prototype to production without stitching together five separate vendors. Always enable and test Row Level Security policies on every user-facing table so client queries cannot leak private rows.",
+    "resources": [
+      { "kind": "docs", "title": "Supabase Documentation", "url": "https://supabase.com/docs" }
+    ]
+  }
+}

@@ -1,0 +1,1662 @@
+{
+  "prerequisites": {
+    "description": "Before building React Native apps, you need solid foundations in modern JavaScript, TypeScript, React components, and mobile OS concepts so you can debug both JS and native platform behavior effectively.",
+    "resources": [
+      {
+        "title": "React Native Core Components and Native Components",
+        "url": "https://reactnative.dev/docs/intro-react-native-components",
+        "kind": "docs"
+      },
+      {
+        "title": "React Native Environment Setup",
+        "url": "https://reactnative.dev/docs/environment-setup",
+        "kind": "docs"
+      }
+    ]
+  },
+  "foundations": {
+    "description": "React Native builds directly on web frontend skills\u2014declarative React UIs, ES6+ JavaScript, and static TypeScript typing\u2014while targeting iOS and Android view hierarchies instead of the browser DOM.",
+    "resources": [
+      {
+        "title": "React Native Core Components",
+        "url": "https://reactnative.dev/docs/intro-react-native-components",
+        "kind": "docs"
+      }
+    ]
+  },
+  "react-component-model-hooks": {
+    "description": "Understanding functional components, props, state, reconciliation, and hooks like useState, useEffect, useCallback, and useMemo lets you structure mobile screens without triggering unnecessary re-renders.",
+    "resources": [
+      {
+        "title": "Reacting to Input with State (React Docs)",
+        "url": "https://react.dev/learn/reacting-to-input-with-state",
+        "kind": "docs"
+      },
+      {
+        "title": "React Native Core Components",
+        "url": "https://reactnative.dev/docs/intro-react-native-components",
+        "kind": "docs"
+      }
+    ]
+  },
+  "typescript-in-mobile-dev": {
+    "description": "TypeScript catches prop mismatches, navigation parameter errors, and native module contract mistakes at compile time, and React Native ships with first-class TypeScript templates and strict API types.",
+    "resources": [
+      {
+        "title": "React Navigation TypeScript Guide",
+        "url": "https://reactnavigation.org/docs/typescript/",
+        "kind": "docs"
+      },
+      {
+        "title": "React Native Environment Setup",
+        "url": "https://reactnative.dev/docs/environment-setup",
+        "kind": "docs"
+      }
+    ]
+  },
+  "javascript-core-es6": {
+    "description": "Proficiency with ES6+ syntax\u2014destructuring, async/await, promises, closures, modules, and array methods\u2014is required for handling asynchronous mobile APIs, network requests, and state updates cleanly.",
+    "resources": [
+      {
+        "title": "React Native Networking Guide",
+        "url": "https://reactnative.dev/docs/network",
+        "kind": "docs"
+      }
+    ]
+  },
+  "mobile-fundamentals": {
+    "description": "Mobile apps differ from web pages in lifecycle management, offline resilience, touch ergonomics, hardware permissions, and strict OS memory limits across iOS and Android devices.",
+    "resources": [
+      {
+        "title": "React Native Environment Setup",
+        "url": "https://reactnative.dev/docs/environment-setup",
+        "kind": "docs"
+      },
+      {
+        "title": "React Native AppState API",
+        "url": "https://reactnative.dev/docs/appstate",
+        "kind": "docs"
+      }
+    ]
+  },
+  "mobile-os-concepts-ios-android": {
+    "description": "Knowing how iOS (UIKit/Swift, sandboxing, Info.plist, CocoaPods) and Android (Activities, Gradle, AndroidManifest.xml, permissions) work helps you configure builds and diagnose native crashes.",
+    "resources": [
+      {
+        "title": "React Native Platform-Specific Code",
+        "url": "https://reactnative.dev/docs/platform-specific-code",
+        "kind": "docs"
+      },
+      {
+        "title": "Android Studio Build Overview",
+        "url": "https://developer.android.com/build",
+        "kind": "docs"
+      }
+    ]
+  },
+  "app-lifecycle-active-background-inactive": {
+    "description": "Mobile operating systems transition apps between active, inactive, and background states; React Native exposes AppState and useAppState so you can pause work, refresh tokens, or save state safely.",
+    "resources": [
+      {
+        "title": "AppState Reference - React Native",
+        "url": "https://reactnative.dev/docs/appstate",
+        "kind": "docs"
+      }
+    ]
+  },
+  "command-line-tools-package-managers": {
+    "description": "Day-to-day React Native workflows rely on Node.js package managers (npm, Yarn, pnpm), Watchman, Expo CLI, Xcode command-line tools, Android SDK/ADB, and CocoaPods to install dependencies and launch builds.",
+    "resources": [
+      {
+        "title": "React Native Environment Setup",
+        "url": "https://reactnative.dev/docs/environment-setup",
+        "kind": "docs"
+      },
+      {
+        "title": "CocoaPods Getting Started Guide",
+        "url": "https://guides.cocoapods.org/using/getting-started.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "the-architecture-runtimes": {
+    "description": "React Native executes JavaScript in a dedicated runtime and coordinates with native UI and platform APIs through its modern New Architecture (JSI, Fabric, TurboModules, and Codegen).",
+    "resources": [
+      {
+        "title": "About the New Architecture - React Native",
+        "url": "https://reactnative.dev/architecture/landing-page",
+        "kind": "docs"
+      },
+      {
+        "title": "Using Hermes - React Native",
+        "url": "https://reactnative.dev/docs/hermes",
+        "kind": "docs"
+      }
+    ]
+  },
+  "javascript-engine": {
+    "description": "Your JavaScript bundle runs inside an embedded JS engine on the device rather than a browser tab, making engine choice critical for cold-start latency, memory footprint, and debugging capabilities.",
+    "resources": [
+      {
+        "title": "Using Hermes - React Native",
+        "url": "https://reactnative.dev/docs/hermes",
+        "kind": "docs"
+      }
+    ]
+  },
+  "hermes-js-engine-fast-startup-low-memory": {
+    "description": "Hermes is Meta's open-source JavaScript engine built specifically for React Native; it compiles JS to bytecode ahead of time to reduce app startup time, memory consumption, and binary size.",
+    "resources": [
+      {
+        "title": "Using Hermes - React Native",
+        "url": "https://reactnative.dev/docs/hermes",
+        "kind": "docs"
+      },
+      {
+        "title": "Profiling Guide - React Native",
+        "url": "https://reactnative.dev/docs/profiling",
+        "kind": "docs"
+      }
+    ]
+  },
+  "v8-javascriptcore-jsc": {
+    "description": "Before Hermes became default, React Native ran on Apple's JavaScriptCore (JSC) and could optionally target V8 on Android; understanding their tradeoffs explains why Hermes was created for mobile.",
+    "resources": [
+      {
+        "title": "Using Hermes and Switching to JSC",
+        "url": "https://reactnative.dev/docs/hermes",
+        "kind": "docs"
+      }
+    ]
+  },
+  "just-in-time-vs-ahead-of-time-aot-bytecode": {
+    "description": "JIT compilers optimize hot paths at runtime at the cost of higher memory and slower cold starts, whereas Hermes precompiles JavaScript into .hbc bytecode ahead of time so mobile apps launch faster.",
+    "resources": [
+      {
+        "title": "Using Hermes - React Native",
+        "url": "https://reactnative.dev/docs/hermes",
+        "kind": "docs"
+      }
+    ]
+  },
+  "native-interop-architecture": {
+    "description": "React Native bridges JavaScript logic to platform-native Swift, Objective-C, Kotlin, and Java APIs through C++ host objects and generated bindings, enabling both native UI views and device modules.",
+    "resources": [
+      {
+        "title": "About the New Architecture - React Native",
+        "url": "https://reactnative.dev/architecture/landing-page",
+        "kind": "docs"
+      },
+      {
+        "title": "Turbo Native Modules Introduction",
+        "url": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+        "kind": "docs"
+      }
+    ]
+  },
+  "new-architecture-jsi-javascript-interface": {
+    "description": "JavaScript Interface (JSI) is a lightweight C++ layer that lets JavaScript hold direct references to native C++ host objects and invoke methods synchronously without JSON serialization overhead.",
+    "resources": [
+      {
+        "title": "About the New Architecture - React Native",
+        "url": "https://reactnative.dev/architecture/landing-page",
+        "kind": "docs"
+      },
+      {
+        "title": "Fabric Renderer Overview",
+        "url": "https://reactnative.dev/architecture/fabric-renderer",
+        "kind": "docs"
+      }
+    ]
+  },
+  "fabric-renderer-concurrent-native-ui": {
+    "description": "Fabric is React Native's C++ rendering system that supports React concurrent features, synchronous layout measurement, multi-priority events, and cross-platform view flattening across iOS and Android.",
+    "resources": [
+      {
+        "title": "Fabric Renderer - React Native",
+        "url": "https://reactnative.dev/architecture/fabric-renderer",
+        "kind": "docs"
+      }
+    ]
+  },
+  "turbomodules-lazy-native-modules": {
+    "description": "TurboModules replace legacy native modules by loading platform modules lazily on first use and exposing strongly typed, synchronous or asynchronous JSI bindings to JavaScript.",
+    "resources": [
+      {
+        "title": "Turbo Native Modules Introduction",
+        "url": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+        "kind": "docs"
+      }
+    ]
+  },
+  "codegen-type-safe-c-bindings": {
+    "description": "Codegen parses TypeScript or Flow spec files at build time and automatically generates C++, Java, and Objective-C++ glue code so JS-to-native interfaces stay type-safe and avoid manual boilerplate.",
+    "resources": [
+      {
+        "title": "What is Codegen? - React Native",
+        "url": "https://reactnative.dev/docs/the-new-architecture/what-is-codegen",
+        "kind": "docs"
+      },
+      {
+        "title": "Using Codegen - React Native",
+        "url": "https://reactnative.dev/docs/the-new-architecture/using-codegen",
+        "kind": "docs"
+      }
+    ]
+  },
+  "legacy-async-bridge-json-serialization": {
+    "description": "React Native's original architecture communicated across an asynchronous batched queue using JSON serialization, which caused layout jumps and latency bottlenecks that JSI and Fabric eliminate.",
+    "resources": [
+      {
+        "title": "Legacy Native Modules Intro",
+        "url": "https://reactnative.dev/docs/legacy/native-modules-intro",
+        "kind": "docs"
+      },
+      {
+        "title": "About the New Architecture",
+        "url": "https://reactnative.dev/architecture/landing-page",
+        "kind": "docs"
+      }
+    ]
+  },
+  "core-ui-primitives": {
+    "description": "React Native ships platform-backed Core Components that map directly to native UIView and Android View elements, giving you the building blocks for layout, text, media, forms, and dialogs.",
+    "resources": [
+      {
+        "title": "Core Components and APIs - React Native",
+        "url": "https://reactnative.dev/docs/components-and-apis",
+        "kind": "docs"
+      },
+      {
+        "title": "Core Components and Native Components",
+        "url": "https://reactnative.dev/docs/intro-react-native-components",
+        "kind": "docs"
+      }
+    ]
+  },
+  "standard-primitives": {
+    "description": "Most mobile interfaces are composed from a handful of standard primitives\u2014View, Text, Image, TextInput, and Pressable\u2014which handle layout, typography, touch input, and accessibility natively.",
+    "resources": [
+      {
+        "title": "Core Components and APIs - React Native",
+        "url": "https://reactnative.dev/docs/components-and-apis",
+        "kind": "docs"
+      }
+    ]
+  },
+  "view-native-container-primitive": {
+    "description": "View is the fundamental layout container in React Native, mapping to UIView on iOS and android.view.View on Android, supporting Flexbox styling, touch handling, and accessibility attributes.",
+    "resources": [
+      {
+        "title": "View Component Reference - React Native",
+        "url": "https://reactnative.dev/docs/view",
+        "kind": "docs"
+      }
+    ]
+  },
+  "text-typography-nesting": {
+    "description": "All visible strings in React Native must be rendered inside a Text component, which supports nested inline text styling, inheritance for nested Text children, touch events, and truncation props.",
+    "resources": [
+      {
+        "title": "Core Components and Native Components",
+        "url": "https://reactnative.dev/docs/intro-react-native-components",
+        "kind": "docs"
+      },
+      {
+        "title": "Style Guide - React Native",
+        "url": "https://reactnative.dev/docs/style",
+        "kind": "docs"
+      }
+    ]
+  },
+  "image-imagebackground": {
+    "description": "Image displays static bundled assets, network URIs, and local files with resize modes, while ImageBackground lets you layer child views over a background image when standard composition is needed.",
+    "resources": [
+      {
+        "title": "Style Guide - React Native",
+        "url": "https://reactnative.dev/docs/style",
+        "kind": "docs"
+      },
+      {
+        "title": "Expo Image Documentation",
+        "url": "https://docs.expo.dev/versions/latest/sdk/image/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "textinput-keyboardavoidingview": {
+    "description": "TextInput captures single-line or multiline user text with native keyboard types and autofill hints, and KeyboardAvoidingView shifts forms automatically so the virtual keyboard does not obscure active fields.",
+    "resources": [
+      {
+        "title": "TextInput Reference - React Native",
+        "url": "https://reactnative.dev/docs/textinput",
+        "kind": "docs"
+      },
+      {
+        "title": "Handling Text Input - React Native",
+        "url": "https://reactnative.dev/docs/handling-text-input",
+        "kind": "docs"
+      }
+    ]
+  },
+  "pressable-gesture-response": {
+    "description": "Pressable is the recommended Core Component wrapper for detecting press stages\u2014onPressIn, onPressOut, onPress, and onLongPress\u2014with hitSlop, Android ripple feedback, and pressed-state styling.",
+    "resources": [
+      {
+        "title": "Pressable Reference - React Native",
+        "url": "https://reactnative.dev/docs/pressable",
+        "kind": "docs"
+      }
+    ]
+  },
+  "touchableopacity-touchablehighlight": {
+    "description": "TouchableOpacity and TouchableHighlight are classic touchable wrappers that provide built-in opacity dimming or underlay color feedback on tap, though Pressable is preferred for new flexible interactions.",
+    "resources": [
+      {
+        "title": "Pressable Reference - React Native",
+        "url": "https://reactnative.dev/docs/pressable",
+        "kind": "docs"
+      },
+      {
+        "title": "Core Components and APIs",
+        "url": "https://reactnative.dev/docs/components-and-apis",
+        "kind": "docs"
+      }
+    ]
+  },
+  "interactive-controls": {
+    "description": "Built-in interactive and system UI controls like Modal, ActivityIndicator, StatusBar, and Switch provide native presentation, loading feedback, and boolean toggles without custom platform code.",
+    "resources": [
+      {
+        "title": "Core Components and APIs - React Native",
+        "url": "https://reactnative.dev/docs/components-and-apis",
+        "kind": "docs"
+      }
+    ]
+  },
+  "modal-native-presentation-dialogs": {
+    "description": "Modal renders content above an enclosing view hierarchy using native presentation styles like fullScreen, pageSheet, or formSheet, with slide or fade transitions and Android back-button callbacks.",
+    "resources": [
+      {
+        "title": "Modal Reference - React Native",
+        "url": "https://reactnative.dev/docs/modal",
+        "kind": "docs"
+      }
+    ]
+  },
+  "activityindicator-loading-spinners": {
+    "description": "ActivityIndicator displays a native circular loading spinner on iOS and Android, configurable via animating, size, color, and hidesWhenStopped props to signal asynchronous work.",
+    "resources": [
+      {
+        "title": "ActivityIndicator Reference - React Native",
+        "url": "https://reactnative.dev/docs/activityindicator",
+        "kind": "docs"
+      }
+    ]
+  },
+  "statusbar-control": {
+    "description": "StatusBar controls the top system status bar's visibility, text/icon contrast (light-content or dark-content), and transition animations declaratively per screen or imperatively via static methods.",
+    "resources": [
+      {
+        "title": "StatusBar Reference - React Native",
+        "url": "https://reactnative.dev/docs/statusbar",
+        "kind": "docs"
+      }
+    ]
+  },
+  "switch-slider": {
+    "description": "Switch renders a native boolean toggle controlled via value and onValueChange props, while community slider packages provide continuous range selection with native thumb and track styling.",
+    "resources": [
+      {
+        "title": "Core Components and APIs - React Native",
+        "url": "https://reactnative.dev/docs/components-and-apis",
+        "kind": "docs"
+      }
+    ]
+  },
+  "flexbox-styling": {
+    "description": "React Native styles components using JavaScript objects and Flexbox layout powered by Yoga, combining StyleSheet definitions with responsive screen metrics, safe-area insets, and platform overrides.",
+    "resources": [
+      {
+        "title": "Style Guide - React Native",
+        "url": "https://reactnative.dev/docs/style",
+        "kind": "docs"
+      },
+      {
+        "title": "Layout Props - React Native",
+        "url": "https://reactnative.dev/docs/layout-props",
+        "kind": "docs"
+      }
+    ]
+  },
+  "layout-styling-engine": {
+    "description": "React Native computes cross-platform layout in logical pixels using Yoga's Flexbox implementation, StyleSheet objects, window dimension hooks, and safe-area inset providers.",
+    "resources": [
+      {
+        "title": "Layout Props - React Native",
+        "url": "https://reactnative.dev/docs/layout-props",
+        "kind": "docs"
+      }
+    ]
+  },
+  "yoga-layout-engine-flexbox-default-column": {
+    "description": "Yoga is Meta's cross-platform C++ Flexbox engine used by React Native; unlike CSS on the web, flexDirection defaults to column, flex accepts a unitless number, and sizes use logical points or percentages.",
+    "resources": [
+      {
+        "title": "Layout Props - React Native",
+        "url": "https://reactnative.dev/docs/layout-props",
+        "kind": "docs"
+      }
+    ]
+  },
+  "stylesheet-create-cached-styles": {
+    "description": "StyleSheet.create centralizes and validates style objects outside render functions, keeping JSX readable and avoiding recreating inline style objects on every component re-render.",
+    "resources": [
+      {
+        "title": "Style Guide - React Native",
+        "url": "https://reactnative.dev/docs/style",
+        "kind": "docs"
+      }
+    ]
+  },
+  "dimensions-usewindowdimensions": {
+    "description": "Dimensions and the reactive useWindowDimensions hook expose the device's current viewport width, height, font scale, and pixel ratio so layouts adapt automatically to rotation and split-screen resizing.",
+    "resources": [
+      {
+        "title": "Style Guide - React Native",
+        "url": "https://reactnative.dev/docs/style",
+        "kind": "docs"
+      },
+      {
+        "title": "Layout Props - React Native",
+        "url": "https://reactnative.dev/docs/layout-props",
+        "kind": "docs"
+      }
+    ]
+  },
+  "safeareaview-react-native-safe-area-context": {
+    "description": "react-native-safe-area-context provides SafeAreaProvider, SafeAreaView, and useSafeAreaInsets across both iOS and Android so content avoids notches, Dynamic Islands, status bars, and home indicators.",
+    "resources": [
+      {
+        "title": "View Component with SafeAreaProvider",
+        "url": "https://reactnative.dev/docs/view",
+        "kind": "docs"
+      },
+      {
+        "title": "Navigating Between Screens (Safe Area Setup)",
+        "url": "https://reactnative.dev/docs/navigation",
+        "kind": "docs"
+      }
+    ]
+  },
+  "modern-styling-platform-specifics": {
+    "description": "Beyond plain StyleSheet objects, teams adopt utility-first or theme-typed styling libraries like NativeWind and Restyle while isolating iOS and Android visual differences via Platform APIs and file extensions.",
+    "resources": [
+      {
+        "title": "Platform-Specific Code - React Native",
+        "url": "https://reactnative.dev/docs/platform-specific-code",
+        "kind": "docs"
+      },
+      {
+        "title": "Nativewind Documentation",
+        "url": "https://www.nativewind.dev/docs",
+        "kind": "docs"
+      }
+    ]
+  },
+  "nativewind-tailwind-for-react-native": {
+    "description": "NativeWind brings Tailwind CSS utility classes to React Native by compiling className rules into native StyleSheet objects at build time and supporting dark mode, responsive breakpoints, and CSS variables.",
+    "resources": [
+      {
+        "title": "Nativewind Overview",
+        "url": "https://www.nativewind.dev/docs",
+        "kind": "docs"
+      },
+      {
+        "title": "Nativewind Installation Guide",
+        "url": "https://www.nativewind.dev/docs/getting-started/installation/frameworkless",
+        "kind": "docs"
+      }
+    ]
+  },
+  "restyle-shopify-typed-ui-library": {
+    "description": "Shopify's Restyle is a TypeScript-enforced theming system for React Native that maps design tokens\u2014colors, spacing, breakpoints, and text variants\u2014directly to type-checked component props.",
+    "resources": [
+      {
+        "title": "Restyle Fundamentals - Shopify",
+        "url": "https://shopify.github.io/restyle/fundamentals/",
+        "kind": "docs"
+      },
+      {
+        "title": "Shopify/restyle on GitHub",
+        "url": "https://github.com/shopify/restyle",
+        "kind": "official"
+      }
+    ]
+  },
+  "platform-specific-extensions-ios-js-android-js": {
+    "description": "Metro automatically resolves .ios.js, .android.js, and .native.js file extensions when you import a module without the suffix, letting you split complex platform-specific implementations cleanly.",
+    "resources": [
+      {
+        "title": "Platform-Specific Code - React Native",
+        "url": "https://reactnative.dev/docs/platform-specific-code",
+        "kind": "docs"
+      }
+    ]
+  },
+  "platform-select-platform-os-conditionals": {
+    "description": "Platform.OS, Platform.Version, and Platform.select let you branch small styling or behavioral differences inline for iOS, Android, native, or default targets without duplicating entire files.",
+    "resources": [
+      {
+        "title": "Platform-Specific Code - React Native",
+        "url": "https://reactnative.dev/docs/platform-specific-code",
+        "kind": "docs"
+      }
+    ]
+  },
+  "high-performance-lists": {
+    "description": "Rendering long mobile feeds smoothly requires virtualized or recycled list components, memoized row components, stable keys, and tuned batching parameters to avoid dropped frames and blank gaps.",
+    "resources": [
+      {
+        "title": "Using List Views - React Native",
+        "url": "https://reactnative.dev/docs/using-a-listview",
+        "kind": "docs"
+      },
+      {
+        "title": "Optimizing FlatList Configuration",
+        "url": "https://reactnative.dev/docs/optimizing-flatlist-configuration",
+        "kind": "docs"
+      }
+    ]
+  },
+  "built-in-scroll-containers": {
+    "description": "React Native provides ScrollView for short static content and virtualized containers\u2014FlatList and SectionList\u2014that mount only items near the visible viewport to keep memory usage bounded.",
+    "resources": [
+      {
+        "title": "Using List Views - React Native",
+        "url": "https://reactnative.dev/docs/using-a-listview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "flatlist-virtualization-windowing": {
+    "description": "FlatList renders homogeneous scrollable datasets using windowing, mounting only visible items and a configurable offscreen buffer while supporting headers, footers, multi-column grids, and pull-to-refresh.",
+    "resources": [
+      {
+        "title": "FlatList Reference - React Native",
+        "url": "https://reactnative.dev/docs/flatlist",
+        "kind": "docs"
+      }
+    ]
+  },
+  "sectionlist-grouped-sections-headers": {
+    "description": "SectionList extends list virtualization to grouped datasets with sticky section headers, section footers, and separators, making it ideal for contacts directories, grouped feeds, and settings screens.",
+    "resources": [
+      {
+        "title": "SectionList Reference - React Native",
+        "url": "https://reactnative.dev/docs/sectionlist",
+        "kind": "docs"
+      }
+    ]
+  },
+  "scrollview-small-scrolling-containers": {
+    "description": "ScrollView renders all of its child views immediately inside a native scrolling container, making it suitable for short forms or detail pages but unsuitable for large lists where virtualization is needed.",
+    "resources": [
+      {
+        "title": "Core Components and Native Components",
+        "url": "https://reactnative.dev/docs/intro-react-native-components",
+        "kind": "docs"
+      },
+      {
+        "title": "Using List Views - React Native",
+        "url": "https://reactnative.dev/docs/using-a-listview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "optimized-list-solutions": {
+    "description": "When large feeds still stutter or flash blank areas, recycling-based list engines like FlashList, fixed-height layout hints, pull-to-refresh controls, and pagination triggers keep scrolling fluid at 60+ fps.",
+    "resources": [
+      {
+        "title": "Optimizing FlatList Configuration",
+        "url": "https://reactnative.dev/docs/optimizing-flatlist-configuration",
+        "kind": "docs"
+      },
+      {
+        "title": "FlashList Documentation",
+        "url": "https://shopify.github.io/flash-list/docs/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "flashlist-by-shopify-recycled-cell-rendering": {
+    "description": "Shopify's FlashList is a drop-in FlatList replacement that recycles offscreen cell views instead of destroying and recreating them, drastically cutting blank frames and JS thread overhead on low-end Android devices.",
+    "resources": [
+      {
+        "title": "FlashList Documentation - Shopify",
+        "url": "https://shopify.github.io/flash-list/docs/",
+        "kind": "docs"
+      },
+      {
+        "title": "Expo FlashList Guide",
+        "url": "https://docs.expo.dev/versions/latest/sdk/flash-list/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "list-optimization-getitemlayout-maxtorenderperbatch": {
+    "description": "Supplying getItemLayout skips dynamic row measurement for fixed-height items, while tuning maxToRenderPerBatch, windowSize, initialNumToRender, and React.memo balances scroll fill rate against JS thread responsiveness.",
+    "resources": [
+      {
+        "title": "Optimizing FlatList Configuration",
+        "url": "https://reactnative.dev/docs/optimizing-flatlist-configuration",
+        "kind": "docs"
+      }
+    ]
+  },
+  "pull-to-refresh-refreshcontrol": {
+    "description": "RefreshControl attaches native pull-to-refresh behavior to ScrollView, FlatList, or SectionList using a controlled refreshing boolean and onRefresh callback to reload data when the user swipes down at the top.",
+    "resources": [
+      {
+        "title": "RefreshControl Reference - React Native",
+        "url": "https://reactnative.dev/docs/refreshcontrol",
+        "kind": "docs"
+      }
+    ]
+  },
+  "end-reached-pagination-triggers": {
+    "description": "FlatList and SectionList expose onEndReached and onEndReachedThreshold to trigger infinite-scroll pagination as the user nears the bottom, paired with a ListFooterComponent loading indicator and deduplication guards.",
+    "resources": [
+      {
+        "title": "FlatList Reference - React Native",
+        "url": "https://reactnative.dev/docs/flatlist",
+        "kind": "docs"
+      }
+    ]
+  },
+  "react-navigation": {
+    "description": "React Navigation is the standard JavaScript and native-backed routing library for React Native, providing composable stack, tab, and drawer navigators with full gesture and header support.",
+    "resources": [
+      {
+        "title": "Navigating Between Screens - React Native",
+        "url": "https://reactnative.dev/docs/navigation",
+        "kind": "docs"
+      },
+      {
+        "title": "Nesting Navigators - React Navigation",
+        "url": "https://reactnavigation.org/docs/nesting-navigators",
+        "kind": "docs"
+      }
+    ]
+  },
+  "navigation-paradigms": {
+    "description": "Mobile apps combine stack, bottom-tab, and drawer navigators to model hierarchical drill-down flows, top-level app sections, and slide-out utility menus while preserving independent navigation histories.",
+    "resources": [
+      {
+        "title": "Nesting Navigators - React Navigation",
+        "url": "https://reactnavigation.org/docs/nesting-navigators",
+        "kind": "docs"
+      }
+    ]
+  },
+  "native-stack-navigator-react-navigation-native-stack": {
+    "description": "@react-navigation/native-stack wraps native UINavigationController on iOS and Android Fragments via react-native-screens, delivering platform-authentic transitions, swipe-back gestures, and native performance.",
+    "resources": [
+      {
+        "title": "Navigating Between Screens - React Native",
+        "url": "https://reactnative.dev/docs/navigation",
+        "kind": "docs"
+      }
+    ]
+  },
+  "bottom-tabs-navigator": {
+    "description": "The Bottom Tabs Navigator renders a persistent tab bar at the bottom of the screen for switching between primary app destinations, supporting badges, custom icons, backBehavior, and detaching inactive screens.",
+    "resources": [
+      {
+        "title": "Bottom Tabs Navigator - React Navigation",
+        "url": "https://reactnavigation.org/docs/bottom-tab-navigator/",
+        "kind": "docs"
+      },
+      {
+        "title": "Native Bottom Tabs Navigator",
+        "url": "https://reactnavigation.org/docs/native-bottom-tab-navigator/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "drawer-navigator": {
+    "description": "The Drawer Navigator presents a swipeable side menu over or alongside the active screen, supporting custom DrawerContentScrollView layouts, permanent tablet sidebars, and gesture configuration.",
+    "resources": [
+      {
+        "title": "Drawer Navigator - React Navigation",
+        "url": "https://reactnavigation.org/docs/drawer-navigator/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "navigator-control-lifecycle": {
+    "description": "Unlike web routes that unmount on every navigation, mobile navigators keep previous screens mounted in the stack, requiring focus-aware lifecycle hooks, typed route params, header options, and back-button handling.",
+    "resources": [
+      {
+        "title": "Navigation Lifecycle - React Navigation",
+        "url": "https://reactnavigation.org/docs/navigation-lifecycle/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "navigation-lifecycle-focus-blur-beforeremove": {
+    "description": "React Navigation emits focus, blur, and beforeRemove events\u2014paired with useFocusEffect and useIsFocused\u2014so screens can refresh data when revisited, pause listeners on blur, or warn before discarding unsaved edits.",
+    "resources": [
+      {
+        "title": "Navigation Lifecycle - React Navigation",
+        "url": "https://reactnavigation.org/docs/navigation-lifecycle/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "passing-type-safe-route-params": {
+    "description": "Defining a ParamList or StaticScreenProps type in TypeScript enforces valid screen names and required parameter shapes across navigate, push, setParams, and nested navigator calls.",
+    "resources": [
+      {
+        "title": "Type Checking with TypeScript - React Navigation",
+        "url": "https://reactnavigation.org/docs/typescript/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "header-customization-transitions": {
+    "description": "Screen options and navigator screenOptions control header titles, custom title components, tint colors, right/left action buttons, and dynamic updates via navigation.setOptions.",
+    "resources": [
+      {
+        "title": "Configuring the Header Bar - React Navigation",
+        "url": "https://reactnavigation.org/docs/headers/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "custom-back-handler-android-hardware-back": {
+    "description": "React Native's BackHandler API subscribes to Android hardwareBackPress events in reverse registration order, letting you intercept back presses to close custom sheets, confirm exits, or coordinate with navigators.",
+    "resources": [
+      {
+        "title": "BackHandler Reference - React Native",
+        "url": "https://reactnative.dev/docs/backhandler",
+        "kind": "docs"
+      }
+    ]
+  },
+  "file-based-routing-deep-linking": {
+    "description": "Modern Expo apps unify navigation and deep linking through file-based routing, giving every screen a URL that works identically across iOS, Android, and web from external links and notifications.",
+    "resources": [
+      {
+        "title": "Introduction to Expo Router",
+        "url": "https://docs.expo.dev/router/introduction/",
+        "kind": "docs"
+      },
+      {
+        "title": "Linking Reference - React Native",
+        "url": "https://reactnative.dev/docs/linking",
+        "kind": "docs"
+      }
+    ]
+  },
+  "file-based-routing": {
+    "description": "File-based routing maps files inside an app directory directly to screens and layouts, eliminating manual route registries while automatically enabling typed routes and URL-addressable screens.",
+    "resources": [
+      {
+        "title": "Core Concepts of Expo Router",
+        "url": "https://docs.expo.dev/router/basics/core-concepts/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "expo-router-file-based-routes-tabs": {
+    "description": "Expo Router builds on React Navigation to turn files in the app directory into native stack and tab routes, complete with route groups, typed links, async route bundling, and universal deep linking.",
+    "resources": [
+      {
+        "title": "Introduction to Expo Router",
+        "url": "https://docs.expo.dev/router/introduction/",
+        "kind": "docs"
+      },
+      {
+        "title": "Core Concepts of Expo Router",
+        "url": "https://docs.expo.dev/router/basics/core-concepts/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "nested-layouts-stack-slots": {
+    "description": "Special _layout.tsx files wrap child routes in shared Stack, Tabs, Drawer, or bare Slot containers, letting you compose nested navigation hierarchies, shared headers, and auth-gated route groups.",
+    "resources": [
+      {
+        "title": "Core Concepts of Expo Router",
+        "url": "https://docs.expo.dev/router/basics/core-concepts/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "modal-presentation-intercepting-routes": {
+    "description": "Stack screens configured with modal presentation options overlay the current navigation stack with native sheet animations, allowing flows like login prompts or quick-create dialogs to dismiss cleanly back to the underlying route.",
+    "resources": [
+      {
+        "title": "Nesting Navigators and Modal Groups",
+        "url": "https://reactnavigation.org/docs/nesting-navigators",
+        "kind": "docs"
+      },
+      {
+        "title": "Introduction to Expo Router",
+        "url": "https://docs.expo.dev/router/introduction/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "universal-deep-links": {
+    "description": "Deep linking connects external URLs\u2014from emails, websites, QR codes, or push notifications\u2014directly to specific screens inside your mobile app using custom URL schemes or verified HTTPS domains.",
+    "resources": [
+      {
+        "title": "Linking Reference - React Native",
+        "url": "https://reactnative.dev/docs/linking",
+        "kind": "docs"
+      },
+      {
+        "title": "Expo Linking Guide",
+        "url": "https://docs.expo.dev/guides/linking/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "deep-linking-schemes-custom-scheme": {
+    "description": "Custom URL schemes (such as myapp://profile/42) register a private protocol in iOS Info.plist and Android intent filters so external apps and local development builds can launch directly into a route.",
+    "resources": [
+      {
+        "title": "Linking Reference - React Native",
+        "url": "https://reactnative.dev/docs/linking",
+        "kind": "docs"
+      }
+    ]
+  },
+  "universal-links-ios-app-links-android": {
+    "description": "iOS Universal Links and Android App Links verify domain ownership via apple-app-site-association and assetlinks.json files so standard https:// URLs open your native app directly or fall back to the web.",
+    "resources": [
+      {
+        "title": "Linking Reference - React Native",
+        "url": "https://reactnative.dev/docs/linking",
+        "kind": "docs"
+      },
+      {
+        "title": "Expo Linking Guide",
+        "url": "https://docs.expo.dev/guides/linking/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "linking-api-url-parsing": {
+    "description": "React Native's Linking API handles outgoing URLs with openURL and canOpenURL, opens system settings, and captures incoming cold-start or foreground URLs via getInitialURL and URL event listeners.",
+    "resources": [
+      {
+        "title": "Linking Reference - React Native",
+        "url": "https://reactnative.dev/docs/linking",
+        "kind": "docs"
+      }
+    ]
+  },
+  "push-notification-deep-link-routing": {
+    "description": "Attaching a route URL or payload to push notifications and listening for notification response events lets your app navigate users straight to the relevant message, order, or detail screen on tap.",
+    "resources": [
+      {
+        "title": "Expo Notifications Navigation Guide",
+        "url": "https://docs.expo.dev/versions/latest/sdk/notifications/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "hardware-permissions": {
+    "description": "Accessing native device capabilities\u2014cameras, GPS, motion sensors, haptics, and biometrics\u2014requires pairing Expo or community native modules with explicit OS permission declarations and graceful user prompts.",
+    "resources": [
+      {
+        "title": "Expo Camera Documentation",
+        "url": "https://docs.expo.dev/versions/latest/sdk/camera/",
+        "kind": "docs"
+      },
+      {
+        "title": "Expo Location Documentation",
+        "url": "https://docs.expo.dev/versions/latest/sdk/location/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "device-hardware": {
+    "description": "Expo SDK modules and JSI-backed community packages expose cameras, geolocation, accelerometers, gyroscopes, and tactile haptic motors to JavaScript with cross-platform APIs.",
+    "resources": [
+      {
+        "title": "Expo Sensors Documentation",
+        "url": "https://docs.expo.dev/versions/latest/sdk/sensors/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "expo-camera-react-native-vision-camera": {
+    "description": "expo-camera provides a CameraView component for photo/video capture, flash, zoom, and barcode scanning, while react-native-vision-camera targets high-FPS frame processors and custom native camera pipelines.",
+    "resources": [
+      {
+        "title": "Expo Camera Documentation",
+        "url": "https://docs.expo.dev/versions/latest/sdk/camera/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "location-gps-expo-location": {
+    "description": "expo-location reads one-shot coordinates, streams foreground or background location updates, performs geocoding, and supports geofencing while managing iOS usage descriptions and Android foreground-service rules.",
+    "resources": [
+      {
+        "title": "Expo Location Documentation",
+        "url": "https://docs.expo.dev/versions/latest/sdk/location/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "sensors-accelerometer-gyroscope": {
+    "description": "expo-sensors provides event subscriptions for device hardware sensors including accelerometer, gyroscope, magnetometer, barometer, pedometer, and fused DeviceMotion data with configurable update intervals.",
+    "resources": [
+      {
+        "title": "Expo Sensors Documentation",
+        "url": "https://docs.expo.dev/versions/latest/sdk/sensors/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "haptics-feedback-expo-haptics": {
+    "description": "expo-haptics triggers native tactile feedback\u2014selection ticks, impact intensities, and success/warning/error notification patterns\u2014on iOS Taptic Engine and Android vibration APIs to reinforce gestures.",
+    "resources": [
+      {
+        "title": "Expo Haptics Documentation",
+        "url": "https://docs.expo.dev/versions/latest/sdk/haptics/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "permissions-security": {
+    "description": "Both iOS and Android enforce strict runtime privacy controls; apps must declare purpose strings and manifest permissions, handle denied or blocked states cleanly, and protect sensitive actions with biometrics.",
+    "resources": [
+      {
+        "title": "Expo LocalAuthentication Documentation",
+        "url": "https://docs.expo.dev/versions/latest/sdk/local-authentication/",
+        "kind": "docs"
+      },
+      {
+        "title": "Expo SecureStore Documentation",
+        "url": "https://docs.expo.dev/versions/latest/sdk/securestore/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "system-permissions-flow-ios-info-plist-android-manifest": {
+    "description": "Before requesting sensitive hardware access at runtime, you must declare iOS NS*UsageDescription keys in Info.plist and Android <uses-permission> entries in AndroidManifest.xml (or automate them via Expo config plugins).",
+    "resources": [
+      {
+        "title": "Expo Camera Permission Configuration",
+        "url": "https://docs.expo.dev/versions/latest/sdk/camera/",
+        "kind": "docs"
+      },
+      {
+        "title": "Expo Config Plugins Introduction",
+        "url": "https://docs.expo.dev/config-plugins/introduction/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "permission-state-handling-granted-denied-blocked": {
+    "description": "Robust permission flows inspect whether access is granted, undetermined, or permanently denied, explaining why the feature needs access before prompting and guiding blocked users to system settings via Linking.openSettings.",
+    "resources": [
+      {
+        "title": "Expo Location Permissions",
+        "url": "https://docs.expo.dev/versions/latest/sdk/location/",
+        "kind": "docs"
+      },
+      {
+        "title": "Linking.openSettings - React Native",
+        "url": "https://reactnative.dev/docs/linking",
+        "kind": "docs"
+      }
+    ]
+  },
+  "biometrics-expo-local-authentication-faceid": {
+    "description": "expo-local-authentication wraps iOS Face ID/Touch ID and Android BiometricPrompt, letting you check hardware support and enrolled security levels before authenticating sensitive actions with passcode fallback.",
+    "resources": [
+      {
+        "title": "Expo LocalAuthentication Documentation",
+        "url": "https://docs.expo.dev/versions/latest/sdk/local-authentication/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "storage-notifications": {
+    "description": "Production mobile apps persist state locally across sessions\u2014from encrypted auth tokens to offline relational databases\u2014and re-engage users via APNs, FCM, local notifications, and background tasks.",
+    "resources": [
+      {
+        "title": "Expo SecureStore Documentation",
+        "url": "https://docs.expo.dev/versions/latest/sdk/securestore/",
+        "kind": "docs"
+      },
+      {
+        "title": "Expo Notifications Documentation",
+        "url": "https://docs.expo.dev/versions/latest/sdk/notifications/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "offline-storage-persistence": {
+    "description": "Choosing the right mobile persistence layer depends on data shape and sensitivity: fast synchronous KV stores for preferences, encrypted keychain storage for secrets, and SQLite-backed databases for large relational datasets.",
+    "resources": [
+      {
+        "title": "react-native-mmkv on GitHub",
+        "url": "https://github.com/margelo/react-native-mmkv",
+        "kind": "official"
+      },
+      {
+        "title": "WatermelonDB Documentation",
+        "url": "https://watermelondb.dev/docs",
+        "kind": "docs"
+      }
+    ]
+  },
+  "react-native-mmkv-ultra-fast-synchronous-kv": {
+    "description": "react-native-mmkv binds Tencent's C++ MMKV library directly to JavaScript via JSI/Nitro Modules, delivering synchronous, optional-encryption key-value reads and writes roughly 30x faster than AsyncStorage.",
+    "resources": [
+      {
+        "title": "margelo/react-native-mmkv on GitHub",
+        "url": "https://github.com/margelo/react-native-mmkv",
+        "kind": "official"
+      }
+    ]
+  },
+  "asyncstorage-legacy-async-kv": {
+    "description": "AsyncStorage is the community-maintained asynchronous, unencrypted key-value store formerly bundled with React Native; it works for simple persisted preferences but is slower than synchronous JSI stores like MMKV.",
+    "resources": [
+      {
+        "title": "AsyncStorage Migration Note - React Native",
+        "url": "https://reactnative.dev/docs/asyncstorage",
+        "kind": "docs"
+      }
+    ]
+  },
+  "expo-secure-store-keychain-keystore-tokens": {
+    "description": "expo-secure-store encrypts small secrets such as OAuth refresh tokens and session keys using iOS Keychain Services and Android Keystore, with configurable unlock accessibility and biometric gating.",
+    "resources": [
+      {
+        "title": "Expo SecureStore Documentation",
+        "url": "https://docs.expo.dev/versions/latest/sdk/securestore/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "watermelondb-op-sqlite-offline-relational": {
+    "description": "WatermelonDB and JSI SQLite engines like OP-SQLite run relational queries on native threads with lazy loading and reactive observables, enabling offline-first apps to handle tens of thousands of records smoothly.",
+    "resources": [
+      {
+        "title": "WatermelonDB Documentation",
+        "url": "https://watermelondb.dev/docs",
+        "kind": "docs"
+      },
+      {
+        "title": "WatermelonDB Setup Guide",
+        "url": "https://watermelondb.dev/docs/Setup",
+        "kind": "docs"
+      }
+    ]
+  },
+  "push-background-notifications": {
+    "description": "Remote push and background execution coordinate platform push gateways (APNs and FCM), device registration tokens, foreground presentation handlers, and headless background tasks when the app is not active.",
+    "resources": [
+      {
+        "title": "Expo Notifications Documentation",
+        "url": "https://docs.expo.dev/versions/latest/sdk/notifications/",
+        "kind": "docs"
+      },
+      {
+        "title": "React Native Firebase Cloud Messaging",
+        "url": "https://rnfirebase.io/messaging/usage",
+        "kind": "docs"
+      }
+    ]
+  },
+  "expo-notifications-push-local": {
+    "description": "expo-notifications provides a unified API for scheduling local alerts, fetching Expo or native APNs/FCM push tokens, managing Android notification channels, and listening for foreground and tapped notifications.",
+    "resources": [
+      {
+        "title": "Expo Notifications Documentation",
+        "url": "https://docs.expo.dev/versions/latest/sdk/notifications/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "apple-push-notification-service-apns": {
+    "description": "Apple Push Notification service (APNs) is Apple's cloud gateway that delivers remote alerts, silent background updates, and badge changes to iOS devices using token-based (.p8) or certificate authentication.",
+    "resources": [
+      {
+        "title": "Notifications Overview - Apple Developer",
+        "url": "https://developer.apple.com/notifications/",
+        "kind": "official"
+      }
+    ]
+  },
+  "firebase-cloud-messaging-fcm": {
+    "description": "Firebase Cloud Messaging (FCM) is Google's free cross-platform messaging service that routes remote notifications and data payloads to Android devices (and iOS via APNs) with Android 13+ runtime permission support.",
+    "resources": [
+      {
+        "title": "Get Started with Firebase Cloud Messaging",
+        "url": "https://firebase.google.com/docs/cloud-messaging/get-started",
+        "kind": "docs"
+      },
+      {
+        "title": "FCM on Android Setup",
+        "url": "https://firebase.google.com/docs/cloud-messaging/android/get-started",
+        "kind": "docs"
+      }
+    ]
+  },
+  "background-tasks-headless-js": {
+    "description": "Headless JS on Android (and Expo TaskManager for cross-platform background work) runs JavaScript tasks without a UI when triggered by OS events, network changes, or silent push notifications.",
+    "resources": [
+      {
+        "title": "Headless JS - React Native",
+        "url": "https://reactnative.dev/docs/headless-js-android",
+        "kind": "docs"
+      }
+    ]
+  },
+  "debugging-tooling": {
+    "description": "Effective React Native debugging combines React Native DevTools for JavaScript, React trees, and network traffic with native Xcode/Android Studio debuggers and Fast Refresh for rapid iteration.",
+    "resources": [
+      {
+        "title": "React Native DevTools Documentation",
+        "url": "https://reactnative.dev/docs/react-native-devtools",
+        "kind": "docs"
+      },
+      {
+        "title": "Fast Refresh - React Native",
+        "url": "https://reactnative.dev/docs/fast-refresh",
+        "kind": "docs"
+      }
+    ]
+  },
+  "inspectors-tooling": {
+    "description": "Inspectors let you set breakpoints in Hermes, inspect React component props and hooks, monitor API traffic, and trace application state changes in real time while running on a simulator or physical device.",
+    "resources": [
+      {
+        "title": "React Native DevTools",
+        "url": "https://reactnative.dev/docs/react-native-devtools",
+        "kind": "docs"
+      }
+    ]
+  },
+  "react-native-devtools-hermes-debugger": {
+    "description": "React Native DevTools is the official Chrome DevTools-based debugger for Hermes, integrating Console, Sources breakpoints, Network inspection, Performance timelines, and React Components/Profiler panels.",
+    "resources": [
+      {
+        "title": "React Native DevTools Documentation",
+        "url": "https://reactnative.dev/docs/react-native-devtools",
+        "kind": "docs"
+      }
+    ]
+  },
+  "reactotron-state-network-inspection": {
+    "description": "Reactotron is an open-source desktop companion app by Infinite Red that logs API requests, AsyncStorage/MMKV changes, custom benchmarks, and Redux or Zustand state timelines for React Native projects.",
+    "resources": [
+      {
+        "title": "Reactotron React Native Quick Start",
+        "url": "https://github.com/infinitered/reactotron/blob/master/docs/quick-start/react-native.md",
+        "kind": "docs"
+      }
+    ]
+  },
+  "flipper-native-debugging-suite": {
+    "description": "Flipper was Meta's extensible desktop debugger for inspecting native layouts, logs, and databases, now largely superseded by React Native DevTools for JS/React and Xcode or Android Studio for native layers.",
+    "resources": [
+      {
+        "title": "React Native DevTools Documentation",
+        "url": "https://reactnative.dev/docs/react-native-devtools",
+        "kind": "docs"
+      }
+    ]
+  },
+  "development-velocity": {
+    "description": "Keeping the mobile inner loop fast relies on Fast Refresh preserving component state across edits, integrated network inspectors, and dedicated state-store dev tools to pinpoint bugs in seconds.",
+    "resources": [
+      {
+        "title": "Fast Refresh - React Native",
+        "url": "https://reactnative.dev/docs/fast-refresh",
+        "kind": "docs"
+      },
+      {
+        "title": "React Native DevTools",
+        "url": "https://reactnative.dev/docs/react-native-devtools",
+        "kind": "docs"
+      }
+    ]
+  },
+  "fast-refresh-hot-reloading-internals": {
+    "description": "Fast Refresh updates edited React component modules in place while preserving local hook state, re-running dependents for non-component exports, and recovering automatically once syntax or runtime errors are fixed.",
+    "resources": [
+      {
+        "title": "Fast Refresh - React Native",
+        "url": "https://reactnative.dev/docs/fast-refresh",
+        "kind": "docs"
+      }
+    ]
+  },
+  "network-traffic-inspection": {
+    "description": "React Native DevTools' Network panel captures fetch, XMLHttpRequest, WebSocket, and Image requests directly from the device, letting you inspect headers, payloads, timing, and failures without proxy setup.",
+    "resources": [
+      {
+        "title": "React Native DevTools Network Panel",
+        "url": "https://reactnative.dev/docs/react-native-devtools",
+        "kind": "docs"
+      },
+      {
+        "title": "React Native Networking Guide",
+        "url": "https://reactnative.dev/docs/network",
+        "kind": "docs"
+      }
+    ]
+  },
+  "redux-zustand-state-debugging": {
+    "description": "Inspecting global client state stores like Zustand and Redux through middleware, devtools extensions, or Reactotron lets you trace action histories, verify selector subscriptions, and prevent redundant screen re-renders.",
+    "resources": [
+      {
+        "title": "Zustand Documentation",
+        "url": "https://zustand.docs.pmnd.rs/",
+        "kind": "docs"
+      },
+      {
+        "title": "Reactotron React Native Quick Start",
+        "url": "https://github.com/infinitered/reactotron/blob/master/docs/quick-start/react-native.md",
+        "kind": "docs"
+      }
+    ]
+  },
+  "profiling-fluid-animations": {
+    "description": "Delivering 60\u2013120 fps mobile experiences requires moving gestures and animations off the JS thread, caching decoded images, and profiling frame drops and memory leaks on real release builds.",
+    "resources": [
+      {
+        "title": "Performance Overview - React Native",
+        "url": "https://reactnative.dev/docs/performance",
+        "kind": "docs"
+      },
+      {
+        "title": "Animations Guide - React Native",
+        "url": "https://reactnative.dev/docs/animations",
+        "kind": "docs"
+      }
+    ]
+  },
+  "declarative-gestures-animations": {
+    "description": "Modern React Native motion pairs declarative animation APIs with native gesture recognizers so touch tracking, springs, and layout transitions stay smooth even when JavaScript is busy.",
+    "resources": [
+      {
+        "title": "Handling Gestures with Reanimated",
+        "url": "https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/handling-gestures/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "react-native-reanimated-ui-thread-animations": {
+    "description": "React Native Reanimated runs workletized animation callbacks and shared values directly on the native UI thread, enabling interruptible 60\u2013120 fps springs, timing curves, and gesture-driven transitions.",
+    "resources": [
+      {
+        "title": "Handling Gestures | React Native Reanimated",
+        "url": "https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/handling-gestures/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "react-native-gesture-handler-native-touch-events": {
+    "description": "react-native-gesture-handler exposes platform-native touch recognizers (Tap, Pan, Pinch, Fling, LongPress) on the UI thread and integrates tightly with Reanimated to process continuous gestures without JS round-trips.",
+    "resources": [
+      {
+        "title": "React Native Gesture Handler Documentation",
+        "url": "https://docs.swmansion.com/react-native-gesture-handler/",
+        "kind": "docs"
+      },
+      {
+        "title": "Integration with Reanimated",
+        "url": "https://docs.swmansion.com/react-native-gesture-handler/docs/fundamentals/reanimated-interactions/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "layoutanimation-animated-api": {
+    "description": "React Native's built-in Animated API drives granular interpolations and native-driver transforms, whereas LayoutAnimation animates global create, update, and delete layout changes with minimal code.",
+    "resources": [
+      {
+        "title": "Animations Guide - React Native",
+        "url": "https://reactnative.dev/docs/animations",
+        "kind": "docs"
+      },
+      {
+        "title": "LayoutAnimation Reference",
+        "url": "https://reactnative.dev/docs/layoutanimation",
+        "kind": "docs"
+      }
+    ]
+  },
+  "frame-rate-profiling": {
+    "description": "Diagnosing jank requires measuring both JS and UI thread frame rates on release builds, identifying long tasks or leaks with native profilers, and deferring non-urgent work until animations settle.",
+    "resources": [
+      {
+        "title": "Performance Overview - React Native",
+        "url": "https://reactnative.dev/docs/performance",
+        "kind": "docs"
+      },
+      {
+        "title": "Profiling Guide - React Native",
+        "url": "https://reactnative.dev/docs/profiling",
+        "kind": "docs"
+      }
+    ]
+  },
+  "memory-leak-profiling-instruments-android-studio": {
+    "description": "Xcode Instruments (Allocations and Leaks) and Android Studio's Memory Profiler help you capture heap dumps, spot retained native bitmaps or unsubscribed listeners, and prevent OS out-of-memory kills.",
+    "resources": [
+      {
+        "title": "Profiling Guide - React Native",
+        "url": "https://reactnative.dev/docs/profiling",
+        "kind": "docs"
+      },
+      {
+        "title": "Performance Overview - React Native",
+        "url": "https://reactnative.dev/docs/performance",
+        "kind": "docs"
+      }
+    ]
+  },
+  "systrace-hermes-sampling-profiler": {
+    "description": "Android System Trace (Systrace) visualizes native UI and JS thread scheduling together, while the Hermes sampling profiler records JavaScript flamegraphs that load directly into Chrome/React Native DevTools.",
+    "resources": [
+      {
+        "title": "Profiling Guide - React Native",
+        "url": "https://reactnative.dev/docs/profiling",
+        "kind": "docs"
+      }
+    ]
+  },
+  "image-caching-expo-image-fastimage": {
+    "description": "expo-image (backed by SDWebImage on iOS and Glide on Android) and FastImage add disk/memory caching, BlurHash placeholders, and smooth transitions to prevent flickering and memory spikes in image-heavy lists.",
+    "resources": [
+      {
+        "title": "Expo Image Documentation",
+        "url": "https://docs.expo.dev/versions/latest/sdk/image/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "interactionmanager-requestanimationframe": {
+    "description": "requestAnimationFrame schedules frame-aligned visual callbacks before the next repaint, while InteractionManager defers expensive JavaScript work until active screen transitions and touch gestures finish.",
+    "resources": [
+      {
+        "title": "Performance Overview - React Native",
+        "url": "https://reactnative.dev/docs/performance",
+        "kind": "docs"
+      },
+      {
+        "title": "Animations and requestAnimationFrame",
+        "url": "https://reactnative.dev/docs/animations",
+        "kind": "docs"
+      }
+    ]
+  },
+  "build-configurations-ci-cd": {
+    "description": "Shipping reliable iOS and Android binaries depends on reproducible build pipelines, properly signed native configurations, environment-specific variants, and automated CI/CD workflows.",
+    "resources": [
+      {
+        "title": "Expo Build (EAS Build) Introduction",
+        "url": "https://docs.expo.dev/build/introduction/",
+        "kind": "docs"
+      },
+      {
+        "title": "Configure Your Android Build",
+        "url": "https://developer.android.com/build",
+        "kind": "docs"
+      }
+    ]
+  },
+  "build-automation": {
+    "description": "Automating native compilation, code signing, test suites, and store uploads eliminates manual machine-specific release errors and lets teams ship preview and production builds on every merge.",
+    "resources": [
+      {
+        "title": "Expo Build Introduction",
+        "url": "https://docs.expo.dev/build/introduction/",
+        "kind": "docs"
+      },
+      {
+        "title": "Fastlane for React Native",
+        "url": "https://docs.fastlane.tools/getting-started/cross-platform/react-native/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "eas-build-expo-application-services": {
+    "description": "EAS Build compiles signed iOS and Android binaries in managed cloud environments using eas.json profiles, supporting both Expo and bare React Native projects with automatic credential management and caching.",
+    "resources": [
+      {
+        "title": "Expo Build (EAS Build) Documentation",
+        "url": "https://docs.expo.dev/build/introduction/",
+        "kind": "docs"
+      },
+      {
+        "title": "Introduction to Development Builds",
+        "url": "https://docs.expo.dev/develop/development-builds/introduction/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "fastlane-automated-screenshot-release-pipelines": {
+    "description": "Fastlane automates iOS and Android release chores\u2014code signing via Match, building signed archives, capturing localized store screenshots, and uploading binaries and metadata to App Store Connect and Google Play.",
+    "resources": [
+      {
+        "title": "Fastlane for React Native Docs",
+        "url": "https://docs.fastlane.tools/getting-started/cross-platform/react-native/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "github-actions-for-mobile-ci-cd": {
+    "description": "GitHub Actions runs lint, TypeScript, Jest, and native build workflows on Linux and macOS runners\u2014or triggers EAS Build and Fastlane lanes on pull requests and release tags with encrypted signing secrets.",
+    "resources": [
+      {
+        "title": "GitHub Actions Overview",
+        "url": "https://github.com/features/actions",
+        "kind": "official"
+      }
+    ]
+  },
+  "native-project-configuration": {
+    "description": "Managing native iOS and Android project files\u2014schemes, provisioning profiles, Gradle flavors, keystores, CocoaPods, or Expo Config Plugins\u2014controls app identities, signing, and third-party SDK integration.",
+    "resources": [
+      {
+        "title": "Expo Config Plugins Introduction",
+        "url": "https://docs.expo.dev/config-plugins/introduction/",
+        "kind": "docs"
+      },
+      {
+        "title": "Configure Your Android Build",
+        "url": "https://developer.android.com/build",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ios-xcode-schemes-provisioning-profiles": {
+    "description": "Xcode schemes select build configurations (Debug, Staging, Release) and environment flags, while Apple distribution certificates and provisioning profiles authorize which devices and App Store targets can run signed binaries.",
+    "resources": [
+      {
+        "title": "Expo Build Credentials and Signing",
+        "url": "https://docs.expo.dev/build/introduction/",
+        "kind": "docs"
+      },
+      {
+        "title": "TestFlight and App Distribution - Apple",
+        "url": "https://developer.apple.com/testflight/",
+        "kind": "official"
+      }
+    ]
+  },
+  "android-gradle-flavors-keystore-signing": {
+    "description": "Android Gradle product flavors and build types combine into build variants (such as stagingDebug or prodRelease), while a private upload keystore signs release AABs and APKs for Google Play distribution.",
+    "resources": [
+      {
+        "title": "Configure Build Variants - Android Studio",
+        "url": "https://developer.android.com/build/build-variants",
+        "kind": "docs"
+      },
+      {
+        "title": "Build Your App for Release - Android",
+        "url": "https://developer.android.com/build/build-for-release",
+        "kind": "docs"
+      }
+    ]
+  },
+  "expo-config-plugins-app-json-app-config-js": {
+    "description": "Expo Config Plugins programmatically modify generated ios and android native files (Info.plist, AndroidManifest.xml, Podfile, Gradle) during expo prebuild so native customizations stay reproducible in app.config.js.",
+    "resources": [
+      {
+        "title": "Introduction to Config Plugins - Expo",
+        "url": "https://docs.expo.dev/config-plugins/introduction/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "native-pods-cocoapods-management": {
+    "description": "CocoaPods resolves, fetches, and links native Objective-C and Swift dependencies defined in ios/Podfile into an Xcode workspace, with Podfile.lock pinning exact native library versions across developers and CI.",
+    "resources": [
+      {
+        "title": "CocoaPods Getting Started Guide",
+        "url": "https://guides.cocoapods.org/using/getting-started.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "app-store-distribution-updates": {
+    "description": "Distributing a React Native app spans beta testing tracks, store review compliance, over-the-air JavaScript updates, production crash monitoring, and binary size optimization.",
+    "resources": [
+      {
+        "title": "App Store Review Guidelines - Apple",
+        "url": "https://developer.apple.com/app-store/review/guidelines/",
+        "kind": "official"
+      },
+      {
+        "title": "Expo Update (EAS Update) Introduction",
+        "url": "https://docs.expo.dev/eas-update/introduction/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "store-publishing": {
+    "description": "Releasing to Apple's App Store and Google Play involves staged beta testing, accurate privacy disclosures, store listing assets, demo credentials for reviewers, and adherence to each store's policies.",
+    "resources": [
+      {
+        "title": "TestFlight Beta Testing - Apple",
+        "url": "https://developer.apple.com/testflight/",
+        "kind": "official"
+      },
+      {
+        "title": "Build Your App for Release - Android",
+        "url": "https://developer.android.com/build/build-for-release",
+        "kind": "docs"
+      }
+    ]
+  },
+  "apple-app-store-testflight-distribution": {
+    "description": "TestFlight distributes iOS beta builds uploaded to App Store Connect to internal teams and up to 10,000 external testers without manual UDID management, streamlining feedback before full App Store submission.",
+    "resources": [
+      {
+        "title": "TestFlight - Apple Developer",
+        "url": "https://developer.apple.com/testflight/",
+        "kind": "official"
+      }
+    ]
+  },
+  "google-play-console-internal-testing-tracks": {
+    "description": "Google Play Console organizes Android App Bundle (AAB) rollouts across internal, closed, open testing, and staged production tracks so you can validate crashes and metrics before reaching 100% of users.",
+    "resources": [
+      {
+        "title": "Build Your App for Release - Android",
+        "url": "https://developer.android.com/build/build-for-release",
+        "kind": "docs"
+      }
+    ]
+  },
+  "store-review-guidelines-metadata": {
+    "description": "Avoiding store rejections requires complete metadata, live privacy policy links, working reviewer test accounts, clear permission rationales, and compliance with monetization, UGC safety, and public-API rules.",
+    "resources": [
+      {
+        "title": "App Store Review Guidelines - Apple",
+        "url": "https://developer.apple.com/app-store/review/guidelines/",
+        "kind": "official"
+      }
+    ]
+  },
+  "post-launch-maintenance": {
+    "description": "After launch, teams ship rapid JavaScript bug fixes over the air, monitor native and JS crashes with symbolicated stack traces, and keep download sizes lean across architectures.",
+    "resources": [
+      {
+        "title": "Sentry for React Native Features",
+        "url": "https://docs.sentry.io/platforms/react-native/features/",
+        "kind": "docs"
+      },
+      {
+        "title": "Expo Update (EAS Update) Introduction",
+        "url": "https://docs.expo.dev/eas-update/introduction/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "eas-update-over-the-air-ota-updates": {
+    "description": "EAS Update publishes JavaScript bundle and asset patches directly to compatible native binaries via channels and runtimeVersion checks, letting you fix bugs quickly without waiting for a full store review.",
+    "resources": [
+      {
+        "title": "Expo Update (EAS Update) Introduction",
+        "url": "https://docs.expo.dev/eas-update/introduction/",
+        "kind": "docs"
+      },
+      {
+        "title": "Using Expo Update with Expo Build",
+        "url": "https://docs.expo.dev/build/updates/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "microsoft-codepush-ota-alternative": {
+    "description": "React Native CodePush is an open-source OTA update SDK originally built by Microsoft that lets bare React Native apps download updated JS bundles and roll back failed releases from self-hosted or third-party servers.",
+    "resources": [
+      {
+        "title": "microsoft/react-native-code-push Setup Docs",
+        "url": "https://github.com/microsoft/react-native-code-push/blob/master/docs/setup-android.md",
+        "kind": "docs"
+      }
+    ]
+  },
+  "sentry-bugsnag-crash-reporting": {
+    "description": "Crash reporting SDKs like Sentry capture both JavaScript exceptions and native iOS/Android crashes, ANRs, and app hangs, uploading source maps and dSYM/ProGuard symbols for readable stack traces and release health.",
+    "resources": [
+      {
+        "title": "Sentry for React Native Features",
+        "url": "https://docs.sentry.io/platforms/react-native/features/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "app-size-reduction-hermes-bytecode-splitting": {
+    "description": "Shrinking mobile install size combines Hermes AOT bytecode compilation, Android App Bundle ABI splits and R8/ProGuard shrinking, optimizing bundled images/fonts, and auditing heavy JS dependencies.",
+    "resources": [
+      {
+        "title": "Using Hermes - React Native",
+        "url": "https://reactnative.dev/docs/hermes",
+        "kind": "docs"
+      },
+      {
+        "title": "Configure Your Android Build (Code Shrinking)",
+        "url": "https://developer.android.com/build",
+        "kind": "docs"
+      }
+    ]
+  }
+}

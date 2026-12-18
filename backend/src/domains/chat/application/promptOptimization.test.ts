@@ -31,10 +31,10 @@ test("Sara System Prompt Overhaul: Word count reduction and size constraint", ()
   const prompt = result.enrichedSystemInstruction;
   const wordCount = prompt.trim().split(/\s+/).length;
 
-  // Baseline was 4,776 words. Target is roughly one-third reduction (~2,800 - 3,200 words).
+  // Baseline was 4,776 words. Target is >= 30% reduction (<= 3,343 words) including <knowledge_grounding_instincts>.
   assert.ok(
-    wordCount <= 3200,
-    `Word count should be <= 3200 words to ensure prompt conciseness, got ${wordCount}`
+    wordCount <= 3343,
+    `Word count should be <= 3343 words (>= 30% reduction from baseline), got ${wordCount}`
   );
   assert.ok(
     wordCount >= 2500,

@@ -1,0 +1,46 @@
+{
+  "roadmapId": "ios",
+  "roadmapTitle": "iOS",
+  "nodes": [
+    {
+      "id": "http-https",
+      "title": "HTTP / HTTPs",
+      "section": "Networking"
+    },
+    {
+      "id": "rest",
+      "title": "REST",
+      "section": "Networking"
+    },
+    {
+      "id": "graphql",
+      "title": "GraphQL",
+      "section": "Networking"
+    },
+    {
+      "id": "package-managers",
+      "title": "Package Managers",
+      "section": "Dependency Manager"
+    },
+    {
+      "id": "code-quality-tools",
+      "title": "Code Quality Tools",
+      "section": "Code Quality, Debugging & Testing"
+    },
+    {
+      "id": "automated-testing",
+      "title": "Automated Testing",
+      "section": "Testing"
+    },
+    {
+      "id": "azure-devops",
+      "title": "Azure DevOps",
+      "section": "CI / CD"
+    },
+    {
+      "id": "latest-ios-sdk",
+      "title": "Latest iOS SDK",
+      "section": "Continuous Learning"
+    }
+  ]
+}

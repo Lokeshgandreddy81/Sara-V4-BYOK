@@ -1,0 +1,1467 @@
+{
+  "cluster-topology-node-roles": {
+    "description": "An Elasticsearch cluster distributes indexing, search, and coordination across specialized nodes that join together under a shared cluster name. Assigning dedicated roles separates cluster metadata management from heavy storage and query execution so workloads scale cleanly and survive individual node failures.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Elasticsearch Node Roles — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/distributed-architecture/clusters-nodes-shards/node-roles"
+      }
+    ]
+  },
+  "node-roles-responsibilities": {
+    "description": "Each node in an Elasticsearch cluster declares its roles in elasticsearch.yml, determining whether it votes in elections, stores shards, runs ingest pipelines, or coordinates searches. Separating responsibilities prevents memory-intensive queries or bulk ingestion from starving cluster state updates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Node Roles Configuration — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/distributed-architecture/clusters-nodes-shards/node-roles"
+      }
+    ]
+  },
+  "cluster-state-master-elections": {
+    "description": "Cluster state holds global metadata including index mappings, shard routing tables, and node membership, managed by a single elected master node. Master-eligible nodes run a Raft-inspired quorum election protocol so split-brain scenarios are avoided and state updates commit atomically across voting nodes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Index Modules & Cluster Settings — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/elasticsearch/index-settings/index-modules"
+      }
+    ]
+  },
+  "master-eligible-nodes-cluster-metadata-coordination": {
+    "description": "Dedicated master-eligible nodes focus exclusively on lightweight cluster coordination: creating or deleting indices, tracking node health, and deciding shard placement. Running an odd count such as three dedicated masters maintains quorum through a single node failure without competing with data or search traffic.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Master-Eligible Node Roles — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/distributed-architecture/clusters-nodes-shards/node-roles"
+      }
+    ]
+  },
+  "data-nodes-hot-warm-cold-frozen-data-tiers": {
+    "description": "Data nodes store index shards and execute CRUD, search, and aggregation operations, organized into hot, warm, cold, and frozen tiers based on access frequency. Hot nodes use fast NVMe disks and high CPU for active writes, while cold and frozen tiers cut storage costs with searchable snapshots on object storage.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Data Tier Node Roles — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/distributed-architecture/clusters-nodes-shards/node-roles"
+      }
+    ]
+  },
+  "ingest-nodes-pre-indexing-ingest-pipelines": {
+    "description": "Ingest nodes execute pre-indexing pipelines that parse logs, rename fields, enrich documents, and handle errors before data reaches primary shards. Offloading heavy Grok or Dissect transformations to dedicated ingest nodes protects data nodes from CPU spikes during high-volume log ingestion.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Elasticsearch Ingest Pipelines — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/ingest/transform-enrich/ingest-pipelines"
+      }
+    ]
+  },
+  "coordinating-only-nodes-query-scatter-gather": {
+    "description": "Coordinating-only nodes hold no data and cannot become master, acting as smart load balancers that scatter search requests to data shards and gather, sort, and merge partial results. Large clusters add them to absorb heavy aggregation merging and HTTP traffic without burdening data node heaps.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Coordinating Node Roles — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/distributed-architecture/clusters-nodes-shards/node-roles"
+      }
+    ]
+  },
+  "shards-replication": {
+    "description": "Elasticsearch partitions each index into one or more self-contained Apache Lucene indices called shards, and copies them as replicas for fault tolerance and parallel reads. Proper shard sizing balances parallelism against per-shard heap and cluster-state overhead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Index Basics & Shards — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/data-store/index-basics"
+      }
+    ]
+  },
+  "primary-shards-hash-routing-hash-routing-num-shards": {
+    "description": "Every write first lands on a primary shard chosen deterministically by hashing the document ID or custom _routing value modulo the primary shard count. Because this hash formula depends on the shard count, primary shard counts are fixed at index creation and cannot be changed in place.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Index Basics — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/data-store/index-basics"
+      }
+    ]
+  },
+  "replica-shards-failover-redundancy-read-throughput": {
+    "description": "Replica shards maintain synchronized copies of primary shards on separate nodes, providing automatic failover if a primary node drops offline. Replicas also serve read and search queries concurrently with primaries, scaling search throughput linearly as you add data nodes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Index Basics & Replication — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/data-store/index-basics"
+      }
+    ]
+  },
+  "shard-allocation-awareness-cluster-balancing": {
+    "description": "Shard allocation awareness uses custom node attributes such as availability zone or rack ID to ensure primary and replica shards never land in the same failure domain. Combined with desired-balance rebalancing, Elasticsearch spreads disk usage and write load evenly across data nodes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Elasticsearch Shard Tool & Allocation — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/elasticsearch/command-line-tools/shard-tool"
+      }
+    ]
+  },
+  "split-shrink-apis-for-resizing-indices": {
+    "description": "When an index's primary shard count no longer fits its data volume, the Split API multiplies shards by a factor while the Shrink API consolidates them into a divisor on a single node. Both operations require a read-only source index and hard-link Lucene segments to avoid re-indexing every document.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Reindex & Index Resizing APIs — Elastic Docs",
+        "url": "https://www.elastic.co/docs/api/elasticsearch/operation/operation-reindex"
+      }
+    ]
+  },
+  "lucene-foundations-storage-internals": {
+    "description": "Every Elasticsearch shard is an independent Apache Lucene index built from immutable segment files stored on disk and cached in the OS page cache. Understanding Lucene's on-disk structures explains why Elasticsearch excels at sub-second full-text search, range filtering, and columnar analytics.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Lucene Core Documentation",
+        "url": "https://lucene.apache.org/core/documentation.html"
+      }
+    ]
+  },
+  "lucene-data-structures": {
+    "description": "Lucene stores each field in specialized structures tailored to its access pattern: inverted indices for full-text lookup, finite state transducers for term dictionaries, doc values for columnar sorting, and BKD trees for numeric or geospatial ranges. Choosing the right mapping activates the right structure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Lucene Core Documentation",
+        "url": "https://lucene.apache.org/core/documentation.html"
+      }
+    ]
+  },
+  "inverted-index-structure-terms-to-posting-lists": {
+    "description": "An inverted index maps every unique analyzed term to a compressed posting list of matching document IDs, term frequencies, and optional positions. Rather than scanning documents row by row, Lucene intersects posting lists directly to resolve full-text and boolean queries in milliseconds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Lucene Core Documentation",
+        "url": "https://lucene.apache.org/core/documentation.html"
+      }
+    ]
+  },
+  "term-dictionary-term-index-fst-finite-state-transducer": {
+    "description": "Lucene sorts all unique terms in a segment into an on-disk term dictionary and indexes prefixes in memory using a compact Finite State Transducer (FST). The FST lets queries jump straight to the right disk block with minimal RAM overhead and accelerates prefix and wildcard lookups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Lucene Core Documentation",
+        "url": "https://lucene.apache.org/core/documentation.html"
+      }
+    ]
+  },
+  "doc-values-columnar-storage-for-sorting-aggs": {
+    "description": "Doc values store non-analyzed field values in an on-disk columnar layout built at index time, mapping document IDs directly back to their field values. Because doc values live in the OS filesystem cache instead of the JVM heap, sorting, aggregations, and scripts run fast without triggering garbage collection pauses.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Index Mapping & Doc Values — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/data-store/mapping"
+      }
+    ]
+  },
+  "points-bkd-trees-for-multidimensional-range-queries": {
+    "description": "Numeric, date, IP, and geospatial fields are indexed in Lucene using Block K-D (BKD) trees rather than text posting lists. BKD trees recursively partition multidimensional space into disk-friendly blocks, enabling fast range, bounding-box, and distance queries with a small memory footprint.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Lucene Core Documentation",
+        "url": "https://lucene.apache.org/core/documentation.html"
+      }
+    ]
+  },
+  "segment-lifecycle-durability": {
+    "description": "Lucene writes new documents into an in-memory buffer, periodically publishes immutable segments to the OS page cache via refresh, and commits them durably to disk via flush. A write-ahead translog protects un-flushed changes so shards recover cleanly after unexpected crashes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Translog & Durability Settings — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/elasticsearch/index-settings/translog"
+      }
+    ]
+  },
+  "document-immutability-updates-create-new-docs-tombstone": {
+    "description": "Because Lucene segments are strictly immutable once written, updating or deleting a document never modifies bytes in place. Instead, Elasticsearch marks the old document ID as deleted in a tombstone bitset and indexes a new version into a fresh segment, reclaiming dead space only during later merges.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Index Modules & Segment Internals — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/elasticsearch/index-settings/index-modules"
+      }
+    ]
+  },
+  "source-field-stored-original-json-document": {
+    "description": "The _source metadata field stores the compressed original JSON payload passed at index time, allowing Elasticsearch to return full documents in search hits without reassembling them from inverted indices. Features like the Update API, Reindex API, and highlighting rely on _source being enabled.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Index Basics — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/data-store/index-basics"
+      }
+    ]
+  },
+  "translog-transaction-log-for-crash-durability": {
+    "description": "Every indexing, update, and delete operation is appended to a shard's translog and fsynced to disk before acknowledging the client by default. If a node restarts before segments are flushed, Elasticsearch replays uncommitted operations from the translog so acknowledged writes are never lost.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Translog Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/elasticsearch/index-settings/translog"
+      }
+    ]
+  },
+  "refresh-writes-in-memory-buffer-to-os-page-cache": {
+    "description": "A refresh converts the in-memory indexing buffer into a new searchable Lucene segment in the OS filesystem cache without performing an expensive disk fsync. Running every second by default on active indices gives Elasticsearch its near-real-time search visibility.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tune for Indexing Speed — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/indexing-speed"
+      }
+    ]
+  },
+  "flush-fsync-segments-to-disk-truncate-translog": {
+    "description": "A Lucene flush performs a full commit that fsyncs all in-memory and OS-cached segments to permanent disk storage, writes a new commit point, and truncates the old translog. Elasticsearch triggers flushes automatically when the translog exceeds its size threshold or on a periodic interval.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Translog & Flush Settings — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/elasticsearch/index-settings/translog"
+      }
+    ]
+  },
+  "segment-merging-force-merge-api": {
+    "description": "Background merge policies periodically combine small Lucene segments into larger ones while expunging tombstone-deleted documents to keep file descriptor and memory usage low. The Force Merge API manually compacts read-only indices down to a target segment count for faster searches and lower disk footprint.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Force Merge API — Elastic Docs",
+        "url": "https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-forcemerge"
+      }
+    ]
+  },
+  "text-analysis-pipeline": {
+    "description": "Text analysis transforms unstructured string fields into normalized, searchable tokens during indexing and converts query strings using compatible rules at search time. Each analyzer chains zero or more character filters, exactly one tokenizer, and zero or more token filters in sequence.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Text Analysis Overview — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/data-store/text-analysis"
+      }
+    ]
+  },
+  "analysis-components": {
+    "description": "An analyzer's three stages each handle a distinct transformation: character filters clean raw text, tokenizers split text into discrete terms with positions, and token filters modify, add, or drop tokens. Understanding each stage lets you debug why a query matched or missed a document.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Text Analysis Components — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/data-store/text-analysis"
+      }
+    ]
+  },
+  "character-filters-html-strip-mapping-pattern-replace": {
+    "description": "Character filters preprocess the raw character stream before tokenization, adding, removing, or replacing characters while preserving offset mappings for highlighting. Common built-ins include html_strip for removing markup tags, mapping for character replacements, and pattern_replace for regex substitutions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Text Analysis & Character Filters — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/data-store/text-analysis"
+      }
+    ]
+  },
+  "tokenizers-standard-whitespace-ngram-edge-ngram-uax-url-email": {
+    "description": "Tokenizers break a string into individual terms and record each term's start and end character offsets. Standard splits on Unicode word boundaries, whitespace splits on spaces, uax_url_email preserves URLs and addresses intact, and ngram or edge_ngram generate substrings for partial matching and autocomplete.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Text Analysis & Tokenizers — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/data-store/text-analysis"
+      }
+    ]
+  },
+  "token-filters-lowercase-stop-words-stemmer-synonym-shingle": {
+    "description": "Token filters receive the token stream from a tokenizer and transform terms to improve recall and precision. Common filters fold case with lowercase, strip noise via stop words, reduce inflections with stemmers, expand domain vocabulary with synonym graphs, or build multi-word shingles.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Text Analysis & Token Filters — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/data-store/text-analysis"
+      }
+    ]
+  },
+  "analyze-api-for-real-time-token-testing": {
+    "description": "The _analyze API lets you pass sample text through any built-in analyzer, custom index analyzer, or ad-hoc combination of filters and immediately inspect the emitted tokens, offsets, and positions. Using it during schema design catches tokenization surprises before indexing production data.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Test Analyzers with Text Analysis — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/data-store/text-analysis"
+      }
+    ]
+  },
+  "custom-analyzers-normalizers": {
+    "description": "When built-in analyzers do not match domain vocabulary, punctuation rules, or SKU formats, you define custom analyzers in index settings and apply normalizers to keyword fields. Properly tuned custom analysis dramatically improves search relevance without adding query-time complexity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Index Mapping & Text Analysis — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/ingest/transform-enrich/index-mapping-text-analysis"
+      }
+    ]
+  },
+  "built-in-analyzers-standard-simple-whitespace-stop-language": {
+    "description": "Elasticsearch ships with ready-to-use analyzers including standard (Unicode tokenization and lowercasing), simple (letter-only splitting), whitespace, stop, and language-specific analyzers with stemming and stop words. Starting with a built-in analyzer keeps mappings simple when default tokenization suffices.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Built-in Text Analyzers — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/ingest/transform-enrich/index-mapping-text-analysis"
+      }
+    ]
+  },
+  "custom-analyzers-combining-char-filters-tokenizer-token-filters": {
+    "description": "A custom analyzer is declared under settings.analysis.analyzer by assembling a chosen tokenizer with ordered arrays of char_filter and filter components. You can combine html_strip, standard tokenization, asciifolding, lowercase, and custom synonym filters to tailor indexing to your exact dataset.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Custom Analyzers & Index Mapping — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/ingest/transform-enrich/index-mapping-text-analysis"
+      }
+    ]
+  },
+  "normalizers-for-keyword-fields-case-insensitive-keyword-matching": {
+    "description": "Normalizers act like analyzers for keyword fields, applying character filters and single-token filters such as lowercase and asciifolding without splitting the string into multiple tokens. They allow exact-match term queries and terms aggregations to treat mixed-case identifiers consistently.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Index Mapping & Text Analysis — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/ingest/transform-enrich/index-mapping-text-analysis"
+      }
+    ]
+  },
+  "search-analyzer-vs-index-analyzer-differences": {
+    "description": "By default a field uses the same analyzer at index time and search time, but decoupling search_analyzer from analyzer solves asymmetric use cases like autocomplete and synonyms. For example, indexing with edge_ngram while searching with standard prevents short prefixes from over-matching unrelated words.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Index Mapping & Text Analysis — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/ingest/transform-enrich/index-mapping-text-analysis"
+      }
+    ]
+  },
+  "index-mapping-schema-design": {
+    "description": "Index mapping defines how JSON fields are typed, analyzed, and stored inside an Elasticsearch index, acting as the schema for your documents. Thoughtful mapping design prevents mapping explosions, optimizes disk usage, and guarantees accurate sorting, filtering, and full-text relevance.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Elasticsearch Mapping Overview — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/data-store/mapping"
+      }
+    ]
+  },
+  "mapping-strategies": {
+    "description": "Elasticsearch supports dynamic, explicit, and template-driven mapping modes so teams can balance schema flexibility against strict type safety. Production clusters typically enforce explicit schemas or curated dynamic templates to avoid inconsistent field types and cluster-state bloat.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Mapping Strategies — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/data-store/mapping"
+      }
+    ]
+  },
+  "dynamic-mapping-automatic-field-deduction-risks": {
+    "description": "With dynamic mapping enabled, Elasticsearch automatically infers data types for unseen fields on first arrival, creating both text and keyword sub-fields for strings. Left unchecked on semi-structured logs, dynamic mapping risks wrong type guesses, unindexed date strings, and mapping explosions that bloat cluster state.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Dynamic & Explicit Mapping — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/data-store/mapping"
+      }
+    ]
+  },
+  "explicit-mapping-strict-schema-enforcement-with-dynamic-strict": {
+    "description": "Defining explicit mappings up front and setting dynamic to strict rejects any document containing undeclared fields instead of silently expanding the schema. Alternatively, setting dynamic to false stores unknown fields in _source without indexing them, protecting cluster stability while preserving raw payloads.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Explicit Mapping Configuration — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/data-store/mapping"
+      }
+    ]
+  },
+  "dynamic-templates-for-pattern-based-field-mapping": {
+    "description": "Dynamic templates let you define rules that map newly discovered fields based on JSON type, field name wildcard patterns, or dot-delimited paths. Teams use them to map all *_id fields as keyword or disable norms on log attributes automatically without listing every field manually.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Mapping & Dynamic Templates — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/data-store/mapping"
+      }
+    ]
+  },
+  "field-mappings-immutability-reindex-api": {
+    "description": "Existing field mappings cannot be changed to incompatible types because Lucene segments already indexed prior documents under the original format. To alter a field's type or analyzer, create a new index with the updated mapping, copy documents with the Reindex API, and swap an alias atomically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Reindex Documents API — Elastic Docs",
+        "url": "https://www.elastic.co/docs/api/elasticsearch/operation/operation-reindex"
+      }
+    ]
+  },
+  "elasticsearch-field-types": {
+    "description": "Elasticsearch provides specialized field types covering full-text strings, exact keywords, numeric precisions, timestamps, nested objects, parent-child joins, and geospatial shapes. Selecting the narrowest appropriate type reduces index size and enables type-specific queries and aggregations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Index Modules & Field Mappings — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/elasticsearch/index-settings/index-modules"
+      }
+    ]
+  },
+  "text-analyzed-for-full-text-vs-keyword-exact-matching": {
+    "description": "Text fields run through an analyzer for tokenized full-text search and relevance scoring, whereas keyword fields store exact un-tokenized values in doc values for filtering, sorting, and aggregations. Multi-fields let a single JSON property be indexed as both text and keyword simultaneously.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Text Analysis & Field Types — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/ingest/transform-enrich/index-mapping-text-analysis"
+      }
+    ]
+  },
+  "numeric-types-long-integer-scaled-float-boolean": {
+    "description": "Numeric field types range from byte, short, integer, and long to float, double, and scaled_float, which stores decimal values like currency as scaled integers for compact precision. Choosing the smallest numeric type that fits your range minimizes BKD tree storage, while boolean stores true and false flags.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Index Modules & Numeric Mappings — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/elasticsearch/index-settings/index-modules"
+      }
+    ]
+  },
+  "date-date-nanos-formats-with-timezone-parsing": {
+    "description": "Date fields parse ISO-8601 strings or epoch values with optional timezone offsets and store them internally as UTC milliseconds since the epoch. When observability or financial workloads require sub-millisecond ordering, date_nanos stores nanosecond-resolution timestamps at the cost of a narrower date range.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Data Streams & Timestamp Fields — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/lifecycle/index-lifecycle-management/tutorial-general-content-with-data-streams"
+      }
+    ]
+  },
+  "object-type-vs-nested-type-preventing-object-flattening": {
+    "description": "Standard JSON object arrays are flattened into parallel arrays of values in Lucene, which loses the correlation between sibling fields inside the same array element. Mapping an array as nested indexes each element as a hidden Lucene document in the same block so multi-field queries match accurately.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Query DSL & Nested Objects — Elastic Docs",
+        "url": "https://www.elastic.co/docs/explore-analyze/query-filter/languages/querydsl"
+      }
+    ]
+  },
+  "join-field-type-parent-child-relationships": {
+    "description": "The join field type models one-to-many parent-child relationships within a single index by routing child documents to the same shard as their parent. It allows independent updates of children without reindexing the parent, though has_child and has_parent queries carry higher memory and latency overhead than denormalization.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Index Basics & Document Modeling — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/data-store/index-basics"
+      }
+    ]
+  },
+  "geo-point-and-geo-shape-for-geospatial-indexing": {
+    "description": "Use geo_point to index latitude-longitude pairs for distance sorting, bounding-box filters, and geo-grid aggregations, and geo_shape to index polygons, lines, and multipolygons in GeoJSON or WKT. Both leverage Lucene's BKD trees to answer spatial intersection and proximity queries efficiently.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Term-Level & Spatial Queries — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/term-level-queries"
+      }
+    ]
+  },
+  "full-text-term-level-queries": {
+    "description": "Elasticsearch Query DSL divides leaf queries into full-text queries that analyze input strings against inverted indices and term-level queries that match exact structured values. Picking the right family avoids silent mismatches caused by case folding or tokenization differences.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Query DSL Overview — Elastic Docs",
+        "url": "https://www.elastic.co/docs/explore-analyze/query-filter/languages/querydsl"
+      }
+    ]
+  },
+  "query-primitives": {
+    "description": "Leaf query primitives form the building blocks of Elasticsearch search requests, targeting individual fields with exact lookups, existence checks, analyzed text matching, or phrase proximity. Complex search experiences compose these primitives inside boolean and scoring wrappers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Full-Text Queries Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/full-text-queries"
+      }
+    ]
+  },
+  "term-and-terms-queries-exact-match-bypasses-analysis": {
+    "description": "The term and terms queries match one or more exact values directly against the inverted index without running the query string through an analyzer. Always pair them with keyword, numeric, boolean, or date fields rather than analyzed text fields where lowercasing or stemming changes stored tokens.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Term-Level Queries Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/term-level-queries"
+      }
+    ]
+  },
+  "exists-and-ids-queries": {
+    "description": "The exists query returns documents that contain at least one non-null indexed value for a field, and wrapping it in must_not finds missing fields. The ids query retrieves documents directly by their _id values without scanning full-text indices.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Term-Level Queries Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/term-level-queries"
+      }
+    ]
+  },
+  "match-query-analyzes-input-and-matches-terms": {
+    "description": "The match query is the standard full-text query: it runs the user's input through the target field's search analyzer and matches any resulting token by default. You can tighten precision using operator: and or minimum_should_match, or allow typo tolerance with the fuzziness parameter.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Full-Text Queries Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/full-text-queries"
+      }
+    ]
+  },
+  "match-phrase-and-match-phrase-prefix-order-slop": {
+    "description": "match_phrase requires analyzed terms to appear in the exact sequence and proximity defined by the slop parameter, using positional data in the inverted index. match_phrase_prefix extends this behavior by treating the final term as a prefix for simple search-as-you-type matching.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Full-Text Queries Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/full-text-queries"
+      }
+    ]
+  },
+  "multi-match-best-fields-most-fields-cross-fields-phrase": {
+    "description": "multi_match executes a full-text search across multiple fields with selectable scoring strategies: best_fields takes the highest-scoring field, most_fields sums scores across fields, cross_fields blends terms spread across columns like first and last name, and phrase enforces ordered matching.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Full-Text Queries Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/full-text-queries"
+      }
+    ]
+  },
+  "compound-boolean-queries": {
+    "description": "Compound queries combine leaf and nested clauses to express complex search logic while controlling which conditions influence relevance scores. Mastering bool, constant_score, and boosting queries lets you separate fast structural filters from ranked full-text matching.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Query DSL Overview — Elastic Docs",
+        "url": "https://www.elastic.co/docs/explore-analyze/query-filter/languages/querydsl"
+      }
+    ]
+  },
+  "bool-query-structure-must-filter-should-must-not": {
+    "description": "The bool query combines four clause types: must (required and contributes to _score), filter (required, un-scored, and cacheable), should (optional relevance boosters or required via minimum_should_match), and must_not (exclusions evaluated in filter context).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Query DSL Overview — Elastic Docs",
+        "url": "https://www.elastic.co/docs/explore-analyze/query-filter/languages/querydsl"
+      }
+    ]
+  },
+  "query-context-calculates-score-vs-filter-context-cached-no-score": {
+    "description": "Clauses in query context compute a BM25 relevance _score measuring how well each document matches, while clauses in filter context answer a binary yes-or-no question and skip scoring entirely. Elasticsearch automatically caches frequent filter bitsets in memory, making filter clauses dramatically faster.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Query DSL Overview — Elastic Docs",
+        "url": "https://www.elastic.co/docs/explore-analyze/query-filter/languages/querydsl"
+      }
+    ]
+  },
+  "minimum-should-match-tuning": {
+    "description": "The minimum_should_match parameter controls how many optional should clauses in a bool or match query must match for a document to be returned. It accepts absolute counts, percentages, or conditional expressions like 3<75% to balance precision and recall across short and long user queries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Query DSL Overview — Elastic Docs",
+        "url": "https://www.elastic.co/docs/explore-analyze/query-filter/languages/querydsl"
+      }
+    ]
+  },
+  "constant-score-query-for-fast-filtered-results": {
+    "description": "A constant_score query wraps a filter clause and assigns every matching document the exact same relevance score defined by its boost value. Use it when you want cached filter performance without BM25 scoring overhead, or as a uniform building block inside a larger bool query.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tune Elasticsearch for Search Speed — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/search-speed"
+      }
+    ]
+  },
+  "boosting-and-negative-boosting-queries": {
+    "description": "The boosting query matches documents satisfying a positive clause while multiplying the score of documents that also match a negative clause by a negative_boost factor between 0 and 1. Unlike must_not, it demotes less desirable hits—such as out-of-stock or older items—without hiding them completely.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Full-Text Queries Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/full-text-queries"
+      }
+    ]
+  },
+  "relevance-scoring-advanced-search": {
+    "description": "Beyond binary matching, Elasticsearch ranks results using probabilistic relevance models, custom scoring functions, and specialized queries for ranges, typos, nested structures, and deep pagination. Tuning scoring and query patterns keeps top results accurate as index sizes grow.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Semantic Ranking & Relevance — Elastic Docs",
+        "url": "https://www.elastic.co/docs/solutions/search/ranking/semantic-reranking"
+      }
+    ]
+  },
+  "relevance-bm25-scoring": {
+    "description": "Elasticsearch uses Okapi BM25 as its default similarity algorithm to score how closely a document's fields match a full-text query. Combining BM25 with field boosts, custom score functions, and the _explain API lets search engineers diagnose and tune result ordering systematically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Lucene Core Documentation",
+        "url": "https://lucene.apache.org/core/documentation.html"
+      }
+    ]
+  },
+  "bm25-similarity-algorithm-tf-idf-document-length-normalization": {
+    "description": "BM25 scores documents using term frequency with diminishing returns (k1 saturation), inverse document frequency to reward rarer terms, and field-length normalization (b) so matches in short titles outweigh matches buried in long paragraphs. Tuning k1 and b adapts scoring to domain-specific document lengths.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hybrid Search & BM25 Scoring — Elastic Docs",
+        "url": "https://www.elastic.co/docs/solutions/search/hybrid-search"
+      }
+    ]
+  },
+  "field-level-boosting-field-2-0": {
+    "description": "Field-level boosting multiplies the relevance score of matches in specific fields using caret notation like title^2.5 inside multi_match or query_string queries. Weighting high-signal fields such as product titles or tags above verbose descriptions surfaces more relevant hits at the top.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Full-Text Queries Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/full-text-queries"
+      }
+    ]
+  },
+  "explain-api-explain-for-score-breakdown": {
+    "description": "The _explain API (or explain: true on a search request) returns a detailed tree showing why a specific document matched or failed a query and the exact arithmetic behind its _score. Because computing explanations is expensive, use it in development and debugging rather than production traffic.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tune Elasticsearch for Search Speed — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/search-speed"
+      }
+    ]
+  },
+  "function-score-script-score-decay-functions-field-value-factor": {
+    "description": "function_score and script_score modify raw text relevance using business signals such as recency, popularity, or geographic proximity. Built-in field_value_factor and Gaussian, exponential, or linear decay functions adjust scores smoothly without writing custom Painless code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Semantic Reranking & Scoring — Elastic Docs",
+        "url": "https://www.elastic.co/docs/solutions/search/ranking/semantic-reranking"
+      }
+    ]
+  },
+  "advanced-queries-pagination": {
+    "description": "Real-world search applications rely on range filters, fuzzy typo matching, wildcard patterns, nested document queries, snippet highlighting, and scalable pagination. Understanding each query's cost profile prevents slow full-index scans and deep-paging memory blowups.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tune Elasticsearch for Search Speed — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/search-speed"
+      }
+    ]
+  },
+  "range-query-gt-gte-lt-lte-on-numbers-and-dates": {
+    "description": "The range query filters numeric, date, IP, or keyword fields using inclusive (gte, lte) and exclusive (gt, lt) bounds, supporting date math expressions like now-7d/d. Backed by Lucene BKD trees, range queries execute rapidly in filter context and cache cleanly when rounded to coarse time intervals.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Term-Level Queries Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/term-level-queries"
+      }
+    ]
+  },
+  "fuzzy-query-levenshtein-distance-prefix-length": {
+    "description": "Fuzzy queries match terms within a specified Damerau-Levenshtein edit distance (0, 1, 2, or AUTO) to tolerate spelling mistakes and transpositions. Setting prefix_length to 1 or 2 requires initial characters to match exactly, dramatically cutting the number of candidate terms expanded from the FST.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Term-Level Queries Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/term-level-queries"
+      }
+    ]
+  },
+  "prefix-wildcard-and-regexp-queries": {
+    "description": "Prefix, wildcard, and regexp queries match terms by pattern against the inverted index, with leading wildcards like *error being notoriously expensive because they scan every term in the dictionary. For heavy substring or wildcard search, use the dedicated wildcard field type or index_prefixes mapping option.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Term-Level Queries Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/term-level-queries"
+      }
+    ]
+  },
+  "nested-query-inner-hits-for-querying-nested-objects": {
+    "description": "Querying fields inside a nested mapping requires wrapping the predicate in a nested query specifying the array path so all conditions evaluate against the same hidden object document. Adding inner_hits returns only the specific matching array elements rather than forcing clients to scan the entire parent document.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tune Elasticsearch for Search Speed — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/search-speed"
+      }
+    ]
+  },
+  "search-pagination-from-size-vs-search-after-vs-scroll-api": {
+    "description": "Standard from/size pagination works for shallow pages up to 10,000 hits but grows linearly in heap cost as each shard must sort from + size documents. For deep real-time pagination use search_after paired with a Point in Time (PIT) cursor, reserving the legacy Scroll API only for offline bulk exports.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tune Elasticsearch for Search Speed — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/search-speed"
+      }
+    ]
+  },
+  "highlighting-search-hits-highlight": {
+    "description": "The highlight section of a search request extracts matching text fragments and wraps matched terms in tags such as <em> for user-facing search snippets. The default unified highlighter uses Lucene offsets for fast performance, while plain and fvh highlighters handle specialized phrase or multi-term cases.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kibana Discover & Search Inspection — Elastic Docs",
+        "url": "https://www.elastic.co/docs/explore-analyze/discover"
+      }
+    ]
+  },
+  "metric-bucket-aggregations": {
+    "description": "Elasticsearch aggregations compute real-time analytics directly over the documents matched by a query, combining bucket aggregations that group documents with metric aggregations that calculate numeric summaries per bucket. Setting size: 0 returns only aggregation results when individual hits are unnecessary.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Aggregations Overview — Elastic Docs",
+        "url": "https://www.elastic.co/docs/explore-analyze/query-filter/aggregations"
+      }
+    ]
+  },
+  "metric-aggregations": {
+    "description": "Metric aggregations compute numerical summaries—such as totals, averages, distinct counts, and latency percentiles—over values extracted from doc values or runtime scripts. They can run at the top level across all matched documents or nested inside bucket aggregations for per-group analytics.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Metric Aggregations Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/aggregations/metrics"
+      }
+    ]
+  },
+  "single-value-metrics-avg-sum-min-max-value-count": {
+    "description": "Single-value metric aggregations—avg, sum, min, max, and value_count—return one scalar number per bucket from numeric or date fields. Because they produce a single value, they can also be used as sort keys to order parent bucket aggregations by business metrics like total revenue.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Metric Aggregations Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/aggregations/metrics"
+      }
+    ]
+  },
+  "multi-value-metrics-stats-extended-stats": {
+    "description": "The stats aggregation computes count, min, max, avg, and sum in a single pass over the data, avoiding five separate metric definitions. extended_stats adds variance, standard deviation, sum of squares, and confidence bounds for statistical anomaly and spread analysis.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Metric Aggregations Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/aggregations/metrics"
+      }
+    ]
+  },
+  "cardinality-aggregation-hyperloglog-precision-threshold": {
+    "description": "The cardinality aggregation estimates the number of distinct values in a field using the HyperLogLog++ algorithm in bounded memory. Raising precision_threshold (up to 40,000) improves accuracy for high-cardinality fields like user IDs at the cost of extra memory per shard.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Metric Aggregations Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/aggregations/metrics"
+      }
+    ]
+  },
+  "percentiles-and-percentile-ranks": {
+    "description": "The percentiles aggregation approximates distribution quantiles (such as p50, p95, and p99 latencies) using the TDigest or HDR Histogram algorithms, while percentile_ranks computes the percentage of values below given thresholds. Both are standard tools for SLA monitoring and tail-latency dashboards.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Metric Aggregations Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/aggregations/metrics"
+      }
+    ]
+  },
+  "top-hits-aggregation-for-grouping-representative-docs": {
+    "description": "The top_hits metric aggregation tracks the highest-scoring or most recent documents inside each bucket, acting like SQL GROUP BY with a representative row per group. Limiting size and filtering _source keeps memory usage low when deduplicating or previewing grouped entities.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Metric Aggregations Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/aggregations/metrics"
+      }
+    ]
+  },
+  "bucket-aggregations": {
+    "description": "Bucket aggregations partition matched documents into groups based on field values, numeric intervals, calendar windows, or custom filter queries. Each bucket reports its document count and can host nested sub-aggregations to build multi-dimensional drill-downs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Bucket Aggregations Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/aggregations/bucket"
+      }
+    ]
+  },
+  "terms-aggregation-size-shard-size-min-doc-count": {
+    "description": "The terms aggregation builds one bucket per unique value of a keyword or numeric field, returning the top size buckets. Because each shard computes local top terms before merging, increasing shard_size reduces approximate count error while min_doc_count filters out rare values.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Bucket Aggregations Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/aggregations/bucket"
+      }
+    ]
+  },
+  "date-histogram-fixed-interval-vs-calendar-interval": {
+    "description": "date_histogram groups timestamped documents into sequential time buckets for trend charts and log analytics. Use calendar_interval (day, month, quarter) when buckets must respect daylight saving time and varying month lengths, and fixed_interval (5m, 12h) for strict uniform SI durations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Bucket Aggregations Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/aggregations/bucket"
+      }
+    ]
+  },
+  "histogram-and-range-date-range-buckets": {
+    "description": "The histogram aggregation groups numeric fields into equal-width bins, whereas range and date_range let you define arbitrary custom boundaries such as price tiers or SLA brackets. Unlike histogram, range buckets can have uneven widths and custom keys for clean dashboard labels.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Bucket Aggregations Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/aggregations/bucket"
+      }
+    ]
+  },
+  "filters-aggregation-multi-bucket-custom-filtering": {
+    "description": "The filters aggregation creates named buckets defined by arbitrary Query DSL filters, allowing a single document to fall into multiple buckets when criteria overlap. It is ideal for comparing custom cohorts, error categories, or A/B segments in one search request.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Bucket Aggregations Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/aggregations/bucket"
+      }
+    ]
+  },
+  "composite-aggregation-paginating-multi-dimensional-buckets": {
+    "description": "The composite aggregation streams through all combinations of one or more sources (terms, histogram, date_histogram) in deterministic order using an after_key cursor. Unlike deeply nested terms aggregations, it paginates cleanly over millions of multi-dimensional buckets without blowing up heap memory.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Bucket Aggregations Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/aggregations/bucket"
+      }
+    ]
+  },
+  "pipeline-aggregations-nesting": {
+    "description": "Pipeline aggregations operate on the outputs of other aggregations rather than raw documents, enabling derivatives, moving averages, ratios, and post-aggregation sorting. Combined with nested, reverse_nested, and global scopes, they express complex analytical queries in a single round trip.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pipeline Aggregations Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/aggregations/pipeline"
+      }
+    ]
+  },
+  "pipeline-aggregations": {
+    "description": "Pipeline aggregations reference upstream bucket metrics via buckets_path syntax and fall into two families: parent pipelines that enrich each bucket in place and sibling pipelines that aggregate across sibling buckets. Configurable gap_policy settings control how missing or empty buckets are handled.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pipeline Aggregations Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/aggregations/pipeline"
+      }
+    ]
+  },
+  "parent-pipeline-aggs-cumulative-sum-derivative-moving-fn": {
+    "description": "Parent pipeline aggregations sit inside a histogram or date_histogram and compute per-bucket transformations over sequential series: cumulative_sum tracks running totals, derivative calculates rate of change between buckets, and moving_fn applies sliding-window functions like moving averages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pipeline Aggregations Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/aggregations/pipeline"
+      }
+    ]
+  },
+  "sibling-pipeline-aggs-avg-bucket-max-bucket-min-bucket": {
+    "description": "Sibling pipeline aggregations sit alongside a multi-bucket aggregation and summarize metrics across all of its buckets. avg_bucket, max_bucket, and min_bucket answer questions like average monthly revenue or which day had the highest error rate without client-side post-processing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pipeline Aggregations Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/aggregations/pipeline"
+      }
+    ]
+  },
+  "bucket-script-arithmetic-calculations-across-bucket-metrics": {
+    "description": "bucket_script executes a Painless expression over multiple numeric metrics inside the same bucket to compute derived ratios such as error rate, conversion percentage, or profit margin. Each referenced metric is bound by variable name through buckets_path.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pipeline Aggregations Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/aggregations/pipeline"
+      }
+    ]
+  },
+  "bucket-sort-for-sorting-and-paginating-bucket-results": {
+    "description": "bucket_sort reorders and truncates the buckets of its parent multi-bucket aggregation using sort clauses, from, and size parameters. It is commonly paired with bucket_script or pipeline metrics when you need top-N buckets sorted by a computed ratio rather than raw document count.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pipeline Aggregations Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/aggregations/pipeline"
+      }
+    ]
+  },
+  "advanced-aggregation-architectures": {
+    "description": "Complex analytics often combine multi-level nesting, nested-object scoping, global baselines, and careful memory management. Designing aggregation trees to respect search.max_buckets and rely on doc values keeps analytical queries responsive under concurrent dashboard load.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Aggregations Overview — Elastic Docs",
+        "url": "https://www.elastic.co/docs/explore-analyze/query-filter/aggregations"
+      }
+    ]
+  },
+  "multi-level-nested-bucket-aggregations": {
+    "description": "Nesting bucket aggregations inside one another produces multi-dimensional cross-tabulations, such as sales per region broken down by category and month. Because total bucket counts multiply across levels, bound size carefully or switch to composite aggregations for high-cardinality combinations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Analyze Ecommerce Data with Aggregations — Elastic Docs",
+        "url": "https://www.elastic.co/docs/explore-analyze/query-filter/aggregations/tutorial-analyze-ecommerce-data-with-aggregations-using-query-dsl"
+      }
+    ]
+  },
+  "reverse-nested-aggregation": {
+    "description": "Inside a nested aggregation over child objects, reverse_nested steps back up to the parent document scope so you can aggregate parent-level fields for the matched nested items. For example, after bucketing line items by SKU, reverse_nested lets you count distinct parent orders or average order totals.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Aggregations Overview — Elastic Docs",
+        "url": "https://www.elastic.co/docs/explore-analyze/query-filter/aggregations"
+      }
+    ]
+  },
+  "global-aggregation-for-unaffected-cluster-metrics": {
+    "description": "The global aggregation defines a single bucket containing every document in the targeted index, completely ignoring the top-level search query. It lets a single request return both filtered search results and unfiltered global baselines such as overall catalog average price.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Aggregations Overview — Elastic Docs",
+        "url": "https://www.elastic.co/docs/explore-analyze/query-filter/aggregations"
+      }
+    ]
+  },
+  "doc-values-vs-fielddata-in-heap-memory": {
+    "description": "Non-analyzed fields (keyword, numeric, date) use disk-backed doc values in the OS page cache for sorting and aggregations, whereas text fields cannot use doc values and require loading inverted-index terms into JVM heap as fielddata. Keep fielddata disabled on text fields and aggregate on keyword multi-fields instead to avoid out-of-memory errors.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Aggregations Overview — Elastic Docs",
+        "url": "https://www.elastic.co/docs/explore-analyze/query-filter/aggregations"
+      }
+    ]
+  },
+  "dense-vector-indexing-hnsw": {
+    "description": "Elasticsearch stores dense vector embeddings produced by neural models and indexes them with Hierarchical Navigable Small World (HNSW) graphs for fast approximate nearest-neighbor search. Proper dimension, quantization, and graph tuning balances recall, query latency, and RAM consumption.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Dense Vector Search — Elastic Docs",
+        "url": "https://www.elastic.co/docs/solutions/search/vector/dense-vector"
+      }
+    ]
+  },
+  "dense-vector-primitives": {
+    "description": "Configuring dense vector search starts with choosing vector dimensionality, element type (float, byte, or bit), similarity metric, and whether to build an HNSW index or run brute-force script_score comparisons. Quantization and normalized embeddings significantly lower memory pressure at scale.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Dense Vector Search — Elastic Docs",
+        "url": "https://www.elastic.co/docs/solutions/search/vector/dense-vector"
+      }
+    ]
+  },
+  "dense-vector-field-type-dimensions-configuration": {
+    "description": "The dense_vector field type stores fixed-length arrays of numeric embeddings, with dims specifying the exact dimensionality emitted by your embedding model (up to 4,096 for indexed float vectors). Every indexed vector in the field must match the declared dims value.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dense_vector Mapping Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/dense-vector"
+      }
+    ]
+  },
+  "vector-indexing-index-true-with-hnsw": {
+    "description": "Setting index: true (the default) on a dense_vector field builds a Lucene HNSW graph alongside the raw vectors so kNN queries run in sub-linear time. Setting index: false skips graph construction to save disk and memory when you only perform exact brute-force rescoring over a small filtered set.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dense_vector Mapping Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/dense-vector"
+      }
+    ]
+  },
+  "similarity-metrics-cosine-dot-product-l2-norm-max-inner-product": {
+    "description": "Elasticsearch supports four dense vector similarity metrics: cosine (angle between vectors), dot_product (fastest for pre-normalized unit vectors), l2_norm (Euclidean distance), and max_inner_product (unnormalized inner product). Always match the similarity metric to the objective your embedding model was trained with.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dense_vector Mapping Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/dense-vector"
+      }
+    ]
+  },
+  "int8-scalar-quantization-byte-vectors-for-memory-compression": {
+    "description": "Scalar quantization (int8_hnsw, int4_hnsw, or BBQ binary quantization) compresses 32-bit float embeddings into compact integers inside the HNSW graph, cutting off-heap RAM requirements by 75% or more. Elasticsearch automatically retains or rescores candidates to preserve near-float recall at a fraction of the hardware cost.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Dense Vector Search & Quantization — Elastic Docs",
+        "url": "https://www.elastic.co/docs/solutions/search/vector/dense-vector"
+      }
+    ]
+  },
+  "approximate-knn-graph-tuning": {
+    "description": "Approximate kNN search trades a tiny fraction of exact recall for orders-of-magnitude faster retrieval across millions of vectors. Tuning HNSW build parameters (m, ef_construction) and query-time exploration (num_candidates) lets you hit strict p99 latency targets while keeping recall high.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "kNN Search Guide — Elastic Docs",
+        "url": "https://www.elastic.co/docs/solutions/search/vector/knn"
+      }
+    ]
+  },
+  "hierarchical-navigable-small-world-hnsw-graph-algorithm": {
+    "description": "HNSW organizes vectors into a multi-layer proximity graph where sparse upper layers enable long-range jumps across the vector space and the dense base layer refines local neighbors. During search, Lucene greedily descends from the top entry point to locate nearest neighbors in logarithmic time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "kNN Search Guide — Elastic Docs",
+        "url": "https://www.elastic.co/docs/solutions/search/vector/knn"
+      }
+    ]
+  },
+  "m-parameter-max-connections-per-node-in-graph": {
+    "description": "The HNSW m parameter (default 16) sets the maximum number of bidirectional neighbor links stored per node in the graph. Increasing m improves recall on high-dimensional or clustered datasets but increases graph memory usage and slows down segment merges and indexing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dense_vector Mapping Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/dense-vector"
+      }
+    ]
+  },
+  "ef-construction-parameter-indexing-exploration-depth": {
+    "description": "ef_construction (default 100) controls the size of the dynamic candidate queue explored when inserting each vector into the HNSW graph. Higher values produce a better-connected graph with stronger search recall at the cost of slower indexing and merge throughput, without increasing query-time memory.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dense_vector Mapping Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/dense-vector"
+      }
+    ]
+  },
+  "knn-query-top-level-parameter-field-query-vector-k-num-candidates": {
+    "description": "An approximate kNN query specifies the target dense_vector field, the input query_vector, k (total nearest neighbors to return), and num_candidates (how many candidates each shard explores before merging). Raising num_candidates improves recall at the expense of higher per-query CPU work.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "kNN Search Guide — Elastic Docs",
+        "url": "https://www.elastic.co/docs/solutions/search/vector/knn"
+      }
+    ]
+  },
+  "pre-filtering-vs-post-filtering-in-approximate-knn": {
+    "description": "Pre-filtering applies metadata filters during HNSW graph traversal so Elasticsearch always returns k valid matching documents, falling back to exact search if a filter is highly selective. Post-filtering applies filters after kNN finishes, which is simpler but can leave fewer than k results when filters exclude most nearest neighbors.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "kNN Search Guide — Elastic Docs",
+        "url": "https://www.elastic.co/docs/solutions/search/vector/knn"
+      }
+    ]
+  },
+  "hybrid-search-semantic-ranking": {
+    "description": "Hybrid search combines lexical BM25 retrieval with dense or learned sparse vector search so queries benefit from both exact keyword precision and semantic understanding. Rank fusion and semantic reranking unify disparate score scales into a single high-relevance result list.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hybrid Search Guide — Elastic Docs",
+        "url": "https://www.elastic.co/docs/solutions/search/hybrid-search"
+      }
+    ]
+  },
+  "hybrid-search-rrf": {
+    "description": "Merging lexical BM25 scores (unbounded positive floats) with kNN vector similarities (bounded 0 to 1) directly is fragile because their distributions differ wildly across queries. Reciprocal Rank Fusion (RRF) and normalized linear combinations solve this by fusing multiple retrievers cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hybrid Search Guide — Elastic Docs",
+        "url": "https://www.elastic.co/docs/solutions/search/hybrid-search"
+      }
+    ]
+  },
+  "reciprocal-rank-fusion-rrf-algorithm": {
+    "description": "Reciprocal Rank Fusion scores each document by summing 1 / (rank_constant + rank) across all sub-retrievers, relying purely on ordinal rank positions rather than raw score magnitudes. Documents ranked highly by both lexical and vector retrievers rise naturally to the top without manual score normalization.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Reciprocal Rank Fusion Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion"
+      }
+    ]
+  },
+  "combining-bm25-full-text-rank-knn-vector-rank": {
+    "description": "In Elasticsearch, an rrf retriever wraps a standard BM25 query alongside one or more kNN retrievers in a single _search request. Lexical matching catches exact product codes, names, and rare jargon while vector search bridges synonyms and conceptual intent.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hybrid Search Guide — Elastic Docs",
+        "url": "https://www.elastic.co/docs/solutions/search/hybrid-search"
+      }
+    ]
+  },
+  "rrf-rank-constant-window-size-tuning": {
+    "description": "RRF exposes two key parameters: window_size sets how many top results each retriever contributes to fusion, and rank_constant (default 60) controls how strongly top-ranked positions outweigh lower ranks. Larger rank_constant values smooth rank differences, while larger window_size values improve recall at modest CPU cost.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Reciprocal Rank Fusion Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion"
+      }
+    ]
+  },
+  "linear-score-combinations-with-query-boosting": {
+    "description": "Linear score combination blends lexical and kNN scores using explicit weights or boost multipliers (or the linear retriever with min-max/L2 normalization). Unlike rank-only RRF, linear combinations preserve score margins when one retriever has strong confidence, though they require empirical tuning on labeled relevance sets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hybrid Search Guide — Elastic Docs",
+        "url": "https://www.elastic.co/docs/solutions/search/hybrid-search"
+      }
+    ]
+  },
+  "learned-sparse-retrieval-ml": {
+    "description": "Learned sparse retrieval encodes text into weighted vocabulary expansions stored in standard inverted indices, combining neural semantic matching with Lucene's fast posting-list execution. Elasticsearch also supports importing custom PyTorch models and cross-encoder rerankers for domain-tuned ML search.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Semantic Reranking & ML Search — Elastic Docs",
+        "url": "https://www.elastic.co/docs/solutions/search/ranking/semantic-reranking"
+      }
+    ]
+  },
+  "elser-elastic-learned-sparse-encoder-sparse-vector-model": {
+    "description": "ELSER (Elastic Learned Sparse EncodeR) is Elastic's out-of-the-box sparse retrieval model that expands documents into weighted contextual terms stored in sparse_vector or semantic_text fields. It delivers strong zero-shot out-of-domain semantic accuracy without fine-tuning on your corpus.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Text Expansion & ELSER Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-text-expansion-query"
+      }
+    ]
+  },
+  "text-expansion-query-for-sparse-vector-retrieval": {
+    "description": "The text_expansion (and sparse_vector) query executes learned sparse retrieval by passing the query text through an inference model such as ELSER and scoring documents by the dot product of matching weighted tokens. Because sparse vectors leverage Lucene's inverted index, they pair naturally with standard filters and aggregations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "text_expansion Query Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-text-expansion-query"
+      }
+    ]
+  },
+  "deploying-pytorch-models-via-eland-into-elasticsearch": {
+    "description": "Eland is Elastic's Python DataFrame and ML toolkit that exports Hugging Face and PyTorch NLP models (such as embedding, NER, or text classification models) into TorchScript and uploads them to Elasticsearch ML nodes. Once deployed, models run inside ingest pipelines or inference endpoints without external serving infrastructure.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Eland Python Client — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/elasticsearch/clients/eland"
+      }
+    ]
+  },
+  "semantic-search-retrieval-augmented-generation-rag-pipelines": {
+    "description": "In RAG pipelines, Elasticsearch acts as the retrieval engine: documents are chunked, embedded (or encoded with ELSER), indexed with metadata, and retrieved via hybrid search plus semantic reranking before grounding an LLM prompt. Filtering by tenant or access control inside the retrieval query ensures grounded, permission-aware answers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Semantic Reranking & RAG — Elastic Docs",
+        "url": "https://www.elastic.co/docs/solutions/search/ranking/semantic-reranking"
+      }
+    ]
+  },
+  "index-lifecycle-management-ilm-data-streams": {
+    "description": "Index Lifecycle Management (ILM) and Data Streams automate the creation, rollover, tier migration, and retention of time-series indices like logs, metrics, and traces. Together they prevent unbounded shard growth and align storage costs with data age without manual cron jobs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Index Lifecycle Management — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/lifecycle/index-lifecycle-management"
+      }
+    ]
+  },
+  "index-lifecycle-management-ilm": {
+    "description": "ILM policies attach declarative lifecycle rules to indices and data streams via index templates, automatically executing actions like rollover, shrink, force-merge, searchable snapshot conversion, and deletion as indices age. Policy updates apply safely to both existing and newly rolled-over backing indices.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Index Lifecycle Management — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/lifecycle/index-lifecycle-management"
+      }
+    ]
+  },
+  "ilm-phases-hot-warm-cold-frozen-delete": {
+    "description": "An ILM policy progresses indices through up to five phases: Hot (active writes and fast queries), Warm (read-only, shrunk, and force-merged), Cold (infrequently queried, backed by mounted snapshots), Frozen (partially mounted searchable snapshots on object storage), and Delete (permanent removal past retention).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Index Lifecycle Management Phases — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/lifecycle/index-lifecycle-management"
+      }
+    ]
+  },
+  "rollover-api-triggers-max-age-max-primary-shard-size-max-docs": {
+    "description": "The Rollover action creates a fresh write index whenever the current index hits configured thresholds such as max_primary_shard_size (commonly 50 GB), max_age, or max_docs. Sizing rollovers by shard size rather than fixed daily indices avoids both tiny oversharded indices and oversized shards.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Index Lifecycle Management — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/lifecycle/index-lifecycle-management"
+      }
+    ]
+  },
+  "index-templates-composable-index-templates-component-templates": {
+    "description": "Composable index templates automatically apply settings, mappings, aliases, and ILM policies to newly created indices matching a name pattern. Reusable component templates let teams share standard blocks—such as ECS timestamp mappings or shard settings—across dozens of index templates without duplication.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Index Lifecycle & Templates Tutorial — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/lifecycle/index-lifecycle-management/tutorial-general-content-with-data-streams"
+      }
+    ]
+  },
+  "searchable-snapshots-in-cold-and-frozen-tiers": {
+    "description": "Searchable snapshots let Elasticsearch query indices stored directly in low-cost object storage (S3, GCS, or Azure Blob) without keeping full local copies or replicas. Cold tiers mount full snapshot copies locally for fast searches, while frozen tiers cache only recently accessed blocks on demand.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Searchable Snapshots — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/lifecycle/data-stream/dlm-searchable-snapshots"
+      }
+    ]
+  },
+  "data-streams-multi-cluster": {
+    "description": "Data streams abstract append-only time-series data across automatically managed backing indices, while cross-cluster search and replication connect geographically distributed clusters. Together they support global observability, disaster recovery, and low-latency regional reads.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Data Streams Tutorial — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/lifecycle/index-lifecycle-management/tutorial-general-content-with-data-streams"
+      }
+    ]
+  },
+  "data-streams-for-time-series-logs-and-events": {
+    "description": "A data stream provides a single logical name for ingesting and querying continuous streams of logs, metrics, and events, routing writes to the latest backing index and searches across all backing indices. Clients write to one endpoint without managing index naming dates or aliases manually.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Data Streams Tutorial — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/lifecycle/index-lifecycle-management/tutorial-general-content-with-data-streams"
+      }
+    ]
+  },
+  "backing-indices-management-in-data-streams": {
+    "description": "Behind every data stream sits a sequence of hidden, auto-generated backing indices (.ds-<stream>-<date>-<generation>), with only the newest designated as the write index. ILM rolls over and transitions older read-only backing indices through data tiers transparently while queries still span the full stream.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Data Streams Tutorial — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/lifecycle/index-lifecycle-management/tutorial-general-content-with-data-streams"
+      }
+    ]
+  },
+  "timestamp-requirement-and-append-only-ingestion": {
+    "description": "Every document ingested into a data stream must include a @timestamp field mapped as date or date_nanos and be indexed with op_type: create (append-only). Restricting writes to pure creates eliminates primary-shard ID lookups and avoids in-place mutation conflicts across rolled-over indices.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Data Streams Tutorial — Elastic Docs",
+        "url": "https://www.elastic.co/docs/manage-data/lifecycle/index-lifecycle-management/tutorial-general-content-with-data-streams"
+      }
+    ]
+  },
+  "elasticsearch-cross-cluster-search-ccs-cross-cluster-replication-ccr": {
+    "description": "Cross-cluster search (CCS) federates queries across remote Elasticsearch clusters in real time without duplicating data, while cross-cluster replication (CCR) continuously replicates leader indices to read-only follower indices in another region for active-passive disaster recovery and local read latency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cross-Cluster Replication — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/tools/cross-cluster-replication"
+      }
+    ]
+  },
+  "performance-tuning-snapshots-kibana": {
+    "description": "Operating Elasticsearch reliably at scale requires tuning bulk ingestion, refresh cadence, JVM heap sizing, shard counts, and thread pools alongside automated snapshot backups. Kibana and Stack Monitoring give operators visibility into cluster health, slow queries, and data exploration.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tune for Indexing Speed — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/indexing-speed"
+      }
+    ]
+  },
+  "cluster-ingestion-performance": {
+    "description": "High-throughput ingestion depends on batching requests, minimizing unnecessary segment refreshes, sizing JVM heap to preserve OS page cache, and balancing shards across nodes. Tuning these levers together prevents write rejections and GC stalls during traffic spikes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tune for Indexing Speed — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/indexing-speed"
+      }
+    ]
+  },
+  "bulk-api-indexing-optimization-bulk": {
+    "description": "The _bulk API batches hundreds or thousands of index, create, update, and delete operations into a single NDJSON HTTP request, drastically cutting network round trips and translog fsync overhead. Benchmark payload sizes (typically 5–15 MB per request) and concurrency to maximize throughput without triggering 429 rejections.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Bulk API Reference — Elastic Docs",
+        "url": "https://www.elastic.co/docs/api/elasticsearch/operation/operation-bulk"
+      }
+    ]
+  },
+  "tuning-refresh-interval-1-during-initial-ingestion": {
+    "description": "Temporarily setting index.refresh_interval to -1 (disabled) and number_of_replicas to 0 during initial bulk backfills stops Elasticsearch from creating tiny segments every second. Once loading finishes, restore refresh_interval (e.g., 1s or 30s) and re-enable replicas so documents become searchable and redundant.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tune for Indexing Speed — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/indexing-speed"
+      }
+    ]
+  },
+  "jvm-heap-sizing-set-heap-30gb-to-keep-compressed-oops-active": {
+    "description": "Allocate no more than 50% of host RAM to the Elasticsearch JVM heap and cap it below the compressed OOPs threshold (roughly 30–32 GB) so object pointers stay 32-bit. Keeping the remaining RAM free for the OS filesystem cache lets Lucene keep hot index segments in memory without JVM garbage collection overhead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tune for Indexing Speed & Heap Sizing — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/indexing-speed"
+      }
+    ]
+  },
+  "optimal-shard-sizing-rule-10gb-50gb-per-shard": {
+    "description": "Target roughly 10 GB to 50 GB per shard (up to 50 GB for logging workloads and 10–30 GB for low-latency search) and keep total shards per node proportional to heap size. Oversharding wastes heap and slows cluster state updates, while overly huge shards delay recovery and rebalancing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Elasticsearch Shard Tool & Sizing — Elastic Docs",
+        "url": "https://www.elastic.co/docs/reference/elasticsearch/command-line-tools/shard-tool"
+      }
+    ]
+  },
+  "thread-pools-tuning-write-search-get": {
+    "description": "Elasticsearch isolates operations into dedicated thread pools—including write, search, and get—sized automatically to available CPU cores with bounded queues. Rather than blindly expanding thread pools or queue sizes (which risks OOMs), handle EsRejectedExecutionException with client-side exponential backoff and cluster scaling.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tune for Indexing Speed — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/indexing-speed"
+      }
+    ]
+  },
+  "snapshots-backup-kibana": {
+    "description": "Production clusters protect against accidental deletion, corruption, and regional outages using incremental snapshots stored in durable remote repositories. Pairing automated Snapshot Lifecycle Management with Kibana tooling streamlines recovery, exploration, and cluster observability.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Snapshot and Restore — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore"
+      }
+    ]
+  },
+  "snapshot-repositories-aws-s3-google-cloud-storage-shared-nfs": {
+    "description": "Before taking backups, register a snapshot repository pointing to shared storage accessible by all master and data nodes, such as AWS S3, Google Cloud Storage, Azure Blob, or a shared NFS mount. Snapshots are incremental at the Lucene segment level, storing only blocks changed since the previous backup.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Snapshot and Restore Repositories — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore"
+      }
+    ]
+  },
+  "snapshot-lifecycle-management-slm-policies": {
+    "description": "Snapshot Lifecycle Management (SLM) schedules recurring snapshots using cron expressions and enforces retention rules (expire_after, min_count, max_count) to prune old backups automatically. SLM ensures consistent recovery points without external orchestration scripts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Snapshot and Restore & SLM — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore"
+      }
+    ]
+  },
+  "restoring-indices-and-indices-point-in-time-recovery": {
+    "description": "The Restore Snapshot API recovers full clusters, individual indices, or renamed copies from a chosen snapshot point in time without overwriting live indices. Regularly testing restores into a staging cluster verifies repository integrity and measures actual recovery time objectives (RTO).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Restore a Snapshot — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore/restore-snapshot"
+      }
+    ]
+  },
+  "kibana-dev-tools-discover-lens-and-dashboard-visualization": {
+    "description": "Kibana provides an interactive workspace for Elasticsearch: Dev Tools Console tests REST and Query DSL requests, Discover explores and filters raw documents, and Lens builds drag-and-drop charts assembled into real-time operational dashboards.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kibana Lens Visualizations — Elastic Docs",
+        "url": "https://www.elastic.co/docs/explore-analyze/visualize/lens"
+      },
+      {
+        "kind": "docs",
+        "title": "Kibana Discover — Elastic Docs",
+        "url": "https://www.elastic.co/docs/explore-analyze/discover"
+      }
+    ]
+  },
+  "elasticsearch-stack-monitoring-metricbeat-apm": {
+    "description": "Stack Monitoring collects node CPU, JVM heap, GC pauses, indexing latency, search rates, and shard health via Elastic Agent or Metricbeat and ships them to a dedicated monitoring cluster. Combining stack metrics with Elastic APM traces and alerts surfaces bottlenecks before users feel them.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Stack Monitoring — Elastic Docs",
+        "url": "https://www.elastic.co/docs/deploy-manage/monitor/stack-monitoring"
+      }
+    ]
+  }
+}

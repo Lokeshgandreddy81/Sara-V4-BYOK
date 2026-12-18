@@ -1,0 +1,457 @@
+{
+  "r-environment-basic-types": {
+    "description": "R is a statistical computing language and interactive environment built around vectorized arrays, data frames, and an extensive package ecosystem hosted on CRAN. Understanding how R evaluates expressions, manages workspace objects, and represents core data types prepares you for reliable data wrangling and modeling.",
+    "resources": [
+      {
+        "title": "The R Manuals (CRAN)",
+        "url": "https://cran.r-project.org/manuals.html",
+        "kind": "official"
+      },
+      {
+        "title": "R for Data Science (2e)",
+        "url": "https://r4ds.hadley.nz/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "core-syntax": {
+    "description": "R syntax combines expression-oriented evaluation, 1-based indexing, comments starting with #, and function calls that accept positional or named arguments with default values. Because almost every operation in R is a function call under the surface, mastering operator precedence, subsetting brackets, and package namespaces makes scripts concise and readable.",
+    "resources": [
+      {
+        "title": "The R Manuals (CRAN)",
+        "url": "https://cran.r-project.org/manuals.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "rstudio-posit-ide-setup": {
+    "description": "RStudio (by Posit) integrates a source editor, interactive R console, environment inspector, plot viewer, debugger, and project manager in a single workspace. Organizing work into RStudio Projects (.Rproj) automatically anchors working directories and pairs cleanly with renv and Git for reproducible analyses.",
+    "resources": [
+      {
+        "title": "Download RStudio Desktop and Server (Posit)",
+        "url": "https://posit.co/downloads",
+        "kind": "official"
+      }
+    ]
+  },
+  "variables-assignment-and": {
+    "description": "R conventionally uses the leftward arrow <- to bind values to variable names in scripts while reserving = primarily for passing named arguments inside function calls. R uses copy-on-modify semantics, so assigning one variable to another shares memory until one copy is actually mutated.",
+    "resources": [
+      {
+        "title": "R for Data Science (2e)",
+        "url": "https://r4ds.hadley.nz/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "atomic-data-types-numeric-character-logical-factor": {
+    "description": "R stores scalar values as length-one atomic vectors of type double (numeric), integer, character, or logical, alongside factors that encode categorical variables as integer levels with explicit labels. Knowing how implicit coercion promotes mixed types\u2014for example, combining logicals and characters into strings\u2014prevents subtle bugs during data cleaning.",
+    "resources": [
+      {
+        "title": "Advanced R (Hadley Wickham)",
+        "url": "https://adv-r.hadley.nz/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "atomic-vectors-vectorized-operations": {
+    "description": "Atomic vectors are homogeneous one-dimensional sequences created with c(), :, or seq(), and nearly all arithmetic, comparison, and math operators in R apply element-wise across entire vectors automatically. Writing vectorized expressions instead of element-by-element loops delegates work to compiled C code and runs orders of magnitude faster.",
+    "resources": [
+      {
+        "title": "Advanced R (Hadley Wickham)",
+        "url": "https://adv-r.hadley.nz/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "matrices-arrays-2d-and-multi-dimensional": {
+    "description": "Matrices are two-dimensional homogeneous atomic vectors with a dim attribute, while arrays extend that structure to three or more dimensions stored in column-major order. They support fast linear algebra operations such as matrix multiplication (%*%), transposition (t()), and eigenvalue decomposition for numerical modeling.",
+    "resources": [
+      {
+        "title": "The R Manuals (CRAN)",
+        "url": "https://cran.r-project.org/manuals.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "lists-heterogeneous-collections": {
+    "description": "Lists are recursive vectors capable of holding elements of different types and lengths\u2014including other lists, fitted model objects, and data frames\u2014in a single container. Distinguishing [ (which returns a sublist) from [[ and $ (which extract a single underlying element) is vital when inspecting model outputs or nested JSON.",
+    "resources": [
+      {
+        "title": "Advanced R (Hadley Wickham)",
+        "url": "https://adv-r.hadley.nz/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "data-frames-tibbles": {
+    "description": "Data frames are rectangular lists of equal-length column vectors that form the primary tabular structure for statistical analysis in R. Tibbles from the tidyverse modernize data frames with cleaner console printing, strict subsetting that never silently drops dimensions or partial-matches names, and native support for list-columns.",
+    "resources": [
+      {
+        "title": "R for Data Science (2e)",
+        "url": "https://r4ds.hadley.nz/",
+        "kind": "docs"
+      },
+      {
+        "title": "Tidyverse Official Site",
+        "url": "https://tidyverse.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "functions-flow-control": {
+    "description": "R supports imperative control flow alongside first-class functions, closures, and higher-order functionals that transform collections cleanly without mutable loop state. Structuring analyses into small, pure functions makes pipelines easier to test, reuse across projects, and debug when inputs change.",
+    "resources": [
+      {
+        "title": "Advanced R (Hadley Wickham)",
+        "url": "https://adv-r.hadley.nz/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "conditionals-if-else-ifelse-switch": {
+    "description": "Scalar if/else statements branch control flow on a single length-one logical condition, while vectorized ifelse() or dplyr::case_when() evaluate conditions element-by-element across entire columns. The switch() function dispatches cleanly across discrete character or integer cases without deeply nested if-else chains.",
+    "resources": [
+      {
+        "title": "The R Manuals (CRAN)",
+        "url": "https://cran.r-project.org/manuals.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "loops-for-while-repeat-break-next": {
+    "description": "R provides for, while, and repeat loops with break and next keywords for iterative algorithms where each step depends on the previous state. Pre-allocating output vectors with vector() before entering a loop avoids repeated O(n^2) memory copying that slows down naive R loops.",
+    "resources": [
+      {
+        "title": "R for Data Science (2e)",
+        "url": "https://r4ds.hadley.nz/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "writing-custom-functions-return-values": {
+    "description": "Custom R functions are defined with function(args) { ... } and automatically return the value of their last evaluated expression, though explicit return() supports early exits. Default parameter values, lazy argument evaluation, and ... forwarding let you build flexible wrappers around plotting and modeling functions.",
+    "resources": [
+      {
+        "title": "R for Data Science (2e)",
+        "url": "https://r4ds.hadley.nz/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "the-apply-family-apply-lapply-sapply-vapply": {
+    "description": "Base R's apply family iterates functions over margins of matrices (apply), lists and vectors returning a list (lapply), simplified vectors (sapply), or strictly type-checked outputs (vapply). Preferring vapply() in production scripts prevents silent type surprises when an input list is empty or unexpectedly changes shape.",
+    "resources": [
+      {
+        "title": "R Contributed Documentation",
+        "url": "https://www.r-project.org/other-docs.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "functional-programming-with-purrr-map-pmap-keep": {
+    "description": "The purrr package provides a consistent, type-stable suite of functional iteration tools including map(), map_dbl(), map_chr(), and pmap() for parallel iteration across multiple inputs, plus predicate helpers like keep() and discard(). Unlike sapply(), purrr functions always return the exact output type promised by their suffix or fail loudly.",
+    "resources": [
+      {
+        "title": "purrr Functional Programming Tools",
+        "url": "https://purrr.tidyverse.org/",
+        "kind": "official"
+      },
+      {
+        "title": "purrr Function Reference",
+        "url": "https://purrr.tidyverse.org/reference/index.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "scoping-rules-environments": {
+    "description": "R uses lexical scoping, meaning a function looks up free variables in the environment where it was defined rather than where it was called, walking up parent environments through attached packages to the global and base environments. Understanding environments explains how closures capture private state and how package namespaces prevent name collisions.",
+    "resources": [
+      {
+        "title": "Advanced R (Hadley Wickham)",
+        "url": "https://adv-r.hadley.nz/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "data-wrangling-with-dplyr-tidyr": {
+    "description": "Data wrangling in the tidyverse pairs dplyr's expressive table-manipulation verbs with tidyr's reshaping tools to turn raw exports into tidy datasets where every variable is a column and every observation is a row. Consistent verb signatures let the same readable code target local tibbles, DuckDB, Arrow, or SQL databases.",
+    "resources": [
+      {
+        "title": "Tidyverse Official Site",
+        "url": "https://tidyverse.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "core-dplyr": {
+    "description": "dplyr organizes tabular data manipulation around five core single-table verbs\u2014select, filter, arrange, mutate, and summarize\u2014that always take a data frame as their first argument and return a transformed data frame without mutating the original input in place.",
+    "resources": [
+      {
+        "title": "dplyr: A Grammar of Data Manipulation",
+        "url": "https://dplyr.tidyverse.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "the-pipe-operator-and": {
+    "description": "R's native pipe operator |> (introduced in R 4.1) and magrittr's %>% pass the output of one expression as the first argument to the next, turning deeply nested function calls into clean top-to-bottom pipelines. Modern R code favors the native |> pipe for zero package dependencies and lower runtime overhead.",
+    "resources": [
+      {
+        "title": "Introduction to dplyr (CRAN Vignette)",
+        "url": "https://cran.r-project.org/package=dplyr/vignettes/dplyr.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "dplyr-select-filter-arrange": {
+    "description": "select() chooses or renames columns using tidy-select helpers like starts_with() and where(), filter() keeps rows matching logical predicates, and arrange() sorts observations in ascending or descending order. Combining these three verbs quickly isolates relevant subsets and surfaces outliers during exploratory analysis.",
+    "resources": [
+      {
+        "title": "dplyr: A Grammar of Data Manipulation",
+        "url": "https://dplyr.tidyverse.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "dplyr-mutate-summarize-group-by": {
+    "description": "mutate() computes new columns or modifies existing ones while preserving row count, whereas group_by() (or the per-operation .by argument) partitions a table so summarize() collapses each group into aggregate metrics like counts, means, or quantiles. Together they power feature engineering and KPI aggregation tables.",
+    "resources": [
+      {
+        "title": "Introduction to dplyr (CRAN Vignette)",
+        "url": "https://cran.r-project.org/package=dplyr/vignettes/dplyr.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "tidyr-pivot-longer-pivot-wider": {
+    "description": "tidyr's pivot_longer() collapses multiple measurement columns into key-value pairs for tidy plotting and modeling, while pivot_wider() spreads categorical values back into separate columns for human-readable summary tables. Mastering both directions makes reshaping survey matrices, time series, and cross-tabs effortless.",
+    "resources": [
+      {
+        "title": "tidyr: Tidy Messy Data",
+        "url": "https://tidyr.tidyverse.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "handling-missing-values-na-complete-cases-na-omit": {
+    "description": "R represents missing data explicitly with typed NA constants that propagate through arithmetic and summary functions unless handled with na.rm = TRUE. Functions like is.na(), complete.cases(), na.omit(), and tidyr's drop_na(), fill(), and replace_na() let you inspect, drop, or impute missingness intentionally rather than silently skewing statistics.",
+    "resources": [
+      {
+        "title": "tidyr: Tidy Messy Data",
+        "url": "https://tidyr.tidyverse.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "joining-data-frames-inner-join-left-join-full-join": {
+    "description": "dplyr's mutating joins\u2014inner_join(), left_join(), right_join(), and full_join()\u2014combine relational tables on explicit join_by() keys while filtering joins (semi_join, anti_join) diagnose unmatched records. Specifying relationship checks like many-to-one guards against accidental row multiplication from duplicate keys.",
+    "resources": [
+      {
+        "title": "dplyr: A Grammar of Data Manipulation",
+        "url": "https://dplyr.tidyverse.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "data-import-with-readr-readxl-and-data-table": {
+    "description": "readr imports CSV, TSV, and delimited text files into tibbles quickly with explicit column-type specifications and clear parsing diagnostics, readxl reads Excel .xls and .xlsx sheets without Java dependencies, and data.table::fread() provides blazing multi-threaded ingestion for multi-gigabyte flat files.",
+    "resources": [
+      {
+        "title": "readr: Read Rectangular Text Data",
+        "url": "https://readr.tidyverse.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "grammar-of-graphics-plotting": {
+    "description": "The Grammar of Graphics decomposes any statistical chart into orthogonal building blocks: a dataset, aesthetic mappings from variables to visual channels, geometric marks, statistical transformations, scales, coordinate systems, and facets. Thinking in composable layers lets you build custom visualizations instead of picking from rigid chart templates.",
+    "resources": [
+      {
+        "title": "Introduction to ggplot2",
+        "url": "https://ggplot2.tidyverse.org/articles/ggplot2.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "ggplot2-core": {
+    "description": "ggplot2 is R's flagship visualization package, constructing plots incrementally by starting with ggplot(data, aes(...)) and adding layers, scales, facets, and themes with the + operator. Saving plots via ggsave() exports crisp vector PDFs, SVGs, or high-DPI PNGs at exact physical dimensions.",
+    "resources": [
+      {
+        "title": "Introduction to ggplot2",
+        "url": "https://ggplot2.tidyverse.org/articles/ggplot2.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "aesthetic-mapping-aes-x-y-color-size": {
+    "description": "Inside aes(), data columns are bound dynamically to visual properties such as x and y position, color, fill, shape, alpha, and size, automatically generating matching legends. Setting fixed styling constants outside aes() distinguishes data-driven encodings from uniform visual tweaks.",
+    "resources": [
+      {
+        "title": "ggplot2 Function Reference",
+        "url": "https://ggplot2.tidyverse.org/reference/index.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "geometric-objects-geom-point-geom-line-geom-col": {
+    "description": "Geometric layers determine how mapped observations render on screen\u2014geom_point() for scatter plots, geom_line() for ordered trends, and geom_col() or geom_bar() for categorical comparisons. Stacking multiple geoms such as points with geom_smooth() overlays raw observations and modeled trends in one view.",
+    "resources": [
+      {
+        "title": "ggplot2 Function Reference",
+        "url": "https://ggplot2.tidyverse.org/reference/index.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "distributions-geom-histogram-geom-density-geom-boxplot": {
+    "description": "Distribution geoms reveal skew, multimodality, spread, and outliers before fitting statistical models: geom_histogram() bins continuous values, geom_density() estimates smooth probability curves, and geom_boxplot() or geom_violin() compare distributions across groups cleanly.",
+    "resources": [
+      {
+        "title": "ggplot2 Function Reference",
+        "url": "https://ggplot2.tidyverse.org/reference/index.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "faceting-facet-wrap-facet-grid": {
+    "description": "Faceting splits a single visualization into small multiples conditioned on one variable (facet_wrap) or a two-dimensional grid of variables (facet_grid), sharing axes by default so patterns across subgroups can be compared directly without cluttered overlapping legends.",
+    "resources": [
+      {
+        "title": "Introduction to ggplot2",
+        "url": "https://ggplot2.tidyverse.org/articles/ggplot2.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "coordinate-systems-scales-scale-color-viridis-coord-flip": {
+    "description": "Scales control how data values translate into axis breaks, log transformations, and perceptually uniform colorblind-safe palettes like scale_color_viridis_d(), while coordinate functions such as coord_cartesian(), coord_fixed(), and coord_flip() adjust zooming, aspect ratios, and axis orientation without dropping out-of-range data.",
+    "resources": [
+      {
+        "title": "ggplot2 Function Reference",
+        "url": "https://ggplot2.tidyverse.org/reference/index.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "themes-publication-ready-styling-theme-minimal-cowplot": {
+    "description": "Complete themes like theme_minimal() and theme_classic() paired with fine-grained theme() overrides control typography, gridlines, margins, and legend placement, while layout packages like cowplot or patchwork align multi-panel figures with shared annotations for journals and executive decks.",
+    "resources": [
+      {
+        "title": "Introduction to ggplot2",
+        "url": "https://ggplot2.tidyverse.org/articles/ggplot2.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "interactive-visualizations-with-plotly-in-r": {
+    "description": "The plotly R package builds interactive HTML charts with hover tooltips, pan-and-zoom controls, and linked brushing either directly via plot_ly() or by converting existing ggplot2 graphics in one call with ggplotly(). Interactive figures embed seamlessly inside Quarto reports and Shiny web applications.",
+    "resources": [
+      {
+        "title": "Plotly R Open Source Graphing Library",
+        "url": "https://plotly.com/r/",
+        "kind": "official"
+      }
+    ]
+  },
+  "statistical-analysis-modeling": {
+    "description": "R was designed from the ground up for statistical computing, providing formula syntax (y ~ x1 + x2), built-in probability distributions, classical hypothesis tests, and generalized linear modeling right in the base stats package without external installations.",
+    "resources": [
+      {
+        "title": "The Comprehensive R Archive Network (CRAN)",
+        "url": "https://cran.r-project.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "statistical-inference": {
+    "description": "Statistical inference in R quantifies uncertainty around sample estimates using confidence intervals, p-values, resampling bootstraps, and model diagnostics so analysts can separate genuine effects from sampling noise before making decisions.",
+    "resources": [
+      {
+        "title": "R Contributed Documentation",
+        "url": "https://www.r-project.org/other-docs.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "summary-statistics-probability-distributions-rnorm-dnorm": {
+    "description": "Base R computes descriptive statistics with summary(), mean(), sd(), and quantile(), and follows a uniform four-prefix naming convention for every probability distribution: d for density (dnorm), p for cumulative probability (pnorm), q for quantiles (qnorm), and r for random simulation (rnorm).",
+    "resources": [
+      {
+        "title": "The R Manuals (CRAN)",
+        "url": "https://cran.r-project.org/manuals.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "hypothesis-testing-t-test-wilcox-test-chisq-test-cor-test": {
+    "description": "R's stats package provides consistent interfaces for comparing group means (t.test), non-parametric rank distributions (wilcox.test), categorical independence tables (chisq.test), and correlation significance (cor.test), returning structured htest objects with test statistics, p-values, and confidence intervals.",
+    "resources": [
+      {
+        "title": "R Contributed Documentation",
+        "url": "https://www.r-project.org/other-docs.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "linear-regression-lm-summary-predict": {
+    "description": "Ordinary least squares regression in R uses lm(y ~ x1 + x2, data = df) with expressive formula operators for interactions and polynomial terms. Inspecting summary(), residual diagnostic plots, and predict(..., interval = 'confidence') evaluates goodness of fit, coefficient significance, and out-of-sample forecasts.",
+    "resources": [
+      {
+        "title": "R Contributed Documentation",
+        "url": "https://www.r-project.org/other-docs.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "logistic-regression-glm-glm-with-binomial-family": {
+    "description": "Generalized linear models extend regression beyond normally distributed outcomes via glm(), with family = binomial(link = 'logit') modeling binary classification probabilities and Poisson or Gamma families handling counts and skewed positive responses. Calling predict(..., type = 'response') converts log-odds back into interpretable probabilities.",
+    "resources": [
+      {
+        "title": "The R Manuals (CRAN)",
+        "url": "https://cran.r-project.org/manuals.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "reproducible-research-with-quarto-r-markdown": {
+    "description": "Quarto and R Markdown weave narrative prose, LaTeX equations, executable R code chunks, and live figures into a single plain-text document that renders cleanly to HTML, PDF, Word, or Reveal.js slides. Re-executing the document whenever source data updates eliminates copy-paste errors in scientific papers and recurring business reports.",
+    "resources": [
+      {
+        "title": "Quarto Official Documentation",
+        "url": "https://quarto.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "building-interactive-web-apps-with-shiny": {
+    "description": "Shiny lets R analysts turn scripts, ggplot2 visuals, and statistical models into interactive reactive web applications without writing custom frontend JavaScript. A Shiny app pairs a declarative UI layout with a reactive server function that automatically recomputes only the outputs affected when a user adjusts filters or uploads data.",
+    "resources": [
+      {
+        "title": "Shiny by Posit",
+        "url": "https://shiny.posit.co/",
+        "kind": "official"
+      },
+      {
+        "title": "Shiny Server Open Source",
+        "url": "https://posit.co/products/open-source/shiny-server",
+        "kind": "docs"
+      }
+    ]
+  },
+  "package-development-devtools-in-r": {
+    "description": "Packaging reusable R functions with devtools, usethis, roxygen2, and testthat bundles source code, help pages, vignettes, dependency metadata (DESCRIPTION), and unit tests into a standard installable unit. Running devtools::check() verifies documentation, examples, and CRAN compliance before sharing internally or publishing publicly.",
+    "resources": [
+      {
+        "title": "R Packages (2e) by Hadley Wickham & Jennifer Bryan",
+        "url": "https://r-pkgs.org/",
+        "kind": "official"
+      },
+      {
+        "title": "R Packages Book Source (GitHub)",
+        "url": "https://github.com/hadley/r-pkgs",
+        "kind": "docs"
+      }
+    ]
+  }
+}

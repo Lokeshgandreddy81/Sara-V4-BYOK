@@ -1,0 +1,811 @@
+{
+  "roadmapId": "data-analyst",
+  "roadmapTitle": "Data Analyst",
+  "nodes": [
+    {
+      "id": "what-is-data-analytics",
+      "title": "What is Data Analytics?",
+      "section": "1. Data Analytics Fundamentals"
+    },
+    {
+      "id": "types-of-data-analytics",
+      "title": "Types of Data Analytics",
+      "section": "What is Data Analytics?"
+    },
+    {
+      "id": "descriptive-what-happened",
+      "title": "Descriptive: What happened?",
+      "section": "What is Data Analytics?"
+    },
+    {
+      "id": "diagnostic-why-did-it-happen",
+      "title": "Diagnostic: Why did it happen?",
+      "section": "What is Data Analytics?"
+    },
+    {
+      "id": "predictive-what-will-happen",
+      "title": "Predictive: What will happen?",
+      "section": "What is Data Analytics?"
+    },
+    {
+      "id": "prescriptive-what-should-we-do",
+      "title": "Prescriptive: What should we do?",
+      "section": "What is Data Analytics?"
+    },
+    {
+      "id": "the-data-analytics-lifecycle",
+      "title": "The Data Analytics Lifecycle",
+      "section": "What is Data Analytics?"
+    },
+    {
+      "id": "problem-definition-business-context",
+      "title": "Problem Definition & Business Context",
+      "section": "What is Data Analytics?"
+    },
+    {
+      "id": "data-extraction-ingestion",
+      "title": "Data Extraction & Ingestion",
+      "section": "What is Data Analytics?"
+    },
+    {
+      "id": "data-cleaning-transformation",
+      "title": "Data Cleaning & Transformation",
+      "section": "What is Data Analytics?"
+    },
+    {
+      "id": "exploratory-analysis-insights",
+      "title": "Exploratory Analysis & Insights",
+      "section": "What is Data Analytics?"
+    },
+    {
+      "id": "storytelling-stakeholder-reporting",
+      "title": "Storytelling & Stakeholder Reporting",
+      "section": "What is Data Analytics?"
+    },
+    {
+      "id": "descriptive-inferential-statistics",
+      "title": "Descriptive & Inferential Statistics",
+      "section": "2. Mathematics & Statistics"
+    },
+    {
+      "id": "descriptive-statistics",
+      "title": "Descriptive Statistics",
+      "section": "Descriptive & Inferential Statistics"
+    },
+    {
+      "id": "mean-median-mode",
+      "title": "Mean, Median, Mode",
+      "section": "Descriptive & Inferential Statistics"
+    },
+    {
+      "id": "variance-standard-deviation",
+      "title": "Variance & Standard Deviation",
+      "section": "Descriptive & Inferential Statistics"
+    },
+    {
+      "id": "percentiles-quartiles-iqr",
+      "title": "Percentiles, Quartiles & IQR",
+      "section": "Descriptive & Inferential Statistics"
+    },
+    {
+      "id": "correlation-covariance",
+      "title": "Correlation & Covariance",
+      "section": "Descriptive & Inferential Statistics"
+    },
+    {
+      "id": "skewness-kurtosis",
+      "title": "Skewness & Kurtosis",
+      "section": "Descriptive & Inferential Statistics"
+    },
+    {
+      "id": "inferential-statistics-probability",
+      "title": "Inferential Statistics & Probability",
+      "section": "Descriptive & Inferential Statistics"
+    },
+    {
+      "id": "normal-binomial-poisson-distributions",
+      "title": "Normal, Binomial & Poisson Distributions",
+      "section": "Descriptive & Inferential Statistics"
+    },
+    {
+      "id": "hypothesis-testing-p-values",
+      "title": "Hypothesis Testing & P-Values",
+      "section": "Descriptive & Inferential Statistics"
+    },
+    {
+      "id": "confidence-intervals-margin-of-error",
+      "title": "Confidence Intervals & Margin of Error",
+      "section": "Descriptive & Inferential Statistics"
+    },
+    {
+      "id": "z-tests-t-tests-anova",
+      "title": "Z-Tests, T-Tests & ANOVA",
+      "section": "Descriptive & Inferential Statistics"
+    },
+    {
+      "id": "chi-square-independence-test",
+      "title": "Chi-Square Independence Test",
+      "section": "Descriptive & Inferential Statistics"
+    },
+    {
+      "id": "spreadsheet-mastery",
+      "title": "Spreadsheet Mastery",
+      "section": "3. Spreadsheets (Excel & Google Sheets)"
+    },
+    {
+      "id": "microsoft-excel",
+      "title": "Microsoft Excel",
+      "section": "Spreadsheet Mastery"
+    },
+    {
+      "id": "xlookup-vlookup-index-match",
+      "title": "XLOOKUP, VLOOKUP, INDEX & MATCH",
+      "section": "Spreadsheet Mastery"
+    },
+    {
+      "id": "logical-if-ifs-sumifs-countifs",
+      "title": "Logical: IF, IFS, SUMIFS, COUNTIFS",
+      "section": "Spreadsheet Mastery"
+    },
+    {
+      "id": "text-date-manipulation-formulas",
+      "title": "Text & Date Manipulation Formulas",
+      "section": "Spreadsheet Mastery"
+    },
+    {
+      "id": "conditional-formatting-validation",
+      "title": "Conditional Formatting & Validation",
+      "section": "Spreadsheet Mastery"
+    },
+    {
+      "id": "google-sheets",
+      "title": "Google Sheets",
+      "section": "Spreadsheet Mastery"
+    },
+    {
+      "id": "pivot-tables-advanced-modeling",
+      "title": "Pivot Tables & Advanced Modeling",
+      "section": "Spreadsheet Mastery"
+    },
+    {
+      "id": "pivot-tables-calculated-fields",
+      "title": "Pivot Tables & Calculated Fields",
+      "section": "Spreadsheet Mastery"
+    },
+    {
+      "id": "pivot-charts-slicers-timelines",
+      "title": "Pivot Charts, Slicers & Timelines",
+      "section": "Spreadsheet Mastery"
+    },
+    {
+      "id": "power-query-for-data-ingestion",
+      "title": "Power Query for Data Ingestion",
+      "section": "Spreadsheet Mastery"
+    },
+    {
+      "id": "what-if-analysis-goal-seek-solver",
+      "title": "What-If Analysis: Goal Seek & Solver",
+      "section": "Spreadsheet Mastery"
+    },
+    {
+      "id": "macros-vba-google-apps-script",
+      "title": "Macros & VBA / Google Apps Script",
+      "section": "Spreadsheet Mastery"
+    },
+    {
+      "id": "sql-fundamentals",
+      "title": "SQL Fundamentals",
+      "section": "4. SQL & Relational Databases"
+    },
+    {
+      "id": "core-sql-querying",
+      "title": "Core SQL Querying",
+      "section": "SQL Fundamentals"
+    },
+    {
+      "id": "select-distinct-where-order-by",
+      "title": "SELECT, DISTINCT, WHERE, ORDER BY",
+      "section": "SQL Fundamentals"
+    },
+    {
+      "id": "filtering-and-or-between-in-like",
+      "title": "Filtering: AND, OR, BETWEEN, IN, LIKE",
+      "section": "SQL Fundamentals"
+    },
+    {
+      "id": "aggregations-count-sum-avg-min-max",
+      "title": "Aggregations: COUNT, SUM, AVG, MIN, MAX",
+      "section": "SQL Fundamentals"
+    },
+    {
+      "id": "grouping-filtering-group-by-having",
+      "title": "Grouping & Filtering: GROUP BY & HAVING",
+      "section": "SQL Fundamentals"
+    },
+    {
+      "id": "database-systems-warehouses",
+      "title": "Database Systems & Warehouses",
+      "section": "SQL Fundamentals"
+    },
+    {
+      "id": "postgresql",
+      "title": "PostgreSQL",
+      "section": "SQL Fundamentals"
+    },
+    {
+      "id": "mysql",
+      "title": "MySQL",
+      "section": "SQL Fundamentals"
+    },
+    {
+      "id": "microsoft-sql-server",
+      "title": "Microsoft SQL Server",
+      "section": "SQL Fundamentals"
+    },
+    {
+      "id": "sqlite",
+      "title": "SQLite",
+      "section": "SQL Fundamentals"
+    },
+    {
+      "id": "data-warehouses-bigquery-snowflake",
+      "title": "Data Warehouses: BigQuery, Snowflake",
+      "section": "SQL Fundamentals"
+    },
+    {
+      "id": "advanced-sql-analytical-queries",
+      "title": "Advanced SQL & Analytical Queries",
+      "section": "4. SQL & Relational Databases"
+    },
+    {
+      "id": "relational-joins-set-operations",
+      "title": "Relational Joins & Set Operations",
+      "section": "Advanced SQL & Analytical Queries"
+    },
+    {
+      "id": "inner-left-right-full-outer-join",
+      "title": "INNER, LEFT, RIGHT, FULL OUTER JOIN",
+      "section": "Advanced SQL & Analytical Queries"
+    },
+    {
+      "id": "self-joins-cross-joins",
+      "title": "Self Joins & Cross Joins",
+      "section": "Advanced SQL & Analytical Queries"
+    },
+    {
+      "id": "union-union-all-intersect",
+      "title": "UNION, UNION ALL, INTERSECT",
+      "section": "Advanced SQL & Analytical Queries"
+    },
+    {
+      "id": "subqueries-scalar-correlated",
+      "title": "Subqueries: Scalar & Correlated",
+      "section": "Advanced SQL & Analytical Queries"
+    },
+    {
+      "id": "window-functions-ctes",
+      "title": "Window Functions & CTEs",
+      "section": "Advanced SQL & Analytical Queries"
+    },
+    {
+      "id": "row-number-rank-dense-rank",
+      "title": "ROW_NUMBER, RANK, DENSE_RANK",
+      "section": "Advanced SQL & Analytical Queries"
+    },
+    {
+      "id": "lead-lag-first-value-last-value",
+      "title": "LEAD, LAG, FIRST_VALUE, LAST_VALUE",
+      "section": "Advanced SQL & Analytical Queries"
+    },
+    {
+      "id": "ntile-running-cumulative-totals",
+      "title": "NTILE & Running Cumulative Totals",
+      "section": "Advanced SQL & Analytical Queries"
+    },
+    {
+      "id": "common-table-expressions-ctes",
+      "title": "Common Table Expressions (CTEs)",
+      "section": "Advanced SQL & Analytical Queries"
+    },
+    {
+      "id": "conditional-branching-case-when",
+      "title": "Conditional Branching: CASE WHEN",
+      "section": "Advanced SQL & Analytical Queries"
+    },
+    {
+      "id": "pick-a-programming-language",
+      "title": "Pick a Programming Language",
+      "section": "5. Programming Languages (Python or R)"
+    },
+    {
+      "id": "python-for-analytics",
+      "title": "Python for Analytics",
+      "section": "Pick a Programming Language"
+    },
+    {
+      "id": "data-types-lists-dicts-sets",
+      "title": "Data Types, Lists, Dicts, Sets",
+      "section": "Pick a Programming Language"
+    },
+    {
+      "id": "loops-conditionals-comprehensions",
+      "title": "Loops, Conditionals, Comprehensions",
+      "section": "Pick a Programming Language"
+    },
+    {
+      "id": "functions-modules-exception-handling",
+      "title": "Functions, Modules & Exception Handling",
+      "section": "Pick a Programming Language"
+    },
+    {
+      "id": "jupyter-notebooks-google-colab",
+      "title": "Jupyter Notebooks & Google Colab",
+      "section": "Pick a Programming Language"
+    },
+    {
+      "id": "r-programming",
+      "title": "R Programming",
+      "section": "Pick a Programming Language"
+    },
+    {
+      "id": "r-syntax-vectors-factors",
+      "title": "R Syntax, Vectors & Factors",
+      "section": "Pick a Programming Language"
+    },
+    {
+      "id": "data-frames-tibbles",
+      "title": "Data Frames & Tibbles",
+      "section": "Pick a Programming Language"
+    },
+    {
+      "id": "rstudio-r-markdown",
+      "title": "RStudio & R Markdown",
+      "section": "Pick a Programming Language"
+    },
+    {
+      "id": "data-manipulation-libraries",
+      "title": "Data Manipulation Libraries",
+      "section": "Pick a Programming Language"
+    },
+    {
+      "id": "numpy-arrays-vectorization",
+      "title": "NumPy: Arrays & Vectorization",
+      "section": "Pick a Programming Language"
+    },
+    {
+      "id": "pandas-dataframes-series",
+      "title": "Pandas: DataFrames & Series",
+      "section": "Pick a Programming Language"
+    },
+    {
+      "id": "indexing-slicing-filtering",
+      "title": "Indexing, Slicing & Filtering",
+      "section": "Pick a Programming Language"
+    },
+    {
+      "id": "groupby-aggregations-pivot-tables",
+      "title": "GroupBy, Aggregations & Pivot Tables",
+      "section": "Pick a Programming Language"
+    },
+    {
+      "id": "merging-joining-reshaping-data",
+      "title": "Merging, Joining & Reshaping Data",
+      "section": "Pick a Programming Language"
+    },
+    {
+      "id": "r-tidyverse-dplyr-tidyr",
+      "title": "R Tidyverse: dplyr & tidyr",
+      "section": "Pick a Programming Language"
+    },
+    {
+      "id": "data-collection-wrangling",
+      "title": "Data Collection & Wrangling",
+      "section": "6. Data Collection, Cleaning & Preparation"
+    },
+    {
+      "id": "data-ingestion-sourcing",
+      "title": "Data Ingestion & Sourcing",
+      "section": "Data Collection & Wrangling"
+    },
+    {
+      "id": "flat-files-csv-excel-json-parquet",
+      "title": "Flat Files: CSV, Excel, JSON, Parquet",
+      "section": "Data Collection & Wrangling"
+    },
+    {
+      "id": "connecting-to-sql-databases-sqlalchemy",
+      "title": "Connecting to SQL Databases (SQLAlchemy)",
+      "section": "Data Collection & Wrangling"
+    },
+    {
+      "id": "consuming-rest-apis-requests-library",
+      "title": "Consuming REST APIs (Requests library)",
+      "section": "Data Collection & Wrangling"
+    },
+    {
+      "id": "web-scraping-with-beautifulsoup",
+      "title": "Web Scraping with BeautifulSoup",
+      "section": "Data Collection & Wrangling"
+    },
+    {
+      "id": "handling-missing-data-imputation",
+      "title": "Handling Missing Data & Imputation",
+      "section": "Data Collection & Wrangling"
+    },
+    {
+      "id": "detecting-removing-duplicates",
+      "title": "Detecting & Removing Duplicates",
+      "section": "Data Collection & Wrangling"
+    },
+    {
+      "id": "data-type-casting-parsing-dates",
+      "title": "Data Type Casting & Parsing Dates",
+      "section": "Data Collection & Wrangling"
+    },
+    {
+      "id": "string-cleaning-regex-matching",
+      "title": "String Cleaning & Regex Matching",
+      "section": "Data Collection & Wrangling"
+    },
+    {
+      "id": "outlier-detection-iqr-z-score",
+      "title": "Outlier Detection: IQR & Z-Score",
+      "section": "Data Collection & Wrangling"
+    },
+    {
+      "id": "exploratory-data-analysis",
+      "title": "Exploratory Data Analysis",
+      "section": "7. Exploratory Data Analysis (EDA)"
+    },
+    {
+      "id": "statistical-profiling",
+      "title": "Statistical Profiling",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "summary-statistics-describe-info",
+      "title": "Summary Statistics: describe(), info()",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "categorical-frequency-distributions",
+      "title": "Categorical Frequency Distributions",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "skewness-anomaly-identification",
+      "title": "Skewness & Anomaly Identification",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "cardinality-uniqueness-checks",
+      "title": "Cardinality & Uniqueness Checks",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "multivariate-relationship-analysis",
+      "title": "Multivariate Relationship Analysis",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "correlation-matrices-heatmaps",
+      "title": "Correlation Matrices & Heatmaps",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "scatter-plots-feature-interactions",
+      "title": "Scatter Plots & Feature Interactions",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "distribution-plots-histograms-box-plots",
+      "title": "Distribution Plots: Histograms & Box Plots",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "time-series-trends-seasonality",
+      "title": "Time-Series Trends & Seasonality",
+      "section": "Exploratory Data Analysis"
+    },
+    {
+      "id": "data-visualization",
+      "title": "Data Visualization",
+      "section": "8. Data Visualization & Storytelling"
+    },
+    {
+      "id": "python-plotting-libraries",
+      "title": "Python Plotting Libraries",
+      "section": "Data Visualization"
+    },
+    {
+      "id": "matplotlib-subplots-line-bar-charts",
+      "title": "Matplotlib: Subplots & Line/Bar Charts",
+      "section": "Data Visualization"
+    },
+    {
+      "id": "seaborn-statistical-plots-heatmaps",
+      "title": "Seaborn: Statistical Plots & Heatmaps",
+      "section": "Data Visualization"
+    },
+    {
+      "id": "plotly-interactive-dashboards",
+      "title": "Plotly: Interactive Dashboards",
+      "section": "Data Visualization"
+    },
+    {
+      "id": "r-visualization",
+      "title": "R Visualization",
+      "section": "Data Visualization"
+    },
+    {
+      "id": "ggplot2-grammar-of-graphics",
+      "title": "ggplot2: Grammar of Graphics",
+      "section": "Data Visualization"
+    },
+    {
+      "id": "aesthetics-geoms-faceting",
+      "title": "Aesthetics, Geoms & Faceting",
+      "section": "Data Visualization"
+    },
+    {
+      "id": "visual-storytelling-best-practices",
+      "title": "Visual Storytelling Best Practices",
+      "section": "Data Visualization"
+    },
+    {
+      "id": "selecting-the-right-chart-type",
+      "title": "Selecting the Right Chart Type",
+      "section": "Data Visualization"
+    },
+    {
+      "id": "maximizing-data-to-ink-ratio",
+      "title": "Maximizing Data-to-Ink Ratio",
+      "section": "Data Visualization"
+    },
+    {
+      "id": "color-theory-palettes-contrast",
+      "title": "Color Theory, Palettes & Contrast",
+      "section": "Data Visualization"
+    },
+    {
+      "id": "callouts-annotations-key-milestones",
+      "title": "Callouts, Annotations & Key Milestones",
+      "section": "Data Visualization"
+    },
+    {
+      "id": "accessibility-clear-executive-takeaways",
+      "title": "Accessibility & Clear Executive Takeaways",
+      "section": "Data Visualization"
+    },
+    {
+      "id": "bi-platforms-modeling",
+      "title": "BI Platforms & Modeling",
+      "section": "9. Business Intelligence (BI) & Dashboards"
+    },
+    {
+      "id": "microsoft-power-bi",
+      "title": "Microsoft Power BI",
+      "section": "BI Platforms & Modeling"
+    },
+    {
+      "id": "power-query-etl-m-transformations",
+      "title": "Power Query ETL & M Transformations",
+      "section": "BI Platforms & Modeling"
+    },
+    {
+      "id": "data-modeling-star-schema-relationships",
+      "title": "Data Modeling: Star Schema & Relationships",
+      "section": "BI Platforms & Modeling"
+    },
+    {
+      "id": "dax-formulas-measures-calculated-columns",
+      "title": "DAX Formulas: Measures & Calculated Columns",
+      "section": "BI Platforms & Modeling"
+    },
+    {
+      "id": "interactive-reports-slicers-tooltips",
+      "title": "Interactive Reports, Slicers & Tooltips",
+      "section": "BI Platforms & Modeling"
+    },
+    {
+      "id": "power-bi-service-scheduled-refreshes",
+      "title": "Power BI Service & Scheduled Refreshes",
+      "section": "BI Platforms & Modeling"
+    },
+    {
+      "id": "tableau",
+      "title": "Tableau",
+      "section": "BI Platforms & Modeling"
+    },
+    {
+      "id": "worksheets-dashboards-stories",
+      "title": "Worksheets, Dashboards & Stories",
+      "section": "BI Platforms & Modeling"
+    },
+    {
+      "id": "calculated-fields-lod-expressions",
+      "title": "Calculated Fields & LOD Expressions",
+      "section": "BI Platforms & Modeling"
+    },
+    {
+      "id": "parameters-filters-actions",
+      "title": "Parameters, Filters & Actions",
+      "section": "BI Platforms & Modeling"
+    },
+    {
+      "id": "tableau-server-tableau-cloud",
+      "title": "Tableau Server & Tableau Cloud",
+      "section": "BI Platforms & Modeling"
+    },
+    {
+      "id": "google-looker-studio",
+      "title": "Google Looker Studio",
+      "section": "BI Platforms & Modeling"
+    },
+    {
+      "id": "looker-lookml",
+      "title": "Looker & LookML",
+      "section": "BI Platforms & Modeling"
+    },
+    {
+      "id": "metabase",
+      "title": "Metabase",
+      "section": "BI Platforms & Modeling"
+    },
+    {
+      "id": "git-project-reproducibility",
+      "title": "Git & Project Reproducibility",
+      "section": "10. Version Control & Portfolio Engineering"
+    },
+    {
+      "id": "version-control-with-git",
+      "title": "Version Control with Git",
+      "section": "Git & Project Reproducibility"
+    },
+    {
+      "id": "git-basics-clone-branch-commit-push",
+      "title": "Git Basics: clone, branch, commit, push",
+      "section": "Git & Project Reproducibility"
+    },
+    {
+      "id": "managing-jupyter-notebooks-with-git",
+      "title": "Managing Jupyter Notebooks with Git",
+      "section": "Git & Project Reproducibility"
+    },
+    {
+      "id": "pull-requests-code-reviews",
+      "title": "Pull Requests & Code Reviews",
+      "section": "Git & Project Reproducibility"
+    },
+    {
+      "id": "reproducibility-portfolio",
+      "title": "Reproducibility & Portfolio",
+      "section": "Git & Project Reproducibility"
+    },
+    {
+      "id": "clear-readme-project-documentation",
+      "title": "Clear README & Project Documentation",
+      "section": "Git & Project Reproducibility"
+    },
+    {
+      "id": "requirements-txt-virtual-environments",
+      "title": "requirements.txt & Virtual Environments",
+      "section": "Git & Project Reproducibility"
+    },
+    {
+      "id": "publishing-portfolios-on-github-kaggle",
+      "title": "Publishing Portfolios on GitHub & Kaggle",
+      "section": "Git & Project Reproducibility"
+    },
+    {
+      "id": "hosting-public-dashboards-tableau-public-streamlit",
+      "title": "Hosting Public Dashboards (Tableau Public / Streamlit)",
+      "section": "Git & Project Reproducibility"
+    },
+    {
+      "id": "applied-machine-learning-basics",
+      "title": "Applied Machine Learning Basics",
+      "section": "11. Applied Analytics & Business Acumen"
+    },
+    {
+      "id": "predictive-modeling-fundamentals",
+      "title": "Predictive Modeling Fundamentals",
+      "section": "Applied Machine Learning Basics"
+    },
+    {
+      "id": "linear-regression-for-forecasting",
+      "title": "Linear Regression for Forecasting",
+      "section": "Applied Machine Learning Basics"
+    },
+    {
+      "id": "logistic-regression-for-classification",
+      "title": "Logistic Regression for Classification",
+      "section": "Applied Machine Learning Basics"
+    },
+    {
+      "id": "k-means-clustering-for-customer-segmentation",
+      "title": "K-Means Clustering for Customer Segmentation",
+      "section": "Applied Machine Learning Basics"
+    },
+    {
+      "id": "decision-trees-random-forests",
+      "title": "Decision Trees & Random Forests",
+      "section": "Applied Machine Learning Basics"
+    },
+    {
+      "id": "model-evaluation-r-rmse-precision-recall",
+      "title": "Model Evaluation: R², RMSE, Precision/Recall",
+      "section": "Applied Machine Learning Basics"
+    },
+    {
+      "id": "scikit-learn-toolkit",
+      "title": "Scikit-Learn Toolkit",
+      "section": "Applied Machine Learning Basics"
+    },
+    {
+      "id": "data-preprocessing-standardscaler-onehotencoder",
+      "title": "Data Preprocessing: StandardScaler, OneHotEncoder",
+      "section": "Applied Machine Learning Basics"
+    },
+    {
+      "id": "train-test-splits-cross-validation",
+      "title": "Train-Test Splits & Cross-Validation",
+      "section": "Applied Machine Learning Basics"
+    },
+    {
+      "id": "scikit-learn-model-pipelines",
+      "title": "Scikit-Learn Model Pipelines",
+      "section": "Applied Machine Learning Basics"
+    },
+    {
+      "id": "business-strategy-communication",
+      "title": "Business Strategy & Communication",
+      "section": "11. Applied Analytics & Business Acumen"
+    },
+    {
+      "id": "key-business-metrics-kpis",
+      "title": "Key Business Metrics & KPIs",
+      "section": "Business Strategy & Communication"
+    },
+    {
+      "id": "financial-revenue-gmv-cogs-ebitda",
+      "title": "Financial: Revenue, GMV, COGS, EBITDA",
+      "section": "Business Strategy & Communication"
+    },
+    {
+      "id": "saas-arr-mrr-churn-rate-ltv-cac",
+      "title": "SaaS: ARR, MRR, Churn Rate, LTV, CAC",
+      "section": "Business Strategy & Communication"
+    },
+    {
+      "id": "product-dau-mau-retention-rate-nps",
+      "title": "Product: DAU/MAU, Retention Rate, NPS",
+      "section": "Business Strategy & Communication"
+    },
+    {
+      "id": "stakeholder-management-strategy",
+      "title": "Stakeholder Management & Strategy",
+      "section": "Business Strategy & Communication"
+    },
+    {
+      "id": "translating-business-questions-into-queries",
+      "title": "Translating Business Questions into Queries",
+      "section": "Business Strategy & Communication"
+    },
+    {
+      "id": "structuring-executive-slide-decks",
+      "title": "Structuring Executive Slide Decks",
+      "section": "Business Strategy & Communication"
+    },
+    {
+      "id": "root-cause-analysis-anomaly-investigation",
+      "title": "Root Cause Analysis & Anomaly Investigation",
+      "section": "Business Strategy & Communication"
+    },
+    {
+      "id": "delivering-clear-actionable-recommendations",
+      "title": "Delivering Clear Actionable Recommendations",
+      "section": "Business Strategy & Communication"
+    }
+  ]
+}

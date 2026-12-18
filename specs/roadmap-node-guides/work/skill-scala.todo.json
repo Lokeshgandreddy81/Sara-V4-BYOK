@@ -1,0 +1,666 @@
+{
+  "roadmapId": "skill-scala",
+  "roadmapTitle": "Scala",
+  "nodes": [
+    {
+      "id": "variables-types",
+      "title": "Variables & Types",
+      "section": "Scala Basics & Fundamentals"
+    },
+    {
+      "id": "variables-declarations",
+      "title": "Variables & Declarations",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "val-immutable-values",
+      "title": "val (Immutable Values)",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "var-mutable-variables",
+      "title": "var (Mutable Variables)",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "type-inference",
+      "title": "Type Inference",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "lazy-val-lazy-evaluation",
+      "title": "lazy val (Lazy Evaluation)",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "type-hierarchy",
+      "title": "Type Hierarchy",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "any-anyval-anyref",
+      "title": "Any, AnyVal & AnyRef",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "int-double-boolean-char",
+      "title": "Int, Double, Boolean, Char",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "unit-equivalent-to-void",
+      "title": "Unit (equivalent to void)",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "nothing-null",
+      "title": "Nothing & Null",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "expressions-string-interpolation",
+      "title": "Expressions & String Interpolation",
+      "section": "Scala Basics & Fundamentals"
+    },
+    {
+      "id": "expression-oriented-programming",
+      "title": "Expression-Oriented Programming",
+      "section": "Expressions & String Interpolation"
+    },
+    {
+      "id": "expressions-vs-statements",
+      "title": "Expressions vs Statements",
+      "section": "Expressions & String Interpolation"
+    },
+    {
+      "id": "blocks-returning-values",
+      "title": "Blocks Returning Values",
+      "section": "Expressions & String Interpolation"
+    },
+    {
+      "id": "if-else-as-expressions",
+      "title": "if / else as Expressions",
+      "section": "Expressions & String Interpolation"
+    },
+    {
+      "id": "unit-returning-side-effects",
+      "title": "Unit-returning side effects",
+      "section": "Expressions & String Interpolation"
+    },
+    {
+      "id": "string-interpolation",
+      "title": "String Interpolation",
+      "section": "Expressions & String Interpolation"
+    },
+    {
+      "id": "s-string-interpolator",
+      "title": "s\"\" String Interpolator",
+      "section": "Expressions & String Interpolation"
+    },
+    {
+      "id": "f-formatted-interpolator",
+      "title": "f\"\" Formatted Interpolator",
+      "section": "Expressions & String Interpolation"
+    },
+    {
+      "id": "raw-raw-string-literals",
+      "title": "raw\"\" Raw String Literals",
+      "section": "Expressions & String Interpolation"
+    },
+    {
+      "id": "multiline-strings",
+      "title": "Multiline Strings (\"\"\"...\"\"\")",
+      "section": "Expressions & String Interpolation"
+    },
+    {
+      "id": "classes-objects-traits",
+      "title": "Classes, Objects & Traits",
+      "section": "OOP & Case Classes"
+    },
+    {
+      "id": "classes-singletons",
+      "title": "Classes & Singletons",
+      "section": "Classes, Objects & Traits"
+    },
+    {
+      "id": "primary-auxiliary-constructors",
+      "title": "Primary & Auxiliary Constructors",
+      "section": "Classes, Objects & Traits"
+    },
+    {
+      "id": "field-visibility-private-protected",
+      "title": "Field Visibility (private, protected)",
+      "section": "Classes, Objects & Traits"
+    },
+    {
+      "id": "companion-objects-apply",
+      "title": "Companion Objects & apply()",
+      "section": "Classes, Objects & Traits"
+    },
+    {
+      "id": "singletons-using-object-keyword",
+      "title": "Singletons using object keyword",
+      "section": "Classes, Objects & Traits"
+    },
+    {
+      "id": "traits-mixins",
+      "title": "Traits & Mixins",
+      "section": "Classes, Objects & Traits"
+    },
+    {
+      "id": "traits-as-interfaces-with-implementations",
+      "title": "Traits as Interfaces with Implementations",
+      "section": "Classes, Objects & Traits"
+    },
+    {
+      "id": "mixin-composition-with-keyword",
+      "title": "Mixin Composition (with keyword)",
+      "section": "Classes, Objects & Traits"
+    },
+    {
+      "id": "trait-linearization-diamond-problem",
+      "title": "Trait Linearization & Diamond Problem",
+      "section": "Classes, Objects & Traits"
+    },
+    {
+      "id": "abstract-classes-vs-traits",
+      "title": "Abstract Classes vs Traits",
+      "section": "Classes, Objects & Traits"
+    },
+    {
+      "id": "case-classes-pattern-matching",
+      "title": "Case Classes & Pattern Matching",
+      "section": "OOP & Case Classes"
+    },
+    {
+      "id": "case-classes",
+      "title": "Case Classes",
+      "section": "Case Classes & Pattern Matching"
+    },
+    {
+      "id": "case-classes-immutable-fields",
+      "title": "Case Classes & Immutable Fields",
+      "section": "Case Classes & Pattern Matching"
+    },
+    {
+      "id": "automatic-equals-hashcode-tostring",
+      "title": "Automatic equals, hashCode & toString",
+      "section": "Case Classes & Pattern Matching"
+    },
+    {
+      "id": "built-in-copy-method",
+      "title": "Built-in copy() Method",
+      "section": "Case Classes & Pattern Matching"
+    },
+    {
+      "id": "case-objects-enumerations",
+      "title": "Case Objects & Enumerations",
+      "section": "Case Classes & Pattern Matching"
+    },
+    {
+      "id": "pattern-matching-adts",
+      "title": "Pattern Matching & ADTs",
+      "section": "Case Classes & Pattern Matching"
+    },
+    {
+      "id": "match-expressions",
+      "title": "match Expressions",
+      "section": "Case Classes & Pattern Matching"
+    },
+    {
+      "id": "pattern-guards-if-conditions",
+      "title": "Pattern Guards (if conditions)",
+      "section": "Case Classes & Pattern Matching"
+    },
+    {
+      "id": "extractor-patterns-unapply",
+      "title": "Extractor Patterns & unapply",
+      "section": "Case Classes & Pattern Matching"
+    },
+    {
+      "id": "sealed-traits-exhaustive-matching",
+      "title": "Sealed Traits & Exhaustive Matching",
+      "section": "Case Classes & Pattern Matching"
+    },
+    {
+      "id": "pure-functions-lambdas",
+      "title": "Pure Functions & Lambdas",
+      "section": "Functional Programming in Scala"
+    },
+    {
+      "id": "functions-as-first-class-citizens",
+      "title": "Functions as First-Class Citizens",
+      "section": "Pure Functions & Lambdas"
+    },
+    {
+      "id": "referential-transparency",
+      "title": "Referential Transparency",
+      "section": "Pure Functions & Lambdas"
+    },
+    {
+      "id": "side-effect-free-functions",
+      "title": "Side-Effect Free Functions",
+      "section": "Pure Functions & Lambdas"
+    },
+    {
+      "id": "anonymous-functions-lambdas",
+      "title": "Anonymous Functions (Lambdas)",
+      "section": "Pure Functions & Lambdas"
+    },
+    {
+      "id": "function1-function22-types",
+      "title": "Function1 ... Function22 Types",
+      "section": "Pure Functions & Lambdas"
+    },
+    {
+      "id": "higher-order-mechanics",
+      "title": "Higher-Order Mechanics",
+      "section": "Pure Functions & Lambdas"
+    },
+    {
+      "id": "higher-order-functions-hofs",
+      "title": "Higher-Order Functions (HOFs)",
+      "section": "Pure Functions & Lambdas"
+    },
+    {
+      "id": "currying-multiple-parameter-lists",
+      "title": "Currying & Multiple Parameter Lists",
+      "section": "Pure Functions & Lambdas"
+    },
+    {
+      "id": "partially-applied-functions",
+      "title": "Partially Applied Functions",
+      "section": "Pure Functions & Lambdas"
+    },
+    {
+      "id": "by-name-parameters-t",
+      "title": "By-Name Parameters (=> T)",
+      "section": "Pure Functions & Lambdas"
+    },
+    {
+      "id": "functional-error-handling",
+      "title": "Functional Error Handling",
+      "section": "Functional Programming in Scala"
+    },
+    {
+      "id": "option-type",
+      "title": "Option Type",
+      "section": "Functional Error Handling"
+    },
+    {
+      "id": "option-some-vs-none",
+      "title": "Option (Some vs None)",
+      "section": "Functional Error Handling"
+    },
+    {
+      "id": "eliminating-nullpointerexceptions",
+      "title": "Eliminating NullPointerExceptions",
+      "section": "Functional Error Handling"
+    },
+    {
+      "id": "getorelse-orelse-fold",
+      "title": "getOrElse, orElse, fold",
+      "section": "Functional Error Handling"
+    },
+    {
+      "id": "pattern-matching-on-options",
+      "title": "Pattern Matching on Options",
+      "section": "Functional Error Handling"
+    },
+    {
+      "id": "either-try",
+      "title": "Either & Try",
+      "section": "Functional Error Handling"
+    },
+    {
+      "id": "either-left-for-errors-right-for-values",
+      "title": "Either (Left for errors, Right for values)",
+      "section": "Functional Error Handling"
+    },
+    {
+      "id": "try-success-vs-failure",
+      "title": "Try (Success vs Failure)",
+      "section": "Functional Error Handling"
+    },
+    {
+      "id": "for-comprehensions-with-monadic-types",
+      "title": "for-comprehensions with Monadic Types",
+      "section": "Functional Error Handling"
+    },
+    {
+      "id": "handling-exceptions-functionally",
+      "title": "Handling Exceptions Functionally",
+      "section": "Functional Error Handling"
+    },
+    {
+      "id": "core-collection-types",
+      "title": "Core Collection Types",
+      "section": "Collections API & Monadic Operations"
+    },
+    {
+      "id": "collection-hierarchy",
+      "title": "Collection Hierarchy",
+      "section": "Core Collection Types"
+    },
+    {
+      "id": "scala-collection-immutable-default",
+      "title": "scala.collection.immutable (Default)",
+      "section": "Core Collection Types"
+    },
+    {
+      "id": "scala-collection-mutable",
+      "title": "scala.collection.mutable",
+      "section": "Core Collection Types"
+    },
+    {
+      "id": "seq-indexedseq-vs-linearseq",
+      "title": "Seq & IndexedSeq vs LinearSeq",
+      "section": "Core Collection Types"
+    },
+    {
+      "id": "arrayseq-vector-fast-random-access",
+      "title": "ArraySeq & Vector (Fast Random Access)",
+      "section": "Core Collection Types"
+    },
+    {
+      "id": "standard-structures",
+      "title": "Standard Structures",
+      "section": "Core Collection Types"
+    },
+    {
+      "id": "list-head-tail-linked-list",
+      "title": "List (Head & Tail Linked List)",
+      "section": "Core Collection Types"
+    },
+    {
+      "id": "set-map-immutable-key-value",
+      "title": "Set & Map (Immutable key-value)",
+      "section": "Core Collection Types"
+    },
+    {
+      "id": "lazylist-stream-infinite-sequences",
+      "title": "LazyList / Stream (Infinite Sequences)",
+      "section": "Core Collection Types"
+    },
+    {
+      "id": "queue-stack-data-structures",
+      "title": "Queue & Stack Data Structures",
+      "section": "Core Collection Types"
+    },
+    {
+      "id": "monadic-operations-transformations",
+      "title": "Monadic Operations & Transformations",
+      "section": "Collections API & Monadic Operations"
+    },
+    {
+      "id": "transformations",
+      "title": "Transformations",
+      "section": "Monadic Operations & Transformations"
+    },
+    {
+      "id": "map-flatmap",
+      "title": "map & flatMap",
+      "section": "Monadic Operations & Transformations"
+    },
+    {
+      "id": "filter-filternot",
+      "title": "filter & filterNot",
+      "section": "Monadic Operations & Transformations"
+    },
+    {
+      "id": "for-comprehensions-desugaring",
+      "title": "for-comprehensions Desugaring",
+      "section": "Monadic Operations & Transformations"
+    },
+    {
+      "id": "collect-with-partial-functions",
+      "title": "collect with Partial Functions",
+      "section": "Monadic Operations & Transformations"
+    },
+    {
+      "id": "aggregations-slicing",
+      "title": "Aggregations & Slicing",
+      "section": "Monadic Operations & Transformations"
+    },
+    {
+      "id": "foldleft-foldright",
+      "title": "foldLeft & foldRight",
+      "section": "Monadic Operations & Transformations"
+    },
+    {
+      "id": "reduce-reduceoption",
+      "title": "reduce & reduceOption",
+      "section": "Monadic Operations & Transformations"
+    },
+    {
+      "id": "groupby-partition",
+      "title": "groupBy & partition",
+      "section": "Monadic Operations & Transformations"
+    },
+    {
+      "id": "zip-zipwithindex-sliding",
+      "title": "zip, zipWithIndex & sliding",
+      "section": "Monadic Operations & Transformations"
+    },
+    {
+      "id": "generics-bounds-variance",
+      "title": "Generics, Bounds & Variance",
+      "section": "Type System & Advanced Features"
+    },
+    {
+      "id": "generics-bounds",
+      "title": "Generics & Bounds",
+      "section": "Generics, Bounds & Variance"
+    },
+    {
+      "id": "type-parameters-t",
+      "title": "Type Parameters [T]",
+      "section": "Generics, Bounds & Variance"
+    },
+    {
+      "id": "upper-bounds-t-animal",
+      "title": "Upper Bounds (T <: Animal)",
+      "section": "Generics, Bounds & Variance"
+    },
+    {
+      "id": "lower-bounds-t-dog",
+      "title": "Lower Bounds (T >: Dog)",
+      "section": "Generics, Bounds & Variance"
+    },
+    {
+      "id": "context-bounds-t-ordering",
+      "title": "Context Bounds (T: Ordering)",
+      "section": "Generics, Bounds & Variance"
+    },
+    {
+      "id": "variance-annotations",
+      "title": "Variance Annotations",
+      "section": "Generics, Bounds & Variance"
+    },
+    {
+      "id": "invariance-t",
+      "title": "Invariance [T]",
+      "section": "Generics, Bounds & Variance"
+    },
+    {
+      "id": "covariance-t-producer",
+      "title": "Covariance [+T] (Producer)",
+      "section": "Generics, Bounds & Variance"
+    },
+    {
+      "id": "contravariance-t-consumer",
+      "title": "Contravariance [-T] (Consumer)",
+      "section": "Generics, Bounds & Variance"
+    },
+    {
+      "id": "liskov-substitution-principle",
+      "title": "Liskov Substitution Principle",
+      "section": "Generics, Bounds & Variance"
+    },
+    {
+      "id": "implicits-scala-3-contextual-abstractions",
+      "title": "Implicits & Scala 3 Contextual Abstractions",
+      "section": "Type System & Advanced Features"
+    },
+    {
+      "id": "scala-2-implicits",
+      "title": "Scala 2 Implicits",
+      "section": "Implicits & Scala 3 Contextual Abstractions"
+    },
+    {
+      "id": "implicit-parameters-defs-scala-2",
+      "title": "implicit parameters & defs (Scala 2)",
+      "section": "Implicits & Scala 3 Contextual Abstractions"
+    },
+    {
+      "id": "implicit-conversions-classes",
+      "title": "implicit conversions & classes",
+      "section": "Implicits & Scala 3 Contextual Abstractions"
+    },
+    {
+      "id": "type-classes-pattern",
+      "title": "Type Classes Pattern",
+      "section": "Implicits & Scala 3 Contextual Abstractions"
+    },
+    {
+      "id": "simulating-extensions-in-scala-2",
+      "title": "Simulating Extensions in Scala 2",
+      "section": "Implicits & Scala 3 Contextual Abstractions"
+    },
+    {
+      "id": "scala-3-innovations",
+      "title": "Scala 3 Innovations",
+      "section": "Implicits & Scala 3 Contextual Abstractions"
+    },
+    {
+      "id": "given-instances-using-clauses",
+      "title": "given instances & using clauses",
+      "section": "Implicits & Scala 3 Contextual Abstractions"
+    },
+    {
+      "id": "extension-methods-scala-3",
+      "title": "extension methods (Scala 3)",
+      "section": "Implicits & Scala 3 Contextual Abstractions"
+    },
+    {
+      "id": "union-intersection-types-a-b-a-b",
+      "title": "Union & Intersection Types (A | B, A & B)",
+      "section": "Implicits & Scala 3 Contextual Abstractions"
+    },
+    {
+      "id": "opaque-type-aliases",
+      "title": "opaque type Aliases",
+      "section": "Implicits & Scala 3 Contextual Abstractions"
+    },
+    {
+      "id": "futures-promises-reactive-systems",
+      "title": "Futures, Promises & Reactive Systems",
+      "section": "Concurrency & Big Data Ecosystem"
+    },
+    {
+      "id": "futures-promises",
+      "title": "Futures & Promises",
+      "section": "Futures, Promises & Reactive Systems"
+    },
+    {
+      "id": "scala-concurrent-future",
+      "title": "scala.concurrent.Future",
+      "section": "Futures, Promises & Reactive Systems"
+    },
+    {
+      "id": "promise-for-completing-tasks",
+      "title": "Promise for Completing Tasks",
+      "section": "Futures, Promises & Reactive Systems"
+    },
+    {
+      "id": "executioncontext-thread-pools",
+      "title": "ExecutionContext & Thread Pools",
+      "section": "Futures, Promises & Reactive Systems"
+    },
+    {
+      "id": "future-sequence-future-traverse",
+      "title": "Future.sequence & Future.traverse",
+      "section": "Futures, Promises & Reactive Systems"
+    },
+    {
+      "id": "actor-model-concurrency",
+      "title": "Actor Model Concurrency",
+      "section": "Futures, Promises & Reactive Systems"
+    },
+    {
+      "id": "akka-apache-pekko-actor-system",
+      "title": "Akka / Apache Pekko Actor System",
+      "section": "Futures, Promises & Reactive Systems"
+    },
+    {
+      "id": "actor-lifecycle-supervision-strategies",
+      "title": "Actor Lifecycle & Supervision Strategies",
+      "section": "Futures, Promises & Reactive Systems"
+    },
+    {
+      "id": "ask-tell-patterns-and",
+      "title": "Ask & Tell Patterns (? and !)",
+      "section": "Futures, Promises & Reactive Systems"
+    },
+    {
+      "id": "pekko-http-akka-streams",
+      "title": "Pekko HTTP & Akka Streams",
+      "section": "Futures, Promises & Reactive Systems"
+    },
+    {
+      "id": "functional-effects-apache-spark",
+      "title": "Functional Effects & Apache Spark",
+      "section": "Concurrency & Big Data Ecosystem"
+    },
+    {
+      "id": "pure-fp-effect-systems",
+      "title": "Pure FP Effect Systems",
+      "section": "Functional Effects & Apache Spark"
+    },
+    {
+      "id": "cats-effect-io-monad",
+      "title": "Cats Effect (IO Monad)",
+      "section": "Functional Effects & Apache Spark"
+    },
+    {
+      "id": "zio-type-safe-concurrent-effects",
+      "title": "ZIO (Type-safe concurrent effects)",
+      "section": "Functional Effects & Apache Spark"
+    },
+    {
+      "id": "fibers-cooperative-concurrency",
+      "title": "Fibers & Cooperative Concurrency",
+      "section": "Functional Effects & Apache Spark"
+    },
+    {
+      "id": "resource-safety-with-bracket-resource",
+      "title": "Resource Safety with Bracket / Resource",
+      "section": "Functional Effects & Apache Spark"
+    },
+    {
+      "id": "big-data-ecosystem",
+      "title": "Big Data Ecosystem",
+      "section": "Functional Effects & Apache Spark"
+    },
+    {
+      "id": "apache-spark-core-rdds",
+      "title": "Apache Spark Core & RDDs",
+      "section": "Functional Effects & Apache Spark"
+    },
+    {
+      "id": "spark-dataframes-spark-sql",
+      "title": "Spark DataFrames & Spark SQL",
+      "section": "Functional Effects & Apache Spark"
+    },
+    {
+      "id": "spark-structured-streaming",
+      "title": "Spark Structured Streaming",
+      "section": "Functional Effects & Apache Spark"
+    },
+    {
+      "id": "delta-lake-kafka-integration",
+      "title": "Delta Lake & Kafka Integration",
+      "section": "Functional Effects & Apache Spark"
+    }
+  ]
+}

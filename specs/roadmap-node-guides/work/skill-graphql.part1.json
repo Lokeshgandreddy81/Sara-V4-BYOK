@@ -1,0 +1,822 @@
+{
+  "rest-vs-graphql": {
+    "description": "REST organizes APIs around resource URLs and HTTP verbs, while GraphQL exposes a strongly typed graph schema where clients request exact nested fields in a single round-trip. Comparing caching semantics, payload flexibility, and operational complexity helps teams choose the right model for each client surface.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to GraphQL",
+        "url": "https://graphql.org/learn/introduction/"
+      },
+      {
+        "kind": "official",
+        "title": "Thinking in Graphs — GraphQL",
+        "url": "https://graphql.org/learn/thinking-in-graphs/"
+      }
+    ]
+  },
+  "why-graphql": {
+    "description": "GraphQL lets mobile, web, and partner clients fetch heterogeneous related records in one typed request without waiting on backend engineers to add custom BFF endpoints. Strong schema contracts, built-in introspection, and versionless field deprecation accelerate parallel frontend-backend iteration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to GraphQL",
+        "url": "https://graphql.org/learn/introduction/"
+      }
+    ]
+  },
+  "single-http-endpoint-post-graphql": {
+    "description": "Most GraphQL servers expose a single HTTP endpoint (conventionally POST /graphql) receiving a JSON body with query, operationName, and variables fields, plus GET support for persisted read queries. Because all operations share one URL, edge caching and rate limiting rely on persisted query hashes or parsed ASTs rather than path prefixes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Best Practices",
+        "url": "https://graphql.org/learn/best-practices/"
+      }
+    ]
+  },
+  "elimination-of-over-fetching": {
+    "description": "Over-fetching happens when a fixed REST endpoint returns dozens of unused columns and nested blobs just so a mobile list view can render two strings. GraphQL clients specify an exact selection set, trimming response payloads, JSON parsing overhead, and unnecessary database joins.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to GraphQL",
+        "url": "https://graphql.org/learn/introduction/"
+      }
+    ]
+  },
+  "elimination-of-under-fetching-waterfall-requests": {
+    "description": "Under-fetching forces clients to chain sequential REST calls—fetching a user, then their orders, then each order's line items—creating high-latency request waterfalls on mobile networks. GraphQL resolves the entire requested graph server-side and streams back one cohesive JSON tree.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Thinking in Graphs — GraphQL",
+        "url": "https://graphql.org/learn/thinking-in-graphs/"
+      }
+    ]
+  },
+  "client-specified-data-shapes": {
+    "description": "Every GraphQL response mirrors the exact nested structure of the client's query selection set, guaranteeing predictable JSON keys without ad-hoc field-projection query strings. Different clients—such as a compact watch widget and a rich desktop dashboard—can query the same schema for tailored shapes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Queries — GraphQL",
+        "url": "https://graphql.org/learn/queries/"
+      }
+    ]
+  },
+  "architectural-concepts": {
+    "description": "GraphQL is a transport-agnostic query language and execution engine sitting in front of databases, microservices, or legacy REST APIs. Its architecture separates the public schema contract from backend data fetching, keeping business rules in a dedicated domain layer below resolvers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Thinking in Graphs — GraphQL",
+        "url": "https://graphql.org/learn/thinking-in-graphs/"
+      }
+    ]
+  },
+  "strong-contract-self-documenting-api": {
+    "description": "A GraphQL schema defines every object type, field argument, nullability rule, and return type up front, enabling static query validation before execution ever starts. Because descriptions and types live directly in the schema, interactive docs and generated client SDKs stay automatically synchronized with the server.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Schemas and Types — GraphQL",
+        "url": "https://graphql.org/learn/schema/"
+      }
+    ]
+  },
+  "graphql-specification-vs-libraries": {
+    "description": "GraphQL itself is an open language and execution specification maintained by the GraphQL Foundation, not a single framework or database driver. Server and client libraries—such as graphql-js, Apollo, Yoga, Strawberry, HotChocolate, and gqlgen—implement that specification across languages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Documentation",
+        "url": "https://graphql.org/"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL on GitHub",
+        "url": "https://github.com/graphql"
+      }
+    ]
+  },
+  "network-transport-http-websockets-sse": {
+    "description": "Queries and mutations normally travel over HTTP POST (or GET for persisted queries), whereas real-time subscriptions stream over WebSockets (graphql-ws) or HTTP Server-Sent Events (graphql-sse). Keeping schema execution decoupled from transport lets one schema serve multiple protocols seamlessly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL over WebSocket — The Guild",
+        "url": "https://the-guild.dev/graphql/ws"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL over Server-Sent Events — The Guild",
+        "url": "https://the-guild.dev/graphql/sse"
+      }
+    ]
+  },
+  "json-formatted-responses-data-errors": {
+    "description": "Standard GraphQL HTTP responses return a JSON object containing data, optional errors (with message, locations, path, and extensions), and optional extensions metadata. Because partial results can succeed alongside field-level errors, HTTP 200 responses must still be inspected for an errors array.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Execution — GraphQL",
+        "url": "https://graphql.org/learn/execution/"
+      }
+    ]
+  },
+  "schema-definition-language-sdl": {
+    "description": "Schema Definition Language (SDL) is GraphQL's concise, language-neutral syntax for declaring object types, interfaces, unions, enums, inputs, scalars, and directives. Writing clear SDL lets frontend, mobile, and backend engineers agree on an API contract before writing resolvers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Schemas and Types — GraphQL",
+        "url": "https://graphql.org/learn/schema/"
+      }
+    ]
+  },
+  "sdl-syntax": {
+    "description": "SDL syntax defines types with keywords like type, input, interface, union, enum, scalar, and directive, pairing field names with arguments and nullability modifiers. Modularizing large schemas across domain .graphql files keeps contracts readable and reviewable in pull requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Schemas and Types — GraphQL",
+        "url": "https://graphql.org/learn/schema/"
+      }
+    ]
+  },
+  "type-query-mutation-subscription-root-types": {
+    "description": "Every GraphQL schema exposes a required Query root type for read entry points, plus optional Mutation and Subscription root types for writes and event streams. Each root type is a regular Object type whose top-level fields define the allowed operations clients can invoke.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Schemas and Types — GraphQL",
+        "url": "https://graphql.org/learn/schema/"
+      }
+    ]
+  },
+  "schema-first-development-pattern": {
+    "description": "Schema-first development authors .graphql SDL files as the single source of truth, then generates TypeScript or server resolver stubs from that schema. It encourages collaborative API design across teams and catches breaking contract changes early in schema reviews.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NestJS GraphQL Quick Start (Schema-First & Code-First)",
+        "url": "https://docs.nestjs.com/graphql/quick-start"
+      }
+    ]
+  },
+  "code-first-typegraphql-pothos-nexus": {
+    "description": "Code-first builders such as Pothos, TypeGraphQL, and NestJS decorators define GraphQL types directly in TypeScript code and emit the SDL artifact automatically. This eliminates manual drift between TypeScript types and SDL definitions while leveraging IDE autocomplete inside resolvers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pothos GraphQL — TypeScript Schema Builder",
+        "url": "https://pothos-graphql.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Pothos on GitHub",
+        "url": "https://github.com/hayes/pothos"
+      }
+    ]
+  },
+  "schema-comments-docstrings-markdown": {
+    "description": "Triple-quoted Markdown strings (\"\"\" ... \"\"\") placed directly above types, fields, arguments, or enum values become first-class schema descriptions exposed through introspection and GraphQL IDEs. Unlike # comments which are ignored by tooling, docstrings turn your schema into live developer documentation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Schemas and Types — GraphQL",
+        "url": "https://graphql.org/learn/schema/"
+      }
+    ]
+  },
+  "exploration-tooling": {
+    "description": "Interactive GraphQL explorers leverage schema introspection to provide live autocomplete, inline type documentation, variable editors, and query history right in the browser. Strong exploration tooling shortens onboarding and lets frontend developers prototype operations before building UI components.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL on GitHub (GraphiQL)",
+        "url": "https://github.com/graphql"
+      }
+    ]
+  },
+  "graphql-playground-graphiql-explorer": {
+    "description": "GraphiQL is the official reference in-browser GraphQL IDE maintained by the GraphQL Foundation, offering syntax highlighting, real-time validation, schema search, and plugin tabs (succeeding the older GraphQL Playground). Most Node servers mount it automatically in development while disabling it in production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL on GitHub (GraphiQL)",
+        "url": "https://github.com/graphql"
+      },
+      {
+        "kind": "docs",
+        "title": "NestJS GraphQL IDE Setup",
+        "url": "https://docs.nestjs.com/graphql/quick-start"
+      }
+    ]
+  },
+  "apollo-studio-sandbox": {
+    "description": "Apollo Sandbox is a browser-based GraphQL IDE that connects to local or remote endpoints, inspecting schemas via introspection to offer click-to-build query panels, response diffing, header presets, and preflight scripts without requiring a paid account.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo Server Documentation",
+        "url": "https://www.apollographql.com/docs/apollo-server"
+      }
+    ]
+  },
+  "introspection-query-mechanics-schema-type": {
+    "description": "GraphQL's introspection system exposes reserved meta-fields—__schema, __type, and __typename—allowing tools to query the server's own types, fields, arguments, and deprecations using standard GraphQL queries. Code generators and IDEs rely on introspection in development, while public production APIs often disable it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Queries & Meta-fields — GraphQL",
+        "url": "https://graphql.org/learn/queries/"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Security — Introspection",
+        "url": "https://graphql.org/learn/security/"
+      }
+    ]
+  },
+  "queries-mutations": {
+    "description": "Queries perform side-effect-free reads whose top-level fields may execute concurrently, while mutations perform state-changing writes whose top-level fields run strictly in sequence. Separating reads and writes clarifies caching rules, authorization boundaries, and client refetching behavior.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Queries — GraphQL",
+        "url": "https://graphql.org/learn/queries/"
+      },
+      {
+        "kind": "official",
+        "title": "Mutations — GraphQL",
+        "url": "https://graphql.org/learn/mutations/"
+      }
+    ]
+  },
+  "read-operations-queries": {
+    "description": "Read operations start at the Query root type and traverse nested selection sets until every branch terminates at a scalar or enum leaf. Well-structured queries name their operations explicitly so server logs, APM dashboards, and client caches can identify them cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Queries — GraphQL",
+        "url": "https://graphql.org/learn/queries/"
+      }
+    ]
+  },
+  "query-operation-syntax-operation-names": {
+    "description": "A full query begins with the query keyword, a descriptive operation name (such as query GetOrderDetails), optional variable declarations, and a selection set. Always prefer named operations over anonymous shorthand in production so telemetry and persisted-query registries can distinguish requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Queries — GraphQL",
+        "url": "https://graphql.org/learn/queries/"
+      }
+    ]
+  },
+  "field-selection-nested-sub-fields": {
+    "description": "Whenever a field returns an Object, Interface, or Union type, the client must supply a nested selection set specifying which sub-fields to fetch, continuing down to scalar or enum leaves. Omitting sub-fields on an object type or requesting sub-fields on a scalar fails static validation immediately.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Execution — GraphQL",
+        "url": "https://graphql.org/learn/execution/"
+      }
+    ]
+  },
+  "field-aliases-alias-originalfield": {
+    "description": "Field aliases (for example activeUsers: users(status: ACTIVE)) rename response keys so a single query can invoke the same field multiple times with different arguments without JSON key collisions. Watch out for alias-bombing attacks in public APIs by capping total alias count or query complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Queries — GraphQL",
+        "url": "https://graphql.org/learn/queries/"
+      }
+    ]
+  },
+  "field-arguments-limit-offset-filter": {
+    "description": "Any field—not just root query fields—can declare typed arguments such as limit, offset, cursor, sort, or filter inputs to narrow nested collections directly at the field level. Always enforce server-side maximum page limits so a client cannot request limit: 1000000 and exhaust memory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Best Practices",
+        "url": "https://graphql.org/learn/best-practices/"
+      }
+    ]
+  },
+  "write-operations-mutations": {
+    "description": "Mutations model intentional domain actions—such as createOrder, cancelSubscription, or updateProfile—accepting structured input objects and returning the updated payload. Designing purpose-built mutations rather than generic CRUD setters keeps business invariants encapsulated on the server.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Mutations — GraphQL",
+        "url": "https://graphql.org/learn/mutations/"
+      }
+    ]
+  },
+  "mutation-operation-syntax": {
+    "description": "Mutation documents require the explicit mutation keyword (no anonymous shorthand), typically paired with an operation name, typed input variables, and a selection set for the returned payload. Grouping arguments inside a single input object makes future optional fields backwards-compatible.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Mutations — GraphQL",
+        "url": "https://graphql.org/learn/mutations/"
+      }
+    ]
+  },
+  "atomic-sequential-execution-guarantee": {
+    "description": "The GraphQL specification mandates that top-level fields on a Mutation operation execute serially one after another to prevent self-inflicted race conditions. Note that serial execution does not automatically wrap multiple mutations in one database transaction—atomicity must still be enforced inside a single mutation's service layer.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Mutations — GraphQL",
+        "url": "https://graphql.org/learn/mutations/"
+      }
+    ]
+  },
+  "returning-modified-entity-from-mutation": {
+    "description": "Returning the newly created or modified entity (including its id and changed fields) inside a mutation payload lets normalized clients like Apollo Client and Relay update their local cache automatically in one round-trip without issuing a follow-up refetch query.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Mutations — GraphQL",
+        "url": "https://graphql.org/learn/mutations/"
+      }
+    ]
+  },
+  "handling-business-logic-validation-errors": {
+    "description": "Expected domain errors—like invalid coupon codes, email-already-taken, or insufficient funds—are cleaner when modeled as typed fields or union members in the mutation payload rather than untyped top-level errors. Clients can then render localized field errors with full TypeScript exhaustiveness.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Learn GraphQL — Error Handling Best Practices",
+        "url": "https://graphql.org/learn/"
+      }
+    ]
+  },
+  "fragments-variables-directives": {
+    "description": "Fragments, variables, and directives keep GraphQL operations modular, safe, and dynamic without string concatenation. Using them cleanly eliminates duplicate field lists, prevents injection vulnerabilities, and lets clients conditionally include subtrees based on runtime flags.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Queries — GraphQL",
+        "url": "https://graphql.org/learn/queries/"
+      }
+    ]
+  },
+  "fragments": {
+    "description": "Fragments define reusable selection sets bound to a specific GraphQL type so multiple queries or UI components share consistent field requirements. Spreading fragments with ...FragmentName keeps large queries maintainable and pairs naturally with component-driven frontends.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Relay — Fragments Guide",
+        "url": "https://relay.dev/docs/guided-tour/rendering/fragments/"
+      }
+    ]
+  },
+  "reusable-named-fragments-fragment-userfields-on-user": {
+    "description": "Named fragments (fragment UserFields on User { id name avatarUrl }) encapsulate a shared group of fields that can be spread across queries, mutations, and subscriptions targeting User. Updating the fragment updates every consuming operation in one place.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Relay — Fragments Guide",
+        "url": "https://relay.dev/docs/guided-tour/rendering/fragments/"
+      }
+    ]
+  },
+  "inline-fragments-on-concretetype-for-unions-interfaces": {
+    "description": "Inline fragments (... on Droid { primaryFunction }) conditionally select fields that exist only on a specific concrete type when querying an Interface or Union. Always include __typename alongside inline fragments so client code can discriminate concrete variants reliably.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Schemas and Types — GraphQL",
+        "url": "https://graphql.org/learn/schema/"
+      }
+    ]
+  },
+  "fragment-colocation-on-components": {
+    "description": "Fragment colocation places each UI component's data requirements right next to the component file as a GraphQL fragment, composing them upward into a single page-level query. Deleting or editing a component automatically updates the parent query without orphaned or missing fields.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Relay — Fragments Guide",
+        "url": "https://relay.dev/docs/guided-tour/rendering/fragments/"
+      }
+    ]
+  },
+  "variables-directives": {
+    "description": "Variables separate dynamic user inputs from static query documents, while executable and schema directives attach conditional or metadata behavior to fields and types. Together they enable query caching, static validation, and clean schema evolution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Learn GraphQL",
+        "url": "https://graphql.org/learn/"
+      }
+    ]
+  },
+  "parameterized-queries-id-id-limit-int-10": {
+    "description": "Declaring typed variables ($id: ID!, $limit: Int = 10) in the operation header lets GraphQL validate input types and default values automatically before resolvers run. Keeping query strings static also allows servers to cache parsed ASTs and enforce persisted-query allowlists.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Learn GraphQL",
+        "url": "https://graphql.org/learn/"
+      }
+    ]
+  },
+  "dynamic-variables-json-payload": {
+    "description": "Variable values travel alongside the query in a separate JSON variables object rather than being interpolated into the GraphQL query string. This prevents GraphQL syntax injection, handles escaping cleanly, and keeps query fingerprints identical across different user IDs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Best Practices",
+        "url": "https://graphql.org/learn/best-practices/"
+      }
+    ]
+  },
+  "include-if-boolean-directive": {
+    "description": "The built-in @include(if: Boolean!) directive instructs the execution engine to resolve and return a field or fragment spread only when the boolean variable evaluates to true. It avoids maintaining multiple near-duplicate query strings for optional UI panels.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Learn GraphQL",
+        "url": "https://graphql.org/learn/"
+      }
+    ]
+  },
+  "skip-if-boolean-directive": {
+    "description": "The built-in @skip(if: Boolean!) directive omits a field or fragment spread whenever its condition is true, preventing unnecessary resolver execution and downstream fetches. Combining @skip with a boolean variable keeps optional expensive fields out of lightweight views.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Learn GraphQL",
+        "url": "https://graphql.org/learn/"
+      }
+    ]
+  },
+  "deprecated-reason-string-schema-directive": {
+    "description": "The @deprecated(reason: \"Use fullName instead\") schema directive marks fields, enum values, or arguments for retirement without breaking existing clients. Introspection tools, linters, and registries surface the warning so teams can track usage until traffic drops to zero before removal.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Best Practices",
+        "url": "https://graphql.org/learn/best-practices/"
+      }
+    ]
+  },
+  "subscriptions-real-time": {
+    "description": "GraphQL subscriptions push live event payloads from server to client over long-lived connections—ideal for chat streams, collaborative cursors, or live order statuses. Because stateful connections add scaling complexity, reserve subscriptions for frequent incremental updates and use polling or refetches for occasional refreshes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Subscriptions — GraphQL",
+        "url": "https://graphql.org/learn/subscriptions/"
+      }
+    ]
+  },
+  "real-time-subscriptions": {
+    "description": "A subscription operation selects fields from a single root Subscription event field and receives a stream of ExecutionResult objects whenever matching domain events fire. Each subscription document must contain only one root subscription field so the server binds one deterministic event stream.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Subscriptions — GraphQL",
+        "url": "https://graphql.org/learn/subscriptions/"
+      }
+    ]
+  },
+  "subscription-root-type-definition": {
+    "description": "The Subscription root type declares subscribable event fields (such as messageAdded(roomId: ID!): Message!) backed by resolvers providing an async iterator (subscribe) and optional payload transformation (resolve). Filtering events by roomId or tenant inside the async iterator prevents cross-tenant data leaks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Subscriptions — GraphQL",
+        "url": "https://graphql.org/learn/subscriptions/"
+      }
+    ]
+  },
+  "event-driven-architecture-with-pubsub": {
+    "description": "Subscription resolvers decouple mutation handlers from active socket clients through a Publish-Subscribe abstraction: mutations publish named topic events while active subscription iterators listen and push formatted GraphQL results. In-memory PubSub works only for single-instance local development.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Subscriptions — GraphQL",
+        "url": "https://graphql.org/learn/subscriptions/"
+      }
+    ]
+  },
+  "websockets-graphql-ws-protocol": {
+    "description": "The graphql-ws library implements the modern graphql-transport-ws WebSocket sub-protocol (replacing the deprecated subscriptions-transport-ws), defining connection_init/connection_ack handshakes, bidirectional ping/pong, subscribe, next, error, and complete frames over one multiplexed socket.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "graphql-ws Protocol Specification (GitHub)",
+        "url": "https://github.com/enisdenjo/graphql-ws/blob/master/PROTOCOL.md"
+      },
+      {
+        "kind": "official",
+        "title": "graphql-ws Repository",
+        "url": "https://github.com/enisdenjo/graphql-ws"
+      }
+    ]
+  },
+  "server-sent-events-graphql-sse-protocol": {
+    "description": "The graphql-sse protocol streams GraphQL subscription events over standard HTTP/1.1 or HTTP/2 Server-Sent Events without WebSocket upgrades, passing cleanly through strict corporate proxies, CDNs, and serverless gateways. It supports both distinct-connection mode and HTTP/1-safe single-connection mode.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "graphql-sse Protocol Specification (GitHub)",
+        "url": "https://github.com/enisdenjo/graphql-sse/blob/master/PROTOCOL.md"
+      },
+      {
+        "kind": "official",
+        "title": "graphql-sse Repository",
+        "url": "https://github.com/enisdenjo/graphql-sse"
+      }
+    ]
+  },
+  "scalability-infrastructure": {
+    "description": "Scaling real-time GraphQL across multiple server replicas requires distributed event fan-out, sticky or stateless auth handshakes, connection limits, and graceful drain during deploys. Monitoring active socket counts and slow-consumer backpressure avoids memory exhaustion under traffic spikes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Subscriptions — GraphQL",
+        "url": "https://graphql.org/learn/subscriptions/"
+      }
+    ]
+  },
+  "connection-lifecycle-keep-alives": {
+    "description": "Long-lived subscription sockets must manage connection_init timeouts, periodic ping/pong keep-alives to detect half-open mobile connections behind NATs, exponential backoff reconnects, and cleanup hooks that close async iterators immediately when clients disconnect.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "graphql-ws Protocol Specification (GitHub)",
+        "url": "https://github.com/enisdenjo/graphql-ws/blob/master/PROTOCOL.md"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL over WebSocket — The Guild",
+        "url": "https://the-guild.dev/graphql/ws"
+      }
+    ]
+  },
+  "connection-authentication-auth-tokens": {
+    "description": "Because browser WebSocket APIs cannot send arbitrary Authorization headers during the HTTP upgrade, graphql-ws transmits bearer tokens inside the connection_init connectionParams payload (or uses HttpOnly cookies). Servers must validate credentials on connect and re-check permissions on token expiry or revocation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "graphql-ws Repository",
+        "url": "https://github.com/enisdenjo/graphql-ws"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Security",
+        "url": "https://graphql.org/learn/security/"
+      }
+    ]
+  },
+  "redis-pubsub-for-horizontal-scalability": {
+    "description": "When multiple GraphQL server pods run behind a load balancer, a mutation handled by Pod A must notify clients connected to Pod B. Backing subscription PubSub with Redis Pub/Sub, Redis Streams, or Kafka broadcasts events across every replica so horizontal scaling works seamlessly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Subscriptions — GraphQL",
+        "url": "https://graphql.org/learn/subscriptions/"
+      }
+    ]
+  },
+  "type-system-scalars": {
+    "description": "GraphQL's static type system governs every input and output value through built-in scalars, custom scalars, enums, object types, input types, lists, and non-null modifiers. Designing precise types catches contract mismatches at validation time and generates accurate client TypeScript definitions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Schemas and Types — GraphQL",
+        "url": "https://graphql.org/learn/schema/"
+      }
+    ]
+  },
+  "scalars-modifiers": {
+    "description": "Scalars represent primitive leaf values that resolve to concrete data, while type modifiers—! for non-null and [] for lists—compose arbitrarily to declare exact nullability and collection guarantees on every field and argument.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Schemas and Types — GraphQL",
+        "url": "https://graphql.org/learn/schema/"
+      }
+    ]
+  },
+  "default-scalars-int-float-string-boolean-id": {
+    "description": "GraphQL ships with five built-in scalars: Int (signed 32-bit integer), Float (double-precision IEEE 754), String (UTF-8 text), Boolean, and ID (serialized as a String representing a unique identifier). Use ID rather than Int for database keys so switching to UUIDs or opaque cursors never breaks clients.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Documentation",
+        "url": "https://graphql.org/"
+      }
+    ]
+  },
+  "non-null-modifier": {
+    "description": "Appending ! marks a field or argument as non-nullable; if a non-null field resolver throws or returns null, GraphQL nulls out its parent object and bubbles upward to the nearest nullable ancestor. Keep fields backed by remote services nullable when partial degradation is preferable to wiping the entire response.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Best Practices",
+        "url": "https://graphql.org/learn/best-practices/"
+      }
+    ]
+  },
+  "list-modifier-t-combinations-string": {
+    "description": "Wrapping a type in brackets denotes a list, and ! placement controls nullability at both levels: [String!]! guarantees a non-null list containing only non-null strings, whereas [String] allows both a null list and null items inside it. Non-null list items prevent tedious null-filtering in UI components.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Best Practices",
+        "url": "https://graphql.org/learn/best-practices/"
+      }
+    ]
+  },
+  "custom-scalars-datetime-json-emailaddress": {
+    "description": "Custom scalars such as DateTime, URL, EmailAddress, BigInt, or JSON encode domain-specific validation and serialization logic directly in the schema via serialize, parseValue, and parseLiteral hooks. Reserve generic JSON scalars for truly dynamic metadata so you do not forfeit GraphQL's static type safety.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Scalars — The Guild",
+        "url": "https://the-guild.dev/graphql/scalars"
+      }
+    ]
+  },
+  "graphql-scalars-utility-library": {
+    "description": "The graphql-scalars package from The Guild provides over 80 battle-tested scalar type definitions, resolvers, and TypeScript mappings—including DateTime, EmailAddress, UUID, NonEmptyString, and PositiveInt—saving teams from writing error-prone regex parsers by hand.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Scalars — The Guild",
+        "url": "https://the-guild.dev/graphql/scalars"
+      }
+    ]
+  },
+  "complex-types": {
+    "description": "Beyond scalars, GraphQL schemas model rich domain structures with Object types for outputs, Enums for closed finite sets, and Input Object types for structured arguments. Keeping output graphs and write inputs cleanly typed makes schemas self-documenting and safe to evolve.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Documentation",
+        "url": "https://graphql.org/"
+      }
+    ]
+  },
+  "object-types-field-definitions": {
+    "description": "Object types are the core building blocks of a GraphQL schema, listing named fields with optional arguments and return types that link entities into a traversable graph. Model fields around client capabilities and domain concepts rather than blindly mirroring raw SQL table columns.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Thinking in Graphs — GraphQL",
+        "url": "https://graphql.org/learn/thinking-in-graphs/"
+      }
+    ]
+  },
+  "enums-enum-role-admin-user-guest": {
+    "description": "Enums restrict a scalar value to an explicit set of uppercase identifiers such as ADMIN, USER, and GUEST, validated automatically by the execution engine. Client code should always include a default fallback branch when switching on enums so adding a new enum value on the server does not crash older apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Documentation",
+        "url": "https://graphql.org/"
+      }
+    ]
+  },
+  "input-object-types-input-createuserinput": {
+    "description": "Input object types (declared with the input keyword) group structured mutation or filter arguments into a single typed payload—like CreateUserInput—whose fields can only be scalars, enums, or other input types. Input types simplify pagination, filtering, and backwards-compatible mutation evolution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Mutations — GraphQL",
+        "url": "https://graphql.org/learn/mutations/"
+      }
+    ]
+  },
+  "input-vs-object-type-distinct-separation": {
+    "description": "GraphQL intentionally forbids using Object types as arguments and Input types as outputs because Object types can contain circular references, field arguments, and abstract interfaces that cannot be serialized as plain JSON inputs. Keeping input DTOs distinct from read models also protects internal fields from accidental mass assignment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Documentation",
+        "url": "https://graphql.org/"
+      }
+    ]
+  },
+  "abstract-types-interfaces-unions": {
+    "description": "Interfaces and Unions bring polymorphism to GraphQL schemas so a single field can return multiple concrete object types. Interfaces enforce a shared set of common fields across implementors, while Unions group completely unrelated object types under one return type.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Documentation",
+        "url": "https://graphql.org/"
+      }
+    ]
+  },
+  "interfaces": {
+    "description": "A GraphQL interface declares a contract of shared fields that every implementing Object type (and sub-interface) must expose with compatible types. Clients can query those common fields directly and use inline fragments when they also need subtype-specific fields.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Server Specification — Relay (Node Interface)",
+        "url": "https://relay.dev/docs/v18.0.0/guides/graphql-server-specification/"
+      }
+    ]
+  },
+  "interface-contracts-interface-node-id-id": {
+    "description": "The Relay Node interface (interface Node { id: ID! }) paired with a root node(id: ID!): Node query standardizes global object identification across an entire graph. Any entity implementing Node can be refetched, cached, and normalized uniformly by client stores.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Server Specification — Relay",
+        "url": "https://relay.dev/docs/v18.0.0/guides/graphql-server-specification/"
+      },
+      {
+        "kind": "official",
+        "title": "Caching & Global IDs — GraphQL",
+        "url": "https://graphql.org/learn/caching/"
+      }
+    ]
+  },
+  "multiple-interface-implementation": {
+    "description": "Object types and interfaces can implement multiple interfaces using the & operator (type Article implements Node & Timestamped & Searchable), composing orthogonal capabilities without deep class inheritance. The schema validates that every implementing type satisfies all combined field signatures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Server Specification — Relay",
+        "url": "https://relay.dev/docs/v18.0.0/guides/graphql-server-specification/"
+      }
+    ]
+  },
+  "resolvetype-type-resolution-resolver": {
+    "description": "Whenever a field returns an Interface or Union, the execution engine invokes the abstract type's __resolveType(obj, context, info) function (or checks __typename on the returned object) to determine which concrete Object type should resolve the remaining selection set.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Execution — GraphQL",
+        "url": "https://graphql.org/learn/execution/"
+      }
+    ]
+  },
+  "inline-fragments-for-field-access-on-user": {
+    "description": "When querying an abstract field, inline fragments (... on User { email } ... on Bot { webhookUrl }) narrow the selection set to concrete object fields safely. Requesting __typename alongside inline fragments lets client code switch cleanly on the concrete runtime type.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Relay — Fragments Guide",
+        "url": "https://relay.dev/docs/guided-tour/rendering/fragments/"
+      }
+    ]
+  },
+  "unions-result-types": {
+    "description": "Union types combine distinct Object types that share no mandatory fields—ideal for global search feeds, activity timelines, and typed mutation results. Clients always use inline fragments and __typename to branch over each possible concrete member.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Learn GraphQL",
+        "url": "https://graphql.org/learn/"
+      }
+    ]
+  },
+  "union-types-union-searchresult-user-post": {
+    "description": "Declaring union SearchResult = User | Post | Comment allows a single search query to return heterogeneous records without forcing artificial common fields or nullable grab-bag wrapper objects. Note that GraphQL unions can only contain Object types—not scalars, interfaces, or other unions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo Server Documentation",
+        "url": "https://www.apollographql.com/docs/apollo-server"
+      }
+    ]
+  },
+  "heterogeneous-results-without-common-fields": {
+    "description": "Unions shine when a feed or search endpoint mixes structurally unrelated items—such as a User profile, a Video clip, and an Ad banner—where forcing a shared interface would be awkward. Because no fields are shared on the union itself, clients select concrete fields exclusively inside inline fragments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo Server Documentation",
+        "url": "https://www.apollographql.com/docs/apollo-server"
+      }
+    ]
+  },
+  "error-handling-as-union-pattern-result-error": {
+    "description": "Modeling expected domain failures as union members—such as union CheckoutResult = Order | OutOfStockError | PaymentDeclinedError—turns business errors into self-documenting, strongly typed schema data. Reserve top-level GraphQL errors for unexpected server faults, network outages, or invalid syntax.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "exhaustive-type-matching-in-clients": {
+    "description": "Using generated TypeScript discriminated unions keyed on __typename lets client UIs handle every known member of a GraphQL Union or Interface with compile-time checks, while still providing a graceful fallback branch when the server introduces a new union member in future releases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo Client Documentation",
+        "url": "https://www.apollographql.com/docs/react"
+      }
+    ]
+  }
+}

@@ -1,0 +1,766 @@
+{
+  "roadmapId": "skill-css",
+  "roadmapTitle": "CSS",
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": "Foundations & Basics"
+    },
+    {
+      "id": "frontend-development",
+      "title": "Frontend Development",
+      "section": "Introduction"
+    },
+    {
+      "id": "html",
+      "title": "HTML",
+      "section": "Introduction"
+    },
+    {
+      "id": "css",
+      "title": "CSS",
+      "section": "Introduction"
+    },
+    {
+      "id": "javascript",
+      "title": "JavaScript",
+      "section": "Introduction"
+    },
+    {
+      "id": "css-basics",
+      "title": "CSS Basics",
+      "section": "Foundations & Basics"
+    },
+    {
+      "id": "ways-to-include-css",
+      "title": "Ways to Include CSS",
+      "section": "CSS Basics"
+    },
+    {
+      "id": "external-css",
+      "title": "External CSS",
+      "section": "CSS Basics"
+    },
+    {
+      "id": "internal-css",
+      "title": "Internal CSS",
+      "section": "CSS Basics"
+    },
+    {
+      "id": "inline-css",
+      "title": "Inline CSS",
+      "section": "CSS Basics"
+    },
+    {
+      "id": "cascading-order",
+      "title": "Cascading order",
+      "section": "CSS Basics"
+    },
+    {
+      "id": "syntax-basics",
+      "title": "Syntax Basics",
+      "section": "CSS Basics"
+    },
+    {
+      "id": "rules",
+      "title": "Rules",
+      "section": "CSS Basics"
+    },
+    {
+      "id": "properties-values",
+      "title": "Properties & Values",
+      "section": "CSS Basics"
+    },
+    {
+      "id": "selector-declaration",
+      "title": "Selector & Declaration",
+      "section": "CSS Basics"
+    },
+    {
+      "id": "comments",
+      "title": "Comments",
+      "section": "CSS Basics"
+    },
+    {
+      "id": "simple-attribute-selectors",
+      "title": "Simple & Attribute Selectors",
+      "section": "Selectors & Specificity"
+    },
+    {
+      "id": "attribute-selectors",
+      "title": "Attribute Selectors",
+      "section": "Simple & Attribute Selectors"
+    },
+    {
+      "id": "simple-selectors",
+      "title": "Simple Selectors",
+      "section": "Simple & Attribute Selectors"
+    },
+    {
+      "id": "element",
+      "title": "element",
+      "section": "Simple & Attribute Selectors"
+    },
+    {
+      "id": "class",
+      "title": "class",
+      "section": "Simple & Attribute Selectors"
+    },
+    {
+      "id": "id",
+      "title": "id",
+      "section": "Simple & Attribute Selectors"
+    },
+    {
+      "id": "universal",
+      "title": "universal",
+      "section": "Simple & Attribute Selectors"
+    },
+    {
+      "id": "grouping",
+      "title": "grouping",
+      "section": "Simple & Attribute Selectors"
+    },
+    {
+      "id": "combinator-selectors",
+      "title": "Combinator Selectors",
+      "section": "Selectors & Specificity"
+    },
+    {
+      "id": "combinator-types",
+      "title": "Combinator Types",
+      "section": "Combinator Selectors"
+    },
+    {
+      "id": "descendant-space",
+      "title": "descendant (space)",
+      "section": "Combinator Selectors"
+    },
+    {
+      "id": "child",
+      "title": "child (>)",
+      "section": "Combinator Selectors"
+    },
+    {
+      "id": "next-sibling",
+      "title": "Next Sibling (+)",
+      "section": "Combinator Selectors"
+    },
+    {
+      "id": "subsequent-sibling",
+      "title": "Subsequent Sibling (~)",
+      "section": "Combinator Selectors"
+    },
+    {
+      "id": "specificity-rules",
+      "title": "Specificity Rules",
+      "section": "Combinator Selectors"
+    },
+    {
+      "id": "css-specificity-hierarchy",
+      "title": "CSS Specificity Hierarchy",
+      "section": "Combinator Selectors"
+    },
+    {
+      "id": "inline-id-class-element",
+      "title": "Inline > ID > Class > Element",
+      "section": "Combinator Selectors"
+    },
+    {
+      "id": "important-rule-usage",
+      "title": "!important rule usage",
+      "section": "Combinator Selectors"
+    },
+    {
+      "id": "text-styling",
+      "title": "Text Styling",
+      "section": "Typography & Text Styling"
+    },
+    {
+      "id": "fonts",
+      "title": "Fonts",
+      "section": "Text Styling"
+    },
+    {
+      "id": "font-families",
+      "title": "Font families",
+      "section": "Text Styling"
+    },
+    {
+      "id": "font-size",
+      "title": "Font Size",
+      "section": "Text Styling"
+    },
+    {
+      "id": "font-weight",
+      "title": "Font Weight",
+      "section": "Text Styling"
+    },
+    {
+      "id": "font-style",
+      "title": "Font Style",
+      "section": "Text Styling"
+    },
+    {
+      "id": "font-shorthand",
+      "title": "Font Shorthand",
+      "section": "Text Styling"
+    },
+    {
+      "id": "font-variant",
+      "title": "Font Variant",
+      "section": "Text Styling"
+    },
+    {
+      "id": "google-fonts",
+      "title": "Google Fonts",
+      "section": "Text Styling"
+    },
+    {
+      "id": "text-properties",
+      "title": "Text Properties",
+      "section": "Text Styling"
+    },
+    {
+      "id": "color",
+      "title": "Color",
+      "section": "Text Styling"
+    },
+    {
+      "id": "text-alignment",
+      "title": "Text Alignment",
+      "section": "Text Styling"
+    },
+    {
+      "id": "text-decoration",
+      "title": "Text Decoration",
+      "section": "Text Styling"
+    },
+    {
+      "id": "text-transform",
+      "title": "Text Transform",
+      "section": "Text Styling"
+    },
+    {
+      "id": "text-spacing",
+      "title": "Text Spacing",
+      "section": "Text Styling"
+    },
+    {
+      "id": "line-height",
+      "title": "Line Height",
+      "section": "Text Styling"
+    },
+    {
+      "id": "text-shadows",
+      "title": "Text Shadows",
+      "section": "Text Styling"
+    },
+    {
+      "id": "direction",
+      "title": "Direction",
+      "section": "Text Styling"
+    },
+    {
+      "id": "colors-background",
+      "title": "Colors & Background",
+      "section": "Colors & Backgrounds"
+    },
+    {
+      "id": "background",
+      "title": "Background",
+      "section": "Colors & Background"
+    },
+    {
+      "id": "background-color",
+      "title": "Background Color",
+      "section": "Colors & Background"
+    },
+    {
+      "id": "background-image",
+      "title": "Background Image",
+      "section": "Colors & Background"
+    },
+    {
+      "id": "background-gradient",
+      "title": "Background Gradient",
+      "section": "Colors & Background"
+    },
+    {
+      "id": "background-position",
+      "title": "Background Position",
+      "section": "Colors & Background"
+    },
+    {
+      "id": "background-attachment",
+      "title": "Background Attachment",
+      "section": "Colors & Background"
+    },
+    {
+      "id": "colors",
+      "title": "Colors",
+      "section": "Colors & Background"
+    },
+    {
+      "id": "hex-rrggbb",
+      "title": "hex (#rrggbb)",
+      "section": "Colors & Background"
+    },
+    {
+      "id": "rgb",
+      "title": "rgb",
+      "section": "Colors & Background"
+    },
+    {
+      "id": "hsl",
+      "title": "hsl",
+      "section": "Colors & Background"
+    },
+    {
+      "id": "rgba-hsla",
+      "title": "rgba, hsla",
+      "section": "Colors & Background"
+    },
+    {
+      "id": "named-colors",
+      "title": "Named Colors",
+      "section": "Colors & Background"
+    },
+    {
+      "id": "opacity",
+      "title": "Opacity",
+      "section": "Colors & Background"
+    },
+    {
+      "id": "box-model",
+      "title": "Box Model",
+      "section": "Box Model & CSS Units"
+    },
+    {
+      "id": "box-dimensions-spacing",
+      "title": "Box Dimensions & Spacing",
+      "section": "Box Model"
+    },
+    {
+      "id": "width-height",
+      "title": "Width / Height",
+      "section": "Box Model"
+    },
+    {
+      "id": "padding",
+      "title": "Padding",
+      "section": "Box Model"
+    },
+    {
+      "id": "border",
+      "title": "Border",
+      "section": "Box Model"
+    },
+    {
+      "id": "margin",
+      "title": "Margin",
+      "section": "Box Model"
+    },
+    {
+      "id": "box-sizing-border-box",
+      "title": "Box Sizing (border-box)",
+      "section": "Box Model"
+    },
+    {
+      "id": "outline",
+      "title": "Outline",
+      "section": "Box Model"
+    },
+    {
+      "id": "box-shadows",
+      "title": "Box Shadows",
+      "section": "Box Model"
+    },
+    {
+      "id": "css-units",
+      "title": "CSS Units",
+      "section": "Box Model"
+    },
+    {
+      "id": "absolute-vs-relative",
+      "title": "Absolute vs Relative",
+      "section": "Box Model"
+    },
+    {
+      "id": "relative-units-rem-em",
+      "title": "Relative units (rem, em, %)",
+      "section": "Box Model"
+    },
+    {
+      "id": "viewport-units-vw-vh",
+      "title": "Viewport units (vw, vh)",
+      "section": "Box Model"
+    },
+    {
+      "id": "units-with-functions-calc-clamp",
+      "title": "Units with functions (calc, clamp)",
+      "section": "Box Model"
+    },
+    {
+      "id": "display",
+      "title": "Display",
+      "section": "Display & Positioning"
+    },
+    {
+      "id": "display-values",
+      "title": "Display Values",
+      "section": "Display"
+    },
+    {
+      "id": "inline",
+      "title": "inline",
+      "section": "Display"
+    },
+    {
+      "id": "block",
+      "title": "block",
+      "section": "Display"
+    },
+    {
+      "id": "inline-block",
+      "title": "inline-block",
+      "section": "Display"
+    },
+    {
+      "id": "none",
+      "title": "none",
+      "section": "Display"
+    },
+    {
+      "id": "visibility",
+      "title": "visibility",
+      "section": "Display"
+    },
+    {
+      "id": "content-presentation",
+      "title": "Content Presentation",
+      "section": "Display"
+    },
+    {
+      "id": "lists",
+      "title": "Lists",
+      "section": "Display"
+    },
+    {
+      "id": "tables",
+      "title": "Tables",
+      "section": "Display"
+    },
+    {
+      "id": "images-and-filters",
+      "title": "Images and Filters",
+      "section": "Display"
+    },
+    {
+      "id": "position",
+      "title": "Position",
+      "section": "Display & Positioning"
+    },
+    {
+      "id": "positioning-modes",
+      "title": "Positioning Modes",
+      "section": "Position"
+    },
+    {
+      "id": "static",
+      "title": "Static",
+      "section": "Position"
+    },
+    {
+      "id": "relative",
+      "title": "Relative",
+      "section": "Position"
+    },
+    {
+      "id": "absolute",
+      "title": "Absolute",
+      "section": "Position"
+    },
+    {
+      "id": "fixed",
+      "title": "Fixed",
+      "section": "Position"
+    },
+    {
+      "id": "sticky",
+      "title": "Sticky",
+      "section": "Position"
+    },
+    {
+      "id": "stacking-layers",
+      "title": "Stacking & Layers",
+      "section": "Position"
+    },
+    {
+      "id": "z-index-stacking-context",
+      "title": "Z-Index / Stacking Context",
+      "section": "Position"
+    },
+    {
+      "id": "stacking-context-order",
+      "title": "Stacking Context Order",
+      "section": "Position"
+    },
+    {
+      "id": "overflow-hidden-scroll-auto",
+      "title": "Overflow (hidden, scroll, auto)",
+      "section": "Position"
+    },
+    {
+      "id": "pseudo-classes-elements",
+      "title": "Pseudo Classes & Elements",
+      "section": "Pseudo Classes & Elements"
+    },
+    {
+      "id": "pseudo-classes",
+      "title": "Pseudo Classes",
+      "section": "Pseudo Classes & Elements"
+    },
+    {
+      "id": "user-actions-hover-focus-active",
+      "title": "User actions (:hover, :focus, :active)",
+      "section": "Pseudo Classes & Elements"
+    },
+    {
+      "id": "structural-first-child-last-child-nth-child",
+      "title": "Structural (:first-child, :last-child, :nth-child)",
+      "section": "Pseudo Classes & Elements"
+    },
+    {
+      "id": "state-pseudo-classes-disabled-checked",
+      "title": "State pseudo classes (:disabled, :checked)",
+      "section": "Pseudo Classes & Elements"
+    },
+    {
+      "id": "functional-not-is-where",
+      "title": "Functional (:not, :is, :where)",
+      "section": "Pseudo Classes & Elements"
+    },
+    {
+      "id": "pseudo-elements",
+      "title": "Pseudo Elements",
+      "section": "Pseudo Classes & Elements"
+    },
+    {
+      "id": "before",
+      "title": "::before",
+      "section": "Pseudo Classes & Elements"
+    },
+    {
+      "id": "after",
+      "title": "::after",
+      "section": "Pseudo Classes & Elements"
+    },
+    {
+      "id": "placeholder",
+      "title": "::placeholder",
+      "section": "Pseudo Classes & Elements"
+    },
+    {
+      "id": "first-letter-first-line",
+      "title": "::first-letter & ::first-line",
+      "section": "Pseudo Classes & Elements"
+    },
+    {
+      "id": "selection",
+      "title": "::selection",
+      "section": "Pseudo Classes & Elements"
+    },
+    {
+      "id": "layouts",
+      "title": "Layouts",
+      "section": "Layout Techniques"
+    },
+    {
+      "id": "core-legacy-layouts",
+      "title": "Core & Legacy Layouts",
+      "section": "Layouts"
+    },
+    {
+      "id": "flow-layout",
+      "title": "Flow Layout",
+      "section": "Layouts"
+    },
+    {
+      "id": "floating-elements",
+      "title": "Floating Elements",
+      "section": "Layouts"
+    },
+    {
+      "id": "multicolumn-layout",
+      "title": "Multicolumn layout",
+      "section": "Layouts"
+    },
+    {
+      "id": "modern-layout-systems",
+      "title": "Modern Layout Systems",
+      "section": "Layouts"
+    },
+    {
+      "id": "flexbox",
+      "title": "Flexbox",
+      "section": "Layouts"
+    },
+    {
+      "id": "grid",
+      "title": "Grid",
+      "section": "Layouts"
+    },
+    {
+      "id": "gap-alignment-properties",
+      "title": "Gap & Alignment Properties",
+      "section": "Layouts"
+    },
+    {
+      "id": "transitions-animations",
+      "title": "Transitions & Animations",
+      "section": "Animations & Motion"
+    },
+    {
+      "id": "smooth-transitions",
+      "title": "Smooth Transitions",
+      "section": "Transitions & Animations"
+    },
+    {
+      "id": "transitions",
+      "title": "Transitions",
+      "section": "Transitions & Animations"
+    },
+    {
+      "id": "transition-timing-duration",
+      "title": "Transition timing & duration",
+      "section": "Transitions & Animations"
+    },
+    {
+      "id": "transition-delay",
+      "title": "Transition delay",
+      "section": "Transitions & Animations"
+    },
+    {
+      "id": "animations",
+      "title": "Animations",
+      "section": "Transitions & Animations"
+    },
+    {
+      "id": "transforms-2d-3d",
+      "title": "Transforms (2D & 3D)",
+      "section": "Transitions & Animations"
+    },
+    {
+      "id": "keyframe-animations",
+      "title": "Keyframe Animations",
+      "section": "Transitions & Animations"
+    },
+    {
+      "id": "prefers-reduced-motion",
+      "title": "prefers-reduced-motion",
+      "section": "Transitions & Animations"
+    },
+    {
+      "id": "reponsiveness",
+      "title": "Reponsiveness",
+      "section": "Responsive Design & Modern CSS"
+    },
+    {
+      "id": "responsive-techniques",
+      "title": "Responsive Techniques",
+      "section": "Reponsiveness"
+    },
+    {
+      "id": "media-queries",
+      "title": "Media Queries",
+      "section": "Reponsiveness"
+    },
+    {
+      "id": "container-queries",
+      "title": "Container Queries",
+      "section": "Reponsiveness"
+    },
+    {
+      "id": "responsive-typography",
+      "title": "Responsive typography",
+      "section": "Reponsiveness"
+    },
+    {
+      "id": "modern-css-features",
+      "title": "Modern CSS Features",
+      "section": "Reponsiveness"
+    },
+    {
+      "id": "css-variables",
+      "title": "CSS Variables",
+      "section": "Reponsiveness"
+    },
+    {
+      "id": "css-functions",
+      "title": "CSS Functions",
+      "section": "Reponsiveness"
+    },
+    {
+      "id": "color-mixing-relative-colors",
+      "title": "Color mixing & relative colors",
+      "section": "Reponsiveness"
+    },
+    {
+      "id": "best-practices",
+      "title": "Best Practices",
+      "section": "Best Practices & Architecture"
+    },
+    {
+      "id": "standards-quality",
+      "title": "Standards & Quality",
+      "section": "Best Practices"
+    },
+    {
+      "id": "performance",
+      "title": "Performance",
+      "section": "Best Practices"
+    },
+    {
+      "id": "accessibility",
+      "title": "Accessibility",
+      "section": "Best Practices"
+    },
+    {
+      "id": "specificity-management",
+      "title": "Specificity management",
+      "section": "Best Practices"
+    },
+    {
+      "id": "methodologies",
+      "title": "Methodologies",
+      "section": "Best Practices"
+    },
+    {
+      "id": "bem",
+      "title": "BEM",
+      "section": "Best Practices"
+    },
+    {
+      "id": "sass",
+      "title": "Sass",
+      "section": "Best Practices"
+    },
+    {
+      "id": "postcss",
+      "title": "PostCSS",
+      "section": "Best Practices"
+    },
+    {
+      "id": "css-modules",
+      "title": "CSS Modules",
+      "section": "Best Practices"
+    },
+    {
+      "id": "css-in-js",
+      "title": "CSS-in-JS",
+      "section": "Best Practices"
+    }
+  ]
+}

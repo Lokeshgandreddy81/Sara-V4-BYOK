@@ -1,0 +1,36 @@
+{
+  "roadmapId": "skill-python",
+  "roadmapTitle": "Python",
+  "nodes": [
+    {
+      "id": "uv-ultra-fast-rust-package-manager",
+      "title": "uv (Ultra-fast Rust package manager)",
+      "section": "Virtual Environments & Dependency Managers"
+    },
+    {
+      "id": "semantic-versioning-semver",
+      "title": "Semantic Versioning (SemVer)",
+      "section": "Packaging, Builds & PyPI Distribution"
+    },
+    {
+      "id": "httpx-aiohttp-asynchronous-http-clients",
+      "title": "httpx / aiohttp (Asynchronous HTTP clients)",
+      "section": "Multiprocessing & Asynchronous I/O"
+    },
+    {
+      "id": "integration-end-to-end-testing",
+      "title": "Integration & End-to-End Testing",
+      "section": "Testing Frameworks"
+    },
+    {
+      "id": "pre-commit-hooks-configuration",
+      "title": "pre-commit hooks configuration",
+      "section": "Code Quality, Linting & Formatting"
+    },
+    {
+      "id": "github-actions-ci-pipeline-for-python",
+      "title": "GitHub Actions CI pipeline for Python",
+      "section": "Code Quality, Linting & Formatting"
+    }
+  ]
+}

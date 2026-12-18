@@ -1,0 +1,812 @@
+{
+  "core-web-vitals-field-telemetry": {
+    "description": "Core Web Vitals quantify loading, interactivity, and visual stability as experienced by real visitors across diverse devices and networks. Pairing Chrome User Experience Report (CrUX) benchmarks with first-party field telemetry exposes regressions that synthetic lab tests miss. Tracking distributions at the 75th percentile rather than averages keeps outliers from masking widespread slowness.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Web Vitals Overview",
+        "url": "https://web.dev/articles/vitals"
+      },
+      {
+        "kind": "article",
+        "title": "Best Practices for Measuring Web Vitals in the Field",
+        "url": "https://web.dev/articles/vitals-field-measurement-best-practices"
+      }
+    ]
+  },
+  "google-web-vitals-thresholds": {
+    "description": "Google evaluates Core Web Vitals at the 75th percentile of mobile and desktop page loads, requiring LCP at or below 2.5s, INP at or below 200ms, and CLS at or below 0.1 for a Good rating. Scores above 4.0s for LCP, 500ms for INP, or 0.25 for CLS fall into the Poor bucket and can hurt Search page-experience signals. Segmenting thresholds by device class and route helps teams prioritize fixes where real traffic actually fails.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How the Core Web Vitals Metrics Thresholds Were Defined",
+        "url": "https://web.dev/articles/defining-core-web-vitals-thresholds"
+      },
+      {
+        "kind": "official",
+        "title": "Web Vitals",
+        "url": "https://web.dev/articles/vitals"
+      }
+    ]
+  },
+  "largest-contentful-paint-lcp-2-5s": {
+    "description": "Largest Contentful Paint measures when the largest visible image, video poster, or text block finishes rendering in the initial viewport, with 2.5s as the Good ceiling. Breakdown into TTFB, resource load delay, resource load duration, and element render delay pinpoints whether the bottleneck is server latency, late discovery, or render-blocking CSS and JS. Avoid lazy-loading the hero image and set fetchpriority high so the preload scanner fetches it immediately.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Largest Contentful Paint (LCP)",
+        "url": "https://web.dev/articles/lcp"
+      },
+      {
+        "kind": "article",
+        "title": "Optimize Largest Contentful Paint",
+        "url": "https://web.dev/articles/optimize-lcp"
+      }
+    ]
+  },
+  "interaction-to-next-paint-inp-200ms": {
+    "description": "Interaction to Next Paint observes the latency of all click, tap, and keyboard interactions across a page lifecycle and reports near the worst value, targeting under 200ms. Each interaction spans input delay, event-handler processing time, and presentation delay during style, layout, and paint. Keeping the main thread clear of long tasks and minimizing DOM updates inside event handlers prevents sluggish visual feedback.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Interaction to Next Paint (INP)",
+        "url": "https://web.dev/articles/inp"
+      },
+      {
+        "kind": "article",
+        "title": "Optimize Interaction to Next Paint",
+        "url": "https://web.dev/articles/optimize-inp"
+      }
+    ]
+  },
+  "cumulative-layout-shift-cls-0-1": {
+    "description": "Cumulative Layout Shift scores unexpected geometric movement of visible elements across the largest burst window of shifts, aiming to stay below 0.1. Common culprits include images or ads lacking explicit width and height attributes, dynamically injected banners above existing content, and web fonts swapping with mismatched fallback metrics. Reserving aspect-ratio boxes and animating only transform or opacity prevents disruptive page jumps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cumulative Layout Shift (CLS)",
+        "url": "https://web.dev/articles/cls"
+      },
+      {
+        "kind": "article",
+        "title": "Optimize Cumulative Layout Shift",
+        "url": "https://web.dev/articles/optimize-cls"
+      }
+    ]
+  },
+  "continuous-telemetry": {
+    "description": "Continuous performance telemetry streams browser timing entries and Core Web Vitals alongside release versions, route templates, and connection types into an observability pipeline. Dispatching beacons with navigator.sendBeacon or fetch keepalive on visibilitychange prevents data loss when users close tabs without blocking navigation. Correlating metric shifts with specific deployments turns performance monitoring into an automated regression alarm.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Best Practices for Measuring Web Vitals in the Field",
+        "url": "https://web.dev/articles/vitals-field-measurement-best-practices"
+      },
+      {
+        "kind": "docs",
+        "title": "Performance API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Performance_API"
+      }
+    ]
+  },
+  "real-user-monitoring-rum-via-web-vitals-lib": {
+    "description": "The web-vitals library wraps PerformanceObserver APIs in a tiny script to report LCP, INP, CLS, FCP, and TTFB in exact alignment with Chrome field calculations. Its attribution build surfaces actionable diagnostics such as the LCP element selector, the longest INP event target and script, and the shifting CLS nodes. Load it asynchronously and avoid adding heavy client-side processing inside the reporting callback so measurement never degrades user experience.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GoogleChrome/web-vitals Repository",
+        "url": "https://github.com/GoogleChrome/web-vitals"
+      },
+      {
+        "kind": "article",
+        "title": "Getting Started with Measuring Web Vitals",
+        "url": "https://web.dev/articles/vitals-measurement-getting-started"
+      }
+    ]
+  },
+  "performance-budgets-in-ci-bundlesize-lighthouse-ci": {
+    "description": "Performance budgets enforce hard ceilings on JavaScript bundle sizes, transfer weights, and Lighthouse scores directly inside pull request checks. Tools like Lighthouse CI and bundlesize fail builds when a new dependency or unoptimized asset pushes a route past its agreed threshold. Running multiple median-aggregated Lighthouse runs on a consistent CI runner reduces variance and prevents false-positive failures.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Performance Budgets 101",
+        "url": "https://web.dev/articles/performance-budgets-101"
+      },
+      {
+        "kind": "official",
+        "title": "Lighthouse CI",
+        "url": "https://github.com/GoogleChrome/lighthouse-ci"
+      }
+    ]
+  },
+  "synthetic-monitoring-speedcurve-calibre-alerts": {
+    "description": "Synthetic monitoring executes scripted browser loads from fixed geographic locations and throttled network profiles on a recurring schedule to isolate code regressions from traffic noise. Platforms such as SpeedCurve and Calibre capture filmstrips, waterfalls, and CPU profiles that trigger alerts when LCP, Total Blocking Time, or bundle weight spikes. Because lab runs miss real-world cache states and user interactions, pair them with field RUM data.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Why Lab and Field Data Can Be Different",
+        "url": "https://web.dev/articles/lab-and-field-data-differences"
+      },
+      {
+        "kind": "docs",
+        "title": "Lighthouse Overview",
+        "url": "https://developer.chrome.com/docs/lighthouse/overview"
+      }
+    ]
+  },
+  "modern-media-typography-loading": {
+    "description": "Images, vectors, and web fonts routinely account for the majority of transferred bytes and directly dictate both LCP timing and CLS stability. Coordinating modern codecs, responsive sizing, eager prioritization for hero assets, and deferred loading for offscreen media keeps the critical path lean. Aligning font subsets and fallback metrics ensures readable text renders quickly without jarring reflows.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Learn Performance: Image Performance",
+        "url": "https://web.dev/learn/performance/image-performance"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Performance: Optimize Web Fonts",
+        "url": "https://web.dev/learn/performance/optimize-web-fonts"
+      }
+    ]
+  },
+  "image-vector-delivery": {
+    "description": "Selecting the right media format matches photographic scenes to lossy raster codecs and crisp UI icons or logos to scalable SVG vectors. Serving oversized bitmaps forces unnecessary network transfers and main-thread decode work that delays LCP on mobile hardware. Always include intrinsic width and height attributes or CSS aspect-ratio so the browser reserves layout space before bytes arrive.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Learn Performance: Image Performance",
+        "url": "https://web.dev/learn/performance/image-performance"
+      },
+      {
+        "kind": "article",
+        "title": "Choose the Right Image Format",
+        "url": "https://web.dev/articles/choose-the-right-image-format"
+      }
+    ]
+  },
+  "next-gen-formats-avif-and-webp-with-fallback": {
+    "description": "AVIF and WebP deliver substantially smaller files than JPEG or PNG at comparable visual quality, cutting image download duration for LCP candidates. Use the HTML picture element with ordered source tags for image/avif and image/webp above a standard img fallback, or negotiate formats at the CDN edge via the Accept header. Watch AVIF encoding cost on build pipelines and test decode latency on low-end devices for very large hero images.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Using AVIF to Compress Images on Your Site",
+        "url": "https://web.dev/articles/compress-images-avif"
+      },
+      {
+        "kind": "article",
+        "title": "Use WebP Images",
+        "url": "https://web.dev/articles/serve-images-webp"
+      }
+    ]
+  },
+  "responsive-images-with-srcset-and-sizes-attribute": {
+    "description": "Providing width descriptors in srcset alongside an accurate sizes attribute lets the browser preload scanner pick the smallest image variant that satisfies viewport width and device pixel ratio. Without sizes, the browser assumes 100vw and often downloads desktop-sized bitmaps on narrow mobile screens, wasting bandwidth and slowing LCP. Generate a sensible ladder of breakpoint widths rather than dozens of redundant derivatives to keep CDN cache hit ratios high.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Serve Responsive Images",
+        "url": "https://web.dev/articles/serve-responsive-images"
+      },
+      {
+        "kind": "docs",
+        "title": "Responsive Images",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images"
+      }
+    ]
+  },
+  "svgo-optimization-modern-vector-sprite-sheets": {
+    "description": "Running SVGO in the build pipeline strips editor metadata, redundant groups, and excessive decimal precision from SVG files, often shrinking vector assets by over half. Consolidating frequently reused UI icons into an external SVG sprite referenced via symbol and use avoids duplicating identical path markup across the DOM while remaining cacheable. Be careful not to strip viewBox attributes during minification so icons scale predictably.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SVGO: Node.js Tool for Optimizing SVG Files",
+        "url": "https://github.com/svg/svgo"
+      },
+      {
+        "kind": "docs",
+        "title": "SVG use Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/use"
+      }
+    ]
+  },
+  "font-loading-strategy": {
+    "description": "Browsers do not request a web font until both the CSSOM and render tree confirm a visible node uses that family, which can stall text painting or trigger Flash of Unstyled Text. Effective font loading trims unused glyph ranges with unicode-range subsetting, minimizes weight variants, and tunes size-adjust fallback descriptors to prevent CLS. Avoid loading fonts from third-party chains that require extra DNS, TLS, and stylesheet round trips.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Best Practices for Fonts",
+        "url": "https://web.dev/articles/font-best-practices"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Performance: Optimize Web Fonts",
+        "url": "https://web.dev/learn/performance/optimize-web-fonts"
+      }
+    ]
+  },
+  "preload-critical-webfonts-font-display-swap": {
+    "description": "Adding link rel preload with as font, type font/woff2, and the mandatory crossorigin attribute discovers above-the-fold fonts before CSS parsing finishes. Pairing preload with font-display swap renders fallback text immediately so headings never remain invisible during slow connections, though mismatched fallback metrics can add CLS. Limit preloading to one or two primary faces so fonts do not steal early bandwidth from the LCP hero image.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Optimize WebFont Loading and Rendering",
+        "url": "https://web.dev/articles/optimize-webfont-loading"
+      },
+      {
+        "kind": "docs",
+        "title": "CSS @font-face font-display",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display"
+      }
+    ]
+  },
+  "self-host-variable-fonts-in-woff2-format": {
+    "description": "Self-hosting WOFF2 variable fonts on the same origin eliminates cross-origin connection overhead and lets the browser reuse the primary HTTP/2 or HTTP/3 stream. A single variable font file spans continuous weight or width axes, replacing multiple static font downloads when a design uses three or more styles. Subset the WOFF2 file to required scripts because an unsubsetted variable font can be larger than two static weights.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Introduction to Variable Fonts on the Web",
+        "url": "https://web.dev/articles/variable-fonts"
+      },
+      {
+        "kind": "article",
+        "title": "Best Practices for Fonts",
+        "url": "https://web.dev/articles/font-best-practices"
+      }
+    ]
+  },
+  "lazy-load-below-the-fold-images-loading-lazy": {
+    "description": "Setting loading lazy on below-the-fold img and iframe elements defers network fetches until the user scrolls within the browser's distance-from-viewport threshold, freeing bandwidth for critical startup assets. Never apply loading lazy to above-the-fold or LCP images because it hides them from the preload scanner and waits for layout before fetching. Always pair lazy images with explicit width and height attributes so late arrivals do not cause CLS.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Browser-Level Image Lazy Loading for the Web",
+        "url": "https://web.dev/articles/browser-level-image-lazy-loading"
+      },
+      {
+        "kind": "docs",
+        "title": "Lazy Loading",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Lazy_loading"
+      }
+    ]
+  },
+  "bundle-splitting-main-thread-responsiveness": {
+    "description": "Large monolithic JavaScript bundles hurt performance twice: they delay download and parse during startup and monopolize the single-threaded main event loop during hydration and interaction. Splitting code along route and feature boundaries reduces initial execution cost, while task scheduling keeps input handlers responsive under 200ms INP. Balancing chunk granularity prevents both bloated entry bundles and excessive request waterfalls.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Reduce JavaScript Payloads with Code Splitting",
+        "url": "https://web.dev/articles/reduce-javascript-payloads-with-code-splitting"
+      },
+      {
+        "kind": "article",
+        "title": "Optimize Long Tasks",
+        "url": "https://web.dev/articles/optimize-long-tasks"
+      }
+    ]
+  },
+  "bundle-strategy": {
+    "description": "A disciplined bundling strategy separates stable framework code, route chunks, and rarely used modals so returning visitors keep long-lived cache hits across deploys. Inspecting bundle treemaps with Coverage and visualizer plugins exposes duplicate libraries, heavy polyfills, and accidental server-only imports. Over-splitting into dozens of tiny chunks can degrade compression ratios and trigger cascading module fetches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Reduce JavaScript Payloads with Code Splitting",
+        "url": "https://web.dev/articles/reduce-javascript-payloads-with-code-splitting"
+      },
+      {
+        "kind": "article",
+        "title": "Remove Unused Code",
+        "url": "https://web.dev/articles/remove-unused-code"
+      }
+    ]
+  },
+  "route-based-code-splitting-react-lazy-dynamic-import": {
+    "description": "Dynamic ES import expressions combined with React.lazy and Suspense instruct bundlers to emit separate chunks per route or heavy widget that load only when navigated to. This shrinks the initial parse and compilation work on landing pages, accelerating hydration and early interactivity. Prefetching likely next-route chunks on link hover or viewport entry hides network latency during client-side transitions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Reference: lazy",
+        "url": "https://react.dev/reference/react/lazy"
+      },
+      {
+        "kind": "docs",
+        "title": "JavaScript Dynamic import()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import"
+      }
+    ]
+  },
+  "tree-shaking-with-esm-sideeffects-false": {
+    "description": "Tree shaking relies on static ES module import and export syntax so bundlers can drop unreferenced functions and components during production minification. Declaring sideEffects false in package.json tells bundlers that unused re-exports in barrel files can be safely pruned without executing module top-level code. Be sure to list CSS imports or polyfill files in the sideEffects array so stylesheets are not mistakenly eliminated.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Reduce JavaScript Payloads with Tree Shaking",
+        "url": "https://web.dev/articles/reduce-javascript-payloads-with-tree-shaking"
+      },
+      {
+        "kind": "docs",
+        "title": "Webpack Tree Shaking Guide",
+        "url": "https://webpack.js.org/guides/tree-shaking/"
+      }
+    ]
+  },
+  "audit-dependencies-bundlephobia-depcheck": {
+    "description": "Evaluating third-party packages with Bundlephobia before installation reveals their minified and gzipped cost, tree-shaking support, and hidden transitive dependencies. Running depcheck in CI flags orphaned packages left in package.json after refactors, keeping install times and accidental bundle bloat in check. Replacing sprawling utility libraries with native Web APIs like Intl or URLSearchParams often removes tens of kilobytes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Bundlephobia",
+        "url": "https://bundlephobia.com/"
+      },
+      {
+        "kind": "official",
+        "title": "Depcheck Repository",
+        "url": "https://github.com/depcheck/depcheck"
+      }
+    ]
+  },
+  "execution-scheduling": {
+    "description": "Browser main-thread work competes directly with user input processing, style recalculation, and frame painting, so work order matters as much as total CPU time. Prioritized scheduling executes urgent visual feedback immediately while deferring analytics, hydration of offscreen regions, and background indexing to lower-priority tasks. Structuring scripts into small interruptible units prevents input delay spikes and stabilizes INP.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Optimize Long Tasks",
+        "url": "https://web.dev/articles/optimize-long-tasks"
+      },
+      {
+        "kind": "docs",
+        "title": "Prioritized Task Scheduling API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Prioritized_Task_Scheduling_API"
+      }
+    ]
+  },
+  "avoid-long-tasks-50ms-blocking-main-thread": {
+    "description": "Any main-thread task running longer than 50ms is classified as a Long Task because it blocks the browser from processing pointer events, keystrokes, or rendering the next frame. Profiling with Chrome DevTools and the Long Animation Frame API exposes expensive JSON parsing, third-party tag initialization, and synchronous state loops. Breaking monolithic startup scripts into smaller chunks cuts Total Blocking Time and keeps INP well below 200ms.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Optimize Long Tasks",
+        "url": "https://web.dev/articles/optimize-long-tasks"
+      },
+      {
+        "kind": "docs",
+        "title": "Long Task Timing",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/PerformanceLongTaskTiming"
+      }
+    ]
+  },
+  "yield-to-main-thread-with-scheduler-yield-requestidlecallback": {
+    "description": "Awaiting scheduler.yield() inside heavy loops returns control to the browser so pending user input and paint frames run first, then resumes your continuation ahead of lower-priority queued tasks. For non-urgent background work like telemetry flushing or cache warming, requestIdleCallback defers execution until the browser has spare frame time, with a timeout fallback when needed. Feature-detect scheduler.yield() and fall back to setTimeout zero in browsers lacking native support.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Scheduler: yield() Method",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Scheduler/yield"
+      },
+      {
+        "kind": "docs",
+        "title": "Window: requestIdleCallback() Method",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestIdleCallback"
+      }
+    ]
+  },
+  "offload-compute-to-web-workers-comlink": {
+    "description": "Web Workers run CPU-intensive JavaScript such as search indexing, CSV parsing, image filtering, or cryptography on a background thread without stalling main-thread input or animations. Comlink wraps postMessage channels in a typed async RPC proxy so worker calls read like ordinary promises while supporting transferable ArrayBuffers to avoid structured-clone overhead. Workers have no direct DOM access, so keep payloads compact to prevent serialization bottlenecks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GoogleChromeLabs/comlink",
+        "url": "https://github.com/GoogleChromeLabs/comlink"
+      },
+      {
+        "kind": "docs",
+        "title": "Using Web Workers",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers"
+      }
+    ]
+  },
+  "css-delivery-layout-shift-elimination": {
+    "description": "Stylesheets are render-blocking by default because the browser must build the CSSOM before painting pixels, directly affecting FCP and LCP. Streamlining stylesheet delivery, scoping media queries, and reserving layout geometry eliminates flashes of unstyled content and mid-load layout shifts. Keeping selector complexity low also speeds up style recalculations during interactive DOM mutations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Render-Blocking CSS",
+        "url": "https://web.dev/articles/critical-rendering-path/render-blocking-css"
+      },
+      {
+        "kind": "article",
+        "title": "Defer Non-Critical CSS",
+        "url": "https://web.dev/articles/defer-non-critical-css"
+      }
+    ]
+  },
+  "rendering-engine-tuning": {
+    "description": "Every visual update flows through JavaScript, style calculation, layout, paint, and compositing, and triggering earlier stages multiplies per-frame CPU work. Understanding which CSS properties invalidate layout versus paint or compositing lets engineers keep 60fps or 120fps animations smooth and interactions snappy. DevTools Rendering overlays and Performance flame charts reveal unexpected reflows and excessive paint areas.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Rendering Performance",
+        "url": "https://web.dev/articles/rendering-performance"
+      },
+      {
+        "kind": "docs",
+        "title": "Web Performance Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides"
+      }
+    ]
+  },
+  "critical-css-inlining-for-above-the-fold-render": {
+    "description": "Inlining the minimal CSS rules needed for above-the-fold content inside a head style tag allows the browser to paint the initial viewport in the first TCP round trip without waiting for an external stylesheet request. Remaining styles are loaded asynchronously using link rel preload as style swapped on load, paired with a noscript fallback. Keep inlined CSS compact because over-inlining bloats HTML, bypasses stylesheet caching across navigations, and delays document streaming.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Extract Critical CSS",
+        "url": "https://web.dev/articles/extract-critical-css"
+      },
+      {
+        "kind": "article",
+        "title": "Defer Non-Critical CSS",
+        "url": "https://web.dev/articles/defer-non-critical-css"
+      }
+    ]
+  },
+  "avoid-layout-thrashing-forced-synchronous-layouts": {
+    "description": "Reading geometric properties such as offsetHeight, clientWidth, or getBoundingClientRect right after mutating styles forces the browser to run layout synchronously mid-script. Repeating that write-then-read sequence inside a loop causes layout thrashing, stalling frames and inflating INP presentation delay. Batch all DOM reads before writes, or replace manual polling with ResizeObserver and IntersectionObserver.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Avoid Large, Complex Layouts and Layout Thrashing",
+        "url": "https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing"
+      },
+      {
+        "kind": "article",
+        "title": "Rendering Performance",
+        "url": "https://web.dev/articles/rendering-performance"
+      }
+    ]
+  },
+  "content-visibility-auto-for-offscreen-components": {
+    "description": "Applying content-visibility auto to long below-the-fold sections lets the browser skip layout and paint for offscreen subtrees until they approach the viewport, dramatically cutting initial rendering cost. Pair it with contain-intrinsic-size so unrendered blocks preserve an estimated height and prevent scrollbar jumping as users scroll. Because hidden subtrees remain in the DOM, in-page find and accessibility trees continue to work normally.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "content-visibility: The New CSS Property That Boosts Rendering Performance",
+        "url": "https://web.dev/articles/content-visibility"
+      },
+      {
+        "kind": "docs",
+        "title": "CSS content-visibility",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/content-visibility"
+      }
+    ]
+  },
+  "compositing-layer-management": {
+    "description": "Promoting elements to their own compositor layers lets the GPU move or fade them without repainting surrounding pixels, but every extra layer consumes VRAM and increases layer-tree management overhead. Accidental layer explosions happen when overlapping elements sit above an animated layer or when compositing hints are applied broadly to lists. Inspect the Chrome DevTools Layers panel to audit memory usage and eliminate unnecessary promotions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Stick to Compositor-Only Properties and Manage Layer Count",
+        "url": "https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count"
+      },
+      {
+        "kind": "article",
+        "title": "How to Create High-Performance CSS Animations",
+        "url": "https://web.dev/articles/animations-guide"
+      }
+    ]
+  },
+  "gpu-composited-transforms-translate3d-scale-opacity": {
+    "description": "Animating transform properties like translate3d and scale alongside opacity runs directly on the compositor thread, bypassing expensive main-thread layout and paint recalculations. By contrast, animating top, left, width, or margin triggers layout on every frame and drops frames whenever JavaScript is busy. Stick to compositor-friendly properties for drawers, tooltips, and micro-interactions to maintain smooth 60fps motion.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "How to Create High-Performance CSS Animations",
+        "url": "https://web.dev/articles/animations-guide"
+      },
+      {
+        "kind": "article",
+        "title": "Stick to Compositor-Only Properties and Manage Layer Count",
+        "url": "https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count"
+      }
+    ]
+  },
+  "use-will-change-sparingly-on-animating-layers": {
+    "description": "The CSS will-change property signals the browser to prepare GPU compositor resources ahead of an animation, eliminating first-frame jank on heavy transitions. Leaving will-change permanently enabled across dozens of static elements wastes GPU memory, can blur rasterized text when scaled, and slows down composite updates. Apply it only to elements with verified animation jank, or toggle it just before interaction and remove it once the transition finishes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CSS will-change",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/will-change"
+      },
+      {
+        "kind": "article",
+        "title": "Stick to Compositor-Only Properties and Manage Layer Count",
+        "url": "https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count"
+      }
+    ]
+  },
+  "purge-unused-css-with-purgecss-tailwind-jit": {
+    "description": "Shipping entire utility frameworks or legacy stylesheets forces browsers to download, parse, and match thousands of dead selectors on every page load. Tailwind's just-in-time engine generates only classes actually found in template files, while PurgeCSS scans markup and scripts during builds to strip unreferenced rules from custom CSS. Always safelist dynamically constructed class names so runtime states are not accidentally removed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PurgeCSS Documentation",
+        "url": "https://purgecss.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Remove Unused Code",
+        "url": "https://web.dev/articles/remove-unused-code"
+      }
+    ]
+  },
+  "dom-tree-depth-react-re-render-hygiene": {
+    "description": "Bloated DOM trees amplify style recalculation and layout cost on every state update, while broad React re-renders waste CPU diffing unchanged component subtrees. Keeping markup shallow, virtualizing large collections, and scoping state updates tightly together protect INP during interactive sessions. Measure both DOM element counts and React Profiler commit durations before adding memoization complexity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Avoid an Excessive DOM Size",
+        "url": "https://developer.chrome.com/docs/lighthouse/performance/dom-size"
+      },
+      {
+        "kind": "official",
+        "title": "React: Render and Commit",
+        "url": "https://react.dev/learn/render-and-commit"
+      }
+    ]
+  },
+  "dom-virtualization": {
+    "description": "DOM virtualization mounts only the rows or cells currently inside the scroll viewport plus a small overscan buffer, recycling or unmounting offscreen nodes as the user scrolls. Rendering 50 visible items instead of 10,000 slashes memory usage, initial mount time, and layout cost on filter or sort interactions. Trade-offs include handling dynamic row heights, keyboard focus management, and browser native find-in-page limitations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Virtualize Large Lists with react-window",
+        "url": "https://web.dev/articles/virtualize-long-lists-react-window"
+      },
+      {
+        "kind": "official",
+        "title": "TanStack Virtual Introduction",
+        "url": "https://tanstack.com/virtual/latest/docs/introduction"
+      }
+    ]
+  },
+  "virtual-scrolling-with-tanstack-virtual-react-window": {
+    "description": "TanStack Virtual provides a headless hook that calculates visible ranges and absolute transform offsets for vertical, horizontal, and grid layouts with dynamic size measurement. For lightweight fixed-size lists, react-window offers minimal components with configurable overscanCount to avoid blank flashes during fast flings. Position virtualized rows with CSS transform translateY rather than top so scrolling stays compositor-friendly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TanStack Virtual Introduction",
+        "url": "https://tanstack.com/virtual/latest/docs/introduction"
+      },
+      {
+        "kind": "official",
+        "title": "react-window Repository",
+        "url": "https://github.com/bvaughn/react-window"
+      }
+    ]
+  },
+  "keep-dom-tree-depth-32-nodes-total-elements-1500": {
+    "description": "Lighthouse flags documents exceeding roughly 1,500 total elements, a depth of 32 nested nodes, or any parent with more than 60 children because large trees slow style matching and full-document layout. Flattening wrapper divs with CSS Grid, Flexbox, and React Fragments shrinks tree depth without changing visual design. Lazy-mounting collapsed panels, tabs, and modals keeps initial DOM size small and improves INP.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Avoid an Excessive DOM Size",
+        "url": "https://developer.chrome.com/docs/lighthouse/performance/dom-size"
+      },
+      {
+        "kind": "article",
+        "title": "How Large DOM Sizes Affect Interactivity",
+        "url": "https://web.dev/articles/dom-size-and-interactivity"
+      }
+    ]
+  },
+  "windowing-long-dropdown-menus-and-data-grids": {
+    "description": "Unvirtualized comboboxes with thousands of options or wide spreadsheet data grids freeze the main thread the moment a user opens the menu or scrolls horizontally. Two-dimensional windowing virtualizes both visible rows and visible columns simultaneously while preserving sticky headers and ARIA attributes like aria-rowcount and aria-setsize. Tune overscan just enough to prevent white gaps without re-inflating node counts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Virtualize Large Lists with react-window",
+        "url": "https://web.dev/articles/virtualize-long-lists-react-window"
+      },
+      {
+        "kind": "official",
+        "title": "TanStack Virtual Introduction",
+        "url": "https://tanstack.com/virtual/latest/docs/introduction"
+      }
+    ]
+  },
+  "state-reactivity-scope": {
+    "description": "Placing frequently changing state like search inputs, hover indices, or timers near the top of a component tree triggers cascading re-renders across unrelated descendants. Colocating state inside the lowest common owner or passing static subtrees as children props limits reconciliation work to the exact nodes that change. Separating server cache state from ephemeral UI state further reduces redundant renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React: Managing State",
+        "url": "https://react.dev/learn/managing-state"
+      },
+      {
+        "kind": "official",
+        "title": "React: Choosing the State Structure",
+        "url": "https://react.dev/learn/choosing-the-state-structure"
+      }
+    ]
+  },
+  "memoize-costly-calculations-with-usememo-usecallback": {
+    "description": "The useMemo hook caches expensive derived values such as filtered or sorted datasets between renders until declared dependencies change, while useCallback preserves function identity for memoized children and effect dependencies. Indiscriminate memoization adds memory overhead and dependency-comparison cost without speeding up cheap renders. Profile slow commits first and target genuinely expensive computations or referential equality boundaries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Reference: useMemo",
+        "url": "https://react.dev/reference/react/useMemo"
+      },
+      {
+        "kind": "official",
+        "title": "React Reference: useCallback",
+        "url": "https://react.dev/reference/react/useCallback"
+      }
+    ]
+  },
+  "atomic-state-management-to-isolate-re-render-scope": {
+    "description": "Atomic state libraries such as Jotai split shared application state into fine-grained independent units so components subscribe only to the exact atoms they read. Unlike broad React Context providers that re-render every consumer whenever any field in the context object changes, atomic updates notify only directly dependent leaves. This keeps high-frequency interactions like dragging, live filtering, or collaborative cursors well within the 200ms INP budget.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Jotai Documentation",
+        "url": "https://jotai.org/docs/introduction"
+      },
+      {
+        "kind": "official",
+        "title": "React: Choosing the State Structure",
+        "url": "https://react.dev/learn/choosing-the-state-structure"
+      }
+    ]
+  },
+  "react-compiler-memo-for-component-pure-trees": {
+    "description": "React.memo skips re-rendering a pure component when its props remain shallowly equal, though unstable inline object or callback props easily break that optimization. React Compiler analyzes pure components and hooks at build time to insert fine-grained automatic memoization without manual useMemo or useCallback boilerplate. Adhering strictly to the Rules of React and avoiding render-time mutations ensures the compiler can safely optimize component trees.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Compiler",
+        "url": "https://react.dev/learn/react-compiler"
+      },
+      {
+        "kind": "official",
+        "title": "React Reference: memo",
+        "url": "https://react.dev/reference/react/memo"
+      }
+    ]
+  },
+  "edge-delivery-http-caching-protocols": {
+    "description": "Network latency dominates TTFB and LCP when requests must traverse continents to an origin server or repeatedly redownload unchanged assets. Combining disciplined Cache-Control headers, modern HTTP transport protocols, Brotli compression, and edge CDNs serves responses closer to users with fewer round trips. Layering service worker caching adds resilient offline and flaky-network recovery on top of standard HTTP caching.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prevent Unnecessary Network Requests with the HTTP Cache",
+        "url": "https://web.dev/articles/http-cache"
+      },
+      {
+        "kind": "docs",
+        "title": "HTTP Caching",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+      }
+    ]
+  },
+  "http-edge-caching": {
+    "description": "HTTP caching uses Cache-Control, ETag, and Vary headers to coordinate reuse across both private browser caches and shared CDN edge nodes. Directives like s-maxage let CDNs cache HTML or API payloads longer than browsers while private or no-store protects personalized responses from leaking across users. Avoiding overly broad Vary headers such as Vary User-Agent prevents cache fragmentation and preserves high edge hit ratios.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prevent Unnecessary Network Requests with the HTTP Cache",
+        "url": "https://web.dev/articles/http-cache"
+      },
+      {
+        "kind": "docs",
+        "title": "Cache-Control Header",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control"
+      }
+    ]
+  },
+  "cache-control-immutable-for-content-hashed-assets": {
+    "description": "Content-hashed JavaScript, CSS, and media filenames guarantee a new URL whenever bytes change, making it safe to serve them with Cache-Control public, max-age 31536000, immutable. The immutable directive tells browsers not to issue conditional revalidation requests even when a user clicks reload, eliminating wasted 304 round trips. Never set immutable on unhashed HTML entry documents like index.html, which should revalidate with no-cache so deployments propagate immediately.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cache-Control Header",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control"
+      },
+      {
+        "kind": "article",
+        "title": "Prevent Unnecessary Network Requests with the HTTP Cache",
+        "url": "https://web.dev/articles/http-cache"
+      }
+    ]
+  },
+  "stale-while-revalidate-for-dynamic-api-endpoints": {
+    "description": "Pairing max-age with stale-while-revalidate in Cache-Control allows browsers and CDNs to return a recently expired response instantly while refreshing the cache asynchronously in the background. Users get sub-millisecond cache-hit latency on dynamic feeds or product listings without waiting on origin TTFB. Reserve it for data that tolerates brief staleness and avoid using it for financial balances, inventory locks, or strict transactional endpoints.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Keeping Things Fresh with stale-while-revalidate",
+        "url": "https://web.dev/articles/stale-while-revalidate"
+      },
+      {
+        "kind": "docs",
+        "title": "Cache-Control Header",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control"
+      }
+    ]
+  },
+  "global-cdn-delivery-with-http-2-or-http-3-quic": {
+    "description": "Terminating TLS at geographically distributed CDN edge nodes slashes TCP and handshake latency before the first byte of HTML arrives. HTTP/2 multiplexes concurrent asset requests over a single TCP connection with HPACK header compression, while HTTP/3 over QUIC eliminates TCP head-of-line blocking and accelerates connection setup on lossy mobile networks. Consolidating origins avoids domain sharding overhead and maximizes connection coalescing.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Content Delivery Networks (CDNs)",
+        "url": "https://web.dev/articles/content-delivery-networks"
+      },
+      {
+        "kind": "article",
+        "title": "Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "pwa-network-resiliency": {
+    "description": "Service workers intercept network requests in a background thread, enabling predictable loading on flaky cellular connections and full offline functionality via the Cache Storage API. Because Cache Storage is managed separately from the HTTP cache, applications must explicitly version caches, clean up stale entries on activation, and respect storage quotas. Enable Navigation Preload when using network-first HTML routing to avoid service worker boot latency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Service Worker API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API"
+      },
+      {
+        "kind": "official",
+        "title": "Strategies for Service Worker Caching",
+        "url": "https://developer.chrome.com/docs/workbox/caching-strategies-overview"
+      }
+    ]
+  },
+  "service-worker-precaching-with-workbox": {
+    "description": "Workbox precaching installs a build-generated manifest of revisioned critical assets during the service worker install event and serves them immediately from Cache Storage via precacheAndRoute. Content-hashed files skip redundant revision checks, while changed entries download cleanly in the background and replace old versions upon activation. Keep the precache list strictly to essential shell assets so initial visits do not waste user data or stall installation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Precaching with Workbox",
+        "url": "https://developer.chrome.com/docs/workbox/precaching-with-workbox"
+      },
+      {
+        "kind": "docs",
+        "title": "workbox-precaching Module",
+        "url": "https://developer.chrome.com/docs/workbox/modules/workbox-precaching"
+      }
+    ]
+  },
+  "offline-fallback-shell-with-cachefirst-strategy": {
+    "description": "Combining a CacheFirst strategy for static app-shell assets and fonts with a precached offline fallback document guarantees instant repeat loads and graceful degradation when connectivity drops. Workbox matches incoming requests against Cache Storage first, falling back to the network only on cache misses and pairing ExpirationPlugin to cap cache growth. Avoid CacheFirst for frequently updated HTML or API responses unless URLs are versioned.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Strategies for Service Worker Caching",
+        "url": "https://developer.chrome.com/docs/workbox/caching-strategies-overview"
+      },
+      {
+        "kind": "official",
+        "title": "Caching Resources During Runtime",
+        "url": "https://developer.chrome.com/docs/workbox/caching-resources-during-runtime"
+      }
+    ]
+  },
+  "brotli-br-compression-over-gzip-for-static-assets": {
+    "description": "Brotli compression typically shrinks HTML, CSS, JavaScript, and SVG payloads 15 to 25 percent further than Gzip by leveraging a built-in dictionary of common web tokens. Pre-compress static assets at high Brotli quality levels during the build step and serve them with Content-Encoding br over HTTPS whenever the browser sends Accept-Encoding br, keeping Gzip as a fallback. Avoid compressing already-compressed binary formats like WOFF2, AVIF, or WebP, which wastes CPU without size savings.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Optimize the Encoding and Transfer Size of Text-Based Assets",
+        "url": "https://web.dev/articles/optimizing-content-efficiency-optimize-encoding-and-transfer"
+      },
+      {
+        "kind": "docs",
+        "title": "Content-Encoding Header",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Encoding"
+      }
+    ]
+  }
+}

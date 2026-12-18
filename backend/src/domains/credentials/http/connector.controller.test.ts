@@ -368,10 +368,11 @@ test("OAuth sign-in to an MCP server: discovery, registration, PKCE, code exchan
     const world = fakeOAuthWorld();
     connectorNetwork.oauthFetch = world.oauthFetch;
     connectorNetwork.mcpFetch = fakeMcpServer("access-1");
+    const uid = "user-oauth-seal-1";
 
     const badRedirect = mockResponse();
     await startMcpOAuth(
-      request("u1", {
+      request(uid, {
         name: "Notion",
         url: world.mcpUrl,
         redirectUri: "https://evil.example/chat",
@@ -383,7 +384,7 @@ test("OAuth sign-in to an MCP server: discovery, registration, PKCE, code exchan
     const redirectUri = "https://sara.example.com/chat?view=customize&category=Connectors";
     const started = mockResponse();
     await startMcpOAuth(
-      request("u1", { name: "Notion", url: world.mcpUrl, catalogId: "notion", redirectUri }),
+      request(uid, { name: "Notion", url: world.mcpUrl, catalogId: "notion", redirectUri }),
       started
     );
     assert.equal(started.statusCode, 200);
@@ -398,8 +399,10 @@ test("OAuth sign-in to an MCP server: discovery, registration, PKCE, code exchan
       redirectUri,
     ]);
     const state = authorize.searchParams.get("state")!;
-    // State is sealed: nothing about the sign-in is readable from it.
-    assert.doesNotMatch(Buffer.from(state, "base64url").toString("latin1"), /client-123|u1|Notion/);
+    // State is sealed: neither plaintext markers nor valid JSON are readable from it.
+    const rawState = Buffer.from(state, "base64url").toString("latin1");
+    assert.doesNotMatch(rawState, /client-123|user-oauth-seal-1|Notion/);
+    assert.throws(() => JSON.parse(Buffer.from(state, "base64url").toString("utf8")));
 
     const otherUser = mockResponse();
     await completeMcpOAuth(request("u2", { code: "auth-code-1", state }), otherUser);
@@ -407,19 +410,19 @@ test("OAuth sign-in to an MCP server: discovery, registration, PKCE, code exchan
 
     const tampered = mockResponse();
     await completeMcpOAuth(
-      request("u1", { code: "auth-code-1", state: `${state.slice(0, -4)}AAAA` }),
+      request(uid, { code: "auth-code-1", state: `${state.slice(0, -4)}AAAA` }),
       tampered
     );
     assert.equal(tampered.statusCode, 422);
 
     const done = mockResponse();
-    await completeMcpOAuth(request("u1", { code: "auth-code-1", state }), done);
+    await completeMcpOAuth(request(uid, { code: "auth-code-1", state }), done);
     assert.equal(done.statusCode, 201);
     const verifier = world.seen.tokenForms.at(-1)?.get("code_verifier");
     assert.ok(verifier && verifier.length >= 43);
 
     const listed = mockResponse();
-    await listConnectors(request("u1"), listed);
+    await listConnectors(request(uid), listed);
     assert.deepEqual((listed.body as { mcpServers: unknown[] }).mcpServers, [
       {
         name: "Notion",
@@ -431,7 +434,7 @@ test("OAuth sign-in to an MCP server: discovery, registration, PKCE, code exchan
     ]);
     assert.doesNotMatch(JSON.stringify(listed.body), /access-1|refresh-1|client-123/);
 
-    const tools = await resolveUserConnectorTools(request("u1"), world.oauthFetch);
+    const tools = await resolveUserConnectorTools(request(uid), world.oauthFetch);
     assert.deepEqual(tools.mcpServers, [
       { name: "Notion", url: world.mcpUrl, bearerToken: "access-1" },
     ]);

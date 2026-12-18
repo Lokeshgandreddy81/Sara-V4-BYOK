@@ -1,0 +1,761 @@
+{
+  "roadmapId": "skill-redis",
+  "roadmapTitle": "Redis",
+  "nodes": [
+    {
+      "id": "foundations-internals",
+      "title": "Foundations & Internals",
+      "section": "Redis Architecture & Concepts"
+    },
+    {
+      "id": "concurrency-engine-model",
+      "title": "Concurrency & Engine Model",
+      "section": "Foundations & Internals"
+    },
+    {
+      "id": "in-memory-storage-model-ram-primary-store",
+      "title": "In-Memory Storage Model (RAM primary store)",
+      "section": "Foundations & Internals"
+    },
+    {
+      "id": "single-threaded-event-loop-reactor-pattern",
+      "title": "Single-Threaded Event Loop (Reactor pattern)",
+      "section": "Foundations & Internals"
+    },
+    {
+      "id": "i-o-multiplexing-epoll-kqueue-select",
+      "title": "I/O Multiplexing (epoll, kqueue, select)",
+      "section": "Foundations & Internals"
+    },
+    {
+      "id": "multi-threaded-i-o-redis-6-socket-reads-writes",
+      "title": "Multi-threaded I/O (Redis 6+ socket reads/writes)",
+      "section": "Foundations & Internals"
+    },
+    {
+      "id": "protocols-memory-subsystem",
+      "title": "Protocols & Memory Subsystem",
+      "section": "Foundations & Internals"
+    },
+    {
+      "id": "resp-protocol-redis-serialization-protocol",
+      "title": "RESP Protocol (REdis Serialization Protocol)",
+      "section": "Foundations & Internals"
+    },
+    {
+      "id": "jemalloc-memory-allocator",
+      "title": "jemalloc Memory Allocator",
+      "section": "Foundations & Internals"
+    },
+    {
+      "id": "memory-fragmentation-active-defragmentation",
+      "title": "Memory Fragmentation & active defragmentation",
+      "section": "Foundations & Internals"
+    },
+    {
+      "id": "redis-configuration-redis-conf",
+      "title": "Redis Configuration (redis.conf)",
+      "section": "Foundations & Internals"
+    },
+    {
+      "id": "cli-operational-basics",
+      "title": "CLI & Operational Basics",
+      "section": "Redis Architecture & Concepts"
+    },
+    {
+      "id": "cli-operations",
+      "title": "CLI Operations",
+      "section": "CLI & Operational Basics"
+    },
+    {
+      "id": "redis-cli-interactive-shell",
+      "title": "redis-cli Interactive Shell",
+      "section": "CLI & Operational Basics"
+    },
+    {
+      "id": "ping-echo-auth-commands",
+      "title": "PING, ECHO & AUTH commands",
+      "section": "CLI & Operational Basics"
+    },
+    {
+      "id": "info-monitor-commands-debugging",
+      "title": "INFO & MONITOR commands (Debugging)",
+      "section": "CLI & Operational Basics"
+    },
+    {
+      "id": "keyspace-command-basics",
+      "title": "Keyspace Command Basics",
+      "section": "CLI & Operational Basics"
+    },
+    {
+      "id": "scan-vs-keys-cursor-based-non-blocking-traversal",
+      "title": "SCAN vs KEYS (Cursor-based non-blocking traversal)",
+      "section": "CLI & Operational Basics"
+    },
+    {
+      "id": "expire-ttl-pttl-keyspace-management",
+      "title": "EXPIRE, TTL & PTTL keyspace management",
+      "section": "CLI & Operational Basics"
+    },
+    {
+      "id": "type-object-encoding-del-unlink",
+      "title": "TYPE, OBJECT ENCODING & DEL / UNLINK",
+      "section": "CLI & Operational Basics"
+    },
+    {
+      "id": "primary-data-types",
+      "title": "Primary Data Types",
+      "section": "Core Data Structures"
+    },
+    {
+      "id": "strings-lists",
+      "title": "Strings & Lists",
+      "section": "Primary Data Types"
+    },
+    {
+      "id": "strings-get-set-incr-mget-mset",
+      "title": "Strings: GET, SET, INCR, MGET/MSET",
+      "section": "Primary Data Types"
+    },
+    {
+      "id": "setnx-atomic-distributed-lock-primitive",
+      "title": "SETNX (Atomic distributed lock primitive)",
+      "section": "Primary Data Types"
+    },
+    {
+      "id": "lists-lpush-rpush-lpop-rpop-queues",
+      "title": "Lists: LPUSH, RPUSH, LPOP, RPOP (Queues)",
+      "section": "Primary Data Types"
+    },
+    {
+      "id": "blocking-list-ops-blpop-brpop-rpoplpush",
+      "title": "Blocking list ops: BLPOP, BRPOP, RPOPLPUSH",
+      "section": "Primary Data Types"
+    },
+    {
+      "id": "hashes-sets",
+      "title": "Hashes & Sets",
+      "section": "Primary Data Types"
+    },
+    {
+      "id": "hashes-hset-hget-hgetall-hmset",
+      "title": "Hashes: HSET, HGET, HGETALL, HMSET",
+      "section": "Primary Data Types"
+    },
+    {
+      "id": "hincrby-atomic-field-counters",
+      "title": "HINCRBY (Atomic field counters)",
+      "section": "Primary Data Types"
+    },
+    {
+      "id": "sets-sadd-smembers-sismember",
+      "title": "Sets: SADD, SMEMBERS, SISMEMBER",
+      "section": "Primary Data Types"
+    },
+    {
+      "id": "set-operations-sinter-sunion-sdiff",
+      "title": "Set operations: SINTER, SUNION, SDIFF",
+      "section": "Primary Data Types"
+    },
+    {
+      "id": "sorted-sets-specialized-types",
+      "title": "Sorted Sets & Specialized Types",
+      "section": "Core Data Structures"
+    },
+    {
+      "id": "sorted-sets-zsets",
+      "title": "Sorted Sets (ZSets)",
+      "section": "Sorted Sets & Specialized Types"
+    },
+    {
+      "id": "sorted-sets-zsets-zadd-zscore-zrank",
+      "title": "Sorted Sets / ZSets: ZADD, ZSCORE, ZRANK",
+      "section": "Sorted Sets & Specialized Types"
+    },
+    {
+      "id": "zrangebyscore-zrevrangebyscore",
+      "title": "ZRANGEBYSCORE & ZREVRANGEBYSCORE",
+      "section": "Sorted Sets & Specialized Types"
+    },
+    {
+      "id": "skiplist-ziplist-internal-representations",
+      "title": "Skiplist & Ziplist internal representations",
+      "section": "Sorted Sets & Specialized Types"
+    },
+    {
+      "id": "bitmaps-hyperloglog-geo",
+      "title": "Bitmaps, HyperLogLog & Geo",
+      "section": "Sorted Sets & Specialized Types"
+    },
+    {
+      "id": "bitmaps-setbit-getbit-bitcount-bitop",
+      "title": "Bitmaps: SETBIT, GETBIT, BITCOUNT, BITOP",
+      "section": "Sorted Sets & Specialized Types"
+    },
+    {
+      "id": "hyperloglog-pfadd-pfcount-probabilistic-cardinality",
+      "title": "HyperLogLog: PFADD, PFCOUNT (Probabilistic cardinality)",
+      "section": "Sorted Sets & Specialized Types"
+    },
+    {
+      "id": "geospatial-geoadd-geodist-geosearch",
+      "title": "Geospatial: GEOADD, GEODIST, GEOSEARCH",
+      "section": "Sorted Sets & Specialized Types"
+    },
+    {
+      "id": "redis-streams-json",
+      "title": "Redis Streams & JSON",
+      "section": "Advanced Redis Data Types"
+    },
+    {
+      "id": "redis-streams-log-engine",
+      "title": "Redis Streams Log Engine",
+      "section": "Redis Streams & JSON"
+    },
+    {
+      "id": "redis-streams-xadd-xrange-xrevrange",
+      "title": "Redis Streams: XADD, XRANGE, XREVRANGE",
+      "section": "Redis Streams & JSON"
+    },
+    {
+      "id": "stream-ids-radix-tree-storage",
+      "title": "Stream IDs & Radix Tree storage",
+      "section": "Redis Streams & JSON"
+    },
+    {
+      "id": "trimming-maxlen-xtrim-strategies",
+      "title": "Trimming: MAXLEN & XTRIM strategies",
+      "section": "Redis Streams & JSON"
+    },
+    {
+      "id": "document-storage-redisjson",
+      "title": "Document Storage (RedisJSON)",
+      "section": "Redis Streams & JSON"
+    },
+    {
+      "id": "redisjson-json-set-json-get-json-del",
+      "title": "RedisJSON: JSON.SET, JSON.GET, JSON.DEL",
+      "section": "Redis Streams & JSON"
+    },
+    {
+      "id": "jsonpath-expressions-nested-updates",
+      "title": "JSONPath Expressions & nested updates",
+      "section": "Redis Streams & JSON"
+    },
+    {
+      "id": "binary-tree-representation-vs-raw-string-json",
+      "title": "Binary tree representation vs raw string JSON",
+      "section": "Redis Streams & JSON"
+    },
+    {
+      "id": "search-probabilistic-modules",
+      "title": "Search & Probabilistic Modules",
+      "section": "Advanced Redis Data Types"
+    },
+    {
+      "id": "search-vector-engine-redisearch",
+      "title": "Search & Vector Engine (RediSearch)",
+      "section": "Search & Probabilistic Modules"
+    },
+    {
+      "id": "redisearch-ft-create-ft-search",
+      "title": "RediSearch: FT.CREATE, FT.SEARCH",
+      "section": "Search & Probabilistic Modules"
+    },
+    {
+      "id": "full-text-indexing-tokenization",
+      "title": "Full-Text Indexing & Tokenization",
+      "section": "Search & Probabilistic Modules"
+    },
+    {
+      "id": "vector-similarity-search-hnsw-flat-vectors-for-ai",
+      "title": "Vector Similarity Search (HNSW / Flat vectors for AI)",
+      "section": "Search & Probabilistic Modules"
+    },
+    {
+      "id": "probabilistic-timeseries-modules",
+      "title": "Probabilistic & TimeSeries Modules",
+      "section": "Search & Probabilistic Modules"
+    },
+    {
+      "id": "redisbloom-bloom-filters-bf-add-bf-exists",
+      "title": "RedisBloom: Bloom Filters (BF.ADD, BF.EXISTS)",
+      "section": "Search & Probabilistic Modules"
+    },
+    {
+      "id": "cuckoo-filters-cf-add-cf-del",
+      "title": "Cuckoo Filters (CF.ADD, CF.DEL)",
+      "section": "Search & Probabilistic Modules"
+    },
+    {
+      "id": "count-min-sketch-cms-incrby-top-k",
+      "title": "Count-Min Sketch (CMS.INCRBY) & Top-K",
+      "section": "Search & Probabilistic Modules"
+    },
+    {
+      "id": "redis-timeseries-ts-create-ts-add-ts-range",
+      "title": "Redis TimeSeries (TS.CREATE, TS.ADD, TS.RANGE)",
+      "section": "Search & Probabilistic Modules"
+    },
+    {
+      "id": "snapshotting-append-logs",
+      "title": "Snapshotting & Append Logs",
+      "section": "Persistence & Durability"
+    },
+    {
+      "id": "rdb-snapshots",
+      "title": "RDB Snapshots",
+      "section": "Snapshotting & Append Logs"
+    },
+    {
+      "id": "rdb-redis-database-snapshots",
+      "title": "RDB (Redis Database Snapshots)",
+      "section": "Snapshotting & Append Logs"
+    },
+    {
+      "id": "bgsave-fork-copy-on-write-semantics",
+      "title": "BGSAVE & fork() copy-on-write semantics",
+      "section": "Snapshotting & Append Logs"
+    },
+    {
+      "id": "save-configuration-triggers-save-900-1",
+      "title": "save configuration triggers (save 900 1)",
+      "section": "Snapshotting & Append Logs"
+    },
+    {
+      "id": "rdb-trade-offs-compact-file-vs-data-loss-window",
+      "title": "RDB trade-offs: Compact file vs data loss window",
+      "section": "Snapshotting & Append Logs"
+    },
+    {
+      "id": "append-only-log-aof",
+      "title": "Append-Only Log (AOF)",
+      "section": "Snapshotting & Append Logs"
+    },
+    {
+      "id": "aof-append-only-file",
+      "title": "AOF (Append-Only File)",
+      "section": "Snapshotting & Append Logs"
+    },
+    {
+      "id": "appendfsync-options-always-everysec-no",
+      "title": "appendfsync options: always, everysec, no",
+      "section": "Snapshotting & Append Logs"
+    },
+    {
+      "id": "bgrewriteaof-automated-log-compaction",
+      "title": "BGREWRITEAOF & automated log compaction",
+      "section": "Snapshotting & Append Logs"
+    },
+    {
+      "id": "aof-fsync-trade-offs-durability-vs-write-throughput",
+      "title": "AOF fsync trade-offs: Durability vs write throughput",
+      "section": "Snapshotting & Append Logs"
+    },
+    {
+      "id": "hybrid-persistence-recovery",
+      "title": "Hybrid Persistence & Recovery",
+      "section": "Persistence & Durability"
+    },
+    {
+      "id": "hybrid-durability",
+      "title": "Hybrid Durability",
+      "section": "Hybrid Persistence & Recovery"
+    },
+    {
+      "id": "hybrid-persistence-rdb-preamble-aof-tail",
+      "title": "Hybrid Persistence (RDB preamble + AOF tail)",
+      "section": "Hybrid Persistence & Recovery"
+    },
+    {
+      "id": "aof-use-rdb-preamble-configuration",
+      "title": "aof-use-rdb-preamble configuration",
+      "section": "Hybrid Persistence & Recovery"
+    },
+    {
+      "id": "backup-disaster-recovery",
+      "title": "Backup & Disaster Recovery",
+      "section": "Hybrid Persistence & Recovery"
+    },
+    {
+      "id": "disaster-recovery-s3-snapshot-replication",
+      "title": "Disaster Recovery: S3 snapshot replication",
+      "section": "Hybrid Persistence & Recovery"
+    },
+    {
+      "id": "corrupt-aof-repair-redis-check-aof",
+      "title": "Corrupt AOF repair (redis-check-aof)",
+      "section": "Hybrid Persistence & Recovery"
+    },
+    {
+      "id": "point-in-time-recovery-workflows",
+      "title": "Point-in-time recovery workflows",
+      "section": "Hybrid Persistence & Recovery"
+    },
+    {
+      "id": "publish-subscribe-pattern",
+      "title": "Publish / Subscribe Pattern",
+      "section": "Messaging & Pub/Sub"
+    },
+    {
+      "id": "pub-sub-messaging",
+      "title": "Pub/Sub Messaging",
+      "section": "Publish / Subscribe Pattern"
+    },
+    {
+      "id": "publish-subscribe-commands",
+      "title": "PUBLISH & SUBSCRIBE commands",
+      "section": "Publish / Subscribe Pattern"
+    },
+    {
+      "id": "pattern-matching-psubscribe-punsubscribe",
+      "title": "Pattern Matching: PSUBSCRIBE / PUNSUBSCRIBE",
+      "section": "Publish / Subscribe Pattern"
+    },
+    {
+      "id": "sharded-pub-sub-spublish-ssubscribe-redis-7",
+      "title": "Sharded Pub/Sub: SPUBLISH / SSUBSCRIBE (Redis 7+)",
+      "section": "Publish / Subscribe Pattern"
+    },
+    {
+      "id": "pub-sub-characteristics",
+      "title": "Pub/Sub Characteristics",
+      "section": "Publish / Subscribe Pattern"
+    },
+    {
+      "id": "at-most-once-delivery-limitations",
+      "title": "At-most-once delivery limitations",
+      "section": "Publish / Subscribe Pattern"
+    },
+    {
+      "id": "no-message-retention-or-backpressure-buffer",
+      "title": "No message retention or backpressure buffer",
+      "section": "Publish / Subscribe Pattern"
+    },
+    {
+      "id": "use-cases-real-time-chat-websocket-broadcasts",
+      "title": "Use cases: Real-time chat, WebSocket broadcasts",
+      "section": "Publish / Subscribe Pattern"
+    },
+    {
+      "id": "consumer-groups-with-streams",
+      "title": "Consumer Groups with Streams",
+      "section": "Messaging & Pub/Sub"
+    },
+    {
+      "id": "consumer-group-mechanics",
+      "title": "Consumer Group Mechanics",
+      "section": "Consumer Groups with Streams"
+    },
+    {
+      "id": "xgroup-create-consumer-group-setup",
+      "title": "XGROUP CREATE & Consumer Group setup",
+      "section": "Consumer Groups with Streams"
+    },
+    {
+      "id": "xreadgroup-distributed-worker-load-balancing",
+      "title": "XREADGROUP (Distributed worker load balancing)",
+      "section": "Consumer Groups with Streams"
+    },
+    {
+      "id": "xack-explicit-message-acknowledgment",
+      "title": "XACK (Explicit message acknowledgment)",
+      "section": "Consumer Groups with Streams"
+    },
+    {
+      "id": "fault-tolerance-guaranteed-delivery",
+      "title": "Fault Tolerance & Guaranteed Delivery",
+      "section": "Consumer Groups with Streams"
+    },
+    {
+      "id": "pending-entries-list-pel-xpending-inspection",
+      "title": "Pending Entries List (PEL) & XPENDING inspection",
+      "section": "Consumer Groups with Streams"
+    },
+    {
+      "id": "message-recovery-xclaim-xautoclaim",
+      "title": "Message recovery: XCLAIM & XAUTOCLAIM",
+      "section": "Consumer Groups with Streams"
+    },
+    {
+      "id": "dead-letter-queue-patterns-with-streams",
+      "title": "Dead letter queue patterns with Streams",
+      "section": "Consumer Groups with Streams"
+    },
+    {
+      "id": "at-least-once-delivery-guarantee",
+      "title": "At-least-once delivery guarantee",
+      "section": "Consumer Groups with Streams"
+    },
+    {
+      "id": "replication-failover",
+      "title": "Replication & Failover",
+      "section": "High Availability & Clustering"
+    },
+    {
+      "id": "replication-architecture",
+      "title": "Replication Architecture",
+      "section": "Replication & Failover"
+    },
+    {
+      "id": "primary-replica-asynchronous-replication",
+      "title": "Primary-Replica Asynchronous Replication",
+      "section": "Replication & Failover"
+    },
+    {
+      "id": "partial-resynchronization-psync-repl-backlog",
+      "title": "Partial resynchronization (PSYNC & repl-backlog)",
+      "section": "Replication & Failover"
+    },
+    {
+      "id": "full-synchronization-diskless-replication",
+      "title": "Full synchronization diskless replication",
+      "section": "Replication & Failover"
+    },
+    {
+      "id": "read-scaling-with-read-only-replicas",
+      "title": "Read scaling with Read-Only Replicas",
+      "section": "Replication & Failover"
+    },
+    {
+      "id": "high-availability-with-sentinel",
+      "title": "High Availability with Sentinel",
+      "section": "Replication & Failover"
+    },
+    {
+      "id": "redis-sentinel-health-checks-quorum",
+      "title": "Redis Sentinel: Health checks & quorum",
+      "section": "Replication & Failover"
+    },
+    {
+      "id": "automated-master-failover-election",
+      "title": "Automated master failover election",
+      "section": "Replication & Failover"
+    },
+    {
+      "id": "configuration-provider-for-client-discovery",
+      "title": "Configuration provider for client discovery",
+      "section": "Replication & Failover"
+    },
+    {
+      "id": "split-brain-prevention-min-replicas-to-write",
+      "title": "Split-brain prevention (min-replicas-to-write)",
+      "section": "Replication & Failover"
+    },
+    {
+      "id": "redis-cluster-horizontal-sharding",
+      "title": "Redis Cluster (Horizontal Sharding)",
+      "section": "High Availability & Clustering"
+    },
+    {
+      "id": "cluster-topology-sharding",
+      "title": "Cluster Topology & Sharding",
+      "section": "Redis Cluster (Horizontal Sharding)"
+    },
+    {
+      "id": "16-384-hash-slots-architecture",
+      "title": "16,384 Hash Slots Architecture",
+      "section": "Redis Cluster (Horizontal Sharding)"
+    },
+    {
+      "id": "crc16-hashing-algorithm-slot-crc16-key-16384",
+      "title": "CRC16 Hashing Algorithm (slot = CRC16(key) % 16384)",
+      "section": "Redis Cluster (Horizontal Sharding)"
+    },
+    {
+      "id": "hash-tags-user100-profile-for-multi-key-ops",
+      "title": "Hash Tags: {user100}:profile for multi-key ops",
+      "section": "Redis Cluster (Horizontal Sharding)"
+    },
+    {
+      "id": "cluster-operations-scaling",
+      "title": "Cluster Operations & Scaling",
+      "section": "Redis Cluster (Horizontal Sharding)"
+    },
+    {
+      "id": "client-redirection-moved-ask-errors",
+      "title": "Client Redirection: MOVED & ASK errors",
+      "section": "Redis Cluster (Horizontal Sharding)"
+    },
+    {
+      "id": "online-resharding-slot-migration",
+      "title": "Online Resharding & slot migration",
+      "section": "Redis Cluster (Horizontal Sharding)"
+    },
+    {
+      "id": "gossip-protocol-cluster-node-state-exchange",
+      "title": "Gossip Protocol (Cluster node state exchange)",
+      "section": "Redis Cluster (Horizontal Sharding)"
+    },
+    {
+      "id": "cluster-replica-failover-and-epoch-consensus",
+      "title": "Cluster replica failover and epoch consensus",
+      "section": "Redis Cluster (Horizontal Sharding)"
+    },
+    {
+      "id": "caching-patterns-stampede-defense",
+      "title": "Caching Patterns & Stampede Defense",
+      "section": "Caching Strategies & Performance"
+    },
+    {
+      "id": "caching-patterns",
+      "title": "Caching Patterns",
+      "section": "Caching Patterns & Stampede Defense"
+    },
+    {
+      "id": "cache-aside-lazy-loading",
+      "title": "Cache-Aside (Lazy loading)",
+      "section": "Caching Patterns & Stampede Defense"
+    },
+    {
+      "id": "write-through-caching",
+      "title": "Write-Through Caching",
+      "section": "Caching Patterns & Stampede Defense"
+    },
+    {
+      "id": "write-behind-write-back-caching",
+      "title": "Write-Behind / Write-Back Caching",
+      "section": "Caching Patterns & Stampede Defense"
+    },
+    {
+      "id": "read-through-caching",
+      "title": "Read-Through Caching",
+      "section": "Caching Patterns & Stampede Defense"
+    },
+    {
+      "id": "cache-stampede-resilience",
+      "title": "Cache Stampede & Resilience",
+      "section": "Caching Patterns & Stampede Defense"
+    },
+    {
+      "id": "cache-stampede-thundering-herd-prevention",
+      "title": "Cache Stampede / Thundering Herd Prevention",
+      "section": "Caching Patterns & Stampede Defense"
+    },
+    {
+      "id": "distributed-mutex-set-resource-id-token-nx-ex",
+      "title": "Distributed Mutex (SET resource_id token NX EX)",
+      "section": "Caching Patterns & Stampede Defense"
+    },
+    {
+      "id": "probabilistic-early-expiration-xfetch-algorithm",
+      "title": "Probabilistic Early Expiration (XFetch algorithm)",
+      "section": "Caching Patterns & Stampede Defense"
+    },
+    {
+      "id": "negative-caching-null-object-pattern",
+      "title": "Negative Caching & Null Object Pattern",
+      "section": "Caching Patterns & Stampede Defense"
+    },
+    {
+      "id": "eviction-policies-memory-tuning",
+      "title": "Eviction Policies & Memory Tuning",
+      "section": "Caching Strategies & Performance"
+    },
+    {
+      "id": "eviction-policies-maxmemory-policy",
+      "title": "Eviction Policies (maxmemory-policy)",
+      "section": "Eviction Policies & Memory Tuning"
+    },
+    {
+      "id": "allkeys-lru-least-recently-used-across-all-keys",
+      "title": "allkeys-lru (Least Recently Used across all keys)",
+      "section": "Eviction Policies & Memory Tuning"
+    },
+    {
+      "id": "volatile-lru-lru-with-expire-set",
+      "title": "volatile-lru (LRU with expire set)",
+      "section": "Eviction Policies & Memory Tuning"
+    },
+    {
+      "id": "allkeys-lfu-least-frequently-used",
+      "title": "allkeys-lfu (Least Frequently Used)",
+      "section": "Eviction Policies & Memory Tuning"
+    },
+    {
+      "id": "volatile-ttl-shortest-ttl-first",
+      "title": "volatile-ttl (Shortest TTL first)",
+      "section": "Eviction Policies & Memory Tuning"
+    },
+    {
+      "id": "noeviction-return-error-on-oom",
+      "title": "noeviction (Return error on OOM)",
+      "section": "Eviction Policies & Memory Tuning"
+    },
+    {
+      "id": "memory-optimization",
+      "title": "Memory Optimization",
+      "section": "Eviction Policies & Memory Tuning"
+    },
+    {
+      "id": "maxmemory-limit-allocation-overhead",
+      "title": "maxmemory Limit & allocation overhead",
+      "section": "Eviction Policies & Memory Tuning"
+    },
+    {
+      "id": "memory-usage-memory-stats-commands",
+      "title": "MEMORY USAGE & MEMORY STATS commands",
+      "section": "Eviction Policies & Memory Tuning"
+    },
+    {
+      "id": "lazy-freeing-lazyfree-lazy-eviction-unlink",
+      "title": "Lazy Freeing (lazyfree-lazy-eviction, UNLINK)",
+      "section": "Eviction Policies & Memory Tuning"
+    },
+    {
+      "id": "active-memory-defragmentation",
+      "title": "Active Memory Defragmentation",
+      "section": "Eviction Policies & Memory Tuning"
+    },
+    {
+      "id": "pipelining-transactions-scripting",
+      "title": "Pipelining, Transactions & Scripting",
+      "section": "Caching Strategies & Performance"
+    },
+    {
+      "id": "pipelining-transactions",
+      "title": "Pipelining & Transactions",
+      "section": "Pipelining, Transactions & Scripting"
+    },
+    {
+      "id": "pipelining-batch-commands-reduce-network-rtt",
+      "title": "Pipelining (Batch commands, reduce network RTT)",
+      "section": "Pipelining, Transactions & Scripting"
+    },
+    {
+      "id": "transactions-multi-exec-discard",
+      "title": "Transactions: MULTI, EXEC, DISCARD",
+      "section": "Pipelining, Transactions & Scripting"
+    },
+    {
+      "id": "optimistic-locking-with-watch",
+      "title": "Optimistic Locking with WATCH",
+      "section": "Pipelining, Transactions & Scripting"
+    },
+    {
+      "id": "scripting-benchmarking",
+      "title": "Scripting & Benchmarking",
+      "section": "Pipelining, Transactions & Scripting"
+    },
+    {
+      "id": "lua-scripting-eval-evalsha-atomic-execution",
+      "title": "Lua Scripting: EVAL, EVALSHA (Atomic execution)",
+      "section": "Pipelining, Transactions & Scripting"
+    },
+    {
+      "id": "redis-functions-redis-7-isolated-modules",
+      "title": "Redis Functions (Redis 7+ isolated modules)",
+      "section": "Pipelining, Transactions & Scripting"
+    },
+    {
+      "id": "slow-log-slowlog-get-execution-time-profiling",
+      "title": "Slow Log (SLOWLOG GET, execution time profiling)",
+      "section": "Pipelining, Transactions & Scripting"
+    },
+    {
+      "id": "redis-benchmark-throughput-testing",
+      "title": "redis-benchmark throughput testing",
+      "section": "Pipelining, Transactions & Scripting"
+    }
+  ]
+}

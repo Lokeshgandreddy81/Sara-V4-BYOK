@@ -1,0 +1,1142 @@
+{
+  "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
+    "description": "This entry point links to the full interactive Linux learning path alongside companion tracks for systems administration, DevOps, and networking. Use it to map your current command-line fluency and choose which administration or infrastructure topics to tackle next.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linux Roadmap on roadmap.sh",
+        "url": "https://roadmap.sh/linux"
+      }
+    ]
+  },
+  "related-roadmaps": {
+    "description": "Linux proficiency underpins several specialized engineering tracks including DevOps, Backend Development, Cybersecurity, and Network Engineering. Exploring adjacent roadmaps helps you connect shell, systemd, and networking fundamentals to production cloud and server roles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Developer Roadmaps Directory",
+        "url": "https://roadmap.sh/"
+      }
+    ]
+  },
+  "basic-commands": {
+    "description": "Daily Linux administration starts with POSIX and GNU coreutils commands such as ls, cd, pwd, cat, less, cp, mv, and rm. Mastering short and long flags, exit codes, and composable pipelines lets you inspect and automate any remote server over SSH without a GUI.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linux manual pages (man7.org)",
+        "url": "https://man7.org/linux/man-pages/"
+      }
+    ]
+  },
+  "navigation-basics": {
+    "description": "Navigating a Linux filesystem relies on absolute paths rooted at /, relative paths using . and .., home expansion with ~, and commands like pwd, cd -, and ls -la. Understanding path resolution and tab completion prevents costly typos when modifying system directories.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Coreutils Overview",
+        "url": "https://www.gnu.org/software/coreutils/"
+      }
+    ]
+  },
+  "vim": {
+    "description": "Vim is a modal terminal text editor preinstalled or available on nearly every Linux server, separating Normal, Insert, Visual, and Command-line modes. Knowing core motions, search-and-replace (:s/old/new/g), and :wq vs :q! lets you edit configuration files reliably over minimal SSH sessions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vim – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/Vim"
+      }
+    ]
+  },
+  "nano": {
+    "description": "GNU nano is a lightweight, modeless terminal editor that displays its Ctrl-based shortcuts (^O to write, ^X to exit, ^W to search) along the bottom bar. Setting EDITOR=nano makes it the default editor for tools like visudo, crontab -e, and git commit.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Nano – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/Nano"
+      },
+      {
+        "kind": "official",
+        "title": "nano(1) Manual Page",
+        "url": "https://man.archlinux.org/man/nano.1.en"
+      }
+    ]
+  },
+  "command-path": {
+    "description": "When you type an unqualified command name, the shell searches each colon-separated directory in the $PATH environment variable in order until it finds an executable. Use which, type -a, or command -v to verify whether a command resolves to a shell builtin, alias, function, or binary on disk.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Bash Reference Manual",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/index.html"
+      }
+    ]
+  },
+  "environment-variables": {
+    "description": "Environment variables such as PATH, HOME, LANG, and HTTP_PROXY pass configuration from a parent shell to child processes via export. Inspect them with env or printenv, and persist user-wide defaults in ~/.bashrc or ~/.profile rather than hardcoding secrets into scripts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Bash Manual",
+        "url": "https://www.gnu.org/software/bash/manual/"
+      }
+    ]
+  },
+  "moving-files-directories": {
+    "description": "The mv command renames files or moves them across directories; within the same filesystem it updates directory entries atomically without copying data blocks. Pass -i or -n when moving interactively to avoid silently overwriting an existing destination file.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Coreutils Manual",
+        "url": "https://www.gnu.org/software/coreutils/manual/"
+      }
+    ]
+  },
+  "creating-deleting-files-dirs": {
+    "description": "Create empty files or update timestamps with touch, build nested directory trees with mkdir -p, remove empty directories with rmdir, and delete files or trees with rm and rm -rf. Because Linux has no CLI recycle bin, double-check expanded glob paths before running rm -rf.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Coreutils Overview",
+        "url": "https://www.gnu.org/software/coreutils/"
+      }
+    ]
+  },
+  "directory-hierarchy-overview": {
+    "description": "The Filesystem Hierarchy Standard organizes Linux under a single root / with /etc for host configuration, /var for variable logs and spools, /usr for read-only binaries and libraries, /home for user data, and /proc and /sys for kernel virtual interfaces.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "hier(7) – Linux Filesystem Hierarchy",
+        "url": "https://man7.org/linux/man-pages/man7/hier.7.html"
+      }
+    ]
+  },
+  "stdout-stdin-stderr": {
+    "description": "Every Linux process inherits three standard file descriptors: stdin (0) for input, stdout (1) for normal output, and stderr (2) for diagnostics and errors. Keeping data on stdout and errors on stderr allows scripts to chain pipelines cleanly while capturing failures separately.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Bash Reference Manual (Redirections)",
+        "url": "https://www.gnu.org/software/bash/manual/bash.html"
+      }
+    ]
+  },
+  "cut": {
+    "description": "The cut utility extracts specific byte ranges (-b), character positions (-c), or delimiter-separated fields (-d and -f) from each line of text. It works best on consistently delimited records like /etc/passwd or TSV files; use awk when fields are separated by variable whitespace.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "cut(1) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/cut.1.html"
+      }
+    ]
+  },
+  "paste": {
+    "description": "The paste command merges lines from multiple files horizontally side by side, separated by tabs or a custom delimiter via -d. With -s, it serializes all lines of a single input stream into one delimiter-joined line for quick list formatting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Coreutils Manual",
+        "url": "https://www.gnu.org/software/coreutils/manual/"
+      }
+    ]
+  },
+  "sort": {
+    "description": "sort orders input lines lexicographically, numerically (-n), by human-readable sizes (-h), or by specific field keys (-t and -k), with -r to reverse and -u to deduplicate. Prefix LC_ALL=C when sorting large files for faster, locale-independent byte ordering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "sort(1) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/sort.1.html"
+      }
+    ]
+  },
+  "tr": {
+    "description": "tr translates, squeezes repeated characters (-s), or deletes (-d) single-byte characters from standard input to standard output, such as converting uppercase to lowercase or stripping CR characters from Windows line endings. It operates strictly on streams and does not accept filename arguments directly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Coreutils Manual",
+        "url": "https://www.gnu.org/software/coreutils/manual/"
+      }
+    ]
+  },
+  "head": {
+    "description": "head prints the first 10 lines of each file or piped stream by default, with -n N selecting an exact line count and -c N selecting bytes. Passing a negative count like head -n -5 outputs all lines except the final five.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "head(1) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/head.1.html"
+      }
+    ]
+  },
+  "editing-files": {
+    "description": "Editing files on Linux spans interactive terminal editors like Vim and nano as well as non-interactive stream edits with sed, awk, and tee. Always back up system configuration files under /etc before editing and validate syntax (such as sshd -t or nginx -t) before reloading services.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vim – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/Vim"
+      }
+    ]
+  },
+  "command-help": {
+    "description": "Linux ships comprehensive offline documentation accessible via man <cmd>, man -k (apropos) for keyword search, info for GNU manuals, --help for quick option summaries, and help <builtin> for Bash builtins. Knowing man section numbers (1 user commands, 2 syscalls, 5 file formats, 8 admin tools) speeds up lookups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "man(1) – Linux Manual Page",
+        "url": "https://www.man7.org/linux/man-pages/man1/man.1.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Linux Man Pages Online (man7.org)",
+        "url": "https://man7.org/linux/man-pages/"
+      }
+    ]
+  },
+  "shell-and-other-basics": {
+    "description": "The interactive shell parses command lines, expands globs, variables, and command substitutions, manages job control, and invokes kernel syscalls to launch programs. Understanding quoting rules (single vs double quotes), exit statuses ($?), and startup files (~/.bashrc) prevents subtle shell bugs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Bash Reference Manual",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/index.html"
+      }
+    ]
+  },
+  "tail": {
+    "description": "tail outputs the final 10 lines of a file or stream, with -n N adjusting the line count and -f following new lines appended to a growing log in real time. Use -F instead of -f when tailing rotated logs so tail reopens the path automatically after logrotate replaces it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "head(1) and tail(1) – Linux Man Pages",
+        "url": "https://man7.org/linux/man-pages/man1/head.1.html"
+      }
+    ]
+  },
+  "join": {
+    "description": "The join utility performs a relational inner or outer (-a) join on two text files that share a common key field, similar to SQL JOIN. Both input files must be pre-sorted on the join field (with LC_ALL=C sort) or join will silently miss matching rows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Coreutils Manual",
+        "url": "https://www.gnu.org/software/coreutils/manual/"
+      }
+    ]
+  },
+  "split": {
+    "description": "split breaks a large file into smaller numbered or lettered chunks by line count (-l), byte size (-b), or chunk count (-n) for easier transfer or parallel processing. Reassemble the original file cleanly later by concatenating the pieces in lexicographical order with cat.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Coreutils Overview",
+        "url": "https://www.gnu.org/software/coreutils/"
+      }
+    ]
+  },
+  "pipe": {
+    "description": "The pipe operator (|) connects the stdout of one command directly to the stdin of the next using an in-memory kernel buffer, letting small utilities compose into rich data pipelines. Enable set -o pipefail in Bash scripts so a failure in an upstream pipeline stage is not masked by a zero exit status at the end.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Bash Reference Manual (Pipelines)",
+        "url": "https://www.gnu.org/software/bash/manual/bash.html"
+      }
+    ]
+  },
+  "redirects": {
+    "description": "Shell redirection rewires file descriptors to files or devices using > (truncate), >> (append), < (stdin), 2> (stderr), and 2>&1 (merge stderr into stdout). Watch redirect order: cmd >out.log 2>&1 merges stderr into out.log, whereas placing 2>&1 before >out.log sends stderr to the original terminal.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Bash Reference Manual (Redirections)",
+        "url": "https://www.gnu.org/software/bash/manual/bash.html"
+      }
+    ]
+  },
+  "super-user": {
+    "description": "The root account (UID 0) bypasses standard discretionary file permission checks and can modify any kernel setting, service, or user account. Run routine work as an unprivileged user and elevate individual commands via sudo (configured safely with visudo) so administrative actions are audited and scoped.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Users and Groups – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/Users_and_groups"
+      }
+    ]
+  },
+  "shell-bash-roadmap": {
+    "description": "Advancing from ad-hoc one-liners to maintainable Bash scripting means mastering parameter expansion, arrays, traps, strict error modes (set -euo pipefail), and ShellCheck linting. Knowing when a task outgrows Bash and belongs in Python or Go keeps automation reliable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Bash Reference Manual",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/index.html"
+      }
+    ]
+  },
+  "file-permissions": {
+    "description": "Linux enforces rwx (read, write, execute) permission triads for file owner, group, and others, plus special bits: setuid (4000), setgid (2000), and the sticky bit (1000, used on /tmp). On directories, execute (x) grants traversal into the directory, while write (w) permits creating or deleting entries inside it.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "File Permissions and Attributes – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/File_permissions_and_attributes"
+      },
+      {
+        "kind": "official",
+        "title": "chmod(1) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/chmod.1.html"
+      }
+    ]
+  },
+  "tee": {
+    "description": "tee reads from standard input and writes simultaneously to standard output and one or more files, using -a to append rather than overwrite. It is also the idiomatic way to write piped output to root-owned files via sudo tee /etc/file when shell redirection itself runs unprivileged.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Coreutils Manual",
+        "url": "https://www.gnu.org/software/coreutils/manual/"
+      }
+    ]
+  },
+  "nl": {
+    "description": "The nl command numbers lines from files or standard input, numbering non-empty lines by default or every line with -b a. Use -v to set a custom starting number and -s to choose the separator between line numbers and text.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Coreutils Overview",
+        "url": "https://www.gnu.org/software/coreutils/"
+      }
+    ]
+  },
+  "wc": {
+    "description": "wc counts lines (-l), words (-w), bytes (-c), and multibyte characters (-m) in files or piped input. Combining grep or find with wc -l is a fast idiom for tallying log errors, active connections, or matching records.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Coreutils Overview",
+        "url": "https://www.gnu.org/software/coreutils/"
+      }
+    ]
+  },
+  "expand": {
+    "description": "expand converts tab characters into equivalent spaces while preserving column alignment, defaulting to 8-column tab stops or a custom width via -t N. Passing -i limits conversion strictly to leading indentation tabs at the start of each line.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Coreutils Overview",
+        "url": "https://www.gnu.org/software/coreutils/"
+      }
+    ]
+  },
+  "unexpand": {
+    "description": "unexpand performs the inverse of expand, collapsing runs of leading spaces into tab characters according to tab stop spacing (-t N) or converting all space runs with -a. It is handy for normalizing Makefiles or tab-delimited legacy configs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Coreutils Manual",
+        "url": "https://www.gnu.org/software/coreutils/manual/"
+      }
+    ]
+  },
+  "uniq": {
+    "description": "uniq filters or counts (-c) adjacent duplicate lines, with -d showing only repeated lines and -u showing only unique ones. Because uniq compares only consecutive lines, pipe through sort first (sort | uniq -c | sort -nr) to build frequency histograms.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "sort(1) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/sort.1.html"
+      }
+    ]
+  },
+  "grep": {
+    "description": "grep searches files or streams for lines matching regular expressions, supporting extended regex (-E), fixed literals (-F), case-insensitive search (-i), inverted matches (-v), recursive directory scans (-r), and context lines (-C). Always quote patterns to prevent the shell from expanding metacharacters prematurely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "grep(1) – Linux Manual Page",
+        "url": "https://www.man7.org/linux/man-pages/man1/grep.1.html"
+      }
+    ]
+  },
+  "awk": {
+    "description": "awk is a pattern-action text processing language that splits each input record into fields ($1, $2, ..., $NF) using whitespace or a custom delimiter (-F). It excels at column extraction, conditional filtering, and associative-array aggregations across logs and CSV/TSV files in a single pass.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "awk(1p) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/awk.1p.html"
+      }
+    ]
+  },
+  "working-with-files": {
+    "description": "Managing files on Linux encompasses copying, linking, archiving, compressing, and inspecting metadata like timestamps, permissions, and disk usage. Knowing how tools handle symlinks, permissions, and sparse files prevents accidental data loss during backups and migrations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linux Man Pages Online (man7.org)",
+        "url": "https://man7.org/linux/man-pages/"
+      }
+    ]
+  },
+  "archiving-and-compressing": {
+    "description": "tar bundles directory trees and metadata (ownership, permissions, symlinks) into a single archive stream, commonly compressed with gzip (-z), bzip2 (-j), xz (-J), or zstd (--zstd). Always inspect untrusted archives with tar -tvf before extracting to guard against path traversal or tarbombs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "tar(1) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/tar.1.html"
+      }
+    ]
+  },
+  "copying-and-renaming": {
+    "description": "cp duplicates files and directory trees (-a preserves permissions, timestamps, and symlinks), mv renames or relocates paths, and rsync synchronizes trees locally or over SSH using delta transfers. Use rsync -av --dry-run to preview changes before mirroring production directories.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "rsync(1) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/rsync.1.html"
+      }
+    ]
+  },
+  "soft-links-hard-links": {
+    "description": "A hard link (ln target link) creates an additional directory entry pointing to the exact same inode on the same filesystem, so data persists until all hard links are unlinked. A symbolic (soft) link (ln -s target link) stores a path string that can cross filesystems and point to directories, becoming dangling if the target moves.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ln(1) – Linux Manual Page",
+        "url": "https://www.man7.org/linux/man-pages/man1/ln.1.html"
+      }
+    ]
+  },
+  "text-processing": {
+    "description": "Linux treats logs, configuration files, and /proc tables as plain-text streams that can be filtered and reshaped by chaining grep, sed, awk, cut, sort, and uniq. Building readable pipelines avoids writing throwaway scripts for routine incident triage and data cleanup.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "grep(1) – Linux Manual Page",
+        "url": "https://www.man7.org/linux/man-pages/man1/grep.1.html"
+      },
+      {
+        "kind": "docs",
+        "title": "awk(1p) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/awk.1p.html"
+      }
+    ]
+  },
+  "server-review": {
+    "description": "Performing a rapid health review of an unfamiliar Linux server means checking uptime and load averages, memory and disk space (free -h, df -h), active systemd units, open listening ports (ss -tulpn), and recent error or authentication logs. Establishing a repeatable triage checklist cuts incident mean time to diagnosis.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "systemd – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/Systemd"
+      }
+    ]
+  },
+  "process-management": {
+    "description": "Every running program on Linux is a kernel-scheduled process identified by a PID, parent PPID, user credentials, open file descriptors, and memory mappings exposed under /proc/<pid>. Inspecting, prioritizing, and signaling processes lets you diagnose runaway CPU usage, hangs, and zombie leaks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ps(1) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/ps.1.html"
+      }
+    ]
+  },
+  "background-foreground-processes": {
+    "description": "Append & to launch a command in the background, press Ctrl+Z to suspend a foreground job with SIGTSTP, and manage shell jobs with jobs, bg %1, and fg %1. For long-running tasks over SSH, use tmux, screen, or systemd-run instead of bare nohup so sessions survive network drops.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Bash Reference Manual (Job Control)",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/index.html"
+      }
+    ]
+  },
+  "listing-finding-processes": {
+    "description": "ps aux and ps -ef capture point-in-time snapshots of all processes, pgrep -fa locates PIDs matching a pattern without matching itself, and top or htop stream live CPU and memory usage. Passing ps -ef --forest reveals parent-child process trees clearly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ps(1) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/ps.1.html"
+      }
+    ]
+  },
+  "create-delete-update": {
+    "description": "User account lifecycle management uses useradd (or adduser), usermod, passwd, and userdel to provision logins, assign supplementary groups (-aG, always with -a so existing groups are not wiped), lock accounts, and clean up home directories safely.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Users and Groups – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/Users_and_groups"
+      }
+    ]
+  },
+  "process-signals": {
+    "description": "Signals are asynchronous kernel notifications sent to processes for lifecycle control: SIGTERM (15) requests graceful shutdown, SIGHUP (1) commonly triggers config reload, SIGINT (2) interrupts on Ctrl+C, and SIGKILL (9) terminates immediately without allowing cleanup handlers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "signal(7) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man7/signal.7.html"
+      }
+    ]
+  },
+  "users-and-groups": {
+    "description": "Linux tracks user identities in /etc/passwd, hashed passwords in root-only /etc/shadow, and group memberships in /etc/group using numeric UIDs and GIDs. Service accounts typically use non-login shells (/usr/sbin/nologin) and dedicated UIDs below 1000 to limit blast radius.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Users and Groups – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/Users_and_groups"
+      }
+    ]
+  },
+  "user-management": {
+    "description": "Effective multi-user administration enforces least-privilege access via group-based sudo rules in /etc/sudoers.d/, SSH key authentication instead of shared passwords, and prompt account locking (usermod -L) when team members leave.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Users and Groups – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/Users_and_groups"
+      }
+    ]
+  },
+  "uptime-and-load": {
+    "description": "uptime and /proc/loadavg report 1-, 5-, and 15-minute load averages representing the mean number of runnable plus uninterruptible I/O-waiting tasks. Compare load averages against CPU core count (nproc); high load with low CPU utilization usually signals disk or network I/O wait.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ps(1) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/ps.1.html"
+      }
+    ]
+  },
+  "authentication-logs": {
+    "description": "SSH logins, sudo elevations, and PAM failures are recorded in /var/log/auth.log (Debian/Ubuntu), /var/log/secure (RHEL/Fedora), and the systemd journal (journalctl -u ssh). Reviewing failed login bursts and last/lastb output helps spot brute-force probes and unauthorized access.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "journalctl – systemd Manual",
+        "url": "https://www.freedesktop.org/software/systemd/man/journalctl.html"
+      }
+    ]
+  },
+  "killing-processes": {
+    "description": "Terminate processes with kill <pid> (defaulting to SIGTERM) or pkill -f <pattern> so applications can flush buffers and remove lock files cleanly. Reserve kill -9 (SIGKILL) as a last resort for wedged processes, noting that zombie (<defunct>) entries require signaling or reaping by their parent process.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "kill(1) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/kill.1.html"
+      }
+    ]
+  },
+  "services-running": {
+    "description": "Listing active daemons with systemctl list-units --type=service --state=running and checking failed units via systemctl --failed exposes what is currently serving traffic on a host. Cross-referencing running services with ss -tulpn quickly catches unexpected or legacy listeners.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "systemctl – systemd Manual",
+        "url": "https://www.freedesktop.org/software/systemd/man/systemctl.html"
+      }
+    ]
+  },
+  "process-priorities": {
+    "description": "Linux scheduling priority is tuned with nice values ranging from -20 (highest priority) to +19 (lowest priority); launch batch jobs with nice -n 15 or adjust running PIDs with renice. Pair nice with ionice to keep heavy backups or indexers from starving interactive disk I/O.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ps(1) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/ps.1.html"
+      }
+    ]
+  },
+  "managing-permissions": {
+    "description": "Adjust file modes with chmod (octal like 0640 or symbolic like g+rw), change ownership with chown user:group, and inspect default creation masks with umask. When standard owner/group/other triads are too coarse, POSIX ACLs (setfacl and getfacl) grant per-user or per-group access cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "chown(1) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/chown.1.html"
+      },
+      {
+        "kind": "docs",
+        "title": "File Permissions and Attributes – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/File_permissions_and_attributes"
+      }
+    ]
+  },
+  "process-forking": {
+    "description": "Unix process creation uses fork() (or clone() on Linux) to duplicate the calling process with copy-on-write memory pages, typically followed by execve() in the child to load a new binary. The parent must reap exited children via waitpid() so completed processes do not linger as zombies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "fork(2) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man2/fork.2.html"
+      }
+    ]
+  },
+  "available-memory-disk": {
+    "description": "Inspect RAM with free -h (focusing on the 'available' column rather than 'free', since Linux caches disk pages aggressively in unused RAM) and check filesystem capacity with df -h and df -i for inode exhaustion. Use du -sh * or ncdu to pinpoint directories consuming disk space.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linux Man Pages Online (man7.org)",
+        "url": "https://man7.org/linux/man-pages/"
+      }
+    ]
+  },
+  "service-management-systemd": {
+    "description": "systemd runs as PID 1 on most modern Linux distributions, managing parallel boot targets, service supervision, socket activation, timers, and per-unit cgroup resource isolation. Understanding unit types (.service, .timer, .socket, .mount) and dependency ordering (After=, Requires=, Wants=) is central to Linux operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "systemd(1) Manual",
+        "url": "https://www.freedesktop.org/software/systemd/man/systemd.html"
+      },
+      {
+        "kind": "docs",
+        "title": "systemd – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/Systemd"
+      }
+    ]
+  },
+  "creating-new-services": {
+    "description": "Custom daemons are defined as INI-style unit files in /etc/systemd/system/<name>.service with [Unit], [Service] (ExecStart=, User=, Restart=on-failure), and [Install] (WantedBy=multi-user.target) sections. Run systemctl daemon-reload after editing a unit file, and use systemctl edit <unit> for safe drop-in overrides.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "systemd.service(5) Manual",
+        "url": "https://www.freedesktop.org/software/systemd/man/systemd.service.html"
+      }
+    ]
+  },
+  "checking-service-logs": {
+    "description": "systemd-journald captures stdout, stderr, and syslog messages from every service into structured binary journals queried via journalctl. Filter by service (-u nginx), follow live output (-f), restrict to the current boot (-b), or limit by time (--since '1 hour ago') and priority (-p err).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "journalctl(1) Manual",
+        "url": "https://www.freedesktop.org/software/systemd/man/journalctl.html"
+      }
+    ]
+  },
+  "starting-stopping-services": {
+    "description": "Control service runtime state with systemctl start, stop, restart, and reload (which sends SIGHUP or ExecReload without dropping active connections), while enable and disable control whether the unit starts automatically on boot. Combine both steps with systemctl enable --now <service>.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "systemctl(1) Manual",
+        "url": "https://www.freedesktop.org/software/systemd/man/systemctl.html"
+      }
+    ]
+  },
+  "checking-service-status": {
+    "description": "systemctl status <unit> reports whether a service is active, loaded, or failed, along with its main PID, cgroup process tree, memory usage, and the latest journal log lines. In scripts, use systemctl is-active --quiet <unit> to branch on exit code 0 cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "systemctl(1) Manual",
+        "url": "https://www.freedesktop.org/software/systemd/man/systemctl.html"
+      }
+    ]
+  },
+  "package-management": {
+    "description": "Linux distributions install, verify, and upgrade software through signed package repositories managed by tools like apt/dpkg (Debian/Ubuntu), dnf/rpm (RHEL/Fedora), or pacman (Arch). Relying on the system package manager ensures automatic dependency resolution, clean uninstalls, and timely security patches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Debian APT User's Guide",
+        "url": "https://www.debian.org/doc/manuals/apt-guide/index.en.html"
+      }
+    ]
+  },
+  "inodes": {
+    "description": "An inode is a filesystem metadata record storing a file's permissions, owner, timestamps, link count, and pointers to data blocks—everything except the filename itself, which lives in directory entries. A disk with plenty of free gigabytes can still throw 'No space left on device' if millions of tiny files exhaust free inodes (df -i).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ln(1) – Linux Manual Page",
+        "url": "https://www.man7.org/linux/man-pages/man1/ln.1.html"
+      }
+    ]
+  },
+  "filesystems": {
+    "description": "Linux supports multiple on-disk filesystems including ext4 (general-purpose journaling default), XFS (high-throughput large files), and Btrfs/ZFS (copy-on-write snapshots and checksums). Format partitions with mkfs.<type> and verify integrity offline with fsck or xfs_repair.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "fstab – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/Fstab"
+      }
+    ]
+  },
+  "mounts": {
+    "description": "Mounting attaches a block device or network share (NFS, SMB) onto a directory in the unified / tree via mount, and detaches it with umount once no open file handles remain (check with lsof +D). Persist mounts across reboots in /etc/fstab using stable UUID= identifiers and test changes with mount -a.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "fstab – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/Fstab"
+      }
+    ]
+  },
+  "lvm": {
+    "description": "Logical Volume Manager (LVM) abstracts physical disks (PVs) into pooled Volume Groups (VGs) carved into resizable Logical Volumes (LVs) via the kernel device-mapper. LVM lets you expand storage online across multiple drives and take point-in-time snapshots without repartitioning disks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "LVM – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/LVM"
+      }
+    ]
+  },
+  "adding-disks": {
+    "description": "Provisioning a new block device follows a clear pipeline: detect the disk with lsblk, create a GPT partition table with parted or fdisk (or initialize an LVM PV), format with mkfs.ext4 or mkfs.xfs, mount onto a directory, and add a UUID entry to /etc/fstab with nofail for non-critical drives.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "fstab – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/Fstab"
+      }
+    ]
+  },
+  "swap": {
+    "description": "Swap space (a dedicated partition or a fallocate swapfile formatted with mkswap and enabled via swapon) gives the kernel overflow backing for anonymous memory pages under pressure. Tune vm.swappiness via sysctl to balance page-cache retention against swapping latency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Swap – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/Swap"
+      }
+    ]
+  },
+  "package-repositories": {
+    "description": "Package managers pull signed metadata and binaries from repositories configured in /etc/apt/sources.list.d/ or /etc/yum.repos.d/, verifying authenticity with GPG keys. Pinning third-party repos and avoiding unverified PPAs prevents dependency conflicts and supply-chain compromises.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Debian APT User's Guide",
+        "url": "https://www.debian.org/doc/manuals/apt-guide/index.en.html"
+      }
+    ]
+  },
+  "snap": {
+    "description": "Snap packages bundle an application with its runtime dependencies into a compressed squashfs image managed by snapd, offering automatic transactional updates and AppArmor/seccomp confinement. Inspect installed snaps and pluggable permission interfaces with snap list and snap connections.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Snap Documentation",
+        "url": "https://snapcraft.io/docs/"
+      }
+    ]
+  },
+  "finding-installing-packages": {
+    "description": "Refresh repository indexes before installing packages—apt update && apt install <pkg> on Debian/Ubuntu or dnf search / dnf install on Fedora/RHEL. Use apt-cache policy <pkg> or dnf info <pkg> to inspect candidate versions and originating repositories before upgrading.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Debian Documentation",
+        "url": "https://www.debian.org/doc/"
+      }
+    ]
+  },
+  "listing-installed-packages": {
+    "description": "Audit installed software with dpkg -l or apt list --installed on Debian systems, rpm -qa on RPM distributions, and pacman -Qe on Arch. Querying package ownership of a specific binary (dpkg -S /path or rpm -qf /path) is invaluable during security audits and troubleshooting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Debian APT User's Guide",
+        "url": "https://www.debian.org/doc/manuals/apt-guide/index.en.html"
+      }
+    ]
+  },
+  "logs": {
+    "description": "Linux centralizes kernel, daemon, and application logs in /var/log/ and the systemd journal, managed with logrotate to compress and prune old files before disks fill. Configure journald SystemMaxUse= and verify logrotate rules with logrotate -d to avoid silent disk exhaustion.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "systemd-journald.service(8) Manual",
+        "url": "https://www.freedesktop.org/software/systemd/man/systemd-journald.service.html"
+      }
+    ]
+  },
+  "boot-loaders": {
+    "description": "Boot loaders like GRUB 2 and systemd-boot initialize after UEFI or BIOS firmware, display kernel selection menus, and load the Linux kernel (vmlinuz) and initial RAM disk (initramfs) with boot parameters into memory. After editing /etc/default/grub, regenerate the active config with update-grub or grub-mkconfig.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GRUB – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/GRUB"
+      }
+    ]
+  },
+  "disks-and-filesystems": {
+    "description": "Linux storage stacks layer physical block devices (/dev/nvme0n1, /dev/sda), GPT partitions, optional RAID or LVM volumes, LUKS encryption, and mounted filesystems. Tools like lsblk, blkid, and smartctl let you inspect topology and drive health from end to end.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "LVM – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/LVM"
+      }
+    ]
+  },
+  "booting-linux": {
+    "description": "The Linux boot sequence progresses from UEFI/BIOS firmware to the boot loader, kernel decompression, initramfs mounting the root filesystem, and finally PID 1 (systemd) activating default.target. Inspect boot timings with systemd-analyze blame and kernel ring messages with dmesg.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "systemd(1) Manual",
+        "url": "https://www.freedesktop.org/software/systemd/man/systemd.html"
+      }
+    ]
+  },
+  "install-remove-upgrade-packages": {
+    "description": "Routine patching uses apt upgrade (or dnf upgrade) for security updates, apt remove vs apt purge to delete packages with or without /etc configs, and apt autoremove to clear orphaned dependencies. Review held or phased packages carefully on production servers before unattended upgrades.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Debian Documentation",
+        "url": "https://www.debian.org/doc/"
+      }
+    ]
+  },
+  "tcp-ip-stack": {
+    "description": "The Linux kernel implements the TCP/IP stack across link, internet (IPv4/IPv6), transport (TCP/UDP), and socket layers, configurable via iproute2 and /proc/sys/net sysctl knobs. Understanding TCP three-way handshakes, TIME_WAIT states, and MTU/MSS prevents subtle throughput and connection-reset bugs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ip(8) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man8/ip.8.html"
+      }
+    ]
+  },
+  "subnetting": {
+    "description": "Subnetting partitions IP address space using CIDR prefix lengths such as /24 (254 usable IPv4 hosts) or /64 for IPv6 LANs, separating network and host bits via a bitmask. Accurate CIDR math is required when configuring interface addresses with ip addr add, routing tables, and firewall rules.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ip-address(8) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man8/ip-address.8.html"
+      }
+    ]
+  },
+  "ethernet-arp-rarp": {
+    "description": "On local Ethernet segments, IPv4 hosts resolve next-hop IP addresses to Layer 2 MAC addresses via ARP (and IPv6 uses Neighbor Discovery), cached in the kernel neighbor table. Inspect or flush neighbor entries with ip neigh show rather than the deprecated arp utility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ip(8) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man8/ip.8.html"
+      }
+    ]
+  },
+  "networking": {
+    "description": "Modern Linux networking replaces legacy net-tools (ifconfig, route, netstat) with the iproute2 suite (ip, ss) alongside persistent managers like NetworkManager, systemd-networkd, or Netplan. Verifying link state, IP assignment, default routes, DNS, and firewall rules in order isolates most outages fast.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ip(8) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man8/ip.8.html"
+      },
+      {
+        "kind": "docs",
+        "title": "ss(8) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man8/ss.8.html"
+      }
+    ]
+  },
+  "literals": {
+    "description": "In Bash scripting, single-quoted strings ('...') preserve every character literally without variable or command expansion, whereas double-quoted strings (\"...\") allow $var and $(cmd) expansion while preventing word splitting and globbing. Backslash escaping and ANSI-C quoting ($'\\n\\t') handle individual special characters cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Bash Reference Manual (Quoting)",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/index.html"
+      }
+    ]
+  },
+  "variables": {
+    "description": "Bash variables are assigned without spaces around = (name=\"value\"), scoped inside functions with local, and expanded safely inside double quotes (\"$name\") to preserve whitespace. Parameter expansion operators like ${var:-default} and ${path##*/} eliminate many unnecessary subshells.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Bash Manual",
+        "url": "https://www.gnu.org/software/bash/manual/"
+      }
+    ]
+  },
+  "loops": {
+    "description": "Shell scripts iterate with for (over globs, arrays, or C-style counters), while (commonly paired with IFS= read -r line for safe line-by-line file reading), and until loops. Never parse ls output in a for loop; iterate directly over globs or null-delimited find -print0 streams instead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Bash Reference Manual (Looping Constructs)",
+        "url": "https://www.gnu.org/software/bash/manual/bash.html"
+      }
+    ]
+  },
+  "conditionals": {
+    "description": "Bash branches on command exit statuses (0 is true) using if/elif/else, case statements, and [[ ... ]] test expressions for file checks (-f, -d, -r), string comparisons, and regex matching (=~). Prefer [[ ... ]] over [ ... ] in Bash scripts because it avoids word-splitting pitfalls on unquoted variables.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Bash Reference Manual (Conditionals)",
+        "url": "https://www.gnu.org/software/bash/manual/bash.html"
+      }
+    ]
+  },
+  "debugging": {
+    "description": "Debug shell scripts by running bash -x script.sh (or set -x inside a block) to trace expanded commands, set -n to check syntax without executing, and set -euo pipefail to catch unset variables and failed commands early. Running ShellCheck flags quoting, globbing, and portability bugs before execution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Bash Manual",
+        "url": "https://www.gnu.org/software/bash/manual/"
+      }
+    ]
+  },
+  "shell-programming": {
+    "description": "Shell scripting automates system administration by gluing CLI utilities together with shebangs (#!/usr/bin/env bash), functions, exit-code handling, and trap cleanup handlers for temporary files. Make scripts idempotent and log clearly so cron jobs and systemd timers recover cleanly from partial runs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Bash Reference Manual",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/index.html"
+      }
+    ]
+  },
+  "dhcp": {
+    "description": "Dynamic Host Configuration Protocol (DHCP) automatically leases IP addresses, subnet masks, default gateways, and DNS servers to Linux hosts through clients like dhclient, dhcpcd, or systemd-networkd. Inspect lease files or journalctl logs when a host fails to receive an IP on boot.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "DHCP – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/Category:DHCP"
+      }
+    ]
+  },
+  "ip-routing": {
+    "description": "The Linux kernel forwards packets by longest-prefix match against routing tables inspected with ip route show and tested with ip route get <dst>. Multi-homed servers and VPN gateways can also use policy routing (ip rule) and net.ipv4.ip_forward=1 to route traffic across interfaces.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ip(8) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man8/ip.8.html"
+      }
+    ]
+  },
+  "dns-resolution": {
+    "description": "Linux resolves hostnames according to /etc/nsswitch.conf—typically checking /etc/hosts before querying nameservers in /etc/resolv.conf or systemd-resolved's local stub at 127.0.0.53. Test resolution path behavior with getent hosts <name> and query authoritative DNS records directly with dig.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Domain Name Resolution – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/Domain_name_resolution"
+      }
+    ]
+  },
+  "netfilter": {
+    "description": "Netfilter is the Linux kernel packet-filtering, NAT, and connection-tracking framework managed in userspace via nftables (nft) or legacy iptables/ufw/firewalld frontends. Unified inet tables in nftables let you enforce stateful IPv4 and IPv6 firewall policies cleanly from /etc/nftables.conf.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "nftables – ArchWiki",
+        "url": "https://wiki.archlinux.org/title/Nftables"
+      }
+    ]
+  },
+  "ssh": {
+    "description": "OpenSSH provides encrypted remote shell access, port forwarding (-L/-R/-D), ProxyJump bastion hopping, and key-based authentication configured in ~/.ssh/config and /etc/ssh/sshd_config. Harden servers by disabling PermitRootLogin and PasswordAuthentication, enforcing Ed25519 keys, and verifying syntax with sshd -t.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenSSH Official Site",
+        "url": "https://www.openssh.org/"
+      }
+    ]
+  },
+  "file-transfer": {
+    "description": "Transfer files securely between Linux hosts over SSH using scp (which uses SFTP internally in modern OpenSSH), interactive sftp, or rsync -avz -e ssh for resumable incremental syncs. For HTTP/HTTPS downloads and API checks, curl and wget support TLS verification, retries, and resume flags.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "rsync(1) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/rsync.1.html"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenSSH Official Site",
+        "url": "https://www.openssh.org/"
+      }
+    ]
+  },
+  "icmp": {
+    "description": "Internet Control Message Protocol (ICMP and ICMPv6) carries network diagnostics and control signals such as Echo Request/Reply, Destination Unreachable, Time Exceeded, and Path MTU Discovery notices. Blocking all ICMP indiscriminately on firewalls breaks Path MTU Discovery and IPv6 neighbor discovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ping(8) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man8/ping.8.html"
+      }
+    ]
+  },
+  "ping": {
+    "description": "ping sends ICMP Echo Requests to measure round-trip latency, jitter, and packet loss to a target host, with -c N limiting packet count and -I selecting a source interface. Remember that a failed ping may reflect firewall ICMP filtering rather than a downed TCP service.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ping(8) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man8/ping.8.html"
+      }
+    ]
+  },
+  "traceroute": {
+    "description": "traceroute (and mtr for continuous loss/latency statistics) maps each router hop toward a destination by incrementing the IP TTL from 1 upward and recording ICMP Time Exceeded replies. Passing -T (TCP) or -I (ICMP) helps trace paths when intermediate networks drop default UDP probes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linux Man Pages Online (man7.org)",
+        "url": "https://man7.org/linux/man-pages/"
+      }
+    ]
+  },
+  "netstat": {
+    "description": "netstat historically displayed listening ports, active sockets, and routing tables, and is now superseded on modern Linux by ss (socket statistics) from iproute2. Running ss -tulpn lists listening TCP/UDP sockets and their owning processes directly from kernel netlink without slow /proc scans.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ss(8) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man8/ss.8.html"
+      }
+    ]
+  },
+  "troubleshooting": {
+    "description": "Systematic Linux troubleshooting isolates faults layer by layer—checking systemd status and journalctl logs, disk and memory exhaustion, DNS and routing paths, listening sockets, and live syscalls or packets with strace and tcpdump. Always capture baseline metrics before applying fixes so regressions are obvious.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "journalctl(1) Manual",
+        "url": "https://www.freedesktop.org/software/systemd/man/journalctl.html"
+      },
+      {
+        "kind": "docs",
+        "title": "ss(8) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man8/ss.8.html"
+      }
+    ]
+  },
+  "ulimits": {
+    "description": "Resource limits (ulimit -a in Bash, backed by setrlimit/getrlimit) cap per-process file descriptors (-n / nofile), max processes (-u / nproc), core dump size, and locked memory. Raise persistent limits for high-concurrency daemons via systemd LimitNOFILE= directives rather than relying only on /etc/security/limits.conf.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ulimit(3) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man3/ulimit.3.html"
+      }
+    ]
+  },
+  "cgroups": {
+    "description": "Linux Control Groups (cgroups v2, mounted at /sys/fs/cgroup) hierarchically meter and throttle CPU, memory, I/O, and PID usage across groups of processes. Both systemd slices and container runtimes depend on cgroups v2 to enforce memory.max limits and prevent noisy neighbors from starving a host.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linux Kernel Control Group v2 Documentation",
+        "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+      }
+    ]
+  },
+  "container-runtime": {
+    "description": "Container runtimes split into high-level managers like containerd and CRI-O (handling image pulls and lifecycle) and low-level OCI runtimes like runc or crun that invoke clone(), Linux namespaces, cgroups, and pivot_root to launch isolated processes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OCI Runtime Specification",
+        "url": "https://specs.opencontainers.org/runtime-spec/"
+      },
+      {
+        "kind": "docs",
+        "title": "containerd Official Documentation",
+        "url": "https://containerd.io/"
+      }
+    ]
+  },
+  "packet-analysis": {
+    "description": "tcpdump captures live packets directly from Linux network interfaces using BPF filter expressions such as 'tcp port 443 and host 10.0.0.5', writing .pcap files with -w for deep inspection in Wireshark. Always pass -nn to skip slow DNS and port lookups during live captures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "tcpdump(1) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/tcpdump.1.html"
+      }
+    ]
+  },
+  "docker": {
+    "description": "Docker packages applications and their dependencies into layered OCI images built from Dockerfiles and runs them as isolated Linux containers via Docker Engine and Compose. Understanding bind mounts vs named volumes, bridge networking, and multi-stage builds keeps images small and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Documentation",
+        "url": "https://docs.docker.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Get Started with Docker Containers",
+        "url": "https://docs.docker.com/learn/paths/get-started-with-docker-containers/"
+      }
+    ]
+  },
+  "containerization": {
+    "description": "Linux containers achieve lightweight OS-level virtualization by combining kernel namespaces (PID, net, mnt, ipc, uts, user) for isolation, cgroups for resource caps, and seccomp/AppArmor profiles for syscall filtering—all sharing the host kernel without VM hypervisor overhead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linux Kernel Control Group v2 Documentation",
+        "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+      },
+      {
+        "kind": "docs",
+        "title": "OCI Runtime Specification",
+        "url": "https://specs.opencontainers.org/runtime-spec/"
+      }
+    ]
+  },
+  "devops": {
+    "description": "DevOps builds directly on Linux mastery—automating server provisioning, CI/CD pipelines, container orchestration, infrastructure as code, and observability across Linux fleets. Deep comfort with systemd, networking, shells, and permissions makes debugging cloud infrastructure far faster.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Developer Roadmaps (DevOps & Linux)",
+        "url": "https://roadmap.sh/"
+      }
+    ]
+  },
+  "backend": {
+    "description": "Backend services almost universally deploy onto Linux hosts or Linux containers, making process limits (ulimits), TLS termination, reverse proxies, log aggregation, and kernel networking critical for production reliability beyond application code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linux Roadmap on roadmap.sh",
+        "url": "https://roadmap.sh/linux"
+      }
+    ]
+  },
+  "network-engineer": {
+    "description": "Network engineering extends Linux networking fundamentals into routing protocols (BGP, OSPF), VLANs, VXLAN overlays, load balancing, packet capture analysis, and high-availability firewall architectures across on-prem and cloud environments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "tcpdump(1) – Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/tcpdump.1.html"
+      }
+    ]
+  }
+}

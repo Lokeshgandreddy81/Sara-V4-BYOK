@@ -1,0 +1,572 @@
+{
+  "business-understanding-domains": {
+    "description": "Business understanding is the opening phase of an analytics engagement: learning how the organization makes money, which processes generate the data, and who owns each decision. It turns a vague request into a named decision, entity, time window and metric, so the work you deliver is measured by a choice someone actually makes rather than by rows returned.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Business analysis",
+        "url": "https://en.wikipedia.org/wiki/Business_analysis"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Business intelligence",
+        "url": "https://en.wikipedia.org/wiki/Business_intelligence"
+      }
+    ]
+  },
+  "domain-knowledge": {
+    "description": "Domain knowledge is the familiarity that lets you read a number correctly, such as knowing a refund reverses recognized revenue, that a hospital discharge differs from an outpatient visit, or that fiscal weeks shift each year. You build it by reading source-system schemas, watching operators do the work, and checking edge cases with the people who handle exceptions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Domain knowledge",
+        "url": "https://en.wikipedia.org/wiki/Domain_knowledge"
+      }
+    ]
+  },
+  "e-commerce-retail-metrics": {
+    "description": "Retail and e-commerce analysis rests on a small set of linked measures: sessions, conversion rate, average order value, units per transaction, sell-through, return rate and gross margin. Averages hide the story, so segment by channel, SKU and new versus returning customers, and remember that revenue after returns and discounts is the number finance recognizes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Sell-through",
+        "url": "https://en.wikipedia.org/wiki/Sell-through"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Stock keeping unit",
+        "url": "https://en.wikipedia.org/wiki/Stock_keeping_unit"
+      }
+    ]
+  },
+  "saas-subscription-economics": {
+    "description": "Subscription businesses are modeled as recurring revenue rather than one-off sales: MRR and ARR, logo versus revenue churn, expansion and contraction, and gross margin after hosting and support. Cohort the metrics by signup month, because blended churn hides newer customers leaving before the acquisition cost is recovered.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Software as a service",
+        "url": "https://en.wikipedia.org/wiki/Software_as_a_service"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Annual recurring revenue",
+        "url": "https://en.wikipedia.org/wiki/Annual_recurring_revenue"
+      }
+    ]
+  },
+  "finance-p-l-statements": {
+    "description": "A profit and loss statement flows from revenue through cost of goods sold to gross margin, then operating expenses to operating income and EBITDA. Analysts need to know which lines are recognized over time, which are cash versus accrual, and whether a figure is gross or net of discounts and returns before reconciling a dashboard to the ledger.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Income statement",
+        "url": "https://en.wikipedia.org/wiki/Income_statement"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Gross margin",
+        "url": "https://en.wikipedia.org/wiki/Gross_margin"
+      }
+    ]
+  },
+  "supply-chain-logistics": {
+    "description": "Supply chain analytics tracks the flow of goods: lead time, fill rate, on-time-in-full delivery, inventory turns and days of supply. Inventory is a trade-off between holding cost and service level, so measure both sides and segment by lane, supplier and SKU class rather than reporting one company-wide average.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Supply chain management",
+        "url": "https://en.wikipedia.org/wiki/Supply_chain_management"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Inventory turnover",
+        "url": "https://en.wikipedia.org/wiki/Inventory_turnover"
+      }
+    ]
+  },
+  "healthcare-operations": {
+    "description": "Healthcare operations analytics covers patient flow and capacity: length of stay, readmission rates, emergency department wait times, bed occupancy and staffed-bed availability. Data usually comes from electronic health records and claims, so definitions of an encounter, an admission and an attributed patient differ by source and must be fixed before comparing facilities.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Health informatics",
+        "url": "https://en.wikipedia.org/wiki/Health_informatics"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Electronic health record",
+        "url": "https://en.wikipedia.org/wiki/Electronic_health_record"
+      }
+    ]
+  },
+  "stakeholder-management": {
+    "description": "Stakeholder management means identifying who funds, uses, reviews and can veto an analytics product, then agreeing scope, cadence and a definition of done with each. Map influence against interest, give executives a decision-focused summary and operators the detail, and write contested metric definitions down so disagreements surface before launch.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Stakeholder management",
+        "url": "https://en.wikipedia.org/wiki/Stakeholder_management"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Project stakeholder",
+        "url": "https://en.wikipedia.org/wiki/Project_stakeholder"
+      }
+    ]
+  },
+  "stakeholder-interviews": {
+    "description": "A useful stakeholder interview asks about the decision rather than the desired chart: what happens today, what triggers the question, what evidence would change your mind, and what workaround exists. Ask for a recent concrete example, avoid leading questions, and close by replaying your understanding of the metric and the error that is tolerable.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — User interviews",
+        "url": "https://www.nngroup.com/articles/user-interviews/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Interview",
+        "url": "https://en.wikipedia.org/wiki/Interview"
+      }
+    ]
+  },
+  "translating-questions-to-data-specs": {
+    "description": "Translation converts a business question into a spec: entity, grain, metric formula, filters, time window, comparison baseline and acceptance examples. Writing two worked examples with expected numbers exposes ambiguity that prose hides, and the same spec becomes the test you run before handing the dashboard over.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Requirements analysis",
+        "url": "https://en.wikipedia.org/wiki/Requirements_analysis"
+      },
+      {
+        "kind": "article",
+        "title": "Atlassian — Requirements and user stories",
+        "url": "https://www.atlassian.com/agile/product-management/requirements"
+      }
+    ]
+  },
+  "product-requirement-documents-prds": {
+    "description": "A PRD for analytics states the problem, the consumers, the decision supported, metric definitions, refresh cadence, scope and explicit non-goals. For a dashboard or data product it also names the source of truth and the owner, because most rework comes from unclear ownership rather than from missing charts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Product requirements document",
+        "url": "https://en.wikipedia.org/wiki/Product_requirements_document"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Business requirements",
+        "url": "https://en.wikipedia.org/wiki/Business_requirements"
+      }
+    ]
+  },
+  "roi-calculation-for-bi-projects": {
+    "description": "BI ROI compares quantified benefit with total cost: analyst and operator hours saved times loaded cost, plus value from faster or better decisions, against licences, engineering, storage and ongoing maintenance. Report payback months and state the adoption assumption, since a dashboard nobody refreshes produces negative return no matter how cheap the build was.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Return on investment",
+        "url": "https://en.wikipedia.org/wiki/Return_on_investment"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Payback period",
+        "url": "https://en.wikipedia.org/wiki/Payback_period"
+      }
+    ]
+  },
+  "problem-framing-hypothesis-testing": {
+    "description": "Problem framing fixes the decision, the population and the metric before analysis begins, then states a falsifiable hypothesis with a threshold for support. Separating exploratory questions from confirmatory tests prevents the common failure of running many comparisons and reporting the single one that looked significant.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Statistical hypothesis testing",
+        "url": "https://en.wikipedia.org/wiki/Statistical_hypothesis_test"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Hypothesis",
+        "url": "https://en.wikipedia.org/wiki/Hypothesis"
+      }
+    ]
+  },
+  "analytical-frameworks": {
+    "description": "Frameworks such as SWOT, PEST, Porter's five forces and the marketing 4Ps give a shared checklist for structuring messy business questions. They organize hypotheses and expose missing angles, but each cell still needs a measurable proxy and evidence before it belongs in a recommendation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — SWOT analysis",
+        "url": "https://en.wikipedia.org/wiki/SWOT_analysis"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — PEST analysis",
+        "url": "https://en.wikipedia.org/wiki/PEST_analysis"
+      }
+    ]
+  },
+  "root-cause-analysis-5-whys": {
+    "description": "The 5 Whys repeatedly asks why a symptom occurred until you reach a cause the team can change. It is fast and works well for process failures, but a single chain encourages one-cause thinking, so branch when several causes appear, pair it with a fishbone diagram, and confirm each step with data.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Five whys",
+        "url": "https://en.wikipedia.org/wiki/Five_whys"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Ishikawa diagram",
+        "url": "https://en.wikipedia.org/wiki/Ishikawa_diagram"
+      }
+    ]
+  },
+  "issue-trees-mece-framework": {
+    "description": "An issue tree splits a question into branches that are mutually exclusive and collectively exhaustive, so every part of the problem is covered exactly once. Prune branches with quick data checks, and watch for overlapping branches that double-count the same driver when you add the parts back together.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — MECE principle",
+        "url": "https://en.wikipedia.org/wiki/MECE_principle"
+      },
+      {
+        "kind": "article",
+        "title": "Untools — Minto Pyramid",
+        "url": "https://untools.co/minto-pyramid/"
+      }
+    ]
+  },
+  "hypothesis-driven-exploration": {
+    "description": "Hypothesis-driven exploration starts each analysis with a specific claim and the query result that would refute it, rather than browsing tables until something looks interesting. Keeping a short log of hypotheses, tests and outcomes protects against confirmation bias and makes the final narrative traceable.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Confirmation bias",
+        "url": "https://en.wikipedia.org/wiki/Confirmation_bias"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data dredging",
+        "url": "https://en.wikipedia.org/wiki/Data_dredging"
+      }
+    ]
+  },
+  "a-b-testing-evaluation-lift": {
+    "description": "Evaluating an experiment means checking randomization and the sample ratio, then comparing treatment lift against a pre-registered metric with a confidence interval, not just a p-value. Guardrail metrics, novelty effects and multiple comparisons decide whether a detectable lift is worth shipping.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — A/B testing",
+        "url": "https://en.wikipedia.org/wiki/A/B_testing"
+      },
+      {
+        "kind": "article",
+        "title": "Evan Miller — Sample size calculator",
+        "url": "https://www.evanmiller.org/ab-testing/sample-size.html"
+      }
+    ]
+  },
+  "diagnostic-analytics": {
+    "description": "Diagnostic analytics explains why a metric moved: decompose the change into mix and rate effects, compare against baseline and seasonality, and rule out pipeline or definition changes first. The output is a ranked set of contributors with evidence, not a list of every dimension that happens to differ.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Analytics",
+        "url": "https://en.wikipedia.org/wiki/Analytics"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Anomaly detection",
+        "url": "https://en.wikipedia.org/wiki/Anomaly_detection"
+      }
+    ]
+  },
+  "exploratory-data-analysis-eda": {
+    "description": "EDA profiles a new dataset before modeling: row counts and grain, duplicate keys, null patterns, distributions, outliers and impossible values. Cheap checks such as counting distinct ids against the claimed grain and plotting the metric over time catch most join and timezone errors early.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Exploratory data analysis",
+        "url": "https://en.wikipedia.org/wiki/Exploratory_data_analysis"
+      },
+      {
+        "kind": "docs",
+        "title": "pandas — 10 minutes to pandas",
+        "url": "https://pandas.pydata.org/docs/user_guide/10min.html"
+      }
+    ]
+  },
+  "cohort-analysis": {
+    "description": "Cohort analysis groups entities by a shared start period, such as signup month, and tracks a metric like retention or spend as the cohort ages. Compare cohorts at equal age, and watch censoring in the newest cohort plus definition drift in what counts as active.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Cohort analysis",
+        "url": "https://en.wikipedia.org/wiki/Cohort_analysis"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Retention rate",
+        "url": "https://en.wikipedia.org/wiki/Retention_rate"
+      }
+    ]
+  },
+  "funnel-drop-off-analysis": {
+    "description": "Funnel analysis measures conversion between ordered steps, such as view, add to cart, checkout and purchase, and attributes the drop to a specific transition. Define one entity and one time window across the steps, deduplicate events that fire repeatedly, and resolve cross-device identity before trusting the percentages.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Purchase funnel",
+        "url": "https://en.wikipedia.org/wiki/Purchase_funnel"
+      }
+    ]
+  },
+  "customer-segmentation-rfm": {
+    "description": "RFM scores customers on recency, frequency and monetary value, usually by quintile, then groups them into segments such as loyal, at-risk and hibernating. Scores drift as behaviour changes, and currency or order-size differences distort monetary ranks, so refresh the boundaries and validate segments against campaign response.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — RFM (market research)",
+        "url": "https://en.wikipedia.org/wiki/RFM_(market_research)"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Market segmentation",
+        "url": "https://en.wikipedia.org/wiki/Market_segmentation"
+      }
+    ]
+  },
+  "dimensional-modeling-principles": {
+    "description": "Dimensional modeling organizes analytical data into business processes measured by fact tables and described by dimension tables. The Kimball four-step sequence, choose the process, declare the grain, identify dimensions, then facts, keeps models understandable and lets BI tools generate simple joins.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Dimensional modeling",
+        "url": "https://en.wikipedia.org/wiki/Dimensional_modeling"
+      },
+      {
+        "kind": "official",
+        "title": "Kimball Group — Dimensional modeling techniques",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/"
+      }
+    ]
+  },
+  "methodologies": {
+    "description": "Warehouse methodologies differ in build order and normalization: Kimball builds conformed dimensional marts bottom-up, Inmon normalizes an enterprise warehouse first, and Data Vault inserts raw hubs, links and satellites for auditability. Choose by delivery speed, governance needs and how often source systems change.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data modeling",
+        "url": "https://en.wikipedia.org/wiki/Data_modeling"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data warehouse",
+        "url": "https://en.wikipedia.org/wiki/Data_warehouse"
+      }
+    ]
+  },
+  "kimball-vs-inmon-methodologies": {
+    "description": "Kimball delivers business-process marts early and conforms dimensions across them, while Inmon builds a normalized enterprise data warehouse and derives marts from it. Kimball tends to show value sooner and is easier to query; Inmon centralizes integration but adds latency and modeling effort before anything ships.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data warehouse",
+        "url": "https://en.wikipedia.org/wiki/Data_warehouse"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data modeling",
+        "url": "https://en.wikipedia.org/wiki/Data_modeling"
+      }
+    ]
+  },
+  "normalized-3nf-vs-dimensional": {
+    "description": "Third normal form removes redundancy so every fact lives in one place, which protects write integrity in operational systems. Dimensional models deliberately denormalize into star schemas for read performance and usability, so expect duplicated attributes and design refresh logic that keeps the copies consistent.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Third normal form",
+        "url": "https://en.wikipedia.org/wiki/Third_normal_form"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Database normalization",
+        "url": "https://en.wikipedia.org/wiki/Database_normalization"
+      }
+    ]
+  },
+  "business-process-identification": {
+    "description": "Choosing the business process, such as order fulfillment or subscription billing, rather than the department keeps a dimensional model stable as the org chart changes. The bus matrix lists processes as rows and conformed dimensions as columns, exposing shared dimensions and gaps before you build.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Business process modeling",
+        "url": "https://en.wikipedia.org/wiki/Business_process_modeling"
+      },
+      {
+        "kind": "official",
+        "title": "Kimball Group — Dimensional modeling techniques",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/"
+      }
+    ]
+  },
+  "declaring-the-grain": {
+    "description": "The grain states exactly what one fact row represents, for example one order line or one account per month. Declaring it first prevents mixed-grain facts, decides which dimensions are valid, and gives you a test: count distinct keys and compare that with the row count.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kimball Group — Fact table techniques",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/fact-table/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Fact table",
+        "url": "https://en.wikipedia.org/wiki/Fact_table"
+      }
+    ]
+  },
+  "schema-topologies": {
+    "description": "Schema topology describes how fact and dimension tables connect: a star joins facts directly to denormalized dimensions, a snowflake normalizes dimensions into hierarchies, and a galaxy shares conformed dimensions across several facts. More normalization means more joins and usually slower, harder-to-use BI models.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Star schema",
+        "url": "https://en.wikipedia.org/wiki/Star_schema"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Snowflake schema",
+        "url": "https://en.wikipedia.org/wiki/Snowflake_schema"
+      }
+    ]
+  },
+  "star-schema": {
+    "description": "A star schema places one fact table at the center with denormalized dimensions radiating out, so most queries need a single join per dimension. BI engines and DAX both optimize for it; the cost is duplicated dimension attributes, accepted in exchange for simpler queries and faster scans.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Star schema",
+        "url": "https://en.wikipedia.org/wiki/Star_schema"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Understand star schema and its importance",
+        "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
+      }
+    ]
+  },
+  "snowflake-schema": {
+    "description": "A snowflake schema normalizes dimension hierarchies into separate tables, for example product to category to department. It saves storage and enforces consistency, but each extra join costs performance and complicates the model, so most BI tools recommend flattening back to a star for reporting.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Snowflake schema",
+        "url": "https://en.wikipedia.org/wiki/Snowflake_schema"
+      }
+    ]
+  },
+  "galaxy-constellation-schema": {
+    "description": "A galaxy or constellation schema links several fact tables through shared conformed dimensions, letting you compare sales and inventory by the same product and date. Drill-across works only when those dimensions and their keys agree, so version dimensions carefully and test that totals reconcile across facts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Fact constellation",
+        "url": "https://en.wikipedia.org/wiki/Fact_constellation"
+      },
+      {
+        "kind": "official",
+        "title": "Kimball Group — Conformed dimension",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/conformed-dimension/"
+      }
+    ]
+  },
+  "data-vault-2-0-hubs-links": {
+    "description": "Data Vault 2.0 models business keys as hubs, relationships as links, and time-stamped descriptive attributes as satellites, with insert-only loads that preserve full history. It is audit-friendly and absorbs source change, but queries need a dimensional or wide presentation layer on top to stay usable.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data vault modeling",
+        "url": "https://en.wikipedia.org/wiki/Data_vault_modeling"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Anchor modeling",
+        "url": "https://en.wikipedia.org/wiki/Anchor_modeling"
+      }
+    ]
+  },
+  "facts-dimensions-engineering": {
+    "description": "Fact and dimension engineering decides what is measured and what provides context: numeric measures in facts, descriptive attributes and hierarchies in dimensions. Keys, grain and history handling are the design decisions that determine whether later questions are cheap to answer or impossible.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Dimension (data warehouse)",
+        "url": "https://en.wikipedia.org/wiki/Dimension_(data_warehouse)"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Fact table",
+        "url": "https://en.wikipedia.org/wiki/Fact_table"
+      }
+    ]
+  },
+  "dimension-types": {
+    "description": "Dimension design has a small vocabulary: conformed dimensions shared across processes, role-playing views of one table, degenerate keys kept on the fact, junk dimensions for flags, and slowly changing dimensions that preserve history. Picking the right type keeps the model small without losing attributes analysts filter on.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Dimension (data warehouse)",
+        "url": "https://en.wikipedia.org/wiki/Dimension_(data_warehouse)"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Slowly changing dimension",
+        "url": "https://en.wikipedia.org/wiki/Slowly_changing_dimension"
+      }
+    ]
+  },
+  "conformed-dimensions": {
+    "description": "A conformed dimension uses the same keys, attributes and definitions wherever it appears, so customer or date means the same thing in sales, support and finance facts. Conformance is what makes drill-across and cross-process comparison possible, and silent divergence is the usual cause of totals that do not match.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kimball Group — Conformed dimension",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/conformed-dimension/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data warehouse",
+        "url": "https://en.wikipedia.org/wiki/Data_warehouse"
+      }
+    ]
+  },
+  "degenerate-dimensions": {
+    "description": "A degenerate dimension is a business key such as order number or invoice line that sits on the fact table with no separate dimension table. It preserves transaction-level grouping without a useless one-column dimension, and it is the handle you use to drill back to the source document.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kimball Group — Degenerate dimension",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/degenerate-dimension/"
+      }
+    ]
+  },
+  "role-playing-dimensions": {
+    "description": "A role-playing dimension is one dimension table referenced several times with different meanings, such as order date, ship date and delivery date. Implement it as separate views or aliases with distinct names so users pick the right role, and be explicit about which date a filter applies to.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kimball Group — Role-playing dimension",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/role-playing-dimension/"
+      }
+    ]
+  },
+  "junk-outrigger-dimensions": {
+    "description": "A junk dimension packs low-cardinality flags and codes, such as order channel, payment type and gift wrap, into one small table so the fact does not carry a dozen foreign keys. An outrigger is a dimension of a dimension; use it sparingly because it adds joins for little analytical gain.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kimball Group — Junk dimension",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/junk-dimension/"
+      }
+    ]
+  }
+}

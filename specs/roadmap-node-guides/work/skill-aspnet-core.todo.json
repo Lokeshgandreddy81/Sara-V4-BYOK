@@ -1,0 +1,856 @@
+{
+  "roadmapId": "skill-aspnet-core",
+  "roadmapTitle": "ASP.NET Core",
+  "nodes": [
+    {
+      "id": "learn-the-basics-of-c",
+      "title": "Learn the Basics of C#",
+      "section": "Prerequisites & .NET Foundations"
+    },
+    {
+      "id": "c",
+      "title": "C#",
+      "section": "Learn the Basics of C#"
+    },
+    {
+      "id": "net",
+      "title": ".NET",
+      "section": "Learn the Basics of C#"
+    },
+    {
+      "id": "net-cli",
+      "title": ".NET CLI",
+      "section": "Learn the Basics of C#"
+    },
+    {
+      "id": "stylecop-rules",
+      "title": "StyleCop Rules",
+      "section": "Learn the Basics of C#"
+    },
+    {
+      "id": "general-development-skills",
+      "title": "General Development Skills",
+      "section": "Prerequisites & .NET Foundations"
+    },
+    {
+      "id": "version-control",
+      "title": "Version Control",
+      "section": "General Development Skills"
+    },
+    {
+      "id": "git-version-control",
+      "title": "Git - Version Control",
+      "section": "General Development Skills"
+    },
+    {
+      "id": "github-gitlab-bitbucket",
+      "title": "GitHub, GitLab, BitBucket",
+      "section": "General Development Skills"
+    },
+    {
+      "id": "core-primitives",
+      "title": "Core Primitives",
+      "section": "General Development Skills"
+    },
+    {
+      "id": "http-https-protocol",
+      "title": "HTTP / HTTPs Protocol",
+      "section": "General Development Skills"
+    },
+    {
+      "id": "data-structures-and-algorithms",
+      "title": "Data Structures and Algorithms",
+      "section": "General Development Skills"
+    },
+    {
+      "id": "database-fundamentals",
+      "title": "Database Fundamentals",
+      "section": "Database Fundamentals"
+    },
+    {
+      "id": "relational-database-basics",
+      "title": "Relational Database Basics",
+      "section": "Database Fundamentals"
+    },
+    {
+      "id": "sql-basics",
+      "title": "SQL Basics",
+      "section": "Database Fundamentals"
+    },
+    {
+      "id": "database-design-basics",
+      "title": "Database Design Basics",
+      "section": "Database Fundamentals"
+    },
+    {
+      "id": "stored-procedures",
+      "title": "Stored Procedures",
+      "section": "Database Fundamentals"
+    },
+    {
+      "id": "constraints",
+      "title": "Constraints",
+      "section": "Database Fundamentals"
+    },
+    {
+      "id": "triggers",
+      "title": "Triggers",
+      "section": "Database Fundamentals"
+    },
+    {
+      "id": "asp-net-core-basics",
+      "title": "ASP.NET Core Basics",
+      "section": "ASP.NET Core Fundamentals & ORM"
+    },
+    {
+      "id": "application-models",
+      "title": "Application Models",
+      "section": "ASP.NET Core Basics"
+    },
+    {
+      "id": "mvc",
+      "title": "MVC",
+      "section": "ASP.NET Core Basics"
+    },
+    {
+      "id": "rest",
+      "title": "REST",
+      "section": "ASP.NET Core Basics"
+    },
+    {
+      "id": "minimal-apis",
+      "title": "Minimal APIs",
+      "section": "ASP.NET Core Basics"
+    },
+    {
+      "id": "razor-pages",
+      "title": "Razor Pages",
+      "section": "ASP.NET Core Basics"
+    },
+    {
+      "id": "razor-components",
+      "title": "Razor Components",
+      "section": "ASP.NET Core Basics"
+    },
+    {
+      "id": "core-architecture",
+      "title": "Core Architecture",
+      "section": "ASP.NET Core Basics"
+    },
+    {
+      "id": "middlewares",
+      "title": "Middlewares",
+      "section": "ASP.NET Core Basics"
+    },
+    {
+      "id": "filters-and-attributes",
+      "title": "Filters and Attributes",
+      "section": "ASP.NET Core Basics"
+    },
+    {
+      "id": "app-settings-and-configs",
+      "title": "App Settings and Configs",
+      "section": "ASP.NET Core Basics"
+    },
+    {
+      "id": "object-relational-mapping",
+      "title": "Object Relational Mapping",
+      "section": "ASP.NET Core Fundamentals & ORM"
+    },
+    {
+      "id": "micro-orms-alternatives",
+      "title": "Micro-ORMs & Alternatives",
+      "section": "Object Relational Mapping"
+    },
+    {
+      "id": "dapper",
+      "title": "Dapper",
+      "section": "Object Relational Mapping"
+    },
+    {
+      "id": "repodb",
+      "title": "RepoDB",
+      "section": "Object Relational Mapping"
+    },
+    {
+      "id": "nhibernate",
+      "title": "NHibernate",
+      "section": "Object Relational Mapping"
+    },
+    {
+      "id": "entity-framework-core",
+      "title": "Entity Framework Core",
+      "section": "Object Relational Mapping"
+    },
+    {
+      "id": "framework-basics",
+      "title": "Framework Basics",
+      "section": "Object Relational Mapping"
+    },
+    {
+      "id": "code-first-migrations",
+      "title": "Code First + Migrations",
+      "section": "Object Relational Mapping"
+    },
+    {
+      "id": "change-tracker-api",
+      "title": "Change Tracker API",
+      "section": "Object Relational Mapping"
+    },
+    {
+      "id": "lazy-eager-explicit-loading",
+      "title": "Lazy, Eager, Explicit Loading",
+      "section": "Object Relational Mapping"
+    },
+    {
+      "id": "dependency-injection",
+      "title": "Dependency Injection",
+      "section": "Architecture & Data Infrastructure"
+    },
+    {
+      "id": "life-cycles",
+      "title": "Life Cycles",
+      "section": "Dependency Injection"
+    },
+    {
+      "id": "scoped",
+      "title": "Scoped",
+      "section": "Dependency Injection"
+    },
+    {
+      "id": "transient",
+      "title": "Transient",
+      "section": "Dependency Injection"
+    },
+    {
+      "id": "singleton",
+      "title": "Singleton",
+      "section": "Dependency Injection"
+    },
+    {
+      "id": "di-containers",
+      "title": "DI Containers",
+      "section": "Dependency Injection"
+    },
+    {
+      "id": "microsoft-extensions",
+      "title": "Microsoft.Extensions",
+      "section": "Dependency Injection"
+    },
+    {
+      "id": "scrutor",
+      "title": "Scrutor",
+      "section": "Dependency Injection"
+    },
+    {
+      "id": "autofac",
+      "title": "AutoFac",
+      "section": "Dependency Injection"
+    },
+    {
+      "id": "caching",
+      "title": "Caching",
+      "section": "Architecture & Data Infrastructure"
+    },
+    {
+      "id": "in-memory-query-caching",
+      "title": "In-Memory & Query Caching",
+      "section": "Caching"
+    },
+    {
+      "id": "memory-cache",
+      "title": "Memory Cache",
+      "section": "Caching"
+    },
+    {
+      "id": "entity-framework-2nd-level-cache",
+      "title": "Entity Framework 2nd Level Cache",
+      "section": "Caching"
+    },
+    {
+      "id": "distributed-cache",
+      "title": "Distributed Cache",
+      "section": "Caching"
+    },
+    {
+      "id": "redis",
+      "title": "Redis",
+      "section": "Caching"
+    },
+    {
+      "id": "memcached",
+      "title": "Memcached",
+      "section": "Caching"
+    },
+    {
+      "id": "databases",
+      "title": "Databases",
+      "section": "Architecture & Data Infrastructure"
+    },
+    {
+      "id": "relational-databases",
+      "title": "Relational Databases",
+      "section": "Databases"
+    },
+    {
+      "id": "sql-server",
+      "title": "SQL Server",
+      "section": "Databases"
+    },
+    {
+      "id": "postgresql",
+      "title": "PostgreSQL",
+      "section": "Databases"
+    },
+    {
+      "id": "mariadb",
+      "title": "MariaDB",
+      "section": "Databases"
+    },
+    {
+      "id": "mysql",
+      "title": "MySQL",
+      "section": "Databases"
+    },
+    {
+      "id": "nosql-databases",
+      "title": "NoSQL Databases",
+      "section": "Databases"
+    },
+    {
+      "id": "mongodb",
+      "title": "MongoDB",
+      "section": "Databases"
+    },
+    {
+      "id": "cassandra",
+      "title": "Cassandra",
+      "section": "Databases"
+    },
+    {
+      "id": "litedb",
+      "title": "LiteDB",
+      "section": "Databases"
+    },
+    {
+      "id": "couchdb",
+      "title": "CouchDB",
+      "section": "Databases"
+    },
+    {
+      "id": "cloud-databases",
+      "title": "Cloud Databases",
+      "section": "Databases"
+    },
+    {
+      "id": "dynamo-db",
+      "title": "Dynamo DB",
+      "section": "Databases"
+    },
+    {
+      "id": "cosmos-db",
+      "title": "Cosmos DB",
+      "section": "Databases"
+    },
+    {
+      "id": "search-engines",
+      "title": "Search Engines",
+      "section": "Databases"
+    },
+    {
+      "id": "elastic-search",
+      "title": "Elastic Search",
+      "section": "Databases"
+    },
+    {
+      "id": "solr",
+      "title": "Solr",
+      "section": "Databases"
+    },
+    {
+      "id": "sphinx",
+      "title": "Sphinx",
+      "section": "Databases"
+    },
+    {
+      "id": "log-frameworks",
+      "title": "Log Frameworks",
+      "section": "Architecture & Data Infrastructure"
+    },
+    {
+      "id": "logging-frameworks",
+      "title": "Logging Frameworks",
+      "section": "Log Frameworks"
+    },
+    {
+      "id": "serilog",
+      "title": "Serilog",
+      "section": "Log Frameworks"
+    },
+    {
+      "id": "nlog",
+      "title": "NLog",
+      "section": "Log Frameworks"
+    },
+    {
+      "id": "api-clients-and-communication",
+      "title": "API Clients and Communication",
+      "section": "APIs, Communication & Background Tasks"
+    },
+    {
+      "id": "real-time-communication",
+      "title": "Real-Time Communication",
+      "section": "API Clients and Communication"
+    },
+    {
+      "id": "signalr-core",
+      "title": "SignalR Core",
+      "section": "API Clients and Communication"
+    },
+    {
+      "id": "web-sockets",
+      "title": "Web Sockets",
+      "section": "API Clients and Communication"
+    },
+    {
+      "id": "rest-querying",
+      "title": "REST Querying",
+      "section": "API Clients and Communication"
+    },
+    {
+      "id": "gridlify",
+      "title": "Gridlify",
+      "section": "API Clients and Communication"
+    },
+    {
+      "id": "odata",
+      "title": "Odata",
+      "section": "API Clients and Communication"
+    },
+    {
+      "id": "graphql-rpc",
+      "title": "GraphQL & RPC",
+      "section": "API Clients and Communication"
+    },
+    {
+      "id": "hotchocolate",
+      "title": "HotChocolate",
+      "section": "API Clients and Communication"
+    },
+    {
+      "id": "graphql-net",
+      "title": "GraphQL .NET",
+      "section": "API Clients and Communication"
+    },
+    {
+      "id": "grpc",
+      "title": "gRPC",
+      "section": "API Clients and Communication"
+    },
+    {
+      "id": "object-mapping",
+      "title": "Object Mapping",
+      "section": "APIs, Communication & Background Tasks"
+    },
+    {
+      "id": "object-mapping-libraries",
+      "title": "Object Mapping Libraries",
+      "section": "Object Mapping"
+    },
+    {
+      "id": "manual-mapping",
+      "title": "Manual Mapping",
+      "section": "Object Mapping"
+    },
+    {
+      "id": "mapperly",
+      "title": "Mapperly",
+      "section": "Object Mapping"
+    },
+    {
+      "id": "automapper",
+      "title": "AutoMapper",
+      "section": "Object Mapping"
+    },
+    {
+      "id": "task-scheduling",
+      "title": "Task Scheduling",
+      "section": "APIs, Communication & Background Tasks"
+    },
+    {
+      "id": "background-processing",
+      "title": "Background Processing",
+      "section": "Task Scheduling"
+    },
+    {
+      "id": "native-background-service",
+      "title": "Native Background Service",
+      "section": "Task Scheduling"
+    },
+    {
+      "id": "hangfire",
+      "title": "Hangfire",
+      "section": "Task Scheduling"
+    },
+    {
+      "id": "quartz",
+      "title": "Quartz",
+      "section": "Task Scheduling"
+    },
+    {
+      "id": "coravel",
+      "title": "Coravel",
+      "section": "Task Scheduling"
+    },
+    {
+      "id": "testing",
+      "title": "Testing",
+      "section": "Testing & Quality Assurance"
+    },
+    {
+      "id": "unit-testing-frameworks",
+      "title": "Unit Testing Frameworks",
+      "section": "Testing"
+    },
+    {
+      "id": "xunit",
+      "title": "XUnit",
+      "section": "Testing"
+    },
+    {
+      "id": "nunit",
+      "title": "NUnit",
+      "section": "Testing"
+    },
+    {
+      "id": "mstest",
+      "title": "MSTest",
+      "section": "Testing"
+    },
+    {
+      "id": "assertions-mocking",
+      "title": "Assertions & Mocking",
+      "section": "Testing"
+    },
+    {
+      "id": "shouldly",
+      "title": "Shouldly",
+      "section": "Testing"
+    },
+    {
+      "id": "moq",
+      "title": "Moq",
+      "section": "Testing"
+    },
+    {
+      "id": "nsubstitute",
+      "title": "NSubstitute",
+      "section": "Testing"
+    },
+    {
+      "id": "fakeiteasy",
+      "title": "FakeItEasy",
+      "section": "Testing"
+    },
+    {
+      "id": "integration-testing",
+      "title": "Integration Testing",
+      "section": "Testing"
+    },
+    {
+      "id": "webapplicationfactory",
+      "title": "WebApplicationFactory",
+      "section": "Testing"
+    },
+    {
+      "id": "test-containers",
+      "title": "Test Containers",
+      "section": "Testing"
+    },
+    {
+      "id": "net-aspire",
+      "title": ".NET Aspire",
+      "section": "Testing"
+    },
+    {
+      "id": "respawn",
+      "title": "Respawn",
+      "section": "Testing"
+    },
+    {
+      "id": "e2e-bdd-test-data",
+      "title": "E2E, BDD & Test Data",
+      "section": "Testing"
+    },
+    {
+      "id": "playwright",
+      "title": "Playwright",
+      "section": "Testing"
+    },
+    {
+      "id": "puppeteer",
+      "title": "Puppeteer",
+      "section": "Testing"
+    },
+    {
+      "id": "cypress",
+      "title": "Cypress",
+      "section": "Testing"
+    },
+    {
+      "id": "recnroll",
+      "title": "RecNRoll",
+      "section": "Testing"
+    },
+    {
+      "id": "light-bdd",
+      "title": "Light BDD",
+      "section": "Testing"
+    },
+    {
+      "id": "autofixture",
+      "title": "AutoFixture",
+      "section": "Testing"
+    },
+    {
+      "id": "bogus",
+      "title": "Bogus",
+      "section": "Testing"
+    },
+    {
+      "id": "microservices",
+      "title": "Microservices",
+      "section": "Microservices, Distributed Systems & CI/CD"
+    },
+    {
+      "id": "message-brokers",
+      "title": "Message Brokers",
+      "section": "Microservices"
+    },
+    {
+      "id": "rabbitmq",
+      "title": "RabbitMQ",
+      "section": "Microservices"
+    },
+    {
+      "id": "kafka",
+      "title": "Kafka",
+      "section": "Microservices"
+    },
+    {
+      "id": "activemq",
+      "title": "ActiveMQ",
+      "section": "Microservices"
+    },
+    {
+      "id": "netmq",
+      "title": "NetMQ",
+      "section": "Microservices"
+    },
+    {
+      "id": "message-bus",
+      "title": "Message Bus",
+      "section": "Microservices"
+    },
+    {
+      "id": "mass-transit",
+      "title": "Mass Transit",
+      "section": "Microservices"
+    },
+    {
+      "id": "nservicebus",
+      "title": "NServiceBus",
+      "section": "Microservices"
+    },
+    {
+      "id": "azure-service-bus",
+      "title": "Azure Service Bus",
+      "section": "Microservices"
+    },
+    {
+      "id": "easynetq",
+      "title": "EasyNetQ",
+      "section": "Microservices"
+    },
+    {
+      "id": "api-gateway",
+      "title": "API Gateway",
+      "section": "Microservices"
+    },
+    {
+      "id": "ocelot",
+      "title": "Ocelot",
+      "section": "Microservices"
+    },
+    {
+      "id": "yarp",
+      "title": "YARP",
+      "section": "Microservices"
+    },
+    {
+      "id": "containerization",
+      "title": "Containerization",
+      "section": "Microservices"
+    },
+    {
+      "id": "docker",
+      "title": "Docker",
+      "section": "Microservices"
+    },
+    {
+      "id": "kubernetes",
+      "title": "Kubernetes",
+      "section": "Microservices"
+    },
+    {
+      "id": "distributed-systems-actors",
+      "title": "Distributed Systems & Actors",
+      "section": "Microservices"
+    },
+    {
+      "id": "orleans",
+      "title": "Orleans",
+      "section": "Microservices"
+    },
+    {
+      "id": "steeltoe",
+      "title": "SteelToe",
+      "section": "Microservices"
+    },
+    {
+      "id": "dapr",
+      "title": "Dapr",
+      "section": "Microservices"
+    },
+    {
+      "id": "ci-cd",
+      "title": "CI / CD",
+      "section": "Microservices, Distributed Systems & CI/CD"
+    },
+    {
+      "id": "ci-cd-pipelines",
+      "title": "CI / CD Pipelines",
+      "section": "CI / CD"
+    },
+    {
+      "id": "github-actions",
+      "title": "GitHub Actions",
+      "section": "CI / CD"
+    },
+    {
+      "id": "azure-pipelines",
+      "title": "Azure Pipelines",
+      "section": "CI / CD"
+    },
+    {
+      "id": "gitlab-ci-cd",
+      "title": "GitLab CI/CD",
+      "section": "CI / CD"
+    },
+    {
+      "id": "circle-ci",
+      "title": "Circle CI",
+      "section": "CI / CD"
+    },
+    {
+      "id": "design-architecture",
+      "title": "Design & Architecture",
+      "section": "CI / CD"
+    },
+    {
+      "id": "software-design-and-architecture",
+      "title": "Software Design and Architecture",
+      "section": "CI / CD"
+    },
+    {
+      "id": "template-engines-frameworks",
+      "title": "Template Engines & Frameworks",
+      "section": "Client-Side .NET & Ecosystem"
+    },
+    {
+      "id": "template-engines",
+      "title": "Template Engines",
+      "section": "Template Engines & Frameworks"
+    },
+    {
+      "id": "razor",
+      "title": "Razor",
+      "section": "Template Engines & Frameworks"
+    },
+    {
+      "id": "scriban",
+      "title": "Scriban",
+      "section": "Template Engines & Frameworks"
+    },
+    {
+      "id": "fluid",
+      "title": "Fluid",
+      "section": "Template Engines & Frameworks"
+    },
+    {
+      "id": "frameworks",
+      "title": "Frameworks",
+      "section": "Template Engines & Frameworks"
+    },
+    {
+      "id": "blazor",
+      "title": "Blazor",
+      "section": "Template Engines & Frameworks"
+    },
+    {
+      "id": "net-maui",
+      "title": ".NET MAUI",
+      "section": "Template Engines & Frameworks"
+    },
+    {
+      "id": "good-to-know-libraries",
+      "title": "Good-to-Know Libraries",
+      "section": "Client-Side .NET & Ecosystem"
+    },
+    {
+      "id": "essential-libraries",
+      "title": "Essential Libraries",
+      "section": "Good-to-Know Libraries"
+    },
+    {
+      "id": "scalar",
+      "title": "Scalar",
+      "section": "Good-to-Know Libraries"
+    },
+    {
+      "id": "mediatr",
+      "title": "MediatR",
+      "section": "Good-to-Know Libraries"
+    },
+    {
+      "id": "fluentvalidation",
+      "title": "FluentValidation",
+      "section": "Good-to-Know Libraries"
+    },
+    {
+      "id": "polly",
+      "title": "Polly",
+      "section": "Good-to-Know Libraries"
+    },
+    {
+      "id": "marten",
+      "title": "Marten",
+      "section": "Good-to-Know Libraries"
+    },
+    {
+      "id": "nuke",
+      "title": "Nuke",
+      "section": "Good-to-Know Libraries"
+    },
+    {
+      "id": "benchmark-net",
+      "title": "Benchmark.NET",
+      "section": "Good-to-Know Libraries"
+    },
+    {
+      "id": "distributed-lock",
+      "title": "Distributed Lock",
+      "section": "Good-to-Know Libraries"
+    }
+  ]
+}

@@ -1,0 +1,767 @@
+{
+  "point-in-time-recovery-workflows": {
+    "description": "Point-in-time recovery (PITR) restores a historical base RDB snapshot and replays archived incremental AOF segments—or truncates an AOF right before an accidental FLUSHALL—into a clean instance before cutting traffic over.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Configuration — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/config/"
+      }
+    ]
+  },
+  "publish-subscribe-pattern": {
+    "description": "Redis Pub/Sub decouples message producers from consumers via named channels, pushing real-time notifications immediately to all connected subscribers without storing messages in the keyspace.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Pub/Sub — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/pubsub/"
+      }
+    ]
+  },
+  "pub-sub-messaging": {
+    "description": "In Pub/Sub mode, subscribed connections switch to server-push semantics and receive matching messages with microsecond fan-out latency across any database index, making it a lightweight signal bus for ephemeral events.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Pub/Sub — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/pubsub/"
+      }
+    ]
+  },
+  "publish-subscribe-commands": {
+    "description": "SUBSCRIBE registers a client on one or more exact channel names and PUBLISH broadcasts a payload to every active subscriber, returning the count of clients that received the message. Use UNSUBSCRIBE to exit subscription mode cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Pub/Sub — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/pubsub/"
+      }
+    ]
+  },
+  "pattern-matching-psubscribe-punsubscribe": {
+    "description": "PSUBSCRIBE subscribes to glob-style channel patterns such as orders.* or alerts:?:critical, delivering pmessage frames containing the matched pattern, channel name, and payload. Note that pattern matching checks every published message against active patterns, so avoid excessive wildcards.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PSUBSCRIBE Command — Redis Docs",
+        "url": "https://redis.io/docs/latest/commands/psubscribe/"
+      }
+    ]
+  },
+  "sharded-pub-sub-spublish-ssubscribe-redis-7": {
+    "description": "Classic Pub/Sub broadcasts every published message to every node in a Redis Cluster, creating O(N) inter-node chatter. Redis 7 Sharded Pub/Sub (SPUBLISH / SSUBSCRIBE) hashes channels to a single hash slot so messages route only to the owning shard and its replicas.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Pub/Sub — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/pubsub/"
+      }
+    ]
+  },
+  "pub-sub-characteristics": {
+    "description": "Redis Pub/Sub prioritizes ultra-low latency and simplicity over durability: it provides fire-and-forget delivery with no disk persistence, no replay history, and no consumer acknowledgments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Pub/Sub — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/pubsub/"
+      }
+    ]
+  },
+  "at-most-once-delivery-limitations": {
+    "description": "Pub/Sub enforces strictly at-most-once delivery: if a subscriber disconnects briefly, crashes mid-handler, or subscribes after PUBLISH runs, those messages are permanently dropped. Switch to Redis Streams whenever missed events are unacceptable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Pub/Sub — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/pubsub/"
+      }
+    ]
+  },
+  "no-message-retention-or-backpressure-buffer": {
+    "description": "Because Redis Pub/Sub holds no persistent queue, slow subscribers accumulate unread frames in their client-output-buffer-limit pubsub buffer until Redis forcibly disconnects them to protect server RAM. Monitor client output buffers whenever fan-out rates spike.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PSUBSCRIBE Command — Redis Docs",
+        "url": "https://redis.io/docs/latest/commands/psubscribe/"
+      }
+    ]
+  },
+  "use-cases-real-time-chat-websocket-broadcasts": {
+    "description": "Pub/Sub shines for ephemeral fan-out across stateless WebSocket gateways—live chat rooms, collaborative presence cursors, cache-invalidation broadcasts, and real-time ticker updates—where stale missed frames no longer matter once a client reconnects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Patterns and Use Cases",
+        "url": "https://redis.io/docs/latest/develop/use/patterns/"
+      }
+    ]
+  },
+  "consumer-groups-with-streams": {
+    "description": "Redis Streams Consumer Groups allow a pool of competing workers to divide a single event stream so each message is delivered to one consumer, tracked until explicitly acknowledged, and reassigned on worker failure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Streams — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/streams/"
+      }
+    ]
+  },
+  "consumer-group-mechanics": {
+    "description": "Each consumer group tracks a last-delivered ID cursor, named consumer members, and per-consumer Pending Entries Lists (PEL). Multiple independent groups can read the same stream at different offsets for parallel downstream services.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Streams — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/data-types/streams/"
+      }
+    ]
+  },
+  "xgroup-create-consumer-group-setup": {
+    "description": "XGROUP CREATE mystream mygroup $ MKSTREAM initializes a consumer group starting from new messages ($), from the beginning (0), or from a specific ID, automatically creating an empty stream when MKSTREAM is passed.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Develop with Redis — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/"
+      }
+    ]
+  },
+  "xreadgroup-distributed-worker-load-balancing": {
+    "description": "Workers call XREADGROUP GROUP mygroup worker-1 COUNT 10 BLOCK 5000 STREAMS mystream > to claim never-delivered messages (>), distributing load across horizontal replicas. Passing 0 instead of > replays that worker's own unacknowledged pending messages after a restart.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Develop with Redis — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/"
+      }
+    ]
+  },
+  "xack-explicit-message-acknowledgment": {
+    "description": "After finishing processing, a consumer calls XACK mystream mygroup <id> to remove the entry from the Pending Entries List. Failing to XACK leaves entries stuck in the PEL indefinitely, leaking memory and triggering redelivery.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Develop with Redis — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/"
+      }
+    ]
+  },
+  "fault-tolerance-guaranteed-delivery": {
+    "description": "Streams achieve fault-tolerant delivery by persisting entries in the log, tracking unacknowledged work in the PEL, and enabling healthy workers to reclaim idle messages from dead peers before committing XACK.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Patterns and Use Cases",
+        "url": "https://redis.io/docs/latest/develop/use/patterns/"
+      }
+    ]
+  },
+  "pending-entries-list-pel-xpending-inspection": {
+    "description": "The Pending Entries List holds every message delivered to a consumer group that has not yet been acknowledged. XPENDING inspects summary counts, per-consumer backlogs, idle durations, and delivery retry counts to diagnose stalled workers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Develop with Redis — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/"
+      }
+    ]
+  },
+  "message-recovery-xclaim-xautoclaim": {
+    "description": "When a worker crashes mid-job, another worker transfers ownership of messages idle beyond a threshold using XCLAIM (for explicit IDs) or XAUTOCLAIM (which scans and claims idle entries in a single cursor-based call) and increments each message's delivery counter.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Develop with Redis — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/"
+      }
+    ]
+  },
+  "dead-letter-queue-patterns-with-streams": {
+    "description": "Because poison messages can repeatedly crash workers, consumers inspect the XPENDING delivery count and, once retries exceed a limit, XADD the payload and error metadata into a separate dead-letter stream before calling XACK on the original entry.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Patterns and Use Cases",
+        "url": "https://redis.io/docs/latest/develop/use/patterns/"
+      }
+    ]
+  },
+  "at-least-once-delivery-guarantee": {
+    "description": "Streams with consumer groups provide at-least-once delivery: a crash after side effects but before XACK causes another worker to reprocess the same message. Designing idempotent consumers (deduplicating by message or business ID) ensures safe retries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Patterns and Use Cases",
+        "url": "https://redis.io/docs/latest/develop/use/patterns/"
+      }
+    ]
+  },
+  "replication-failover": {
+    "description": "Redis high availability pairs asynchronous primary-replica replication with Redis Sentinel to detect primary outages, elect a new primary via quorum, and reconfigure clients automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Replication — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/replication/"
+      },
+      {
+        "kind": "article",
+        "title": "Redis High Availability: Sentinel, Replication, and Failover",
+        "url": "https://redis.io/tutorials/operate/redis-at-scale/high-availability/"
+      }
+    ]
+  },
+  "replication-architecture": {
+    "description": "A Redis primary streams write commands asynchronously to one or more replicas (and optionally cascading sub-replicas) configured via REPLICAOF, keeping full copies ready for failover and read offloading without blocking primary writes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Replication — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/replication/"
+      }
+    ]
+  },
+  "primary-replica-asynchronous-replication": {
+    "description": "By default, a primary acknowledges client writes immediately and propagates commands asynchronously to replicas for maximum speed. Applications needing stronger durability can issue WAIT numreplicas timeout, though it cannot guarantee zero data loss across arbitrary partitions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Replication — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/replication/"
+      }
+    ]
+  },
+  "partial-resynchronization-psync-repl-backlog": {
+    "description": "When a replica reconnects after a brief network blip, PSYNC sends its replication ID and offset so the primary replays only missed commands from its circular repl-backlog-size buffer instead of triggering an expensive full RDB sync.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Replication — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/replication/"
+      }
+    ]
+  },
+  "full-synchronization-diskless-replication": {
+    "description": "When a new replica joins or falls behind the backlog, the primary forks to stream a full RDB snapshot; enabling repl-diskless-sync yes streams the RDB directly over sockets to replicas without writing to slow local disks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Redis High Availability: Sentinel, Replication, and Failover",
+        "url": "https://redis.io/tutorials/operate/redis-at-scale/high-availability/"
+      }
+    ]
+  },
+  "read-scaling-with-read-only-replicas": {
+    "description": "Replicas default to replica-read-only yes so clients can offload heavy read queries, analytics scans, or Lua read-only functions away from the primary. Because replication is asynchronous, replica reads are eventually consistent and may return slightly stale data.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Redis High Availability: Sentinel, Replication, and Failover",
+        "url": "https://redis.io/tutorials/operate/redis-at-scale/high-availability/"
+      }
+    ]
+  },
+  "high-availability-with-sentinel": {
+    "description": "Redis Sentinel is a distributed fleet of monitor processes (typically 3 or 5 across separate failure domains on port 26379) providing health monitoring, notifications, automatic primary failover, and client service discovery for non-clustered deployments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "High Availability with Redis Sentinel — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/"
+      }
+    ]
+  },
+  "redis-sentinel-health-checks-quorum": {
+    "description": "Each Sentinel pings monitored instances and marks an unresponsive primary subjectively down (+sdown); once a configured quorum of Sentinels agree, it escalates to objectively down (+odown) and requires a strict majority of all Sentinels to authorize failover.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "High Availability with Redis Sentinel — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/"
+      }
+    ]
+  },
+  "automated-master-failover-election": {
+    "description": "After +odown and Raft-like leader election among Sentinels, the winning Sentinel selects the healthiest, most up-to-date replica (by priority, replication offset, and run ID), sends REPLICAOF NO ONE, and repoints remaining replicas to the new primary.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "High Availability with Redis Sentinel — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/"
+      }
+    ]
+  },
+  "configuration-provider-for-client-discovery": {
+    "description": "Sentinel-aware Redis clients query Sentinel's SENTINEL get-master-addr-by-name endpoint on startup and subscribe to +switch-master events so application connection pools automatically follow primary failovers without static IP rewrites.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "High Availability with Redis Sentinel — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/"
+      }
+    ]
+  },
+  "split-brain-prevention-min-replicas-to-write": {
+    "description": "If a network partition isolates an old primary while Sentinel promotes a replica, clients still reaching the old primary could lose writes when it rejoins. Setting min-replicas-to-write 1 and min-replicas-max-lag 10 forces an isolated primary to reject writes instead of diverging.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Redis High Availability: Sentinel, Replication, and Failover",
+        "url": "https://redis.io/tutorials/operate/redis-at-scale/high-availability/"
+      }
+    ]
+  },
+  "redis-cluster-horizontal-sharding": {
+    "description": "Redis Cluster partitions a dataset automatically across multiple primary shards with built-in replica failover, scaling both memory capacity and write throughput horizontally without requiring an external proxy or Sentinel fleet.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scale with Redis Cluster — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/"
+      },
+      {
+        "kind": "article",
+        "title": "Scaling Redis: Clustering, Sharding, and Read Replicas",
+        "url": "https://redis.io/tutorials/operate/redis-at-scale/scalability/"
+      }
+    ]
+  },
+  "cluster-topology-sharding": {
+    "description": "A production Redis Cluster runs at least three odd-numbered primary shards—each paired with one or more replicas—covering all 16,384 hash slots so the cluster remains writable if any single primary fails.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scale with Redis Cluster — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/"
+      }
+    ]
+  },
+  "16-384-hash-slots-architecture": {
+    "description": "Redis Cluster divides keyspace ownership into exactly 16,384 fixed hash slots assigned in contiguous or arbitrary ranges across primary nodes. Choosing 16,384 keeps each node's slot-bitmap gossip heartbeat compact (2 KB) while comfortably supporting clusters up to ~1,000 nodes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Scaling Redis: Clustering, Sharding, and Read Replicas",
+        "url": "https://redis.io/tutorials/operate/redis-at-scale/scalability/"
+      }
+    ]
+  },
+  "crc16-hashing-algorithm-slot-crc16-key-16384": {
+    "description": "Every key deterministically maps to a hash slot via CRC16(key) mod 16384, allowing cluster-aware clients to cache the slot-to-node topology table locally and route commands straight to the owning shard in a single hop.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Scaling Redis: Clustering, Sharding, and Read Replicas",
+        "url": "https://redis.io/tutorials/operate/redis-at-scale/scalability/"
+      }
+    ]
+  },
+  "hash-tags-user100-profile-for-multi-key-ops": {
+    "description": "Multi-key commands (MGET, SINTER, MULTI/EXEC, Lua scripts) fail with CROSSSLOT if keys live on different shards. Wrapping a shared substring in braces—such as {user100}:profile and {user100}:cart—hashes only the tag so related keys colocate on the same slot.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scale with Redis Cluster — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/"
+      }
+    ]
+  },
+  "cluster-operations-scaling": {
+    "description": "Operating Redis Cluster involves adding/removing shards, rebalancing hash slots online with redis-cli --cluster reshard, handling MOVED/ASK client redirects, and monitoring gossip health and failover epochs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scale with Redis Cluster — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/"
+      }
+    ]
+  },
+  "client-redirection-moved-ask-errors": {
+    "description": "When a client queries the wrong shard, Redis replies MOVED <slot> <ip:port> so the client permanently updates its cached slot map. During live slot migration, the source shard replies ASK <slot> <ip:port> for migrated keys so the client sends ASKING once without overwriting its slot table prematurely.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Scaling Redis: Clustering, Sharding, and Read Replicas",
+        "url": "https://redis.io/tutorials/operate/redis-at-scale/scalability/"
+      }
+    ]
+  },
+  "online-resharding-slot-migration": {
+    "description": "Adding or draining a shard migrates hash slots live without cluster downtime by marking slots IMPORTING/MIGRATING and transferring keys incrementally via MIGRATE while clients transparently follow ASK redirects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scale with Redis Cluster — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/"
+      }
+    ]
+  },
+  "gossip-protocol-cluster-node-state-exchange": {
+    "description": "Cluster nodes communicate over a dedicated binary cluster bus (client port + 10000) using a gossip protocol of PING/PONG packets to propagate slot assignments, config epochs, and PFAIL/FAIL node health flags across the mesh.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Scaling Redis: Clustering, Sharding, and Read Replicas",
+        "url": "https://redis.io/tutorials/operate/redis-at-scale/scalability/"
+      }
+    ]
+  },
+  "cluster-replica-failover-and-epoch-consensus": {
+    "description": "When a majority of primary nodes mark a primary FAIL, one of its replicas increments the cluster currentEpoch and requests failover votes from healthy primaries; winning a majority promotes the replica and broadcasts its new slot ownership via gossip.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Scaling Redis: Clustering, Sharding, and Read Replicas",
+        "url": "https://redis.io/tutorials/operate/redis-at-scale/scalability/"
+      }
+    ]
+  },
+  "caching-patterns-stampede-defense": {
+    "description": "Effective Redis caching pairs the right read/write topology (cache-aside, read-through, write-through, or write-behind) with stampede defenses so hot-key expirations never overload primary databases.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Database Caching Strategies Using Redis — AWS",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis/caching-patterns.html"
+      }
+    ]
+  },
+  "caching-patterns": {
+    "description": "Caching patterns define whether the application or cache layer orchestrates database reads and writes, trading read latency, write throughput, implementation complexity, and stale-data tolerance.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Database Caching Strategies Using Redis — AWS",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis/caching-patterns.html"
+      }
+    ]
+  },
+  "cache-aside-lazy-loading": {
+    "description": "In Cache-Aside (lazy loading), the application checks Redis first, fetches from the primary database only on a cache miss, populates Redis with a TTL, and invalidates or updates the key on writes. It caches only actually requested data and degrades gracefully if Redis is unavailable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cache-Aside Pattern — Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+      }
+    ]
+  },
+  "write-through-caching": {
+    "description": "Write-Through updates Redis synchronously alongside every database write so cached entries stay immediately consistent with storage. It eliminates initial read-miss penalties at the expense of higher write latency and caching data that may never be read.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Database Caching Strategies Using Redis — AWS",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis/caching-patterns.html"
+      }
+    ]
+  },
+  "write-behind-write-back-caching": {
+    "description": "Write-Behind (write-back) writes immediately to Redis and flushes batched or coalesced updates asynchronously to the backing database via a worker queue or Stream. It maximizes write throughput for high-churn counters or telemetry, but risks data loss if Redis crashes before flush.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Database Caching Strategies Using Redis — AWS",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis/caching-patterns.html"
+      }
+    ]
+  },
+  "read-through-caching": {
+    "description": "Read-Through delegates cache-miss database loading to a dedicated cache library or data-access layer sitting in front of storage, keeping application code unaware of cache population details while centralizing TTL and serialization policies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Database Caching Strategies Using Redis — AWS",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis/caching-patterns.html"
+      }
+    ]
+  },
+  "cache-stampede-resilience": {
+    "description": "Resilient caching prevents synchronized cache misses, hot-key expirations, and repeated misses for nonexistent IDs from cascading into primary database saturation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cache-Aside Pattern — Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+      }
+    ]
+  },
+  "cache-stampede-thundering-herd-prevention": {
+    "description": "A cache stampede (thundering herd) occurs when a popular key expires and hundreds of concurrent requests miss simultaneously, hammering the database with identical recomputations. Mitigate it with jittered TTLs, single-flight mutexes, or probabilistic early refresh.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Database Caching Strategies Using Redis — AWS",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis/caching-patterns.html"
+      }
+    ]
+  },
+  "distributed-mutex-set-resource-id-token-nx-ex": {
+    "description": "Acquiring a short-lived lock via SET lock:<key> <uuid> NX EX 10 lets a single winner recompute a missed cache entry while peers briefly wait and retry reading Redis, collapsing hundreds of duplicate database queries into one.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Distributed Locks with Redis",
+        "url": "https://redis.io/docs/latest/develop/use/patterns/distributed-locks/"
+      }
+    ]
+  },
+  "probabilistic-early-expiration-xfetch-algorithm": {
+    "description": "Probabilistic Early Expiration (XFetch) triggers a single background recomputation before a hot key actually expires whenever current_time - delta * beta * log(rand()) >= expiry, eliminating stampedes without distributed lock contention.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cache-Aside Pattern — Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+      }
+    ]
+  },
+  "negative-caching-null-object-pattern": {
+    "description": "Negative caching stores a short-TTL sentinel (such as a null marker) in Redis when a database lookup returns no record, shielding storage from cache-penetration attacks or buggy clients polling nonexistent IDs; pair with a Bloom filter for even tighter protection.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cache-Aside Pattern — Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+      }
+    ]
+  },
+  "eviction-policies-memory-tuning": {
+    "description": "Production Redis instances bound memory via maxmemory, pick an eviction policy matching cache versus datastore semantics, inspect per-key footprints, and offload large key deletions to background lazy-freeing threads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Key Eviction — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/reference/eviction/"
+      }
+    ]
+  },
+  "eviction-policies-maxmemory-policy": {
+    "description": "When memory reaches maxmemory, maxmemory-policy decides whether Redis rejects writes (noeviction) or evicts keys using approximated LRU, LFU, random, or shortest-TTL sampling tuned by maxmemory-samples.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Key Eviction — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/reference/eviction/"
+      }
+    ]
+  },
+  "allkeys-lru-least-recently-used-across-all-keys": {
+    "description": "allkeys-lru evicts approximated least-recently-used keys across the entire keyspace regardless of whether a TTL is set. It is the standard default for dedicated pure-cache instances following power-law access distributions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Key Eviction — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/reference/eviction/"
+      }
+    ]
+  },
+  "volatile-lru-lru-with-expire-set": {
+    "description": "volatile-lru restricts approximated LRU eviction solely to keys that have an explicit expiration set, preserving persistent keys without TTLs in mixed cache-and-state instances; if no volatile keys remain, writes fail with OOM.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Key Eviction — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/reference/eviction/"
+      }
+    ]
+  },
+  "allkeys-lfu-least-frequently-used": {
+    "description": "allkeys-lfu tracks a logarithmic Morris access-frequency counter with time decay (lfu-log-factor and lfu-decay-time) so one-off scan bursts never evict genuinely hot keys—often outperforming LRU on skewed workloads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Key Eviction — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/reference/eviction/"
+      }
+    ]
+  },
+  "volatile-ttl-shortest-ttl-first": {
+    "description": "volatile-ttl evicts expiring keys with the shortest remaining time-to-live first from the sampled candidate pool, letting applications influence eviction priority directly through TTL values.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Key Eviction — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/reference/eviction/"
+      }
+    ]
+  },
+  "noeviction-return-error-on-oom": {
+    "description": "noeviction refuses all memory-allocating write commands with an OOM error once maxmemory is reached while still allowing reads and DEL/UNLINK. Use it when Redis acts as a primary datastore, queue, or rate-limit ledger where silent data loss is unacceptable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Memory Optimization — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/"
+      }
+    ]
+  },
+  "memory-optimization": {
+    "description": "Trimming Redis RAM usage relies on compact listpack encodings for small hashes/zsets, concise key naming, avoiding oversized string blobs, setting maxmemory with headroom for fork COW, and enabling lazy freeing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Memory Optimization — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/"
+      }
+    ]
+  },
+  "maxmemory-limit-allocation-overhead": {
+    "description": "Always configure maxmemory below physical RAM (typically 60–75% when persistence or replication is enabled) because Redis's maxmemory limit excludes replication backlogs, client output buffers, and OS copy-on-write pages during BGSAVE.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Configuration — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/config/"
+      }
+    ]
+  },
+  "memory-usage-memory-stats-commands": {
+    "description": "MEMORY USAGE <key> samples and reports the exact byte footprint of a key plus its metadata, while MEMORY STATS and MEMORY DOCTOR summarize allocator fragmentation, overhead ratios, and actionable memory-tuning advice.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Memory Optimization — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/"
+      }
+    ]
+  },
+  "lazy-freeing-lazyfree-lazy-eviction-unlink": {
+    "description": "Deleting or evicting a multi-million-element hash or list synchronously stalls the event loop for tens of milliseconds. Enabling lazyfree-lazy-eviction, lazyfree-lazy-expire, lazyfree-lazy-server-del, and using UNLINK offloads memory reclamation to background bio threads.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Configuration — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/config/"
+      }
+    ]
+  },
+  "active-memory-defragmentation": {
+    "description": "Active memory defragmentation (activedefrag yes) monitors jemalloc fragmentation ratios and incrementally reallocates fragmented keys within bounded CPU budgets (active-defrag-cycle-min/max) to reclaim stranded RSS pages without restarting Redis.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Configuration — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/config/"
+      }
+    ]
+  },
+  "pipelining-transactions-scripting": {
+    "description": "High-throughput Redis applications eliminate network round-trip overhead via pipelining, group multi-step mutations via MULTI/EXEC transactions or optimistic WATCH locks, and execute atomic server-side logic with Lua scripts and Redis Functions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Pipelining — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/using-commands/pipelining/"
+      },
+      {
+        "kind": "docs",
+        "title": "Transactions — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/using-commands/transactions/"
+      }
+    ]
+  },
+  "pipelining-transactions": {
+    "description": "Pipelining batches independent commands over a single socket flush to boost throughput without atomicity, whereas MULTI/EXEC transactions serialize queued commands sequentially so no other client interleaves between them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Pipelining — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/using-commands/pipelining/"
+      }
+    ]
+  },
+  "pipelining-batch-commands-reduce-network-rtt": {
+    "description": "Pipelining writes a batch of commands to the TCP socket without waiting for each individual reply, amortizing network RTT and kernel read/write syscalls across hundreds of operations for 5–10x throughput gains. Keep batches reasonably sized (e.g., 100–1,000 commands) to bound server reply memory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Pipelining — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/using-commands/pipelining/"
+      }
+    ]
+  },
+  "transactions-multi-exec-discard": {
+    "description": "MULTI queues subsequent commands until EXEC executes them atomically without interruption or DISCARD aborts the queue. Crucially, Redis transactions do not roll back on runtime errors (such as type mismatches)—only syntax errors at queue time abort the entire block.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Transactions — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/using-commands/transactions/"
+      }
+    ]
+  },
+  "optimistic-locking-with-watch": {
+    "description": "WATCH monitors one or more keys before MULTI; if any other client modifies a watched key before EXEC runs, Redis aborts the transaction and returns nil so the application can retry its check-and-set loop without holding server locks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Transactions — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/using-commands/transactions/"
+      }
+    ]
+  },
+  "scripting-benchmarking": {
+    "description": "Server-side Lua scripting and Redis Functions embed conditional atomic workflows inside Redis, while SLOWLOG and redis-benchmark verify latency budgets and throughput capacity before production launches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scripting with Lua — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/programmability/eval-intro/"
+      }
+    ]
+  },
+  "lua-scripting-eval-evalsha-atomic-execution": {
+    "description": "EVAL and cached-SHA EVALSHA execute Lua scripts atomically on the server with explicit KEYS[] and ARGV[] inputs (required for Redis Cluster routing), enabling atomic rate limiters and conditional updates in one round trip. Keep scripts fast because they block the main thread while running.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scripting with Lua — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/programmability/eval-intro/"
+      },
+      {
+        "kind": "docs",
+        "title": "Lua Reference Manual",
+        "url": "https://www.lua.org/manual/"
+      }
+    ]
+  },
+  "redis-functions-redis-7-isolated-modules": {
+    "description": "Introduced in Redis 7, Redis Functions package reusable named Lua libraries loaded once via FUNCTION LOAD, persisted in RDB/AOF, replicated automatically to replicas, and invoked by name via FCALL or read-only FCALL_RO without managing client-side SHA1 digests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Functions — Redis Docs",
+        "url": "https://redis.io/docs/latest/develop/programmability/functions-intro/"
+      },
+      {
+        "kind": "article",
+        "title": "Redis Functions Tutorial: Server-Side Scripts in Redis 7.0+",
+        "url": "https://redis.io/tutorials/create/redis-functions/"
+      }
+    ]
+  },
+  "slow-log-slowlog-get-execution-time-profiling": {
+    "description": "The Redis Slow Log records commands whose pure server execution time (excluding network I/O) exceeds slowlog-log-slower-than microseconds in an in-memory ring buffer. Running SLOWLOG GET N pinpoints O(N) hotspots, huge Lua scripts, and big-key operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SLOWLOG Command — Redis Docs",
+        "url": "https://redis.io/docs/latest/commands/slowlog/"
+      }
+    ]
+  },
+  "redis-benchmark-throughput-testing": {
+    "description": "redis-benchmark simulates concurrent clients (-c), total requests (-n), pipelining (-P), payload sizes (-d), and keyspaces (-r) to measure ops/sec and latency percentiles. Always run it from a separate host over the real network and enable TLS/persistence to mirror production conditions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Benchmark — Redis Docs",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/benchmarks/"
+      }
+    ]
+  }
+}

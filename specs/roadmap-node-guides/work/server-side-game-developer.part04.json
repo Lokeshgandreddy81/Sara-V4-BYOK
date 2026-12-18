@@ -1,0 +1,322 @@
+{
+  "client-side-prediction-reconciliation": {
+    "description": "Prediction runs the local player's input immediately, and reconciliation corrects the result when the authoritative snapshot arrives. Together they hide a full round trip of latency while keeping the server in charge, at the cost of extra CPU and careful state management.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Client-Side Prediction",
+        "url": "https://gafferongames.com/post/client_side_prediction/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Prediction",
+        "url": "https://developer.valvesoftware.com/wiki/Prediction"
+      }
+    ]
+  },
+  "client-side-prediction": {
+    "description": "The client applies its own input to a local copy of the simulation before the server confirms it, so movement feels instant even at 80 ms RTT. Correctness requires replaying unacknowledged inputs against the server's snapshot instead of trusting the local result.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Client-Side Prediction",
+        "url": "https://gafferongames.com/post/client_side_prediction/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Prediction",
+        "url": "https://developer.valvesoftware.com/wiki/Prediction"
+      }
+    ]
+  },
+  "instant-local-input-execution-zero-perceived-delay": {
+    "description": "Because the local client steps the simulation on the same frame the key is pressed, perceived input latency drops to render time rather than network time. The trade-off appears when the server disagrees and the client must visibly correct the player's position.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Prediction",
+        "url": "https://developer.valvesoftware.com/wiki/Prediction"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Client-Side Prediction",
+        "url": "https://gafferongames.com/post/client_side_prediction/"
+      }
+    ]
+  },
+  "sequential-input-history-buffer": {
+    "description": "Each input is stamped with an incrementing sequence number and stored with the tick it was applied on. The server echoes the last processed sequence in every snapshot, letting the client drop acknowledged entries and replay only the remainder.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Prediction",
+        "url": "https://developer.valvesoftware.com/wiki/Prediction"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Client-Side Prediction",
+        "url": "https://gafferongames.com/post/client_side_prediction/"
+      }
+    ]
+  },
+  "client-simulation-prediction-loop": {
+    "description": "The prediction loop samples input, assigns a sequence, applies it to the local state, and stores the result before rendering. Keeping that loop identical to the server's tick order is what makes replay produce the same outcome.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Client-Side Prediction",
+        "url": "https://gafferongames.com/post/client_side_prediction/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Prediction",
+        "url": "https://developer.valvesoftware.com/wiki/Prediction"
+      }
+    ]
+  },
+  "server-reconciliation": {
+    "description": "When a snapshot arrives, the client replaces its state with the server's authoritative values for that tick and re-applies any inputs the server has not yet acknowledged. Small errors are smoothed over a few frames; large ones snap the player back.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Client-Side Prediction",
+        "url": "https://gafferongames.com/post/client_side_prediction/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Source Multiplayer Networking",
+        "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+      }
+    ]
+  },
+  "server-authoritative-state-snapshot-verification": {
+    "description": "The client compares the snapshot's state for its own entity against the prediction it stored for the same sequence number. Persistent mismatches usually mean differing movement code, tick rates, or collision data between client and server.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Snapshot Interpolation",
+        "url": "https://gafferongames.com/post/snapshot_interpolation/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Source Multiplayer Networking",
+        "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+      }
+    ]
+  },
+  "state-divergence-detection-snap-back": {
+    "description": "Divergence beyond a threshold, such as a position error of several metres, triggers an immediate snap to the server state rather than gradual blending. Snapping avoids leaving the player inside geometry or out of bounds after a correction.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Prediction",
+        "url": "https://developer.valvesoftware.com/wiki/Prediction"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Client-Side Prediction",
+        "url": "https://gafferongames.com/post/client_side_prediction/"
+      }
+    ]
+  },
+  "replaying-unacknowledged-inputs-from-buffer": {
+    "description": "After applying a correction, the client re-runs every stored input newer than the acknowledged sequence, one fixed step each. Replay must be side-effect free, so effects such as sounds and particles fire once rather than on every re-simulation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Client-Side Prediction",
+        "url": "https://gafferongames.com/post/client_side_prediction/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Prediction",
+        "url": "https://developer.valvesoftware.com/wiki/Prediction"
+      }
+    ]
+  },
+  "smooth-error-correction-blending": {
+    "description": "Instead of teleporting after a correction, the client offsets the rendered model and decays that offset over a few frames. The visual error shrinks while the simulation state stays authoritative, which keeps corrections from looking like stutter.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Client-Side Prediction",
+        "url": "https://gafferongames.com/post/client_side_prediction/"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Snapshot Interpolation",
+        "url": "https://gafferongames.com/post/snapshot_interpolation/"
+      }
+    ]
+  },
+  "interpolation-lag-compensation": {
+    "description": "Interpolation renders remote entities slightly in the past so two received snapshots can be blended, while lag compensation rewinds the server for hit detection. Both trade present accuracy for smoothness and fairness.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Snapshot Interpolation",
+        "url": "https://gafferongames.com/post/snapshot_interpolation/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Lag Compensation",
+        "url": "https://developer.valvesoftware.com/wiki/Lag_compensation"
+      }
+    ]
+  },
+  "entity-interpolation-extrapolation": {
+    "description": "Interpolation blends between known snapshots for smooth motion at the cost of a small delay, while extrapolation projects motion past the newest snapshot when packets are late. Too much extrapolation produces rubber-banding when real data finally arrives.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Snapshot Interpolation",
+        "url": "https://gafferongames.com/post/snapshot_interpolation/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Interpolation",
+        "url": "https://developer.valvesoftware.com/wiki/Interpolation"
+      }
+    ]
+  },
+  "entity-snapshot-buffer-render-remote-players": {
+    "description": "The client keeps a short ring buffer of snapshots ordered by server tick and renders remote players at a time offset behind the newest one. Jitter buffers absorb out-of-order arrivals, and render time advances steadily instead of jumping per packet.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Snapshot Interpolation",
+        "url": "https://gafferongames.com/post/snapshot_interpolation/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Interpolation",
+        "url": "https://developer.valvesoftware.com/wiki/Interpolation"
+      }
+    ]
+  },
+  "interpolation-delay-e-g-100ms-interpolation-window": {
+    "description": "A buffer of roughly 100 ms lets the client render between two snapshots even when one is delayed or lost. Shorter delays feel more responsive but risk running past the newest snapshot; longer delays hide jitter at the cost of seeing opponents late.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Snapshot Interpolation",
+        "url": "https://gafferongames.com/post/snapshot_interpolation/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Interpolation",
+        "url": "https://developer.valvesoftware.com/wiki/Interpolation"
+      }
+    ]
+  },
+  "hermite-splines-linear-lerp": {
+    "description": "Linear interpolation between positions is cheap but shows a direction change at every snapshot, so games often use cubic Hermite splines with velocity or tangent data. Hermite curves need per-entity velocity in the snapshot and cost more math per frame.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cubic Hermite spline",
+        "url": "https://en.wikipedia.org/wiki/Cubic_Hermite_spline"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Snapshot Interpolation",
+        "url": "https://gafferongames.com/post/snapshot_interpolation/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Linear interpolation",
+        "url": "https://en.wikipedia.org/wiki/Linear_interpolation"
+      }
+    ]
+  },
+  "dead-reckoning-extrapolation-on-packet-drop": {
+    "description": "Dead reckoning extrapolates an entity's position from its last known velocity when updates stop arriving, keeping motion plausible through short packet loss. When the next update arrives the difference is blended out, otherwise entities visibly snap.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Dead reckoning",
+        "url": "https://en.wikipedia.org/wiki/Dead_reckoning"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Snapshot Interpolation",
+        "url": "https://gafferongames.com/post/snapshot_interpolation/"
+      }
+    ]
+  },
+  "lag-compensation-hit-registration": {
+    "description": "For hit registration the server rewinds other players' positions to where the shooter saw them at the shot's timestamp, then tests the ray against those historical hitboxes. Without this, players would have to lead targets by their own ping.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Lag Compensation",
+        "url": "https://developer.valvesoftware.com/wiki/Lag_compensation"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Peeker's advantage",
+        "url": "https://en.wikipedia.org/wiki/Peeker%27s_advantage"
+      }
+    ]
+  },
+  "server-side-hitbox-rewind-time-travel": {
+    "description": "The server stores a short history of each player's position and hitbox state per tick, then restores the state from the shot's reported tick before tracing. Memory and CPU scale with history length multiplied by player count, so retention is deliberately bounded.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Lag Compensation",
+        "url": "https://developer.valvesoftware.com/wiki/Lag_compensation"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — What Every Programmer Needs to Know About Game Networking",
+        "url": "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/"
+      }
+    ]
+  },
+  "verifying-raycast-at-client-s-historical-timestamp": {
+    "description": "The shot packet carries the client's interpolation time, and the server reconstructs the world at that moment before casting the ray. The server must validate that the timestamp falls inside the rewind window and matches a plausible latency for that connection.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Lag Compensation",
+        "url": "https://developer.valvesoftware.com/wiki/Lag_compensation"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Ray casting",
+        "url": "https://en.wikipedia.org/wiki/Ray_casting"
+      }
+    ]
+  },
+  "maximum-lag-rewind-clamping-e-g-250ms-limit": {
+    "description": "Rewinding is capped, often near 200 to 250 ms, so a client cannot claim an ancient timestamp and shoot at stale positions. Requests beyond the cap are clamped or rejected, which stops high-ping players from gaining an unbounded advantage.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Lag Compensation",
+        "url": "https://developer.valvesoftware.com/wiki/Lag_compensation"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Source Multiplayer Networking",
+        "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+      }
+    ]
+  },
+  "favoring-the-shooter-vs-defender-tradeoffs": {
+    "description": "Favouring the shooter means the victim is hit after already moving behind cover, while favouring the defender means shots that looked accurate on the shooter's screen miss. Titles pick a bias, and clamping or partial rewinds soften the unfairness for one side.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Lag Compensation",
+        "url": "https://developer.valvesoftware.com/wiki/Lag_compensation"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Peeker's advantage",
+        "url": "https://en.wikipedia.org/wiki/Peeker%27s_advantage"
+      }
+    ]
+  }
+}

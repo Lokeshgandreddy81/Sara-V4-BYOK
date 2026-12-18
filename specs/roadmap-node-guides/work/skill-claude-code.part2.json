@@ -1,0 +1,692 @@
+{
+  "permission-modes": {
+    "description": "Permission modes set the baseline autonomy level for a session: manual mode asks before edits and shell commands, acceptEdits auto-approves file writes, plan mode restricts Claude to read-only analysis, auto mode uses a classifier to vet actions, and bypassPermissions skips prompts inside isolated containers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Choose a permission mode - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/permission-modes"
+      }
+    ]
+  },
+  "plan-mode": {
+    "description": "Plan mode constrains Claude Code to read-only exploration so it can trace call graphs, check existing conventions, and propose a reviewable change plan before touching any file. Starting multi-file features in plan mode catches flawed assumptions early and cuts wasted token churn.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Choose a permission mode - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/permission-modes"
+      }
+    ]
+  },
+  "manage-sessions": {
+    "description": "Each Claude Code conversation is stored as a local JSONL transcript tied to its working directory, supporting naming, resuming, forking, and switching across worktrees. Organizing sessions by feature branch keeps histories focused and makes picking up interrupted work effortless.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How Claude Code works - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/how-claude-code-works"
+      }
+    ]
+  },
+  "usage-best-practices": {
+    "description": "High-leverage Claude Code habits include providing verifiable acceptance criteria (failing tests or type checks), keeping prompts specific to target files, clearing context between unrelated tasks, and codifying recurring corrections into CLAUDE.md or skills instead of repeating them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Best practices - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      },
+      {
+        "kind": "article",
+        "title": "Claude Code: Best practices for agentic coding",
+        "url": "https://www.anthropic.com/engineering/claude-code-best-practices"
+      }
+    ]
+  },
+  "context-memory": {
+    "description": "Because every new session starts with an empty context window, Claude Code relies on CLAUDE.md files, scoped .claude/rules/ files, and auto memory to carry conventions and learnings across sessions. Balancing concise persistent memory against on-demand skills keeps startup context lean.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How Claude remembers your project - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/memory"
+      }
+    ]
+  },
+  "compact": {
+    "description": "Running /compact summarizes earlier conversation turns into a dense checkpoint while preserving key decisions and modified file state, reclaiming context window headroom. You can pass custom focus instructions—such as /compact keep the API schema decisions—so critical details survive compression.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Best practices - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      }
+    ]
+  },
+  "init": {
+    "description": "Running /init scans your repository's package manifests, directory layout, and test scripts to generate or refine a project CLAUDE.md file. Reviewing and trimming the generated file ensures Claude receives only non-obvious conventions, exact test commands, and architectural gotchas.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How Claude remembers your project - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/memory"
+      }
+    ]
+  },
+  "memory": {
+    "description": "Running /memory lets you inspect and edit loaded CLAUDE.md files and auto-memory notes stored in MEMORY.md across user and project scopes. Auditing memory periodically removes stale preferences or outdated commands that could otherwise mislead future sessions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How Claude remembers your project - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/memory"
+      },
+      {
+        "kind": "official",
+        "title": "Memory tool - Claude Platform Docs",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool"
+      }
+    ]
+  },
+  "history-navigation": {
+    "description": "Navigating prompt history with Up/Down arrows, Ctrl+R reverse search, and the /resume session picker lets you reuse proven prompts and revisit past branches of work quickly. Understanding per-directory history scoping helps you locate earlier debugging commands without re-deriving them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Interactive mode - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/interactive-mode"
+      }
+    ]
+  },
+  "resume": {
+    "description": "The /resume command (and claude -r flag) lists saved sessions from the current worktree or wider projects so you can restore full conversation state and continue where you left off. Naming sessions descriptively makes multi-branch resumption fast when juggling several tasks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Common workflows - Claude Code Docs",
+        "url": "https://docs.claude.com/en/docs/claude-code/common-workflows"
+      }
+    ]
+  },
+  "configuration": {
+    "description": "Claude Code loads layered JSON settings across managed enterprise policies, command-line flags, project-local overrides, committed project settings, and user defaults in ~/.claude/settings.json. Knowing this precedence stack explains why higher-priority or strict security keys override lower layers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Settings files and precedence - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/settings"
+      }
+    ]
+  },
+  "config": {
+    "description": "Running /config opens an interactive terminal menu to adjust personal preferences like theme, editor mode, verbose output, and notification behavior, or sets a key directly via /config key=value. Changes persist automatically to the appropriate settings file without manual JSON editing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Settings files and precedence - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/settings"
+      }
+    ]
+  },
+  "permissions": {
+    "description": "Permission rules use allow, ask, and deny matchers—such as Bash(git log *) or Read(.env)—to pre-approve safe commands and hard-block sensitive operations across every permission mode. Managing rules through /permissions or settings.json enforces deterministic boundaries that prompt text cannot override.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Configure permissions - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/permissions"
+      }
+    ]
+  },
+  "model": {
+    "description": "Running /model switches the active Claude model mid-session or opens a picker where Enter saves a new default and s applies the choice for the current session only. You can also pin models via --model, ANTHROPIC_MODEL, or the model key in settings.json.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Model configuration - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/model-config"
+      }
+    ]
+  },
+  "agents": {
+    "description": "The /agents interface and claude agents view let you create, inspect, and manage custom subagent definitions and active background sessions. Each agent entry specifies its system prompt, allowed tools, and model override so delegation stays predictable across team members.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Run agents in parallel - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/agents"
+      }
+    ]
+  },
+  "project-guidelines": {
+    "description": "Committed project guidelines in CLAUDE.md and .claude/rules/ align every contributor's Claude Code sessions with shared build commands, code style, testing expectations, and forbidden patterns. Treating these files like reviewed source code keeps AI-assisted contributions consistent across the team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How Claude remembers your project - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/memory"
+      }
+    ]
+  },
+  "how-to-structure": {
+    "description": "Well-structured CLAUDE.md files stay concise, lead with exact build/test/lint commands, highlight non-obvious architectural invariants, and import specialized checklists with @path references or path-scoped .claude/rules/ files. Bloated files dilute model attention and waste input tokens on every session.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Memory - Claude Code Docs",
+        "url": "https://docs.claude.com/en/docs/claude-code/memory"
+      }
+    ]
+  },
+  "locations": {
+    "description": "Claude Code resolves memory files hierarchically from global user defaults (~/.claude/CLAUDE.md), repository root CLAUDE.md or AGENTS.md, local untracked overrides (CLAUDE.local.md), and nested subdirectory files loaded when working inside those paths. Knowing each location prevents personal preferences from leaking into shared commits.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Memory - Claude Code Docs",
+        "url": "https://docs.claude.com/en/docs/claude-code/memory"
+      }
+    ]
+  },
+  "sessionstart": {
+    "description": "The SessionStart hook event fires whenever a Claude Code session launches or resumes, letting scripts inject dynamic environment details, check git branch hygiene, or verify required local services. Returning structured output from SessionStart seeds the session with fresh operational context automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hooks reference - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/hooks"
+      }
+    ]
+  },
+  "sessionend": {
+    "description": "The SessionEnd hook event runs when a Claude Code session terminates, enabling automated cleanup of temporary artifacts, telemetry logging, or summary exports. Keeping SessionEnd handlers fast and idempotent ensures terminal exits stay responsive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hooks reference - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/hooks"
+      }
+    ]
+  },
+  "pretooluse": {
+    "description": "The PreToolUse hook intercepts tool invocations before execution, inspecting the JSON payload of tool name and arguments so a script can allow, modify, or block risky commands. It is the primary mechanism for enforcing hard policies—such as blocking force pushes or edits to protected files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hooks reference - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/hooks"
+      }
+    ]
+  },
+  "posttooluse": {
+    "description": "The PostToolUse hook fires immediately after a tool call succeeds, making it ideal for auto-formatting modified files with Prettier or Ruff, running targeted type checks, or logging audit trails. Feeding concise linter errors back from PostToolUse lets Claude self-correct on the next turn.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hooks reference - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/hooks"
+      }
+    ]
+  },
+  "userpromptsubmit": {
+    "description": "The UserPromptSubmit hook runs after you submit a prompt and before Claude processes it, allowing validation scripts to inject contextual metadata, redact accidental secrets, or reject malformed requests. It executes on every user turn and can append instructions cleanly to the model input.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hooks reference - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/hooks"
+      }
+    ]
+  },
+  "stop": {
+    "description": "The Stop hook triggers when Claude finishes a response turn, enabling automated verification gates—such as checking whether unit tests pass or todos remain—before yielding control back to the user. A Stop handler can instruct Claude to continue working if required checks are still failing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hooks reference - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/hooks"
+      }
+    ]
+  },
+  "custom-skills": {
+    "description": "Custom skills store domain workflows—like PR reviews, release checklists, or migration playbooks—under .claude/skills/ or ~/.claude/skills/ so you and your team can invoke them on demand. Because skills load lazily, you can maintain dozens of specialized playbooks without bloating everyday sessions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Skills - Claude Code Docs",
+        "url": "https://docs.claude.com/en/docs/claude-code/skills"
+      }
+    ]
+  },
+  "creating-skills": {
+    "description": "Creating a skill involves adding a directory containing a SKILL.md file with YAML frontmatter (name and clear trigger description) followed by step-by-step Markdown instructions and optional helper scripts or templates. Testing the skill on real prompts verifies both discovery accuracy and execution reliability.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Skills - Claude Code Docs",
+        "url": "https://docs.claude.com/en/docs/claude-code/skills"
+      }
+    ]
+  },
+  "skill-best-practices": {
+    "description": "Effective skills write specific trigger descriptions so Claude loads them only when appropriate, keep SKILL.md focused by offloading bulky reference data to bundled files, and include explicit verification steps. Avoid duplicating global CLAUDE.md rules inside skills so maintenance stays in one place.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Agent Skills Overview - Claude Docs",
+        "url": "https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview"
+      }
+    ]
+  },
+  "specialized-delegation": {
+    "description": "Delegating focused subtasks—such as security audits, log triage, documentation lookups, or broad codebase exploration—to specialized subagents isolates bulky intermediate tool output from the main thread. The parent session receives only the synthesized answer, preserving context quality and reducing token costs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Subagents - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/sub-agents"
+      }
+    ]
+  },
+  "creating-subagents": {
+    "description": "Custom subagents are defined as Markdown files with YAML frontmatter under .claude/agents/ (project scope) or ~/.claude/agents/ (user scope), specifying name, description, system prompt, allowed tools, and preferred model. Restricting a reviewer subagent to read-only tools guarantees it cannot modify files while auditing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Subagents - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/sub-agents"
+      }
+    ]
+  },
+  "hook-architecture": {
+    "description": "Claude Code's hook architecture nests event names, matcher filters, and handler definitions inside settings JSON files, running synchronously or asynchronously at precise lifecycle points. Because hooks execute outside the model's reasoning loop, they provide deterministic enforcement and reliable side effects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "All settings - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/settings-reference"
+      }
+    ]
+  },
+  "hook-events-matchers": {
+    "description": "Hook matchers filter which tool names, MCP actions, or file patterns trigger a handler—for example matching only Bash or Edit|Write on PreToolUse—so scripts avoid unnecessary process spawns. Events span session boundaries, prompt submission, tool execution, compaction, and subagent lifecycles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "All settings - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/settings-reference"
+      }
+    ]
+  },
+  "hook-types": {
+    "description": "Hooks support local shell command handlers (receiving event JSON over stdin), HTTP webhook handlers (posting JSON to allowlisted endpoints), and prompt- or agent-based evaluators for semantic checks. Choosing shell commands for fast local linters and HTTP hooks for centralized enterprise auditing keeps overhead low.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "All settings - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/settings-reference"
+      }
+    ]
+  },
+  "hook-inputs-outputs": {
+    "description": "Claude Code passes structured JSON containing session ID, working directory, event name, and tool inputs to each hook handler and interprets exit codes plus structured JSON stdout to allow, block, or annotate actions. Exit code 2 blocks a guarded operation and feeds stderr back to Claude as corrective guidance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "All settings - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/settings-reference"
+      }
+    ]
+  },
+  "loops": {
+    "description": "Iterative loops—whether using /loop to poll CI status and PR checks on an interval or chaining Stop hooks for test-driven self-correction—let Claude Code converge on passing builds without manual reprompting. Always bound loop iterations or timeouts to prevent runaway token spend on stuck failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Overview - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/overview"
+      }
+    ]
+  },
+  "manage-context": {
+    "description": "Active context management keeps the model's window focused on relevant files and decisions rather than stale search dumps or superseded attempts. Watching context utilization, scoping file reads, and resetting between tasks directly improves accuracy while lowering latency and token cost.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Context editing - Anthropic Docs",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-editing"
+      }
+    ]
+  },
+  "efficiency-best-practices": {
+    "description": "Efficient Claude Code usage pairs targeted file references (@file), concise CLAUDE.md rules, and shell-filtered command outputs (such as running a single test file instead of the full suite) to minimize wasted tokens. Giving clear acceptance criteria upfront prevents multi-turn guesswork.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Best practices - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      }
+    ]
+  },
+  "understand-claude-pricing": {
+    "description": "Anthropic prices API usage per million input and output tokens across model tiers, with separate rates for prompt cache writes, discounted cache reads, and extended thinking tokens. Understanding how long conversations multiply input tokens across turns explains why pruning context saves far more than shortening prompts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pricing - Anthropic Docs",
+        "url": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+      }
+    ]
+  },
+  "use-compact-and-clear": {
+    "description": "Use /clear whenever switching to an unrelated feature or bug fix so old file reads do not linger in every subsequent turn, and use /compact mid-feature when context grows large but architectural decisions still matter. Auto-compaction settings like autoCompactWindow let you tune when compression triggers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Best practices - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      }
+    ]
+  },
+  "be-mindful-of-extensions": {
+    "description": "Every enabled MCP server and plugin injects tool schemas or metadata into the session, which consumes context tokens on every turn even when unused. Auditing installed plugins with /plugin and disabling idle MCP servers keeps startup latency and per-turn token overhead lean.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Plugins overview - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/plugins/overview"
+      }
+    ]
+  },
+  "use-subagents-and-hooks": {
+    "description": "Offloading verbose exploration, test log parsing, and codebase searches to subagents keeps raw tool output out of the main thread's context window. Pairing that with deterministic hooks for formatting and linting avoids spending model turns on mechanical style fixes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Subagents - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/sub-agents"
+      }
+    ]
+  },
+  "thinking-modes-effort": {
+    "description": "Extended thinking and effort-level controls (--effort) let you allocate deeper step-by-step reasoning budgets for complex debugging or architecture while dialing effort down for straightforward edits. Balancing thinking effort prevents paying reasoning-token latency on trivial renames or formatting tasks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Extended thinking - Anthropic Docs",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking"
+      }
+    ]
+  },
+  "prompt-caching": {
+    "description": "Prompt caching reuses pre-computed KV state for stable prompt prefixes—system instructions, tool schemas, CLAUDE.md, and earlier conversation turns—cutting input token costs and time-to-first-token dramatically. Keeping static instructions stable and avoiding mid-session tool-list churn maximizes cache hit rates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Prompt caching - Anthropic Docs",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+      },
+      {
+        "kind": "official",
+        "title": "Prompt caching - Claude Platform Docs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+      }
+    ]
+  },
+  "advanced-claude-code": {
+    "description": "Production-grade Claude Code setups extend beyond single interactive sessions into custom status lines, MCP tool integrations, scheduled automation, headless CI pipelines, git worktree parallelism, and enterprise security guardrails. Combining these capabilities turns Claude Code into a repeatable engineering platform.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Building agents with the Claude Agent SDK",
+        "url": "https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk"
+      }
+    ]
+  },
+  "customize-status-line": {
+    "description": "A custom status line configured via /statusline or statusLine in settings.json runs a local script that reads session JSON on stdin and prints live metrics—such as active model, git branch, context percentage, and session cost—at the bottom of the terminal without consuming API tokens.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Customize your status line - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/statusline"
+      }
+    ]
+  },
+  "connecting-tools-with-mcp": {
+    "description": "Connecting MCP servers via claude mcp add or .mcp.json lets Claude Code query live databases, read Jira or Linear tickets, inspect Sentry errors, and interact with Slack directly during coding sessions. Scoped approvals ensure cloned repositories cannot silently activate untrusted servers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Connect Claude Code to tools via MCP",
+        "url": "https://code.claude.com/docs/en/mcp"
+      },
+      {
+        "kind": "official",
+        "title": "MCP - Claude Code Docs",
+        "url": "https://docs.claude.com/en/docs/claude-code/mcp"
+      }
+    ]
+  },
+  "mcp-connectivity": {
+    "description": "MCP supports local stdio processes launched via npx, uvx, or binaries as well as remote HTTP, Server-Sent Events (SSE), and WebSocket endpoints with OAuth or header authentication. Choosing stdio for local developer tools and remote HTTP for shared team services simplifies credential management.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MCP Transports Concepts",
+        "url": "https://modelcontextprotocol.io/docs/concepts/transports"
+      },
+      {
+        "kind": "official",
+        "title": "Connect to Remote MCP Servers",
+        "url": "https://modelcontextprotocol.io/docs/develop/connect-remote-servers"
+      }
+    ]
+  },
+  "skills-for-mcp": {
+    "description": "Pairing an MCP server with a dedicated skill teaches Claude Code your team's exact multi-step workflow, query conventions, and safety rules for calling those external tools. The MCP server supplies raw capabilities while the skill provides operational judgment only when that workflow is triggered.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Writing effective tools for agents",
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents"
+      }
+    ]
+  },
+  "channels": {
+    "description": "Channel plugins push external events—such as incoming alerts, chat messages, or webhook notifications—directly into an active Claude Code session so the agent can react asynchronously. Organizations can restrict which channel plugins are allowed to push messages via allowedChannelPlugins in managed settings.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Plugins - Claude.ai Documentation",
+        "url": "https://claude.com/docs/plugins/overview"
+      }
+    ]
+  },
+  "tunnels": {
+    "description": "Secure tunnels and Remote Control bridges expose local development servers, MCP endpoints, or running terminal sessions to remote interfaces without opening public firewall ports. Always pair tunneled endpoints with explicit authentication and tight permission modes to prevent unauthorized local execution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Connect to Local MCP Servers",
+        "url": "https://modelcontextprotocol.io/docs/develop/connect-local-servers"
+      }
+    ]
+  },
+  "scheduling-jobs": {
+    "description": "Scheduled tasks let you run recurring Claude Code prompts—such as morning PR triage, overnight CI failure summaries, or weekly dependency audits—either locally on your machine or in Anthropic-hosted cloud routines via /schedule. Cloud schedules keep executing even when your laptop is closed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Overview - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/overview"
+      }
+    ]
+  },
+  "model-configuration": {
+    "description": "Advanced model configuration controls default aliases, per-subagent model overrides, enterprise availableModels allowlists, and cloud provider routing across the Anthropic API, Amazon Bedrock, and Vertex AI. Precedence runs from in-session /model down through CLI flags, environment variables, and settings files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Model configuration - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/model-config"
+      }
+    ]
+  },
+  "complex-planning": {
+    "description": "For cross-cutting migrations or multi-service features, complex planning pairs read-only exploration, extended thinking, and explicit architectural specs before writing implementation code. Breaking a large plan into independently testable milestones lets you verify each slice and rewind cleanly if assumptions fail.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Extended thinking - Anthropic Docs",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking"
+      }
+    ]
+  },
+  "opusplan": {
+    "description": "The opusplan model alias automatically uses Claude Opus while in plan mode for deep architectural reasoning, then switches to Claude Sonnet during implementation for faster, lower-cost code edits. This hybrid routing captures flagship planning quality without paying Opus token rates on routine execution turns.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Model configuration - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/model-config"
+      }
+    ]
+  },
+  "output-styles": {
+    "description": "Output styles adjust how Claude Code formats and narrates its responses—such as concise engineering diffs, explanatory teaching walkthroughs, or structured review notes—stored in .claude/settings.local.json. Tailoring output style helps onboard new engineers or strip verbose commentary during rapid iteration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Settings files and precedence - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/settings"
+      }
+    ]
+  },
+  "extended-intelligence": {
+    "description": "Extended intelligence plugins and server-side advisor models augment Claude Code's core loop with domain-specific analyzers, semantic search, and specialized review workflows. Evaluating plugin context cost before installation ensures added capabilities improve quality without crowding out working memory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Plugins overview - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/plugins/overview"
+      }
+    ]
+  },
+  "code-intelligence": {
+    "description": "Code intelligence plugins connect language servers (LSP) and symbol indexers to Claude Code so the agent can jump to definitions, inspect exact type signatures, and find all references instead of relying solely on text grep. Accurate symbol resolution reduces hallucinated imports and missed call-site updates during refactors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Plugins overview - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/plugins/overview"
+      }
+    ]
+  },
+  "scaling-claude": {
+    "description": "Scaling Claude Code beyond a single terminal moves from interactive pairing to parallel git worktrees, background agent views, headless CI/CD pipelines, and coordinated agent teams. Partitioning file ownership and isolating execution environments prevent parallel agents from colliding on shared state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Run agents in parallel - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/agents"
+      }
+    ]
+  },
+  "parallel-headless": {
+    "description": "Running multiple non-interactive claude -p processes or Agent SDK workers in parallel accelerates codebase-wide migrations, bulk test generation, and automated PR triage in CI. Using --bare, explicit --allowedTools, and structured JSON output keeps parallel jobs fast, deterministic, and easy to aggregate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Run Claude Code programmatically - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/headless"
+      },
+      {
+        "kind": "official",
+        "title": "Claude Code GitHub Actions",
+        "url": "https://docs.anthropic.com/en/docs/claude-code/github-actions"
+      }
+    ]
+  },
+  "headless-mode": {
+    "description": "Headless mode invokes Claude Code programmatically via claude -p or the Python and TypeScript Agent SDK without an interactive TTY. It integrates directly with GitHub Actions, GitLab CI, and shell pipelines, returning plain text, JSON, or streaming JSON events for downstream automation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Run Claude Code programmatically - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/headless"
+      },
+      {
+        "kind": "official",
+        "title": "Claude Agent SDK Overview",
+        "url": "https://docs.claude.com/en/docs/agent-sdk/overview"
+      }
+    ]
+  },
+  "git-worktrees": {
+    "description": "Git worktrees check out multiple branches of the same repository into separate directories simultaneously, letting you run parallel Claude Code sessions (or launch with --worktree) without branch-switching conflicts. Each session edits its own isolated working tree while sharing the underlying git object store.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Git - git-worktree Documentation",
+        "url": "https://git-scm.com/docs/git-worktree"
+      },
+      {
+        "kind": "official",
+        "title": "Run agents in parallel - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/agents"
+      }
+    ]
+  },
+  "agent-team": {
+    "description": "Agent teams (enabled via CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1) coordinate a lead Claude Code session with multiple independent teammate instances that share a task list and exchange direct mailbox messages. They excel at parallel research, cross-layer reviews, and multi-module builds where teammates own disjoint files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Orchestrate teams of Claude Code sessions - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/agent-teams"
+      }
+    ]
+  },
+  "security-best-practices": {
+    "description": "Securing Claude Code relies on defense in depth: review diffs before approving, apply least-privilege deny rules in /permissions, sandbox Bash commands with /sandbox or dev containers, and avoid piping untrusted external text directly into prompts where prompt injection can hijack tool calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Security - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/security"
+      }
+    ]
+  },
+  "defensive-guardrails": {
+    "description": "Defensive guardrails combine deterministic PreToolUse hooks, managed enterprise settings (allowManagedHooksOnly, allowManagedPermissionRulesOnly), sandboxed filesystem/network isolation, and classifier-based auto mode to block unsafe operations regardless of prompt manipulation. Auditing settings changes with ConfigChange hooks closes local bypass paths.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Security - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/security"
+      },
+      {
+        "kind": "official",
+        "title": "Mitigate jailbreaks and prompt injections - Anthropic Docs",
+        "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
+      }
+    ]
+  },
+  "claude-code-security": {
+    "description": "Claude Code's security model enforces workspace trust dialogs before loading repository-committed MCP servers or external imports, isolates cloud session VMs with domain allowlists and short-lived GitHub proxy credentials, and exposes OpenTelemetry audit logging for enterprise compliance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Security - Claude Code Docs",
+        "url": "https://code.claude.com/docs/en/security"
+      }
+    ]
+  }
+}

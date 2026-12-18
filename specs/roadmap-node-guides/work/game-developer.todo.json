@@ -1,0 +1,1181 @@
+{
+  "roadmap": "game-developer",
+  "count": 235,
+  "nodes": [
+    {
+      "id": "pick-a-primary-language",
+      "title": "Pick a Primary Language",
+      "section": "1. Programming Languages & Core Foundations"
+    },
+    {
+      "id": "c-industry-standard-aaa",
+      "title": "C++ (Industry Standard AAA)",
+      "section": "Pick a Primary Language"
+    },
+    {
+      "id": "manual-memory-management",
+      "title": "Manual Memory Management",
+      "section": "Pick a Primary Language"
+    },
+    {
+      "id": "pointers-references",
+      "title": "Pointers & References",
+      "section": "Pick a Primary Language"
+    },
+    {
+      "id": "templates-metaprogramming",
+      "title": "Templates & Metaprogramming",
+      "section": "Pick a Primary Language"
+    },
+    {
+      "id": "modern-c-c-17-c-20-c-23",
+      "title": "Modern C++ (C++17 / C++20 / C++23)",
+      "section": "Pick a Primary Language"
+    },
+    {
+      "id": "standard-template-library-stl",
+      "title": "Standard Template Library (STL)",
+      "section": "Pick a Primary Language"
+    },
+    {
+      "id": "rust-emerging-modern-systems",
+      "title": "Rust (Emerging Modern Systems)",
+      "section": "Pick a Primary Language"
+    },
+    {
+      "id": "ownership-borrow-checker",
+      "title": "Ownership & Borrow Checker",
+      "section": "Pick a Primary Language"
+    },
+    {
+      "id": "zero-cost-abstractions",
+      "title": "Zero-cost Abstractions",
+      "section": "Pick a Primary Language"
+    },
+    {
+      "id": "bevy-macroquad-ecosystem",
+      "title": "Bevy & Macroquad Ecosystem",
+      "section": "Pick a Primary Language"
+    },
+    {
+      "id": "c-unity-godot-favorite",
+      "title": "C# (Unity & Godot Favorite)",
+      "section": "Pick a Primary Language"
+    },
+    {
+      "id": "unity-scripting-core",
+      "title": "Unity Scripting Core",
+      "section": "Pick a Primary Language"
+    },
+    {
+      "id": "garbage-collection-memory-spikes",
+      "title": "Garbage Collection & Memory Spikes",
+      "section": "Pick a Primary Language"
+    },
+    {
+      "id": "async-await-coroutines",
+      "title": "Async / Await & Coroutines",
+      "section": "Pick a Primary Language"
+    },
+    {
+      "id": "c-generics-linq-considerations",
+      "title": "C# Generics & LINQ Considerations",
+      "section": "Pick a Primary Language"
+    },
+    {
+      "id": "scripting-languages",
+      "title": "Scripting Languages",
+      "section": "Pick a Primary Language"
+    },
+    {
+      "id": "lua-embedded-scripting-love2d",
+      "title": "Lua (Embedded Scripting / Love2D)",
+      "section": "Pick a Primary Language"
+    },
+    {
+      "id": "python-prototyping-tools",
+      "title": "Python (Prototyping & Tools)",
+      "section": "Pick a Primary Language"
+    },
+    {
+      "id": "gdscript-godot-native",
+      "title": "GDScript (Godot Native)",
+      "section": "Pick a Primary Language"
+    },
+    {
+      "id": "computer-science-memory-architecture",
+      "title": "Computer Science & Memory Architecture",
+      "section": "1. Programming Languages & Core Foundations"
+    },
+    {
+      "id": "memory-management-hardware",
+      "title": "Memory Management & Hardware",
+      "section": "Computer Science & Memory Architecture"
+    },
+    {
+      "id": "stack-vs-heap-allocation",
+      "title": "Stack vs Heap Allocation",
+      "section": "Computer Science & Memory Architecture"
+    },
+    {
+      "id": "memory-fragmentation-arenas",
+      "title": "Memory Fragmentation & Arenas",
+      "section": "Computer Science & Memory Architecture"
+    },
+    {
+      "id": "cpu-cache-lines-cache-locality",
+      "title": "CPU Cache Lines & Cache Locality",
+      "section": "Computer Science & Memory Architecture"
+    },
+    {
+      "id": "data-oriented-design-dod",
+      "title": "Data-Oriented Design (DOD)",
+      "section": "Computer Science & Memory Architecture"
+    },
+    {
+      "id": "data-structures-for-games",
+      "title": "Data Structures for Games",
+      "section": "Computer Science & Memory Architecture"
+    },
+    {
+      "id": "arrays-vectors-ring-buffers",
+      "title": "Arrays, Vectors & Ring Buffers",
+      "section": "Computer Science & Memory Architecture"
+    },
+    {
+      "id": "spatial-hash-grids-quadtrees",
+      "title": "Spatial Hash Grids & Quadtrees",
+      "section": "Computer Science & Memory Architecture"
+    },
+    {
+      "id": "binary-trees-graphs",
+      "title": "Binary Trees & Graphs",
+      "section": "Computer Science & Memory Architecture"
+    },
+    {
+      "id": "bitmasks-flags",
+      "title": "Bitmasks & Flags",
+      "section": "Computer Science & Memory Architecture"
+    },
+    {
+      "id": "game-mathematics",
+      "title": "Game Mathematics",
+      "section": "2. Mathematics & Physics for Games"
+    },
+    {
+      "id": "linear-algebra",
+      "title": "Linear Algebra",
+      "section": "Game Mathematics"
+    },
+    {
+      "id": "vectors-2d-3d-addition-normalization",
+      "title": "Vectors (2D/3D, Addition, Normalization)",
+      "section": "Game Mathematics"
+    },
+    {
+      "id": "dot-product-angles-projections-fov",
+      "title": "Dot Product (Angles, Projections, FOV)",
+      "section": "Game Mathematics"
+    },
+    {
+      "id": "cross-product-normals-perpendiculars",
+      "title": "Cross Product (Normals, Perpendiculars)",
+      "section": "Game Mathematics"
+    },
+    {
+      "id": "matrices-transformations-model-view-projection",
+      "title": "Matrices & Transformations (Model, View, Projection)",
+      "section": "Game Mathematics"
+    },
+    {
+      "id": "quaternions-vs-euler-angles-gimbal-lock",
+      "title": "Quaternions vs Euler Angles & Gimbal Lock",
+      "section": "Game Mathematics"
+    },
+    {
+      "id": "geometry-trigonometry",
+      "title": "Geometry & Trigonometry",
+      "section": "Game Mathematics"
+    },
+    {
+      "id": "trigonometry-sine-cosine-arctan2",
+      "title": "Trigonometry (Sine, Cosine, ArcTan2)",
+      "section": "Game Mathematics"
+    },
+    {
+      "id": "cartesian-polar-coordinates",
+      "title": "Cartesian & Polar Coordinates",
+      "section": "Game Mathematics"
+    },
+    {
+      "id": "interpolation-lerp-slerp-smoothstep",
+      "title": "Interpolation: Lerp, Slerp, SmoothStep",
+      "section": "Game Mathematics"
+    },
+    {
+      "id": "coordinate-systems-world-local-screen-ndc",
+      "title": "Coordinate Systems (World, Local, Screen, NDC)",
+      "section": "Game Mathematics"
+    },
+    {
+      "id": "curves-noise-calculus",
+      "title": "Curves, Noise & Calculus",
+      "section": "Game Mathematics"
+    },
+    {
+      "id": "pseudo-random-number-generators-prng",
+      "title": "Pseudo-random Number Generators (PRNG)",
+      "section": "Game Mathematics"
+    },
+    {
+      "id": "perlin-simplex-noise-for-procedural-gen",
+      "title": "Perlin & Simplex Noise for Procedural Gen",
+      "section": "Game Mathematics"
+    },
+    {
+      "id": "bezier-curves-splines",
+      "title": "Bezier Curves & Splines",
+      "section": "Game Mathematics"
+    },
+    {
+      "id": "game-physics-collision",
+      "title": "Game Physics & Collision",
+      "section": "2. Mathematics & Physics for Games"
+    },
+    {
+      "id": "collision-detection",
+      "title": "Collision Detection",
+      "section": "Game Physics & Collision"
+    },
+    {
+      "id": "axis-aligned-bounding-box-aabb",
+      "title": "Axis-Aligned Bounding Box (AABB)",
+      "section": "Game Physics & Collision"
+    },
+    {
+      "id": "oriented-bounding-box-obb",
+      "title": "Oriented Bounding Box (OBB)",
+      "section": "Game Physics & Collision"
+    },
+    {
+      "id": "circle-sphere-intersection",
+      "title": "Circle / Sphere Intersection",
+      "section": "Game Physics & Collision"
+    },
+    {
+      "id": "raycasting-line-segments",
+      "title": "Raycasting & Line Segments",
+      "section": "Game Physics & Collision"
+    },
+    {
+      "id": "separating-axis-theorem-sat",
+      "title": "Separating Axis Theorem (SAT)",
+      "section": "Game Physics & Collision"
+    },
+    {
+      "id": "rigid-body-simulation",
+      "title": "Rigid Body Simulation",
+      "section": "Game Physics & Collision"
+    },
+    {
+      "id": "kinematics-velocity-acceleration-drag",
+      "title": "Kinematics: Velocity, Acceleration, Drag",
+      "section": "Game Physics & Collision"
+    },
+    {
+      "id": "newtonian-laws-forces",
+      "title": "Newtonian Laws & Forces",
+      "section": "Game Physics & Collision"
+    },
+    {
+      "id": "impulse-elastic-inelastic-collisions",
+      "title": "Impulse & Elastic/Inelastic Collisions",
+      "section": "Game Physics & Collision"
+    },
+    {
+      "id": "friction-restitution-gravity",
+      "title": "Friction, Restitution & Gravity",
+      "section": "Game Physics & Collision"
+    },
+    {
+      "id": "verlet-integration-euler-methods",
+      "title": "Verlet Integration & Euler Methods",
+      "section": "Game Physics & Collision"
+    },
+    {
+      "id": "physics-engines",
+      "title": "Physics Engines",
+      "section": "Game Physics & Collision"
+    },
+    {
+      "id": "physx-chaos-physics-unreal",
+      "title": "PhysX / Chaos Physics (Unreal)",
+      "section": "Game Physics & Collision"
+    },
+    {
+      "id": "box2d-2d-standard",
+      "title": "Box2D (2D Standard)",
+      "section": "Game Physics & Collision"
+    },
+    {
+      "id": "jolt-physics-bullet",
+      "title": "Jolt Physics & Bullet",
+      "section": "Game Physics & Collision"
+    },
+    {
+      "id": "choose-your-game-engine",
+      "title": "Choose Your Game Engine",
+      "section": "3. Game Engines & Low-Level Frameworks"
+    },
+    {
+      "id": "unreal-engine-aaa-high-fidelity",
+      "title": "Unreal Engine (AAA & High Fidelity)",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "unreal-engine-5-c-blueprints",
+      "title": "Unreal Engine 5 (C++ & Blueprints)",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "nanite-virtualized-geometry",
+      "title": "Nanite Virtualized Geometry",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "lumen-real-time-global-illumination",
+      "title": "Lumen Real-Time Global Illumination",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "gameplay-ability-system-gas",
+      "title": "Gameplay Ability System (GAS)",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "mass-entity-ecs",
+      "title": "Mass Entity (ECS)",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "unity-indie-mobile-2d-3d",
+      "title": "Unity (Indie, Mobile, 2D/3D)",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "unity-engine-c-ecosystem",
+      "title": "Unity Engine (C# Ecosystem)",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "universal-hd-render-pipeline-urp-hdrp",
+      "title": "Universal & HD Render Pipeline (URP/HDRP)",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "unity-dots-entities-jobs-burst",
+      "title": "Unity DOTS (Entities, Jobs, Burst)",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "prefab-workflows-scene-management",
+      "title": "Prefab Workflows & Scene Management",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "godot-open-source-rising-star",
+      "title": "Godot (Open-Source Rising Star)",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "godot-4-gdscript-c",
+      "title": "Godot 4 (GDScript, C#)",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "node-tree-scene-architecture",
+      "title": "Node-Tree Scene Architecture",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "lightweight-100-free-open-source",
+      "title": "Lightweight & 100% Free / Open Source",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "vulkan-based-rendering",
+      "title": "Vulkan-based Rendering",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "low-level-frameworks",
+      "title": "Low-Level Frameworks",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "sdl-simple-directmedia-layer",
+      "title": "SDL (Simple DirectMedia Layer)",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "raylib-educational-c-c",
+      "title": "Raylib (Educational C/C++)",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "monogame-fna-c-framework",
+      "title": "Monogame / FNA (C# Framework)",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "bevy-rust-ecs-engine",
+      "title": "Bevy (Rust ECS Engine)",
+      "section": "Choose Your Game Engine"
+    },
+    {
+      "id": "graphics-pipeline-shaders",
+      "title": "Graphics Pipeline & Shaders",
+      "section": "4. 2D & 3D Graphics & Rendering Pipeline"
+    },
+    {
+      "id": "render-pipeline-stages",
+      "title": "Render Pipeline Stages",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "vertex-specification-buffers-vbo-vao-ebo",
+      "title": "Vertex Specification & Buffers (VBO, VAO, EBO)",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "vertex-shader-transforms-projections",
+      "title": "Vertex Shader (Transforms & Projections)",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "rasterization-triangle-interpolation",
+      "title": "Rasterization & Triangle Interpolation",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "fragment-pixel-shader-colors-textures",
+      "title": "Fragment / Pixel Shader (Colors & Textures)",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "depth-buffering-stencil-buffer-blending",
+      "title": "Depth Buffering, Stencil Buffer & Blending",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "shader-languages",
+      "title": "Shader Languages",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "hlsl-directx-unreal",
+      "title": "HLSL (DirectX & Unreal)",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "glsl-opengl-vulkan",
+      "title": "GLSL (OpenGL & Vulkan)",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "shader-graph-material-editor-visual-shaders",
+      "title": "Shader Graph / Material Editor (Visual Shaders)",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "low-level-graphics-apis",
+      "title": "Low-Level Graphics APIs",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "directx-12-d3d11-windows-xbox",
+      "title": "DirectX 12 / D3D11 (Windows/Xbox)",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "vulkan-cross-platform-modern",
+      "title": "Vulkan (Cross-Platform Modern)",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "metal-apple-platforms",
+      "title": "Metal (Apple Platforms)",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "opengl-webgl-webgpu",
+      "title": "OpenGL & WebGL / WebGPU",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "lighting-material-models",
+      "title": "Lighting & Material Models",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "pbr-albedo-roughness-metallic-normal",
+      "title": "PBR: Albedo, Roughness, Metallic, Normal",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "lighting-ambient-directional-point-spot",
+      "title": "Lighting: Ambient, Directional, Point, Spot",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "shadow-mapping-cascaded-shadow-maps",
+      "title": "Shadow Mapping & Cascaded Shadow Maps",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "post-processing-bloom-tonemapping-ssao",
+      "title": "Post-Processing: Bloom, Tonemapping, SSAO",
+      "section": "Graphics Pipeline & Shaders"
+    },
+    {
+      "id": "2d-graphics-asset-art-pipelines",
+      "title": "2D Graphics & Asset Art Pipelines",
+      "section": "4. 2D & 3D Graphics & Rendering Pipeline"
+    },
+    {
+      "id": "2d-rendering-techniques",
+      "title": "2D Rendering Techniques",
+      "section": "2D Graphics & Asset Art Pipelines"
+    },
+    {
+      "id": "sprite-sheets-texture-atlases",
+      "title": "Sprite Sheets & Texture Atlases",
+      "section": "2D Graphics & Asset Art Pipelines"
+    },
+    {
+      "id": "tilemaps-autotiling-rules",
+      "title": "Tilemaps & Autotiling Rules",
+      "section": "2D Graphics & Asset Art Pipelines"
+    },
+    {
+      "id": "2d-skeletal-animation-spine-dragonbones",
+      "title": "2D Skeletal Animation (Spine, DragonBones)",
+      "section": "2D Graphics & Asset Art Pipelines"
+    },
+    {
+      "id": "parallax-scrolling-layers",
+      "title": "Parallax Scrolling Layers",
+      "section": "2D Graphics & Asset Art Pipelines"
+    },
+    {
+      "id": "3d-asset-pipelines",
+      "title": "3D Asset Pipelines",
+      "section": "2D Graphics & Asset Art Pipelines"
+    },
+    {
+      "id": "mesh-topology-quads-vs-tris",
+      "title": "Mesh Topology, Quads vs Tris",
+      "section": "2D Graphics & Asset Art Pipelines"
+    },
+    {
+      "id": "uv-unwrapping-texture-coordinates",
+      "title": "UV Unwrapping & Texture Coordinates",
+      "section": "2D Graphics & Asset Art Pipelines"
+    },
+    {
+      "id": "lod-level-of-detail-systems",
+      "title": "LOD (Level of Detail) Systems",
+      "section": "2D Graphics & Asset Art Pipelines"
+    },
+    {
+      "id": "rigging-skinning-skeletal-hierarchies",
+      "title": "Rigging, Skinning & Skeletal Hierarchies",
+      "section": "2D Graphics & Asset Art Pipelines"
+    },
+    {
+      "id": "core-game-loop-system-architecture",
+      "title": "Core Game Loop & System Architecture",
+      "section": "5. Game Architecture & Design Patterns"
+    },
+    {
+      "id": "entity-component-architecture",
+      "title": "Entity Component Architecture",
+      "section": "Core Game Loop & System Architecture"
+    },
+    {
+      "id": "entity-component-system-ecs",
+      "title": "Entity Component System (ECS)",
+      "section": "Core Game Loop & System Architecture"
+    },
+    {
+      "id": "data-oriented-components-archetype-sparse-sets",
+      "title": "Data-Oriented Components (Archetype/Sparse Sets)",
+      "section": "Core Game Loop & System Architecture"
+    },
+    {
+      "id": "system-execution-scheduling-dependencies",
+      "title": "System Execution Scheduling & Dependencies",
+      "section": "Core Game Loop & System Architecture"
+    },
+    {
+      "id": "traditional-oop-vs-ecs-performance",
+      "title": "Traditional OOP vs ECS Performance",
+      "section": "Core Game Loop & System Architecture"
+    },
+    {
+      "id": "the-game-loop",
+      "title": "The Game Loop",
+      "section": "Core Game Loop & System Architecture"
+    },
+    {
+      "id": "fixed-timestep-for-physics-simulation",
+      "title": "Fixed Timestep for Physics Simulation",
+      "section": "Core Game Loop & System Architecture"
+    },
+    {
+      "id": "variable-timestep-for-rendering",
+      "title": "Variable Timestep for Rendering",
+      "section": "Core Game Loop & System Architecture"
+    },
+    {
+      "id": "frame-interpolation-state-accumulator",
+      "title": "Frame Interpolation & State Accumulator",
+      "section": "Core Game Loop & System Architecture"
+    },
+    {
+      "id": "tick-rate-delta-time",
+      "title": "Tick Rate & Delta Time",
+      "section": "Core Game Loop & System Architecture"
+    },
+    {
+      "id": "essential-game-patterns",
+      "title": "Essential Game Patterns",
+      "section": "Core Game Loop & System Architecture"
+    },
+    {
+      "id": "object-pooling-bullet-particle-reuse",
+      "title": "Object Pooling (Bullet & Particle Reuse)",
+      "section": "Core Game Loop & System Architecture"
+    },
+    {
+      "id": "command-pattern-undo-redo-replays",
+      "title": "Command Pattern (Undo/Redo & Replays)",
+      "section": "Core Game Loop & System Architecture"
+    },
+    {
+      "id": "observer-event-bus-decoupled-messaging",
+      "title": "Observer / Event Bus (Decoupled Messaging)",
+      "section": "Core Game Loop & System Architecture"
+    },
+    {
+      "id": "state-pattern-player-states-game-states",
+      "title": "State Pattern (Player States & Game States)",
+      "section": "Core Game Loop & System Architecture"
+    },
+    {
+      "id": "service-locator-singleton-caveats",
+      "title": "Service Locator & Singleton Caveats",
+      "section": "Core Game Loop & System Architecture"
+    },
+    {
+      "id": "asset-management-serialization",
+      "title": "Asset Management & Serialization",
+      "section": "5. Game Architecture & Design Patterns"
+    },
+    {
+      "id": "game-state-serialization",
+      "title": "Game State Serialization",
+      "section": "Asset Management & Serialization"
+    },
+    {
+      "id": "save-state-game-slot-serialization",
+      "title": "Save State & Game Slot Serialization",
+      "section": "Asset Management & Serialization"
+    },
+    {
+      "id": "binary-vs-json-protocol-buffers",
+      "title": "Binary vs JSON / Protocol Buffers",
+      "section": "Asset Management & Serialization"
+    },
+    {
+      "id": "checksums-save-file-tamper-protection",
+      "title": "Checksums & Save File Tamper Protection",
+      "section": "Asset Management & Serialization"
+    },
+    {
+      "id": "asset-streaming-management",
+      "title": "Asset Streaming & Management",
+      "section": "Asset Management & Serialization"
+    },
+    {
+      "id": "addressables-soft-object-references",
+      "title": "Addressables / Soft Object References",
+      "section": "Asset Management & Serialization"
+    },
+    {
+      "id": "asynchronous-asset-streaming",
+      "title": "Asynchronous Asset Streaming",
+      "section": "Asset Management & Serialization"
+    },
+    {
+      "id": "asset-bundles-memory-unloading",
+      "title": "Asset Bundles & Memory Unloading",
+      "section": "Asset Management & Serialization"
+    },
+    {
+      "id": "scene-streaming-level-partitioning",
+      "title": "Scene Streaming & Level Partitioning",
+      "section": "Asset Management & Serialization"
+    },
+    {
+      "id": "gameplay-systems-controls",
+      "title": "Gameplay Systems & Controls",
+      "section": "6. Game Design, Gameplay Mechanics & Game Feel"
+    },
+    {
+      "id": "player-controller-input-handling",
+      "title": "Player Controller & Input Handling",
+      "section": "Gameplay Systems & Controls"
+    },
+    {
+      "id": "input-action-mapping-keyboard-mouse-gamepad",
+      "title": "Input Action Mapping (Keyboard, Mouse, Gamepad)",
+      "section": "Gameplay Systems & Controls"
+    },
+    {
+      "id": "input-buffering-coyote-time-platformers",
+      "title": "Input Buffering & Coyote Time (Platformers)",
+      "section": "Gameplay Systems & Controls"
+    },
+    {
+      "id": "character-controller-kinematic-vs-dynamic",
+      "title": "Character Controller (Kinematic vs Dynamic)",
+      "section": "Gameplay Systems & Controls"
+    },
+    {
+      "id": "camera-systems-cinemachine-camera-shake-fov",
+      "title": "Camera Systems (Cinemachine, Camera Shake, FOV)",
+      "section": "Gameplay Systems & Controls"
+    },
+    {
+      "id": "core-gameplay-mechanics",
+      "title": "Core Gameplay Mechanics",
+      "section": "Gameplay Systems & Controls"
+    },
+    {
+      "id": "health-damage-status-effects",
+      "title": "Health, Damage & Status Effects",
+      "section": "Gameplay Systems & Controls"
+    },
+    {
+      "id": "inventory-item-systems",
+      "title": "Inventory & Item Systems",
+      "section": "Gameplay Systems & Controls"
+    },
+    {
+      "id": "quest-dialogue-trees",
+      "title": "Quest & Dialogue Trees",
+      "section": "Gameplay Systems & Controls"
+    },
+    {
+      "id": "ability-cooldowns-hitboxes-hurtboxes",
+      "title": "Ability Cooldowns & Hitboxes / Hurtboxes",
+      "section": "Gameplay Systems & Controls"
+    },
+    {
+      "id": "game-feel-polish",
+      "title": "Game Feel & Polish",
+      "section": "Gameplay Systems & Controls"
+    },
+    {
+      "id": "game-juice-screen-shake-hit-freeze-flash",
+      "title": "Game 'Juice': Screen Shake, Hit Freeze, Flash",
+      "section": "Gameplay Systems & Controls"
+    },
+    {
+      "id": "impact-feedback-particle-fx",
+      "title": "Impact Feedback & Particle FX",
+      "section": "Gameplay Systems & Controls"
+    },
+    {
+      "id": "tweening-easing-animations",
+      "title": "Tweening & Easing Animations",
+      "section": "Gameplay Systems & Controls"
+    },
+    {
+      "id": "ui-ux-in-games",
+      "title": "UI / UX in Games",
+      "section": "6. Game Design, Gameplay Mechanics & Game Feel"
+    },
+    {
+      "id": "game-ui-paradigms",
+      "title": "Game UI Paradigms",
+      "section": "UI / UX in Games"
+    },
+    {
+      "id": "diegetic-ui-in-world-holograms-watch-displays",
+      "title": "Diegetic UI (In-world holograms, watch displays)",
+      "section": "UI / UX in Games"
+    },
+    {
+      "id": "non-diegetic-ui-hud-health-bars-mini-maps",
+      "title": "Non-diegetic UI (HUD, Health bars, Mini-maps)",
+      "section": "UI / UX in Games"
+    },
+    {
+      "id": "accessibility-colorblind-modes-subtitles-text-sizing",
+      "title": "Accessibility: Colorblind modes, Subtitles, Text sizing",
+      "section": "UI / UX in Games"
+    },
+    {
+      "id": "ui-implementation-systems",
+      "title": "UI Implementation Systems",
+      "section": "UI / UX in Games"
+    },
+    {
+      "id": "canvas-scaling-multi-resolution-support",
+      "title": "Canvas Scaling & Multi-resolution Support",
+      "section": "UI / UX in Games"
+    },
+    {
+      "id": "gamepad-keyboard-ui-navigation-focus",
+      "title": "Gamepad / Keyboard UI Navigation & Focus",
+      "section": "UI / UX in Games"
+    },
+    {
+      "id": "ui-toolkit-unreal-umg-imgui",
+      "title": "UI Toolkit / Unreal UMG / ImGui",
+      "section": "UI / UX in Games"
+    },
+    {
+      "id": "pathfinding-spatial-navigation",
+      "title": "Pathfinding & Spatial Navigation",
+      "section": "7. Artificial Intelligence in Games"
+    },
+    {
+      "id": "pathfinding-algorithms",
+      "title": "Pathfinding Algorithms",
+      "section": "Pathfinding & Spatial Navigation"
+    },
+    {
+      "id": "a-a-star-pathfinding-algorithm",
+      "title": "A* (A-Star) Pathfinding Algorithm",
+      "section": "Pathfinding & Spatial Navigation"
+    },
+    {
+      "id": "dijkstra-breadth-first-search",
+      "title": "Dijkstra & Breadth-First Search",
+      "section": "Pathfinding & Spatial Navigation"
+    },
+    {
+      "id": "hierarchical-pathfinding-hpa",
+      "title": "Hierarchical Pathfinding (HPA*)",
+      "section": "Pathfinding & Spatial Navigation"
+    },
+    {
+      "id": "dynamic-obstacle-avoidance-rvo-orca",
+      "title": "Dynamic Obstacle Avoidance (RVO / ORCA)",
+      "section": "Pathfinding & Spatial Navigation"
+    },
+    {
+      "id": "navmesh-steering",
+      "title": "NavMesh & Steering",
+      "section": "Pathfinding & Spatial Navigation"
+    },
+    {
+      "id": "navigation-mesh-navmesh-generation",
+      "title": "Navigation Mesh (NavMesh) Generation",
+      "section": "Pathfinding & Spatial Navigation"
+    },
+    {
+      "id": "off-mesh-links-jumping-climbing-ladders",
+      "title": "Off-Mesh Links (Jumping, Climbing Ladders)",
+      "section": "Pathfinding & Spatial Navigation"
+    },
+    {
+      "id": "steering-behaviors-seek-flee-arrive-wander",
+      "title": "Steering Behaviors: Seek, Flee, Arrive, Wander",
+      "section": "Pathfinding & Spatial Navigation"
+    },
+    {
+      "id": "crowd-simulation-flocking-reynolds-boids",
+      "title": "Crowd Simulation & Flocking (Reynolds Boids)",
+      "section": "Pathfinding & Spatial Navigation"
+    },
+    {
+      "id": "ai-decision-making-behaviors",
+      "title": "AI Decision Making & Behaviors",
+      "section": "7. Artificial Intelligence in Games"
+    },
+    {
+      "id": "state-machines",
+      "title": "State Machines",
+      "section": "AI Decision Making & Behaviors"
+    },
+    {
+      "id": "finite-state-machines-fsm-hierarchical-fsm",
+      "title": "Finite State Machines (FSM) & Hierarchical FSM",
+      "section": "AI Decision Making & Behaviors"
+    },
+    {
+      "id": "state-transitions-action-triggers",
+      "title": "State Transitions & Action Triggers",
+      "section": "AI Decision Making & Behaviors"
+    },
+    {
+      "id": "behavior-trees",
+      "title": "Behavior Trees",
+      "section": "AI Decision Making & Behaviors"
+    },
+    {
+      "id": "behavior-trees-composites-decorators-actions",
+      "title": "Behavior Trees (Composites, Decorators, Actions)",
+      "section": "AI Decision Making & Behaviors"
+    },
+    {
+      "id": "blackboard-data-sharing",
+      "title": "Blackboard Data Sharing",
+      "section": "AI Decision Making & Behaviors"
+    },
+    {
+      "id": "advanced-ai-systems",
+      "title": "Advanced AI Systems",
+      "section": "AI Decision Making & Behaviors"
+    },
+    {
+      "id": "goal-oriented-action-planning-goap",
+      "title": "Goal-Oriented Action Planning (GOAP)",
+      "section": "AI Decision Making & Behaviors"
+    },
+    {
+      "id": "utility-ai-scoring-weighting-options",
+      "title": "Utility AI (Scoring & Weighting Options)",
+      "section": "AI Decision Making & Behaviors"
+    },
+    {
+      "id": "perception-systems-sight-hearing-noise-stimuli",
+      "title": "Perception Systems: Sight, Hearing, Noise stimuli",
+      "section": "AI Decision Making & Behaviors"
+    },
+    {
+      "id": "audio-middleware-dynamic-audio",
+      "title": "Audio Middleware & Dynamic Audio",
+      "section": "8. Audio Implementation & Sound Design"
+    },
+    {
+      "id": "audio-middleware",
+      "title": "Audio Middleware",
+      "section": "Audio Middleware & Dynamic Audio"
+    },
+    {
+      "id": "wwise-audiokinetic-industry-standard",
+      "title": "Wwise (Audiokinetic Industry Standard)",
+      "section": "Audio Middleware & Dynamic Audio"
+    },
+    {
+      "id": "fmod-studio-indie-aa-favorite",
+      "title": "FMOD Studio (Indie & AA Favorite)",
+      "section": "Audio Middleware & Dynamic Audio"
+    },
+    {
+      "id": "engine-native-audio-unreal-metasounds-unity-audio",
+      "title": "Engine Native Audio (Unreal MetaSounds, Unity Audio)",
+      "section": "Audio Middleware & Dynamic Audio"
+    },
+    {
+      "id": "dynamic-audio-systems",
+      "title": "Dynamic Audio Systems",
+      "section": "Audio Middleware & Dynamic Audio"
+    },
+    {
+      "id": "spatial-audio-3d-panning",
+      "title": "Spatial Audio & 3D Panning",
+      "section": "Audio Middleware & Dynamic Audio"
+    },
+    {
+      "id": "attenuation-curves-reverb-occlusion",
+      "title": "Attenuation Curves, Reverb & Occlusion",
+      "section": "Audio Middleware & Dynamic Audio"
+    },
+    {
+      "id": "doppler-shift-effect",
+      "title": "Doppler Shift Effect",
+      "section": "Audio Middleware & Dynamic Audio"
+    },
+    {
+      "id": "interactive-music-vertical-layering-horizontal-re-sequencing",
+      "title": "Interactive Music: Vertical Layering & Horizontal Re-sequencing",
+      "section": "Audio Middleware & Dynamic Audio"
+    },
+    {
+      "id": "profiling-tools-bottleneck-analysis",
+      "title": "Profiling Tools & Bottleneck Analysis",
+      "section": "9. Optimization, Profiling & Performance"
+    },
+    {
+      "id": "profiling-diagnostics",
+      "title": "Profiling & Diagnostics",
+      "section": "Profiling Tools & Bottleneck Analysis"
+    },
+    {
+      "id": "frame-time-budgeting-16-6ms-for-60fps-8-3ms-for-120fps",
+      "title": "Frame Time Budgeting (16.6ms for 60fps, 8.3ms for 120fps)",
+      "section": "Profiling Tools & Bottleneck Analysis"
+    },
+    {
+      "id": "cpu-vs-gpu-bound-identification",
+      "title": "CPU vs GPU Bound Identification",
+      "section": "Profiling Tools & Bottleneck Analysis"
+    },
+    {
+      "id": "unreal-insights-unity-profiler",
+      "title": "Unreal Insights / Unity Profiler",
+      "section": "Profiling Tools & Bottleneck Analysis"
+    },
+    {
+      "id": "renderdoc-pix-for-gpu-debugging",
+      "title": "RenderDoc & PIX for GPU Debugging",
+      "section": "Profiling Tools & Bottleneck Analysis"
+    },
+    {
+      "id": "cpu-optimization-multithreading",
+      "title": "CPU Optimization & Multithreading",
+      "section": "Profiling Tools & Bottleneck Analysis"
+    },
+    {
+      "id": "multithreading-task-workers",
+      "title": "Multithreading & Task Workers",
+      "section": "Profiling Tools & Bottleneck Analysis"
+    },
+    {
+      "id": "job-systems-fiber-based-task-stealing",
+      "title": "Job Systems & Fiber-based Task Stealing",
+      "section": "Profiling Tools & Bottleneck Analysis"
+    },
+    {
+      "id": "simd-vectorization-sse-avx-neon",
+      "title": "SIMD Vectorization (SSE / AVX / NEON)",
+      "section": "Profiling Tools & Bottleneck Analysis"
+    },
+    {
+      "id": "gpu-optimization",
+      "title": "GPU Optimization",
+      "section": "Profiling Tools & Bottleneck Analysis"
+    },
+    {
+      "id": "draw-call-reduction-batching",
+      "title": "Draw Call Reduction & Batching",
+      "section": "Profiling Tools & Bottleneck Analysis"
+    },
+    {
+      "id": "frustum-occlusion-culling",
+      "title": "Frustum & Occlusion Culling",
+      "section": "Profiling Tools & Bottleneck Analysis"
+    },
+    {
+      "id": "texture-streaming-mipmapping",
+      "title": "Texture Streaming & Mipmapping",
+      "section": "Profiling Tools & Bottleneck Analysis"
+    },
+    {
+      "id": "overdraw-elimination-early-z",
+      "title": "Overdraw Elimination & Early-Z",
+      "section": "Profiling Tools & Bottleneck Analysis"
+    },
+    {
+      "id": "multiplayer-foundations",
+      "title": "Multiplayer Foundations",
+      "section": "10. Platforms, Deployment & Multiplayer"
+    },
+    {
+      "id": "networked-multiplayer",
+      "title": "Networked Multiplayer",
+      "section": "Multiplayer Foundations"
+    },
+    {
+      "id": "authoritative-server-model",
+      "title": "Authoritative Server Model",
+      "section": "Multiplayer Foundations"
+    },
+    {
+      "id": "client-side-prediction-reconciliation",
+      "title": "Client-Side Prediction & Reconciliation",
+      "section": "Multiplayer Foundations"
+    },
+    {
+      "id": "snapshot-interpolation-lag-compensation",
+      "title": "Snapshot Interpolation & Lag Compensation",
+      "section": "Multiplayer Foundations"
+    },
+    {
+      "id": "game-netcode-frameworks",
+      "title": "Game Netcode Frameworks",
+      "section": "Multiplayer Foundations"
+    },
+    {
+      "id": "udp-vs-tcp-in-game-networking",
+      "title": "UDP vs TCP in Game Networking",
+      "section": "Multiplayer Foundations"
+    },
+    {
+      "id": "unreal-replication-system",
+      "title": "Unreal Replication System",
+      "section": "Multiplayer Foundations"
+    },
+    {
+      "id": "unity-netcode-for-gameobjects",
+      "title": "Unity Netcode for GameObjects",
+      "section": "Multiplayer Foundations"
+    },
+    {
+      "id": "photon-mirror-nakama",
+      "title": "Photon, Mirror & Nakama",
+      "section": "Multiplayer Foundations"
+    },
+    {
+      "id": "publishing-platform-sdks",
+      "title": "Publishing & Platform SDKs",
+      "section": "10. Platforms, Deployment & Multiplayer"
+    },
+    {
+      "id": "platform-integration",
+      "title": "Platform Integration",
+      "section": "Publishing & Platform SDKs"
+    },
+    {
+      "id": "steamworks-sdk-achievements-cloud-saves-workshop",
+      "title": "Steamworks SDK (Achievements, Cloud Saves, Workshop)",
+      "section": "Publishing & Platform SDKs"
+    },
+    {
+      "id": "console-certification-playstation-xbox-nintendo-switch",
+      "title": "Console Certification (PlayStation, Xbox, Nintendo Switch)",
+      "section": "Publishing & Platform SDKs"
+    },
+    {
+      "id": "mobile-store-pipelines-google-play-apple-app-store",
+      "title": "Mobile Store Pipelines (Google Play, Apple App Store)",
+      "section": "Publishing & Platform SDKs"
+    },
+    {
+      "id": "ci-cd-live-operations",
+      "title": "CI/CD & Live Operations",
+      "section": "Publishing & Platform SDKs"
+    },
+    {
+      "id": "continuous-integration-automated-builds-github-actions",
+      "title": "Continuous Integration & Automated Builds (GitHub Actions)",
+      "section": "Publishing & Platform SDKs"
+    },
+    {
+      "id": "asset-packaging-delta-patching",
+      "title": "Asset Packaging & Delta Patching",
+      "section": "Publishing & Platform SDKs"
+    },
+    {
+      "id": "crash-reporting-sentry-backtrace-live-analytics",
+      "title": "Crash Reporting (Sentry, Backtrace) & Live Analytics",
+      "section": "Publishing & Platform SDKs"
+    }
+  ]
+}

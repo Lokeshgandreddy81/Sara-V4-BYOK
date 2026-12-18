@@ -1,0 +1,321 @@
+{
+  "roadmapId": "best-practice-api-security",
+  "roadmapTitle": "API Security",
+  "nodes": [
+    {
+      "id": "object-function-access-governance",
+      "title": "Object & Function Access Governance",
+      "section": "Authentication & Authorization (OWASP API1, API2, API5)"
+    },
+    {
+      "id": "access-controls",
+      "title": "Access Controls",
+      "section": "Object & Function Access Governance"
+    },
+    {
+      "id": "prevent-bola-idor-with-tenant-ownership-checks",
+      "title": "Prevent BOLA / IDOR with Tenant Ownership Checks",
+      "section": "Object & Function Access Governance"
+    },
+    {
+      "id": "prevent-bfla-with-method-role-matrix-rbac-abac",
+      "title": "Prevent BFLA with Method & Role Matrix (RBAC/ABAC)",
+      "section": "Object & Function Access Governance"
+    },
+    {
+      "id": "use-unpredictable-uuidv4-or-nanoids-for-resources",
+      "title": "Use Unpredictable UUIDv4 or NanoIDs for Resources",
+      "section": "Object & Function Access Governance"
+    },
+    {
+      "id": "identity-federation",
+      "title": "Identity Federation",
+      "section": "Object & Function Access Governance"
+    },
+    {
+      "id": "adopt-oauth-2-0-openid-connect-oidc",
+      "title": "Adopt OAuth 2.0 & OpenID Connect (OIDC)",
+      "section": "Object & Function Access Governance"
+    },
+    {
+      "id": "store-secrets-in-hsm-cloud-secrets-manager",
+      "title": "Store Secrets in HSM / Cloud Secrets Manager",
+      "section": "Object & Function Access Governance"
+    },
+    {
+      "id": "implement-step-up-auth-for-sensitive-actions",
+      "title": "Implement Step-Up Auth for Sensitive Actions",
+      "section": "Object & Function Access Governance"
+    },
+    {
+      "id": "jwt-hygiene-token-lifecycle",
+      "title": "JWT Hygiene & Token Lifecycle",
+      "section": "Authentication & Authorization (OWASP API1, API2, API5)"
+    },
+    {
+      "id": "token-verification",
+      "title": "Token Verification",
+      "section": "JWT Hygiene & Token Lifecycle"
+    },
+    {
+      "id": "enforce-asymmetric-signing-rs256-eddsa",
+      "title": "Enforce Asymmetric Signing (RS256 / EdDSA)",
+      "section": "JWT Hygiene & Token Lifecycle"
+    },
+    {
+      "id": "explicitly-reject-none-algorithm-weak-keys",
+      "title": "Explicitly Reject 'none' Algorithm & Weak Keys",
+      "section": "JWT Hygiene & Token Lifecycle"
+    },
+    {
+      "id": "validate-iss-aud-and-exp-claims-rigorously",
+      "title": "Validate 'iss', 'aud', and 'exp' Claims Rigorously",
+      "section": "JWT Hygiene & Token Lifecycle"
+    },
+    {
+      "id": "lifecycle-revocation",
+      "title": "Lifecycle & Revocation",
+      "section": "JWT Hygiene & Token Lifecycle"
+    },
+    {
+      "id": "short-token-expiry-ttls-5-15-minutes",
+      "title": "Short Token Expiry TTLs (5–15 minutes)",
+      "section": "JWT Hygiene & Token Lifecycle"
+    },
+    {
+      "id": "refresh-token-rotation-with-revocation-blacklist",
+      "title": "Refresh Token Rotation with Revocation Blacklist",
+      "section": "JWT Hygiene & Token Lifecycle"
+    },
+    {
+      "id": "automate-jwks-key-rotation-without-downtime",
+      "title": "Automate JWKS Key Rotation without Downtime",
+      "section": "JWT Hygiene & Token Lifecycle"
+    },
+    {
+      "id": "schema-enforcement-mass-assignment-defense",
+      "title": "Schema Enforcement & Mass Assignment Defense",
+      "section": "Data Validation & Sanitization (OWASP API3, API6, API7)"
+    },
+    {
+      "id": "input-filtering",
+      "title": "Input Filtering",
+      "section": "Schema Enforcement & Mass Assignment Defense"
+    },
+    {
+      "id": "strict-dto-whitelisting-reject-unknown-keys",
+      "title": "Strict DTO Whitelisting (Reject Unknown Keys)",
+      "section": "Schema Enforcement & Mass Assignment Defense"
+    },
+    {
+      "id": "prevent-mass-assignment-into-sensitive-db-columns",
+      "title": "Prevent Mass Assignment into Sensitive DB Columns",
+      "section": "Schema Enforcement & Mass Assignment Defense"
+    },
+    {
+      "id": "enforce-strict-schema-contracts-zod-json-schema",
+      "title": "Enforce Strict Schema Contracts (Zod / JSON Schema)",
+      "section": "Schema Enforcement & Mass Assignment Defense"
+    },
+    {
+      "id": "output-defense",
+      "title": "Output Defense",
+      "section": "Schema Enforcement & Mass Assignment Defense"
+    },
+    {
+      "id": "sanitize-response-payloads-prevent-data-leakage",
+      "title": "Sanitize Response Payloads (Prevent Data Leakage)",
+      "section": "Schema Enforcement & Mass Assignment Defense"
+    },
+    {
+      "id": "block-sensitive-metadata-stack-traces-in-errors",
+      "title": "Block Sensitive Metadata & Stack Traces in Errors",
+      "section": "Schema Enforcement & Mass Assignment Defense"
+    },
+    {
+      "id": "validate-content-type-and-reject-ambiguous-formats",
+      "title": "Validate Content-Type and Reject Ambiguous Formats",
+      "section": "Schema Enforcement & Mass Assignment Defense"
+    },
+    {
+      "id": "injection-flaws-server-side-vulnerabilities",
+      "title": "Injection Flaws & Server-Side Vulnerabilities",
+      "section": "Data Validation & Sanitization (OWASP API3, API6, API7)"
+    },
+    {
+      "id": "injection-prevention",
+      "title": "Injection Prevention",
+      "section": "Injection Flaws & Server-Side Vulnerabilities"
+    },
+    {
+      "id": "parameterized-queries-for-sql-orm-binds",
+      "title": "Parameterized Queries for SQL & ORM Binds",
+      "section": "Injection Flaws & Server-Side Vulnerabilities"
+    },
+    {
+      "id": "nosql-injection-defense-sanitize-operator-objects",
+      "title": "NoSQL Injection Defense (Sanitize Operator Objects)",
+      "section": "Injection Flaws & Server-Side Vulnerabilities"
+    },
+    {
+      "id": "safe-command-execution-avoid-shell-true-exec",
+      "title": "Safe Command Execution (Avoid shell=True / exec)",
+      "section": "Injection Flaws & Server-Side Vulnerabilities"
+    },
+    {
+      "id": "network-parser-defense",
+      "title": "Network & Parser Defense",
+      "section": "Injection Flaws & Server-Side Vulnerabilities"
+    },
+    {
+      "id": "ssrf-defense-restrict-outbound-urls-loopback-ips",
+      "title": "SSRF Defense: Restrict Outbound URLs & Loopback IPs",
+      "section": "Injection Flaws & Server-Side Vulnerabilities"
+    },
+    {
+      "id": "xml-external-entity-xxe-prevention-disable-dtds",
+      "title": "XML External Entity (XXE) Prevention (Disable DTDs)",
+      "section": "Injection Flaws & Server-Side Vulnerabilities"
+    },
+    {
+      "id": "protect-regex-against-redos-safe-regex-engines",
+      "title": "Protect Regex against ReDoS (Safe regex engines)",
+      "section": "Injection Flaws & Server-Side Vulnerabilities"
+    },
+    {
+      "id": "traffic-throttling-resource-boundaries",
+      "title": "Traffic Throttling & Resource Boundaries",
+      "section": "Rate Limiting & Resource Protection (OWASP API4)"
+    },
+    {
+      "id": "throttling-policies",
+      "title": "Throttling Policies",
+      "section": "Traffic Throttling & Resource Boundaries"
+    },
+    {
+      "id": "implement-token-bucket-leaky-bucket-algorithms",
+      "title": "Implement Token Bucket / Leaky Bucket Algorithms",
+      "section": "Traffic Throttling & Resource Boundaries"
+    },
+    {
+      "id": "multi-tier-limiting-by-ip-user-id-api-key",
+      "title": "Multi-Tier Limiting: By IP, User ID & API Key",
+      "section": "Traffic Throttling & Resource Boundaries"
+    },
+    {
+      "id": "return-standard-429-too-many-requests-retry-after",
+      "title": "Return Standard 429 Too Many Requests + Retry-After",
+      "section": "Traffic Throttling & Resource Boundaries"
+    },
+    {
+      "id": "resource-caps",
+      "title": "Resource Caps",
+      "section": "Traffic Throttling & Resource Boundaries"
+    },
+    {
+      "id": "enforce-max-request-payload-limits-e-g-1mb",
+      "title": "Enforce Max Request Payload Limits (e.g. 1MB)",
+      "section": "Traffic Throttling & Resource Boundaries"
+    },
+    {
+      "id": "graphql-query-depth-cost-complexity-limiting",
+      "title": "GraphQL Query Depth & Cost Complexity Limiting",
+      "section": "Traffic Throttling & Resource Boundaries"
+    },
+    {
+      "id": "strict-request-timeout-connection-dropping-policies",
+      "title": "Strict Request Timeout & Connection Dropping Policies",
+      "section": "Traffic Throttling & Resource Boundaries"
+    },
+    {
+      "id": "network-encryption-gateway-architecture",
+      "title": "Network Encryption & Gateway Architecture",
+      "section": "Transport & Network Security (OWASP API8, API9)"
+    },
+    {
+      "id": "edge-encryption",
+      "title": "Edge Encryption",
+      "section": "Network Encryption & Gateway Architecture"
+    },
+    {
+      "id": "enforce-tls-1-3-disable-deprecated-ciphers",
+      "title": "Enforce TLS 1.3 & Disable Deprecated Ciphers",
+      "section": "Network Encryption & Gateway Architecture"
+    },
+    {
+      "id": "http-strict-transport-security-hsts-with-preload",
+      "title": "HTTP Strict Transport Security (HSTS) with Preload",
+      "section": "Network Encryption & Gateway Architecture"
+    },
+    {
+      "id": "strict-cors-configuration-never-use-access-control-allow-origin",
+      "title": "Strict CORS Configuration (Never use Access-Control-Allow-Origin: *)",
+      "section": "Network Encryption & Gateway Architecture"
+    },
+    {
+      "id": "perimeter-defense",
+      "title": "Perimeter Defense",
+      "section": "Network Encryption & Gateway Architecture"
+    },
+    {
+      "id": "deploy-managed-api-gateway-reverse-proxy",
+      "title": "Deploy Managed API Gateway / Reverse Proxy",
+      "section": "Network Encryption & Gateway Architecture"
+    },
+    {
+      "id": "mutual-tls-mtls-for-service-to-service-zero-trust",
+      "title": "Mutual TLS (mTLS) for Service-to-Service Zero Trust",
+      "section": "Network Encryption & Gateway Architecture"
+    },
+    {
+      "id": "web-application-firewall-waf-rule-enforcement",
+      "title": "Web Application Firewall (WAF) Rule Enforcement",
+      "section": "Network Encryption & Gateway Architecture"
+    },
+    {
+      "id": "audit-hygiene-continuous-security-testing",
+      "title": "Audit Hygiene & Continuous Security Testing",
+      "section": "Logging, Monitoring & Automated CI/CD Audit (OWASP API10)"
+    },
+    {
+      "id": "security-telemetry",
+      "title": "Security Telemetry",
+      "section": "Audit Hygiene & Continuous Security Testing"
+    },
+    {
+      "id": "redact-pii-passwords-tokens-cardholder-data-in-logs",
+      "title": "Redact PII, Passwords, Tokens & Cardholder Data in Logs",
+      "section": "Audit Hygiene & Continuous Security Testing"
+    },
+    {
+      "id": "centralized-siem-log-ingestion-with-immutable-audit-trail",
+      "title": "Centralized SIEM Log Ingestion with Immutable Audit Trail",
+      "section": "Audit Hygiene & Continuous Security Testing"
+    },
+    {
+      "id": "real-time-security-alerting-for-unusual-failure-spikes",
+      "title": "Real-Time Security Alerting for Unusual Failure Spikes",
+      "section": "Audit Hygiene & Continuous Security Testing"
+    },
+    {
+      "id": "continuous-compliance",
+      "title": "Continuous Compliance",
+      "section": "Audit Hygiene & Continuous Security Testing"
+    },
+    {
+      "id": "automate-openapi-specification-linting-with-spectral",
+      "title": "Automate OpenAPI Specification Linting with Spectral",
+      "section": "Audit Hygiene & Continuous Security Testing"
+    },
+    {
+      "id": "sast-dast-vulnerability-scanners-in-ci-cd-pipeline",
+      "title": "SAST / DAST Vulnerability Scanners in CI/CD Pipeline",
+      "section": "Audit Hygiene & Continuous Security Testing"
+    },
+    {
+      "id": "retire-zombie-shadow-apis-with-continuous-cataloging",
+      "title": "Retire Zombie & Shadow APIs with Continuous Cataloging",
+      "section": "Audit Hygiene & Continuous Security Testing"
+    }
+  ]
+}

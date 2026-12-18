@@ -1,0 +1,1162 @@
+{
+  "human-decision-making": {
+    "description": "Understanding how people perceive options, weigh trade-offs, and act under limited attention allows UX designers to craft interfaces that align with real human cognition rather than idealized rational behavior.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Laws of UX",
+        "url": "https://lawsofux.com/"
+      }
+    ]
+  },
+  "frameworks-label": {
+    "description": "Behavioral design frameworks break human action into structured models—covering motivation, friction, cues, and mental effort—so designers can diagnose why users drop off and choose targeted interventions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Fogg Behavior Model",
+        "url": "https://www.behaviormodel.org/"
+      }
+    ]
+  },
+  "bj-fogg-behavior-model": {
+    "description": "BJ Fogg's Behavior Model (B = MAP) states that a behavior happens only when Motivation, Ability, and a Prompt converge at the same moment. Making an action easier to do often drives far more impact than trying to manufacture motivation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Fogg Behavior Model",
+        "url": "https://www.behaviormodel.org/"
+      },
+      {
+        "kind": "official",
+        "title": "BJ Fogg Behavior Design",
+        "url": "https://www.bjfogg.com/"
+      }
+    ]
+  },
+  "create-action-funnel": {
+    "description": "Stephen Wendel's CREATE Action Funnel models five sequential hurdles every conscious action must clear: Cue, Reaction, Evaluation, Ability, and Timing. Identifying which stage leaks lets UX teams fix the true bottleneck.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Fogg Behavior Model",
+        "url": "https://www.behaviormodel.org/"
+      }
+    ]
+  },
+  "spectrum-thinking-interventions": {
+    "description": "Design interventions sit on a spectrum from bypassing conscious effort through automation and defaults, to shaping recurring habits, to actively supporting deliberate reflection when users make high-stakes choices.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nudge Theory (The Decision Lab)",
+        "url": "https://thedecisionlab.com/reference-guide/psychology/nudge-theory"
+      }
+    ]
+  },
+  "dual-process-theory": {
+    "description": "Dual Process Theory distinguishes fast, automatic, intuitive thinking (System 1) from slow, effortful, analytical deliberation (System 2). Effective UX respects both systems by making routine tasks effortless and flagging critical decisions clearly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prospect Theory and Loss Aversion (NN/G)",
+        "url": "https://www.nngroup.com/articles/prospect-theory/"
+      }
+    ]
+  },
+  "buzzwords-label": {
+    "description": "UX literature borrows heavily from psychology and economics, often using overlapping terms like nudges, persuasive tech, and behavior design. Knowing their exact scope helps teams apply them ethically and accurately.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nudge Theory (The Decision Lab)",
+        "url": "https://thedecisionlab.com/reference-guide/psychology/nudge-theory"
+      }
+    ]
+  },
+  "nudge-theory": {
+    "description": "Nudge Theory alters choice architecture—such as smart defaults, clear framing, or visual salience—to guide users toward beneficial outcomes without restricting their freedom of choice or adding coercive barriers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nudge Theory (The Decision Lab)",
+        "url": "https://thedecisionlab.com/reference-guide/psychology/nudge-theory"
+      }
+    ]
+  },
+  "persuasive-technology": {
+    "description": "Persuasive technology applies interactive design, tailored feedback, and social cues to help users change attitudes or behaviors voluntarily. Ethical designers test whether a pattern genuinely serves the user's own goals.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "BJ Fogg Behavior Design",
+        "url": "https://www.bjfogg.com/"
+      }
+    ]
+  },
+  "behavioral-science": {
+    "description": "Behavioral science studies empirical patterns of human action across psychology, cognitive science, and sociology. Grounding UX hypotheses in behavioral evidence prevents teams from relying solely on intuition.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Laws of UX",
+        "url": "https://lawsofux.com/"
+      }
+    ]
+  },
+  "behavioral-economics": {
+    "description": "Behavioral economics examines systematic deviations from purely rational choice—such as loss aversion, present bias, and anchoring—explaining why pricing layouts, defaults, and framing strongly shift user decisions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prospect Theory (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Prospect_theory"
+      }
+    ]
+  },
+  "behavior-design": {
+    "description": "Behavior design translates behavioral research into concrete product flows, prompts, and feedback loops that help users bridge the gap between intending to do something and actually following through.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "BJ Fogg Behavior Design",
+        "url": "https://www.bjfogg.com/"
+      }
+    ]
+  },
+  "behavior-change-strategies": {
+    "description": "Once you define a target user behavior, you choose an overarching strategy: automate the outcome for the user, help them form or reshape a habit, or scaffold deliberate conscious decision-making.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Fogg Behavior Model",
+        "url": "https://www.behaviormodel.org/"
+      }
+    ]
+  },
+  "behavior-grid-label": {
+    "description": "Classifying a behavior by whether it is new, familiar, increasing, decreasing, or stopping—and whether it happens once, for a span, or permanently—determines which UX patterns will succeed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "BJ Fogg Behavior Design",
+        "url": "https://www.bjfogg.com/"
+      }
+    ]
+  },
+  "bj-fogg-behavior-grid": {
+    "description": "BJ Fogg's Behavior Grid maps 15 distinct behavior types across five columns (new, familiar, increase, decrease, stop) and three durations (one-time, finite span, ongoing path), clarifying that stopping an old habit requires very different UX than starting a new one.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "BJ Fogg Behavior Design",
+        "url": "https://www.bjfogg.com/"
+      }
+    ]
+  },
+  "cheating": {
+    "description": "In behavior design, 'cheating' means achieving the user's desired outcome without demanding repeated willpower—using smart defaults, automation, or incidental side effects of actions they already take.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The UX of Default Settings in a Product",
+        "url": "https://uxmag.com/articles/the-ux-of-default-settings-in-a-product"
+      }
+    ]
+  },
+  "defaulting": {
+    "description": "Defaulting pre-selects the safest, most helpful option—like automatic backups or retirement auto-enrollment—so users get a good outcome effortlessly while remaining free to customize settings anytime.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The UX of Default Settings in a Product",
+        "url": "https://uxmag.com/articles/the-ux-of-default-settings-in-a-product"
+      }
+    ]
+  },
+  "making-it-incidental": {
+    "description": "Making a desired behavior incidental embeds it as a natural byproduct of an activity the user already enjoys or completes, such as earning automatic savings round-ups whenever a card purchase occurs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nudge Theory (The Decision Lab)",
+        "url": "https://thedecisionlab.com/reference-guide/psychology/nudge-theory"
+      }
+    ]
+  },
+  "automate-repetition": {
+    "description": "Automating repetition asks the user to decide once—such as scheduling recurring bill payments or automated weekly summaries—and lets software execute every subsequent cycle reliably without ongoing effort.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The UX of Default Settings in a Product",
+        "url": "https://uxmag.com/articles/the-ux-of-default-settings-in-a-product"
+      }
+    ]
+  },
+  "make-or-change-habits": {
+    "description": "When an outcome requires recurring user action rather than one-time automation, UX designers either disrupt existing unwanted habit loops or build new positive cues, routines, and rewards.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Hooked Model (Nir Eyal)",
+        "url": "https://www.nirandfar.com/how-to-manufacture-desire/"
+      }
+    ]
+  },
+  "existing-behavior-group": {
+    "description": "Changing an entrenched habit is harder than teaching a new one because automatic cues trigger the routine before conscious thought intervenes. Effective designs interrupt cues, substitute routines, or add mindful friction.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Fogg Behavior Model",
+        "url": "https://www.behaviormodel.org/"
+      }
+    ]
+  },
+  "help-user-avoid-cue": {
+    "description": "Products can help users break unwanted habits by removing or muting environmental triggers—such as focus modes, notification schedules, or hiding distracting feeds during work hours.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nudge Theory (The Decision Lab)",
+        "url": "https://thedecisionlab.com/reference-guide/psychology/nudge-theory"
+      }
+    ]
+  },
+  "replace-routine": {
+    "description": "Rather than trying to erase a familiar cue entirely, routine replacement keeps the existing trigger and reward while guiding the user to perform a healthier or more productive action in between.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Hooked Model (Nir Eyal)",
+        "url": "https://www.nirandfar.com/how-to-manufacture-desire/"
+      }
+    ]
+  },
+  "use-consciousness": {
+    "description": "Introducing lightweight, deliberate friction—like a brief pause dialog, usage timer, or confirmation prompt—pulls an automatic habit back into conscious awareness so the user can choose intentionally.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "10 Usability Heuristics for User Interface Design (NN/G)",
+        "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+      }
+    ]
+  },
+  "mindfulness-avoid-cue": {
+    "description": "Mindfulness interventions train users to notice an internal or external craving cue—like boredom or stress—without automatically launching the habitual behavior, often supported by reflection check-ins.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Principle of Commitment and Behavioral Consistency (NN/G)",
+        "url": "https://www.nngroup.com/articles/commitment-consistency-ux/"
+      }
+    ]
+  },
+  "crowd-out-old-habit": {
+    "description": "Crowding out an old habit fills the same time slot or context with a competing positive routine that gradually displaces the unwanted behavior without relying on constant self-denial.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "BJ Fogg Behavior Design",
+        "url": "https://www.bjfogg.com/"
+      }
+    ]
+  },
+  "new-behavior-group": {
+    "description": "Establishing a brand-new habit requires anchoring a tiny, frictionless action to a reliable trigger and reinforcing it with immediate, meaningful feedback until the routine becomes automatic.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Hooked Model (Nir Eyal)",
+        "url": "https://www.nirandfar.com/how-to-manufacture-desire/"
+      }
+    ]
+  },
+  "nir-eyal-hook-model": {
+    "description": "Nir Eyal's Hook Model describes a four-stage habit loop—Trigger, Action, Variable Reward, and Investment—where each user investment improves the product and loads the next trigger for ethical retention.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Hooked Model (Nir Eyal)",
+        "url": "https://www.nirandfar.com/how-to-manufacture-desire/"
+      }
+    ]
+  },
+  "cue-routine-reward-model": {
+    "description": "The Cue-Routine-Reward habit loop shows how a consistent situational trigger initiates a learned routine that delivers a reinforcing payoff, eventually wiring the behavior into automatic memory.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Hooked Model (Nir Eyal)",
+        "url": "https://www.nirandfar.com/how-to-manufacture-desire/"
+      }
+    ]
+  },
+  "support-conscious-action": {
+    "description": "For infrequent, complex, or high-stakes tasks—like choosing insurance, configuring security, or filing taxes—good UX supports deliberate thinking with clear structure, plain explanations, and decision aids.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "10 Usability Heuristics for User Interface Design (NN/G)",
+        "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+      }
+    ]
+  },
+  "educate-encourage-user": {
+    "description": "Contextual microcopy, short just-in-time tips, and encouraging feedback build user confidence at the exact moment of need instead of dumping upfront manuals that nobody reads.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Onboarding and Connecting Smart Devices (NN/G)",
+        "url": "https://www.nngroup.com/articles/smart-device-onboarding/"
+      }
+    ]
+  },
+  "help-user-think-action": {
+    "description": "Structured checklists, comparison tables, and previews of consequences help users reason through unfamiliar actions calmly, lowering anxiety and preventing costly mistakes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cognitive Load (Laws of UX)",
+        "url": "https://lawsofux.com/cognitive-load/"
+      }
+    ]
+  },
+  "create-user-personas": {
+    "description": "Research-backed user personas synthesize interview and observational data into concrete archetypes capturing goals, context, pain points, and constraints so the whole product team designs for real people.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Personas Make Users Memorable (NN/G)",
+        "url": "https://www.nngroup.com/articles/persona/"
+      },
+      {
+        "kind": "docs",
+        "title": "Personas: Study Guide (NN/G)",
+        "url": "https://www.nngroup.com/articles/personas-study-guide/"
+      }
+    ]
+  },
+  "understanding-product": {
+    "description": "Strong UX starts by aligning user needs with product strategy: clarifying the target outcome, business model, and competitive landscape before drawing a single wireframe.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Business Model Canvas (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Business_model_canvas"
+      }
+    ]
+  },
+  "clarify-product-label": {
+    "description": "Before designing interfaces, teams explicitly define the product's behavioral equation: what measurable outcome matters, which specific actor must act, and what concrete action drives that outcome.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Personas Make Users Memorable (NN/G)",
+        "url": "https://www.nngroup.com/articles/persona/"
+      }
+    ]
+  },
+  "target-outcome": {
+    "description": "The target outcome states the real-world value the product exists to achieve—for both the user and the business—serving as the north-star metric against which every design trade-off is evaluated.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "A/B Testing 101 (NN/G)",
+        "url": "https://www.nngroup.com/articles/ab-testing/"
+      }
+    ]
+  },
+  "target-actor": {
+    "description": "Identifying the target actor narrows design focus to the specific user segment whose behavior must change, grounded in their actual environment, technical fluency, and daily constraints.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Personas Make Users Memorable (NN/G)",
+        "url": "https://www.nngroup.com/articles/persona/"
+      }
+    ]
+  },
+  "target-action": {
+    "description": "The target action translates a high-level goal into a concrete, observable step the user can take inside the product—such as completing setup, logging an entry, or sharing a report.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What Are User Flows? (IxDF)",
+        "url": "https://ixdf.org/literature/topics/user-flows"
+      }
+    ]
+  },
+  "existing-business-model-group": {
+    "description": "Mapping the current business model shows how the product creates, delivers, and captures value today, helping UX designers spot where user friction directly harms revenue or retention.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Business Model Canvas (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Business_model_canvas"
+      }
+    ]
+  },
+  "business-model-canvas": {
+    "description": "Alexander Osterwalder's Business Model Canvas lays out nine interconnected building blocks—value propositions, segments, channels, relationships, revenues, resources, activities, partners, and costs—on a single shared view.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Business Model Canvas (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Business_model_canvas"
+      }
+    ]
+  },
+  "lean-canvas": {
+    "description": "Ash Maurya's Lean Canvas adapts the Business Model Canvas for early-stage products by emphasizing problem statements, unfair advantage, key metrics, and customer acquisition channels over static partner lists.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Business Model Canvas & Lean Canvas Overview (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Business_model_canvas"
+      }
+    ]
+  },
+  "new-business-model-group": {
+    "description": "When entering a new market or repositioning a product, exploring alternative monetization and delivery models helps designers align pricing, onboarding, and retention loops with user value.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Porter's Five Forces (Harvard Business School ISC)",
+        "url": "https://www.isc.hbs.edu/strategy/business-strategy/Pages/the-five-forces.aspx"
+      }
+    ]
+  },
+  "business-model-inspirator": {
+    "description": "Studying proven business model patterns—such as freemium, marketplaces, subscriptions, and usage-based tiers—sparks fresh ways to package features and lower initial adoption barriers for users.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Business Model Canvas (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Business_model_canvas"
+      }
+    ]
+  },
+  "competitor-analysis": {
+    "description": "Competitor analysis audits direct and indirect alternatives across onboarding, pricing, core workflows, and usability gaps to identify user expectations and opportunities for meaningful differentiation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Porter's Five Forces (Harvard Business School ISC)",
+        "url": "https://www.isc.hbs.edu/strategy/business-strategy/Pages/the-five-forces.aspx"
+      }
+    ]
+  },
+  "five-forces-model": {
+    "description": "Michael Porter's Five Forces evaluates industry rivalry, supplier power, buyer power, threat of new entrants, and substitutes, helping product designers understand switching costs and competitive pressure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Five Forces (Harvard Business School ISC)",
+        "url": "https://www.isc.hbs.edu/strategy/business-strategy/Pages/the-five-forces.aspx"
+      }
+    ]
+  },
+  "swot-analysis": {
+    "description": "SWOT analysis organizes a product's internal Strengths and Weaknesses alongside external Opportunities and Threats into a compact strategic matrix that guides roadmap and UX prioritization.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Five Forces & Strategic Positioning (Harvard Business School ISC)",
+        "url": "https://www.isc.hbs.edu/strategy/business-strategy/Pages/the-five-forces.aspx"
+      }
+    ]
+  },
+  "conceptual-design": {
+    "description": "Conceptual design turns research and product strategy into concrete user stories, end-to-end journey maps, and structured workflow diagrams before committing to pixel-level UI details.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Journey Mapping 101 (NN/G)",
+        "url": "https://www.nngroup.com/articles/journey-mapping-101/"
+      }
+    ]
+  },
+  "product-backlog-label": {
+    "description": "Translating UX insights into a prioritized product backlog ensures user pain points and behavioral improvements become actionable engineering items rather than forgotten research slide decks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "User Stories With Examples (Atlassian)",
+        "url": "https://www.atlassian.com/agile/project-management/user-stories"
+      }
+    ]
+  },
+  "user-stories": {
+    "description": "User stories capture a capability from the user's perspective—who wants what and why—along with clear acceptance criteria so designers and engineers stay anchored on outcomes rather than feature checklists.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "User Stories With Examples (Atlassian)",
+        "url": "https://www.atlassian.com/agile/project-management/user-stories"
+      }
+    ]
+  },
+  "things-to-lookout-label": {
+    "description": "Throughout conceptual design, continuously audit flows for brevity, clarity, visible progress, meaningful milestones, and unmistakable completion feedback so users never feel lost mid-task.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "10 Usability Heuristics for User Interface Design (NN/G)",
+        "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+      }
+    ]
+  },
+  "keep-short-simple": {
+    "description": "Trimming unnecessary form fields, redundant steps, and jargon respects users' limited time and working memory. Every extra screen or question added to a flow increases abandonment measurably.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hick's Law (Laws of UX)",
+        "url": "https://lawsofux.com/hicks-law/"
+      }
+    ]
+  },
+  "easy-understand-complete": {
+    "description": "Using plain user vocabulary, logical step ordering, inline validation, and clear error recovery ensures people can finish tasks on the first try without guessing hidden system rules.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "10 Usability Heuristics for User Interface Design (NN/G)",
+        "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+      }
+    ]
+  },
+  "progress-visible": {
+    "description": "Step indicators, percent-done bars, and loading states communicate where the user is and how much remains, reducing uncertainty and making multi-step workflows feel faster and more controllable.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Progress Indicators Make a Slow System Less Insufferable (NN/G)",
+        "url": "https://www.nngroup.com/articles/progress-indicators/"
+      }
+    ]
+  },
+  "progress-meaningful": {
+    "description": "Tying progress visuals to tangible user wins—such as completed profile sections, lessons mastered, or money saved—harnesses the Goal-Gradient Effect to motivate users as they near the finish line.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Goal-Gradient Effect (Laws of UX)",
+        "url": "https://lawsofux.com/goal-gradient-effect/"
+      }
+    ]
+  },
+  "successful-completion-visible": {
+    "description": "An unambiguous confirmation screen, receipt, or state transition reassures users that their action succeeded and ends the journey on a positive note—directly leveraging the Peak-End Rule.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Peak-End Rule (Laws of UX)",
+        "url": "https://lawsofux.com/articles/2020/peak-end-rule/"
+      }
+    ]
+  },
+  "deliverables-label": {
+    "description": "Conceptual design deliverables—experience maps, flowcharts, wireflows, and process notations—create a shared visual language for aligning product, design, and engineering on how journeys work.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wireflows: A UX Deliverable for Workflows and Apps (NN/G)",
+        "url": "https://www.nngroup.com/articles/wireflows/"
+      }
+    ]
+  },
+  "customer-experience-map": {
+    "description": "Customer experience maps chart a user's end-to-end interactions across channels alongside their actions, mindsets, and emotional highs and lows to spotlight friction and high-impact opportunities.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Journey Mapping 101 (NN/G)",
+        "url": "https://www.nngroup.com/articles/journey-mapping-101/"
+      }
+    ]
+  },
+  "simple-flowchart": {
+    "description": "Simple flowcharts map entry points, user actions, conditional branches, and error paths using standard boxes and diamonds so teams can spot dead ends and missing states quickly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What Are User Flows? (IxDF)",
+        "url": "https://ixdf.org/literature/topics/user-flows"
+      }
+    ]
+  },
+  "event-driven-process-chain": {
+    "description": "Event-driven Process Chains (EPC) model complex business workflows by alternating triggering events, functions, and logical connectors (AND, OR, XOR) to clarify operational handoffs across enterprise systems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wireflows: A UX Deliverable for Workflows and Apps (NN/G)",
+        "url": "https://www.nngroup.com/articles/wireflows/"
+      }
+    ]
+  },
+  "bpmn": {
+    "description": "Business Process Model and Notation (BPMN 2.0) is an OMG standard graphical language with swimlanes, gateways, and message flows for documenting cross-team business processes rigorously.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What Are User Flows? (IxDF)",
+        "url": "https://ixdf.org/literature/topics/user-flows"
+      }
+    ]
+  },
+  "prototyping": {
+    "description": "Prototyping turns abstract concepts into clickable wireframes and interactive mockups so teams can test comprehension, navigation, and edge cases with real users before investing in production code.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "Prototypes vs Wireframes in UX Projects (NN/G)",
+        "url": "https://www.nngroup.com/videos/prototypes-vs-wireframes-ux-projects/"
+      }
+    ]
+  },
+  "left-column-title": {
+    "description": "Low-fidelity wireframing focuses attention on information hierarchy, layout structure, and user flow without letting colors, photography, or visual polish distract reviewers from core usability.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "Prototypes vs Wireframes in UX Projects (NN/G)",
+        "url": "https://www.nngroup.com/videos/prototypes-vs-wireframes-ux-projects/"
+      }
+    ]
+  },
+  "figma": {
+    "description": "Figma is a collaborative browser-based interface design and prototyping tool featuring auto layout, reusable component libraries, variables, and developer handoff inspection in one shared workspace.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Figma Developer Docs",
+        "url": "https://developers.figma.com/docs/plugins/get-help/"
+      }
+    ]
+  },
+  "sketch": {
+    "description": "Sketch is a native macOS vector UI design platform offering reusable symbols, shared libraries, interactive prototyping, and collaborative web inspection for digital product teams.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sketch Official Documentation",
+        "url": "https://www.sketch.com/docs/"
+      }
+    ]
+  },
+  "balsamiq": {
+    "description": "Balsamiq is a rapid low-fidelity wireframing tool with intentionally sketch-like UI controls that keeps early stakeholder discussions focused on structure and workflow rather than visual styling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Beginning to Sketch Ideas in Balsamiq",
+        "url": "https://balsamiq.com/learn/learning-tracks/rapid-wireframing/sketching-ideas/"
+      }
+    ]
+  },
+  "good-layout-rules": {
+    "description": "Strong interface layouts apply visual hierarchy, proximity, alignment, contrast, and generous whitespace so users can scan a screen and spot the primary action in a single glance.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: CSS Layout",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout"
+      },
+      {
+        "kind": "docs",
+        "title": "Laws of UX",
+        "url": "https://lawsofux.com/"
+      }
+    ]
+  },
+  "right-column-title": {
+    "description": "Reusable UX patterns solve recurring behavioral and interaction challenges—from grabbing fleeting attention with crisp calls to action to sustaining long-term engagement through trackers and tutorials.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Laws of UX",
+        "url": "https://lawsofux.com/"
+      }
+    ]
+  },
+  "attention-patterns-label": {
+    "description": "When users only glance at a screen for seconds, lightweight patterns—clear calls to action, micro-tips, status summaries, and timely reminders—deliver value without demanding extended focus.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Von Restorff Effect (Laws of UX)",
+        "url": "https://lawsofux.com/von-restorff-effect/"
+      }
+    ]
+  },
+  "call-to-action": {
+    "description": "A strong Call to Action pairs a specific, action-oriented verb label with high visual contrast and clear placement so users immediately recognize what happens next when they click.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Von Restorff Effect (Laws of UX)",
+        "url": "https://lawsofux.com/von-restorff-effect/"
+      }
+    ]
+  },
+  "how-to-tips": {
+    "description": "Contextual how-to tips surface brief, actionable guidance inline—such as helper text, empty-state prompts, or dismissible callouts—right when a user encounters an unfamiliar control.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Onboarding and Connecting Smart Devices (NN/G)",
+        "url": "https://www.nngroup.com/articles/smart-device-onboarding/"
+      }
+    ]
+  },
+  "status-reports": {
+    "description": "Periodic status reports and concise dashboards summarize recent progress, spending, or health metrics at a glance, helping users notice drift early and take corrective action.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Progress Indicators Make a Slow System Less Insufferable (NN/G)",
+        "url": "https://www.nngroup.com/articles/progress-indicators/"
+      }
+    ]
+  },
+  "reminders-planning": {
+    "description": "Timely reminders and planning prompts nudge users right before a target moment—such as calendar alerts or bedtime wind-down cues—turning vague intentions into scheduled action.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Principle of Commitment and Behavioral Consistency (NN/G)",
+        "url": "https://www.nngroup.com/articles/commitment-consistency-ux/"
+      }
+    ]
+  },
+  "influence-patterns-label": {
+    "description": "When a product has recurring touchpoints over weeks or months, richer patterns—goal trackers, interactive tutorials, decision aids, and social features—can sustain deeper behavior change.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Goal-Gradient Effect (Laws of UX)",
+        "url": "https://lawsofux.com/goal-gradient-effect/"
+      }
+    ]
+  },
+  "behavior-change-games": {
+    "description": "Behavior change games embed real-world learning, fitness, or savings goals inside playful mechanics, narrative milestones, and safe practice loops so challenging habits feel intrinsically rewarding.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "Social Media and Gamification (NN/G)",
+        "url": "https://www.nngroup.com/videos/social-media-gamification/"
+      }
+    ]
+  },
+  "decision-making-support": {
+    "description": "Decision-support interfaces—such as side-by-side plan comparisons, interactive calculators, and tailored recommendations—translate complex attributes into clear trade-offs users can evaluate confidently.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hick's Law (Laws of UX)",
+        "url": "https://lawsofux.com/hicks-law/"
+      }
+    ]
+  },
+  "gamification": {
+    "description": "Gamification applies points, streaks, badges, and levels to non-game workflows to reinforce steady progress. Done thoughtfully it celebrates real mastery; overused it feels hollow or manipulative.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "Social Media and Gamification (NN/G)",
+        "url": "https://www.nngroup.com/videos/social-media-gamification/"
+      }
+    ]
+  },
+  "goal-trackers": {
+    "description": "Goal trackers let users define concrete targets, log progress visually, and celebrate streaks or milestones—sustaining motivation by making incremental gains unmistakable over time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Goal-Gradient Effect (Laws of UX)",
+        "url": "https://lawsofux.com/goal-gradient-effect/"
+      }
+    ]
+  },
+  "reminders": {
+    "description": "Effective reminders arrive at an actionable time and place, offer one-tap completion or snooze, and respect user quiet hours so notifications remain helpful prompts instead of ignored noise.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Fogg Behavior Model",
+        "url": "https://www.behaviormodel.org/"
+      }
+    ]
+  },
+  "social-sharing": {
+    "description": "Social sharing lets users celebrate milestones, invite collaborators, or compare achievements with peers—amplifying accountability and organic discovery when privacy controls stay clear.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Social Proof in the User Experience (NN/G)",
+        "url": "https://www.nngroup.com/articles/social-proof-ux/"
+      }
+    ]
+  },
+  "tutorials": {
+    "description": "Interactive tutorials teach core workflows by guiding users through one real task at a time rather than forcing them through passive slideshows they immediately forget.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Onboarding and Connecting Smart Devices (NN/G)",
+        "url": "https://www.nngroup.com/articles/smart-device-onboarding/"
+      }
+    ]
+  },
+  "planners": {
+    "description": "In-app planners help users commit to concrete dates, budgets, or schedules up front—breaking overwhelming long-term objectives into manageable next actions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Principle of Commitment and Behavioral Consistency (NN/G)",
+        "url": "https://www.nngroup.com/articles/commitment-consistency-ux/"
+      }
+    ]
+  },
+  "ux-best-practices": {
+    "description": "Proven UX best practices guide users smoothly across every stage of action: capturing attention cleanly, earning intuitive trust, supporting clear evaluation, motivating timely action, and removing friction.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "10 Usability Heuristics for User Interface Design (NN/G)",
+        "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+      }
+    ]
+  },
+  "getting-attention-label": {
+    "description": "Users cannot act on a feature they never notice. Capturing attention ethically means simplifying visual hierarchy, cutting competing clutter, and spotlighting the single most relevant action.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Von Restorff Effect (Laws of UX)",
+        "url": "https://lawsofux.com/von-restorff-effect/"
+      }
+    ]
+  },
+  "tell-user-action": {
+    "description": "State the desired action directly in plain, active language—such as 'Save draft' or 'Verify email'—instead of vague labels or passive copy that leaves users wondering what is expected.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Atlassian Design System: Voice and Tone",
+        "url": "https://atlassian.design/foundations/content/voice-tone"
+      }
+    ]
+  },
+  "clear-page-distractions": {
+    "description": "Removing competing banners, decorative widgets, and irrelevant navigation links during critical flows like checkout or onboarding preserves user focus and measurably lifts task completion.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cognitive Load (Laws of UX)",
+        "url": "https://lawsofux.com/cognitive-load/"
+      }
+    ]
+  },
+  "make-clear-where-act": {
+    "description": "Strong visual affordances—distinct primary button styling, ample target size, whitespace framing, and clear focal paths—ensure users immediately see where to click or tap next.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Von Restorff Effect (Laws of UX)",
+        "url": "https://lawsofux.com/von-restorff-effect/"
+      }
+    ]
+  },
+  "positive-reaction-label": {
+    "description": "Users form an intuitive gut impression of credibility and safety during the first milliseconds of viewing an interface. Visual craft, genuine expertise, authentic voice, and peer validation earn early trust.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Aesthetic-Usability Effect (Laws of UX)",
+        "url": "https://lawsofux.com/aesthetic-usability-effect/"
+      }
+    ]
+  },
+  "professional-beautiful": {
+    "description": "The Aesthetic-Usability Effect shows that clean typography, balanced spacing, and polished visual craft make users perceive a product as more trustworthy and easier to use—though aesthetics must still rest on solid usability.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Aesthetic-Usability Effect (Laws of UX)",
+        "url": "https://lawsofux.com/aesthetic-usability-effect/"
+      }
+    ]
+  },
+  "strong-authority": {
+    "description": "Citing verifiable credentials, domain experts, security certifications, or peer-reviewed sources reduces uncertainty when users evaluate unfamiliar health, financial, or enterprise products.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Authority Principle (NN/G)",
+        "url": "https://www.nngroup.com/articles/authority-principle/"
+      }
+    ]
+  },
+  "authentic-personal": {
+    "description": "Warm, human microcopy and honest transparency—acknowledging real people behind the product and tailoring content respectfully—build lasting rapport far better than generic corporate clichés.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Atlassian Design System: Voice and Tone",
+        "url": "https://atlassian.design/foundations/content/voice-tone"
+      }
+    ]
+  },
+  "social-proof": {
+    "description": "Authentic customer reviews, usage counts, and case studies show users how peers succeeded with a product, lowering perceived risk during signup or purchase decisions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Social Proof in the User Experience (NN/G)",
+        "url": "https://www.nngroup.com/articles/social-proof-ux/"
+      }
+    ]
+  },
+  "conscious-evaluation-label": {
+    "description": "When users pause to weigh costs against benefits, clear framing, curated options, low mental effort, and transparent trade-offs help them reach a confident decision without regret.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prospect Theory and Loss Aversion (NN/G)",
+        "url": "https://www.nngroup.com/articles/prospect-theory/"
+      }
+    ]
+  },
+  "prime-associations": {
+    "description": "Relevant imagery, clear headlines, and contextual framing activate the right mental model before a decision, helping users connect a feature directly to the problem they care about solving.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nudge Theory (The Decision Lab)",
+        "url": "https://thedecisionlab.com/reference-guide/psychology/nudge-theory"
+      }
+    ]
+  },
+  "avoid-direct-payments": {
+    "description": "Reducing the 'pain of paying'—through transparent subscriptions, bundled tiers, or deferred billing after a free trial—lets users experience value before confronting repeated per-click payment friction.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prospect Theory and Loss Aversion (NN/G)",
+        "url": "https://www.nngroup.com/articles/prospect-theory/"
+      }
+    ]
+  },
+  "avoid-choice-overload": {
+    "description": "Presenting too many indistinguishable plans, filters, or buttons triggers analysis paralysis and buyer's remorse. Curating 3 to 4 clear options with a recommended default speeds up confident selection.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "Choice Overload Impedes User Decision-Making (NN/G)",
+        "url": "https://www.nngroup.com/videos/choice-overload/"
+      },
+      {
+        "kind": "docs",
+        "title": "Hick's Law (Laws of UX)",
+        "url": "https://lawsofux.com/hicks-law/"
+      }
+    ]
+  },
+  "avoid-cognitive-overhead": {
+    "description": "Every calculation, unfamiliar acronym, or memory jump forced on a user drains working memory. Pre-computing totals, grouping related inputs, and showing context inline keep mental effort low.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cognitive Load (Laws of UX)",
+        "url": "https://lawsofux.com/cognitive-load/"
+      }
+    ]
+  },
+  "leverage-loss-aversion": {
+    "description": "Because people feel losses roughly twice as intensely as equivalent gains, highlighting what users stand to protect—like unsaved work, security posture, or expiring credits—motivates action more strongly than abstract gains.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prospect Theory and Loss Aversion (NN/G)",
+        "url": "https://www.nngroup.com/articles/prospect-theory/"
+      }
+    ]
+  },
+  "peer-comparisons": {
+    "description": "Showing anonymized benchmarks—such as how a household's energy use compares to efficient neighbors—helps users calibrate their own performance and nudges positive adjustments.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Social Proof in the User Experience (NN/G)",
+        "url": "https://www.nngroup.com/articles/social-proof-ux/"
+      }
+    ]
+  },
+  "use-competition": {
+    "description": "Friendly leaderboards, team challenges, and opt-in leagues can energize motivated users in fitness or learning apps, provided beginners can compete in fair cohorts rather than feeling discouraged.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "Social Media and Gamification (NN/G)",
+        "url": "https://www.nngroup.com/videos/social-media-gamification/"
+      }
+    ]
+  },
+  "urgency-label": {
+    "description": "Even convinced users often procrastinate unless the interface gives them a concrete, honest reason to act now—using timely framing, prior commitments, or genuine deadlines without fake dark patterns.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Scarcity Principle in UI Design (NN/G)",
+        "url": "https://www.nngroup.com/articles/scarcity-principle-ux/"
+      }
+    ]
+  },
+  "avoid-temporal-myopia": {
+    "description": "Humans heavily discount distant future benefits in favor of immediate comfort. Translating long-term outcomes into concrete, immediate wins or vivid future projections counteracts present bias.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prospect Theory (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Prospect_theory"
+      }
+    ]
+  },
+  "prior-commitment": {
+    "description": "Gently reminding users of a goal or small pledge they voluntarily set earlier taps into behavioral consistency, motivating them to follow through on their own stated intentions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Principle of Commitment and Behavioral Consistency (NN/G)",
+        "url": "https://www.nngroup.com/articles/commitment-consistency-ux/"
+      }
+    ]
+  },
+  "commitment-friends": {
+    "description": "Sharing a goal or workout pledge with friends or accountability partners adds constructive social commitment, significantly increasing follow-through compared to private intentions alone.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Principle of Commitment and Behavioral Consistency (NN/G)",
+        "url": "https://www.nngroup.com/articles/commitment-consistency-ux/"
+      }
+    ]
+  },
+  "reward-scarce": {
+    "description": "Communicating genuine limited availability—such as real remaining event seats or seasonal cohorts—increases perceived value and encourages timely decisions, whereas fabricated scarcity destroys trust.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Scarcity Principle in UI Design (NN/G)",
+        "url": "https://www.nngroup.com/articles/scarcity-principle-ux/"
+      }
+    ]
+  },
+  "make-easy-label": {
+    "description": "Reducing friction is the highest-leverage lever in UX: turning intentions into concrete plans, pre-filling smart defaults, cutting redundant input, and normalizing easy next steps.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cognitive Load (Laws of UX)",
+        "url": "https://lawsofux.com/cognitive-load/"
+      }
+    ]
+  },
+  "implementation-intentions": {
+    "description": "Prompting users to specify when, where, and how they will act ('Every weekday at 8am, I will review my tasks') creates a concrete if-then mental cue that sharply raises completion rates.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Principle of Commitment and Behavioral Consistency (NN/G)",
+        "url": "https://www.nngroup.com/articles/commitment-consistency-ux/"
+      }
+    ]
+  },
+  "default-everything": {
+    "description": "Pre-populating sensible form values, regional formats, and recommended workspace settings lets users complete workflows with minimal clicks while keeping overrides accessible whenever needed.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The UX of Default Settings in a Product",
+        "url": "https://uxmag.com/articles/the-ux-of-default-settings-in-a-product"
+      }
+    ]
+  },
+  "lessen-burden": {
+    "description": "Use autofill, single sign-on, progressive disclosure, and smart data lookups so users never have to retype information the system can safely infer or fetch for them.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cognitive Load (Laws of UX)",
+        "url": "https://lawsofux.com/cognitive-load/"
+      }
+    ]
+  },
+  "peer-comparisons-easy": {
+    "description": "Highlighting the most popular option or showing how similar teams configured a workflow turns peer behavior into a shortcut that simplifies complex setup choices.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Social Proof in the User Experience (NN/G)",
+        "url": "https://www.nngroup.com/articles/social-proof-ux/"
+      }
+    ]
+  },
+  "measuring-impact": {
+    "description": "Design hypotheses are only validated once live user data confirms they moved target behaviors without harming guardrail metrics. Rigorous experimentation closes the loop between research and iteration.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "A/B Testing 101 (NN/G)",
+        "url": "https://www.nngroup.com/articles/ab-testing/"
+      }
+    ]
+  },
+  "testing-methods-label": {
+    "description": "Quantitative UX experimentation compares live interface variations across randomized user cohorts, pairing primary conversion metrics with guardrail metrics like retention and error rates.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "A/B Testing 101 (NN/G)",
+        "url": "https://www.nngroup.com/articles/ab-testing/"
+      }
+    ]
+  },
+  "multivariate-testing": {
+    "description": "Multivariate testing varies multiple UI elements simultaneously—such as headline, hero image, and CTA copy—to measure interaction effects, though it requires substantially higher traffic than A/B testing.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "A/B Testing 101 (NN/G)",
+        "url": "https://www.nngroup.com/articles/ab-testing/"
+      }
+    ]
+  },
+  "incremental-ab-testing": {
+    "description": "Incremental A/B testing isolates a single hypothesis-driven design change against a control group, allowing teams with moderate traffic to achieve statistical confidence and learn cleanly what drove impact.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "A/B Testing 101 (NN/G)",
+        "url": "https://www.nngroup.com/articles/ab-testing/"
+      }
+    ]
+  },
+  "gather-lessons-prioritize": {
+    "description": "After each experiment or usability study, synthesize both wins and failed hypotheses into a shared repository, update personas and flows, and prioritize the next highest-leverage design iteration.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "A/B Testing 101 (NN/G)",
+        "url": "https://www.nngroup.com/articles/ab-testing/"
+      }
+    ]
+  }
+}

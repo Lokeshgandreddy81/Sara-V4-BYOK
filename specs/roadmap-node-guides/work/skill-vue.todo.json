@@ -1,0 +1,426 @@
+{
+  "roadmapId": "skill-vue",
+  "roadmapTitle": "Vue",
+  "nodes": [
+    {
+      "id": "components",
+      "title": "Components",
+      "section": "Core Vue Architecture"
+    },
+    {
+      "id": "single-file-components-sfc",
+      "title": "Single File Components (SFC)",
+      "section": "Components"
+    },
+    {
+      "id": "create-vue",
+      "title": "create-vue",
+      "section": "Components"
+    },
+    {
+      "id": "component-registration",
+      "title": "Component Registration",
+      "section": "Components"
+    },
+    {
+      "id": "props-events",
+      "title": "Props & Events",
+      "section": "Components"
+    },
+    {
+      "id": "v-model-binding",
+      "title": "v-model Binding",
+      "section": "Components"
+    },
+    {
+      "id": "attribute-inheritance",
+      "title": "Attribute Inheritance",
+      "section": "Components"
+    },
+    {
+      "id": "templates",
+      "title": "Templates",
+      "section": "Core Vue Architecture"
+    },
+    {
+      "id": "template-syntax",
+      "title": "Template Syntax",
+      "section": "Templates"
+    },
+    {
+      "id": "interpolation",
+      "title": "Interpolation",
+      "section": "Templates"
+    },
+    {
+      "id": "v-once",
+      "title": "v-once",
+      "section": "Templates"
+    },
+    {
+      "id": "v-pre",
+      "title": "v-pre",
+      "section": "Templates"
+    },
+    {
+      "id": "v-cloak",
+      "title": "v-cloak",
+      "section": "Templates"
+    },
+    {
+      "id": "optimizing-renders",
+      "title": "Optimizing Renders",
+      "section": "Templates"
+    },
+    {
+      "id": "directives",
+      "title": "Directives",
+      "section": "Core Vue Architecture"
+    },
+    {
+      "id": "built-in-directives",
+      "title": "Built-in Directives",
+      "section": "Directives"
+    },
+    {
+      "id": "v-if-v-else-v-else-if",
+      "title": "v-if / v-else / v-else-if",
+      "section": "Directives"
+    },
+    {
+      "id": "v-show",
+      "title": "v-show",
+      "section": "Directives"
+    },
+    {
+      "id": "v-for-lists",
+      "title": "v-for (Lists)",
+      "section": "Directives"
+    },
+    {
+      "id": "v-bind",
+      "title": "v-bind",
+      "section": "Directives"
+    },
+    {
+      "id": "v-on",
+      "title": "v-on (@)",
+      "section": "Directives"
+    },
+    {
+      "id": "v-model",
+      "title": "v-model",
+      "section": "Directives"
+    },
+    {
+      "id": "v-slot",
+      "title": "v-slot (#)",
+      "section": "Directives"
+    },
+    {
+      "id": "v-html-v-text",
+      "title": "v-html / v-text",
+      "section": "Directives"
+    },
+    {
+      "id": "api-styles",
+      "title": "API Styles",
+      "section": "Core Vue Architecture"
+    },
+    {
+      "id": "composition-api-script-setup",
+      "title": "Composition API (<script setup>)",
+      "section": "API Styles"
+    },
+    {
+      "id": "options-api",
+      "title": "Options API",
+      "section": "API Styles"
+    },
+    {
+      "id": "app-configurations",
+      "title": "App Configurations",
+      "section": "Core Vue Architecture"
+    },
+    {
+      "id": "error-warn-handler",
+      "title": "Error / Warn Handler",
+      "section": "App Configurations"
+    },
+    {
+      "id": "global-properties",
+      "title": "Global Properties",
+      "section": "App Configurations"
+    },
+    {
+      "id": "performance-tracing",
+      "title": "Performance Tracing",
+      "section": "App Configurations"
+    },
+    {
+      "id": "lifecycle-hooks",
+      "title": "Lifecycle Hooks",
+      "section": "Interactivity & Reactivity"
+    },
+    {
+      "id": "onmounted-onunmounted",
+      "title": "onMounted / onUnmounted",
+      "section": "Lifecycle Hooks"
+    },
+    {
+      "id": "onupdated",
+      "title": "onUpdated",
+      "section": "Lifecycle Hooks"
+    },
+    {
+      "id": "onerrorcaptured",
+      "title": "onErrorCaptured",
+      "section": "Lifecycle Hooks"
+    },
+    {
+      "id": "event-handling",
+      "title": "Event Handling",
+      "section": "Interactivity & Reactivity"
+    },
+    {
+      "id": "binding-events",
+      "title": "Binding Events",
+      "section": "Event Handling"
+    },
+    {
+      "id": "inline-method-handlers",
+      "title": "Inline / Method Handlers",
+      "section": "Event Handling"
+    },
+    {
+      "id": "event-modifiers-prevent-stop",
+      "title": "Event Modifiers (.prevent, .stop)",
+      "section": "Event Handling"
+    },
+    {
+      "id": "key-mouse-modifiers",
+      "title": "Key & Mouse Modifiers",
+      "section": "Event Handling"
+    },
+    {
+      "id": "forms-handling",
+      "title": "Forms Handling",
+      "section": "Interactivity & Reactivity"
+    },
+    {
+      "id": "input-bindings",
+      "title": "Input Bindings",
+      "section": "Forms Handling"
+    },
+    {
+      "id": "modifiers-lazy-number-trim",
+      "title": "Modifiers (.lazy, .number, .trim)",
+      "section": "Forms Handling"
+    },
+    {
+      "id": "computed-properties",
+      "title": "Computed Properties",
+      "section": "Interactivity & Reactivity"
+    },
+    {
+      "id": "computed-vs-methods",
+      "title": "computed() vs methods",
+      "section": "Computed Properties"
+    },
+    {
+      "id": "watch-watcheffect",
+      "title": "watch() & watchEffect()",
+      "section": "Computed Properties"
+    },
+    {
+      "id": "provide-inject",
+      "title": "Provide / Inject",
+      "section": "Computed Properties"
+    },
+    {
+      "id": "custom-directives",
+      "title": "Custom Directives",
+      "section": "Computed Properties"
+    },
+    {
+      "id": "slots-scoped-slots",
+      "title": "Slots & Scoped Slots",
+      "section": "Computed Properties"
+    },
+    {
+      "id": "vueuse-utility-collection",
+      "title": "VueUse Utility Collection",
+      "section": "Computed Properties"
+    },
+    {
+      "id": "routing",
+      "title": "Routing",
+      "section": "Routing, State & Fullstack"
+    },
+    {
+      "id": "vue-router-official",
+      "title": "Vue Router (Official)",
+      "section": "Routing"
+    },
+    {
+      "id": "nested-routes",
+      "title": "Nested Routes",
+      "section": "Routing"
+    },
+    {
+      "id": "navigation-guards",
+      "title": "Navigation Guards",
+      "section": "Routing"
+    },
+    {
+      "id": "route-meta-fields",
+      "title": "Route Meta Fields",
+      "section": "Routing"
+    },
+    {
+      "id": "state-management",
+      "title": "State Management",
+      "section": "Routing, State & Fullstack"
+    },
+    {
+      "id": "pinia-official-recommendation",
+      "title": "Pinia (Official Recommendation)",
+      "section": "State Management"
+    },
+    {
+      "id": "state-getters-actions",
+      "title": "State, Getters, Actions",
+      "section": "State Management"
+    },
+    {
+      "id": "plugins-persistence",
+      "title": "Plugins & Persistence",
+      "section": "State Management"
+    },
+    {
+      "id": "forms-ecosystem",
+      "title": "Forms Ecosystem",
+      "section": "Routing, State & Fullstack"
+    },
+    {
+      "id": "veevalidate",
+      "title": "VeeValidate",
+      "section": "Forms Ecosystem"
+    },
+    {
+      "id": "formkit",
+      "title": "FormKit",
+      "section": "Forms Ecosystem"
+    },
+    {
+      "id": "vuelidate",
+      "title": "Vuelidate",
+      "section": "Forms Ecosystem"
+    },
+    {
+      "id": "ssr-ssg-frameworks",
+      "title": "SSR & SSG Frameworks",
+      "section": "Routing, State & Fullstack"
+    },
+    {
+      "id": "nuxt-js-fullstack-ssr",
+      "title": "Nuxt.js (Fullstack / SSR)",
+      "section": "SSR & SSG Frameworks"
+    },
+    {
+      "id": "vitepress-ssg-docs",
+      "title": "VitePress (SSG & Docs)",
+      "section": "SSR & SSG Frameworks"
+    },
+    {
+      "id": "quasar-cross-platform",
+      "title": "Quasar (Cross-platform)",
+      "section": "SSR & SSG Frameworks"
+    },
+    {
+      "id": "api-data-fetching",
+      "title": "API & Data Fetching",
+      "section": "Routing, State & Fullstack"
+    },
+    {
+      "id": "tanstack-query-vue-query",
+      "title": "TanStack Query (Vue Query)",
+      "section": "API & Data Fetching"
+    },
+    {
+      "id": "axios",
+      "title": "Axios",
+      "section": "API & Data Fetching"
+    },
+    {
+      "id": "native-fetch",
+      "title": "Native Fetch",
+      "section": "API & Data Fetching"
+    },
+    {
+      "id": "apollo-client-graphql",
+      "title": "Apollo Client (GraphQL)",
+      "section": "API & Data Fetching"
+    },
+    {
+      "id": "testing-styling",
+      "title": "Testing & Styling",
+      "section": "Routing, State & Fullstack"
+    },
+    {
+      "id": "testing",
+      "title": "Testing",
+      "section": "Testing & Styling"
+    },
+    {
+      "id": "vitest",
+      "title": "Vitest",
+      "section": "Testing & Styling"
+    },
+    {
+      "id": "vue-testing-library",
+      "title": "Vue Testing Library",
+      "section": "Testing & Styling"
+    },
+    {
+      "id": "playwright-cypress-e2e",
+      "title": "Playwright / Cypress (E2E)",
+      "section": "Testing & Styling"
+    },
+    {
+      "id": "ui-libraries",
+      "title": "UI Libraries",
+      "section": "Testing & Styling"
+    },
+    {
+      "id": "tailwind-css",
+      "title": "Tailwind CSS",
+      "section": "Testing & Styling"
+    },
+    {
+      "id": "vuetify",
+      "title": "Vuetify",
+      "section": "Testing & Styling"
+    },
+    {
+      "id": "element-plus",
+      "title": "Element Plus",
+      "section": "Testing & Styling"
+    },
+    {
+      "id": "mobile-apps",
+      "title": "Mobile Apps",
+      "section": "Routing, State & Fullstack"
+    },
+    {
+      "id": "capacitor",
+      "title": "Capacitor",
+      "section": "Mobile Apps"
+    },
+    {
+      "id": "nativescript-vue",
+      "title": "NativeScript-Vue",
+      "section": "Mobile Apps"
+    }
+  ]
+}

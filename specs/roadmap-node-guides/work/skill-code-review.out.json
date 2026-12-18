@@ -1,0 +1,682 @@
+{
+  "code-styles": {
+    "description": "Automating code style eliminates bikeshedding over indentation, quotes, and import order during human reviews. When machines enforce formatting and style rules, reviewers can spend their attention on architecture, correctness, and edge cases.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: Code Review Introduction",
+        "url": "https://google.github.io/eng-practices/review/",
+        "kind": "official"
+      },
+      {
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "linters-formatters": {
+    "description": "Formatters rewrite source code into one canonical layout, while linters analyze syntax trees to catch suspicious constructs, unused variables, and anti-patterns. Running both on save and in CI guarantees every pull request enters review cleanly.",
+    "resources": [
+      {
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/",
+        "kind": "official"
+      },
+      {
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/",
+        "kind": "official"
+      }
+    ]
+  },
+  "prettier-formatting": {
+    "description": "Prettier parses code and reprints it deterministically according to line length and minimal shared configuration. Adopting an opinionated formatter removes formatting diffs from pull requests and stops style debates before they start.",
+    "resources": [
+      {
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "eslint-static-analysis": {
+    "description": "ESLint performs pluggable static analysis on JavaScript and TypeScript to flag logic bugs, unsafe hooks usage, accessibility issues, and deprecated APIs. Configuring strict rule sets with auto-fix catches common defects before a reviewer ever opens the diff.",
+    "resources": [
+      {
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/",
+        "kind": "official"
+      }
+    ]
+  },
+  "language-linters-clippy-ruff-flake8": {
+    "description": "Ecosystem-native linters like Rust's Clippy and Python's Ruff or Flake8 encode hundreds of idiomatic, performance, and correctness checks tailored to each language. Integrating them into editor and CI workflows keeps multi-language codebases consistent.",
+    "resources": [
+      {
+        "title": "Ruff Documentation",
+        "url": "https://docs.astral.sh/ruff/",
+        "kind": "official"
+      },
+      {
+        "title": "Rust Clippy Documentation",
+        "url": "https://doc.rust-lang.org/stable/clippy",
+        "kind": "official"
+      }
+    ]
+  },
+  "automation-conventions": {
+    "description": "Codifying team conventions into git hooks, shared config files, and CI pipelines ensures standards apply uniformly to every contributor. Automation turns tribal knowledge into immediate, objective feedback.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: Standard of Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/standard.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "pre-commit-hooks-husky": {
+    "description": "Pre-commit hooks managed with tools like Husky run fast formatters, linters, and secret checks on staged files right before a commit is recorded. Catching mechanical errors locally prevents noisy fixup commits and wasted CI runs.",
+    "resources": [
+      {
+        "title": "Husky Documentation",
+        "url": "https://typicode.github.io/husky/",
+        "kind": "official"
+      }
+    ]
+  },
+  "naming-conventions-consistency": {
+    "description": "Clear, domain-accurate names for variables, functions, and modules let readers understand intent without tracing every implementation line. Reviewers should verify that new identifiers match existing codebase terminology and avoid ambiguous abbreviations.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: Standard of Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/standard.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "automated-ci-checks": {
+    "description": "Required CI status checks run builds, type-checking, linters, and test suites on every pull request commit before merge is allowed. Automated gating frees human reviewers from manually verifying that code compiles and passes existing tests.",
+    "resources": [
+      {
+        "title": "GitHub Pull Requests Documentation",
+        "url": "https://docs.github.com/en/pull-requests",
+        "kind": "official"
+      }
+    ]
+  },
+  "tests": {
+    "description": "Automated tests prove that a change works as intended and stays working during future refactors, making them a core part of every code review. Reviewers should inspect tests with the same rigor as production code.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: What to Look For in a Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "automated-test-suites": {
+    "description": "A balanced automated test suite layers fast unit tests, targeted integration tests, and selective end-to-end tests so pull requests receive rapid, trustworthy feedback. Reviewing suite health prevents slow builds and blind spots from accumulating.",
+    "resources": [
+      {
+        "title": "Test Driven Development (Martin Fowler)",
+        "url": "https://martinfowler.com/bliki/TestDrivenDevelopment.html",
+        "kind": "article"
+      }
+    ]
+  },
+  "fast-unit-test-suites": {
+    "description": "Unit tests isolate pure logic, calculations, and edge cases in milliseconds with no network or database dependencies. During review, verify that new branches and bug fixes include focused unit tests that fail when the fix is reverted.",
+    "resources": [
+      {
+        "title": "Test Driven Development (Martin Fowler)",
+        "url": "https://martinfowler.com/bliki/TestDrivenDevelopment.html",
+        "kind": "article"
+      }
+    ]
+  },
+  "integration-contract-tests": {
+    "description": "Integration and contract tests verify that modules, databases, and APIs actually serialize, query, and interoperate as agreed rather than relying solely on optimistic mocks. Reviewing contract tests catches schema drift before deployment.",
+    "resources": [
+      {
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/open-api/",
+        "kind": "official"
+      }
+    ]
+  },
+  "e2e-regression-testing": {
+    "description": "End-to-end tests exercise critical user journeys through a real browser or full service stack to catch wiring, routing, and regression bugs that unit tests miss. Keep E2E tests focused on high-value flows with resilient locators.",
+    "resources": [
+      {
+        "title": "Playwright: Writing Tests",
+        "url": "https://playwright.dev/docs/writing-tests",
+        "kind": "official"
+      }
+    ]
+  },
+  "reviewing-test-quality": {
+    "description": "High line coverage means little if tests merely mirror implementation details or never assert meaningful outcomes. Reviewers should check whether tests are readable, isolated, deterministic, and capable of catching real regressions.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: What to Look For in a Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "edge-cases-boundary-values": {
+    "description": "Production bugs cluster around empty collections, null values, zero or negative inputs, timezone rollovers, and off-by-one limits. Reviewers should actively check that boundary conditions and failure paths are explicitly exercised in tests.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: What to Look For in a Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "test-determinism-flakiness-prevention": {
+    "description": "Flaky tests caused by arbitrary sleeps, shared global state, real clocks, or unseeded randomness erode team trust in CI. Reviewers should flag timing-dependent assertions and require deterministic mocks, isolated contexts, or auto-retrying matchers.",
+    "resources": [
+      {
+        "title": "Playwright: Writing Tests",
+        "url": "https://playwright.dev/docs/writing-tests",
+        "kind": "official"
+      }
+    ]
+  },
+  "meaningful-assertions-quality": {
+    "description": "Weak assertions like checking that a function simply ran or returned a truthy value let broken behavior slip through silently. Look for assertions that verify exact state transitions, error types, and user-visible outputs.",
+    "resources": [
+      {
+        "title": "Playwright: Writing Tests",
+        "url": "https://playwright.dev/docs/writing-tests",
+        "kind": "official"
+      }
+    ]
+  },
+  "documentation": {
+    "description": "Documentation in code review spans clear code structure, concise rationale comments, pull request context, and system-level records. Ensuring docs evolve alongside code keeps onboarding fast and prevents architectural drift.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: Code Review Introduction",
+        "url": "https://google.github.io/eng-practices/review/",
+        "kind": "official"
+      }
+    ]
+  },
+  "in-code-documentation": {
+    "description": "In-code documentation combines readable abstractions with targeted comments and public API docstrings so future maintainers can modify behavior safely. Reviewers should ensure comments stay accurate when surrounding code changes.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: What to Look For in a Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "self-documenting-code-clarity": {
+    "description": "Well-structured functions with explicit names, small scopes, and clear early returns explain their mechanics directly without requiring prose translation. When a reviewer has to ask what a block does, simplify the code first before adding a comment.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: How to Handle Reviewer Comments",
+        "url": "https://google.github.io/eng-practices/review/developer/handling-comments.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "comments-explaining-why-not-what": {
+    "description": "Comments that merely restate syntax go stale quickly and add visual clutter. Valuable comments capture the why: subtle invariants, workaround links for upstream bugs, performance trade-offs, or non-obvious business constraints.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: How to Write Code Review Comments",
+        "url": "https://google.github.io/eng-practices/review/reviewer/comments.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "docstrings-public-tsdoc": {
+    "description": "Public functions, SDK methods, and shared types benefit from structured docstrings such as TSDoc, JSDoc, or Python docstrings that specify parameters, return contracts, and thrown errors. Reviewing public docstrings guarantees IDE hover docs and generated references stay accurate.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: Code Review Introduction",
+        "url": "https://google.github.io/eng-practices/review/",
+        "kind": "official"
+      }
+    ]
+  },
+  "context-system-documentation": {
+    "description": "Beyond individual files, reviewers verify that pull requests explain motivation, capture major architectural trade-offs, and keep external API specifications synchronized with implementation changes.",
+    "resources": [
+      {
+        "title": "Architecture Decision Records (ADR) on GitHub",
+        "url": "https://github.com/architecture-decision-record/architecture-decision-record",
+        "kind": "docs"
+      }
+    ]
+  },
+  "comprehensive-pr-descriptions": {
+    "description": "A strong pull request description states what changed, why the change was needed, how it was tested, and any rollout risks or screenshots. Clear descriptions cut reviewer ramp-up time and leave a searchable audit trail in git history.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: Writing Good CL Descriptions",
+        "url": "https://google.github.io/eng-practices/review/developer/cl-descriptions.html",
+        "kind": "official"
+      },
+      {
+        "title": "How to Write a Git Commit Message",
+        "url": "https://cbea.ms/git-commit/",
+        "kind": "article"
+      }
+    ]
+  },
+  "architecture-decision-records-adrs": {
+    "description": "Architecture Decision Records are short, version-controlled markdown documents capturing a significant technical choice, its context, considered alternatives, and consequences. Reviewing ADRs alongside major PRs preserves institutional memory.",
+    "resources": [
+      {
+        "title": "Architecture Decision Records (ADR) on GitHub",
+        "url": "https://github.com/architecture-decision-record/architecture-decision-record",
+        "kind": "docs"
+      }
+    ]
+  },
+  "openapi-contract-specs": {
+    "description": "OpenAPI specifications formally define REST endpoints, request schemas, response payloads, and error codes in a machine-readable contract. Updating and linting the spec in the same pull request as backend changes prevents client-server drift.",
+    "resources": [
+      {
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/open-api/",
+        "kind": "official"
+      },
+      {
+        "title": "Stoplight Spectral on GitHub",
+        "url": "https://github.com/stoplightio/spectral",
+        "kind": "official"
+      }
+    ]
+  },
+  "implementation-semantics": {
+    "description": "Implementation semantics is where human reviewers add the highest leverage: verifying business logic, error paths, security boundaries, concurrency safety, and long-term simplicity that automated linters cannot judge.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: What to Look For in a Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "correctness-security": {
+    "description": "Reviewing for correctness and security means tracing whether the code actually satisfies product requirements, degrades safely on failure, and blocks untrusted input from exploiting authentication, authorization, or data layers.",
+    "resources": [
+      {
+        "title": "OWASP Application Security Verification Standard (ASVS)",
+        "url": "https://asvs.owasp.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "business-logic-correctness": {
+    "description": "Read the diff against the ticket requirements and domain invariants rather than just checking syntax. Look for inverted conditionals, missing state transitions, rounding errors, and assumptions that break under real customer data.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: Code Review Introduction",
+        "url": "https://google.github.io/eng-practices/review/",
+        "kind": "official"
+      }
+    ]
+  },
+  "error-handling-failure-modes": {
+    "description": "Audit how the change handles timeouts, partial failures, null responses, and exceptions so errors are neither swallowed silently nor leaked with sensitive internals. Verify that retries are bounded and resources like file handles or transactions clean up properly.",
+    "resources": [
+      {
+        "title": "OWASP Error Handling Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "security-vulnerability-analysis": {
+    "description": "Inspect every trust boundary in a diff for missing authorization checks, injection sinks, mass assignment, insecure deserialization, and hardcoded secrets. Catching security flaws during review is orders of magnitude cheaper than patching production breaches.",
+    "resources": [
+      {
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/",
+        "kind": "docs"
+      },
+      {
+        "title": "OWASP Top 10 API Security Risks (2023)",
+        "url": "https://api-security.owasp.org/editions/2023/en/0x11-t10/",
+        "kind": "official"
+      }
+    ]
+  },
+  "performance-simplicity": {
+    "description": "High-leverage reviews catch N+1 queries, quadratic loops, race conditions, and speculative over-engineering before they ossify into the codebase. Favor straightforward designs that meet actual scale requirements cleanly.",
+    "resources": [
+      {
+        "title": "Code Smell (Martin Fowler)",
+        "url": "https://martinfowler.com/bliki/CodeSmell.html",
+        "kind": "article"
+      }
+    ]
+  },
+  "algorithmic-efficiency-big-o": {
+    "description": "Scan loops, database queries, and collection lookups for hidden O(n^2) scans, unbounded memory allocations, or repeated network calls inside iterations. Replacing linear scans with indexed maps or batched queries prevents latency cliffs as data grows.",
+    "resources": [
+      {
+        "title": "Code Smell (Martin Fowler)",
+        "url": "https://martinfowler.com/bliki/CodeSmell.html",
+        "kind": "article"
+      }
+    ]
+  },
+  "concurrency-race-conditions": {
+    "description": "Parallel execution, async callbacks, and shared mutable state can produce deadlocks, lost updates, or time-of-check to time-of-use bugs that rarely appear in single-threaded tests. Reviewers should trace lock ordering, transaction isolation, and idempotent state updates carefully.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: What to Look For in a Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "code-simplicity-maintainability": {
+    "description": "Over-abstracted hierarchies and speculative flexibility make future changes slower and buggier. Reviewers should push for the simplest modular design that solves today's concrete problem and stays easy for any teammate to read six months later.",
+    "resources": [
+      {
+        "title": "Code Smell (Martin Fowler)",
+        "url": "https://martinfowler.com/bliki/CodeSmell.html",
+        "kind": "article"
+      },
+      {
+        "title": "Google Engineering Practices: Standard of Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/standard.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "api-semantics": {
+    "description": "Public and internal API changes are far more expensive to fix after consumers depend on them than internal refactors. Reviewing API semantics protects backward compatibility, predictable contracts, and clean domain boundaries.",
+    "resources": [
+      {
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/open-api/",
+        "kind": "official"
+      }
+    ]
+  },
+  "contract-evolution": {
+    "description": "Evolving live APIs safely requires additive changes, explicit versioning or deprecation windows, and careful nullability defaults so existing mobile apps and partner integrations continue working without lockstep deployments.",
+    "resources": [
+      {
+        "title": "JSON Schema Specification",
+        "url": "https://json-schema.org/specification",
+        "kind": "official"
+      }
+    ]
+  },
+  "backward-compatibility-guarantees": {
+    "description": "Removing fields, renaming JSON keys, narrowing enum values, or changing status codes silently breaks existing clients. Reviewers should flag breaking changes and require additive expand-and-contract migrations or versioned endpoints.",
+    "resources": [
+      {
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/open-api/",
+        "kind": "official"
+      }
+    ]
+  },
+  "non-breaking-schema-changes": {
+    "description": "Safe schema evolution adds optional fields with defaults and avoids mutating column types or response shapes in place. Reviewing database migrations alongside API payloads ensures zero-downtime rolling deployments succeed cleanly.",
+    "resources": [
+      {
+        "title": "JSON Schema Specification",
+        "url": "https://json-schema.org/specification",
+        "kind": "official"
+      }
+    ]
+  },
+  "sensible-defaults-nullability": {
+    "description": "Explicitly deciding whether a field is required, optional, or nullable prevents defensive null-checking sprawl and unexpected client crashes. Reviewers should verify that omitted request parameters fall back to safe, documented defaults.",
+    "resources": [
+      {
+        "title": "Zod Defining Schemas",
+        "url": "https://zod.dev/api",
+        "kind": "docs"
+      }
+    ]
+  },
+  "interface-design-dx": {
+    "description": "Good API design makes the right usage obvious and hard to misuse for downstream developers. Reviewers evaluate naming consistency, clean DTO boundaries, and predictable error and retry semantics across endpoints.",
+    "resources": [
+      {
+        "title": "OWASP REST Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "consistency-with-existing-endpoints": {
+    "description": "Matching existing URL conventions, pagination cursors, timestamp formats, and field casing reduces cognitive load for API consumers. Automated OpenAPI style rules plus human review keep new routes feeling cohesive with the rest of the platform.",
+    "resources": [
+      {
+        "title": "Stoplight Spectral on GitHub",
+        "url": "https://github.com/stoplightio/spectral",
+        "kind": "official"
+      }
+    ]
+  },
+  "domain-boundaries-dtos": {
+    "description": "Exposing raw database entities directly over an API couples external consumers to internal table refactors and risks leaking private columns. Use explicit request and response DTOs to enforce clean boundaries between transport contracts and domain models.",
+    "resources": [
+      {
+        "title": "OWASP Mass Assignment Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "error-schemas-idempotency": {
+    "description": "Consistent machine-readable error bodies help clients recover gracefully, while idempotency keys on mutating endpoints prevent duplicate charges or records when networks retry requests. Reviewers should verify both error structure and retry safety on state-changing routes.",
+    "resources": [
+      {
+        "title": "OWASP Error Handling Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "review-etiquette": {
+    "description": "Healthy code review culture balances rigorous technical standards with empathy, speed, and psychological safety. Clear norms for both reviewers and authors turn reviews into a collaborative learning loop instead of a bottleneck.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: Standard of Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/standard.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "for-reviewers": {
+    "description": "Effective reviewers critique the code rather than the person, explain the reasoning behind suggestions, label comment severity clearly, and respond promptly so teammates stay unblocked.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: How to Write Code Review Comments",
+        "url": "https://google.github.io/eng-practices/review/reviewer/comments.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "distinguish-nits-vs-blockers": {
+    "description": "Labeling minor polish items with prefixes like Nit: or Optional: separates non-blocking suggestions from true correctness or design blockers. Approving a PR with minor nits avoids unnecessary extra review round-trips while still sharing improvements.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: How to Write Code Review Comments",
+        "url": "https://google.github.io/eng-practices/review/reviewer/comments.html",
+        "kind": "official"
+      },
+      {
+        "title": "Google Engineering Practices: Standard of Code Review",
+        "url": "https://google.github.io/eng-practices/review/reviewer/standard.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "ask-questions-over-demands": {
+    "description": "Framing feedback as curious questions or explaining trade-offs invites discussion and uncovers context the reviewer may be missing. Collaborative phrasing reduces defensiveness and leads to better technical decisions than terse directives.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: How to Write Code Review Comments",
+        "url": "https://google.github.io/eng-practices/review/reviewer/comments.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "fast-turnaround-within-24h": {
+    "description": "Responding to review requests within one business day\u2014and ideally within a few hours at natural breakpoints\u2014keeps team velocity high and prevents stale merge conflicts. Slow reviews frustrate authors and tempt teams to rubber-stamp large diffs.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: Speed of Code Reviews",
+        "url": "https://google.github.io/eng-practices/review/reviewer/speed.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "for-pr-authors": {
+    "description": "Authors accelerate code reviews by slicing work into small, cohesive pull requests, inspecting their own diffs first, writing clear context, and engaging constructively with reviewer feedback.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: The CL Author's Guide",
+        "url": "https://google.github.io/eng-practices/review/developer/",
+        "kind": "official"
+      }
+    ]
+  },
+  "keep-prs-small-400-lines": {
+    "description": "Small, self-contained pull requests under roughly 400 lines are reviewed faster, inspected more thoroughly, and far easier to revert if an issue arises. Stack or split large features behind feature flags rather than submitting multi-thousand-line diffs.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: Small CLs",
+        "url": "https://google.github.io/eng-practices/review/developer/small-cls.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "self-review-before-requesting": {
+    "description": "Reading your own diff line by line in the PR UI before requesting reviewers catches stray debug logs, accidental formatting churn, missing tests, and unclear naming. Adding brief author notes on tricky lines guides reviewers straight to what matters.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: The CL Author's Guide",
+        "url": "https://google.github.io/eng-practices/review/developer/",
+        "kind": "official"
+      }
+    ]
+  },
+  "receptive-to-constructive-feedback": {
+    "description": "Treat review comments as feedback on the code, not a personal critique. When a reviewer is confused, clarify the code itself rather than only replying in the thread, and when you disagree, discuss technical trade-offs calmly with data.",
+    "resources": [
+      {
+        "title": "Google Engineering Practices: How to Handle Reviewer Comments",
+        "url": "https://google.github.io/eng-practices/review/developer/handling-comments.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "modern-review-tooling": {
+    "description": "Modern code review platforms combine threaded diffs, branch protection rules, automated security scanning, AI assistants, and live preview deployments to streamline verification from commit to merge.",
+    "resources": [
+      {
+        "title": "GitHub Pull Requests Documentation",
+        "url": "https://docs.github.com/en/pull-requests",
+        "kind": "official"
+      }
+    ]
+  },
+  "review-platforms": {
+    "description": "Code hosting platforms provide structured diff viewers, inline suggested edits, CODEOWNERS routing, and merge queues that keep multi-team repositories organized and auditable.",
+    "resources": [
+      {
+        "title": "GitHub Pull Requests Documentation",
+        "url": "https://docs.github.com/en/pull-requests",
+        "kind": "official"
+      },
+      {
+        "title": "GitLab Merge Requests Documentation",
+        "url": "https://docs.gitlab.com/user/project/merge_requests/",
+        "kind": "official"
+      }
+    ]
+  },
+  "github-pull-requests": {
+    "description": "GitHub Pull Requests unify conversation threads, inline diff suggestions, required status checks, draft PRs, and merge queues into one workflow. Configuring branch protection and CODEOWNERS ensures the right domain experts approve sensitive paths.",
+    "resources": [
+      {
+        "title": "About Pull Requests (GitHub Docs)",
+        "url": "https://docs.github.com/articles/about-pull-requests",
+        "kind": "official"
+      }
+    ]
+  },
+  "gitlab-merge-requests": {
+    "description": "GitLab Merge Requests integrate code review directly with CI/CD pipelines, approval rules, resolvable discussion threads, and security dashboards. Teams can require all threads to be resolved and pipelines to pass before merging.",
+    "resources": [
+      {
+        "title": "GitLab Merge Requests Documentation",
+        "url": "https://docs.gitlab.com/user/project/merge_requests/",
+        "kind": "official"
+      }
+    ]
+  },
+  "pr-checklists-templates": {
+    "description": "Repository pull request templates pre-populate every new PR body with prompts for summary, linked issues, test evidence, and rollout checks. Lightweight checklists prevent authors from forgetting migrations, docs, or screenshots.",
+    "resources": [
+      {
+        "title": "Creating a Pull Request Template (GitHub Docs)",
+        "url": "https://docs.github.com/articles/creating-a-pull-request-template-for-your-repository",
+        "kind": "official"
+      }
+    ]
+  },
+  "modern-automation": {
+    "description": "Modern review automation augments human reviewers with AI diff summaries, static security analyzers, and disposable preview environments so mechanical verification happens automatically on every push.",
+    "resources": [
+      {
+        "title": "OWASP DevSecOps Guideline: Static Application Security Testing",
+        "url": "https://owasp.github.io/DevSecOpsGuideline/2-Process/2-3-Build/2-3-1-Static-Analysis/2-3-1-1-Static-Application-Security-Testing/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ai-assisted-code-reviews": {
+    "description": "AI code review tools summarize large diffs, flag potential null dereferences or missing edge cases, and suggest small refactors right inside pull requests. Use them as a fast first-pass assistant while keeping human engineers accountable for architecture and correctness.",
+    "resources": [
+      {
+        "title": "GitHub Copilot Documentation",
+        "url": "https://docs.github.com/en/copilot",
+        "kind": "official"
+      },
+      {
+        "title": "Claude Code GitHub Actions",
+        "url": "https://docs.anthropic.com/en/docs/claude-code/github-actions",
+        "kind": "official"
+      }
+    ]
+  },
+  "automated-security-sast-scanners": {
+    "description": "Static Application Security Testing (SAST) scanners analyze pull request diffs via AST patterns and taint tracking to surface SQL injection, XSS, and hardcoded credentials automatically. Gating on newly introduced findings prevents alert fatigue from legacy debt.",
+    "resources": [
+      {
+        "title": "OWASP DevSecOps Guideline: Static Application Security Testing",
+        "url": "https://owasp.github.io/DevSecOpsGuideline/2-Process/2-3-Build/2-3-1-Static-Analysis/2-3-1-1-Static-Application-Security-Testing/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ephemeral-preview-environments": {
+    "description": "Ephemeral preview environments spin up an isolated, live URL for each pull request so reviewers, designers, and product managers can click through UI and API changes without checking out the branch locally. Tearing them down on merge keeps cloud costs predictable.",
+    "resources": [
+      {
+        "title": "GitHub Pull Requests Documentation",
+        "url": "https://docs.github.com/en/pull-requests",
+        "kind": "official"
+      }
+    ]
+  }
+}

@@ -1,0 +1,504 @@
+{
+  "slowly-changing-dimensions-scd-1-2-3": {
+    "description": "Type 1 overwrites the old value, type 2 adds a new row versioned by valid-from and valid-to dates with a current flag, and type 3 keeps a previous-value column. Type 2 needs surrogate keys and point-in-time joins so historical facts match the attribute values that were true when they occurred.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Slowly changing dimension",
+        "url": "https://en.wikipedia.org/wiki/Slowly_changing_dimension"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Snapshots",
+        "url": "https://docs.getdbt.com/docs/build/snapshots"
+      }
+    ]
+  },
+  "fact-tables": {
+    "description": "A fact table stores the numeric measures of a business process at its declared grain, plus foreign keys to the dimensions that describe the event. Keep descriptive text and stored ratios out of it; additive quantities let BI tools sum correctly, and ratios should be computed from their stored components.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Fact table",
+        "url": "https://en.wikipedia.org/wiki/Fact_table"
+      },
+      {
+        "kind": "official",
+        "title": "Kimball Group — Fact table techniques",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/fact-table/"
+      }
+    ]
+  },
+  "transactional-fact-tables": {
+    "description": "A transaction fact table records one row per discrete event, such as an order line, a payment or a support ticket, and is usually the largest and most additive table in the model. Late-arriving rows and corrections are normal, so partition by event date and expect to restate recent partitions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kimball Group — Transaction fact table",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/transaction-fact-table/"
+      }
+    ]
+  },
+  "periodic-snapshot-facts": {
+    "description": "A periodic snapshot fact captures the state of an entity at a regular boundary, such as one row per account per month-end with balance and active flag. Balances are semi-additive, so sum them across customers but never across months; use snapshots for trend and pipeline reporting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kimball Group — Periodic snapshot fact table",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/periodic-snapshot-fact-table/"
+      }
+    ]
+  },
+  "accumulating-snapshot-facts": {
+    "description": "An accumulating snapshot keeps one row per process instance and updates it as milestones occur, such as ordered, shipped, delivered and paid, with dates and lag measures for each stage. It makes cycle-time analysis easy, but rows are rewritten, so handle late or out-of-order updates explicitly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kimball Group — Accumulating snapshot fact table",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/accumulating-snapshot-fact-table/"
+      }
+    ]
+  },
+  "factless-fact-tables": {
+    "description": "A factless fact table has only keys and no measures: it records coverage or occurrence, such as which promotions were available in which stores or that a student attended a session. Answer questions by counting rows, and keep the grain precise so coverage counts are not inflated.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kimball Group — Factless fact table",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/factless-fact-table/"
+      }
+    ]
+  },
+  "additive-vs-non-additive-facts": {
+    "description": "Additive measures sum across every dimension, semi-additive measures such as account balances or inventory levels sum across some dimensions but not time, and non-additive measures like ratios or unit prices must be recomputed from components. Mixing them in one aggregate silently produces wrong totals.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Fact table",
+        "url": "https://en.wikipedia.org/wiki/Fact_table"
+      },
+      {
+        "kind": "official",
+        "title": "Kimball Group — Fact table techniques",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/fact-table/"
+      }
+    ]
+  },
+  "core-analytical-sql": {
+    "description": "Analytical SQL combines SELECT, filtering, grouping, joins, subqueries, CTEs and window functions into declarative queries the optimizer rewrites. You describe the result set you want; choosing indexes, filters and grain is how you control whether the query finishes quickly.",
+    "resources": [
+      { "kind": "article", "title": "Wikipedia — SQL", "url": "https://en.wikipedia.org/wiki/SQL" },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Queries",
+        "url": "https://www.postgresql.org/docs/current/queries.html"
+      }
+    ]
+  },
+  "relational-foundations": {
+    "description": "The relational model represents data as relations of rows and attributes, with primary and foreign keys enforcing links and normal form. SQL then operates on sets, and three-valued logic means NULL in comparisons yields UNKNOWN, which trips up NOT IN filters and outer joins.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Relational model",
+        "url": "https://en.wikipedia.org/wiki/Relational_model"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — The SQL Language tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial-sql.html"
+      }
+    ]
+  },
+  "multi-table-inner-left-full-joins": {
+    "description": "INNER JOIN keeps matches, LEFT JOIN keeps every left row and pads missing right columns with NULL, and FULL JOIN keeps both sides. Before writing one, know the cardinality on each side, because a one-to-many join multiplies rows and inflates any measure summed after it.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Table expressions and joins",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Join (SQL)",
+        "url": "https://en.wikipedia.org/wiki/Join_(SQL)"
+      }
+    ]
+  },
+  "self-joins-anti-joins": {
+    "description": "A self join reuses one table under two aliases to compare rows, such as employee to manager or consecutive order dates. An anti join returns unmatched rows; prefer NOT EXISTS or a LEFT JOIN with IS NULL over NOT IN, which returns nothing if the subquery contains a NULL.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Subquery expressions",
+        "url": "https://www.postgresql.org/docs/current/functions-subquery.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Join (SQL)",
+        "url": "https://en.wikipedia.org/wiki/Join_(SQL)"
+      }
+    ]
+  },
+  "group-by-aggregation-filters": {
+    "description": "GROUP BY collapses rows into one per key so aggregates like COUNT, SUM and AVG can run, and WHERE filters rows before grouping while HAVING filters groups after. Remember COUNT(*) counts rows, COUNT(column) skips NULLs, and AVG(column) ignores NULL rows entirely.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — SELECT reference",
+        "url": "https://www.postgresql.org/docs/current/sql-select.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Aggregate functions",
+        "url": "https://www.postgresql.org/docs/current/functions-aggregate.html"
+      }
+    ]
+  },
+  "subqueries-correlated-subqueries": {
+    "description": "A subquery can return a scalar, a list for IN, or a table for EXISTS and derived joins. Correlated subqueries reference the outer row and may run once per row; rewriting them as a join or window function is usually faster on large fact tables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Subquery expressions",
+        "url": "https://www.postgresql.org/docs/current/functions-subquery.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Correlated subquery",
+        "url": "https://en.wikipedia.org/wiki/Correlated_subquery"
+      }
+    ]
+  },
+  "complex-querying": {
+    "description": "Complex questions are solved by chaining simple steps instead of one nested statement: isolate the population, compute per-entity metrics, then join or window over the result. Check intermediate row counts as you go, and name each CTE after the question it answers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Queries",
+        "url": "https://www.postgresql.org/docs/current/queries.html"
+      },
+      { "kind": "course", "title": "Mode — SQL Tutorial", "url": "https://mode.com/sql-tutorial/" }
+    ]
+  },
+  "common-table-expressions-ctes": {
+    "description": "A common table expression names a subquery with WITH, making multi-step logic readable and letting later steps reference it. PostgreSQL can inline or materialize a CTE depending on the query and the MATERIALIZED hint, so check the plan when a CTE seems slower than an equivalent subquery.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — WITH queries",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — WITH common_table_expression (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql"
+      }
+    ]
+  },
+  "recursive-ctes-hierarchies": {
+    "description": "A recursive CTE has an anchor query plus a recursive member joined with UNION ALL and stops when no rows return. It walks org charts, bill-of-materials or date spines; add a depth column and cycle protection, because a bad join condition loops until the recursion limit errors.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Recursive queries",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-RECURSIVE"
+      }
+    ]
+  },
+  "pivot-unpivot-operations": {
+    "description": "PIVOT rotates a column's distinct values into columns, turning long rows into a wide report, and UNPIVOT does the reverse. Static pivots need a known value list and dynamic pivots use conditional aggregation; most warehouses also let you pivot with CASE or FILTER expressions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Using PIVOT and UNPIVOT",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/from-using-pivot-and-unpivot"
+      },
+      {
+        "kind": "docs",
+        "title": "Snowflake — PIVOT",
+        "url": "https://docs.snowflake.com/en/sql-reference/constructs/pivot"
+      }
+    ]
+  },
+  "date-timestamp-manipulation": {
+    "description": "Date analytics hinges on timezone, granularity and boundaries: store timestamps in UTC, convert at the reporting layer, and use DATE_TRUNC or DATE_DIFF instead of string math. Never filter a timestamp with BETWEEN '2024-01-01' AND '2024-01-31', because the end date excludes almost all of January 31.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Date/time functions and operators",
+        "url": "https://www.postgresql.org/docs/current/functions-datetime.html"
+      },
+      {
+        "kind": "docs",
+        "title": "BigQuery — Date functions",
+        "url": "https://cloud.google.com/bigquery/docs/reference/standard-sql/date_functions"
+      }
+    ]
+  },
+  "window-functions-optimization": {
+    "description": "Window functions compute values across related rows with OVER (PARTITION BY ... ORDER BY ...) without collapsing the result set. They usually require a sort or hash per partition, so partitioning on high-cardinality columns and reusing a named window reduces repeated work.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Window function tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Window functions reference",
+        "url": "https://www.postgresql.org/docs/current/functions-window.html"
+      }
+    ]
+  },
+  "window-functions": {
+    "description": "The frame clause decides which rows a window sees: ROWS counts physical rows, RANGE groups peers with equal ORDER BY values, and the default with ORDER BY is RANGE UNBOUNDED PRECEDING TO CURRENT ROW. Knowing that default explains surprising running totals and LAST_VALUE results.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Window functions reference",
+        "url": "https://www.postgresql.org/docs/current/functions-window.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — SELECT — OVER clause",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql"
+      }
+    ]
+  },
+  "row-number-rank-dense-rank": {
+    "description": "ROW_NUMBER gives every row a unique sequence, RANK leaves gaps after ties, and DENSE_RANK does not. Use ROW_NUMBER in a subquery with rn = 1 to deduplicate records, choosing the ORDER BY tiebreaker carefully so the row kept is deterministic.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — RANK (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/rank-transact-sql"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — DENSE_RANK (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/dense-rank-transact-sql"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — ROW_NUMBER (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/row-number-transact-sql"
+      }
+    ]
+  },
+  "lag-lead-for-month-over-month": {
+    "description": "LAG and LEAD read a column from an earlier or later row in the same partition, which is how month-over-month change and prior values are computed. Missing periods produce gaps rather than zero rows, so generate a date spine first or compare against the LAG of the actual date.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — LAG (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/lag-transact-sql"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — LEAD (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/lead-transact-sql"
+      }
+    ]
+  },
+  "running-totals-sum-over-rows": {
+    "description": "A running total is SUM(value) OVER (PARTITION BY ... ORDER BY date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW). Use ROWS rather than the default RANGE frame when several rows share a date, and check the total at the last row against a simple SUM.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Window function calls",
+        "url": "https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — SELECT — OVER clause",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql"
+      }
+    ]
+  },
+  "ntile-moving-averages": {
+    "description": "NTILE splits rows into roughly equal buckets for deciles or quartiles, while moving averages use a frame such as ROWS BETWEEN 6 PRECEDING AND CURRENT ROW. Early rows have partial windows, so label or trim them before comparing the series.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — NTILE (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/ntile-transact-sql"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Moving average",
+        "url": "https://en.wikipedia.org/wiki/Moving_average"
+      }
+    ]
+  },
+  "first-value-last-value": {
+    "description": "FIRST_VALUE returns the value from the first row of the frame, useful for an opening balance or first purchase date; LAST_VALUE reads the last row but its default frame stops at the current row. Add ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING to get the true last value.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — FIRST_VALUE (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/first-value-transact-sql"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — LAST_VALUE (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/last-value-transact-sql"
+      }
+    ]
+  },
+  "query-optimization": {
+    "description": "Optimization starts with scanning less: select only needed columns, filter on partition and sort keys, avoid wrapping indexed columns in functions, and aggregate before joining. Read the plan and row estimates, then add indexes or clustering only where scans dominate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Use The Index, Luke — SQL indexing and tuning",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Performance tips",
+        "url": "https://www.postgresql.org/docs/current/performance-tips.html"
+      }
+    ]
+  },
+  "explain-execution-plans": {
+    "description": "EXPLAIN shows the plan the optimizer chose, and EXPLAIN ANALYZE adds actual rows and timing so you can compare estimates against reality. Look for sequential scans on large tables, nested loops with high loop counts, and row-count misestimates that caused a bad join order.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Using EXPLAIN",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html"
+      },
+      {
+        "kind": "docs",
+        "title": "BigQuery — Query plan and execution details",
+        "url": "https://cloud.google.com/bigquery/docs/query-plan-explanation"
+      }
+    ]
+  },
+  "indexes-b-tree-bitmap-gin": {
+    "description": "A B-tree index supports equality, range and ordered lookups, bitmap indexes combine low-cardinality conditions in analytical stores, and GIN handles arrays, JSONB and full-text search. Every index speeds reads but adds write cost and storage, so index the columns you filter and join on.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Index types",
+        "url": "https://www.postgresql.org/docs/current/indexes-types.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — GIN indexes",
+        "url": "https://www.postgresql.org/docs/current/gin.html"
+      }
+    ]
+  },
+  "partition-pruning-cluster-keys": {
+    "description": "Partition pruning skips partitions when the filter includes the partition column, and clustering or sort keys skip blocks within a table using min-max metadata. Filter on the raw timestamp or key rather than wrapping it in a function, or the engine must scan everything.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Table partitioning",
+        "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Snowflake — Clustering keys",
+        "url": "https://docs.snowflake.com/en/user-guide/tables-clustering-keys"
+      },
+      {
+        "kind": "docs",
+        "title": "BigQuery — Clustered tables",
+        "url": "https://cloud.google.com/bigquery/docs/clustered-tables"
+      }
+    ]
+  },
+  "minimizing-cartesian-explosions": {
+    "description": "A Cartesian product joins every row to every row, and an accidental one from a missing join condition or a duplicated key multiplies totals. Check row counts before and after each join, verify join keys are unique on the side expected to be one, and pre-aggregate before joining.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Cartesian product",
+        "url": "https://en.wikipedia.org/wiki/Cartesian_product"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Table expressions and joins",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+      }
+    ]
+  },
+  "query-cost-memory-spills": {
+    "description": "When a sort or hash join does not fit in memory, the warehouse spills to disk and query time grows sharply. Watch bytes scanned, spill metrics and queue time; reducing columns, filtering early or enlarging the warehouse can help, but larger warehouses also raise cost per query.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Resource consumption settings",
+        "url": "https://www.postgresql.org/docs/current/runtime-config-resource.html"
+      },
+      {
+        "kind": "docs",
+        "title": "BigQuery — Best practices for controlling query costs",
+        "url": "https://cloud.google.com/bigquery/docs/best-practices-costs"
+      }
+    ]
+  },
+  "cloud-data-warehouses": {
+    "description": "Cloud data warehouses such as Snowflake, BigQuery, Redshift and Synapse run on managed, elastically scaled clusters and store data in columnar formats. You rent compute by time or slots, so cost control is mostly about scanning less and switching off idle capacity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data warehouse",
+        "url": "https://en.wikipedia.org/wiki/Data_warehouse"
+      },
+      {
+        "kind": "docs",
+        "title": "BigQuery — Introduction",
+        "url": "https://cloud.google.com/bigquery/docs/introduction"
+      }
+    ]
+  },
+  "modern-warehouses": {
+    "description": "Modern cloud warehouses combine elastic compute, cheap object storage, semi-structured types like JSON and a connector ecosystem for ELT. They also bring new operating questions: per-query cost, workload isolation and how much transformation logic lives in the warehouse versus upstream tools.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Snowflake — Key concepts and architecture",
+        "url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data warehouse",
+        "url": "https://en.wikipedia.org/wiki/Data_warehouse"
+      }
+    ]
+  },
+  "snowflake": {
+    "description": "Snowflake separates storage from compute: data lands in micro-partitions on object storage and virtual warehouses query them, so warehouses are sized independently of data volume. Features like time travel, zero-copy cloning and multi-cluster warehouses follow from that architecture.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Snowflake — Key concepts and architecture",
+        "url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts"
+      },
+      {
+        "kind": "docs",
+        "title": "Snowflake — Micro-partitions",
+        "url": "https://docs.snowflake.com/en/user-guide/tables-micro-partitions"
+      }
+    ]
+  },
+  "google-bigquery": {
+    "description": "BigQuery is a serverless warehouse that scales with slots rather than a cluster you size, stores tables as columnar Capacitor files, and bills on bytes scanned unless you buy capacity. Partitioning, clustering and materialized views are the main levers for keeping scans and cost down.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "BigQuery — Introduction",
+        "url": "https://cloud.google.com/bigquery/docs/introduction"
+      },
+      {
+        "kind": "docs",
+        "title": "BigQuery — Optimize query performance",
+        "url": "https://cloud.google.com/bigquery/docs/best-practices-performance-overview"
+      }
+    ]
+  }
+}

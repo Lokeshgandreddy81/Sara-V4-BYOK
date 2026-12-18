@@ -1,0 +1,306 @@
+{
+  "roadmapId": "skill-ai-product-builders",
+  "roadmapTitle": "AI Product Builders",
+  "nodes": [
+    {
+      "id": "definition-scope",
+      "title": "Definition & Scope",
+      "section": "Product Definition & Scope"
+    },
+    {
+      "id": "scope-feasibility",
+      "title": "Scope & Feasibility",
+      "section": "Definition & Scope"
+    },
+    {
+      "id": "problem-definition",
+      "title": "Problem Definition",
+      "section": "Definition & Scope"
+    },
+    {
+      "id": "app-anatomy",
+      "title": "App Anatomy",
+      "section": "Definition & Scope"
+    },
+    {
+      "id": "feature-scoping",
+      "title": "Feature Scoping",
+      "section": "Definition & Scope"
+    },
+    {
+      "id": "tech-stack-constraints",
+      "title": "Tech Stack & Constraints",
+      "section": "Definition & Scope"
+    },
+    {
+      "id": "1-prototyping",
+      "title": "1. Prototyping",
+      "section": "Product Development Cycle"
+    },
+    {
+      "id": "validation-speed",
+      "title": "Validation & Speed",
+      "section": "1. Prototyping"
+    },
+    {
+      "id": "choose-a-prototype-tool",
+      "title": "Choose a Prototype Tool",
+      "section": "1. Prototyping"
+    },
+    {
+      "id": "feedback-validation",
+      "title": "Feedback & Validation",
+      "section": "1. Prototyping"
+    },
+    {
+      "id": "ai-app-builders-know-your-options",
+      "title": "AI App Builders (Know Your Options)",
+      "section": "1. Prototyping"
+    },
+    {
+      "id": "lovable",
+      "title": "Lovable",
+      "section": "1. Prototyping"
+    },
+    {
+      "id": "v0",
+      "title": "v0",
+      "section": "1. Prototyping"
+    },
+    {
+      "id": "replit",
+      "title": "Replit",
+      "section": "1. Prototyping"
+    },
+    {
+      "id": "claude-design",
+      "title": "Claude Design",
+      "section": "1. Prototyping"
+    },
+    {
+      "id": "bolt",
+      "title": "Bolt",
+      "section": "1. Prototyping"
+    },
+    {
+      "id": "hope",
+      "title": "Hope",
+      "section": "1. Prototyping"
+    },
+    {
+      "id": "2-generation",
+      "title": "2. Generation",
+      "section": "Product Development Cycle"
+    },
+    {
+      "id": "ai-assisted-coding-tools",
+      "title": "AI-assisted Coding Tools",
+      "section": "2. Generation"
+    },
+    {
+      "id": "claude-code",
+      "title": "Claude Code",
+      "section": "2. Generation"
+    },
+    {
+      "id": "cursor",
+      "title": "Cursor",
+      "section": "2. Generation"
+    },
+    {
+      "id": "copilot",
+      "title": "Copilot",
+      "section": "2. Generation"
+    },
+    {
+      "id": "codex",
+      "title": "Codex",
+      "section": "2. Generation"
+    },
+    {
+      "id": "vibe-coding",
+      "title": "Vibe Coding",
+      "section": "2. Generation"
+    },
+    {
+      "id": "technical-cli-direct-tools",
+      "title": "Technical CLI & Direct Tools",
+      "section": "2. Generation"
+    },
+    {
+      "id": "gemini-cli",
+      "title": "Gemini CLI",
+      "section": "2. Generation"
+    },
+    {
+      "id": "3-refinement",
+      "title": "3. Refinement",
+      "section": "Product Development Cycle"
+    },
+    {
+      "id": "targeted-change-learn-by-need",
+      "title": "Targeted Change (Learn by Need)",
+      "section": "3. Refinement"
+    },
+    {
+      "id": "html-css-javascript",
+      "title": "HTML / CSS / JavaScript",
+      "section": "3. Refinement"
+    },
+    {
+      "id": "react",
+      "title": "React",
+      "section": "3. Refinement"
+    },
+    {
+      "id": "browsers-devtools",
+      "title": "Browsers / DevTools",
+      "section": "3. Refinement"
+    },
+    {
+      "id": "node-js",
+      "title": "Node.js",
+      "section": "3. Refinement"
+    },
+    {
+      "id": "testing-feedback",
+      "title": "Testing & Feedback",
+      "section": "3. Refinement"
+    },
+    {
+      "id": "new-feature-structural-change",
+      "title": "New Feature / Structural Change",
+      "section": "3. Refinement"
+    },
+    {
+      "id": "user-testing",
+      "title": "User Testing",
+      "section": "3. Refinement"
+    },
+    {
+      "id": "unit-testing",
+      "title": "Unit Testing",
+      "section": "3. Refinement"
+    },
+    {
+      "id": "integration-testing",
+      "title": "Integration Testing",
+      "section": "3. Refinement"
+    },
+    {
+      "id": "e2e-testing",
+      "title": "E2E Testing",
+      "section": "3. Refinement"
+    },
+    {
+      "id": "4-collaboration",
+      "title": "4. Collaboration",
+      "section": "Product Development Cycle"
+    },
+    {
+      "id": "change-management-ci",
+      "title": "Change Management & CI",
+      "section": "4. Collaboration"
+    },
+    {
+      "id": "github",
+      "title": "GitHub",
+      "section": "4. Collaboration"
+    },
+    {
+      "id": "gitlab",
+      "title": "GitLab",
+      "section": "4. Collaboration"
+    },
+    {
+      "id": "bit-cloud",
+      "title": "Bit Cloud",
+      "section": "4. Collaboration"
+    },
+    {
+      "id": "azure-devops",
+      "title": "Azure DevOps",
+      "section": "4. Collaboration"
+    },
+    {
+      "id": "5-deployment",
+      "title": "5. Deployment",
+      "section": "Deployment & Infrastructure"
+    },
+    {
+      "id": "serverless-providers",
+      "title": "Serverless Providers",
+      "section": "5. Deployment"
+    },
+    {
+      "id": "cloudflare",
+      "title": "Cloudflare",
+      "section": "5. Deployment"
+    },
+    {
+      "id": "vercel",
+      "title": "Vercel",
+      "section": "5. Deployment"
+    },
+    {
+      "id": "platform-as-a-service-paas",
+      "title": "Platform as a Service (PaaS)",
+      "section": "5. Deployment"
+    },
+    {
+      "id": "digitalocean",
+      "title": "DigitalOcean",
+      "section": "5. Deployment"
+    },
+    {
+      "id": "railway",
+      "title": "Railway",
+      "section": "5. Deployment"
+    },
+    {
+      "id": "render",
+      "title": "Render",
+      "section": "5. Deployment"
+    },
+    {
+      "id": "cloud-providers",
+      "title": "Cloud Providers",
+      "section": "5. Deployment"
+    },
+    {
+      "id": "aws",
+      "title": "AWS",
+      "section": "5. Deployment"
+    },
+    {
+      "id": "azure",
+      "title": "Azure",
+      "section": "5. Deployment"
+    },
+    {
+      "id": "gcp",
+      "title": "GCP",
+      "section": "5. Deployment"
+    },
+    {
+      "id": "connect-to-a-database",
+      "title": "Connect to a Database",
+      "section": "5. Deployment"
+    },
+    {
+      "id": "postgresql-mysql",
+      "title": "PostgreSQL / MySQL",
+      "section": "5. Deployment"
+    },
+    {
+      "id": "mongodb-atlas",
+      "title": "MongoDB / Atlas",
+      "section": "5. Deployment"
+    },
+    {
+      "id": "supabase",
+      "title": "Supabase",
+      "section": "5. Deployment"
+    }
+  ]
+}

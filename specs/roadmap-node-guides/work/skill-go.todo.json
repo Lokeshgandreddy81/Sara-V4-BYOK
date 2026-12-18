@@ -1,0 +1,946 @@
+{
+  "roadmapId": "skill-go",
+  "roadmapTitle": "Go Roadmap",
+  "nodes": [
+    {
+      "id": "variables-types",
+      "title": "Variables & Types",
+      "section": "Go Syntax & Core Basics"
+    },
+    {
+      "id": "declarations-primitives",
+      "title": "Declarations & Primitives",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "variable-declaration-var",
+      "title": "Variable Declaration (var, :=)",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "constants-iota-enumerations",
+      "title": "Constants & iota Enumerations",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "zero-values-type-inference",
+      "title": "Zero Values & Type Inference",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "type-conversion-casting",
+      "title": "Type Conversion & Casting",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "primitive-data-types",
+      "title": "Primitive Data Types",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "integers-floats-complex",
+      "title": "Integers, Floats & Complex",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "booleans-strings-utf-8",
+      "title": "Booleans & Strings (UTF-8)",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "runes-byte-slices",
+      "title": "Runes & Byte Slices",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "type-aliases-custom-defined-types",
+      "title": "Type Aliases & Custom Defined Types",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "control-flow-functions",
+      "title": "Control Flow & Functions",
+      "section": "Go Syntax & Core Basics"
+    },
+    {
+      "id": "flow-control",
+      "title": "Flow Control",
+      "section": "Control Flow & Functions"
+    },
+    {
+      "id": "if-else-with-short-statements",
+      "title": "if / else with Short Statements",
+      "section": "Control Flow & Functions"
+    },
+    {
+      "id": "for-loops-traditional-while-style-infinite",
+      "title": "for Loops: Traditional, While-style, Infinite",
+      "section": "Control Flow & Functions"
+    },
+    {
+      "id": "for-range-iteration",
+      "title": "for range Iteration",
+      "section": "Control Flow & Functions"
+    },
+    {
+      "id": "switch-type-switches",
+      "title": "switch & Type Switches",
+      "section": "Control Flow & Functions"
+    },
+    {
+      "id": "function-mechanics",
+      "title": "Function Mechanics",
+      "section": "Control Flow & Functions"
+    },
+    {
+      "id": "multiple-return-values-named-returns",
+      "title": "Multiple Return Values & Named Returns",
+      "section": "Control Flow & Functions"
+    },
+    {
+      "id": "variadic-functions-t",
+      "title": "Variadic Functions (...T)",
+      "section": "Control Flow & Functions"
+    },
+    {
+      "id": "anonymous-functions-closures",
+      "title": "Anonymous Functions & Closures",
+      "section": "Control Flow & Functions"
+    },
+    {
+      "id": "defer-statement-stack-execution",
+      "title": "defer Statement & Stack Execution",
+      "section": "Control Flow & Functions"
+    },
+    {
+      "id": "init-function-lifecycle",
+      "title": "init() Function Lifecycle",
+      "section": "Control Flow & Functions"
+    },
+    {
+      "id": "modules-package-management",
+      "title": "Modules & Package Management",
+      "section": "Go Syntax & Core Basics"
+    },
+    {
+      "id": "dependency-management",
+      "title": "Dependency Management",
+      "section": "Modules & Package Management"
+    },
+    {
+      "id": "go-mod-init-go-mod-file-structure",
+      "title": "go mod init & go.mod File Structure",
+      "section": "Modules & Package Management"
+    },
+    {
+      "id": "go-sum-checksum-database",
+      "title": "go.sum & Checksum Database",
+      "section": "Modules & Package Management"
+    },
+    {
+      "id": "go-get-go-tidy-go-vendor",
+      "title": "go get, go tidy, go vendor",
+      "section": "Modules & Package Management"
+    },
+    {
+      "id": "semantic-versioning-in-go-modules",
+      "title": "Semantic Versioning in Go Modules",
+      "section": "Modules & Package Management"
+    },
+    {
+      "id": "code-organization",
+      "title": "Code Organization",
+      "section": "Modules & Package Management"
+    },
+    {
+      "id": "package-declaration-imports",
+      "title": "Package Declaration & Imports",
+      "section": "Modules & Package Management"
+    },
+    {
+      "id": "exported-vs-unexported-capitalization-rule",
+      "title": "Exported vs Unexported (Capitalization rule)",
+      "section": "Modules & Package Management"
+    },
+    {
+      "id": "internal-packages-internal",
+      "title": "Internal Packages (internal/)",
+      "section": "Modules & Package Management"
+    },
+    {
+      "id": "standard-project-layout-structure",
+      "title": "Standard Project Layout Structure",
+      "section": "Modules & Package Management"
+    },
+    {
+      "id": "arrays-slices-maps",
+      "title": "Arrays, Slices & Maps",
+      "section": "Data Structures in Go"
+    },
+    {
+      "id": "slices-deep-dive",
+      "title": "Slices Deep Dive",
+      "section": "Arrays, Slices & Maps"
+    },
+    {
+      "id": "fixed-size-arrays-vs-dynamic-slices",
+      "title": "Fixed-size Arrays vs Dynamic Slices",
+      "section": "Arrays, Slices & Maps"
+    },
+    {
+      "id": "slice-internals-pointer-len-cap",
+      "title": "Slice Internals: Pointer, Len, Cap",
+      "section": "Arrays, Slices & Maps"
+    },
+    {
+      "id": "make-append-re-allocation",
+      "title": "make(), append() & Re-allocation",
+      "section": "Arrays, Slices & Maps"
+    },
+    {
+      "id": "copy-function-memory-leaks",
+      "title": "copy() Function & Memory Leaks",
+      "section": "Arrays, Slices & Maps"
+    },
+    {
+      "id": "three-index-slicing-slice-i-j-k",
+      "title": "Three-index Slicing (slice[i:j:k])",
+      "section": "Arrays, Slices & Maps"
+    },
+    {
+      "id": "hash-maps",
+      "title": "Hash Maps",
+      "section": "Arrays, Slices & Maps"
+    },
+    {
+      "id": "map-declaration-make-map-k-v",
+      "title": "Map Declaration & make(map[K]V)",
+      "section": "Arrays, Slices & Maps"
+    },
+    {
+      "id": "comma-ok-idiom-for-key-existence",
+      "title": "Comma-ok Idiom for Key Existence",
+      "section": "Arrays, Slices & Maps"
+    },
+    {
+      "id": "delete-map-clearing",
+      "title": "delete() & Map Clearing",
+      "section": "Arrays, Slices & Maps"
+    },
+    {
+      "id": "non-thread-safe-nature-of-maps",
+      "title": "Non-thread-safe Nature of Maps",
+      "section": "Arrays, Slices & Maps"
+    },
+    {
+      "id": "sync-map-for-concurrent-access",
+      "title": "sync.Map for Concurrent Access",
+      "section": "Arrays, Slices & Maps"
+    },
+    {
+      "id": "structs-pointers",
+      "title": "Structs & Pointers",
+      "section": "Data Structures in Go"
+    },
+    {
+      "id": "custom-structs",
+      "title": "Custom Structs",
+      "section": "Structs & Pointers"
+    },
+    {
+      "id": "struct-declaration-instantiation",
+      "title": "Struct Declaration & Instantiation",
+      "section": "Structs & Pointers"
+    },
+    {
+      "id": "struct-field-tags-json-db-yaml",
+      "title": "Struct Field Tags (json, db, yaml)",
+      "section": "Structs & Pointers"
+    },
+    {
+      "id": "anonymous-structs",
+      "title": "Anonymous Structs",
+      "section": "Structs & Pointers"
+    },
+    {
+      "id": "constructor-pattern-newstruct-functions",
+      "title": "Constructor Pattern (NewStruct functions)",
+      "section": "Structs & Pointers"
+    },
+    {
+      "id": "pointer-mechanics",
+      "title": "Pointer Mechanics",
+      "section": "Structs & Pointers"
+    },
+    {
+      "id": "pointer-operator-and-dereference",
+      "title": "Pointer Operator (&) and Dereference (*)",
+      "section": "Structs & Pointers"
+    },
+    {
+      "id": "pass-by-value-vs-pointer-semantics",
+      "title": "Pass-by-value vs Pointer Semantics",
+      "section": "Structs & Pointers"
+    },
+    {
+      "id": "new-vs-make-differences",
+      "title": "new() vs make() Differences",
+      "section": "Structs & Pointers"
+    },
+    {
+      "id": "escape-analysis-stack-vs-heap-allocation",
+      "title": "Escape Analysis & Stack vs Heap Allocation",
+      "section": "Structs & Pointers"
+    },
+    {
+      "id": "interfaces-composition",
+      "title": "Interfaces & Composition",
+      "section": "Object-Oriented Patterns & Interfaces"
+    },
+    {
+      "id": "interface-contracts",
+      "title": "Interface Contracts",
+      "section": "Interfaces & Composition"
+    },
+    {
+      "id": "implicit-interface-satisfaction",
+      "title": "Implicit Interface Satisfaction",
+      "section": "Interfaces & Composition"
+    },
+    {
+      "id": "small-interfaces-philosophy-io-reader-io-writer",
+      "title": "Small Interfaces Philosophy (io.Reader, io.Writer)",
+      "section": "Interfaces & Composition"
+    },
+    {
+      "id": "empty-interface-any-interface",
+      "title": "Empty Interface (any / interface{})",
+      "section": "Interfaces & Composition"
+    },
+    {
+      "id": "interface-values-type-value-tuple",
+      "title": "Interface Values: (type, value) Tuple",
+      "section": "Interfaces & Composition"
+    },
+    {
+      "id": "nil-interface-vs-interface-containing-nil",
+      "title": "Nil Interface vs Interface Containing Nil",
+      "section": "Interfaces & Composition"
+    },
+    {
+      "id": "polymorphism-via-composition",
+      "title": "Polymorphism via Composition",
+      "section": "Interfaces & Composition"
+    },
+    {
+      "id": "struct-embedding-composition",
+      "title": "Struct Embedding (Composition)",
+      "section": "Interfaces & Composition"
+    },
+    {
+      "id": "promoted-fields-methods",
+      "title": "Promoted Fields & Methods",
+      "section": "Interfaces & Composition"
+    },
+    {
+      "id": "method-sets-value-vs-pointer-receivers",
+      "title": "Method Sets: Value vs Pointer Receivers",
+      "section": "Interfaces & Composition"
+    },
+    {
+      "id": "composition-over-inheritance-in-go",
+      "title": "Composition over Inheritance in Go",
+      "section": "Interfaces & Composition"
+    },
+    {
+      "id": "type-assertions-generics",
+      "title": "Type Assertions & Generics",
+      "section": "Object-Oriented Patterns & Interfaces"
+    },
+    {
+      "id": "dynamic-typing-inspection",
+      "title": "Dynamic Typing & Inspection",
+      "section": "Type Assertions & Generics"
+    },
+    {
+      "id": "type-assertions-v-ok-x-t",
+      "title": "Type Assertions (v, ok := x.(T))",
+      "section": "Type Assertions & Generics"
+    },
+    {
+      "id": "type-switches-switch-v-x-type",
+      "title": "Type Switches (switch v := x.(type))",
+      "section": "Type Assertions & Generics"
+    },
+    {
+      "id": "reflection-reflect-package-basics",
+      "title": "Reflection (reflect Package Basics)",
+      "section": "Type Assertions & Generics"
+    },
+    {
+      "id": "generics-go-1-18",
+      "title": "Generics (Go 1.18+)",
+      "section": "Type Assertions & Generics"
+    },
+    {
+      "id": "type-parameters-t-any",
+      "title": "Type Parameters ([T any])",
+      "section": "Type Assertions & Generics"
+    },
+    {
+      "id": "comparable-constraint",
+      "title": "comparable Constraint",
+      "section": "Type Assertions & Generics"
+    },
+    {
+      "id": "custom-type-constraints-constraints-ordered",
+      "title": "Custom Type Constraints (constraints.Ordered)",
+      "section": "Type Assertions & Generics"
+    },
+    {
+      "id": "type-approximations-t-operator",
+      "title": "Type Approximations (~T operator)",
+      "section": "Type Assertions & Generics"
+    },
+    {
+      "id": "generic-data-structures-queues-trees",
+      "title": "Generic Data Structures (Queues, Trees)",
+      "section": "Type Assertions & Generics"
+    },
+    {
+      "id": "goroutines-channels",
+      "title": "Goroutines & Channels",
+      "section": "Concurrency in Go"
+    },
+    {
+      "id": "core-concurrency",
+      "title": "Core Concurrency",
+      "section": "Goroutines & Channels"
+    },
+    {
+      "id": "go-keyword-lightweight-coroutines",
+      "title": "go Keyword & Lightweight Coroutines",
+      "section": "Goroutines & Channels"
+    },
+    {
+      "id": "m-n-go-runtime-scheduler-g-m-p",
+      "title": "M:N Go Runtime Scheduler (G, M, P)",
+      "section": "Goroutines & Channels"
+    },
+    {
+      "id": "unbuffered-channels-synchronization",
+      "title": "Unbuffered Channels (Synchronization)",
+      "section": "Goroutines & Channels"
+    },
+    {
+      "id": "buffered-channels-queuing",
+      "title": "Buffered Channels (Queuing)",
+      "section": "Goroutines & Channels"
+    },
+    {
+      "id": "unidirectional-channels-chan-vs-chan",
+      "title": "Unidirectional Channels (chan<- vs <-chan)",
+      "section": "Goroutines & Channels"
+    },
+    {
+      "id": "channel-patterns",
+      "title": "Channel Patterns",
+      "section": "Goroutines & Channels"
+    },
+    {
+      "id": "select-statement-multiplexing",
+      "title": "select Statement Multiplexing",
+      "section": "Goroutines & Channels"
+    },
+    {
+      "id": "non-blocking-channel-ops-with-default",
+      "title": "Non-blocking Channel Ops with default",
+      "section": "Goroutines & Channels"
+    },
+    {
+      "id": "closing-channels-range-over-channels",
+      "title": "Closing Channels & Range over Channels",
+      "section": "Goroutines & Channels"
+    },
+    {
+      "id": "nil-channel-behavior",
+      "title": "Nil Channel Behavior",
+      "section": "Goroutines & Channels"
+    },
+    {
+      "id": "preventing-goroutine-leaks",
+      "title": "Preventing Goroutine Leaks",
+      "section": "Goroutines & Channels"
+    },
+    {
+      "id": "synchronization-primitives",
+      "title": "Synchronization Primitives",
+      "section": "Concurrency in Go"
+    },
+    {
+      "id": "sync-package",
+      "title": "sync Package",
+      "section": "Synchronization Primitives"
+    },
+    {
+      "id": "sync-waitgroup-add-done-wait",
+      "title": "sync.WaitGroup (Add, Done, Wait)",
+      "section": "Synchronization Primitives"
+    },
+    {
+      "id": "sync-mutex-sync-rwmutex",
+      "title": "sync.Mutex & sync.RWMutex",
+      "section": "Synchronization Primitives"
+    },
+    {
+      "id": "sync-once-for-thread-safe-lazy-loading",
+      "title": "sync.Once for Thread-Safe Lazy Loading",
+      "section": "Synchronization Primitives"
+    },
+    {
+      "id": "sync-atomic-primitives-addint64-compareandswap",
+      "title": "sync/atomic Primitives (AddInt64, CompareAndSwap)",
+      "section": "Synchronization Primitives"
+    },
+    {
+      "id": "sync-pool-for-object-reuse-gc-tuning",
+      "title": "sync.Pool for Object Reuse & GC Tuning",
+      "section": "Synchronization Primitives"
+    },
+    {
+      "id": "concurrency-patterns",
+      "title": "Concurrency Patterns",
+      "section": "Synchronization Primitives"
+    },
+    {
+      "id": "race-detector-go-test-race",
+      "title": "Race Detector (go test -race)",
+      "section": "Synchronization Primitives"
+    },
+    {
+      "id": "worker-pool-pattern",
+      "title": "Worker Pool Pattern",
+      "section": "Synchronization Primitives"
+    },
+    {
+      "id": "fan-out-fan-in-concurrency-pattern",
+      "title": "Fan-Out, Fan-In Concurrency Pattern",
+      "section": "Synchronization Primitives"
+    },
+    {
+      "id": "pipeline-pattern-with-channels",
+      "title": "Pipeline Pattern with Channels",
+      "section": "Synchronization Primitives"
+    },
+    {
+      "id": "rate-limiting-golang-org-x-time-rate",
+      "title": "Rate Limiting (golang.org/x/time/rate)",
+      "section": "Synchronization Primitives"
+    },
+    {
+      "id": "context-package",
+      "title": "Context Package",
+      "section": "Concurrency in Go"
+    },
+    {
+      "id": "context-lifecycle",
+      "title": "Context Lifecycle",
+      "section": "Context Package"
+    },
+    {
+      "id": "context-background-context-todo",
+      "title": "context.Background() & context.TODO()",
+      "section": "Context Package"
+    },
+    {
+      "id": "context-withcancel-cancellation-signals",
+      "title": "context.WithCancel() & Cancellation Signals",
+      "section": "Context Package"
+    },
+    {
+      "id": "context-withtimeout-deadline-handling",
+      "title": "context.WithTimeout() & Deadline Handling",
+      "section": "Context Package"
+    },
+    {
+      "id": "context-withvalue-best-practices",
+      "title": "context.WithValue() Best Practices",
+      "section": "Context Package"
+    },
+    {
+      "id": "production-application",
+      "title": "Production Application",
+      "section": "Context Package"
+    },
+    {
+      "id": "http-request-cancellation-propagation",
+      "title": "HTTP Request Cancellation Propagation",
+      "section": "Context Package"
+    },
+    {
+      "id": "database-query-timeout-propagation",
+      "title": "Database Query Timeout Propagation",
+      "section": "Context Package"
+    },
+    {
+      "id": "graceful-server-shutdowns",
+      "title": "Graceful Server Shutdowns",
+      "section": "Context Package"
+    },
+    {
+      "id": "net-http-web-primitives",
+      "title": "net/http & Web Primitives",
+      "section": "Standard Library & Networking"
+    },
+    {
+      "id": "http-server-client",
+      "title": "HTTP Server & Client",
+      "section": "net/http & Web Primitives"
+    },
+    {
+      "id": "http-server-listenandserve",
+      "title": "http.Server & ListenAndServe",
+      "section": "net/http & Web Primitives"
+    },
+    {
+      "id": "http-handler-http-handlerfunc",
+      "title": "http.Handler & http.HandlerFunc",
+      "section": "net/http & Web Primitives"
+    },
+    {
+      "id": "http-servemux-go-1-22-routing-enhancements",
+      "title": "http.ServeMux (Go 1.22+ routing enhancements)",
+      "section": "net/http & Web Primitives"
+    },
+    {
+      "id": "custom-middleware-chaining",
+      "title": "Custom Middleware Chaining",
+      "section": "net/http & Web Primitives"
+    },
+    {
+      "id": "http-client-transport-configuration",
+      "title": "http.Client & Transport Configuration",
+      "section": "net/http & Web Primitives"
+    },
+    {
+      "id": "json-encoding-decoding",
+      "title": "JSON Encoding & Decoding",
+      "section": "net/http & Web Primitives"
+    },
+    {
+      "id": "encoding-json-marshal-unmarshal",
+      "title": "encoding/json: Marshal & Unmarshal",
+      "section": "net/http & Web Primitives"
+    },
+    {
+      "id": "json-decoder-json-encoder-for-streams",
+      "title": "json.Decoder / json.Encoder for Streams",
+      "section": "net/http & Web Primitives"
+    },
+    {
+      "id": "custom-marshaler-json-marshaler",
+      "title": "Custom Marshaler (json.Marshaler)",
+      "section": "net/http & Web Primitives"
+    },
+    {
+      "id": "handling-dynamic-json-payloads",
+      "title": "Handling Dynamic JSON payloads",
+      "section": "net/http & Web Primitives"
+    },
+    {
+      "id": "i-o-os-primitives-cli",
+      "title": "I/O, OS Primitives & CLI",
+      "section": "Standard Library & Networking"
+    },
+    {
+      "id": "i-o-file-operations",
+      "title": "I/O & File Operations",
+      "section": "I/O, OS Primitives & CLI"
+    },
+    {
+      "id": "io-reader-io-writer-io-copy",
+      "title": "io.Reader, io.Writer & io.Copy",
+      "section": "I/O, OS Primitives & CLI"
+    },
+    {
+      "id": "os-file-os-open-os-create",
+      "title": "os.File, os.Open, os.Create",
+      "section": "I/O, OS Primitives & CLI"
+    },
+    {
+      "id": "bufio-scanner-buffered-i-o",
+      "title": "bufio Scanner & Buffered I/O",
+      "section": "I/O, OS Primitives & CLI"
+    },
+    {
+      "id": "filepath-package-for-cross-platform-paths",
+      "title": "filepath Package for Cross-Platform Paths",
+      "section": "I/O, OS Primitives & CLI"
+    },
+    {
+      "id": "system-os-integration",
+      "title": "System & OS Integration",
+      "section": "I/O, OS Primitives & CLI"
+    },
+    {
+      "id": "flag-package-for-command-line-flags",
+      "title": "flag Package for Command-line Flags",
+      "section": "I/O, OS Primitives & CLI"
+    },
+    {
+      "id": "os-getenv-environment-variables",
+      "title": "os.Getenv & Environment Variables",
+      "section": "I/O, OS Primitives & CLI"
+    },
+    {
+      "id": "os-signal-for-sigterm-sigint-interception",
+      "title": "os/signal for SIGTERM / SIGINT Interception",
+      "section": "I/O, OS Primitives & CLI"
+    },
+    {
+      "id": "spf13-cobra-viper-for-advanced-clis",
+      "title": "spf13/cobra & viper for Advanced CLIs",
+      "section": "I/O, OS Primitives & CLI"
+    },
+    {
+      "id": "testing-benchmarking",
+      "title": "Testing & Benchmarking",
+      "section": "Standard Library & Networking"
+    },
+    {
+      "id": "unit-testing",
+      "title": "Unit Testing",
+      "section": "Testing & Benchmarking"
+    },
+    {
+      "id": "testing-package-conventions-test-go",
+      "title": "testing Package Conventions (*_test.go)",
+      "section": "Testing & Benchmarking"
+    },
+    {
+      "id": "table-driven-tests-pattern",
+      "title": "Table-Driven Tests Pattern",
+      "section": "Testing & Benchmarking"
+    },
+    {
+      "id": "t-run-subtests-parallel-tests-t-parallel",
+      "title": "t.Run Subtests & Parallel Tests (t.Parallel)",
+      "section": "Testing & Benchmarking"
+    },
+    {
+      "id": "test-fixtures-testmain",
+      "title": "Test Fixtures & TestMain",
+      "section": "Testing & Benchmarking"
+    },
+    {
+      "id": "stretchr-testify-assert-require",
+      "title": "stretchr/testify (assert & require)",
+      "section": "Testing & Benchmarking"
+    },
+    {
+      "id": "benchmarking-profiling",
+      "title": "Benchmarking & Profiling",
+      "section": "Testing & Benchmarking"
+    },
+    {
+      "id": "benchmark-functions-testing-b",
+      "title": "Benchmark Functions (testing.B)",
+      "section": "Testing & Benchmarking"
+    },
+    {
+      "id": "b-reportallocs-allocation-profiling",
+      "title": "b.ReportAllocs & Allocation Profiling",
+      "section": "Testing & Benchmarking"
+    },
+    {
+      "id": "go-test-bench-benchmem",
+      "title": "go test -bench & -benchmem",
+      "section": "Testing & Benchmarking"
+    },
+    {
+      "id": "fuzz-testing-go-test-fuzz",
+      "title": "Fuzz Testing (go test -fuzz)",
+      "section": "Testing & Benchmarking"
+    },
+    {
+      "id": "code-coverage-go-test-cover",
+      "title": "Code Coverage (go test -cover)",
+      "section": "Testing & Benchmarking"
+    },
+    {
+      "id": "web-routing-frameworks",
+      "title": "Web Routing & Frameworks",
+      "section": "Web Frameworks & Microservices"
+    },
+    {
+      "id": "web-frameworks",
+      "title": "Web Frameworks",
+      "section": "Web Routing & Frameworks"
+    },
+    {
+      "id": "gin-web-framework",
+      "title": "Gin Web Framework",
+      "section": "Web Routing & Frameworks"
+    },
+    {
+      "id": "echo-framework",
+      "title": "Echo Framework",
+      "section": "Web Routing & Frameworks"
+    },
+    {
+      "id": "fiber-fasthttp-based",
+      "title": "Fiber (fasthttp based)",
+      "section": "Web Routing & Frameworks"
+    },
+    {
+      "id": "chi-lightweight-idiomatic-router",
+      "title": "chi Lightweight Idiomatic Router",
+      "section": "Web Routing & Frameworks"
+    },
+    {
+      "id": "api-infrastructure",
+      "title": "API Infrastructure",
+      "section": "Web Routing & Frameworks"
+    },
+    {
+      "id": "request-binding-validation-validator-v10",
+      "title": "Request Binding & Validation (validator.v10)",
+      "section": "Web Routing & Frameworks"
+    },
+    {
+      "id": "cors-security-headers-middleware",
+      "title": "CORS & Security Headers Middleware",
+      "section": "Web Routing & Frameworks"
+    },
+    {
+      "id": "jwt-authentication-middleware",
+      "title": "JWT Authentication Middleware",
+      "section": "Web Routing & Frameworks"
+    },
+    {
+      "id": "error-handling-centralized-response-formatter",
+      "title": "Error Handling & Centralized Response Formatter",
+      "section": "Web Routing & Frameworks"
+    },
+    {
+      "id": "databases-sql-orms",
+      "title": "Databases, SQL & ORMs",
+      "section": "Web Frameworks & Microservices"
+    },
+    {
+      "id": "relational-databases",
+      "title": "Relational Databases",
+      "section": "Databases, SQL & ORMs"
+    },
+    {
+      "id": "database-sql-connection-pooling",
+      "title": "database/sql & Connection Pooling",
+      "section": "Databases, SQL & ORMs"
+    },
+    {
+      "id": "sqlx-extensions-for-struct-scanning",
+      "title": "sqlx: Extensions for Struct Scanning",
+      "section": "Databases, SQL & ORMs"
+    },
+    {
+      "id": "pgx-high-performance-postgresql-driver",
+      "title": "pgx (High-performance PostgreSQL Driver)",
+      "section": "Databases, SQL & ORMs"
+    },
+    {
+      "id": "database-migrations-golang-migrate-goose",
+      "title": "Database Migrations (golang-migrate, goose)",
+      "section": "Databases, SQL & ORMs"
+    },
+    {
+      "id": "orms-data-stores",
+      "title": "ORMs & Data Stores",
+      "section": "Databases, SQL & ORMs"
+    },
+    {
+      "id": "gorm-feature-rich-go-orm",
+      "title": "GORM (Feature-rich Go ORM)",
+      "section": "Databases, SQL & ORMs"
+    },
+    {
+      "id": "sqlc-compile-time-type-safe-sql-from-queries",
+      "title": "sqlc (Compile-time Type-Safe SQL from queries)",
+      "section": "Databases, SQL & ORMs"
+    },
+    {
+      "id": "redis-client-go-redis",
+      "title": "Redis Client (go-redis)",
+      "section": "Databases, SQL & ORMs"
+    },
+    {
+      "id": "mongodb-driver-mongo-go-driver",
+      "title": "MongoDB Driver (mongo-go-driver)",
+      "section": "Databases, SQL & ORMs"
+    },
+    {
+      "id": "grpc-microservices-production",
+      "title": "gRPC, Microservices & Production",
+      "section": "Web Frameworks & Microservices"
+    },
+    {
+      "id": "grpc-rpc-protocols",
+      "title": "gRPC & RPC Protocols",
+      "section": "gRPC, Microservices & Production"
+    },
+    {
+      "id": "protocol-buffers-proto-syntax",
+      "title": "Protocol Buffers (.proto Syntax)",
+      "section": "gRPC, Microservices & Production"
+    },
+    {
+      "id": "protoc-protoc-gen-go-compiler",
+      "title": "protoc & protoc-gen-go Compiler",
+      "section": "gRPC, Microservices & Production"
+    },
+    {
+      "id": "grpc-server-client-implementation",
+      "title": "gRPC Server & Client Implementation",
+      "section": "gRPC, Microservices & Production"
+    },
+    {
+      "id": "grpc-streaming-unary-client-server-bidirectional",
+      "title": "gRPC Streaming (Unary, Client, Server, Bidirectional)",
+      "section": "gRPC, Microservices & Production"
+    },
+    {
+      "id": "grpc-interceptors-for-auth-tracing",
+      "title": "gRPC Interceptors for Auth & Tracing",
+      "section": "gRPC, Microservices & Production"
+    },
+    {
+      "id": "production-observability-deployment",
+      "title": "Production Observability & Deployment",
+      "section": "gRPC, Microservices & Production"
+    },
+    {
+      "id": "structured-logging-with-slog-standard-in-go-1-21",
+      "title": "Structured Logging with slog (standard in Go 1.21+)",
+      "section": "gRPC, Microservices & Production"
+    },
+    {
+      "id": "uber-go-zap-for-blazing-fast-logging",
+      "title": "uber-go/zap for Blazing Fast Logging",
+      "section": "gRPC, Microservices & Production"
+    },
+    {
+      "id": "prometheus-metrics-health-checks",
+      "title": "Prometheus Metrics & Health Checks",
+      "section": "gRPC, Microservices & Production"
+    },
+    {
+      "id": "opentelemetry-distributed-tracing",
+      "title": "OpenTelemetry Distributed Tracing",
+      "section": "gRPC, Microservices & Production"
+    },
+    {
+      "id": "multi-stage-docker-builds-for-tiny-images-scratch-alpine",
+      "title": "Multi-stage Docker Builds for Tiny Images (scratch/alpine)",
+      "section": "gRPC, Microservices & Production"
+    }
+  ]
+}

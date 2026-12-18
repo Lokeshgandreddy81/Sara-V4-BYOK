@@ -1,0 +1,926 @@
+{
+  "roadmapId": "skill-git-github",
+  "roadmapTitle": "Git and GitHub",
+  "nodes": [
+    {
+      "id": "vcs-concepts-architecture",
+      "title": "VCS Concepts & Architecture",
+      "section": "Version Control Fundamentals"
+    },
+    {
+      "id": "vcs-vs-dvcs",
+      "title": "VCS vs DVCS",
+      "section": "VCS Concepts & Architecture"
+    },
+    {
+      "id": "centralized-vcs-svn-perforce-cvs",
+      "title": "Centralized VCS (SVN, Perforce, CVS)",
+      "section": "VCS Concepts & Architecture"
+    },
+    {
+      "id": "distributed-vcs-git-mercurial",
+      "title": "Distributed VCS (Git, Mercurial)",
+      "section": "VCS Concepts & Architecture"
+    },
+    {
+      "id": "cryptographic-hashing-sha-1-sha-256",
+      "title": "Cryptographic Hashing (SHA-1 / SHA-256)",
+      "section": "VCS Concepts & Architecture"
+    },
+    {
+      "id": "snapshots-vs-file-diffs-architecture",
+      "title": "Snapshots vs File Diffs Architecture",
+      "section": "VCS Concepts & Architecture"
+    },
+    {
+      "id": "git-internal-object-model",
+      "title": "Git Internal Object Model",
+      "section": "VCS Concepts & Architecture"
+    },
+    {
+      "id": "blobs-raw-file-contents",
+      "title": "Blobs (Raw File Contents)",
+      "section": "VCS Concepts & Architecture"
+    },
+    {
+      "id": "trees-directory-structures-file-names",
+      "title": "Trees (Directory Structures & File Names)",
+      "section": "VCS Concepts & Architecture"
+    },
+    {
+      "id": "commits-snapshots-author-parent-hash",
+      "title": "Commits (Snapshots, Author, Parent Hash)",
+      "section": "VCS Concepts & Architecture"
+    },
+    {
+      "id": "annotated-vs-lightweight-tags",
+      "title": "Annotated vs Lightweight Tags",
+      "section": "VCS Concepts & Architecture"
+    },
+    {
+      "id": "the-three-trees-state-machine",
+      "title": "The Three Trees & State Machine",
+      "section": "Version Control Fundamentals"
+    },
+    {
+      "id": "the-three-areas",
+      "title": "The Three Areas",
+      "section": "The Three Trees & State Machine"
+    },
+    {
+      "id": "working-directory-untracked-modified-files",
+      "title": "Working Directory (Untracked & modified files)",
+      "section": "The Three Trees & State Machine"
+    },
+    {
+      "id": "staging-area-index-curated-commit-buffer",
+      "title": "Staging Area / Index (Curated commit buffer)",
+      "section": "The Three Trees & State Machine"
+    },
+    {
+      "id": "git-repository-head-committed-snapshots",
+      "title": "Git Repository / HEAD (Committed snapshots)",
+      "section": "The Three Trees & State Machine"
+    },
+    {
+      "id": "the-git-stash-temporary-wip-shelf",
+      "title": "The Git Stash (Temporary WIP shelf)",
+      "section": "The Three Trees & State Machine"
+    },
+    {
+      "id": "file-lifecycle",
+      "title": "File Lifecycle",
+      "section": "The Three Trees & State Machine"
+    },
+    {
+      "id": "untracked-staged-git-add",
+      "title": "Untracked -> Staged (git add)",
+      "section": "The Three Trees & State Machine"
+    },
+    {
+      "id": "staged-committed-git-commit",
+      "title": "Staged -> Committed (git commit)",
+      "section": "The Three Trees & State Machine"
+    },
+    {
+      "id": "modified-staged-git-add-p-u",
+      "title": "Modified -> Staged (git add -p / -u)",
+      "section": "The Three Trees & State Machine"
+    },
+    {
+      "id": "committed-modified-editing-tracked-files",
+      "title": "Committed -> Modified (Editing tracked files)",
+      "section": "The Three Trees & State Machine"
+    },
+    {
+      "id": "repository-setup-configuration",
+      "title": "Repository Setup & Configuration",
+      "section": "Core Git Commands"
+    },
+    {
+      "id": "init-ignore",
+      "title": "Init & Ignore",
+      "section": "Repository Setup & Configuration"
+    },
+    {
+      "id": "git-init-initialize-local-repository",
+      "title": "git init (Initialize local repository)",
+      "section": "Repository Setup & Configuration"
+    },
+    {
+      "id": "git-clone-repo-url-clone-remote-repository",
+      "title": "git clone <repo-url> (Clone remote repository)",
+      "section": "Repository Setup & Configuration"
+    },
+    {
+      "id": "gitignore-rules-and-patterns",
+      "title": ".gitignore rules and patterns",
+      "section": "Repository Setup & Configuration"
+    },
+    {
+      "id": "gitattributes-line-endings-crlf-vs-lf",
+      "title": ".gitattributes (Line endings CRLF vs LF)",
+      "section": "Repository Setup & Configuration"
+    },
+    {
+      "id": "configuration-credentials",
+      "title": "Configuration & Credentials",
+      "section": "Repository Setup & Configuration"
+    },
+    {
+      "id": "git-config-global-user-name-email",
+      "title": "git config --global user.name & email",
+      "section": "Repository Setup & Configuration"
+    },
+    {
+      "id": "ssh-keys-vs-personal-access-tokens-pat",
+      "title": "SSH Keys vs Personal Access Tokens (PAT)",
+      "section": "Repository Setup & Configuration"
+    },
+    {
+      "id": "gpg-ssh-commit-signing-for-verified-badges",
+      "title": "GPG / SSH Commit Signing for Verified Badges",
+      "section": "Repository Setup & Configuration"
+    },
+    {
+      "id": "productive-shell-aliases-st-co-br",
+      "title": "Productive Shell Aliases (st, co, br)",
+      "section": "Repository Setup & Configuration"
+    },
+    {
+      "id": "daily-snapshot-workflow",
+      "title": "Daily Snapshot Workflow",
+      "section": "Core Git Commands"
+    },
+    {
+      "id": "staging-diffing",
+      "title": "Staging & Diffing",
+      "section": "Daily Snapshot Workflow"
+    },
+    {
+      "id": "git-status-inspect-repository-state",
+      "title": "git status (Inspect repository state)",
+      "section": "Daily Snapshot Workflow"
+    },
+    {
+      "id": "git-add-file-git-add",
+      "title": "git add <file> & git add .",
+      "section": "Daily Snapshot Workflow"
+    },
+    {
+      "id": "git-add-p-interactive-patch-staging",
+      "title": "git add -p (Interactive patch staging)",
+      "section": "Daily Snapshot Workflow"
+    },
+    {
+      "id": "git-diff-working-directory-vs-index",
+      "title": "git diff (Working directory vs Index)",
+      "section": "Daily Snapshot Workflow"
+    },
+    {
+      "id": "git-diff-staged-cached",
+      "title": "git diff --staged / --cached",
+      "section": "Daily Snapshot Workflow"
+    },
+    {
+      "id": "commits-log-history",
+      "title": "Commits & Log History",
+      "section": "Daily Snapshot Workflow"
+    },
+    {
+      "id": "git-commit-m-message",
+      "title": "git commit -m '<message>'",
+      "section": "Daily Snapshot Workflow"
+    },
+    {
+      "id": "conventional-commits-feat-fix-refactor-docs",
+      "title": "Conventional Commits (feat, fix, refactor, docs)",
+      "section": "Daily Snapshot Workflow"
+    },
+    {
+      "id": "git-log-oneline-graph-decorate-all",
+      "title": "git log --oneline --graph --decorate --all",
+      "section": "Daily Snapshot Workflow"
+    },
+    {
+      "id": "git-show-commit-hash",
+      "title": "git show <commit-hash>",
+      "section": "Daily Snapshot Workflow"
+    },
+    {
+      "id": "navigating-restoring",
+      "title": "Navigating & Restoring",
+      "section": "Core Git Commands"
+    },
+    {
+      "id": "modern-git-2-23",
+      "title": "Modern Git (2.23+)",
+      "section": "Navigating & Restoring"
+    },
+    {
+      "id": "git-switch-branch-modern-branch-switching",
+      "title": "git switch <branch> (Modern branch switching)",
+      "section": "Navigating & Restoring"
+    },
+    {
+      "id": "git-switch-c-branch-create-and-switch",
+      "title": "git switch -c <branch> (Create and switch)",
+      "section": "Navigating & Restoring"
+    },
+    {
+      "id": "git-restore-file-discard-working-modifications",
+      "title": "git restore <file> (Discard working modifications)",
+      "section": "Navigating & Restoring"
+    },
+    {
+      "id": "git-restore-staged-file-unstage-file",
+      "title": "git restore --staged <file> (Unstage file)",
+      "section": "Navigating & Restoring"
+    },
+    {
+      "id": "legacy-checkout-commands",
+      "title": "Legacy Checkout Commands",
+      "section": "Navigating & Restoring"
+    },
+    {
+      "id": "git-checkout-branch-legacy-branch-navigation",
+      "title": "git checkout <branch> (Legacy branch navigation)",
+      "section": "Navigating & Restoring"
+    },
+    {
+      "id": "git-checkout-b-branch",
+      "title": "git checkout -b <branch>",
+      "section": "Navigating & Restoring"
+    },
+    {
+      "id": "git-checkout-file",
+      "title": "git checkout -- <file>",
+      "section": "Navigating & Restoring"
+    },
+    {
+      "id": "understanding-detached-head-state",
+      "title": "Understanding Detached HEAD state",
+      "section": "Navigating & Restoring"
+    },
+    {
+      "id": "branching-mechanics-workflows",
+      "title": "Branching Mechanics & Workflows",
+      "section": "Branching & Merging"
+    },
+    {
+      "id": "branch-management",
+      "title": "Branch Management",
+      "section": "Branching Mechanics & Workflows"
+    },
+    {
+      "id": "git-branch-name-git-branch-d-d",
+      "title": "git branch <name> & git branch -d / -D",
+      "section": "Branching Mechanics & Workflows"
+    },
+    {
+      "id": "git-branch-a-git-branch-vv",
+      "title": "git branch -a & git branch -vv",
+      "section": "Branching Mechanics & Workflows"
+    },
+    {
+      "id": "remote-tracking-branches-origin-main",
+      "title": "Remote Tracking Branches (origin/main)",
+      "section": "Branching Mechanics & Workflows"
+    },
+    {
+      "id": "renaming-branches-git-branch-m",
+      "title": "Renaming branches (git branch -m)",
+      "section": "Branching Mechanics & Workflows"
+    },
+    {
+      "id": "branching-strategies",
+      "title": "Branching Strategies",
+      "section": "Branching Mechanics & Workflows"
+    },
+    {
+      "id": "trunk-based-development-short-lived-feature-branches",
+      "title": "Trunk-Based Development (Short-lived feature branches)",
+      "section": "Branching Mechanics & Workflows"
+    },
+    {
+      "id": "github-flow-main-branch-pull-requests",
+      "title": "GitHub Flow (Main branch + Pull Requests)",
+      "section": "Branching Mechanics & Workflows"
+    },
+    {
+      "id": "git-flow-develop-release-hotfix-branches",
+      "title": "Git Flow (develop, release, hotfix branches)",
+      "section": "Branching Mechanics & Workflows"
+    },
+    {
+      "id": "release-branching-semantic-tags",
+      "title": "Release Branching & Semantic Tags",
+      "section": "Branching Mechanics & Workflows"
+    },
+    {
+      "id": "merging-strategies",
+      "title": "Merging Strategies",
+      "section": "Branching & Merging"
+    },
+    {
+      "id": "fast-forward-vs-3-way",
+      "title": "Fast-Forward vs 3-Way",
+      "section": "Merging Strategies"
+    },
+    {
+      "id": "fast-forward-merge-git-merge-ff",
+      "title": "Fast-Forward Merge (git merge --ff)",
+      "section": "Merging Strategies"
+    },
+    {
+      "id": "no-fast-forward-merge-git-merge-no-ff",
+      "title": "No Fast-Forward Merge (git merge --no-ff)",
+      "section": "Merging Strategies"
+    },
+    {
+      "id": "3-way-merge-commit-common-ancestor-resolution",
+      "title": "3-Way Merge Commit (Common ancestor resolution)",
+      "section": "Merging Strategies"
+    },
+    {
+      "id": "squash-merging-git-merge-squash",
+      "title": "Squash Merging (git merge --squash)",
+      "section": "Merging Strategies"
+    },
+    {
+      "id": "rebasing-vs-merging",
+      "title": "Rebasing vs Merging",
+      "section": "Merging Strategies"
+    },
+    {
+      "id": "git-rebase-base-branch-replay-commits",
+      "title": "git rebase <base-branch> (Replay commits)",
+      "section": "Merging Strategies"
+    },
+    {
+      "id": "linear-history-advantages",
+      "title": "Linear History advantages",
+      "section": "Merging Strategies"
+    },
+    {
+      "id": "golden-rule-never-rebase-public-shared-branches",
+      "title": "Golden Rule: Never rebase public shared branches",
+      "section": "Merging Strategies"
+    },
+    {
+      "id": "merge-vs-rebase-trade-offs-and-team-agreements",
+      "title": "Merge vs Rebase trade-offs and team agreements",
+      "section": "Merging Strategies"
+    },
+    {
+      "id": "conflict-resolution",
+      "title": "Conflict Resolution",
+      "section": "Branching & Merging"
+    },
+    {
+      "id": "resolving-conflicts",
+      "title": "Resolving Conflicts",
+      "section": "Conflict Resolution"
+    },
+    {
+      "id": "conflict-markers",
+      "title": "Conflict Markers (<<<<<<<, =======, >>>>>>>)",
+      "section": "Conflict Resolution"
+    },
+    {
+      "id": "resolving-conflicts-in-vs-code-ide",
+      "title": "Resolving conflicts in VS Code / IDE",
+      "section": "Conflict Resolution"
+    },
+    {
+      "id": "git-merge-abort-git-rebase-abort",
+      "title": "git merge --abort & git rebase --abort",
+      "section": "Conflict Resolution"
+    },
+    {
+      "id": "git-mergetool-integration",
+      "title": "git mergetool integration",
+      "section": "Conflict Resolution"
+    },
+    {
+      "id": "advanced-resolution-tools",
+      "title": "Advanced Resolution Tools",
+      "section": "Conflict Resolution"
+    },
+    {
+      "id": "git-rerere-reuse-recorded-resolution",
+      "title": "git rerere (Reuse Recorded Resolution)",
+      "section": "Conflict Resolution"
+    },
+    {
+      "id": "git-checkout-ours-theirs",
+      "title": "git checkout --ours / --theirs",
+      "section": "Conflict Resolution"
+    },
+    {
+      "id": "diff3-conflict-style-merge-conflictstyle-diff3",
+      "title": "Diff3 conflict style (merge.conflictStyle diff3)",
+      "section": "Conflict Resolution"
+    },
+    {
+      "id": "git-rebase-continue-after-conflict-resolution",
+      "title": "git rebase --continue after conflict resolution",
+      "section": "Conflict Resolution"
+    },
+    {
+      "id": "undoing-uncommitted-changes",
+      "title": "Undoing Uncommitted Changes",
+      "section": "Undoing & Rewriting History"
+    },
+    {
+      "id": "discarding-modifications",
+      "title": "Discarding Modifications",
+      "section": "Undoing Uncommitted Changes"
+    },
+    {
+      "id": "git-clean-fd-remove-untracked-files-directories",
+      "title": "git clean -fd (Remove untracked files & directories)",
+      "section": "Undoing Uncommitted Changes"
+    },
+    {
+      "id": "git-checkout-legacy-discard-working-changes",
+      "title": "git checkout . (Legacy discard working changes)",
+      "section": "Undoing Uncommitted Changes"
+    },
+    {
+      "id": "temporary-shelving-stash",
+      "title": "Temporary Shelving (Stash)",
+      "section": "Undoing Uncommitted Changes"
+    },
+    {
+      "id": "git-stash-save-wip-feature",
+      "title": "git stash save 'wip feature'",
+      "section": "Undoing Uncommitted Changes"
+    },
+    {
+      "id": "git-stash-pop-git-stash-apply",
+      "title": "git stash pop & git stash apply",
+      "section": "Undoing Uncommitted Changes"
+    },
+    {
+      "id": "git-stash-list-git-stash-show-p",
+      "title": "git stash list & git stash show -p",
+      "section": "Undoing Uncommitted Changes"
+    },
+    {
+      "id": "git-stash-drop-git-stash-clear",
+      "title": "git stash drop & git stash clear",
+      "section": "Undoing Uncommitted Changes"
+    },
+    {
+      "id": "modifying-commits",
+      "title": "Modifying Commits",
+      "section": "Undoing & Rewriting History"
+    },
+    {
+      "id": "amending-safe-undos",
+      "title": "Amending & Safe Undos",
+      "section": "Modifying Commits"
+    },
+    {
+      "id": "git-commit-amend-update-last-commit-message-files",
+      "title": "git commit --amend (Update last commit message/files)",
+      "section": "Modifying Commits"
+    },
+    {
+      "id": "git-revert-commit-hash-safe-public-undo-via-inverse-commit",
+      "title": "git revert <commit-hash> (Safe public undo via inverse commit)",
+      "section": "Modifying Commits"
+    },
+    {
+      "id": "reverting-merge-commits-git-revert-m-1",
+      "title": "Reverting Merge Commits (git revert -m 1)",
+      "section": "Modifying Commits"
+    },
+    {
+      "id": "cherry-picking",
+      "title": "Cherry Picking",
+      "section": "Modifying Commits"
+    },
+    {
+      "id": "git-cherry-pick-commit-hash",
+      "title": "git cherry-pick <commit-hash>",
+      "section": "Modifying Commits"
+    },
+    {
+      "id": "git-cherry-pick-n-cherry-pick-without-commit",
+      "title": "git cherry-pick -n (Cherry-pick without commit)",
+      "section": "Modifying Commits"
+    },
+    {
+      "id": "backporting-bug-fixes-to-release-branches",
+      "title": "Backporting bug fixes to release branches",
+      "section": "Modifying Commits"
+    },
+    {
+      "id": "resolving-cherry-pick-conflicts",
+      "title": "Resolving cherry-pick conflicts",
+      "section": "Modifying Commits"
+    },
+    {
+      "id": "resetting-interactive-rebase",
+      "title": "Resetting & Interactive Rebase",
+      "section": "Undoing & Rewriting History"
+    },
+    {
+      "id": "git-reset-modes",
+      "title": "Git Reset Modes",
+      "section": "Resetting & Interactive Rebase"
+    },
+    {
+      "id": "git-reset-soft-head-1-keep-index-working-tree",
+      "title": "git reset --soft HEAD~1 (Keep index & working tree)",
+      "section": "Resetting & Interactive Rebase"
+    },
+    {
+      "id": "git-reset-mixed-head-1-default-unstage-keep-files",
+      "title": "git reset --mixed HEAD~1 (Default: unstage, keep files)",
+      "section": "Resetting & Interactive Rebase"
+    },
+    {
+      "id": "git-reset-hard-head-1-discard-commits-index-files",
+      "title": "git reset --hard HEAD~1 (Discard commits, index, & files)",
+      "section": "Resetting & Interactive Rebase"
+    },
+    {
+      "id": "understanding-risks-of-hard-on-unpushed-work",
+      "title": "Understanding risks of --hard on unpushed work",
+      "section": "Resetting & Interactive Rebase"
+    },
+    {
+      "id": "interactive-rebase",
+      "title": "Interactive Rebase",
+      "section": "Resetting & Interactive Rebase"
+    },
+    {
+      "id": "git-rebase-i-head-n-interactive-rebase",
+      "title": "git rebase -i HEAD~N (Interactive rebase)",
+      "section": "Resetting & Interactive Rebase"
+    },
+    {
+      "id": "rebase-commands-pick-reword-edit-squash-fixup-drop",
+      "title": "Rebase commands: pick, reword, edit, squash, fixup, drop",
+      "section": "Resetting & Interactive Rebase"
+    },
+    {
+      "id": "squashing-wip-commits-before-pull-requests",
+      "title": "Squashing WIP commits before pull requests",
+      "section": "Resetting & Interactive Rebase"
+    },
+    {
+      "id": "splitting-commits-into-smaller-atomic-units",
+      "title": "Splitting commits into smaller atomic units",
+      "section": "Resetting & Interactive Rebase"
+    },
+    {
+      "id": "remotes-synchronization",
+      "title": "Remotes & Synchronization",
+      "section": "Remote Collaboration & Plumbing"
+    },
+    {
+      "id": "remote-repositories",
+      "title": "Remote Repositories",
+      "section": "Remotes & Synchronization"
+    },
+    {
+      "id": "git-remote-add-origin-url-git-remote-v",
+      "title": "git remote add origin <url> & git remote -v",
+      "section": "Remotes & Synchronization"
+    },
+    {
+      "id": "git-push-u-origin-branch-set-upstream",
+      "title": "git push -u origin <branch> (Set upstream)",
+      "section": "Remotes & Synchronization"
+    },
+    {
+      "id": "git-push-force-with-lease-safe-force-push",
+      "title": "git push --force-with-lease (Safe force push)",
+      "section": "Remotes & Synchronization"
+    },
+    {
+      "id": "git-push-origin-delete-branch",
+      "title": "git push origin --delete <branch>",
+      "section": "Remotes & Synchronization"
+    },
+    {
+      "id": "fetching-pulling",
+      "title": "Fetching & Pulling",
+      "section": "Remotes & Synchronization"
+    },
+    {
+      "id": "git-fetch-origin-download-remote-objects",
+      "title": "git fetch origin (Download remote objects)",
+      "section": "Remotes & Synchronization"
+    },
+    {
+      "id": "git-pull-fetch-merge",
+      "title": "git pull (fetch + merge)",
+      "section": "Remotes & Synchronization"
+    },
+    {
+      "id": "git-pull-rebase-fetch-rebase-onto-local",
+      "title": "git pull --rebase (fetch + rebase onto local)",
+      "section": "Remotes & Synchronization"
+    },
+    {
+      "id": "git-fetch-prune-clean-stale-branches",
+      "title": "git fetch --prune (Clean stale branches)",
+      "section": "Remotes & Synchronization"
+    },
+    {
+      "id": "recovery-history-inspection",
+      "title": "Recovery & History Inspection",
+      "section": "Remote Collaboration & Plumbing"
+    },
+    {
+      "id": "the-reflog-safety-net",
+      "title": "The Reflog Safety Net",
+      "section": "Recovery & History Inspection"
+    },
+    {
+      "id": "git-reflog-log-of-all-head-references",
+      "title": "git reflog (Log of all HEAD references)",
+      "section": "Recovery & History Inspection"
+    },
+    {
+      "id": "recovering-dropped-stashes-deleted-branches",
+      "title": "Recovering dropped stashes & deleted branches",
+      "section": "Recovery & History Inspection"
+    },
+    {
+      "id": "undoing-accidental-git-reset-hard-via-reflog",
+      "title": "Undoing accidental git reset --hard via reflog",
+      "section": "Recovery & History Inspection"
+    },
+    {
+      "id": "git-fsck-verify-database-integrity",
+      "title": "git fsck (Verify database integrity)",
+      "section": "Recovery & History Inspection"
+    },
+    {
+      "id": "investigation-bisect",
+      "title": "Investigation & Bisect",
+      "section": "Recovery & History Inspection"
+    },
+    {
+      "id": "git-blame-l-start-end-file-line-authorship",
+      "title": "git blame -L <start>,<end> <file> (Line authorship)",
+      "section": "Recovery & History Inspection"
+    },
+    {
+      "id": "git-log-s-query-pickaxe-search",
+      "title": "git log -S '<query>' (Pickaxe search)",
+      "section": "Recovery & History Inspection"
+    },
+    {
+      "id": "git-bisect-start-bad-good-binary-bug-hunt",
+      "title": "git bisect start / bad / good (Binary bug hunt)",
+      "section": "Recovery & History Inspection"
+    },
+    {
+      "id": "git-log-grep-term-commit-message-search",
+      "title": "git log --grep='<term>' (Commit message search)",
+      "section": "Recovery & History Inspection"
+    },
+    {
+      "id": "worktrees-git-plumbing",
+      "title": "Worktrees & Git Plumbing",
+      "section": "Remote Collaboration & Plumbing"
+    },
+    {
+      "id": "multi-repo-worktrees",
+      "title": "Multi-Repo & Worktrees",
+      "section": "Worktrees & Git Plumbing"
+    },
+    {
+      "id": "git-worktree-add-path-branch-multiple-working-trees",
+      "title": "git worktree add <path> <branch> (Multiple working trees)",
+      "section": "Worktrees & Git Plumbing"
+    },
+    {
+      "id": "git-submodule-add-url-submodule-update-init",
+      "title": "git submodule add <url> & submodule update --init",
+      "section": "Worktrees & Git Plumbing"
+    },
+    {
+      "id": "git-subtree-git-subtree-add-push",
+      "title": "Git Subtree (git subtree add / push)",
+      "section": "Worktrees & Git Plumbing"
+    },
+    {
+      "id": "hooks-internals",
+      "title": "Hooks & Internals",
+      "section": "Worktrees & Git Plumbing"
+    },
+    {
+      "id": "git-hooks-pre-commit-commit-msg-pre-push",
+      "title": "Git Hooks (pre-commit, commit-msg, pre-push)",
+      "section": "Worktrees & Git Plumbing"
+    },
+    {
+      "id": "husky-lint-staged-automation",
+      "title": "Husky & lint-staged automation",
+      "section": "Worktrees & Git Plumbing"
+    },
+    {
+      "id": "plumbing-commands-cat-file-hash-object-write-tree",
+      "title": "Plumbing Commands (cat-file, hash-object, write-tree)",
+      "section": "Worktrees & Git Plumbing"
+    },
+    {
+      "id": "git-gc-garbage-collection-packfiles",
+      "title": "git gc (Garbage collection & packfiles)",
+      "section": "Worktrees & Git Plumbing"
+    },
+    {
+      "id": "pull-requests-code-collaboration",
+      "title": "Pull Requests & Code Collaboration",
+      "section": "GitHub Ecosystem & Automation"
+    },
+    {
+      "id": "pull-request-workflow",
+      "title": "Pull Request Workflow",
+      "section": "Pull Requests & Code Collaboration"
+    },
+    {
+      "id": "forking-vs-branch-based-collaboration",
+      "title": "Forking vs Branch-based Collaboration",
+      "section": "Pull Requests & Code Collaboration"
+    },
+    {
+      "id": "draft-pull-requests-for-early-feedback",
+      "title": "Draft Pull Requests for Early Feedback",
+      "section": "Pull Requests & Code Collaboration"
+    },
+    {
+      "id": "pr-templates-github-pull-request-template-md",
+      "title": "PR Templates (.github/PULL_REQUEST_TEMPLATE.md)",
+      "section": "Pull Requests & Code Collaboration"
+    },
+    {
+      "id": "linking-issues-fixes-42-closes-108",
+      "title": "Linking Issues (Fixes #42, Closes #108)",
+      "section": "Pull Requests & Code Collaboration"
+    },
+    {
+      "id": "review-governance",
+      "title": "Review & Governance",
+      "section": "Pull Requests & Code Collaboration"
+    },
+    {
+      "id": "code-review-comments-suggestion-blocks",
+      "title": "Code Review Comments & Suggestion Blocks",
+      "section": "Pull Requests & Code Collaboration"
+    },
+    {
+      "id": "branch-protection-rules-required-reviews-ci",
+      "title": "Branch Protection Rules (Required reviews & CI)",
+      "section": "Pull Requests & Code Collaboration"
+    },
+    {
+      "id": "repository-rulesets-status-checks",
+      "title": "Repository Rulesets & Status Checks",
+      "section": "Pull Requests & Code Collaboration"
+    },
+    {
+      "id": "codeowners-file-for-automated-review-assignment",
+      "title": "CODEOWNERS File for Automated Review Assignment",
+      "section": "Pull Requests & Code Collaboration"
+    },
+    {
+      "id": "github-actions-ci-cd",
+      "title": "GitHub Actions & CI/CD",
+      "section": "GitHub Ecosystem & Automation"
+    },
+    {
+      "id": "actions-fundamentals",
+      "title": "Actions Fundamentals",
+      "section": "GitHub Actions & CI/CD"
+    },
+    {
+      "id": "workflow-yaml-files-github-workflows-yml",
+      "title": "Workflow YAML Files (.github/workflows/*.yml)",
+      "section": "GitHub Actions & CI/CD"
+    },
+    {
+      "id": "triggers-push-pull-request-workflow-dispatch",
+      "title": "Triggers (push, pull_request, workflow_dispatch)",
+      "section": "GitHub Actions & CI/CD"
+    },
+    {
+      "id": "runners-ubuntu-latest-macos-latest-self-hosted",
+      "title": "Runners (ubuntu-latest, macos-latest, self-hosted)",
+      "section": "GitHub Actions & CI/CD"
+    },
+    {
+      "id": "jobs-steps-marketplace-actions-actions-checkout",
+      "title": "Jobs, Steps & Marketplace Actions (actions/checkout)",
+      "section": "GitHub Actions & CI/CD"
+    },
+    {
+      "id": "ci-cd-automation",
+      "title": "CI/CD Automation",
+      "section": "GitHub Actions & CI/CD"
+    },
+    {
+      "id": "matrix-builds-multiple-os-language-versions",
+      "title": "Matrix Builds (Multiple OS & Language versions)",
+      "section": "GitHub Actions & CI/CD"
+    },
+    {
+      "id": "encrypted-secrets-environment-variables",
+      "title": "Encrypted Secrets & Environment Variables",
+      "section": "GitHub Actions & CI/CD"
+    },
+    {
+      "id": "reusable-workflows-composite-actions",
+      "title": "Reusable Workflows & Composite Actions",
+      "section": "GitHub Actions & CI/CD"
+    },
+    {
+      "id": "automated-linting-testing-and-continuous-delivery",
+      "title": "Automated Linting, Testing, and Continuous Delivery",
+      "section": "GitHub Actions & CI/CD"
+    },
+    {
+      "id": "releases-packages-github-cli",
+      "title": "Releases, Packages & GitHub CLI",
+      "section": "GitHub Ecosystem & Automation"
+    },
+    {
+      "id": "releases-distribution",
+      "title": "Releases & Distribution",
+      "section": "Releases, Packages & GitHub CLI"
+    },
+    {
+      "id": "semantic-versioning-semver-major-minor-patch",
+      "title": "Semantic Versioning (SemVer: Major.Minor.Patch)",
+      "section": "Releases, Packages & GitHub CLI"
+    },
+    {
+      "id": "annotated-git-tags-git-tag-a-v1-0-0-m",
+      "title": "Annotated Git Tags (git tag -a v1.0.0 -m)",
+      "section": "Releases, Packages & GitHub CLI"
+    },
+    {
+      "id": "github-releases-with-auto-generated-release-notes",
+      "title": "GitHub Releases with auto-generated release notes",
+      "section": "Releases, Packages & GitHub CLI"
+    },
+    {
+      "id": "github-packages-container-registry-ghcr",
+      "title": "GitHub Packages & Container Registry (GHCR)",
+      "section": "Releases, Packages & GitHub CLI"
+    },
+    {
+      "id": "github-cli-productive-tools",
+      "title": "GitHub CLI & Productive Tools",
+      "section": "Releases, Packages & GitHub CLI"
+    },
+    {
+      "id": "github-cli-gh-gh-pr-create-gh-run-watch",
+      "title": "GitHub CLI gh (gh pr create, gh run watch)",
+      "section": "Releases, Packages & GitHub CLI"
+    },
+    {
+      "id": "github-discussions-issue-form-templates",
+      "title": "GitHub Discussions & Issue Form Templates",
+      "section": "Releases, Packages & GitHub CLI"
+    },
+    {
+      "id": "dependabot-security-alerts-automated-prs",
+      "title": "Dependabot Security Alerts & Automated PRs",
+      "section": "Releases, Packages & GitHub CLI"
+    },
+    {
+      "id": "github-pages-for-documentation",
+      "title": "GitHub Pages for Documentation",
+      "section": "Releases, Packages & GitHub CLI"
+    }
+  ]
+}

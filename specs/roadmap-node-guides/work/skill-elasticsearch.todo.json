@@ -1,0 +1,736 @@
+{
+  "roadmapId": "skill-elasticsearch",
+  "roadmapTitle": "Elasticsearch",
+  "nodes": [
+    {
+      "id": "cluster-topology-node-roles",
+      "title": "Cluster Topology & Node Roles",
+      "section": "Architecture & Core Concepts"
+    },
+    {
+      "id": "node-roles-responsibilities",
+      "title": "Node Roles & Responsibilities",
+      "section": "Cluster Topology & Node Roles"
+    },
+    {
+      "id": "cluster-state-master-elections",
+      "title": "Cluster state & Master elections",
+      "section": "Cluster Topology & Node Roles"
+    },
+    {
+      "id": "master-eligible-nodes-cluster-metadata-coordination",
+      "title": "Master-eligible nodes (cluster metadata coordination)",
+      "section": "Cluster Topology & Node Roles"
+    },
+    {
+      "id": "data-nodes-hot-warm-cold-frozen-data-tiers",
+      "title": "Data nodes (hot, warm, cold, frozen data tiers)",
+      "section": "Cluster Topology & Node Roles"
+    },
+    {
+      "id": "ingest-nodes-pre-indexing-ingest-pipelines",
+      "title": "Ingest nodes (pre-indexing ingest pipelines)",
+      "section": "Cluster Topology & Node Roles"
+    },
+    {
+      "id": "coordinating-only-nodes-query-scatter-gather",
+      "title": "Coordinating-only nodes (query scatter-gather)",
+      "section": "Cluster Topology & Node Roles"
+    },
+    {
+      "id": "shards-replication",
+      "title": "Shards & Replication",
+      "section": "Cluster Topology & Node Roles"
+    },
+    {
+      "id": "primary-shards-hash-routing-hash-routing-num-shards",
+      "title": "Primary shards (hash routing: hash(_routing) % num_shards)",
+      "section": "Cluster Topology & Node Roles"
+    },
+    {
+      "id": "replica-shards-failover-redundancy-read-throughput",
+      "title": "Replica shards (failover redundancy & read throughput)",
+      "section": "Cluster Topology & Node Roles"
+    },
+    {
+      "id": "shard-allocation-awareness-cluster-balancing",
+      "title": "Shard allocation awareness & cluster balancing",
+      "section": "Cluster Topology & Node Roles"
+    },
+    {
+      "id": "split-shrink-apis-for-resizing-indices",
+      "title": "Split & Shrink APIs for resizing indices",
+      "section": "Cluster Topology & Node Roles"
+    },
+    {
+      "id": "lucene-foundations-storage-internals",
+      "title": "Lucene Foundations & Storage Internals",
+      "section": "Architecture & Core Concepts"
+    },
+    {
+      "id": "lucene-data-structures",
+      "title": "Lucene Data Structures",
+      "section": "Lucene Foundations & Storage Internals"
+    },
+    {
+      "id": "inverted-index-structure-terms-to-posting-lists",
+      "title": "Inverted Index structure (terms to posting lists)",
+      "section": "Lucene Foundations & Storage Internals"
+    },
+    {
+      "id": "term-dictionary-term-index-fst-finite-state-transducer",
+      "title": "Term dictionary & Term index (FST - Finite State Transducer)",
+      "section": "Lucene Foundations & Storage Internals"
+    },
+    {
+      "id": "doc-values-columnar-storage-for-sorting-aggs",
+      "title": "Doc Values (columnar storage for sorting & aggs)",
+      "section": "Lucene Foundations & Storage Internals"
+    },
+    {
+      "id": "points-bkd-trees-for-multidimensional-range-queries",
+      "title": "Points (BKD trees for multidimensional range queries)",
+      "section": "Lucene Foundations & Storage Internals"
+    },
+    {
+      "id": "segment-lifecycle-durability",
+      "title": "Segment Lifecycle & Durability",
+      "section": "Lucene Foundations & Storage Internals"
+    },
+    {
+      "id": "document-immutability-updates-create-new-docs-tombstone",
+      "title": "Document immutability (updates create new docs + tombstone)",
+      "section": "Lucene Foundations & Storage Internals"
+    },
+    {
+      "id": "source-field-stored-original-json-document",
+      "title": "_source field (stored original JSON document)",
+      "section": "Lucene Foundations & Storage Internals"
+    },
+    {
+      "id": "translog-transaction-log-for-crash-durability",
+      "title": "Translog (transaction log for crash durability)",
+      "section": "Lucene Foundations & Storage Internals"
+    },
+    {
+      "id": "refresh-writes-in-memory-buffer-to-os-page-cache",
+      "title": "Refresh (writes in-memory buffer to OS page cache)",
+      "section": "Lucene Foundations & Storage Internals"
+    },
+    {
+      "id": "flush-fsync-segments-to-disk-truncate-translog",
+      "title": "Flush (fsync segments to disk & truncate translog)",
+      "section": "Lucene Foundations & Storage Internals"
+    },
+    {
+      "id": "segment-merging-force-merge-api",
+      "title": "Segment merging & force-merge API",
+      "section": "Lucene Foundations & Storage Internals"
+    },
+    {
+      "id": "text-analysis-pipeline",
+      "title": "Text Analysis Pipeline",
+      "section": "Text Analysis & Index Mapping"
+    },
+    {
+      "id": "analysis-components",
+      "title": "Analysis Components",
+      "section": "Text Analysis Pipeline"
+    },
+    {
+      "id": "character-filters-html-strip-mapping-pattern-replace",
+      "title": "Character Filters (html_strip, mapping, pattern_replace)",
+      "section": "Text Analysis Pipeline"
+    },
+    {
+      "id": "tokenizers-standard-whitespace-ngram-edge-ngram-uax-url-email",
+      "title": "Tokenizers (standard, whitespace, ngram, edge_ngram, uax_url_email)",
+      "section": "Text Analysis Pipeline"
+    },
+    {
+      "id": "token-filters-lowercase-stop-words-stemmer-synonym-shingle",
+      "title": "Token Filters (lowercase, stop words, stemmer, synonym, shingle)",
+      "section": "Text Analysis Pipeline"
+    },
+    {
+      "id": "analyze-api-for-real-time-token-testing",
+      "title": "_analyze API for real-time token testing",
+      "section": "Text Analysis Pipeline"
+    },
+    {
+      "id": "custom-analyzers-normalizers",
+      "title": "Custom Analyzers & Normalizers",
+      "section": "Text Analysis Pipeline"
+    },
+    {
+      "id": "built-in-analyzers-standard-simple-whitespace-stop-language",
+      "title": "Built-in Analyzers (standard, simple, whitespace, stop, language)",
+      "section": "Text Analysis Pipeline"
+    },
+    {
+      "id": "custom-analyzers-combining-char-filters-tokenizer-token-filters",
+      "title": "Custom Analyzers (combining char filters, tokenizer & token filters)",
+      "section": "Text Analysis Pipeline"
+    },
+    {
+      "id": "normalizers-for-keyword-fields-case-insensitive-keyword-matching",
+      "title": "Normalizers for keyword fields (case-insensitive keyword matching)",
+      "section": "Text Analysis Pipeline"
+    },
+    {
+      "id": "search-analyzer-vs-index-analyzer-differences",
+      "title": "Search analyzer vs Index analyzer differences",
+      "section": "Text Analysis Pipeline"
+    },
+    {
+      "id": "index-mapping-schema-design",
+      "title": "Index Mapping & Schema Design",
+      "section": "Text Analysis & Index Mapping"
+    },
+    {
+      "id": "mapping-strategies",
+      "title": "Mapping Strategies",
+      "section": "Index Mapping & Schema Design"
+    },
+    {
+      "id": "dynamic-mapping-automatic-field-deduction-risks",
+      "title": "Dynamic Mapping (Automatic field deduction risks)",
+      "section": "Index Mapping & Schema Design"
+    },
+    {
+      "id": "explicit-mapping-strict-schema-enforcement-with-dynamic-strict",
+      "title": "Explicit Mapping (Strict schema enforcement with dynamic: strict)",
+      "section": "Index Mapping & Schema Design"
+    },
+    {
+      "id": "dynamic-templates-for-pattern-based-field-mapping",
+      "title": "Dynamic Templates for pattern-based field mapping",
+      "section": "Index Mapping & Schema Design"
+    },
+    {
+      "id": "field-mappings-immutability-reindex-api",
+      "title": "Field mappings immutability & Reindex API",
+      "section": "Index Mapping & Schema Design"
+    },
+    {
+      "id": "elasticsearch-field-types",
+      "title": "Elasticsearch Field Types",
+      "section": "Index Mapping & Schema Design"
+    },
+    {
+      "id": "text-analyzed-for-full-text-vs-keyword-exact-matching",
+      "title": "text (analyzed for full-text) vs keyword (exact matching)",
+      "section": "Index Mapping & Schema Design"
+    },
+    {
+      "id": "numeric-types-long-integer-scaled-float-boolean",
+      "title": "Numeric types (long, integer, scaled_float) & boolean",
+      "section": "Index Mapping & Schema Design"
+    },
+    {
+      "id": "date-date-nanos-formats-with-timezone-parsing",
+      "title": "Date & date_nanos formats with timezone parsing",
+      "section": "Index Mapping & Schema Design"
+    },
+    {
+      "id": "object-type-vs-nested-type-preventing-object-flattening",
+      "title": "object type vs nested type (preventing object flattening)",
+      "section": "Index Mapping & Schema Design"
+    },
+    {
+      "id": "join-field-type-parent-child-relationships",
+      "title": "join field type (parent-child relationships)",
+      "section": "Index Mapping & Schema Design"
+    },
+    {
+      "id": "geo-point-and-geo-shape-for-geospatial-indexing",
+      "title": "geo_point and geo_shape for geospatial indexing",
+      "section": "Index Mapping & Schema Design"
+    },
+    {
+      "id": "full-text-term-level-queries",
+      "title": "Full-Text & Term-Level Queries",
+      "section": "Query DSL & Search"
+    },
+    {
+      "id": "query-primitives",
+      "title": "Query Primitives",
+      "section": "Full-Text & Term-Level Queries"
+    },
+    {
+      "id": "term-and-terms-queries-exact-match-bypasses-analysis",
+      "title": "term and terms queries (Exact match, bypasses analysis)",
+      "section": "Full-Text & Term-Level Queries"
+    },
+    {
+      "id": "exists-and-ids-queries",
+      "title": "exists and ids queries",
+      "section": "Full-Text & Term-Level Queries"
+    },
+    {
+      "id": "match-query-analyzes-input-and-matches-terms",
+      "title": "match query (Analyzes input and matches terms)",
+      "section": "Full-Text & Term-Level Queries"
+    },
+    {
+      "id": "match-phrase-and-match-phrase-prefix-order-slop",
+      "title": "match_phrase and match_phrase_prefix (Order & slop)",
+      "section": "Full-Text & Term-Level Queries"
+    },
+    {
+      "id": "multi-match-best-fields-most-fields-cross-fields-phrase",
+      "title": "multi_match (best_fields, most_fields, cross_fields, phrase)",
+      "section": "Full-Text & Term-Level Queries"
+    },
+    {
+      "id": "compound-boolean-queries",
+      "title": "Compound & Boolean Queries",
+      "section": "Full-Text & Term-Level Queries"
+    },
+    {
+      "id": "bool-query-structure-must-filter-should-must-not",
+      "title": "bool query structure (must, filter, should, must_not)",
+      "section": "Full-Text & Term-Level Queries"
+    },
+    {
+      "id": "query-context-calculates-score-vs-filter-context-cached-no-score",
+      "title": "Query context (calculates _score) vs Filter context (cached, no score)",
+      "section": "Full-Text & Term-Level Queries"
+    },
+    {
+      "id": "minimum-should-match-tuning",
+      "title": "minimum_should_match tuning",
+      "section": "Full-Text & Term-Level Queries"
+    },
+    {
+      "id": "constant-score-query-for-fast-filtered-results",
+      "title": "constant_score query for fast filtered results",
+      "section": "Full-Text & Term-Level Queries"
+    },
+    {
+      "id": "boosting-and-negative-boosting-queries",
+      "title": "boosting and negative boosting queries",
+      "section": "Full-Text & Term-Level Queries"
+    },
+    {
+      "id": "relevance-scoring-advanced-search",
+      "title": "Relevance Scoring & Advanced Search",
+      "section": "Query DSL & Search"
+    },
+    {
+      "id": "relevance-bm25-scoring",
+      "title": "Relevance & BM25 Scoring",
+      "section": "Relevance Scoring & Advanced Search"
+    },
+    {
+      "id": "bm25-similarity-algorithm-tf-idf-document-length-normalization",
+      "title": "BM25 Similarity algorithm (TF, IDF, document length normalization)",
+      "section": "Relevance Scoring & Advanced Search"
+    },
+    {
+      "id": "field-level-boosting-field-2-0",
+      "title": "Field-level boosting (field^2.0)",
+      "section": "Relevance Scoring & Advanced Search"
+    },
+    {
+      "id": "explain-api-explain-for-score-breakdown",
+      "title": "Explain API (_explain) for score breakdown",
+      "section": "Relevance Scoring & Advanced Search"
+    },
+    {
+      "id": "function-score-script-score-decay-functions-field-value-factor",
+      "title": "function_score & script_score (decay functions, field value factor)",
+      "section": "Relevance Scoring & Advanced Search"
+    },
+    {
+      "id": "advanced-queries-pagination",
+      "title": "Advanced Queries & Pagination",
+      "section": "Relevance Scoring & Advanced Search"
+    },
+    {
+      "id": "range-query-gt-gte-lt-lte-on-numbers-and-dates",
+      "title": "range query (gt, gte, lt, lte on numbers and dates)",
+      "section": "Relevance Scoring & Advanced Search"
+    },
+    {
+      "id": "fuzzy-query-levenshtein-distance-prefix-length",
+      "title": "fuzzy query (Levenshtein distance & prefix_length)",
+      "section": "Relevance Scoring & Advanced Search"
+    },
+    {
+      "id": "prefix-wildcard-and-regexp-queries",
+      "title": "prefix, wildcard, and regexp queries",
+      "section": "Relevance Scoring & Advanced Search"
+    },
+    {
+      "id": "nested-query-inner-hits-for-querying-nested-objects",
+      "title": "nested query & inner_hits for querying nested objects",
+      "section": "Relevance Scoring & Advanced Search"
+    },
+    {
+      "id": "search-pagination-from-size-vs-search-after-vs-scroll-api",
+      "title": "Search pagination (from/size vs search_after vs scroll API)",
+      "section": "Relevance Scoring & Advanced Search"
+    },
+    {
+      "id": "highlighting-search-hits-highlight",
+      "title": "Highlighting search hits (_highlight)",
+      "section": "Relevance Scoring & Advanced Search"
+    },
+    {
+      "id": "metric-bucket-aggregations",
+      "title": "Metric & Bucket Aggregations",
+      "section": "Aggregations"
+    },
+    {
+      "id": "metric-aggregations",
+      "title": "Metric Aggregations",
+      "section": "Metric & Bucket Aggregations"
+    },
+    {
+      "id": "single-value-metrics-avg-sum-min-max-value-count",
+      "title": "Single-value metrics: avg, sum, min, max, value_count",
+      "section": "Metric & Bucket Aggregations"
+    },
+    {
+      "id": "multi-value-metrics-stats-extended-stats",
+      "title": "Multi-value metrics: stats, extended_stats",
+      "section": "Metric & Bucket Aggregations"
+    },
+    {
+      "id": "cardinality-aggregation-hyperloglog-precision-threshold",
+      "title": "cardinality aggregation (HyperLogLog++ precision_threshold)",
+      "section": "Metric & Bucket Aggregations"
+    },
+    {
+      "id": "percentiles-and-percentile-ranks",
+      "title": "percentiles and percentile_ranks",
+      "section": "Metric & Bucket Aggregations"
+    },
+    {
+      "id": "top-hits-aggregation-for-grouping-representative-docs",
+      "title": "top_hits aggregation for grouping representative docs",
+      "section": "Metric & Bucket Aggregations"
+    },
+    {
+      "id": "bucket-aggregations",
+      "title": "Bucket Aggregations",
+      "section": "Metric & Bucket Aggregations"
+    },
+    {
+      "id": "terms-aggregation-size-shard-size-min-doc-count",
+      "title": "terms aggregation (size, shard_size, min_doc_count)",
+      "section": "Metric & Bucket Aggregations"
+    },
+    {
+      "id": "date-histogram-fixed-interval-vs-calendar-interval",
+      "title": "date_histogram (fixed_interval vs calendar_interval)",
+      "section": "Metric & Bucket Aggregations"
+    },
+    {
+      "id": "histogram-and-range-date-range-buckets",
+      "title": "histogram and range / date_range buckets",
+      "section": "Metric & Bucket Aggregations"
+    },
+    {
+      "id": "filters-aggregation-multi-bucket-custom-filtering",
+      "title": "filters aggregation (multi-bucket custom filtering)",
+      "section": "Metric & Bucket Aggregations"
+    },
+    {
+      "id": "composite-aggregation-paginating-multi-dimensional-buckets",
+      "title": "composite aggregation (paginating multi-dimensional buckets)",
+      "section": "Metric & Bucket Aggregations"
+    },
+    {
+      "id": "pipeline-aggregations-nesting",
+      "title": "Pipeline Aggregations & Nesting",
+      "section": "Aggregations"
+    },
+    {
+      "id": "pipeline-aggregations",
+      "title": "Pipeline Aggregations",
+      "section": "Pipeline Aggregations & Nesting"
+    },
+    {
+      "id": "parent-pipeline-aggs-cumulative-sum-derivative-moving-fn",
+      "title": "Parent pipeline aggs (cumulative_sum, derivative, moving_fn)",
+      "section": "Pipeline Aggregations & Nesting"
+    },
+    {
+      "id": "sibling-pipeline-aggs-avg-bucket-max-bucket-min-bucket",
+      "title": "Sibling pipeline aggs (avg_bucket, max_bucket, min_bucket)",
+      "section": "Pipeline Aggregations & Nesting"
+    },
+    {
+      "id": "bucket-script-arithmetic-calculations-across-bucket-metrics",
+      "title": "bucket_script (arithmetic calculations across bucket metrics)",
+      "section": "Pipeline Aggregations & Nesting"
+    },
+    {
+      "id": "bucket-sort-for-sorting-and-paginating-bucket-results",
+      "title": "bucket_sort for sorting and paginating bucket results",
+      "section": "Pipeline Aggregations & Nesting"
+    },
+    {
+      "id": "advanced-aggregation-architectures",
+      "title": "Advanced Aggregation Architectures",
+      "section": "Pipeline Aggregations & Nesting"
+    },
+    {
+      "id": "multi-level-nested-bucket-aggregations",
+      "title": "Multi-level nested bucket aggregations",
+      "section": "Pipeline Aggregations & Nesting"
+    },
+    {
+      "id": "reverse-nested-aggregation",
+      "title": "reverse_nested aggregation",
+      "section": "Pipeline Aggregations & Nesting"
+    },
+    {
+      "id": "global-aggregation-for-unaffected-cluster-metrics",
+      "title": "Global aggregation for unaffected cluster metrics",
+      "section": "Pipeline Aggregations & Nesting"
+    },
+    {
+      "id": "doc-values-vs-fielddata-in-heap-memory",
+      "title": "doc_values vs fielddata in heap memory",
+      "section": "Pipeline Aggregations & Nesting"
+    },
+    {
+      "id": "dense-vector-indexing-hnsw",
+      "title": "Dense Vector Indexing & HNSW",
+      "section": "Vector Search & Dense Vectors"
+    },
+    {
+      "id": "dense-vector-primitives",
+      "title": "Dense Vector Primitives",
+      "section": "Dense Vector Indexing & HNSW"
+    },
+    {
+      "id": "dense-vector-field-type-dimensions-configuration",
+      "title": "dense_vector field type & dimensions configuration",
+      "section": "Dense Vector Indexing & HNSW"
+    },
+    {
+      "id": "vector-indexing-index-true-with-hnsw",
+      "title": "Vector indexing: index: true with HNSW",
+      "section": "Dense Vector Indexing & HNSW"
+    },
+    {
+      "id": "similarity-metrics-cosine-dot-product-l2-norm-max-inner-product",
+      "title": "Similarity metrics: cosine, dot_product, l2_norm, max_inner_product",
+      "section": "Dense Vector Indexing & HNSW"
+    },
+    {
+      "id": "int8-scalar-quantization-byte-vectors-for-memory-compression",
+      "title": "int8 scalar quantization & byte vectors for memory compression",
+      "section": "Dense Vector Indexing & HNSW"
+    },
+    {
+      "id": "approximate-knn-graph-tuning",
+      "title": "Approximate kNN & Graph Tuning",
+      "section": "Dense Vector Indexing & HNSW"
+    },
+    {
+      "id": "hierarchical-navigable-small-world-hnsw-graph-algorithm",
+      "title": "Hierarchical Navigable Small World (HNSW) graph algorithm",
+      "section": "Dense Vector Indexing & HNSW"
+    },
+    {
+      "id": "m-parameter-max-connections-per-node-in-graph",
+      "title": "m parameter (max connections per node in graph)",
+      "section": "Dense Vector Indexing & HNSW"
+    },
+    {
+      "id": "ef-construction-parameter-indexing-exploration-depth",
+      "title": "ef_construction parameter (indexing exploration depth)",
+      "section": "Dense Vector Indexing & HNSW"
+    },
+    {
+      "id": "knn-query-top-level-parameter-field-query-vector-k-num-candidates",
+      "title": "kNN query top-level parameter (field, query_vector, k, num_candidates)",
+      "section": "Dense Vector Indexing & HNSW"
+    },
+    {
+      "id": "pre-filtering-vs-post-filtering-in-approximate-knn",
+      "title": "Pre-filtering vs post-filtering in approximate kNN",
+      "section": "Dense Vector Indexing & HNSW"
+    },
+    {
+      "id": "hybrid-search-semantic-ranking",
+      "title": "Hybrid Search & Semantic Ranking",
+      "section": "Vector Search & Dense Vectors"
+    },
+    {
+      "id": "hybrid-search-rrf",
+      "title": "Hybrid Search & RRF",
+      "section": "Hybrid Search & Semantic Ranking"
+    },
+    {
+      "id": "reciprocal-rank-fusion-rrf-algorithm",
+      "title": "Reciprocal Rank Fusion (RRF) algorithm",
+      "section": "Hybrid Search & Semantic Ranking"
+    },
+    {
+      "id": "combining-bm25-full-text-rank-knn-vector-rank",
+      "title": "Combining BM25 full-text rank + kNN vector rank",
+      "section": "Hybrid Search & Semantic Ranking"
+    },
+    {
+      "id": "rrf-rank-constant-window-size-tuning",
+      "title": "rrf: { rank_constant, window_size } tuning",
+      "section": "Hybrid Search & Semantic Ranking"
+    },
+    {
+      "id": "linear-score-combinations-with-query-boosting",
+      "title": "Linear score combinations with query boosting",
+      "section": "Hybrid Search & Semantic Ranking"
+    },
+    {
+      "id": "learned-sparse-retrieval-ml",
+      "title": "Learned Sparse Retrieval & ML",
+      "section": "Hybrid Search & Semantic Ranking"
+    },
+    {
+      "id": "elser-elastic-learned-sparse-encoder-sparse-vector-model",
+      "title": "ELSER (Elastic Learned Sparse EncodeR) sparse vector model",
+      "section": "Hybrid Search & Semantic Ranking"
+    },
+    {
+      "id": "text-expansion-query-for-sparse-vector-retrieval",
+      "title": "text_expansion query for sparse vector retrieval",
+      "section": "Hybrid Search & Semantic Ranking"
+    },
+    {
+      "id": "deploying-pytorch-models-via-eland-into-elasticsearch",
+      "title": "Deploying PyTorch models via Eland into Elasticsearch",
+      "section": "Hybrid Search & Semantic Ranking"
+    },
+    {
+      "id": "semantic-search-retrieval-augmented-generation-rag-pipelines",
+      "title": "Semantic search retrieval-augmented generation (RAG) pipelines",
+      "section": "Hybrid Search & Semantic Ranking"
+    },
+    {
+      "id": "index-lifecycle-management-ilm-data-streams",
+      "title": "Index Lifecycle Management (ILM) & Data Streams",
+      "section": "Operations, Performance & Scaling"
+    },
+    {
+      "id": "index-lifecycle-management-ilm",
+      "title": "Index Lifecycle Management (ILM)",
+      "section": "Index Lifecycle Management (ILM) & Data Streams"
+    },
+    {
+      "id": "ilm-phases-hot-warm-cold-frozen-delete",
+      "title": "ILM Phases: Hot -> Warm -> Cold -> Frozen -> Delete",
+      "section": "Index Lifecycle Management (ILM) & Data Streams"
+    },
+    {
+      "id": "rollover-api-triggers-max-age-max-primary-shard-size-max-docs",
+      "title": "Rollover API triggers (max_age, max_primary_shard_size, max_docs)",
+      "section": "Index Lifecycle Management (ILM) & Data Streams"
+    },
+    {
+      "id": "index-templates-composable-index-templates-component-templates",
+      "title": "Index templates (Composable index templates & component templates)",
+      "section": "Index Lifecycle Management (ILM) & Data Streams"
+    },
+    {
+      "id": "searchable-snapshots-in-cold-and-frozen-tiers",
+      "title": "Searchable Snapshots in Cold and Frozen tiers",
+      "section": "Index Lifecycle Management (ILM) & Data Streams"
+    },
+    {
+      "id": "data-streams-multi-cluster",
+      "title": "Data Streams & Multi-Cluster",
+      "section": "Index Lifecycle Management (ILM) & Data Streams"
+    },
+    {
+      "id": "data-streams-for-time-series-logs-and-events",
+      "title": "Data Streams for time-series logs and events",
+      "section": "Index Lifecycle Management (ILM) & Data Streams"
+    },
+    {
+      "id": "backing-indices-management-in-data-streams",
+      "title": "Backing indices management in data streams",
+      "section": "Index Lifecycle Management (ILM) & Data Streams"
+    },
+    {
+      "id": "timestamp-requirement-and-append-only-ingestion",
+      "title": "@timestamp requirement and append-only ingestion",
+      "section": "Index Lifecycle Management (ILM) & Data Streams"
+    },
+    {
+      "id": "elasticsearch-cross-cluster-search-ccs-cross-cluster-replication-ccr",
+      "title": "Elasticsearch cross-cluster search (CCS) & cross-cluster replication (CCR)",
+      "section": "Index Lifecycle Management (ILM) & Data Streams"
+    },
+    {
+      "id": "performance-tuning-snapshots-kibana",
+      "title": "Performance Tuning, Snapshots & Kibana",
+      "section": "Operations, Performance & Scaling"
+    },
+    {
+      "id": "cluster-ingestion-performance",
+      "title": "Cluster & Ingestion Performance",
+      "section": "Performance Tuning, Snapshots & Kibana"
+    },
+    {
+      "id": "bulk-api-indexing-optimization-bulk",
+      "title": "Bulk API indexing optimization (_bulk)",
+      "section": "Performance Tuning, Snapshots & Kibana"
+    },
+    {
+      "id": "tuning-refresh-interval-1-during-initial-ingestion",
+      "title": "Tuning refresh_interval (-1 during initial ingestion)",
+      "section": "Performance Tuning, Snapshots & Kibana"
+    },
+    {
+      "id": "jvm-heap-sizing-set-heap-30gb-to-keep-compressed-oops-active",
+      "title": "JVM heap sizing (Set heap <= 30GB to keep compressed OOPs active)",
+      "section": "Performance Tuning, Snapshots & Kibana"
+    },
+    {
+      "id": "optimal-shard-sizing-rule-10gb-50gb-per-shard",
+      "title": "Optimal shard sizing rule (10GB - 50GB per shard)",
+      "section": "Performance Tuning, Snapshots & Kibana"
+    },
+    {
+      "id": "thread-pools-tuning-write-search-get",
+      "title": "Thread pools tuning (write, search, get)",
+      "section": "Performance Tuning, Snapshots & Kibana"
+    },
+    {
+      "id": "snapshots-backup-kibana",
+      "title": "Snapshots, Backup & Kibana",
+      "section": "Performance Tuning, Snapshots & Kibana"
+    },
+    {
+      "id": "snapshot-repositories-aws-s3-google-cloud-storage-shared-nfs",
+      "title": "Snapshot repositories (AWS S3, Google Cloud Storage, Shared NFS)",
+      "section": "Performance Tuning, Snapshots & Kibana"
+    },
+    {
+      "id": "snapshot-lifecycle-management-slm-policies",
+      "title": "Snapshot Lifecycle Management (SLM) policies",
+      "section": "Performance Tuning, Snapshots & Kibana"
+    },
+    {
+      "id": "restoring-indices-and-indices-point-in-time-recovery",
+      "title": "Restoring indices and indices point-in-time recovery",
+      "section": "Performance Tuning, Snapshots & Kibana"
+    },
+    {
+      "id": "kibana-dev-tools-discover-lens-and-dashboard-visualization",
+      "title": "Kibana Dev Tools, Discover, Lens, and Dashboard visualization",
+      "section": "Performance Tuning, Snapshots & Kibana"
+    },
+    {
+      "id": "elasticsearch-stack-monitoring-metricbeat-apm",
+      "title": "Elasticsearch Stack Monitoring (metricbeat & APM)",
+      "section": "Performance Tuning, Snapshots & Kibana"
+    }
+  ]
+}

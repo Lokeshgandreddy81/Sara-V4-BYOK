@@ -1,0 +1,1247 @@
+{
+  "what-is-leetcode": {
+    "description": "LeetCode is an online platform for practicing algorithmic problem solving, data structures, and timed coding interviews across dozens of programming languages. Mastering underlying patterns rather than memorizing isolated solutions builds transferable problem-solving speed.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Coding Interview Study Plan",
+        "url": "https://www.techinterviewhandbook.org/coding-interview-study-plan/"
+      }
+    ]
+  },
+  "interview-preparation-tips": {
+    "description": "Effective interview prep combines spaced repetition of core patterns, stating brute-force bounds before optimizing, tracing edge cases aloud, and practicing under realistic 30-to-45-minute constraints without an IDE debugger.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Coding Interview Cheatsheet",
+        "url": "https://www.techinterviewhandbook.org/cheatsheet/"
+      }
+    ]
+  },
+  "related-roadmaps": {
+    "description": "Algorithmic practice pairs naturally with deeper computer science fundamentals, dedicated data structures study, and role-specific engineering tracks so interview skills translate into production systems.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "roadmap.sh Developer Roadmaps",
+        "url": "https://roadmap.sh/roadmaps"
+      }
+    ]
+  },
+  "python": {
+    "description": "Python is the most popular coding-interview language because its concise syntax, built-in arbitrary-precision integers, deque, heapq, and Counter utilities let you focus on algorithmic logic instead of boilerplate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python 3 Standard Library: collections & heapq",
+        "url": "https://docs.python.org/3/library/heapq.html"
+      }
+    ]
+  },
+  "javascript": {
+    "description": "JavaScript works smoothly for frontend and full-stack candidates using Map, Set, and array helpers, though you should stay mindful of missing native heaps/deques and numeric sorting quirks (always pass (a, b) => a - b).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN JavaScript Reference: Map & Set",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map"
+      }
+    ]
+  },
+  "java": {
+    "description": "Java offers strong static typing and a complete Collections Framework—ArrayDeque, PriorityQueue, HashMap, and TreeMap—giving interview solutions predictable performance and built-in ordered maps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Java Collections Framework Overview",
+        "url": "https://docs.oracle.com/javase/8/docs/technotes/guides/collections/overview.html"
+      }
+    ]
+  },
+  "ruby": {
+    "description": "Ruby's expressive Enumerable methods, built-in Array and Hash operations, and concise blocks let you write readable solutions quickly, though you may need to implement a small binary heap manually when priority queues appear.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ruby Enumerable Documentation",
+        "url": "https://docs.ruby-lang.org/en/master/Enumerable.html"
+      }
+    ]
+  },
+  "c-plus-plus": {
+    "description": "C++ is the standard competitive programming language thanks to fast execution and the STL—vector, unordered_map, map, priority_queue, lower_bound, and next_permutation—which cover almost every algorithmic primitive.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "cppreference: C++ Standard Library Containers",
+        "url": "https://en.cppreference.com/w/cpp/container"
+      }
+    ]
+  },
+  "go": {
+    "description": "Go combines clean syntax, fast compilation, and explicit slices and maps, with sort.Search and container/heap in the standard library—keeping code straightforward once you internalize slice semantics and the heap.Interface boilerplate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Go Standard Library: container/heap",
+        "url": "https://pkg.go.dev/container/heap"
+      }
+    ]
+  },
+  "rust": {
+    "description": "Rust brings zero-cost abstractions and rich collections like BinaryHeap, BTreeMap, and VecDeque, though borrow-checker rules around graphs and linked lists make index-based adjacency lists far smoother than raw pointer structures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Rust std::collections Documentation",
+        "url": "https://doc.rust-lang.org/std/collections/index.html"
+      }
+    ]
+  },
+  "two-sum": {
+    "description": "Two Sum asks for indices of two numbers adding up to a target. Scanning once while storing each seen value's index in a hash map checks whether (target - num) already exists, cutting brute-force O(n^2) time down to O(n).",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Hash Table Lookup Pattern",
+        "url": "https://en.wikipedia.org/wiki/Hash_table"
+      }
+    ]
+  },
+  "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
+    "description": "Explore the full interactive coding-interview track and companion computer science guides on roadmap.sh to browse pattern progressions, topic checklists, and community-curated study paths.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "roadmap.sh: Data Structures & Algorithms Roadmap",
+        "url": "https://roadmap.sh/datastructures-and-algorithms"
+      }
+    ]
+  },
+  "what-are-coding-patterns": {
+    "description": "Coding patterns are reusable algorithmic blueprints—like sliding windows, monotonic stacks, union-find, and state-transition DP—that solve entire families of interview problems once you recognize their structural invariants.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: General Algorithmic Problem Solving",
+        "url": "https://usaco.guide/general/"
+      }
+    ]
+  },
+  "valid-anagram": {
+    "description": "Two strings are anagrams if they contain identical character frequencies. Count characters with a fixed 26-slot array (for lowercase ASCII) or hash map—incrementing for the first string and decrementing for the second—in O(n) time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: String Algorithms",
+        "url": "https://www.techinterviewhandbook.org/algorithms/string/"
+      }
+    ]
+  },
+  "pick-a-language": {
+    "description": "Select one primary language you already know well—ideally one with rich built-in collections and low syntactic overhead—and stick with it throughout interview prep so standard library methods become automatic under pressure.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Choosing a Programming Language",
+        "url": "https://www.techinterviewhandbook.org/coding-interview-prep/"
+      }
+    ]
+  },
+  "valid-palindrome": {
+    "description": "Check whether a string reads identically forward and backward (ignoring non-alphanumeric characters and case) using two pointers converging from both ends, skipping ignored characters in O(n) time and O(1) extra space.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Palindrome String Checking",
+        "url": "https://en.wikipedia.org/wiki/Palindrome"
+      }
+    ]
+  },
+  "contains-duplicate": {
+    "description": "Detect whether any element appears more than once in an array by inserting items into a hash set and returning true on the first collision—trading O(n) space for O(n) time instead of O(n log n) sorting.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Array Techniques",
+        "url": "https://www.techinterviewhandbook.org/algorithms/array/"
+      }
+    ]
+  },
+  "arrays-hashing": {
+    "description": "Arrays and hash tables form the foundation of interview problem solving, turning nested lookup loops into linear-time passes via frequency maps, complement lookups, prefix sums, and canonical grouping keys.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Hash Table Cheatsheet",
+        "url": "https://www.techinterviewhandbook.org/algorithms/hash-table/"
+      }
+    ]
+  },
+  "3sum": {
+    "description": "Find all unique triplets summing to zero by sorting the array first, fixing one element nums[i], and running a two-pointer scan on the remaining suffix—skipping duplicate values at both outer and inner pointers to achieve O(n^2) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: 3SUM Problem",
+        "url": "https://en.wikipedia.org/wiki/3SUM"
+      }
+    ]
+  },
+  "container-with-most-water": {
+    "description": "Maximize area = min(h[l], h[r]) * (r - l) by starting pointers at both ends and always advancing the shorter wall inward. Moving the taller wall can never increase height while strictly shrinking width, guaranteeing an O(n) greedy optimum.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Two Pointers Technique",
+        "url": "https://usaco.guide/silver/two-pointers"
+      }
+    ]
+  },
+  "trapping-rain-water": {
+    "description": "Water trapped above bar i equals min(max_left, max_right) - height[i]. A two-pointer scan tracking running left_max and right_max advances the side with the smaller boundary to compute total trapped water in O(n) time and O(1) space.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Two Pointers Technique",
+        "url": "https://usaco.guide/silver/two-pointers"
+      }
+    ]
+  },
+  "group-anagrams": {
+    "description": "Cluster anagram strings together by mapping each word to a canonical signature—either its sorted characters (O(k log k)) or a 26-element character-count tuple (O(k))—and grouping words in a hash map under that signature.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Hash Table Patterns",
+        "url": "https://www.techinterviewhandbook.org/algorithms/hash-table/"
+      }
+    ]
+  },
+  "top-k-frequent-elements": {
+    "description": "Count element frequencies in a hash map, then extract the top k either with a size-k min-heap in O(n log k) time or with bucket sort indexed by frequency (1..n) for strict O(n) linear time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Bucket Sort",
+        "url": "https://en.wikipedia.org/wiki/Bucket_sort"
+      }
+    ]
+  },
+  "more-exercises": {
+    "description": "Once core patterns click, reinforce them with curated problem sets like Blind 75 and Grind 75 that balance medium-difficulty variations across arrays, graphs, trees, and dynamic programming without overwhelming volume.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Grind 75 Curated Practice Schedule",
+        "url": "https://www.techinterviewhandbook.org/grind75"
+      }
+    ]
+  },
+  "two-pointers": {
+    "description": "The two-pointer pattern maintains two indices moving toward each other or in the same direction across a sorted array, string, or linked list, eliminating inner loops to solve pair-sum, partitioning, and deduplication problems in O(n) time.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Two Pointers",
+        "url": "https://usaco.guide/silver/two-pointers"
+      }
+    ]
+  },
+  "two-sum-ii": {
+    "description": "When the input array is already sorted, place pointers at the start and end: increment left if the sum is too small and decrement right if too large. This finds the target pair in O(n) time using O(1) space with no hash map.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Two Pointers",
+        "url": "https://usaco.guide/silver/two-pointers"
+      }
+    ]
+  },
+  "binary-search": {
+    "description": "Binary search halves a monotonic search space on every step in O(log n) time—applicable not only to sorted arrays but also to searching over an answer space whenever a feasibility predicate flips monotonically from false to true.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Binary Search",
+        "url": "https://usaco.guide/silver/binary-search"
+      },
+      {
+        "kind": "docs",
+        "title": "CP-Algorithms: Binary Search",
+        "url": "https://cp-algorithms.com/num_methods/binary_search.html"
+      }
+    ]
+  },
+  "valid-parentheses": {
+    "description": "Verify balanced brackets ((), [], {}) by pushing opening symbols onto a stack and ensuring every closing bracket matches the top element. The string is valid if no mismatch occurs and the stack is empty at the end.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Stack & Queue Patterns",
+        "url": "https://www.techinterviewhandbook.org/algorithms/stack/"
+      }
+    ]
+  },
+  "min-stack": {
+    "description": "Support push, pop, top, and getMin all in O(1) time by storing each value paired with the running minimum at the time it was pushed (or maintaining a synchronized auxiliary min stack).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CP-Algorithms: Minimum Stack / Minimum Queue",
+        "url": "https://cp-algorithms.com/data_structures/stack_queue_modification.html"
+      }
+    ]
+  },
+  "daily-temperatures": {
+    "description": "Find how many days until a warmer temperature for every index using a monotonically decreasing stack of unresolved day indices. Whenever a warmer day arrives, pop cooler indices and record the index difference in O(n) total time.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Monotonic Stacks",
+        "url": "https://usaco.guide/gold/stacks"
+      }
+    ]
+  },
+  "stacks": {
+    "description": "Last-in, first-out (LIFO) stacks handle nested structure parsing, iterative DFS, expression evaluation, and monotonic-stack queries that find next-greater or next-smaller elements across an array in linear time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Stack Cheatsheet",
+        "url": "https://www.techinterviewhandbook.org/algorithms/stack/"
+      }
+    ]
+  },
+  "search-in-rotated-array": {
+    "description": "In a rotated sorted array with distinct elements, at least one half around mid is strictly sorted. Check which half is sorted and whether the target falls inside its bounds to discard half the array each step in O(log n) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Binary Search Algorithm",
+        "url": "https://en.wikipedia.org/wiki/Binary_search"
+      }
+    ]
+  },
+  "minimum-in-rotated-array": {
+    "description": "Locate the pivot minimum of a rotated sorted array by comparing nums[mid] against nums[right]: if nums[mid] > nums[right], the inflection point lies strictly to the right; otherwise it is at mid or to the left, converging in O(log n).",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Binary Search",
+        "url": "https://usaco.guide/silver/binary-search"
+      }
+    ]
+  },
+  "koko-eating-bananas": {
+    "description": "This classic 'binary search on the answer' problem searches eating speeds k in [1, max(piles)], checking in O(n) whether sum(ceil(p / k)) <= h to locate the smallest feasible rate in O(n log M) time.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Binary Search on the Answer",
+        "url": "https://usaco.guide/silver/binary-search"
+      }
+    ]
+  },
+  "generate-parentheses": {
+    "description": "Generate all well-formed n-pair parenthesis strings with backtracking that tracks open_used and close_used: append '(' whenever open_used < n, and append ')' only when close_used < open_used, pruning invalid prefixes early.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Catalan Number & Balanced Parentheses",
+        "url": "https://en.wikipedia.org/wiki/Catalan_number"
+      }
+    ]
+  },
+  "largest-rectangle-in-hist": {
+    "description": "Maintain an increasing monotonic stack of bar indices; when a shorter bar arrives, pop taller bars and compute each popped bar's maximal width between the current index and the new stack top, solving the histogram area in O(n) time.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Monotonic Stacks",
+        "url": "https://usaco.guide/gold/stacks"
+      }
+    ]
+  },
+  "median-of-two-arrays": {
+    "description": "Find the median of two sorted arrays in O(log(min(m, n))) time by binary-searching the partition index on the shorter array so left halves hold half the total elements and every left value is <= every right value.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Selection Algorithm & Medians",
+        "url": "https://en.wikipedia.org/wiki/Selection_algorithm"
+      }
+    ]
+  },
+  "reverse-linked-list": {
+    "description": "Reverse a singly linked list in-place in O(n) time and O(1) space by stepping through nodes with prev, curr, and next pointers, redirecting curr.next to prev before advancing both pointers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Linked List Techniques",
+        "url": "https://www.techinterviewhandbook.org/algorithms/linked-list/"
+      }
+    ]
+  },
+  "best-time-to-buy-and-sell": {
+    "description": "Maximize single-transaction stock profit in one O(n) pass by tracking the lowest price seen so far and updating max_profit = max(max_profit, price - min_price) at every day.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Maximum Subarray Problem (Kadane's Insight)",
+        "url": "https://en.wikipedia.org/wiki/Maximum_subarray_problem"
+      }
+    ]
+  },
+  "substring-without-repetition": {
+    "description": "Find the longest substring with all unique characters using an expanding sliding window and a map storing each character's last seen index, jumping the left boundary past duplicates to maintain O(n) time.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Sliding Window Technique",
+        "url": "https://usaco.guide/gold/sliding-window"
+      }
+    ]
+  },
+  "minimum-window-substring": {
+    "description": "Locate the shortest substring of s containing every required character count of t by expanding right until all character quotas are satisfied, then greedily shrinking left while validity holds to record the minimum span in O(|s| + |t|).",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Sliding Window Technique",
+        "url": "https://usaco.guide/gold/sliding-window"
+      }
+    ]
+  },
+  "sliding-window": {
+    "description": "Sliding window maintains a contiguous subarray or substring [left, right] with incremental state updates as right expands and left shrinks, converting quadratic subarray scans into O(n) linear algorithms.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Sliding Window",
+        "url": "https://usaco.guide/gold/sliding-window"
+      }
+    ]
+  },
+  "merge-two-sorted-lists": {
+    "description": "Weave two sorted linked lists together using a sentinel dummy head and a tail pointer that repeatedly attaches the smaller current node, then links any remaining non-empty suffix in O(m + n) time and O(1) space.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Linked List Cheatsheet",
+        "url": "https://www.techinterviewhandbook.org/algorithms/linked-list/"
+      }
+    ]
+  },
+  "linked-list-cycle": {
+    "description": "Floyd's tortoise-and-hare algorithm advances a slow pointer by one node and a fast pointer by two: if a cycle exists, they are guaranteed to collide inside the loop in O(n) time and O(1) extra memory.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Floyd's Cycle-Finding Algorithm",
+        "url": "https://en.wikipedia.org/wiki/Cycle_detection"
+      }
+    ]
+  },
+  "reorder-list": {
+    "description": "Interleave a linked list as L0 -> Ln -> L1 -> Ln-1 by combining three classic linked-list primitives: find the midpoint with slow/fast pointers, reverse the second half in place, and merge both halves alternately.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Linked List Patterns",
+        "url": "https://www.techinterviewhandbook.org/algorithms/linked-list/"
+      }
+    ]
+  },
+  "character-replacement": {
+    "description": "In Longest Repeating Character Replacement, maintain window character counts and max_freq; a window is valid whenever (window_len - max_freq) <= k. Shrink left by one whenever replacements exceed k for O(n) time.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Sliding Window Technique",
+        "url": "https://usaco.guide/gold/sliding-window"
+      }
+    ]
+  },
+  "sliding-window-maximum": {
+    "description": "Compute the maximum of every length-k window in O(n) time using a monotonically decreasing deque of indices: drop out-of-window indices from the front and pop smaller elements from the back before appending the new index.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CP-Algorithms: Minimum / Maximum Queue with Deque",
+        "url": "https://cp-algorithms.com/data_structures/stack_queue_modification.html"
+      }
+    ]
+  },
+  "linked-list": {
+    "description": "Linked lists store elements in pointer-connected nodes with O(1) splice operations. Interview solutions rely heavily on dummy sentinel nodes, fast-and-slow pointers, and careful pointer rewiring to avoid losing references or hitting null dereferences.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Linked List Guide",
+        "url": "https://www.techinterviewhandbook.org/algorithms/linked-list/"
+      }
+    ]
+  },
+  "merge-k-sorted-lists": {
+    "description": "Merge k sorted linked lists in O(N log k) time either by keeping each list's current head in a size-k min-heap or by repeatedly merging pairs of lists bottom-up via divide and conquer.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: K-Way Merge Algorithm",
+        "url": "https://en.wikipedia.org/wiki/K-way_merge_algorithm"
+      }
+    ]
+  },
+  "kth-largest-element-in-an-array": {
+    "description": "Find the kth largest value either with a size-k min-heap in O(n log k) time or with randomized Quickselect partitioning in O(n) expected time without sorting the entire array.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Quickselect Algorithm",
+        "url": "https://en.wikipedia.org/wiki/Quickselect"
+      }
+    ]
+  },
+  "binary-tree-level-order": {
+    "description": "Traverse a binary tree layer by layer using a FIFO queue (BFS), recording the queue's current length at the start of each outer loop iteration so every node on the same depth is grouped cleanly in O(n) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Breadth-First Search & Level-Order Traversal",
+        "url": "https://en.wikipedia.org/wiki/Tree_traversal"
+      }
+    ]
+  },
+  "maximum-depth-of-binary-tree": {
+    "description": "Compute a binary tree's height recursively as 0 for a null node and 1 + max(depth(left), depth(right)) otherwise, visiting each node once in O(n) time and O(h) call-stack space.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Tree Cheatsheet",
+        "url": "https://www.techinterviewhandbook.org/algorithms/tree/"
+      }
+    ]
+  },
+  "lowest-common-ancestor": {
+    "description": "For a general binary tree, post-order DFS returns a node if it equals p or q, or if both subtrees return non-null matches; in a Binary Search Tree, walk downward in O(h) until p and q split across the current node's value.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CP-Algorithms: Lowest Common Ancestor",
+        "url": "https://cp-algorithms.com/graph/lca.html"
+      }
+    ]
+  },
+  "trees": {
+    "description": "Tree problems model hierarchical data solved primarily with recursive DFS (pre-order, in-order, post-order) and queue-based BFS. Framing each node's answer cleanly in terms of its left and right subtrees simplifies almost every tree question.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Tree Algorithms",
+        "url": "https://www.techinterviewhandbook.org/algorithms/tree/"
+      }
+    ]
+  },
+  "k-closest-points-to-origin": {
+    "description": "Compare points by squared Euclidean distance x^2 + y^2 (avoiding floating-point square roots) using a size-k max-heap in O(n log k) time or Quickselect in O(n) expected time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Heap Cheatsheet",
+        "url": "https://www.techinterviewhandbook.org/algorithms/heap/"
+      }
+    ]
+  },
+  "task-scheduler": {
+    "description": "Schedule tasks with cooldown n by always executing the highest-remaining-frequency available task via a max-heap plus cooldown queue, or compute the exact minimum intervals directly in O(n) using max frequency and tie counts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Heap & Priority Queue Patterns",
+        "url": "https://www.techinterviewhandbook.org/algorithms/heap/"
+      }
+    ]
+  },
+  "find-median-from-data-stream": {
+    "description": "Maintain a max-heap for the smaller half of numbers and a min-heap for the larger half, rebalancing sizes so they differ by at most one. Insertions run in O(log n) while median queries read the heap tops in O(1).",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Binary Heap Data Structure",
+        "url": "https://en.wikipedia.org/wiki/Binary_heap"
+      }
+    ]
+  },
+  "binary-tree-maximum-path-sum": {
+    "description": "Run post-order DFS where each node returns its best single downward branch sum (clamped at 0) to its parent while updating a global maximum with node.val + left_gain + right_gain for paths that bend through that node.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Tree Traversal & Path Patterns",
+        "url": "https://www.techinterviewhandbook.org/algorithms/tree/"
+      }
+    ]
+  },
+  "serialize-and-deserialize": {
+    "description": "Encode a binary tree into a reversible string by emitting pre-order (or level-order) values with explicit null markers like '#', then reconstruct the exact tree in O(n) time by consuming tokens from an iterator in the matching order.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Tree Traversal Serialization",
+        "url": "https://en.wikipedia.org/wiki/Tree_traversal"
+      }
+    ]
+  },
+  "heap-priority-queue": {
+    "description": "Binary heaps maintain partial order to deliver O(1) peek and O(log n) push/pop for the smallest or largest item—essential for top-k queries, k-way merges, streaming medians, and Dijkstra's shortest path.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Heap Cheatsheet",
+        "url": "https://www.techinterviewhandbook.org/algorithms/heap/"
+      }
+    ]
+  },
+  "implement-trie": {
+    "description": "Build a prefix tree where each node maps characters to child nodes and stores an end-of-word flag, enabling insert, exact word search, and prefix lookup in O(L) time proportional solely to word length L.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Trie Data Structure",
+        "url": "https://www.techinterviewhandbook.org/algorithms/trie/"
+      }
+    ]
+  },
+  "subsets": {
+    "description": "Generate all 2^n subsets (the power set) by recursing over each index with a binary include/exclude choice (or iterating over remaining elements) and backtracking after exploring each branch.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Complete Search with Recursion",
+        "url": "https://usaco.guide/bronze/complete-rec"
+      }
+    ]
+  },
+  "combination-sum": {
+    "description": "Find all unique combinations summing to a target by passing a starting index into DFS—reusing the same index when unlimited repeats are allowed, advancing to i+1 otherwise, and pruning whenever remaining target drops below zero.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Backtracking Algorithms",
+        "url": "https://en.wikipedia.org/wiki/Backtracking"
+      }
+    ]
+  },
+  "permutations": {
+    "description": "Produce all n! orderings of distinct elements via backtracking—either tracking a boolean used array or swapping candidate elements into the current position and swapping back on unwind.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Complete Search & Permutations",
+        "url": "https://usaco.guide/bronze/complete-rec"
+      }
+    ]
+  },
+  "backtracking": {
+    "description": "Backtracking explores a decision tree depth-first by choosing a candidate, recursing, and undoing the choice on return. Strong pruning conditions and duplicate-skipping rules separate clean solutions from time-limit failures.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Backtracking",
+        "url": "https://en.wikipedia.org/wiki/Backtracking"
+      }
+    ]
+  },
+  "design-add-and-search-words": {
+    "description": "Extend a standard Trie to support '.' wildcard queries: traverse the matching child edge for literal letters, and recursively branch across all existing children at a '.' position.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Trie Patterns",
+        "url": "https://www.techinterviewhandbook.org/algorithms/trie/"
+      }
+    ]
+  },
+  "word-search-ii": {
+    "description": "Insert all dictionary words into a Trie first, then run a single DFS from each board cell guided by Trie edges—pruning dead branches and deleting matched leaf nodes to avoid redundant scans across thousands of words.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Trie (Prefix Tree)",
+        "url": "https://en.wikipedia.org/wiki/Trie"
+      }
+    ]
+  },
+  "longest-common-prefix": {
+    "description": "Find the shared prefix across a list of strings either by scanning column by column until a mismatch or string boundary occurs in O(S) character comparisons, or by walking a Trie until a node branches or terminates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: String Techniques",
+        "url": "https://www.techinterviewhandbook.org/algorithms/string/"
+      }
+    ]
+  },
+  "word-search": {
+    "description": "Check whether a target word exists along adjacent grid cells via DFS backtracking: match word[idx] at (r, c), temporarily mark the cell visited in place, explore four neighbors, and restore the cell on backtrack.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Complete Search with Recursion",
+        "url": "https://usaco.guide/bronze/complete-rec"
+      }
+    ]
+  },
+  "n-queens": {
+    "description": "Place n queens row by row so none share a column or diagonal by tracking occupied columns, main diagonals (r - c), and anti-diagonals (r + c) in O(1) sets or bitmasks to prune invalid placements immediately.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Eight Queens Puzzle",
+        "url": "https://en.wikipedia.org/wiki/Eight_queens_puzzle"
+      }
+    ]
+  },
+  "tries": {
+    "description": "Tries (prefix trees) share common string prefixes along tree paths, powering fast autocomplete, dictionary wildcard search, IP routing tables, and bitwise XOR maximization problems.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Trie Cheatsheet",
+        "url": "https://www.techinterviewhandbook.org/algorithms/trie/"
+      }
+    ]
+  },
+  "replace-words": {
+    "description": "Store all root prefixes in a Trie, then replace each sentence word with the first end-of-word node encountered while walking its characters—guaranteeing the shortest matching root in linear time over total text length.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Trie Applications",
+        "url": "https://en.wikipedia.org/wiki/Trie"
+      }
+    ]
+  },
+  "network-delay-time": {
+    "description": "Compute how long a signal takes to reach every node in a weighted directed graph with non-negative edges by running Dijkstra's algorithm from source k and returning the maximum shortest-path distance (or -1 if any node is unreachable).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CP-Algorithms: Dijkstra's Algorithm",
+        "url": "https://cp-algorithms.com/graph/dijkstra_sparse.html"
+      }
+    ]
+  },
+  "number-of-islands": {
+    "description": "Count connected components of land ('1') cells in a 2D grid by iterating through all cells and launching flood-fill DFS or BFS from each unvisited '1' to mark its entire island visited in O(rows * cols) time.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Flood Fill",
+        "url": "https://usaco.guide/silver/flood-fill"
+      }
+    ]
+  },
+  "clone-graph": {
+    "description": "Deep-copy an undirected graph that may contain cycles by traversing with DFS or BFS while maintaining an old_node -> cloned_node hash map so each vertex is allocated once and cyclic neighbor edges wire cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Graph Cheatsheet",
+        "url": "https://www.techinterviewhandbook.org/algorithms/graph/"
+      }
+    ]
+  },
+  "pacific-atlantic-water-flow": {
+    "description": "Instead of testing every cell outward, reverse the flow: launch multi-source DFS or BFS from Pacific border cells and separately from Atlantic border cells moving uphill (>= height), then intersect both reachable sets.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Flood Fill & Multi-Source Traversal",
+        "url": "https://usaco.guide/silver/flood-fill"
+      }
+    ]
+  },
+  "graphs": {
+    "description": "Graphs represent general relationships via adjacency lists or grids. Mastering BFS (unweighted shortest paths), DFS (connected components and cycle detection), topological sort, and Union-Find covers the core of interview graph problems.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Graph Algorithms",
+        "url": "https://www.techinterviewhandbook.org/algorithms/graph/"
+      }
+    ]
+  },
+  "min-cost-to-connect-all-points": {
+    "description": "Connect n 2D points using minimum total Manhattan distance by building a Minimum Spanning Tree with Prim's algorithm (O(n^2) array variant shines on dense complete graphs) or Kruskal's algorithm with Union-Find.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CP-Algorithms: Minimum Spanning Tree (Prim & Kruskal)",
+        "url": "https://cp-algorithms.com/graph/mst_prim.html"
+      }
+    ]
+  },
+  "cheapest-flights-within-k-stops": {
+    "description": "Find the lowest-cost path using at most k+1 edges by running k+1 relaxation rounds of Bellman-Ford (copying the prior distance array each round so paths do not exceed the edge budget) or state-expanded BFS/Dijkstra.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CP-Algorithms: Bellman-Ford Algorithm",
+        "url": "https://cp-algorithms.com/graph/bellman_ford.html"
+      }
+    ]
+  },
+  "swim-in-rising-water": {
+    "description": "Minimize the maximum cell elevation along a grid path from top-left to bottom-right using a min-heap Dijkstra variant that tracks path bottleneck max(cost, grid[nr][nc])—or binary search on time paired with BFS.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Shortest Paths with Non-Negative Edge Weights",
+        "url": "https://usaco.guide/gold/shortest-paths"
+      }
+    ]
+  },
+  "course-schedule": {
+    "description": "Determine whether prerequisite dependencies can be completed by checking if the directed graph is a DAG—using Kahn's BFS topological sort with in-degree counts or 3-color DFS cycle detection in O(V + E) time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CP-Algorithms: Topological Sorting",
+        "url": "https://cp-algorithms.com/graph/topological-sort.html"
+      }
+    ]
+  },
+  "word-ladder": {
+    "description": "Find the shortest single-letter transformation sequence from beginWord to endWord using BFS (or bidirectional BFS) over implicit wildcard pattern buckets like 'h*t' to avoid quadratic pairwise word comparisons.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CP-Algorithms: Breadth-First Search",
+        "url": "https://cp-algorithms.com/graph/breadth-first-search.html"
+      }
+    ]
+  },
+  "advanced-graphs": {
+    "description": "Advanced graph problems move beyond plain BFS/DFS into weighted shortest paths (Dijkstra, Bellman-Ford), Minimum Spanning Trees (Prim, Kruskal), Disjoint Set Union, and Eulerian paths.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Graph Algorithms & Shortest Paths",
+        "url": "https://usaco.guide/gold/shortest-paths"
+      }
+    ]
+  },
+  "reconstruct-itinerary": {
+    "description": "Find the lexicographically smallest route using every flight ticket exactly once via Hierholzer's Eulerian path algorithm: sort adjacency lists, recursively consume outgoing edges, and append airports in post-order before reversing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CP-Algorithms: Finding the Eulerian Path",
+        "url": "https://cp-algorithms.com/graph/euler_path.html"
+      }
+    ]
+  },
+  "unique-paths": {
+    "description": "Count distinct right/down paths across an m x n grid using 2D DP where dp[r][c] = dp[r-1][c] + dp[r][c-1] (collapsible to a 1D row array), or directly via the binomial coefficient C(m + n - 2, m - 1).",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Grid Paths Dynamic Programming",
+        "url": "https://usaco.guide/gold/paths-grids"
+      }
+    ]
+  },
+  "1-d-dynamic-programming": {
+    "description": "One-dimensional DP solves sequential optimization and counting problems where state dp[i] depends only on earlier indices, allowing clean bottom-up tabulation and often O(1) rolling-variable space reduction.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Introduction to Dynamic Programming",
+        "url": "https://usaco.guide/gold/intro-dp"
+      }
+    ]
+  },
+  "climbing-stairs": {
+    "description": "With 1-step or 2-step moves, the number of ways to reach step n satisfies dp[n] = dp[n-1] + dp[n-2]—the Fibonacci recurrence—solvable in O(n) time and O(1) space using two rolling variables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Dynamic Programming Cheatsheet",
+        "url": "https://www.techinterviewhandbook.org/algorithms/dynamic-programming/"
+      }
+    ]
+  },
+  "house-robber": {
+    "description": "Maximize sum without picking adjacent houses using dp[i] = max(dp[i-1], dp[i-2] + nums[i]). Tracking just the previous two states delivers O(n) time and O(1) space.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Dynamic Programming Patterns",
+        "url": "https://www.techinterviewhandbook.org/algorithms/dynamic-programming/"
+      }
+    ]
+  },
+  "coin-change": {
+    "description": "Find the fewest coins summing to amount via unbounded-knapsack DP: initialize dp[0] = 0 and dp[1..amount] = inf, then transition dp[a] = min(dp[a], 1 + dp[a - coin]) for every valid coin denomination in O(amount * coins) time.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Knapsack Dynamic Programming",
+        "url": "https://usaco.guide/gold/knapsack"
+      }
+    ]
+  },
+  "longest-common-subsequence": {
+    "description": "Compare prefixes s1[0..i] and s2[0..j]: if characters match, dp[i][j] = 1 + dp[i-1][j-1]; otherwise take max(dp[i-1][j], dp[i][j-1]). This classic 2D string DP runs in O(m * n) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Longest Common Subsequence",
+        "url": "https://en.wikipedia.org/wiki/Longest_common_subsequence"
+      }
+    ]
+  },
+  "edit-distance": {
+    "description": "Levenshtein distance computes minimum insertions, deletions, and substitutions to turn word1 into word2 using dp[i][j] = dp[i-1][j-1] on matching characters or 1 + min(insert, delete, replace) otherwise in O(m * n) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Levenshtein Distance",
+        "url": "https://en.wikipedia.org/wiki/Levenshtein_distance"
+      }
+    ]
+  },
+  "burst-balloons": {
+    "description": "Interval DP solves Burst Balloons by thinking in reverse: choose which balloon k is burst LAST inside open interval (l, r) so its neighbors are guaranteed to be l and r, yielding dp[l][r] = max(dp[l][k] + dp[k][r] + a[l]*a[k]*a[r]) in O(n^3).",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Range (Interval) DP",
+        "url": "https://usaco.guide/gold/dp-ranges"
+      }
+    ]
+  },
+  "2-d-dynamic-programming": {
+    "description": "Two-dimensional DP tracks pairs of indices—such as two string prefixes, grid coordinates, capacity-plus-item knapsack states, or sub-intervals [l, r]—requiring clear base cases and transition ordering.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Paths on Grids & 2D DP",
+        "url": "https://usaco.guide/gold/paths-grids"
+      }
+    ]
+  },
+  "longest-increasing-subsequ": {
+    "description": "Find the longest strictly increasing subsequence in O(n^2) with basic DP, or in O(n log n) via patience sorting—maintaining an array of minimum tail values for each length and updating positions with binary search.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CP-Algorithms: Longest Increasing Subsequence",
+        "url": "https://cp-algorithms.com/sequences/longest_increasing_subsequence.html"
+      }
+    ]
+  },
+  "word-break": {
+    "description": "Determine whether string s can be segmented into dictionary words by setting dp[0] = true and marking dp[i] = true whenever any j < i has dp[j] == true and s[j:i] in the word set (or Trie).",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Introduction to Dynamic Programming",
+        "url": "https://usaco.guide/gold/intro-dp"
+      }
+    ]
+  },
+  "regular-expression-matching": {
+    "description": "Match '.' (any single character) and '*' (zero or more of the preceding element) using memoized DFS or 2D DP over indices (i, j): when p[j+1] == '*', branch between skipping the pair (zero matches) or consuming s[i] if it matches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Dynamic Programming Guide",
+        "url": "https://www.techinterviewhandbook.org/algorithms/dynamic-programming/"
+      }
+    ]
+  },
+  "merge-intervals": {
+    "description": "Sort intervals by start time, then iterate once: if the current interval starts at or before the last merged interval's end, extend the end to max(last_end, curr_end); otherwise append a new interval in O(n log n) time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Interval Cheatsheet",
+        "url": "https://www.techinterviewhandbook.org/algorithms/interval/"
+      }
+    ]
+  },
+  "jump-game": {
+    "description": "Determine if you can reach the last index by tracking the farthest reachable index in one greedy O(n) pass: if index i ever exceeds farthest, you are stranded; otherwise update farthest = max(farthest, i + nums[i]).",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Greedy Algorithms with Sorting",
+        "url": "https://usaco.guide/silver/greedy-sorting"
+      }
+    ]
+  },
+  "jump-game-ii": {
+    "description": "Compute the minimum jumps to reach the end in O(n) time via implicit BFS layers: track the current jump's boundary end and the farthest index reachable within it, incrementing jumps whenever i hits end.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Greedy Algorithm",
+        "url": "https://en.wikipedia.org/wiki/Greedy_algorithm"
+      }
+    ]
+  },
+  "gas-station": {
+    "description": "If total gas >= total cost, a valid circular starting station always exists. Scan once tracking running tank balance: whenever tank dips below zero, reset tank to 0 and advance the candidate start to i + 1 in O(n) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Greedy Algorithm",
+        "url": "https://en.wikipedia.org/wiki/Greedy_algorithm"
+      }
+    ]
+  },
+  "greedy": {
+    "description": "Greedy algorithms make the locally optimal choice at each step without backtracking—working cleanly when a problem satisfies the greedy-choice property and optimal substructure, which you should verify with a counterexample check before coding.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Greedy Algorithms",
+        "url": "https://usaco.guide/silver/greedy-sorting"
+      }
+    ]
+  },
+  "insert-interval": {
+    "description": "Insert a new interval into a sorted non-overlapping list in O(n) time: emit all intervals ending before new_start, merge all overlapping intervals by expanding [min_start, max_end], and append the remaining intervals.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Interval Cheatsheet",
+        "url": "https://www.techinterviewhandbook.org/algorithms/interval/"
+      }
+    ]
+  },
+  "non-overlapping-intervals": {
+    "description": "Minimize interval removals to eliminate overlaps—the classic activity-selection problem—by sorting intervals by end time and greedily keeping every interval whose start is >= the previous kept end.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Activity Selection Problem",
+        "url": "https://en.wikipedia.org/wiki/Activity_selection_problem"
+      }
+    ]
+  },
+  "meeting-rooms": {
+    "description": "Check if all meetings can be attended by sorting by start time and checking adjacent overlaps; to count minimum rooms needed (Meeting Rooms II), sweep sorted start/end events or track active meeting end times in a min-heap.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Interval Patterns",
+        "url": "https://www.techinterviewhandbook.org/algorithms/interval/"
+      }
+    ]
+  },
+  "partition-labels": {
+    "description": "Record each letter's last occurrence index first, then scan the string extending the current partition's right boundary to max(end, last[ch]); whenever i reaches end, close the partition and record its length in O(n) time.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "USACO Guide: Greedy Algorithms",
+        "url": "https://usaco.guide/silver/greedy-sorting"
+      }
+    ]
+  },
+  "intervals": {
+    "description": "Interval problems center on sorting ranges by start or end point, sweeping open/close events, or combining sorted queries with a min-heap to answer overlaps, merges, and minimum-enclosing-interval lookups cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Interval Cheatsheet",
+        "url": "https://www.techinterviewhandbook.org/algorithms/interval/"
+      }
+    ]
+  },
+  "min-interval-to-include-query": {
+    "description": "Sort both intervals by start and queries by value (offline queries), pushing intervals whose start <= q into a min-heap keyed by (length, end) and popping expired intervals whose end < q before reading the top.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Heap & Sweep-Line Patterns",
+        "url": "https://www.techinterviewhandbook.org/algorithms/heap/"
+      }
+    ]
+  },
+  "rotate-image": {
+    "description": "Rotate an n x n matrix 90 degrees clockwise in place in O(n^2) time and O(1) space by transposing across the main diagonal (swap matrix[r][c] with matrix[c][r]) and then reversing each row.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Matrix Cheatsheet",
+        "url": "https://www.techinterviewhandbook.org/algorithms/matrix/"
+      }
+    ]
+  },
+  "single-number": {
+    "description": "Find the sole element appearing once when every other element appears twice by XORing all numbers together: since a ^ a == 0 and a ^ 0 == a, paired elements cancel out in O(n) time and O(1) space.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CP-Algorithms: Bit Manipulation",
+        "url": "https://cp-algorithms.com/algebra/bit-manipulation.html"
+      }
+    ]
+  },
+  "number-of-1-bits": {
+    "description": "Count set bits (Hamming weight) using Brian Kernighan's trick: repeatedly execute n &= (n - 1) to clear the lowest set bit, running only as many iterations as there are 1-bits in the integer.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Hamming Weight",
+        "url": "https://en.wikipedia.org/wiki/Hamming_weight"
+      }
+    ]
+  },
+  "counting-bits": {
+    "description": "Compute popcounts for every integer 0..n in O(n) time with DP: dp[i] = dp[i >> 1] + (i & 1), reusing the already-computed bit count of i divided by 2 plus its least-significant bit.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CP-Algorithms: Bit Manipulation Tricks",
+        "url": "https://cp-algorithms.com/algebra/bit-manipulation.html"
+      }
+    ]
+  },
+  "bit-manipulation": {
+    "description": "Bitwise operators (&, |, ^, ~, <<, >>) manipulate binary representations directly in constant time—unlocking XOR cancellation, bitmask subset DP, power-of-two checks, and O(1)-space state flags.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Binary & Bit Manipulation",
+        "url": "https://www.techinterviewhandbook.org/algorithms/binary/"
+      }
+    ]
+  },
+  "spiral-matrix": {
+    "description": "Traverse an m x n matrix in clockwise spiral order by maintaining four shrinking boundaries—top, bottom, left, right—and walking right, down, left, and up while guarding inner checks against single-row or single-column duplicates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Matrix Traversal Patterns",
+        "url": "https://www.techinterviewhandbook.org/algorithms/matrix/"
+      }
+    ]
+  },
+  "set-matrix-zeroes": {
+    "description": "Zero out every row and column containing a 0 in O(1) extra space by repurposing the matrix's own first row and first column as marker arrays, tracking separately whether row 0 or col 0 originally held a zero.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Matrix Cheatsheet",
+        "url": "https://www.techinterviewhandbook.org/algorithms/matrix/"
+      }
+    ]
+  },
+  "happy-number": {
+    "description": "Repeatedly sum the squares of a number's digits until reaching 1 or entering a cycle. Detect cycles cleanly in O(1) space using Floyd's slow/fast pointer technique rather than storing every visited integer in a hash set.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Happy Number",
+        "url": "https://en.wikipedia.org/wiki/Happy_number"
+      }
+    ]
+  },
+  "reverse-bits": {
+    "description": "Reverse the 32 bits of an unsigned integer by iterating 32 times, shifting the result left by one, ORing in (n & 1), and shifting n right by one—or using mask-and-swap divide-and-conquer in O(1) operations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tech Interview Handbook: Binary Cheatsheet",
+        "url": "https://www.techinterviewhandbook.org/algorithms/binary/"
+      }
+    ]
+  },
+  "sum-of-two-integers": {
+    "description": "Add two integers without + or - by repeating sum = a ^ b (addition without carries) and carry = (a & b) << 1 until carry reaches zero—masking to 32 bits in arbitrary-precision languages like Python.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Adder (Electronics) & Bitwise Addition",
+        "url": "https://en.wikipedia.org/wiki/Adder_(electronics)"
+      }
+    ]
+  },
+  "math-geometry": {
+    "description": "Math and geometry interview problems combine matrix coordinate transforms, modular arithmetic, fast exponentiation, and cycle detection—requiring careful handling of integer overflow, negative exponents, and boundary conditions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CP-Algorithms: Algebra & Number Theory",
+        "url": "https://cp-algorithms.com/algebra/binary-exp.html"
+      }
+    ]
+  },
+  "pow-x-n": {
+    "description": "Compute x^n in O(log |n|) time via binary exponentiation (exponentiation by squaring): invert x for negative n (handling INT_MIN safely in 64-bit), multiply into the result when n is odd, and square x while halving n.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CP-Algorithms: Binary Exponentiation",
+        "url": "https://cp-algorithms.com/algebra/binary-exp.html"
+      }
+    ]
+  },
+  "continue-learning-with-following-relevant-tracks": {
+    "description": "After building fluency with coding interview patterns, broaden your engineering foundation across formal data structures, computer science theory, and end-to-end backend or frontend system design.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "roadmap.sh: All Developer Roadmaps",
+        "url": "https://roadmap.sh/"
+      }
+    ]
+  },
+  "dsa": {
+    "description": "Deepen your interview speed with systematic Data Structures and Algorithms study covering amortized complexity, balanced search trees, segment trees, string matching, and formal proof techniques.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "roadmap.sh: Data Structures & Algorithms",
+        "url": "https://roadmap.sh/datastructures-and-algorithms"
+      }
+    ]
+  },
+  "computer-science": {
+    "description": "Connect algorithmic efficiency to real hardware and systems—CPU caches, memory hierarchies, operating systems, compilers, and networking—to understand why Big-O constants and locality matter in production.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "roadmap.sh: Computer Science Roadmap",
+        "url": "https://roadmap.sh/computer-science"
+      }
+    ]
+  },
+  "backend": {
+    "description": "Apply data structures, concurrency, and database indexing to distributed backend engineering—building resilient APIs, storage engines, caching tiers, and event-driven services at scale.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "roadmap.sh: Backend Developer Roadmap",
+        "url": "https://roadmap.sh/backend"
+      }
+    ]
+  },
+  "frontend": {
+    "description": "Pair algorithmic thinking with modern frontend engineering—DOM trees, state management, rendering performance, accessibility, and browser architecture—for full-stack and UI interviews.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "roadmap.sh: Frontend Developer Roadmap",
+        "url": "https://roadmap.sh/frontend"
+      }
+    ]
+  }
+}

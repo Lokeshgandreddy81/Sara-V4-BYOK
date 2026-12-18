@@ -1,0 +1,756 @@
+{
+  "roadmapId": "machine-learning",
+  "roadmapTitle": "Machine Learning",
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": ""
+    },
+    {
+      "id": "what-is-an-ml-engineer",
+      "title": "What is an ML Engineer?",
+      "section": "Introduction"
+    },
+    {
+      "id": "ml-engineer-vs-ai-engineer",
+      "title": "ML Engineer vs AI Engineer",
+      "section": "Introduction"
+    },
+    {
+      "id": "skills-and-responsibilities",
+      "title": "Skills and Responsibilities",
+      "section": "Introduction"
+    },
+    {
+      "id": "linear-algebra",
+      "title": "Linear Algebra",
+      "section": "Mathematical Foundations"
+    },
+    {
+      "id": "calculus",
+      "title": "Calculus",
+      "section": "Linear Algebra"
+    },
+    {
+      "id": "derivatives-partial-derivatives",
+      "title": "Derivatives, Partial Derivatives",
+      "section": "Linear Algebra"
+    },
+    {
+      "id": "chain-rule-of-derivation",
+      "title": "Chain rule of derivation",
+      "section": "Linear Algebra"
+    },
+    {
+      "id": "gradient-jacobian-hessian",
+      "title": "Gradient, Jacobian, Hessian",
+      "section": "Linear Algebra"
+    },
+    {
+      "id": "discrete-mathematics",
+      "title": "Discrete Mathematics",
+      "section": "Linear Algebra"
+    },
+    {
+      "id": "matrix-matrix-operations",
+      "title": "Matrix & Matrix Operations",
+      "section": "Linear Algebra"
+    },
+    {
+      "id": "scalars-vectors-tensors",
+      "title": "Scalars, Vectors, Tensors",
+      "section": "Linear Algebra"
+    },
+    {
+      "id": "singular-value-decomposition",
+      "title": "Singular Value Decomposition",
+      "section": "Linear Algebra"
+    },
+    {
+      "id": "determinants-inverse-of-matrix",
+      "title": "Determinants, inverse of Matrix",
+      "section": "Linear Algebra"
+    },
+    {
+      "id": "eigenvalues-diagonalization",
+      "title": "Eigenvalues, Diagonalization",
+      "section": "Linear Algebra"
+    },
+    {
+      "id": "statistics",
+      "title": "Statistics",
+      "section": "Mathematical Foundations"
+    },
+    {
+      "id": "basic-concepts",
+      "title": "Basic concepts",
+      "section": "Statistics"
+    },
+    {
+      "id": "descriptive-statistics",
+      "title": "Descriptive Statistics",
+      "section": "Statistics"
+    },
+    {
+      "id": "graphs-charts",
+      "title": "Graphs & Charts",
+      "section": "Statistics"
+    },
+    {
+      "id": "inferential-statistics",
+      "title": "Inferential Statistics",
+      "section": "Statistics"
+    },
+    {
+      "id": "probability",
+      "title": "Probability",
+      "section": "Statistics"
+    },
+    {
+      "id": "basics-of-probability",
+      "title": "Basics of Probability",
+      "section": "Statistics"
+    },
+    {
+      "id": "bayes-theorem",
+      "title": "Bayes Theorem",
+      "section": "Statistics"
+    },
+    {
+      "id": "random-variances-pdfs",
+      "title": "Random Variances, PDFs",
+      "section": "Statistics"
+    },
+    {
+      "id": "types-of-distribution",
+      "title": "Types of Distribution",
+      "section": "Statistics"
+    },
+    {
+      "id": "python",
+      "title": "Python",
+      "section": "Programming Fundamentals"
+    },
+    {
+      "id": "basic-syntax",
+      "title": "Basic Syntax",
+      "section": "Python"
+    },
+    {
+      "id": "variables-and-data-types",
+      "title": "Variables and Data Types",
+      "section": "Python"
+    },
+    {
+      "id": "data-structures",
+      "title": "Data Structures",
+      "section": "Python"
+    },
+    {
+      "id": "loops",
+      "title": "Loops",
+      "section": "Python"
+    },
+    {
+      "id": "conditionals",
+      "title": "Conditionals",
+      "section": "Python"
+    },
+    {
+      "id": "exceptions",
+      "title": "Exceptions",
+      "section": "Python"
+    },
+    {
+      "id": "functions-builtin-functions",
+      "title": "Functions, Builtin Functions",
+      "section": "Python"
+    },
+    {
+      "id": "object-oriented-programming",
+      "title": "Object Oriented Programming",
+      "section": "Programming Fundamentals"
+    },
+    {
+      "id": "essential-libraries",
+      "title": "Essential libraries",
+      "section": "Object Oriented Programming"
+    },
+    {
+      "id": "numpy",
+      "title": "Numpy",
+      "section": "Object Oriented Programming"
+    },
+    {
+      "id": "pandas",
+      "title": "Pandas",
+      "section": "Object Oriented Programming"
+    },
+    {
+      "id": "matplotlib",
+      "title": "Matplotlib",
+      "section": "Object Oriented Programming"
+    },
+    {
+      "id": "seaborn",
+      "title": "Seaborn",
+      "section": "Object Oriented Programming"
+    },
+    {
+      "id": "data-sources",
+      "title": "Data Sources",
+      "section": "Data Collection"
+    },
+    {
+      "id": "databases-sql-no-sql",
+      "title": "Databases (SQL, No-SQL)",
+      "section": "Data Sources"
+    },
+    {
+      "id": "internet",
+      "title": "Internet",
+      "section": "Data Sources"
+    },
+    {
+      "id": "apis",
+      "title": "APIs",
+      "section": "Data Sources"
+    },
+    {
+      "id": "mobile-apps",
+      "title": "Mobile Apps",
+      "section": "Data Sources"
+    },
+    {
+      "id": "iot",
+      "title": "IoT",
+      "section": "Data Sources"
+    },
+    {
+      "id": "data-formats",
+      "title": "Data Formats",
+      "section": "Data Cleaning"
+    },
+    {
+      "id": "csv",
+      "title": "CSV",
+      "section": "Data Formats"
+    },
+    {
+      "id": "excel",
+      "title": "Excel",
+      "section": "Data Formats"
+    },
+    {
+      "id": "json",
+      "title": "JSON",
+      "section": "Data Formats"
+    },
+    {
+      "id": "parquet",
+      "title": "Parquet",
+      "section": "Data Formats"
+    },
+    {
+      "id": "other-data-formats",
+      "title": "Other Data Formats",
+      "section": "Data Formats"
+    },
+    {
+      "id": "preprocessing-techniques",
+      "title": "Preprocessing Techniques",
+      "section": "Data Formats"
+    },
+    {
+      "id": "sub-data-cleaning",
+      "title": "Data Cleaning",
+      "section": "Data Formats"
+    },
+    {
+      "id": "feature-engineering",
+      "title": "Feature Engineering",
+      "section": "Data Formats"
+    },
+    {
+      "id": "feature-scaling-normalization",
+      "title": "Feature Scaling & Normalization",
+      "section": "Data Formats"
+    },
+    {
+      "id": "sub-prep-dim-reduction",
+      "title": "Dimensionality Reduction",
+      "section": "Data Formats"
+    },
+    {
+      "id": "feature-selection",
+      "title": "Feature Selection",
+      "section": "Data Formats"
+    },
+    {
+      "id": "what-is-machine-learning",
+      "title": "What is Machine Learning?",
+      "section": "Machine Learning"
+    },
+    {
+      "id": "types-of-machine-learning",
+      "title": "Types of Machine Learning",
+      "section": "Machine Learning"
+    },
+    {
+      "id": "type-supervised-learning",
+      "title": "Supervised Learning",
+      "section": "Types of Machine Learning"
+    },
+    {
+      "id": "type-unsupervised-learning",
+      "title": "Unsupervised Learning",
+      "section": "Types of Machine Learning"
+    },
+    {
+      "id": "semi-supervised-learning",
+      "title": "Semi-supervised Learning",
+      "section": "Types of Machine Learning"
+    },
+    {
+      "id": "type-reinforcement-learning",
+      "title": "Reinforcement Learning",
+      "section": "Types of Machine Learning"
+    },
+    {
+      "id": "self-supervised-learning",
+      "title": "Self-supervised Learning",
+      "section": "Types of Machine Learning"
+    },
+    {
+      "id": "scikit-learn-workflow",
+      "title": "Scikit-learn",
+      "section": "Types of Machine Learning"
+    },
+    {
+      "id": "data-loading",
+      "title": "Data Loading",
+      "section": "Types of Machine Learning"
+    },
+    {
+      "id": "train-test-data",
+      "title": "Train - Test Data",
+      "section": "Types of Machine Learning"
+    },
+    {
+      "id": "data-preparation",
+      "title": "Data Preparation",
+      "section": "Types of Machine Learning"
+    },
+    {
+      "id": "model-selection",
+      "title": "Model Selection",
+      "section": "Types of Machine Learning"
+    },
+    {
+      "id": "tuning",
+      "title": "Tuning",
+      "section": "Types of Machine Learning"
+    },
+    {
+      "id": "prediction",
+      "title": "Prediction",
+      "section": "Types of Machine Learning"
+    },
+    {
+      "id": "what-is-supervised-learning",
+      "title": "What is Supervised Learning?",
+      "section": "Supervised Learning"
+    },
+    {
+      "id": "classification",
+      "title": "Classification",
+      "section": "Supervised Learning"
+    },
+    {
+      "id": "k-nearest-neighbors-knn",
+      "title": "K-Nearest Neighbors (KNN)",
+      "section": "Classification"
+    },
+    {
+      "id": "logistic-regression",
+      "title": "Logistic Regression",
+      "section": "Classification"
+    },
+    {
+      "id": "support-vector-machines",
+      "title": "Support Vector Machines",
+      "section": "Classification"
+    },
+    {
+      "id": "decision-trees-random-forest",
+      "title": "Decision Trees, Random Forest",
+      "section": "Classification"
+    },
+    {
+      "id": "gradient-boosting-machines",
+      "title": "Gradient Boosting Machines",
+      "section": "Classification"
+    },
+    {
+      "id": "regression",
+      "title": "Regression",
+      "section": "Classification"
+    },
+    {
+      "id": "linear-regression",
+      "title": "Linear Regression",
+      "section": "Classification"
+    },
+    {
+      "id": "polynomial-regression",
+      "title": "Polynomial Regression",
+      "section": "Classification"
+    },
+    {
+      "id": "ridge",
+      "title": "Ridge",
+      "section": "Classification"
+    },
+    {
+      "id": "lasso",
+      "title": "Lasso",
+      "section": "Classification"
+    },
+    {
+      "id": "elasticnet-regularization",
+      "title": "ElasticNet Regularization",
+      "section": "Classification"
+    },
+    {
+      "id": "what-is-unsupervised-learning",
+      "title": "What is Unsupervised Learning?",
+      "section": "Unsupervised Learning"
+    },
+    {
+      "id": "clustering",
+      "title": "Clustering",
+      "section": "Unsupervised Learning"
+    },
+    {
+      "id": "unsup-dim-reduction",
+      "title": "Dimensionality Reduction",
+      "section": "Clustering"
+    },
+    {
+      "id": "principal-component-analysis",
+      "title": "Principal Component Analysis",
+      "section": "Clustering"
+    },
+    {
+      "id": "dim-reduction-autoencoders",
+      "title": "Autoencoders",
+      "section": "Clustering"
+    },
+    {
+      "id": "exclusive",
+      "title": "Exclusive",
+      "section": "Clustering"
+    },
+    {
+      "id": "overlapping",
+      "title": "Overlapping",
+      "section": "Clustering"
+    },
+    {
+      "id": "hierarchical",
+      "title": "Hierarchical",
+      "section": "Clustering"
+    },
+    {
+      "id": "probabilistic",
+      "title": "Probabilistic",
+      "section": "Clustering"
+    },
+    {
+      "id": "what-is-reinforcement-learning",
+      "title": "What is Reinforcement Learning?",
+      "section": "Reinforcement Learning"
+    },
+    {
+      "id": "deep-q-networks",
+      "title": "Deep-Q Networks",
+      "section": "What is Reinforcement Learning?"
+    },
+    {
+      "id": "policy-gradient",
+      "title": "Policy Gradient",
+      "section": "What is Reinforcement Learning?"
+    },
+    {
+      "id": "actor-critic-methods",
+      "title": "Actor-Critic Methods",
+      "section": "What is Reinforcement Learning?"
+    },
+    {
+      "id": "q-learning",
+      "title": "Q-Learning",
+      "section": "What is Reinforcement Learning?"
+    },
+    {
+      "id": "what-is-model-evaluation",
+      "title": "What is Model Evaluation?",
+      "section": "Model Evaluation"
+    },
+    {
+      "id": "why-is-it-important",
+      "title": "Why is it important?",
+      "section": "Model Evaluation"
+    },
+    {
+      "id": "validation-techniques",
+      "title": "Validation Techniques",
+      "section": "Why is it important?"
+    },
+    {
+      "id": "k-fold-cross-validation",
+      "title": "K-Fold Cross Validation",
+      "section": "Why is it important?"
+    },
+    {
+      "id": "loocv",
+      "title": "LOOCV",
+      "section": "Why is it important?"
+    },
+    {
+      "id": "metrics-to-evaluate",
+      "title": "Metrics to Evaluate",
+      "section": "Why is it important?"
+    },
+    {
+      "id": "accuracy",
+      "title": "Accuracy",
+      "section": "Why is it important?"
+    },
+    {
+      "id": "precision",
+      "title": "Precision",
+      "section": "Why is it important?"
+    },
+    {
+      "id": "recall",
+      "title": "Recall",
+      "section": "Why is it important?"
+    },
+    {
+      "id": "f1-score",
+      "title": "F1-Score",
+      "section": "Why is it important?"
+    },
+    {
+      "id": "roc-auc",
+      "title": "ROC-AUC",
+      "section": "Why is it important?"
+    },
+    {
+      "id": "log-loss",
+      "title": "Log Loss",
+      "section": "Why is it important?"
+    },
+    {
+      "id": "confusion-matrix",
+      "title": "Confusion Matrix",
+      "section": "Why is it important?"
+    },
+    {
+      "id": "neural-network-nn-basics",
+      "title": "Neural Network (NN) Basics",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "perceptron-multi-layer-perceptrons",
+      "title": "Perceptron, Multi-layer Perceptrons",
+      "section": "Neural Network (NN) Basics"
+    },
+    {
+      "id": "forward-propagation",
+      "title": "Forward propagation",
+      "section": "Neural Network (NN) Basics"
+    },
+    {
+      "id": "back-propagation",
+      "title": "Back Propagation",
+      "section": "Neural Network (NN) Basics"
+    },
+    {
+      "id": "activation-functions",
+      "title": "Activation Functions",
+      "section": "Neural Network (NN) Basics"
+    },
+    {
+      "id": "loss-functions",
+      "title": "Loss Functions",
+      "section": "Neural Network (NN) Basics"
+    },
+    {
+      "id": "deep-learning-libraries",
+      "title": "Deep Learning Libraries",
+      "section": "Neural Network (NN) Basics"
+    },
+    {
+      "id": "tensorflow",
+      "title": "TensorFlow",
+      "section": "Neural Network (NN) Basics"
+    },
+    {
+      "id": "keras",
+      "title": "Keras",
+      "section": "Neural Network (NN) Basics"
+    },
+    {
+      "id": "pytorch",
+      "title": "PyTorch",
+      "section": "Neural Network (NN) Basics"
+    },
+    {
+      "id": "dl-scikit-learn",
+      "title": "Scikit-learn",
+      "section": "Neural Network (NN) Basics"
+    },
+    {
+      "id": "deep-learning-architectures",
+      "title": "Deep Learning Architectures",
+      "section": "Deep Learning"
+    },
+    {
+      "id": "recurrent-neural-networks",
+      "title": "Recurrent Neural Networks",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "rnn",
+      "title": "RNN",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "gru",
+      "title": "GRU",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "lstm",
+      "title": "LSTM",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "attention-mechanisms",
+      "title": "Attention Mechanisms",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "self-attention",
+      "title": "Self-Attention",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "transformers",
+      "title": "Transformers",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "multi-head-attention",
+      "title": "Multi-head Attention",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "generative-autoencoders",
+      "title": "Autoencoders",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "generative-adversarial-networks",
+      "title": "Generative Adversarial Networks",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "convolutional-neural-network",
+      "title": "Convolutional Neural Network",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "convolution",
+      "title": "Convolution",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "padding",
+      "title": "Padding",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "pooling",
+      "title": "Pooling",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "strides",
+      "title": "Strides",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "applications-of-cnns",
+      "title": "Applications of CNNs",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "image-video-recognition",
+      "title": "Image & Video Recognition",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "image-classification",
+      "title": "Image Classification",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "image-segmentation",
+      "title": "Image Segmentation",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "recommendation-systems",
+      "title": "Recommendation Systems",
+      "section": "Deep Learning Architectures"
+    },
+    {
+      "id": "explainable-ai",
+      "title": "Explainable AI",
+      "section": "Advanced Concepts in ML"
+    },
+    {
+      "id": "natural-language-processing",
+      "title": "Natural Language Processing",
+      "section": "Advanced Concepts in ML"
+    },
+    {
+      "id": "tokenization",
+      "title": "Tokenization",
+      "section": "Natural Language Processing"
+    },
+    {
+      "id": "lemmatization",
+      "title": "Lemmatization",
+      "section": "Natural Language Processing"
+    },
+    {
+      "id": "stemming",
+      "title": "Stemming",
+      "section": "Natural Language Processing"
+    },
+    {
+      "id": "embeddings",
+      "title": "Embeddings",
+      "section": "Natural Language Processing"
+    },
+    {
+      "id": "attention-models",
+      "title": "Attention Models",
+      "section": "Natural Language Processing"
+    }
+  ]
+}

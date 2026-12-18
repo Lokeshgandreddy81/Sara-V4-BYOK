@@ -1,0 +1,51 @@
+{
+  "roadmapId": "ai-engineer",
+  "roadmapTitle": "AI Engineer",
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": "Introduction"
+    },
+    {
+      "id": "fine-tuning",
+      "title": "Fine-tuning",
+      "section": "Prompt Engineering"
+    },
+    {
+      "id": "prompt-caching",
+      "title": "Prompt Caching",
+      "section": "Prompt Engineering"
+    },
+    {
+      "id": "hugging-face-inference-sdk",
+      "title": "Hugging Face Inference SDK",
+      "section": "Type of Models"
+    },
+    {
+      "id": "posthog",
+      "title": "PostHog",
+      "section": "What are Embeddings"
+    },
+    {
+      "id": "data-classification",
+      "title": "Data Classification",
+      "section": "Choosing the Right Model "
+    },
+    {
+      "id": "mongodb-atlas",
+      "title": "MongoDB Atlas",
+      "section": "Embedding Models"
+    },
+    {
+      "id": "indexing-embeddings",
+      "title": "Indexing Embeddings",
+      "section": "AI Agents"
+    },
+    {
+      "id": "regression-testing",
+      "title": "Regression Testing",
+      "section": "Evaluation & Observabiity"
+    }
+  ]
+}

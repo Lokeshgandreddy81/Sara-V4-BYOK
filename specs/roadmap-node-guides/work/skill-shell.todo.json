@@ -1,0 +1,831 @@
+{
+  "roadmapId": "skill-shell",
+  "roadmapTitle": "Shell / Bash",
+  "nodes": [
+    {
+      "id": "terminal-basics-shell-types",
+      "title": "Terminal Basics & Shell Types",
+      "section": "Shell Fundamentals & Terminal Essentials"
+    },
+    {
+      "id": "shell-flavors-environments",
+      "title": "Shell Flavors & Environments",
+      "section": "Terminal Basics & Shell Types"
+    },
+    {
+      "id": "terminal-emulator-vs-shell",
+      "title": "Terminal Emulator vs Shell",
+      "section": "Terminal Basics & Shell Types"
+    },
+    {
+      "id": "bourne-shell-sh-standard",
+      "title": "Bourne Shell (sh) Standard",
+      "section": "Terminal Basics & Shell Types"
+    },
+    {
+      "id": "bourne-again-shell-bash",
+      "title": "Bourne-Again Shell (bash)",
+      "section": "Terminal Basics & Shell Types"
+    },
+    {
+      "id": "z-shell-zsh-modern-shells",
+      "title": "Z Shell (zsh) & modern shells",
+      "section": "Terminal Basics & Shell Types"
+    },
+    {
+      "id": "configuration-profiles",
+      "title": "Configuration & Profiles",
+      "section": "Terminal Basics & Shell Types"
+    },
+    {
+      "id": "startup-files-bashrc-bash-profile",
+      "title": "Startup Files: ~/.bashrc & ~/.bash_profile",
+      "section": "Terminal Basics & Shell Types"
+    },
+    {
+      "id": "login-vs-non-login-shells",
+      "title": "Login vs Non-Login Shells",
+      "section": "Terminal Basics & Shell Types"
+    },
+    {
+      "id": "interactive-vs-non-interactive-shells",
+      "title": "Interactive vs Non-Interactive Shells",
+      "section": "Terminal Basics & Shell Types"
+    },
+    {
+      "id": "prompt-customization-ps1-starship",
+      "title": "Prompt Customization (PS1, starship)",
+      "section": "Terminal Basics & Shell Types"
+    },
+    {
+      "id": "navigation-file-operations",
+      "title": "Navigation & File Operations",
+      "section": "Shell Fundamentals & Terminal Essentials"
+    },
+    {
+      "id": "directory-navigation",
+      "title": "Directory Navigation",
+      "section": "Navigation & File Operations"
+    },
+    {
+      "id": "pwd-cd-pushd-popd",
+      "title": "pwd, cd & pushd / popd",
+      "section": "Navigation & File Operations"
+    },
+    {
+      "id": "ls-la-hidden-files-detailed-listing",
+      "title": "ls -la (Hidden files & detailed listing)",
+      "section": "Navigation & File Operations"
+    },
+    {
+      "id": "absolute-vs-relative-paths",
+      "title": "Absolute vs Relative Paths",
+      "section": "Navigation & File Operations"
+    },
+    {
+      "id": "wildcards-globbing-a-z",
+      "title": "Wildcards & Globbing (*, ?, [a-z])",
+      "section": "Navigation & File Operations"
+    },
+    {
+      "id": "file-operations-permissions",
+      "title": "File Operations & Permissions",
+      "section": "Navigation & File Operations"
+    },
+    {
+      "id": "mkdir-p-touch",
+      "title": "mkdir -p & touch",
+      "section": "Navigation & File Operations"
+    },
+    {
+      "id": "cp-r-mv-rm-rf",
+      "title": "cp -r, mv & rm -rf",
+      "section": "Navigation & File Operations"
+    },
+    {
+      "id": "chmod-octal-symbolic-permissions",
+      "title": "chmod (Octal & Symbolic Permissions)",
+      "section": "Navigation & File Operations"
+    },
+    {
+      "id": "chown-chgrp-ownership",
+      "title": "chown & chgrp ownership",
+      "section": "Navigation & File Operations"
+    },
+    {
+      "id": "standard-streams-redirection",
+      "title": "Standard Streams & Redirection",
+      "section": "Streams, Redirection & Pipes"
+    },
+    {
+      "id": "i-o-redirection",
+      "title": "I/O Redirection",
+      "section": "Standard Streams & Redirection"
+    },
+    {
+      "id": "file-descriptors-stdin-0-stdout-1-stderr-2",
+      "title": "File Descriptors: stdin (0), stdout (1), stderr (2)",
+      "section": "Standard Streams & Redirection"
+    },
+    {
+      "id": "output-redirection-overwrite-append",
+      "title": "Output Redirection (> overwrite, >> append)",
+      "section": "Standard Streams & Redirection"
+    },
+    {
+      "id": "input-redirection-file",
+      "title": "Input Redirection (< file)",
+      "section": "Standard Streams & Redirection"
+    },
+    {
+      "id": "redirecting-stderr-2-file-2-1",
+      "title": "Redirecting stderr (2> file, 2>&1)",
+      "section": "Standard Streams & Redirection"
+    },
+    {
+      "id": "advanced-redirection",
+      "title": "Advanced Redirection",
+      "section": "Standard Streams & Redirection"
+    },
+    {
+      "id": "discarding-output-to-dev-null",
+      "title": "Discarding Output to /dev/null",
+      "section": "Standard Streams & Redirection"
+    },
+    {
+      "id": "redirecting-stdout-and-stderr-file",
+      "title": "Redirecting stdout and stderr (&> file)",
+      "section": "Standard Streams & Redirection"
+    },
+    {
+      "id": "custom-file-descriptors-exec-3-file",
+      "title": "Custom File Descriptors (exec 3< file)",
+      "section": "Standard Streams & Redirection"
+    },
+    {
+      "id": "subshells-redirection-grouping",
+      "title": "Subshells & Redirection grouping",
+      "section": "Standard Streams & Redirection"
+    },
+    {
+      "id": "pipes-splitting-here-documents",
+      "title": "Pipes, Splitting & Here-Documents",
+      "section": "Streams, Redirection & Pipes"
+    },
+    {
+      "id": "pipes-tee",
+      "title": "Pipes & tee",
+      "section": "Pipes, Splitting & Here-Documents"
+    },
+    {
+      "id": "pipe-operator",
+      "title": "Pipe Operator (|)",
+      "section": "Pipes, Splitting & Here-Documents"
+    },
+    {
+      "id": "pipeline-flow-buffer-mechanics",
+      "title": "Pipeline Flow & Buffer Mechanics",
+      "section": "Pipes, Splitting & Here-Documents"
+    },
+    {
+      "id": "exit-code-in-pipelines-pipestatus",
+      "title": "Exit Code in Pipelines (${PIPESTATUS[@]})",
+      "section": "Pipes, Splitting & Here-Documents"
+    },
+    {
+      "id": "tee-command-duplicate-stream-to-file-stdout",
+      "title": "tee Command (Duplicate stream to file & stdout)",
+      "section": "Pipes, Splitting & Here-Documents"
+    },
+    {
+      "id": "heredocs-process-substitution",
+      "title": "Heredocs & Process Substitution",
+      "section": "Pipes, Splitting & Here-Documents"
+    },
+    {
+      "id": "here-documents-eof-eof",
+      "title": "Here-Documents (<<EOF ... EOF)",
+      "section": "Pipes, Splitting & Here-Documents"
+    },
+    {
+      "id": "here-strings-data",
+      "title": "Here-Strings (<<< \"data\")",
+      "section": "Pipes, Splitting & Here-Documents"
+    },
+    {
+      "id": "process-substitution-cmd-and-cmd",
+      "title": "Process Substitution (<(cmd) and >(cmd))",
+      "section": "Pipes, Splitting & Here-Documents"
+    },
+    {
+      "id": "named-pipes-mkfifo",
+      "title": "Named Pipes (mkfifo)",
+      "section": "Pipes, Splitting & Here-Documents"
+    },
+    {
+      "id": "search-extraction-utilities",
+      "title": "Search & Extraction Utilities",
+      "section": "Text Processing Utilities"
+    },
+    {
+      "id": "grep-pattern-search",
+      "title": "grep & Pattern Search",
+      "section": "Search & Extraction Utilities"
+    },
+    {
+      "id": "grep-egrep-fgrep",
+      "title": "grep, egrep & fgrep",
+      "section": "Search & Extraction Utilities"
+    },
+    {
+      "id": "grep-flags-i-v-r-n-e",
+      "title": "grep Flags: -i, -v, -r, -n, -E",
+      "section": "Search & Extraction Utilities"
+    },
+    {
+      "id": "context-flags-a-b-c",
+      "title": "Context Flags: -A, -B, -C",
+      "section": "Search & Extraction Utilities"
+    },
+    {
+      "id": "regular-expressions-in-grep",
+      "title": "Regular Expressions in grep",
+      "section": "Search & Extraction Utilities"
+    },
+    {
+      "id": "extraction-inspection",
+      "title": "Extraction & Inspection",
+      "section": "Search & Extraction Utilities"
+    },
+    {
+      "id": "cut-d-delimiter-f-fields",
+      "title": "cut (-d delimiter, -f fields)",
+      "section": "Search & Extraction Utilities"
+    },
+    {
+      "id": "tr-translate-delete-characters",
+      "title": "tr (Translate & delete characters)",
+      "section": "Search & Extraction Utilities"
+    },
+    {
+      "id": "head-tail-n-f-for-live-follow",
+      "title": "head & tail (-n, -f for live follow)",
+      "section": "Search & Extraction Utilities"
+    },
+    {
+      "id": "wc-word-line-and-byte-count",
+      "title": "wc (Word, line, and byte count)",
+      "section": "Search & Extraction Utilities"
+    },
+    {
+      "id": "stream-editing-with-sed-awk",
+      "title": "Stream Editing with sed & awk",
+      "section": "Text Processing Utilities"
+    },
+    {
+      "id": "sed-stream-editor",
+      "title": "sed Stream Editor",
+      "section": "Stream Editing with sed & awk"
+    },
+    {
+      "id": "sed-substitution-s-pattern-replacement-g",
+      "title": "sed Substitution (s/pattern/replacement/g)",
+      "section": "Stream Editing with sed & awk"
+    },
+    {
+      "id": "in-place-file-editing-sed-i",
+      "title": "In-place File Editing (sed -i)",
+      "section": "Stream Editing with sed & awk"
+    },
+    {
+      "id": "address-ranges-line-deletion-pattern-d",
+      "title": "Address Ranges & Line Deletion (/pattern/d)",
+      "section": "Stream Editing with sed & awk"
+    },
+    {
+      "id": "hold-space-pattern-space",
+      "title": "Hold Space & Pattern Space",
+      "section": "Stream Editing with sed & awk"
+    },
+    {
+      "id": "awk-pattern-scanning-processing",
+      "title": "awk Pattern Scanning & Processing",
+      "section": "Stream Editing with sed & awk"
+    },
+    {
+      "id": "awk-fundamentals-1-2-0",
+      "title": "awk Fundamentals ($1, $2, $0)",
+      "section": "Stream Editing with sed & awk"
+    },
+    {
+      "id": "built-in-variables-nr-nf-fs-ofs",
+      "title": "Built-in Variables: NR, NF, FS, OFS",
+      "section": "Stream Editing with sed & awk"
+    },
+    {
+      "id": "begin-and-end-action-blocks",
+      "title": "BEGIN and END Action Blocks",
+      "section": "Stream Editing with sed & awk"
+    },
+    {
+      "id": "conditional-formatting-arithmetic-in-awk",
+      "title": "Conditional Formatting & Arithmetic in awk",
+      "section": "Stream Editing with sed & awk"
+    },
+    {
+      "id": "sorting-uniqueness-batching",
+      "title": "Sorting, Uniqueness & Batching",
+      "section": "Text Processing Utilities"
+    },
+    {
+      "id": "sorting-de-duplication",
+      "title": "Sorting & De-duplication",
+      "section": "Sorting, Uniqueness & Batching"
+    },
+    {
+      "id": "sort-n-numeric-r-reverse-k-column",
+      "title": "sort (-n numeric, -r reverse, -k column)",
+      "section": "Sorting, Uniqueness & Batching"
+    },
+    {
+      "id": "uniq-c-count-d-duplicates-only",
+      "title": "uniq (-c count, -d duplicates only)",
+      "section": "Sorting, Uniqueness & Batching"
+    },
+    {
+      "id": "sort-uniq-idiom",
+      "title": "sort | uniq Idiom",
+      "section": "Sorting, Uniqueness & Batching"
+    },
+    {
+      "id": "comm-diff-file-comparison",
+      "title": "comm & diff file comparison",
+      "section": "Sorting, Uniqueness & Batching"
+    },
+    {
+      "id": "xargs-batch-processing",
+      "title": "xargs & Batch Processing",
+      "section": "Sorting, Uniqueness & Batching"
+    },
+    {
+      "id": "xargs-command-construction",
+      "title": "xargs Command Construction",
+      "section": "Sorting, Uniqueness & Batching"
+    },
+    {
+      "id": "xargs-i-placeholder-replacement",
+      "title": "xargs -I {} Placeholder replacement",
+      "section": "Sorting, Uniqueness & Batching"
+    },
+    {
+      "id": "xargs-p-parallel-execution",
+      "title": "xargs -P Parallel execution",
+      "section": "Sorting, Uniqueness & Batching"
+    },
+    {
+      "id": "find-exec-vs-find-print0-xargs-0",
+      "title": "find -exec vs find -print0 | xargs -0",
+      "section": "Sorting, Uniqueness & Batching"
+    },
+    {
+      "id": "script-anatomy-shebang",
+      "title": "Script Anatomy & Shebang",
+      "section": "Bash Scripting Fundamentals"
+    },
+    {
+      "id": "script-initialization",
+      "title": "Script Initialization",
+      "section": "Script Anatomy & Shebang"
+    },
+    {
+      "id": "usr-bin-env-bash-portable-shebang",
+      "title": "#!/usr/bin/env bash (Portable Shebang)",
+      "section": "Script Anatomy & Shebang"
+    },
+    {
+      "id": "chmod-x-script-sh-executable-bit",
+      "title": "chmod +x script.sh (Executable bit)",
+      "section": "Script Anatomy & Shebang"
+    },
+    {
+      "id": "execution-script-sh-vs-source-script-sh",
+      "title": "Execution: ./script.sh vs source script.sh",
+      "section": "Script Anatomy & Shebang"
+    },
+    {
+      "id": "single-line-multi-line-comments",
+      "title": "Single-line & Multi-line Comments",
+      "section": "Script Anatomy & Shebang"
+    },
+    {
+      "id": "variables-expansions",
+      "title": "Variables & Expansions",
+      "section": "Script Anatomy & Shebang"
+    },
+    {
+      "id": "variables-var-value-no-spaces",
+      "title": "Variables: var=\"value\" (No spaces!)",
+      "section": "Script Anatomy & Shebang"
+    },
+    {
+      "id": "quoting-var-double-vs-var-single",
+      "title": "Quoting: \"$var\" (double) vs '$var' (single)",
+      "section": "Script Anatomy & Shebang"
+    },
+    {
+      "id": "command-substitution-cmd",
+      "title": "Command Substitution $(cmd)",
+      "section": "Script Anatomy & Shebang"
+    },
+    {
+      "id": "arithmetic-expansion-2-2",
+      "title": "Arithmetic Expansion $((2 + 2))",
+      "section": "Script Anatomy & Shebang"
+    },
+    {
+      "id": "arguments-exit-codes-testing",
+      "title": "Arguments, Exit Codes & Testing",
+      "section": "Bash Scripting Fundamentals"
+    },
+    {
+      "id": "arguments-status-codes",
+      "title": "Arguments & Status Codes",
+      "section": "Arguments, Exit Codes & Testing"
+    },
+    {
+      "id": "positional-parameters-0-1-2",
+      "title": "Positional Parameters: $0, $1, $2",
+      "section": "Arguments, Exit Codes & Testing"
+    },
+    {
+      "id": "argument-count-pid",
+      "title": "$# (Argument count) & $$ (PID)",
+      "section": "Arguments, Exit Codes & Testing"
+    },
+    {
+      "id": "preserves-spaces-vs",
+      "title": "\"$@\" (Preserves spaces) vs \"$*\"",
+      "section": "Arguments, Exit Codes & Testing"
+    },
+    {
+      "id": "exit-codes-exit-0-vs-exit-1",
+      "title": "Exit Codes: exit 0 vs exit 1, $?",
+      "section": "Arguments, Exit Codes & Testing"
+    },
+    {
+      "id": "conditionals-test-operators",
+      "title": "Conditionals & Test Operators",
+      "section": "Arguments, Exit Codes & Testing"
+    },
+    {
+      "id": "test-command-test-and",
+      "title": "Test Command: test and [ ]",
+      "section": "Arguments, Exit Codes & Testing"
+    },
+    {
+      "id": "modern-bash-test",
+      "title": "Modern Bash Test: [[ ]]",
+      "section": "Arguments, Exit Codes & Testing"
+    },
+    {
+      "id": "string-tests-z-empty-n-non-empty",
+      "title": "String Tests (-z empty, -n non-empty, ==)",
+      "section": "Arguments, Exit Codes & Testing"
+    },
+    {
+      "id": "numeric-eq-ne-lt-gt-file-f-d-s",
+      "title": "Numeric (-eq, -ne, -lt, -gt) & File (-f, -d, -s)",
+      "section": "Arguments, Exit Codes & Testing"
+    },
+    {
+      "id": "conditional-branching",
+      "title": "Conditional Branching",
+      "section": "Control Flow & Iteration"
+    },
+    {
+      "id": "if-else-statements",
+      "title": "if-else Statements",
+      "section": "Conditional Branching"
+    },
+    {
+      "id": "if-then-elif-else-fi",
+      "title": "if ... then ... elif ... else ... fi",
+      "section": "Conditional Branching"
+    },
+    {
+      "id": "logical-and-or-inside",
+      "title": "Logical AND (&&) & OR (||) inside [[ ]]",
+      "section": "Conditional Branching"
+    },
+    {
+      "id": "short-circuit-evaluation-cmd1-cmd2",
+      "title": "Short-circuit Evaluation: cmd1 && cmd2",
+      "section": "Conditional Branching"
+    },
+    {
+      "id": "nested-conditions",
+      "title": "Nested Conditions",
+      "section": "Conditional Branching"
+    },
+    {
+      "id": "case-getopts",
+      "title": "case & getopts",
+      "section": "Conditional Branching"
+    },
+    {
+      "id": "case-in-esac",
+      "title": "case ... in ... esac",
+      "section": "Conditional Branching"
+    },
+    {
+      "id": "pattern-matching-in-case-val1-val2",
+      "title": "Pattern Matching in case (val1 | val2)",
+      "section": "Conditional Branching"
+    },
+    {
+      "id": "wildcard-default-case",
+      "title": "Wildcard Default Case (*))",
+      "section": "Conditional Branching"
+    },
+    {
+      "id": "getopts-for-command-line-flag-parsing",
+      "title": "getopts for Command-Line Flag Parsing",
+      "section": "Conditional Branching"
+    },
+    {
+      "id": "loops-iteration",
+      "title": "Loops & Iteration",
+      "section": "Control Flow & Iteration"
+    },
+    {
+      "id": "for-loops",
+      "title": "for Loops",
+      "section": "Loops & Iteration"
+    },
+    {
+      "id": "for-item-in-list",
+      "title": "for item in \"${list[@]}\"",
+      "section": "Loops & Iteration"
+    },
+    {
+      "id": "for-f-in-txt-glob-loops",
+      "title": "for f in *.txt (Glob loops)",
+      "section": "Loops & Iteration"
+    },
+    {
+      "id": "range-brace-expansion-1-10",
+      "title": "Range Brace Expansion {1..10}",
+      "section": "Loops & Iteration"
+    },
+    {
+      "id": "c-style-for-i-0-i-10-i",
+      "title": "C-Style for ((i=0; i<10; i++))",
+      "section": "Loops & Iteration"
+    },
+    {
+      "id": "while-until-stream-reading",
+      "title": "while, until & Stream Reading",
+      "section": "Loops & Iteration"
+    },
+    {
+      "id": "while-condition-do-done",
+      "title": "while [[ condition ]]; do ... done",
+      "section": "Loops & Iteration"
+    },
+    {
+      "id": "reading-file-line-by-line-while-ifs-read-r",
+      "title": "Reading File Line-by-Line (while IFS= read -r)",
+      "section": "Loops & Iteration"
+    },
+    {
+      "id": "until-loops-loop-until-condition-true",
+      "title": "until Loops (Loop until condition true)",
+      "section": "Loops & Iteration"
+    },
+    {
+      "id": "break-continue-flow-control",
+      "title": "break & continue flow control",
+      "section": "Loops & Iteration"
+    },
+    {
+      "id": "function-definitions-scoping",
+      "title": "Function Definitions & Scoping",
+      "section": "Functions & Script Architecture"
+    },
+    {
+      "id": "function-mechanics",
+      "title": "Function Mechanics",
+      "section": "Function Definitions & Scoping"
+    },
+    {
+      "id": "my-func-definition",
+      "title": "my_func() { ... } Definition",
+      "section": "Function Definitions & Scoping"
+    },
+    {
+      "id": "passing-arguments-to-functions-1-2",
+      "title": "Passing Arguments to Functions ($1, $2)",
+      "section": "Function Definitions & Scoping"
+    },
+    {
+      "id": "function-return-codes-return-0-255",
+      "title": "Function Return Codes (return 0..255)",
+      "section": "Function Definitions & Scoping"
+    },
+    {
+      "id": "returning-strings-via-stdout-echo",
+      "title": "Returning Strings via stdout echo",
+      "section": "Function Definitions & Scoping"
+    },
+    {
+      "id": "local-scope-parameter-expansion",
+      "title": "Local Scope & Parameter Expansion",
+      "section": "Function Definitions & Scoping"
+    },
+    {
+      "id": "local-keyword-prevent-global-contamination",
+      "title": "local keyword (Prevent global contamination)",
+      "section": "Function Definitions & Scoping"
+    },
+    {
+      "id": "readonly-variables-constants",
+      "title": "readonly Variables & Constants",
+      "section": "Function Definitions & Scoping"
+    },
+    {
+      "id": "variable-default-fallback-var-default",
+      "title": "Variable Default Fallback: ${VAR:-default}",
+      "section": "Function Definitions & Scoping"
+    },
+    {
+      "id": "string-manipulation-var-prefix-var-suffix",
+      "title": "String Manipulation: ${var#prefix}, ${var%suffix}",
+      "section": "Function Definitions & Scoping"
+    },
+    {
+      "id": "strict-mode-resilient-error-handling",
+      "title": "Strict Mode & Resilient Error Handling",
+      "section": "Functions & Script Architecture"
+    },
+    {
+      "id": "unofficial-bash-strict-mode",
+      "title": "Unofficial Bash Strict Mode",
+      "section": "Strict Mode & Resilient Error Handling"
+    },
+    {
+      "id": "strict-mode-set-euo-pipefail",
+      "title": "Strict Mode: set -euo pipefail",
+      "section": "Strict Mode & Resilient Error Handling"
+    },
+    {
+      "id": "set-e-exit-immediately-on-error",
+      "title": "set -e (Exit immediately on error)",
+      "section": "Strict Mode & Resilient Error Handling"
+    },
+    {
+      "id": "set-u-treat-unset-variables-as-error",
+      "title": "set -u (Treat unset variables as error)",
+      "section": "Strict Mode & Resilient Error Handling"
+    },
+    {
+      "id": "set-o-pipefail-fail-on-pipe-errors",
+      "title": "set -o pipefail (Fail on pipe errors)",
+      "section": "Strict Mode & Resilient Error Handling"
+    },
+    {
+      "id": "traps-cleanup-debugging",
+      "title": "Traps, Cleanup & Debugging",
+      "section": "Strict Mode & Resilient Error Handling"
+    },
+    {
+      "id": "trap-cleanup-exit-err-int",
+      "title": "trap 'cleanup' EXIT ERR INT",
+      "section": "Strict Mode & Resilient Error Handling"
+    },
+    {
+      "id": "graceful-temp-file-removal-on-exit",
+      "title": "Graceful Temp File Removal on Exit",
+      "section": "Strict Mode & Resilient Error Handling"
+    },
+    {
+      "id": "debugging-with-bash-x-set-x",
+      "title": "Debugging with bash -x / set -x",
+      "section": "Strict Mode & Resilient Error Handling"
+    },
+    {
+      "id": "modular-script-sourcing-source-lib-sh",
+      "title": "Modular Script Sourcing (source ./lib.sh)",
+      "section": "Strict Mode & Resilient Error Handling"
+    },
+    {
+      "id": "environment-variables-process-control",
+      "title": "Environment Variables & Process Control",
+      "section": "Environment, Job Control & Automation"
+    },
+    {
+      "id": "environment-configuration",
+      "title": "Environment Configuration",
+      "section": "Environment Variables & Process Control"
+    },
+    {
+      "id": "export-var-value",
+      "title": "export VAR=\"value\"",
+      "section": "Environment Variables & Process Control"
+    },
+    {
+      "id": "env-printenv-inspecting-variables",
+      "title": "env, printenv & inspecting variables",
+      "section": "Environment Variables & Process Control"
+    },
+    {
+      "id": "manipulating-path-path-home-bin-path",
+      "title": "Manipulating PATH (PATH=\"$HOME/bin:$PATH\")",
+      "section": "Environment Variables & Process Control"
+    },
+    {
+      "id": "subprocess-inheritance-of-environment",
+      "title": "Subprocess Inheritance of Environment",
+      "section": "Environment Variables & Process Control"
+    },
+    {
+      "id": "job-process-management",
+      "title": "Job & Process Management",
+      "section": "Environment Variables & Process Control"
+    },
+    {
+      "id": "background-operator",
+      "title": "Background Operator (&)",
+      "section": "Environment Variables & Process Control"
+    },
+    {
+      "id": "nohup-immunity-to-hangups",
+      "title": "nohup (Immunity to hangups)",
+      "section": "Environment Variables & Process Control"
+    },
+    {
+      "id": "job-inspection-jobs-fg-bg",
+      "title": "Job Inspection: jobs, fg, bg",
+      "section": "Environment Variables & Process Control"
+    },
+    {
+      "id": "disown-detach-job-from-shell-session",
+      "title": "disown (Detach job from shell session)",
+      "section": "Environment Variables & Process Control"
+    },
+    {
+      "id": "signals-scheduled-automation",
+      "title": "Signals & Scheduled Automation",
+      "section": "Environment, Job Control & Automation"
+    },
+    {
+      "id": "signals-process-termination",
+      "title": "Signals & Process Termination",
+      "section": "Signals & Scheduled Automation"
+    },
+    {
+      "id": "posix-signals-sigterm-15-sigkill-9",
+      "title": "POSIX Signals: SIGTERM (15), SIGKILL (9)",
+      "section": "Signals & Scheduled Automation"
+    },
+    {
+      "id": "sighup-1-sigint-2-ctrl-c",
+      "title": "SIGHUP (1), SIGINT (2) - Ctrl+C",
+      "section": "Signals & Scheduled Automation"
+    },
+    {
+      "id": "kill-kill-9-pkill-killall",
+      "title": "kill, kill -9, pkill, killall",
+      "section": "Signals & Scheduled Automation"
+    },
+    {
+      "id": "checking-process-status-ps-aux-top-htop",
+      "title": "Checking Process Status (ps aux, top, htop)",
+      "section": "Signals & Scheduled Automation"
+    },
+    {
+      "id": "scheduled-automation",
+      "title": "Scheduled Automation",
+      "section": "Signals & Scheduled Automation"
+    },
+    {
+      "id": "cron-crontab-e",
+      "title": "cron & crontab -e",
+      "section": "Signals & Scheduled Automation"
+    },
+    {
+      "id": "cron-syntax-schedule",
+      "title": "Cron Syntax (* * * * * schedule)",
+      "section": "Signals & Scheduled Automation"
+    },
+    {
+      "id": "at-command-one-time-scheduled-tasks",
+      "title": "at Command (One-time scheduled tasks)",
+      "section": "Signals & Scheduled Automation"
+    },
+    {
+      "id": "systemd-timers-services-modern-cron",
+      "title": "systemd Timers & Services (Modern cron)",
+      "section": "Signals & Scheduled Automation"
+    }
+  ]
+}

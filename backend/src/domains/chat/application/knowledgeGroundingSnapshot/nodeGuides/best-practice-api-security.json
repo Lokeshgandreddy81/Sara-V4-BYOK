@@ -1,0 +1,742 @@
+{
+  "object-function-access-governance": {
+    "description": "Access governance ensures every API request passes explicit identity, role, and object ownership checks before touching backend data. Combining centralized identity federation with per-endpoint authorization prevents attackers from traversing tenants or invoking privileged operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 API Security Risks (2023)",
+        "url": "https://api-security.owasp.org/editions/2023/en/0x11-t10/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authorization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "access-controls": {
+    "description": "API access controls enforce least privilege by verifying both what actions a caller may invoke and which specific records they own. Enforcing default-deny policies at the service layer stops horizontal and vertical privilege escalation across endpoints.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Authorization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "prevent-bola-idor-with-tenant-ownership-checks": {
+    "description": "Broken Object Level Authorization (BOLA/IDOR) occurs when an API loads a record by a user-supplied ID without confirming the authenticated caller owns or belongs to that tenant. Always scope database queries by the verified subject or tenant ID from the session token.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP API1:2023 Broken Object Level Authorization",
+        "url": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/"
+      }
+    ]
+  },
+  "prevent-bfla-with-method-role-matrix-rbac-abac": {
+    "description": "Broken Function Level Authorization (BFLA) lets regular users invoke administrative endpoints or restricted HTTP verbs like DELETE or PUT by guessing routes. Enforce a centralized role-based (RBAC) or attribute-based (ABAC) matrix on every controller and handler.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP API5:2023 Broken Function Level Authorization",
+        "url": "https://api-security.owasp.org/editions/2023/en/0xa5-broken-function-level-authorization/"
+      }
+    ]
+  },
+  "use-unpredictable-uuidv4-or-nanoids-for-resources": {
+    "description": "Sequential integer primary keys make it trivial for attackers to enumerate records and probe for authorization gaps. Exposing cryptographically random UUIDv4 or NanoID identifiers eliminates enumeration as a defense-in-depth layer alongside strict ownership checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 9562: Universally Unique IDentifiers (UUIDs)",
+        "url": "https://www.rfc-editor.org/info/rfc9562/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP API1:2023 Broken Object Level Authorization",
+        "url": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/"
+      }
+    ]
+  },
+  "identity-federation": {
+    "description": "Identity federation delegates user authentication to a dedicated Identity Provider (IdP) so API services verify signed tokens instead of handling raw credentials. Centralizing identity simplifies SSO, MFA enforcement, and instant revocation across microservices.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "OpenID Connect Core 1.0 Specification",
+        "url": "https://openid.net/specs/openid-connect-core-1_0.html"
+      }
+    ]
+  },
+  "adopt-oauth-2-0-openid-connect-oidc": {
+    "description": "OAuth 2.0 handles delegated authorization with scoped access tokens, while OpenID Connect (OIDC) layers verifiable user identity on top via signed ID tokens. Adopting both standards avoids rolling custom authentication protocols that commonly harbor subtle flaws.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 6749: The OAuth 2.0 Authorization Framework",
+        "url": "https://www.rfc-editor.org/info/rfc6749/"
+      },
+      {
+        "kind": "official",
+        "title": "OpenID Connect Core 1.0 Specification",
+        "url": "https://openid.net/specs/openid-connect-core-1_0.html"
+      }
+    ]
+  },
+  "store-secrets-in-hsm-cloud-secrets-manager": {
+    "description": "Signing keys, database credentials, and third-party API secrets must never live in source control or plaintext configuration files. Store them in a Hardware Security Module (HSM) or managed cloud secrets vault with audited access and automatic rotation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Secrets Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "implement-step-up-auth-for-sensitive-actions": {
+    "description": "Step-up authentication requires a fresh, stronger authentication factor such as WebAuthn or TOTP before executing high-risk API operations like payouts, role changes, or key exports. Verifying recent authentication timestamps (auth_time) protects accounts even if a session token is hijacked.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "OpenID Connect Core 1.0 Specification",
+        "url": "https://openid.net/specs/openid-connect-core-1_0.html"
+      }
+    ]
+  },
+  "jwt-hygiene-token-lifecycle": {
+    "description": "Stateless JSON Web Tokens simplify distributed verification, but weak signing algorithms, missing claim checks, or overly long lifetimes turn leaked tokens into persistent backdoors. Rigorous validation and short lifecycles keep bearer tokens safe at scale.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 8725: JSON Web Token Best Current Practices",
+        "url": "https://www.rfc-editor.org/info/rfc8725/"
+      },
+      {
+        "kind": "official",
+        "title": "RFC 7519: JSON Web Token (JWT)",
+        "url": "https://www.rfc-editor.org/info/rfc7519/"
+      }
+    ]
+  },
+  "token-verification": {
+    "description": "Every resource server must cryptographically verify token signatures against trusted keys before reading any payload claims. Relying on unverified base64 decoding or skipping header checks allows attackers to forge arbitrary identities and privileges.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 8725: JSON Web Token Best Current Practices",
+        "url": "https://www.rfc-editor.org/info/rfc8725/"
+      }
+    ]
+  },
+  "enforce-asymmetric-signing-rs256-eddsa": {
+    "description": "Asymmetric algorithms like RS256, ES256, or EdDSA let the identity provider sign tokens with a private key while downstream APIs verify them using only a public key. This removes the need to share a single symmetric secret across services that could forge tokens if compromised.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 8725: JSON Web Token Best Current Practices",
+        "url": "https://www.rfc-editor.org/info/rfc8725/"
+      }
+    ]
+  },
+  "explicitly-reject-none-algorithm-weak-keys": {
+    "description": "JWT verifiers must pin an explicit allowlist of expected signing algorithms rather than trusting the token header's alg field. Rejecting the unsigned none algorithm and algorithm-confusion attacks prevents attackers from bypassing signature checks entirely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 8725: JSON Web Token Best Current Practices",
+        "url": "https://www.rfc-editor.org/info/rfc8725/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP JSON Web Token Cheat Sheet for Java",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "validate-iss-aud-and-exp-claims-rigorously": {
+    "description": "Beyond signature validation, APIs must assert that the issuer (iss) matches the expected identity provider, the audience (aud) includes the target service, and the expiration (exp) has not passed. Skipping audience checks lets tokens issued for one API be replayed against another.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 7519: JSON Web Token (JWT)",
+        "url": "https://www.rfc-editor.org/info/rfc7519/"
+      }
+    ]
+  },
+  "lifecycle-revocation": {
+    "description": "Because stateless access tokens remain valid until expiration, APIs need clear expiry windows, refresh rotation, and emergency revocation mechanisms. Designing token lifecycles up front ensures compromised sessions or deprovisioned users lose access promptly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Session Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "short-token-expiry-ttls-5-15-minutes": {
+    "description": "Capping access token lifetimes to 5 to 15 minutes shrinks the blast radius if a bearer token is exfiltrated from logs, browser storage, or client memory. Short TTLs force clients to periodically re-check authorization state via the token endpoint.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 6750: OAuth 2.0 Bearer Token Usage",
+        "url": "https://datatracker.ietf.org/doc/html/rfc6750"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Session Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "refresh-token-rotation-with-revocation-blacklist": {
+    "description": "Refresh token rotation issues a brand-new refresh token on every exchange and immediately invalidates the previous one. If a revoked token is ever replayed, the authorization server detects theft and revokes the entire token family.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 6749: The OAuth 2.0 Authorization Framework",
+        "url": "https://www.rfc-editor.org/info/rfc6749/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Session Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "automate-jwks-key-rotation-without-downtime": {
+    "description": "Publishing public verification keys at a JSON Web Key Set (JWKS) endpoint keyed by kid allows services to fetch new signing keys automatically. Overlapping old and new keys during rotation prevents active user tokens from failing mid-flight.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 8725: JSON Web Token Best Current Practices",
+        "url": "https://www.rfc-editor.org/info/rfc8725/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Secrets Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "schema-enforcement-mass-assignment-defense": {
+    "description": "Strict input and output schemas act as a contract boundary that blocks unexpected fields, malformed types, and accidental data exposure. Enforcing allowlists on both request ingestion and response serialization neutralizes property-level authorization bugs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Input Validation Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Mass Assignment Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "input-filtering": {
+    "description": "Input filtering validates every parameter, header, and JSON body against strict structural, type, and range rules at the API edge before business logic runs. Rejecting malformed payloads early prevents downstream parsers and databases from processing untrusted data.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Input Validation Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "strict-dto-whitelisting-reject-unknown-keys": {
+    "description": "Binding incoming JSON directly to internal domain models exposes unintended attributes to external callers. Use dedicated Data Transfer Objects (DTOs) configured to strip or reject unknown properties so only explicitly permitted fields cross the API boundary.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Mass Assignment Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "Zod Schema Validation",
+        "url": "https://zod.dev/"
+      }
+    ]
+  },
+  "prevent-mass-assignment-into-sensitive-db-columns": {
+    "description": "Mass assignment occurs when attackers append fields like isAdmin, role, or accountBalance to a request body and the ORM blindly persists them. Map validated DTO fields explicitly to database updates rather than spreading raw request payloads into persistence models.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Mass Assignment Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "enforce-strict-schema-contracts-zod-json-schema": {
+    "description": "Declarative validators such as Zod or JSON Schema verify field types, string lengths, enums, and nested shapes at runtime while staying synchronized with static types and OpenAPI specs. Failing fast with 400 errors keeps invalid data out of core services.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Zod Defining Schemas",
+        "url": "https://zod.dev/api"
+      },
+      {
+        "kind": "official",
+        "title": "JSON Schema Specification",
+        "url": "https://json-schema.org/specification"
+      }
+    ]
+  },
+  "output-defense": {
+    "description": "Output defense guarantees that API responses return only the fields authorized for the caller's role and never leak internal state, secrets, or stack traces. Treating serialization as a security boundary prevents excessive data exposure.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP REST Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Error Handling Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "sanitize-response-payloads-prevent-data-leakage": {
+    "description": "Serializing raw ORM entities often leaks password hashes, internal flags, or other users' personal data even when the UI hides those fields. Project database records into explicit response DTOs tailored to the caller's authorization scope.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP REST Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "block-sensitive-metadata-stack-traces-in-errors": {
+    "description": "Verbose exception messages, SQL errors, and stack traces hand attackers framework versions, file paths, and schema names during reconnaissance. Return standardized, generic error responses to clients while recording detailed diagnostics only in server-side logs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Error Handling Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "validate-content-type-and-reject-ambiguous-formats": {
+    "description": "Accepting arbitrary or missing Content-Type headers enables parser confusion, CSRF via text/plain, and unexpected XML or form deserialization. Require explicit media types like application/json and respond with HTTP 415 Unsupported Media Type when mismatched.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP REST Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "injection-flaws-server-side-vulnerabilities": {
+    "description": "Injection and server-side flaws arise when untrusted API input is interpreted as executable code, database queries, outbound network requests, or expensive parser instructions. Separating data from control planes eliminates entire classes of critical exploits.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Input Validation Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP API7:2023 Server Side Request Forgery",
+        "url": "https://api-security.owasp.org/editions/2023/en/0xa7-server-side-request-forgery/"
+      }
+    ]
+  },
+  "injection-prevention": {
+    "description": "Preventing injection requires binding untrusted parameters through typed, parameterized APIs rather than concatenating strings into SQL, NoSQL, or operating-system commands. Strict schema validation reinforces safe query builders as a second layer of defense.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP SQL Injection Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "parameterized-queries-for-sql-orm-binds": {
+    "description": "Prepared statements and ORM parameter bindings send SQL structure and user-supplied values separately to the database engine so input can never alter query syntax. Avoid raw string interpolation even for dynamic ORDER BY clauses by mapping them through an explicit allowlist.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP SQL Injection Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "nosql-injection-defense-sanitize-operator-objects": {
+    "description": "Document databases like MongoDB interpret nested JSON objects containing keys such as $ne or $where as query operators, allowing authentication bypasses if raw request bodies reach filters. Enforce scalar types on query parameters and disable server-side JavaScript execution.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP NoSQL Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/NoSQL_Security_Cheat_Sheet.html"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP WSTG: Testing for NoSQL Injection",
+        "url": "https://wstg.owasp.org/v4.1/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05.6-Testing_for_NoSQL_Injection/"
+      }
+    ]
+  },
+  "safe-command-execution-avoid-shell-true-exec": {
+    "description": "Passing API inputs into shell interpreters via shell=True or string-based exec lets metacharacters chain arbitrary OS commands. Prefer native language libraries, or invoke binaries directly with fixed argument arrays and strict input allowlists.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Input Validation Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "network-parser-defense": {
+    "description": "Server-side fetchers, XML parsers, and regular expression engines can be weaponized by crafted payloads to reach internal metadata services, read local files, or exhaust CPU threads. Hardening outbound egress and parser defaults closes these side channels.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP SSRF Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "ssrf-defense-restrict-outbound-urls-loopback-ips": {
+    "description": "Server-Side Request Forgery (SSRF) abuses webhook or URL-fetching endpoints to hit internal services, loopback addresses, or cloud metadata endpoints like 169.254.169.254. Enforce domain allowlists, block private IP ranges after DNS resolution, and disable automatic redirects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP API7:2023 Server Side Request Forgery",
+        "url": "https://api-security.owasp.org/editions/2023/en/0xa7-server-side-request-forgery/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP SSRF Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "xml-external-entity-xxe-prevention-disable-dtds": {
+    "description": "XML parsers configured with external entities enabled can read local server files or perform internal network scans when processing crafted XML payloads. Completely disable Document Type Definitions (DTDs) and external entity resolution in every XML parser.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP ASVS Security Verification Standard",
+        "url": "https://asvs.owasp.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Input Validation Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "protect-regex-against-redos-safe-regex-engines": {
+    "description": "Catastrophic backtracking in complex regular expressions lets a single crafted API string pin a server CPU core indefinitely, causing Regular Expression Denial of Service (ReDoS). Use linear-time regex engines like RE2, bound input lengths, and audit patterns for nested quantifiers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Input Validation Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "traffic-throttling-resource-boundaries": {
+    "description": "Unrestricted resource consumption allows credential stuffing, scraping, and application-layer denial-of-service attacks to exhaust compute, memory, and third-party API quotas. Combining rate limits with strict payload, query, and timeout caps protects availability.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 API Security Risks (2023)",
+        "url": "https://api-security.owasp.org/editions/2023/en/0x11-t10/"
+      }
+    ]
+  },
+  "throttling-policies": {
+    "description": "Throttling policies cap how many requests a caller can make within a sliding or fixed window, smoothing traffic bursts while blocking automated abuse. Tailoring stricter limits for login, password reset, and expensive search routes maximizes protection without hurting normal usage.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP REST Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "implement-token-bucket-leaky-bucket-algorithms": {
+    "description": "Token bucket algorithms allow short legitimate bursts up to a bucket capacity while enforcing a steady refill rate, whereas leaky bucket smooths output to a constant drain rate. Implementing them atomically in Redis or at the API gateway keeps limits consistent across replicas.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP API Security Project",
+        "url": "https://api-security.owasp.org/"
+      }
+    ]
+  },
+  "multi-tier-limiting-by-ip-user-id-api-key": {
+    "description": "Relying solely on IP-based rate limits can accidentally block shared corporate NATs while failing to stop distributed botnets. Layering independent quotas by client IP, authenticated user ID, tenant, and API key catches both single-source floods and credential abuse.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP API Security Project",
+        "url": "https://api-security.owasp.org/"
+      }
+    ]
+  },
+  "return-standard-429-too-many-requests-retry-after": {
+    "description": "When a caller exceeds its quota, respond with HTTP 429 Too Many Requests alongside a Retry-After header specifying when to resume. Standardized throttling responses let well-behaved SDKs back off cleanly instead of hammering the server with immediate retries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP REST Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "resource-caps": {
+    "description": "Resource caps put hard ceilings on payload sizes, pagination page counts, query complexity, and execution duration so no single request can starve shared memory or connection pools. Enforcing these limits at both the proxy and application layers prevents resource exhaustion.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP GraphQL Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "enforce-max-request-payload-limits-e-g-1mb": {
+    "description": "Unbounded JSON or multipart upload bodies let attackers trigger out-of-memory crashes before request validation even finishes. Configure strict maximum body sizes such as 1 MB at the reverse proxy and JSON parser, rejecting oversized requests with HTTP 413.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP REST Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "graphql-query-depth-cost-complexity-limiting": {
+    "description": "Deeply nested or heavily batched GraphQL queries can trigger exponential database joins from a single HTTP POST request. Enforce maximum query depth, per-field complexity cost budgets, pagination caps, and disabled introspection in production.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP GraphQL Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "strict-request-timeout-connection-dropping-policies": {
+    "description": "Slowloris attacks and stalled upstream calls tie up worker threads and file descriptors until legitimate traffic is dropped. Configure aggressive read, write, idle, and upstream execution timeouts at both the load balancer and application server.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP GraphQL Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "network-encryption-gateway-architecture": {
+    "description": "Transport and perimeter security protect API traffic in transit, block malicious payloads before they reach application code, and harden cross-origin browser access. Combining TLS, API gateways, mTLS, and WAFs creates layered defense against network-level threats.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP API8:2023 Security Misconfiguration",
+        "url": "https://api-security.owasp.org/editions/2023/en/0xa8-security-misconfiguration/"
+      }
+    ]
+  },
+  "edge-encryption": {
+    "description": "Edge encryption ensures every client-to-API connection uses modern TLS with strong cipher suites and strict browser policies. Eliminating cleartext HTTP and downgrade paths protects credentials, tokens, and user data from interception or tampering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
+        "url": "https://www.rfc-editor.org/rfc/rfc8446"
+      }
+    ]
+  },
+  "enforce-tls-1-3-disable-deprecated-ciphers": {
+    "description": "TLS 1.3 removes legacy cryptographic primitives, mandates forward secrecy, and speeds up handshakes while eliminating padding-oracle and downgrade flaws present in older protocols. Disable SSLv3, TLS 1.0, TLS 1.1, and weak CBC or RC4 ciphers at every ingress endpoint.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
+        "url": "https://www.rfc-editor.org/rfc/rfc8446"
+      }
+    ]
+  },
+  "http-strict-transport-security-hsts-with-preload": {
+    "description": "Sending the Strict-Transport-Security header with a long max-age, includeSubDomains, and preload instructs browsers to refuse plaintext HTTP connections automatically. HSTS prevents SSL-stripping man-in-the-middle attacks on the first request.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP API8:2023 Security Misconfiguration",
+        "url": "https://api-security.owasp.org/editions/2023/en/0xa8-security-misconfiguration/"
+      }
+    ]
+  },
+  "strict-cors-configuration-never-use-access-control-allow-origin": {
+    "description": "Overly permissive Cross-Origin Resource Sharing policies or blindly reflecting the incoming Origin header with credentials enabled lets malicious websites read authenticated API responses. Maintain a strict allowlist of trusted origins, methods, and headers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Cross-Origin Resource Sharing (CORS)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP API8:2023 Security Misconfiguration",
+        "url": "https://api-security.owasp.org/editions/2023/en/0xa8-security-misconfiguration/"
+      }
+    ]
+  },
+  "perimeter-defense": {
+    "description": "Perimeter defenses terminate external connections at hardened gateways, inspect traffic for attack signatures, and enforce zero-trust authentication between internal services. Centralizing edge controls reduces configuration drift across backend teams.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP API8:2023 Security Misconfiguration",
+        "url": "https://api-security.owasp.org/editions/2023/en/0xa8-security-misconfiguration/"
+      }
+    ]
+  },
+  "deploy-managed-api-gateway-reverse-proxy": {
+    "description": "A managed API gateway or reverse proxy centralizes TLS termination, JWT verification, rate limiting, request size caps, and routing before traffic reaches backend services. Keeping backends on private subnets ensures all external calls pass through uniform policy enforcement.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP API Security Project",
+        "url": "https://api-security.owasp.org/"
+      }
+    ]
+  },
+  "mutual-tls-mtls-for-service-to-service-zero-trust": {
+    "description": "Mutual TLS requires both client and server to present and verify X.509 certificates during the TLS handshake, establishing strong cryptographic identity for service-to-service and B2B calls. Binding tokens to client certificates also prevents stolen bearer tokens from being replayed elsewhere.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OAuth 2.0 Mutual TLS (RFC 8705 Overview)",
+        "url": "https://oauth.net/2/mtls/"
+      }
+    ]
+  },
+  "web-application-firewall-waf-rule-enforcement": {
+    "description": "A Web Application Firewall inspects HTTP headers, paths, and bodies at the network edge to block common injection payloads, bot floods, and scanner traffic. Pairing managed OWASP Core Rule Set signatures with custom API rules buys time during zero-day incidents.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Attack Surface Analysis Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "audit-hygiene-continuous-security-testing": {
+    "description": "API security decays quickly as teams ship new routes, deprecate versions, and add third-party integrations. Structured audit logs, real-time anomaly alerts, and automated CI/CD contract and vulnerability checks catch regressions before attackers exploit them.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Logging Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP DevSecOps Guideline: Static Application Security Testing",
+        "url": "https://owasp.github.io/DevSecOpsGuideline/2-Process/2-3-Build/2-3-1-Static-Analysis/2-3-1-1-Static-Application-Security-Testing/"
+      }
+    ]
+  },
+  "security-telemetry": {
+    "description": "Security telemetry captures authentication failures, authorization denials, validation errors, and configuration changes in structured JSON logs with correlation IDs. Consistent telemetry enables rapid incident triage and forensic reconstruction after an attack.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Logging Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "redact-pii-passwords-tokens-cardholder-data-in-logs": {
+    "description": "Logging raw Authorization headers, passwords, session cookies, or payment card numbers turns log aggregators into high-value breach targets and compliance violations. Apply centralized field redaction middleware and structured allowlist logging across every service.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Logging Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "centralized-siem-log-ingestion-with-immutable-audit-trail": {
+    "description": "Shipping security logs to a centralized SIEM backed by append-only, tamper-evident storage prevents compromised hosts from erasing attacker tracks. Correlating API gateway, identity provider, and database events surfaces multi-step intrusions quickly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Logging Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "real-time-security-alerting-for-unusual-failure-spikes": {
+    "description": "Automated alerts on sudden spikes in 401, 403, 429, or 500 responses detect credential stuffing, BOLA probing, and scraper floods within minutes. Tuning thresholds and routing high-signal alerts to on-call responders prevents alert fatigue.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Logging Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "continuous-compliance": {
+    "description": "Continuous compliance embeds OpenAPI linting, static and dynamic security scanners, and endpoint inventory audits directly into CI/CD pipelines. Automating verification turns security standards into repeatable release gates rather than annual manual checklists.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP ASVS Security Verification Standard",
+        "url": "https://asvs.owasp.org/"
+      }
+    ]
+  },
+  "automate-openapi-specification-linting-with-spectral": {
+    "description": "Stoplight Spectral lints OpenAPI specifications in pull requests to enforce security schemes, response schemas, error models, and OWASP API rules before endpoints ship. Automated spec linting catches missing authentication declarations at design time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Stoplight Spectral on GitHub",
+        "url": "https://github.com/stoplightio/spectral"
+      },
+      {
+        "kind": "official",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/open-api/"
+      }
+    ]
+  },
+  "sast-dast-vulnerability-scanners-in-ci-cd-pipeline": {
+    "description": "Static Application Security Testing (SAST) inspects source code and data flows for injection or auth flaws during pull requests, while Dynamic Application Security Testing (DAST) probes running staging APIs for runtime misconfigurations. Running both in CI/CD catches complementary classes of bugs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP DevSecOps Guideline: Static Application Security Testing",
+        "url": "https://owasp.github.io/DevSecOpsGuideline/2-Process/2-3-Build/2-3-1-Static-Analysis/2-3-1-1-Static-Application-Security-Testing/"
+      }
+    ]
+  },
+  "retire-zombie-shadow-apis-with-continuous-cataloging": {
+    "description": "Deprecated v1 endpoints and undocumented shadow APIs often bypass modern WAF rules, auth upgrades, and security patches. Maintain a live API inventory reconciled against gateway traffic and formally decommission retired versions on a documented sunset schedule.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 API Security Risks (2023)",
+        "url": "https://api-security.owasp.org/editions/2023/en/0x11-t10/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Attack Surface Analysis Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html"
+      }
+    ]
+  }
+}

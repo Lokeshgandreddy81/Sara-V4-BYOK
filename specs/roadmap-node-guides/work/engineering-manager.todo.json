@@ -1,0 +1,666 @@
+{
+  "roadmapId": "engineering-manager",
+  "roadmapTitle": "Engineering Manager",
+  "nodes": [
+    {
+      "id": "role-mindset-shift",
+      "title": "Role & Mindset Shift",
+      "section": "Transitioning from IC to EM"
+    },
+    {
+      "id": "mindset-evolution",
+      "title": "Mindset Evolution",
+      "section": "Role & Mindset Shift"
+    },
+    {
+      "id": "individual-contributor-vs-manager-role",
+      "title": "Individual Contributor vs Manager Role",
+      "section": "Role & Mindset Shift"
+    },
+    {
+      "id": "the-multiplier-effect-scaling-through-others",
+      "title": "The Multiplier Effect (Scaling through others)",
+      "section": "Role & Mindset Shift"
+    },
+    {
+      "id": "letting-go-of-coding-as-primary-output",
+      "title": "Letting go of coding as primary output",
+      "section": "Role & Mindset Shift"
+    },
+    {
+      "id": "maker-s-schedule-vs-manager-s-schedule",
+      "title": "Maker's Schedule vs Manager's Schedule",
+      "section": "Role & Mindset Shift"
+    },
+    {
+      "id": "management-archetypes",
+      "title": "Management Archetypes",
+      "section": "Role & Mindset Shift"
+    },
+    {
+      "id": "tech-lead-manager-tlm",
+      "title": "Tech Lead Manager (TLM)",
+      "section": "Role & Mindset Shift"
+    },
+    {
+      "id": "people-focused-engineering-manager",
+      "title": "People-focused Engineering Manager",
+      "section": "Role & Mindset Shift"
+    },
+    {
+      "id": "process-delivery-focused-em",
+      "title": "Process & Delivery-focused EM",
+      "section": "Role & Mindset Shift"
+    },
+    {
+      "id": "director-vp-track-vision",
+      "title": "Director & VP Track Vision",
+      "section": "Role & Mindset Shift"
+    },
+    {
+      "id": "leadership-principles",
+      "title": "Leadership Principles",
+      "section": "Transitioning from IC to EM"
+    },
+    {
+      "id": "core-leadership-models",
+      "title": "Core Leadership Models",
+      "section": "Leadership Principles"
+    },
+    {
+      "id": "servant-leadership",
+      "title": "Servant Leadership",
+      "section": "Leadership Principles"
+    },
+    {
+      "id": "situational-leadership-theory",
+      "title": "Situational Leadership Theory",
+      "section": "Leadership Principles"
+    },
+    {
+      "id": "radical-candor-care-personally-challenge-directly",
+      "title": "Radical Candor (Care Personally, Challenge Directly)",
+      "section": "Leadership Principles"
+    },
+    {
+      "id": "managing-up-down-across-the-org",
+      "title": "Managing Up, Down & Across the Org",
+      "section": "Leadership Principles"
+    },
+    {
+      "id": "essential-literature",
+      "title": "Essential Literature",
+      "section": "Leadership Principles"
+    },
+    {
+      "id": "high-output-management-andy-grove",
+      "title": "High Output Management (Andy Grove)",
+      "section": "Leadership Principles"
+    },
+    {
+      "id": "an-elegant-puzzle-systems-of-engineering",
+      "title": "An Elegant Puzzle: Systems of Engineering",
+      "section": "Leadership Principles"
+    },
+    {
+      "id": "the-manager-s-path-camille-fournier",
+      "title": "The Manager's Path (Camille Fournier)",
+      "section": "Leadership Principles"
+    },
+    {
+      "id": "team-topologies-accelerate",
+      "title": "Team Topologies & Accelerate",
+      "section": "Leadership Principles"
+    },
+    {
+      "id": "effective-1-on-1s",
+      "title": "Effective 1-on-1s",
+      "section": "People Management & 1:1s"
+    },
+    {
+      "id": "meeting-structure",
+      "title": "Meeting Structure",
+      "section": "Effective 1-on-1s"
+    },
+    {
+      "id": "weekly-vs-bi-weekly-cadence",
+      "title": "Weekly vs Bi-weekly cadence",
+      "section": "Effective 1-on-1s"
+    },
+    {
+      "id": "agenda-co-ownership-report-first-focus",
+      "title": "Agenda co-ownership & Report-first focus",
+      "section": "Effective 1-on-1s"
+    },
+    {
+      "id": "active-listening-open-ended-inquiry",
+      "title": "Active listening & open-ended inquiry",
+      "section": "Effective 1-on-1s"
+    },
+    {
+      "id": "shared-documentation-tracking-commitments",
+      "title": "Shared documentation & tracking commitments",
+      "section": "Effective 1-on-1s"
+    },
+    {
+      "id": "agenda-themes",
+      "title": "Agenda Themes",
+      "section": "Effective 1-on-1s"
+    },
+    {
+      "id": "unblocking-day-to-day-friction",
+      "title": "Unblocking day-to-day friction",
+      "section": "Effective 1-on-1s"
+    },
+    {
+      "id": "wellbeing-energy-burnout-check-ins",
+      "title": "Wellbeing, energy & burnout check-ins",
+      "section": "Effective 1-on-1s"
+    },
+    {
+      "id": "long-term-career-aspirations-growth",
+      "title": "Long-term career aspirations & growth",
+      "section": "Effective 1-on-1s"
+    },
+    {
+      "id": "peer-relationships-team-feedback",
+      "title": "Peer relationships & team feedback",
+      "section": "Effective 1-on-1s"
+    },
+    {
+      "id": "coaching-career-growth",
+      "title": "Coaching & Career Growth",
+      "section": "People Management & 1:1s"
+    },
+    {
+      "id": "growth-frameworks",
+      "title": "Growth Frameworks",
+      "section": "Coaching & Career Growth"
+    },
+    {
+      "id": "coaching-vs-mentoring-vs-directing",
+      "title": "Coaching vs Mentoring vs Directing",
+      "section": "Coaching & Career Growth"
+    },
+    {
+      "id": "individual-development-plans-idps",
+      "title": "Individual Development Plans (IDPs)",
+      "section": "Coaching & Career Growth"
+    },
+    {
+      "id": "engineering-career-ladders-competencies",
+      "title": "Engineering Career Ladders & Competencies",
+      "section": "Coaching & Career Growth"
+    },
+    {
+      "id": "identifying-stretch-projects-sponsorship",
+      "title": "Identifying stretch projects & sponsorship",
+      "section": "Coaching & Career Growth"
+    },
+    {
+      "id": "feedback-loops",
+      "title": "Feedback Loops",
+      "section": "Coaching & Career Growth"
+    },
+    {
+      "id": "sbi-model-situation-behavior-impact",
+      "title": "SBI Model (Situation-Behavior-Impact)",
+      "section": "Coaching & Career Growth"
+    },
+    {
+      "id": "continuous-real-time-feedback-loops",
+      "title": "Continuous real-time feedback loops",
+      "section": "Coaching & Career Growth"
+    },
+    {
+      "id": "receiving-360-upward-feedback-gracefully",
+      "title": "Receiving 360 upward feedback gracefully",
+      "section": "Coaching & Career Growth"
+    },
+    {
+      "id": "managing-defensive-reactions-effectively",
+      "title": "Managing defensive reactions effectively",
+      "section": "Coaching & Career Growth"
+    },
+    {
+      "id": "psychological-safety-trust",
+      "title": "Psychological Safety & Trust",
+      "section": "Team Dynamics & Psychological Safety"
+    },
+    {
+      "id": "trust-building",
+      "title": "Trust Building",
+      "section": "Psychological Safety & Trust"
+    },
+    {
+      "id": "google-s-project-aristotle-high-performing-teams",
+      "title": "Google's Project Aristotle & High-Performing Teams",
+      "section": "Psychological Safety & Trust"
+    },
+    {
+      "id": "blameless-culture-psychological-safety",
+      "title": "Blameless culture & psychological safety",
+      "section": "Psychological Safety & Trust"
+    },
+    {
+      "id": "vulnerability-admitting-mistakes-openly",
+      "title": "Vulnerability & admitting mistakes openly",
+      "section": "Psychological Safety & Trust"
+    },
+    {
+      "id": "constructive-disagreement-healthy-dissent",
+      "title": "Constructive disagreement & healthy dissent",
+      "section": "Psychological Safety & Trust"
+    },
+    {
+      "id": "team-health",
+      "title": "Team Health",
+      "section": "Psychological Safety & Trust"
+    },
+    {
+      "id": "preventing-developer-burnout-compassion-fatigue",
+      "title": "Preventing developer burnout & compassion fatigue",
+      "section": "Psychological Safety & Trust"
+    },
+    {
+      "id": "team-engagement-quarterly-sentiment-surveys",
+      "title": "Team engagement & quarterly sentiment surveys",
+      "section": "Psychological Safety & Trust"
+    },
+    {
+      "id": "sustainable-pacing-work-life-boundaries",
+      "title": "Sustainable pacing & work-life boundaries",
+      "section": "Psychological Safety & Trust"
+    },
+    {
+      "id": "recognition-praise-celebrating-wins",
+      "title": "Recognition, praise & celebrating wins",
+      "section": "Psychological Safety & Trust"
+    },
+    {
+      "id": "conflict-inclusive-culture",
+      "title": "Conflict & Inclusive Culture",
+      "section": "Team Dynamics & Psychological Safety"
+    },
+    {
+      "id": "conflict-resolution",
+      "title": "Conflict Resolution",
+      "section": "Conflict & Inclusive Culture"
+    },
+    {
+      "id": "crucial-conversations-framework",
+      "title": "Crucial Conversations Framework",
+      "section": "Conflict & Inclusive Culture"
+    },
+    {
+      "id": "resolving-peer-interpersonal-conflicts",
+      "title": "Resolving peer interpersonal conflicts",
+      "section": "Conflict & Inclusive Culture"
+    },
+    {
+      "id": "mediation-in-architectural-stalemates",
+      "title": "Mediation in architectural stalemates",
+      "section": "Conflict & Inclusive Culture"
+    },
+    {
+      "id": "addressing-toxic-behavior-decisively",
+      "title": "Addressing toxic behavior decisively",
+      "section": "Conflict & Inclusive Culture"
+    },
+    {
+      "id": "inclusion-remote-work",
+      "title": "Inclusion & Remote Work",
+      "section": "Conflict & Inclusive Culture"
+    },
+    {
+      "id": "diversity-equity-inclusion-dei-advocacy",
+      "title": "Diversity, Equity & Inclusion (DEI) advocacy",
+      "section": "Conflict & Inclusive Culture"
+    },
+    {
+      "id": "unconscious-bias-mitigation",
+      "title": "Unconscious bias mitigation",
+      "section": "Conflict & Inclusive Culture"
+    },
+    {
+      "id": "managing-distributed-remote-teams",
+      "title": "Managing distributed & remote teams",
+      "section": "Conflict & Inclusive Culture"
+    },
+    {
+      "id": "asynchronous-communication-documentation-culture",
+      "title": "Asynchronous communication documentation culture",
+      "section": "Conflict & Inclusive Culture"
+    },
+    {
+      "id": "hiring-onboarding",
+      "title": "Hiring & Onboarding",
+      "section": "Hiring, Onboarding & Performance"
+    },
+    {
+      "id": "interviewing-sourcing",
+      "title": "Interviewing & Sourcing",
+      "section": "Hiring & Onboarding"
+    },
+    {
+      "id": "headcount-planning-capacity-forecasting",
+      "title": "Headcount planning & capacity forecasting",
+      "section": "Hiring & Onboarding"
+    },
+    {
+      "id": "writing-inclusive-clear-job-descriptions",
+      "title": "Writing inclusive & clear job descriptions",
+      "section": "Hiring & Onboarding"
+    },
+    {
+      "id": "standardized-rubric-based-interview-loops",
+      "title": "Standardized rubric-based interview loops",
+      "section": "Hiring & Onboarding"
+    },
+    {
+      "id": "assessing-culture-add-vs-culture-fit",
+      "title": "Assessing culture add vs culture fit",
+      "section": "Hiring & Onboarding"
+    },
+    {
+      "id": "candidate-onboarding-experience",
+      "title": "Candidate & Onboarding Experience",
+      "section": "Hiring & Onboarding"
+    },
+    {
+      "id": "realistic-technical-evaluations-pair-coding",
+      "title": "Realistic technical evaluations (pair coding)",
+      "section": "Hiring & Onboarding"
+    },
+    {
+      "id": "candidate-debriefs-calibration",
+      "title": "Candidate debriefs & calibration",
+      "section": "Hiring & Onboarding"
+    },
+    {
+      "id": "structured-30-60-90-day-onboarding-plans",
+      "title": "Structured 30-60-90 day onboarding plans",
+      "section": "Hiring & Onboarding"
+    },
+    {
+      "id": "assigning-onboarding-buddies-first-week-prs",
+      "title": "Assigning onboarding buddies & first-week PRs",
+      "section": "Hiring & Onboarding"
+    },
+    {
+      "id": "performance-management",
+      "title": "Performance Management",
+      "section": "Hiring, Onboarding & Performance"
+    },
+    {
+      "id": "performance-evaluations",
+      "title": "Performance Evaluations",
+      "section": "Performance Management"
+    },
+    {
+      "id": "setting-clear-smart-goals-team-okrs",
+      "title": "Setting clear SMART goals & team OKRs",
+      "section": "Performance Management"
+    },
+    {
+      "id": "bi-annual-annual-performance-reviews",
+      "title": "Bi-annual & annual performance reviews",
+      "section": "Performance Management"
+    },
+    {
+      "id": "org-wide-calibration-sessions",
+      "title": "Org-wide calibration sessions",
+      "section": "Performance Management"
+    },
+    {
+      "id": "promotion-packages-compensation-management",
+      "title": "Promotion packages & compensation management",
+      "section": "Performance Management"
+    },
+    {
+      "id": "underperformance-handling",
+      "title": "Underperformance Handling",
+      "section": "Performance Management"
+    },
+    {
+      "id": "early-detection-of-performance-dips",
+      "title": "Early detection of performance dips",
+      "section": "Performance Management"
+    },
+    {
+      "id": "structuring-performance-improvement-plans-pips",
+      "title": "Structuring Performance Improvement Plans (PIPs)",
+      "section": "Performance Management"
+    },
+    {
+      "id": "partnering-with-people-hr-legal",
+      "title": "Partnering with People / HR & Legal",
+      "section": "Performance Management"
+    },
+    {
+      "id": "compassionate-offboarding-exit-interviews",
+      "title": "Compassionate offboarding & exit interviews",
+      "section": "Performance Management"
+    },
+    {
+      "id": "delivery-project-execution",
+      "title": "Delivery & Project Execution",
+      "section": "Delivery & Engineering Metrics"
+    },
+    {
+      "id": "agile-methodologies",
+      "title": "Agile Methodologies",
+      "section": "Delivery & Project Execution"
+    },
+    {
+      "id": "scrum-vs-kanban-vs-shape-up",
+      "title": "Scrum vs Kanban vs Shape Up",
+      "section": "Delivery & Project Execution"
+    },
+    {
+      "id": "sprint-planning-backlog-refinement",
+      "title": "Sprint planning & backlog refinement",
+      "section": "Delivery & Project Execution"
+    },
+    {
+      "id": "estimation-story-pointing-trade-offs",
+      "title": "Estimation & story pointing trade-offs",
+      "section": "Delivery & Project Execution"
+    },
+    {
+      "id": "wip-limits-flow-optimization",
+      "title": "WIP limits & flow optimization",
+      "section": "Delivery & Project Execution"
+    },
+    {
+      "id": "execution-hygiene",
+      "title": "Execution Hygiene",
+      "section": "Delivery & Project Execution"
+    },
+    {
+      "id": "dependency-management-across-teams",
+      "title": "Dependency management across teams",
+      "section": "Delivery & Project Execution"
+    },
+    {
+      "id": "risk-mitigation-critical-path-analysis",
+      "title": "Risk mitigation & critical path analysis",
+      "section": "Delivery & Project Execution"
+    },
+    {
+      "id": "continuous-deployment-feature-flagging",
+      "title": "Continuous deployment & feature flagging",
+      "section": "Delivery & Project Execution"
+    },
+    {
+      "id": "transparent-progress-reporting-to-leadership",
+      "title": "Transparent progress reporting to leadership",
+      "section": "Delivery & Project Execution"
+    },
+    {
+      "id": "engineering-metrics-productivity",
+      "title": "Engineering Metrics & Productivity",
+      "section": "Delivery & Engineering Metrics"
+    },
+    {
+      "id": "dora-metrics",
+      "title": "DORA Metrics",
+      "section": "Engineering Metrics & Productivity"
+    },
+    {
+      "id": "deployment-frequency-df",
+      "title": "Deployment Frequency (DF)",
+      "section": "Engineering Metrics & Productivity"
+    },
+    {
+      "id": "lead-time-for-changes-lttc",
+      "title": "Lead Time for Changes (LTTC)",
+      "section": "Engineering Metrics & Productivity"
+    },
+    {
+      "id": "change-failure-rate-cfr",
+      "title": "Change Failure Rate (CFR)",
+      "section": "Engineering Metrics & Productivity"
+    },
+    {
+      "id": "failed-deployment-recovery-time-mttr",
+      "title": "Failed Deployment Recovery Time (MTTR)",
+      "section": "Engineering Metrics & Productivity"
+    },
+    {
+      "id": "space-holistic-devex",
+      "title": "SPACE & Holistic DevEx",
+      "section": "Engineering Metrics & Productivity"
+    },
+    {
+      "id": "the-space-framework-for-productivity",
+      "title": "The SPACE Framework for productivity",
+      "section": "Engineering Metrics & Productivity"
+    },
+    {
+      "id": "cycle-time-pr-review-latency",
+      "title": "Cycle time & PR review latency",
+      "section": "Engineering Metrics & Productivity"
+    },
+    {
+      "id": "avoiding-vanity-metrics-loc-commit-counts",
+      "title": "Avoiding vanity metrics (LOC, commit counts)",
+      "section": "Engineering Metrics & Productivity"
+    },
+    {
+      "id": "developer-experience-devex-build-speeds",
+      "title": "Developer Experience (DevEx) & build speeds",
+      "section": "Engineering Metrics & Productivity"
+    },
+    {
+      "id": "technical-governance",
+      "title": "Technical Governance",
+      "section": "Technical Strategy & Architecture Governance"
+    },
+    {
+      "id": "technical-strategy",
+      "title": "Technical Strategy",
+      "section": "Technical Governance"
+    },
+    {
+      "id": "crafting-1-3-year-technical-vision-roadmap",
+      "title": "Crafting 1-3 year technical vision & roadmap",
+      "section": "Technical Governance"
+    },
+    {
+      "id": "architecture-decision-records-adrs",
+      "title": "Architecture Decision Records (ADRs)",
+      "section": "Technical Governance"
+    },
+    {
+      "id": "tech-debt-prioritization-20-rule",
+      "title": "Tech debt prioritization (20% rule)",
+      "section": "Technical Governance"
+    },
+    {
+      "id": "balancing-feature-delivery-vs-reliability",
+      "title": "Balancing feature delivery vs reliability",
+      "section": "Technical Governance"
+    },
+    {
+      "id": "reliability-architecture",
+      "title": "Reliability & Architecture",
+      "section": "Technical Governance"
+    },
+    {
+      "id": "build-vs-buy-vs-open-source-evaluations",
+      "title": "Build vs Buy vs Open-Source evaluations",
+      "section": "Technical Governance"
+    },
+    {
+      "id": "service-level-objectives-slos-error-budgets",
+      "title": "Service Level Objectives (SLOs) & Error Budgets",
+      "section": "Technical Governance"
+    },
+    {
+      "id": "incident-response-on-call-health",
+      "title": "Incident response & on-call health",
+      "section": "Technical Governance"
+    },
+    {
+      "id": "blameless-postmortems-root-cause-analysis-rca",
+      "title": "Blameless Postmortems & Root Cause Analysis (RCA)",
+      "section": "Technical Governance"
+    },
+    {
+      "id": "strategic-alignment-influence",
+      "title": "Strategic Alignment & Influence",
+      "section": "Cross-Functional Leadership & Executive Alignment"
+    },
+    {
+      "id": "cross-functional-partnership",
+      "title": "Cross-Functional Partnership",
+      "section": "Strategic Alignment & Influence"
+    },
+    {
+      "id": "the-product-triad-em-pm-product-designer",
+      "title": "The Product Triad (EM + PM + Product Designer)",
+      "section": "Strategic Alignment & Influence"
+    },
+    {
+      "id": "translating-technical-debt-into-business-value",
+      "title": "Translating technical debt into business value",
+      "section": "Strategic Alignment & Influence"
+    },
+    {
+      "id": "saying-no-constructively-scope-negotiation",
+      "title": "Saying 'No' constructively & scope negotiation",
+      "section": "Strategic Alignment & Influence"
+    },
+    {
+      "id": "partnering-with-sales-support-security",
+      "title": "Partnering with Sales, Support & Security",
+      "section": "Strategic Alignment & Influence"
+    },
+    {
+      "id": "executive-presence-org-design",
+      "title": "Executive Presence & Org Design",
+      "section": "Strategic Alignment & Influence"
+    },
+    {
+      "id": "managing-up-communicating-with-vps-and-ctos",
+      "title": "Managing Up: Communicating with VPs and CTOs",
+      "section": "Strategic Alignment & Influence"
+    },
+    {
+      "id": "quarterly-budgeting-tooling-cloud-cost-optimization",
+      "title": "Quarterly budgeting, tooling & cloud cost optimization",
+      "section": "Strategic Alignment & Influence"
+    },
+    {
+      "id": "strategic-organizational-restructuring-scaling",
+      "title": "Strategic organizational restructuring & scaling",
+      "section": "Strategic Alignment & Influence"
+    },
+    {
+      "id": "high-impact-executive-presentations",
+      "title": "High-impact executive presentations",
+      "section": "Strategic Alignment & Influence"
+    }
+  ]
+}

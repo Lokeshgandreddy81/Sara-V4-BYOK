@@ -1,0 +1,51 @@
+{
+  "roadmapId": "server-side-game-developer",
+  "roadmapTitle": "Server-Side Game Dev",
+  "nodes": [
+    {
+      "id": "rust-modern-high-concurrency",
+      "title": "Rust (Modern High-Concurrency)",
+      "section": "Pick Server Languages"
+    },
+    {
+      "id": "node-js-typescript-casual-turn-based",
+      "title": "Node.js / TypeScript (Casual / Turn-Based)",
+      "section": "Pick Server Languages"
+    },
+    {
+      "id": "java-kotlin-legacy-mmo-infrastructure",
+      "title": "Java / Kotlin (Legacy MMO Infrastructure)",
+      "section": "Pick Server Languages"
+    },
+    {
+      "id": "websockets-browser-html5-multiplayer",
+      "title": "WebSockets (Browser HTML5 Multiplayer)",
+      "section": "Core Transport Protocols"
+    },
+    {
+      "id": "bit-packing-quantization-float-to-int",
+      "title": "Bit-packing & Quantization (Float to Int)",
+      "section": "Reliable UDP (RUDP) & Serialization"
+    },
+    {
+      "id": "player-sharding-seamless-zoning",
+      "title": "Player Sharding & Seamless Zoning",
+      "section": "Spatial Partitioning & Interest Management"
+    },
+    {
+      "id": "ping-regional-latency-clustering",
+      "title": "Ping & Regional Latency Clustering",
+      "section": "Matchmaking Systems & Algorithms"
+    },
+    {
+      "id": "session-token-validation-jwt",
+      "title": "Session Token Validation & JWT",
+      "section": "In-Memory State & Fast Caching"
+    },
+    {
+      "id": "valve-anti-ddos-sdr-steam-datagram-relay",
+      "title": "Valve Anti-DDoS (SDR - Steam Datagram Relay)",
+      "section": "Network Security & DDoS Defense"
+    }
+  ]
+}

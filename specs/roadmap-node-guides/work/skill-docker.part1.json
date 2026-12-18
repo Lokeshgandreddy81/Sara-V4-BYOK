@@ -1,0 +1,917 @@
+{
+  "virtualization-vs-containers": {
+    "description": "Virtual machines emulate hardware to boot a full guest OS per workload, whereas containers isolate processes directly on the host Linux kernel using namespaces and cgroups. That split explains why containers start in milliseconds with tiny memory footprints while VMs provide stronger kernel-level tenant isolation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: What is a container?",
+        "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: Containerization (computing)",
+        "url": "https://en.wikipedia.org/wiki/Containerization_(computing)"
+      }
+    ]
+  },
+  "virtual-machines-vs-containers": {
+    "description": "A virtual machine bundles a full guest kernel, init daemon, and virtualized NICs and disks, consuming gigabytes of storage before your app runs. A container packages only the application binary and its user-space libraries, sharing the host kernel so dozens of services can run densely on one server.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: What is a container?",
+        "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Hat: What is a Linux container?",
+        "url": "https://www.redhat.com/en/topics/containers/whats-a-linux-container"
+      }
+    ]
+  },
+  "type-1-and-type-2-hypervisors": {
+    "description": "Type-1 bare-metal hypervisors like KVM and ESXi run directly on physical hardware to schedule guest VMs with near-native performance, while Type-2 hypervisors run atop a host OS. Docker Desktop on macOS and Windows relies on a lightweight Linux VM via native virtualization so Linux containers can run outside Linux.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: Containerization (computing)",
+        "url": "https://en.wikipedia.org/wiki/Containerization_(computing)"
+      }
+    ]
+  },
+  "guest-os-overhead-boot-latency": {
+    "description": "Booting a virtual machine requires firmware setup, loading a separate kernel, mounting root filesystems, and starting system daemons, which typically takes tens of seconds. Skipping the guest OS lets containers launch an application process in fractions of a second, making rapid autoscaling and ephemeral CI jobs practical.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: What is a container?",
+        "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"
+      }
+    ]
+  },
+  "shared-host-kernel-architecture": {
+    "description": "Every Linux container on a host issues system calls directly to the same host Linux kernel rather than a separate guest kernel. This removes hardware emulation overhead, but a kernel panic or kernel privilege-escalation flaw affects all containers on that node, and Linux images require a Linux VM on macOS or Windows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Engine Overview",
+        "url": "https://docs.docker.com/engine/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Hat: What is a Linux container?",
+        "url": "https://www.redhat.com/en/topics/containers/whats-a-linux-container"
+      }
+    ]
+  },
+  "process-level-isolation": {
+    "description": "Containers are standard host processes confined by Linux kernel boundaries so each process sees its own root filesystem, PID tree, network interfaces, and resource caps. From the host you can inspect a containerized process directly with host tools because no separate operating system hides it.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Linux man-pages: namespaces(7)",
+        "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html"
+      },
+      {
+        "kind": "official",
+        "title": "Docker Engine Security",
+        "url": "https://docs.docker.com/engine/security/"
+      }
+    ]
+  },
+  "open-container-initiative-oci": {
+    "description": "The Open Container Initiative is a Linux Foundation project that standardizes container image formats, runtime execution, and registry distribution protocols. Because Docker, Podman, containerd, and CRI-O implement OCI specs, an image built locally with Docker runs seamlessly on Kubernetes and other engines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Open Container Initiative",
+        "url": "https://opencontainers.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "OCI Organizations on GitHub",
+        "url": "https://github.com/opencontainers"
+      }
+    ]
+  },
+  "oci-image-specification": {
+    "description": "The OCI Image Specification defines an image as a manifest, an optional multi-architecture index, a JSON config specifying entrypoints and environment variables, and content-addressed tar layers keyed by SHA-256 digests. Content addressing ensures layer integrity and deduplication across hosts and registries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OCI Image Format Specification",
+        "url": "https://github.com/opencontainers/image-spec"
+      },
+      {
+        "kind": "official",
+        "title": "Docker: What is an image?",
+        "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/"
+      }
+    ]
+  },
+  "oci-runtime-specification-runc": {
+    "description": "The OCI Runtime Specification defines the filesystem bundle layout, config.json schema, and create/start/state/kill/delete lifecycle operations for containers. runc is the reference Go CLI implementation originally extracted from Docker that configures Linux namespaces and cgroups and spawns the container process.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OCI Runtime Specification",
+        "url": "https://specs.opencontainers.org/runtime-spec/"
+      },
+      {
+        "kind": "docs",
+        "title": "runc on GitHub",
+        "url": "https://github.com/opencontainers/runc"
+      }
+    ]
+  },
+  "oci-distribution-specification": {
+    "description": "The OCI Distribution Specification standardizes the HTTP API for pushing, pulling, discovering, and deleting container images and arbitrary OCI artifacts like SBOMs or Helm charts in registries. Building on Docker Registry HTTP API V2, it lets Docker CLI interoperate with Docker Hub, GHCR, ECR, and ACR.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OCI Distribution Specification",
+        "url": "https://github.com/opencontainers/distribution-spec"
+      }
+    ]
+  },
+  "containerd-cri-o-runtimes": {
+    "description": "containerd and CRI-O are high-level container runtimes that manage image pulls, snapshot storage, and container supervision while delegating low-level isolation to an OCI runtime such as runc. Docker Engine delegates execution to containerd, whereas Kubernetes clusters talk directly to containerd or CRI-O over CRI.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "containerd Official Site",
+        "url": "https://containerd.io/"
+      },
+      {
+        "kind": "docs",
+        "title": "Kubernetes: Container Runtimes",
+        "url": "https://kubernetes.io/docs/setup/production-environment/container-runtimes/"
+      }
+    ]
+  },
+  "linux-kernel-primitives": {
+    "description": "Linux containers are not a single kernel entity; they combine namespaces to restrict visibility, cgroups to enforce CPU, memory, and I/O limits, and security mechanisms like capabilities and seccomp. Knowing these primitives makes diagnosing OOM kills, bind-mount permissions, and network routing far easier.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Linux man-pages: namespaces(7)",
+        "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Linux Kernel: Control Group v2",
+        "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+      }
+    ]
+  },
+  "kernel-namespaces": {
+    "description": "Linux namespaces partition global kernel resources—processes, network stacks, mount tables, IPC queues, hostnames, and user IDs—so processes inside a container only perceive their own isolated slice. Containers are spawned with clone() or unshare(), and docker exec joins an existing container's namespaces via setns().",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Linux man-pages: namespaces(7)",
+        "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html"
+      }
+    ]
+  },
+  "pid-namespaces-process-isolation": {
+    "description": "A PID namespace gives a container an isolated process ID tree starting at PID 1, hiding host and sibling container processes. Because PID 1 in Linux must forward signals and reap zombie children, running an app directly as PID 1 without --init or a signal-aware entrypoint can cause slow shutdowns or zombie accumulation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Linux man-pages: namespaces(7)",
+        "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html"
+      }
+    ]
+  },
+  "net-namespaces-virtual-interfaces-routing": {
+    "description": "Each network namespace maintains a private loopback interface, virtual Ethernet (veth) pair, IP address, routing table, and firewall rules. Docker attaches one end of the veth pair inside the container's netns and the other end to a host bridge, keeping container ports private until published with -p.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Linux man-pages: network_namespaces(7)",
+        "url": "https://man7.org/linux/man-pages/man7/network_namespaces.7.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Linux man-pages: ip-netns(8)",
+        "url": "https://man7.org/linux/man-pages/man8/ip-netns.8.html"
+      }
+    ]
+  },
+  "mnt-namespaces-filesystem-mount-points": {
+    "description": "A mount namespace isolates the filesystem mount tree visible to a container so it can pivot_root onto its merged overlay image root without altering the host's mounts. Volumes and bind mounts are attached inside this namespace, and mount propagation flags control whether nested mounts are visible across boundaries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Linux man-pages: namespaces(7)",
+        "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html"
+      }
+    ]
+  },
+  "ipc-namespaces-inter-process-memory": {
+    "description": "An IPC namespace isolates System V IPC objects, POSIX message queues, and /dev/shm shared memory so sibling containers cannot inspect or corrupt each other's memory segments. Workloads like PostgreSQL, Chrome, or PyTorch DataLoaders often need --shm-size raised above Docker's default 64 MB /dev/shm cap.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Linux man-pages: namespaces(7)",
+        "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html"
+      }
+    ]
+  },
+  "uts-namespaces-hostnames-nis-domain": {
+    "description": "The UTS (UNIX Timesharing System) namespace isolates the hostname and NIS domain name returned by gethostname() and uname(). Docker uses it to assign each container its own container ID or custom --hostname flag without modifying the host operating system's hostname.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Linux man-pages: namespaces(7)",
+        "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html"
+      }
+    ]
+  },
+  "user-namespaces-root-remap-uid-isolation": {
+    "description": "User namespaces map UID 0 (root) inside a container to an unprivileged subordinate UID range on the host via /etc/subuid and /etc/subgid, shrinking the blast radius of a breakout. Docker exposes this through daemon-wide userns-remap, though remapped UIDs require aligning file ownership on host bind mounts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Isolate containers with a user namespace",
+        "url": "https://docs.docker.com/engine/security/userns-remap/"
+      }
+    ]
+  },
+  "control-groups-cgroups": {
+    "description": "Control groups (cgroups) account for and limit CPU, memory, block I/O, and process counts across hierarchical process trees. Without explicit cgroup constraints, a single leaking or CPU-bound container can starve every other service sharing the Docker host.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Linux Kernel: Control Group v2",
+        "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+      },
+      {
+        "kind": "official",
+        "title": "Docker: Resource constraints",
+        "url": "https://docs.docker.com/engine/containers/resource_constraints/"
+      }
+    ]
+  },
+  "cgroups-v1-vs-cgroups-v2-unified-hierarchy": {
+    "description": "Cgroups v1 split controllers into separate mount hierarchies, complicating coordinated accounting for memory and writeback I/O. Cgroups v2 uses one unified hierarchy with cleaner rootless delegation and Pressure Stall Information metrics, and is now the default on modern Linux distributions and Docker Engine.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Linux Kernel: Control Group v2",
+        "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Linux Kernel v6.1: Control Group v2",
+        "url": "https://www.kernel.org/doc/html/v6.1/admin-guide/cgroup-v2.html"
+      }
+    ]
+  },
+  "memory-limits-and-oom-killer-triggers": {
+    "description": "A container's cgroup memory ceiling caps resident RAM plus filesystem page cache; exceeding it with no remaining swap triggers the kernel OOM killer, terminating a process with exit code 137. Inspecting State.OOMKilled via docker inspect separates cgroup memory exhaustion from an external SIGKILL.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Resource constraints",
+        "url": "https://docs.docker.com/engine/containers/resource_constraints/"
+      },
+      {
+        "kind": "docs",
+        "title": "Linux Kernel: Control Group v2",
+        "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+      }
+    ]
+  },
+  "cpu-shares-quotas-cfs-periods": {
+    "description": "Linux enforces hard CPU caps with the CFS bandwidth controller: --cpu-quota limits microseconds of CPU time per --cpu-period (default 100 ms), conveniently set via --cpus. In contrast, --cpu-shares is a relative weight that only arbitrates contention when host CPUs are saturated.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Resource constraints",
+        "url": "https://docs.docker.com/engine/containers/resource_constraints/"
+      }
+    ]
+  },
+  "block-i-o-and-pids-limit-controls": {
+    "description": "The cgroup io controller throttles per-device read/write bytes and IOPS (--device-read-bps, --device-write-iops) so heavy disk jobs cannot saturate shared storage. The pids controller caps total tasks and threads inside a container to prevent fork bombs from exhausting the host PID table.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Linux Kernel: Control Group v2",
+        "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+      },
+      {
+        "kind": "official",
+        "title": "docker container run reference",
+        "url": "https://docs.docker.com/reference/cli/docker/container/run/"
+      }
+    ]
+  },
+  "container-architecture-lifecycle": {
+    "description": "Docker uses a layered client-server stack where the CLI sends REST calls to dockerd, which delegates image and task execution to containerd, containerd-shim, and runc. Understanding this hand-off explains how containers move through created, running, paused, exited, and removed states.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Engine Overview",
+        "url": "https://docs.docker.com/engine/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: Docker (software)",
+        "url": "https://en.wikipedia.org/wiki/Docker_(software)"
+      }
+    ]
+  },
+  "docker-engine-stack": {
+    "description": "The Docker Engine stack separates user-facing APIs from low-level execution: the docker CLI talks to dockerd, dockerd calls containerd over gRPC, and containerd spawns a per-container shim that invokes runc. This modular separation allows upgrading the daemon without terminating live containers when live-restore is enabled.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Engine Overview",
+        "url": "https://docs.docker.com/engine/"
+      },
+      {
+        "kind": "official",
+        "title": "containerd Getting Started",
+        "url": "https://containerd.io/docs/2.4/getting-started/"
+      }
+    ]
+  },
+  "docker-engine-dockerd-daemon": {
+    "description": "dockerd is the long-running background daemon listening on /var/run/docker.sock (or a TLS TCP socket) that exposes the Docker Engine API and coordinates images, networks, volumes, and BuildKit builds. Global defaults such as logging drivers, storage drivers, and registry mirrors live in /etc/docker/daemon.json.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Engine Overview",
+        "url": "https://docs.docker.com/engine/"
+      }
+    ]
+  },
+  "containerd-core-runtime": {
+    "description": "containerd is a CNCF graduated daemon that pulls OCI images, manages overlay snapshots, prepares OCI specs, and supervises container tasks over gRPC. Docker Engine acts as a client of containerd, and fresh Docker Engine installations also use the containerd image store natively.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "containerd Getting Started",
+        "url": "https://containerd.io/docs/2.4/getting-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "containerd Getting Started on GitHub",
+        "url": "https://github.com/containerd/containerd/blob/main/docs/getting-started.md"
+      }
+    ]
+  },
+  "containerd-shim-process-hand-off": {
+    "description": "For every running container, containerd spawns a lightweight containerd-shim-runc-v2 process that invokes runc to start the workload and then stays behind as its parent once runc exits. Holding stdin/stdout pipes and exit-code reporting in the shim lets containers survive containerd or dockerd restarts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "containerd CRI Config Guide",
+        "url": "https://github.com/containerd/containerd/blob/main/docs/cri/config.md"
+      },
+      {
+        "kind": "official",
+        "title": "containerd Getting Started",
+        "url": "https://containerd.io/docs/2.4/getting-started/"
+      }
+    ]
+  },
+  "runc-low-level-oci-runner": {
+    "description": "runc is a short-lived OCI CLI binary that reads a bundle's config.json, configures Linux namespaces, cgroups, capabilities, and seccomp filters, and execs the container's PID 1 process before exiting. Because runc does not stay resident, it adds zero ongoing memory overhead once startup completes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "runc on GitHub",
+        "url": "https://github.com/opencontainers/runc"
+      },
+      {
+        "kind": "official",
+        "title": "OCI Runtime Specification",
+        "url": "https://specs.opencontainers.org/runtime-spec/"
+      }
+    ]
+  },
+  "container-states-lifecycle": {
+    "description": "A container moves through distinct states tracked by Docker Engine: created, running, paused, restarting, exited, dead, and removed. Distinguishing exited from removed is vital because stopped containers keep their writable overlay layer and logs on disk until explicitly deleted or pruned.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Running containers",
+        "url": "https://docs.docker.com/engine/containers/run/"
+      }
+    ]
+  },
+  "created-state": {
+    "description": "Running docker create puts a container in the created state, allocating its writable filesystem layer, metadata, and network configuration without launching its process. This lets scripts attach additional networks or copy configuration files into the container before calling docker start.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Running containers",
+        "url": "https://docs.docker.com/engine/containers/run/"
+      }
+    ]
+  },
+  "running-state": {
+    "description": "In the running state, the container's entrypoint process (PID 1 inside its PID namespace) is actively executing. A container remains running only while PID 1 stays alive in the foreground; launching a server that daemonizes into the background causes the container to exit immediately.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Running containers",
+        "url": "https://docs.docker.com/engine/containers/run/"
+      }
+    ]
+  },
+  "paused-unpaused-state": {
+    "description": "docker pause suspends all processes in a container using the Linux cgroup freezer controller without terminating them or freeing allocated RAM. docker unpause resumes execution from the paused instruction, though extended pauses can time out open TCP sockets or distributed cluster heartbeats.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker CLI: docker container",
+        "url": "https://docs.docker.com/reference/cli/docker/container/"
+      }
+    ]
+  },
+  "stopped-exited-state": {
+    "description": "When PID 1 completes or terminates via signal, the container enters the exited state and records its exit status (0 for clean exit, 137 for SIGKILL/OOM, 143 for SIGTERM). Its writable layer and logs stay intact so you can inspect logs, diff filesystem changes, or restart it with docker start.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker CLI: docker container",
+        "url": "https://docs.docker.com/reference/cli/docker/container/"
+      }
+    ]
+  },
+  "dead-removed-state": {
+    "description": "A container enters the dead state if removal fails partway—typically due to a busy host mount or storage driver error—and requires clearing the underlying lock before retrying docker rm. Once removed, its writable layer and metadata vanish while named volumes persist independently.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker CLI: docker container",
+        "url": "https://docs.docker.com/reference/cli/docker/container/"
+      }
+    ]
+  },
+  "container-execution-control": {
+    "description": "Daily Docker workflows rely on CLI commands to create, run, stop, restart, remove, and troubleshoot containers. Pairing launch flags like -d, -it, and --rm with inspection tools such as docker logs, exec, and stats gives complete visibility into local and remote workloads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker CLI: docker container",
+        "url": "https://docs.docker.com/reference/cli/docker/container/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker: Running containers",
+        "url": "https://docs.docker.com/engine/containers/run/"
+      }
+    ]
+  },
+  "core-container-commands": {
+    "description": "The primary lifecycle commands—run, create, start, stop, kill, restart, and rm—control every container state transition. Knowing how each handles signals, exit codes, and anonymous volumes avoids orphaned containers and abrupt database shutdowns.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker CLI: docker container",
+        "url": "https://docs.docker.com/reference/cli/docker/container/"
+      }
+    ]
+  },
+  "docker-run-interactive-it-detached-d": {
+    "description": "docker run creates and starts a container in a single command. Use -d to run background services detached from your terminal, or combine -i (keep stdin open) and -t (allocate a pseudo-TTY) as -it to work interactively inside a shell or REPL.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "docker container run reference",
+        "url": "https://docs.docker.com/reference/cli/docker/container/run/"
+      }
+    ]
+  },
+  "docker-create-docker-start": {
+    "description": "docker create initializes a container's writable layer and configuration without running its entrypoint, printing a container ID that docker start later boots. Separating the two steps lets automation connect extra networks or copy secrets with docker cp before the process starts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Running containers",
+        "url": "https://docs.docker.com/engine/containers/run/"
+      }
+    ]
+  },
+  "docker-stop-vs-docker-kill-sigterm-vs-sigkill": {
+    "description": "docker stop sends SIGTERM (or the image's STOPSIGNAL) to PID 1 so the process can flush writes and close connections gracefully, falling back to SIGKILL after 10 seconds. docker kill immediately delivers SIGKILL by default, terminating the process abruptly unless you pass a custom signal with --signal.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker CLI: docker container",
+        "url": "https://docs.docker.com/reference/cli/docker/container/"
+      }
+    ]
+  },
+  "docker-restart-restart-policies": {
+    "description": "docker restart stops and restarts a container manually, whereas --restart policies automate recovery after crashes or daemon reboots. Choose on-failure[:max-retries] for workers that exit 0 on completion, or unless-stopped for long-lived services that should boot with the host unless manually stopped.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "docker container run reference",
+        "url": "https://docs.docker.com/reference/cli/docker/container/run/"
+      }
+    ]
+  },
+  "docker-rm-rm-flag-for-ephemeral-containers": {
+    "description": "docker rm deletes stopped containers (adding -f kills a running one first, and -v deletes its anonymous volumes). Passing --rm to docker run removes the container and anonymous volumes automatically upon exit, ideal for one-off CLI tools and test runners, though incompatible with --restart.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "docker container run reference",
+        "url": "https://docs.docker.com/reference/cli/docker/container/run/"
+      }
+    ]
+  },
+  "inspection-debugging": {
+    "description": "Troubleshooting containers starts with reading stdout/stderr logs, inspecting JSON state and exit codes, checking live CPU and memory usage, and launching an interactive shell only when necessary. Relying on logs and inspect first is crucial because hardened distroless images ship without a shell.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "docker container logs reference",
+        "url": "https://docs.docker.com/reference/cli/docker/container/logs/"
+      },
+      {
+        "kind": "official",
+        "title": "docker container exec reference",
+        "url": "https://docs.docker.com/reference/cli/docker/container/exec/"
+      }
+    ]
+  },
+  "docker-exec-it-for-interactive-shells": {
+    "description": "docker exec launches a new process inside a running container's namespaces—typically docker exec -it <name> sh or bash—to inspect files, test network endpoints, or run database migrations. Unlike docker attach, exiting an exec shell leaves the container's main PID 1 process running.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "docker container exec reference",
+        "url": "https://docs.docker.com/reference/cli/docker/container/exec/"
+      }
+    ]
+  },
+  "docker-logs-f-follow-tail-timestamps": {
+    "description": "docker logs prints stdout and stderr captured by the container's logging driver. Combine -f to stream live output, --tail 100 to avoid flooding your terminal with history, --since 10m to filter recent events, and -t to prepend RFC3339 timestamps to each line.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "docker container logs reference",
+        "url": "https://docs.docker.com/reference/cli/docker/container/logs/"
+      }
+    ]
+  },
+  "docker-ps-a-all-q-quiet-filter": {
+    "description": "docker ps lists running containers; adding -a reveals exited and created containers, and -q outputs bare container IDs for shell pipelines like docker rm $(docker ps -aq -f status=exited). Use --filter to match by status, label, ancestor image, or name cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Running containers",
+        "url": "https://docs.docker.com/engine/containers/run/"
+      }
+    ]
+  },
+  "docker-top-docker-stats-live-metrics": {
+    "description": "docker top lists the processes running inside a container from the host's perspective even when ps is absent from the image. docker stats streams real-time CPU percentage, memory usage versus cgroup limit, network I/O, block I/O, and PID count, with --no-stream for a single snapshot.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker CLI: docker container",
+        "url": "https://docs.docker.com/reference/cli/docker/container/"
+      }
+    ]
+  },
+  "docker-inspect-extract-json-metadata": {
+    "description": "docker inspect returns complete JSON metadata for containers, images, networks, and volumes—including IP addresses, mounts, env vars, healthcheck history, and OOMKilled status. Pass a Go template via --format '{{.State.ExitCode}}' to extract exact values in scripts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Running containers",
+        "url": "https://docs.docker.com/engine/containers/run/"
+      }
+    ]
+  },
+  "image-operations-housekeeping": {
+    "description": "Working with container images spans pulling and pushing layers across registries, tagging versions, inspecting layer history, and reclaiming disk space from stale artifacts. Without periodic cleanup, old tags, dangling layers, and BuildKit caches can silently fill developer laptops and CI runners.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: What is an image?",
+        "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/"
+      },
+      {
+        "kind": "official",
+        "title": "docker system prune reference",
+        "url": "https://docs.docker.com/reference/cli/docker/system/prune/"
+      }
+    ]
+  },
+  "image-management": {
+    "description": "Container images are immutable templates addressed by repository, tag, and SHA-256 digest. Image management commands fetch artifacts from registries, list local storage footprints, apply semantic version tags, inspect layer commands, and delete unreferenced images.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: What is an image?",
+        "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/"
+      }
+    ]
+  },
+  "docker-pull-docker-push-registry-interactions": {
+    "description": "docker pull fetches missing image layers from a registry (defaulting to Docker Hub when no host is prefixed), and docker push uploads local layers after docker login. Both skip layers whose SHA-256 digests already exist remotely, keeping incremental updates fast.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Working with the Container Registry",
+        "url": "https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry"
+      }
+    ]
+  },
+  "docker-images-docker-image-ls": {
+    "description": "docker image ls (aliased as docker images) displays locally cached images with repository, tag, ID, creation time, and virtual size. Add --digests to view immutable SHA-256 hashes and -f dangling=true to locate untagged layers orphaned by rebuilds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: What is an image?",
+        "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/"
+      }
+    ]
+  },
+  "docker-tag-semantic-versioning-registries": {
+    "description": "docker tag assigns a new repository and tag reference (such as ghcr.io/org/app:2.1.0 or a Git commit SHA) to an existing local image ID without duplicating layers. Avoid relying on mutable latest tags in production; pin semantic versions or @sha256 digests so rollbacks are reproducible.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Actions: Publishing Docker images",
+        "url": "https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images"
+      }
+    ]
+  },
+  "docker-rmi-docker-image-rm": {
+    "description": "docker image rm (or docker rmi) removes a tag reference and deletes underlying filesystem layers only when no other tag or container references them. If a stopped container still points to an image, remove that container first rather than forcing removal with -f.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: What is an image?",
+        "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/"
+      }
+    ]
+  },
+  "docker-history-layer-exploration": {
+    "description": "docker image history lists every build instruction, creation time, and byte size that formed an image, making it easy to spot bloated layers from uncleaned apt caches or stray build outputs. Pass --no-trunc to inspect full RUN commands instead of truncated previews.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Understanding image layers",
+        "url": "https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/"
+      }
+    ]
+  },
+  "disk-cleanup-maintenance": {
+    "description": "Docker stores images, stopped containers, volumes, and BuildKit caches under /var/lib/docker (or a virtual disk on Docker Desktop) and does not auto-purge them. Auditing usage with docker system df and scheduling targeted prune commands prevents unexpected disk-full outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "docker system prune reference",
+        "url": "https://docs.docker.com/reference/cli/docker/system/prune/"
+      }
+    ]
+  },
+  "docker-system-df-disk-space-consumption": {
+    "description": "docker system df summarizes total size, active count, and reclaimable space across images, containers, volumes, and build cache. Pass -v for a per-image and per-volume breakdown so you can identify which specific artifacts occupy gigabytes before running any prune command.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "docker system prune reference",
+        "url": "https://docs.docker.com/reference/cli/docker/system/prune/"
+      }
+    ]
+  },
+  "docker-system-prune-a-volumes": {
+    "description": "docker system prune removes stopped containers, unused networks, dangling images, and unused build cache. Adding -a also deletes every image not currently attached to a container, and --volumes deletes unused anonymous volumes—use --volumes carefully on hosts holding database state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "docker system prune reference",
+        "url": "https://docs.docker.com/reference/cli/docker/system/prune/"
+      }
+    ]
+  },
+  "docker-builder-prune-buildkit-cache-sweep": {
+    "description": "BuildKit stores intermediate build layers and cache mounts separately from tagged images, so docker image prune will not reclaim them. Run docker builder prune --filter until=168h or --keep-storage 10GB to sweep stale cache entries while keeping recent layers warm.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "docker builder prune reference",
+        "url": "https://docs.docker.com/reference/cli/docker/builder/prune/"
+      }
+    ]
+  },
+  "dangling-images-and-dangling-volumes": {
+    "description": "A dangling image shows as <none>:<none> when rebuilding a tag leaves the previous image untagged and unreferenced by any child layer. A dangling volume is no longer mounted by any container; clean them separately with docker image prune and docker volume prune to avoid wiping active data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "docker system prune reference",
+        "url": "https://docs.docker.com/reference/cli/docker/system/prune/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker: Volumes",
+        "url": "https://docs.docker.com/engine/storage/volumes/"
+      }
+    ]
+  },
+  "dockerfile-directives": {
+    "description": "A Dockerfile is a declarative recipe whose instructions assemble base layers, filesystem contents, environment metadata, and startup behavior into an OCI image. Choosing the right directives and ordering directly controls cache hit rates, final image size, signal handling, and least-privilege security.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dockerfile reference",
+        "url": "https://docs.docker.com/reference/dockerfile/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker: Building best practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "build-instructions": {
+    "description": "Build-time Dockerfile instructions—FROM, WORKDIR, COPY, ADD, RUN, ARG, and ENV—construct filesystem layers and image metadata during docker build. Structuring them carefully speeds up incremental rebuilds and prevents temporary files or build credentials from leaking into image layers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dockerfile reference",
+        "url": "https://docs.docker.com/reference/dockerfile/"
+      }
+    ]
+  },
+  "from-platform-flags-platform-linux-amd64": {
+    "description": "FROM initializes a new build stage from a parent image (or scratch) and accepts AS stage-name for multi-stage references. Setting --platform=linux/amd64 or using BuildKit's automatic $BUILDPLATFORM and $TARGETPLATFORM args prevents architecture mismatches when building on Apple Silicon for x86_64 servers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dockerfile reference",
+        "url": "https://docs.docker.com/reference/dockerfile/"
+      }
+    ]
+  },
+  "workdir-always-declare-absolute-working-dir": {
+    "description": "WORKDIR sets the active directory for all subsequent RUN, CMD, ENTRYPOINT, COPY, and ADD instructions, creating the directory automatically if missing. Always use an absolute path like WORKDIR /app rather than chaining RUN cd commands, because every RUN executes in a fresh subshell.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dockerfile reference",
+        "url": "https://docs.docker.com/reference/dockerfile/"
+      }
+    ]
+  },
+  "copy-vs-add-remote-tar-auto-extraction-gotchas": {
+    "description": "COPY explicitly copies local context files or stage artifacts into the image, whereas ADD also auto-extracts local tar archives and can download remote URLs (without verifying checksums or auto-cleaning unused files). Prefer COPY by default for clarity, reserving ADD for intentional local archive extraction.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dockerfile reference",
+        "url": "https://docs.docker.com/reference/dockerfile/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker: Building best practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "run-chaining-commands-with-to-minimize-layers": {
+    "description": "Every RUN commits a new immutable layer, so deleting package caches in a later RUN does not reclaim bytes from the earlier layer. Chain apt-get update, apt-get install --no-install-recommends, and rm -rf /var/lib/apt/lists/* in one RUN with && to keep layers small and avoid stale package indexes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Building best practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "env-vs-arg-build-time-vs-runtime-variables": {
+    "description": "ARG declares build-time variables overridable via --build-arg that disappear after the build finishes, whereas ENV persists into both subsequent build steps and the running container. Never pass secrets via ARG or ENV because both remain visible in docker history or inspect; use BuildKit secret mounts instead.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Docker Blog: Using ARG and ENV in Your Dockerfiles",
+        "url": "https://www.docker.com/blog/docker-best-practices-using-arg-and-env-in-your-dockerfiles/"
+      }
+    ]
+  },
+  "runtime-instructions": {
+    "description": "Runtime Dockerfile directives—ENTRYPOINT, CMD, EXPOSE, USER, VOLUME, and HEALTHCHECK—write execution metadata into the OCI image config JSON without altering filesystem layers. Together they govern startup arguments, privilege boundaries, declared ports, and health probes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dockerfile reference",
+        "url": "https://docs.docker.com/reference/dockerfile/"
+      }
+    ]
+  },
+  "cmd-vs-entrypoint-exec-form-vs-shell-form": {
+    "description": "ENTRYPOINT defines the container's fixed executable while CMD provides default arguments (or a default command when ENTRYPOINT is unset) that docker run arguments can override. Prefer JSON exec form [\"node\", \"server.js\"] over shell form so your app runs as PID 1 and receives SIGTERM directly instead of /bin/sh swallowing signals.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Building best practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "expose-documentation-vs-actual-port-binding": {
+    "description": "EXPOSE records which ports the containerized service listens on inside image metadata, documenting intent for teammates and enabling docker run -P random publishing. It never publishes host ports or opens firewall rules on its own; you still need -p host:container at runtime.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Networking overview",
+        "url": "https://docs.docker.com/engine/network/"
+      }
+    ]
+  },
+  "user-switching-away-from-root": {
+    "description": "Containers default to UID 0 (root) unless a USER instruction switches the active user and group for subsequent RUN, CMD, and ENTRYPOINT steps. Create a dedicated system user or set numeric USER 10001:10001 after installing packages and setting directory ownership so a compromised app cannot tamper with system files.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Docker Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "volume-declaring-mount-points": {
+    "description": "VOLUME marks a container path as externally mounted storage, causing Docker to create an anonymous volume automatically if no volume or bind mount is supplied at runtime. Note that any Dockerfile RUN edits to that directory after the VOLUME instruction are discarded from the final image.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Volumes",
+        "url": "https://docs.docker.com/engine/storage/volumes/"
+      }
+    ]
+  },
+  "healthcheck-container-health-status-checks": {
+    "description": "HEALTHCHECK defines a periodic command Docker runs inside the container to mark its state as starting, healthy, or unhealthy based on exit code 0 versus 1. Pair it with Compose service_healthy conditions, and note that distroless images lack shells so they need a small binary probe or orchestrator HTTP probes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Compose: Control startup order",
+        "url": "https://docs.docker.com/compose/how-tos/startup-order/"
+      }
+    ]
+  },
+  "image-optimization-multi-stage-builds": {
+    "description": "Trimming images speeds up CI pushes and autoscaling pulls while removing compilers, package managers, and shells that expand CVE exposure. Combining minimal base images, strategic layer ordering, .dockerignore, and multi-stage BuildKit builds routinely shrinks images from over 1 GB to tens of megabytes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Multi-stage builds",
+        "url": "https://docs.docker.com/build/building/multi-stage/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker: Building best practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "base-image-selection": {
+    "description": "Selecting a base image balances image size, libc compatibility, debugging tools, and vulnerability count across Alpine, Debian slim, Distroless, and scratch. Verify whether your stack relies on glibc prebuilt wheels, CA certificates, or timezone data before stripping the OS layer down.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Building best practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "alpine-linux-musl-libc-vs-glibc-nuances": {
+    "description": "Alpine Linux delivers ~5-8 MB base images built on BusyBox and musl libc instead of GNU glibc. While great for static Go or simple Node.js services, musl can trigger DNS lookup quirks, missing manylinux Python wheels, or allocator regressions compared to glibc, so test native extensions carefully.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Hub: Alpine Official Image",
+        "url": "https://hub.docker.com/_/alpine"
+      },
+      {
+        "kind": "docs",
+        "title": "Alpine Linux User Handbook",
+        "url": "https://docs.alpinelinux.org/user-handbook/0.1a/index.html"
+      }
+    ]
+  },
+  "debian-ubuntu-slim-images": {
+    "description": "Debian and Ubuntu slim tags remove documentation, man pages, and non-essential utilities while preserving GNU glibc and standard apt packages. For Python, Java, and C++ services, a slim image avoids musl compatibility pitfalls and compiles far fewer native wheels from source while staying much smaller than full images.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Multi-stage builds",
+        "url": "https://docs.docker.com/build/building/multi-stage/"
+      }
+    ]
+  }
+}

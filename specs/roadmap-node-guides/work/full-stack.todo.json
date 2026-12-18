@@ -1,0 +1,56 @@
+{
+  "roadmapId": "full-stack",
+  "roadmapTitle": "Full Stack",
+  "nodes": [
+    {
+      "id": "internet-web-protocols",
+      "title": "Internet & Web Protocols",
+      "section": "Web Foundations & Core Language"
+    },
+    {
+      "id": "dns-domain-names",
+      "title": "DNS & Domain Names",
+      "section": "Internet & Web Protocols"
+    },
+    {
+      "id": "websockets-sse",
+      "title": "WebSockets & SSE",
+      "section": "Internet & Web Protocols"
+    },
+    {
+      "id": "seo-basics-meta-tags",
+      "title": "SEO Basics & Meta Tags",
+      "section": "HTML5 Semantic Structure"
+    },
+    {
+      "id": "eslint-prettier",
+      "title": "ESLint & Prettier",
+      "section": "Package Managers & Build Tools"
+    },
+    {
+      "id": "graphql-queries-mutations",
+      "title": "GraphQL (Queries & Mutations)",
+      "section": "API Design & Data Protocols"
+    },
+    {
+      "id": "websockets-grpc",
+      "title": "WebSockets & gRPC",
+      "section": "API Design & Data Protocols"
+    },
+    {
+      "id": "ci-cd-automation",
+      "title": "CI/CD Automation",
+      "section": "DevOps, Cloud & System Scalability"
+    },
+    {
+      "id": "reverse-proxies-nginx-load-balancing",
+      "title": "Reverse Proxies & Nginx Load Balancing",
+      "section": "Observability & System Scalability"
+    },
+    {
+      "id": "message-queues-rabbitmq-bullmq",
+      "title": "Message Queues (RabbitMQ / BullMQ)",
+      "section": "Observability & System Scalability"
+    }
+  ]
+}

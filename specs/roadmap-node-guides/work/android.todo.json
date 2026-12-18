@@ -1,0 +1,1041 @@
+{
+  "roadmap": "android",
+  "count": 207,
+  "nodes": [
+    {
+      "id": "pick-a-language",
+      "title": "Pick a Language",
+      "section": "1. Language & Development Environment"
+    },
+    {
+      "id": "kotlin",
+      "title": "Kotlin",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "basic-syntax-types",
+      "title": "Basic Syntax & Types",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "null-safety",
+      "title": "Null Safety",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "oop-in-kotlin",
+      "title": "OOP in Kotlin",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "functions-lambdas",
+      "title": "Functions & Lambdas",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "data-sealed-classes",
+      "title": "Data & Sealed Classes",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "extension-functions",
+      "title": "Extension Functions",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "coroutines-basics",
+      "title": "Coroutines Basics",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "java",
+      "title": "Java",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "oop-concepts",
+      "title": "OOP Concepts",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "collections-framework",
+      "title": "Collections Framework",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "generics",
+      "title": "Generics",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "concurrency-threads",
+      "title": "Concurrency & Threads",
+      "section": "Pick a Language"
+    },
+    {
+      "id": "android-studio-tooling",
+      "title": "Android Studio & Tooling",
+      "section": "1. Language & Development Environment"
+    },
+    {
+      "id": "android-studio",
+      "title": "Android Studio",
+      "section": "Android Studio & Tooling"
+    },
+    {
+      "id": "project-structure-manifest",
+      "title": "Project Structure & Manifest",
+      "section": "Android Studio & Tooling"
+    },
+    {
+      "id": "android-emulator-physical-device",
+      "title": "Android Emulator & Physical Device",
+      "section": "Android Studio & Tooling"
+    },
+    {
+      "id": "logcat-debugger",
+      "title": "Logcat & Debugger",
+      "section": "Android Studio & Tooling"
+    },
+    {
+      "id": "sdk-manager-avd-manager",
+      "title": "SDK Manager & AVD Manager",
+      "section": "Android Studio & Tooling"
+    },
+    {
+      "id": "layout-inspector",
+      "title": "Layout Inspector",
+      "section": "Android Studio & Tooling"
+    },
+    {
+      "id": "build-system-gradle",
+      "title": "Build System (Gradle)",
+      "section": "Android Studio & Tooling"
+    },
+    {
+      "id": "gradle-basics",
+      "title": "Gradle Basics",
+      "section": "Android Studio & Tooling"
+    },
+    {
+      "id": "build-gradle-kts-kotlin-dsl",
+      "title": "build.gradle.kts (Kotlin DSL)",
+      "section": "Android Studio & Tooling"
+    },
+    {
+      "id": "dependencies-management",
+      "title": "Dependencies Management",
+      "section": "Android Studio & Tooling"
+    },
+    {
+      "id": "build-types-debug-release",
+      "title": "Build Types (debug / release)",
+      "section": "Android Studio & Tooling"
+    },
+    {
+      "id": "product-flavors",
+      "title": "Product Flavors",
+      "section": "Android Studio & Tooling"
+    },
+    {
+      "id": "version-control",
+      "title": "Version Control",
+      "section": "1. Language & Development Environment"
+    },
+    {
+      "id": "git",
+      "title": "Git",
+      "section": "Version Control"
+    },
+    {
+      "id": "git-basics-commit-branch-merge",
+      "title": "Git Basics (commit, branch, merge)",
+      "section": "Version Control"
+    },
+    {
+      "id": "github-gitlab",
+      "title": "GitHub / GitLab",
+      "section": "Version Control"
+    },
+    {
+      "id": "gitignore-for-android",
+      "title": ".gitignore for Android",
+      "section": "Version Control"
+    },
+    {
+      "id": "app-components",
+      "title": "App Components",
+      "section": "2. App Components & UI Architecture"
+    },
+    {
+      "id": "core-components",
+      "title": "Core Components",
+      "section": "App Components"
+    },
+    {
+      "id": "activity",
+      "title": "Activity",
+      "section": "App Components"
+    },
+    {
+      "id": "services",
+      "title": "Services",
+      "section": "App Components"
+    },
+    {
+      "id": "broadcast-receivers",
+      "title": "Broadcast Receivers",
+      "section": "App Components"
+    },
+    {
+      "id": "content-providers",
+      "title": "Content Providers",
+      "section": "App Components"
+    },
+    {
+      "id": "intents",
+      "title": "Intents",
+      "section": "App Components"
+    },
+    {
+      "id": "explicit-intents",
+      "title": "Explicit Intents",
+      "section": "App Components"
+    },
+    {
+      "id": "implicit-intents",
+      "title": "Implicit Intents",
+      "section": "App Components"
+    },
+    {
+      "id": "intent-filters",
+      "title": "Intent Filters",
+      "section": "App Components"
+    },
+    {
+      "id": "passing-data-with-bundles",
+      "title": "Passing Data with Bundles",
+      "section": "App Components"
+    },
+    {
+      "id": "lifecycle-tasks",
+      "title": "Lifecycle & Tasks",
+      "section": "App Components"
+    },
+    {
+      "id": "activity-lifecycle-callbacks",
+      "title": "Activity Lifecycle Callbacks",
+      "section": "App Components"
+    },
+    {
+      "id": "state-changes-foreground-background",
+      "title": "State Changes (Foreground / Background)",
+      "section": "App Components"
+    },
+    {
+      "id": "tasks-and-back-stack",
+      "title": "Tasks and Back Stack",
+      "section": "App Components"
+    },
+    {
+      "id": "configuration-changes",
+      "title": "Configuration Changes",
+      "section": "App Components"
+    },
+    {
+      "id": "savedinstancestate-process-death",
+      "title": "SavedInstanceState & Process Death",
+      "section": "App Components"
+    },
+    {
+      "id": "building-user-interfaces",
+      "title": "Building User Interfaces",
+      "section": "2. App Components & UI Architecture"
+    },
+    {
+      "id": "jetpack-compose-modern",
+      "title": "Jetpack Compose (Modern)",
+      "section": "Building User Interfaces"
+    },
+    {
+      "id": "composable-functions",
+      "title": "Composable Functions",
+      "section": "Building User Interfaces"
+    },
+    {
+      "id": "state-recomposition",
+      "title": "State & Recomposition",
+      "section": "Building User Interfaces"
+    },
+    {
+      "id": "layouts-column-row-box",
+      "title": "Layouts (Column, Row, Box)",
+      "section": "Building User Interfaces"
+    },
+    {
+      "id": "lazycolumn-lazyrow",
+      "title": "LazyColumn & LazyRow",
+      "section": "Building User Interfaces"
+    },
+    {
+      "id": "modifiers",
+      "title": "Modifiers",
+      "section": "Building User Interfaces"
+    },
+    {
+      "id": "material-3-components",
+      "title": "Material 3 Components",
+      "section": "Building User Interfaces"
+    },
+    {
+      "id": "theming-typography",
+      "title": "Theming & Typography",
+      "section": "Building User Interfaces"
+    },
+    {
+      "id": "side-effects-launchedeffect",
+      "title": "Side Effects (LaunchedEffect)",
+      "section": "Building User Interfaces"
+    },
+    {
+      "id": "views-xml-legacy",
+      "title": "Views & XML (Legacy)",
+      "section": "Building User Interfaces"
+    },
+    {
+      "id": "constraintlayout",
+      "title": "ConstraintLayout",
+      "section": "Building User Interfaces"
+    },
+    {
+      "id": "linearlayout-framelayout",
+      "title": "LinearLayout & FrameLayout",
+      "section": "Building User Interfaces"
+    },
+    {
+      "id": "recyclerview-viewholder",
+      "title": "RecyclerView & ViewHolder",
+      "section": "Building User Interfaces"
+    },
+    {
+      "id": "viewbinding-databinding",
+      "title": "ViewBinding & DataBinding",
+      "section": "Building User Interfaces"
+    },
+    {
+      "id": "custom-views-canvas",
+      "title": "Custom Views & Canvas",
+      "section": "Building User Interfaces"
+    },
+    {
+      "id": "xml-styles-and-attributes",
+      "title": "XML Styles and Attributes",
+      "section": "Building User Interfaces"
+    },
+    {
+      "id": "navigation",
+      "title": "Navigation",
+      "section": "2. App Components & UI Architecture"
+    },
+    {
+      "id": "compose-navigation",
+      "title": "Compose Navigation",
+      "section": "Navigation"
+    },
+    {
+      "id": "navigation-compose",
+      "title": "Navigation Compose",
+      "section": "Navigation"
+    },
+    {
+      "id": "navhost-navcontroller",
+      "title": "NavHost & NavController",
+      "section": "Navigation"
+    },
+    {
+      "id": "type-safe-destinations",
+      "title": "Type-Safe Destinations",
+      "section": "Navigation"
+    },
+    {
+      "id": "deep-linking",
+      "title": "Deep Linking",
+      "section": "Navigation"
+    },
+    {
+      "id": "fragment-navigation-xml",
+      "title": "Fragment Navigation (XML)",
+      "section": "Navigation"
+    },
+    {
+      "id": "fragment-lifecycle",
+      "title": "Fragment Lifecycle",
+      "section": "Navigation"
+    },
+    {
+      "id": "fragmentmanager-transactions",
+      "title": "FragmentManager & Transactions",
+      "section": "Navigation"
+    },
+    {
+      "id": "jetpack-navigation-component",
+      "title": "Jetpack Navigation Component",
+      "section": "Navigation"
+    },
+    {
+      "id": "safeargs-plugin",
+      "title": "SafeArgs Plugin",
+      "section": "Navigation"
+    },
+    {
+      "id": "asynchronous-programming",
+      "title": "Asynchronous Programming",
+      "section": "3. Concurrency, Networking & Data Persistence"
+    },
+    {
+      "id": "kotlin-coroutines",
+      "title": "Kotlin Coroutines",
+      "section": "Asynchronous Programming"
+    },
+    {
+      "id": "coroutinescope-coroutinecontext",
+      "title": "CoroutineScope & CoroutineContext",
+      "section": "Asynchronous Programming"
+    },
+    {
+      "id": "dispatchers-main-io-default",
+      "title": "Dispatchers (Main, IO, Default)",
+      "section": "Asynchronous Programming"
+    },
+    {
+      "id": "suspend-functions",
+      "title": "suspend functions",
+      "section": "Asynchronous Programming"
+    },
+    {
+      "id": "structured-concurrency",
+      "title": "Structured Concurrency",
+      "section": "Asynchronous Programming"
+    },
+    {
+      "id": "job-deferred-async-await",
+      "title": "Job & Deferred (async / await)",
+      "section": "Asynchronous Programming"
+    },
+    {
+      "id": "coroutine-exception-handling",
+      "title": "Coroutine Exception Handling",
+      "section": "Asynchronous Programming"
+    },
+    {
+      "id": "reactive-programming",
+      "title": "Reactive Programming",
+      "section": "Asynchronous Programming"
+    },
+    {
+      "id": "flow-basics-cold-streams",
+      "title": "Flow Basics (Cold Streams)",
+      "section": "Asynchronous Programming"
+    },
+    {
+      "id": "stateflow-sharedflow-hot-streams",
+      "title": "StateFlow & SharedFlow (Hot Streams)",
+      "section": "Asynchronous Programming"
+    },
+    {
+      "id": "flow-operators-map-filter-combine",
+      "title": "Flow Operators (map, filter, combine)",
+      "section": "Asynchronous Programming"
+    },
+    {
+      "id": "lifecycle-aware-collection",
+      "title": "Lifecycle-Aware Collection",
+      "section": "Asynchronous Programming"
+    },
+    {
+      "id": "rxjava-rxkotlin-legacy",
+      "title": "RxJava / RxKotlin (Legacy)",
+      "section": "Asynchronous Programming"
+    },
+    {
+      "id": "networking-apis",
+      "title": "Networking & APIs",
+      "section": "3. Concurrency, Networking & Data Persistence"
+    },
+    {
+      "id": "http-clients",
+      "title": "HTTP Clients",
+      "section": "Networking & APIs"
+    },
+    {
+      "id": "retrofit-rest-client",
+      "title": "Retrofit (REST Client)",
+      "section": "Networking & APIs"
+    },
+    {
+      "id": "okhttp-interceptors",
+      "title": "OkHttp & Interceptors",
+      "section": "Networking & APIs"
+    },
+    {
+      "id": "ktor-client",
+      "title": "Ktor Client",
+      "section": "Networking & APIs"
+    },
+    {
+      "id": "apollo-android-graphql",
+      "title": "Apollo-Android (GraphQL)",
+      "section": "Networking & APIs"
+    },
+    {
+      "id": "serialization-media",
+      "title": "Serialization & Media",
+      "section": "Networking & APIs"
+    },
+    {
+      "id": "kotlinx-serialization",
+      "title": "kotlinx.serialization",
+      "section": "Networking & APIs"
+    },
+    {
+      "id": "moshi",
+      "title": "Moshi",
+      "section": "Networking & APIs"
+    },
+    {
+      "id": "gson-legacy",
+      "title": "Gson (Legacy)",
+      "section": "Networking & APIs"
+    },
+    {
+      "id": "coil-image-loading",
+      "title": "Coil (Image Loading)",
+      "section": "Networking & APIs"
+    },
+    {
+      "id": "glide-image-loading",
+      "title": "Glide (Image Loading)",
+      "section": "Networking & APIs"
+    },
+    {
+      "id": "local-storage",
+      "title": "Local Storage",
+      "section": "3. Concurrency, Networking & Data Persistence"
+    },
+    {
+      "id": "relational-database",
+      "title": "Relational Database",
+      "section": "Local Storage"
+    },
+    {
+      "id": "room-database",
+      "title": "Room Database",
+      "section": "Local Storage"
+    },
+    {
+      "id": "entities-daos-database",
+      "title": "Entities, DAOs, Database",
+      "section": "Local Storage"
+    },
+    {
+      "id": "typeconverters",
+      "title": "TypeConverters",
+      "section": "Local Storage"
+    },
+    {
+      "id": "database-migrations",
+      "title": "Database Migrations",
+      "section": "Local Storage"
+    },
+    {
+      "id": "flow-integration-with-room",
+      "title": "Flow Integration with Room",
+      "section": "Local Storage"
+    },
+    {
+      "id": "sqldelight",
+      "title": "SQLDelight",
+      "section": "Local Storage"
+    },
+    {
+      "id": "preferences-files",
+      "title": "Preferences & Files",
+      "section": "Local Storage"
+    },
+    {
+      "id": "preferences-datastore",
+      "title": "Preferences DataStore",
+      "section": "Local Storage"
+    },
+    {
+      "id": "proto-datastore",
+      "title": "Proto DataStore",
+      "section": "Local Storage"
+    },
+    {
+      "id": "sharedpreferences-legacy",
+      "title": "SharedPreferences (Legacy)",
+      "section": "Local Storage"
+    },
+    {
+      "id": "internal-external-storage",
+      "title": "Internal & External Storage",
+      "section": "Local Storage"
+    },
+    {
+      "id": "scoped-storage",
+      "title": "Scoped Storage",
+      "section": "Local Storage"
+    },
+    {
+      "id": "app-architecture",
+      "title": "App Architecture",
+      "section": "4. Architecture & Dependency Injection"
+    },
+    {
+      "id": "guide-to-app-architecture",
+      "title": "Guide to App Architecture",
+      "section": "App Architecture"
+    },
+    {
+      "id": "separation-of-concerns",
+      "title": "Separation of Concerns",
+      "section": "App Architecture"
+    },
+    {
+      "id": "single-source-of-truth",
+      "title": "Single Source of Truth",
+      "section": "App Architecture"
+    },
+    {
+      "id": "unidirectional-data-flow-udf",
+      "title": "Unidirectional Data Flow (UDF)",
+      "section": "App Architecture"
+    },
+    {
+      "id": "ui-layer-ui-state-ui-events",
+      "title": "UI Layer (UI State & UI Events)",
+      "section": "App Architecture"
+    },
+    {
+      "id": "data-layer-repositories-data-sources",
+      "title": "Data Layer (Repositories & Data Sources)",
+      "section": "App Architecture"
+    },
+    {
+      "id": "domain-layer-use-cases",
+      "title": "Domain Layer (Use Cases)",
+      "section": "App Architecture"
+    },
+    {
+      "id": "patterns-models",
+      "title": "Patterns & Models",
+      "section": "App Architecture"
+    },
+    {
+      "id": "mvvm-model-view-viewmodel",
+      "title": "MVVM (Model-View-ViewModel)",
+      "section": "App Architecture"
+    },
+    {
+      "id": "mvi-model-view-intent",
+      "title": "MVI (Model-View-Intent)",
+      "section": "App Architecture"
+    },
+    {
+      "id": "repository-pattern",
+      "title": "Repository Pattern",
+      "section": "App Architecture"
+    },
+    {
+      "id": "factory-pattern",
+      "title": "Factory Pattern",
+      "section": "App Architecture"
+    },
+    {
+      "id": "observer-pattern",
+      "title": "Observer Pattern",
+      "section": "App Architecture"
+    },
+    {
+      "id": "android-jetpack",
+      "title": "Android Jetpack",
+      "section": "4. Architecture & Dependency Injection"
+    },
+    {
+      "id": "architecture-components",
+      "title": "Architecture Components",
+      "section": "Android Jetpack"
+    },
+    {
+      "id": "viewmodel",
+      "title": "ViewModel",
+      "section": "Android Jetpack"
+    },
+    {
+      "id": "livedata-legacy-view-based",
+      "title": "LiveData (Legacy / View-based)",
+      "section": "Android Jetpack"
+    },
+    {
+      "id": "lifecycle-lifecycleowner",
+      "title": "Lifecycle & LifecycleOwner",
+      "section": "Android Jetpack"
+    },
+    {
+      "id": "workmanager-deferred-tasks",
+      "title": "WorkManager (Deferred Tasks)",
+      "section": "Android Jetpack"
+    },
+    {
+      "id": "paging-3-library",
+      "title": "Paging 3 Library",
+      "section": "Android Jetpack"
+    },
+    {
+      "id": "dependency-injection",
+      "title": "Dependency Injection",
+      "section": "Android Jetpack"
+    },
+    {
+      "id": "hilt-google-recommended",
+      "title": "Hilt (Google Recommended)",
+      "section": "Android Jetpack"
+    },
+    {
+      "id": "dagger-2",
+      "title": "Dagger 2",
+      "section": "Android Jetpack"
+    },
+    {
+      "id": "koin-kotlin-dsl",
+      "title": "Koin (Kotlin DSL)",
+      "section": "Android Jetpack"
+    },
+    {
+      "id": "dependency-inversion-principle",
+      "title": "Dependency Inversion Principle",
+      "section": "Android Jetpack"
+    },
+    {
+      "id": "testing",
+      "title": "Testing",
+      "section": "5. Testing, Code Quality & Security"
+    },
+    {
+      "id": "unit-testing-jvm",
+      "title": "Unit Testing (JVM)",
+      "section": "Testing"
+    },
+    {
+      "id": "junit-4-junit-5",
+      "title": "JUnit 4 / JUnit 5",
+      "section": "Testing"
+    },
+    {
+      "id": "mockk-kotlin-mocking",
+      "title": "MockK (Kotlin Mocking)",
+      "section": "Testing"
+    },
+    {
+      "id": "mockito",
+      "title": "Mockito",
+      "section": "Testing"
+    },
+    {
+      "id": "turbine-flow-testing",
+      "title": "Turbine (Flow Testing)",
+      "section": "Testing"
+    },
+    {
+      "id": "testdispatcher-coroutines-test",
+      "title": "TestDispatcher & Coroutines Test",
+      "section": "Testing"
+    },
+    {
+      "id": "truth-assertions",
+      "title": "Truth Assertions",
+      "section": "Testing"
+    },
+    {
+      "id": "ui-instrumentation-tests",
+      "title": "UI & Instrumentation Tests",
+      "section": "Testing"
+    },
+    {
+      "id": "compose-testing-composetestrule",
+      "title": "Compose Testing (composeTestRule)",
+      "section": "Testing"
+    },
+    {
+      "id": "espresso-view-testing",
+      "title": "Espresso (View Testing)",
+      "section": "Testing"
+    },
+    {
+      "id": "ui-automator",
+      "title": "UI Automator",
+      "section": "Testing"
+    },
+    {
+      "id": "robolectric",
+      "title": "Robolectric",
+      "section": "Testing"
+    },
+    {
+      "id": "hilt-in-instrumented-tests",
+      "title": "Hilt in Instrumented Tests",
+      "section": "Testing"
+    },
+    {
+      "id": "code-quality-profiling",
+      "title": "Code Quality & Profiling",
+      "section": "5. Testing, Code Quality & Security"
+    },
+    {
+      "id": "static-analysis-quality",
+      "title": "Static Analysis & Quality",
+      "section": "Code Quality & Profiling"
+    },
+    {
+      "id": "android-lint",
+      "title": "Android Lint",
+      "section": "Code Quality & Profiling"
+    },
+    {
+      "id": "ktlint",
+      "title": "Ktlint",
+      "section": "Code Quality & Profiling"
+    },
+    {
+      "id": "detekt-kotlin-code-analysis",
+      "title": "Detekt (Kotlin Code Analysis)",
+      "section": "Code Quality & Profiling"
+    },
+    {
+      "id": "sonarqube",
+      "title": "SonarQube",
+      "section": "Code Quality & Profiling"
+    },
+    {
+      "id": "debugging-profiling",
+      "title": "Debugging & Profiling",
+      "section": "Code Quality & Profiling"
+    },
+    {
+      "id": "android-studio-profiler-cpu-memory",
+      "title": "Android Studio Profiler (CPU, Memory)",
+      "section": "Code Quality & Profiling"
+    },
+    {
+      "id": "leakcanary-memory-leaks",
+      "title": "LeakCanary (Memory Leaks)",
+      "section": "Code Quality & Profiling"
+    },
+    {
+      "id": "timber-logging",
+      "title": "Timber (Logging)",
+      "section": "Code Quality & Profiling"
+    },
+    {
+      "id": "chucker-network-inspector",
+      "title": "Chucker (Network Inspector)",
+      "section": "Code Quality & Profiling"
+    },
+    {
+      "id": "macrobenchmark-baseline-profiles",
+      "title": "Macrobenchmark & Baseline Profiles",
+      "section": "Code Quality & Profiling"
+    },
+    {
+      "id": "security-hardening",
+      "title": "Security & Hardening",
+      "section": "5. Testing, Code Quality & Security"
+    },
+    {
+      "id": "app-security",
+      "title": "App Security",
+      "section": "Security & Hardening"
+    },
+    {
+      "id": "android-keystore-system",
+      "title": "Android Keystore System",
+      "section": "Security & Hardening"
+    },
+    {
+      "id": "encryptedsharedpreferences",
+      "title": "EncryptedSharedPreferences",
+      "section": "Security & Hardening"
+    },
+    {
+      "id": "network-security-configuration",
+      "title": "Network Security Configuration",
+      "section": "Security & Hardening"
+    },
+    {
+      "id": "certificate-pinning-ssl",
+      "title": "Certificate Pinning (SSL)",
+      "section": "Security & Hardening"
+    },
+    {
+      "id": "biometricprompt-api",
+      "title": "BiometricPrompt API",
+      "section": "Security & Hardening"
+    },
+    {
+      "id": "obfuscation-shrinking",
+      "title": "Obfuscation & Shrinking",
+      "section": "Security & Hardening"
+    },
+    {
+      "id": "r8-code-shrinker",
+      "title": "R8 Code Shrinker",
+      "section": "Security & Hardening"
+    },
+    {
+      "id": "proguard-obfuscation-rules",
+      "title": "ProGuard Obfuscation Rules",
+      "section": "Security & Hardening"
+    },
+    {
+      "id": "resource-shrinking",
+      "title": "Resource Shrinking",
+      "section": "Security & Hardening"
+    },
+    {
+      "id": "play-integrity-api",
+      "title": "Play Integrity API",
+      "section": "Security & Hardening"
+    },
+    {
+      "id": "secrets-gradle-plugin",
+      "title": "Secrets Gradle Plugin",
+      "section": "Security & Hardening"
+    },
+    {
+      "id": "firebase-cloud-services",
+      "title": "Firebase & Cloud Services",
+      "section": "6. Common Services & Play Store Distribution"
+    },
+    {
+      "id": "firebase-ecosystem",
+      "title": "Firebase Ecosystem",
+      "section": "Firebase & Cloud Services"
+    },
+    {
+      "id": "firebase-authentication",
+      "title": "Firebase Authentication",
+      "section": "Firebase & Cloud Services"
+    },
+    {
+      "id": "cloud-firestore-realtime-database",
+      "title": "Cloud Firestore / Realtime Database",
+      "section": "Firebase & Cloud Services"
+    },
+    {
+      "id": "cloud-messaging-fcm-push",
+      "title": "Cloud Messaging (FCM Push)",
+      "section": "Firebase & Cloud Services"
+    },
+    {
+      "id": "firebase-crashlytics",
+      "title": "Firebase Crashlytics",
+      "section": "Firebase & Cloud Services"
+    },
+    {
+      "id": "firebase-remote-config",
+      "title": "Firebase Remote Config",
+      "section": "Firebase & Cloud Services"
+    },
+    {
+      "id": "device-google-apis",
+      "title": "Device & Google APIs",
+      "section": "Firebase & Cloud Services"
+    },
+    {
+      "id": "google-maps-sdk",
+      "title": "Google Maps SDK",
+      "section": "Firebase & Cloud Services"
+    },
+    {
+      "id": "location-services-fusedlocationprovider",
+      "title": "Location Services & FusedLocationProvider",
+      "section": "Firebase & Cloud Services"
+    },
+    {
+      "id": "google-play-services",
+      "title": "Google Play Services",
+      "section": "Firebase & Cloud Services"
+    },
+    {
+      "id": "camerax-api",
+      "title": "CameraX API",
+      "section": "Firebase & Cloud Services"
+    },
+    {
+      "id": "google-mobile-ads-admob",
+      "title": "Google Mobile Ads (AdMob)",
+      "section": "Firebase & Cloud Services"
+    },
+    {
+      "id": "publishing-app-distribution",
+      "title": "Publishing & App Distribution",
+      "section": "6. Common Services & Play Store Distribution"
+    },
+    {
+      "id": "build-outputs-signing",
+      "title": "Build Outputs & Signing",
+      "section": "Publishing & App Distribution"
+    },
+    {
+      "id": "android-app-bundle-aab",
+      "title": "Android App Bundle (AAB)",
+      "section": "Publishing & App Distribution"
+    },
+    {
+      "id": "upload-keystore-app-signing",
+      "title": "Upload Keystore & App Signing",
+      "section": "Publishing & App Distribution"
+    },
+    {
+      "id": "google-play-app-signing",
+      "title": "Google Play App Signing",
+      "section": "Publishing & App Distribution"
+    },
+    {
+      "id": "play-feature-delivery",
+      "title": "Play Feature Delivery",
+      "section": "Publishing & App Distribution"
+    },
+    {
+      "id": "distribution-channels",
+      "title": "Distribution Channels",
+      "section": "Publishing & App Distribution"
+    },
+    {
+      "id": "google-play-console",
+      "title": "Google Play Console",
+      "section": "Publishing & App Distribution"
+    },
+    {
+      "id": "release-tracks-internal-closed-open-prod",
+      "title": "Release Tracks (Internal, Closed, Open, Prod)",
+      "section": "Publishing & App Distribution"
+    },
+    {
+      "id": "firebase-app-distribution",
+      "title": "Firebase App Distribution",
+      "section": "Publishing & App Distribution"
+    },
+    {
+      "id": "android-vitals-crash-monitoring",
+      "title": "Android Vitals & Crash Monitoring",
+      "section": "Publishing & App Distribution"
+    },
+    {
+      "id": "store-listing-screenshots",
+      "title": "Store Listing & Screenshots",
+      "section": "Publishing & App Distribution"
+    }
+  ]
+}

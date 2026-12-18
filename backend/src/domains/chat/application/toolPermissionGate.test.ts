@@ -776,3 +776,22 @@ test("in Auto mode Sara's tools need no prompt, but a connector's own question s
     coordinator.dispose();
   }
 });
+
+test("knowledge grounding lookup tools are classified as read_only and auto-allowed under default rules", async () => {
+  const coordinator = createRunPermissionCoordinator({
+    runId: "run-knowledge-grounding-001",
+    ownerId: "user-alice",
+  });
+  try {
+    assert.deepEqual(
+      await coordinator.evaluateToolCall("lookup_roadmap_node", { topic: "Docker" }),
+      { decision: "allow" }
+    );
+    assert.deepEqual(
+      await coordinator.evaluateToolCall("lookup_benchmark_data", { query: "Claude" }),
+      { decision: "allow" }
+    );
+  } finally {
+    coordinator.dispose();
+  }
+});

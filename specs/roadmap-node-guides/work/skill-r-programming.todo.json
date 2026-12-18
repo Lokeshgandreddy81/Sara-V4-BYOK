@@ -1,0 +1,221 @@
+{
+  "roadmapId": "skill-r-programming",
+  "roadmapTitle": "R Programming",
+  "nodes": [
+    {
+      "id": "r-environment-basic-types",
+      "title": "R Environment & Basic Types",
+      "section": "R Syntax & Data Structures"
+    },
+    {
+      "id": "core-syntax",
+      "title": "Core Syntax",
+      "section": "R Environment & Basic Types"
+    },
+    {
+      "id": "rstudio-posit-ide-setup",
+      "title": "RStudio & Posit IDE Setup",
+      "section": "R Environment & Basic Types"
+    },
+    {
+      "id": "variables-assignment-and",
+      "title": "Variables & Assignment (<- and =)",
+      "section": "R Environment & Basic Types"
+    },
+    {
+      "id": "atomic-data-types-numeric-character-logical-factor",
+      "title": "Atomic Data Types (numeric, character, logical, factor)",
+      "section": "R Environment & Basic Types"
+    },
+    {
+      "id": "atomic-vectors-vectorized-operations",
+      "title": "Atomic Vectors & Vectorized Operations",
+      "section": "R Environment & Basic Types"
+    },
+    {
+      "id": "matrices-arrays-2d-and-multi-dimensional",
+      "title": "Matrices & Arrays (2D and multi-dimensional)",
+      "section": "R Environment & Basic Types"
+    },
+    {
+      "id": "lists-heterogeneous-collections",
+      "title": "Lists & Heterogeneous Collections",
+      "section": "R Environment & Basic Types"
+    },
+    {
+      "id": "data-frames-tibbles",
+      "title": "Data Frames & Tibbles",
+      "section": "R Environment & Basic Types"
+    },
+    {
+      "id": "functions-flow-control",
+      "title": "Functions & Flow Control",
+      "section": "Control Flow & Functional Programming"
+    },
+    {
+      "id": "conditionals-if-else-ifelse-switch",
+      "title": "Conditionals (if, else, ifelse, switch)",
+      "section": "Functions & Flow Control"
+    },
+    {
+      "id": "loops-for-while-repeat-break-next",
+      "title": "Loops (for, while, repeat, break, next)",
+      "section": "Functions & Flow Control"
+    },
+    {
+      "id": "writing-custom-functions-return-values",
+      "title": "Writing Custom Functions & Return Values",
+      "section": "Functions & Flow Control"
+    },
+    {
+      "id": "the-apply-family-apply-lapply-sapply-vapply",
+      "title": "The Apply Family (apply, lapply, sapply, vapply)",
+      "section": "Functions & Flow Control"
+    },
+    {
+      "id": "functional-programming-with-purrr-map-pmap-keep",
+      "title": "Functional Programming with purrr (map, pmap, keep)",
+      "section": "Functions & Flow Control"
+    },
+    {
+      "id": "scoping-rules-environments",
+      "title": "Scoping Rules & Environments",
+      "section": "Functions & Flow Control"
+    },
+    {
+      "id": "data-wrangling-with-dplyr-tidyr",
+      "title": "Data Wrangling with dplyr & tidyr",
+      "section": "Data Manipulation & The Tidyverse"
+    },
+    {
+      "id": "core-dplyr",
+      "title": "Core dplyr",
+      "section": "Data Wrangling with dplyr & tidyr"
+    },
+    {
+      "id": "the-pipe-operator-and",
+      "title": "The Pipe Operator (|> and %>%) ",
+      "section": "Data Wrangling with dplyr & tidyr"
+    },
+    {
+      "id": "dplyr-select-filter-arrange",
+      "title": "dplyr: select(), filter(), arrange()",
+      "section": "Data Wrangling with dplyr & tidyr"
+    },
+    {
+      "id": "dplyr-mutate-summarize-group-by",
+      "title": "dplyr: mutate(), summarize(), group_by()",
+      "section": "Data Wrangling with dplyr & tidyr"
+    },
+    {
+      "id": "tidyr-pivot-longer-pivot-wider",
+      "title": "tidyr: pivot_longer() & pivot_wider()",
+      "section": "Data Wrangling with dplyr & tidyr"
+    },
+    {
+      "id": "handling-missing-values-na-complete-cases-na-omit",
+      "title": "Handling Missing Values (NA, complete.cases, na.omit)",
+      "section": "Data Wrangling with dplyr & tidyr"
+    },
+    {
+      "id": "joining-data-frames-inner-join-left-join-full-join",
+      "title": "Joining Data Frames (inner_join, left_join, full_join)",
+      "section": "Data Wrangling with dplyr & tidyr"
+    },
+    {
+      "id": "data-import-with-readr-readxl-and-data-table",
+      "title": "Data Import with readr, readxl, and data.table",
+      "section": "Data Wrangling with dplyr & tidyr"
+    },
+    {
+      "id": "grammar-of-graphics-plotting",
+      "title": "Grammar of Graphics & Plotting",
+      "section": "Data Visualization with ggplot2"
+    },
+    {
+      "id": "ggplot2-core",
+      "title": "ggplot2 Core",
+      "section": "Grammar of Graphics & Plotting"
+    },
+    {
+      "id": "aesthetic-mapping-aes-x-y-color-size",
+      "title": "Aesthetic Mapping (aes(x, y, color, size))",
+      "section": "Grammar of Graphics & Plotting"
+    },
+    {
+      "id": "geometric-objects-geom-point-geom-line-geom-col",
+      "title": "Geometric Objects (geom_point, geom_line, geom_col)",
+      "section": "Grammar of Graphics & Plotting"
+    },
+    {
+      "id": "distributions-geom-histogram-geom-density-geom-boxplot",
+      "title": "Distributions (geom_histogram, geom_density, geom_boxplot)",
+      "section": "Grammar of Graphics & Plotting"
+    },
+    {
+      "id": "faceting-facet-wrap-facet-grid",
+      "title": "Faceting (facet_wrap, facet_grid)",
+      "section": "Grammar of Graphics & Plotting"
+    },
+    {
+      "id": "coordinate-systems-scales-scale-color-viridis-coord-flip",
+      "title": "Coordinate Systems & Scales (scale_color_viridis, coord_flip)",
+      "section": "Grammar of Graphics & Plotting"
+    },
+    {
+      "id": "themes-publication-ready-styling-theme-minimal-cowplot",
+      "title": "Themes & Publication Ready Styling (theme_minimal, cowplot)",
+      "section": "Grammar of Graphics & Plotting"
+    },
+    {
+      "id": "interactive-visualizations-with-plotly-in-r",
+      "title": "Interactive Visualizations with plotly in R",
+      "section": "Grammar of Graphics & Plotting"
+    },
+    {
+      "id": "statistical-analysis-modeling",
+      "title": "Statistical Analysis & Modeling",
+      "section": "Statistical Modeling & Reporting"
+    },
+    {
+      "id": "statistical-inference",
+      "title": "Statistical Inference",
+      "section": "Statistical Analysis & Modeling"
+    },
+    {
+      "id": "summary-statistics-probability-distributions-rnorm-dnorm",
+      "title": "Summary Statistics & Probability Distributions (rnorm, dnorm)",
+      "section": "Statistical Analysis & Modeling"
+    },
+    {
+      "id": "hypothesis-testing-t-test-wilcox-test-chisq-test-cor-test",
+      "title": "Hypothesis Testing (t.test, wilcox.test, chisq.test, cor.test)",
+      "section": "Statistical Analysis & Modeling"
+    },
+    {
+      "id": "linear-regression-lm-summary-predict",
+      "title": "Linear Regression (lm(), summary(), predict())",
+      "section": "Statistical Analysis & Modeling"
+    },
+    {
+      "id": "logistic-regression-glm-glm-with-binomial-family",
+      "title": "Logistic Regression & GLM (glm() with binomial family)",
+      "section": "Statistical Analysis & Modeling"
+    },
+    {
+      "id": "reproducible-research-with-quarto-r-markdown",
+      "title": "Reproducible Research with Quarto & R Markdown",
+      "section": "Statistical Analysis & Modeling"
+    },
+    {
+      "id": "building-interactive-web-apps-with-shiny",
+      "title": "Building Interactive Web Apps with Shiny",
+      "section": "Statistical Analysis & Modeling"
+    },
+    {
+      "id": "package-development-devtools-in-r",
+      "title": "Package Development & devtools in R",
+      "section": "Statistical Analysis & Modeling"
+    }
+  ]
+}

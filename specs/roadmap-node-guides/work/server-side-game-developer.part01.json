@@ -1,0 +1,512 @@
+{
+  "pick-server-languages": {
+    "description": "Choosing the implementation language for a game server weighs throughput, latency determinism, memory behaviour, and ecosystem support. This section compares C++, Rust, Go, C#/.NET, and managed platforms by what each optimises: raw simulation control, cheap concurrency, or fast operational delivery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "C++ — Get Started",
+        "url": "https://isocpp.org/get-started"
+      },
+      {
+        "kind": "docs",
+        "title": "The Rust Programming Language — Table of Contents",
+        "url": "https://doc.rust-lang.org/book/title-page.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Go — Documentation",
+        "url": "https://go.dev/doc/"
+      }
+    ]
+  },
+  "c-dedicated-simulation-engine": {
+    "description": "C++ gives direct control over memory layout, threading, and cache behaviour, which is why most dedicated simulation engines are written in it. Modern C++ (RAII, move semantics, std::atomic) keeps that control while avoiding manual leaks, but build complexity and undefined behaviour bugs require discipline.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "cppreference — C++ Language Reference",
+        "url": "https://en.cppreference.com/w/cpp/language"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Welcome Back to C++ (Modern C++)",
+        "url": "https://learn.microsoft.com/en-us/cpp/cpp/welcome-back-to-cpp-modern-cpp"
+      },
+      {
+        "kind": "article",
+        "title": "isocpp.org — C++ Core Guidelines",
+        "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
+      }
+    ]
+  },
+  "headless-simulation-loop-60hz-128hz": {
+    "description": "A headless server runs the simulation without rendering, ticking on a fixed schedule such as 60 or 128 ticks per second. An accumulator loop decouples ticks from wall-clock time; each tick drains queued inputs, advances physics by a fixed step, and broadcasts relevant state.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Fix Your Timestep!",
+        "url": "https://gafferongames.com/post/fix_your_timestep/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Game programming (game loop)",
+        "url": "https://en.wikipedia.org/wiki/Game_programming"
+      }
+    ]
+  },
+  "deterministic-physics-integration": {
+    "description": "Deterministic physics guarantees the same inputs produce identical results on every machine, enabling lockstep and rollback netcode. It requires fixed timesteps, stable iteration order, and controlled floating-point behaviour, because tiny rounding differences compound quickly into visible divergence.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Deterministic Lockstep",
+        "url": "https://gafferongames.com/post/deterministic_lockstep/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Deterministic simulation",
+        "url": "https://en.wikipedia.org/wiki/Deterministic_simulation"
+      }
+    ]
+  },
+  "zero-gc-memory-control": {
+    "description": "Garbage-collection pauses are unacceptable when a tick budget is only a few milliseconds, so real-time servers preallocate arenas, object pools, and reusable buffers. Zero-GC design bounds latency and reduces fragmentation, at the cost of manual lifetime management and stricter ownership rules.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Garbage Collection Fundamentals",
+        "url": "https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/"
+      },
+      {
+        "kind": "docs",
+        "title": "cppreference — Dynamic Memory Management",
+        "url": "https://en.cppreference.com/w/cpp/memory"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Memory pool",
+        "url": "https://en.wikipedia.org/wiki/Memory_pool"
+      }
+    ]
+  },
+  "concurrency-thread-affinity": {
+    "description": "Pinning a simulation or network thread to a specific CPU core improves cache locality and removes migration jitter, keeping physics updates on one thread while I/O workers run on others. Affinity calls such as pthread_setaffinity_np or SetThreadAffinityMask make this explicit, but oversubscription can starve work.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "man7.org — sched_setaffinity(2)",
+        "url": "https://man7.org/linux/man-pages/man2/sched_setaffinity.2.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — SetThreadAffinityMask",
+        "url": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-setthreadaffinitymask"
+      },
+      {
+        "kind": "docs",
+        "title": "cppreference — std::thread::hardware_concurrency",
+        "url": "https://en.cppreference.com/w/cpp/thread/thread/hardware_concurrency"
+      }
+    ]
+  },
+  "memory-safety-without-garbage-collection": {
+    "description": "Rust's ownership and borrow checking enforce memory safety at compile time without a runtime collector, making it attractive for servers needing C-like latency. Lifetimes and Send/Sync bounds catch use-after-free and data races early, though the learning curve and compile times are real trade-offs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Book — Understanding Ownership",
+        "url": "https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Memory safety",
+        "url": "https://en.wikipedia.org/wiki/Memory_safety"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust Standard Library — Send and Sync",
+        "url": "https://doc.rust-lang.org/std/marker/trait.Send.html"
+      }
+    ]
+  },
+  "high-throughput-async-actors-tokio-actix": {
+    "description": "Tokio provides a work-stealing async runtime for Rust, while Actix layers an actor model over it for per-entity state and message passing. Actor isolation fits game rooms and sessions well, but blocking inside async tasks or using unbounded channels can silently stall the runtime.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tokio Tutorial",
+        "url": "https://tokio.rs/tokio/tutorial"
+      },
+      {
+        "kind": "official",
+        "title": "Actix Web Documentation",
+        "url": "https://actix.rs/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Tokio — Shared State (Arc/Mutex)",
+        "url": "https://tokio.rs/tokio/tutorial/shared-state"
+      }
+    ]
+  },
+  "zero-copy-network-buffers": {
+    "description": "Zero-copy techniques pass ownership of packet buffers through pools instead of copying payloads between layers. Scatter/gather I/O with sendmsg, splice/sendfile, and reference-counted byte buffers cut CPU time per packet, which matters at thousands of packets per second.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Zero-copy",
+        "url": "https://en.wikipedia.org/wiki/Zero-copy"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — sendfile(2)",
+        "url": "https://man7.org/linux/man-pages/man2/sendfile.2.html"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — recvmsg(2)",
+        "url": "https://man7.org/linux/man-pages/man2/recvmsg.2.html"
+      }
+    ]
+  },
+  "go-matchmaking-platform-apis": {
+    "description": "Go's lightweight concurrency primitives and fast HTTP/JSON tooling make it a common choice for matchmaking queues, player account services, and platform APIs. Goroutine-per-request servers scale well, though garbage-collection pauses and interface-heavy abstractions need attention on latency-sensitive paths.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Go — Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "official",
+        "title": "Go — Documentation",
+        "url": "https://go.dev/doc/"
+      },
+      {
+        "kind": "docs",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "matchmaking-fleet-services": {
+    "description": "A matchmaking fleet combines a queue service that pairs players with a scheduler that places them on game server instances. Separating queue state from fleet allocation lets the matchmaker retry or cancel tickets and lets server pools scale independently of the API tier.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Open Match — Overview",
+        "url": "https://open-match.dev/site/docs/overview/"
+      },
+      {
+        "kind": "docs",
+        "title": "Agones — Overview",
+        "url": "https://agones.dev/site/docs/overview/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Multiplayer Servers",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/multiplayer/servers/"
+      }
+    ]
+  },
+  "goroutines-lightweight-channels": {
+    "description": "Goroutines are multiplexed onto OS threads by the Go runtime and start with small stacks, so thousands can run concurrently. Channels and select coordinate them without locks, but shared mutable state and unconsumed channel sends can still deadlock or leak goroutines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go — Concurrency",
+        "url": "https://go.dev/tour/concurrency/1"
+      },
+      {
+        "kind": "article",
+        "title": "Go Blog — Pipelines and Cancellation",
+        "url": "https://go.dev/blog/pipelines"
+      },
+      {
+        "kind": "docs",
+        "title": "Go — Concurrency is not Parallelism (talk)",
+        "url": "https://go.dev/talks/2012/waza.slide"
+      }
+    ]
+  },
+  "grpc-protobuf-microservices": {
+    "description": "gRPC exposes typed RPCs defined in Protocol Buffers over HTTP/2, generating client and server stubs in many languages. Streaming RPCs suit matchmaking and fleet coordination, while binary framing and HTTP/2 multiplexing reduce payload overhead compared with JSON over HTTP/1.1.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "gRPC — Core Concepts",
+        "url": "https://grpc.io/docs/what-is-grpc/core-concepts/"
+      },
+      {
+        "kind": "official",
+        "title": "Protocol Buffers — Language Guide (proto3)",
+        "url": "https://protobuf.dev/programming-guides/proto3/"
+      },
+      {
+        "kind": "docs",
+        "title": "gRPC — Basics Tutorial (Go)",
+        "url": "https://grpc.io/docs/languages/go/basics/"
+      }
+    ]
+  },
+  "managed-platforms": {
+    "description": "Managed backends such as PlayFab, GameLift, and Nakama host player accounts, lobbies, leaderboards, and server fleets so teams avoid building operations from scratch. They trade control and per-request cost for faster launches and built-in scaling, and often lock logic into vendor SDKs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Documentation",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/"
+      },
+      {
+        "kind": "docs",
+        "title": "Heroic Labs — Nakama Documentation",
+        "url": "https://heroiclabs.com/docs/nakama/"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS — Amazon GameLift Developer Guide",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/developerguide/"
+      }
+    ]
+  },
+  "c-net-unity-headless-dedicated-servers": {
+    "description": "Unity can build a dedicated server as a headless Linux binary using the Dedicated Server build target, running the same scenes and physics without a renderer. Server code must avoid camera, audio, and UI assumptions, and .NET on Linux keeps GC pauses manageable with pooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Manual — Dedicated Server",
+        "url": "https://docs.unity3d.com/Manual/dedicated-server.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — .NET Garbage Collection",
+        "url": "https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/"
+      },
+      {
+        "kind": "docs",
+        "title": "Unity Manual — Command Line Arguments",
+        "url": "https://docs.unity3d.com/Manual/PlayerCommandLineArguments.html"
+      }
+    ]
+  },
+  "os-network-performance-tuning": {
+    "description": "Kernel and NIC parameters control socket buffers, queue lengths, interrupt handling, and packet processing. Tuning for a game workload means measuring latency and drops under load rather than pasting generic sysctl snippets, since oversized buffers and busy polling can also add jitter.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linux Kernel — IP Sysctl Documentation",
+        "url": "https://docs.kernel.org/networking/ip-sysctl.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Linux Kernel — Networking Documentation",
+        "url": "https://docs.kernel.org/networking/"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — tcp(7)",
+        "url": "https://man7.org/linux/man-pages/man7/tcp.7.html"
+      }
+    ]
+  },
+  "linux-kernel-optimization": {
+    "description": "Kernel choice and configuration affect network stack latency: low-latency or BBR congestion control, disabled energy-saving idle states, tuned scheduler policies, and updated NIC drivers all matter. Changes should be measured per workload, as generic tuning can raise CPU use or destabilise throughput.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linux Kernel — Networking Documentation",
+        "url": "https://docs.kernel.org/networking/"
+      },
+      {
+        "kind": "official",
+        "title": "Linux Kernel — IP Sysctl Documentation",
+        "url": "https://docs.kernel.org/networking/ip-sysctl.html"
+      },
+      {
+        "kind": "docs",
+        "title": "The Linux Kernel Archives",
+        "url": "https://www.kernel.org/"
+      }
+    ]
+  },
+  "linux-sysctl-socket-buffer-tuning-rmem-wmem": {
+    "description": "net.core.rmem_max, wmem_max, tcp_rmem, and tcp_wmem set the upper bounds and autotuning ranges for socket buffers. Raising them absorbs bursts and high bandwidth-delay products, but large buffers increase memory use and can inflate queueing delay if left oversized.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linux Kernel — IP Sysctl (socket buffers)",
+        "url": "https://docs.kernel.org/networking/ip-sysctl.html"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — socket(7)",
+        "url": "https://man7.org/linux/man-pages/man7/socket.7.html"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — tcp(7)",
+        "url": "https://man7.org/linux/man-pages/man7/tcp.7.html"
+      }
+    ]
+  },
+  "i-o-multiplexing-epoll-kqueue-io-uring": {
+    "description": "Event-driven servers wait on thousands of sockets in one thread using epoll on Linux, kqueue on BSD and macOS, or io_uring for ring-based submission and completion. Level-triggered epoll is straightforward; edge-triggered mode and io_uring require careful draining and buffer management to avoid missed events.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "man7.org — epoll(7)",
+        "url": "https://man7.org/linux/man-pages/man7/epoll.7.html"
+      },
+      {
+        "kind": "docs",
+        "title": "FreeBSD — kqueue(2)",
+        "url": "https://man.freebsd.org/cgi/man.cgi?kqueue"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — io_uring(7)",
+        "url": "https://man7.org/linux/man-pages/man7/io_uring.7.html"
+      }
+    ]
+  },
+  "cpu-pinning-numa-awareness": {
+    "description": "On multi-socket machines, memory access latency depends on which NUMA node owns the page. Pinning threads with sched_setaffinity and allocating memory locally with mbind or numactl prevents cross-socket traffic, which especially helps tick-sensitive simulation and packet-processing threads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linux Kernel — NUMA Memory Policy",
+        "url": "https://docs.kernel.org/admin-guide/mm/numa_memory_policy.html"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — sched_setaffinity(2)",
+        "url": "https://man7.org/linux/man-pages/man2/sched_setaffinity.2.html"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — numa(3)",
+        "url": "https://man7.org/linux/man-pages/man3/numa.3.html"
+      }
+    ]
+  },
+  "timer-precision-clock-gettime-nanosleep-hpet": {
+    "description": "Accurate tick scheduling relies on clock_gettime with CLOCK_MONOTONIC and clock_nanosleep with TIMER_ABSTIME to avoid drift from relative sleeps. High-resolution timers and hybrid busy-wait approaches reduce wake-up latency, though wakeups cost CPU and timer slack can add jitter.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "man7.org — clock_gettime(2)",
+        "url": "https://man7.org/linux/man-pages/man2/clock_gettime.2.html"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — clock_nanosleep(2)",
+        "url": "https://man7.org/linux/man-pages/man2/clock_nanosleep.2.html"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — nanosleep(2)",
+        "url": "https://man7.org/linux/man-pages/man2/nanosleep.2.html"
+      }
+    ]
+  },
+  "os-socket-subsystems": {
+    "description": "The kernel socket layer handles send/receive queues, memory accounting, and protocol dispatch shared by TCP and UDP. Understanding how packets move from the NIC through the IP stack to a socket helps diagnose drops in /proc/net/snmp and interpret socket error codes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linux Kernel — Networking Documentation",
+        "url": "https://docs.kernel.org/networking/"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — socket(7)",
+        "url": "https://man7.org/linux/man-pages/man7/socket.7.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Linux Kernel — /proc/net/snmp",
+        "url": "https://docs.kernel.org/networking/snmp_counter.html"
+      }
+    ]
+  },
+  "mtu-maximum-transmission-unit-jumbo-frames": {
+    "description": "MTU is the largest IP packet a link carries, typically 1500 bytes on Ethernet and 9000 for jumbo frames on a tuned LAN. Path MTU discovery avoids fragmentation on the internet; jumbo frames reduce per-packet overhead in data centres but require every hop and NIC to agree.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Maximum transmission unit",
+        "url": "https://en.wikipedia.org/wiki/Maximum_transmission_unit"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Jumbo frame",
+        "url": "https://en.wikipedia.org/wiki/Jumbo_frame"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Path MTU discovery",
+        "url": "https://en.wikipedia.org/wiki/Path_MTU_Discovery"
+      }
+    ]
+  },
+  "ip-fragmentation-avoidance-packets-1200-bytes": {
+    "description": "IP fragmentation splits packets that exceed the path MTU, and losing any fragment discards the whole datagram, which is costly for real-time traffic. Keeping game packets under roughly 1200 bytes, the IPv6 minimum MTU, avoids fragmentation and loss amplification on both IPv4 and IPv6 paths.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — IP fragmentation",
+        "url": "https://en.wikipedia.org/wiki/IP_fragmentation"
+      },
+      {
+        "kind": "docs",
+        "title": "RFC 8900 — IP Fragmentation Considered Fragile",
+        "url": "https://www.rfc-editor.org/rfc/rfc8900"
+      },
+      {
+        "kind": "docs",
+        "title": "RFC 8200 — IPv6 Specification (minimum MTU)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8200"
+      }
+    ]
+  },
+  "network-interface-card-nic-ring-buffers": {
+    "description": "NICs receive and transmit packets through descriptor ring buffers configured with ethtool. Undersized rings drop packets under bursts, while huge rings add latency from batching; interrupt coalescing settings similarly trade CPU load against response time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "man7.org — ethtool(8)",
+        "url": "https://man7.org/linux/man-pages/man8/ethtool.8.html"
+      },
+      {
+        "kind": "official",
+        "title": "Linux Kernel — Networking Documentation",
+        "url": "https://docs.kernel.org/networking/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Network interface controller",
+        "url": "https://en.wikipedia.org/wiki/Network_interface_controller"
+      }
+    ]
+  },
+  "socket-options-so-reuseport-tcp-nodelay": {
+    "description": "SO_REUSEPORT lets multiple sockets or processes bind the same port and have the kernel distribute incoming packets, helping scale UDP and TCP servers across cores. TCP_NODELAY disables Nagle's algorithm so small writes go out immediately, lowering latency for real-time messages at the cost of more packets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "man7.org — socket(7) (SO_REUSEPORT)",
+        "url": "https://man7.org/linux/man-pages/man7/socket.7.html"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — tcp(7) (TCP_NODELAY)",
+        "url": "https://man7.org/linux/man-pages/man7/tcp.7.html"
+      },
+      {
+        "kind": "article",
+        "title": "LWN — SO_REUSEPORT",
+        "url": "https://lwn.net/Articles/542629/"
+      }
+    ]
+  }
+}

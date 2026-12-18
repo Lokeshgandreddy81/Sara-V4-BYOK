@@ -1,0 +1,1077 @@
+{
+  "product-management-foundations": {
+    "description": "Product management sits at the intersection of customer value, business viability, and technical feasibility, guiding a product from initial discovery through scale and retirement. Effective managers balance short-term delivery commitments against long-term market positioning while guarding against the feature-factory trap of measuring output instead of outcomes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Product Management Overview",
+        "url": "https://en.wikipedia.org/wiki/Product_management"
+      },
+      {
+        "kind": "article",
+        "title": "Product Strategy Overview (SVPG)",
+        "url": "https://www.svpg.com/product-strategy-overview/"
+      }
+    ]
+  },
+  "core-concepts": {
+    "description": "Core product management concepts establish shared vocabulary around value creation, customer problems, opportunity cost, and iterative validation. Mastering distinctions between outputs, outcomes, and business impact prevents teams from shipping polished features that fail to move retention or revenue.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Product Management Glossary (ProductPlan)",
+        "url": "https://www.productplan.com/glossary"
+      },
+      {
+        "kind": "article",
+        "title": "Product Management (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Product_management"
+      }
+    ]
+  },
+  "product-vs-project-vs-program": {
+    "description": "Product management owns ongoing customer and business outcomes for a living offering, whereas project management delivers a bounded scope on a fixed timeline and budget. Program management coordinates multiple interdependent projects toward a broader strategic initiative, and conflating these roles often turns product managers into schedule trackers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Program Management (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Program_management"
+      },
+      {
+        "kind": "article",
+        "title": "What is Agile Project Management? (Atlassian)",
+        "url": "https://www.atlassian.com/agile/project-management"
+      }
+    ]
+  },
+  "the-product-triad-product-tech-design": {
+    "description": "The product triad pairs a product manager, a tech lead, and a product designer to co-own discovery and delivery rather than tossing specifications over departmental walls. Each partner brings a distinct lens covering value, feasibility, and usability, reducing costly late-stage rework when architecture or interaction trade-offs surface early.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Product Discovery (SVPG)",
+        "url": "https://www.svpg.com/product-discovery/"
+      },
+      {
+        "kind": "article",
+        "title": "Product Design (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Product_design"
+      }
+    ]
+  },
+  "product-lifecycle-stages-0-to-1-vs-growth": {
+    "description": "Zero-to-one product work focuses on validating problem-solution fit and finding a repeatable wedge with minimal viable products, accepting rough edges for speed of learning. Growth-stage work shifts toward funnel optimization, reliability, monetization, and operational scale, where applying early-stage shortcuts can erode trust and increase churn.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Product Lifecycle (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Product_lifecycle"
+      },
+      {
+        "kind": "article",
+        "title": "Minimum Viable Product (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Minimum_viable_product"
+      }
+    ]
+  },
+  "product-thinking-problem-solving": {
+    "description": "Product thinking frames work around underlying user pain points and desired behavioral changes before debating interface details or engineering solutions. Practitioners decompose ambiguous complaints using root-cause analysis and hypothesis trees, avoiding solution-first bias where teams build whatever a loud stakeholder requests.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Product Discovery (SVPG)",
+        "url": "https://www.svpg.com/product-discovery/"
+      },
+      {
+        "kind": "article",
+        "title": "Building Product, Talking to Users, and Growing (YC)",
+        "url": "https://www.ycombinator.com/library/dS-how-to-start-a-startup-building-product-talking-to-users-and-growing"
+      }
+    ]
+  },
+  "business-acumen-commercial-awareness": {
+    "description": "Commercial awareness connects roadmap choices to revenue drivers, gross margins, customer acquisition cost, and payback periods. Product managers who understand unit economics and sales motion constraints can negotiate trade-offs credibly with finance and leadership instead of pitching disconnected user wishlists.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Contribution Margin (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Contribution_margin"
+      },
+      {
+        "kind": "article",
+        "title": "Business Model Canvas (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Business_Model_Canvas"
+      }
+    ]
+  },
+  "technical-fluency-for-pms": {
+    "description": "Technical fluency enables product managers to evaluate API boundaries, data models, latency budgets, and architectural trade-offs without dictating implementation code. Understanding how systems scale and accumulate debt leads to realistic scoping, sharper risk questions, and stronger trust with engineering partners.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Software Architecture (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Software_architecture"
+      },
+      {
+        "kind": "article",
+        "title": "Technical Debt (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Technical_debt"
+      }
+    ]
+  },
+  "user-research-insights": {
+    "description": "User research systematically collects behavioral and attitudinal evidence to uncover unmet needs, workflow friction, and mental models. Triangulating interviews, usability tests, and product telemetry prevents teams from extrapolating anecdotes or mistaking stated preferences for actual usage.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "User Interviews 101 (NN/g)",
+        "url": "https://www.nngroup.com/articles/user-interviews/"
+      },
+      {
+        "kind": "article",
+        "title": "How to Talk to Users (YC)",
+        "url": "https://www.ycombinator.com/library/Iq-how-to-talk-to-users"
+      }
+    ]
+  },
+  "qualitative-research": {
+    "description": "Qualitative research explores why users behave a certain way through contextual inquiry, diary studies, usability testing, and open-ended interviews. It excels at surfacing unexpected workarounds and emotional friction, though small sample sizes mean findings must be paired with quantitative data before sizing market impact.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Qualitative Research (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Qualitative_research"
+      },
+      {
+        "kind": "article",
+        "title": "User Interviews 101 (NN/g)",
+        "url": "https://www.nngroup.com/articles/user-interviews/"
+      }
+    ]
+  },
+  "customer-interview-techniques": {
+    "description": "Effective customer interviews anchor questions in specific past behaviors rather than hypothetical future intentions, asking users to walk through recent workflows and workarounds. Interviewers avoid leading questions and pitching solutions too early, since polite compliments frequently mask weak willingness to switch or pay.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "User Interviews 101 (NN/g)",
+        "url": "https://www.nngroup.com/articles/user-interviews/"
+      },
+      {
+        "kind": "article",
+        "title": "How to Talk to Users (YC)",
+        "url": "https://www.ycombinator.com/library/Iq-how-to-talk-to-users"
+      }
+    ]
+  },
+  "survey-design-quantitative-feedback": {
+    "description": "Quantitative surveys measure prevalence, satisfaction, and segment differences at scale using structured rating scales, screening questions, and randomized option order. Poorly worded double-barreled questions, response bias, and low completion rates can distort conclusions if instruments are not piloted first.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Survey Methodology (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Survey_methodology"
+      }
+    ]
+  },
+  "user-personas-empathy-maps": {
+    "description": "User personas synthesize recurring behavioral patterns, goals, and constraints across research participants, while empathy maps capture what a segment says, thinks, does, and feels in a specific context. Grounding both artifacts in real interview evidence avoids stereotypes and fictional demographic profiles that teams ignore.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Empathy Mapping (NN/g)",
+        "url": "https://www.nngroup.com/articles/empathy-mapping/"
+      },
+      {
+        "kind": "article",
+        "title": "Persona in User Experience (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Persona_(user_experience)"
+      }
+    ]
+  },
+  "jobs-to-be-done-jtbd-framework": {
+    "description": "The Jobs To Be Done framework analyzes the functional, emotional, and social progress a customer hires a product to achieve in a given circumstance. Framing competition around the underlying job exposes non-obvious substitutes like spreadsheets or manual habits, preventing narrow feature-by-feature comparisons.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Outcome-Driven Innovation and JTBD (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Outcome-Driven_Innovation"
+      }
+    ]
+  },
+  "customer-journey-mapping": {
+    "description": "Customer journey maps visualize end-to-end user actions, touchpoints, emotions, and handoffs across channels to pinpoint drop-off moments and ownership gaps. Effective maps rely on empirical research rather than internal assumptions and link each pain point to concrete product or operational improvements.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Customer Journey Maps (NN/g)",
+        "url": "https://www.nngroup.com/articles/customer-journey-mapping/"
+      },
+      {
+        "kind": "article",
+        "title": "Research for Customer Journey Mapping (NN/g)",
+        "url": "https://www.nngroup.com/articles/research-journey-mapping/"
+      }
+    ]
+  },
+  "continuous-discovery-habits": {
+    "description": "Continuous discovery embeds weekly customer touchpoints and lightweight assumption tests into the product triad's routine rather than relegating research to quarterly phases. Frequent synthesis keeps opportunity backlogs fresh and reduces confirmation bias before engineering invests heavily in full builds.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Product Discovery (SVPG)",
+        "url": "https://www.svpg.com/product-discovery/"
+      },
+      {
+        "kind": "article",
+        "title": "How to Talk to Users (YC)",
+        "url": "https://www.ycombinator.com/library/Iq-how-to-talk-to-users"
+      }
+    ]
+  },
+  "market-competitive-strategy": {
+    "description": "Market and competitive strategy evaluates industry dynamics, buyer segments, and rival positioning to identify defensible advantages. Strong analysis looks beyond feature parity checklists to examine distribution moats, switching costs, and underserved customer niches where a product can win.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Product Strategy (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Product_strategy"
+      },
+      {
+        "kind": "article",
+        "title": "Product Strategy Overview (SVPG)",
+        "url": "https://www.svpg.com/product-strategy-overview/"
+      }
+    ]
+  },
+  "tam-sam-som-sizing": {
+    "description": "Market sizing separates Total Addressable Market, Serviceable Available Market, and Serviceable Obtainable Market to estimate realistic revenue potential. Bottom-up sizing built from target customer counts, pricing tiers, and conversion assumptions is far more credible than top-down percentages of massive industry reports.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Total Addressable Market (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Total_addressable_market"
+      }
+    ]
+  },
+  "competitive-benchmarking-matrix": {
+    "description": "A competitive benchmarking matrix compares direct and indirect alternatives across customer workflows, pricing, integrations, and perceived strengths. Teams use it to spot differentiation wedges and table-stakes gaps, while guarding against reactive copycat roadmaps that ignore their own target segment's priorities.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Benchmarking (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Benchmarking"
+      },
+      {
+        "kind": "article",
+        "title": "Complete Guide to Product Benchmarks (Amplitude)",
+        "url": "https://amplitude.com/blog/product-benchmarks-guide"
+      }
+    ]
+  },
+  "swot-five-forces-analysis": {
+    "description": "SWOT catalogs internal strengths and weaknesses alongside external opportunities and threats, while Porter's Five Forces evaluates supplier power, buyer power, rivalry, substitutes, and entry barriers. Pairing both lenses clarifies structural profitability pressures, though static lists only add value when translated into concrete strategic trade-offs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SWOT Analysis (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/SWOT_analysis"
+      },
+      {
+        "kind": "article",
+        "title": "Porter's Five Forces Analysis (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Porter%27s_five_forces_analysis"
+      }
+    ]
+  },
+  "blue-ocean-strategy": {
+    "description": "Blue Ocean Strategy seeks uncontested market space by simultaneously pursuing differentiation and lower cost instead of fighting over shrinking margins in crowded categories. Using the Eliminate-Reduce-Raise-Create grid helps product teams strip away legacy industry assumptions and unlock non-customers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Blue Ocean Strategy (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Blue_Ocean_Strategy"
+      }
+    ]
+  },
+  "value-proposition-design": {
+    "description": "Value proposition design maps specific customer jobs, pains, and gains directly to product features, pain relievers, and gain creators. Testing whether buyers care enough about the promised delta to change entrenched habits prevents teams from overbuilding low-impact capabilities.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Value Proposition (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Value_proposition"
+      }
+    ]
+  },
+  "business-model-canvas": {
+    "description": "The Business Model Canvas captures nine interdependent building blocks on one page, linking customer segments and value propositions to channels, revenue streams, key partners, and cost structure. Product managers use it to stress-test monetization shifts and spot misalignments between acquisition costs and pricing.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Business Model Canvas (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Business_Model_Canvas"
+      }
+    ]
+  },
+  "product-strategy-vision": {
+    "description": "Product vision articulates the long-term customer future a team aims to create, while product strategy defines the deliberate choices, target segments, and sequencing required to get there. Clear strategy explicitly states what the team will not pursue so squads can make autonomous daily trade-offs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Vision vs. Strategy (SVPG)",
+        "url": "https://www.svpg.com/vision-vs-strategy/"
+      },
+      {
+        "kind": "article",
+        "title": "Product Strategy Overview (SVPG)",
+        "url": "https://www.svpg.com/product-strategy-overview/"
+      }
+    ]
+  },
+  "north-star-metric-definition": {
+    "description": "A North Star Metric captures the core value a product delivers to customers in a single leading indicator that correlates with long-term revenue retention. Choosing a metric tied to meaningful user outcomes rather than vanity pageviews aligns cross-functional teams, provided guardrail metrics protect against short-term gaming.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Customer Analytics Metrics (Amplitude)",
+        "url": "https://amplitude.com/blog/customer-analytics-metrics"
+      },
+      {
+        "kind": "article",
+        "title": "Product Management Glossary (ProductPlan)",
+        "url": "https://www.productplan.com/glossary"
+      }
+    ]
+  },
+  "input-vs-output-metrics": {
+    "description": "Output metrics such as quarterly revenue or annual retention lag behind product changes, whereas input metrics track controllable leading levers like onboarding completion or weekly active workflows. Mapping causal metric trees lets teams verify whether moving an input metric genuinely drives the downstream business output.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Customer Analytics Metrics (Amplitude)",
+        "url": "https://amplitude.com/blog/customer-analytics-metrics"
+      },
+      {
+        "kind": "docs",
+        "title": "Product Analytics Docs (PostHog)",
+        "url": "https://posthog.com/docs/product-analytics"
+      }
+    ]
+  },
+  "strategic-pillars-bet-formulation": {
+    "description": "Strategic pillars group multi-quarter investments into three to five focused themes, and product bets frame specific initiatives as testable wagers with clear hypotheses, appetite, and success criteria. Treating initiatives as bets encourages teams to kill underperforming ideas early instead of succumbing to sunk-cost fallacy.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Product Strategy Overview (SVPG)",
+        "url": "https://www.svpg.com/product-strategy-overview/"
+      },
+      {
+        "kind": "official",
+        "title": "Shape Up (Basecamp)",
+        "url": "https://basecamp.com/shapeup"
+      }
+    ]
+  },
+  "okrs-goal-setting": {
+    "description": "Objectives and Key Results pair a qualitative, motivating destination with measurable outcome-based key results over a quarterly or annual cycle. A common failure mode is writing feature checklists as key results, which strips teams of flexibility to iterate when an initial solution fails to move the needle.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Objectives and Key Results (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Objectives_and_key_results"
+      }
+    ]
+  },
+  "product-vision-statement": {
+    "description": "A product vision statement summarizes who the product serves, the enduring problem it solves, and the differentiated state it aspires to reach over three to five years. Concise, opinionated vision statements anchor roadmap debates and inspire teams, whereas vague slogans fail to guide real prioritization decisions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Vision vs. Strategy (SVPG)",
+        "url": "https://www.svpg.com/vision-vs-strategy/"
+      }
+    ]
+  },
+  "aligning-strategy-with-business-goals": {
+    "description": "Aligning product strategy with company goals translates executive targets like net dollar retention, market expansion, or margin improvement into concrete product levers. Explicit alignment prevents shadow roadmaps and ensures engineering capacity flows toward initiatives with clear commercial sponsorship.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Product Strategy (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Product_strategy"
+      },
+      {
+        "kind": "article",
+        "title": "Vision vs. Strategy (SVPG)",
+        "url": "https://www.svpg.com/vision-vs-strategy/"
+      }
+    ]
+  },
+  "prioritization-frameworks": {
+    "description": "Prioritization frameworks provide structured criteria for comparing competing opportunities against scarce engineering and design capacity. No scoring formula replaces strategic judgment, so strong teams use frameworks to surface hidden assumptions and force explicit trade-off conversations rather than chasing false numerical precision.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prioritization Frameworks Guide (Atlassian)",
+        "url": "https://www.atlassian.com/agile/product-management/prioritization-framework"
+      }
+    ]
+  },
+  "rice-scoring-reach-impact-confidence-effort": {
+    "description": "RICE scores initiatives by multiplying Reach, Impact, and Confidence, then dividing by Effort in person-months to compare disparate ideas on a common scale. Teams must calibrate impact tiers and anchor confidence in real evidence, otherwise optimistic estimates easily inflate pet projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prioritization Frameworks Guide (Atlassian)",
+        "url": "https://www.atlassian.com/agile/product-management/prioritization-framework"
+      }
+    ]
+  },
+  "moscow-method-must-should-could-won-t": {
+    "description": "The MoSCoW method categorizes requirements into Must-have, Should-have, Could-have, and Won't-have buckets to negotiate release scope under fixed deadlines. Defining clear criteria for Must-haves and documenting Won't-haves explicitly prevents scope creep when stakeholders label every request urgent.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MoSCoW Method (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/MoSCoW_method"
+      },
+      {
+        "kind": "article",
+        "title": "Prioritization Frameworks Guide (Atlassian)",
+        "url": "https://www.atlassian.com/agile/product-management/prioritization-framework"
+      }
+    ]
+  },
+  "value-vs-complexity-matrix": {
+    "description": "A value versus complexity matrix plots candidate initiatives across four quadrants to highlight quick wins, strategic big bets, low-priority fill-ins, and time sinks to avoid. Its visual simplicity works well in cross-functional workshops, though teams should back quadrant placement with data to avoid subjective anchoring.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prioritization Frameworks Guide (Atlassian)",
+        "url": "https://www.atlassian.com/agile/product-management/prioritization-framework"
+      }
+    ]
+  },
+  "kano-model-delighters-vs-basics": {
+    "description": "The Kano model classifies product attributes into basic expectations, linear performance drivers, and unexpected delighters based on how their presence or absence affects customer satisfaction. Because yesterday's delighters gradually commoditize into basic table stakes, teams must rebalance investment as markets mature.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Kano Model (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kano_model"
+      }
+    ]
+  },
+  "opportunity-solution-trees": {
+    "description": "Opportunity Solution Trees visually connect a single desired outcome to customer opportunities, candidate solutions, and assumption tests in a structured hierarchy. Mapping multiple solutions per opportunity prevents premature commitment to the first idea and makes discovery reasoning transparent to stakeholders.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Product Discovery (SVPG)",
+        "url": "https://www.svpg.com/product-discovery/"
+      }
+    ]
+  },
+  "cost-of-delay-wsjf": {
+    "description": "Weighted Shortest Job First prioritizes work by dividing Cost of Delay—combining user business value, time criticality, and risk reduction—by job duration. Sequencing high-urgency, smaller items first maximizes economic throughput, though teams must re-evaluate scores whenever deadlines or dependencies shift.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Weighted Shortest Job First Glossary (ProductPlan)",
+        "url": "https://www.productplan.com/glossary/weighted-shortest-job-first"
+      },
+      {
+        "kind": "article",
+        "title": "Cost of Delay (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Cost_of_delay"
+      }
+    ]
+  },
+  "roadmap-planning-specs": {
+    "description": "Roadmap planning and specifications bridge high-level product strategy with executable engineering and design work. Good planning artifacts communicate intent, scope boundaries, and success metrics clearly without locking teams into brittle multi-quarter feature promises.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Product Roadmap Guide (Atlassian)",
+        "url": "https://www.atlassian.com/agile/product-management/product-roadmaps"
+      }
+    ]
+  },
+  "outcome-based-vs-feature-roadmaps": {
+    "description": "Feature roadmaps commit to specific deliverables and dates, often encouraging teams to ship outputs even when discovery disproves their value. Outcome-based roadmaps organize commitments around customer problems and measurable targets, preserving room to pivot solutions while still giving leadership visibility into priorities.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Product Roadmap Guide (Atlassian)",
+        "url": "https://www.atlassian.com/agile/product-management/product-roadmaps"
+      },
+      {
+        "kind": "article",
+        "title": "Vision vs. Strategy (SVPG)",
+        "url": "https://www.svpg.com/vision-vs-strategy/"
+      }
+    ]
+  },
+  "theme-based-roadmap-formatting-now-next-later": {
+    "description": "The Now, Next, Later format organizes roadmap themes by time horizon and confidence level rather than rigid calendar quarters. Immediate work in Now carries detailed scope, Next outlines validated upcoming problems, and Later captures directional bets without creating false delivery deadlines.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Product Roadmap Guide (Atlassian)",
+        "url": "https://www.atlassian.com/agile/product-management/product-roadmaps"
+      }
+    ]
+  },
+  "communicating-the-roadmap-to-stakeholders": {
+    "description": "Effective roadmap communication tailors altitude and framing to each audience, highlighting business outcomes for executives, launch readiness for sales, and dependencies for partner teams. Stating explicit trade-offs, confidence levels, and what was deprioritized prevents roadmap slides from being misread as contractual guarantees.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Product Roadmap Guide (Atlassian)",
+        "url": "https://www.atlassian.com/agile/product-management/product-roadmaps"
+      },
+      {
+        "kind": "article",
+        "title": "Stakeholder Management (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Stakeholder_management"
+      }
+    ]
+  },
+  "writing-effective-prds-product-requirement-docs": {
+    "description": "A strong Product Requirements Document concisely defines the user problem, target audience, non-goals, functional requirements, edge cases, and measurable success criteria. Keeping PRDs living and collaborative avoids waterfall handoffs while ensuring engineering, design, and QA share one unambiguous source of truth.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Product Requirements Document (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Product_requirements_document"
+      }
+    ]
+  },
+  "user-story-mapping-epics": {
+    "description": "User story mapping arranges epics and user stories horizontally along the customer workflow and vertically by priority to slice thin, usable releases. Visualizing the full end-to-end backbone prevents flat backlogs from hiding missing steps that break the user experience at launch.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "User Story (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/User_story"
+      },
+      {
+        "kind": "article",
+        "title": "Product Backlog Guide (Atlassian)",
+        "url": "https://www.atlassian.com/agile/scrum/backlogs"
+      }
+    ]
+  },
+  "acceptance-criteria-gherkin-bdd": {
+    "description": "Acceptance criteria specify the testable conditions a feature must satisfy before release, and Gherkin syntax structures them into Given, When, Then scenarios for behavior-driven development. Concrete scenarios uncover ambiguous edge cases during refinement and align product managers, engineers, and QA on expected behavior.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Gherkin Reference (Cucumber)",
+        "url": "https://cucumber.io/docs/gherkin/reference/"
+      },
+      {
+        "kind": "article",
+        "title": "Behavior-Driven Development (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Behavior-driven_development"
+      }
+    ]
+  },
+  "agile-execution-backlog-management": {
+    "description": "Agile execution delivers incremental customer value in short feedback cycles while keeping the product backlog ordered, pruned, and aligned with current strategy. Disciplined backlog hygiene removes stale tickets so teams focus on high-leverage work instead of drowning in hundreds of unbuildable requests.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Product Backlog Guide (Atlassian)",
+        "url": "https://www.atlassian.com/agile/scrum/backlogs"
+      },
+      {
+        "kind": "official",
+        "title": "The Scrum Guide",
+        "url": "https://scrumguides.org/scrum-guide.html"
+      }
+    ]
+  },
+  "scrum-vs-kanban-vs-shape-up": {
+    "description": "Scrum organizes work into timeboxed sprints with defined roles and ceremonies, Kanban optimizes continuous flow with work-in-progress limits, and Shape Up pairs fixed six-week cycles with shaped pitches and variable scope. Choosing a cadence depends on work predictability, interrupt volume, and team autonomy rather than dogma.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Scrum Guide",
+        "url": "https://scrumguides.org/scrum-guide.html"
+      },
+      {
+        "kind": "official",
+        "title": "Shape Up (Basecamp)",
+        "url": "https://basecamp.com/shapeup"
+      }
+    ]
+  },
+  "sprint-planning-backlog-grooming": {
+    "description": "Backlog refinement decomposes upcoming epics, clarifies acceptance criteria, and resolves open questions ahead of sprint planning so teams commit to realistic sprint goals. Skipping refinement turns planning meetings into chaotic estimation sessions and drives mid-sprint spillover.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Product Backlog vs. Sprint Backlog (Atlassian)",
+        "url": "https://www.atlassian.com/agile/project-management/sprint-backlog-product-backlog"
+      },
+      {
+        "kind": "article",
+        "title": "Agile Ceremonies Guide (Atlassian)",
+        "url": "https://www.atlassian.com/agile/scrum/ceremonies"
+      }
+    ]
+  },
+  "sprint-demos-retrospectives": {
+    "description": "Sprint reviews inspect working increments with stakeholders to gather product feedback and adapt the backlog, while retrospectives let the team examine its own process and commit to concrete workflow experiments. Keeping both ceremonies focused on learning rather than status theater sustains continuous improvement.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Sprint Reviews Guide (Atlassian)",
+        "url": "https://www.atlassian.com/agile/scrum/sprint-reviews"
+      },
+      {
+        "kind": "article",
+        "title": "Agile Ceremonies Guide (Atlassian)",
+        "url": "https://www.atlassian.com/agile/scrum/ceremonies"
+      }
+    ]
+  },
+  "technical-debt-allocation-20-rule": {
+    "description": "Reserving roughly twenty percent of engineering capacity for refactoring, upgrades, and reliability work prevents architectural shortcuts from compounding into delivery gridlock. Product managers partner with tech leads to tie debt paydown to tangible risks like incident rates, onboarding speed, or upcoming roadmap velocity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Technical Debt (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Technical_debt"
+      }
+    ]
+  },
+  "managing-blockers-dependencies": {
+    "description": "Managing cross-team dependencies requires surfacing API contracts, data migrations, and legal reviews early through dependency maps and shared milestones. Decoupling architectures or sequencing mock interfaces reduces waiting time when external teams slip their schedules.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What is Agile Project Management? (Atlassian)",
+        "url": "https://www.atlassian.com/agile/project-management"
+      },
+      {
+        "kind": "article",
+        "title": "Scrum Metrics 101 (Atlassian)",
+        "url": "https://www.atlassian.com/agile/scrum/scrum-metrics"
+      }
+    ]
+  },
+  "definition-of-ready-vs-done": {
+    "description": "Definition of Ready establishes the minimum clarity—such as user value, designs, and acceptance criteria—needed before a story enters a sprint, while Definition of Done sets shared quality bars like automated tests, telemetry, and documentation before shipping. Overly rigid checklists can slow flow, so teams keep both agreements lightweight and practical.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Scrum Guide",
+        "url": "https://scrumguides.org/scrum-guide.html"
+      },
+      {
+        "kind": "article",
+        "title": "Product Backlog vs. Sprint Backlog (Atlassian)",
+        "url": "https://www.atlassian.com/agile/project-management/sprint-backlog-product-backlog"
+      }
+    ]
+  },
+  "metrics-kpi-frameworks": {
+    "description": "Structured KPI frameworks translate product health into balanced acquisition, engagement, retention, and monetization indicators alongside counter-metrics that guard quality. Selecting a tight hierarchy of actionable metrics prevents dashboard bloat and keeps teams focused on levers they can actually influence.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Customer Analytics Metrics (Amplitude)",
+        "url": "https://amplitude.com/blog/customer-analytics-metrics"
+      },
+      {
+        "kind": "docs",
+        "title": "Product Analytics Docs (PostHog)",
+        "url": "https://posthog.com/docs/product-analytics"
+      }
+    ]
+  },
+  "pirate-metrics-aarrr-acquisition-to-referral": {
+    "description": "Dave McClure's AARRR framework tracks users across five lifecycle stages: Acquisition, Activation, Retention, Referral, and Revenue. Instrumenting conversion rates between adjacent stages pinpoints the highest-leverage bottleneck, helping teams fix leaky activation or retention before pouring budget into paid acquisition.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AARRR Pirate Metrics Framework (ProductPlan)",
+        "url": "https://www.productplan.com/glossary/aarrr-framework"
+      }
+    ]
+  },
+  "customer-lifetime-value-ltv-cac": {
+    "description": "Customer Lifetime Value estimates the gross margin generated over a customer's relationship, while Customer Acquisition Cost captures blended sales and marketing spend per new customer. Monitoring the LTV to CAC ratio and payback period reveals whether growth is sustainable or quietly burning cash.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Customer Lifetime Value (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Customer_lifetime_value"
+      },
+      {
+        "kind": "article",
+        "title": "Customer Acquisition Cost (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Customer_acquisition_cost"
+      }
+    ]
+  },
+  "churn-rate-retention-cohorts": {
+    "description": "Churn measures the share of customers or recurring revenue lost in a period, while cohort analysis tracks retention curves for groups acquired in the same window or sharing a key behavior. Looking at cohort curves exposes whether retention flattens into a durable core or decays toward zero behind rising top-line signups.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Churn Rate (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Churn_rate"
+      },
+      {
+        "kind": "article",
+        "title": "Cohort Analysis (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Cohort_analysis"
+      }
+    ]
+  },
+  "feature-adoption-engagement-depth": {
+    "description": "Feature adoption tracks both breadth—the share of eligible users trying a capability—and depth, measuring repeat usage frequency and workflow completion over time. Separating one-time curiosity clicks from sustained repeat adoption helps teams decide whether to improve discoverability, iterate on value, or sunset unused features.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Complete Guide to Product Benchmarks (Amplitude)",
+        "url": "https://amplitude.com/blog/product-benchmarks-guide"
+      },
+      {
+        "kind": "docs",
+        "title": "Product Analytics Docs (PostHog)",
+        "url": "https://posthog.com/docs/product-analytics"
+      }
+    ]
+  },
+  "nps-csat-ces-customer-scoring": {
+    "description": "Net Promoter Score gauges long-term advocacy, Customer Satisfaction captures immediate sentiment after an interaction, and Customer Effort Score measures friction in completing a task. Pairing these attitudinal scores with open-text follow-ups and behavioral retention data prevents teams from chasing survey scores without fixing root causes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Net Promoter Score (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Net_promoter_score"
+      },
+      {
+        "kind": "article",
+        "title": "Customer Satisfaction (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Customer_satisfaction"
+      }
+    ]
+  },
+  "active-users-dau-wau-mau-ratios": {
+    "description": "Daily, Weekly, and Monthly Active Users measure active reach across different cadences, and the DAU to MAU ratio quantifies stickiness for products built around frequent habits. Always anchor active definitions to a meaningful value action rather than passive logins, and match the cadence to the product's natural usage frequency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Active Users (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Active_users"
+      },
+      {
+        "kind": "article",
+        "title": "Complete Guide to Product Benchmarks (Amplitude)",
+        "url": "https://amplitude.com/blog/product-benchmarks-guide"
+      }
+    ]
+  },
+  "experimentation-a-b-testing": {
+    "description": "Controlled A/B experiments randomly assign users to control and treatment variants to isolate causal impact on conversion, retention, or revenue. Disciplined experimentation teams pre-register primary and guardrail metrics, check for sample ratio mismatch, and resist peeking early to declare false winners.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "A/B Testing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/A/B_testing"
+      },
+      {
+        "kind": "docs",
+        "title": "Experiments Docs (PostHog)",
+        "url": "https://posthog.com/docs/experiments"
+      }
+    ]
+  },
+  "formulating-falsifiable-hypotheses": {
+    "description": "A falsifiable product hypothesis specifies the target segment, proposed change, expected directional effect on a measurable metric, and underlying rationale so results can genuinely disprove the assumption. Vague hypotheses invite post-hoc storytelling where teams cherry-pick secondary metrics to justify shipping.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Falsifiability (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Falsifiability"
+      },
+      {
+        "kind": "docs",
+        "title": "Experiments Docs (PostHog)",
+        "url": "https://posthog.com/docs/experiments"
+      }
+    ]
+  },
+  "statistical-significance-sample-sizes": {
+    "description": "Power analysis determines the required sample size from baseline conversion rates, minimum detectable effect, significance level, and statistical power before an experiment launches. Underpowered tests miss real wins or produce noisy false positives, and statistical significance alone does not guarantee practical business impact.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Statistical Significance (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Statistical_significance"
+      },
+      {
+        "kind": "article",
+        "title": "A/B Testing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/A/B_testing"
+      }
+    ]
+  },
+  "multivariate-vs-split-testing": {
+    "description": "Split A/B tests compare whole experiences across two or more arms, whereas multivariate tests vary multiple page elements simultaneously to measure interaction effects. Because required traffic multiplies rapidly with every added combination, multivariate testing only fits high-traffic surfaces where fine-grained layout interactions matter.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Multivariate Testing in Marketing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Multivariate_testing_in_marketing"
+      },
+      {
+        "kind": "article",
+        "title": "A/B Testing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/A/B_testing"
+      }
+    ]
+  },
+  "analytics-platforms-amplitude-mixpanel-ga4": {
+    "description": "Event-based product analytics tools like Amplitude, Mixpanel, and PostHog excel at user-level funnels, retention cohorts, and behavioral segmentation, while Google Analytics 4 focuses heavily on web acquisition and campaign attribution. Choosing and integrating the right stack depends on identity resolution needs, warehouse sync, and privacy governance.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Product Analytics Docs (PostHog)",
+        "url": "https://posthog.com/docs/product-analytics"
+      },
+      {
+        "kind": "article",
+        "title": "Google Analytics (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Google_Analytics"
+      }
+    ]
+  },
+  "event-tracking-plan-taxonomy": {
+    "description": "An event tracking plan defines consistent naming conventions such as Object-Action pairs, required properties, data types, and trigger rules across client and server instrumentation. Without governance and schema validation, duplicate or inconsistently named events quickly erode trust in dashboards and slow down analysis.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Events Data Docs (PostHog)",
+        "url": "https://posthog.com/docs/data/events"
+      },
+      {
+        "kind": "docs",
+        "title": "Analytics Glossary (PostHog)",
+        "url": "https://posthog.com/docs/glossary"
+      }
+    ]
+  },
+  "feature-flagging-phased-rollouts": {
+    "description": "Feature flags decouple code deployment from user release, allowing teams to roll out changes gradually from internal staff to small percentage cohorts with instant kill switches. Phased rollouts contain blast radius on risky migrations, though stale flags must be cleaned up routinely to avoid branching complexity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Feature Flags Docs (PostHog)",
+        "url": "https://posthog.com/docs/feature-flags"
+      },
+      {
+        "kind": "article",
+        "title": "Feature Toggle (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Feature_toggle"
+      }
+    ]
+  },
+  "go-to-market-gtm-launch": {
+    "description": "Go-to-market planning orchestrates target audience definition, positioning, distribution channels, pricing, and cross-functional readiness so a release drives real adoption rather than silent deployment. Matching launch tiering to customer impact prevents teams from over-investing in minor updates or under-supporting major bets.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Go-to-Market Strategy (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Go-to-market_strategy"
+      },
+      {
+        "kind": "article",
+        "title": "Product Launch Guide (Atlassian)",
+        "url": "https://www.atlassian.com/agile/product-management/product-launch"
+      }
+    ]
+  },
+  "positioning-messaging-frameworks": {
+    "description": "Positioning defines the competitive alternatives, unique differentiated value, and ideal customer category for a product, while messaging translates that positioning into crisp headlines and proof points for each persona. Weak positioning forces sales and marketing to compete on generic feature checklists and price discounts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Positioning in Marketing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Positioning_(marketing)"
+      },
+      {
+        "kind": "article",
+        "title": "Value Proposition (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Value_proposition"
+      }
+    ]
+  },
+  "pricing-packaging-models-freemium-tiered": {
+    "description": "Pricing and packaging align value metrics—such as seats, usage volume, or capability gates—with customer willingness to pay across freemium, tiered, or usage-based models. Effective packaging creates natural upgrade paths as accounts grow, while poorly placed paywalls either cannibalize paid revenue or choke self-serve activation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Freemium Business Model (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Freemium"
+      },
+      {
+        "kind": "article",
+        "title": "Contribution Margin (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Contribution_margin"
+      }
+    ]
+  },
+  "internal-enablement-sales-cs-marketing": {
+    "description": "Internal enablement equips sales, customer success, support, and marketing teams with battlecards, demo environments, objection-handling scripts, and help documentation before launch day. Investing in enablement early prevents mixed customer messaging, avoidable support escalations, and stalled deal cycles.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Product Marketing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Product_marketing"
+      },
+      {
+        "kind": "article",
+        "title": "Product Launch Guide (Atlassian)",
+        "url": "https://www.atlassian.com/agile/product-management/product-launch"
+      }
+    ]
+  },
+  "alpha-beta-pilot-programs": {
+    "description": "Structured alpha, closed beta, and pilot programs validate usability, performance, and business value with representative design partners before general availability. Clear exit criteria, explicit feedback cadences, and defined support expectations keep pilots from turning into bespoke consulting engagements.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Software Release Life Cycle (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Software_release_life_cycle"
+      },
+      {
+        "kind": "docs",
+        "title": "Feature Flags Docs (PostHog)",
+        "url": "https://posthog.com/docs/feature-flags"
+      }
+    ]
+  },
+  "launch-checklist-post-launch-reviews": {
+    "description": "A launch checklist coordinates engineering readiness, telemetry verification, billing setup, legal sign-off, and communications prior to release, while post-launch reviews compare actual adoption and incident metrics against pre-set targets. Running blameless 30-day reviews closes the accountability loop and informs follow-on iterations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Product Launch Checklist (Atlassian)",
+        "url": "https://www.atlassian.com/agile/product-management/product-launch-checklist"
+      }
+    ]
+  },
+  "feedback-loops-rapid-iteration": {
+    "description": "Tight feedback loops combine in-product telemetry, support ticket tagging, session replays, and follow-up interviews to diagnose post-launch friction quickly. Teams that reserve post-release iteration capacity turn rough v1 launches into high-retention workflows instead of abandoning features the day after launch.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Building Product, Talking to Users, and Growing (YC)",
+        "url": "https://www.ycombinator.com/library/dS-how-to-start-a-startup-building-product-talking-to-users-and-growing"
+      },
+      {
+        "kind": "docs",
+        "title": "Product Analytics Docs (PostHog)",
+        "url": "https://posthog.com/docs/product-analytics"
+      }
+    ]
+  },
+  "stakeholder-alignment-influence": {
+    "description": "Stakeholder alignment builds shared context across engineering, design, sales, legal, and leadership so competing departmental incentives do not derail product execution. Mapping stakeholder influence and interests early allows product managers to surface objections in one-on-ones before high-stakes review meetings.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Stakeholder Management (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Stakeholder_management"
+      }
+    ]
+  },
+  "influence-without-authority": {
+    "description": "Because product managers rarely manage engineers, designers, or go-to-market peers directly, they drive decisions through customer evidence, clear framing, and credible trade-off analysis. Listening first to uncover underlying constraints earns durable buy-in far better than escalating every disagreement to leadership.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Stakeholder Management (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Stakeholder_management"
+      },
+      {
+        "kind": "article",
+        "title": "Product Management Overview (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Product_management"
+      }
+    ]
+  },
+  "managing-up-to-executives": {
+    "description": "Managing up effectively means leading with the recommendation, quantifying business impact and risks concisely, and bringing options rather than open-ended problems to executive reviews. Proactive no-surprises updates on schedule slips or metric misses build trust and preserve team autonomy.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Stakeholder Management (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Stakeholder_management"
+      }
+    ]
+  },
+  "conflict-resolution-consensus-building": {
+    "description": "Constructive conflict resolution separates personal positions from shared customer and business goals, surfacing unspoken assumptions before seeking agreement. Knowing when to build broad consensus versus calling a clear disagree-and-commit decision prevents analysis paralysis and watered-down compromises.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Conflict Resolution (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Conflict_resolution"
+      }
+    ]
+  },
+  "ai-in-product-management-ai-prds-synthetic-personas": {
+    "description": "Modern AI workflows extend product management artifacts with AI-specific PRDs covering model behavior, evaluation datasets, latency budgets, and fallback UX alongside generative tools for synthesis. Teams may use synthetic personas to stress-test early drafts, while remembering that simulated users never replace real customer validation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "People + AI Guidebook (Google PAIR)",
+        "url": "https://pair.withgoogle.com/guidebook/"
+      },
+      {
+        "kind": "docs",
+        "title": "People + AI Patterns (Google PAIR)",
+        "url": "https://pair.withgoogle.com/guidebook/patterns"
+      }
+    ]
+  },
+  "evaluating-ai-llm-feature-feasibility": {
+    "description": "Evaluating LLM and machine learning feasibility requires checking whether probabilistic outputs fit the user's error tolerance, then measuring accuracy, hallucination rates, unit inference cost, and latency on representative evaluation sets. When deterministic rules or simple search solve the problem more reliably and cheaply, skipping AI is the stronger product call.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "People + AI Guidebook (Google PAIR)",
+        "url": "https://pair.withgoogle.com/guidebook/"
+      },
+      {
+        "kind": "article",
+        "title": "Large Language Model (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Large_language_model"
+      }
+    ]
+  },
+  "ethical-responsible-product-design": {
+    "description": "Responsible product design proactively audits privacy, algorithmic bias, dark patterns, accessibility, and misuse vectors throughout discovery and release rather than treating compliance as an afterthought. Applying structured risk frameworks and transparent user controls protects vulnerable users while reducing long-term regulatory and reputational risk.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      },
+      {
+        "kind": "article",
+        "title": "Ethics of Artificial Intelligence (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Ethics_of_artificial_intelligence"
+      }
+    ]
+  }
+}

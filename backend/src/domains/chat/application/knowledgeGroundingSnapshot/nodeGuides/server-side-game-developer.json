@@ -1,0 +1,3322 @@
+{
+  "pick-server-languages": {
+    "description": "Choosing the implementation language for a game server weighs throughput, latency determinism, memory behaviour, and ecosystem support. This section compares C++, Rust, Go, C#/.NET, and managed platforms by what each optimises: raw simulation control, cheap concurrency, or fast operational delivery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "C++ — Get Started",
+        "url": "https://isocpp.org/get-started"
+      },
+      {
+        "kind": "docs",
+        "title": "The Rust Programming Language — Table of Contents",
+        "url": "https://doc.rust-lang.org/book/title-page.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Go — Documentation",
+        "url": "https://go.dev/doc/"
+      }
+    ]
+  },
+  "c-dedicated-simulation-engine": {
+    "description": "C++ gives direct control over memory layout, threading, and cache behaviour, which is why most dedicated simulation engines are written in it. Modern C++ (RAII, move semantics, std::atomic) keeps that control while avoiding manual leaks, but build complexity and undefined behaviour bugs require discipline.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "cppreference — C++ Language Reference",
+        "url": "https://en.cppreference.com/w/cpp/language"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Welcome Back to C++ (Modern C++)",
+        "url": "https://learn.microsoft.com/en-us/cpp/cpp/welcome-back-to-cpp-modern-cpp"
+      },
+      {
+        "kind": "article",
+        "title": "isocpp.org — C++ Core Guidelines",
+        "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
+      }
+    ]
+  },
+  "headless-simulation-loop-60hz-128hz": {
+    "description": "A headless server runs the simulation without rendering, ticking on a fixed schedule such as 60 or 128 ticks per second. An accumulator loop decouples ticks from wall-clock time; each tick drains queued inputs, advances physics by a fixed step, and broadcasts relevant state.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Fix Your Timestep!",
+        "url": "https://gafferongames.com/post/fix_your_timestep/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Game programming (game loop)",
+        "url": "https://en.wikipedia.org/wiki/Game_programming"
+      }
+    ]
+  },
+  "deterministic-physics-integration": {
+    "description": "Deterministic physics guarantees the same inputs produce identical results on every machine, enabling lockstep and rollback netcode. It requires fixed timesteps, stable iteration order, and controlled floating-point behaviour, because tiny rounding differences compound quickly into visible divergence.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Deterministic Lockstep",
+        "url": "https://gafferongames.com/post/deterministic_lockstep/"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Floating Point Determinism",
+        "url": "https://gafferongames.com/post/floating_point_determinism/"
+      }
+    ]
+  },
+  "zero-gc-memory-control": {
+    "description": "Garbage-collection pauses are unacceptable when a tick budget is only a few milliseconds, so real-time servers preallocate arenas, object pools, and reusable buffers. Zero-GC design bounds latency and reduces fragmentation, at the cost of manual lifetime management and stricter ownership rules.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Garbage Collection Fundamentals",
+        "url": "https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/"
+      },
+      {
+        "kind": "docs",
+        "title": "cppreference — Dynamic Memory Management",
+        "url": "https://en.cppreference.com/w/cpp/memory"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Memory pool",
+        "url": "https://en.wikipedia.org/wiki/Memory_pool"
+      }
+    ]
+  },
+  "concurrency-thread-affinity": {
+    "description": "Pinning a simulation or network thread to a specific CPU core improves cache locality and removes migration jitter, keeping physics updates on one thread while I/O workers run on others. Affinity calls such as pthread_setaffinity_np or SetThreadAffinityMask make this explicit, but oversubscription can starve work.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "man7.org — sched_setaffinity(2)",
+        "url": "https://man7.org/linux/man-pages/man2/sched_setaffinity.2.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — SetThreadAffinityMask",
+        "url": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-setthreadaffinitymask"
+      },
+      {
+        "kind": "docs",
+        "title": "cppreference — std::thread::hardware_concurrency",
+        "url": "https://en.cppreference.com/w/cpp/thread/thread/hardware_concurrency"
+      }
+    ]
+  },
+  "memory-safety-without-garbage-collection": {
+    "description": "Rust's ownership and borrow checking enforce memory safety at compile time without a runtime collector, making it attractive for servers needing C-like latency. Lifetimes and Send/Sync bounds catch use-after-free and data races early, though the learning curve and compile times are real trade-offs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Book — Understanding Ownership",
+        "url": "https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Memory safety",
+        "url": "https://en.wikipedia.org/wiki/Memory_safety"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust Standard Library — Send and Sync",
+        "url": "https://doc.rust-lang.org/std/marker/trait.Send.html"
+      }
+    ]
+  },
+  "high-throughput-async-actors-tokio-actix": {
+    "description": "Tokio provides a work-stealing async runtime for Rust, while Actix layers an actor model over it for per-entity state and message passing. Actor isolation fits game rooms and sessions well, but blocking inside async tasks or using unbounded channels can silently stall the runtime.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tokio Tutorial",
+        "url": "https://tokio.rs/tokio/tutorial"
+      },
+      {
+        "kind": "official",
+        "title": "Actix Web Documentation",
+        "url": "https://actix.rs/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Tokio — Shared State (Arc/Mutex)",
+        "url": "https://tokio.rs/tokio/tutorial/shared-state"
+      }
+    ]
+  },
+  "zero-copy-network-buffers": {
+    "description": "Zero-copy techniques pass ownership of packet buffers through pools instead of copying payloads between layers. Scatter/gather I/O with sendmsg, splice/sendfile, and reference-counted byte buffers cut CPU time per packet, which matters at thousands of packets per second.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Zero-copy",
+        "url": "https://en.wikipedia.org/wiki/Zero-copy"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — sendfile(2)",
+        "url": "https://man7.org/linux/man-pages/man2/sendfile.2.html"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — recvmsg(2)",
+        "url": "https://man7.org/linux/man-pages/man2/recvmsg.2.html"
+      }
+    ]
+  },
+  "go-matchmaking-platform-apis": {
+    "description": "Go's lightweight concurrency primitives and fast HTTP/JSON tooling make it a common choice for matchmaking queues, player account services, and platform APIs. Goroutine-per-request servers scale well, though garbage-collection pauses and interface-heavy abstractions need attention on latency-sensitive paths.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Go — Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "official",
+        "title": "Go — Documentation",
+        "url": "https://go.dev/doc/"
+      },
+      {
+        "kind": "docs",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "matchmaking-fleet-services": {
+    "description": "A matchmaking fleet combines a queue service that pairs players with a scheduler that places them on game server instances. Separating queue state from fleet allocation lets the matchmaker retry or cancel tickets and lets server pools scale independently of the API tier.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Open Match — Overview",
+        "url": "https://open-match.dev/site/docs/overview/"
+      },
+      {
+        "kind": "docs",
+        "title": "Agones — Overview",
+        "url": "https://agones.dev/site/docs/overview/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Multiplayer Servers",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/multiplayer/servers/"
+      }
+    ]
+  },
+  "goroutines-lightweight-channels": {
+    "description": "Goroutines are multiplexed onto OS threads by the Go runtime and start with small stacks, so thousands can run concurrently. Channels and select coordinate them without locks, but shared mutable state and unconsumed channel sends can still deadlock or leak goroutines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go — Concurrency",
+        "url": "https://go.dev/tour/concurrency/1"
+      },
+      {
+        "kind": "article",
+        "title": "Go Blog — Pipelines and Cancellation",
+        "url": "https://go.dev/blog/pipelines"
+      },
+      {
+        "kind": "docs",
+        "title": "Go — Concurrency is not Parallelism (talk)",
+        "url": "https://go.dev/talks/2012/waza.slide"
+      }
+    ]
+  },
+  "grpc-protobuf-microservices": {
+    "description": "gRPC exposes typed RPCs defined in Protocol Buffers over HTTP/2, generating client and server stubs in many languages. Streaming RPCs suit matchmaking and fleet coordination, while binary framing and HTTP/2 multiplexing reduce payload overhead compared with JSON over HTTP/1.1.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "gRPC — Core Concepts",
+        "url": "https://grpc.io/docs/what-is-grpc/core-concepts/"
+      },
+      {
+        "kind": "official",
+        "title": "Protocol Buffers — Language Guide (proto3)",
+        "url": "https://protobuf.dev/programming-guides/proto3/"
+      },
+      {
+        "kind": "docs",
+        "title": "gRPC — Basics Tutorial (Go)",
+        "url": "https://grpc.io/docs/languages/go/basics/"
+      }
+    ]
+  },
+  "managed-platforms": {
+    "description": "Managed backends such as PlayFab, GameLift, and Nakama host player accounts, lobbies, leaderboards, and server fleets so teams avoid building operations from scratch. They trade control and per-request cost for faster launches and built-in scaling, and often lock logic into vendor SDKs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Documentation",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/"
+      },
+      {
+        "kind": "docs",
+        "title": "Heroic Labs — Nakama Documentation",
+        "url": "https://heroiclabs.com/docs/nakama/"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS — Amazon GameLift Developer Guide",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/developerguide/"
+      }
+    ]
+  },
+  "c-net-unity-headless-dedicated-servers": {
+    "description": "Unity can build a dedicated server as a headless Linux binary using the Dedicated Server build target, running the same scenes and physics without a renderer. Server code must avoid camera, audio, and UI assumptions, and .NET on Linux keeps GC pauses manageable with pooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unity Manual — Dedicated Server",
+        "url": "https://docs.unity3d.com/Manual/dedicated-server.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — .NET Garbage Collection",
+        "url": "https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/"
+      },
+      {
+        "kind": "docs",
+        "title": "Unity Manual — Command Line Arguments",
+        "url": "https://docs.unity3d.com/Manual/PlayerCommandLineArguments.html"
+      }
+    ]
+  },
+  "os-network-performance-tuning": {
+    "description": "Kernel and NIC parameters control socket buffers, queue lengths, interrupt handling, and packet processing. Tuning for a game workload means measuring latency and drops under load rather than pasting generic sysctl snippets, since oversized buffers and busy polling can also add jitter.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linux Kernel — IP Sysctl Documentation",
+        "url": "https://docs.kernel.org/networking/ip-sysctl.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Linux Kernel — Networking Documentation",
+        "url": "https://docs.kernel.org/networking/"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — tcp(7)",
+        "url": "https://man7.org/linux/man-pages/man7/tcp.7.html"
+      }
+    ]
+  },
+  "linux-kernel-optimization": {
+    "description": "Kernel choice and configuration affect network stack latency: low-latency or BBR congestion control, disabled energy-saving idle states, tuned scheduler policies, and updated NIC drivers all matter. Changes should be measured per workload, as generic tuning can raise CPU use or destabilise throughput.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linux Kernel — Networking Documentation",
+        "url": "https://docs.kernel.org/networking/"
+      },
+      {
+        "kind": "official",
+        "title": "Linux Kernel — IP Sysctl Documentation",
+        "url": "https://docs.kernel.org/networking/ip-sysctl.html"
+      },
+      {
+        "kind": "docs",
+        "title": "The Linux Kernel Archives",
+        "url": "https://www.kernel.org/"
+      }
+    ]
+  },
+  "linux-sysctl-socket-buffer-tuning-rmem-wmem": {
+    "description": "net.core.rmem_max, wmem_max, tcp_rmem, and tcp_wmem set the upper bounds and autotuning ranges for socket buffers. Raising them absorbs bursts and high bandwidth-delay products, but large buffers increase memory use and can inflate queueing delay if left oversized.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linux Kernel — IP Sysctl (socket buffers)",
+        "url": "https://docs.kernel.org/networking/ip-sysctl.html"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — socket(7)",
+        "url": "https://man7.org/linux/man-pages/man7/socket.7.html"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — tcp(7)",
+        "url": "https://man7.org/linux/man-pages/man7/tcp.7.html"
+      }
+    ]
+  },
+  "i-o-multiplexing-epoll-kqueue-io-uring": {
+    "description": "Event-driven servers wait on thousands of sockets in one thread using epoll on Linux, kqueue on BSD and macOS, or io_uring for ring-based submission and completion. Level-triggered epoll is straightforward; edge-triggered mode and io_uring require careful draining and buffer management to avoid missed events.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "man7.org — epoll(7)",
+        "url": "https://man7.org/linux/man-pages/man7/epoll.7.html"
+      },
+      {
+        "kind": "docs",
+        "title": "FreeBSD — kqueue(2)",
+        "url": "https://man.freebsd.org/cgi/man.cgi?kqueue"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — io_uring(7)",
+        "url": "https://man7.org/linux/man-pages/man7/io_uring.7.html"
+      }
+    ]
+  },
+  "cpu-pinning-numa-awareness": {
+    "description": "On multi-socket machines, memory access latency depends on which NUMA node owns the page. Pinning threads with sched_setaffinity and allocating memory locally with mbind or numactl prevents cross-socket traffic, which especially helps tick-sensitive simulation and packet-processing threads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linux Kernel — NUMA Memory Policy",
+        "url": "https://docs.kernel.org/admin-guide/mm/numa_memory_policy.html"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — sched_setaffinity(2)",
+        "url": "https://man7.org/linux/man-pages/man2/sched_setaffinity.2.html"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — numa(3)",
+        "url": "https://man7.org/linux/man-pages/man3/numa.3.html"
+      }
+    ]
+  },
+  "timer-precision-clock-gettime-nanosleep-hpet": {
+    "description": "Accurate tick scheduling relies on clock_gettime with CLOCK_MONOTONIC and clock_nanosleep with TIMER_ABSTIME to avoid drift from relative sleeps. High-resolution timers and hybrid busy-wait approaches reduce wake-up latency, though wakeups cost CPU and timer slack can add jitter.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "man7.org — clock_gettime(2)",
+        "url": "https://man7.org/linux/man-pages/man2/clock_gettime.2.html"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — clock_nanosleep(2)",
+        "url": "https://man7.org/linux/man-pages/man2/clock_nanosleep.2.html"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — nanosleep(2)",
+        "url": "https://man7.org/linux/man-pages/man2/nanosleep.2.html"
+      }
+    ]
+  },
+  "os-socket-subsystems": {
+    "description": "The kernel socket layer handles send/receive queues, memory accounting, and protocol dispatch shared by TCP and UDP. Understanding how packets move from the NIC through the IP stack to a socket helps diagnose drops in /proc/net/snmp and interpret socket error codes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linux Kernel — Networking Documentation",
+        "url": "https://docs.kernel.org/networking/"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — socket(7)",
+        "url": "https://man7.org/linux/man-pages/man7/socket.7.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Linux Kernel — /proc/net/snmp",
+        "url": "https://docs.kernel.org/networking/snmp_counter.html"
+      }
+    ]
+  },
+  "mtu-maximum-transmission-unit-jumbo-frames": {
+    "description": "MTU is the largest IP packet a link carries, typically 1500 bytes on Ethernet and 9000 for jumbo frames on a tuned LAN. Path MTU discovery avoids fragmentation on the internet; jumbo frames reduce per-packet overhead in data centres but require every hop and NIC to agree.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Maximum transmission unit",
+        "url": "https://en.wikipedia.org/wiki/Maximum_transmission_unit"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Jumbo frame",
+        "url": "https://en.wikipedia.org/wiki/Jumbo_frame"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Path MTU discovery",
+        "url": "https://en.wikipedia.org/wiki/Path_MTU_Discovery"
+      }
+    ]
+  },
+  "ip-fragmentation-avoidance-packets-1200-bytes": {
+    "description": "IP fragmentation splits packets that exceed the path MTU, and losing any fragment discards the whole datagram, which is costly for real-time traffic. Keeping game packets under roughly 1200 bytes, the IPv6 minimum MTU, avoids fragmentation and loss amplification on both IPv4 and IPv6 paths.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — IP fragmentation",
+        "url": "https://en.wikipedia.org/wiki/IP_fragmentation"
+      },
+      {
+        "kind": "docs",
+        "title": "RFC 8900 — IP Fragmentation Considered Fragile",
+        "url": "https://www.rfc-editor.org/rfc/rfc8900"
+      },
+      {
+        "kind": "docs",
+        "title": "RFC 8200 — IPv6 Specification (minimum MTU)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8200"
+      }
+    ]
+  },
+  "network-interface-card-nic-ring-buffers": {
+    "description": "NICs receive and transmit packets through descriptor ring buffers configured with ethtool. Undersized rings drop packets under bursts, while huge rings add latency from batching; interrupt coalescing settings similarly trade CPU load against response time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "man7.org — ethtool(8)",
+        "url": "https://man7.org/linux/man-pages/man8/ethtool.8.html"
+      },
+      {
+        "kind": "official",
+        "title": "Linux Kernel — Networking Documentation",
+        "url": "https://docs.kernel.org/networking/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Network interface controller",
+        "url": "https://en.wikipedia.org/wiki/Network_interface_controller"
+      }
+    ]
+  },
+  "socket-options-so-reuseport-tcp-nodelay": {
+    "description": "SO_REUSEPORT lets multiple sockets or processes bind the same port and have the kernel distribute incoming packets, helping scale UDP and TCP servers across cores. TCP_NODELAY disables Nagle's algorithm so small writes go out immediately, lowering latency for real-time messages at the cost of more packets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "man7.org — socket(7) (SO_REUSEPORT)",
+        "url": "https://man7.org/linux/man-pages/man7/socket.7.html"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — tcp(7) (TCP_NODELAY)",
+        "url": "https://man7.org/linux/man-pages/man7/tcp.7.html"
+      },
+      {
+        "kind": "article",
+        "title": "LWN — SO_REUSEPORT",
+        "url": "https://lwn.net/Articles/542629/"
+      }
+    ]
+  },
+  "core-transport-protocols": {
+    "description": "Transport protocols decide how bytes leave one machine and reach another: UDP for minimal overhead, TCP for ordered reliability, QUIC for multiplexed encrypted streams over UDP. The choice fixes latency behaviour, head-of-line semantics, and how much reliability the server must implement itself.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — UDP vs TCP",
+        "url": "https://gafferongames.com/post/udp_vs_tcp/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — WebTransport API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebTransport_API"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Transport layer",
+        "url": "https://en.wikipedia.org/wiki/Transport_layer"
+      }
+    ]
+  },
+  "udp-backbone-of-real-time-games": {
+    "description": "UDP sends datagrams with no handshake, ordering, or retransmission, so a lost packet is simply gone. Real-time games build their own reliability on top because waiting for a stale position to be resent costs more than skipping it.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — UDP vs TCP",
+        "url": "https://gafferongames.com/post/udp_vs_tcp/"
+      },
+      {
+        "kind": "docs",
+        "title": "RFC 768 — User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — User Datagram Protocol",
+        "url": "https://en.wikipedia.org/wiki/User_Datagram_Protocol"
+      }
+    ]
+  },
+  "connectionless-low-overhead-8-byte-header": {
+    "description": "A UDP header is 8 bytes covering source port, destination port, length, and checksum, with no sequence numbers or connection state. That leaves most of the MTU for payload, but the application must supply sequencing, session identity, and integrity checks itself.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RFC 768 — User Datagram Protocol (header format)",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — User Datagram Protocol",
+        "url": "https://en.wikipedia.org/wiki/User_Datagram_Protocol"
+      }
+    ]
+  },
+  "zero-head-of-line-blocking": {
+    "description": "Because each UDP datagram is independent, a lost packet never delays later ones, so fresh input and state keep arriving during loss. Applications that add reliability on top must decide per message whether ordering is worth reintroducing a head-of-line cost.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Head-of-line blocking",
+        "url": "https://en.wikipedia.org/wiki/Head-of-line_blocking"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — UDP vs TCP",
+        "url": "https://gafferongames.com/post/udp_vs_tcp/"
+      }
+    ]
+  },
+  "unreliable-unordered-delivery": {
+    "description": "Unordered delivery means packets can arrive in any order or not at all, which suits state that supersedes earlier state such as positions and snapshots. Code must tolerate reordering explicitly, usually by comparing sequence numbers and discarding anything older than the newest applied update.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Out-of-order delivery",
+        "url": "https://en.wikipedia.org/wiki/Out-of-order_delivery"
+      },
+      {
+        "kind": "docs",
+        "title": "RFC 768 — User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768"
+      }
+    ]
+  },
+  "fast-retransmissions-on-demand": {
+    "description": "Reliable-UDP layers retransmit only messages flagged as reliable, often within a few round trips instead of waiting on TCP timers. Acknowledgment bitfields plus RTT-based resend timing keep critical events like chat or item pickups intact without stalling unrelated traffic.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Reliable Ordered Messages",
+        "url": "https://gafferongames.com/post/reliable_ordered_messages/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Selective Repeat ARQ",
+        "url": "https://en.wikipedia.org/wiki/Selective_repeat_ARQ"
+      }
+    ]
+  },
+  "tcp-turn-based-out-of-band": {
+    "description": "TCP suits turn-based matches, lobbies, chat, leaderboards, and storefronts where ordering and delivery matter more than a few hundred milliseconds. Its congestion control and retransmission make it poor for per-frame state, so games often pair TCP services with UDP gameplay.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RFC 9293 — Transmission Control Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Transmission Control Protocol",
+        "url": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol"
+      }
+    ]
+  },
+  "reliable-stream-delivery": {
+    "description": "TCP presents an ordered byte stream with acknowledgments, retransmission, flow control, and congestion control handled by the kernel. The price is that one lost segment blocks everything behind it until it is resent, which appears to the player as a latency spike.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RFC 9293 — Transmission Control Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Reliable Ordered Messages",
+        "url": "https://gafferongames.com/post/reliable_ordered_messages/"
+      },
+      {
+        "kind": "docs",
+        "title": "man7.org — tcp(7)",
+        "url": "https://man7.org/linux/man-pages/man7/tcp.7.html"
+      }
+    ]
+  },
+  "head-of-line-blocking-latency-penalty": {
+    "description": "Head-of-line blocking occurs when one missing segment stalls all later data in the same ordered stream, so a burst of loss can freeze updates for several round trips. QUIC and multi-channel reliable-UDP designs mitigate it by keeping independent streams separate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Head-of-line blocking",
+        "url": "https://en.wikipedia.org/wiki/Head-of-line_blocking"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — UDP vs TCP",
+        "url": "https://gafferongames.com/post/udp_vs_tcp/"
+      }
+    ]
+  },
+  "ideal-for-lobbies-chat-leaderboards-store": {
+    "description": "Non-gameplay services tolerate TCP's ordering cost because correctness matters more than latency: a duplicated purchase or a lost chat line is worse than a slow one. Running them over TCP or HTTP keeps retries, framing, and backpressure in the kernel and standard libraries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Transmission Control Protocol",
+        "url": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol"
+      }
+    ]
+  },
+  "quic-webtransport": {
+    "description": "QUIC runs over UDP with integrated TLS 1.3, independent streams, and connection migration, and WebTransport exposes it to browsers. It gives web clients low-latency multiplexed transport without the head-of-line blocking of WebSockets over TCP.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RFC 9000 — QUIC: A UDP-Based Multiplexed and Secure Transport",
+        "url": "https://www.rfc-editor.org/rfc/rfc9000"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — WebTransport API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebTransport_API"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — QUIC",
+        "url": "https://en.wikipedia.org/wiki/QUIC"
+      }
+    ]
+  },
+  "multiplexed-streams-over-udp": {
+    "description": "QUIC carries many independent streams inside one encrypted connection, so loss on one stream does not block the others. Stream IDs and per-stream flow control let a server send reliable chat alongside unreliable game data without opening separate sockets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RFC 9000 — Streams",
+        "url": "https://www.rfc-editor.org/rfc/rfc9000"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — QUIC",
+        "url": "https://en.wikipedia.org/wiki/QUIC"
+      }
+    ]
+  },
+  "0-rtt-connection-resumption": {
+    "description": "0-RTT lets a client resend early data on a resumed connection before the handshake completes, cutting a round trip on reconnects. The trade-off is replay risk, so early data should be limited to idempotent or explicitly non-critical messages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RFC 9001 — Using TLS to Secure QUIC",
+        "url": "https://www.rfc-editor.org/rfc/rfc9001"
+      },
+      {
+        "kind": "docs",
+        "title": "RFC 8446 — TLS 1.3 (0-RTT data)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8446"
+      }
+    ]
+  },
+  "built-in-tls-encryption": {
+    "description": "QUIC encrypts transport metadata as well as payload by integrating TLS 1.3 into the handshake, so packet numbers and most headers are protected. This removes a separate TLS layer but makes middlebox debugging and packet inspection considerably harder.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RFC 9001 — Using TLS to Secure QUIC",
+        "url": "https://www.rfc-editor.org/rfc/rfc9001"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — QUIC",
+        "url": "https://en.wikipedia.org/wiki/QUIC"
+      }
+    ]
+  },
+  "browser-compatible-webtransport": {
+    "description": "WebTransport is available in browsers through the WebTransport API, offering datagrams and bidirectional streams to a QUIC server. The server must serve HTTPS with a valid certificate, and support differs by browser, so a WebSocket fallback is often kept.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — WebTransport",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebTransport"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — WebTransport API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebTransport_API"
+      }
+    ]
+  },
+  "web-based-networking": {
+    "description": "Browser clients cannot open raw UDP sockets, so web games choose among WebSockets, WebTransport, and WebRTC data channels. Each constrains server design: WebSockets are TCP-backed, WebTransport needs QUIC and certificates, and WebRTC needs signalling plus STUN or TURN.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — The WebSocket API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — WebRTC API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — WebTransport API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebTransport_API"
+      }
+    ]
+  },
+  "socket-io-fallbacks-rooms": {
+    "description": "Socket.IO layers an event protocol over WebSocket with polling fallbacks, automatic reconnection, rooms, and acknowledgments. Rooms and namespaces make lobby broadcast easy, but its framing and fallback path add overhead compared with raw WebSockets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Socket.IO — Introduction",
+        "url": "https://socket.io/docs/v4/"
+      },
+      {
+        "kind": "official",
+        "title": "Socket.IO — Rooms",
+        "url": "https://socket.io/docs/v4/rooms/"
+      },
+      {
+        "kind": "official",
+        "title": "Socket.IO — Server API",
+        "url": "https://socket.io/docs/v4/server-api/"
+      }
+    ]
+  },
+  "webrtc-datachannels-p2p-mesh": {
+    "description": "WebRTC data channels provide peer-to-peer, optionally unreliable and unordered delivery over SCTP, with DTLS encryption built in. They suit voice, co-op, and small meshes, but peer discovery needs a signalling server and NAT traversal often requires STUN and TURN relays.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — RTCDataChannel",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — WebRTC API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — WebRTC",
+        "url": "https://en.wikipedia.org/wiki/WebRTC"
+      }
+    ]
+  },
+  "reliable-udp-rudp-serialization": {
+    "description": "Reliable UDP rebuilds the delivery guarantees games need on top of datagrams: acknowledgments, retransmission for selected messages, ordering where required, and compact binary serialization. This section surveys the libraries and formats used to build that networking layer.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Reliable Ordered Messages",
+        "url": "https://gafferongames.com/post/reliable_ordered_messages/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Reliable User Datagram Protocol",
+        "url": "https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol"
+      }
+    ]
+  },
+  "rudp-libraries": {
+    "description": "Instead of writing acknowledgment, sequencing, and congestion logic from scratch, teams adopt a reliable-UDP library and use its channel abstractions. Choosing one depends on language, licence, and how much control you need over packet layout and congestion behaviour.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Reliable Ordered Messages",
+        "url": "https://gafferongames.com/post/reliable_ordered_messages/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Reliable User Datagram Protocol",
+        "url": "https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol"
+      }
+    ]
+  },
+  "enet-lightweight-reliable-udp-c-library": {
+    "description": "ENet is a small C library that adds optional reliable and sequenced channels on top of UDP, handling peers, hosts, and packet fragmentation. It is popular in indie and C++ projects because it is simple to embed, though it lacks modern congestion control.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub — ENet",
+        "url": "https://github.com/lsalzman/enet"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub — ENet Docs",
+        "url": "https://github.com/lsalzman/enet/tree/master/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — ENet",
+        "url": "https://en.wikipedia.org/wiki/ENet"
+      }
+    ]
+  },
+  "steamnetworkingsockets-valve-open-source": {
+    "description": "Valve's GameNetworkingSockets is an open-source reliable-UDP implementation used by Steam, offering lanes, per-message reliability flags, and optional relay through the Steam Datagram Relay network. Lanes let a server keep unreliable state traffic independent from reliable events.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub — GameNetworkingSockets",
+        "url": "https://github.com/ValveSoftware/GameNetworkingSockets"
+      },
+      {
+        "kind": "official",
+        "title": "Steamworks — Steam Networking",
+        "url": "https://partner.steamgames.com/doc/features/multiplayer/networking"
+      },
+      {
+        "kind": "official",
+        "title": "Steamworks — Steam Datagram Relay",
+        "url": "https://partner.steamgames.com/doc/features/multiplayer/steamdatagramrelay"
+      }
+    ]
+  },
+  "raknet-slikenet-classic-mmos": {
+    "description": "RakNet pioneered practical reliable UDP for MMOs and shooters, with reliability layers, object replication, and NAT punchthrough, and its archived source is still studied today. Open-source forks such as the one maintained for open.mp continue the codebase, while newer libraries offer simpler APIs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub — RakNet (archived)",
+        "url": "https://github.com/facebookarchive/RakNet"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub — open.mp RakNet fork",
+        "url": "https://github.com/openmultiplayer/RakNet"
+      }
+    ]
+  },
+  "litenetlib-c-unity-standard": {
+    "description": "LiteNetLib is a C# reliable-UDP library widely used with Unity, offering delivery methods from unreliable to reliable-ordered plus built-in connection handling. It is lightweight and MIT licensed, though serialization and interest management stay in your code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub — LiteNetLib",
+        "url": "https://github.com/RevenantX/LiteNetLib"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub — LiteNetLib Wiki",
+        "url": "https://github.com/RevenantX/LiteNetLib/wiki"
+      }
+    ]
+  },
+  "binary-serialization-packing": {
+    "description": "Binary serialization writes fields at fixed offsets instead of as text, cutting payloads from hundreds of bytes to tens. Explicit endianness, bit-packed flags, and quantised floats keep packets small, but schema changes need versioning so old clients do not misparse new fields.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Serialization",
+        "url": "https://en.wikipedia.org/wiki/Serialization"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Serialization Strategies",
+        "url": "https://gafferongames.com/post/serialization_strategies/"
+      }
+    ]
+  },
+  "flatbuffers-zero-copy-serialization": {
+    "description": "FlatBuffers stores data in a flat buffer that can be read in place without parsing or allocation, which helps large tables and zero-copy access. The trade-off is a schema compiler step and larger buffers than hand-packed structs for small, hot messages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "FlatBuffers — Documentation",
+        "url": "https://flatbuffers.dev/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub — FlatBuffers",
+        "url": "https://github.com/google/flatbuffers"
+      },
+      {
+        "kind": "docs",
+        "title": "FlatBuffers — Using the Schema Compiler",
+        "url": "https://flatbuffers.dev/flatbuffers_guide_using_schema_compiler.html"
+      }
+    ]
+  },
+  "protocol-buffers-protobuf-for-microservices": {
+    "description": "Protocol Buffers define messages in a schema and encode them compactly by field number, giving forward and backward compatibility as fields are added. Encoding still allocates and copies, so it fits service APIs and persistence better than per-tick gameplay packets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Protocol Buffers — Overview",
+        "url": "https://protobuf.dev/overview/"
+      },
+      {
+        "kind": "official",
+        "title": "Protocol Buffers — Language Guide (proto3)",
+        "url": "https://protobuf.dev/programming-guides/proto3/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Protocol Buffers",
+        "url": "https://en.wikipedia.org/wiki/Protocol_Buffers"
+      }
+    ]
+  },
+  "delta-compression-replicate-only-diffs": {
+    "description": "Delta compression sends only the fields that changed since the last acknowledged snapshot, often with per-field dirty flags and a baseline reference. It cuts bandwidth sharply for mostly static worlds, but the client must hold the exact baseline or request a full snapshot.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Delta encoding",
+        "url": "https://en.wikipedia.org/wiki/Delta_encoding"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Networked Physics",
+        "url": "https://gafferongames.com/post/networked_physics_2004/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Delta Compression",
+        "url": "https://developer.valvesoftware.com/wiki/Delta_compression"
+      }
+    ]
+  },
+  "network-topologies": {
+    "description": "Topology decides who simulates the world and where authority lives: a dedicated server, a player-hosted listen server, peer-to-peer, or deterministic lockstep with rollback. Each shifts bandwidth cost, cheat exposure, and failure behaviour when a host leaves.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — What Every Programmer Needs to Know About Game Networking",
+        "url": "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Source Multiplayer Networking",
+        "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Network topology",
+        "url": "https://en.wikipedia.org/wiki/Network_topology"
+      }
+    ]
+  },
+  "dedicated-authoritative-server-standard": {
+    "description": "In the dedicated model a server process owned by the operator runs the simulation, and clients only send inputs and receive state. It removes host advantage and gives consistent tick rates, but requires fleet orchestration, monitoring, and payment for every running match.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Source Multiplayer Networking",
+        "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Game server",
+        "url": "https://en.wikipedia.org/wiki/Game_server"
+      }
+    ]
+  },
+  "server-is-the-sole-authority-source-of-truth": {
+    "description": "The server owns positions, health, inventory, and match outcomes, while clients render a local approximation. Any client claim about state is a request to validate, not a fact, which is why movement, damage, and purchases are all checked server-side.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Source Multiplayer Networking",
+        "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cheating in online games",
+        "url": "https://en.wikipedia.org/wiki/Cheating_in_online_games"
+      }
+    ]
+  },
+  "clients-send-inputs-server-broadcasts-state": {
+    "description": "Clients send compact input commands with timestamps, and the server applies them in tick order before broadcasting filtered snapshots. Input-based protocols are small and cheat-resistant, but the client needs prediction to hide the round trip.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Client-Server Connection",
+        "url": "https://gafferongames.com/post/client_server_connection/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Source Multiplayer Networking",
+        "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+      }
+    ]
+  },
+  "resistant-to-cheating-tampering": {
+    "description": "Because the authoritative copy lives on hardware the player does not control, aimbots and trainers still help, but teleporting, item duplication, and stat editing fail validation. How much protection you get depends on how strictly the server re-checks every value a client sends.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cheating in online games",
+        "url": "https://en.wikipedia.org/wiki/Cheating_in_online_games"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Source Multiplayer Networking",
+        "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+      }
+    ]
+  },
+  "highest-hosting-cost-bandwidth-consumption": {
+    "description": "Every match consumes a server instance plus egress for each client, and the bill scales with concurrency rather than sales. Snapshot rates, interest management, and delta compression are the main levers for reducing that cost without changing gameplay.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Game server",
+        "url": "https://en.wikipedia.org/wiki/Game_server"
+      }
+    ]
+  },
+  "peer-to-peer-p2p-listen-servers": {
+    "description": "In peer-to-peer or listen-server games one player's machine simulates for everyone, removing server bills and letting matches start instantly. The cost is that the host's bandwidth, latency, and uptime bound the match, and the host can see or alter all state.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Peer-to-peer",
+        "url": "https://en.wikipedia.org/wiki/Peer-to-peer"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — What Every Programmer Needs to Know About Game Networking",
+        "url": "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/"
+      }
+    ]
+  },
+  "nat-punchthrough-stun-turn-ice": {
+    "description": "NAT devices block unsolicited inbound packets, so peers discover their public mapping with STUN and coordinate simultaneous outbound packets to open a path. Symmetric NATs defeat that and need a TURN relay, while ICE gathers and tests candidate pairs in priority order.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Hole punching (networking)",
+        "url": "https://en.wikipedia.org/wiki/Hole_punching_(networking)"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — WebRTC Protocols",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Protocols"
+      },
+      {
+        "kind": "docs",
+        "title": "RFC 8445 — ICE",
+        "url": "https://www.rfc-editor.org/rfc/rfc8445"
+      }
+    ]
+  },
+  "host-migration-disconnect-handling": {
+    "description": "When the host leaves a peer-hosted match, the session must promote another peer by transferring authoritative state and re-establishing connections, or end cleanly with progression preserved. Both paths need idempotent rejoin tokens and a timeout so a hung host does not stall everyone.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Peer-to-peer",
+        "url": "https://en.wikipedia.org/wiki/Peer-to-peer"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — What Every Programmer Needs to Know About Game Networking",
+        "url": "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/"
+      }
+    ]
+  },
+  "prone-to-host-advantage-cheat-injection": {
+    "description": "A player hosting the match sees all state and can tamper with the simulation, so their shots register with zero latency while guests wait on the network. Peer-side validation adds complexity but cannot fully remove the trust problem.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cheating in online games",
+        "url": "https://en.wikipedia.org/wiki/Cheating_in_online_games"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Source Multiplayer Networking",
+        "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+      }
+    ]
+  },
+  "deterministic-lockstep-rollback": {
+    "description": "Lockstep advances the simulation only when every peer's input for a tick is known, while rollback re-simulates past ticks when late input arrives. Both depend on bit-identical simulation, trading bandwidth for CPU and demanding strict determinism.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Deterministic Lockstep",
+        "url": "https://gafferongames.com/post/deterministic_lockstep/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Lockstep protocol",
+        "url": "https://en.wikipedia.org/wiki/Lockstep_protocol"
+      }
+    ]
+  },
+  "lockstep-protocol-rts-games-starcraft": {
+    "description": "Classic RTS netcode broadcasts each player's commands with a turn delay, and every client simulates the same deterministic world. Bandwidth stays tiny because only orders travel, but a desync or slow peer stalls the whole game and joining mid-match is impractical.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Lockstep protocol",
+        "url": "https://en.wikipedia.org/wiki/Lockstep_protocol"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Deterministic Lockstep",
+        "url": "https://gafferongames.com/post/deterministic_lockstep/"
+      }
+    ]
+  },
+  "input-sharing-deterministic-simulation": {
+    "description": "Peers exchange input frames rather than world state, so each client computes results locally from the same command stream. That requires identical random seeds, fixed timesteps, and stable iteration order, since one divergent float breaks the match.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Deterministic Lockstep",
+        "url": "https://gafferongames.com/post/deterministic_lockstep/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Lockstep protocol",
+        "url": "https://en.wikipedia.org/wiki/Lockstep_protocol"
+      }
+    ]
+  },
+  "rollback-netcode-ggpo-for-fighting-games": {
+    "description": "Rollback keeps a local prediction of remote inputs, and when the real input arrives it rewinds to that frame and re-simulates forward, hiding latency in fighting games. GGPO popularised the technique with input queues, state save and load, and frame advantage handling.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub — GGPO",
+        "url": "https://github.com/pond3r/ggpo"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Netcode",
+        "url": "https://en.wikipedia.org/wiki/Netcode"
+      }
+    ]
+  },
+  "desync-detection-frame-replay": {
+    "description": "Lockstep games detect divergence by exchanging periodic state checksums and, when they differ, saving input frames for replay analysis. Frame replays reproduce a desync offline because the simulation is deterministic given the same seed and inputs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Deterministic Lockstep",
+        "url": "https://gafferongames.com/post/deterministic_lockstep/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Lockstep protocol",
+        "url": "https://en.wikipedia.org/wiki/Lockstep_protocol"
+      }
+    ]
+  },
+  "spatial-partitioning-interest-management": {
+    "description": "Large worlds cannot broadcast every entity to every player, so servers partition space and compute what each client can perceive. This section covers grids, trees, area-of-interest culling, and the bandwidth throttling that follows from them.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — PVS",
+        "url": "https://developer.valvesoftware.com/wiki/PVS"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Space partitioning",
+        "url": "https://en.wikipedia.org/wiki/Space_partitioning"
+      }
+    ]
+  },
+  "spatial-partitioning": {
+    "description": "Spatial partitioning indexes entities by location so queries such as nearby players or collisions avoid scanning the whole world. The structure must support cheap inserts and removals every tick, which is why games favour grids and loose trees over exact structures.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Space partitioning",
+        "url": "https://en.wikipedia.org/wiki/Space_partitioning"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Binary space partitioning",
+        "url": "https://en.wikipedia.org/wiki/Binary_space_partitioning"
+      }
+    ]
+  },
+  "grid-based-spatial-hashing": {
+    "description": "A uniform grid maps coordinates to cells with integer division, so neighbours are found by checking a fixed set of adjacent cells. It is simple and cache-friendly for evenly spread entities, but dense clusters or huge worlds force trade-offs in cell size.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Space partitioning",
+        "url": "https://en.wikipedia.org/wiki/Space_partitioning"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Hash table",
+        "url": "https://en.wikipedia.org/wiki/Hash_table"
+      }
+    ]
+  },
+  "quadtrees-2d-octrees-3d": {
+    "description": "Quadtrees and octrees recursively split space into four or eight children, adapting resolution to entity density. They handle sparse worlds well but cost more per update, and entities straddling boundaries need loose bounds or duplicate insertion.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Quadtree",
+        "url": "https://en.wikipedia.org/wiki/Quadtree"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Octree",
+        "url": "https://en.wikipedia.org/wiki/Octree"
+      }
+    ]
+  },
+  "spatial-hashing-cell-broadcasting": {
+    "description": "With spatial hashing, each cell tracks the clients and entities inside it, and updates broadcast only to subscribers of nearby cells. Subscribing and unsubscribing as players move keeps message volume proportional to local activity rather than world size.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — PVS",
+        "url": "https://developer.valvesoftware.com/wiki/PVS"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Space partitioning",
+        "url": "https://en.wikipedia.org/wiki/Space_partitioning"
+      }
+    ]
+  },
+  "dynamic-area-of-interest-aoi-culling": {
+    "description": "Area of interest defines a radius or set of cells around each player, and only entities inside it are replicated. Dynamic AoI adjusts that region by zoom level, entity importance, or occlusion so bandwidth follows what the player can actually notice.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — PVS",
+        "url": "https://developer.valvesoftware.com/wiki/PVS"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — What Every Programmer Needs to Know About Game Networking",
+        "url": "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/"
+      }
+    ]
+  },
+  "interest-management-bandwidth-control": {
+    "description": "Interest management decides which updates each client receives, then budgets bytes per second across those entities. Priority accumulates for entities that have gone unreported, so distant or low-importance objects update rarely instead of never.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — What Every Programmer Needs to Know About Game Networking",
+        "url": "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — PVS",
+        "url": "https://developer.valvesoftware.com/wiki/PVS"
+      }
+    ]
+  },
+  "bandwidth-throttling-priority-queues": {
+    "description": "When the byte budget is tight, the server ranks updates by relevance, recency, and gameplay importance, then defers or drops low-priority ones. Per-client queues stop one slow connection from starving others, and explicit budgets keep peaks from saturating uplinks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Reliable Ordered Messages",
+        "url": "https://gafferongames.com/post/reliable_ordered_messages/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Traffic shaping",
+        "url": "https://en.wikipedia.org/wiki/Traffic_shaping"
+      }
+    ]
+  },
+  "distance-based-tick-rate-degradation": {
+    "description": "Simulation and replication can run at lower frequency for distant or idle entities, saving CPU and bandwidth without a visible change. The risk is inconsistent hit detection when an object suddenly becomes relevant, so promotion back to full rate must be immediate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Level of detail (computer graphics)",
+        "url": "https://en.wikipedia.org/wiki/Level_of_detail_(computer_graphics)"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — PVS",
+        "url": "https://developer.valvesoftware.com/wiki/PVS"
+      }
+    ]
+  },
+  "relevancy-checks-view-frustum-culling": {
+    "description": "Relevancy combines distance, visibility, and gameplay rules, while frustum culling removes entities outside the camera's view volume. Server-side culling must stay conservative, because a player can turn quickly and needs state already replicated rather than a pop-in.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — View frustum",
+        "url": "https://en.wikipedia.org/wiki/View_frustum"
+      },
+      {
+        "kind": "docs",
+        "title": "LearnOpenGL — Frustum Culling",
+        "url": "https://learnopengl.com/Advanced-OpenGL/Frustum-Culling"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — PVS",
+        "url": "https://developer.valvesoftware.com/wiki/PVS"
+      }
+    ]
+  },
+  "client-side-prediction-reconciliation": {
+    "description": "Prediction runs the local player's input immediately, and reconciliation corrects the result when the authoritative snapshot arrives. Together they hide a full round trip of latency while keeping the server in charge, at the cost of extra CPU and careful state management.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — State Synchronization",
+        "url": "https://gafferongames.com/post/state_synchronization/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Prediction",
+        "url": "https://developer.valvesoftware.com/wiki/Prediction"
+      }
+    ]
+  },
+  "client-side-prediction": {
+    "description": "The client applies its own input to a local copy of the simulation before the server confirms it, so movement feels instant even at 80 ms RTT. Correctness requires replaying unacknowledged inputs against the server's snapshot instead of trusting the local result.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — State Synchronization",
+        "url": "https://gafferongames.com/post/state_synchronization/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Prediction",
+        "url": "https://developer.valvesoftware.com/wiki/Prediction"
+      }
+    ]
+  },
+  "instant-local-input-execution-zero-perceived-delay": {
+    "description": "Because the local client steps the simulation on the same frame the key is pressed, perceived input latency drops to render time rather than network time. The trade-off appears when the server disagrees and the client must visibly correct the player's position.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Prediction",
+        "url": "https://developer.valvesoftware.com/wiki/Prediction"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Client-side Prediction",
+        "url": "https://developer.valvesoftware.com/wiki/Client-side_prediction"
+      }
+    ]
+  },
+  "sequential-input-history-buffer": {
+    "description": "Each input is stamped with an incrementing sequence number and stored with the tick it was applied on. The server echoes the last processed sequence in every snapshot, letting the client drop acknowledged entries and replay only the remainder.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Prediction",
+        "url": "https://developer.valvesoftware.com/wiki/Prediction"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Client-side prediction",
+        "url": "https://en.wikipedia.org/wiki/Client-side_prediction"
+      }
+    ]
+  },
+  "client-simulation-prediction-loop": {
+    "description": "The prediction loop samples input, assigns a sequence, applies it to the local state, and stores the result before rendering. Keeping that loop identical to the server's tick order is what makes replay produce the same outcome.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — State Synchronization",
+        "url": "https://gafferongames.com/post/state_synchronization/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Prediction",
+        "url": "https://developer.valvesoftware.com/wiki/Prediction"
+      }
+    ]
+  },
+  "server-reconciliation": {
+    "description": "When a snapshot arrives, the client replaces its state with the server's authoritative values for that tick and re-applies any inputs the server has not yet acknowledged. Small errors are smoothed over a few frames; large ones snap the player back.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — State Synchronization",
+        "url": "https://gafferongames.com/post/state_synchronization/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Client-side Prediction",
+        "url": "https://developer.valvesoftware.com/wiki/Client-side_prediction"
+      }
+    ]
+  },
+  "server-authoritative-state-snapshot-verification": {
+    "description": "The client compares the snapshot's state for its own entity against the prediction it stored for the same sequence number. Persistent mismatches usually mean differing movement code, tick rates, or collision data between client and server.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Client-side Prediction",
+        "url": "https://developer.valvesoftware.com/wiki/Client-side_prediction"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Client-side prediction",
+        "url": "https://en.wikipedia.org/wiki/Client-side_prediction"
+      }
+    ]
+  },
+  "state-divergence-detection-snap-back": {
+    "description": "Divergence beyond a threshold, such as a position error of several metres, triggers an immediate snap to the server state rather than gradual blending. Snapping avoids leaving the player inside geometry or out of bounds after a correction.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Client-side Prediction",
+        "url": "https://developer.valvesoftware.com/wiki/Client-side_prediction"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Client-side prediction",
+        "url": "https://en.wikipedia.org/wiki/Client-side_prediction"
+      }
+    ]
+  },
+  "replaying-unacknowledged-inputs-from-buffer": {
+    "description": "After applying a correction, the client re-runs every stored input newer than the acknowledged sequence, one fixed step each. Replay must be side-effect free, so effects such as sounds and particles fire once rather than on every re-simulation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — State Synchronization",
+        "url": "https://gafferongames.com/post/state_synchronization/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Prediction",
+        "url": "https://developer.valvesoftware.com/wiki/Prediction"
+      }
+    ]
+  },
+  "smooth-error-correction-blending": {
+    "description": "Instead of teleporting after a correction, the client offsets the rendered model and decays that offset over a few frames. The visual error shrinks while the simulation state stays authoritative, which keeps corrections from looking like stutter.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — State Synchronization",
+        "url": "https://gafferongames.com/post/state_synchronization/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Client-side prediction",
+        "url": "https://en.wikipedia.org/wiki/Client-side_prediction"
+      }
+    ]
+  },
+  "interpolation-lag-compensation": {
+    "description": "Interpolation renders remote entities slightly in the past so two received snapshots can be blended, while lag compensation rewinds the server for hit detection. Both trade present accuracy for smoothness and fairness.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Snapshot Interpolation",
+        "url": "https://gafferongames.com/post/snapshot_interpolation/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Lag Compensation",
+        "url": "https://developer.valvesoftware.com/wiki/Lag_compensation"
+      }
+    ]
+  },
+  "entity-interpolation-extrapolation": {
+    "description": "Interpolation blends between known snapshots for smooth motion at the cost of a small delay, while extrapolation projects motion past the newest snapshot when packets are late. Too much extrapolation produces rubber-banding when real data finally arrives.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Snapshot Interpolation",
+        "url": "https://gafferongames.com/post/snapshot_interpolation/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Interpolation",
+        "url": "https://developer.valvesoftware.com/wiki/Interpolation"
+      }
+    ]
+  },
+  "entity-snapshot-buffer-render-remote-players": {
+    "description": "The client keeps a short ring buffer of snapshots ordered by server tick and renders remote players at a time offset behind the newest one. Jitter buffers absorb out-of-order arrivals, and render time advances steadily instead of jumping per packet.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Snapshot Interpolation",
+        "url": "https://gafferongames.com/post/snapshot_interpolation/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Interpolation",
+        "url": "https://developer.valvesoftware.com/wiki/Interpolation"
+      }
+    ]
+  },
+  "interpolation-delay-e-g-100ms-interpolation-window": {
+    "description": "A buffer of roughly 100 ms lets the client render between two snapshots even when one is delayed or lost. Shorter delays feel more responsive but risk running past the newest snapshot; longer delays hide jitter at the cost of seeing opponents late.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Snapshot Interpolation",
+        "url": "https://gafferongames.com/post/snapshot_interpolation/"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Interpolation",
+        "url": "https://developer.valvesoftware.com/wiki/Interpolation"
+      }
+    ]
+  },
+  "hermite-splines-linear-lerp": {
+    "description": "Linear interpolation between positions is cheap but shows a direction change at every snapshot, so games often use cubic Hermite splines with velocity or tangent data. Hermite curves need per-entity velocity in the snapshot and cost more math per frame.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cubic Hermite spline",
+        "url": "https://en.wikipedia.org/wiki/Cubic_Hermite_spline"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Snapshot Interpolation",
+        "url": "https://gafferongames.com/post/snapshot_interpolation/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Linear interpolation",
+        "url": "https://en.wikipedia.org/wiki/Linear_interpolation"
+      }
+    ]
+  },
+  "dead-reckoning-extrapolation-on-packet-drop": {
+    "description": "Dead reckoning extrapolates an entity's position from its last known velocity when updates stop arriving, keeping motion plausible through short packet loss. When the next update arrives the difference is blended out, otherwise entities visibly snap.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Dead reckoning",
+        "url": "https://en.wikipedia.org/wiki/Dead_reckoning"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — Snapshot Interpolation",
+        "url": "https://gafferongames.com/post/snapshot_interpolation/"
+      }
+    ]
+  },
+  "lag-compensation-hit-registration": {
+    "description": "For hit registration the server rewinds other players' positions to where the shooter saw them at the shot's timestamp, then tests the ray against those historical hitboxes. Without this, players would have to lead targets by their own ping.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Lag Compensation",
+        "url": "https://developer.valvesoftware.com/wiki/Lag_compensation"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Lag compensation",
+        "url": "https://en.wikipedia.org/wiki/Lag_compensation"
+      }
+    ]
+  },
+  "server-side-hitbox-rewind-time-travel": {
+    "description": "The server stores a short history of each player's position and hitbox state per tick, then restores the state from the shot's reported tick before tracing. Memory and CPU scale with history length multiplied by player count, so retention is deliberately bounded.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Lag Compensation",
+        "url": "https://developer.valvesoftware.com/wiki/Lag_compensation"
+      },
+      {
+        "kind": "article",
+        "title": "Gaffer On Games — What Every Programmer Needs to Know About Game Networking",
+        "url": "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/"
+      }
+    ]
+  },
+  "verifying-raycast-at-client-s-historical-timestamp": {
+    "description": "The shot packet carries the client's interpolation time, and the server reconstructs the world at that moment before casting the ray. The server must validate that the timestamp falls inside the rewind window and matches a plausible latency for that connection.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Lag Compensation",
+        "url": "https://developer.valvesoftware.com/wiki/Lag_compensation"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Ray casting",
+        "url": "https://en.wikipedia.org/wiki/Ray_casting"
+      }
+    ]
+  },
+  "maximum-lag-rewind-clamping-e-g-250ms-limit": {
+    "description": "Rewinding is capped, often near 200 to 250 ms, so a client cannot claim an ancient timestamp and shoot at stale positions. Requests beyond the cap are clamped or rejected, which stops high-ping players from gaining an unbounded advantage.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Lag Compensation",
+        "url": "https://developer.valvesoftware.com/wiki/Lag_compensation"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Lag compensation",
+        "url": "https://en.wikipedia.org/wiki/Lag_compensation"
+      }
+    ]
+  },
+  "favoring-the-shooter-vs-defender-tradeoffs": {
+    "description": "Favouring the shooter means the victim is hit after already moving behind cover, while favouring the defender means shots that looked accurate on the shooter's screen miss. Titles pick a bias, and clamping or partial rewinds soften the unfairness for one side.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Lag Compensation",
+        "url": "https://developer.valvesoftware.com/wiki/Lag_compensation"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Lag compensation",
+        "url": "https://en.wikipedia.org/wiki/Lag_compensation"
+      }
+    ]
+  },
+  "matchmaking-systems-algorithms": {
+    "description": "Matchmaking turns a pool of queued players into balanced, low-latency matches by scoring candidate groupings on rating, region, and wait time. This section covers rating systems, queue architecture, ticket lifecycles, and how constraints relax as queues age.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Open Match — Overview",
+        "url": "https://open-match.dev/site/docs/overview/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Matchmaking (video games)",
+        "url": "https://en.wikipedia.org/wiki/Matchmaking_(video_games)"
+      }
+    ]
+  },
+  "skill-based-matchmaking-sbmm": {
+    "description": "Skill-based matchmaking estimates player ability from wins, losses, and per-round performance, then pairs players with similar ratings. Systems balance match quality against queue time, often widening the acceptable rating band the longer a player waits.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Skill-based matchmaking",
+        "url": "https://en.wikipedia.org/wiki/Skill-based_matchmaking"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Matchmaking (video games)",
+        "url": "https://en.wikipedia.org/wiki/Matchmaking_(video_games)"
+      }
+    ]
+  },
+  "elo-rating-glicko-2-system": {
+    "description": "Elo updates two ratings after each game with a fixed K-factor, while Glicko-2 adds a rating deviation that shrinks with activity so uncertain players move faster. Glicko-2 also tracks volatility, which suits seasonal ladders and infrequent players.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Elo rating system",
+        "url": "https://en.wikipedia.org/wiki/Elo_rating_system"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Glicko rating system",
+        "url": "https://en.wikipedia.org/wiki/Glicko_rating_system"
+      },
+      {
+        "kind": "article",
+        "title": "Mark Glickman — The Glicko System",
+        "url": "https://glicko.net/glicko.html"
+      }
+    ]
+  },
+  "microsoft-trueskill-trueskill-2": {
+    "description": "TrueSkill models each player's skill as a Gaussian distribution and updates it through Bayesian inference, which handles team games and free-for-alls natively. TrueSkill 2 extends it with factors such as player experience and game mode for better predictions in team shooters.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — TrueSkill",
+        "url": "https://en.wikipedia.org/wiki/TrueSkill"
+      },
+      {
+        "kind": "official",
+        "title": "TrueSkill — Rating System Documentation",
+        "url": "https://trueskill.org/"
+      }
+    ]
+  },
+  "matchmaking-rating-mmr-hidden-ranking": {
+    "description": "MMR is the hidden numeric estimate of skill that matchmaking reads, while visible rank tiers are derived from it for display. Separating the two lets designers soft-reset displayed ranks each season without discarding the underlying accuracy.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Elo rating system",
+        "url": "https://en.wikipedia.org/wiki/Elo_rating_system"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Skill-based matchmaking",
+        "url": "https://en.wikipedia.org/wiki/Skill-based_matchmaking"
+      }
+    ]
+  },
+  "matchmaking-architecture": {
+    "description": "A matchmaking service queues tickets, scores candidate matches, and hands accepted groups to a server allocator or session service. Keeping tickets in a shared store lets multiple matchmaker instances run in parallel and survive restarts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Open Match — Documentation",
+        "url": "https://open-match.dev/site/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Matchmaking",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/multiplayer/matchmaking/"
+      }
+    ]
+  },
+  "open-match-cloud-native-matchmaker-engine": {
+    "description": "Open Match is an open-source matchmaker that runs on Kubernetes and separates generic queue machinery from game-specific matching logic. Developers implement a custom match function and evaluator, while the core handles tickets, profiles, and assignments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Open Match — Overview",
+        "url": "https://open-match.dev/site/docs/overview/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub — Open Match",
+        "url": "https://github.com/googleforgames/open-match"
+      },
+      {
+        "kind": "docs",
+        "title": "Open Match — Documentation",
+        "url": "https://open-match.dev/site/docs/"
+      }
+    ]
+  },
+  "matchmaking-ticket-lifecycle-pools": {
+    "description": "A ticket moves from creation and pooling through matching, assignment to a game server, and expiry or cancellation. Pools group tickets by mode and region so match functions only compare compatible players and queue statistics stay per pool.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Open Match — Overview (tickets and pools)",
+        "url": "https://open-match.dev/site/docs/overview/"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS GameLift — FlexMatch Matchmaker Overview",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/flexmatchguide/matchmaker-overview.html"
+      }
+    ]
+  },
+  "relaxing-match-quality-over-queue-time": {
+    "description": "As tickets age, the matchmaker gradually widens skill range, accepts higher latency, or allows cross-region play to avoid endless queues. The relaxation schedule should be explicit and tuned, since relaxing too early hurts fairness and too late loses players.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS GameLift — FlexMatch Matchmaker Overview",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/flexmatchguide/matchmaker-overview.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Matchmaking",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/multiplayer/matchmaking/"
+      }
+    ]
+  },
+  "party-squad-weight-balancing": {
+    "description": "Groups that queue together must stay on one team, so the matchmaker treats a party as a single ticket weighted by its aggregate rating and rating uncertainty. Large parties narrow the pool and often need separate queues to avoid unfair matches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Matchmaking (video games)",
+        "url": "https://en.wikipedia.org/wiki/Matchmaking_(video_games)"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Matchmaking",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/multiplayer/matchmaking/"
+      }
+    ]
+  },
+  "lobbies-presence-social-services": {
+    "description": "Lobbies and social services hold the pre-match and between-match layer: party rosters, invitations, presence, chat, and friends. These systems are latency-tolerant compared with gameplay but must stay consistent as players join, disconnect, and move between matches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Lobby",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/multiplayer/lobby/"
+      },
+      {
+        "kind": "docs",
+        "title": "Heroic Labs — Nakama Concepts",
+        "url": "https://heroiclabs.com/docs/nakama/concepts/"
+      }
+    ]
+  },
+  "lobby-presence-management": {
+    "description": "A lobby service tracks membership, ready state, host, and player metadata, and pushes updates to members over WebSockets or polling. Lobby state is usually held in memory or Redis with a short TTL so abandoned lobbies expire automatically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Lobby",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/multiplayer/lobby/"
+      },
+      {
+        "kind": "docs",
+        "title": "Heroic Labs — Nakama Concepts",
+        "url": "https://heroiclabs.com/docs/nakama/concepts/"
+      }
+    ]
+  },
+  "party-invitations-join-leave-ready-check": {
+    "description": "Invitations carry an expiring token that authorises a specific player to join a specific party, preventing guessing of lobby IDs. Ready checks collect each member's confirmation before the host starts matchmaking, and stale members are removed on timeout.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Lobby",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/multiplayer/lobby/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Matchmaking (video games)",
+        "url": "https://en.wikipedia.org/wiki/Matchmaking_(video_games)"
+      }
+    ]
+  },
+  "player-presence-status-in-lobby-in-game-offline": {
+    "description": "Presence tracks a player's current activity such as offline, in lobby, in queue, or in match, along with joinable session details. It is updated best-effort with a heartbeat and expiry, so a crashed client eventually shows offline instead of forever in-game.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Friends (presence and social)",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/social/friends/"
+      },
+      {
+        "kind": "docs",
+        "title": "Heroic Labs — Nakama Concepts (presence)",
+        "url": "https://heroiclabs.com/docs/nakama/concepts/"
+      }
+    ]
+  },
+  "cross-platform-social-graph-friends-list": {
+    "description": "A social graph stores friend relations and pending requests per player, often mirrored from platform friend lists through provider APIs. Friend lists drive invites and party joins, and must handle blocked users and privacy settings across platform boundaries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Friends",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/social/friends/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Social graph",
+        "url": "https://en.wikipedia.org/wiki/Social_graph"
+      }
+    ]
+  },
+  "chat-communications": {
+    "description": "In-game chat spans global channels, direct messages, and party chat, each with different moderation and delivery needs. Services usually run chat over WebSockets with server-side rate limits, brief history retention, and moderation hooks before fan-out.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Socket.IO — Rooms",
+        "url": "https://socket.io/docs/v4/rooms/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — The WebSocket API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      }
+    ]
+  },
+  "real-time-in-game-text-global-chat-channels": {
+    "description": "Global and regional channels broadcast messages to many subscribers, so the server fans out through a pub/sub bus or channel service rather than per-client sends. Channel state such as mute lists and per-channel rate limits keeps one spammer from reaching everyone.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis — Pub/Sub",
+        "url": "https://redis.io/docs/latest/develop/pubsub/"
+      },
+      {
+        "kind": "official",
+        "title": "Socket.IO — Rooms",
+        "url": "https://socket.io/docs/v4/rooms/"
+      }
+    ]
+  },
+  "voice-chat-integration-vivox-discord-sdk-webrtc": {
+    "description": "Voice integration embeds a vendor SDK or voice service alongside WebRTC and positional audio, handling microphone capture and low-latency mixing. The game server usually manages voice channel membership and access tokens, while media flows through the voice provider.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — WebRTC API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Voice over IP",
+        "url": "https://en.wikipedia.org/wiki/Voice_over_IP"
+      }
+    ]
+  },
+  "profanity-filtering-chat-moderation-pipelines": {
+    "description": "Moderation pipelines run messages through blocklists, heuristics, or ML classifiers before they reach recipients and can escalate to human review. False positives are costly, so most systems combine fast deterministic filters with reporting, muting, and rate limits.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Profanity filter",
+        "url": "https://en.wikipedia.org/wiki/Profanity_filter"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Content moderation",
+        "url": "https://en.wikipedia.org/wiki/Content_moderation"
+      }
+    ]
+  },
+  "in-memory-state-fast-caching": {
+    "description": "In-memory data stores keep the hot state of live matches, sessions, queues, and leaderboards below a millisecond away from the server. This section covers Redis data structures, pub/sub, distributed locks, and how ephemeral state is separated from durable player data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis — Develop with Redis",
+        "url": "https://redis.io/docs/latest/develop/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — In-memory database",
+        "url": "https://en.wikipedia.org/wiki/In-memory_database"
+      }
+    ]
+  },
+  "in-memory-data-stores": {
+    "description": "In-memory databases hold the working set in RAM, trading durability guarantees and capacity for microsecond reads and writes. They typically persist through snapshots and append-only logs, so a crash can lose the last moments of writes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — In-memory database",
+        "url": "https://en.wikipedia.org/wiki/In-memory_database"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Redis",
+        "url": "https://en.wikipedia.org/wiki/Redis"
+      }
+    ]
+  },
+  "redis-sorted-sets-leaderboards-ranks": {
+    "description": "Redis sorted sets keep members ordered by a floating-point score, so ZADD updates a score and ZREVRANGE returns a ranked page in logarithmic time. Leaderboards build on these commands plus periodic snapshots, because one huge sorted set only scales so far.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis — Sorted sets",
+        "url": "https://redis.io/docs/latest/develop/data-types/sorted-sets/"
+      },
+      {
+        "kind": "official",
+        "title": "Redis — ZADD",
+        "url": "https://redis.io/docs/latest/commands/zadd/"
+      }
+    ]
+  },
+  "redis-pub-sub-keyspace-notifications": {
+    "description": "Redis pub/sub delivers messages to channel subscribers with no persistence, while keyspace notifications publish events when keys are modified or expire. Fan-out is fast, but owners must handle missed messages by resyncing from durable state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis — Keyspace Notifications",
+        "url": "https://redis.io/docs/latest/develop/use/keyspace-notifications/"
+      },
+      {
+        "kind": "official",
+        "title": "Redis — Pub/Sub",
+        "url": "https://redis.io/docs/latest/develop/pubsub/"
+      },
+      {
+        "kind": "official",
+        "title": "Redis — PSUBSCRIBE",
+        "url": "https://redis.io/docs/latest/commands/psubscribe/"
+      }
+    ]
+  },
+  "distributed-locking-mutexes-redlock": {
+    "description": "Distributed locks such as Redlock coordinate actions across server instances by setting keys with random tokens and expiry, releasing only when the token matches. Fencing tokens or idempotent operations are still required because pauses and clock drift can let two holders overlap.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis — Distributed Locks",
+        "url": "https://redis.io/docs/latest/develop/use/patterns/distributed-locks/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Lock (computer science)",
+        "url": "https://en.wikipedia.org/wiki/Lock_(computer_science)"
+      }
+    ]
+  },
+  "keydb-dragonfly-high-throughput-in-memory": {
+    "description": "KeyDB and Dragonfly are Redis-compatible in-memory stores that aim for higher throughput through multithreaded execution, snapshots, and tiered memory. They drop into existing Redis clients, but feature coverage differs, so verify the commands your game depends on.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub — Dragonfly",
+        "url": "https://github.com/dragonflydb/dragonfly"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub — KeyDB",
+        "url": "https://github.com/Snapchat/KeyDB"
+      }
+    ]
+  },
+  "session-caching-state": {
+    "description": "Session caches map a player or connection to their current server, match, and auth context, so requests route without touching a database. Entries need short TTLs and invalidation on disconnect or migration, otherwise players reconnect to dead matches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis — Patterns and Use Cases",
+        "url": "https://redis.io/docs/latest/develop/use/patterns/"
+      },
+      {
+        "kind": "official",
+        "title": "Redis — EXPIRE",
+        "url": "https://redis.io/docs/latest/commands/expire/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cache (computing)",
+        "url": "https://en.wikipedia.org/wiki/Cache_(computing)"
+      }
+    ]
+  },
+  "active-game-server-allocations-heartbeats": {
+    "description": "An allocator keeps a table of active server instances with heartbeat timestamps and capacity, so a matchmaker can pick a ready server. Missing heartbeats mark instances unhealthy and free their reservations, preventing routing of players to crashed processes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Agones — Health Checking",
+        "url": "https://agones.dev/site/docs/guides/health-checking/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Multiplayer Servers",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/multiplayer/servers/"
+      }
+    ]
+  },
+  "temporary-match-state-reconnect-tokens": {
+    "description": "Transient match data such as in-progress scores and reconnect tokens lives in memory or a fast store with expiry, letting disconnected players rejoin within a grace period. If the match server dies that copy is lost, so important results must be persisted as they settle.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis — EXPIRE",
+        "url": "https://redis.io/docs/latest/commands/expire/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — Health Checking",
+        "url": "https://agones.dev/site/docs/guides/health-checking/"
+      }
+    ]
+  },
+  "relational-nosql-storage": {
+    "description": "Durable storage splits between relational databases for accounts, currency, and transactions, and NoSQL or blob stores for profiles, logs, and replay files. This section covers ACID guarantees, pooling, read replicas, and where each store type fits.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL — Documentation",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — NoSQL",
+        "url": "https://en.wikipedia.org/wiki/NoSQL"
+      }
+    ]
+  },
+  "relational-databases": {
+    "description": "Relational databases store player accounts, inventories, purchases, and currencies in normalized tables with constraints and joins. They guarantee transactions and referential integrity, which matters for anything a player owns, though horizontal scaling requires sharding or careful schema design.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL — Documentation",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Relational database",
+        "url": "https://en.wikipedia.org/wiki/Relational_database"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — PostgreSQL",
+        "url": "https://en.wikipedia.org/wiki/PostgreSQL"
+      }
+    ]
+  },
+  "postgresql-player-accounts-currency-ledgers": {
+    "description": "PostgreSQL stores authoritative player accounts and currency balances, with row-level locking and serializable isolation preventing double-spends. Check constraints, foreign keys, and advisory locks make it a common backbone for economies and inventories.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL — Transactions Tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+      },
+      {
+        "kind": "official",
+        "title": "PostgreSQL — Transaction Isolation",
+        "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — PostgreSQL",
+        "url": "https://en.wikipedia.org/wiki/PostgreSQL"
+      }
+    ]
+  },
+  "acid-transactions-for-virtual-currency-items": {
+    "description": "ACID transactions group currency debits, item grants, and ledger entries so either all changes commit or none do. Wrapping trades and purchases in one transaction with row locks on balance rows prevents duplication and negative balances under concurrent requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL — Transaction Isolation",
+        "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — ACID",
+        "url": "https://en.wikipedia.org/wiki/ACID"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Database transaction",
+        "url": "https://en.wikipedia.org/wiki/Database_transaction"
+      }
+    ]
+  },
+  "read-replicas-connection-pooling-pgbouncer": {
+    "description": "Read replicas serve leaderboards, profiles, and analytics without loading the primary, while PgBouncer pools many client connections onto few PostgreSQL backends. Replicas lag the primary, so reads that must reflect a just-completed purchase should go to the primary.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PgBouncer — Configuration",
+        "url": "https://www.pgbouncer.org/config.html"
+      },
+      {
+        "kind": "official",
+        "title": "PgBouncer — Features",
+        "url": "https://www.pgbouncer.org/features.html"
+      },
+      {
+        "kind": "official",
+        "title": "PostgreSQL — Warm Standby (replication)",
+        "url": "https://www.postgresql.org/docs/current/warm-standby.html"
+      }
+    ]
+  },
+  "nosql-blob-storage": {
+    "description": "NoSQL databases trade strict relational joins for flexible documents or key-value lookups at scale, while blob stores hold files such as replays and assets. They fit high-volume profiles and telemetry, but application code must enforce invariants relational constraints would give free.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — NoSQL",
+        "url": "https://en.wikipedia.org/wiki/NoSQL"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Object storage",
+        "url": "https://en.wikipedia.org/wiki/Object_storage"
+      }
+    ]
+  },
+  "dynamodb-mongodb-player-profiles-loadouts": {
+    "description": "DynamoDB and MongoDB store player profiles and loadouts as documents keyed by player id, with DynamoDB offering predictable partition throughput and MongoDB richer queries. Both need deliberate access-pattern design to avoid hot partitions or unbounded document growth.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS — Amazon DynamoDB Introduction",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "MongoDB Manual — Documents",
+        "url": "https://www.mongodb.com/docs/manual/core/document/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Amazon DynamoDB",
+        "url": "https://en.wikipedia.org/wiki/Amazon_DynamoDB"
+      }
+    ]
+  },
+  "blob-storage-for-match-replays-aws-s3-minio": {
+    "description": "Match replays and screenshots are large, write-once files, so they go to object storage such as S3 or MinIO rather than a database. Servers upload with a content key, then clients fetch a time-limited signed URL, keeping binary data out of request paths.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Amazon S3 — User Guide",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "MinIO — Documentation",
+        "url": "https://min.io/docs/minio/linux/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Object storage",
+        "url": "https://en.wikipedia.org/wiki/Object_storage"
+      }
+    ]
+  },
+  "time-series-db-for-telemetry-clickhouse-timescaledb": {
+    "description": "Metrics, telemetry, and economy events arrive at high volume with timestamps, and columnar or time-series databases such as ClickHouse and TimescaleDB compress and downsample them efficiently. They suit aggregate queries over time windows rather than transactional lookups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ClickHouse — Introduction",
+        "url": "https://clickhouse.com/docs/en/intro"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub — TimescaleDB",
+        "url": "https://github.com/timescale/timescaledb"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Time series database",
+        "url": "https://en.wikipedia.org/wiki/Time_series_database"
+      }
+    ]
+  },
+  "containerization-orchestration": {
+    "description": "Containers package a game server with its runtime so it runs identically on a laptop and in a cluster, and orchestrators schedule, scale, and replace them. This section covers Docker builds, image size, networking modes, port allocation, and Agones on Kubernetes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker — Get Started",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Containerization (computing)",
+        "url": "https://en.wikipedia.org/wiki/Containerization_(computing)"
+      }
+    ]
+  },
+  "docker-linux-containers": {
+    "description": "Docker images bundle an application and its libraries into layers that run as isolated processes sharing the host kernel. For game servers a container needs only the runtime and server binary, and CPU and memory limits stop one match from starving others on the node.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker — Get Started",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Docker (software)",
+        "url": "https://en.wikipedia.org/wiki/Docker_(software)"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — OS-level virtualization",
+        "url": "https://en.wikipedia.org/wiki/OS-level_virtualization"
+      }
+    ]
+  },
+  "headless-linux-game-server-docker-builds": {
+    "description": "A headless server image usually uses a multi-stage build: compile the server with full toolchains, then copy only the binary and runtime libraries into a slim base. The entrypoint reads port and match settings from environment variables and handles signals for graceful shutdown.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unity Manual — Dedicated Server",
+        "url": "https://docs.unity3d.com/Manual/dedicated-server.html"
+      },
+      {
+        "kind": "official",
+        "title": "Docker — Multi-stage builds",
+        "url": "https://docs.docker.com/build/building/multi-stage/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker — Building best practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "minimizing-container-image-footprint": {
+    "description": "Small images pull and start faster, directly reducing the time to scale out a new match server. Multi-stage builds, slim or distroless base images, and stripped debug symbols cut hundreds of megabytes, but must keep the libraries the server dynamically loads.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub — Distroless",
+        "url": "https://github.com/GoogleContainerTools/distroless"
+      },
+      {
+        "kind": "official",
+        "title": "Docker — Multi-stage builds",
+        "url": "https://docs.docker.com/build/building/multi-stage/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker — Building best practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "host-networking-hostnetwork-true-in-k8s": {
+    "description": "Setting hostNetwork: true on a Kubernetes pod shares the node's network namespace, so the game server binds ports directly and avoids NAT overhead. It simplifies UDP traffic, but removes network isolation and requires the scheduler to place pods so ports do not collide.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes — Pods",
+        "url": "https://kubernetes.io/docs/concepts/workloads/pods/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — Best Practices",
+        "url": "https://agones.dev/site/docs/guides/best-practices/"
+      },
+      {
+        "kind": "official",
+        "title": "Kubernetes — Services, Load Balancing, and Networking",
+        "url": "https://kubernetes.io/docs/concepts/services-networking/"
+      }
+    ]
+  },
+  "udp-port-allocation-ranges-per-node": {
+    "description": "Each game server needs a UDP port, so nodes reserve a range such as 7000-8000 and the scheduler records which ports are in use. Without allocation tracking, two pods can claim the same port once host networking exposes them directly on the node.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes — Service",
+        "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — Best Practices",
+        "url": "https://agones.dev/site/docs/guides/best-practices/"
+      }
+    ]
+  },
+  "agones-kubernetes": {
+    "description": "Agones extends Kubernetes with GameServer, Fleet, and GameServerAllocation resources so containerised servers can be scheduled, health-checked, and allocated to players. It turns a Kubernetes cluster into a pooled dedicated-server fleet with autoscaling and drain support.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Agones — Overview",
+        "url": "https://agones.dev/site/docs/overview/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — Getting Started",
+        "url": "https://agones.dev/site/docs/getting-started/"
+      }
+    ]
+  },
+  "agones-google-cloud-kubernetes-for-game-servers": {
+    "description": "Agones runs on any conformant Kubernetes, with Google Cloud's GKE a common target because game server nodes can use node pools tuned for CPU, GPU, or network throughput. Installation uses Helm, and cluster autoscaling adds nodes when fleets grow.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Agones — Installation",
+        "url": "https://agones.dev/site/docs/installation/install-agones/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — Creating a Cluster (GKE)",
+        "url": "https://agones.dev/site/docs/installation/creating-cluster/gke/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — Getting Started",
+        "url": "https://agones.dev/site/docs/getting-started/"
+      }
+    ]
+  },
+  "agones-sdk-ready-allocate-health-shutdown": {
+    "description": "The Agones SDK, available in several languages, lets a server call Ready when it can accept players, Health periodically to report liveness, and Shutdown on exit. Allocation signals that the server has been assigned to a match, while the sidecar translates calls into Kubernetes state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Agones — Client SDKs",
+        "url": "https://agones.dev/site/docs/guides/client-sdks/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — GameServer Reference",
+        "url": "https://agones.dev/site/docs/reference/gameserver/"
+      }
+    ]
+  },
+  "custom-resource-definitions-fleet-gameserverallocation": {
+    "description": "A Fleet declares a desired count of GameServer replicas, while a GameServerAllocation requests one ready server from a fleet with optional selectors and metadata. Reading these custom resources, or calling the allocator service, decouples matchmaking from individual pods.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Agones — Fleet Reference",
+        "url": "https://agones.dev/site/docs/reference/fleet/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — GameServerAllocation Reference",
+        "url": "https://agones.dev/site/docs/reference/gameserverallocation/"
+      },
+      {
+        "kind": "official",
+        "title": "Kubernetes — Custom Resources",
+        "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/"
+      }
+    ]
+  },
+  "graceful-termination-drain-cycles": {
+    "description": "Draining marks a GameServer unschedulable for new allocations while existing matches finish, then Shutdown tells the process to exit. Kubernetes termination grace periods, lifecycle hooks, and signal handlers let the server save state and disconnect clients cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Agones — Controlling Disruption",
+        "url": "https://agones.dev/site/docs/advanced/controlling-disruption/"
+      },
+      {
+        "kind": "official",
+        "title": "Kubernetes — Container Lifecycle Hooks",
+        "url": "https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — Best Practices",
+        "url": "https://agones.dev/site/docs/guides/best-practices/"
+      }
+    ]
+  },
+  "cloud-game-hosting-solutions": {
+    "description": "Cloud game hosting spans managed dedicated fleets, serverless match servers, and self-managed clusters across regions. This section compares GameLift, PlayFab Multiplayer Servers, and Nakama alongside the scaling, cost, and failover patterns they share.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS — Amazon GameLift Developer Guide",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/developerguide/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Multiplayer Servers",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/multiplayer/servers/"
+      },
+      {
+        "kind": "official",
+        "title": "Heroic Labs — Nakama Documentation",
+        "url": "https://heroiclabs.com/docs/nakama/"
+      }
+    ]
+  },
+  "managed-game-server-platforms": {
+    "description": "Managed platforms rent dedicated game servers per match and handle provisioning, scaling, health checks, and often matchmaking. They remove cluster operations from the team, but cap server customisation and log access, and pricing models vary with instance-hours and bandwidth.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS — Amazon GameLift Developer Guide",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/developerguide/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Multiplayer Servers",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/multiplayer/servers/"
+      }
+    ]
+  },
+  "aws-gamelift-fleetiq-managed-servers": {
+    "description": "Amazon GameLift manages fleets of game servers and, with FlexMatch, builds matchmakers on top. FleetIQ balances Spot and On-Demand instances to lower cost while steering players away from interrupted instances, and the SDK lets servers report sessions and readiness.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Amazon GameLift — Developer Guide",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/developerguide/"
+      },
+      {
+        "kind": "official",
+        "title": "Amazon GameLift — Fleets",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/developerguide/fleets-intro.html"
+      },
+      {
+        "kind": "official",
+        "title": "Amazon GameLift — Product Overview",
+        "url": "https://aws.amazon.com/gamelift/"
+      }
+    ]
+  },
+  "azure-playfab-multiplayer-servers-mps": {
+    "description": "PlayFab Multiplayer Servers runs Linux and Windows game servers on Azure VM pools under your title, with builds uploaded as assets and configured through game server settings. It integrates with PlayFab matchmaking and party services and supports standing and dynamic standby capacity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Multiplayer Servers",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/multiplayer/servers/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Documentation",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/"
+      }
+    ]
+  },
+  "nakama-open-source-game-server-platform": {
+    "description": "Nakama is an open-source game server with accounts, storage, leaderboards, friends, chat, parties, and authoritative match handlers written in Go, Lua, or TypeScript. It replaces a custom social backend, though fast action gameplay still usually runs in a separate dedicated server.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Heroic Labs — Nakama Documentation",
+        "url": "https://heroiclabs.com/docs/nakama/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub — Nakama",
+        "url": "https://github.com/heroiclabs/nakama"
+      },
+      {
+        "kind": "official",
+        "title": "Heroic Labs — Nakama Concepts",
+        "url": "https://heroiclabs.com/docs/nakama/concepts/"
+      }
+    ]
+  },
+  "fleet-scaling-cost-control": {
+    "description": "Fleet scaling adjusts the number of warm servers to match demand, and cost control comes from keeping buffers small while still absorbing spikes. Minimum and maximum counts, standing capacity, and scale-down cooldowns all affect how much idle capacity you pay for.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Amazon GameLift — Auto-Scaling Fleets",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/developerguide/fleets-auto-scaling.html"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — Scheduling and Autoscaling",
+        "url": "https://agones.dev/site/docs/advanced/scheduling-and-autoscaling/"
+      }
+    ]
+  },
+  "multi-region-edge-deployments": {
+    "description": "Placing game servers in multiple regions cuts player latency, but each region needs its own fleet and the matchmaker must route by ping and capacity. Account and inventory data stays central or replicated, while gameplay state remains region-local.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Amazon GameLift — Fleet Locations",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/developerguide/fleet-locations.html"
+      },
+      {
+        "kind": "official",
+        "title": "AWS — Global Cloud Infrastructure",
+        "url": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"
+      }
+    ]
+  },
+  "warm-standby-instance-pools": {
+    "description": "Warm standby servers are already booted and running so new matches allocate in seconds instead of waiting for a cold start. Fleet minimums and buffers keep a few servers ready per region, trading idle instance-hours for fast match starts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Multiplayer Servers",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/multiplayer/servers/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — Create a Fleet",
+        "url": "https://agones.dev/site/docs/getting-started/create-fleet/"
+      }
+    ]
+  },
+  "spot-preemptible-instance-cost-optimization": {
+    "description": "Spot and preemptible instances cost far less than on-demand but can be reclaimed with short notice. Game servers can run on interruptible capacity if they catch the termination signal and drain players to replacements, or reserve on-demand for critical matches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Amazon EC2 — Spot Instances",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+      },
+      {
+        "kind": "official",
+        "title": "Amazon GameLift — Spot Instance Troubleshooting",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/developerguide/spot-troubleshooting.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud — Spot VMs",
+        "url": "https://cloud.google.com/compute/docs/instances/spot"
+      }
+    ]
+  },
+  "game-server-matchmaker-integration": {
+    "description": "The matchmaker chooses a grouping, then must reserve a server from the fleet and hand players connection details. This two-phase flow needs idempotent allocation, timeouts that release unused servers, and a fallback when the chosen region is full.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS GameLift — FlexMatch Matchmaker Overview",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/flexmatchguide/matchmaker-overview.html"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — Allocator Service",
+        "url": "https://agones.dev/site/docs/advanced/allocator-service/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Matchmaking",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/multiplayer/matchmaking/"
+      }
+    ]
+  },
+  "server-side-anti-cheat-validation": {
+    "description": "Server-side validation is the last line of defence against modified clients: the server re-checks movement, rate limits, state transitions, and every economic action instead of trusting reported results. This section covers sanity checks, kernel-level anti-cheat, and behavioural detection.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cheating in online games",
+        "url": "https://en.wikipedia.org/wiki/Cheating_in_online_games"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Anti-cheat software",
+        "url": "https://en.wikipedia.org/wiki/Anti-cheat_software"
+      }
+    ]
+  },
+  "authoritative-sanity-checks": {
+    "description": "Sanity checks reject values no legitimate client could produce, such as impossible velocity, out-of-range coordinates, or firing before a cooldown expires. They are cheap deterministic bounds that run before any simulation step, catching blatant exploits without complex analysis.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cheating in online games",
+        "url": "https://en.wikipedia.org/wiki/Cheating_in_online_games"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP — Input Validation Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "never-trust-client-data-golden-rule": {
+    "description": "Anything the client sends can be forged, including hit reports, item ids, timestamps, and damage numbers, so the server derives results from its own state. Client input is treated as intent to validate, never as an assertion of outcome.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cheating in online games",
+        "url": "https://en.wikipedia.org/wiki/Cheating_in_online_games"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP — Input Validation Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "server-side-movement-validation-speedhack-check": {
+    "description": "The server integrates movement from input commands using its own rules, then compares the resulting distance travelled with the maximum allowed for the elapsed ticks. Repeated speeding or impossible acceleration is logged, throttled, or snapped back.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Exploit (computer security)",
+        "url": "https://en.wikipedia.org/wiki/Exploit_(computer_security)"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Networking Entities",
+        "url": "https://developer.valvesoftware.com/wiki/Networking_Entities"
+      }
+    ]
+  },
+  "teleportation-wallclip-prevention": {
+    "description": "Teleport cheats move a player through walls or to distant map positions, which collision checks against the server's world geometry catch. Every accepted position change should come from simulated movement or a validated ability, with line-of-sight checks for dashes and teleports.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Wallhack",
+        "url": "https://en.wikipedia.org/wiki/Wallhack"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Exploit (computer security)",
+        "url": "https://en.wikipedia.org/wiki/Exploit_(computer_security)"
+      }
+    ]
+  },
+  "weapon-fire-rate-cooldown-checks": {
+    "description": "The server owns weapon timing: it compares the interval between shot requests with the weapon's fire rate and current cooldown state, ignoring or rejecting early shots. Client-side timestamps are only hints, since a modified client can claim any fire time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cheating in video games",
+        "url": "https://en.wikipedia.org/wiki/Cheating_in_video_games"
+      },
+      {
+        "kind": "docs",
+        "title": "Valve Developer Community — Networking Entities",
+        "url": "https://developer.valvesoftware.com/wiki/Networking_Entities"
+      }
+    ]
+  },
+  "client-side-anti-cheat-integration": {
+    "description": "Client-side anti-cheat agents detect memory edits, injected libraries, and known cheat signatures on the player's machine, then report violations to the backend. The server must still validate gameplay, because client systems can be bypassed and can raise false positives.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Anti-cheat software",
+        "url": "https://en.wikipedia.org/wiki/Anti-cheat_software"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Easy Anti-Cheat",
+        "url": "https://en.wikipedia.org/wiki/Easy_Anti-Cheat"
+      }
+    ]
+  },
+  "easy-anti-cheat-eac-battleye": {
+    "description": "Easy Anti-Cheat and BattlEye are anti-cheat services integrated through game SDKs and vendor backends, used by many competitive titles. Integration requires signed builds, launch parameter handling, and a server-side policy for kicks, suspensions, and bans.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Easy Anti-Cheat",
+        "url": "https://en.wikipedia.org/wiki/Easy_Anti-Cheat"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — BattlEye",
+        "url": "https://en.wikipedia.org/wiki/BattlEye"
+      },
+      {
+        "kind": "official",
+        "title": "BattlEye — Official Site",
+        "url": "https://www.battleye.com/"
+      }
+    ]
+  },
+  "kernel-level-drivers-ring-0-verification": {
+    "description": "Kernel drivers run in ring 0 with full memory access, letting anti-cheat scan process memory, hooks, and drivers that user-mode tools cannot see. That power raises privacy, crash-stability, and platform-support concerns, so shipping one requires careful security review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Protection ring",
+        "url": "https://en.wikipedia.org/wiki/Protection_ring"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Anti-cheat software",
+        "url": "https://en.wikipedia.org/wiki/Anti-cheat_software"
+      }
+    ]
+  },
+  "machine-learning-aimbot-recoil-detection": {
+    "description": "ML detection models aim trajectories over a match, flagging statistical signatures of aimbots such as inhuman flicks, perfect recoil compensation, or tracking through walls. Its output is probabilistic, so scores usually feed review queues rather than instant bans.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Aimbot",
+        "url": "https://en.wikipedia.org/wiki/Aimbot"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Video game bot",
+        "url": "https://en.wikipedia.org/wiki/Video_game_bot"
+      }
+    ]
+  },
+  "telemetry-anomaly-behavior-scoring": {
+    "description": "Behaviour scoring aggregates events such as headshot rate, reaction times, report frequency, and session patterns into a risk score per account. Detectors should look at changes over time and per-account baselines, since raw statistics vary widely between legitimate players.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Anomaly detection",
+        "url": "https://en.wikipedia.org/wiki/Anomaly_detection"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cheating in video games",
+        "url": "https://en.wikipedia.org/wiki/Cheating_in_video_games"
+      }
+    ]
+  },
+  "network-security-ddos-defense": {
+    "description": "Online games attract floods aimed at game servers, login APIs, and player IPs. Defence works in layers: hiding topology, rate limiting, cryptographic handshakes, and scrubbing traffic through anycast networks and DDoS-protection services before it reaches origin servers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Denial-of-service attack",
+        "url": "https://en.wikipedia.org/wiki/Denial-of-service_attack"
+      },
+      {
+        "kind": "docs",
+        "title": "RFC 4732 — Internet Denial-of-Service Considerations",
+        "url": "https://www.rfc-editor.org/rfc/rfc4732"
+      },
+      {
+        "kind": "official",
+        "title": "Cloudflare — DDoS Protection Documentation",
+        "url": "https://developers.cloudflare.com/ddos-protection/"
+      }
+    ]
+  },
+  "ddos-mitigation": {
+    "description": "Mitigation combines capacity, filtering, and dispersal: absorb some traffic, drop malformed or flood-shaped packets near the edge, and spread load across many servers. Game servers should not be directly reachable where avoidable, and play traffic should be separated from login and storefront services.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Denial-of-service attack",
+        "url": "https://en.wikipedia.org/wiki/Denial-of-service_attack"
+      },
+      {
+        "kind": "official",
+        "title": "AWS — DDoS Protection Overview (AWS Shield / WAF)",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+      }
+    ]
+  },
+  "udp-amplification-reflection-defense": {
+    "description": "Attackers spoof a victim's IP and send small queries to UDP services that reply with much larger responses, multiplying traffic against the target. Defences include disabling unused UDP services, requiring a request token before replying, and filtering at the edge.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — UDP flood attack",
+        "url": "https://en.wikipedia.org/wiki/UDP_flood_attack"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Denial-of-service attack",
+        "url": "https://en.wikipedia.org/wiki/Denial-of-service_attack"
+      },
+      {
+        "kind": "docs",
+        "title": "RFC 4732 — Internet Denial-of-Service Considerations",
+        "url": "https://www.rfc-editor.org/rfc/rfc4732"
+      }
+    ]
+  },
+  "cloudflare-spectrum-aws-shield-for-gaming": {
+    "description": "Cloudflare Spectrum proxies TCP and UDP game traffic through Cloudflare's edge, while AWS Shield provides managed DDoS protection for workloads in AWS. Both absorb volumetric attacks and hide origins, and they add a hop that affects latency, ports, and TLS handling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloudflare — Spectrum Documentation",
+        "url": "https://developers.cloudflare.com/spectrum/"
+      },
+      {
+        "kind": "official",
+        "title": "AWS — DDoS Protection Overview",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Shield",
+        "url": "https://aws.amazon.com/shield/"
+      }
+    ]
+  },
+  "anycast-bgp-routing-to-scrubbing-centers": {
+    "description": "Anycast advertises the same IP prefix from many network locations, so BGP routing sends each sender's packets to the nearest point of presence. Scrubbing centres there drop bad traffic and forward clean packets, which also shortens the path for legitimate players.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Anycast",
+        "url": "https://en.wikipedia.org/wiki/Anycast"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Border Gateway Protocol",
+        "url": "https://en.wikipedia.org/wiki/Border_Gateway_Protocol"
+      },
+      {
+        "kind": "docs",
+        "title": "RFC 4786 — Operation of Anycast Services",
+        "url": "https://www.rfc-editor.org/rfc/rfc4786"
+      }
+    ]
+  },
+  "packet-security-rate-limiting": {
+    "description": "Per-source rate limits and connection quotas stop a single host from exhausting server sockets, CPU, or match slots. Limits should be generous enough for NAT-shared households and applied per packet type so chat floods and join spam are cheap to reject.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Rate limiting",
+        "url": "https://en.wikipedia.org/wiki/Rate_limiting"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Denial-of-service attack",
+        "url": "https://en.wikipedia.org/wiki/Denial-of-service_attack"
+      }
+    ]
+  },
+  "cryptographic-handshake-connection-tokens": {
+    "description": "Before accepting gameplay traffic, servers can require a signed token or a small proof of work from the client, raising the cost of spoofed floods. Cookies and tokens issued at the edge let the origin ignore packets that never completed the handshake.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — SYN flood",
+        "url": "https://en.wikipedia.org/wiki/SYN_flood"
+      },
+      {
+        "kind": "docs",
+        "title": "RFC 4987 — TCP SYN Flooding Attacks and Common Mitigations",
+        "url": "https://www.rfc-editor.org/rfc/rfc4987"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Proof of work",
+        "url": "https://en.wikipedia.org/wiki/Proof_of_work"
+      }
+    ]
+  },
+  "replay-attack-prevention-with-nonces-timestamps": {
+    "description": "A replayed capture of a valid packet can duplicate actions or bypass checks, so each message should carry a sequence number, nonce, or timestamp bound to the session. Receivers reject duplicates and anything outside a tight time window.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Replay attack",
+        "url": "https://en.wikipedia.org/wiki/Replay_attack"
+      },
+      {
+        "kind": "docs",
+        "title": "RFC 8446 — TLS 1.3 (anti-replay)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8446"
+      }
+    ]
+  },
+  "packet-rate-limiting-leaky-bucket-algorithms": {
+    "description": "Token-bucket and leaky-bucket algorithms smooth bursts by allowing traffic up to a bucket size while draining at a steady rate. Choosing bucket depth and refill rate sets the trade-off between tolerating jitter and blocking floods.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Leaky bucket",
+        "url": "https://en.wikipedia.org/wiki/Leaky_bucket"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Token bucket",
+        "url": "https://en.wikipedia.org/wiki/Token_bucket"
+      },
+      {
+        "kind": "docs",
+        "title": "RFC 2697 — A Single Rate Three Color Marker",
+        "url": "https://www.rfc-editor.org/rfc/rfc2697"
+      }
+    ]
+  },
+  "packet-tamper-detection-hmac": {
+    "description": "HMAC combines a shared key with a hash over the packet bytes, letting the server detect modified or forged packets. Keys must be derived per session, packets should include a nonce or sequence to stop replay, and comparisons should run in constant time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RFC 2104 — HMAC: Keyed-Hashing for Message Authentication",
+        "url": "https://www.rfc-editor.org/rfc/rfc2104"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — HMAC",
+        "url": "https://en.wikipedia.org/wiki/HMAC"
+      }
+    ]
+  },
+  "metrics-telemetry-pipelines": {
+    "description": "Observability turns server events into metrics, logs, and traces that show tick rate, latency, errors, and economy shifts. This section covers performance histograms, percentiles, packet loss, Prometheus and OpenTelemetry, and crash reporting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Prometheus — Overview",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "official",
+        "title": "OpenTelemetry — What is OpenTelemetry?",
+        "url": "https://opentelemetry.io/docs/what-is-opentelemetry/"
+      }
+    ]
+  },
+  "performance-metrics": {
+    "description": "Server performance is judged by tick time, CPU utilisation, memory, GC pauses, and network throughput under real player load. Metrics should be tagged by region, fleet, and build so regressions trace back to a deployment or instance type.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Performance indicator",
+        "url": "https://en.wikipedia.org/wiki/Performance_indicator"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus — Instrumentation",
+        "url": "https://prometheus.io/docs/practices/instrumentation/"
+      }
+    ]
+  },
+  "tick-rate-frame-time-histogram-ticks-sec": {
+    "description": "Recording each simulation tick's duration in a histogram reveals tail latency that an average hides. Buckets around the tick budget, for example 1 to 16 ms at 60 Hz, show how often the server missed its deadline and by how much.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Prometheus — Histograms and Summaries",
+        "url": "https://prometheus.io/docs/practices/histograms/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus — Metric Types",
+        "url": "https://prometheus.io/docs/concepts/metric_types/"
+      }
+    ]
+  },
+  "round-trip-time-rtt-jitter-percentiles-p95-p99": {
+    "description": "RTT measures round-trip latency and jitter the variation between consecutive samples; reporting p50 alongside p95 and p99 exposes what the worst-affected players feel. Averages hide lag spikes, so dashboards plot per-region percentiles and alert on p99.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Percentile",
+        "url": "https://en.wikipedia.org/wiki/Percentile"
+      },
+      {
+        "kind": "docs",
+        "title": "RFC 3550 — RTP (jitter and loss reporting)",
+        "url": "https://www.rfc-editor.org/rfc/rfc3550"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus — Histograms and Summaries",
+        "url": "https://prometheus.io/docs/practices/histograms/"
+      }
+    ]
+  },
+  "packet-loss-out-of-order-packet-rates": {
+    "description": "Tracking packet loss and out-of-order delivery per connection shows whether latency comes from the network or the server. High loss with low RTT may point to congested uplinks or client Wi-Fi, while loss concentrated on one node suggests NIC or kernel issues.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Packet loss",
+        "url": "https://en.wikipedia.org/wiki/Packet_loss"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Out-of-order delivery",
+        "url": "https://en.wikipedia.org/wiki/Out-of-order_delivery"
+      },
+      {
+        "kind": "docs",
+        "title": "RFC 3550 — RTP (loss statistics)",
+        "url": "https://www.rfc-editor.org/rfc/rfc3550"
+      }
+    ]
+  },
+  "prometheus-exporters-grafana-dashboards": {
+    "description": "Prometheus scrapes metrics from exporters over HTTP and stores time series, and Grafana queries them for dashboards and alerts. Game servers usually expose a metrics endpoint or push through a gateway, with labels for region, fleet, and version.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Prometheus — Overview",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "official",
+        "title": "Grafana — Documentation",
+        "url": "https://grafana.com/docs/grafana/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus — Node Exporter Guide",
+        "url": "https://prometheus.io/docs/guides/node-exporter/"
+      }
+    ]
+  },
+  "gameplay-analytics-crash-diagnostics": {
+    "description": "Gameplay analytics track session length, match completion, and crash events to find problems players describe vaguely. Joining crash reports with telemetry such as map, build, and last actions turns a spike in disconnects into a reproducible cause.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Analytics",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/analytics/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Game analytics",
+        "url": "https://en.wikipedia.org/wiki/Game_analytics"
+      }
+    ]
+  },
+  "game-economy-inflow-outflow-balances": {
+    "description": "Economy monitoring tracks currency sources and sinks, such as rewards, purchases, and fees, to detect inflation or exploits. Comparing total inflow and outflow over time reveals when faucets or sinks leak, and per-account outliers can expose duplication exploits.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Economy v2",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/economy-v2/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Economy and Monetization",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/economy-monetization/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Virtual economy",
+        "url": "https://en.wikipedia.org/wiki/Virtual_economy"
+      }
+    ]
+  },
+  "weapon-win-rate-kill-death-distribution": {
+    "description": "Per-weapon win rates, pick rates, and kill-to-death distributions show whether weapon balance matches design intent. Stratifying by skill band and map avoids misleading conclusions, since strong players gravitate to the strongest weapons.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Game balance",
+        "url": "https://en.wikipedia.org/wiki/Game_balance"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Game analytics",
+        "url": "https://en.wikipedia.org/wiki/Game_analytics"
+      }
+    ]
+  },
+  "crash-reporting-core-dumps-sentry-backtrace": {
+    "description": "Crash reporters such as Sentry and Backtrace capture stack traces, registers, and core dumps when a server or client process dies. Symbol files turn addresses into function names, and grouping by stack hash keeps a thousand crashes from becoming a thousand tickets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sentry — Native (C/C++) SDK Docs",
+        "url": "https://docs.sentry.io/platforms/native/"
+      },
+      {
+        "kind": "official",
+        "title": "Sentry — Platform Documentation",
+        "url": "https://docs.sentry.io/platforms/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Core dump",
+        "url": "https://en.wikipedia.org/wiki/Core_dump"
+      }
+    ]
+  },
+  "distributed-tracing-with-opentelemetry": {
+    "description": "OpenTelemetry standardises traces, metrics, and logs, propagating a trace context across services so one request or match can be followed end to end. Spans around matchmaking, allocation, and database calls reveal where latency accumulates across hops.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry — Traces",
+        "url": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      },
+      {
+        "kind": "official",
+        "title": "OpenTelemetry — Context Propagation",
+        "url": "https://opentelemetry.io/docs/concepts/context-propagation/"
+      },
+      {
+        "kind": "official",
+        "title": "OpenTelemetry — What is OpenTelemetry?",
+        "url": "https://opentelemetry.io/docs/what-is-opentelemetry/"
+      }
+    ]
+  },
+  "rust-modern-high-concurrency": {
+    "description": "Rust combines C++-grade execution speed and zero-cost abstractions with compile-time memory safety and fearless concurrency, eliminating data races and garbage-collection pauses on busy game servers. Paired with async runtimes like Tokio, a single Rust process can multiplex tens of thousands of simultaneous player connections with predictable frame-tick latency. Studios adopt Rust for authoritative simulation servers, matchmaking proxies, and packet relays where tail latency matters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tokio Asynchronous Rust Runtime",
+        "url": "https://tokio.rs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Tokio API Documentation",
+        "url": "https://docs.rs/tokio"
+      }
+    ]
+  },
+  "node-js-typescript-casual-turn-based": {
+    "description": "Node.js with TypeScript enables rapid iteration for turn-based, social, and lobby-driven multiplayer backends where event-driven I/O matters more than heavy per-tick physics simulation. Sharing TypeScript schemas and validation logic between browser or mobile clients and the server reduces serialization bugs and accelerates feature delivery. Its non-blocking event loop handles chat, matchmaking queues, and asynchronous game state updates cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Learn Node.js Official Guides",
+        "url": "https://nodejs.org/learn"
+      }
+    ]
+  },
+  "java-kotlin-legacy-mmo-infrastructure": {
+    "description": "The JVM ecosystem powers many long-running MMORPG backends and persistent world services thanks to mature multithreading, profiling tools, and high-throughput networking libraries. Kotlin brings null safety, concise data classes, and structured coroutines onto existing Java server stacks without sacrificing binary interoperability. Teams maintaining large JVM game clusters tune garbage collectors carefully to avoid world-tick stop-the-world pauses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      }
+    ]
+  },
+  "websockets-browser-html5-multiplayer": {
+    "description": "WebSockets establish a persistent, full-duplex TCP connection upgraded from HTTP, giving browser-based HTML5 multiplayer games low-overhead bidirectional messaging without repeated HTTP handshakes. Supporting both text and compact binary ArrayBuffer frames, WebSockets work reliably through corporate firewalls and standard web load balancers. Developers must still account for TCP head-of-line blocking when designing fast-action browser games.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "WebSocket API (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket"
+      }
+    ]
+  },
+  "bit-packing-quantization-float-to-int": {
+    "description": "Bit-packing writes fields using only the exact number of bits their valid range requires rather than byte-aligning every variable, while quantization maps bounded floating-point coordinates or rotations into compact integers at a chosen precision. Combining both shrinks snapshot packets dramatically so high-tick-rate servers stay within strict per-player bandwidth budgets. Bounds-checked serialize functions prevent malformed client packets from crashing the server.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Serialization Strategies (Gaffer On Games)",
+        "url": "https://gafferongames.com/post/serialization_strategies/"
+      }
+    ]
+  },
+  "player-sharding-seamless-zoning": {
+    "description": "Player sharding splits large populations across independent world instances or parallel server processes, while seamless zoning hands off player authority between adjacent spatial server nodes as characters cross map boundaries. Orchestrating dedicated game server fleets lets studios spin up extra zones dynamically when a region gets crowded. Designing clean entity handoff protocols keeps combat, physics, and chat uninterrupted during border transitions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Agones Dedicated Game Server Orchestration",
+        "url": "https://agones.dev/"
+      }
+    ]
+  },
+  "ping-regional-latency-clustering": {
+    "description": "Regional latency clustering measures round-trip times from each player to globally distributed server fleets and groups candidates with compatible ping profiles into the same match. Balancing tight latency caps against acceptable queue wait times prevents unfair peeker's advantage and rubber-banding while keeping lobbies filling quickly. Fleet allocators then place the match on the optimal region for the assembled group.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Agones Fleet Allocation & Multi-Cluster Repository",
+        "url": "https://github.com/agones-dev/agones"
+      }
+    ]
+  },
+  "session-token-validation-jwt": {
+    "description": "JSON Web Tokens (RFC 7519) let authentication services issue cryptographically signed, self-contained session credentials containing player IDs, entitlements, and expiration timestamps. Dedicated game servers can verify incoming JWT signatures locally using cached public keys without querying a central database on every reconnect or match handoff. Enforcing strict algorithm checks, short lifetimes, and revocation lists protects against token forgery and replay.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 7519: JSON Web Token (JWT)",
+        "url": "https://www.rfc-editor.org/info/rfc7519/"
+      }
+    ]
+  },
+  "valve-anti-ddos-sdr-steam-datagram-relay": {
+    "description": "Steam Datagram Relay routes player UDP traffic through Valve's globally distributed edge relay backbone rather than exposing the dedicated game server's real IP address directly to clients. Because players only talk to authenticated relays, volumetric DDoS attacks are absorbed at the network edge and traffic can even take faster private backbone paths than default ISP routing. Valve's open-source GameNetworkingSockets library implements the underlying encrypted message transport.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ValveSoftware GameNetworkingSockets (GitHub)",
+        "url": "https://github.com/valvesoftware/gamenetworkingsockets"
+      }
+    ]
+  }
+}

@@ -1,0 +1,556 @@
+{
+  "roadmapId": "skill-nextjs",
+  "roadmapTitle": "Next.js",
+  "nodes": [
+    {
+      "id": "react-frameworks",
+      "title": "React Frameworks",
+      "section": "Phase 1 — React Frameworks"
+    },
+    {
+      "id": "why-next-js",
+      "title": "Why Next.js",
+      "section": "React Frameworks"
+    },
+    {
+      "id": "next-js",
+      "title": "Next.js",
+      "section": "React Frameworks"
+    },
+    {
+      "id": "remix",
+      "title": "Remix",
+      "section": "React Frameworks"
+    },
+    {
+      "id": "ssr",
+      "title": "SSR",
+      "section": "React Frameworks"
+    },
+    {
+      "id": "spa",
+      "title": "SPA",
+      "section": "React Frameworks"
+    },
+    {
+      "id": "csr",
+      "title": "CSR",
+      "section": "React Frameworks"
+    },
+    {
+      "id": "ssg",
+      "title": "SSG",
+      "section": "React Frameworks"
+    },
+    {
+      "id": "rendering-strategies",
+      "title": "Rendering Strategies",
+      "section": "React Frameworks"
+    },
+    {
+      "id": "related-roadmaps",
+      "title": "Related Roadmaps",
+      "section": "React Frameworks"
+    },
+    {
+      "id": "javascript-basics",
+      "title": "JavaScript Basics",
+      "section": "React Frameworks"
+    },
+    {
+      "id": "why-frontend-frameworks",
+      "title": "Why Frontend Frameworks",
+      "section": "React Frameworks"
+    },
+    {
+      "id": "why-react",
+      "title": "Why React",
+      "section": "React Frameworks"
+    },
+    {
+      "id": "spa-vs-ssr",
+      "title": "SPA vs SSR",
+      "section": "React Frameworks"
+    },
+    {
+      "id": "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps",
+      "title": "Find the detailed version of this roadmap along with other similar roadmaps",
+      "section": "React Frameworks"
+    },
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": "Phase 1 — React Frameworks"
+    },
+    {
+      "id": "create-next-app",
+      "title": "create-next-app",
+      "section": "Phase 1 — React Frameworks"
+    },
+    {
+      "id": "getting-started",
+      "title": "Getting Started",
+      "section": "create-next-app"
+    },
+    {
+      "id": "routing",
+      "title": "Routing",
+      "section": "create-next-app"
+    },
+    {
+      "id": "next-js-routing-basics",
+      "title": "Next.js Routing Basics",
+      "section": "Phase 1 — React Frameworks"
+    },
+    {
+      "id": "parallel-routes",
+      "title": "Parallel Routes",
+      "section": "Getting Started"
+    },
+    {
+      "id": "pages",
+      "title": "Pages",
+      "section": "Getting Started"
+    },
+    {
+      "id": "app",
+      "title": "App",
+      "section": "Getting Started"
+    },
+    {
+      "id": "routing-terminology",
+      "title": "Routing Terminology",
+      "section": "Phase 1 — React Frameworks"
+    },
+    {
+      "id": "intercepting-routes",
+      "title": "Intercepting Routes",
+      "section": "Routing Terminology"
+    },
+    {
+      "id": "why-use-app-router",
+      "title": "Why use App Router?",
+      "section": "Routing Terminology"
+    },
+    {
+      "id": "types-of-routers",
+      "title": "Types of routers",
+      "section": "Phase 1 — React Frameworks"
+    },
+    {
+      "id": "rendering-pages",
+      "title": "Rendering Pages",
+      "section": "Phase 1 — React Frameworks"
+    },
+    {
+      "id": "use-cases",
+      "title": "Use cases",
+      "section": "Rendering Pages"
+    },
+    {
+      "id": "layouts-and-templates",
+      "title": "Layouts and Templates",
+      "section": "Phase 1 — React Frameworks"
+    },
+    {
+      "id": "route-matcher",
+      "title": "Route Matcher",
+      "section": "Layouts and Templates"
+    },
+    {
+      "id": "loading-and-streaming",
+      "title": "Loading and Streaming",
+      "section": "Phase 2 — Loading and Streaming"
+    },
+    {
+      "id": "using-cookies",
+      "title": "Using Cookies",
+      "section": "Loading and Streaming"
+    },
+    {
+      "id": "routing-patterns",
+      "title": "Routing Patterns",
+      "section": "Phase 2 — Loading and Streaming"
+    },
+    {
+      "id": "static-vs-dynamic",
+      "title": "Static vs Dynamic",
+      "section": "Routing Patterns"
+    },
+    {
+      "id": "api-endpoints",
+      "title": "API Endpoints",
+      "section": "Routing Patterns"
+    },
+    {
+      "id": "setting-headers",
+      "title": "Setting Headers",
+      "section": "Routing Patterns"
+    },
+    {
+      "id": "error-states",
+      "title": "Error States",
+      "section": "Phase 2 — Loading and Streaming"
+    },
+    {
+      "id": "caching",
+      "title": "Caching",
+      "section": "API Endpoints"
+    },
+    {
+      "id": "streaming",
+      "title": "Streaming",
+      "section": "API Endpoints"
+    },
+    {
+      "id": "reditects",
+      "title": "Reditects",
+      "section": "API Endpoints"
+    },
+    {
+      "id": "structuring-routes",
+      "title": "Structuring Routes",
+      "section": "API Endpoints"
+    },
+    {
+      "id": "proxy",
+      "title": "Proxy",
+      "section": "Structuring Routes"
+    },
+    {
+      "id": "internationalization",
+      "title": "Internationalization",
+      "section": "Proxy"
+    },
+    {
+      "id": "client",
+      "title": "Client",
+      "section": "Proxy"
+    },
+    {
+      "id": "server",
+      "title": "Server",
+      "section": "Proxy"
+    },
+    {
+      "id": "working-with-data",
+      "title": "Working with data",
+      "section": "Internationalization"
+    },
+    {
+      "id": "parallel-vs-sequential",
+      "title": "Parallel vs Sequential",
+      "section": "Working with data"
+    },
+    {
+      "id": "memoization-in-fetch",
+      "title": "Memoization in Fetch",
+      "section": "Working with data"
+    },
+    {
+      "id": "fetching-locations",
+      "title": "Fetching Locations",
+      "section": "Working with data"
+    },
+    {
+      "id": "caching-data",
+      "title": "Caching Data",
+      "section": "Fetching Locations"
+    },
+    {
+      "id": "handling-sensitive-data",
+      "title": "Handling Sensitive Data",
+      "section": "Phase 2 — Loading and Streaming"
+    },
+    {
+      "id": "preloading-data",
+      "title": "Preloading Data",
+      "section": "Handling Sensitive Data"
+    },
+    {
+      "id": "rendering",
+      "title": "Rendering",
+      "section": "Handling Sensitive Data"
+    },
+    {
+      "id": "react-cache",
+      "title": "React Cache",
+      "section": "Handling Sensitive Data"
+    },
+    {
+      "id": "revalidating-cached-data",
+      "title": "Revalidating Cached Data",
+      "section": "Handling Sensitive Data"
+    },
+    {
+      "id": "data-fetching-patterns",
+      "title": "Data Fetching Patterns",
+      "section": "Phase 3 — Data Fetching Patterns"
+    },
+    {
+      "id": "server-actions",
+      "title": "Server Actions",
+      "section": "Phase 3 — Data Fetching Patterns"
+    },
+    {
+      "id": "node-js",
+      "title": "Node.js",
+      "section": "Server Actions"
+    },
+    {
+      "id": "edge",
+      "title": "Edge",
+      "section": "Server Actions"
+    },
+    {
+      "id": "revalidation-errors",
+      "title": "Revalidation Errors",
+      "section": "Server Actions"
+    },
+    {
+      "id": "runtimes-and-types",
+      "title": "Runtimes and Types",
+      "section": "Phase 3 — Data Fetching Patterns"
+    },
+    {
+      "id": "ways-to-write-css",
+      "title": "Ways to Write CSS",
+      "section": "Runtimes and Types"
+    },
+    {
+      "id": "css-modules",
+      "title": "CSS Modules",
+      "section": "Runtimes and Types"
+    },
+    {
+      "id": "client-rendered",
+      "title": "Client Rendered",
+      "section": "Phase 3 — Data Fetching Patterns"
+    },
+    {
+      "id": "images",
+      "title": "Images",
+      "section": "Client Rendered"
+    },
+    {
+      "id": "tailwind-css",
+      "title": "Tailwind CSS",
+      "section": "Client Rendered"
+    },
+    {
+      "id": "server-rendered",
+      "title": "Server Rendered",
+      "section": "Phase 3 — Data Fetching Patterns"
+    },
+    {
+      "id": "videos",
+      "title": "Videos",
+      "section": "Server Rendered"
+    },
+    {
+      "id": "sass",
+      "title": "Sass",
+      "section": "Server Rendered"
+    },
+    {
+      "id": "runtimes",
+      "title": "Runtimes",
+      "section": "Phase 3 — Data Fetching Patterns"
+    },
+    {
+      "id": "css-in-js",
+      "title": "CSS in JS",
+      "section": "Runtimes"
+    },
+    {
+      "id": "writing-css",
+      "title": "Writing CSS",
+      "section": "Runtimes"
+    },
+    {
+      "id": "composition",
+      "title": "Composition",
+      "section": "Phase 3 — Data Fetching Patterns"
+    },
+    {
+      "id": "fonts",
+      "title": "Fonts",
+      "section": "Composition"
+    },
+    {
+      "id": "metadata",
+      "title": "Metadata",
+      "section": "Writing CSS"
+    },
+    {
+      "id": "package-bundling",
+      "title": "Package Bundling",
+      "section": "Writing CSS"
+    },
+    {
+      "id": "typescript",
+      "title": "TypeScript",
+      "section": "Writing CSS"
+    },
+    {
+      "id": "optimizations",
+      "title": "Optimizations",
+      "section": "Writing CSS"
+    },
+    {
+      "id": "lazy-loading",
+      "title": "Lazy Loading",
+      "section": "Optimizations"
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics",
+      "section": "Optimizations"
+    },
+    {
+      "id": "eslint",
+      "title": "ESLint",
+      "section": "Optimizations"
+    },
+    {
+      "id": "prettier",
+      "title": "Prettier",
+      "section": "Optimizations"
+    },
+    {
+      "id": "configuring",
+      "title": "Configuring",
+      "section": "Optimizations"
+    },
+    {
+      "id": "instrumentation",
+      "title": "Instrumentation",
+      "section": "Configuring"
+    },
+    {
+      "id": "opentelemetry",
+      "title": "OpenTelemetry",
+      "section": "Configuring"
+    },
+    {
+      "id": "static-assets",
+      "title": "Static Assets",
+      "section": "Configuring"
+    },
+    {
+      "id": "scripts",
+      "title": "Scripts",
+      "section": "Configuring"
+    },
+    {
+      "id": "setting-things-up",
+      "title": "Setting things Up",
+      "section": "Configuring"
+    },
+    {
+      "id": "environment-variables",
+      "title": "Environment Variables",
+      "section": "Phase 4 — Configuring"
+    },
+    {
+      "id": "third-party-libraries",
+      "title": "Third Party Libraries",
+      "section": "Environment Variables"
+    },
+    {
+      "id": "markdown-and-mdx",
+      "title": "Markdown and MDX",
+      "section": "Phase 4 — Configuring"
+    },
+    {
+      "id": "memory-usage",
+      "title": "Memory Usage",
+      "section": "Markdown and MDX"
+    },
+    {
+      "id": "testing",
+      "title": "Testing",
+      "section": "Markdown and MDX"
+    },
+    {
+      "id": "deployment",
+      "title": "Deployment",
+      "section": "Phase 4 — Configuring"
+    },
+    {
+      "id": "node-js-server",
+      "title": "Node.js Server",
+      "section": "Deployment"
+    },
+    {
+      "id": "docker-container",
+      "title": "Docker Container",
+      "section": "Deployment"
+    },
+    {
+      "id": "preparing-for-production",
+      "title": "Preparing for Production",
+      "section": "Deployment"
+    },
+    {
+      "id": "deployment-options",
+      "title": "Deployment Options",
+      "section": "Deployment"
+    },
+    {
+      "id": "testing-frameworks",
+      "title": "Testing Frameworks",
+      "section": "Deployment"
+    },
+    {
+      "id": "vitest",
+      "title": "Vitest",
+      "section": "Deployment"
+    },
+    {
+      "id": "jest",
+      "title": "Jest",
+      "section": "Deployment"
+    },
+    {
+      "id": "static-export",
+      "title": "Static Export",
+      "section": "Deployment Options"
+    },
+    {
+      "id": "adapters",
+      "title": "Adapters",
+      "section": "Deployment Options"
+    },
+    {
+      "id": "visit-the-following-related-roadmaps",
+      "title": "Visit the following related roadmaps",
+      "section": "Deployment Options"
+    },
+    {
+      "id": "playwright",
+      "title": "Playwright",
+      "section": "Deployment Options"
+    },
+    {
+      "id": "cypress",
+      "title": "Cypress",
+      "section": "Deployment Options"
+    },
+    {
+      "id": "react",
+      "title": "React",
+      "section": "Visit the following related roadmaps"
+    },
+    {
+      "id": "frontend",
+      "title": "Frontend",
+      "section": "Visit the following related roadmaps"
+    },
+    {
+      "id": "javascript",
+      "title": "JavaScript",
+      "section": "Visit the following related roadmaps"
+    }
+  ]
+}

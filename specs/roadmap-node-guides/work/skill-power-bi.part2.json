@@ -1,0 +1,797 @@
+{
+  "quick-measures": {
+    "description": "Quick Measures generate standard DAX patterns—such as rolling averages, year-over-year change, and filtered values—from a guided dialog without writing code from scratch. Inspecting the generated DAX formula is a practical way to learn idiomatic patterns and refine them for production.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tutorial: Create Your Own Measures in Power BI Desktop — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-tutorial-create-measures"
+      }
+    ]
+  },
+  "advanced-dax": {
+    "description": "Advanced DAX combines variables, virtual table manipulation, calculation groups, dynamic format strings, and evaluation-context control to solve complex cohort, allocation, and financial-reporting problems cleanly. Writing set-based formulas rather than nested row-by-row scans keeps enterprise models responsive.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Use Variables to Improve Your DAX Formulas — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dax/best-practices/dax-variables"
+      }
+    ]
+  },
+  "bar-column-charts": {
+    "description": "Clustered and stacked bar or column charts compare discrete categories or ranked totals using aligned bar lengths, with horizontal bars preferred when category labels are long. Keep 100% stacked variants for part-to-whole composition and start numeric axes at zero to avoid distorting proportions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Overview of Visualizations in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview"
+      }
+    ]
+  },
+  "line-area-charts": {
+    "description": "Line charts highlight continuous trends, seasonality, and inflection points over time, while area charts fill beneath the line to emphasize cumulative magnitude across stacked series. Use a continuous X-axis for dates to preserve true temporal spacing and enable built-in Analytics trendlines or forecasts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Overview of Visualizations in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview"
+      }
+    ]
+  },
+  "pie-donut-charts": {
+    "description": "Pie and donut charts depict part-to-whole shares, with donut charts leaving a central cavity for a headline KPI total. Limit them to five or fewer clearly distinct slices—for fine comparisons across many categories, a sorted horizontal bar chart is far easier to read accurately.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Overview of Visualizations in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview"
+      }
+    ]
+  },
+  "scatter-bubble-charts": {
+    "description": "Scatter charts plot pairs of numeric measures to uncover correlations, clusters, and outliers, while bubble charts encode a third numeric metric via marker size and optional play-axis animation over time. Enable high-density sampling when plotting thousands of points to preserve distribution shape.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Overview of Visualizations in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview"
+      }
+    ]
+  },
+  "field-parameters": {
+    "description": "Field parameters let report viewers dynamically swap the dimensions on an axis or the measures displayed in a visual via a slicer, powered by a DAX table using NAMEOF(). Pairing field parameters with calculation groups eliminates dozens of redundant report pages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Use Field Parameters in Power BI Reports — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters"
+      }
+    ]
+  },
+  "visual-calculations": {
+    "description": "Visual calculations are DAX formulas defined directly on an individual visual's data matrix—using functions like RUNNINGSUM, MOVINGAVERAGE, and PREVIOUS—without adding model-level measures. They simplify common chart-relative math while leaving the shared semantic model uncluttered.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Model Data with Power BI (Visual Calculations) — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/training/paths/model-data-power-bi/"
+      }
+    ]
+  },
+  "calculation-groups": {
+    "description": "Calculation groups define reusable DAX transformation items—such as YTD, YoY%, or currency conversion using SELECTEDMEASURE()—that apply uniformly to any base measure in a model. They drastically reduce measure sprawl and support dynamic format strings and precedence ordering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Create Calculation Groups in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups"
+      }
+    ]
+  },
+  "data-visualization": {
+    "description": "Effective data visualization in Power BI matches chart types to analytical questions—comparison, trend, distribution, composition, or geospatial—while guiding attention through visual hierarchy. Limiting visuals per canvas keeps both cognitive load and concurrent DAX queries low.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Overview of Visualizations in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview"
+      }
+    ]
+  },
+  "dax-performance": {
+    "description": "DAX performance tuning minimizes Formula Engine callbacks and large intermediate table materializations by storing reused sub-expressions in VARs, filtering columns rather than tables, avoiding unnecessary IF-to-zero coercion, and inspecting VertiPaq Storage Engine plans.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Use Variables to Improve Your DAX Formulas — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dax/best-practices/dax-variables"
+      }
+    ]
+  },
+  "visualization-basics": {
+    "description": "Building a Power BI report page starts by binding fields and explicit measures to core chart wells, setting clear titles and data labels, and aligning visuals on a structured grid. Consistent color palettes and concise legends ensure executives grasp key findings within seconds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Overview of Visualizations in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview"
+      }
+    ]
+  },
+  "combination-charts": {
+    "description": "Line and stacked or clustered column combo charts plot two measures with different scales—such as revenue bars and margin-percentage lines—on shared X-axes with optional secondary Y-axes. Label both axes clearly so viewers immediately associate each series with its scale.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Create Measures for Data Analysis in Power BI Desktop — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-measures"
+      }
+    ]
+  },
+  "gauges-cards-kpis": {
+    "description": "Card (new), multi-row card, gauge, and KPI visuals headline top-line metrics alongside targets, sparklines, and variance indicators at the top of executive pages. Combining new Card visuals with reference labels replaces multiple individual shapes and cuts visual query overhead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction to Dashboards for Power BI Designers — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards"
+      }
+    ]
+  },
+  "matrix-table-visuals": {
+    "description": "Tables present flat multi-column detail records, while matrices provide Excel PivotTable-style stepped row and column hierarchies with collapsible subtotals and inline sparklines. Keep page-level detail tables paginated or filtered to avoid transferring excessive rows.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Use Field Parameters in Power BI Reports — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters"
+      }
+    ]
+  },
+  "maps": {
+    "description": "Azure Maps, Filled Maps, and Shape Maps plot geographic data by coordinates, postal codes, or regional boundaries with bubble sizing and choropleth shading. Setting explicit Data Category tags (Country, State, Latitude, Longitude) prevents geocoding ambiguity across identically named cities.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Power BI Documentation — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      }
+    ]
+  },
+  "custom-visuals": {
+    "description": "AppSource hosts hundreds of community and partner visuals—such as Deneb (Vega-Lite), Gantt charts, and Sankey diagrams—that extend Power BI beyond native charts. Prefer Microsoft-certified custom visuals in enterprise environments because they pass security audits and support PDF/PowerPoint export.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Power BI Documentation — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      }
+    ]
+  },
+  "formatting-themes": {
+    "description": "JSON report themes standardize brand colors, typography, font sizes, and default visual properties across every page and report in an organization. Importing a shared theme file eliminates manual visual-by-visual styling and keeps corporate dashboards visually cohesive.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Create Phone Report Layouts in Power BI Desktop — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-create-phone-report"
+      }
+    ]
+  },
+  "design-principles": {
+    "description": "Strong BI design follows an F-pattern or Z-pattern layout: headline KPIs across the top, summary trends in the middle, and granular tables below, with generous whitespace and purposeful color encoding. Reserve saturated accent colors for alerts or focus metrics while keeping backgrounds neutral.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction to Dashboards for Power BI Designers — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards"
+      }
+    ]
+  },
+  "accessibility": {
+    "description": "Accessible Power BI reports configure logical Tab Order in the Selection pane, write descriptive Alt Text (including dynamic DAX alt text), maintain WCAG color contrast ratios, and avoid color-only encoding. Keyboard navigation and screen-reader support make analytics usable for every stakeholder.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Create Phone Report Layouts in Power BI Desktop — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-create-phone-report"
+      }
+    ]
+  },
+  "drill-through-drill-down": {
+    "description": "Drill-down explores hierarchical levels within a single visual, whereas drill-through lets users right-click a data point and jump to a dedicated detail page filtered automatically to that entity. Power BI automatically adds a Back button on drill-through target pages to preserve navigation flow.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Use Drillthrough in Power BI Reports — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-drillthrough"
+      }
+    ]
+  },
+  "formatting-filtering": {
+    "description": "Combining clean visual formatting with structured filter scopes—visual-level, page-level, report-level, and drill-through filters—keeps reports focused without cluttering the canvas. Locking or hiding technical filter cards in the Filters pane prevents viewers from accidentally breaking report logic.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Slicers in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-slicers"
+      }
+    ]
+  },
+  "conditional-formatting": {
+    "description": "Conditional formatting dynamically styles background fills, font colors, data bars, KPI icons, and web URLs based on color scales, threshold rules, or DAX measures returning hex codes. Driving visual cues from measures keeps alert thresholds synchronized across multiple charts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Create Measures for Data Analysis in Power BI Desktop — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-measures"
+      }
+    ]
+  },
+  "sorting-data": {
+    "description": "Visuals sort by axis or measure values, while chronological or logical text labels—like Month Name or Priority Tier—require configuring Sort By Column on a hidden numeric key in Table View. Without a sort key, text months sort alphabetically from April to September.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Create and Manage Relationships in Power BI Desktop — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-create-and-manage-relationships"
+      }
+    ]
+  },
+  "slicers-and-filters": {
+    "description": "Slicers place interactive canvas controls—dropdowns, tiles, relative date ranges, and numeric sliders—directly in front of viewers, while the Filters pane handles secondary or locked criteria. Sync Slicers propagates user selections across multiple report pages seamlessly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Slicers in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-slicers"
+      }
+    ]
+  },
+  "bookmarks": {
+    "description": "Report bookmarks capture specific page states—active filters, slicer selections, visual visibility, and spotlight modes—for guided storytelling, reset-filters buttons, or collapsible slicer drawers. Choosing Selected Visuals instead of All Visuals prevents a bookmark from wiping unrelated user filters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Create Report Bookmarks in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-bookmarks"
+      }
+    ]
+  },
+  "buttons-navigation": {
+    "description": "Buttons, Page Navigators, and Bookmark Navigators turn multi-page Power BI files into app-like analytical portals with hover states, dynamic DAX labels, and conditional drill-through triggers. Pairing buttons with bookmarks lets viewers toggle chart views without duplicating pages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Create Report Bookmarks in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-bookmarks"
+      }
+    ]
+  },
+  "explore-feature": {
+    "description": "The Explore feature in the Power BI Service gives business users a lightweight, ad-hoc PivotTable-and-chart canvas directly over a semantic model without needing Desktop or full report-edit permissions. Explorations can be saved privately or shared with teammates for quick investigation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Get Started with the Power BI Service — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/service-get-started"
+      }
+    ]
+  },
+  "custom-tooltips": {
+    "description": "Report-page tooltips replace default key-value hover popups with mini-report canvases containing trend sparklines, variance breakdowns, or KPI cards filtered to the hovered data point. Configure a dedicated tooltip-sized page and bind it in the target visual's Tooltip settings.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Use Drillthrough in Power BI Reports — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-drillthrough"
+      }
+    ]
+  },
+  "interactivity": {
+    "description": "Power BI interactivity links slicers, cross-filtering, drill-through pages, bookmarks, field parameters, and custom tooltips so stakeholders answer follow-up questions without requesting new static extracts. Designing intentional interaction paths keeps exploration intuitive rather than overwhelming.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Create Report Bookmarks in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-bookmarks"
+      }
+    ]
+  },
+  "decomposition-tree": {
+    "description": "The Decomposition Tree visual breaks down an aggregate metric across multiple dimensions in any order, optionally using AI Splits to automatically surface the highest or lowest contributing segments. Locking specific split levels gives executives controlled root-cause exploration.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Use Drillthrough in Power BI Reports — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-drillthrough"
+      }
+    ]
+  },
+  "key-influencers": {
+    "description": "The Key Influencers AI visual runs underlying regression and decision-tree models to identify which dimension attributes most strongly increase or decrease a target metric, alongside a Top Segments view. It helps analysts spot statistically meaningful drivers without leaving Power BI.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Power BI Documentation — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      }
+    ]
+  },
+  "cross-filtering": {
+    "description": "Selecting a bar or category in one visual cross-filters or cross-highlights other visuals on the same page by default. Using Edit Interactions to switch highlight to filter—or disable interaction on KPI reference cards—prevents misleading partial highlights.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Slicers in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-slicers"
+      }
+    ]
+  },
+  "advanced-visuals": {
+    "description": "Advanced visuals—including Small Multiples, Decomposition Trees, Key Influencers, Q&A, Python/R visuals, and certified AppSource charts—tackle root-cause analysis and multi-series comparisons that basic charts cannot express cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Use Field Parameters in Power BI Reports — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters"
+      }
+    ]
+  },
+  "small-multiples": {
+    "description": "Small multiples split a bar, column, line, or area chart into a trellis grid of synchronized mini-charts sharing the same Y-axis scale across categories like regions or product lines. They make multi-series trend comparisons far cleaner than cluttered spaghetti line charts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Use Field Parameters in Power BI Reports — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters"
+      }
+    ]
+  },
+  "q-a-visual": {
+    "description": "The Q&A visual lets users type natural-language questions—such as 'top 5 regions by net margin last quarter'—and immediately renders an appropriate chart from the semantic model. Adding linguistic synonyms and clean column names dramatically improves Q&A accuracy.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction to Dashboards for Power BI Designers — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards"
+      }
+    ]
+  },
+  "power-bi-service": {
+    "description": "The Power BI Service is the SaaS platform where teams organize workspaces, schedule data refreshes, pin executive dashboards, enforce RLS, and publish governed apps to consumers across the enterprise.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Get Started with the Power BI Service — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/service-get-started"
+      }
+    ]
+  },
+  "workspaces": {
+    "description": "Workspaces are collaborative cloud containers holding related semantic models, reports, dashboards, dataflows, and paginated reports with role-based permissions. Separating semantic-model workspaces from report workspaces enforces clean ownership and reuse across teams.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workspaces in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-new-workspaces"
+      },
+      {
+        "kind": "docs",
+        "title": "Create a Workspace in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-the-new-workspaces"
+      }
+    ]
+  },
+  "dashboards-vs-reports": {
+    "description": "A Power BI report is a multi-page interactive view bound to a single semantic model with rich filtering and slicing, whereas a dashboard is a single-page Service canvas of pinned tiles aggregated from one or more reports that supports data alerts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to Dashboards for Power BI Designers — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards"
+      }
+    ]
+  },
+  "publishing-sharing": {
+    "description": "Publishing uploads PBIX semantic models and reports from Desktop to a cloud workspace, where authors distribute curated content via Power BI Apps, direct links, Teams embeds, or organizational portals rather than emailing static screenshots.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Get Started with the Power BI Service — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/service-get-started"
+      }
+    ]
+  },
+  "on-premises-data-gateway": {
+    "description": "The On-premises Data Gateway acts as an encrypted bridge over Azure Service Bus connecting the cloud Power BI Service to private network databases and file shares without opening inbound firewall ports. Use Standard mode in a high-availability cluster for team workloads and Personal mode only for solo testing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Power BI Gateway — Microsoft",
+        "url": "https://www.microsoft.com/en-in/microsoft-fabric/features/power-bi/gateway"
+      }
+    ]
+  },
+  "refresh-change-detection": {
+    "description": "Scheduled refresh updates Import semantic models up to 8 times daily on Pro or 48 times daily on Premium/Fabric capacities, while polling-based change detection triggers incremental partition refreshes only when a source watermark query detects new rows.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction to Dataflows — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/dataflows/dataflows-introduction-self-service"
+      }
+    ]
+  },
+  "subscriptions-and-alerts": {
+    "description": "Email subscriptions deliver scheduled report or paginated-report snapshots to recipients on a recurring cadence, while data alerts monitor dashboard KPI, card, or gauge tiles and notify users—or trigger Power Automate flows—whenever a threshold is crossed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Subscribe to Reports in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-report-subscribe"
+      },
+      {
+        "kind": "docs",
+        "title": "Set Data Alerts in the Power BI Service — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-set-data-alerts"
+      }
+    ]
+  },
+  "paginated-reports-rdl": {
+    "description": "Paginated reports (.rdl), authored in Power BI Report Builder, produce pixel-perfect, multi-page operational documents such as invoices, regulatory filings, and full-table PDF or Excel exports where every row prints cleanly across page breaks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Subscribe to Reports in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-report-subscribe"
+      }
+    ]
+  },
+  "publishing-reports": {
+    "description": "Publishing from Power BI Desktop pushes the semantic model and report pages into a target workspace; splitting a thin live-connected report PBIX from a central semantic model PBIX lets multiple report authors deploy visual updates without re-uploading gigabytes of data.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Workspaces in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-new-workspaces"
+      }
+    ]
+  },
+  "sharing-permissions": {
+    "description": "Power BI permissions distinguish between Read access to view reports, Reshare rights, and Build permission required to author new reports or Analyze in Excel against a shared semantic model. Grant access via Microsoft Entra security groups rather than individual emails.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Workspaces in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-new-workspaces"
+      }
+    ]
+  },
+  "apps": {
+    "description": "Power BI Apps package curated reports, dashboards, and external links from a workspace into a polished, read-only navigation experience with multiple Audience views. Updating the workspace does not disrupt consumers until you explicitly click Update App.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Workspaces in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-new-workspaces"
+      }
+    ]
+  },
+  "data-infrastructure": {
+    "description": "Enterprise Power BI infrastructure spans Fabric capacities, on-premises gateways, reusable Dataflows Gen2, Datamarts, and OneLake storage. Planning capacity sizing, memory ceilings, and refresh schedules prevents throttling during peak Monday-morning usage.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction to Dataflows — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/dataflows/dataflows-introduction-self-service"
+      },
+      {
+        "kind": "docs",
+        "title": "Datamarts Overview — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/datamarts/datamarts-overview"
+      }
+    ]
+  },
+  "row-level-security": {
+    "description": "Row-Level Security (RLS) restricts which table rows a viewer sees using static or dynamic DAX filter predicates (such as USERPRINCIPALNAME()) defined in roles. Crucially, RLS applies only to workspace Viewers and app consumers—Admin, Member, and Contributor roles bypass RLS.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Row-Level Security (RLS) with Power BI — Microsoft Fabric",
+        "url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security"
+      },
+      {
+        "kind": "docs",
+        "title": "Row-Level Security (RLS) Guidance — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-rls"
+      }
+    ]
+  },
+  "security-governance": {
+    "description": "Security and governance combine Entra ID authentication, workspace roles, RLS/OLS, Microsoft Purview sensitivity labels, endorsement workflows, and tenant audit logs to balance self-service agility with regulatory compliance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Row-Level Security (RLS) with Power BI — Microsoft Fabric",
+        "url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security"
+      }
+    ]
+  },
+  "collaboration": {
+    "description": "Teams collaborate across shared workspaces, Teams channel embeds, report comments, and Git-integrated Fabric workspaces so multiple developers can version PBIP definitions and review pull requests safely.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Create a Workspace in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-the-new-workspaces"
+      }
+    ]
+  },
+  "object-level-security": {
+    "description": "Object-Level Security (OLS) hides entire sensitive tables or columns—such as employee salaries or SSNs—along with their metadata from unauthorized roles, configured via Tabular Editor or XMLA endpoints. Unlike hiding a field in the UI, OLS blocks discovery even in DAX queries and Analyze in Excel.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Row-Level Security (RLS) with Power BI — Microsoft Fabric",
+        "url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security"
+      }
+    ]
+  },
+  "workspace-roles": {
+    "description": "Workspace roles—Admin, Member, Contributor, and Viewer—control who can manage workspace settings, publish apps, edit semantic models, or only consume reports. Assigning business consumers to Viewer (or distributing via an App) ensures least-privilege access and enforces RLS.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workspaces in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-new-workspaces"
+      }
+    ]
+  },
+  "access-control": {
+    "description": "Layered access control in Power BI pairs tenant-level admin switches and workspace roles with item-level permissions, App audiences, and model-level RLS/OLS. Auditing permission inheritance regularly prevents accidental oversharing of regulated datasets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Row-Level Security (RLS) Guidance — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-rls"
+      }
+    ]
+  },
+  "sensitivity-labels": {
+    "description": "Microsoft Purview sensitivity labels classify Power BI semantic models, reports, dashboards, and dataflows (for example, Confidential or Highly Confidential) and automatically travel with data exported to Excel, PowerPoint, PDF, and PBIX files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sensitivity Labels in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-security-sensitivity-label-overview"
+      },
+      {
+        "kind": "docs",
+        "title": "How to Apply Sensitivity Labels in Power BI — Microsoft Fabric",
+        "url": "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-security-apply-data-sensitivity-labels"
+      }
+    ]
+  },
+  "data-loss-prevention": {
+    "description": "Microsoft Purview Data Loss Prevention (DLP) policies automatically scan uploaded semantic models for sensitive information types—such as credit card numbers or PII—and trigger alerts, policy tips, or restricted access to prevent unauthorized data leakage.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Sensitivity Labels in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-security-sensitivity-label-overview"
+      }
+    ]
+  },
+  "tenant-settings": {
+    "description": "Fabric and Power BI Admin Portal tenant settings govern organization-wide capabilities such as Publish to Web, Excel export, external guest sharing, custom visuals, and Copilot usage. Scoping sensitive settings to specific Entra security groups enables controlled rollout.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Sensitivity Labels in Power BI — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-security-sensitivity-label-overview"
+      }
+    ]
+  },
+  "audit-logs": {
+    "description": "Power BI activity events—accessible via the Admin REST API (ActivityEvents) and the Microsoft Purview audit log—record report views, exports, permission changes, and dataset refreshes for security monitoring, adoption tracking, and license reclamation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Power BI REST APIs — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/"
+      }
+    ]
+  },
+  "certified-datasets": {
+    "description": "Endorsement badges—Promoted for team-ready models and Certified for centrally vetted, authoritative semantic models—help analysts discover trusted single sources of truth in the OneLake Data Hub. Only admin-approved reviewers can grant Certified status.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "How to Apply Sensitivity Labels in Power BI — Microsoft Fabric",
+        "url": "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-security-apply-data-sensitivity-labels"
+      }
+    ]
+  },
+  "power-bi-embedded": {
+    "description": "Power BI Embedded integrates interactive reports, dashboards, and Q&A into custom web applications via the JavaScript Client SDK and REST APIs using either 'Embed for your customers' (app-owns-data with service principals) or 'Embed for your organization' (user-owns-data).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Power BI REST APIs for Embedded Analytics — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/"
+      }
+    ]
+  },
+  "governance": {
+    "description": "BI governance establishes clear operating models for workspace lifecycle, dataset certification, naming conventions, Git version control, and Center of Excellence oversight so self-service reporting scales without creating conflicting KPI definitions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Get Started with Deployment Pipelines — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/get-started-with-deployment-pipelines"
+      }
+    ]
+  },
+  "power-automate": {
+    "description": "Power Automate integrates with Power BI via the native Power Automate visual, data-driven alert triggers, and REST connectors so users can trigger approvals, write back to databases, refresh datasets, or email filtered PDFs directly from a report canvas.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Set Data Alerts in the Power BI Service — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-set-data-alerts"
+      }
+    ]
+  },
+  "deployment-pipelines": {
+    "description": "Fabric Deployment Pipelines manage structured promotion of semantic models, reports, and dataflows across Development, Test, and Production workspaces with automated diff comparison and stage-specific deployment rules that swap connection strings or parameters cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Get Started with Deployment Pipelines — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/get-started-with-deployment-pipelines"
+      }
+    ]
+  },
+  "automation-integration": {
+    "description": "Automating Power BI combines REST APIs, PowerShell cmdlets, XMLA endpoints, Git integration, and Power Automate to script workspace provisioning, trigger event-driven refreshes after ETL jobs finish, and run CI/CD model validation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Power BI REST APIs for Automation — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/"
+      }
+    ]
+  },
+  "rest-api": {
+    "description": "The Power BI REST API exposes HTTPS endpoints authenticated via Microsoft Entra OAuth tokens or service principals to trigger enhanced dataset refreshes, export reports, manage permissions, scan tenant metadata, and generate embed tokens programmatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Power BI REST APIs — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/"
+      }
+    ]
+  },
+  "power-bi-with-excel": {
+    "description": "Analyze in Excel connects live Excel PivotTables and CUBEVALUE formulas directly to governed Power BI semantic models so finance and operations teams slice certified DAX measures inside spreadsheets without exporting stale CSV copies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Create Measures for Data Analysis in Power BI Desktop — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-measures"
+      }
+    ]
+  },
+  "workflow-lifecycle": {
+    "description": "Modern Power BI application lifecycle management (ALM) saves projects in PBIP/TMDL text format under Git, validates models in pull requests, and promotes releases through Deployment Pipelines from Dev to Test to Prod.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Get Started with Deployment Pipelines — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/get-started-with-deployment-pipelines"
+      }
+    ]
+  },
+  "python-r": {
+    "description": "Power BI supports Python and R scripts both as Power Query data transformation steps (passing tables as pandas DataFrames or R data.frames) and as custom script visuals for statistical plots, clustering, or forecasting. Note that scheduled cloud refresh for Python/R scripts requires a Personal gateway or Fabric notebooks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "10 Minutes to pandas — Official Guide",
+        "url": "https://pandas.pydata.org/docs/user_guide/10min.html"
+      },
+      {
+        "kind": "docs",
+        "title": "The R Manuals — CRAN",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "microsoft-fabric": {
+    "description": "Microsoft Fabric unifies Power BI with Data Factory, Synapse Data Engineering, Data Warehousing, Real-Time Intelligence, and OneLake under a single SaaS capacity. Power BI serves as Fabric's semantic and visualization layer with native Direct Lake access to Delta tables.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Direct Lake Overview — Microsoft Fabric",
+        "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Fabric Data Warehousing — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing"
+      }
+    ]
+  },
+  "integrations": {
+    "description": "Power BI embeds natively into Microsoft Teams, SharePoint, PowerPoint live slides, Excel, Power Apps, and Fabric pipelines so insights surface directly inside the daily workflows where decisions happen.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Get Started with the Power BI Service — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/service-get-started"
+      }
+    ]
+  },
+  "visit-the-following-roadmaps-to-keep-learning": {
+    "description": "After building fluency in Power BI modeling, DAX, and governance, broaden your analytics toolkit by exploring adjacent roadmaps covering SQL, statistical analysis, Python data pipelines, and business intelligence architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Developer Roadmaps Directory — roadmap.sh",
+        "url": "https://roadmap.sh/roadmaps"
+      }
+    ]
+  },
+  "data-analyst": {
+    "description": "The Data Analyst path pairs Power BI reporting with SQL querying, spreadsheet modeling, exploratory statistics, and stakeholder storytelling to turn raw operational datasets into clear business recommendations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "All Developer Roadmaps — roadmap.sh",
+        "url": "https://roadmap.sh/"
+      }
+    ]
+  },
+  "bi-analyst": {
+    "description": "The BI Analyst path deepens enterprise semantic modeling, dimensional warehousing, KPI governance, and automated reporting across platforms like Power BI, Microsoft Fabric, and cloud SQL warehouses.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Fabric Data Warehousing — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing"
+      }
+    ]
+  },
+  "python-for-data-analysis": {
+    "description": "Python complements Power BI with pandas, NumPy, Matplotlib, and Seaborn for automated data cleaning, API ingestion, statistical testing, and predictive modeling before or alongside semantic-model reporting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pandas Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Matplotlib Official Documentation",
+        "url": "https://matplotlib.org/stable/index.html"
+      }
+    ]
+  },
+  "r": {
+    "description": "R specializes in statistical modeling, time-series forecasting, and publication-grade visualization via CRAN packages like dplyr and ggplot2, integrating directly into Power BI Power Query scripts and R visuals.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Comprehensive R Archive Network (CRAN)",
+        "url": "https://cran.r-project.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "R Contributed Documentation",
+        "url": "https://www.r-project.org/other-docs.html"
+      }
+    ]
+  }
+}

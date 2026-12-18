@@ -1,0 +1,1357 @@
+{
+  "variables-types": {
+    "description": "Scala combines concise type inference with a unified, statically checked type system that distinguishes immutable bindings from mutable state. Understanding how values, variables, and core types interact prevents unintended mutations and runtime type errors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Variables and Data Types",
+        "url": "https://docs.scala-lang.org/scala3/book/taste-vars-data-types.html"
+      }
+    ]
+  },
+  "variables-declarations": {
+    "description": "Scala declarations bind identifiers using val for immutable references, var for reassignable references, and def for methods evaluated on each call. Choosing the narrowest mutability and evaluation mode makes program behavior easier to reason about.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Variables and Data Types",
+        "url": "https://docs.scala-lang.org/scala3/book/taste-vars-data-types.html"
+      }
+    ]
+  },
+  "val-immutable-values": {
+    "description": "Declaring a binding with val creates an immutable reference that cannot be reassigned after initialization, mirroring Java's final variables. Preferring val by default prevents accidental state changes and simplifies concurrent reasoning.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Variables and Data Types",
+        "url": "https://docs.scala-lang.org/scala3/book/taste-vars-data-types.html"
+      }
+    ]
+  },
+  "var-mutable-variables": {
+    "description": "The var keyword introduces a mutable reference whose assigned value can change over time within its scope. Idiomatic Scala restricts var to tightly encapsulated local optimizations or stateful low-level structures rather than public APIs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Variables and Data Types",
+        "url": "https://docs.scala-lang.org/scala3/book/taste-vars-data-types.html"
+      }
+    ]
+  },
+  "type-inference": {
+    "description": "Scala's compiler deduces local variable types, lambda parameter types, and generic arguments automatically from context without sacrificing static type safety. Explicit return types remain best practice on public API methods and recursive functions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Types Introduction",
+        "url": "https://docs.scala-lang.org/scala3/book/types-introduction.html"
+      }
+    ]
+  },
+  "lazy-val-lazy-evaluation": {
+    "description": "A lazy val defers evaluating its initializer until the binding is accessed for the first time, then caches the computed value for subsequent reads. Thread-safe initialization makes lazy val useful for expensive resources or breaking cyclic initialization order.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: A Taste of Scala",
+        "url": "https://docs.scala-lang.org/scala3/book/taste-intro.html"
+      }
+    ]
+  },
+  "type-hierarchy": {
+    "description": "Scala unifies primitive values and reference objects under a single root type Any, splitting into AnyVal for value types and AnyRef for JVM reference types. At the bottom of the hierarchy sit Null and Nothing, enabling expressive generic and error-handling APIs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Types Introduction",
+        "url": "https://docs.scala-lang.org/scala3/book/types-introduction.html"
+      }
+    ]
+  },
+  "any-anyval-anyref": {
+    "description": "Any defines universal methods such as equals, hashCode, and toString shared by every Scala value. AnyVal represents non-nullable value types like Int and Boolean, whereas AnyRef corresponds to java.lang.Object for classes, strings, and collections.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Types Introduction",
+        "url": "https://docs.scala-lang.org/scala3/book/types-introduction.html"
+      }
+    ]
+  },
+  "int-double-boolean-char": {
+    "description": "Scala's built-in numeric, character, and boolean types—Byte, Short, Int, Long, Float, Double, Char, and Boolean—behave as full objects in source code while compiling to unboxed JVM primitives whenever possible. Arbitrary-precision BigInt and BigDecimal handle exact arithmetic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Variables and Data Types",
+        "url": "https://docs.scala-lang.org/scala3/book/taste-vars-data-types.html"
+      }
+    ]
+  },
+  "unit-equivalent-to-void": {
+    "description": "Unit is a real value type with a single literal value () used as the return type of procedures executed purely for side effects like printing or logging. Treating Unit as a first-class type keeps generic signatures uniform without special void cases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Types Introduction",
+        "url": "https://docs.scala-lang.org/scala3/book/types-introduction.html"
+      }
+    ]
+  },
+  "nothing-null": {
+    "description": "Nothing is Scala's bottom type—a subtype of every other type with no runtime instances—used to type expressions that throw exceptions or represent empty covariant collections like List[Nothing]. Null is a subtype of reference types only, mainly for Java interoperability.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Types Introduction",
+        "url": "https://docs.scala-lang.org/scala3/book/types-introduction.html"
+      }
+    ]
+  },
+  "expressions-string-interpolation": {
+    "description": "Scala treats control constructs and code blocks as value-producing expressions rather than void statements, reducing temporary mutable variables. Built-in string interpolators pair naturally with expressions to format text cleanly and safely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Control Structures",
+        "url": "https://docs.scala-lang.org/scala3/book/control-structures.html"
+      },
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: String Interpolation",
+        "url": "https://docs.scala-lang.org/scala3/book/string-interpolation.html"
+      }
+    ]
+  },
+  "expression-oriented-programming": {
+    "description": "In expression-oriented programming, every branch, block, and match evaluates to a typed result that can be bound directly to a val or returned from a function. This eliminates uninitialized variables and makes control flow composable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Control Structures",
+        "url": "https://docs.scala-lang.org/scala3/book/control-structures.html"
+      }
+    ]
+  },
+  "expressions-vs-statements": {
+    "description": "Expressions compute and return a value, whereas statements perform an action like mutating a variable or writing to stdout and yield Unit. Favoring pure expressions over imperative statements simplifies testing and refactoring.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Control Structures",
+        "url": "https://docs.scala-lang.org/scala3/book/control-structures.html"
+      }
+    ]
+  },
+  "blocks-returning-values": {
+    "description": "A lexical block groups local definitions and intermediate computations, returning the value of its final expression automatically without an explicit return keyword. Scoping helper vals inside a block keeps enclosing namespaces tidy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: A Taste of Scala",
+        "url": "https://docs.scala-lang.org/scala3/book/taste-intro.html"
+      }
+    ]
+  },
+  "if-else-as-expressions": {
+    "description": "Scala's if/then/else construct returns the value of whichever branch executes, replacing Java's ternary operator with readable syntax. The compiler infers the common supertype of both branches, encouraging balanced types on both sides.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Control Structures",
+        "url": "https://docs.scala-lang.org/scala3/book/control-structures.html"
+      }
+    ]
+  },
+  "unit-returning-side-effects": {
+    "description": "Operations that interact with the outside world—such as println, file writes, or mutating a buffer—evaluate to Unit. Isolating side-effecting expressions at the edges of a program preserves predictable behavior across core business logic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Control Structures",
+        "url": "https://docs.scala-lang.org/scala3/book/control-structures.html"
+      }
+    ]
+  },
+  "string-interpolation": {
+    "description": "Scala string interpolation embeds variables and arbitrary ${...} expressions directly inside string literals via prefix methods on StringContext. Libraries can also define custom interpolators for compile-time checked SQL, JSON, or regex literals.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: String Interpolation",
+        "url": "https://docs.scala-lang.org/scala3/book/string-interpolation.html"
+      }
+    ]
+  },
+  "s-string-interpolator": {
+    "description": "Prefixing a literal with s\"...\" substitutes $identifier references and ${expression} blocks directly into the resulting String using toString. It eliminates verbose string concatenation while remaining readable and type-checked at compile time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: String Interpolation",
+        "url": "https://docs.scala-lang.org/scala3/book/string-interpolation.html"
+      }
+    ]
+  },
+  "f-formatted-interpolator": {
+    "description": "The f\"...\" interpolator supports printf-style format specifiers such as $price%2.2f and checks format-to-type compatibility at compile time. Catching mismatched specifiers before runtime avoids java.util.IllegalFormatConversionException failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: String Interpolation",
+        "url": "https://docs.scala-lang.org/scala3/book/string-interpolation.html"
+      }
+    ]
+  },
+  "raw-raw-string-literals": {
+    "description": "The raw\"...\" interpolator evaluates $variable substitutions like s\"\" while leaving escape sequences such as \\n or \\t untouched. It is particularly handy for regular expressions, Windows file paths, and literal backslash patterns.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: String Interpolation",
+        "url": "https://docs.scala-lang.org/scala3/book/string-interpolation.html"
+      }
+    ]
+  },
+  "multiline-strings": {
+    "description": "Triple-quoted strings (\"\"\"...\"\"\") span multiple lines without escaping quotes or newlines and pair with stripMargin to align indentation cleanly. They can be combined with s, f, or raw prefixes for embedded SQL queries, templates, and JSON fixtures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: String Interpolation",
+        "url": "https://docs.scala-lang.org/scala3/book/string-interpolation.html"
+      }
+    ]
+  },
+  "classes-objects-traits": {
+    "description": "Scala's object-oriented layer unites classes, singleton objects, and composable traits to model stateful services and modular domain hierarchies. Unlike Java, static members live in dedicated companion objects rather than inside class definitions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: OOP Modeling",
+        "url": "https://docs.scala-lang.org/scala3/book/domain-modeling-oop.html"
+      }
+    ]
+  },
+  "classes-singletons": {
+    "description": "Classes define blueprints for instantiated objects with constructor parameters, fields, and methods, while object declarations define singletons instantiated lazily on first access. Combining both cleanly separates instance state from shared factories and utilities.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: OOP Modeling",
+        "url": "https://docs.scala-lang.org/scala3/book/domain-modeling-oop.html"
+      }
+    ]
+  },
+  "primary-auxiliary-constructors": {
+    "description": "A Scala class's primary constructor is woven directly into its class header and body, reducing boilerplate field assignments. Auxiliary constructors defined with def this(...) provide overloaded initialization paths that must delegate to the primary constructor.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: OOP Modeling",
+        "url": "https://docs.scala-lang.org/scala3/book/domain-modeling-oop.html"
+      }
+    ]
+  },
+  "field-visibility-private-protected": {
+    "description": "Members are public by default in Scala, while private restricts access to the enclosing class and its companion object, and protected allows access from subclasses. Scoped modifiers like private[pkg] expose internal helpers strictly within a package boundary.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: OOP Modeling",
+        "url": "https://docs.scala-lang.org/scala3/book/domain-modeling-oop.html"
+      }
+    ]
+  },
+  "companion-objects-apply": {
+    "description": "A companion object shares the exact name and source file of its paired class and can access its private members. Defining apply() factory methods on a companion object enables validated construction without exposing raw new calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Domain Modeling Tools",
+        "url": "https://docs.scala-lang.org/scala3/book/taste-modeling.html"
+      }
+    ]
+  },
+  "singletons-using-object-keyword": {
+    "description": "Declaring object Config or object MathUtils creates a single global instance initialized lazily in a thread-safe manner. Singleton objects can extend classes and traits, making them useful for module namespaces, default implementations, and entry points.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Domain Modeling Tools",
+        "url": "https://docs.scala-lang.org/scala3/book/taste-modeling.html"
+      }
+    ]
+  },
+  "traits-mixins": {
+    "description": "Traits serve as modular building blocks that hold abstract signatures, concrete method implementations, and fields, allowing classes to compose multiple behaviors cleanly. Scala 3 also allows traits to accept constructor parameters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Class Composition with Mixins",
+        "url": "https://docs.scala-lang.org/tour/mixin-class-composition.html"
+      }
+    ]
+  },
+  "traits-as-interfaces-with-implementations": {
+    "description": "Traits can declare abstract methods like interfaces while also providing rich concrete helper methods implemented in terms of those abstractions. This lets libraries offer small core contracts alongside broad derived functionality.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: OOP Modeling",
+        "url": "https://docs.scala-lang.org/scala3/book/domain-modeling-oop.html"
+      }
+    ]
+  },
+  "mixin-composition-with-keyword": {
+    "description": "Classes and objects mix in multiple traits using with (or comma-separated lists in Scala 3) to assemble orthogonal capabilities such as logging, caching, or serialization. Stackable trait modifications layer behavior cleanly without deep inheritance trees.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Class Composition with Mixins",
+        "url": "https://docs.scala-lang.org/tour/mixin-class-composition.html"
+      }
+    ]
+  },
+  "trait-linearization-diamond-problem": {
+    "description": "When multiple mixed-in traits override the same method, Scala resolves super calls deterministically using C3-style right-to-left linearization. This eliminates the classic C++ diamond ambiguity and makes stackable overrides predictable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Class Composition with Mixins",
+        "url": "https://docs.scala-lang.org/tour/mixin-class-composition.html"
+      }
+    ]
+  },
+  "abstract-classes-vs-traits": {
+    "description": "Use traits by default when defining composable interfaces or shared behaviors that multiple classes will mix in. Choose an abstract class when you require Java interoperability with constructor arguments or want to enforce single-inheritance hierarchy semantics.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: OOP Modeling",
+        "url": "https://docs.scala-lang.org/scala3/book/domain-modeling-oop.html"
+      }
+    ]
+  },
+  "case-classes-pattern-matching": {
+    "description": "Case classes and pattern matching work together as Scala's primary toolkit for algebraic data types, combining concise immutable data records with structural decomposition. The compiler checks match completeness across closed hierarchies at compile time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Domain Modeling",
+        "url": "https://docs.scala-lang.org/scala3/book/domain-modeling-fp.html"
+      },
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Pattern Matching",
+        "url": "https://docs.scala-lang.org/tour/pattern-matching.html"
+      }
+    ]
+  },
+  "case-classes": {
+    "description": "A case class models immutable value data with minimal syntax, automatically generating constructor val fields, a companion apply factory, and unapply extractor for pattern matching. They are ideal for DTOs, AST nodes, events, and domain records.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Domain Modeling",
+        "url": "https://docs.scala-lang.org/scala3/book/domain-modeling-fp.html"
+      }
+    ]
+  },
+  "case-classes-immutable-fields": {
+    "description": "Constructor parameters on a case class default to public val fields, ensuring instances behave as safe, shareable value objects across threads. Keeping all fields immutable prevents broken hash codes in sets and maps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Domain Modeling",
+        "url": "https://docs.scala-lang.org/scala3/book/domain-modeling-fp.html"
+      }
+    ]
+  },
+  "automatic-equals-hashcode-tostring": {
+    "description": "Case classes automatically synthesize structural equals and hashCode based on constructor fields rather than object identity, plus a readable toString representation. Two distinct instances with identical field values compare equal out of the box.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Domain Modeling Tools",
+        "url": "https://docs.scala-lang.org/scala3/book/taste-modeling.html"
+      }
+    ]
+  },
+  "built-in-copy-method": {
+    "description": "Every case class includes a generated copy() method with named default parameters so you can produce an updated instance while changing only specific fields. This enables clean immutable state transitions without mutating existing references.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Domain Modeling Tools",
+        "url": "https://docs.scala-lang.org/scala3/book/taste-modeling.html"
+      }
+    ]
+  },
+  "case-objects-enumerations": {
+    "description": "Case objects represent parameterless singleton variants in sum types, while Scala 3's enum syntax provides a concise, first-class way to declare both simple enumerations and parameterized algebraic data types in one declaration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Domain Modeling",
+        "url": "https://docs.scala-lang.org/scala3/book/domain-modeling-fp.html"
+      }
+    ]
+  },
+  "pattern-matching-adts": {
+    "description": "Algebraic data types combine sum types (sealed traits or enums) with product types (case classes) to make invalid domain states unrepresentable. Pattern matching then inspects and destructures each variant safely and concisely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Domain Modeling",
+        "url": "https://docs.scala-lang.org/scala3/book/domain-modeling-fp.html"
+      }
+    ]
+  },
+  "match-expressions": {
+    "description": "A match expression compares a scrutinee against ordered case clauses—matching literals, types, tuples, sequences, or nested case classes—and returns the result of the first matching branch. Missing cases on open types can throw MatchError if no wildcard handles them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Pattern Matching",
+        "url": "https://docs.scala-lang.org/tour/pattern-matching.html"
+      }
+    ]
+  },
+  "pattern-guards-if-conditions": {
+    "description": "Pattern guards attach an if boolean predicate to a case branch—such as case User(name, age) if age >= 18 =>—to refine structural matches with value conditions. Guards keep nested branching flat and expressive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Pattern Matching",
+        "url": "https://docs.scala-lang.org/tour/pattern-matching.html"
+      }
+    ]
+  },
+  "extractor-patterns-unapply": {
+    "description": "Any object defining an unapply or unapplySeq method acts as a custom extractor usable inside match expressions and val destructuring. Extractors decouple pattern matching syntax from the concrete internal representation of a class.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Extractor Objects",
+        "url": "https://docs.scala-lang.org/tour/extractor-objects.html"
+      }
+    ]
+  },
+  "sealed-traits-exhaustive-matching": {
+    "description": "Marking a trait or class sealed restricts all direct subtypes to the same source file, enabling the compiler to warn whenever a match expression omits a variant. Exhaustiveness checking catches missing business cases automatically when new variants are added.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Pattern Matching",
+        "url": "https://docs.scala-lang.org/tour/pattern-matching.html"
+      }
+    ]
+  },
+  "pure-functions-lambdas": {
+    "description": "Functional programming in Scala treats functions as ordinary values that map inputs deterministically to outputs without hidden side effects. Combining pure functions with concise lambda syntax enables modular, testable data pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Programming Intro",
+        "url": "https://docs.scala-lang.org/scala3/book/fun-intro.html"
+      }
+    ]
+  },
+  "functions-as-first-class-citizens": {
+    "description": "In Scala, functions can be stored in vals, passed as method arguments, returned from other functions, and held inside collections just like numbers or strings. Methods defined with def automatically lift into function values via eta-expansion when needed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Programming Intro",
+        "url": "https://docs.scala-lang.org/scala3/book/fun-intro.html"
+      }
+    ]
+  },
+  "referential-transparency": {
+    "description": "An expression is referentially transparent if it can be replaced anywhere in a program by its evaluated value without changing observable behavior. This property unlocks safe refactoring, memoization, and equational reasoning about complex code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Programming Intro",
+        "url": "https://docs.scala-lang.org/scala3/book/fun-intro.html"
+      }
+    ]
+  },
+  "side-effect-free-functions": {
+    "description": "Side-effect-free functions rely solely on their arguments and neither mutate external state nor perform hidden I/O or throw unchecked exceptions. Keeping domain transformations pure makes unit testing trivial without mocks or shared fixtures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Programming Summary",
+        "url": "https://docs.scala-lang.org/scala3/book/fun-summary.html"
+      }
+    ]
+  },
+  "anonymous-functions-lambdas": {
+    "description": "Anonymous functions like (x: Int) => x * 2 or shorthand placeholder syntax _ * 2 let you pass inline behavior directly to collection and concurrency combinators. Type inference usually omits parameter type annotations when target types are known.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Programming Summary",
+        "url": "https://docs.scala-lang.org/scala3/book/fun-summary.html"
+      }
+    ]
+  },
+  "function1-function22-types": {
+    "description": "Under the JVM representation, Scala function values of arity N compile to instances of FunctionN traits—such as Function1[A, B] for A => B—with an apply method. Scala 3 lifts the historical 22-parameter ceiling using FunctionXXL for higher-arity functions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Programming Intro",
+        "url": "https://docs.scala-lang.org/scala3/book/fun-intro.html"
+      }
+    ]
+  },
+  "higher-order-mechanics": {
+    "description": "Higher-order mechanics—passing functions, currying parameter groups, partially applying arguments, and deferring evaluation with by-name parameters—allow teams to build expressive internal DSLs and reusable control abstractions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Higher-Order Functions",
+        "url": "https://docs.scala-lang.org/scala3/book/fun-hofs.html"
+      }
+    ]
+  },
+  "higher-order-functions-hofs": {
+    "description": "A higher-order function accepts one or more functions as parameters or returns a newly constructed function as its result. Standard combinators like map, filter, and retry wrappers use HOFs to separate traversal mechanics from business logic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Higher-Order Functions",
+        "url": "https://docs.scala-lang.org/scala3/book/fun-hofs.html"
+      }
+    ]
+  },
+  "currying-multiple-parameter-lists": {
+    "description": "Defining multiple parameter lists—such as def foldLeft[B](z: B)(op: (B, A) => B)—improves left-to-right type inference, enables clean block syntax for trailing function arguments, and supports Scala's using/implicit parameter groups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Higher-Order Functions",
+        "url": "https://docs.scala-lang.org/scala3/book/fun-hofs.html"
+      }
+    ]
+  },
+  "partially-applied-functions": {
+    "description": "Fixing a subset of a function's arguments produces a specialized function value expecting only the remaining parameters. Partial application lets you configure loggers, validators, or pricing calculators once and reuse them cleanly across call sites.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Programming Summary",
+        "url": "https://docs.scala-lang.org/scala3/book/fun-summary.html"
+      }
+    ]
+  },
+  "by-name-parameters-t": {
+    "description": "A by-name parameter written as (block: => T) defers evaluating the caller's argument expression until—and every time—it is referenced inside the method body. Libraries use by-name parameters for lazy logging, custom control blocks, and Try/Future constructors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Higher-Order Functions",
+        "url": "https://docs.scala-lang.org/scala3/book/fun-hofs.html"
+      }
+    ]
+  },
+  "functional-error-handling": {
+    "description": "Rather than returning null or throwing unchecked exceptions that bypass method signatures, idiomatic Scala encodes absence and failure explicitly in return types like Option, Either, and Try. Callers are forced by the type checker to handle failure paths.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Error Handling",
+        "url": "https://docs.scala-lang.org/scala3/book/fp-functional-error-handling.html"
+      }
+    ]
+  },
+  "option-type": {
+    "description": "Option[A] models a value that may or may not exist, making optionality explicit in API contracts instead of relying on nullable references. It supports standard monadic combinators like map, flatMap, and filter for safe chaining.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Error Handling",
+        "url": "https://docs.scala-lang.org/scala3/book/fp-functional-error-handling.html"
+      }
+    ]
+  },
+  "option-some-vs-none": {
+    "description": "Option[A] is a sealed algebraic type with two subtypes: Some(value) wrapping a present result and the singleton None representing absence. Wrapping nullable Java return values with Option(javaCall()) immediately converts null into None.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Error Handling",
+        "url": "https://docs.scala-lang.org/scala3/book/fp-functional-error-handling.html"
+      }
+    ]
+  },
+  "eliminating-nullpointerexceptions": {
+    "description": "Replacing nullable fields and return types with Option removes hidden NullPointerException traps from business code. Combined with Scala 3's explicit nulls compiler option, nullable values from Java APIs must be checked before dereferencing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Error Handling",
+        "url": "https://docs.scala-lang.org/scala3/book/fp-functional-error-handling.html"
+      }
+    ]
+  },
+  "getorelse-orelse-fold": {
+    "description": "Safe extraction methods avoid calling unsafe Option.get: getOrElse provides a fallback value, orElse chains an alternative Option, and fold handles both None and Some branches in one expression. All three keep optional handling total and concise.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Error Handling",
+        "url": "https://docs.scala-lang.org/scala3/book/fp-functional-error-handling.html"
+      }
+    ]
+  },
+  "pattern-matching-on-options": {
+    "description": "Matching an Option against case Some(v) => ... and case None => ... unpacks the inner value while letting the compiler verify both branches are covered. Nested patterns can destructure case classes inside Some in a single step.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Pattern Matching",
+        "url": "https://docs.scala-lang.org/tour/pattern-matching.html"
+      }
+    ]
+  },
+  "either-try": {
+    "description": "When callers need to know why an operation failed, Either[E, A] carries typed domain errors while Try[A] captures JVM Throwables from exception-throwing code. Both compose cleanly through flatMap and for-comprehensions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Error Handling",
+        "url": "https://docs.scala-lang.org/scala3/book/fp-functional-error-handling.html"
+      }
+    ]
+  },
+  "either-left-for-errors-right-for-values": {
+    "description": "Either[E, A] is right-biased since Scala 2.12, meaning map and flatMap transform Right(value) results and short-circuit on Left(error). Using a sealed ADT for the Left error type documents every expected domain failure in the signature.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Programming Summary",
+        "url": "https://docs.scala-lang.org/scala3/book/fun-summary.html"
+      }
+    ]
+  },
+  "try-success-vs-failure": {
+    "description": "scala.util.Try wraps computations that may throw non-fatal JVM exceptions into Success(value) or Failure(exception). Methods like recover, recoverWith, and toEither let you convert caught exceptions into typed domain errors cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Programming Summary",
+        "url": "https://docs.scala-lang.org/scala3/book/fun-summary.html"
+      }
+    ]
+  },
+  "for-comprehensions-with-monadic-types": {
+    "description": "For-comprehensions with yield sequence multiple Option, Either, Try, or Future steps in clean top-to-bottom syntax, short-circuiting automatically on the first None, Left, or Failure. All generator steps in a single comprehension must share the same container type.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Control Structures",
+        "url": "https://docs.scala-lang.org/scala3/book/control-structures.html"
+      }
+    ]
+  },
+  "handling-exceptions-functionally": {
+    "description": "Functional exception handling isolates unsafe Java or I/O calls inside Try or Either.catchNonFatal at system boundaries while keeping internal business logic exception-free. Fatal JVM errors like OutOfMemoryError remain uncaptured by NonFatal.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Programming Summary",
+        "url": "https://docs.scala-lang.org/scala3/book/fun-summary.html"
+      }
+    ]
+  },
+  "core-collection-types": {
+    "description": "Scala's standard collections library organizes sequences, sets, and maps into parallel immutable and mutable packages with consistent transformation APIs. Selecting the right underlying data structure balances lookup speed, append cost, and memory layout.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Collections Classes",
+        "url": "https://docs.scala-lang.org/scala3/book/collections-classes.html"
+      }
+    ]
+  },
+  "collection-hierarchy": {
+    "description": "All Scala collections descend from Iterable, branching into Seq (ordered elements), Set (distinct elements), and Map (key-value pairs). Shared traits ensure operations like map, filter, and fold work uniformly across concrete implementations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Collections Classes",
+        "url": "https://docs.scala-lang.org/scala3/book/collections-classes.html"
+      }
+    ]
+  },
+  "scala-collection-immutable-default": {
+    "description": "Scala imports immutable List, Vector, Set, and Map into scope by default so transformations return new collections sharing unmodified structure via structural sharing. Immutability prevents aliasing bugs and makes collections inherently thread-safe.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Collections Classes",
+        "url": "https://docs.scala-lang.org/scala3/book/collections-classes.html"
+      }
+    ]
+  },
+  "scala-collection-mutable": {
+    "description": "The scala.collection.mutable package provides in-place builders and structures such as ArrayBuffer, ListBuffer, and mutable.Map for performance-critical loops. Best practice keeps mutable collections local to a method and converts them to immutable results before returning.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Collections Classes",
+        "url": "https://docs.scala-lang.org/scala3/book/collections-classes.html"
+      }
+    ]
+  },
+  "seq-indexedseq-vs-linearseq": {
+    "description": "Seq splits into IndexedSeq (fast O(1) or effectively constant random index access, backed by Vector or ArraySeq) and LinearSeq (fast head/tail decomposition, backed by List). Choosing between them depends on whether algorithms index randomly or traverse sequentially.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Collections Classes",
+        "url": "https://docs.scala-lang.org/scala3/book/collections-classes.html"
+      }
+    ]
+  },
+  "arrayseq-vector-fast-random-access": {
+    "description": "Vector uses a 32-way trie to deliver effectively constant-time random access, updates, prepends, and appends on immutable sequences, making it the go-to general-purpose IndexedSeq. ArraySeq wraps a compact JVM array for minimal memory overhead when the size is fixed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Collections Classes",
+        "url": "https://docs.scala-lang.org/scala3/book/collections-classes.html"
+      }
+    ]
+  },
+  "standard-structures": {
+    "description": "Everyday Scala programs rely on immutable Lists, Sets, Maps, LazyLists, and Queues, each offering distinct algorithmic guarantees. Matching collection semantics to access patterns avoids accidental O(n) appends or quadratic traversal costs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Collections Methods",
+        "url": "https://docs.scala-lang.org/scala3/book/collections-methods.html"
+      }
+    ]
+  },
+  "list-head-tail-linked-list": {
+    "description": "List is an immutable singly linked list built from :: (cons) cells ending in Nil, giving O(1) prepend and head/tail pattern matching. Avoid repeated indexed lookups or appends on large Lists because both require O(n) traversal.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Collections Methods",
+        "url": "https://docs.scala-lang.org/scala3/book/collections-methods.html"
+      }
+    ]
+  },
+  "set-map-immutable-key-value": {
+    "description": "Immutable Set enforces element uniqueness with fast membership checks, while immutable Map associates keys to values via HashMap, ListMap, or TreeMap. Calling map.get(key) returns an Option to safely handle missing keys without exceptions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Collections Methods",
+        "url": "https://docs.scala-lang.org/scala3/book/collections-methods.html"
+      }
+    ]
+  },
+  "lazylist-stream-infinite-sequences": {
+    "description": "LazyList (which replaced the deprecated Stream in Scala 2.13) evaluates both its head and tail lazily on demand, enabling infinite sequences like Fibonacci numbers or paginated feeds. Take care not to retain a reference to the head when streaming huge datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Collections Methods",
+        "url": "https://docs.scala-lang.org/scala3/book/collections-methods.html"
+      }
+    ]
+  },
+  "queue-stack-data-structures": {
+    "description": "Immutable Queue provides amortized O(1) FIFO enqueue and dequeue via paired lists, while List itself acts as an idiomatic immutable LIFO stack using :: and tail. Mutable ArrayDeque offers high-throughput double-ended queue operations when needed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Collections Methods",
+        "url": "https://docs.scala-lang.org/scala3/book/collections-methods.html"
+      }
+    ]
+  },
+  "monadic-operations-transformations": {
+    "description": "Scala collections expose declarative transformation, filtering, folding, and grouping combinators that replace error-prone index loops. Chaining these operations builds readable data pipelines that preserve the source collection's type.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Collections Methods",
+        "url": "https://docs.scala-lang.org/scala3/book/collections-methods.html"
+      }
+    ]
+  },
+  "transformations": {
+    "description": "Core collection transformations—map, flatMap, filter, and collect—produce derived collections without mutating inputs. For large multi-step pipelines, adding .view defers intermediate allocations until the final collection is materialized.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: A Taste of Scala",
+        "url": "https://docs.scala-lang.org/scala3/book/taste-intro.html"
+      }
+    ]
+  },
+  "map-flatmap": {
+    "description": "map applies a 1-to-1 function to every element in a container, whereas flatMap applies a function returning a nested container and flattens one level of structure. Together they power collection pipelines, Option chaining, and Future composition.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Higher-Order Functions",
+        "url": "https://docs.scala-lang.org/scala3/book/fun-hofs.html"
+      }
+    ]
+  },
+  "filter-filternot": {
+    "description": "filter keeps only elements satisfying a boolean predicate, while filterNot removes matching elements for clearer intent than negated lambdas. Both return a new collection of the same concrete type without mutating the original.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: A Taste of Scala",
+        "url": "https://docs.scala-lang.org/scala3/book/taste-intro.html"
+      }
+    ]
+  },
+  "for-comprehensions-desugaring": {
+    "description": "The Scala compiler translates for-comprehensions directly into calls to flatMap, map, withFilter, and foreach (when yield is omitted). Any custom type implementing those methods automatically works inside for-comprehensions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: A Taste of Scala",
+        "url": "https://docs.scala-lang.org/scala3/book/taste-intro.html"
+      }
+    ]
+  },
+  "collect-with-partial-functions": {
+    "description": "collect combines filtering and mapping in a single pass by accepting a PartialFunction defined with case clauses. Elements that match a case are transformed and kept, while unmatched elements are silently skipped.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Pattern Matching",
+        "url": "https://docs.scala-lang.org/tour/pattern-matching.html"
+      }
+    ]
+  },
+  "aggregations-slicing": {
+    "description": "Aggregation and slicing methods collapse collections into summary values, group records by derived keys, or inspect overlapping windows. Using foldLeft, groupBy, partition, and sliding expresses analytical logic concisely without mutable accumulators.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: A Taste of Scala",
+        "url": "https://docs.scala-lang.org/scala3/book/taste-intro.html"
+      }
+    ]
+  },
+  "foldleft-foldright": {
+    "description": "foldLeft iterates from left to right starting from an initial seed accumulator and is tail-recursive, making it stack-safe on large collections. foldRight traverses from the right and can short-circuit on lazy structures but risks stack overflow on strict Lists.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Programming Intro",
+        "url": "https://docs.scala-lang.org/scala3/book/fun-intro.html"
+      }
+    ]
+  },
+  "reduce-reduceoption": {
+    "description": "reduce combines elements using an associative binary operator without an explicit seed value, throwing UnsupportedOperationException on empty collections. Prefer reduceOption whenever a collection might be empty so absence is captured safely in an Option.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Functional Programming Intro",
+        "url": "https://docs.scala-lang.org/scala3/book/fun-intro.html"
+      }
+    ]
+  },
+  "groupby-partition": {
+    "description": "groupBy indexes elements into a Map[K, Coll[A]] by a classifier function, while partition splits a collection into a tuple of two collections—elements matching a predicate and those failing it—in a single traversal.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Higher-Order Functions",
+        "url": "https://docs.scala-lang.org/scala3/book/fun-hofs.html"
+      }
+    ]
+  },
+  "zip-zipwithindex-sliding": {
+    "description": "zip pairs corresponding elements from two collections into tuples, zipWithIndex attaches 0-based positions to each element, and sliding(size, step) produces an iterator of moving windows. These combinators simplify pairwise diffs and rolling calculations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Generics",
+        "url": "https://docs.scala-lang.org/scala3/book/types-generics.html"
+      }
+    ]
+  },
+  "generics-bounds-variance": {
+    "description": "Scala's parametric polymorphism combines type parameters, subtype bounds, context bounds, and declaration-site variance to build reusable, type-safe containers and abstractions. Mastering these tools prevents awkward casts when designing libraries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Generics",
+        "url": "https://docs.scala-lang.org/scala3/book/types-generics.html"
+      },
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Variances",
+        "url": "https://docs.scala-lang.org/tour/variances.html"
+      }
+    ]
+  },
+  "generics-bounds": {
+    "description": "Type bounds constrain generic type parameters so methods can safely invoke operations on values of type T or widen return types during immutable updates. Upper, lower, and context bounds cover subtyping and type-class constraints respectively.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Generics",
+        "url": "https://docs.scala-lang.org/scala3/book/types-generics.html"
+      }
+    ]
+  },
+  "type-parameters-t": {
+    "description": "Generic classes, traits, and methods declare type parameters in square brackets—such as class Box[T]—to work uniformly across arbitrary element types with full compile-time checking. Type inference fills in most method type arguments automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Generics",
+        "url": "https://docs.scala-lang.org/scala3/book/types-generics.html"
+      }
+    ]
+  },
+  "upper-bounds-t-animal": {
+    "description": "An upper type bound T <: Animal restricts T to Animal or any of its subtypes, allowing the generic body to call methods defined on Animal safely. Attempting to instantiate the generic with an unrelated type fails at compile time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Upper Type Bounds",
+        "url": "https://docs.scala-lang.org/tour/upper-type-bounds.html"
+      }
+    ]
+  },
+  "lower-bounds-t-dog": {
+    "description": "A lower type bound B >: A requires B to be a supertype of A, most commonly used on covariant immutable collections like List[+A] so prepending a wider element type widens the resulting list type safely without breaking variance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Upper Type Bounds",
+        "url": "https://docs.scala-lang.org/tour/upper-type-bounds.html"
+      }
+    ]
+  },
+  "context-bounds-t-ordering": {
+    "description": "A context bound def sort[T: Ordering](xs: List[T]) is syntactic shorthand for a using/implicit parameter of type Ordering[T]. It lets generic methods require a type-class instance cleanly while summoning it via summon[Ordering[T]].",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Reference: Using Clauses",
+        "url": "https://docs.scala-lang.org/scala3/reference/contextual/using-clauses.html"
+      }
+    ]
+  },
+  "variance-annotations": {
+    "description": "Declaration-site variance annotations (+T, -T, or unannotated T) specify how subtyping between element types propagates to parameterized types. Scala verifies variance positions at compile time so generic APIs remain sound.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Variances",
+        "url": "https://docs.scala-lang.org/tour/variances.html"
+      }
+    ]
+  },
+  "invariance-t": {
+    "description": "An unannotated type parameter [T] is invariant, meaning Box[Dog] is neither a subtype nor a supertype of Box[Animal]. Mutable containers like Array and ListBuffer must be invariant to prevent inserting an incompatible subtype at runtime.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Variances",
+        "url": "https://docs.scala-lang.org/tour/variances.html"
+      }
+    ]
+  },
+  "covariance-t-producer": {
+    "description": "Marking a type parameter [+T] makes a container covariant so List[Dog] is a subtype of List[Animal] whenever Dog extends Animal. Covariance is sound for immutable producers—such as List, Option, and Function1's return type—that only output T.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Variances",
+        "url": "https://docs.scala-lang.org/tour/variances.html"
+      }
+    ]
+  },
+  "contravariance-t-consumer": {
+    "description": "Marking a type parameter [-T] reverses subtyping so Serializer[Animal] is a subtype of Serializer[Dog]. Contravariance fits consumers—such as predicates, JSON encoders, and Function1's input parameter—that accept T values.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Variances",
+        "url": "https://docs.scala-lang.org/tour/variances.html"
+      }
+    ]
+  },
+  "liskov-substitution-principle": {
+    "description": "The Liskov Substitution Principle states that any subtype must be safely usable wherever its supertype is expected without breaking program invariants. Scala's variance rules directly enforce LSP across generic producers and consumers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Variances",
+        "url": "https://docs.scala-lang.org/tour/variances.html"
+      }
+    ]
+  },
+  "implicits-scala-3-contextual-abstractions": {
+    "description": "Scala resolves canonical type-class instances and contextual dependencies automatically at compile time through Scala 2 implicits and Scala 3's redesigned given/using and extension mechanisms. Understanding both eras is vital when maintaining real-world Scala codebases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Contextual Abstractions",
+        "url": "https://docs.scala-lang.org/scala3/book/ca-contextual-abstractions-intro.html"
+      }
+    ]
+  },
+  "scala-2-implicits": {
+    "description": "Scala 2 unified contextual parameters, type-class instances, extension wrappers, and type conversions under the single implicit keyword. Recognizing how implicit resolution searches lexical and companion-object scopes helps you navigate legacy and cross-compiled libraries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Implicit Parameters",
+        "url": "https://docs.scala-lang.org/tour/implicit-parameters.html"
+      }
+    ]
+  },
+  "implicit-parameters-defs-scala-2": {
+    "description": "In Scala 2, a trailing (implicit ec: ExecutionContext) parameter list pulls a matching implicit val or def automatically from scope. Implicit defs can also derive composite instances recursively, such as JSON codecs for Lists from element codecs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Implicit Parameters",
+        "url": "https://docs.scala-lang.org/tour/implicit-parameters.html"
+      }
+    ]
+  },
+  "implicit-conversions-classes": {
+    "description": "Scala 2 implicit conversions automatically transform a value of one type into another, while implicit classes wrap a type to attach helper methods. Unconstrained implicit conversions can hide subtle bugs, so Scala 3 restricts them behind explicit Conversion instances.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tour of Scala: Implicit Parameters",
+        "url": "https://docs.scala-lang.org/tour/implicit-parameters.html"
+      }
+    ]
+  },
+  "type-classes-pattern": {
+    "description": "The type-class pattern enables ad-hoc polymorphism by defining a parameterized trait (like Show[A] or JsonEncoder[A]) and providing given/implicit instances per type without modifying original class definitions. Libraries like Cats, Circe, and Tapir rely heavily on type classes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Contextual Abstractions",
+        "url": "https://docs.scala-lang.org/scala3/book/ca-contextual-abstractions-intro.html"
+      }
+    ]
+  },
+  "simulating-extensions-in-scala-2": {
+    "description": "Before Scala 3 introduced native extension methods, Scala 2 added syntax to existing types via implicit class RichString(val s: String) extends AnyVal. Understanding this idiom explains why many Scala 2.13 libraries expose *Ops wrapper classes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Extension Methods",
+        "url": "https://docs.scala-lang.org/scala3/book/ca-extension-methods.html"
+      }
+    ]
+  },
+  "scala-3-innovations": {
+    "description": "Scala 3 replaces overloaded implicit syntax with intent-driven constructs—given, using, extension, union/intersection types, and opaque type aliases—improving compiler diagnostics and reducing boilerplate across modern projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Contextual Abstractions",
+        "url": "https://docs.scala-lang.org/scala3/book/ca-contextual-abstractions-intro.html"
+      }
+    ]
+  },
+  "given-instances-using-clauses": {
+    "description": "Scala 3 separates declaring canonical instances with given from requesting them in method signatures with using clauses. Explicit import foo.given prevents accidental implicit pollution while keeping type-class wiring transparent.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Reference: Using Clauses",
+        "url": "https://docs.scala-lang.org/scala3/reference/contextual/using-clauses.html"
+      }
+    ]
+  },
+  "extension-methods-scala-3": {
+    "description": "Scala 3's extension (x: T) syntax attaches new methods directly to closed types without wrapper classes or runtime allocation overhead. Extensions pair seamlessly with generic type parameters and using clauses to surface type-class syntax.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Extension Methods",
+        "url": "https://docs.scala-lang.org/scala3/book/ca-extension-methods.html"
+      }
+    ]
+  },
+  "union-intersection-types-a-b-a-b": {
+    "description": "Union types (A | B) accept values of either type without defining a shared wrapper trait, while intersection types (A & B) require a value to satisfy both interfaces simultaneously. Both are commutative and integrate cleanly with pattern matching.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Union Types",
+        "url": "https://docs.scala-lang.org/scala3/book/types-union.html"
+      }
+    ]
+  },
+  "opaque-type-aliases": {
+    "description": "Opaque type aliases—such as opaque type UserId = Long—enforce strict compile-time separation from the underlying primitive while erasing completely to the raw type at runtime with zero boxing or wrapper allocation cost.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Opaque Types",
+        "url": "https://docs.scala-lang.org/scala3/book/types-opaque-types.html"
+      }
+    ]
+  },
+  "futures-promises-reactive-systems": {
+    "description": "Scala's concurrency story spans standard-library Futures and Promises for asynchronous callbacks as well as actor-based reactive systems for resilient, message-driven services. Choosing the right concurrency model depends on latency, backpressure, and state isolation needs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Concurrency",
+        "url": "https://docs.scala-lang.org/scala3/book/concurrency.html"
+      }
+    ]
+  },
+  "futures-promises": {
+    "description": "Future represents a read-only handle to a value that will be computed asynchronously, while Promise is its writable single-assignment counterpart used to complete a Future from callback-based APIs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Concurrency",
+        "url": "https://docs.scala-lang.org/scala3/book/concurrency.html"
+      }
+    ]
+  },
+  "scala-concurrent-future": {
+    "description": "scala.concurrent.Future starts executing eagerly on an ExecutionContext and composes non-blockingly through map, flatMap, recover, and for-comprehensions. Remember that Futures run eagerly upon creation, so create independent Futures before a for-comprehension to run them in parallel.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Concurrency",
+        "url": "https://docs.scala-lang.org/scala3/book/concurrency.html"
+      }
+    ]
+  },
+  "promise-for-completing-tasks": {
+    "description": "A Promise[T] exposes a paired Future[T] via promise.future and allows producer code to fulfill it exactly once using success, failure, or tryComplete. Promises bridge legacy event listeners, Netty callbacks, and Java CompletableFutures into Scala.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Concurrency",
+        "url": "https://docs.scala-lang.org/scala3/book/concurrency.html"
+      }
+    ]
+  },
+  "executioncontext-thread-pools": {
+    "description": "ExecutionContext abstracts the thread pool that schedules Future tasks and callbacks. Separating CPU-bound work on the global ForkJoinPool from blocking I/O on a dedicated bounded thread pool prevents thread starvation under load.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Concurrency",
+        "url": "https://docs.scala-lang.org/scala3/book/concurrency.html"
+      }
+    ]
+  },
+  "future-sequence-future-traverse": {
+    "description": "Future.sequence converts a collection of Futures—List[Future[A]]—into a single Future[List[A]], while Future.traverse maps each input to a Future and collects all results in one step. Both fail fast if any constituent Future fails.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala 3 Book: Concurrency",
+        "url": "https://docs.scala-lang.org/scala3/book/concurrency.html"
+      }
+    ]
+  },
+  "actor-model-concurrency": {
+    "description": "The actor model encapsulates mutable state inside lightweight isolated entities that communicate solely through asynchronous immutable messages rather than shared locks. This eliminates race conditions and scales naturally across clustered nodes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Pekko Documentation: Scala 3 Support",
+        "url": "https://pekko.apache.org/docs/pekko/1.3/project/scala3.html"
+      }
+    ]
+  },
+  "akka-apache-pekko-actor-system": {
+    "description": "Apache Pekko (the Apache-licensed fork of Akka) provides typed actor systems, mailboxes, routers, and cluster sharding for building fault-tolerant distributed services on the JVM. Typed behaviors verify accepted message protocols at compile time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Pekko Documentation: Scala 3 Support",
+        "url": "https://pekko.apache.org/docs/pekko/1.3/project/scala3.html"
+      }
+    ]
+  },
+  "actor-lifecycle-supervision-strategies": {
+    "description": "Actors form a parent-child hierarchy where supervisors decide whether to resume, restart, stop, or escalate when a child actor throws an exception. Structured supervision isolates failures and enables self-healing services.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Pekko Documentation: Scala 3 Support",
+        "url": "https://pekko.apache.org/docs/pekko/1.3/project/scala3.html"
+      }
+    ]
+  },
+  "ask-tell-patterns-and": {
+    "description": "Tell (!) fires an asynchronous one-way message without blocking the sender and is preferred for high throughput, whereas Ask (?) sends a message expecting a reply wrapped in a Future with an explicit timeout.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Pekko Documentation: Scala 3 Support",
+        "url": "https://pekko.apache.org/docs/pekko/1.3/project/scala3.html"
+      }
+    ]
+  },
+  "pekko-http-akka-streams": {
+    "description": "Pekko Streams implements Reactive Streams with non-blocking backpressure across Source, Flow, and Sink stages, and powers Pekko HTTP for streaming web APIs. Backpressure ensures fast producers never overwhelm slow downstream consumers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Pekko Documentation: Scala 3 Support",
+        "url": "https://pekko.apache.org/docs/pekko/1.3/project/scala3.html"
+      }
+    ]
+  },
+  "functional-effects-apache-spark": {
+    "description": "Production Scala spans two flagship ecosystems: purely functional effect runtimes (Cats Effect and ZIO) for low-latency backend services, and Apache Spark for distributed batch and streaming data engineering at petabyte scale.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cats Effect Official Documentation",
+        "url": "https://typelevel.org/cats-effect/"
+      },
+      {
+        "kind": "official",
+        "title": "Spark SQL and DataFrames Guide",
+        "url": "https://spark.apache.org/docs/latest/sql-programming-guide.html"
+      }
+    ]
+  },
+  "pure-fp-effect-systems": {
+    "description": "Pure functional effect systems represent side-effecting computations as immutable, lazy values that are composed before being executed at the edge of the program. Unlike eager Futures, effects preserve referential transparency, cancellation, and structured concurrency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cats Effect Official Documentation",
+        "url": "https://typelevel.org/cats-effect/"
+      }
+    ]
+  },
+  "cats-effect-io-monad": {
+    "description": "Cats Effect provides the IO monad and a work-stealing fiber runtime built on Typelevel type classes such as Sync, Async, and Concurrent. IO values describe synchronous, asynchronous, and concurrent effects cleanly while integrating with http4s, fs2, and Doobie.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cats Effect Official Documentation",
+        "url": "https://typelevel.org/cats-effect/"
+      }
+    ]
+  },
+  "zio-type-safe-concurrent-effects": {
+    "description": "ZIO models effects with ZIO[R, E, A], encoding environment dependencies (R), typed errors (E), and success values (A) directly in the type signature. Its batteries-included runtime offers structured concurrency, software transactional memory, and deterministic testing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ZIO Official Documentation",
+        "url": "https://zio.dev/"
+      }
+    ]
+  },
+  "fibers-cooperative-concurrency": {
+    "description": "Fibers are lightweight green threads managed by the effect runtime rather than the OS kernel, allowing a single JVM to run millions of concurrent tasks with minimal memory overhead. Cooperative yielding and structured interruption prevent leaked background work.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cats Effect Official Documentation",
+        "url": "https://typelevel.org/cats-effect/"
+      },
+      {
+        "kind": "official",
+        "title": "ZIO Official Documentation",
+        "url": "https://zio.dev/"
+      }
+    ]
+  },
+  "resource-safety-with-bracket-resource": {
+    "description": "Cats Effect Resource and ZIO Scope/ZIO.acquireRelease guarantee that files, sockets, and database connection pools are always closed even when fibers fail or are canceled. Composing Resources automatically acquires dependencies in order and releases them in reverse.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cats Effect Official Documentation",
+        "url": "https://typelevel.org/cats-effect/"
+      },
+      {
+        "kind": "official",
+        "title": "ZIO Official Documentation",
+        "url": "https://zio.dev/"
+      }
+    ]
+  },
+  "big-data-ecosystem": {
+    "description": "Scala's concise functional APIs and JVM interoperability made it the native language of Apache Spark and modern lakehouse tooling. Building scalable data pipelines involves understanding distributed partitioning, shuffle costs, and transactional table formats.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spark SQL and DataFrames Guide",
+        "url": "https://spark.apache.org/docs/latest/sql-programming-guide.html"
+      }
+    ]
+  },
+  "apache-spark-core-rdds": {
+    "description": "Resilient Distributed Datasets (RDDs) are Spark's foundational fault-tolerant, partitioned collections computed lazily via lineage graphs across cluster nodes. While higher-level DataFrames are preferred today, RDD concepts explain Spark's stages, shuffles, and recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spark SQL and DataFrames Guide",
+        "url": "https://spark.apache.org/docs/latest/sql-programming-guide.html"
+      }
+    ]
+  },
+  "spark-dataframes-spark-sql": {
+    "description": "Spark DataFrames and typed Scala Datasets organize distributed data into named columns optimized by the Catalyst query planner and Tungsten execution engine. Developers can mix fluent Scala DataFrame transformations seamlessly with standard Spark SQL queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spark SQL and DataFrames Guide",
+        "url": "https://spark.apache.org/docs/latest/sql-programming-guide.html"
+      }
+    ]
+  },
+  "spark-structured-streaming": {
+    "description": "Structured Streaming treats live data streams as unbounded tables processed with the exact same DataFrame and Dataset APIs used for batch jobs. Built-in watermarking, checkpointing, and stateful aggregations deliver end-to-end fault tolerance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spark Structured Streaming Programming Guide",
+        "url": "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html"
+      }
+    ]
+  },
+  "delta-lake-kafka-integration": {
+    "description": "Pairing Apache Kafka ingestion with Delta Lake storage brings ACID transactions, schema enforcement, time-travel queries, and unified batch-and-streaming reads to cloud object storage. Spark Structured Streaming writes micro-batches atomically into Delta tables.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Delta Lake Official Documentation",
+        "url": "https://docs.delta.io/"
+      },
+      {
+        "kind": "official",
+        "title": "Spark Structured Streaming Programming Guide",
+        "url": "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html"
+      }
+    ]
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "roadmapId": "best-practice-aws",
+  "roadmapTitle": "AWS",
+  "nodes": [
+    {
+      "id": "iam-account-hygiene-multi-factor-auth",
+      "title": "IAM Account Hygiene & Multi-Factor Auth",
+      "section": "IAM & Identity Governance"
+    },
+    {
+      "id": "identity-baseline",
+      "title": "Identity Baseline",
+      "section": "IAM Account Hygiene & Multi-Factor Auth"
+    },
+    {
+      "id": "lock-away-root-account-with-hardware-mfa",
+      "title": "Lock away Root Account with Hardware MFA",
+      "section": "IAM Account Hygiene & Multi-Factor Auth"
+    },
+    {
+      "id": "enforce-principle-of-least-privilege",
+      "title": "Enforce Principle of Least Privilege",
+      "section": "IAM Account Hygiene & Multi-Factor Auth"
+    },
+    {
+      "id": "prefer-iam-roles-over-long-lived-access-keys",
+      "title": "Prefer IAM Roles over Long-lived Access Keys",
+      "section": "IAM Account Hygiene & Multi-Factor Auth"
+    },
+    {
+      "id": "automate-credential-rotation-90-day-cycles",
+      "title": "Automate Credential Rotation (90-day cycles)",
+      "section": "IAM Account Hygiene & Multi-Factor Auth"
+    },
+    {
+      "id": "service-control-policies-scps-with-aws-organizations",
+      "title": "Service Control Policies (SCPs) with AWS Organizations",
+      "section": "IAM Account Hygiene & Multi-Factor Auth"
+    },
+    {
+      "id": "use-aws-iam-identity-center-sso",
+      "title": "Use AWS IAM Identity Center (SSO)",
+      "section": "IAM Account Hygiene & Multi-Factor Auth"
+    },
+    {
+      "id": "network-segmentation-firewalls",
+      "title": "Network Segmentation & Firewalls",
+      "section": "VPC Network Architecture & Edge Security"
+    },
+    {
+      "id": "delete-default-vpc-in-all-regions",
+      "title": "Delete Default VPC in all regions",
+      "section": "Network Segmentation & Firewalls"
+    },
+    {
+      "id": "strict-public-vs-private-subnet-separation",
+      "title": "Strict Public vs Private Subnet Separation",
+      "section": "Network Segmentation & Firewalls"
+    },
+    {
+      "id": "nat-gateways-in-multi-az-configuration",
+      "title": "NAT Gateways in Multi-AZ configuration",
+      "section": "Network Segmentation & Firewalls"
+    },
+    {
+      "id": "security-groups-minimal-whitelisted-ports",
+      "title": "Security Groups: Minimal Whitelisted Ports",
+      "section": "Network Segmentation & Firewalls"
+    },
+    {
+      "id": "vpc-flow-logs-enabled-for-security-forensics",
+      "title": "VPC Flow Logs enabled for security forensics",
+      "section": "Network Segmentation & Firewalls"
+    },
+    {
+      "id": "aws-waf-shield-for-api-protection",
+      "title": "AWS WAF & Shield for API protection",
+      "section": "Network Segmentation & Firewalls"
+    },
+    {
+      "id": "s3-bucket-security-lifecycle",
+      "title": "S3 Bucket Security & Lifecycle",
+      "section": "S3 Storage Hardening & Encryption"
+    },
+    {
+      "id": "enable-s3-block-public-access-account-wide",
+      "title": "Enable S3 Block Public Access Account-Wide",
+      "section": "S3 Bucket Security & Lifecycle"
+    },
+    {
+      "id": "server-side-encryption-with-kms-sse-kms",
+      "title": "Server-Side Encryption with KMS (SSE-KMS)",
+      "section": "S3 Bucket Security & Lifecycle"
+    },
+    {
+      "id": "enforce-https-only-via-aws-securetransport-policy",
+      "title": "Enforce HTTPS-only via aws:SecureTransport policy",
+      "section": "S3 Bucket Security & Lifecycle"
+    },
+    {
+      "id": "s3-versioning-mfa-delete-protection",
+      "title": "S3 Versioning & MFA Delete protection",
+      "section": "S3 Bucket Security & Lifecycle"
+    },
+    {
+      "id": "lifecycle-policies-glacier-instant-retrieval-for-cost-saving",
+      "title": "Lifecycle Policies: Glacier Instant Retrieval for cost saving",
+      "section": "S3 Bucket Security & Lifecycle"
+    },
+    {
+      "id": "s3-object-lock-for-worm-compliance",
+      "title": "S3 Object Lock for WORM compliance",
+      "section": "S3 Bucket Security & Lifecycle"
+    },
+    {
+      "id": "compute-resilience-database-failover",
+      "title": "Compute Resilience & Database Failover",
+      "section": "Compute Reliability & Disaster Recovery"
+    },
+    {
+      "id": "auto-scaling-groups-spanning-3-availability-zones",
+      "title": "Auto Scaling Groups spanning 3 Availability Zones",
+      "section": "Compute Resilience & Database Failover"
+    },
+    {
+      "id": "enforce-imdsv2-on-all-ec2-instances",
+      "title": "Enforce IMDSv2 on all EC2 instances",
+      "section": "Compute Resilience & Database Failover"
+    },
+    {
+      "id": "use-distroless-scanned-ecr-container-images",
+      "title": "Use Distroless & Scanned ECR Container Images",
+      "section": "Compute Resilience & Database Failover"
+    },
+    {
+      "id": "rds-multi-az-automated-replication",
+      "title": "RDS Multi-AZ Automated Replication",
+      "section": "Compute Resilience & Database Failover"
+    },
+    {
+      "id": "point-in-time-recovery-pitr-for-dynamodb-rds",
+      "title": "Point-In-Time Recovery (PITR) for DynamoDB & RDS",
+      "section": "Compute Resilience & Database Failover"
+    },
+    {
+      "id": "read-replicas-to-offload-read-heavy-workloads",
+      "title": "Read Replicas to offload read-heavy workloads",
+      "section": "Compute Resilience & Database Failover"
+    },
+    {
+      "id": "observability-finops-governance",
+      "title": "Observability & FinOps Governance",
+      "section": "Continuous Monitoring, Threat Detection & FinOps"
+    },
+    {
+      "id": "cloudtrail-multi-region-log-delivery",
+      "title": "CloudTrail Multi-Region Log Delivery",
+      "section": "Observability & FinOps Governance"
+    },
+    {
+      "id": "amazon-guardduty-continuous-threat-detection",
+      "title": "Amazon GuardDuty continuous threat detection",
+      "section": "Observability & FinOps Governance"
+    },
+    {
+      "id": "aws-security-hub-cis-benchmark-scoring",
+      "title": "AWS Security Hub CIS Benchmark scoring",
+      "section": "Observability & FinOps Governance"
+    },
+    {
+      "id": "aws-budgets-cost-anomaly-detection-alerts",
+      "title": "AWS Budgets & Cost Anomaly Detection alerts",
+      "section": "Observability & FinOps Governance"
+    },
+    {
+      "id": "compute-savings-plans-reserved-instances",
+      "title": "Compute Savings Plans & Reserved Instances",
+      "section": "Observability & FinOps Governance"
+    },
+    {
+      "id": "cloudwatch-synthetic-canaries-for-api-health",
+      "title": "CloudWatch Synthetic Canaries for API health",
+      "section": "Observability & FinOps Governance"
+    }
+  ]
+}

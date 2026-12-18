@@ -1,0 +1,1371 @@
+{
+  "roadmap": "mlops",
+  "count": 273,
+  "nodes": [
+    {
+      "id": "programming-languages",
+      "title": "Programming Languages",
+      "section": "MLOps Foundations & Software Engineering"
+    },
+    {
+      "id": "languages",
+      "title": "Languages",
+      "section": "Programming Languages"
+    },
+    {
+      "id": "python",
+      "title": "Python",
+      "section": "Programming Languages"
+    },
+    {
+      "id": "bash-shell-scripting",
+      "title": "Bash / Shell Scripting",
+      "section": "Programming Languages"
+    },
+    {
+      "id": "sql",
+      "title": "SQL",
+      "section": "Programming Languages"
+    },
+    {
+      "id": "go-c",
+      "title": "Go / C++",
+      "section": "Programming Languages"
+    },
+    {
+      "id": "python-standards",
+      "title": "Python Standards",
+      "section": "Programming Languages"
+    },
+    {
+      "id": "object-oriented-programming-oop",
+      "title": "Object-Oriented Programming (OOP)",
+      "section": "Programming Languages"
+    },
+    {
+      "id": "type-annotations-pydantic",
+      "title": "Type Annotations & Pydantic",
+      "section": "Programming Languages"
+    },
+    {
+      "id": "modular-code-architecture",
+      "title": "Modular Code Architecture",
+      "section": "Programming Languages"
+    },
+    {
+      "id": "package-managers-poetry-uv-conda",
+      "title": "Package Managers (Poetry, UV, Conda)",
+      "section": "Programming Languages"
+    },
+    {
+      "id": "software-engineering-best-practices",
+      "title": "Software Engineering Best Practices",
+      "section": "MLOps Foundations & Software Engineering"
+    },
+    {
+      "id": "source-control-quality",
+      "title": "Source Control & Quality",
+      "section": "Software Engineering Best Practices"
+    },
+    {
+      "id": "git-branching-strategies",
+      "title": "Git & Branching Strategies",
+      "section": "Software Engineering Best Practices"
+    },
+    {
+      "id": "pull-requests-code-reviews",
+      "title": "Pull Requests & Code Reviews",
+      "section": "Software Engineering Best Practices"
+    },
+    {
+      "id": "semantic-versioning-semver",
+      "title": "Semantic Versioning (SemVer)",
+      "section": "Software Engineering Best Practices"
+    },
+    {
+      "id": "pre-commit-hooks-linters-ruff-black",
+      "title": "Pre-commit Hooks & Linters (Ruff, Black)",
+      "section": "Software Engineering Best Practices"
+    },
+    {
+      "id": "testing-quality-assurance",
+      "title": "Testing & Quality Assurance",
+      "section": "Software Engineering Best Practices"
+    },
+    {
+      "id": "pytest-testing-framework",
+      "title": "PyTest Testing Framework",
+      "section": "Software Engineering Best Practices"
+    },
+    {
+      "id": "unit-integration-testing",
+      "title": "Unit & Integration Testing",
+      "section": "Software Engineering Best Practices"
+    },
+    {
+      "id": "mocking-test-fixtures",
+      "title": "Mocking & Test Fixtures",
+      "section": "Software Engineering Best Practices"
+    },
+    {
+      "id": "deterministic-seeds-reprodicibility",
+      "title": "Deterministic Seeds & Reprodicibility",
+      "section": "Software Engineering Best Practices"
+    },
+    {
+      "id": "linux-compute-systems",
+      "title": "Linux & Compute Systems",
+      "section": "MLOps Foundations & Software Engineering"
+    },
+    {
+      "id": "linux-os-fundamentals",
+      "title": "Linux OS Fundamentals",
+      "section": "Linux & Compute Systems"
+    },
+    {
+      "id": "linux-navigation-commands",
+      "title": "Linux Navigation & Commands",
+      "section": "Linux & Compute Systems"
+    },
+    {
+      "id": "process-management-systemd-top-htop",
+      "title": "Process Management (systemd, top, htop)",
+      "section": "Linux & Compute Systems"
+    },
+    {
+      "id": "file-systems-permissions",
+      "title": "File Systems & Permissions",
+      "section": "Linux & Compute Systems"
+    },
+    {
+      "id": "cron-scheduled-tasks",
+      "title": "Cron & Scheduled Tasks",
+      "section": "Linux & Compute Systems"
+    },
+    {
+      "id": "gpu-hardware-acceleration",
+      "title": "GPU Hardware & Acceleration",
+      "section": "Linux & Compute Systems"
+    },
+    {
+      "id": "ssh-keys-remote-servers",
+      "title": "SSH Keys & Remote Servers",
+      "section": "Linux & Compute Systems"
+    },
+    {
+      "id": "nvidia-drivers-cuda",
+      "title": "NVIDIA Drivers & CUDA",
+      "section": "Linux & Compute Systems"
+    },
+    {
+      "id": "nvidia-smi-gpu-utilization",
+      "title": "nvidia-smi & GPU Utilization",
+      "section": "Linux & Compute Systems"
+    },
+    {
+      "id": "nccl-for-multi-gpu",
+      "title": "NCCL for Multi-GPU",
+      "section": "Linux & Compute Systems"
+    },
+    {
+      "id": "containers-containerization",
+      "title": "Containers & Containerization",
+      "section": "Containerization & Cloud Infrastructure"
+    },
+    {
+      "id": "docker-best-practices",
+      "title": "Docker Best Practices",
+      "section": "Containers & Containerization"
+    },
+    {
+      "id": "docker-fundamentals",
+      "title": "Docker Fundamentals",
+      "section": "Containers & Containerization"
+    },
+    {
+      "id": "multi-stage-dockerfiles",
+      "title": "Multi-stage Dockerfiles",
+      "section": "Containers & Containerization"
+    },
+    {
+      "id": "nvidia-container-toolkit-nvidia-docker",
+      "title": "NVIDIA Container Toolkit (nvidia-docker)",
+      "section": "Containers & Containerization"
+    },
+    {
+      "id": "image-optimization-minimal-base-images",
+      "title": "Image Optimization & Minimal Base Images",
+      "section": "Containers & Containerization"
+    },
+    {
+      "id": "ecosystem-tooling",
+      "title": "Ecosystem & Tooling",
+      "section": "Containers & Containerization"
+    },
+    {
+      "id": "docker-compose-for-local-stacks",
+      "title": "Docker Compose for Local Stacks",
+      "section": "Containers & Containerization"
+    },
+    {
+      "id": "container-registry-docker-hub-ecr-gcr",
+      "title": "Container Registry (Docker Hub, ECR, GCR)",
+      "section": "Containers & Containerization"
+    },
+    {
+      "id": "container-vulnerability-scanning",
+      "title": "Container Vulnerability Scanning",
+      "section": "Containers & Containerization"
+    },
+    {
+      "id": "container-orchestration",
+      "title": "Container Orchestration",
+      "section": "Containerization & Cloud Infrastructure"
+    },
+    {
+      "id": "k8s-foundations",
+      "title": "K8s Foundations",
+      "section": "Container Orchestration"
+    },
+    {
+      "id": "kubernetes-core-pods-deployments-services",
+      "title": "Kubernetes Core (Pods, Deployments, Services)",
+      "section": "Container Orchestration"
+    },
+    {
+      "id": "configmaps-secrets",
+      "title": "ConfigMaps & Secrets",
+      "section": "Container Orchestration"
+    },
+    {
+      "id": "persistent-volumes-storage-classes",
+      "title": "Persistent Volumes & Storage Classes",
+      "section": "Container Orchestration"
+    },
+    {
+      "id": "kubernetes-ingress-gateway-api",
+      "title": "Kubernetes Ingress & Gateway API",
+      "section": "Container Orchestration"
+    },
+    {
+      "id": "k8s-for-machine-learning",
+      "title": "K8s for Machine Learning",
+      "section": "Container Orchestration"
+    },
+    {
+      "id": "helm-charts-package-management",
+      "title": "Helm Charts & Package Management",
+      "section": "Container Orchestration"
+    },
+    {
+      "id": "k8s-gpu-resource-allocation",
+      "title": "K8s GPU Resource Allocation",
+      "section": "Container Orchestration"
+    },
+    {
+      "id": "horizontal-pod-autoscaler-hpa",
+      "title": "Horizontal Pod Autoscaler (HPA)",
+      "section": "Container Orchestration"
+    },
+    {
+      "id": "keda-kubernetes-event-driven-autoscaling",
+      "title": "KEDA (Kubernetes Event-driven Autoscaling)",
+      "section": "Container Orchestration"
+    },
+    {
+      "id": "cloud-computing-infrastructure-as-code",
+      "title": "Cloud Computing & Infrastructure as Code",
+      "section": "Containerization & Cloud Infrastructure"
+    },
+    {
+      "id": "cloud-platforms",
+      "title": "Cloud Platforms",
+      "section": "Cloud Computing & Infrastructure as Code"
+    },
+    {
+      "id": "aws-s3-ec2-eks-sagemaker",
+      "title": "AWS (S3, EC2, EKS, SageMaker)",
+      "section": "Cloud Computing & Infrastructure as Code"
+    },
+    {
+      "id": "google-cloud-platform-gcs-gke-vertex-ai",
+      "title": "Google Cloud Platform (GCS, GKE, Vertex AI)",
+      "section": "Cloud Computing & Infrastructure as Code"
+    },
+    {
+      "id": "microsoft-azure-blob-aks-azure-ml",
+      "title": "Microsoft Azure (Blob, AKS, Azure ML)",
+      "section": "Cloud Computing & Infrastructure as Code"
+    },
+    {
+      "id": "iam-cloud-security-policies",
+      "title": "IAM & Cloud Security Policies",
+      "section": "Cloud Computing & Infrastructure as Code"
+    },
+    {
+      "id": "infrastructure-as-code",
+      "title": "Infrastructure as Code",
+      "section": "Cloud Computing & Infrastructure as Code"
+    },
+    {
+      "id": "terraform-for-cloud-provisioning",
+      "title": "Terraform for Cloud Provisioning",
+      "section": "Cloud Computing & Infrastructure as Code"
+    },
+    {
+      "id": "ansible-configuration-management",
+      "title": "Ansible Configuration Management",
+      "section": "Cloud Computing & Infrastructure as Code"
+    },
+    {
+      "id": "pulumi-python-typescript-iac",
+      "title": "Pulumi (Python/TypeScript IaC)",
+      "section": "Cloud Computing & Infrastructure as Code"
+    },
+    {
+      "id": "data-versioning-management",
+      "title": "Data Versioning & Management",
+      "section": "Data Versioning, Validation & Feature Stores"
+    },
+    {
+      "id": "data-versioning-tools",
+      "title": "Data Versioning Tools",
+      "section": "Data Versioning & Management"
+    },
+    {
+      "id": "dvc-data-version-control",
+      "title": "DVC (Data Version Control)",
+      "section": "Data Versioning & Management"
+    },
+    {
+      "id": "remote-storage-backends-s3-gcs-minio",
+      "title": "Remote Storage Backends (S3, GCS, MinIO)",
+      "section": "Data Versioning & Management"
+    },
+    {
+      "id": "data-pipelines-dvc-files-stages",
+      "title": "Data Pipelines (.dvc files & stages)",
+      "section": "Data Versioning & Management"
+    },
+    {
+      "id": "lakefs-pachyderm",
+      "title": "LakeFS / Pachyderm",
+      "section": "Data Versioning & Management"
+    },
+    {
+      "id": "data-lakehouses-lineage",
+      "title": "Data Lakehouses & Lineage",
+      "section": "Data Versioning & Management"
+    },
+    {
+      "id": "delta-lake-apache-iceberg",
+      "title": "Delta Lake / Apache Iceberg",
+      "section": "Data Versioning & Management"
+    },
+    {
+      "id": "data-lineage-provenance",
+      "title": "Data Lineage & Provenance",
+      "section": "Data Versioning & Management"
+    },
+    {
+      "id": "dataset-hash-tracking",
+      "title": "Dataset Hash Tracking",
+      "section": "Data Versioning & Management"
+    },
+    {
+      "id": "feature-stores",
+      "title": "Feature Stores",
+      "section": "Data Versioning, Validation & Feature Stores"
+    },
+    {
+      "id": "feature-store-solutions",
+      "title": "Feature Store Solutions",
+      "section": "Feature Stores"
+    },
+    {
+      "id": "feast-open-source",
+      "title": "Feast (Open Source)",
+      "section": "Feature Stores"
+    },
+    {
+      "id": "hopsworks",
+      "title": "Hopsworks",
+      "section": "Feature Stores"
+    },
+    {
+      "id": "tecton-enterprise",
+      "title": "Tecton (Enterprise)",
+      "section": "Feature Stores"
+    },
+    {
+      "id": "aws-sagemaker-feature-store",
+      "title": "AWS SageMaker Feature Store",
+      "section": "Feature Stores"
+    },
+    {
+      "id": "architecture-concepts",
+      "title": "Architecture & Concepts",
+      "section": "Feature Stores"
+    },
+    {
+      "id": "online-store-low-latency-redis-dynamodb",
+      "title": "Online Store (Low-Latency Redis, DynamoDB)",
+      "section": "Feature Stores"
+    },
+    {
+      "id": "offline-store-parquet-snowflake-bigquery",
+      "title": "Offline Store (Parquet, Snowflake, BigQuery)",
+      "section": "Feature Stores"
+    },
+    {
+      "id": "point-in-time-correctness-time-travel-joins",
+      "title": "Point-in-Time Correctness (Time-Travel Joins)",
+      "section": "Feature Stores"
+    },
+    {
+      "id": "eliminating-train-serve-skew",
+      "title": "Eliminating Train-Serve Skew",
+      "section": "Feature Stores"
+    },
+    {
+      "id": "data-quality-validation",
+      "title": "Data Quality & Validation",
+      "section": "Data Versioning, Validation & Feature Stores"
+    },
+    {
+      "id": "data-validation-engines",
+      "title": "Data Validation Engines",
+      "section": "Data Quality & Validation"
+    },
+    {
+      "id": "great-expectations",
+      "title": "Great Expectations",
+      "section": "Data Quality & Validation"
+    },
+    {
+      "id": "pandera-schema-validation",
+      "title": "Pandera (Schema Validation)",
+      "section": "Data Quality & Validation"
+    },
+    {
+      "id": "soda-core-deequ",
+      "title": "Soda Core / Deequ",
+      "section": "Data Quality & Validation"
+    },
+    {
+      "id": "validation-checks",
+      "title": "Validation Checks",
+      "section": "Data Quality & Validation"
+    },
+    {
+      "id": "missing-value-null-checks",
+      "title": "Missing Value & Null Checks",
+      "section": "Data Quality & Validation"
+    },
+    {
+      "id": "distribution-schema-enforcements",
+      "title": "Distribution & Schema Enforcements",
+      "section": "Data Quality & Validation"
+    },
+    {
+      "id": "automated-data-profiling",
+      "title": "Automated Data Profiling",
+      "section": "Data Quality & Validation"
+    },
+    {
+      "id": "ci-data-integrity-gatekeepers",
+      "title": "CI Data Integrity Gatekeepers",
+      "section": "Data Quality & Validation"
+    },
+    {
+      "id": "experiment-tracking-model-registry",
+      "title": "Experiment Tracking & Model Registry",
+      "section": "Experiment Tracking & Pipeline Orchestration"
+    },
+    {
+      "id": "experiment-tracking",
+      "title": "Experiment Tracking",
+      "section": "Experiment Tracking & Model Registry"
+    },
+    {
+      "id": "mlflow-tracking-artifacts",
+      "title": "MLflow (Tracking & Artifacts)",
+      "section": "Experiment Tracking & Model Registry"
+    },
+    {
+      "id": "weights-biases-w-b",
+      "title": "Weights & Biases (W&B)",
+      "section": "Experiment Tracking & Model Registry"
+    },
+    {
+      "id": "comet-ml",
+      "title": "Comet ML",
+      "section": "Experiment Tracking & Model Registry"
+    },
+    {
+      "id": "neptune-ai",
+      "title": "Neptune.ai",
+      "section": "Experiment Tracking & Model Registry"
+    },
+    {
+      "id": "registry-versioning",
+      "title": "Registry & Versioning",
+      "section": "Experiment Tracking & Model Registry"
+    },
+    {
+      "id": "hyperparameter-logging",
+      "title": "Hyperparameter Logging",
+      "section": "Experiment Tracking & Model Registry"
+    },
+    {
+      "id": "metric-curves-loss-auc-f1",
+      "title": "Metric Curves (Loss, AUC, F1)",
+      "section": "Experiment Tracking & Model Registry"
+    },
+    {
+      "id": "model-artifacts-checkpoints",
+      "title": "Model Artifacts & Checkpoints",
+      "section": "Experiment Tracking & Model Registry"
+    },
+    {
+      "id": "mlflow-model-registry-staging-prod",
+      "title": "MLflow Model Registry (Staging/Prod)",
+      "section": "Experiment Tracking & Model Registry"
+    },
+    {
+      "id": "pipeline-orchestration-workflow-engines",
+      "title": "Pipeline Orchestration & Workflow Engines",
+      "section": "Experiment Tracking & Pipeline Orchestration"
+    },
+    {
+      "id": "workflow-orchestrators",
+      "title": "Workflow Orchestrators",
+      "section": "Pipeline Orchestration & Workflow Engines"
+    },
+    {
+      "id": "kubeflow-pipelines-kfp",
+      "title": "Kubeflow Pipelines (KFP)",
+      "section": "Pipeline Orchestration & Workflow Engines"
+    },
+    {
+      "id": "apache-airflow",
+      "title": "Apache Airflow",
+      "section": "Pipeline Orchestration & Workflow Engines"
+    },
+    {
+      "id": "prefect",
+      "title": "Prefect",
+      "section": "Pipeline Orchestration & Workflow Engines"
+    },
+    {
+      "id": "dagster",
+      "title": "Dagster",
+      "section": "Pipeline Orchestration & Workflow Engines"
+    },
+    {
+      "id": "argo-workflows",
+      "title": "Argo Workflows",
+      "section": "Pipeline Orchestration & Workflow Engines"
+    },
+    {
+      "id": "pipeline-concepts",
+      "title": "Pipeline Concepts",
+      "section": "Pipeline Orchestration & Workflow Engines"
+    },
+    {
+      "id": "directed-acyclic-graphs-dags",
+      "title": "Directed Acyclic Graphs (DAGs)",
+      "section": "Pipeline Orchestration & Workflow Engines"
+    },
+    {
+      "id": "pipeline-caching-step-reusability",
+      "title": "Pipeline Caching & Step Reusability",
+      "section": "Pipeline Orchestration & Workflow Engines"
+    },
+    {
+      "id": "automated-retraining-triggers",
+      "title": "Automated Retraining Triggers",
+      "section": "Pipeline Orchestration & Workflow Engines"
+    },
+    {
+      "id": "resource-allocation-per-task",
+      "title": "Resource Allocation per Task",
+      "section": "Pipeline Orchestration & Workflow Engines"
+    },
+    {
+      "id": "distributed-training-optimization",
+      "title": "Distributed Training & Optimization",
+      "section": "Experiment Tracking & Pipeline Orchestration"
+    },
+    {
+      "id": "distributed-frameworks",
+      "title": "Distributed Frameworks",
+      "section": "Distributed Training & Optimization"
+    },
+    {
+      "id": "ray-train-ray-core",
+      "title": "Ray Train & Ray Core",
+      "section": "Distributed Training & Optimization"
+    },
+    {
+      "id": "pytorch-distributeddataparallel-ddp",
+      "title": "PyTorch DistributedDataParallel (DDP)",
+      "section": "Distributed Training & Optimization"
+    },
+    {
+      "id": "deepspeed-megatron-lm",
+      "title": "DeepSpeed / Megatron-LM",
+      "section": "Distributed Training & Optimization"
+    },
+    {
+      "id": "horovod",
+      "title": "Horovod",
+      "section": "Distributed Training & Optimization"
+    },
+    {
+      "id": "scalability-techniques",
+      "title": "Scalability Techniques",
+      "section": "Distributed Training & Optimization"
+    },
+    {
+      "id": "data-parallelism-vs-model-parallelism",
+      "title": "Data Parallelism vs Model Parallelism",
+      "section": "Distributed Training & Optimization"
+    },
+    {
+      "id": "gradient-accumulation",
+      "title": "Gradient Accumulation",
+      "section": "Distributed Training & Optimization"
+    },
+    {
+      "id": "mixed-precision-training-fp16-bf16",
+      "title": "Mixed Precision Training (FP16 / BF16)",
+      "section": "Distributed Training & Optimization"
+    },
+    {
+      "id": "model-serialization-interchange",
+      "title": "Model Serialization & Interchange",
+      "section": "Model Packaging, Optimization & Serving"
+    },
+    {
+      "id": "interchange-formats",
+      "title": "Interchange Formats",
+      "section": "Model Serialization & Interchange"
+    },
+    {
+      "id": "onnx-open-neural-network-exchange",
+      "title": "ONNX (Open Neural Network Exchange)",
+      "section": "Model Serialization & Interchange"
+    },
+    {
+      "id": "torchscript-pytorch-jit",
+      "title": "TorchScript / PyTorch JIT",
+      "section": "Model Serialization & Interchange"
+    },
+    {
+      "id": "huggingface-safetensors",
+      "title": "HuggingFace Safetensors",
+      "section": "Model Serialization & Interchange"
+    },
+    {
+      "id": "tensorflow-savedmodel",
+      "title": "TensorFlow SavedModel",
+      "section": "Model Serialization & Interchange"
+    },
+    {
+      "id": "format-considerations",
+      "title": "Format Considerations",
+      "section": "Model Serialization & Interchange"
+    },
+    {
+      "id": "framework-interoperability",
+      "title": "Framework Interoperability",
+      "section": "Model Serialization & Interchange"
+    },
+    {
+      "id": "zero-copy-deserialization",
+      "title": "Zero-Copy Deserialization",
+      "section": "Model Serialization & Interchange"
+    },
+    {
+      "id": "security-avoiding-pickle-vulnerabilities",
+      "title": "Security: Avoiding Pickle Vulnerabilities",
+      "section": "Model Serialization & Interchange"
+    },
+    {
+      "id": "model-optimization-acceleration",
+      "title": "Model Optimization & Acceleration",
+      "section": "Model Packaging, Optimization & Serving"
+    },
+    {
+      "id": "inference-engines",
+      "title": "Inference Engines",
+      "section": "Model Optimization & Acceleration"
+    },
+    {
+      "id": "tensorrt-nvidia-gpus",
+      "title": "TensorRT (NVIDIA GPUs)",
+      "section": "Model Optimization & Acceleration"
+    },
+    {
+      "id": "openvino-intel-hardware",
+      "title": "OpenVINO (Intel Hardware)",
+      "section": "Model Optimization & Acceleration"
+    },
+    {
+      "id": "onnx-runtime-optimization",
+      "title": "ONNX Runtime Optimization",
+      "section": "Model Optimization & Acceleration"
+    },
+    {
+      "id": "optimization-techniques",
+      "title": "Optimization Techniques",
+      "section": "Model Optimization & Acceleration"
+    },
+    {
+      "id": "post-training-quantization-int8-fp8",
+      "title": "Post-Training Quantization (INT8 / FP8)",
+      "section": "Model Optimization & Acceleration"
+    },
+    {
+      "id": "structured-unstructured-pruning",
+      "title": "Structured & Unstructured Pruning",
+      "section": "Model Optimization & Acceleration"
+    },
+    {
+      "id": "knowledge-distillation",
+      "title": "Knowledge Distillation",
+      "section": "Model Optimization & Acceleration"
+    },
+    {
+      "id": "graph-operator-fusion",
+      "title": "Graph Operator Fusion",
+      "section": "Model Optimization & Acceleration"
+    },
+    {
+      "id": "microservices-inference-apis",
+      "title": "Microservices & Inference APIs",
+      "section": "Model Packaging, Optimization & Serving"
+    },
+    {
+      "id": "api-frameworks",
+      "title": "API Frameworks",
+      "section": "Microservices & Inference APIs"
+    },
+    {
+      "id": "fastapi-asynchronous-rest-api",
+      "title": "FastAPI (Asynchronous REST API)",
+      "section": "Microservices & Inference APIs"
+    },
+    {
+      "id": "bentoml-ml-service-framework",
+      "title": "BentoML (ML Service Framework)",
+      "section": "Microservices & Inference APIs"
+    },
+    {
+      "id": "ray-serve-scalable-inference",
+      "title": "Ray Serve (Scalable Inference)",
+      "section": "Microservices & Inference APIs"
+    },
+    {
+      "id": "grpc-for-high-throughput-apis",
+      "title": "gRPC for High-Throughput APIs",
+      "section": "Microservices & Inference APIs"
+    },
+    {
+      "id": "service-capabilities",
+      "title": "Service Capabilities",
+      "section": "Microservices & Inference APIs"
+    },
+    {
+      "id": "request-validation-via-pydantic",
+      "title": "Request Validation via Pydantic",
+      "section": "Microservices & Inference APIs"
+    },
+    {
+      "id": "dynamic-request-batching",
+      "title": "Dynamic Request Batching",
+      "section": "Microservices & Inference APIs"
+    },
+    {
+      "id": "async-workers-concurrency",
+      "title": "Async Workers & Concurrency",
+      "section": "Microservices & Inference APIs"
+    },
+    {
+      "id": "health-check-liveness-probes",
+      "title": "Health Check & Liveness Probes",
+      "section": "Microservices & Inference APIs"
+    },
+    {
+      "id": "high-performance-serving-llm-engines",
+      "title": "High-Performance Serving & LLM Engines",
+      "section": "Model Packaging, Optimization & Serving"
+    },
+    {
+      "id": "production-inference-servers",
+      "title": "Production Inference Servers",
+      "section": "High-Performance Serving & LLM Engines"
+    },
+    {
+      "id": "triton-inference-server",
+      "title": "Triton Inference Server",
+      "section": "High-Performance Serving & LLM Engines"
+    },
+    {
+      "id": "torchserve",
+      "title": "TorchServe",
+      "section": "High-Performance Serving & LLM Engines"
+    },
+    {
+      "id": "tf-serving",
+      "title": "TF Serving",
+      "section": "High-Performance Serving & LLM Engines"
+    },
+    {
+      "id": "llm-serving-engines",
+      "title": "LLM Serving Engines",
+      "section": "High-Performance Serving & LLM Engines"
+    },
+    {
+      "id": "vllm-pagedattention-kv-cache",
+      "title": "vLLM (PagedAttention & KV-cache)",
+      "section": "High-Performance Serving & LLM Engines"
+    },
+    {
+      "id": "tgi-text-generation-inference",
+      "title": "TGI (Text Generation Inference)",
+      "section": "High-Performance Serving & LLM Engines"
+    },
+    {
+      "id": "ollama-llama-cpp-local-serving",
+      "title": "Ollama / llama.cpp (Local Serving)",
+      "section": "High-Performance Serving & LLM Engines"
+    },
+    {
+      "id": "multi-model-serving-concurrency",
+      "title": "Multi-Model Serving & Concurrency",
+      "section": "High-Performance Serving & LLM Engines"
+    },
+    {
+      "id": "deployment-patterns-cloud-endpoints",
+      "title": "Deployment Patterns & Cloud Endpoints",
+      "section": "Model Packaging, Optimization & Serving"
+    },
+    {
+      "id": "deployment-strategies",
+      "title": "Deployment Strategies",
+      "section": "Deployment Patterns & Cloud Endpoints"
+    },
+    {
+      "id": "canary-deployments",
+      "title": "Canary Deployments",
+      "section": "Deployment Patterns & Cloud Endpoints"
+    },
+    {
+      "id": "blue-green-deployments",
+      "title": "Blue/Green Deployments",
+      "section": "Deployment Patterns & Cloud Endpoints"
+    },
+    {
+      "id": "shadow-dark-launching",
+      "title": "Shadow / Dark Launching",
+      "section": "Deployment Patterns & Cloud Endpoints"
+    },
+    {
+      "id": "a-b-testing-model-variants",
+      "title": "A/B Testing Model Variants",
+      "section": "Deployment Patterns & Cloud Endpoints"
+    },
+    {
+      "id": "managed-endpoints",
+      "title": "Managed Endpoints",
+      "section": "Deployment Patterns & Cloud Endpoints"
+    },
+    {
+      "id": "aws-sagemaker-endpoints",
+      "title": "AWS SageMaker Endpoints",
+      "section": "Deployment Patterns & Cloud Endpoints"
+    },
+    {
+      "id": "google-cloud-vertex-ai-prediction",
+      "title": "Google Cloud Vertex AI Prediction",
+      "section": "Deployment Patterns & Cloud Endpoints"
+    },
+    {
+      "id": "azure-machine-learning-endpoints",
+      "title": "Azure Machine Learning Endpoints",
+      "section": "Deployment Patterns & Cloud Endpoints"
+    },
+    {
+      "id": "kserve-on-kubernetes",
+      "title": "KServe on Kubernetes",
+      "section": "Deployment Patterns & Cloud Endpoints"
+    },
+    {
+      "id": "continuous-integration-ci-for-ml",
+      "title": "Continuous Integration (CI) for ML",
+      "section": "CI/CD for Machine Learning & Continuous Training"
+    },
+    {
+      "id": "ci-platforms",
+      "title": "CI Platforms",
+      "section": "Continuous Integration (CI) for ML"
+    },
+    {
+      "id": "github-actions",
+      "title": "GitHub Actions",
+      "section": "Continuous Integration (CI) for ML"
+    },
+    {
+      "id": "gitlab-ci-cd",
+      "title": "GitLab CI/CD",
+      "section": "Continuous Integration (CI) for ML"
+    },
+    {
+      "id": "self-hosted-gpu-runners",
+      "title": "Self-Hosted GPU Runners",
+      "section": "Continuous Integration (CI) for ML"
+    },
+    {
+      "id": "automated-code-data-checks",
+      "title": "Automated Code & Data Checks",
+      "section": "Continuous Integration (CI) for ML"
+    },
+    {
+      "id": "ci-automated-tasks",
+      "title": "CI Automated Tasks",
+      "section": "Continuous Integration (CI) for ML"
+    },
+    {
+      "id": "data-quality-unit-tests",
+      "title": "Data Quality Unit Tests",
+      "section": "Continuous Integration (CI) for ML"
+    },
+    {
+      "id": "model-training-dry-run-on-dummy-data",
+      "title": "Model Training Dry-Run on Dummy Data",
+      "section": "Continuous Integration (CI) for ML"
+    },
+    {
+      "id": "docker-image-build-push-to-registry",
+      "title": "Docker Image Build & Push to Registry",
+      "section": "Continuous Integration (CI) for ML"
+    },
+    {
+      "id": "dependency-security-scanning-trivy",
+      "title": "Dependency Security Scanning (Trivy)",
+      "section": "Continuous Integration (CI) for ML"
+    },
+    {
+      "id": "continuous-machine-learning-cml",
+      "title": "Continuous Machine Learning (CML)",
+      "section": "CI/CD for Machine Learning & Continuous Training"
+    },
+    {
+      "id": "cml-framework",
+      "title": "CML Framework",
+      "section": "Continuous Machine Learning (CML)"
+    },
+    {
+      "id": "cml-continuous-machine-learning-by-iterative",
+      "title": "CML (Continuous Machine Learning by Iterative)",
+      "section": "Continuous Machine Learning (CML)"
+    },
+    {
+      "id": "automated-pull-request-reports",
+      "title": "Automated Pull Request Reports",
+      "section": "Continuous Machine Learning (CML)"
+    },
+    {
+      "id": "cloud-gpu-provisioning-in-ci-cml-runner",
+      "title": "Cloud GPU Provisioning in CI (cml runner)",
+      "section": "Continuous Machine Learning (CML)"
+    },
+    {
+      "id": "evaluation-in-code-reviews",
+      "title": "Evaluation in Code Reviews",
+      "section": "Continuous Machine Learning (CML)"
+    },
+    {
+      "id": "automated-metric-comparison-against-baseline",
+      "title": "Automated Metric Comparison against Baseline",
+      "section": "Continuous Machine Learning (CML)"
+    },
+    {
+      "id": "pr-comments-with-loss-confusion-matrix-plots",
+      "title": "PR Comments with Loss & Confusion Matrix plots",
+      "section": "Continuous Machine Learning (CML)"
+    },
+    {
+      "id": "model-benchmark-gatekeeping",
+      "title": "Model Benchmark Gatekeeping",
+      "section": "Continuous Machine Learning (CML)"
+    },
+    {
+      "id": "continuous-training-ct-pipelines",
+      "title": "Continuous Training (CT) Pipelines",
+      "section": "CI/CD for Machine Learning & Continuous Training"
+    },
+    {
+      "id": "retraining-triggers",
+      "title": "Retraining Triggers",
+      "section": "Continuous Training (CT) Pipelines"
+    },
+    {
+      "id": "trigger-data-drift-or-performance-drop",
+      "title": "Trigger: Data Drift or Performance Drop",
+      "section": "Continuous Training (CT) Pipelines"
+    },
+    {
+      "id": "trigger-schedule-based-retraining",
+      "title": "Trigger: Schedule-based Retraining",
+      "section": "Continuous Training (CT) Pipelines"
+    },
+    {
+      "id": "trigger-event-driven-new-data-in-s3-kafka",
+      "title": "Trigger: Event-driven (New data in S3/Kafka)",
+      "section": "Continuous Training (CT) Pipelines"
+    },
+    {
+      "id": "continuous-delivery-to-production",
+      "title": "Continuous Delivery to Production",
+      "section": "Continuous Training (CT) Pipelines"
+    },
+    {
+      "id": "automated-backtesting-on-holdout-sets",
+      "title": "Automated Backtesting on Holdout Sets",
+      "section": "Continuous Training (CT) Pipelines"
+    },
+    {
+      "id": "champion-challenger-evaluation",
+      "title": "Champion / Challenger Evaluation",
+      "section": "Continuous Training (CT) Pipelines"
+    },
+    {
+      "id": "automated-model-registration-tagging",
+      "title": "Automated Model Registration & Tagging",
+      "section": "Continuous Training (CT) Pipelines"
+    },
+    {
+      "id": "data-concept-drift-detection",
+      "title": "Data & Concept Drift Detection",
+      "section": "Model Monitoring, Drift & Observability"
+    },
+    {
+      "id": "drift-categories",
+      "title": "Drift Categories",
+      "section": "Data & Concept Drift Detection"
+    },
+    {
+      "id": "data-drift-covariate-shift",
+      "title": "Data Drift (Covariate Shift)",
+      "section": "Data & Concept Drift Detection"
+    },
+    {
+      "id": "concept-drift-target-distribution-shift",
+      "title": "Concept Drift (Target Distribution Shift)",
+      "section": "Data & Concept Drift Detection"
+    },
+    {
+      "id": "feature-drift-prior-probability-shift",
+      "title": "Feature Drift & Prior Probability Shift",
+      "section": "Data & Concept Drift Detection"
+    },
+    {
+      "id": "upstream-data-pipeline-breaches",
+      "title": "Upstream Data Pipeline Breaches",
+      "section": "Data & Concept Drift Detection"
+    },
+    {
+      "id": "statistical-tests",
+      "title": "Statistical Tests",
+      "section": "Data & Concept Drift Detection"
+    },
+    {
+      "id": "kolmogorov-smirnov-ks-test",
+      "title": "Kolmogorov-Smirnov (KS) Test",
+      "section": "Data & Concept Drift Detection"
+    },
+    {
+      "id": "population-stability-index-psi",
+      "title": "Population Stability Index (PSI)",
+      "section": "Data & Concept Drift Detection"
+    },
+    {
+      "id": "wasserstein-distance-earth-mover-s",
+      "title": "Wasserstein Distance (Earth Mover's)",
+      "section": "Data & Concept Drift Detection"
+    },
+    {
+      "id": "jensen-shannon-divergence",
+      "title": "Jensen-Shannon Divergence",
+      "section": "Data & Concept Drift Detection"
+    },
+    {
+      "id": "model-observability-platforms",
+      "title": "Model Observability Platforms",
+      "section": "Model Monitoring, Drift & Observability"
+    },
+    {
+      "id": "specialized-ml-observability",
+      "title": "Specialized ML Observability",
+      "section": "Model Observability Platforms"
+    },
+    {
+      "id": "evidently-ai",
+      "title": "Evidently AI",
+      "section": "Model Observability Platforms"
+    },
+    {
+      "id": "whylabs-whylogs",
+      "title": "WhyLabs (whylogs)",
+      "section": "Model Observability Platforms"
+    },
+    {
+      "id": "arize-ai",
+      "title": "Arize AI",
+      "section": "Model Observability Platforms"
+    },
+    {
+      "id": "fiddler-ai",
+      "title": "Fiddler AI",
+      "section": "Model Observability Platforms"
+    },
+    {
+      "id": "monitoring-capabilities",
+      "title": "Monitoring Capabilities",
+      "section": "Model Observability Platforms"
+    },
+    {
+      "id": "automated-drift-reports-dashboards",
+      "title": "Automated Drift Reports & Dashboards",
+      "section": "Model Observability Platforms"
+    },
+    {
+      "id": "data-quality-integrity-profiling",
+      "title": "Data Quality & Integrity Profiling",
+      "section": "Model Observability Platforms"
+    },
+    {
+      "id": "ground-truth-feedback-loops",
+      "title": "Ground Truth Feedback Loops",
+      "section": "Model Observability Platforms"
+    },
+    {
+      "id": "real-time-anomaly-alerts",
+      "title": "Real-Time Anomaly Alerts",
+      "section": "Model Observability Platforms"
+    },
+    {
+      "id": "system-telemetry-infrastructure-monitoring",
+      "title": "System Telemetry & Infrastructure Monitoring",
+      "section": "Model Monitoring, Drift & Observability"
+    },
+    {
+      "id": "system-observability",
+      "title": "System Observability",
+      "section": "System Telemetry & Infrastructure Monitoring"
+    },
+    {
+      "id": "prometheus-metrics-collection",
+      "title": "Prometheus Metrics Collection",
+      "section": "System Telemetry & Infrastructure Monitoring"
+    },
+    {
+      "id": "grafana-dashboards",
+      "title": "Grafana Dashboards",
+      "section": "System Telemetry & Infrastructure Monitoring"
+    },
+    {
+      "id": "opentelemetry-tracing-spans",
+      "title": "OpenTelemetry (Tracing & Spans)",
+      "section": "System Telemetry & Infrastructure Monitoring"
+    },
+    {
+      "id": "elk-stack-vector-fluentbit-for-logs",
+      "title": "ELK Stack / Vector / FluentBit for Logs",
+      "section": "System Telemetry & Infrastructure Monitoring"
+    },
+    {
+      "id": "infrastructure-kpis",
+      "title": "Infrastructure KPIs",
+      "section": "System Telemetry & Infrastructure Monitoring"
+    },
+    {
+      "id": "inference-latency-p50-p95-p99",
+      "title": "Inference Latency (p50, p95, p99)",
+      "section": "System Telemetry & Infrastructure Monitoring"
+    },
+    {
+      "id": "throughput-queries-per-second-qps",
+      "title": "Throughput (Queries Per Second / QPS)",
+      "section": "System Telemetry & Infrastructure Monitoring"
+    },
+    {
+      "id": "gpu-utilization-vram-consumption",
+      "title": "GPU Utilization & VRAM Consumption",
+      "section": "System Telemetry & Infrastructure Monitoring"
+    },
+    {
+      "id": "error-rates-4xx-5xx-http-responses",
+      "title": "Error Rates & 4xx / 5xx HTTP Responses",
+      "section": "System Telemetry & Infrastructure Monitoring"
+    },
+    {
+      "id": "model-lineage-governance-compliance",
+      "title": "Model Lineage, Governance & Compliance",
+      "section": "Model Governance, Security & Responsible AI"
+    },
+    {
+      "id": "governance-frameworks",
+      "title": "Governance Frameworks",
+      "section": "Model Lineage, Governance & Compliance"
+    },
+    {
+      "id": "model-cards-factsheets-system-documentation",
+      "title": "Model Cards & FactSheets (System Documentation)",
+      "section": "Model Lineage, Governance & Compliance"
+    },
+    {
+      "id": "end-to-end-lineage-tracking-data-to-deployment",
+      "title": "End-to-End Lineage Tracking (Data to Deployment)",
+      "section": "Model Lineage, Governance & Compliance"
+    },
+    {
+      "id": "audit-logging-reproducibility-proofs",
+      "title": "Audit Logging & Reproducibility Proofs",
+      "section": "Model Lineage, Governance & Compliance"
+    },
+    {
+      "id": "eu-ai-act-regulatory-compliance",
+      "title": "EU AI Act & Regulatory Compliance",
+      "section": "Model Lineage, Governance & Compliance"
+    },
+    {
+      "id": "lifecycle-governance",
+      "title": "Lifecycle Governance",
+      "section": "Model Lineage, Governance & Compliance"
+    },
+    {
+      "id": "model-catalog-metadata-search",
+      "title": "Model Catalog & Metadata Search",
+      "section": "Model Lineage, Governance & Compliance"
+    },
+    {
+      "id": "access-control-role-based-permissions-rbac",
+      "title": "Access Control & Role-Based Permissions (RBAC)",
+      "section": "Model Lineage, Governance & Compliance"
+    },
+    {
+      "id": "retirement-model-sunsetting-workflows",
+      "title": "Retirement & Model Sunsetting Workflows",
+      "section": "Model Lineage, Governance & Compliance"
+    },
+    {
+      "id": "machine-learning-security-privacy",
+      "title": "Machine Learning Security & Privacy",
+      "section": "Model Governance, Security & Responsible AI"
+    },
+    {
+      "id": "ml-threat-defense",
+      "title": "ML Threat Defense",
+      "section": "Machine Learning Security & Privacy"
+    },
+    {
+      "id": "adversarial-robustness-evasion-attacks",
+      "title": "Adversarial Robustness & Evasion Attacks",
+      "section": "Machine Learning Security & Privacy"
+    },
+    {
+      "id": "model-inversion-membership-inference-defense",
+      "title": "Model Inversion & Membership Inference Defense",
+      "section": "Machine Learning Security & Privacy"
+    },
+    {
+      "id": "data-poisoning-prevention",
+      "title": "Data Poisoning Prevention",
+      "section": "Machine Learning Security & Privacy"
+    },
+    {
+      "id": "prompt-injection-jailbreak-defense-llms",
+      "title": "Prompt Injection & Jailbreak Defense (LLMs)",
+      "section": "Machine Learning Security & Privacy"
+    },
+    {
+      "id": "privacy-security-tools",
+      "title": "Privacy & Security Tools",
+      "section": "Machine Learning Security & Privacy"
+    },
+    {
+      "id": "differential-privacy-opacus",
+      "title": "Differential Privacy (Opacus)",
+      "section": "Machine Learning Security & Privacy"
+    },
+    {
+      "id": "federated-learning",
+      "title": "Federated Learning",
+      "section": "Machine Learning Security & Privacy"
+    },
+    {
+      "id": "secrets-management-hashicorp-vault-aws-secrets",
+      "title": "Secrets Management (HashiCorp Vault, AWS Secrets)",
+      "section": "Machine Learning Security & Privacy"
+    },
+    {
+      "id": "vulnerability-scanning-for-model-weights-picklescan",
+      "title": "Vulnerability Scanning for Model Weights (PickleScan)",
+      "section": "Machine Learning Security & Privacy"
+    },
+    {
+      "id": "responsible-ai-fairness-explainability",
+      "title": "Responsible AI, Fairness & Explainability",
+      "section": "Model Governance, Security & Responsible AI"
+    },
+    {
+      "id": "explainable-ai-xai",
+      "title": "Explainable AI (XAI)",
+      "section": "Responsible AI, Fairness & Explainability"
+    },
+    {
+      "id": "shap-shapley-additive-explanations",
+      "title": "SHAP (SHapley Additive exPlanations)",
+      "section": "Responsible AI, Fairness & Explainability"
+    },
+    {
+      "id": "lime-local-interpretable-model-agnostic-explanations",
+      "title": "LIME (Local Interpretable Model-agnostic Explanations)",
+      "section": "Responsible AI, Fairness & Explainability"
+    },
+    {
+      "id": "integrated-gradients",
+      "title": "Integrated Gradients",
+      "section": "Responsible AI, Fairness & Explainability"
+    },
+    {
+      "id": "bias-fairness-audits",
+      "title": "Bias & Fairness Audits",
+      "section": "Responsible AI, Fairness & Explainability"
+    },
+    {
+      "id": "fairlearn-aif360",
+      "title": "Fairlearn & AIF360",
+      "section": "Responsible AI, Fairness & Explainability"
+    },
+    {
+      "id": "demographic-parity-equalized-odds",
+      "title": "Demographic Parity & Equalized Odds",
+      "section": "Responsible AI, Fairness & Explainability"
+    },
+    {
+      "id": "disparate-impact-ratio-analysis",
+      "title": "Disparate Impact Ratio Analysis",
+      "section": "Responsible AI, Fairness & Explainability"
+    },
+    {
+      "id": "toxicity-bias-mitigation-in-llms",
+      "title": "Toxicity & Bias Mitigation in LLMs",
+      "section": "Responsible AI, Fairness & Explainability"
+    }
+  ]
+}

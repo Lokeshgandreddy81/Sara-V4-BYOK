@@ -1,0 +1,1041 @@
+{
+  "roadmap": "postgresql",
+  "count": 207,
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": "Relational & Database Foundations"
+    },
+    {
+      "id": "what-are-relational-databases",
+      "title": "What are Relational Databases?",
+      "section": "Introduction"
+    },
+    {
+      "id": "rdbms-benefits-and-limitations",
+      "title": "RDBMS Benefits and Limitations",
+      "section": "Introduction"
+    },
+    {
+      "id": "postgresql-vs-other-rdbms",
+      "title": "PostgreSQL vs Other RDBMS",
+      "section": "Introduction"
+    },
+    {
+      "id": "postgresql-vs-nosql-databases",
+      "title": "PostgreSQL vs NoSQL Databases",
+      "section": "Introduction"
+    },
+    {
+      "id": "basic-rdbms-concepts",
+      "title": "Basic RDBMS Concepts",
+      "section": "Relational & Database Foundations"
+    },
+    {
+      "id": "object-model",
+      "title": "Object Model",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "databases",
+      "title": "Databases",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "schemas",
+      "title": "Schemas",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "tables",
+      "title": "Tables",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "columns",
+      "title": "Columns",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "rows",
+      "title": "Rows",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "object-model-data-types",
+      "title": "Data Types",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "queries",
+      "title": "Queries",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "relational-model",
+      "title": "Relational Model",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "domains",
+      "title": "Domains",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "attributes",
+      "title": "Attributes",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "tuples",
+      "title": "Tuples",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "relations",
+      "title": "Relations",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "constraints",
+      "title": "Constraints",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "null",
+      "title": "NULL",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "high-level-database-concepts",
+      "title": "High Level Database Concepts",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "acid",
+      "title": "ACID",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "mvcc",
+      "title": "MVCC",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "rdbms-transactions",
+      "title": "Transactions",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "rdbms-wal",
+      "title": "Write-ahead Log",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "query-processing",
+      "title": "Query Processing",
+      "section": "Basic RDBMS Concepts"
+    },
+    {
+      "id": "installation-and-setup",
+      "title": "Installation and Setup",
+      "section": "Installation, Management & SQL"
+    },
+    {
+      "id": "managing-postgres",
+      "title": "Managing Postgres",
+      "section": "Installation and Setup"
+    },
+    {
+      "id": "package-managers",
+      "title": "Package Managers",
+      "section": "Installation and Setup"
+    },
+    {
+      "id": "using-docker",
+      "title": "Using Docker",
+      "section": "Installation and Setup"
+    },
+    {
+      "id": "using-systemd",
+      "title": "Using systemd",
+      "section": "Installation and Setup"
+    },
+    {
+      "id": "using-pg-ctl",
+      "title": "Using pg_ctl",
+      "section": "Installation and Setup"
+    },
+    {
+      "id": "using-pg-ctlcluster",
+      "title": "Using pg_ctlcluster",
+      "section": "Installation and Setup"
+    },
+    {
+      "id": "deployment-in-cloud",
+      "title": "Deployment in Cloud",
+      "section": "Installation and Setup"
+    },
+    {
+      "id": "connect-using-psql",
+      "title": "Connect using psql",
+      "section": "Installation and Setup"
+    },
+    {
+      "id": "learn-sql",
+      "title": "Learn SQL",
+      "section": "Installation, Management & SQL"
+    },
+    {
+      "id": "ddl-queries",
+      "title": "DDL Queries",
+      "section": "Learn SQL"
+    },
+    {
+      "id": "for-schemas",
+      "title": "For Schemas",
+      "section": "Learn SQL"
+    },
+    {
+      "id": "fortables",
+      "title": "ForTables",
+      "section": "Learn SQL"
+    },
+    {
+      "id": "ddl-data-types",
+      "title": "Data Types",
+      "section": "Learn SQL"
+    },
+    {
+      "id": "dml-queries",
+      "title": "DML Queries",
+      "section": "Learn SQL"
+    },
+    {
+      "id": "querying-data",
+      "title": "Querying Data",
+      "section": "Learn SQL"
+    },
+    {
+      "id": "filtering-data",
+      "title": "Filtering Data",
+      "section": "Learn SQL"
+    },
+    {
+      "id": "modifying-data",
+      "title": "Modifying Data",
+      "section": "Learn SQL"
+    },
+    {
+      "id": "joining-tables",
+      "title": "Joining Tables",
+      "section": "Learn SQL"
+    },
+    {
+      "id": "import-export-copy",
+      "title": "Import / Export Using COPY",
+      "section": "Learn SQL"
+    },
+    {
+      "id": "advanced-topics",
+      "title": "Advanced Topics",
+      "section": "Learn SQL"
+    },
+    {
+      "id": "sql-transactions",
+      "title": "Transactions",
+      "section": "Learn SQL"
+    },
+    {
+      "id": "subqueries",
+      "title": "Subqueries",
+      "section": "Learn SQL"
+    },
+    {
+      "id": "grouping",
+      "title": "Grouping",
+      "section": "Learn SQL"
+    },
+    {
+      "id": "set-operations",
+      "title": "Set Operations",
+      "section": "Learn SQL"
+    },
+    {
+      "id": "cte",
+      "title": "CTE",
+      "section": "Learn SQL"
+    },
+    {
+      "id": "lateral-join",
+      "title": "Lateral Join",
+      "section": "Learn SQL"
+    },
+    {
+      "id": "configuring",
+      "title": "Configuring",
+      "section": "Configuration & Security"
+    },
+    {
+      "id": "following-postgres-conf-configuration",
+      "title": "Following postgres.conf configuration",
+      "section": "Configuring"
+    },
+    {
+      "id": "resource-usage",
+      "title": "Resource Usage",
+      "section": "Configuring"
+    },
+    {
+      "id": "conf-wal",
+      "title": "Write-ahead Log",
+      "section": "Configuring"
+    },
+    {
+      "id": "checkpoints-background-writer",
+      "title": "Checkpoints / Background Writer",
+      "section": "Configuring"
+    },
+    {
+      "id": "query-planner",
+      "title": "Query Planner",
+      "section": "Configuring"
+    },
+    {
+      "id": "vacuums",
+      "title": "Vacuums",
+      "section": "Configuring"
+    },
+    {
+      "id": "conf-replication",
+      "title": "Replication",
+      "section": "Configuring"
+    },
+    {
+      "id": "reporting-logging-statistics",
+      "title": "Reporting Logging & Statistics",
+      "section": "Configuring"
+    },
+    {
+      "id": "adding-extra-extensions",
+      "title": "Adding Extra Extensions",
+      "section": "Configuring"
+    },
+    {
+      "id": "privilege-management",
+      "title": "Privilege Management",
+      "section": "Configuring"
+    },
+    {
+      "id": "default-privileges",
+      "title": "Default Privileges",
+      "section": "Configuring"
+    },
+    {
+      "id": "grant-revoke",
+      "title": "Grant / Revoke",
+      "section": "Configuring"
+    },
+    {
+      "id": "object-privileges",
+      "title": "Object Privileges",
+      "section": "Configuring"
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "section": "Configuration & Security"
+    },
+    {
+      "id": "authentication-access-control",
+      "title": "Authentication & Access Control",
+      "section": "Security"
+    },
+    {
+      "id": "authentication-models",
+      "title": "Authentication Models",
+      "section": "Security"
+    },
+    {
+      "id": "roles",
+      "title": "Roles",
+      "section": "Security"
+    },
+    {
+      "id": "pg-hba-conf",
+      "title": "pg_hba.conf",
+      "section": "Security"
+    },
+    {
+      "id": "row-level-security",
+      "title": "Row-Level Security",
+      "section": "Security"
+    },
+    {
+      "id": "ssl-settings",
+      "title": "SSL Settings",
+      "section": "Security"
+    },
+    {
+      "id": "selinux",
+      "title": "SELinux",
+      "section": "Security"
+    },
+    {
+      "id": "security-advanced-topics",
+      "title": "Advanced Topics",
+      "section": "Security"
+    },
+    {
+      "id": "infrastructure-skills",
+      "title": "Infrastructure Skills",
+      "section": "Infrastructure, Backups & High Availability"
+    },
+    {
+      "id": "anonymization",
+      "title": "Anonymization",
+      "section": "Infrastructure Skills"
+    },
+    {
+      "id": "postgresql-anonymizer",
+      "title": "PostgreSQL Anonymizer",
+      "section": "Infrastructure Skills"
+    },
+    {
+      "id": "upgrade-procedures",
+      "title": "Upgrade Procedures",
+      "section": "Infrastructure Skills"
+    },
+    {
+      "id": "using-pg-upgrade",
+      "title": "Using pg_upgrade",
+      "section": "Infrastructure Skills"
+    },
+    {
+      "id": "upgrade-logical-replication",
+      "title": "Using Logical Replication",
+      "section": "Infrastructure Skills"
+    },
+    {
+      "id": "builtin-tools",
+      "title": "Builtin Tools",
+      "section": "Infrastructure Skills"
+    },
+    {
+      "id": "pg-dump",
+      "title": "pg_dump",
+      "section": "Infrastructure Skills"
+    },
+    {
+      "id": "pg-dumpall",
+      "title": "pg_dumpall",
+      "section": "Infrastructure Skills"
+    },
+    {
+      "id": "pg-restore",
+      "title": "pg_restore",
+      "section": "Infrastructure Skills"
+    },
+    {
+      "id": "pg-basebackup",
+      "title": "pg_basebackup",
+      "section": "Infrastructure Skills"
+    },
+    {
+      "id": "3rd-party",
+      "title": "3rd Party",
+      "section": "Infrastructure Skills"
+    },
+    {
+      "id": "pgbackrest",
+      "title": "pgbackrest",
+      "section": "Infrastructure Skills"
+    },
+    {
+      "id": "wal-g",
+      "title": "WAL-G",
+      "section": "Infrastructure Skills"
+    },
+    {
+      "id": "barman",
+      "title": "barman",
+      "section": "Infrastructure Skills"
+    },
+    {
+      "id": "pg-probackup",
+      "title": "pg_probackup",
+      "section": "Infrastructure Skills"
+    },
+    {
+      "id": "backup-validation-procedures",
+      "title": "Backup Validation Procedures",
+      "section": "Infrastructure Skills"
+    },
+    {
+      "id": "learn-to-automate",
+      "title": "Learn to Automate",
+      "section": "Infrastructure, Backups & High Availability"
+    },
+    {
+      "id": "shell-scripts",
+      "title": "Shell Scripts",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "any-programming-language",
+      "title": "Any Programming Language",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "configuration-management",
+      "title": "Configuration Management",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "ansible",
+      "title": "Ansible",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "salt",
+      "title": "Salt",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "puppet",
+      "title": "Puppet",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "chef",
+      "title": "Chef",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "devops-roadmap",
+      "title": "DevOps Roadmap",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "kubernetes-deployment",
+      "title": "Kubernetes Deployment",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "simple-stateful-setup",
+      "title": "Simple Stateful Setup",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "helm",
+      "title": "Helm",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "operators",
+      "title": "Operators",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "cluster-management",
+      "title": "Cluster Management",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "patroni",
+      "title": "Patroni",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "patroni-alternatives",
+      "title": "Patroni Alternatives",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "replication",
+      "title": "Replication",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "streaming-replication",
+      "title": "Streaming Replication",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "ha-logical-replication",
+      "title": "Logical Replication",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "connection-pooling",
+      "title": "Connection Pooling",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "pgbouncer",
+      "title": "PgBouncer",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "pgbouncer-alternatives",
+      "title": "PgBouncer Alternatives",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "load-balancing-discovery",
+      "title": "Load Balancing / Discovery",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "haproxy",
+      "title": "HAProxy",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "keepalived",
+      "title": "KeepAlived",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "consul",
+      "title": "Consul",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "etcd",
+      "title": "Etcd",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "monitoring",
+      "title": "Monitoring",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "prometheus",
+      "title": "Prometheus",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "zabbix",
+      "title": "Zabbix",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "temboard",
+      "title": "temBoard",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "check-pgactivity",
+      "title": "check_pgactivity",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "check-pgbackrest",
+      "title": "check_pgbackrest",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "resource-usage-provisioning-capacity-planning",
+      "title": "Resource Usage / Provisioning / Capacity Planning",
+      "section": "Learn to Automate"
+    },
+    {
+      "id": "application-skills",
+      "title": "Application Skills",
+      "section": "Application Architecture, Tuning & Internals"
+    },
+    {
+      "id": "migrations",
+      "title": "Migrations",
+      "section": "Application Skills"
+    },
+    {
+      "id": "practical-patterns-antipatterns",
+      "title": "Practical Patterns / Antipatterns",
+      "section": "Application Skills"
+    },
+    {
+      "id": "migration-related-tools",
+      "title": "Migration Related Tools",
+      "section": "Application Skills"
+    },
+    {
+      "id": "queues",
+      "title": "Queues",
+      "section": "Application Skills"
+    },
+    {
+      "id": "queue-patterns",
+      "title": "Patterns / Antipatterns",
+      "section": "Application Skills"
+    },
+    {
+      "id": "pgq",
+      "title": "PgQ",
+      "section": "Application Skills"
+    },
+    {
+      "id": "data-and-processing",
+      "title": "Data and Processing",
+      "section": "Application Skills"
+    },
+    {
+      "id": "bulk-loading-processing-data",
+      "title": "Bulk Loading / Processing Data",
+      "section": "Application Skills"
+    },
+    {
+      "id": "data-partitioning",
+      "title": "Data Partitioning",
+      "section": "Application Skills"
+    },
+    {
+      "id": "sharding-patterns",
+      "title": "Sharding Patterns",
+      "section": "Application Skills"
+    },
+    {
+      "id": "normalization-normal-forms",
+      "title": "Normalization / Normal Forms",
+      "section": "Application Skills"
+    },
+    {
+      "id": "low-level-internals",
+      "title": "Low Level Internals",
+      "section": "Application Architecture, Tuning & Internals"
+    },
+    {
+      "id": "core-engine-internals",
+      "title": "Core Engine Internals",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "processes-memory-architecture",
+      "title": "Processes & Memory Architecture",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "vacuum-processing",
+      "title": "Vacuum Processing",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "buffer-management",
+      "title": "Buffer Management",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "lock-management",
+      "title": "Lock Management",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "physical-storage-and-file-layout",
+      "title": "Physical Storage and File Layout",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "system-catalog",
+      "title": "System Catalog",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "advanced-sql",
+      "title": "Advanced SQL",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "pl-pgsql",
+      "title": "PL/pgSQL",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "procedures-and-functions",
+      "title": "Procedures and Functions",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "triggers",
+      "title": "Triggers",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "recursive-cte",
+      "title": "Recursive CTE",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "aggregate-and-window-functions",
+      "title": "Aggregate and Window functions",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "fine-grained-tuning",
+      "title": "Fine-grained Tuning",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "per-user-per-database-setting",
+      "title": "Per-User, Per-Database Setting",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "storage-parameters",
+      "title": "Storage Parameters",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "oltp",
+      "title": "OLTP",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "olap",
+      "title": "OLAP",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "htap",
+      "title": "HTAP",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "workload-dependant-tuning",
+      "title": "Workload-Dependant Tuning",
+      "section": "Low Level Internals"
+    },
+    {
+      "id": "troubleshooting-techniques",
+      "title": "Troubleshooting Techniques",
+      "section": "Troubleshooting, Query Optimization & Open Source"
+    },
+    {
+      "id": "posgres-system-views",
+      "title": "Posgres System Views",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "pg-stat-activity",
+      "title": "pg_stat_activity",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "pg-stat-statements",
+      "title": "pg_stat_statements",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "techniques",
+      "title": "Techniques",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "use",
+      "title": "USE",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "red",
+      "title": "RED",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "golden-signals",
+      "title": "Golden Signals",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "posgres-tools",
+      "title": "Posgres Tools",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "pgcenter",
+      "title": "pgcenter",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "query-analysis",
+      "title": "Query Analysis",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "explain",
+      "title": "EXPLAIN",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "pev2",
+      "title": "PEV2",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "depesz",
+      "title": "Depesz",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "tensor",
+      "title": "Tensor",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "explain-dalibo-com",
+      "title": "explain.dalibo.com",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "profiling-tools",
+      "title": "Profiling Tools",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "perf-tools",
+      "title": "perf-tools",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "gdb",
+      "title": "gdb",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "strace",
+      "title": "strace",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "core-dumps",
+      "title": "Core Dumps",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "ebpf",
+      "title": "ebpf",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "operating-system-tools",
+      "title": "Operating System Tools",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "top",
+      "title": "top",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "sysstat",
+      "title": "sysstat",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "iotop",
+      "title": "iotop",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "log-analysis",
+      "title": "Log Analysis",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "pgbadger",
+      "title": "pgBadger",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "pgcluu",
+      "title": "pgCluu",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "awk",
+      "title": "awk",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "grep",
+      "title": "grep",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "sed",
+      "title": "sed",
+      "section": "Troubleshooting Techniques"
+    },
+    {
+      "id": "sql-optimization-techniques",
+      "title": "SQL Optimization Techniques",
+      "section": "Troubleshooting, Query Optimization & Open Source"
+    },
+    {
+      "id": "sql-query-patterns-anti-patterns",
+      "title": "SQL Query Patterns / Anti-patterns",
+      "section": "SQL Optimization Techniques"
+    },
+    {
+      "id": "schema-design-patterns-anti-patterns",
+      "title": "Schema Design Patterns / Anti-patterns",
+      "section": "SQL Optimization Techniques"
+    },
+    {
+      "id": "indexes-and-their-usecases",
+      "title": "Indexes and their Usecases",
+      "section": "SQL Optimization Techniques"
+    },
+    {
+      "id": "b-tree",
+      "title": "B-Tree",
+      "section": "SQL Optimization Techniques"
+    },
+    {
+      "id": "brin",
+      "title": "BRIN",
+      "section": "SQL Optimization Techniques"
+    },
+    {
+      "id": "gist",
+      "title": "GiST",
+      "section": "SQL Optimization Techniques"
+    },
+    {
+      "id": "hash",
+      "title": "Hash",
+      "section": "SQL Optimization Techniques"
+    },
+    {
+      "id": "sp-gist",
+      "title": "SP-GiST",
+      "section": "SQL Optimization Techniques"
+    },
+    {
+      "id": "gin",
+      "title": "GIN",
+      "section": "SQL Optimization Techniques"
+    },
+    {
+      "id": "get-involved-in-development",
+      "title": "Get Involved in Development",
+      "section": "Troubleshooting, Query Optimization & Open Source"
+    },
+    {
+      "id": "mailing-lists",
+      "title": "Mailing Lists",
+      "section": "Get Involved in Development"
+    },
+    {
+      "id": "reviewing-patches",
+      "title": "Reviewing Patches",
+      "section": "Get Involved in Development"
+    },
+    {
+      "id": "writing-patches",
+      "title": "Writing Patches",
+      "section": "Get Involved in Development"
+    }
+  ]
+}

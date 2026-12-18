@@ -1,0 +1,1707 @@
+{
+  "programming-paradigms": {
+    "description": "Programming paradigms classify languages and coding styles by how they model state, control flow, and modularity. Choosing between object-oriented, functional, and procedural approaches shapes how teams isolate side effects, reuse logic, and reason about concurrency in production systems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Object-Oriented Programming (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Object-oriented_programming"
+      },
+      {
+        "kind": "article",
+        "title": "Functional Programming (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Functional_programming"
+      }
+    ]
+  },
+  "object-oriented-programming-oop": {
+    "description": "Object-oriented programming organizes software around objects that bundle internal state with the methods allowed to mutate or query that state. Well-modeled objects protect domain invariants behind behavioral interfaces, whereas over-engineered class hierarchies create rigid coupling.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Object-Oriented Programming (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Object-oriented_programming"
+      }
+    ]
+  },
+  "encapsulation-data-hiding": {
+    "description": "Encapsulation groups data with its governing operations, while data hiding restricts direct external access to internal fields via visibility modifiers like private or protected. Exposing intention-revealing methods instead of raw setters prevents callers from leaving an object in an invalid state.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Object-Oriented Programming (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Object-oriented_programming"
+      }
+    ]
+  },
+  "inheritance-vs-composition": {
+    "description": "Inheritance shares behavior through static parent-child hierarchies, which tightly couples subclasses to superclass internals and can break when base implementations change. Composition delegates work to injected collaborator objects at runtime, keeping modules smaller, easier to test, and safer to evolve.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Decorator Pattern & Composition vs Inheritance",
+        "url": "https://refactoring.guru/design-patterns/decorator"
+      }
+    ]
+  },
+  "polymorphism-subtyping-parametric": {
+    "description": "Subtype polymorphism lets callers invoke a shared interface while concrete implementations supply distinct runtime behavior through dynamic dispatch. Parametric polymorphism (generics) writes type-safe algorithms and containers once across arbitrary types without losing compile-time verification.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Object-Oriented Programming (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Object-oriented_programming"
+      }
+    ]
+  },
+  "abstraction-interface-contracts": {
+    "description": "Abstraction hides low-level implementation mechanics behind stable interface contracts that specify inputs, outputs, preconditions, and error semantics. Programming against narrow interfaces decouples high-level policies from concrete storage, transport, or framework details.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Software Architecture Guide - Martin Fowler",
+        "url": "https://martinfowler.com/architecture/"
+      }
+    ]
+  },
+  "functional-procedural-paradigms": {
+    "description": "Procedural code structures execution as step-by-step routines mutating shared or local state, while functional code composes expressions over immutable values. Most modern services blend both styles, using functional pipelines for data transformation and procedural code at I/O boundaries.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Functional Programming (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Functional_programming"
+      },
+      {
+        "kind": "article",
+        "title": "Procedural Programming (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Procedural_programming"
+      }
+    ]
+  },
+  "pure-functions-immutability": {
+    "description": "Pure functions always return the same output for identical inputs without mutating external state or performing hidden I/O. Pairing pure functions with immutable data structures eliminates aliasing bugs, simplifies unit testing, and makes concurrent reads inherently thread-safe.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Functional Programming (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Functional_programming"
+      }
+    ]
+  },
+  "first-class-higher-order-functions": {
+    "description": "Treating functions as first-class values allows passing callbacks, returning closures, and storing behavior in data structures. Higher-order functions such as map, filter, and reduce abstract traversal and control flow so domain logic stays concise and composable.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Functional Programming (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Functional_programming"
+      }
+    ]
+  },
+  "declarative-vs-imperative-flow": {
+    "description": "Imperative flow specifies exact step-by-step instructions and mutable loop counters to compute a result. Declarative flow describes the desired outcome—as in SQL queries, functional pipelines, or infrastructure manifests—leaving execution mechanics and optimizations to the runtime.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Procedural Programming (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Procedural_programming"
+      }
+    ]
+  },
+  "procedural-structured-programming": {
+    "description": "Procedural and structured programming replace arbitrary jumps with nested sequence, selection, and iteration blocks organized into scoped subroutines. Clear procedure boundaries and minimal global variables keep systems code like C kernels and CLI utilities predictable and fast.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Procedural Programming (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Procedural_programming"
+      }
+    ]
+  },
+  "core-design-principles": {
+    "description": "Core design principles provide heuristics for dividing responsibilities, managing dependencies, and keeping codebases adaptable as requirements shift. Applying them selectively prevents both tangled god classes and premature abstractions that add indirection without real benefit.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Software Architecture Guide - Martin Fowler",
+        "url": "https://martinfowler.com/architecture/"
+      }
+    ]
+  },
+  "solid-principles": {
+    "description": "SOLID brings together five object-oriented design guidelines—Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion—to limit the blast radius of changes. Together they encourage small cohesive modules wired through explicit abstractions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Refactoring.Guru Design Patterns & Principles",
+        "url": "https://refactoring.guru/"
+      }
+    ]
+  },
+  "single-responsibility-principle-srp": {
+    "description": "The Single Responsibility Principle states that a module or class should have only one actor or business reason to change. Separating billing rules from persistence formatting stops unrelated stakeholder requests from colliding in the same file and causing merge conflicts or regressions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anemic Domain Model & SRP Discussion (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Anemic_domain_model"
+      }
+    ]
+  },
+  "open-closed-principle-ocp": {
+    "description": "The Open/Closed Principle favors modules that are open for extension through new implementations yet closed to risky edits in tested core logic. Polymorphic hooks, strategy interfaces, and plugin registries let teams add behaviors without growing fragile switch statements.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Behavioral Design Patterns - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/behavioral-patterns"
+      }
+    ]
+  },
+  "liskov-substitution-principle-lsp": {
+    "description": "The Liskov Substitution Principle requires every subtype to honor the behavioral contract of its base type so callers can substitute it without unexpected exceptions or broken invariants. Subclasses must not strengthen preconditions, weaken postconditions, or silently no-op inherited operations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Template Method & LSP Caveats - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/template-method"
+      }
+    ]
+  },
+  "interface-segregation-principle-isp": {
+    "description": "The Interface Segregation Principle advises splitting fat, multi-purpose interfaces into focused role interfaces so clients only depend on methods they actually call. Lean interfaces prevent unnecessary recompilation and eliminate stubbed methods that throw unsupported-operation errors.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Refactoring.Guru Patterns Catalog",
+        "url": "https://refactoring.guru/design-patterns/catalog"
+      }
+    ]
+  },
+  "dependency-inversion-principle-dip": {
+    "description": "The Dependency Inversion Principle directs both high-level business policies and low-level infrastructure adapters to depend on shared abstractions owned by the domain. Passing dependencies through constructors or factories lets teams swap databases, queues, or test doubles effortlessly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dependency Injection (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Dependency_injection"
+      }
+    ]
+  },
+  "pragmatic-software-principles": {
+    "description": "Pragmatic engineering principles counterbalance over-architecture by emphasizing simplicity, clear boundaries, and evidence-driven abstraction. Heuristics such as DRY, KISS, YAGNI, and the Law of Demeter help teams ship maintainable code without building speculative frameworks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "KISS Principle (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/KISS_principle"
+      },
+      {
+        "kind": "article",
+        "title": "Don't Repeat Yourself (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Don%27t_repeat_yourself"
+      }
+    ]
+  },
+  "dry-don-t-repeat-yourself": {
+    "description": "DRY states that every piece of authoritative domain knowledge should have a single, unambiguous representation in a system. Over-applying DRY to coincidental code similarity creates brittle shared abstractions, so wait until two usages truly share a single reason to change.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Don't Repeat Yourself (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Don%27t_repeat_yourself"
+      }
+    ]
+  },
+  "kiss-keep-it-simple-stupid": {
+    "description": "KISS favors straightforward control flow, plain data structures, and minimal indirection over clever meta-programming or speculative layers. Simpler designs reduce onboarding time, shrink the surface area for subtle defects, and remain easier to debug during production incidents.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "KISS Principle (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/KISS_principle"
+      }
+    ]
+  },
+  "yagni-you-aren-t-gonna-need-it": {
+    "description": "YAGNI urges developers to defer building generalized hooks, extra configuration flags, or hypothetical extension points until a concrete requirement arrives. Speculative features carry immediate maintenance and testing costs and often fail to match the real requirement when it finally appears.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "You Aren't Gonna Need It (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it"
+      }
+    ]
+  },
+  "law-of-demeter-principle-of-least-knowledge": {
+    "description": "The Law of Demeter restricts an object to invoking methods only on itself, its parameters, objects it creates, or its direct fields rather than chaining across nested collaborators. Avoiding train-wreck calls like order.getCustomer().getAddress().getZip() hides internal structure and curbs ripple edits.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Refactoring Techniques - Refactoring.Guru",
+        "url": "https://refactoring.guru/refactoring/techniques"
+      }
+    ]
+  },
+  "separation-of-concerns-soc": {
+    "description": "Separation of concerns divides a system into distinct modules where each handles one orthogonal responsibility such as routing, validation, domain rules, or persistence. Clear boundaries let engineers modify or test one concern without accidentally breaking unrelated parts of the application.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Linking Modular Architecture to Development Teams",
+        "url": "https://martinfowler.com/articles/linking-modular-arch.html"
+      }
+    ]
+  },
+  "factory-patterns": {
+    "description": "Factory patterns encapsulate object instantiation behind dedicated creation methods or classes so callers work with abstract interfaces rather than concrete constructors. Centralizing construction isolates configuration logic, simplifies dependency swapping, and supports runtime type selection.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Factory Method - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/factory-method"
+      },
+      {
+        "kind": "article",
+        "title": "Abstract Factory - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/abstract-factory"
+      }
+    ]
+  },
+  "factory-method-mechanics": {
+    "description": "Factory method mechanics separate core workflow code in a base creator from the instantiation step delegated to an overridable creation method. Callers invoke the shared workflow while subclasses or provider functions decide which concrete product satisfies the product interface.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Factory Method - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/factory-method"
+      }
+    ]
+  },
+  "simple-factory-idiom": {
+    "description": "A simple factory is a standalone helper function or static method that inspects an input parameter and returns one of several concrete implementations behind a common interface. It removes scattered constructor conditionals without introducing full creator class hierarchies when variants are few.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Factory Method - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/factory-method"
+      }
+    ]
+  },
+  "factory-method-pattern": {
+    "description": "The Factory Method pattern declares an abstract creation method in a base creator class and lets subclasses override it to instantiate specific product classes. This structure lets frameworks invoke domain workflows on products whose concrete types are supplied later by application code.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Factory Method - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/factory-method"
+      }
+    ]
+  },
+  "polymorphic-instantiation": {
+    "description": "Polymorphic instantiation lets runtime code create the appropriate concrete object through a common creator interface without hardcoding class names at the call site. It enables extensible plugin architectures where new product types register themselves without altering consumer logic.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Factory Method - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/factory-method"
+      }
+    ]
+  },
+  "parameter-driven-creators": {
+    "description": "Parameter-driven creators accept a configuration key, enum, or descriptor argument inside a factory method to choose among multiple concrete product types. Using a lookup map of constructor callbacks avoids sprawling switch blocks and keeps registration open to new variants.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Factory Method - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/factory-method"
+      }
+    ]
+  },
+  "abstract-factory-mechanics": {
+    "description": "Abstract factory mechanics define a factory interface with multiple creation methods—one per product role—so each concrete factory produces a mutually compatible suite of objects. Client code receives the factory once at startup and stays completely decoupled from concrete variants.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Abstract Factory - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/abstract-factory"
+      }
+    ]
+  },
+  "abstract-factory-pattern": {
+    "description": "The Abstract Factory pattern groups creation methods for families of related products behind a single factory interface. Swapping one concrete factory for another switches an entire subsystem—such as cloud storage, queue, and secret clients—atomically without mixing incompatible types.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Abstract Factory - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/abstract-factory"
+      }
+    ]
+  },
+  "families-of-related-objects": {
+    "description": "Families of related objects are sets of collaborating types—such as widgets, database dialects, or protocol codecs—that must match a single theme, platform, or vendor to work properly. Modeling each family with a dedicated factory guarantees callers cannot accidentally pair mismatched variants.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Abstract Factory - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/abstract-factory"
+      }
+    ]
+  },
+  "cross-platform-ui-toolkits-example": {
+    "description": "Cross-platform UI toolkits illustrate Abstract Factory by exposing a single widget factory interface implemented separately for macOS, Windows, and Web renderers. Application screens request buttons, dialogs, and checkboxes through the interface and automatically render native controls per OS.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Abstract Factory - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/abstract-factory"
+      }
+    ]
+  },
+  "decoupling-concrete-implementations": {
+    "description": "Decoupling concrete implementations confines new-operator calls and vendor SDK imports to composition roots and factory modules. Because business services only reference interfaces, teams can swap implementations, mock dependencies in tests, and upgrade third-party libraries cleanly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Abstract Factory - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/abstract-factory"
+      },
+      {
+        "kind": "article",
+        "title": "Dependency Injection (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Dependency_injection"
+      }
+    ]
+  },
+  "instance-construction-cloning": {
+    "description": "Instance construction and cloning patterns address complex object lifecycle challenges: enforcing single shared instances, assembling multi-step configurations safely, and duplicating configured prototypes. Picking the right pattern avoids telescoping constructors and hidden global state.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Builder Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/builder"
+      },
+      {
+        "kind": "article",
+        "title": "Prototype Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/prototype"
+      }
+    ]
+  },
+  "singleton-global-state": {
+    "description": "Singletons ensure only one instance of a class exists per process, often for configuration registries or connection pools. Because static global accessors hide dependencies and leak mutable state across tests, prefer explicit dependency injection over hand-rolled global singletons.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dependency Injection (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Dependency_injection"
+      }
+    ]
+  },
+  "singleton-pattern": {
+    "description": "The Singleton pattern hides a class's constructor and exposes a static accessor that lazily initializes and returns the same instance on every call. While useful for truly process-wide hardware or logging handles, overuse couples modules to global state and hinders parallel unit tests.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Design Patterns Catalog - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/catalog"
+      }
+    ]
+  },
+  "thread-safety-double-checked-locking": {
+    "description": "Lazy singleton initialization under concurrency risks creating two instances unless synchronized properly. Double-checked locking avoids locking on every read by checking null before and after acquiring a mutex, requiring volatile or memory-barrier semantics to prevent partially constructed reads.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Object Pool Pattern (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Object_pool_pattern"
+      }
+    ]
+  },
+  "bill-pugh-singleton-enum-singleton": {
+    "description": "In Java, the Bill Pugh idiom relies on JVM class-loading guarantees inside a private static holder class to achieve lock-free lazy initialization. Enum singletons go further by preventing reflection and serialization from creating duplicate instances with a single-element enum type.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Design Patterns Catalog - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/catalog"
+      }
+    ]
+  },
+  "inversion-of-control-ioc-singletons": {
+    "description": "Inversion of Control containers manage singleton lifetimes centrally by instantiating one shared object graph node and injecting it wherever declared. Consumers depend only on an interface, gaining single-instance efficiency without static global lookups or test-isolation headaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dependency Injection (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Dependency_injection"
+      }
+    ]
+  },
+  "builder-prototype": {
+    "description": "Builder constructs complex objects incrementally when constructors would otherwise require dozens of optional parameters, while Prototype duplicates pre-configured objects via cloning. Both keep client code clean when object setup is multi-step or expensive to repeat from scratch.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Builder Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/builder"
+      },
+      {
+        "kind": "article",
+        "title": "Prototype Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/prototype"
+      }
+    ]
+  },
+  "builder-pattern": {
+    "description": "The Builder pattern extracts step-by-step construction logic into a dedicated builder object that validates fields and produces an immutable result on build(). It eliminates telescoping constructors and lets the same construction sequence yield different product representations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Builder Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/builder"
+      }
+    ]
+  },
+  "fluent-interface-method-chaining": {
+    "description": "A fluent interface returns the builder or receiver (this/self) from each setter method so callers can chain readable configuration steps like query.where(...).limit(20).build(). Clear naming and terminal build validation keep chained APIs self-documenting and harder to misuse.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Builder Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/builder"
+      }
+    ]
+  },
+  "director-vs-step-builder": {
+    "description": "A Director class encapsulates reusable construction recipes by invoking builder steps in a fixed sequence for standard presets. A Step Builder uses distinct intermediate interfaces for each required field so the compiler itself enforces that mandatory steps are called in order before build().",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Builder Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/builder"
+      }
+    ]
+  },
+  "prototype-pattern-shallow-vs-deep-copy": {
+    "description": "The Prototype pattern creates new instances by cloning an existing template object through a clone() method rather than invoking concrete constructors. Choosing between shallow copies (sharing nested references) and deep copies (recursively cloning sub-objects) prevents unintended shared-state mutations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Prototype Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/prototype"
+      }
+    ]
+  },
+  "adapters-proxies": {
+    "description": "Adapters and proxies both wrap another object to mediate access, but serve distinct intents: an adapter translates an incompatible interface into the one a client expects, while a proxy preserves the same interface to enforce lazy loading, authorization, caching, or remote communication.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Structural Design Patterns - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/structural-patterns"
+      },
+      {
+        "kind": "article",
+        "title": "Proxy Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/proxy"
+      }
+    ]
+  },
+  "adapter-mechanics": {
+    "description": "Adapter mechanics place a translation wrapper between client code and an existing service whose method signatures, data units, or error types do not match. The wrapper converts incoming parameters, delegates to the adaptee, and maps return values back to the domain interface.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Structural Design Patterns - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/structural-patterns"
+      }
+    ]
+  },
+  "adapter-pattern-class-vs-object-adapter": {
+    "description": "An object adapter uses composition to hold a reference to the wrapped adaptee, working in any OOP language and supporting all subclasses of the adaptee. A class adapter uses multiple inheritance to inherit both target and adaptee interfaces, which limits flexibility and language support.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Structural Design Patterns - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/structural-patterns"
+      }
+    ]
+  },
+  "legacy-api-wrappers-third-party-integration": {
+    "description": "Wrapping third-party SDKs and legacy APIs inside dedicated adapters isolates external schema changes, retry policies, and vendor error codes from core business logic. When a vendor deprecates an endpoint or you switch providers, only the adapter changes while domain code stays untouched.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anti-Corruption Layer Pattern - Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer"
+      }
+    ]
+  },
+  "two-way-adapters": {
+    "description": "A two-way adapter implements both the legacy interface and the new target interface simultaneously, delegating calls in either direction. This bidirectional bridge lets old and new subsystems interoperate smoothly during incremental migrations without forcing a big-bang rewrite.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Structural Design Patterns - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/structural-patterns"
+      }
+    ]
+  },
+  "proxy-patterns": {
+    "description": "Proxy patterns interpose a surrogate object that implements the exact same interface as a real service so clients interact with it transparently. Proxies add cross-cutting control—such as deferred initialization, access checks, result caching, or RPC serialization—without modifying the target class.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Proxy Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/proxy"
+      }
+    ]
+  },
+  "proxy-pattern": {
+    "description": "The Proxy pattern provides a stand-in object sharing the real subject's interface to intercept requests before or after forwarding them. Because the proxy typically manages the subject's lifecycle, clients remain unaware whether the underlying resource is local, remote, cached, or not yet allocated.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Proxy Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/proxy"
+      }
+    ]
+  },
+  "virtual-proxy-lazy-loading": {
+    "description": "A virtual proxy defers allocating expensive resources—like high-resolution images, large database relations, or ML model weights—until a client actually invokes a method requiring them. This cuts startup latency and memory consumption when many referenced objects are never read.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Proxy Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/proxy"
+      }
+    ]
+  },
+  "protection-auth-proxy": {
+    "description": "A protection proxy checks caller identity, roles, or capability tokens before forwarding a method call to the underlying service object. Keeping authorization enforcement in a proxy separates security policy from core domain operations and prevents accidental bypasses.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Proxy Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/proxy"
+      }
+    ]
+  },
+  "remote-proxy-caching-proxy": {
+    "description": "A remote proxy hides network serialization, retries, and transport errors behind a local method interface, as seen in gRPC stubs. A caching proxy memoizes expensive or repeated read responses by request key and serves cached hits directly before falling through to the origin service.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Proxy Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/proxy"
+      },
+      {
+        "kind": "article",
+        "title": "Reverse Proxy (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Reverse_proxy"
+      }
+    ]
+  },
+  "composition-interfaces": {
+    "description": "Structural composition patterns assemble objects and interfaces into flexible hierarchies without locking behavior into rigid inheritance trees. Decorator, Facade, Composite, Bridge, and Flyweight each solve a distinct structural trade-off around layering, simplification, trees, decoupling, or memory.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Structural Design Patterns - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/structural-patterns"
+      }
+    ]
+  },
+  "decorator-wrapping": {
+    "description": "Decorator wrapping layers optional behaviors around an object by nesting wrappers that conform to the same interface as the wrapped component. Callers can stack compression, encryption, logging, or retry behavior in any order at runtime without modifying the base implementation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Decorator Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/decorator"
+      }
+    ]
+  },
+  "decorator-pattern-dynamic-behavior": {
+    "description": "The Decorator pattern attaches responsibilities to individual object instances dynamically by delegating through a chain of wrapper objects implementing the same interface. Unlike static inheritance, decorators compose arbitrary feature combinations without touching existing classes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Decorator Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/decorator"
+      }
+    ]
+  },
+  "composable-middleware-streams": {
+    "description": "HTTP middleware stacks and I/O streams—such as Java's BufferedInputStream wrapping GZIPInputStream or Go's http.Handler wrappers—apply the Decorator pattern in practice. Each stage transforms requests, responses, or byte streams while keeping a uniform composable signature.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Decorator Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/decorator"
+      }
+    ]
+  },
+  "decorator-vs-subclassing-explosion": {
+    "description": "Combining N orthogonal features via inheritance requires up to 2^N subclasses (for example, EncryptedCompressedBufferedWriter). Replacing subclass permutations with N small decorators reduces class count linearly and lets callers assemble combinations dynamically at runtime.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Decorator Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/decorator"
+      }
+    ]
+  },
+  "system-abstraction-composition": {
+    "description": "System abstraction and composition patterns manage complexity across larger object graphs through Facade, Composite, Bridge, and Flyweight. They let teams expose clean subsystem entry points, process recursive trees uniformly, split orthogonal hierarchies, and share immutable state.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Facade Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/facade"
+      },
+      {
+        "kind": "article",
+        "title": "Bridge Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/bridge"
+      }
+    ]
+  },
+  "facade-pattern-simplified-subsystems": {
+    "description": "The Facade pattern exposes a concise, task-oriented API in front of a complex subsystem of classes, orchestrating initialization order and internal collaborations. Clients depend only on the facade, shielding them from internal subsystem refactors while still allowing direct access if needed.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Facade Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/facade"
+      }
+    ]
+  },
+  "composite-pattern-tree-hierarchies": {
+    "description": "The Composite pattern models part-whole tree structures—such as file systems, UI widget trees, or org charts—by having both leaf nodes and container nodes implement one shared interface. Callers run recursive operations like render() or calculateSize() uniformly without branching on node type.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Structural Design Patterns - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/structural-patterns"
+      }
+    ]
+  },
+  "bridge-pattern-decouple-abstraction-implementation": {
+    "description": "The Bridge pattern separates an abstraction hierarchy from its platform or driver implementation hierarchy by replacing inheritance with an object reference between them. Both dimensions—such as UI controls and OS rendering engines—can then evolve independently without a Cartesian explosion of classes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Bridge Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/bridge"
+      }
+    ]
+  },
+  "flyweight-pattern-memory-optimization": {
+    "description": "The Flyweight pattern lowers RAM footprint when rendering or simulating millions of similar objects by factoring unchanging intrinsic state into shared immutable flyweight instances. Unique extrinsic state such as coordinates or timestamps is passed in by callers at invocation time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Flyweight Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/flyweight"
+      }
+    ]
+  },
+  "strategy-observer": {
+    "description": "Strategy and Observer are two foundational behavioral patterns for decoupling collaborators: Strategy swaps interchangeable algorithms via composition, while Observer broadcasts state changes from a publisher to dynamically registered subscribers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Strategy Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/strategy"
+      },
+      {
+        "kind": "article",
+        "title": "Observer Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/observer"
+      }
+    ]
+  },
+  "strategy-mechanics": {
+    "description": "Strategy mechanics define a narrow algorithm interface and store a reference to a concrete strategy inside a context object. Rather than branching on mode flags, the context delegates execution to the injected strategy, making new variants a drop-in addition.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Strategy Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/strategy"
+      }
+    ]
+  },
+  "strategy-pattern": {
+    "description": "The Strategy pattern encapsulates a family of interchangeable algorithms in separate classes sharing a common interface so a context object can switch behavior without modifying its own code. It replaces sprawling conditional trees and cleanly honors the Open/Closed Principle.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Strategy Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/strategy"
+      }
+    ]
+  },
+  "interchangeable-algorithms-at-runtime": {
+    "description": "Swapping strategy objects at runtime lets an application adapt pricing rules, sorting orders, or retry backoff policies dynamically based on feature flags, user tier, or live traffic conditions. Each algorithm can be benchmarked and unit-tested in isolation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Strategy Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/strategy"
+      }
+    ]
+  },
+  "dependency-injection-of-strategies": {
+    "description": "Injecting strategies through constructors or DI container bindings keeps context classes unaware of concrete algorithm constructors and configuration secrets. Tests can supply deterministic stub strategies while production wires real policies based on environment settings.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dependency Injection (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Dependency_injection"
+      },
+      {
+        "kind": "article",
+        "title": "Strategy Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/strategy"
+      }
+    ]
+  },
+  "payment-compression-routing-handlers": {
+    "description": "Payment gateways (Stripe, PayPal, SEPA), archive codecs (gzip, zstd, brotli), and load-balancing routers (round-robin, least-connections) are classic Strategy implementations. Selecting the handler from a registry by key keeps checkout, I/O, or routing pipelines clean and extensible.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Strategy Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/strategy"
+      }
+    ]
+  },
+  "observer-pub-sub": {
+    "description": "Observer and Publish-Subscribe decouple event producers from consumers so state changes trigger downstream updates without hardcoded references. Observer links subjects directly to listener lists in-process, whereas Pub-Sub adds an intermediary event bus or broker for topic-based decoupling.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Observer Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/observer"
+      }
+    ]
+  },
+  "observer-pattern": {
+    "description": "The Observer pattern defines a one-to-many subscription mechanism where a subject notifies all registered observers whenever its internal state changes. Proper unsubscription or weak references are critical to prevent memory leaks from short-lived listeners attached to long-lived subjects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Observer Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/observer"
+      }
+    ]
+  },
+  "subject-observer-registration": {
+    "description": "Subject-observer registration provides subscribe and unsubscribe methods that manage listener collections safely, often copying or snapshotting the list during dispatch so listeners can unsubscribe mid-notification without throwing concurrent-modification errors.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Observer Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/observer"
+      }
+    ]
+  },
+  "push-vs-pull-notification-models": {
+    "description": "In push notifications, the subject passes detailed event payloads directly to each observer's update() method, reducing round-trips at the cost of coupling observers to a fixed payload schema. In pull notifications, the subject sends a minimal signal and observers query only the state fields they need.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Observer Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/observer"
+      }
+    ]
+  },
+  "pub-sub-event-buses-event-emitters": {
+    "description": "Pub-Sub event buses and Node.js-style EventEmitters route named events through a central channel so publishers and subscribers never hold direct references to each other. Asynchronous queues and error isolation prevent a slow or throwing subscriber from blocking unrelated handlers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Observer Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/observer"
+      }
+    ]
+  },
+  "command-state-template-method": {
+    "description": "Command, State, and Template Method organize behavioral control flow in distinct ways: Command turns actions into queueable objects, State replaces branch-heavy lifecycle conditionals with state objects, and Template Method fixes an algorithm skeleton while delegating steps to subclasses.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Behavioral Design Patterns - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/behavioral-patterns"
+      }
+    ]
+  },
+  "command-action-queue": {
+    "description": "Modeling operations as self-contained command objects enables action queues, batch scheduling, audit logging, and reversible edits. Senders dispatch commands through a uniform execute() contract without knowing which receiver performs the work or when it runs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Command Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/command"
+      }
+    ]
+  },
+  "command-pattern": {
+    "description": "The Command pattern reifies a request—including receiver reference, method invocation, and parameters—into a standalone object with an execute() method. Decoupling invokers like UI buttons or job schedulers from receivers enables macro composition, retries, and undo history.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Command Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/command"
+      }
+    ]
+  },
+  "encapsulated-requests-actions": {
+    "description": "Encapsulating requests as immutable action objects lets you validate, serialize, log, or transmit operations across threads and network boundaries before execution. Because every parameter is captured upfront, the action can be replayed deterministically for debugging or recovery.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Command Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/command"
+      }
+    ]
+  },
+  "undo-redo-operation-stacks": {
+    "description": "Undo/redo stacks push each executed command onto a history stack along with either inverse operations or pre-execution state snapshots. Invoking undo pops a command, reverses its mutation, and moves it to a redo stack that clears whenever a new user action branches history.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Command Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/command"
+      },
+      {
+        "kind": "article",
+        "title": "Memento Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/memento"
+      }
+    ]
+  },
+  "task-queues-transactional-commands": {
+    "description": "Background worker queues serialize command payloads into durable brokers so tasks survive restarts and execute asynchronously with bounded concurrency. Transactional commands pair execution with idempotency keys and compensating actions to recover cleanly from partial failures.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Command Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/command"
+      },
+      {
+        "kind": "docs",
+        "title": "Queue-Based Load Leveling Pattern - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling"
+      }
+    ]
+  },
+  "state-template-behaviors": {
+    "description": "State and Template Method both eliminate duplicated branching logic, though through different mechanisms. State delegates lifecycle-dependent behavior to swappable state objects at runtime, while Template Method defines a fixed multi-step algorithm in an abstract superclass.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "State Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/state"
+      },
+      {
+        "kind": "article",
+        "title": "Template Method - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/template-method"
+      }
+    ]
+  },
+  "state-pattern-finite-state-machines": {
+    "description": "The State pattern represents each mode of a finite state machine—such as Draft, Submitted, Approved, and Rejected—as a separate class implementing a common state interface. The context delegates events to its active state object, which executes mode-specific rules and transitions to the next state.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "State Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/state"
+      }
+    ]
+  },
+  "state-transitions-without-conditionals": {
+    "description": "Replacing nested switch-on-status blocks with state classes localizes every valid transition and guard condition inside the state that owns it. Adding a new lifecycle state becomes creating one focused class rather than hunting through dozens of scattered if-else branches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "State Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/state"
+      }
+    ]
+  },
+  "template-method-pattern-hook-methods": {
+    "description": "The Template Method pattern puts an invariant algorithm skeleton in a final base method and lets subclasses customize specific abstract steps or optional hook methods. Hooks provide empty default implementations before or after key phases so subclasses extend behavior without duplicating the outer workflow.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Template Method - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/template-method"
+      }
+    ]
+  },
+  "inversion-of-control-hollywood-principle": {
+    "description": "The Hollywood Principle—'don't call us, we'll call you'—describes how frameworks and template methods own the high-level control loop and invoke application hooks at defined extension points. Inverting control keeps lifecycle orchestration consistent while isolating custom domain steps.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Template Method - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/template-method"
+      }
+    ]
+  },
+  "coordination-responsibility": {
+    "description": "Coordination and responsibility patterns manage how requests traverse pipelines, how peer components collaborate without mesh coupling, and how algorithms traverse or snapshot complex object graphs without breaking encapsulation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Behavioral Design Patterns - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/behavioral-patterns"
+      }
+    ]
+  },
+  "pipelines-mediation": {
+    "description": "Pipelines pass requests sequentially through ordered handlers via Chain of Responsibility, while Mediation funnels many-to-many peer interactions through a central coordinator. Both patterns prevent objects from accumulating sprawling direct references to collaborators.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Chain of Responsibility - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/chain-of-responsibility"
+      },
+      {
+        "kind": "article",
+        "title": "Mediator Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/mediator"
+      }
+    ]
+  },
+  "chain-of-responsibility-pattern": {
+    "description": "Chain of Responsibility links handler objects sequentially so each handler inspects a request and either handles it, enriches it, or forwards it to the next link. This decouples request senders from knowing which specific handler will ultimately satisfy or reject the call.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Chain of Responsibility - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/chain-of-responsibility"
+      }
+    ]
+  },
+  "request-processing-pipeline-middleware": {
+    "description": "Web frameworks implement Chain of Responsibility as ordered middleware pipelines handling authentication, rate limiting, CORS, logging, and error recovery around route handlers. Reordering or toggling a single middleware alters cross-cutting request behavior without editing endpoints.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Chain of Responsibility - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/chain-of-responsibility"
+      }
+    ]
+  },
+  "short-circuiting-vs-propagating": {
+    "description": "Handlers in a chain either short-circuit execution—returning an early 401 response or cached hit immediately—or propagate control to next() while optionally post-processing the returned response. Explicit propagation rules prevent dropped requests and hard-to-trace fallthrough bugs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Chain of Responsibility - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/chain-of-responsibility"
+      }
+    ]
+  },
+  "mediator-pattern-decentralized-decoupling": {
+    "description": "The Mediator pattern eliminates tangled N-to-N dependencies among peer components—such as interdependent form controls or chat participants—by routing their interactions through one coordinator object. Watch that the mediator stays focused on orchestration rather than becoming a bloated god object.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Mediator Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/mediator"
+      }
+    ]
+  },
+  "traversal-domain-patterns": {
+    "description": "Iterator, Visitor, Memento, and Interpreter address specialized structural and domain needs: uniform collection traversal, adding operations across stable AST hierarchies, capturing opaque state snapshots, and evaluating compact domain grammars.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Behavioral Design Patterns - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/behavioral-patterns"
+      }
+    ]
+  },
+  "iterator-pattern-traversals-generators": {
+    "description": "The Iterator pattern extracts traversal state and algorithm logic—such as depth-first, breadth-first, or paginated iteration—into a dedicated cursor object without exposing the collection's internal storage. Language generators (yield) implement lazy iterators with minimal boilerplate.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Iterator Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/iterator"
+      }
+    ]
+  },
+  "visitor-pattern-double-dispatch": {
+    "description": "The Visitor pattern separates new operations from a stable hierarchy of element classes—such as compiler AST nodes—using double dispatch via accept(visitor) and visitNode(this). Adding a new pass is easy, though adding new element types requires updating every visitor implementation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Visitor Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/visitor"
+      }
+    ]
+  },
+  "memento-pattern-state-snapshots": {
+    "description": "The Memento pattern lets an originator capture and restore opaque snapshots of its private internal state while a caretaker stores the snapshot history without inspecting its fields. It supports checkpoints and rollbacks without breaking encapsulation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Memento Pattern - Refactoring.Guru",
+        "url": "https://refactoring.guru/design-patterns/memento"
+      }
+    ]
+  },
+  "interpreter-pattern-domain-specific-grammar": {
+    "description": "The Interpreter pattern models each grammar rule of a small domain language—like filter expressions, search queries, or rule engines—as an AST expression class with an interpret(context) method. It fits compact, stable grammars, whereas complex languages warrant dedicated parser generators.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Software Design Patterns Category (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Category:Software_design_patterns"
+      }
+    ]
+  },
+  "monolithic-layered-architecture": {
+    "description": "Monolithic and layered architectures organize an application into one deployable unit structured into horizontal tiers or bounded internal modules. They minimize distributed-systems overhead, simplify ACID transactions, and remain the fastest starting point for most products.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Monolithic Architecture - Microservices.io",
+        "url": "https://microservices.io/patterns/monolithic.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Architecture Styles - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/"
+      }
+    ]
+  },
+  "monolith-architectures": {
+    "description": "Monolith architectures package all application capabilities into a single build and deployment artifact running in one process space. Teams can scale monoliths horizontally behind load balancers and keep refactoring cheap until organizational or scaling boundaries justify extraction.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Monolithic Architecture - Microservices.io",
+        "url": "https://microservices.io/patterns/monolithic.html"
+      }
+    ]
+  },
+  "monolithic-architecture-single-deployable": {
+    "description": "A single-deployable monolith compiles and ships all features together, offering simple local debugging, unified tracing, and atomic schema-plus-code releases. Its main risks emerge when unchecked cross-module coupling turns the codebase into a slow-to-build big ball of mud.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Monolithic Architecture - Microservices.io",
+        "url": "https://microservices.io/patterns/monolithic.html"
+      }
+    ]
+  },
+  "modular-monolith-bounded-modules": {
+    "description": "A modular monolith enforces strict domain module boundaries, private internal packages, and explicit public APIs inside one deployable unit. It captures most of the maintainability benefits of microservices—clear ownership and isolated schemas—without network latency or distributed transactions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Linking Modular Architecture to Development Teams",
+        "url": "https://martinfowler.com/articles/linking-modular-arch.html"
+      }
+    ]
+  },
+  "shared-database-in-process-communication": {
+    "description": "In-process function calls and a shared relational database give monoliths microsecond call latency, compile-time contract checks, and strong ACID joins. To keep future extraction feasible, modules should still avoid direct cross-module table writes and communicate through service facades.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Monolithic Architecture - Microservices.io",
+        "url": "https://microservices.io/patterns/monolithic.html"
+      }
+    ]
+  },
+  "monolith-first-strategy": {
+    "description": "The Monolith First strategy recommends building an initial system as a well-structured monolith while domain boundaries are still uncertain. Once real traffic patterns and team seams stabilize, high-churn or independently scaling subsystems can be carved out into services with far fewer boundary mistakes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MonolithFirst - Martin Fowler",
+        "url": "https://martinfowler.com/bliki/MonolithFirst.html"
+      }
+    ]
+  },
+  "layered-tiered-structures": {
+    "description": "Layered architectures partition code horizontally by technical role—typically presentation, application/domain logic, and data persistence—with dependencies flowing strictly downward. Clear layering keeps request parsing out of SQL queries, though overly rigid pass-through layers can add boilerplate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Architecture Styles - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/"
+      }
+    ]
+  },
+  "layered-n-tier-architecture": {
+    "description": "Layered N-tier architecture separates logical layers and optionally deploys them across physical tiers such as web servers, application servers, and database clusters. Physical tier separation improves security isolation and independent scaling at the cost of extra network hops.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Architecture Styles - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/"
+      }
+    ]
+  },
+  "presentation-api-layer": {
+    "description": "The presentation or API layer handles HTTP/gRPC transport, request deserialization, authentication tokens, input schema validation, and response formatting. Keeping business decisions out of controllers allows the same core use cases to serve REST, GraphQL, CLI, or background jobs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Web API Design Best Practices - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+      }
+    ]
+  },
+  "business-logic-domain-layer": {
+    "description": "The business logic or domain layer encodes core entities, invariants, calculations, and workflow rules independent of web frameworks or database drivers. Concentrating rules in rich domain models prevents anemic services where validation logic gets duplicated across endpoints.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Domain-Driven Design (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Domain-driven_design"
+      },
+      {
+        "kind": "article",
+        "title": "Anemic Domain Model (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Anemic_domain_model"
+      }
+    ]
+  },
+  "data-access-persistence-layer": {
+    "description": "The data access layer encapsulates SQL queries, ORM mappings, caching, and transaction boundaries behind repository or DAO interfaces. Isolating persistence mechanics lets teams optimize indexes, batch queries, or migrate storage engines without rewriting business workflows.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Architecture Styles - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/"
+      }
+    ]
+  },
+  "domain-centric-architectures": {
+    "description": "Domain-centric architectures—including Clean, Hexagonal, and Onion styles—invert traditional layered dependencies so the business domain sits at the center with zero imports from frameworks or databases. Outer adapters plug into inner interfaces, making core logic fast to test and resilient to tech churn.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hexagonal Architecture (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hexagonal_architecture_(software)"
+      },
+      {
+        "kind": "article",
+        "title": "Domain-Driven Design (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Domain-driven_design"
+      }
+    ]
+  },
+  "clean-architecture": {
+    "description": "Clean Architecture organizes software into concentric rings—Entities, Use Cases, Interface Adapters, and Frameworks—governed by an inward-only dependency rule. Because business rules never import HTTP libraries or ORMs, teams can run comprehensive domain tests in milliseconds without infrastructure.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Software Architecture Guide - Martin Fowler",
+        "url": "https://martinfowler.com/architecture/"
+      }
+    ]
+  },
+  "clean-architecture-uncle-bob": {
+    "description": "Robert C. Martin's Clean Architecture synthesizes Hexagonal and Onion ideas into four rings where delivery mechanisms, databases, and UI frameworks are treated as replaceable plugins. Use it selectively on complex domains, since thin CRUD apps rarely justify the extra DTO mapping overhead.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Domain-Driven Design (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Domain-driven_design"
+      }
+    ]
+  },
+  "the-dependency-rule-inward-direction": {
+    "description": "The Dependency Rule mandates that source-code imports point strictly inward toward higher-level policies, never outward toward controllers, SQL clients, or third-party SDKs. When an inner use case must invoke persistence or messaging, it calls an inward-defined interface implemented by an outer adapter.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dependency Injection (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Dependency_injection"
+      }
+    ]
+  },
+  "entities-use-cases-interactors": {
+    "description": "Entities encapsulate enterprise-wide state and invariants that remain true across applications, while Use Cases (interactors) orchestrate application-specific workflows by coordinating entities and repository ports. Splitting these rings keeps pure domain math clean from workflow-specific orchestration.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Domain-Driven Design (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Domain-driven_design"
+      }
+    ]
+  },
+  "interface-adapters-framework-isolation": {
+    "description": "Interface adapters—controllers, presenters, and repository implementations—translate between external formats like JSON or SQL rows and the internal structures expected by use cases. Keeping framework annotations and serialization models inside this ring protects core logic from vendor lock-in.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hexagonal Architecture (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hexagonal_architecture_(software)"
+      }
+    ]
+  },
+  "hexagonal-onion-styles": {
+    "description": "Hexagonal (Ports and Adapters) and Onion architectures both place the domain model at the core and push infrastructure concerns to the outer boundary. Hexagonal emphasizes symmetric inbound and outbound ports, while Onion highlights concentric domain service and application rings inspired by DDD.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hexagonal Architecture (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hexagonal_architecture_(software)"
+      }
+    ]
+  },
+  "hexagonal-architecture-ports-adapters": {
+    "description": "Alistair Cockburn's Hexagonal Architecture surrounds the application core with technology-neutral ports and connects real-world tools—browsers, CLIs, test harnesses, databases, and queues—through swappable adapters. This symmetry makes automated end-to-end core testing trivial without booting external servers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hexagonal Architecture (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hexagonal_architecture_(software)"
+      }
+    ]
+  },
+  "primary-inbound-ports-driver-adapters": {
+    "description": "Primary (driving) adapters—such as REST controllers, GraphQL resolvers, message consumers, or test suites—initiate actions into the application by calling inbound port interfaces. Multiple driver adapters can share the exact same inbound use-case contract without duplicating orchestration.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hexagonal Architecture (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hexagonal_architecture_(software)"
+      }
+    ]
+  },
+  "secondary-outbound-ports-driven-adapters": {
+    "description": "Secondary (driven) adapters implement outbound port interfaces defined by the core for databases, payment APIs, email senders, or object storage. Swapping PostgreSQL for an in-memory fake in tests requires only binding a different driven adapter at composition time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hexagonal Architecture (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hexagonal_architecture_(software)"
+      }
+    ]
+  },
+  "onion-architecture-domain-driven-design-ddd": {
+    "description": "Onion Architecture pairs concentric inward-only layers with Domain-Driven Design concepts like Ubiquitous Language, Bounded Contexts, Aggregates, and Repositories. Modeling explicit aggregate roots ensures business invariants stay consistent inside each transaction boundary.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Domain-Driven Design (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Domain-driven_design"
+      }
+    ]
+  },
+  "distributed-event-driven-architecture": {
+    "description": "Distributed and event-driven architectures decompose large platforms into independently deployable services communicating over synchronous RPCs or asynchronous event streams. They unlock autonomous team delivery and elastic scaling while introducing network latency, partial failures, and eventual consistency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Microservices - Martin Fowler",
+        "url": "https://martinfowler.com/articles/microservices.html"
+      },
+      {
+        "kind": "article",
+        "title": "Microservices.io Pattern Language",
+        "url": "https://microservices.io/patterns/index.html"
+      }
+    ]
+  },
+  "microservices-architecture": {
+    "description": "Microservices split a system into small, independently deployable services aligned with business capabilities, each owned by a dedicated team with its own release cycle. Success requires mature CI/CD, observability, and contract testing to avoid turning a monolith into a fragile distributed monolith.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Microservices - Martin Fowler",
+        "url": "https://martinfowler.com/articles/microservices.html"
+      },
+      {
+        "kind": "article",
+        "title": "AWS: SOA vs Microservices",
+        "url": "https://aws.amazon.com/compare/the-difference-between-soa-microservices/"
+      }
+    ]
+  },
+  "database-per-service-loose-coupling": {
+    "description": "Giving each microservice exclusive ownership of its schema and datastore prevents hidden cross-service table joins and lets teams migrate schemas independently. Cross-service queries then rely on API composition, read replicas, or event-driven materialized views rather than shared tables.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Microservices.io Pattern Language",
+        "url": "https://microservices.io/patterns/index.html"
+      },
+      {
+        "kind": "article",
+        "title": "Shared-Nothing Architecture (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Shared-nothing_architecture"
+      }
+    ]
+  },
+  "api-gateway-pattern-bff-backend-for-frontend": {
+    "description": "An API Gateway provides a single ingress point for routing, TLS termination, authentication, and rate limiting across backend services. Backends for Frontends (BFF) specializes that edge per client type—such as mobile vs web—tailoring payload shapes and aggregations without bloating one shared gateway.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Backends for Frontends Pattern - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends"
+      }
+    ]
+  },
+  "service-discovery-mesh": {
+    "description": "Service discovery dynamically maps logical service names to healthy instance endpoints via registries or DNS as containers scale up and down. A service mesh offloads mTLS encryption, retries, traffic splitting, and telemetry to sidecar proxies so application code stays focused on business logic.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "event-driven-cqrs": {
+    "description": "Combining event-driven messaging with CQRS decouples write-side transactional workflows from read-side projections optimized for search, analytics, or dashboards. Asynchronous event streams let each read model scale independently while embracing explicit eventual consistency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Microservices.io Pattern Language",
+        "url": "https://microservices.io/patterns/index.html"
+      }
+    ]
+  },
+  "event-driven-architecture-eda": {
+    "description": "Event-driven architecture communicates state changes as immutable domain events published to brokers or logs like Kafka and RabbitMQ. Producers stay unaware of downstream consumers, enabling loose coupling and burst absorption, though teams must handle duplicate delivery, ordering, and schema evolution.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Queue-Based Load Leveling Pattern - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling"
+      }
+    ]
+  },
+  "cqrs-command-query-responsibility-segregation": {
+    "description": "CQRS separates write operations (commands that enforce invariants and mutate state) from read operations (queries returning denormalized projections). Splitting the models lets teams tune read and write stores independently, though it adds synchronization complexity unwarranted for simple CRUD.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Domain-Driven Design & CQRS (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Domain-driven_design"
+      }
+    ]
+  },
+  "event-sourcing-append-only-event-stream": {
+    "description": "Event Sourcing persists every state transition as an immutable event in an append-only log rather than overwriting rows in place. Replaying the stream reconstructs current or historical state and yields a built-in audit trail, requiring snapshots and careful event versioning as schemas evolve.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Microservices.io Pattern Language",
+        "url": "https://microservices.io/patterns/index.html"
+      }
+    ]
+  },
+  "saga-pattern-choreography-vs-orchestration": {
+    "description": "The Saga pattern maintains data consistency across multiple services as a sequence of local transactions paired with compensating actions on failure, avoiding distributed two-phase locks. Choreography lets services react to each other's events, whereas orchestration uses a central coordinator for clearer visibility.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Saga Pattern - Microservices.io",
+        "url": "https://microservices.io/patterns/data/saga.html"
+      }
+    ]
+  },
+  "quality-attributes-ilities": {
+    "description": "Quality attributes—scalability, reliability, maintainability, security, testability, and performance—define how well a system operates beyond its functional features. Because improving one attribute often trades off against another, architects make explicit, measurable targets early in design.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Software Architecture Guide - Martin Fowler",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "docs",
+        "title": "Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "scalability-resilience": {
+    "description": "Scalability ensures a system handles growing traffic and data volume gracefully, while resilience keeps it degraded gracefully rather than collapsing during downstream faults. Designing stateless services, bounded queues, and automated fault isolation lets both attributes hold under peak load.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Bulkhead Pattern - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead"
+      },
+      {
+        "kind": "docs",
+        "title": "Sharding Pattern - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding"
+      }
+    ]
+  },
+  "scalability-horizontal-vs-vertical": {
+    "description": "Vertical scaling upgrades CPU, RAM, or disk on a single node, offering simplicity until hardware ceilings or single-node failover limits hit. Horizontal scaling adds more stateless instances and partitions state via sharding or read replicas, trading coordination complexity for elastic capacity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Sharding Pattern - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding"
+      },
+      {
+        "kind": "article",
+        "title": "Shared-Nothing Architecture (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Shared-nothing_architecture"
+      }
+    ]
+  },
+  "reliability-availability-sla-slo-sli": {
+    "description": "SLIs measure real user-facing health such as request success rate or p99 latency, SLOs set internal reliability targets with an error budget, and SLAs encode external contractual commitments. Managing error budgets balances feature velocity against reliability investments objectively.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Service-Level Agreement (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Service-level_agreement"
+      }
+    ]
+  },
+  "fault-tolerance-resiliency-patterns": {
+    "description": "Fault-tolerant architectures assume networks drop packets and dependencies stall, containing failures with timeouts, bulkheads, graceful fallbacks, and load shedding. Isolating thread or connection pools per dependency stops one slow downstream API from exhausting resources for the entire service.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Bulkhead Pattern - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead"
+      }
+    ]
+  },
+  "circuit-breaker-retry-rate-limiting": {
+    "description": "Circuit breakers trip open after repeated downstream errors to fail fast and give struggling services time to recover. Pairing exponential-backoff retries with jitter and token-bucket rate limiting handles transient blips without triggering retry storms that amplify outages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Circuit Breaker Pattern - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker"
+      },
+      {
+        "kind": "docs",
+        "title": "Throttling Pattern - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/throttling"
+      }
+    ]
+  },
+  "maintainability-security": {
+    "description": "Maintainability determines how safely and cheaply engineers can change a codebase over years, while security protects confidentiality, integrity, and availability across every boundary. High cohesion, automated test pyramids, and defense-in-depth keep systems both adaptable and trustworthy.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Practical Test Pyramid - Martin Fowler",
+        "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+      }
+    ]
+  },
+  "maintainability-high-cohesion-low-coupling": {
+    "description": "High cohesion keeps code that changes together inside the same module, while low coupling minimizes how much one module needs to know about another's internals. Together they localize edits, shrink pull requests, and prevent changes in one feature from breaking unrelated workflows.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Linking Modular Architecture to Development Teams",
+        "url": "https://martinfowler.com/articles/linking-modular-arch.html"
+      }
+    ]
+  },
+  "testability-test-pyramid": {
+    "description": "The Test Pyramid balances a broad base of fast, deterministic unit tests, a focused middle tier of integration and contract tests, and a thin top layer of end-to-end tests. Designing modules with dependency injection and pure core logic keeps CI feedback loops fast and reliable.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Practical Test Pyramid - Martin Fowler",
+        "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+      },
+      {
+        "kind": "article",
+        "title": "Unit Test - Martin Fowler",
+        "url": "https://martinfowler.com/bliki/UnitTest.html"
+      }
+    ]
+  },
+  "security-defense-in-depth-zero-trust": {
+    "description": "Defense-in-depth layers independent safeguards—input validation, parameterized queries, least-privilege IAM, encryption, and audit logging—so no single flaw causes a full breach. Zero Trust eliminates implicit network trust by authenticating and authorizing every request regardless of origin.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP SQL Injection Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+      },
+      {
+        "kind": "docs",
+        "title": "The Twelve-Factor App: Config",
+        "url": "https://12factor.net/config"
+      }
+    ]
+  },
+  "performance-latency-optimization": {
+    "description": "Performance engineering measures p50, p95, and p99 latency alongside throughput before optimizing hot paths with indexing, caching, connection pooling, and payload compression. Cache-aside stores and asynchronous offloading cut tail latency without prematurely complicating unprofiled code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cache-Aside Pattern - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+      },
+      {
+        "kind": "article",
+        "title": "Rate Limiting (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Rate_limiting"
+      }
+    ]
+  },
+  "architecture-governance-evolution": {
+    "description": "Architecture governance and evolution keep long-lived systems aligned with business goals through lightweight records, visual models, automated fitness checks, and incremental migration patterns. Rather than rigid upfront mandates, effective governance guides continuous safe change.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Software Architecture Guide - Martin Fowler",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "docs",
+        "title": "C4 Model for Visualising Software Architecture",
+        "url": "https://c4model.com/"
+      }
+    ]
+  },
+  "documentation-governance": {
+    "description": "Lightweight architecture documentation captures context, key trade-offs, and system boundaries close to the codebase so diagrams and decisions stay current. Combining C4 diagrams, ADRs, and automated architectural tests prevents documentation from drifting into shelfware.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C4 Model for Visualising Software Architecture",
+        "url": "https://c4model.com/"
+      }
+    ]
+  },
+  "architecture-decision-records-adrs": {
+    "description": "Architecture Decision Records are concise, version-controlled Markdown files that document a single architectural choice, its context, considered alternatives, and consequences. Storing immutable ADRs in Git gives future engineers the 'why' behind designs and a clean trail when decisions are superseded.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Software Architecture Guide - Martin Fowler",
+        "url": "https://martinfowler.com/architecture/"
+      }
+    ]
+  },
+  "c4-model-context-container-component-code": {
+    "description": "The C4 model documents software architecture at four zoom levels: System Context (users and external systems), Containers (deployable apps and datastores), Components (internal modules), and Code (classes). Teams typically maintain Context and Container views continuously and generate deeper views on demand.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C4 Model for Visualising Software Architecture",
+        "url": "https://c4model.com/"
+      }
+    ]
+  },
+  "technical-debt-management-refactoring": {
+    "description": "Technical debt captures the extra ongoing effort—interest—caused by shortcuts or outdated design choices in a codebase. Managing it systematically pairs continuous small refactorings backed by tests with deliberate principal paydown where debt visibly slows high-value features.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Technical Debt - Martin Fowler",
+        "url": "https://martinfowler.com/bliki/TechnicalDebt.html"
+      },
+      {
+        "kind": "article",
+        "title": "What Is Refactoring - Refactoring.Guru",
+        "url": "https://refactoring.guru/refactoring/what-is-refactoring"
+      }
+    ]
+  },
+  "fitness-functions-evolutionary-architecture": {
+    "description": "Architectural fitness functions are automated checks run in CI or production—such as ArchUnit layer rules, bundle-size budgets, or p99 latency SLO monitors—that guard structural qualities as code evolves. They replace manual review bottlenecks with objective, continuous feedback.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "system-evolution-migration": {
+    "description": "Evolving production systems safely favors incremental replacement, isolating legacy seams, progressive traffic shifting, and end-to-end telemetry over risky big-bang rewrites. Each migration step stays reversible so teams can validate correctness under real traffic before retiring old components.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CanaryRelease - Martin Fowler",
+        "url": "https://martinfowler.com/bliki/CanaryRelease.html"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      }
+    ]
+  },
+  "strangler-fig-pattern-legacy-migration": {
+    "description": "The Strangler Fig pattern migrates legacy systems incrementally by placing a routing facade in front of the old application and redirecting individual endpoints or domains to new services one slice at a time. Once all traffic moves over, the legacy system can be decommissioned with minimal downtime.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MonolithFirst - Martin Fowler",
+        "url": "https://martinfowler.com/bliki/MonolithFirst.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Anti-Corruption Layer Pattern - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer"
+      }
+    ]
+  },
+  "anti-corruption-layer-acl": {
+    "description": "An Anti-Corruption Layer sits between a modern domain and a legacy or third-party system, translating schemas, protocols, and terminology so external quirks do not leak into clean domain models. Keep it strictly focused on translation and validation rather than duplicating business logic.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anti-Corruption Layer Pattern - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer"
+      }
+    ]
+  },
+  "canary-blue-green-deployment-strategies": {
+    "description": "Blue-Green deployment maintains two identical production environments and flips router traffic atomically for instant rollback. Canary releases shift a small percentage of live traffic to the new build first, verifying error rates and latency metrics before rolling out to all users.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "BlueGreenDeployment - Martin Fowler",
+        "url": "https://martinfowler.com/bliki/BlueGreenDeployment.html"
+      },
+      {
+        "kind": "article",
+        "title": "CanaryRelease - Martin Fowler",
+        "url": "https://martinfowler.com/bliki/CanaryRelease.html"
+      }
+    ]
+  },
+  "observability-distributed-tracing-opentelemetry": {
+    "description": "Observability correlates structured logs, metrics, and distributed traces so engineers can diagnose novel failure modes across microservices without redeploying debug code. OpenTelemetry standardizes SDK instrumentation, W3C trace-context propagation, and collector pipelines across languages and vendors.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry Observability Primer",
+        "url": "https://opentelemetry.io/docs/concepts/observability-primer/"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry Traces & Context Propagation",
+        "url": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      }
+    ]
+  }
+}

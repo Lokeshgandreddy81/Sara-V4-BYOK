@@ -1,0 +1,1952 @@
+{
+  "introduction-to-kotlin": {
+    "description": "Kotlin is a statically typed, modern programming language created by JetBrains that targets the JVM, Android, JavaScript, WebAssembly, and native binaries. It combines concise object-oriented and functional idioms with compile-time null safety and seamless Java interoperability.",
+    "resources": [
+      {
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html",
+        "kind": "official"
+      },
+      {
+        "title": "Get Started with Kotlin",
+        "url": "https://kotlinlang.org/docs/getting-started.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "collection-specific-operations": {
+    "description": "Beyond shared collection functions, Kotlin provides type-specific APIs tailored to lists, sets, and maps. Examples include indexed slicing and binary search on lists, union and intersection on sets, and key-based filtering or default lookups on maps.",
+    "resources": [
+      {
+        "title": "Collection Operations Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/collection-operations.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "language-basics": {
+    "description": "Kotlin language basics cover source file layout, package headers, variable declarations, expressions, and control structures. Mastering these fundamentals establishes the idioms—like expression-oriented branching and type inference—used throughout Kotlin codebases.",
+    "resources": [
+      {
+        "title": "Basic Syntax Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/basic-syntax.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Learn the Kotlin Programming Language — Android Developers",
+        "url": "https://developer.android.com/kotlin/learn",
+        "kind": "docs"
+      }
+    ]
+  },
+  "setting-up-the-environment": {
+    "description": "Setting up a Kotlin development environment involves installing a compatible JDK and choosing an IDE such as IntelliJ IDEA or Android Studio, both of which bundle the Kotlin compiler plugin. Projects are typically scaffolded with Gradle or Maven to manage dependencies and target platforms.",
+    "resources": [
+      {
+        "title": "Get Started with Kotlin",
+        "url": "https://kotlinlang.org/docs/getting-started.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Create a Console App Tutorial — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/jvm-get-started.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "type-checks-casts": {
+    "description": "Kotlin checks runtime types with the is and !is operators and automatically smart-casts immutable local variables and properties inside verified branches. When explicit conversion is needed, the as operator casts unsafely while as? returns null on mismatch.",
+    "resources": [
+      {
+        "title": "Type Checks and Casts — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/typecasts.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "type-inference": {
+    "description": "The Kotlin compiler deduces variable and expression return types from initializers and surrounding context, reducing boilerplate without sacrificing static type safety. Explicit type annotations remain optional except for public API clarity, recursive functions, or uninitialized declarations.",
+    "resources": [
+      {
+        "title": "Basic Syntax Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/basic-syntax.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Learn the Kotlin Programming Language — Android Developers",
+        "url": "https://developer.android.com/kotlin/learn",
+        "kind": "docs"
+      }
+    ]
+  },
+  "related-roadmaps": {
+    "description": "Kotlin connects directly to neighboring learning paths across Android mobile development, JVM backend engineering with Java, and full-stack application delivery. Exploring adjacent tracks helps you pair Kotlin syntax with platform architecture, build pipelines, and production tooling.",
+    "resources": [
+      {
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "history-of-kotlin": {
+    "description": "JetBrains unveiled Kotlin in 2011 to solve verbosity and null-safety pain points in large Java codebases, reaching version 1.0 in 2016 and earning first-class Android support from Google in 2017. Subsequent releases expanded Kotlin into a multiplatform ecosystem spanning JVM, Native, JavaScript, and WebAssembly.",
+    "resources": [
+      {
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html",
+        "kind": "official"
+      },
+      {
+        "title": "Learn Kotlin with JetBrains Academy",
+        "url": "https://www.jetbrains.com/pages/academy/kotlin/",
+        "kind": "course"
+      }
+    ]
+  },
+  "why-use-kotlin": {
+    "description": "Teams adopt Kotlin for its concise syntax, built-in null safety, structured concurrency via coroutines, and zero-friction interoperability with existing Java libraries. Its multiplatform capabilities also let organizations share domain logic and UI across Android, iOS, desktop, web, and server targets.",
+    "resources": [
+      {
+        "title": "Get Started with Kotlin",
+        "url": "https://kotlinlang.org/docs/getting-started.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Kotlin on Android — Android Developers",
+        "url": "https://developer.android.com/kotlin",
+        "kind": "official"
+      }
+    ]
+  },
+  "java-interoperability": {
+    "description": "Kotlin compiles to standard JVM bytecode and interoperates bidirectionally with Java, letting you call existing Java libraries directly and expose Kotlin APIs to Java callers. Compiler annotations such as @JvmStatic, @JvmOverloads, and @JvmName fine-tune the generated bytecode signatures.",
+    "resources": [
+      {
+        "title": "Calling Java from Kotlin — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/java-interop.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "basic-types": {
+    "description": "In Kotlin, every value is represented as an object in the type system, including numbers, booleans, characters, strings, and arrays, while the JVM compiler optimizes primitives where possible. Understanding these built-in types and explicit numeric conversions prevents subtle overflow or boxing bugs.",
+    "resources": [
+      {
+        "title": "Basic Types — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/basic-types.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
+    "description": "This learning path serves as a structured index for progressing from Kotlin syntax and object-oriented fundamentals to coroutines, multiplatform targets, and backend or AI frameworks. Pair each topic with the official Kotlin documentation and interactive exercises to build production fluency.",
+    "resources": [
+      {
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html",
+        "kind": "official"
+      },
+      {
+        "title": "Learn Kotlin with JetBrains Academy",
+        "url": "https://www.jetbrains.com/pages/academy/kotlin/",
+        "kind": "course"
+      }
+    ]
+  },
+  "code-organization": {
+    "description": "Kotlin files organize code into packages without requiring class names to match file names, allowing top-level functions, properties, and multiple related classes to live together cleanly. Thoughtful package and module boundaries keep visibility controlled and builds incremental.",
+    "resources": [
+      {
+        "title": "Packages and Imports — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/packages.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "val-vs-var": {
+    "description": "Kotlin distinguishes read-only references declared with val from reassignable variables declared with var. Preferring val by default reduces accidental state mutation, improves readability, and enables compiler smart casts after null or type checks.",
+    "resources": [
+      {
+        "title": "Basic Syntax Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/basic-syntax.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Learn the Kotlin Programming Language — Android Developers",
+        "url": "https://developer.android.com/kotlin/learn",
+        "kind": "docs"
+      }
+    ]
+  },
+  "integers": {
+    "description": "Signed integer values in Kotlin are represented by Byte (8-bit), Short (16-bit), Int (32-bit), and Long (64-bit). Whole-number literals default to Int unless they exceed its range or carry an L suffix, and conversions between integer widths must be explicit.",
+    "resources": [
+      {
+        "title": "Numbers — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/numbers.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "floats": {
+    "description": "Floating-point numbers follow the IEEE 754 standard using 32-bit single-precision Float and 64-bit double-precision Double types. Decimal literals infer Double by default, require an f or F suffix for Float, and never implicitly widen between numeric types.",
+    "resources": [
+      {
+        "title": "Numbers — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/numbers.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "unsigned-integers": {
+    "description": "Kotlin provides UByte, UShort, UInt, and ULong for non-negative integer domains such as binary protocols, color channels, and bitmasks. Unsigned literals use the u or U suffix and are implemented as inline value classes to avoid unnecessary heap allocation.",
+    "resources": [
+      {
+        "title": "Numbers — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/numbers.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Basic Types — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/basic-types.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "characters": {
+    "description": "The Char type represents a single 16-bit UTF-16 code unit enclosed in single quotes, supporting escape sequences and Unicode literals. Unlike in Java or C, Char values are not treated as numbers in Kotlin, though explicit conversions like digitToInt() are available.",
+    "resources": [
+      {
+        "title": "Basic Types — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/basic-types.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "strings": {
+    "description": "Kotlin strings are immutable sequences of characters supporting indexed element access, iteration, escape sequences, and triple-quoted multiline literals. The standard library adds rich helpers such as trimIndent(), split(), and buildString {} for readable text manipulation.",
+    "resources": [
+      {
+        "title": "Strings — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/strings.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Strings in Java and Kotlin — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/java-to-kotlin-idioms-strings.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "booleans": {
+    "description": "The Boolean type holds logical true or false values and supports short-circuiting && and || operators alongside negation (!) and non-short-circuiting infix functions like xor. Nullable Boolean? values require explicit comparison or Elvis fallbacks inside conditionals.",
+    "resources": [
+      {
+        "title": "Booleans — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/booleans.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "arrays": {
+    "description": "Arrays hold a fixed number of values of a single type, with generic Array<T> and unboxed primitive variants like IntArray and ByteArray for performance-sensitive code. Unlike Kotlin lists, arrays are invariant and mutable in place, so collections are preferred unless interop or low-level efficiency demands arrays.",
+    "resources": [
+      {
+        "title": "Basic Types — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/basic-types.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "main-function": {
+    "description": "A top-level fun main() function serves as the entry point of a Kotlin application without requiring an enclosing class. It can optionally accept an Array<String> parameter for command-line arguments and runs directly on JVM, Native, JS, and Wasm targets.",
+    "resources": [
+      {
+        "title": "Basic Syntax Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/basic-syntax.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Create a Console App Tutorial — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/jvm-get-started.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "variables": {
+    "description": "Variables bind names to values using val for read-only references or var for mutable references, with types either declared explicitly or inferred by the compiler. Scoped appropriately as local variables or class properties, they enforce definite initialization before first read.",
+    "resources": [
+      {
+        "title": "Basic Syntax Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/basic-syntax.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "data-types": {
+    "description": "Kotlin's static type system organizes all non-nullable types under Any and all nullable types under Any?, with Unit representing no meaningful return value and Nothing marking expressions that never return normally. This unified hierarchy removes primitive-versus-object friction while keeping runtime overhead low.",
+    "resources": [
+      {
+        "title": "Basic Types — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/basic-types.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "lists": {
+    "description": "A List is an ordered collection that permits duplicate elements and provides O(1) indexed access in standard implementations like ArrayList. Kotlin separates read-only List<T> interfaces from MutableList<T>, making mutation intent explicit in function signatures.",
+    "resources": [
+      {
+        "title": "Collections Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/collections-overview.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "sets": {
+    "description": "A Set stores unique elements based on structural equality (equals and hashCode), automatically discarding duplicates. Standard factory functions like setOf() and mutableSetOf() preserve insertion order via LinkedHashSet while supporting fast membership checks.",
+    "resources": [
+      {
+        "title": "Collections Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/collections-overview.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "maps": {
+    "description": "A Map associates unique keys with corresponding values, enabling fast dictionary lookups via bracket syntax or getOrDefault(). Read-only Map<K, V> and MutableMap<K, V> are built with mapOf() and mutableMapOf(), with entries iterable through destructuring declarations.",
+    "resources": [
+      {
+        "title": "Collections Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/collections-overview.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "comments": {
+    "description": "Kotlin supports single-line comments starting with // and multi-line block comments delimited by /* ... */. Unlike Java, Kotlin block comments can be nested, making it safe to temporarily comment out code blocks that already contain comments.",
+    "resources": [
+      {
+        "title": "Basic Syntax Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/basic-syntax.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "print-println": {
+    "description": "The standard library functions print() and println() write formatted text to standard output, with println() appending a platform line separator afterward. Both accept any object by calling its toString() representation and pair naturally with string templates.",
+    "resources": [
+      {
+        "title": "Create a Console App Tutorial — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/jvm-get-started.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "string-templates": {
+    "description": "String templates embed variables with $name and arbitrary expressions with ${expression} directly inside regular or multiline string literals. They eliminate verbose concatenation and automatically invoke toString() on evaluated values, including null-safe expressions.",
+    "resources": [
+      {
+        "title": "Strings — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/strings.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Strings in Java and Kotlin — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/java-to-kotlin-idioms-strings.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "collections": {
+    "description": "Kotlin's collection hierarchy groups related items into List, Set, and Map interfaces backed by generic standard library extensions. By distinguishing read-only views from mutable interfaces, the API encourages safer data flow without copying underlying storage unnecessarily.",
+    "resources": [
+      {
+        "title": "Collections Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/collections-overview.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "read-only-vs-mutable": {
+    "description": "Read-only collection interfaces (List, Set, Map) expose query operations without mutators, whereas MutableList, MutableSet, and MutableMap add methods to insert, update, or remove elements. Note that a read-only reference can still alias a mutable backing instance unless copied or backed by an immutable library.",
+    "resources": [
+      {
+        "title": "Collections Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/collections-overview.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "iterators": {
+    "description": "Iterators traverse collection elements sequentially through hasNext() and next() without exposing internal storage details. Mutable collections also provide MutableIterator and ListIterator for safe element removal or bidirectional traversal during iteration.",
+    "resources": [
+      {
+        "title": "Collections Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/collections-overview.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "label-loops": {
+    "description": "Any loop expression in Kotlin can be tagged with a label such as outer@ so nested code can break or continue a specific enclosing loop via break@outer or continue@outer. Qualified jumps avoid boolean flag variables when exiting multi-level iterations cleanly.",
+    "resources": [
+      {
+        "title": "Returns and Jumps — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/returns.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ranges": {
+    "description": "Ranges express ordered intervals of comparable values using .. for closed bounds (inclusive) and ..< for open-ended bounds (exclusive). They support membership checks with in and !in as well as concise iteration over integers, longs, and characters.",
+    "resources": [
+      {
+        "title": "Ranges and Progressions — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/ranges.html",
+        "kind": "docs"
+      },
+      {
+        "title": "kotlin.ranges API Reference",
+        "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "break-continue": {
+    "description": "The break keyword exits the nearest enclosing loop immediately, while continue skips the remainder of the current iteration and advances to the next step. Both can be paired with loop labels to target outer loops inside nested iterations.",
+    "resources": [
+      {
+        "title": "Returns and Jumps — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/returns.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "progressions": {
+    "description": "Progressions represent arithmetic sequences of Int, Long, or Char values defined by a start, end, and non-zero step created with functions like downTo and step. Because progressions implement Iterable, they work directly in for loops and collection pipelines like filter and map.",
+    "resources": [
+      {
+        "title": "Ranges and Progressions — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/ranges.html",
+        "kind": "docs"
+      },
+      {
+        "title": "kotlin.ranges API Reference",
+        "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "if": {
+    "description": "In Kotlin, if acts as both a control statement and a value-returning expression, replacing the ternary operator found in Java and C. When used as an expression, both if and else branches are required so the compiler can infer a unified result type.",
+    "resources": [
+      {
+        "title": "Conditions and Loops — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/control-flow.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "when": {
+    "description": "The when expression matches a subject against constants, ranges, types, or arbitrary boolean conditions and returns the value of the first matching branch. When used exhaustively with enums, booleans, or sealed hierarchies, the compiler verifies that every case is handled.",
+    "resources": [
+      {
+        "title": "Conditions and Loops — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/control-flow.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "for": {
+    "description": "Kotlin's for loop iterates over any object exposing an iterator() function, including collections, arrays, ranges, and progressions. For indexed traversal, properties like indices and withIndex() provide positions without manual counter boilerplate.",
+    "resources": [
+      {
+        "title": "Conditions and Loops — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/control-flow.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "while": {
+    "description": "The while loop evaluates a boolean condition before each iteration, whereas do-while executes its body once before checking the condition for subsequent repeats. Both are suited for state-driven loops whose iteration count is not known in advance.",
+    "resources": [
+      {
+        "title": "Conditions and Loops — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/control-flow.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "printing-data": {
+    "description": "Printing output in Kotlin relies on print() and println() combined with string templates, multiline raw strings, and collection formatting helpers like joinToString(). Clear formatted output makes quick CLI scripts, debugging traces, and console apps concise.",
+    "resources": [
+      {
+        "title": "Create a Console App Tutorial — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/jvm-get-started.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Strings — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/strings.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "control-flow": {
+    "description": "Control flow in Kotlin steers program execution through expression-oriented if and when branches, structured for and while loops, and jump expressions like return, break, and continue. Treating conditionals as expressions encourages immutable variable initialization and cleaner logic.",
+    "resources": [
+      {
+        "title": "Conditions and Loops — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/control-flow.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Control- and Data-Flow Analysis — Kotlin Spec",
+        "url": "https://kotlinlang.org/spec/control--and-data-flow-analysis.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "sequences": {
+    "description": "Sequences (Sequence<T>) perform multi-step collection transformations lazily, processing each element through the entire pipeline before moving to the next. Unlike eager Iterable operations, sequences avoid allocating intermediate collections and short-circuit early on operations like first() or take().",
+    "resources": [
+      {
+        "title": "Kotlin Standard Library API Reference",
+        "url": "https://kotlinlang.org/api/core/kotlin-stdlib/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "conditional-expressions": {
+    "description": "Because if and when evaluate to values in Kotlin, you can assign their outcomes directly to val declarations or return them from single-expression functions. This eliminates mutable temporary variables and keeps branching logic concise and type-checked.",
+    "resources": [
+      {
+        "title": "Control- and Data-Flow Analysis — Kotlin Spec",
+        "url": "https://kotlinlang.org/spec/control--and-data-flow-analysis.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "parameters": {
+    "description": "Kotlin function parameters use Pascal notation (name: Type), are read-only inside the function body, and support default values as well as named arguments at call sites. Default and named parameters dramatically reduce the need for overloaded method chains.",
+    "resources": [
+      {
+        "title": "Functions — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/functions.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "throwing-exceptions": {
+    "description": "Throwing an exception with throw creates a Throwable instance and unwinds the call stack until a matching catch block handles it. Because throw is an expression of type Nothing, it integrates directly into Elvis fallbacks such as val name = user.name ?: throw IllegalArgumentException().",
+    "resources": [
+      {
+        "title": "Exceptions — Kotlin Language Specification",
+        "url": "https://kotlinlang.org/spec/exceptions.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "loops": {
+    "description": "Kotlin provides for, while, and do-while loops to repeat operations across ranges, iterables, and condition-guarded blocks. When transforming or aggregating collections, functional standard library operations often replace manual loops with clearer intent.",
+    "resources": [
+      {
+        "title": "Conditions and Loops — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/control-flow.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "exceptions": {
+    "description": "All exceptions in Kotlin are unchecked subclasses of Throwable, removing mandatory throws declarations while preserving try, catch, and finally blocks. Both try and throw are expressions, letting callers compute fallback values cleanly or use Result<T> for expected failure paths.",
+    "resources": [
+      {
+        "title": "Exceptions — Kotlin Language Specification",
+        "url": "https://kotlinlang.org/spec/exceptions.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "functions": {
+    "description": "Functions are declared with the fun keyword and can live at the top level of a file, inside classes, or nested within other functions. Kotlin supports single-expression bodies, default parameter values, named arguments, infix notation, and first-class function types.",
+    "resources": [
+      {
+        "title": "Functions — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/functions.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "return": {
+    "description": "The return expression exits the nearest enclosing named or anonymous function and supplies its result value. Inside lambdas passed to inline functions, a bare return exits the outer enclosing function unless qualified with a label like return@forEach.",
+    "resources": [
+      {
+        "title": "Returns and Jumps — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/returns.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "varargs": {
+    "description": "Marking a parameter with the vararg modifier lets callers pass a variable number of arguments of the same type, accessed inside the function as an array. Existing arrays can be unpacked into a vararg parameter using the spread operator (*).",
+    "resources": [
+      {
+        "title": "Functions — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/functions.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "standard-functions": {
+    "description": "Kotlin's standard scope functions—let, run, with, apply, and also—execute a lambda block in the context of an object to configure instances, transform nullable values, or attach side effects. Choosing between them depends on whether you want this or it inside the block and whether the result or receiver is returned.",
+    "resources": [
+      {
+        "title": "Scope Functions — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/scope-functions.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "catching-exceptions": {
+    "description": "A try-catch-finally expression intercepts runtime exceptions in typed catch clauses and guarantees cleanup logic runs in finally. When catching errors as values, try evaluates to the last expression of either the try block or the matching catch block.",
+    "resources": [
+      {
+        "title": "Exceptions — Kotlin Language Specification",
+        "url": "https://kotlinlang.org/spec/exceptions.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "higher-order-functions": {
+    "description": "Higher-order functions accept other functions as parameters or return functions as results, powering Kotlin's collection pipelines, builders, and DSLs. Marking higher-order functions as inline eliminates lambda object allocations at call sites.",
+    "resources": [
+      {
+        "title": "Higher-Order Functions and Lambdas — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/lambdas.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "lambda-functions": {
+    "description": "Lambda expressions are concise function literals wrapped in curly braces that capture variables from their enclosing scope. Kotlin supports trailing lambda syntax outside parentheses and an implicit it parameter for single-argument lambdas.",
+    "resources": [
+      {
+        "title": "Higher-Order Functions and Lambdas — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/lambdas.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "local-functions": {
+    "description": "Kotlin allows declaring functions inside other functions to encapsulate helper logic and avoid repeating code within a complex routine. Local functions can read and modify local variables from the enclosing function's scope without polluting class or package namespaces.",
+    "resources": [
+      {
+        "title": "Functions — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/functions.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "transformations": {
+    "description": "Collection transformation functions build new collections from existing ones without mutating the source. Core operations include map() and mapNotNull() for element projection, zip() for pairing, associateBy() for map construction, flatten() for nested collections, and joinToString() for formatting.",
+    "resources": [
+      {
+        "title": "Transform Collections — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/collection-transformations.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "anonymous-functions": {
+    "description": "Anonymous functions resemble regular function declarations without a name, letting you specify an explicit return type and use bare return statements that exit only the anonymous function itself. They are a clear alternative to lambdas when multiple return points or explicit types improve readability.",
+    "resources": [
+      {
+        "title": "Higher-Order Functions and Lambdas — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/lambdas.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "member-functions": {
+    "description": "Member functions are declared inside a class or object and operate on its state via the this receiver using dot notation. They can be marked open to allow subclass overriding, abstract in base types, or operator/infix to enable expressive call syntax.",
+    "resources": [
+      {
+        "title": "Functions — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/functions.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "filtering": {
+    "description": "Filtering functions select subsets of elements matching a predicate while leaving the original collection untouched. Standard helpers include filter(), filterNot(), filterIndexed(), filterNotNull(), filterIsInstance<T>(), partition(), and predicate checks like any(), all(), and none().",
+    "resources": [
+      {
+        "title": "Filter Collections — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/collection-filtering.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "tail-recursive-functions": {
+    "description": "Adding the tailrec modifier to a function whose recursive call is the very last operation allows the Kotlin compiler to rewrite the recursion into an efficient loop. This preserves the clarity of recursive algorithms while eliminating StackOverflowError risk on deep inputs.",
+    "resources": [
+      {
+        "title": "Functions — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/functions.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "plus-minus-operators": {
+    "description": "Kotlin defines + and - operator extensions on read-only collections that return a new collection with elements or entire iterables added or removed. For mutable collections, += and -= mutate the collection in place when the reference is a val.",
+    "resources": [
+      {
+        "title": "Collection Operations Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/collection-operations.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "function-types": {
+    "description": "Kotlin models functions as first-class types using notation such as (Int, String) -> Boolean, including optional receiver types like StringBuilder.() -> Unit and suspending variants like suspend () -> Unit. Values of function types can be instantiated with lambdas, anonymous functions, or callable references (::).",
+    "resources": [
+      {
+        "title": "Higher-Order Functions and Lambdas — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/lambdas.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "grouping": {
+    "description": "Grouping operations categorize collection elements by a key selector function. Use groupBy() to produce a Map<K, List<V>> eagerly, or groupingBy() to obtain a lazy Grouping object that performs per-group counts, folds, or reductions in a single pass.",
+    "resources": [
+      {
+        "title": "Group Collections — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/collection-grouping.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "classes-objects": {
+    "description": "Classes define blueprints for state and behavior through constructors, properties, and methods, while objects declare thread-safe singletons or anonymous one-off instances. Kotlin classes are final by default, encouraging composition and explicit inheritance design.",
+    "resources": [
+      {
+        "title": "Classes — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/classes.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Object Declarations and Expressions — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/object-declarations.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "extension-functions": {
+    "description": "Extension functions add new behavior to existing classes—including third-party or standard library types—without inheriting from them or modifying their source. Resolved statically based on the declared receiver type, they power much of Kotlin's idiomatic standard library.",
+    "resources": [
+      {
+        "title": "Extensions — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/extensions.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "retrieving-collection-parts": {
+    "description": "Kotlin offers expressive operations for extracting sub-ranges and sliding views from collections without manual index arithmetic. Common functions include slice(), take(), drop(), takeWhile(), chunked(), and windowed() for batching or rolling calculations.",
+    "resources": [
+      {
+        "title": "Collection Operations Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/collection-operations.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "collection-operations": {
+    "description": "The Kotlin standard library supplies a rich suite of extension functions for transforming, filtering, grouping, ordering, and aggregating collections. Most operations return new collections leaving the input intact, while *To() variants append directly into a caller-supplied destination.",
+    "resources": [
+      {
+        "title": "Collection Operations Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/collection-operations.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "retrieving-single-elements": {
+    "description": "Single-element accessors locate specific items by position or condition while offering safe null-returning alternatives to avoid exceptions. Functions such as elementAtOrNull(), firstOrNull(), lastOrNull(), find(), singleOrNull(), and randomOrNull() handle missing matches cleanly.",
+    "resources": [
+      {
+        "title": "Collection Operations Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/collection-operations.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ordering": {
+    "description": "Kotlin orders collections through natural Comparable sorting (sorted(), sortedDescending()) or custom keys and comparators (sortedBy(), sortedWith()). Additional helpers like reversed(), asReversed(), and shuffled() arrange elements without mutating read-only inputs.",
+    "resources": [
+      {
+        "title": "Collection Operations Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/collection-operations.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "aggregate-operations": {
+    "description": "Aggregate functions collapse a collection into a single summary value such as count(), sumOf(), average(), minOrNull(), or maxByOrNull(). For custom accumulation, fold() starts from an explicit initial value while reduce() combines elements starting from the first item.",
+    "resources": [
+      {
+        "title": "Aggregate Collections — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/collection-aggregate.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "defining-classess": {
+    "description": "Defining a class in Kotlin uses the class keyword followed by a header with optional type parameters and primary constructor, plus an optional body containing members and initializer blocks. Concise header declarations let you define properties directly alongside constructor parameters.",
+    "resources": [
+      {
+        "title": "Classes — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/classes.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "properties": {
+    "description": "Kotlin replaces boilerplate Java fields and accessor methods with first-class properties declared via val or var. Properties support custom getters and setters, automatic backing fields accessed via the field identifier, compile-time const val constants, and lateinit initialization.",
+    "resources": [
+      {
+        "title": "Properties — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/properties.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "constructors": {
+    "description": "A Kotlin class can declare one primary constructor in its header alongside init blocks for setup logic, plus optional secondary constructors inside the body that delegate to the primary constructor via this(...). Combining primary constructors with default parameter values eliminates most constructor overloading.",
+    "resources": [
+      {
+        "title": "Classes — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/classes.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "what-is-null-safety": {
+    "description": "Null safety is Kotlin's type-system guarantee that separates references capable of holding null from those that cannot, catching potential NullPointerExceptions at compile time. By forcing explicit handling of nullable values, it eliminates one of the most frequent sources of runtime crashes on the JVM.",
+    "resources": [
+      {
+        "title": "Null Safety — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/null-safety.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "nested-inner-classes": {
+    "description": "A class declared inside another class is nested by default and holds no implicit reference to the outer instance, behaving like a static nested class in Java. Adding the inner modifier grants access to the outer class's members at the cost of retaining an outer reference.",
+    "resources": [
+      {
+        "title": "Nested and Inner Classes — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/nested-classes.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "nullable-vs-non-nullable": {
+    "description": "Regular types such as String cannot hold null, whereas appending a question mark (String?) explicitly permits null values. The compiler forbids calling methods or accessing properties directly on a nullable type until you check for null or use a null-safe operator.",
+    "resources": [
+      {
+        "title": "Null Safety — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/null-safety.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "object-declarations": {
+    "description": "An object declaration creates a lazily initialized, thread-safe singleton in a single statement, while companion objects attach class-scoped factory methods and constants to a class. Object expressions create anonymous, one-time implementations of interfaces or abstract classes on the fly.",
+    "resources": [
+      {
+        "title": "Object Declarations and Expressions — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/object-declarations.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "methods": {
+    "description": "Methods in Kotlin are member functions defined inside classes, interfaces, or objects to encapsulate instance behavior. They support default arguments, named parameters, visibility modifiers, and override checks that require explicit open and override keywords.",
+    "resources": [
+      {
+        "title": "Classes — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/classes.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "creating-instances": {
+    "description": "Kotlin instantiates classes by calling the constructor like a regular function—such as User(\"Ada\")—without a new keyword. Combined with named arguments and companion factory functions, object construction remains readable and self-documenting.",
+    "resources": [
+      {
+        "title": "Classes — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/classes.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "nullability-check-operators": {
+    "description": "Kotlin provides concise operators for working with nullable values: the safe call (?.) invokes members only when non-null, the Elvis operator (?:) supplies a default value or early return, and !! asserts non-nullability at the risk of throwing a NullPointerException.",
+    "resources": [
+      {
+        "title": "Null Safety — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/null-safety.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "class-members": {
+    "description": "A Kotlin class body can contain properties, member functions, secondary constructors, initializer blocks, nested or inner classes, and object declarations. Initializing properties and init blocks executes strictly in top-to-bottom declaration order during instance creation.",
+    "resources": [
+      {
+        "title": "Properties — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/properties.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "safe-casts": {
+    "description": "The safe cast operator (as?) attempts to convert a value to a target type and returns null instead of throwing ClassCastException if the cast fails. Pairing as? with the Elvis operator (?:) provides a clean pattern for handling untyped or polymorphic inputs.",
+    "resources": [
+      {
+        "title": "Type Checks and Casts — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/typecasts.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "visibility-modifiers": {
+    "description": "Kotlin controls declaration access with four visibility modifiers: public (the default), internal (visible within the same compilation module), protected (subclasses only, unavailable at top level), and private (restricted to the declaring class or file).",
+    "resources": [
+      {
+        "title": "Visibility Modifiers — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/visibility-modifiers.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "more-on-classes-objects": {
+    "description": "Beyond standard classes, Kotlin offers specialized constructs—data classes, sealed hierarchies, enums, inline value classes, generics, type aliases, and delegation—to model domain state concisely and enforce invariants at compile time.",
+    "resources": [
+      {
+        "title": "Delegation — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/delegation.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Object Declarations and Expressions — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/object-declarations.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "abstract-class": {
+    "description": "Abstract classes cannot be instantiated directly and serve as base types combining shared state, constructors, and concrete methods with abstract members that subclasses must implement. Both the class and its abstract members are implicitly open for inheritance.",
+    "resources": [
+      {
+        "title": "Classes — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/classes.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "interfaces": {
+    "description": "Kotlin interfaces can declare abstract methods, default method implementations, and abstract or computed properties without backing fields. A class can implement multiple interfaces, and Kotlin supports native interface delegation via the by keyword.",
+    "resources": [
+      {
+        "title": "Interfaces — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/interfaces.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Delegation — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/delegation.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "null-safety": {
+    "description": "Kotlin embeds nullability directly into its type system so nullable and non-nullable references are distinct types verified by the compiler. Safe calls (?.), the Elvis operator (?:), smart casts, and safe casts (as?) let developers handle absence cleanly without defensive boilerplate.",
+    "resources": [
+      {
+        "title": "Null Safety — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/null-safety.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "async-programming": {
+    "description": "Asynchronous programming in Kotlin avoids blocking threads on network, disk, or UI work by using suspending functions and structured coroutines instead of deeply nested callbacks. This lets concurrent workflows read like sequential code while scaling to thousands of lightweight tasks.",
+    "resources": [
+      {
+        "title": "Coroutines Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/coroutines-overview.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "property-delegates": {
+    "description": "Delegated properties hand off getter and setter logic to a reusable delegate object using the by keyword. Standard library delegates include lazy {} for thread-safe deferred initialization, Delegates.observable() for change listeners, and map-backed properties.",
+    "resources": [
+      {
+        "title": "Delegated Properties — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/delegated-properties.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "data-classes": {
+    "description": "Marking a class with data automatically generates equals(), hashCode(), toString(), copy(), and componentN() destructuring functions from its primary constructor properties. Data classes are ideal for immutable value objects, DTOs, and UI state snapshots.",
+    "resources": [
+      {
+        "title": "Data Classes — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/data-classes.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "sealed-class": {
+    "description": "Sealed classes and sealed interfaces restrict direct subclasses to the same package and module, defining a closed hierarchy known at compile time. They model algebraic data types—such as Loading, Success, and Error states—with exhaustive compiler-checked when expressions.",
+    "resources": [
+      {
+        "title": "Sealed Classes and Interfaces — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/sealed-classes.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "coroutines": {
+    "description": "Coroutines are lightweight suspendable computations that pause execution at suspension points without blocking their underlying thread. Built around builders like launch and async, dispatchers, and structured scopes, they simplify concurrent I/O, parallel decomposition, and cancellation.",
+    "resources": [
+      {
+        "title": "Coroutines Basics — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/coroutines-basics.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Coroutines Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/coroutines-overview.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "enum-class": {
+    "description": "Enum classes represent a fixed set of named constants, each capable of holding constructor properties and implementing interfaces. Kotlin provides the modern entries property for allocating-free iteration alongside name, ordinal, and valueOf() lookups.",
+    "resources": [
+      {
+        "title": "Enum Classes — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/enum-classes.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "inline-class": {
+    "description": "Inline value classes (declared with value class and @JvmInline on the JVM) wrap a single property to provide domain-specific type safety—such as UserId or Milliseconds—while compiling down to the underlying type at runtime to avoid wrapper heap allocations.",
+    "resources": [
+      {
+        "title": "Inline Value Classes — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/inline-classes.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "class-generics": {
+    "description": "Generic classes and functions parameterize types with angle brackets while preserving compile-time safety. Kotlin improves on Java wildcards with declaration-site variance (out for producers, in for consumers), star projections (*), upper bounds, and reified type parameters on inline functions.",
+    "resources": [
+      {
+        "title": "Generics: in, out, where — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/generics.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "type-aliases": {
+    "description": "Type aliases introduce alternative names for long generic, function, or nested types using the typealias keyword. They improve readability without creating a distinct runtime type, meaning the alias and its underlying type remain completely interchangeable.",
+    "resources": [
+      {
+        "title": "Type Aliases — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/type-aliases.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "coroutines-behavior": {
+    "description": "Coroutines follow structured concurrency: every coroutine runs inside a CoroutineScope whose Job hierarchy automatically propagates cancellation downward and exceptions upward. Composing suspending functions with async/await and coroutineScope {} ensures concurrent child tasks finish or cancel cleanly together.",
+    "resources": [
+      {
+        "title": "Composing Suspending Functions — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/composing-suspending-functions.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Coroutines Basics — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/coroutines-basics.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "test-library": {
+    "description": "The official kotlin.test library provides multiplatform test annotations (@Test, @BeforeTest) and assertion helpers that delegate to JUnit, TestNG, or platform-native runners. It pairs with kotlinx-coroutines-test for deterministic virtual-time testing of suspending code and flows.",
+    "resources": [
+      {
+        "title": "API References (kotlin.test) — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/api-references.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "asynchronous-flow": {
+    "description": "Kotlin Flow represents a cold asynchronous stream that emits multiple values sequentially over time, supporting backpressure and rich operators like map, filter, flatMapLatest, and flowOn. Hot variants—StateFlow and SharedFlow—broadcast state updates and events to multiple collectors.",
+    "resources": [
+      {
+        "title": "Asynchronous Flow — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/coroutines-flow.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Kotlin Flows on Android — Android Developers",
+        "url": "https://developer.android.com/kotlin/flow",
+        "kind": "docs"
+      }
+    ]
+  },
+  "packages-ecosystem": {
+    "description": "Kotlin projects structure code into hierarchical packages and draw on a mature ecosystem of official JetBrains libraries (kotlinx) and JVM/multiplatform dependencies. Understanding package resolution, imports, and ecosystem tooling keeps multi-module projects maintainable.",
+    "resources": [
+      {
+        "title": "Packages and Imports — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/packages.html",
+        "kind": "docs"
+      },
+      {
+        "title": "API References — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/api-references.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "serialization": {
+    "description": "kotlinx.serialization is Kotlin's official multiplatform, reflection-free serialization library powered by a compiler plugin. Annotating classes with @Serializable generates type-safe serializers for JSON, Protocol Buffers, CBOR, and custom formats with full null-safety and default-value support.",
+    "resources": [
+      {
+        "title": "Kotlin Serialization — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/serialization.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Get Started with Kotlin Serialization",
+        "url": "https://kotlinlang.org/docs/serialization-get-started.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "understanding-packages": {
+    "description": "A package header at the top of a Kotlin source file groups classes, top-level functions, and properties into a shared namespace. Unlike Java, Kotlin does not require directory paths to mirror package names, though matching them remains standard convention for clarity.",
+    "resources": [
+      {
+        "title": "Packages and Imports — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/packages.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Packages and Imports — Kotlin Language Spec",
+        "url": "https://kotlinlang.org/spec/packages-and-imports.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "default-imports": {
+    "description": "Every Kotlin file automatically imports core packages—including kotlin.*, kotlin.collections.*, kotlin.ranges.*, kotlin.sequences.*, kotlin.text.*, and kotlin.io.*—plus platform defaults like java.lang.* on the JVM. These implicit imports keep everyday code uncluttered.",
+    "resources": [
+      {
+        "title": "Packages and Imports — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/packages.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "importing-packages": {
+    "description": "Import directives bring declarations from other packages—including classes, top-level functions, properties, enum entries, and object members—into scope. Star imports (*) load an entire scope, while the as keyword creates a local alias to resolve naming conflicts.",
+    "resources": [
+      {
+        "title": "Packages and Imports — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/packages.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Packages and Imports — Kotlin Language Spec",
+        "url": "https://kotlinlang.org/spec/packages-and-imports.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "coroutines-best-practices": {
+    "description": "Reliable coroutine code injects dispatchers rather than hardcoding them, keeps suspending functions main-safe with withContext, avoids GlobalScope in favor of structured scopes, and never swallows CancellationException. Following these practices prevents leaked jobs, race conditions, and flaky tests.",
+    "resources": [
+      {
+        "title": "Composing Suspending Functions — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/composing-suspending-functions.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Coroutines Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/coroutines-overview.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "kdoc": {
+    "description": "KDoc is Kotlin's documentation comment format, combining Javadoc-style block tags (@param, @return, @property, @throws, @sample, @see) with Markdown for inline formatting and bracketed symbol links. IDEs render KDoc inline and Dokka compiles it into published API reference sites.",
+    "resources": [
+      {
+        "title": "Document Kotlin Code: KDoc — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/kotlin-doc.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "kotlin-libraries": {
+    "description": "JetBrains maintains official multiplatform kotlinx libraries extending the standard library with coroutines, serialization, date-time handling, low-level I/O, immutable collections, and testing. These libraries follow consistent Kotlin idioms across JVM, Android, iOS, JS, and Wasm.",
+    "resources": [
+      {
+        "title": "API References — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/api-references.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "i-o-library": {
+    "description": "kotlinx-io is Kotlin's official multiplatform library for low-level binary I/O built around segmented Buffer, Source, Sink, and immutable ByteString primitives. It also provides portable filesystem abstractions (Path and SystemFileSystem) and bridges to JVM streams and Okio.",
+    "resources": [
+      {
+        "title": "Kotlin/kotlinx-io — GitHub",
+        "url": "https://github.com/kotlin/kotlinx-io",
+        "kind": "official"
+      },
+      {
+        "title": "API References — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/api-references.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "date-time": {
+    "description": "kotlinx-datetime delivers a multiplatform calendar and timezone API featuring LocalDate, LocalTime, LocalDateTime, TimeZone, UtcOffset, and DateTimePeriod. It works alongside kotlin.time.Instant and Duration to handle ISO-8601 parsing and calendar arithmetic safely across platforms.",
+    "resources": [
+      {
+        "title": "Kotlin/kotlinx-datetime — GitHub",
+        "url": "https://github.com/Kotlin/kotlinx-datetime",
+        "kind": "official"
+      }
+    ]
+  },
+  "documentation": {
+    "description": "Documenting Kotlin libraries and services combines concise KDoc comments in source files with automated reference generation via Dokka. Embedding runnable @sample references and clear parameter contracts keeps API docs synchronized with evolving code.",
+    "resources": [
+      {
+        "title": "Document Kotlin Code: KDoc — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/kotlin-doc.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Dokka Introduction — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/dokka-introduction.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "opt-in-requirements": {
+    "description": "Opt-in requirements let library authors mark experimental or delicate APIs with @RequiresOptIn annotations so callers must explicitly consent via @OptIn or propagate the marker. Compiler-enforced opt-in prevents accidental reliance on unstable APIs across teams.",
+    "resources": [
+      {
+        "title": "Opt-in Requirements — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/opt-in-requirements.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "dokka": {
+    "description": "Dokka is JetBrains' API documentation engine for Kotlin and mixed Kotlin-Java projects, parsing both KDoc and Javadoc comments. Invoked through Gradle, Maven, or CLI plugins, it generates searchable HTML sites, Javadoc-compatible output, or Markdown.",
+    "resources": [
+      {
+        "title": "Dokka Introduction — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/dokka-introduction.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Get Started with Dokka — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/dokka-get-started.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "teamcity": {
+    "description": "TeamCity is JetBrains' CI/CD server that natively supports Kotlin builds, Gradle and Maven runners, parallel test execution, and build chains. Notably, TeamCity lets teams define entire pipeline configurations as type-safe code using its Kotlin DSL.",
+    "resources": [
+      {
+        "title": "TeamCity Documentation — JetBrains",
+        "url": "https://www.jetbrains.com/help/teamcity/teamcity-documentation.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "standard-library": {
+    "description": "kotlin-stdlib ships essential building blocks across all targets, including collection and sequence extensions, scope functions, string and regex utilities, ranges, math, duration measurement, and JVM I/O extensions. Mastering the standard library eliminates boilerplate and third-party utility dependencies.",
+    "resources": [
+      {
+        "title": "kotlin-stdlib API Reference — Kotlin Docs",
+        "url": "https://kotlinlang.org/api/core/kotlin-stdlib/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "jvm-metadata": {
+    "description": "The kotlin-metadata-jvm library reads and writes Kotlin-specific metadata—such as nullability, default parameters, and inline functions—stored inside @Metadata annotations on JVM .class files. Compiler plugins, static analyzers, and annotation processors rely on it to inspect Kotlin declarations accurately.",
+    "resources": [
+      {
+        "title": "API References (kotlin-metadata-jvm) — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/api-references.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "gradle-pluggins": {
+    "description": "Kotlin Gradle plugins (such as kotlin(\"jvm\"), kotlin(\"multiplatform\"), and compiler plugins like serialization or all-open) configure compilation, incremental caching, test tasks, and target packaging. Applying them in build.gradle.kts integrates Kotlin seamlessly into Gradle's task graph.",
+    "resources": [
+      {
+        "title": "Configure a Gradle Project — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/gradle.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Gradle Kotlin DSL Primer",
+        "url": "https://docs.gradle.org/current/userguide/kotlin_dsl.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "gradle": {
+    "description": "Gradle is the primary build tool for Kotlin JVM, Android, and Multiplatform projects, offering incremental compilation, build caching, dependency resolution, and a type-safe Kotlin DSL (build.gradle.kts). Version catalogs and convention plugins keep multi-module Kotlin builds consistent.",
+    "resources": [
+      {
+        "title": "Gradle — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/gradle.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Gradle User Manual",
+        "url": "https://docs.gradle.org/current/userguide/userguide.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "build-tools": {
+    "description": "Build tools automate dependency management, Kotlin and Java compilation ordering, testing, and artifact packaging. Gradle with Kotlin DSL is the standard choice for Android and Multiplatform, while Maven remains widely used in enterprise JVM backends.",
+    "resources": [
+      {
+        "title": "Gradle — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/gradle.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Maven — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/maven.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "maven": {
+    "description": "Apache Maven supports Kotlin-only and mixed Kotlin-Java JVM projects via the kotlin-maven-plugin in pom.xml. Enabling plugin extensions or ordering Kotlin compilation before javac ensures Java sources can reference compiled Kotlin classes cleanly.",
+    "resources": [
+      {
+        "title": "Maven — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/maven.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Configure a Maven Project — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/maven-configure-project.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "build-tool-api": {
+    "description": "Kotlin's Build Tool API provides a stable, programmatic interface for invoking the Kotlin compiler and incremental compilation engine from custom or third-party build systems. It decouples build orchestrators from internal compiler implementation details across Kotlin versions.",
+    "resources": [
+      {
+        "title": "Gradle & Compiler Build Tools — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/gradle.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "creating-files": {
+    "description": "On the JVM, Kotlin creates files and directories using java.io.File (createNewFile(), mkdirs()) or java.nio.file.Path extensions in kotlin.io.path such as createFile() and createParentDirectories(). In multiplatform code, kotlinx-io exposes portable Path and SystemFileSystem APIs.",
+    "resources": [
+      {
+        "title": "kotlin-stdlib API Reference (kotlin.io)",
+        "url": "https://kotlinlang.org/api/core/kotlin-stdlib/",
+        "kind": "docs"
+      },
+      {
+        "title": "Kotlin/kotlinx-io — GitHub",
+        "url": "https://github.com/kotlin/kotlinx-io",
+        "kind": "official"
+      }
+    ]
+  },
+  "writing-reading-files": {
+    "description": "Kotlin's standard library extends java.io.File and Path with concise helpers—readText(), readLines(), writeText(), appendText(), and forEachLine()—that handle character encoding and automatically close underlying streams. For large files, streaming line-by-line avoids loading entire files into memory.",
+    "resources": [
+      {
+        "title": "kotlin-stdlib API Reference (kotlin.io)",
+        "url": "https://kotlinlang.org/api/core/kotlin-stdlib/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ci-cd-tools": {
+    "description": "Continuous integration and delivery pipelines automate compiling, linting, running unit and multiplatform tests, and publishing artifacts for Kotlin repositories. Tools such as TeamCity and GitHub Actions pair with Gradle caching to keep feedback loops fast.",
+    "resources": [
+      {
+        "title": "TeamCity Documentation — JetBrains",
+        "url": "https://www.jetbrains.com/help/teamcity/teamcity-documentation.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "ides": {
+    "description": "First-class IDE support accelerates Kotlin development with real-time type inference hints, nullability inspections, automated Java-to-Kotlin conversion, coroutine debugging, and refactoring. IntelliJ IDEA leads for backend, multiplatform, and library work, while Android Studio specializes in Android apps.",
+    "resources": [
+      {
+        "title": "Get Started with Kotlin",
+        "url": "https://kotlinlang.org/docs/getting-started.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Android Studio Overview",
+        "url": "https://developer.android.com/studio",
+        "kind": "official"
+      }
+    ]
+  },
+  "i-o": {
+    "description": "Input and output in Kotlin spans console reading (readln()), JVM File and Path extensions with automatic resource closing via use {}, and cross-platform binary buffers via kotlinx-io. Choosing between simple convenience methods and buffered streams depends on payload size and target platform.",
+    "resources": [
+      {
+        "title": "kotlin-stdlib API Reference (kotlin.io)",
+        "url": "https://kotlinlang.org/api/core/kotlin-stdlib/",
+        "kind": "docs"
+      },
+      {
+        "title": "Kotlin/kotlinx-io — GitHub",
+        "url": "https://github.com/kotlin/kotlinx-io",
+        "kind": "official"
+      }
+    ]
+  },
+  "buffered-streams": {
+    "description": "Buffered readers, writers, and streams (bufferedReader(), bufferedWriter(), buffered()) batch small disk or network reads and writes in memory to cut down expensive system calls. Wrapping them in Kotlin's use {} extension guarantees the stream is flushed and closed even if an exception occurs.",
+    "resources": [
+      {
+        "title": "kotlin-stdlib API Reference (kotlin.io)",
+        "url": "https://kotlinlang.org/api/core/kotlin-stdlib/",
+        "kind": "docs"
+      },
+      {
+        "title": "Kotlin/kotlinx-io — GitHub",
+        "url": "https://github.com/kotlin/kotlinx-io",
+        "kind": "official"
+      }
+    ]
+  },
+  "kotlin-platforms": {
+    "description": "Kotlin compiles to multiple execution targets—JVM, Android, Native (iOS, macOS, Linux, Windows), JavaScript, and WebAssembly—from one cohesive language. Teams can target a single runtime or share common modules across platforms using Kotlin Multiplatform.",
+    "resources": [
+      {
+        "title": "What is Kotlin Multiplatform — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/multiplatform/kmp-overview.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Kotlin Multiplatform Overview",
+        "url": "https://kotlinlang.org/multiplatform/",
+        "kind": "official"
+      }
+    ]
+  },
+  "intellij-idea": {
+    "description": "IntelliJ IDEA, built by JetBrains alongside Kotlin itself, provides the deepest Kotlin editing experience, including K2 compiler mode, smart inspections, Gradle/Maven integration, coroutine debuggers, and Kotlin Notebook support. Both Community and Ultimate editions support full Kotlin development.",
+    "resources": [
+      {
+        "title": "Create a Console App in IntelliJ IDEA — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/jvm-get-started.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Learn Kotlin with JetBrains Academy",
+        "url": "https://www.jetbrains.com/pages/academy/kotlin/",
+        "kind": "course"
+      }
+    ]
+  },
+  "android-studio": {
+    "description": "Android Studio is Google's official IDE for Android development, built on IntelliJ IDEA with dedicated tools for Jetpack Compose previews, emulators, Layout Inspector, Logcat, and performance profilers. It bundles Kotlin and Gradle support out of the box.",
+    "resources": [
+      {
+        "title": "Android Studio — Android Developers",
+        "url": "https://developer.android.com/studio",
+        "kind": "official"
+      },
+      {
+        "title": "Meet Android Studio — Android Developers",
+        "url": "https://developer.android.com/studio/intro",
+        "kind": "docs"
+      }
+    ]
+  },
+  "kotline-notebook": {
+    "description": "Kotlin Notebook (often misspelled Kotline Notebook) is an interactive notebook plugin in IntelliJ IDEA that executes Kotlin code cells alongside Markdown notes, live outputs, and inline library imports. It is widely used for quick API prototyping, exploring data, and documenting workflows.",
+    "resources": [
+      {
+        "title": "Kotlin and Java Libraries for Data Analysis — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/data-analysis-libraries.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Guides and Examples — Kotlin DataFrame",
+        "url": "https://kotlin.github.io/dataframe/guides-and-examples.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "compose-multiplatform": {
+    "description": "Compose Multiplatform is JetBrains' declarative UI framework built on Jetpack Compose that lets you share UI components and state across Android, iOS, desktop (JVM), and web (Wasm/JS). It supports incremental adoption alongside native SwiftUI, Android Views, or Swing screens.",
+    "resources": [
+      {
+        "title": "Compose Multiplatform — Kotlin Official",
+        "url": "https://kotlinlang.org/compose-multiplatform/",
+        "kind": "official"
+      },
+      {
+        "title": "JetBrains/compose-multiplatform — GitHub",
+        "url": "https://github.com/jetbrains/compose-multiplatform",
+        "kind": "official"
+      }
+    ]
+  },
+  "kotlin-multiplatform": {
+    "description": "Kotlin Multiplatform (KMP) allows teams to share common business logic, networking, persistence, and domain models across Android, iOS, desktop, web, and server targets while keeping full access to native platform APIs. Platform-specific behavior is bridged cleanly using expect and actual declarations.",
+    "resources": [
+      {
+        "title": "Get Started with Kotlin Multiplatform",
+        "url": "https://kotlinlang.org/docs/multiplatform/get-started.html",
+        "kind": "docs"
+      },
+      {
+        "title": "What is Kotlin Multiplatform — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/multiplatform/kmp-overview.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "c-interoperability": {
+    "description": "Kotlin/Native's cinterop tool parses C header files via .def configuration files to generate type-safe Kotlin bindings for native C libraries. Developers can allocate unmanaged memory with memScoped, pass pointers safely, and link static or dynamic C libraries directly.",
+    "resources": [
+      {
+        "title": "C, Objective-C, and Swift Library Import — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/native-lib-import-stability.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "swift-objective-c-interop": {
+    "description": "Kotlin/Native provides bidirectional interoperability with Objective-C and Swift, importing Apple system frameworks into Kotlin and exporting shared Kotlin modules as native Apple frameworks. Suspending functions map to Swift async/await or completion handlers, and @Throws bridges exceptions to NSError.",
+    "resources": [
+      {
+        "title": "Interoperability with Swift/Objective-C — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/native-objc-interop.html",
+        "kind": "docs"
+      },
+      {
+        "title": "C, Objective-C, and Swift Library Import — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/native-lib-import-stability.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "java-from-kotlin": {
+    "description": "Kotlin can call Java classes, methods, and SAM interfaces directly, translating Java getters and setters into synthetic Kotlin properties and exposing Java types with unannotated nullability as platform types (T!). Respecting nullability annotations like JSpecify or @Nullable keeps interop boundaries safe.",
+    "resources": [
+      {
+        "title": "Calling Java from Kotlin — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/java-interop.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "kotlin-from-java": {
+    "description": "Java code consumes compiled Kotlin classes seamlessly, accessing properties via generated getters/setters and top-level declarations through synthetic *Kt facade classes. Annotations such as @JvmStatic, @JvmField, @JvmOverloads, and @Throws tailor Kotlin APIs so they feel idiomatic from Java.",
+    "resources": [
+      {
+        "title": "Calling Java from Kotlin & JVM Interop — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/java-interop.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "kotlin-java": {
+    "description": "Running on the JVM gives Kotlin 100% compatibility with Java bytecode, build tools, profilers, and the vast Java library ecosystem. Teams can migrate existing Java applications file-by-file without rewriting working modules or sacrificing runtime performance.",
+    "resources": [
+      {
+        "title": "Calling Java from Kotlin — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/java-interop.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Get Started with Kotlin",
+        "url": "https://kotlinlang.org/docs/getting-started.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "spring-boot": {
+    "description": "Spring Boot offers first-class Kotlin support with null-safe JSpecify APIs, coroutine-friendly WebFlux controllers, idiomatic Kotlin DSLs for beans and routing, and Jackson data-class serialization. The Kotlin Spring compiler plugin automatically opens classes annotated with @Component or @Service for proxying.",
+    "resources": [
+      {
+        "title": "Get Started with Spring Boot and Kotlin — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/jvm-get-started-spring-boot.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Building Web Applications with Spring Boot and Kotlin — Spring.io",
+        "url": "https://spring.io/guides/tutorials/spring-boot-kotlin/",
+        "kind": "official"
+      }
+    ]
+  },
+  "kotlin-native": {
+    "description": "Kotlin/Native compiles Kotlin source code via LLVM into standalone native binaries that run without a virtual machine on iOS, macOS, Linux, and Windows. It powers the iOS side of Kotlin Multiplatform and integrates directly with C and Objective-C platform libraries.",
+    "resources": [
+      {
+        "title": "What is Kotlin Multiplatform — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/multiplatform/kmp-overview.html",
+        "kind": "docs"
+      },
+      {
+        "title": "C, Objective-C, and Swift Library Import — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/native-lib-import-stability.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "kotlin-wasm": {
+    "description": "Kotlin/Wasm compiles Kotlin code to WebAssembly using WasmGC for fast browser execution (wasmJs) or WASI runtimes outside the browser (wasmWasi). It serves as the primary web rendering target for Compose Multiplatform while offering low-overhead JavaScript interoperability.",
+    "resources": [
+      {
+        "title": "Kotlin/Wasm — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/wasm-overview.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Web Development Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/web-overview.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "android-jetpack": {
+    "description": "Android Jetpack is Google's suite of Kotlin-first libraries—including Compose, ViewModel, Room, Navigation, DataStore, and WorkManager—designed to handle lifecycle management, persistence, and UI cleanly. Many Jetpack components now ship multiplatform artifacts for shared KMP architectures.",
+    "resources": [
+      {
+        "title": "Android Jetpack — Android Developers",
+        "url": "https://developer.android.com/jetpack",
+        "kind": "official"
+      }
+    ]
+  },
+  "kotlin-javascript": {
+    "description": "Kotlin/JS transpiles Kotlin code and compatible dependencies into JavaScript modules (ESM, CommonJS, UMD) targeting browsers or Node.js. It allows sharing validation, models, and client logic with TypeScript/JavaScript frontends or consuming npm packages directly.",
+    "resources": [
+      {
+        "title": "Kotlin/JavaScript — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/js-overview.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Web Development Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/web-overview.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "android-development": {
+    "description": "Kotlin is Google's preferred language for Android development, backed by KTX extensions, coroutines, Flow, and Jetpack Compose. Writing Android apps in Kotlin reduces boilerplate, prevents common null crashes, and unlocks modern declarative UI workflows.",
+    "resources": [
+      {
+        "title": "Kotlin on Android — Android Developers",
+        "url": "https://developer.android.com/kotlin",
+        "kind": "official"
+      },
+      {
+        "title": "Android Jetpack — Android Developers",
+        "url": "https://developer.android.com/jetpack",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ktor": {
+    "description": "Ktor is JetBrains' asynchronous, coroutine-native framework for building lightweight HTTP servers, microservices, WebSockets, and multiplatform HTTP clients in Kotlin. Its modular plugin pipeline and type-safe routing DSL avoid heavy reflection and keep startup fast.",
+    "resources": [
+      {
+        "title": "Ktor Official Documentation",
+        "url": "https://ktor.io/docs/welcome.html",
+        "kind": "official"
+      },
+      {
+        "title": "Create a Ktor Client Application — Ktor Docs",
+        "url": "https://ktor.io/docs/client-create-new-application.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "spring": {
+    "description": "The Spring Framework provides deep Kotlin integration across dependency injection, reactive WebFlux coroutines, functional routing DSLs, and extension functions over core Java APIs. Using Kotlin with Spring preserves enterprise ecosystem breadth while making configuration and controllers far more concise.",
+    "resources": [
+      {
+        "title": "Building Web Applications with Spring Boot and Kotlin — Spring.io",
+        "url": "https://spring.io/guides/tutorials/spring-boot-kotlin/",
+        "kind": "official"
+      }
+    ]
+  },
+  "kotlin-applications": {
+    "description": "Kotlin powers production software across Android mobile apps, high-throughput JVM microservices, cross-platform desktop and iOS clients, build scripts, data pipelines, and AI agents. Each application domain pairs the core language with specialized frameworks and runtimes.",
+    "resources": [
+      {
+        "title": "Get Started with Kotlin",
+        "url": "https://kotlinlang.org/docs/getting-started.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Kotlin Multiplatform Overview",
+        "url": "https://kotlinlang.org/multiplatform/",
+        "kind": "official"
+      }
+    ]
+  },
+  "android-sdk": {
+    "description": "The Android SDK supplies the platform APIs, build tools, system images, and emulators needed to compile and run apps on Android devices. Kotlin code calls Android SDK APIs directly while benefiting from Jetpack KTX wrappers that add idiomatic extensions and coroutine support.",
+    "resources": [
+      {
+        "title": "Kotlin on Android — Android Developers",
+        "url": "https://developer.android.com/kotlin",
+        "kind": "official"
+      },
+      {
+        "title": "Android Studio Overview — Android Developers",
+        "url": "https://developer.android.com/studio/intro",
+        "kind": "docs"
+      }
+    ]
+  },
+  "quarkus": {
+    "description": "Quarkus is a Kubernetes-native JVM framework offering first-class Kotlin support, live dev reload, Mutiny coroutine integration, and GraalVM native image compilation. Its quarkus-kotlin extension configures all-open proxies and fast startup for cloud-native microservices.",
+    "resources": [
+      {
+        "title": "Using Kotlin with Quarkus — Quarkus Guides",
+        "url": "https://quarkus.io/guides/kotlin/",
+        "kind": "official"
+      }
+    ]
+  },
+  "vert-x": {
+    "description": "Eclipse Vert.x is a non-blocking, event-driven JVM toolkit whose Kotlin modules provide idiomatic data-object builders and coroutine integration via CoroutineVerticle. Pairing Vert.x's event loop with Kotlin coroutines lets developers write sequential-looking code that handles high concurrency without blocking kernel threads.",
+    "resources": [
+      {
+        "title": "Vert.x Kotlin Coroutines — Eclipse Vert.x Docs",
+        "url": "https://vertx.io/docs/vertx-lang-kotlin-coroutines/kotlin/",
+        "kind": "official"
+      },
+      {
+        "title": "Vert.x for Kotlin — Eclipse Vert.x Docs",
+        "url": "https://vertx.io/docs/4.1.8/vertx-core/kotlin/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "kotlin-scripting": {
+    "description": "Kotlin scripting executes .kts files directly without explicit compilation steps, powering Gradle Kotlin DSL build scripts, automation utilities, and embedded application DSLs. Using the Kotlin scripting host API, teams can also define custom script templates with automatic Maven dependency resolution.",
+    "resources": [
+      {
+        "title": "Get Started with Kotlin Custom Scripting — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/custom-script-deps-tutorial.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "server-side-apps": {
+    "description": "Server-side Kotlin combines JVM maturity and observability with coroutines, null safety, and expressive DSLs for REST, gRPC, and event-driven backends. Production teams commonly build services on Spring Boot, Ktor, Quarkus, or Vert.x while optionally sharing models with client apps.",
+    "resources": [
+      {
+        "title": "Get Started with Spring Boot and Kotlin — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/jvm-get-started-spring-boot.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Ktor Official Documentation",
+        "url": "https://ktor.io/docs/welcome.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "kotlin-notebooks": {
+    "description": "Kotlin Notebooks bring interactive, cell-based execution to IntelliJ IDEA and Jupyter environments, combining executable Kotlin cells with Markdown, rich tables, and inline charts. They integrate seamlessly with Kotlin DataFrame, Kandy, and Ktor for exploratory data analysis and API testing.",
+    "resources": [
+      {
+        "title": "Kotlin and Java Libraries for Data Analysis — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/data-analysis-libraries.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Guides and Examples — Kotlin DataFrame",
+        "url": "https://kotlin.github.io/dataframe/guides-and-examples.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "kotlin-dataframe": {
+    "description": "Kotlin DataFrame is JetBrains' open-source library for type-safe, in-memory structured data processing across CSV, JSON, Excel, Parquet, Apache Arrow, and SQL databases. Its compiler plugin and notebook integration generate typed column properties so transformations catch schema mismatches early.",
+    "resources": [
+      {
+        "title": "Kotlin DataFrame Documentation",
+        "url": "https://kotlin.github.io/dataframe/home.html",
+        "kind": "official"
+      },
+      {
+        "title": "Kotlin and Java Libraries for Data Analysis — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/data-analysis-libraries.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "kandy": {
+    "description": "Kandy is JetBrains' open-source plotting library for Kotlin that provides a type-safe, hierarchical DSL for building statistical and interactive charts. It integrates directly with Kotlin collections, Kotlin DataFrame, and Kotlin Notebooks, rendering via Lets-Plot or Apache ECharts.",
+    "resources": [
+      {
+        "title": "Kandy Documentation — Kotlin",
+        "url": "https://kotlin.github.io/kandy/welcome.html",
+        "kind": "official"
+      },
+      {
+        "title": "Kandy Overview — Kotlin",
+        "url": "https://kotlin.github.io/kandy/overview.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "popular-frameworks": {
+    "description": "Kotlin's backend ecosystem centers on Spring Boot for full-featured enterprise services, Ktor for lightweight coroutine-native apps, Quarkus for fast cloud-native JVM and native deployments, and Vert.x for reactive event-loop architectures. Choosing among them depends on team conventions, startup footprint, and ecosystem needs.",
+    "resources": [
+      {
+        "title": "Ktor Official Documentation",
+        "url": "https://ktor.io/docs/welcome.html",
+        "kind": "official"
+      },
+      {
+        "title": "Using Kotlin with Quarkus — Quarkus Guides",
+        "url": "https://quarkus.io/guides/kotlin/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "koog": {
+    "description": "Koog is JetBrains' open-source, Kotlin-first framework for building and running AI agents across JVM, JS, WasmJS, Android, and iOS targets. It provides a strongly typed DSL for graph-based agent workflows, tool calling, Model Context Protocol (MCP) integration, persistence, history compression, and OpenTelemetry tracing.",
+    "resources": [
+      {
+        "title": "Koog Documentation — JetBrains",
+        "url": "https://docs.koog.ai/",
+        "kind": "official"
+      },
+      {
+        "title": "Koog Overview — JetBrains",
+        "url": "https://www.jetbrains.com/koog/",
+        "kind": "official"
+      }
+    ]
+  },
+  "ai-development": {
+    "description": "Kotlin supports AI and LLM engineering through Koog for type-safe multiplatform AI agents, Kotlin DataFrame and Kandy for data preparation and visualization, and full JVM access to Java ML and vector-database ecosystems. Coroutines and structured serialization make orchestrating tool calls and streaming model responses straightforward.",
+    "resources": [
+      {
+        "title": "Koog Documentation — JetBrains",
+        "url": "https://docs.koog.ai/",
+        "kind": "official"
+      },
+      {
+        "title": "Kotlin and Java Libraries for Data Analysis — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/data-analysis-libraries.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "android": {
+    "description": "The Android learning track builds directly on Kotlin fundamentals to cover app components, Jetpack Compose UI, lifecycle-aware state management, offline storage with Room, dependency injection, and Play Store release engineering.",
+    "resources": [
+      {
+        "title": "Kotlin on Android — Android Developers",
+        "url": "https://developer.android.com/kotlin",
+        "kind": "official"
+      }
+    ]
+  },
+  "java": {
+    "description": "Learning Java alongside Kotlin deepens your understanding of JVM bytecode, garbage collection, concurrency primitives, and enterprise libraries that Kotlin interoperates with daily. Knowing both languages makes maintaining hybrid repositories and debugging JVM runtime issues much easier.",
+    "resources": [
+      {
+        "title": "Calling Java from Kotlin — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/java-interop.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "visit-the-following-roadmaps-to-keep-learning": {
+    "description": "After mastering Kotlin's core language, coroutines, and build tooling, broaden your engineering impact by specializing in Android app architecture, JVM backend systems, or full-stack multiplatform delivery. Hands-on projects across these adjacent paths reinforce idiomatic Kotlin design.",
+    "resources": [
+      {
+        "title": "Kotlin Multiplatform — Build Cross-Platform Apps",
+        "url": "https://kotlinlang.org/multiplatform/",
+        "kind": "official"
+      },
+      {
+        "title": "Learn Kotlin with JetBrains Academy",
+        "url": "https://www.jetbrains.com/pages/academy/kotlin/",
+        "kind": "course"
+      }
+    ]
+  },
+  "full-stack": {
+    "description": "Full-stack Kotlin development combines backend APIs built with Ktor or Spring Boot and frontend clients powered by Kotlin/JS, Kotlin/Wasm, or Compose Multiplatform. Sharing DTOs, validation rules, and serialization schemas across client and server eliminates duplicate contract maintenance.",
+    "resources": [
+      {
+        "title": "Web Development Overview — Kotlin Docs",
+        "url": "https://kotlinlang.org/docs/web-overview.html",
+        "kind": "docs"
+      },
+      {
+        "title": "Ktor Official Documentation",
+        "url": "https://ktor.io/docs/welcome.html",
+        "kind": "official"
+      }
+    ]
+  }
+}

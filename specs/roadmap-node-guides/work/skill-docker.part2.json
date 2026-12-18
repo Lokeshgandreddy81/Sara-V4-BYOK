@@ -1,0 +1,887 @@
+{
+  "distroless-images-googlecontainertools": {
+    "description": "GoogleContainerTools Distroless images contain only your application runtime (such as glibc, CA certs, tzdata, or a JVM/Python runtime) with no shell, package manager, or coreutils. Removing sh and curl drastically reduces CVEs and limits post-exploitation movement, at the cost of needing ephemeral debug containers instead of docker exec sh.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GoogleContainerTools/distroless on GitHub",
+        "url": "https://github.com/GoogleContainerTools/distroless"
+      }
+    ]
+  },
+  "from-scratch-statically-compiled-go-rust": {
+    "description": "FROM scratch starts from an empty 0-byte filesystem with zero OS files, ideal for statically linked Go (CGO_ENABLED=0) or Rust musl binaries copied from a builder stage. Remember to copy /etc/ssl/certs/ca-certificates.crt and /etc/passwd if your binary makes outbound HTTPS calls or runs as a non-root user.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Multi-stage builds",
+        "url": "https://docs.docker.com/build/building/multi-stage/"
+      }
+    ]
+  },
+  "layer-caching-multi-stage": {
+    "description": "BuildKit caches each Dockerfile step by hashing its instruction and input files; changing one layer invalidates every subsequent layer in that stage. Combining cache-friendly instruction ordering with multi-stage builds, .dockerignore, and cache mounts keeps CI rebuilds down to a few seconds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Optimize cache usage in builds",
+        "url": "https://docs.docker.com/build/cache/optimize/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker: Multi-stage builds",
+        "url": "https://docs.docker.com/build/building/multi-stage/"
+      }
+    ]
+  },
+  "multi-stage-builds-builder-vs-final-image": {
+    "description": "Multi-stage Dockerfiles use multiple FROM blocks—such as FROM golang AS builder followed by FROM gcr.io/distroless/static—and pull only compiled outputs forward with COPY --from=builder. Compilers, SDKs, and dev dependencies stay behind in discarded stages, slashing final image size and CVE count.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Multi-stage builds",
+        "url": "https://docs.docker.com/build/building/multi-stage/"
+      }
+    ]
+  },
+  "layer-caching-order-copy-manifests-before-source": {
+    "description": "Copy dependency manifests (package-lock.json, requirements.txt, go.mod) and run package installation before copying application source code. Because source files change on almost every commit while lockfiles change rarely, this ordering preserves the expensive dependency layer in cache across builds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Optimize cache usage in builds",
+        "url": "https://docs.docker.com/build/cache/optimize/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker: Understanding image layers",
+        "url": "https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/"
+      }
+    ]
+  },
+  "dockerignore-rules-git-node-modules-logs": {
+    "description": "A .dockerignore file excludes paths like .git, node_modules, .env, build artifacts, and logs from the build context sent to BuildKit. Excluding them avoids slow context uploads, prevents local secrets from leaking into images, and stops unrelated file edits from busting COPY . cache layers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: .dockerignore files",
+        "url": "https://docs.docker.com/build/concepts/context/#dockerignore-files"
+      }
+    ]
+  },
+  "docker-buildkit-docker-buildkit-1-buildx": {
+    "description": "BuildKit is Docker's modern LLB-based builder backend that executes independent stages in parallel, skips unused stages, and supports secret and cache mounts. docker buildx extends it with multi-platform builds (linux/amd64, linux/arm64), remote builders, and external registry or GitHub Actions cache backends.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: BuildKit",
+        "url": "https://docs.docker.com/build/buildkit/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker: Cache storage backends",
+        "url": "https://docs.docker.com/build/cache/backends/"
+      }
+    ]
+  },
+  "cache-mounts-mount-type-cache": {
+    "description": "RUN --mount=type=cache,target=/root/.cache/pip persists package manager caches (pip, npm, apt, Cargo, Go modules) across builds inside BuildKit without baking those cached files into the final image layer. Remember to avoid rm-ing the mounted cache directory or apt's docker-clean hook so cached downloads stay reusable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Optimize cache usage in builds",
+        "url": "https://docs.docker.com/build/cache/optimize/"
+      }
+    ]
+  },
+  "persistent-storage-volumes": {
+    "description": "A container's writable overlay layer is ephemeral and deleted with the container, and incurs copy-on-write overhead on heavy writes. To persist database files, share code during development, or hold volatile secrets in RAM, attach named volumes, bind mounts, or tmpfs mounts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Volumes",
+        "url": "https://docs.docker.com/engine/storage/volumes/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker: Storage drivers",
+        "url": "https://docs.docker.com/engine/storage/drivers/"
+      }
+    ]
+  },
+  "storage-mount-types": {
+    "description": "Docker offers three primary mount types—named volumes managed by the engine, bind mounts pointing to arbitrary host paths, and in-memory tmpfs mounts. Prefer --mount over -v for clarity because --mount fails fast on missing bind paths instead of silently creating an empty directory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Volumes",
+        "url": "https://docs.docker.com/engine/storage/volumes/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker: Bind mounts",
+        "url": "https://docs.docker.com/engine/storage/bind-mounts/"
+      }
+    ]
+  },
+  "named-volumes-managed-by-docker-engine-in-var-lib-docker": {
+    "description": "Named volumes are created and managed by Docker under /var/lib/docker/volumes/, decoupled from host directory layouts and manageable via docker volume ls and backup containers. They are the recommended storage option for stateful databases and automatically pre-populate from the image directory on first mount.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Volumes",
+        "url": "https://docs.docker.com/engine/storage/volumes/"
+      }
+    ]
+  },
+  "bind-mounts-direct-host-directory-mapping-for-local-dev": {
+    "description": "Bind mounts map an explicit host file or directory directly into a container, making them ideal for live-reloading source code during local development or injecting host config files. Because containers get read-write host access by default, add :ro (readonly) whenever writes are unnecessary and watch for UID/GID permission mismatches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Bind mounts",
+        "url": "https://docs.docker.com/engine/storage/bind-mounts/"
+      }
+    ]
+  },
+  "tmpfs-mounts-in-memory-volatile-storage-for-secrets": {
+    "description": "On Linux hosts, tmpfs mounts store files purely in host RAM so sensitive tokens, caches, or scratch files never touch disk and vanish immediately when the container stops. Remember that tmpfs usage counts against the container's cgroup memory limit, so cap it with size= and consider noexec,nosuid.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: tmpfs mounts",
+        "url": "https://docs.docker.com/engine/storage/tmpfs/"
+      }
+    ]
+  },
+  "volume-drivers-cloud-storage-plugins": {
+    "description": "Volume drivers extend Docker volumes beyond local disk to NFS shares, SMB, AWS EBS/EFS, or distributed block stores via plugin APIs. Using a driver lets you attach remote or encrypted storage through standard docker volume create -d <driver> commands without coupling containers to host mount scripts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Volumes",
+        "url": "https://docs.docker.com/engine/storage/volumes/"
+      }
+    ]
+  },
+  "storage-mechanics-cow": {
+    "description": "Container filesystems stack immutable image layers beneath a thin per-container writable layer using a union filesystem and copy-on-write. Understanding how overlay2 resolves reads, copies files up on modification, and interacts with --read-only prevents performance traps on write-heavy workloads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Storage drivers",
+        "url": "https://docs.docker.com/engine/storage/drivers/"
+      }
+    ]
+  },
+  "union-filesystem-unionfs": {
+    "description": "A union filesystem merges multiple separate directories into a single coherent directory tree where upper layers shadow or whiteout files in lower layers. Docker uses union mounts so hundreds of containers built from the same base image share identical read-only layers on disk and in the Linux page cache.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: OverlayFS storage driver",
+        "url": "https://docs.docker.com/engine/storage/drivers/overlayfs-driver/"
+      }
+    ]
+  },
+  "overlay2-storage-driver": {
+    "description": "overlay2 is Linux's standard OverlayFS-based storage driver for Docker, combining up to 128 read-only lowerdir image layers with a writable upperdir into a merged mount. It shares kernel page cache across containers for high memory density and requires backing filesystems like ext4 or XFS formatted with d_type=true.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: OverlayFS storage driver",
+        "url": "https://docs.docker.com/engine/storage/drivers/overlayfs-driver/"
+      }
+    ]
+  },
+  "copy-on-write-cow-strategy": {
+    "description": "Under copy-on-write, reading an unmodified file hits the shared read-only lower layer directly; the first write triggers a copy_up that duplicates the entire file into the container's upperdir before modifying it. Because copying up large files is slow and bloats container layers, always place write-heavy databases on volumes instead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Storage drivers",
+        "url": "https://docs.docker.com/engine/storage/drivers/"
+      }
+    ]
+  },
+  "read-only-root-filesystem-read-only": {
+    "description": "Running docker run --read-only mounts the container's root filesystem immutable so a compromised process cannot overwrite binaries, drop malware, or tamper with libraries. Pair --read-only with targeted tmpfs mounts for /tmp or /var/run and explicit volumes for legitimate writable data paths.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Docker Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "Docker: tmpfs mounts",
+        "url": "https://docs.docker.com/engine/storage/tmpfs/"
+      }
+    ]
+  },
+  "container-networking": {
+    "description": "Docker's pluggable networking subsystem connects containers to each other, the host, and external networks via drivers like bridge, host, overlay, macvlan, and none. Mastering user-defined bridges, port publishing, embedded DNS, and host firewall rules prevents both unreachable services and accidental public port exposure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Networking overview",
+        "url": "https://docs.docker.com/engine/network/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker: Network drivers",
+        "url": "https://docs.docker.com/engine/network/drivers/"
+      }
+    ]
+  },
+  "network-drivers": {
+    "description": "Docker ships with six core network drivers—bridge for single-host isolation, host for direct host-stack sharing, overlay for multi-host clusters, macvlan and ipvlan for physical LAN integration, and none for complete network cut-off. Pick the driver that matches your isolation, latency, and multi-host topology requirements.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Network drivers",
+        "url": "https://docs.docker.com/engine/network/drivers/"
+      }
+    ]
+  },
+  "bridge-network-default-docker0-vs-custom-bridge": {
+    "description": "The default bridge (docker0) attaches every unspecified container to one shared subnet and lacks automatic DNS resolution between container names. Always create a user-defined bridge with docker network create (or Compose) to gain automatic container-name DNS, isolated subnets per stack, and live connect/disconnect support.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Bridge network driver",
+        "url": "https://docs.docker.com/engine/network/drivers/bridge/"
+      }
+    ]
+  },
+  "host-network-net-host-for-raw-network-speed": {
+    "description": "Passing --network host removes network namespace isolation so the container binds directly to the host's network interfaces with zero NAT or veth overhead. It is useful for high-throughput proxies or network monitoring tools on Linux, but port publishing flags (-p) are ignored and port conflicts occur directly on the host.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Network drivers",
+        "url": "https://docs.docker.com/engine/network/drivers/"
+      }
+    ]
+  },
+  "overlay-network-multi-host-swarm-k8s-clusters": {
+    "description": "Overlay networks encapsulate container traffic in VXLAN tunnels across multiple Docker hosts so services communicate over a virtual flat subnet without manual OS routing. In Docker Swarm, creating an overlay network with --opt encrypted enables IPsec encryption at the cost of measurable CPU and throughput overhead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Overlay network driver",
+        "url": "https://docs.docker.com/engine/network/drivers/overlay/"
+      }
+    ]
+  },
+  "macvlan-ipvlan-physical-network-device-assignment": {
+    "description": "Macvlan assigns each container a distinct MAC address on the physical LAN so legacy apps appear as standalone network devices, while IPvlan shares the host's MAC to avoid switch port-security limits and supports L2/L3 modes. Neither driver allows direct container-to-host communication over the parent interface without a separate macvlan subinterface.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Macvlan network driver",
+        "url": "https://docs.docker.com/engine/network/drivers/macvlan/"
+      }
+    ]
+  },
+  "none-network-complete-network-isolation": {
+    "description": "Attaching a container with --network none disables all external networking, leaving only the container's private loopback (lo) interface. Use it for air-gapped batch processing, untrusted file parsing, or cryptographic signing jobs that must never send or receive network packets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Network drivers",
+        "url": "https://docs.docker.com/engine/network/drivers/"
+      }
+    ]
+  },
+  "port-mapping-dns-discovery": {
+    "description": "Exposing containerized services externally relies on host-to-container port publishing and iptables/nftables NAT rules, while internal service-to-service discovery relies on Docker's embedded DNS server on custom networks. Binding published ports to 127.0.0.1 when only local access is needed avoids accidental internet exposure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Networking overview",
+        "url": "https://docs.docker.com/engine/network/"
+      }
+    ]
+  },
+  "port-mapping-p-host-port-container-port": {
+    "description": "The -p flag maps a host port to a container port, such as -p 127.0.0.1:8080:80/tcp. Omitting the host IP binds 0.0.0.0 on all interfaces and inserts NAT rules that bypass UFW INPUT rules on Linux, so always prefix 127.0.0.1: for local databases or admin panels.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Packet filtering and firewalls",
+        "url": "https://docs.docker.com/engine/network/packet-filtering-firewalls/"
+      }
+    ]
+  },
+  "random-host-port-assignment-p": {
+    "description": "Passing uppercase -P (--publish-all) automatically binds every port declared with EXPOSE in the image to a random ephemeral high port on the host. This avoids port collisions when running multiple instances of the same image locally; inspect the assigned host ports with docker port <container>.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Networking overview",
+        "url": "https://docs.docker.com/engine/network/"
+      }
+    ]
+  },
+  "embedded-dns-server-127-0-0-11-on-custom-networks": {
+    "description": "Containers on user-defined networks receive nameserver 127.0.0.11 in /etc/resolv.conf, pointing to Docker's embedded DNS server. It resolves sibling container names and network aliases locally and forwards external queries to the host's configured upstream DNS resolvers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Networking overview",
+        "url": "https://docs.docker.com/engine/network/"
+      }
+    ]
+  },
+  "container-to-container-name-resolution": {
+    "description": "On any user-defined bridge or Compose network, containers can reach each other by container name, Compose service name, or custom --alias without hardcoding ephemeral IP addresses. If two services share multiple networks or need round-robin lookup across replicas, DNS returns all matching container IPs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Bridge network driver",
+        "url": "https://docs.docker.com/engine/network/drivers/bridge/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker Compose: Networking",
+        "url": "https://docs.docker.com/compose/how-tos/networking/"
+      }
+    ]
+  },
+  "iptables-rules-packet-routing-by-docker": {
+    "description": "On Linux, Docker enables IP forwarding and manages NAT and filter chains (such as DOCKER and DOCKER-USER) via iptables or the nftables backend to implement port publishing and container masquerading. Because NAT prerouting runs before UFW's INPUT chain, place custom host firewall restrictions in the DOCKER-USER chain.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Packet filtering and firewalls",
+        "url": "https://docs.docker.com/engine/network/packet-filtering-firewalls/"
+      }
+    ]
+  },
+  "docker-compose-core": {
+    "description": "Docker Compose defines and runs multi-container applications from a declarative compose.yaml file covering services, networks, volumes, configs, and secrets. It turns a tangle of docker run flags into one reproducible command for local development, integration testing, and single-host deployments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Compose Overview",
+        "url": "https://docs.docker.com/compose/"
+      },
+      {
+        "kind": "official",
+        "title": "How Compose works",
+        "url": "https://docs.docker.com/compose/intro/compose-application-model/"
+      }
+    ]
+  },
+  "compose-cli": {
+    "description": "The docker compose plugin manages the full lifecycle of a Compose project—building images, starting and stopping stacks, streaming multiplexed logs, and running one-off tasks. Project names scope all generated containers, networks, and volumes so multiple stacks can coexist cleanly on one machine.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How Compose works",
+        "url": "https://docs.docker.com/compose/intro/compose-application-model/"
+      }
+    ]
+  },
+  "docker-compose-up-d-detached-build": {
+    "description": "docker compose up creates networks and volumes, builds images if missing, and starts every service in dependency order. Pass -d to run detached in the background, --build to force rebuilding modified Dockerfiles, and --remove-orphans to clean up containers for services removed from compose.yaml.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "docker compose up reference",
+        "url": "https://docs.docker.com/reference/cli/docker/compose/up/"
+      }
+    ]
+  },
+  "docker-compose-down-v-remove-volumes": {
+    "description": "docker compose down stops and removes containers and default networks created by the stack while preserving named volumes by default. Adding -v deletes named and anonymous volumes declared in the Compose file, which is handy for resetting a test database but destructive in production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "docker compose down reference",
+        "url": "https://docs.docker.com/reference/cli/docker/compose/down/"
+      }
+    ]
+  },
+  "docker-compose-ps-docker-compose-logs": {
+    "description": "docker compose ps lists all containers belonging to the current project along with published ports and health status. docker compose logs aggregates color-coded stdout/stderr across services, supporting -f to follow, --tail to cap history, and optional service names to isolate one component.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How Compose works",
+        "url": "https://docs.docker.com/compose/intro/compose-application-model/"
+      }
+    ]
+  },
+  "docker-compose-exec-run": {
+    "description": "docker compose exec runs a command inside an already running service container (such as opening psql in db), whereas docker compose run spins up a brand-new container from a service's config for one-off jobs like migrations or tests. Always pair docker compose run with --rm to avoid leaving stopped containers behind.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Compose Overview",
+        "url": "https://docs.docker.com/compose/"
+      }
+    ]
+  },
+  "docker-compose-v2-docker-compose-vs-docker-compose-v1": {
+    "description": "Docker Compose v2 is a Go-based Docker CLI plugin invoked as docker compose (with a space), replacing the deprecated Python standalone docker-compose v1 binary. V2 integrates directly with BuildKit, supports Compose Specification features like profiles and watch, and names containers with hyphens rather than underscores.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Compose Overview",
+        "url": "https://docs.docker.com/compose/"
+      }
+    ]
+  },
+  "compose-file-architecture": {
+    "description": "A canonical compose.yaml file (no top-level version key required under the Compose Specification) organizes an application into five top-level sections: services, networks, volumes, configs, and secrets. Keeping infrastructure definitions alongside app code makes onboarding and CI parity effortless.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Compose file reference",
+        "url": "https://docs.docker.com/reference/compose-file/"
+      }
+    ]
+  },
+  "services-block-image-build-command": {
+    "description": "Each entry under services defines a container template specifying an image and/or build context, optional command override, ports, environment, volumes, and networks. Providing both build and image tags the locally built image with that name so docker compose push can publish it directly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Compose file reference: Services",
+        "url": "https://docs.docker.com/reference/compose-file/services/"
+      }
+    ]
+  },
+  "networks-declaration-aliases": {
+    "description": "Declaring custom top-level networks in compose.yaml lets you segment traffic—for instance placing a reverse proxy and API on a frontend network and keeping the database exclusively on an internal backend network. Service-level aliases register extra DNS hostnames for a container on that network.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Compose: Networking",
+        "url": "https://docs.docker.com/compose/how-tos/networking/"
+      }
+    ]
+  },
+  "named-volumes-declaration": {
+    "description": "Top-level volumes keys in compose.yaml declare persistent Docker-managed volumes that multiple services can mount by name without tying the stack to host paths. Mark an existing volume external: true when you want Compose to attach to pre-provisioned storage and never delete it on compose down -v.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Compose file reference",
+        "url": "https://docs.docker.com/reference/compose-file/"
+      }
+    ]
+  },
+  "secrets-and-configs": {
+    "description": "Compose secrets mount sensitive files read-only at /run/secrets/<name> inside specific services so passwords never appear in container env vars or docker inspect output. Configs follow a similar pattern for non-sensitive configuration files, keeping images generic across staging and production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Compose: Manage secrets securely",
+        "url": "https://docs.docker.com/compose/how-tos/use-secrets/"
+      }
+    ]
+  },
+  "multiple-compose-files-f-override-pattern": {
+    "description": "Passing multiple -f flags—such as docker compose -f compose.yaml -f compose.prod.yaml up—merges files in order, overriding scalar fields and appending lists like ports or volumes. By default Compose automatically loads compose.override.yaml alongside compose.yaml for local dev mounts and debug ports.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How Compose works",
+        "url": "https://docs.docker.com/compose/intro/compose-application-model/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker Compose: Pre-defined environment variables",
+        "url": "https://docs.docker.com/compose/how-tos/environment-variables/envvars/"
+      }
+    ]
+  },
+  "advanced-compose-patterns": {
+    "description": "Production-grade Compose stacks use environment interpolation, profiles for optional services, YAML anchors to eliminate duplication, health-gated startup order, restart policies, and resource limits. These features keep multi-service stacks maintainable across local dev, CI, and production hosts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Compose file reference",
+        "url": "https://docs.docker.com/reference/compose-file/"
+      }
+    ]
+  },
+  "configuration-profiles": {
+    "description": "Managing configuration across environments in Compose relies on .env interpolation, env_file lists, YAML extension fields for shared defaults, and profiles to toggle optional tools. Together they prevent copying entire compose.yaml files for every environment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Compose: Set environment variables",
+        "url": "https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/"
+      }
+    ]
+  },
+  "env-files-environment-variable-interpolation": {
+    "description": "Compose automatically reads a .env file in the project directory to substitute ${VAR:-default} expressions inside compose.yaml before containers start. Note the distinction: .env populates interpolation variables for the Compose file itself, whereas passing variables into a container requires environment or env_file.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Compose: Set environment variables",
+        "url": "https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker Compose: Pre-defined environment variables",
+        "url": "https://docs.docker.com/compose/how-tos/environment-variables/envvars/"
+      }
+    ]
+  },
+  "env-file-directive-for-secrets-management": {
+    "description": "The service-level env_file directive loads key-value pairs from one or more external files (with optional required: false) directly into the container's runtime environment without hardcoding them in compose.yaml. For high-sensitivity credentials, prefer Compose secrets mounted under /run/secrets/ over env_file to avoid accidental log leaks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Compose: Set environment variables",
+        "url": "https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker Compose: Manage secrets securely",
+        "url": "https://docs.docker.com/compose/how-tos/use-secrets/"
+      }
+    ]
+  },
+  "yaml-anchors-and-extensions-and-anchor": {
+    "description": "Top-level extension keys prefixed with x- (such as x-common-env: &common) combined with YAML merge keys (<<: *common) let multiple Compose services share logging, restart, or environment blocks cleanly. Compose ignores x- sections at runtime while expanding the anchors before validation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Compose file reference",
+        "url": "https://docs.docker.com/reference/compose-file/"
+      }
+    ]
+  },
+  "profiles-docker-compose-profile-debug-up": {
+    "description": "Assigning profiles: [debug] to optional services like pgAdmin, Mailhog, or seeders keeps them off during a default docker compose up. Enable them on demand with docker compose --profile debug up or the COMPOSE_PROFILES environment variable while services without profiles always start.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Compose: Pre-defined environment variables",
+        "url": "https://docs.docker.com/compose/how-tos/environment-variables/envvars/"
+      }
+    ]
+  },
+  "healthchecks-dependencies": {
+    "description": "Starting a database container does not mean it is ready to accept connections; pairing healthchecks with depends_on conditions, restart policies, and resource limits ensures dependent services boot reliably and recover cleanly under load.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Compose: Control startup order",
+        "url": "https://docs.docker.com/compose/how-tos/startup-order/"
+      }
+    ]
+  },
+  "depends-on-with-condition-service-healthy": {
+    "description": "A plain depends_on list only waits for a dependency container to start, not for its database or broker to finish initializing. Using the long syntax with condition: service_healthy (or service_completed_successfully for migrations) makes Compose wait until the target's healthcheck passes before starting dependents.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Compose: Control startup order",
+        "url": "https://docs.docker.com/compose/how-tos/startup-order/"
+      }
+    ]
+  },
+  "healthcheck-test-and-intervals": {
+    "description": "A Compose healthcheck block specifies test (e.g. [\"CMD-SHELL\", \"pg_isready -U postgres\"]), interval, timeout, retries, and start_period so slow-booting services are not marked unhealthy during warm-up. Tune intervals sensibly to avoid spawning excessive probe processes inside busy containers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Compose file reference: Services",
+        "url": "https://docs.docker.com/reference/compose-file/services/"
+      }
+    ]
+  },
+  "restart-policies-unless-stopped-on-failure": {
+    "description": "Compose supports restart: no, always, on-failure[:max], and unless-stopped. Use unless-stopped for long-running web and database containers so they recover after host reboots without restarting containers you deliberately stopped, and on-failure for batch workers that should stop after exit 0.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Compose file reference: Services",
+        "url": "https://docs.docker.com/reference/compose-file/services/"
+      }
+    ]
+  },
+  "resource-reservations-limits-in-compose": {
+    "description": "Under deploy.resources in compose.yaml, limits caps maximum CPUs and memory a service container can consume while reservations records the minimum expected allocation. Docker Compose v2 enforces deploy.resources.limits directly on standalone hosts, preventing runaway containers from crashing the machine.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Compose file reference: Services",
+        "url": "https://docs.docker.com/reference/compose-file/services/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker: Resource constraints",
+        "url": "https://docs.docker.com/engine/containers/resource_constraints/"
+      }
+    ]
+  },
+  "least-privilege-runtime-hardening": {
+    "description": "Hardening containers at runtime applies defense in depth: run as a non-root UID, drop all Linux capabilities, block privilege escalation, mount the root filesystem read-only, and enforce seccomp and AppArmor or SELinux policies. Each layer narrows what an attacker can do if an application vulnerability is exploited.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Engine Security",
+        "url": "https://docs.docker.com/engine/security/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Docker Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "privilege-hardening": {
+    "description": "Even inside namespaces, a root container retains a default set of Linux capabilities that most web apps never need. Combining non-root execution, --cap-drop ALL, selective --cap-add, and no-new-privileges eliminates common container breakout paths with zero runtime performance cost.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Docker Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "running-as-non-root-user-user-10001-10001": {
+    "description": "Setting USER 10001:10001 (a high numeric UID/GID above typical host users) in the Dockerfile or --user at runtime ensures the container process does not run as UID 0. Using numeric IDs rather than usernames also lets Kubernetes runAsNonRoot admission checks verify non-root status without inspecting /etc/passwd.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Docker Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "dropping-linux-capabilities-cap-drop-all": {
+    "description": "Linux divides root privileges into discrete capabilities like CAP_NET_RAW and CAP_CHOWN; Docker grants a default subset of about 14 capabilities to every container. Passing --cap-drop ALL removes every capability so even if a process gains UID 0 inside the container, privileged kernel operations are denied.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Engine Security",
+        "url": "https://docs.docker.com/engine/security/"
+      }
+    ]
+  },
+  "granting-minimal-capabilities-cap-add-net-bind-service": {
+    "description": "After dropping all capabilities with --cap-drop ALL, add back only what the process strictly needs, such as --cap-add NET_BIND_SERVICE to bind ports below 1024 without full root privileges. Better yet, have the app listen on an unprivileged port like 8080 and map it externally so zero capabilities are required.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Engine Security",
+        "url": "https://docs.docker.com/engine/security/"
+      }
+    ]
+  },
+  "preventing-privilege-escalation-security-opt-no-new-privileges": {
+    "description": "Passing --security-opt no-new-privileges:true sets the Linux kernel PR_SET_NO_NEW_PRIVS bit on container processes, preventing setuid/setgid binaries or file capabilities from elevating privileges via execve(). It is a safe, low-friction hardening flag to enable on virtually every production container.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Docker Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "filesystem-kernel-isolation": {
+    "description": "Beyond UIDs and capabilities, production containers restrict filesystem writes and kernel syscalls using read-only roots paired with tmpfs scratch directories, seccomp syscall allowlists, and Mandatory Access Control via AppArmor or SELinux. Together they limit both disk tampering and kernel exploit reachability.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Engine Security",
+        "url": "https://docs.docker.com/engine/security/"
+      }
+    ]
+  },
+  "explicit-tmpfs-mounts-for-tmp-and-run": {
+    "description": "When running with --read-only, apps that write temporary files, PID files, or Unix sockets fail unless you mount explicit writable tmpfs directories at /tmp and /run. Configure them with --tmpfs /tmp:rw,noexec,nosuid,size=64m so attackers cannot execute dropped binaries or exhaust host memory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: tmpfs mounts",
+        "url": "https://docs.docker.com/engine/storage/tmpfs/"
+      }
+    ]
+  },
+  "seccomp-default-custom-profiles": {
+    "description": "Seccomp (Secure Computing Mode) filters which Linux system calls a container can invoke; Docker's default allowlist profile blocks dangerous syscalls like kexec_load, mount, ptrace, and io_uring_enter. You can pass a tighter custom JSON profile with --security-opt seccomp=profile.json and should avoid seccomp=unconfined.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Seccomp security profiles",
+        "url": "https://docs.docker.com/engine/security/seccomp/"
+      }
+    ]
+  },
+  "apparmor-and-selinux-enforcement": {
+    "description": "AppArmor (Debian/Ubuntu) and SELinux (RHEL/Fedora) enforce Mandatory Access Control policies on container file paths, sockets, and capabilities independently of Unix permissions. Docker auto-loads the docker-default AppArmor profile on supported hosts, and SELinux uses :z (shared) or :Z (private) bind-mount relabeling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: AppArmor security profiles",
+        "url": "https://docs.docker.com/engine/security/apparmor/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker: Bind mounts",
+        "url": "https://docs.docker.com/engine/storage/bind-mounts/"
+      }
+    ]
+  },
+  "resource-limits-vulnerability-scanning": {
+    "description": "Operating containers reliably in production requires bounding runtime resource consumption (RAM, CPU, PIDs, and log disk usage) alongside scanning images for known CVEs, generating SBOMs, and cryptographically signing releases in CI/CD.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Resource constraints",
+        "url": "https://docs.docker.com/engine/containers/resource_constraints/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker Scout",
+        "url": "https://docs.docker.com/scout/"
+      }
+    ]
+  },
+  "resource-constraints-quotas": {
+    "description": "By default a Docker container can consume all host memory, CPU cores, process slots, and disk space via unbounded JSON logs. Enforcing explicit memory, CPU, PID, and log-rotation caps on every production container prevents noisy-neighbor outages and host crashes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Resource constraints",
+        "url": "https://docs.docker.com/engine/containers/resource_constraints/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker: Configure logging drivers",
+        "url": "https://docs.docker.com/engine/logging/configure/"
+      }
+    ]
+  },
+  "memory-limits-memory-and-memory-swap": {
+    "description": "--memory caps a container's RAM usage, while --memory-swap sets the combined RAM plus swap total (not swap alone). Setting --memory=512m --memory-swap=512m disables swap entirely for predictable latency, whereas omitting --memory-swap allows an extra equal amount of swap on swap-enabled hosts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Resource constraints",
+        "url": "https://docs.docker.com/engine/containers/resource_constraints/"
+      }
+    ]
+  },
+  "cpu-limits-cpus-or-cpu-quota": {
+    "description": "--cpus=1.5 caps a container at 1.5 host CPU cores by translating directly to --cpu-period=100000 and --cpu-quota=150000 in the Linux CFS scheduler. Overly tight CPU quotas can introduce tail-latency throttling spikes in multi-threaded runtimes like Go or the JVM, so size limits alongside real load testing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: Resource constraints",
+        "url": "https://docs.docker.com/engine/containers/resource_constraints/"
+      }
+    ]
+  },
+  "pid-exhaustion-prevention-pids-limit": {
+    "description": "Setting --pids-limit=256 caps the total number of processes and OS threads a container can spawn via the cgroup pids controller. Without a PID cap, a runaway worker loop or fork bomb inside one container can exhaust the host's kernel PID limit and prevent SSH logins or daemon recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "docker container run reference",
+        "url": "https://docs.docker.com/reference/cli/docker/container/run/"
+      }
+    ]
+  },
+  "log-rotation-drivers-json-file-max-size-max-file": {
+    "description": "Docker's default json-file logging driver performs no log rotation unless configured, allowing chatty containers to fill the root disk completely. Configure log-opts max-size (e.g. 10m) and max-file (e.g. 3) in /etc/docker/daemon.json—or switch to the local logging driver, which rotates and compresses automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker: JSON File logging driver",
+        "url": "https://docs.docker.com/engine/logging/drivers/json-file/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker: Configure logging drivers",
+        "url": "https://docs.docker.com/engine/logging/configure/"
+      }
+    ]
+  },
+  "vulnerability-scanning-sbom": {
+    "description": "Container supply-chain security pairs automated vulnerability scanners (Trivy, Grype, Snyk, Docker Scout) with Software Bills of Materials (Syft) and cryptographic image signing (Cosign). Running these checks in CI catches vulnerable OS packages and language dependencies before images reach production registries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Scout",
+        "url": "https://docs.docker.com/scout/"
+      },
+      {
+        "kind": "docs",
+        "title": "Trivy Documentation",
+        "url": "https://trivy.dev/docs/"
+      }
+    ]
+  },
+  "trivy-cli-container-image-vulnerability-scanner": {
+    "description": "Trivy is an open-source Aqua Security CLI scanner that inspects container images for OS package CVEs, language dependency vulnerabilities, misconfigurations, and leaked secrets in a single command (trivy image --severity HIGH,CRITICAL <image>). Its fast local cache and --exit-code 1 flag make it a staple CI gate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Trivy Documentation",
+        "url": "https://trivy.dev/docs/"
+      }
+    ]
+  },
+  "snyk-container-scanning-in-ci-cd-pipelines": {
+    "description": "Snyk Container scans container images and Dockerfiles for OS and application-layer vulnerabilities and recommends leaner or patched base image upgrades. Integrating snyk container test into CI/CD pipelines surfaces fixable base-image CVEs directly on pull requests before merge.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Snyk Documentation",
+        "url": "https://docs.snyk.io/"
+      }
+    ]
+  },
+  "docker-scout-grype": {
+    "description": "Docker Scout analyzes image SBOMs against curated advisory feeds via docker scout cves and suggests base-image remediation steps, while Anchore Grype is a fully open-source CLI scanner that matches images or Syft SBOMs against vulnerability databases with EPSS/KEV prioritization and OpenVEX filtering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Scout",
+        "url": "https://docs.docker.com/scout/"
+      },
+      {
+        "kind": "docs",
+        "title": "Anchore Grype on GitHub",
+        "url": "https://github.com/anchore/grype"
+      }
+    ]
+  },
+  "docker-content-trust-dct-image-signing-with-cosign": {
+    "description": "Docker Content Trust (DOCKER_CONTENT_TRUST=1) used Notary v1 to sign tags, but modern supply-chain workflows favor Sigstore Cosign, which signs immutable image digests using keyless OIDC identities or KMS keys and stores signatures as OCI artifacts. Admission controllers like Kyverno or OPA verify signatures before deployment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sigstore Cosign Documentation",
+        "url": "https://docs.sigstore.dev/cosign/"
+      },
+      {
+        "kind": "official",
+        "title": "Docker Engine Security",
+        "url": "https://docs.docker.com/engine/security/"
+      }
+    ]
+  },
+  "software-bill-of-materials-sbom-generation-syft": {
+    "description": "An SBOM is a machine-readable inventory (in SPDX or CycloneDX format) of every OS package, library, and binary inside a container image. Generating SBOMs with Anchore Syft or BuildKit attestations lets security teams query affected images immediately when a new zero-day CVE drops without re-pulling every image.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anchore Syft on GitHub",
+        "url": "https://github.com/anchore/syft"
+      }
+    ]
+  }
+}

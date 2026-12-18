@@ -1,0 +1,842 @@
+{
+  "resolver-tree-execution": {
+    "description": "GraphQL executes a query by walking the selection tree breadth-first from root fields down to scalar leaves, invoking a resolver function at each node and awaiting returned Promises concurrently. Keeping resolvers thin and delegating business logic to services and DataLoaders keeps execution fast and testable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Execution — GraphQL",
+        "url": "https://graphql.org/learn/execution/"
+      }
+    ]
+  },
+  "resolver-fundamentals": {
+    "description": "Every field on an Object type maps to a resolver function responsible for returning that field's value or Promise. Understanding parent propagation, default property lookup, and per-request context initialization prevents duplicated fetches and leaky global state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Execution — GraphQL",
+        "url": "https://graphql.org/learn/execution/"
+      }
+    ]
+  },
+  "resolver-signature-parent-args-context-info": {
+    "description": "Standard JavaScript resolvers receive four arguments: parent (the value returned by the parent field resolver), args (validated field arguments), context (request-scoped auth, DB clients, and loaders), and info (the operation AST and schema metadata for lookahead optimizations).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Execution — GraphQL",
+        "url": "https://graphql.org/learn/execution/"
+      }
+    ]
+  },
+  "resolver-execution-pipeline-ast-traversal": {
+    "description": "Processing a GraphQL request runs through lexing and parsing into an AST, static validation against the schema, tree execution of resolvers with Promise awaiting, and response coercion. Caching parsed and validated documents by query hash removes repeated AST overhead on hot operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Mercurius — Fastify GraphQL Adapter",
+        "url": "https://mercurius.dev/"
+      }
+    ]
+  },
+  "default-resolvers-property-mapping": {
+    "description": "When no custom resolver is defined for a field, GraphQL's default resolver automatically reads parent[fieldName] (invoking it if it is a function). Relying on default resolvers for plain scalar properties cuts boilerplate so custom resolvers only handle computed fields, relationships, and access checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo Server Documentation",
+        "url": "https://www.apollographql.com/docs/apollo-server"
+      }
+    ]
+  },
+  "context-initialization-auth-user-session-db": {
+    "description": "The server's context factory runs once per incoming HTTP request or subscription operation to verify JWT/session tokens, attach the authenticated user, bind database handles, and instantiate fresh per-request DataLoaders. Never share mutable request context across concurrent users.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NestJS GraphQL Context Configuration",
+        "url": "https://docs.nestjs.com/graphql/quick-start"
+      }
+    ]
+  },
+  "server-frameworks": {
+    "description": "Node.js and TypeScript teams choose among mature GraphQL server frameworks—Apollo Server, GraphQL Yoga, Mercurius, and NestJS GraphQL—based on HTTP runtime, plugin ecosystem, Federation requirements, and raw throughput needs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo Server Documentation",
+        "url": "https://www.apollographql.com/docs/apollo-server"
+      },
+      {
+        "kind": "official",
+        "title": "Mercurius — Fastify GraphQL Adapter",
+        "url": "https://mercurius.dev/"
+      }
+    ]
+  },
+  "apollo-server": {
+    "description": "Apollo Server is a widely adopted, spec-compliant Node.js GraphQL server supporting Express, Fastify, standalone HTTP, and serverless adapters alongside rich lifecycle plugins, Automatic Persisted Queries, and first-class Apollo Federation subgraph support.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to Apollo Server",
+        "url": "https://www.apollographql.com/docs/apollo-server"
+      }
+    ]
+  },
+  "graphql-yoga-the-guild-envelop": {
+    "description": "GraphQL Yoga from The Guild is a lightweight, Fetch-API-based GraphQL server running on Node.js, Bun, Deno, and edge workers with built-in SSE subscriptions, file uploads, and composable Envelop plugins for caching, tracing, and security hardening.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL over Server-Sent Events — The Guild",
+        "url": "https://the-guild.dev/graphql/sse"
+      },
+      {
+        "kind": "official",
+        "title": "Pothos GraphQL (Yoga Integration)",
+        "url": "https://pothos-graphql.dev/"
+      }
+    ]
+  },
+  "mercurius-fastify-graphql": {
+    "description": "Mercurius is a high-performance GraphQL adapter for Fastify featuring built-in query-parse/validation caching, Just-In-Time query compilation via graphql-jit, automatic loader batching to prevent N+1 queries, subscriptions, and Federation gateway/subgraph support.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Mercurius Official Documentation",
+        "url": "https://mercurius.dev/"
+      }
+    ]
+  },
+  "nestjs-graphql-integration": {
+    "description": "NestJS integrates GraphQL cleanly with its dependency-injection container, guards, interceptors, and pipes via @nestjs/graphql using either the Apollo or Mercurius driver. Teams can choose schema-first SDL or decorator-driven code-first modules with full TypeScript support.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NestJS GraphQL Quick Start",
+        "url": "https://docs.nestjs.com/graphql/quick-start"
+      }
+    ]
+  },
+  "the-n-1-problem-dataloader": {
+    "description": "Because GraphQL invokes nested field resolvers independently for every item in a list, naive database calls inside resolvers trigger N+1 queries per request. DataLoader fixes this by coalescing keys requested within a single event-loop tick into one batched lookup plus per-request deduplication.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Solving the N+1 Problem with DataLoader — GraphQL.js",
+        "url": "https://www.graphql-js.org/docs/n1-dataloader/"
+      },
+      {
+        "kind": "official",
+        "title": "DataLoader on GitHub",
+        "url": "https://github.com/graphql/dataloader"
+      }
+    ]
+  },
+  "dataloader-deep-dive": {
+    "description": "DataLoader combines two primitives—microtask tick batching and per-request memoization—behind a simple load(key) Promise API. Batch functions must uphold a strict contract: return an array of identical length and exact index order matching the input keys array (or an Error per failed key).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DataLoader on GitHub",
+        "url": "https://github.com/graphql/dataloader"
+      }
+    ]
+  },
+  "understanding-the-n-1-query-problem": {
+    "description": "Fetching 50 posts with 1 query and then running 50 separate SELECT queries inside the Post.author resolver produces 51 database round-trips for a single GraphQL request. As nesting deepens across lists, unbatched resolvers cause exponential database saturation and tail-latency spikes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Solving the N+1 Problem with DataLoader — GraphQL.js",
+        "url": "https://www.graphql-js.org/docs/n1-dataloader/"
+      }
+    ]
+  },
+  "dataloader-utility-by-lee-byron": {
+    "description": "Created by Lee Byron at Facebook, DataLoader is a tiny, backend-agnostic JavaScript utility whose pattern has been ported across Python, Go, Java, Ruby, and .NET. It wraps any batch-capable database, REST, or gRPC lookup without coupling resolvers to SQL joins.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DataLoader on GitHub",
+        "url": "https://github.com/graphql/dataloader"
+      }
+    ]
+  },
+  "batching-with-tick-execution-queue": {
+    "description": "When multiple resolvers call userLoader.load(id) during the same execution frame, DataLoader queues those keys and dispatches a single batchLoadFn(keys) call on the next microtask tick via process.nextTick/Promise scheduling. Duplicate keys within the same tick are automatically deduplicated before hitting the backend.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DataLoader on GitHub",
+        "url": "https://github.com/graphql/dataloader"
+      }
+    ]
+  },
+  "per-request-caching-lifecycle-memory-leaks-prevention": {
+    "description": "Always create fresh DataLoader instances per incoming GraphQL request inside the context factory rather than at module scope. Reusing a global DataLoader leaks private user records across sessions, serves stale mutations indefinitely, and grows its internal Map unboundedly until the server OOMs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Solving the N+1 Problem with DataLoader — GraphQL.js",
+        "url": "https://www.graphql-js.org/docs/n1-dataloader/"
+      }
+    ]
+  },
+  "practical-database-optimization": {
+    "description": "Effective DataLoader usage goes beyond basic primary-key lookups to include cache priming after parent queries, SQL IN/ANY batching with indexed columns, and batching fan-out calls to downstream NoSQL stores or microservices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Solving the N+1 Problem with DataLoader — GraphQL.js",
+        "url": "https://www.graphql-js.org/docs/n1-dataloader/"
+      }
+    ]
+  },
+  "prime-clear-dataloader-cache": {
+    "description": "Calling loader.prime(id, entity) seeds DataLoader's per-request cache whenever a list query already fetched full rows, avoiding redundant lookups later in the same request. Call loader.clear(id) or loader.clearAll() immediately after a mutation modifies an entity so subsequent fields read fresh data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DataLoader on GitHub",
+        "url": "https://github.com/graphql/dataloader"
+      }
+    ]
+  },
+  "dataloader-with-sql-in-queries": {
+    "description": "A SQL batch loader translates a batch of IDs into one parameterized query (such as WHERE id = ANY($1) in Postgres or WHERE id IN (...)), builds a Map keyed by id, and returns keys.map(k => byId.get(k) ?? null) so output order strictly matches input keys even when rows are missing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Solving the N+1 Problem with DataLoader — GraphQL.js",
+        "url": "https://www.graphql-js.org/docs/n1-dataloader/"
+      }
+    ]
+  },
+  "dataloader-for-nosql-microservice-fan-out": {
+    "description": "DataLoader works identically over MongoDB $in queries, DynamoDB BatchGetItem, Redis MGET, and bulk microservice endpoints (GET /users?ids=1,2,3). Setting maxBatchSize (for example 100 for DynamoDB) automatically chunks large key arrays to stay within downstream API limits.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DataLoader on GitHub",
+        "url": "https://github.com/graphql/dataloader"
+      }
+    ]
+  },
+  "context-scoped-dataloader-factory-pattern": {
+    "description": "A createLoaders(db, viewer) factory invoked inside the GraphQL context builder constructs a typed registry of request-scoped loaders (context.loaders.userById, context.loaders.postsByAuthorId). Centralizing loader creation keeps resolvers concise and makes unit-testing with mock loaders effortless.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Solving the N+1 Problem with DataLoader — GraphQL.js",
+        "url": "https://www.graphql-js.org/docs/n1-dataloader/"
+      }
+    ]
+  },
+  "federation-microservices": {
+    "description": "GraphQL Federation composes multiple independently owned microservice schemas (subgraphs) into one unified supergraph exposed through a high-performance router. Teams deploy subgraphs autonomously while clients query one cohesive API without knowing which service owns each field.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to Apollo Federation",
+        "url": "https://www.apollographql.com/docs/graphos/schema-design/federated-schemas/federation"
+      }
+    ]
+  },
+  "apollo-federation": {
+    "description": "Apollo Federation is an open declarative architecture where subgraphs annotate shared domain entities with directives and a supergraph router builds distributed query plans at runtime. It replaces brittle manual gateway stitching with static composition checks before deployment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to Apollo Federation",
+        "url": "https://www.apollographql.com/docs/graphos/schema-design/federated-schemas/federation"
+      }
+    ]
+  },
+  "apollo-federation-v2": {
+    "description": "Apollo Federation v2 removes the v1 restriction of a single originating subgraph per entity, allowing multiple subgraphs to co-define entities and share value types cleanly. Directives like @link, @shareable, @override, and @inaccessible streamline gradual field migrations across services.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Moving to Apollo Federation 2 — Apollo Docs",
+        "url": "https://www.apollographql.com/docs/graphos/schema-design/federated-schemas/reference/moving-to-federation-2"
+      }
+    ]
+  },
+  "subgraphs-supergraph-router": {
+    "description": "Each backend microservice exposes a subgraph schema covering its domain slice; composition merges all subgraphs into a supergraph SDL consumed by the router. When a client query arrives, the router plans parallel and dependent subgraph calls and stitches the unified JSON response.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to Apollo Federation",
+        "url": "https://www.apollographql.com/docs/graphos/schema-design/federated-schemas/federation"
+      }
+    ]
+  },
+  "key-entity-directive-representation": {
+    "description": "Marking an Object type with @key(fields: \"id\") designates it as a federated entity that other subgraphs can reference or extend with additional fields. When resolving cross-subgraph fields, the router sends entity representations ({ __typename: \"Product\", id: \"42\" }) to the target subgraph's _entities resolver.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to Apollo Federation (Entities & @key)",
+        "url": "https://www.apollographql.com/docs/federation/v1"
+      }
+    ]
+  },
+  "shareable-override-directives": {
+    "description": "In Federation v2, @shareable explicitly authorizes multiple subgraphs to resolve the same non-key field safely, while @override(from: \"old-subgraph\") transfers field ownership from one service to another cleanly—even progressively by traffic percentage—without breaking client queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Moving to Apollo Federation 2 — Apollo Docs",
+        "url": "https://www.apollographql.com/docs/graphos/schema-design/federated-schemas/reference/moving-to-federation-2"
+      }
+    ]
+  },
+  "gateway-architecture": {
+    "description": "A federated GraphQL gateway sits at the API edge handling authentication forwarding, query planning, response caching, distributed tracing, and contract filtering. Choosing between declarative Federation routers and programmatic schema stitching depends on team autonomy and legacy backend constraints.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to Apollo Federation",
+        "url": "https://www.apollographql.com/docs/graphos/schema-design/federated-schemas/federation"
+      }
+    ]
+  },
+  "schema-stitching-legacy-flexible-alternative": {
+    "description": "Schema stitching combines multiple remote GraphQL schemas in a gateway using programmatic type-merging configuration rather than requiring federation directives inside every downstream service. While Apollo Federation is preferred for new microservices, stitching remains useful when integrating third-party GraphQL APIs you cannot modify.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to Apollo Federation (Migrating from Schema Stitching)",
+        "url": "https://www.apollographql.com/docs/federation/v1"
+      }
+    ]
+  },
+  "rover-cli-apollo-router-rust-engine": {
+    "description": "Rover CLI composes subgraph schemas locally (rover dev, rover supergraph compose), validates breaking changes in CI, and explains composition error codes. Apollo Router is a precompiled Rust runtime that executes supergraph query plans with far lower latency and memory overhead than a Node.js gateway.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rover CLI — Apollo Docs",
+        "url": "https://www.apollographql.com/docs/rover"
+      },
+      {
+        "kind": "official",
+        "title": "The Rover dev Command — Apollo Docs",
+        "url": "https://www.apollographql.com/docs/rover/commands/dev"
+      }
+    ]
+  },
+  "contract-schemas-field-visibility": {
+    "description": "Contract schemas filter a single internal supergraph using @tag and @inaccessible directives to publish tailored public, partner, or mobile API variants automatically. Teams maintain one unified source of truth while hiding internal or beta fields from unauthorized external consumers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Moving to Apollo Federation 2 — Apollo Docs",
+        "url": "https://www.apollographql.com/docs/graphos/schema-design/federated-schemas/reference/moving-to-federation-2"
+      },
+      {
+        "kind": "official",
+        "title": "The Rover CLI — Apollo Docs",
+        "url": "https://www.apollographql.com/docs/rover"
+      }
+    ]
+  },
+  "apollo-client-state-management": {
+    "description": "Apollo Client is a full-featured frontend GraphQL client that pairs declarative React hooks with an automatic normalized InMemoryCache and composable Apollo Link transport chains. It synchronizes server data and local UI state across components without manual Redux boilerplate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo Client Introduction",
+        "url": "https://www.apollographql.com/docs/react"
+      },
+      {
+        "kind": "official",
+        "title": "Apollo Client Caching Overview",
+        "url": "https://www.apollographql.com/docs/react/caching/overview"
+      }
+    ]
+  },
+  "apollo-client": {
+    "description": "Apollo Client manages query deduplication, loading/error states, optimistic mutation updates, pagination merging, and WebSocket subscriptions in web applications. Wrapping an app in ApolloProvider exposes a shared cache instance so mutations immediately refresh every mounted view referencing updated entities.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo Client Introduction",
+        "url": "https://www.apollographql.com/docs/react"
+      }
+    ]
+  },
+  "apollo-client-setup-httplink": {
+    "description": "Initializing ApolloClient wires an InMemoryCache to an Apollo Link chain—typically combining ErrorLink, auth header middleware, RetryLink, and HttpLink (or split routing to GraphQLWsLink for subscriptions). Composable links isolate token refresh and error reporting cleanly from UI components.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo Client Introduction",
+        "url": "https://www.apollographql.com/docs/react"
+      }
+    ]
+  },
+  "usequery-usemutation-usesubscription-hooks": {
+    "description": "Apollo's React hooks bind GraphQL operations directly to component lifecycles: useQuery fetches and subscribes to cache updates, useMutation returns a trigger tuple with optimisticResponse support, and useSubscription streams real-time updates into state or cache.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo Client Introduction",
+        "url": "https://www.apollographql.com/docs/react"
+      }
+    ]
+  },
+  "fetch-policies-cache-first-network-only-no-cache": {
+    "description": "Apollo fetchPolicy controls how queries interact with InMemoryCache: cache-first serves instant cached hits without hitting the network, cache-and-network renders cached data immediately while revalidating in the background, network-only always fetches fresh data, and no-cache skips cache storage altogether.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo Client Caching Overview",
+        "url": "https://www.apollographql.com/docs/react/caching/overview"
+      }
+    ]
+  },
+  "pagination-helpers-offsetlimitpagination-relaystylepagination": {
+    "description": "Built-in field policy helpers—offsetLimitPagination() and relayStylePagination()—teach InMemoryCache how to merge paginated fetchMore pages into one continuous list while respecting filter keyArgs. Writing custom merge policies handles cursor deduplication and bidirectional scrolling cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pagination in Apollo Client",
+        "url": "https://www.apollographql.com/docs/react/pagination/overview"
+      }
+    ]
+  },
+  "normalized-caching": {
+    "description": "Normalized caching flattens nested GraphQL responses into a flat lookup table of individual entities keyed by type and ID, replacing nested objects with references. When any query or mutation updates User:42, every component displaying that user re-renders consistently without redundant fetches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo Client Caching Overview",
+        "url": "https://www.apollographql.com/docs/react/caching/overview"
+      },
+      {
+        "kind": "official",
+        "title": "Caching in GraphQL",
+        "url": "https://graphql.org/learn/caching/"
+      }
+    ]
+  },
+  "normalized-inmemorycache-typename-id": {
+    "description": "InMemoryCache computes each entity's default cache key as __typename:id (or _id), storing fields once and linking parent queries by __ref pointers. Always select id (or configure custom keyFields in typePolicies) on cacheable objects so normalization does not fall back to unindexed parent embedding.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo Client Caching Overview",
+        "url": "https://www.apollographql.com/docs/react/caching/overview"
+      }
+    ]
+  },
+  "type-policies-custom-field-read-merge-functions": {
+    "description": "TypePolicies configure per-type cache behavior—including custom keyFields, composite keys, and field-level read() and merge() functions. Read functions compute derived or local-only fields on the fly, while merge functions reconcile incoming paginated arrays or partial objects safely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pagination in Apollo Client",
+        "url": "https://www.apollographql.com/docs/react/pagination/overview"
+      }
+    ]
+  },
+  "cache-direct-updates-cache-modify-cache-writequery": {
+    "description": "When a mutation creates or deletes an item from a list, Apollo cannot infer which cached queries should include it automatically. Using cache.modify() with field modifiers, cache.evict() plus cache.gc(), or cache.writeQuery() updates lists surgically without refetching whole pages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo Client Caching Overview",
+        "url": "https://www.apollographql.com/docs/react/caching/overview"
+      }
+    ]
+  },
+  "reactive-variables-makevar-for-local-state": {
+    "description": "Apollo's makeVar(initialValue) creates lightweight reactive containers for client-only state such as active filters, theme toggles, or cart items outside the normalized GraphQL cache. Updating a reactive variable with a new immutable value automatically refreshes dependent queries and useReactiveVar components.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Reactive Variables — Apollo Client Docs",
+        "url": "https://www.apollographql.com/docs/react/local-state/reactive-variables"
+      }
+    ]
+  },
+  "alternative-clients-codegen": {
+    "description": "Beyond Apollo Client, teams adopt lightweight clients like urql, compiler-driven Relay, and schema-based code generation to shrink bundle sizes and achieve end-to-end TypeScript safety from database resolvers to React props.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "urql Documentation",
+        "url": "https://urql.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Relay Documentation",
+        "url": "https://relay.dev/docs/"
+      }
+    ]
+  },
+  "client-alternatives": {
+    "description": "Choosing a GraphQL client balances bundle weight, caching sophistication, and build-step complexity: urql favors modularity and small size, Relay enforces strict compile-time fragment colocation for massive apps, and plain fetch with TypedDocumentNode works well for simple server-rendered pages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "urql Documentation",
+        "url": "https://urql.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Relay Documentation",
+        "url": "https://relay.dev/docs/"
+      }
+    ]
+  },
+  "urql-lightweight-extensible-client": {
+    "description": "urql is a compact, framework-agnostic GraphQL client supporting React, Vue, Svelte, and Solid with document caching by default and opt-in normalized caching via Graphcache. Its minimal core keeps initial bundle overhead small while scaling up through composable exchanges.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "urql Documentation",
+        "url": "https://urql.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "urql on GitHub",
+        "url": "https://github.com/urql-graphql/urql"
+      }
+    ]
+  },
+  "urql-exchanges-pipeline": {
+    "description": "Every operation in urql flows through an ordered stream of exchanges—such as cacheExchange, authExchange, retryExchange, subscriptionExchange, and fetchExchange—transforming outgoing requests and incoming results. Swapping document caching for normalized Graphcache is simply replacing one exchange in the array.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "urql Documentation",
+        "url": "https://urql.dev/"
+      }
+    ]
+  },
+  "relay-facebook-s-compiler-driven-client": {
+    "description": "Relay is Meta's production GraphQL client built around an ahead-of-time compiler that validates queries against the schema, optimizes fragment trees, generates TypeScript artifacts, and emits persisted-query hashes at build time. Its strict conventions pay off most in large multi-team React apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Relay Documentation",
+        "url": "https://relay.dev/docs/"
+      }
+    ]
+  },
+  "relay-cursor-connections-specification": {
+    "description": "The Relay Cursor Connections spec standardizes paginated lists around Connection, Edge (node + opaque cursor), and PageInfo (hasNextPage, hasPreviousPage, startCursor, endCursor) types with first/after and last/before arguments. Cursor pagination avoids duplicate or skipped rows when items are inserted mid-scroll.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Cursor Connections Specification — Relay",
+        "url": "https://relay.dev/graphql/connections.htm"
+      },
+      {
+        "kind": "docs",
+        "title": "Relay-Style Connections and Pagination — Apollo Docs",
+        "url": "https://www.apollographql.com/docs/graphos/schema-design/guides/relay-style-connections"
+      }
+    ]
+  },
+  "type-safe-code-generation": {
+    "description": "GraphQL code generation inspects the schema and client operation documents at build time to emit exact TypeScript interfaces, resolver signatures, and typed query nodes. Eliminating hand-written API types prevents silent runtime mismatches whenever backend fields change.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Documentation",
+        "url": "https://graphql.org/"
+      }
+    ]
+  },
+  "graphql-code-generator-graphql-codegen-cli": {
+    "description": "GraphQL Code Generator (@graphql-codegen/cli) reads local SDL files or introspection endpoints alongside client .graphql operations and outputs TypeScript types, resolver types, and client-preset artifacts automatically. Running codegen in CI guarantees broken queries fail builds before deployment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "typescript-types-generation-from-schema": {
+    "description": "Generating TypeScript types directly from the GraphQL schema maps non-null modifiers, enums, input objects, and custom scalars into strict compile-time contracts. Pairing server resolver types with client operation types catches breaking nullability or argument edits across the full stack.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pothos GraphQL — Type-Safe Schemas",
+        "url": "https://pothos-graphql.dev/"
+      }
+    ]
+  },
+  "typed-document-nodes-typed-react-hooks": {
+    "description": "TypedDocumentNode embeds both the result type and variable type directly into a compiled GraphQL document object so Apollo Client, urql, and graphql-request infer exact return shapes and required variables automatically without generating bulky custom wrapper hooks for every query.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "urql on GitHub",
+        "url": "https://github.com/urql-graphql/urql"
+      }
+    ]
+  },
+  "fragment-masking-unmasking-fragment-data": {
+    "description": "Fragment masking hides a child fragment's fields from its parent component's TypeScript type until the child explicitly calls useFragment() to unmask them. This enforces strict component isolation so components never accidentally rely on fields fetched only by a sibling or ancestor.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Relay — Fragments Guide",
+        "url": "https://relay.dev/docs/guided-tour/rendering/fragments/"
+      }
+    ]
+  },
+  "query-protection-rate-limiting": {
+    "description": "Because a single GraphQL HTTP request can request deeply nested or circular graphs, standard IP request-count limits are insufficient. Hardening production APIs layers trusted persisted queries, depth/complexity analysis, introspection controls, and field-level cost limits.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Security — GraphQL",
+        "url": "https://graphql.org/learn/security/"
+      }
+    ]
+  },
+  "denial-of-service-prevention": {
+    "description": "Malicious or accidental GraphQL DoS attacks exploit cyclic relations (user.friends.friends...), alias amplification, or unbounded list sizes to exhaust CPU and database pools with one small JSON body. Rejecting expensive operations during static validation protects backend services before resolvers run.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Security — GraphQL",
+        "url": "https://graphql.org/learn/security/"
+      },
+      {
+        "kind": "official",
+        "title": "@graphile/depth-limit on GitHub",
+        "url": "https://github.com/graphile/depth-limit"
+      }
+    ]
+  },
+  "query-depth-limiting-graphql-depth-limit": {
+    "description": "Query depth limiting adds a validation rule that rejects operations exceeding a configured nesting depth (for example 7–10 levels) or nested list depth. While fast and easy to deploy, combine depth limits with breadth and complexity rules because a shallow query with 500 aliases can still overload servers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "@graphile/depth-limit on GitHub",
+        "url": "https://github.com/graphile/depth-limit"
+      }
+    ]
+  },
+  "query-complexity-cost-analysis": {
+    "description": "Query complexity analysis assigns numeric weights to fields and multiplies child costs by pagination arguments (like first: 50) to compute an estimated execution cost before running resolvers. Rejecting queries above a per-request budget prevents expensive nested list expansions from starving other tenants.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Security — GraphQL",
+        "url": "https://graphql.org/learn/security/"
+      },
+      {
+        "kind": "official",
+        "title": "Pothos Complexity Plugin",
+        "url": "https://github.com/hayes/pothos"
+      }
+    ]
+  },
+  "disabling-introspection-in-production": {
+    "description": "Disabling __schema and __type introspection in public production environments prevents automated scanners from downloading your entire API surface, internal types, and admin mutations. Remember that disabling introspection is defense-in-depth, never a substitute for real authorization checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Security — GraphQL",
+        "url": "https://graphql.org/learn/security/"
+      }
+    ]
+  },
+  "schema-field-suggestion-disabling": {
+    "description": "By default, graphql-js validation errors include 'Did you mean ...?' hints that let attackers reconstruct a schema field-by-field even when introspection is turned off. Stripping or masking field suggestions in production validation hooks closes that side-channel leak cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Security — GraphQL",
+        "url": "https://graphql.org/learn/security/"
+      }
+    ]
+  },
+  "production-hardening": {
+    "description": "Production hardening locks down arbitrary query execution with persisted query allowlists, tight payload size caps, execution timeouts, CSRF prevention headers, and cost-aware throttling so a single misbehaving client cannot degrade availability.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo Server Documentation",
+        "url": "https://www.apollographql.com/docs/apollo-server"
+      }
+    ]
+  },
+  "persisted-queries-query-allowlisting": {
+    "description": "Persisted queries (Trusted Documents) register every approved client operation at build time and map each to a SHA-256 hash; in production, the server rejects any arbitrary ad-hoc query string not in the allowlist. This eliminates entire classes of query-DoS attacks while shrinking request payloads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Server Specification & Persisted Queries — Relay",
+        "url": "https://relay.dev/docs/v18.0.0/guides/graphql-server-specification/"
+      },
+      {
+        "kind": "official",
+        "title": "@graphile/depth-limit (Trusted Documents Guidance)",
+        "url": "https://github.com/graphile/depth-limit"
+      }
+    ]
+  },
+  "automatic-persisted-queries-apq-with-redis": {
+    "description": "Automatic Persisted Queries let clients send a SHA-256 query hash over GET first and only upload the full query text on a cache miss, enabling CDN GET caching and smaller uploads. Storing the hash-to-query registry in Redis shares APQ entries across all server instances—note that APQ improves performance, whereas strict allowlists provide security.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo Server Documentation (APQ)",
+        "url": "https://www.apollographql.com/docs/apollo-server"
+      }
+    ]
+  },
+  "field-level-rate-limiting": {
+    "description": "Field-level rate limiting applies separate quotas to expensive or sensitive operations—such as login mutations, password resets, report exports, or AI-backed fields—using directives or middleware backed by Redis token buckets. It stops abuse without penalizing lightweight read queries on the same /graphql endpoint.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Security",
+        "url": "https://graphql.org/learn/security/"
+      }
+    ]
+  },
+  "request-payload-size-limits": {
+    "description": "Capping HTTP JSON body sizes (e.g., 100 KB–1 MB), query token counts, and batched operation counts at the reverse proxy and HTTP server layer stops attackers from stalling the Node.js event loop with multi-megabyte ASTs or giant variable payloads before GraphQL parsing even begins.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Mercurius — Fastify GraphQL Adapter",
+        "url": "https://mercurius.dev/"
+      }
+    ]
+  },
+  "auth-observability": {
+    "description": "Production GraphQL services combine layered authentication and fine-grained authorization with resolver-level telemetry, safe error masking, and query-fingerprint logging so teams can audit access and pinpoint slow resolvers across distributed graphs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Best Practices",
+        "url": "https://graphql.org/learn/best-practices/"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry Observability Primer",
+        "url": "https://opentelemetry.io/docs/concepts/observability-primer/"
+      }
+    ]
+  },
+  "authentication-authorization": {
+    "description": "Authentication verifies who is calling during context creation (JWT, session cookie, or API key), while authorization checks what that caller may read or mutate inside the business logic layer and field guards. Never assume a parent field's access check protects every reachable nested object.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Best Practices — Authorization",
+        "url": "https://graphql.org/learn/best-practices/"
+      }
+    ]
+  },
+  "authentication-in-context-jwt-session": {
+    "description": "Extracting and verifying bearer JWTs or HttpOnly session cookies once inside the GraphQL context factory attaches an immutable viewer identity to every resolver without failing public queries prematurely. Always enforce signature, issuer, audience, and expiration checks on every request.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NestJS GraphQL Context & Security",
+        "url": "https://docs.nestjs.com/graphql/quick-start"
+      }
+    ]
+  },
+  "field-level-authorization-graphql-shield-envelop": {
+    "description": "Field-level authorization libraries—such as graphql-shield, Pothos scope-auth, or Envelop auth plugins—evaluate composable permission rules before individual fields resolve, defaulting to deny-by-default for sensitive attributes like email or billing info. Centralizing rules in the domain layer ensures consistent enforcement across every graph path.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pothos GraphQL — Scope Auth Plugin",
+        "url": "https://pothos-graphql.dev/"
+      }
+    ]
+  },
+  "role-based-attribute-based-access-control-rbac-abac": {
+    "description": "RBAC gates operations by coarse roles (ADMIN, EDITOR, VIEWER), while ABAC evaluates contextual attributes such as resource ownership (order.ownerId === viewer.id), tenant ID, or subscription tier. Combining RBAC on root mutations with ABAC checks in domain services prevents horizontal privilege escalation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pothos GraphQL — Auth Plugin",
+        "url": "https://github.com/hayes/pothos"
+      }
+    ]
+  },
+  "directives-for-authorization-auth": {
+    "description": "Custom schema directives like @auth(requires: ADMIN) declare access requirements right inside the SDL and wrap targeted field resolvers via schema transformation at startup. Declarative directives make security audits easy to scan in pull requests while keeping resolver bodies focused on domain logic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "monitoring-auditing": {
+    "description": "Because every GraphQL call hits POST /graphql and often returns HTTP 200 even on partial failure, standard URL-based APM metrics are blind. Effective monitoring tracks latency, error rates, and cache hits per operation name and individual field resolver.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry Observability Primer",
+        "url": "https://opentelemetry.io/docs/concepts/observability-primer/"
+      }
+    ]
+  },
+  "error-masking-sanitization-in-production": {
+    "description": "Unhandled database exceptions or stack traces inside resolvers can leak SQL table names, internal hosts, or file paths to attackers. Error masking replaces unexpected errors with a generic message and correlation ID in the response while logging full stack traces privately for engineers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "apollo-studio-field-level-metrics": {
+    "description": "Apollo Studio usage reporting aggregates anonymized operation signatures, p95/p99 resolver durations, error counts, and field-level execution frequency. Field-usage telemetry lets teams prove when deprecated fields have zero active callers before safely removing them from the schema.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "opentelemetry-tracing-for-resolvers": {
+    "description": "Instrumenting GraphQL servers with OpenTelemetry emits spans for parse, validate, execute, and key field resolvers—propagating W3C traceparent headers into SQL clients and federated subgraphs. Trace flamegraphs immediately expose N+1 waterfalls and slow downstream calls.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry Traces",
+        "url": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL OpenTelemetry Working Group (GitHub)",
+        "url": "https://github.com/graphql"
+      }
+    ]
+  },
+  "structured-logging-query-fingerprinting": {
+    "description": "Structured JSON logs record operationName, a normalized query fingerprint (stripping literal arguments and whitespace), user/tenant ID, duration, and error codes while redacting sensitive variables like passwords. Fingerprinting lets log aggregators group identical queries cleanly across varying inputs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry Observability Primer",
+        "url": "https://opentelemetry.io/docs/concepts/observability-primer/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,771 @@
+{
+  "roadmapId": "skill-design-architecture",
+  "roadmapTitle": "Design and Architecture",
+  "nodes": [
+    {
+      "id": "programming-paradigms",
+      "title": "Programming Paradigms",
+      "section": "Programming Paradigms & Fundamentals"
+    },
+    {
+      "id": "object-oriented-programming-oop",
+      "title": "Object-Oriented Programming (OOP)",
+      "section": "Programming Paradigms"
+    },
+    {
+      "id": "encapsulation-data-hiding",
+      "title": "Encapsulation & Data Hiding",
+      "section": "Programming Paradigms"
+    },
+    {
+      "id": "inheritance-vs-composition",
+      "title": "Inheritance vs Composition",
+      "section": "Programming Paradigms"
+    },
+    {
+      "id": "polymorphism-subtyping-parametric",
+      "title": "Polymorphism (Subtyping & Parametric)",
+      "section": "Programming Paradigms"
+    },
+    {
+      "id": "abstraction-interface-contracts",
+      "title": "Abstraction & Interface Contracts",
+      "section": "Programming Paradigms"
+    },
+    {
+      "id": "functional-procedural-paradigms",
+      "title": "Functional & Procedural Paradigms",
+      "section": "Programming Paradigms"
+    },
+    {
+      "id": "pure-functions-immutability",
+      "title": "Pure Functions & Immutability",
+      "section": "Programming Paradigms"
+    },
+    {
+      "id": "first-class-higher-order-functions",
+      "title": "First-Class & Higher-Order Functions",
+      "section": "Programming Paradigms"
+    },
+    {
+      "id": "declarative-vs-imperative-flow",
+      "title": "Declarative vs Imperative Flow",
+      "section": "Programming Paradigms"
+    },
+    {
+      "id": "procedural-structured-programming",
+      "title": "Procedural & Structured Programming",
+      "section": "Programming Paradigms"
+    },
+    {
+      "id": "core-design-principles",
+      "title": "Core Design Principles",
+      "section": "Programming Paradigms & Fundamentals"
+    },
+    {
+      "id": "solid-principles",
+      "title": "SOLID Principles",
+      "section": "Core Design Principles"
+    },
+    {
+      "id": "single-responsibility-principle-srp",
+      "title": "Single Responsibility Principle (SRP)",
+      "section": "Core Design Principles"
+    },
+    {
+      "id": "open-closed-principle-ocp",
+      "title": "Open/Closed Principle (OCP)",
+      "section": "Core Design Principles"
+    },
+    {
+      "id": "liskov-substitution-principle-lsp",
+      "title": "Liskov Substitution Principle (LSP)",
+      "section": "Core Design Principles"
+    },
+    {
+      "id": "interface-segregation-principle-isp",
+      "title": "Interface Segregation Principle (ISP)",
+      "section": "Core Design Principles"
+    },
+    {
+      "id": "dependency-inversion-principle-dip",
+      "title": "Dependency Inversion Principle (DIP)",
+      "section": "Core Design Principles"
+    },
+    {
+      "id": "pragmatic-software-principles",
+      "title": "Pragmatic Software Principles",
+      "section": "Core Design Principles"
+    },
+    {
+      "id": "dry-don-t-repeat-yourself",
+      "title": "DRY (Don't Repeat Yourself)",
+      "section": "Core Design Principles"
+    },
+    {
+      "id": "kiss-keep-it-simple-stupid",
+      "title": "KISS (Keep It Simple, Stupid)",
+      "section": "Core Design Principles"
+    },
+    {
+      "id": "yagni-you-aren-t-gonna-need-it",
+      "title": "YAGNI (You Aren't Gonna Need It)",
+      "section": "Core Design Principles"
+    },
+    {
+      "id": "law-of-demeter-principle-of-least-knowledge",
+      "title": "Law of Demeter (Principle of Least Knowledge)",
+      "section": "Core Design Principles"
+    },
+    {
+      "id": "separation-of-concerns-soc",
+      "title": "Separation of Concerns (SoC)",
+      "section": "Core Design Principles"
+    },
+    {
+      "id": "factory-patterns",
+      "title": "Factory Patterns",
+      "section": "Creational Design Patterns"
+    },
+    {
+      "id": "factory-method-mechanics",
+      "title": "Factory Method Mechanics",
+      "section": "Factory Patterns"
+    },
+    {
+      "id": "simple-factory-idiom",
+      "title": "Simple Factory Idiom",
+      "section": "Factory Patterns"
+    },
+    {
+      "id": "factory-method-pattern",
+      "title": "Factory Method Pattern",
+      "section": "Factory Patterns"
+    },
+    {
+      "id": "polymorphic-instantiation",
+      "title": "Polymorphic Instantiation",
+      "section": "Factory Patterns"
+    },
+    {
+      "id": "parameter-driven-creators",
+      "title": "Parameter-Driven Creators",
+      "section": "Factory Patterns"
+    },
+    {
+      "id": "abstract-factory-mechanics",
+      "title": "Abstract Factory Mechanics",
+      "section": "Factory Patterns"
+    },
+    {
+      "id": "abstract-factory-pattern",
+      "title": "Abstract Factory Pattern",
+      "section": "Factory Patterns"
+    },
+    {
+      "id": "families-of-related-objects",
+      "title": "Families of Related Objects",
+      "section": "Factory Patterns"
+    },
+    {
+      "id": "cross-platform-ui-toolkits-example",
+      "title": "Cross-Platform UI Toolkits Example",
+      "section": "Factory Patterns"
+    },
+    {
+      "id": "decoupling-concrete-implementations",
+      "title": "Decoupling Concrete Implementations",
+      "section": "Factory Patterns"
+    },
+    {
+      "id": "instance-construction-cloning",
+      "title": "Instance Construction & Cloning",
+      "section": "Creational Design Patterns"
+    },
+    {
+      "id": "singleton-global-state",
+      "title": "Singleton & Global State",
+      "section": "Instance Construction & Cloning"
+    },
+    {
+      "id": "singleton-pattern",
+      "title": "Singleton Pattern",
+      "section": "Instance Construction & Cloning"
+    },
+    {
+      "id": "thread-safety-double-checked-locking",
+      "title": "Thread Safety & Double-Checked Locking",
+      "section": "Instance Construction & Cloning"
+    },
+    {
+      "id": "bill-pugh-singleton-enum-singleton",
+      "title": "Bill Pugh Singleton & Enum Singleton",
+      "section": "Instance Construction & Cloning"
+    },
+    {
+      "id": "inversion-of-control-ioc-singletons",
+      "title": "Inversion of Control (IoC) Singletons",
+      "section": "Instance Construction & Cloning"
+    },
+    {
+      "id": "builder-prototype",
+      "title": "Builder & Prototype",
+      "section": "Instance Construction & Cloning"
+    },
+    {
+      "id": "builder-pattern",
+      "title": "Builder Pattern",
+      "section": "Instance Construction & Cloning"
+    },
+    {
+      "id": "fluent-interface-method-chaining",
+      "title": "Fluent Interface / Method Chaining",
+      "section": "Instance Construction & Cloning"
+    },
+    {
+      "id": "director-vs-step-builder",
+      "title": "Director vs Step Builder",
+      "section": "Instance Construction & Cloning"
+    },
+    {
+      "id": "prototype-pattern-shallow-vs-deep-copy",
+      "title": "Prototype Pattern (Shallow vs Deep Copy)",
+      "section": "Instance Construction & Cloning"
+    },
+    {
+      "id": "adapters-proxies",
+      "title": "Adapters & Proxies",
+      "section": "Structural Design Patterns"
+    },
+    {
+      "id": "adapter-mechanics",
+      "title": "Adapter Mechanics",
+      "section": "Adapters & Proxies"
+    },
+    {
+      "id": "adapter-pattern-class-vs-object-adapter",
+      "title": "Adapter Pattern (Class vs Object Adapter)",
+      "section": "Adapters & Proxies"
+    },
+    {
+      "id": "legacy-api-wrappers-third-party-integration",
+      "title": "Legacy API Wrappers & Third-Party Integration",
+      "section": "Adapters & Proxies"
+    },
+    {
+      "id": "two-way-adapters",
+      "title": "Two-Way Adapters",
+      "section": "Adapters & Proxies"
+    },
+    {
+      "id": "proxy-patterns",
+      "title": "Proxy Patterns",
+      "section": "Adapters & Proxies"
+    },
+    {
+      "id": "proxy-pattern",
+      "title": "Proxy Pattern",
+      "section": "Adapters & Proxies"
+    },
+    {
+      "id": "virtual-proxy-lazy-loading",
+      "title": "Virtual Proxy (Lazy Loading)",
+      "section": "Adapters & Proxies"
+    },
+    {
+      "id": "protection-auth-proxy",
+      "title": "Protection / Auth Proxy",
+      "section": "Adapters & Proxies"
+    },
+    {
+      "id": "remote-proxy-caching-proxy",
+      "title": "Remote Proxy & Caching Proxy",
+      "section": "Adapters & Proxies"
+    },
+    {
+      "id": "composition-interfaces",
+      "title": "Composition & Interfaces",
+      "section": "Structural Design Patterns"
+    },
+    {
+      "id": "decorator-wrapping",
+      "title": "Decorator & Wrapping",
+      "section": "Composition & Interfaces"
+    },
+    {
+      "id": "decorator-pattern-dynamic-behavior",
+      "title": "Decorator Pattern (Dynamic Behavior)",
+      "section": "Composition & Interfaces"
+    },
+    {
+      "id": "composable-middleware-streams",
+      "title": "Composable Middleware & Streams",
+      "section": "Composition & Interfaces"
+    },
+    {
+      "id": "decorator-vs-subclassing-explosion",
+      "title": "Decorator vs Subclassing Explosion",
+      "section": "Composition & Interfaces"
+    },
+    {
+      "id": "system-abstraction-composition",
+      "title": "System Abstraction & Composition",
+      "section": "Composition & Interfaces"
+    },
+    {
+      "id": "facade-pattern-simplified-subsystems",
+      "title": "Facade Pattern (Simplified Subsystems)",
+      "section": "Composition & Interfaces"
+    },
+    {
+      "id": "composite-pattern-tree-hierarchies",
+      "title": "Composite Pattern (Tree Hierarchies)",
+      "section": "Composition & Interfaces"
+    },
+    {
+      "id": "bridge-pattern-decouple-abstraction-implementation",
+      "title": "Bridge Pattern (Decouple Abstraction & Implementation)",
+      "section": "Composition & Interfaces"
+    },
+    {
+      "id": "flyweight-pattern-memory-optimization",
+      "title": "Flyweight Pattern (Memory Optimization)",
+      "section": "Composition & Interfaces"
+    },
+    {
+      "id": "strategy-observer",
+      "title": "Strategy & Observer",
+      "section": "Behavioral Design Patterns"
+    },
+    {
+      "id": "strategy-mechanics",
+      "title": "Strategy Mechanics",
+      "section": "Strategy & Observer"
+    },
+    {
+      "id": "strategy-pattern",
+      "title": "Strategy Pattern",
+      "section": "Strategy & Observer"
+    },
+    {
+      "id": "interchangeable-algorithms-at-runtime",
+      "title": "Interchangeable Algorithms at Runtime",
+      "section": "Strategy & Observer"
+    },
+    {
+      "id": "dependency-injection-of-strategies",
+      "title": "Dependency Injection of Strategies",
+      "section": "Strategy & Observer"
+    },
+    {
+      "id": "payment-compression-routing-handlers",
+      "title": "Payment / Compression / Routing Handlers",
+      "section": "Strategy & Observer"
+    },
+    {
+      "id": "observer-pub-sub",
+      "title": "Observer & Pub-Sub",
+      "section": "Strategy & Observer"
+    },
+    {
+      "id": "observer-pattern",
+      "title": "Observer Pattern",
+      "section": "Strategy & Observer"
+    },
+    {
+      "id": "subject-observer-registration",
+      "title": "Subject & Observer Registration",
+      "section": "Strategy & Observer"
+    },
+    {
+      "id": "push-vs-pull-notification-models",
+      "title": "Push vs Pull Notification Models",
+      "section": "Strategy & Observer"
+    },
+    {
+      "id": "pub-sub-event-buses-event-emitters",
+      "title": "Pub-Sub Event Buses & Event Emitters",
+      "section": "Strategy & Observer"
+    },
+    {
+      "id": "command-state-template-method",
+      "title": "Command, State & Template Method",
+      "section": "Behavioral Design Patterns"
+    },
+    {
+      "id": "command-action-queue",
+      "title": "Command & Action Queue",
+      "section": "Command, State & Template Method"
+    },
+    {
+      "id": "command-pattern",
+      "title": "Command Pattern",
+      "section": "Command, State & Template Method"
+    },
+    {
+      "id": "encapsulated-requests-actions",
+      "title": "Encapsulated Requests & Actions",
+      "section": "Command, State & Template Method"
+    },
+    {
+      "id": "undo-redo-operation-stacks",
+      "title": "Undo / Redo Operation Stacks",
+      "section": "Command, State & Template Method"
+    },
+    {
+      "id": "task-queues-transactional-commands",
+      "title": "Task Queues & Transactional Commands",
+      "section": "Command, State & Template Method"
+    },
+    {
+      "id": "state-template-behaviors",
+      "title": "State & Template Behaviors",
+      "section": "Command, State & Template Method"
+    },
+    {
+      "id": "state-pattern-finite-state-machines",
+      "title": "State Pattern (Finite State Machines)",
+      "section": "Command, State & Template Method"
+    },
+    {
+      "id": "state-transitions-without-conditionals",
+      "title": "State Transitions without Conditionals",
+      "section": "Command, State & Template Method"
+    },
+    {
+      "id": "template-method-pattern-hook-methods",
+      "title": "Template Method Pattern (Hook Methods)",
+      "section": "Command, State & Template Method"
+    },
+    {
+      "id": "inversion-of-control-hollywood-principle",
+      "title": "Inversion of Control (Hollywood Principle)",
+      "section": "Command, State & Template Method"
+    },
+    {
+      "id": "coordination-responsibility",
+      "title": "Coordination & Responsibility",
+      "section": "Behavioral Design Patterns"
+    },
+    {
+      "id": "pipelines-mediation",
+      "title": "Pipelines & Mediation",
+      "section": "Coordination & Responsibility"
+    },
+    {
+      "id": "chain-of-responsibility-pattern",
+      "title": "Chain of Responsibility Pattern",
+      "section": "Coordination & Responsibility"
+    },
+    {
+      "id": "request-processing-pipeline-middleware",
+      "title": "Request Processing Pipeline / Middleware",
+      "section": "Coordination & Responsibility"
+    },
+    {
+      "id": "short-circuiting-vs-propagating",
+      "title": "Short-circuiting vs Propagating",
+      "section": "Coordination & Responsibility"
+    },
+    {
+      "id": "mediator-pattern-decentralized-decoupling",
+      "title": "Mediator Pattern (Decentralized Decoupling)",
+      "section": "Coordination & Responsibility"
+    },
+    {
+      "id": "traversal-domain-patterns",
+      "title": "Traversal & Domain Patterns",
+      "section": "Coordination & Responsibility"
+    },
+    {
+      "id": "iterator-pattern-traversals-generators",
+      "title": "Iterator Pattern (Traversals & Generators)",
+      "section": "Coordination & Responsibility"
+    },
+    {
+      "id": "visitor-pattern-double-dispatch",
+      "title": "Visitor Pattern (Double Dispatch)",
+      "section": "Coordination & Responsibility"
+    },
+    {
+      "id": "memento-pattern-state-snapshots",
+      "title": "Memento Pattern (State Snapshots)",
+      "section": "Coordination & Responsibility"
+    },
+    {
+      "id": "interpreter-pattern-domain-specific-grammar",
+      "title": "Interpreter Pattern (Domain Specific Grammar)",
+      "section": "Coordination & Responsibility"
+    },
+    {
+      "id": "monolithic-layered-architecture",
+      "title": "Monolithic & Layered Architecture",
+      "section": "Architectural Patterns & Styles"
+    },
+    {
+      "id": "monolith-architectures",
+      "title": "Monolith Architectures",
+      "section": "Monolithic & Layered Architecture"
+    },
+    {
+      "id": "monolithic-architecture-single-deployable",
+      "title": "Monolithic Architecture (Single Deployable)",
+      "section": "Monolithic & Layered Architecture"
+    },
+    {
+      "id": "modular-monolith-bounded-modules",
+      "title": "Modular Monolith (Bounded Modules)",
+      "section": "Monolithic & Layered Architecture"
+    },
+    {
+      "id": "shared-database-in-process-communication",
+      "title": "Shared Database & In-Process Communication",
+      "section": "Monolithic & Layered Architecture"
+    },
+    {
+      "id": "monolith-first-strategy",
+      "title": "Monolith First Strategy",
+      "section": "Monolithic & Layered Architecture"
+    },
+    {
+      "id": "layered-tiered-structures",
+      "title": "Layered / Tiered Structures",
+      "section": "Monolithic & Layered Architecture"
+    },
+    {
+      "id": "layered-n-tier-architecture",
+      "title": "Layered / N-Tier Architecture",
+      "section": "Monolithic & Layered Architecture"
+    },
+    {
+      "id": "presentation-api-layer",
+      "title": "Presentation / API Layer",
+      "section": "Monolithic & Layered Architecture"
+    },
+    {
+      "id": "business-logic-domain-layer",
+      "title": "Business Logic / Domain Layer",
+      "section": "Monolithic & Layered Architecture"
+    },
+    {
+      "id": "data-access-persistence-layer",
+      "title": "Data Access / Persistence Layer",
+      "section": "Monolithic & Layered Architecture"
+    },
+    {
+      "id": "domain-centric-architectures",
+      "title": "Domain-Centric Architectures",
+      "section": "Architectural Patterns & Styles"
+    },
+    {
+      "id": "clean-architecture",
+      "title": "Clean Architecture",
+      "section": "Domain-Centric Architectures"
+    },
+    {
+      "id": "clean-architecture-uncle-bob",
+      "title": "Clean Architecture (Uncle Bob)",
+      "section": "Domain-Centric Architectures"
+    },
+    {
+      "id": "the-dependency-rule-inward-direction",
+      "title": "The Dependency Rule (Inward Direction)",
+      "section": "Domain-Centric Architectures"
+    },
+    {
+      "id": "entities-use-cases-interactors",
+      "title": "Entities & Use Cases (Interactors)",
+      "section": "Domain-Centric Architectures"
+    },
+    {
+      "id": "interface-adapters-framework-isolation",
+      "title": "Interface Adapters & Framework Isolation",
+      "section": "Domain-Centric Architectures"
+    },
+    {
+      "id": "hexagonal-onion-styles",
+      "title": "Hexagonal & Onion Styles",
+      "section": "Domain-Centric Architectures"
+    },
+    {
+      "id": "hexagonal-architecture-ports-adapters",
+      "title": "Hexagonal Architecture (Ports & Adapters)",
+      "section": "Domain-Centric Architectures"
+    },
+    {
+      "id": "primary-inbound-ports-driver-adapters",
+      "title": "Primary / Inbound Ports & Driver Adapters",
+      "section": "Domain-Centric Architectures"
+    },
+    {
+      "id": "secondary-outbound-ports-driven-adapters",
+      "title": "Secondary / Outbound Ports & Driven Adapters",
+      "section": "Domain-Centric Architectures"
+    },
+    {
+      "id": "onion-architecture-domain-driven-design-ddd",
+      "title": "Onion Architecture & Domain-Driven Design (DDD)",
+      "section": "Domain-Centric Architectures"
+    },
+    {
+      "id": "distributed-event-driven-architecture",
+      "title": "Distributed & Event-Driven Architecture",
+      "section": "Architectural Patterns & Styles"
+    },
+    {
+      "id": "microservices-architecture",
+      "title": "Microservices Architecture",
+      "section": "Distributed & Event-Driven Architecture"
+    },
+    {
+      "id": "database-per-service-loose-coupling",
+      "title": "Database per Service & Loose Coupling",
+      "section": "Distributed & Event-Driven Architecture"
+    },
+    {
+      "id": "api-gateway-pattern-bff-backend-for-frontend",
+      "title": "API Gateway Pattern & BFF (Backend-For-Frontend)",
+      "section": "Distributed & Event-Driven Architecture"
+    },
+    {
+      "id": "service-discovery-mesh",
+      "title": "Service Discovery & Mesh",
+      "section": "Distributed & Event-Driven Architecture"
+    },
+    {
+      "id": "event-driven-cqrs",
+      "title": "Event-Driven & CQRS",
+      "section": "Distributed & Event-Driven Architecture"
+    },
+    {
+      "id": "event-driven-architecture-eda",
+      "title": "Event-Driven Architecture (EDA)",
+      "section": "Distributed & Event-Driven Architecture"
+    },
+    {
+      "id": "cqrs-command-query-responsibility-segregation",
+      "title": "CQRS (Command Query Responsibility Segregation)",
+      "section": "Distributed & Event-Driven Architecture"
+    },
+    {
+      "id": "event-sourcing-append-only-event-stream",
+      "title": "Event Sourcing (Append-Only Event Stream)",
+      "section": "Distributed & Event-Driven Architecture"
+    },
+    {
+      "id": "saga-pattern-choreography-vs-orchestration",
+      "title": "Saga Pattern (Choreography vs Orchestration)",
+      "section": "Distributed & Event-Driven Architecture"
+    },
+    {
+      "id": "quality-attributes-ilities",
+      "title": "Quality Attributes (-ilities)",
+      "section": "System Quality Attributes & Governance"
+    },
+    {
+      "id": "scalability-resilience",
+      "title": "Scalability & Resilience",
+      "section": "Quality Attributes (-ilities)"
+    },
+    {
+      "id": "scalability-horizontal-vs-vertical",
+      "title": "Scalability (Horizontal vs Vertical)",
+      "section": "Quality Attributes (-ilities)"
+    },
+    {
+      "id": "reliability-availability-sla-slo-sli",
+      "title": "Reliability, Availability & SLA / SLO / SLI",
+      "section": "Quality Attributes (-ilities)"
+    },
+    {
+      "id": "fault-tolerance-resiliency-patterns",
+      "title": "Fault Tolerance & Resiliency Patterns",
+      "section": "Quality Attributes (-ilities)"
+    },
+    {
+      "id": "circuit-breaker-retry-rate-limiting",
+      "title": "Circuit Breaker, Retry & Rate Limiting",
+      "section": "Quality Attributes (-ilities)"
+    },
+    {
+      "id": "maintainability-security",
+      "title": "Maintainability & Security",
+      "section": "Quality Attributes (-ilities)"
+    },
+    {
+      "id": "maintainability-high-cohesion-low-coupling",
+      "title": "Maintainability & High Cohesion / Low Coupling",
+      "section": "Quality Attributes (-ilities)"
+    },
+    {
+      "id": "testability-test-pyramid",
+      "title": "Testability & Test Pyramid",
+      "section": "Quality Attributes (-ilities)"
+    },
+    {
+      "id": "security-defense-in-depth-zero-trust",
+      "title": "Security (Defense-in-Depth & Zero Trust)",
+      "section": "Quality Attributes (-ilities)"
+    },
+    {
+      "id": "performance-latency-optimization",
+      "title": "Performance & Latency Optimization",
+      "section": "Quality Attributes (-ilities)"
+    },
+    {
+      "id": "architecture-governance-evolution",
+      "title": "Architecture Governance & Evolution",
+      "section": "System Quality Attributes & Governance"
+    },
+    {
+      "id": "documentation-governance",
+      "title": "Documentation & Governance",
+      "section": "Architecture Governance & Evolution"
+    },
+    {
+      "id": "architecture-decision-records-adrs",
+      "title": "Architecture Decision Records (ADRs)",
+      "section": "Architecture Governance & Evolution"
+    },
+    {
+      "id": "c4-model-context-container-component-code",
+      "title": "C4 Model (Context, Container, Component, Code)",
+      "section": "Architecture Governance & Evolution"
+    },
+    {
+      "id": "technical-debt-management-refactoring",
+      "title": "Technical Debt Management & Refactoring",
+      "section": "Architecture Governance & Evolution"
+    },
+    {
+      "id": "fitness-functions-evolutionary-architecture",
+      "title": "Fitness Functions (Evolutionary Architecture)",
+      "section": "Architecture Governance & Evolution"
+    },
+    {
+      "id": "system-evolution-migration",
+      "title": "System Evolution & Migration",
+      "section": "Architecture Governance & Evolution"
+    },
+    {
+      "id": "strangler-fig-pattern-legacy-migration",
+      "title": "Strangler Fig Pattern (Legacy Migration)",
+      "section": "Architecture Governance & Evolution"
+    },
+    {
+      "id": "anti-corruption-layer-acl",
+      "title": "Anti-Corruption Layer (ACL)",
+      "section": "Architecture Governance & Evolution"
+    },
+    {
+      "id": "canary-blue-green-deployment-strategies",
+      "title": "Canary & Blue-Green Deployment Strategies",
+      "section": "Architecture Governance & Evolution"
+    },
+    {
+      "id": "observability-distributed-tracing-opentelemetry",
+      "title": "Observability & Distributed Tracing (OpenTelemetry)",
+      "section": "Architecture Governance & Evolution"
+    }
+  ]
+}

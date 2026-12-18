@@ -1,0 +1,2337 @@
+{
+  "prerequisites": {
+    "description": "Before React, you need enough HTML, CSS and modern JavaScript to read a component without guessing: modules, objects and arrays, functions as values, and promises. React adds very little syntax of its own, so most early confusion is really JavaScript confusion, such as why a mutated array does not trigger a re-render.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "JavaScript in JSX with Curly Braces",
+        "url": "https://react.dev/learn/javascript-in-jsx-with-curly-braces"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      }
+    ]
+  },
+  "web-fundamentals": {
+    "description": "How the browser turns HTML into a DOM tree, applies CSS, and runs scripts, plus how requests and responses travel over HTTP. React ultimately renders to real DOM elements such as <button> and <form>, so semantic HTML, accessibility attributes and native form behavior still matter in every component you write.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: How the web works",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Introduction to the DOM",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction"
+      }
+    ]
+  },
+  "css-box-model-flexbox": {
+    "description": "Every element is a box of content, padding, border and margin, and box-sizing: border-box makes width include padding and border, which avoids most sizing surprises. Flexbox lays children out along one axis with justify-content and align-items, and it is the default tool for component-level layout such as toolbars, cards and nav bars.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: The box model",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Flexbox",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks: A Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "modern-javascript-es6": {
+    "description": "The ES2015+ features React code leans on daily: let/const, arrow functions, template literals, destructuring, spread, ES modules with import/export, classes, optional chaining and nullish coalescing. Knowing default versus named exports matters immediately, because each component file usually picks one convention and imports must match it.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: JavaScript modules",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Optional chaining",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining"
+      },
+      {
+        "kind": "official",
+        "title": "Importing and Exporting Components",
+        "url": "https://react.dev/learn/importing-and-exporting-components"
+      }
+    ]
+  },
+  "javascript-primitives-for-react": {
+    "description": "The JavaScript behaviors React relies on most: primitives are compared by value while objects, arrays and functions are compared by reference. React uses Object.is to decide whether state changed, so a new object literal is always different and a mutated object is always the same, which explains both unnecessary re-renders and missed updates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Object.is",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Equality comparisons and sameness",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness"
+      }
+    ]
+  },
+  "destructuring-spread-operator": {
+    "description": "Destructuring unpacks values from objects and arrays, which is how components read props (function Card({ title, onClose })) and how const [count, setCount] = useState(0) works. Spread copies properties into a new object or array, the standard way to produce updated state immutably; note that it is a shallow copy, so nested objects still need their own copies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Destructuring",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Spread syntax",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax"
+      },
+      {
+        "kind": "official",
+        "title": "Updating Objects in State",
+        "url": "https://react.dev/learn/updating-objects-in-state"
+      }
+    ]
+  },
+  "arrow-functions-closures": {
+    "description": "Arrow functions are concise and inherit this from their surrounding scope, which is why they replaced bind() in class-era handlers. A closure is a function that remembers the variables of the scope where it was created; every event handler and effect in a component closes over that render's props and state, which is the root of the stale closure bug.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Arrow function expressions",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Closures",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Variable scope, closure",
+        "url": "https://javascript.info/closure"
+      }
+    ]
+  },
+  "array-methods-map-filter-reduce": {
+    "description": "map turns an array of data into an array of JSX elements, filter removes items without mutating, and reduce folds an array into a single value such as a total. These return new arrays, which suits immutable state updates; avoid sort() and reverse() directly on state because they mutate in place, and prefer toSorted() or a copied array.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Array.prototype.map()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Array.prototype.reduce()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce"
+      },
+      {
+        "kind": "official",
+        "title": "Updating Arrays in State",
+        "url": "https://react.dev/learn/updating-arrays-in-state"
+      }
+    ]
+  },
+  "async-await-promises": {
+    "description": "A promise represents a value that arrives later, and async/await lets you write promise chains as sequential code with try/catch for errors. In React you will await fetch calls in event handlers, effects, Actions and Server Components; an effect callback itself cannot be async, so you define an async function inside it and call it.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: How to use promises",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Promises"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: async function",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function"
+      }
+    ]
+  },
+  "event-loop-microtasks": {
+    "description": "JavaScript runs one task at a time on a single thread; after each task the engine drains the microtask queue (promise callbacks, queueMicrotask) before rendering or taking the next task. This explains why a long synchronous render freezes input, why awaited code resumes later, and why React's concurrent rendering yields to the browser between chunks of work.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using microtasks",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide"
+      },
+      {
+        "kind": "article",
+        "title": "Jake Archibald: Tasks, microtasks, queues and schedules",
+        "url": "https://jakearchibald.com/2015/tasks-microtasks-queues-and-schedules/"
+      },
+      {
+        "kind": "article",
+        "title": "javascript.info: Event loop",
+        "url": "https://javascript.info/event-loop"
+      }
+    ]
+  },
+  "jsx-component-basics": {
+    "description": "JSX lets you describe UI as markup inside JavaScript, and components are functions that return that markup. This stage covers the rules of JSX, rendering conditional content and lists, and how JSX compiles to plain function calls, so you can read and write the building blocks every React app is made of.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Describing the UI",
+        "url": "https://react.dev/learn/describing-the-ui"
+      },
+      {
+        "kind": "official",
+        "title": "Your First Component",
+        "url": "https://react.dev/learn/your-first-component"
+      }
+    ]
+  },
+  "jsx-syntax-rules": {
+    "description": "JSX must return a single root element, close every tag (<img />), and use camelCase attributes such as className, htmlFor and onClick. Curly braces embed any JavaScript expression, but not statements like if or for, and the style prop takes an object, so you write style={{ color: 'red' }} with double braces.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Writing Markup with JSX",
+        "url": "https://react.dev/learn/writing-markup-with-jsx"
+      },
+      {
+        "kind": "official",
+        "title": "JavaScript in JSX with Curly Braces",
+        "url": "https://react.dev/learn/javascript-in-jsx-with-curly-braces"
+      }
+    ]
+  },
+  "conditional-rendering": {
+    "description": "Choosing what to render based on state, using an early return with if, the ternary cond ? <A /> : <B />, or cond && <A /> to render something or nothing. The classic pitfall is a number on the left of &&: count && <List /> renders a literal 0 when count is 0, so write count > 0 && ... instead. Returning null renders nothing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Conditional Rendering",
+        "url": "https://react.dev/learn/conditional-rendering"
+      }
+    ]
+  },
+  "rendering-lists-key-prop": {
+    "description": "Lists are rendered by mapping data to elements, and each item needs a key that is stable and unique among its siblings, usually a database id. React uses keys to match items between renders, so using the array index breaks state and focus when items are inserted, removed or reordered. Keys are not passed to the component as a prop.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Rendering Lists",
+        "url": "https://react.dev/learn/rendering-lists"
+      },
+      {
+        "kind": "official",
+        "title": "Preserving and Resetting State",
+        "url": "https://react.dev/learn/preserving-and-resetting-state"
+      }
+    ]
+  },
+  "react-fragments": {
+    "description": "A Fragment groups several elements without adding a wrapper node to the DOM, which keeps table rows, flex layouts and CSS grids valid. The short <></> syntax cannot take attributes, so when rendering a list of fragments use the explicit <Fragment key={id}> form imported from react.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "<Fragment> reference",
+        "url": "https://react.dev/reference/react/Fragment"
+      }
+    ]
+  },
+  "jsx-transformation-createelement": {
+    "description": "JSX is not understood by browsers; a compiler such as Babel, SWC or esbuild turns it into function calls. With the modern automatic runtime, <div className=\"a\" /> becomes a call to jsx() from react/jsx-runtime, so you no longer need to import React in every file; the classic runtime produced React.createElement(type, props, ...children). The result is a plain element object describing the UI.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "createElement reference",
+        "url": "https://react.dev/reference/react/createElement"
+      },
+      {
+        "kind": "article",
+        "title": "Introducing the New JSX Transform",
+        "url": "https://legacy.reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html"
+      }
+    ]
+  },
+  "component-paradigms": {
+    "description": "React has two ways to define components: functions that use Hooks, which is how all new code is written, and ES classes that extend React.Component, which you will still meet in older codebases. Understanding both lets you maintain legacy code and know which concepts, such as lifecycle methods versus effects, map onto each other.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Your First Component",
+        "url": "https://react.dev/learn/your-first-component"
+      },
+      {
+        "kind": "official",
+        "title": "Legacy React APIs",
+        "url": "https://react.dev/reference/react/legacy"
+      }
+    ]
+  },
+  "functional-components": {
+    "description": "A function component is a JavaScript function whose name starts with a capital letter, takes a props object, and returns JSX. It holds state and side effects through Hooks such as useState and useEffect. Never define a component inside another component, because it becomes a new type on every render and its state resets each time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Your First Component",
+        "url": "https://react.dev/learn/your-first-component"
+      },
+      {
+        "kind": "official",
+        "title": "Importing and Exporting Components",
+        "url": "https://react.dev/learn/importing-and-exporting-components"
+      }
+    ]
+  },
+  "class-components-legacy": {
+    "description": "Class components extend React.Component, keep state in this.state updated with this.setState, and use lifecycle methods like componentDidMount and componentWillUnmount. react.dev marks them as legacy and recommends function components for new code, but error boundaries still require a class with componentDidCatch or getDerivedStateFromError.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Component reference (legacy)",
+        "url": "https://react.dev/reference/react/Component"
+      },
+      {
+        "kind": "official",
+        "title": "Migrating a class component to a function",
+        "url": "https://react.dev/reference/react/Component#alternatives"
+      }
+    ]
+  },
+  "pure-components-immutability": {
+    "description": "React expects components to be pure: given the same props, state and context they return the same JSX, and they never mutate pre-existing objects during render. StrictMode renders components twice in development to surface impurity. Treating state as immutable is what lets React and memo detect changes with a cheap reference check.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Keeping Components Pure",
+        "url": "https://react.dev/learn/keeping-components-pure"
+      },
+      {
+        "kind": "official",
+        "title": "Rules of React: Components and Hooks must be pure",
+        "url": "https://react.dev/reference/rules/components-and-hooks-must-be-pure"
+      },
+      {
+        "kind": "official",
+        "title": "PureComponent reference",
+        "url": "https://react.dev/reference/react/PureComponent"
+      }
+    ]
+  },
+  "props-state-lifecycle": {
+    "description": "Props are inputs a parent passes down, state is memory a component owns, and together they determine what renders. This stage covers how data flows one way down the tree, how state updates are batched and queued, where shared state should live, and how a component is mounted, re-rendered and removed over time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Adding Interactivity",
+        "url": "https://react.dev/learn/adding-interactivity"
+      },
+      {
+        "kind": "official",
+        "title": "Managing State",
+        "url": "https://react.dev/learn/managing-state"
+      }
+    ]
+  },
+  "props-management": {
+    "description": "Designing the props a component accepts: which values it needs, what to call callback props (onSelect rather than handleSelect), and when to forward remaining props with {...rest}. Props are read-only, so a component that needs to change a value must either own it as state or call a callback the parent provides.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Passing Props to a Component",
+        "url": "https://react.dev/learn/passing-props-to-a-component"
+      },
+      {
+        "kind": "docs",
+        "title": "TypeScript: Typing component props",
+        "url": "https://react.dev/learn/typescript#typing-component-props"
+      }
+    ]
+  },
+  "passing-reading-props": {
+    "description": "You pass props like HTML attributes, <Avatar size={40} person={user} />, and the component receives them as a single object, usually destructured in the parameter list. Any JavaScript value works, including functions and JSX. Since React 19, ref can also be passed and read as an ordinary prop in function components, without forwardRef.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Passing Props to a Component",
+        "url": "https://react.dev/learn/passing-props-to-a-component"
+      },
+      {
+        "kind": "official",
+        "title": "React 19: ref as a prop",
+        "url": "https://react.dev/blog/2024/12/05/react-19#ref-as-a-prop"
+      }
+    ]
+  },
+  "children-prop-slots": {
+    "description": "Whatever you nest between a component's tags arrives as props.children, which lets wrappers like Card or Modal render arbitrary content. For layouts with several holes, pass JSX through named props such as header and footer, a slot pattern. Treat children as opaque; the Children utilities and cloneElement are considered fragile and uncommon.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Passing JSX as children",
+        "url": "https://react.dev/learn/passing-props-to-a-component#passing-jsx-as-children"
+      },
+      {
+        "kind": "official",
+        "title": "Children reference",
+        "url": "https://react.dev/reference/react/Children"
+      }
+    ]
+  },
+  "default-optional-props": {
+    "description": "Default values for function components come from JavaScript default parameters, function Button({ size = 'md' }), which apply only when the prop is undefined, not when it is null. defaultProps on function components was removed in React 19. In TypeScript, mark optional props with ? so callers can omit them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Specifying a default value for a prop",
+        "url": "https://react.dev/learn/passing-props-to-a-component#specifying-a-default-value-for-a-prop"
+      },
+      {
+        "kind": "official",
+        "title": "React 19 Upgrade Guide",
+        "url": "https://react.dev/blog/2024/04/25/react-19-upgrade-guide"
+      }
+    ]
+  },
+  "prop-drilling-trade-offs": {
+    "description": "Prop drilling means passing a value through intermediate components that do not use it just to reach a deep child. It is explicit and easy to trace, so a few levels are fine. When it becomes painful, first try composition (passing the child component as children), and reach for context only when many distant components need the same data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Passing Data Deeply with Context",
+        "url": "https://react.dev/learn/passing-data-deeply-with-context"
+      },
+      {
+        "kind": "article",
+        "title": "Kent C. Dodds: Prop Drilling",
+        "url": "https://kentcdodds.com/blog/prop-drilling"
+      }
+    ]
+  },
+  "state-lifecycle-dynamics": {
+    "description": "How state behaves over time: each render sees a snapshot of state, setter calls schedule a re-render rather than changing the variable immediately, and React keeps state tied to a component's position in the tree. Knowing these rules explains why console.log right after setCount shows the old value and why state resets when a component moves.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "State as a Snapshot",
+        "url": "https://react.dev/learn/state-as-a-snapshot"
+      },
+      {
+        "kind": "official",
+        "title": "Render and Commit",
+        "url": "https://react.dev/learn/render-and-commit"
+      }
+    ]
+  },
+  "component-local-state": {
+    "description": "State that only one component needs, such as whether a dropdown is open or the current text of an input, should live in that component via useState. Keep it minimal: do not store values you can compute from props or other state during render, and avoid copying props into state, which then silently ignores later prop changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "State: A Component's Memory",
+        "url": "https://react.dev/learn/state-a-components-memory"
+      },
+      {
+        "kind": "official",
+        "title": "Choosing the State Structure",
+        "url": "https://react.dev/learn/choosing-the-state-structure"
+      }
+    ]
+  },
+  "state-batching-queuing": {
+    "description": "React batches all state updates made in the same event, including those inside promises and timeouts since React 18, and re-renders once. Calling setCount(count + 1) three times only adds one because each call sees the same snapshot; passing an updater, setCount(c => c + 1), queues functions that each receive the latest pending value.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Queueing a Series of State Updates",
+        "url": "https://react.dev/learn/queueing-a-series-of-state-updates"
+      },
+      {
+        "kind": "official",
+        "title": "React 18: Automatic batching",
+        "url": "https://react.dev/blog/2022/03/29/react-v18#new-feature-automatic-batching"
+      }
+    ]
+  },
+  "lifting-state-up": {
+    "description": "When two sibling components must stay in sync, move the state to their closest common parent and pass the value plus a change handler down as props. The parent becomes the single source of truth and the children become controlled. This is the first tool to reach for before context or a global store.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sharing State Between Components",
+        "url": "https://react.dev/learn/sharing-state-between-components"
+      },
+      {
+        "kind": "official",
+        "title": "Thinking in React",
+        "url": "https://react.dev/learn/thinking-in-react"
+      }
+    ]
+  },
+  "mounting-updating-unmounting": {
+    "description": "A component mounts when it first appears in the tree, updates when its props, state or context change, and unmounts when removed; React then discards its state. In function components, an effect runs after mount and after relevant updates, and its cleanup runs before the next run and on unmount. Changing a key forces an unmount and fresh mount.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Lifecycle of Reactive Effects",
+        "url": "https://react.dev/learn/lifecycle-of-reactive-effects"
+      },
+      {
+        "kind": "official",
+        "title": "Render and Commit",
+        "url": "https://react.dev/learn/render-and-commit"
+      }
+    ]
+  },
+  "core-state-effects-hooks": {
+    "description": "The everyday Hooks: useState and useReducer to hold state, useContext to read values from above without props, and useEffect with its layout and insertion variants to synchronize with systems outside React. Hooks must be called at the top level of a component or custom Hook, never inside conditions or loops, so their call order stays stable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Built-in React Hooks",
+        "url": "https://react.dev/reference/react/hooks"
+      },
+      {
+        "kind": "official",
+        "title": "Rules of Hooks",
+        "url": "https://react.dev/reference/rules/rules-of-hooks"
+      }
+    ]
+  },
+  "state-context-hooks": {
+    "description": "The Hooks that give components data to render: useState for simple values, useReducer for state with many related transitions, and useContext to read a value provided higher in the tree. A common pattern combines useReducer and context so deep components can read state and dispatch actions without prop drilling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scaling Up with Reducer and Context",
+        "url": "https://react.dev/learn/scaling-up-with-reducer-and-context"
+      },
+      {
+        "kind": "official",
+        "title": "State Hooks",
+        "url": "https://react.dev/reference/react/hooks#state-hooks"
+      }
+    ]
+  },
+  "usestate-state-declarations": {
+    "description": "useState(initial) returns the current value and a setter that schedules a re-render. Pass a function, useState(() => compute()), to run expensive initialization only once. Setters replace rather than merge, so update objects with spread, and React skips the re-render if the new value is identical by Object.is, which is why mutating state does nothing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "useState reference",
+        "url": "https://react.dev/reference/react/useState"
+      },
+      {
+        "kind": "official",
+        "title": "State: A Component's Memory",
+        "url": "https://react.dev/learn/state-a-components-memory"
+      }
+    ]
+  },
+  "usereducer-complex-transitions": {
+    "description": "useReducer(reducer, initialState) moves update logic into a pure function (state, action) => newState, and components call dispatch({ type: 'added', ... }). It suits state where many events modify related fields, makes transitions testable in isolation, and dispatch has a stable identity, so it can be passed down without breaking memoization.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "useReducer reference",
+        "url": "https://react.dev/reference/react/useReducer"
+      },
+      {
+        "kind": "official",
+        "title": "Extracting State Logic into a Reducer",
+        "url": "https://react.dev/learn/extracting-state-logic-into-a-reducer"
+      }
+    ]
+  },
+  "usecontext-theme-auth-scoping": {
+    "description": "createContext defines a value, a provider (in React 19 simply <ThemeContext value={theme}>) scopes it to a subtree, and useContext reads the nearest provider above. It fits values many components need, such as theme, locale or the signed-in user. Every consumer re-renders when the value changes, so memoize object values and split unrelated data into separate contexts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "useContext reference",
+        "url": "https://react.dev/reference/react/useContext"
+      },
+      {
+        "kind": "official",
+        "title": "Passing Data Deeply with Context",
+        "url": "https://react.dev/learn/passing-data-deeply-with-context"
+      }
+    ]
+  },
+  "effect-lifecycle-hooks": {
+    "description": "Effects let a component synchronize with something outside React, such as a network connection, a browser API or a third-party widget, after rendering. useEffect runs after paint, useLayoutEffect runs before paint for measurement, and useInsertionEffect runs earlier still for style injection. Most data transformations and event responses do not need an effect at all.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Synchronizing with Effects",
+        "url": "https://react.dev/learn/synchronizing-with-effects"
+      },
+      {
+        "kind": "official",
+        "title": "You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      }
+    ]
+  },
+  "useeffect-side-effects-cleanup": {
+    "description": "useEffect(setup, deps) runs setup after commit and re-runs when any dependency changes by Object.is; the function setup returns is the cleanup, run before the next setup and on unmount. In development StrictMode mounts, unmounts and remounts once to expose missing cleanup. Do not use it to derive state or handle clicks; compute during render or use event handlers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "useEffect reference",
+        "url": "https://react.dev/reference/react/useEffect"
+      },
+      {
+        "kind": "official",
+        "title": "You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "article",
+        "title": "Dan Abramov: A Complete Guide to useEffect",
+        "url": "https://overreacted.io/a-complete-guide-to-useeffect/"
+      }
+    ]
+  },
+  "uselayouteffect-dom-measurement": {
+    "description": "useLayoutEffect has the same signature as useEffect but runs synchronously after the DOM is updated and before the browser paints. Use it when you must measure layout, such as a tooltip's height, and re-render before the user sees a flicker. It blocks painting, so prefer useEffect otherwise, and it does nothing during server rendering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "useLayoutEffect reference",
+        "url": "https://react.dev/reference/react/useLayoutEffect"
+      }
+    ]
+  },
+  "useinsertioneffect-css-in-js": {
+    "description": "useInsertionEffect fires before any layout effects so CSS-in-JS libraries can inject <style> rules before other code reads layout. It is intended for library authors only; it cannot update state and refs are not attached yet. Application code should use useEffect or useLayoutEffect instead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "useInsertionEffect reference",
+        "url": "https://react.dev/reference/react/useInsertionEffect"
+      }
+    ]
+  },
+  "performance-reference-hooks": {
+    "description": "Hooks for values that should persist between renders without triggering them, and for caching work between renders: useRef, useImperativeHandle, useMemo and useCallback. They solve specific problems such as DOM access or expensive recalculation, and the React Compiler can now apply much of the memoization automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ref Hooks",
+        "url": "https://react.dev/reference/react/hooks#ref-hooks"
+      },
+      {
+        "kind": "official",
+        "title": "Performance Hooks",
+        "url": "https://react.dev/reference/react/hooks#performance-hooks"
+      }
+    ]
+  },
+  "reference-hooks": {
+    "description": "Refs hold information that is not used for rendering, such as a DOM node, a timer id or a previous value. useRef gives a mutable { current } box that survives re-renders, and useImperativeHandle customizes what a parent sees through a ref. Changing ref.current never triggers a render, which is exactly why refs should not hold data the UI displays.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Referencing Values with Refs",
+        "url": "https://react.dev/learn/referencing-values-with-refs"
+      },
+      {
+        "kind": "official",
+        "title": "Escape Hatches",
+        "url": "https://react.dev/learn/escape-hatches"
+      }
+    ]
+  },
+  "useref-mutable-refs-dom-access": {
+    "description": "useRef(initial) returns the same { current } object on every render. Attach it to JSX with ref={inputRef} to get the DOM node after commit, then call inputRef.current.focus() in an event handler or effect. Do not read or write ref.current during rendering, except for lazy initialization, because it makes the component unpredictable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "useRef reference",
+        "url": "https://react.dev/reference/react/useRef"
+      },
+      {
+        "kind": "official",
+        "title": "Manipulating the DOM with Refs",
+        "url": "https://react.dev/learn/manipulating-the-dom-with-refs"
+      }
+    ]
+  },
+  "useimperativehandle-exposing-ref-api": {
+    "description": "useImperativeHandle(ref, () => ({ focus, scrollToTop }), deps) lets a component expose a limited set of methods to a parent's ref instead of the raw DOM node. In React 19 the component receives ref as a regular prop. Use it sparingly for imperative actions like focusing or scrolling; anything expressible as props should be a prop.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "useImperativeHandle reference",
+        "url": "https://react.dev/reference/react/useImperativeHandle"
+      },
+      {
+        "kind": "official",
+        "title": "Exposing a subset of the API with an imperative handle",
+        "url": "https://react.dev/learn/manipulating-the-dom-with-refs#exposing-a-subset-of-the-api-with-an-imperative-handle"
+      }
+    ]
+  },
+  "memoization-hooks": {
+    "description": "useMemo caches the result of a calculation and useCallback caches a function, both until their dependencies change. Their main purpose is keeping references stable for memo-wrapped children or effect dependencies, plus skipping genuinely slow calculations. The React Compiler inserts equivalent memoization automatically, so new code needs far fewer manual calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "useCallback reference",
+        "url": "https://react.dev/reference/react/useCallback"
+      },
+      {
+        "kind": "official",
+        "title": "React Compiler",
+        "url": "https://react.dev/learn/react-compiler"
+      },
+      {
+        "kind": "article",
+        "title": "Josh Comeau: Understanding useMemo and useCallback",
+        "url": "https://www.joshwcomeau.com/react/usememo-and-usecallback/"
+      }
+    ]
+  },
+  "usememo-expensive-computations": {
+    "description": "useMemo(() => compute(a, b), [a, b]) re-runs the calculation only when a or b change. Measure first: console.time a calculation and memoize only if it costs around a millisecond or more, or if the result is an object passed to a memoized child. It is a performance hint, not a guarantee, so code must still work if React discards the cache.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "useMemo reference",
+        "url": "https://react.dev/reference/react/useMemo"
+      },
+      {
+        "kind": "article",
+        "title": "Dan Abramov: Before You memo()",
+        "url": "https://overreacted.io/before-you-memo/"
+      }
+    ]
+  },
+  "concurrent-transition-hooks": {
+    "description": "Hooks that let React keep the UI responsive while expensive or asynchronous updates are in flight: useTransition and useDeferredValue mark work as interruptible, while React 19 adds useOptimistic, useActionState and useFormStatus for pending and optimistic states around Actions. useSyncExternalStore makes outside stores safe under concurrent rendering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Other Hooks and concurrency APIs",
+        "url": "https://react.dev/reference/react/hooks"
+      },
+      {
+        "kind": "official",
+        "title": "React v19 release post",
+        "url": "https://react.dev/blog/2024/12/05/react-19"
+      }
+    ]
+  },
+  "concurrent-features-react-18": {
+    "description": "Since React 18, rendering can be interrupted: React can start rendering an update, pause to handle more urgent input, and throw away stale work. It is opt-in per update through transitions, Suspense and deferred values, and is enabled by createRoot. Components must be pure for this to be safe, because a render may run without ever being committed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React v18.0 release post",
+        "url": "https://react.dev/blog/2022/03/29/react-v18"
+      },
+      {
+        "kind": "official",
+        "title": "createRoot reference",
+        "url": "https://react.dev/reference/react-dom/client/createRoot"
+      }
+    ]
+  },
+  "usetransition-non-blocking-updates": {
+    "description": "const [isPending, startTransition] = useTransition() marks state updates inside startTransition as non-urgent, so typing or clicking can interrupt them and isPending drives a spinner. In React 19 the callback can be async, making it an Action. It cannot wrap updates to a controlled input's value, since those must stay synchronous.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "useTransition reference",
+        "url": "https://react.dev/reference/react/useTransition"
+      },
+      {
+        "kind": "official",
+        "title": "startTransition reference",
+        "url": "https://react.dev/reference/react/startTransition"
+      }
+    ]
+  },
+  "usedeferredvalue-deferred-state-updates": {
+    "description": "useDeferredValue(value) returns a version of a value that lags behind during urgent updates, so an input stays responsive while a slow results list re-renders with the deferred query in the background. Unlike debouncing it has no fixed delay and adapts to device speed; pair it with a memo-wrapped child, or the slow part re-renders anyway.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "useDeferredValue reference",
+        "url": "https://react.dev/reference/react/useDeferredValue"
+      }
+    ]
+  },
+  "modern-react-19-additions": {
+    "description": "React 19 introduced Actions (async functions passed to transitions or a form's action prop), the hooks useActionState, useOptimistic and useFormStatus, and the use() API for reading promises and context. It also made ref a regular prop, allowed <Context> as a provider, and supports rendering <title> and <meta> from any component.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React v19 release post",
+        "url": "https://react.dev/blog/2024/12/05/react-19"
+      },
+      {
+        "kind": "official",
+        "title": "use reference",
+        "url": "https://react.dev/reference/react/use"
+      }
+    ]
+  },
+  "usesyncexternalstore-subscribing-to-stores": {
+    "description": "useSyncExternalStore(subscribe, getSnapshot) lets a component read a store that lives outside React, such as a Redux store or navigator.onLine, without tearing, where different parts of the UI show inconsistent values during concurrent rendering. getSnapshot must return a cached, immutable value; returning a new object each call causes an infinite loop.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "useSyncExternalStore reference",
+        "url": "https://react.dev/reference/react/useSyncExternalStore"
+      }
+    ]
+  },
+  "useoptimistic-react-19-optimistic-ui": {
+    "description": "useOptimistic(state, updateFn) returns a temporary value to show while an async Action is pending, such as a message marked 'sending' before the server responds. When the Action finishes, the optimistic value is discarded and the real state shows, so failures roll back automatically. Optimistic updates must be set inside an Action or transition.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "useOptimistic reference",
+        "url": "https://react.dev/reference/react/useOptimistic"
+      }
+    ]
+  },
+  "useactionstate-useformstatus": {
+    "description": "useActionState(action, initialState) wraps a form Action and returns [state, formAction, isPending], so the action receives previous state plus FormData and its return value becomes the new state, typically errors or a result. useFormStatus, from react-dom, lets a child such as a submit button read the pending status of its parent <form> without props.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "useActionState reference",
+        "url": "https://react.dev/reference/react/useActionState"
+      },
+      {
+        "kind": "official",
+        "title": "useFormStatus reference",
+        "url": "https://react.dev/reference/react-dom/hooks/useFormStatus"
+      },
+      {
+        "kind": "official",
+        "title": "<form> reference",
+        "url": "https://react.dev/reference/react-dom/components/form"
+      }
+    ]
+  },
+  "design-principles": {
+    "description": "Principles for structuring components so they stay understandable as an app grows: build bigger components by composing smaller ones, keep a single source of truth for each piece of state, and design flexible APIs. Covers composition patterns, compound components, controlled versus uncontrolled inputs and polymorphic components.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Thinking in React",
+        "url": "https://react.dev/learn/thinking-in-react"
+      }
+    ]
+  },
+  "architectural-paradigms": {
+    "description": "The structural choices that shape a component's API: whether behavior is shared by composing components or by extending them, whether a group of components shares implicit state, and whether the parent or the DOM owns a value. React favors composition and explicit data flow over inheritance and hidden coupling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Thinking in React",
+        "url": "https://react.dev/learn/thinking-in-react"
+      },
+      {
+        "kind": "official",
+        "title": "Controlled and uncontrolled components",
+        "url": "https://react.dev/learn/sharing-state-between-components#controlled-and-uncontrolled-components"
+      }
+    ]
+  },
+  "composition-vs-inheritance": {
+    "description": "React components reuse code by composition: containers accept children or JSX props, and specialized components render a more generic one with preset props, such as a WelcomeDialog rendering Dialog. Class inheritance between components is discouraged; non-UI logic belongs in plain modules or custom Hooks rather than a base component class.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Passing JSX as children",
+        "url": "https://react.dev/learn/passing-props-to-a-component#passing-jsx-as-children"
+      },
+      {
+        "kind": "article",
+        "title": "Legacy docs: Composition vs Inheritance",
+        "url": "https://legacy.reactjs.org/docs/composition-vs-inheritance.html"
+      }
+    ]
+  },
+  "compound-components-pattern": {
+    "description": "A set of components that work together and share implicit state, like <Tabs>, <Tabs.List>, <Tabs.Tab> and <Tabs.Panel>, mirroring how <select> and <option> cooperate. The parent holds state and exposes it through context, so consumers arrange the pieces freely without wiring props. Radix UI and Headless UI are built this way.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Kent C. Dodds: React Hooks: Compound Components",
+        "url": "https://kentcdodds.com/blog/compound-components-with-react-hooks"
+      },
+      {
+        "kind": "official",
+        "title": "Passing Data Deeply with Context",
+        "url": "https://react.dev/learn/passing-data-deeply-with-context"
+      }
+    ]
+  },
+  "form-input-patterns": {
+    "description": "The ways React handles user input: controlled inputs keep the value in state, uncontrolled inputs let the DOM hold it and read it on submit, and React 19 form Actions pass FormData straight to a function. Choosing well depends on whether you need per-keystroke validation or formatting, or only the final submitted values.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Reacting to Input with State",
+        "url": "https://react.dev/learn/reacting-to-input-with-state"
+      },
+      {
+        "kind": "official",
+        "title": "<input> reference",
+        "url": "https://react.dev/reference/react-dom/components/input"
+      }
+    ]
+  },
+  "controlled-components-single-source-of-truth": {
+    "description": "A controlled input gets its value from state and reports changes through onChange, <input value={name} onChange={e => setName(e.target.value)} />, so React state is the single source of truth. This enables live validation, formatting and disabling submit. Passing value without onChange makes the field read-only, and switching between undefined and a string triggers a warning.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Controlling an input with a state variable",
+        "url": "https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable"
+      },
+      {
+        "kind": "official",
+        "title": "Controlled and uncontrolled components",
+        "url": "https://react.dev/learn/sharing-state-between-components#controlled-and-uncontrolled-components"
+      }
+    ]
+  },
+  "uncontrolled-components-formdata-refs": {
+    "description": "An uncontrolled input keeps its own value in the DOM; you set a starting value with defaultValue and read it on submit via new FormData(form), a ref, or a React 19 form action that receives FormData directly. It avoids a re-render per keystroke and suits simple forms, and form libraries like React Hook Form build on this approach.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Reading the input values when submitting a form",
+        "url": "https://react.dev/reference/react-dom/components/input#reading-the-input-values-when-submitting-a-form"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: FormData",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/FormData"
+      }
+    ]
+  },
+  "polymorphic-components-as-prop": {
+    "description": "A polymorphic component lets callers choose the rendered element, as in <Text as=\"h2\"> or <Button as={Link} to=\"/\">, while keeping its styles and behavior. The hard part is TypeScript typing props so they follow the chosen element. Radix and shadcn/ui use an asChild prop instead, merging behavior onto the child element.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Radix UI: Composition and asChild",
+        "url": "https://www.radix-ui.com/primitives/docs/guides/composition"
+      },
+      {
+        "kind": "docs",
+        "title": "React TypeScript Cheatsheet: Polymorphic components",
+        "url": "https://react-typescript-cheatsheet.netlify.app/docs/advanced/patterns_by_usecase/"
+      }
+    ]
+  },
+  "reusability-abstraction": {
+    "description": "Techniques for sharing behavior and structure across many components, and for organizing the resulting code: custom Hooks, render props and higher-order components for logic, slot-based layouts for structure, and folder conventions such as feature-based or Feature-Sliced Design so a growing codebase stays navigable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Reusing Logic with Custom Hooks",
+        "url": "https://react.dev/learn/reusing-logic-with-custom-hooks"
+      }
+    ]
+  },
+  "logic-sharing-techniques": {
+    "description": "Three generations of patterns for reusing stateful logic: higher-order components wrapping a component, render props passing a function child, and custom Hooks, which are now the default because they avoid wrapper nesting and name collisions. You still meet HOCs and render props in older libraries and in a few niche cases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Reusing Logic with Custom Hooks",
+        "url": "https://react.dev/learn/reusing-logic-with-custom-hooks"
+      },
+      {
+        "kind": "article",
+        "title": "Legacy docs: Render Props",
+        "url": "https://legacy.reactjs.org/docs/render-props.html"
+      }
+    ]
+  },
+  "custom-hooks-logic-extraction": {
+    "description": "A custom Hook is a function whose name starts with use and calls other Hooks, such as useOnlineStatus or useDebounce. It shares stateful logic, not state: each component calling it gets its own independent state. Name Hooks after what they do, keep them pure, and avoid thin wrappers like useMount that hide what an effect synchronizes with.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Reusing Logic with Custom Hooks",
+        "url": "https://react.dev/learn/reusing-logic-with-custom-hooks"
+      },
+      {
+        "kind": "official",
+        "title": "Rules of Hooks",
+        "url": "https://react.dev/reference/rules/rules-of-hooks"
+      }
+    ]
+  },
+  "render-props-pattern": {
+    "description": "A render prop is a function prop that a component calls to decide what to render, as in <DataList render={item => <Row item={item} />} />, letting the component own behavior while the caller owns markup. Custom Hooks replaced most uses, but render props remain handy for passing per-item rendering into lists, tables and virtualizers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Legacy docs: Render Props",
+        "url": "https://legacy.reactjs.org/docs/render-props.html"
+      },
+      {
+        "kind": "official",
+        "title": "Passing data with a render prop",
+        "url": "https://react.dev/reference/react/cloneElement#passing-data-with-a-render-prop"
+      }
+    ]
+  },
+  "higher-order-components-hoc": {
+    "description": "A higher-order component is a function that takes a component and returns a wrapped one, such as withAuth(Dashboard) or Redux's old connect(). Drawbacks include wrapper nesting, unclear prop origins and prop name collisions, so custom Hooks are preferred now. When writing one, pass through unrelated props and set a displayName for DevTools.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Legacy docs: Higher-Order Components",
+        "url": "https://legacy.reactjs.org/docs/higher-order-components.html"
+      }
+    ]
+  },
+  "directory-code-organization": {
+    "description": "React does not prescribe a folder structure. Common approaches group by feature or route, keeping a feature's components, Hooks, API calls and tests together, rather than by file type. Avoid deep nesting, keep shared UI in a separate folder, and use index files sparingly since barrel re-exports can slow builds and weaken tree shaking.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Legacy docs: File Structure",
+        "url": "https://legacy.reactjs.org/docs/faq-structure.html"
+      },
+      {
+        "kind": "article",
+        "title": "Josh Comeau: Delightful React File/Directory Structure",
+        "url": "https://www.joshwcomeau.com/react/file-structure/"
+      }
+    ]
+  },
+  "slot-layout-composition": {
+    "description": "Layout components that expose named regions, such as <PageLayout sidebar={<Nav />} header={<Header />}>{content}</PageLayout>, so pages fill slots instead of the layout importing specific children. Because slot content is created by the parent, it does not re-render when the layout's own state changes, a useful performance side effect.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Passing JSX as children",
+        "url": "https://react.dev/learn/passing-props-to-a-component#passing-jsx-as-children"
+      },
+      {
+        "kind": "article",
+        "title": "Kent C. Dodds: One simple trick to optimize React re-renders",
+        "url": "https://kentcdodds.com/blog/optimize-react-re-renders"
+      }
+    ]
+  },
+  "feature-sliced-design-fsd": {
+    "description": "Feature-Sliced Design is a frontend architecture methodology that splits code into layers (app, pages, widgets, features, entities, shared), each divided into slices by business domain. A module may only import from layers below it, and each slice exposes a public API through an index file, which keeps dependencies one-directional in large apps.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Feature-Sliced Design: Overview",
+        "url": "https://feature-sliced.design/docs/get-started/overview"
+      }
+    ]
+  },
+  "atomic-design-atoms-molecules-organisms": {
+    "description": "Brad Frost's Atomic Design organizes a UI library into atoms (buttons, inputs), molecules (a search field with its button), organisms (a header), templates and pages. It maps well to a component library and Storybook, but the boundaries between levels are subjective, so many teams adopt the vocabulary loosely rather than as strict folders.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Atomic Design, Chapter 2",
+        "url": "https://atomicdesign.bradfrost.com/chapter-2/"
+      }
+    ]
+  },
+  "client-state-solutions": {
+    "description": "Options for managing state that lives in the browser and is shared across many components: React's own context plus useReducer, and libraries like Zustand, Redux Toolkit, Jotai and MobX. Server data such as API responses is usually better handled by a server-state cache, which shrinks what a client store needs to hold.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Managing State",
+        "url": "https://react.dev/learn/managing-state"
+      },
+      {
+        "kind": "docs",
+        "title": "Redux FAQ: Do I always have to put all my state into Redux?",
+        "url": "https://redux.js.org/faq/organizing-state"
+      }
+    ]
+  },
+  "global-client-stores": {
+    "description": "Global stores hold app-wide client state, such as a cart, UI preferences or a multi-step wizard, outside the component tree, and components subscribe to the slices they use. Libraries differ mainly in how updates are written (mutable versus immutable) and how subscriptions avoid re-rendering components whose data did not change.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "useSyncExternalStore reference",
+        "url": "https://react.dev/reference/react/useSyncExternalStore"
+      },
+      {
+        "kind": "docs",
+        "title": "Zustand: Comparison with other libraries",
+        "url": "https://zustand.docs.pmnd.rs/learn/getting-started/comparison"
+      }
+    ]
+  },
+  "zustand-minimal-fast": {
+    "description": "Zustand creates a store with create(set => ({ count: 0, inc: () => set(s => ({ count: s.count + 1 })) })) and returns a hook; no provider is needed. Components select only what they use, useStore(s => s.count), and re-render only when that slice changes. Selectors returning new objects need useShallow to avoid extra renders.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Zustand: Introduction",
+        "url": "https://zustand.docs.pmnd.rs/learn/getting-started/introduction"
+      },
+      {
+        "kind": "docs",
+        "title": "Zustand: Prevent rerenders with useShallow",
+        "url": "https://zustand.docs.pmnd.rs/learn/guides/prevent-rerenders-with-use-shallow"
+      }
+    ]
+  },
+  "redux-toolkit-enterprise-standard": {
+    "description": "Redux Toolkit is the official way to write Redux: configureStore sets up the store with DevTools, and createSlice generates reducers and action creators, using Immer so you can write mutating-looking logic. Components use useSelector and useDispatch from react-redux. Its strengths are predictable updates, time-travel debugging and conventions for large teams.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redux Toolkit: Getting Started",
+        "url": "https://redux-toolkit.js.org/introduction/getting-started"
+      },
+      {
+        "kind": "docs",
+        "title": "Redux Essentials tutorial",
+        "url": "https://redux.js.org/tutorials/essentials/part-1-overview-concepts"
+      }
+    ]
+  },
+  "jotai-recoil-atomic-primitives": {
+    "description": "Atomic state libraries model state as many small atoms instead of one store; components subscribe to individual atoms and derived atoms compute from others, so only consumers of a changed atom re-render. Jotai is the actively maintained option with a tiny API (atom, useAtom); Recoil, from Meta, was archived in 2025 and should not be chosen for new projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Jotai: Introduction",
+        "url": "https://jotai.org/docs/introduction"
+      },
+      {
+        "kind": "docs",
+        "title": "Jotai: atom",
+        "url": "https://jotai.org/docs/core/atom"
+      }
+    ]
+  },
+  "mobx-reactive-observables": {
+    "description": "MobX makes state objects observable and tracks which observables each component reads during render, re-rendering only those components when the values change. You mutate state directly inside actions, and wrap components with observer() from mobx-react-lite. It is less boilerplate than Redux, with more implicit magic to debug.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MobX: React integration",
+        "url": "https://mobx.js.org/react-integration.html"
+      },
+      {
+        "kind": "docs",
+        "title": "MobX: The gist of MobX",
+        "url": "https://mobx.js.org/the-gist-of-mobx.html"
+      }
+    ]
+  },
+  "state-architecture": {
+    "description": "Deciding where each piece of state lives: local useState, lifted to a parent, React context, a global store, the URL, or a server cache. A useful rule is to keep state as close as possible to where it is used, put shareable view state like filters in the URL, and treat API data as a cache rather than copying it into a client store.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Choosing the State Structure",
+        "url": "https://react.dev/learn/choosing-the-state-structure"
+      },
+      {
+        "kind": "article",
+        "title": "Kent C. Dodds: Application State Management with React",
+        "url": "https://kentcdodds.com/blog/application-state-management-with-react"
+      }
+    ]
+  },
+  "react-context-api-low-frequency-updates": {
+    "description": "Context is dependency injection, not a state manager: it passes a value down the tree, and every consumer re-renders whenever that value changes. It is ideal for values that change rarely, such as theme, locale and the current user, but a poor fit for rapidly changing data like form fields or mouse position, where a store with selectors performs better.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "createContext reference",
+        "url": "https://react.dev/reference/react/createContext"
+      },
+      {
+        "kind": "article",
+        "title": "Mark Erikson: Why React Context is Not a State Management Tool",
+        "url": "https://blog.isquaredsoftware.com/2021/01/context-redux-differences/"
+      }
+    ]
+  },
+  "selective-subscriptions-selectors": {
+    "description": "A selector is a function that extracts just the data a component needs from a store, such as state => state.cart.items.length. Stores compare the selected value between updates and skip re-rendering if it is unchanged. Selectors that build new arrays or objects each call defeat this, so memoize them with Reselect's createSelector or use shallow equality.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redux: Deriving Data with Selectors",
+        "url": "https://redux.js.org/usage/deriving-data-selectors"
+      },
+      {
+        "kind": "docs",
+        "title": "React Redux: useSelector",
+        "url": "https://react-redux.js.org/api/hooks#useselector"
+      }
+    ]
+  },
+  "immer-immutable-updates": {
+    "description": "Immer's produce(state, draft => { draft.todos[0].done = true }) lets you write mutating code against a draft proxy and returns a new immutable object with structural sharing, copying only the changed path. It removes the nested-spread boilerplate of deep updates and is built into Redux Toolkit; use-immer provides a useImmer Hook for local state.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Immer documentation",
+        "url": "https://immerjs.github.io/immer/"
+      },
+      {
+        "kind": "official",
+        "title": "Write concise update logic with Immer",
+        "url": "https://react.dev/learn/updating-objects-in-state#write-concise-update-logic-with-immer"
+      }
+    ]
+  },
+  "server-state-caching": {
+    "description": "Server state is data owned by a backend that the client only borrows: it can go stale, be changed by other users, and needs fetching, caching, deduplication and refetching. Dedicated libraries handle these concerns far better than useEffect plus useState, which leaves you to solve race conditions, loading flags and cache invalidation by hand.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TanStack Query: Overview",
+        "url": "https://tanstack.com/query/latest/docs/framework/react/overview"
+      },
+      {
+        "kind": "official",
+        "title": "Fetching data with Effects",
+        "url": "https://react.dev/learn/synchronizing-with-effects#fetching-data"
+      }
+    ]
+  },
+  "server-state-managers": {
+    "description": "Libraries that cache server data keyed by request: TanStack Query and SWR are framework-agnostic fetch caches, while RTK Query plugs into a Redux store. All of them deduplicate identical requests, share cached results between components and refetch in the background; choose based on whether you already use Redux and how much mutation and cache-control tooling you need.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TanStack Query: Comparison",
+        "url": "https://tanstack.com/query/latest/docs/framework/react/comparison"
+      },
+      {
+        "kind": "docs",
+        "title": "RTK Query: Comparison with other tools",
+        "url": "https://redux-toolkit.js.org/rtk-query/comparison"
+      }
+    ]
+  },
+  "tanstack-query-react-query": {
+    "description": "TanStack Query fetches with useQuery({ queryKey: ['todo', id], queryFn }), caching results under that key and sharing them across components; useMutation handles writes. Defaults matter: data is stale immediately (staleTime 0) and unused cache entries are garbage collected after 5 minutes (gcTime). The query key must include every variable the queryFn uses.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TanStack Query: Quick Start",
+        "url": "https://tanstack.com/query/latest/docs/framework/react/quick-start"
+      },
+      {
+        "kind": "docs",
+        "title": "TanStack Query: Important Defaults",
+        "url": "https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults"
+      },
+      {
+        "kind": "article",
+        "title": "TkDodo: Practical React Query",
+        "url": "https://tkdodo.eu/blog/practical-react-query"
+      }
+    ]
+  },
+  "swr-stale-while-revalidate": {
+    "description": "SWR, from Vercel, is named after the HTTP stale-while-revalidate strategy: useSWR(key, fetcher) returns cached data immediately, then revalidates in the background and updates. It revalidates on focus, reconnect and mount by default, and mutate(key) updates or refetches a cache entry. Its API is smaller than TanStack Query's, with fewer mutation helpers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SWR: Getting Started",
+        "url": "https://swr.vercel.app/docs/getting-started"
+      },
+      {
+        "kind": "docs",
+        "title": "SWR: Automatic Revalidation",
+        "url": "https://swr.vercel.app/docs/revalidation"
+      }
+    ]
+  },
+  "rtk-query": {
+    "description": "RTK Query is the data-fetching layer in Redux Toolkit: createApi defines endpoints and auto-generates hooks like useGetPostsQuery, with the cache stored in Redux. Mutations invalidate cached data through tags, declared with providesTags and invalidatesTags. It is a natural fit when an app already uses Redux Toolkit.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RTK Query Overview",
+        "url": "https://redux-toolkit.js.org/rtk-query/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "RTK Query: Automated Re-fetching",
+        "url": "https://redux-toolkit.js.org/rtk-query/usage/automated-refetching"
+      }
+    ]
+  },
+  "caching-patterns": {
+    "description": "Strategies for deciding how long fetched data is reused and when it is refreshed: stale-while-revalidate, time-based staleness, cache keys that encode every request parameter, prefetching on hover, and seeding detail views from list data. The goal is instant navigation without showing data that is unacceptably out of date.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TanStack Query: Caching Examples",
+        "url": "https://tanstack.com/query/latest/docs/framework/react/guides/caching"
+      },
+      {
+        "kind": "docs",
+        "title": "TanStack Query: Prefetching",
+        "url": "https://tanstack.com/query/latest/docs/framework/react/guides/prefetching"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev: Keeping things fresh with stale-while-revalidate",
+        "url": "https://web.dev/articles/stale-while-revalidate"
+      }
+    ]
+  },
+  "query-invalidation-mutation": {
+    "description": "After a mutation changes data on the server, cached queries showing that data are outdated. TanStack Query's queryClient.invalidateQueries({ queryKey: ['todos'] }) marks matching queries stale and refetches active ones, usually from a mutation's onSuccess or onSettled. Hierarchical keys let one call invalidate a whole family of queries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TanStack Query: Query Invalidation",
+        "url": "https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation"
+      },
+      {
+        "kind": "docs",
+        "title": "TanStack Query: Mutations",
+        "url": "https://tanstack.com/query/latest/docs/framework/react/guides/mutations"
+      },
+      {
+        "kind": "docs",
+        "title": "TanStack Query: Invalidations from Mutations",
+        "url": "https://tanstack.com/query/latest/docs/framework/react/guides/invalidations-from-mutations"
+      }
+    ]
+  },
+  "optimistic-updates": {
+    "description": "Optimistic updates show the expected result of a mutation before the server confirms it, such as a like count incrementing instantly, then reconcile or roll back on error. In TanStack Query you either render the pending mutation variables or update the cache in onMutate and restore a snapshot in onError; React 19's useOptimistic covers the same idea for Actions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TanStack Query: Optimistic Updates",
+        "url": "https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates"
+      },
+      {
+        "kind": "official",
+        "title": "useOptimistic reference",
+        "url": "https://react.dev/reference/react/useOptimistic"
+      }
+    ]
+  },
+  "window-focus-refetching-stale-time": {
+    "description": "staleTime controls how long fetched data counts as fresh; while fresh, TanStack Query serves it from cache without refetching. Stale queries refetch automatically on mount, window focus and network reconnect. If you see unexpected requests when switching tabs, raise staleTime for that data rather than disabling refetchOnWindowFocus globally.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TanStack Query: Window Focus Refetching",
+        "url": "https://tanstack.com/query/latest/docs/framework/react/guides/window-focus-refetching"
+      },
+      {
+        "kind": "docs",
+        "title": "TanStack Query: Important Defaults",
+        "url": "https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults"
+      }
+    ]
+  },
+  "client-side-routing": {
+    "description": "Client-side routing maps URLs to components in the browser, using the History API to change the address without a full page load. This stage covers router libraries, nested layouts, URL parameters, guarded routes and loading data per route so that navigation, back/forward and deep links all behave like a real website.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: History API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/History_API"
+      },
+      {
+        "kind": "docs",
+        "title": "React Router: Picking a Mode",
+        "url": "https://reactrouter.com/start/modes"
+      }
+    ]
+  },
+  "router-frameworks": {
+    "description": "The main React routers are React Router, which offers declarative, data and framework modes, and TanStack Router, which focuses on full TypeScript inference of routes, params and search params. Meta-frameworks like Next.js use file-based routing instead. The choice affects how data loading, code splitting and type safety are wired.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "React Router: Picking a Mode",
+        "url": "https://reactrouter.com/start/modes"
+      },
+      {
+        "kind": "docs",
+        "title": "TanStack Router: Overview",
+        "url": "https://tanstack.com/router/latest/docs/framework/react/overview"
+      }
+    ]
+  },
+  "react-router-v6-v7-data-apis-loaders": {
+    "description": "React Router 6.4 introduced data routers (createBrowserRouter) where routes declare loader and action functions, and v7 merged in Remix's framework features. Loaders fetch data before the route renders, avoiding fetch-in-effect waterfalls, and components read it with useLoaderData. v7 is non-breaking for v6 apps that enabled the future flags.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "React Router: Data mode routing",
+        "url": "https://reactrouter.com/start/data/routing"
+      },
+      {
+        "kind": "docs",
+        "title": "React Router: Data loading (data mode)",
+        "url": "https://reactrouter.com/start/data/data-loading"
+      }
+    ]
+  },
+  "tanstack-router-type-safe-routing": {
+    "description": "TanStack Router generates a typed route tree, often from files, so links, path params and search params are checked by TypeScript; a typo in a route path is a compile error. Search params are validated with a schema and treated as typed state, and routes support loaders with built-in caching similar to TanStack Query.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TanStack Router: Overview",
+        "url": "https://tanstack.com/router/latest/docs/framework/react/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "TanStack Router: Search Params",
+        "url": "https://tanstack.com/router/latest/docs/framework/react/guide/search-params"
+      }
+    ]
+  },
+  "routing-primitives": {
+    "description": "The building blocks every router provides: route definitions that match path patterns, Link for navigation without reloading, an outlet where child routes render, hooks to read params and search params, and programmatic navigation. Mastering these lets you build nested layouts, guarded areas and URL-driven state in any router.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "React Router: Routing (framework mode)",
+        "url": "https://reactrouter.com/start/framework/routing"
+      },
+      {
+        "kind": "docs",
+        "title": "React Router: Navigating",
+        "url": "https://reactrouter.com/start/framework/navigating"
+      }
+    ]
+  },
+  "nested-routes-outlets": {
+    "description": "Nested routes let a parent route render shared layout, such as a dashboard sidebar, and an <Outlet /> where the matched child route appears. URL segments map to the hierarchy, so /dashboard/settings renders Dashboard with Settings inside it. Index routes provide the default child, and layout state survives navigation between siblings.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "React Router: Outlet",
+        "url": "https://reactrouter.com/api/components/Outlet"
+      },
+      {
+        "kind": "docs",
+        "title": "React Router: Nested routes",
+        "url": "https://reactrouter.com/start/framework/routing#nested-routes"
+      }
+    ]
+  },
+  "dynamic-url-params-query-strings": {
+    "description": "Dynamic segments like /users/:userId are read with useParams(), while query strings such as ?page=2&sort=name are read and updated with useSearchParams(). All values arrive as strings, so parse and validate them. Storing filters and pagination in the URL makes views shareable and keeps the back button meaningful.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "React Router: useParams",
+        "url": "https://reactrouter.com/api/hooks/useParams"
+      },
+      {
+        "kind": "docs",
+        "title": "React Router: useSearchParams",
+        "url": "https://reactrouter.com/api/hooks/useSearchParams"
+      }
+    ]
+  },
+  "protected-routes-guards": {
+    "description": "Protected routes redirect unauthenticated users before restricted content renders, for example a layout route that checks the session and returns <Navigate to=\"/login\" replace />, or a loader that throws a redirect. Client-side guards are only UX: the server must still authorize every request, because anyone can modify browser code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TanStack Router: Authenticated Routes",
+        "url": "https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes"
+      },
+      {
+        "kind": "docs",
+        "title": "React Router: redirect",
+        "url": "https://reactrouter.com/api/utils/redirect"
+      }
+    ]
+  },
+  "route-loaders-actions": {
+    "description": "A loader is a function on a route that fetches data before the route renders, and an action handles a form submission or mutation for that route. After an action completes, React Router revalidates loaders on the page automatically, so the UI reflects the change without manual cache invalidation. <Form> and useFetcher submit to actions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "React Router: Data Loading",
+        "url": "https://reactrouter.com/start/framework/data-loading"
+      },
+      {
+        "kind": "docs",
+        "title": "React Router: Actions",
+        "url": "https://reactrouter.com/start/framework/actions"
+      }
+    ]
+  },
+  "resilience-async-loading": {
+    "description": "Keeping the UI useful when things fail or take time: error boundaries contain crashes to part of the screen, Suspense boundaries define where loading states appear, and skeletons give a stable layout while data streams in. Together they decide what a user sees during slow networks and unexpected errors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Suspense reference",
+        "url": "https://react.dev/reference/react/Suspense"
+      },
+      {
+        "kind": "official",
+        "title": "Catching rendering errors with an error boundary",
+        "url": "https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary"
+      }
+    ]
+  },
+  "error-handling": {
+    "description": "Errors in React come from rendering, effects, event handlers and async code, and each is caught differently. Error boundaries catch errors during rendering of their subtree, while event handlers and async callbacks need try/catch or a library state. React 19 also adds onCaughtError and onUncaughtError root options for central reporting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "createRoot: error handling options",
+        "url": "https://react.dev/reference/react-dom/client/createRoot#parameters"
+      },
+      {
+        "kind": "official",
+        "title": "Catching rendering errors with an error boundary",
+        "url": "https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary"
+      }
+    ]
+  },
+  "react-error-boundaries": {
+    "description": "An error boundary is a class component implementing static getDerivedStateFromError to render a fallback and componentDidCatch to log, catching errors thrown while rendering its children. It does not catch errors in event handlers, async code or the boundary itself. Place several boundaries so one broken widget does not blank the whole page.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Catching rendering errors with an error boundary",
+        "url": "https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary"
+      },
+      {
+        "kind": "official",
+        "title": "static getDerivedStateFromError",
+        "url": "https://react.dev/reference/react/Component#static-getderivedstatefromerror"
+      }
+    ]
+  },
+  "react-error-boundary-library": {
+    "description": "react-error-boundary provides a ready-made <ErrorBoundary> so you need not write class components, with FallbackComponent or fallbackRender props, onError for logging, and resetKeys to reset when inputs change. Its useErrorBoundary hook's showBoundary function lets event handlers and async code push errors into the nearest boundary.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "react-error-boundary on GitHub",
+        "url": "https://github.com/bvaughn/react-error-boundary"
+      }
+    ]
+  },
+  "fallback-ui-reset-strategies": {
+    "description": "A good fallback explains what failed and offers a way out, such as a Try again button that calls resetErrorBoundary. Resetting only helps if the cause changes, so pair it with refetching data or resetKeys tied to the route or input; changing a boundary's key also remounts the subtree. With TanStack Query, QueryErrorResetBoundary clears failed queries on retry.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "react-error-boundary: reset keys",
+        "url": "https://github.com/bvaughn/react-error-boundary#readme"
+      },
+      {
+        "kind": "docs",
+        "title": "TanStack Query: QueryErrorResetBoundary",
+        "url": "https://tanstack.com/query/latest/docs/framework/react/reference/QueryErrorResetBoundary"
+      }
+    ]
+  },
+  "async-streaming-suspense": {
+    "description": "Suspense lets a component signal that it is waiting for code or data, and React shows the nearest boundary's fallback until it is ready. With server rendering, React streams HTML: the shell arrives first and each Suspense boundary's content is sent and hydrated as it resolves, so slow parts do not block the whole page.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Suspense reference",
+        "url": "https://react.dev/reference/react/Suspense"
+      },
+      {
+        "kind": "official",
+        "title": "renderToPipeableStream: streaming",
+        "url": "https://react.dev/reference/react-dom/server/renderToPipeableStream"
+      }
+    ]
+  },
+  "react-suspense-for-data-fetching": {
+    "description": "Suspense works with data only through Suspense-enabled sources: frameworks, Server Components, libraries like TanStack Query's useSuspenseQuery, or React 19's use(promise). Fetching inside useEffect does not trigger Suspense. With use(), the promise must be created outside render, for example passed from a parent or cached, or it is recreated and suspends forever.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "use reference",
+        "url": "https://react.dev/reference/react/use"
+      },
+      {
+        "kind": "docs",
+        "title": "TanStack Query: Suspense",
+        "url": "https://tanstack.com/query/latest/docs/framework/react/guides/suspense"
+      }
+    ]
+  },
+  "suspense-boundaries": {
+    "description": "Where you place <Suspense fallback={...}> decides which parts of the UI appear together: one boundary around the page waits for everything, while nested boundaries reveal content progressively. Content already shown is not replaced by a fallback during a transition, so navigations keep old content visible instead of flashing spinners.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Revealing content in sequence",
+        "url": "https://react.dev/reference/react/Suspense#revealing-nested-content-as-it-loads"
+      },
+      {
+        "kind": "official",
+        "title": "Preventing already revealed content from hiding",
+        "url": "https://react.dev/reference/react/Suspense#preventing-already-revealed-content-from-hiding"
+      }
+    ]
+  },
+  "skeleton-loaders-shimmer-effects": {
+    "description": "Skeletons are grey placeholder shapes matching the layout of content being loaded, which reduce layout shift and feel faster than a spinner. A shimmer is a moving gradient animated with CSS keyframes. Size them to match the real content, use them as Suspense fallbacks, respect prefers-reduced-motion, and mark them aria-busy or hidden from screen readers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: prefers-reduced-motion",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev: Cumulative Layout Shift",
+        "url": "https://web.dev/articles/cls"
+      }
+    ]
+  },
+  "rendering-bundle-optimization": {
+    "description": "Two separate performance problems: rendering cost, where too many components re-render or a list is too long to draw, and bundle cost, where users download and parse more JavaScript than the page needs. Measure first with the Profiler and a bundle analyzer, then apply memoization, virtualization or code splitting to the actual bottleneck.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "memo reference",
+        "url": "https://react.dev/reference/react/memo"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev: Reduce JavaScript payloads with code splitting",
+        "url": "https://web.dev/articles/reduce-javascript-payloads-with-code-splitting"
+      }
+    ]
+  },
+  "re-render-bundle-control": {
+    "description": "Techniques for limiting work: skipping re-renders of unchanged subtrees with memo, moving state down or passing content as children so fewer components depend on it, keeping context values stable, and loading code on demand. A re-render is not automatically a problem; it matters only when it is slow or very frequent.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Josh Comeau: Why React Re-Renders",
+        "url": "https://www.joshwcomeau.com/react/why-react-re-renders/"
+      },
+      {
+        "kind": "article",
+        "title": "Dan Abramov: Before You memo()",
+        "url": "https://overreacted.io/before-you-memo/"
+      }
+    ]
+  },
+  "react-memo-skip-re-renders": {
+    "description": "memo(Component) skips re-rendering when every prop is equal by Object.is to last time. It is defeated if the parent passes a new object, array or inline function each render, so memo usually needs useMemo or useCallback for those props, or the React Compiler. Components still re-render when their own state or a context they read changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "memo reference",
+        "url": "https://react.dev/reference/react/memo"
+      },
+      {
+        "kind": "official",
+        "title": "React Compiler",
+        "url": "https://react.dev/learn/react-compiler"
+      }
+    ]
+  },
+  "code-splitting-react-lazy-suspense": {
+    "description": "const Settings = lazy(() => import('./Settings')) defers loading a component's code until it first renders, and a surrounding <Suspense fallback> shows while the chunk downloads. Declare lazy components at module top level, never inside a component, or state resets on every render. Route-level splitting gives the biggest wins.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "lazy reference",
+        "url": "https://react.dev/reference/react/lazy"
+      },
+      {
+        "kind": "docs",
+        "title": "React Router: Lazy route modules",
+        "url": "https://reactrouter.com/start/data/route-object#lazy"
+      }
+    ]
+  },
+  "dynamic-imports-tree-shaking": {
+    "description": "import('./module') returns a promise and tells bundlers to emit a separate chunk loaded on demand. Tree shaking removes unused exports at build time, but only works with ES module imports and code without side effects, signalled by sideEffects in package.json. Importing a whole library through a CommonJS entry often pulls in everything.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: import() dynamic import",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Tree shaking",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Tree_shaking"
+      },
+      {
+        "kind": "docs",
+        "title": "webpack: Tree Shaking",
+        "url": "https://webpack.js.org/guides/tree-shaking/"
+      }
+    ]
+  },
+  "optimizing-context-re-renders": {
+    "description": "Every component reading a context re-renders when its value changes, even if it uses one field. Fixes include memoizing the provided object with useMemo, splitting state and dispatch or unrelated values into separate contexts, and moving fast-changing data to a store with selectors. memo on children does not block context-triggered renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Optimizing re-renders when passing objects and functions",
+        "url": "https://react.dev/reference/react/useContext#optimizing-re-renders-when-passing-objects-and-functions"
+      },
+      {
+        "kind": "article",
+        "title": "Kent C. Dodds: How to optimize your context value",
+        "url": "https://kentcdodds.com/blog/how-to-optimize-your-context-value"
+      }
+    ]
+  },
+  "list-virtualization": {
+    "description": "Virtualization, or windowing, renders only the rows currently visible plus a small overscan, positioning them inside a container sized to the full list. It turns lists of thousands of rows from slow to instant. Trade-offs include harder variable row heights, broken browser find-in-page for offscreen rows, and extra care for keyboard and screen reader access.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "web.dev: Virtualize large lists with react-window",
+        "url": "https://web.dev/articles/virtualize-long-lists-react-window"
+      },
+      {
+        "kind": "docs",
+        "title": "TanStack Virtual: Introduction",
+        "url": "https://tanstack.com/virtual/latest/docs/introduction"
+      }
+    ]
+  },
+  "tanstack-virtual-large-lists-grids": {
+    "description": "TanStack Virtual is a headless virtualizer: useVirtualizer({ count, getScrollElement, estimateSize }) returns the visible items and their offsets, and you render the markup yourself. It supports vertical, horizontal and grid layouts, dynamic measured sizes via measureElement, and window scrolling, at the cost of writing more of the rendering code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TanStack Virtual: Introduction",
+        "url": "https://tanstack.com/virtual/latest/docs/introduction"
+      },
+      {
+        "kind": "docs",
+        "title": "TanStack Virtual: Virtualizer API",
+        "url": "https://tanstack.com/virtual/latest/docs/api/virtualizer"
+      }
+    ]
+  },
+  "react-window-react-virtualized": {
+    "description": "Both libraries come from Brian Vaughn: react-virtualized is the older, larger library with many components, and react-window is its smaller, faster rewrite providing list and grid components that render visible rows. Version 2 of react-window changed its API, so check which version tutorials target. For new projects many teams choose TanStack Virtual instead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "react-window on GitHub",
+        "url": "https://github.com/bvaughn/react-window"
+      },
+      {
+        "kind": "docs",
+        "title": "react-virtualized on GitHub",
+        "url": "https://github.com/bvaughn/react-virtualized"
+      }
+    ]
+  },
+  "intersection-observer-lazy-loading": {
+    "description": "IntersectionObserver notifies you asynchronously when an element enters or leaves the viewport, without scroll listeners. In React you observe a ref'd element in an effect and disconnect in cleanup, typically to trigger infinite scroll, lazy mount heavy widgets, or start animations. For images, the native loading=\"lazy\" attribute is simpler.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Intersection Observer API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev: Browser-level image lazy loading",
+        "url": "https://web.dev/articles/browser-level-image-lazy-loading"
+      }
+    ]
+  },
+  "metrics-profiling": {
+    "description": "Measuring performance instead of guessing: React DevTools shows which components rendered and why, browser DevTools show long tasks and layout work, field metrics like Core Web Vitals show what real users experience, and bundle analyzers show what you ship. Profile production builds, since development mode is much slower.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Developer Tools",
+        "url": "https://react.dev/learn/react-developer-tools"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev: Web Vitals",
+        "url": "https://web.dev/articles/vitals"
+      }
+    ]
+  },
+  "developer-tools": {
+    "description": "The tooling for inspecting a running React app: the React DevTools browser extension with its Components and Profiler tabs, browser performance panels, and the Profiler component for programmatic timing. The Components tab lets you inspect and edit props, state and Hooks of any component and find which component rendered a DOM node.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Developer Tools",
+        "url": "https://react.dev/learn/react-developer-tools"
+      },
+      {
+        "kind": "docs",
+        "title": "Chrome DevTools: Analyze runtime performance",
+        "url": "https://developer.chrome.com/docs/devtools/performance"
+      }
+    ]
+  },
+  "react-devtools-profiler": {
+    "description": "The Profiler tab records commits while you interact and shows how long each component took to render and, with the record-why setting enabled, why it rendered (props, state, hooks or parent). The <Profiler id onRender> component reports similar timings in code. Profiling is disabled in standard production builds unless you use the profiling build.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "<Profiler> reference",
+        "url": "https://react.dev/reference/react/Profiler"
+      },
+      {
+        "kind": "article",
+        "title": "Introducing the React Profiler",
+        "url": "https://legacy.reactjs.org/blog/2018/09/10/introducing-the-react-profiler.html"
+      }
+    ]
+  },
+  "highlight-updates-on-render": {
+    "description": "A React DevTools setting, Highlight updates when components render, flashes a border around components as they re-render, making unexpected renders visible while you interact. It is a quick way to spot a keystroke that re-renders a whole page. It shows that something rendered, not why or how long, so follow up with the Profiler.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Developer Tools",
+        "url": "https://react.dev/learn/react-developer-tools"
+      },
+      {
+        "kind": "article",
+        "title": "Josh Comeau: Why React Re-Renders",
+        "url": "https://www.joshwcomeau.com/react/why-react-re-renders/"
+      }
+    ]
+  },
+  "flamegraph-ranked-charts": {
+    "description": "Two Profiler views of a single commit: the flamegraph shows the component tree, with bar width for render time and color for how slow it was, and grey for components that did not render; the ranked chart lists components sorted by their own render time so the slowest appear first. Step between commits to find which interaction caused the expensive one.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Introducing the React Profiler",
+        "url": "https://legacy.reactjs.org/blog/2018/09/10/introducing-the-react-profiler.html"
+      },
+      {
+        "kind": "article",
+        "title": "Kent C. Dodds: Profile a React App for Performance",
+        "url": "https://kentcdodds.com/blog/profile-a-react-app-for-performance"
+      }
+    ]
+  },
+  "production-vitals": {
+    "description": "Core Web Vitals measure real-user experience: Largest Contentful Paint for loading, Interaction to Next Paint for responsiveness, and Cumulative Layout Shift for visual stability. INP is where heavy React renders show up. Collect them in production with the web-vitals library and send them to analytics, since lab tests miss slow devices.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "web.dev: Web Vitals",
+        "url": "https://web.dev/articles/vitals"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev: Interaction to Next Paint",
+        "url": "https://web.dev/articles/inp"
+      },
+      {
+        "kind": "docs",
+        "title": "web-vitals library",
+        "url": "https://github.com/GoogleChrome/web-vitals"
+      }
+    ]
+  },
+  "bundle-analyzer-rollup-plugin-visualizer": {
+    "description": "rollup-plugin-visualizer, which works with Vite, generates a treemap of your bundle showing each module's size, and can report gzip and Brotli sizes. Use it to spot heavy dependencies such as a full date or icon library, duplicated packages, or code that should be lazy-loaded. Webpack projects use webpack-bundle-analyzer for the same job.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "rollup-plugin-visualizer on GitHub",
+        "url": "https://github.com/btd/rollup-plugin-visualizer"
+      },
+      {
+        "kind": "docs",
+        "title": "webpack-bundle-analyzer on GitHub",
+        "url": "https://github.com/webpack-contrib/webpack-bundle-analyzer"
+      }
+    ]
+  },
+  "web-workers-for-heavy-computation": {
+    "description": "A Web Worker runs JavaScript on a separate thread, so CPU-heavy work like parsing large files, image processing or complex filtering does not block rendering and input. Workers have no DOM access and communicate with postMessage, which copies data. Libraries such as Comlink make calling worker functions feel like async calls.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using Web Workers",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers"
+      },
+      {
+        "kind": "docs",
+        "title": "Comlink on GitHub",
+        "url": "https://github.com/GoogleChromeLabs/comlink"
+      }
+    ]
+  },
+  "testing-strategies": {
+    "description": "How to test React apps with confidence: many integration-style component tests that render real components and interact like a user, a few unit tests for pure logic, network mocked at the request level, and a small set of end-to-end tests through a real browser. Test behavior users can observe, not internal state or implementation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Testing Library: Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      },
+      {
+        "kind": "article",
+        "title": "Kent C. Dodds: Write tests. Not too many. Mostly integration.",
+        "url": "https://kentcdodds.com/blog/write-tests"
+      }
+    ]
+  },
+  "unit-integration-testing": {
+    "description": "Unit tests check one function or Hook in isolation, while integration tests render a component tree together with its children, context and mocked network to verify a whole feature. For React UI, integration tests tend to catch more real bugs per test. Both run in Node with a simulated DOM such as jsdom, using a runner like Vitest or Jest.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Kent C. Dodds: Write tests. Not too many. Mostly integration.",
+        "url": "https://kentcdodds.com/blog/write-tests"
+      },
+      {
+        "kind": "docs",
+        "title": "Testing Library: renderHook",
+        "url": "https://testing-library.com/docs/react-testing-library/api#renderhook"
+      }
+    ]
+  },
+  "vitest-blazing-fast-test-runner": {
+    "description": "Vitest is a test runner built on Vite that reuses your Vite config, so TypeScript, JSX and path aliases work without extra setup. Its API is largely Jest-compatible (describe, it, expect, vi.fn, vi.mock), it has a fast watch mode, and it can run component tests in jsdom or in a real browser via browser mode.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vitest: Getting Started",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "docs",
+        "title": "Vitest: Mocking",
+        "url": "https://vitest.dev/guide/mocking"
+      }
+    ]
+  },
+  "jest-classic-test-runner": {
+    "description": "Jest is the long-standing JavaScript test runner with built-in assertions, mocking (jest.fn, jest.mock), snapshot testing and a jsdom environment. Many existing React projects use it. It needs Babel or ts-jest to transform JSX and TypeScript and has historically had friction with native ES modules, one reason Vite projects prefer Vitest.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Jest: Getting Started",
+        "url": "https://jestjs.io/docs/getting-started"
+      },
+      {
+        "kind": "docs",
+        "title": "Jest: Mock Functions",
+        "url": "https://jestjs.io/docs/mock-functions"
+      },
+      {
+        "kind": "docs",
+        "title": "React Testing Library: Setup",
+        "url": "https://testing-library.com/docs/react-testing-library/setup"
+      }
+    ]
+  },
+  "react-testing-library-rtl": {
+    "description": "React Testing Library renders components into a DOM and encourages querying the way users find things, preferring getByRole with an accessible name, then getByLabelText, over test ids. Use findBy queries for content that appears asynchronously and queryBy to assert absence. It deliberately avoids access to component state or instances.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "React Testing Library: Introduction",
+        "url": "https://testing-library.com/docs/react-testing-library/intro/"
+      },
+      {
+        "kind": "docs",
+        "title": "Testing Library: About Queries",
+        "url": "https://testing-library.com/docs/queries/about"
+      },
+      {
+        "kind": "article",
+        "title": "Kent C. Dodds: Common mistakes with React Testing Library",
+        "url": "https://kentcdodds.com/blog/common-mistakes-with-react-testing-library"
+      }
+    ]
+  },
+  "mocking-e2e": {
+    "description": "Two ends of the testing spectrum: mocking replaces real dependencies such as network calls, timers or modules so component tests are fast and deterministic, while end-to-end tests run the real app in a real browser against a real or staged backend. Mock at the network boundary where possible, so the same mocks work in tests, Storybook and development.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vitest: Mocking",
+        "url": "https://vitest.dev/guide/mocking"
+      },
+      {
+        "kind": "docs",
+        "title": "MSW: Philosophy",
+        "url": "https://mswjs.io/docs/philosophy"
+      }
+    ]
+  },
+  "mock-service-worker-msw": {
+    "description": "MSW intercepts network requests and answers them from handlers you define, http.get('/api/user', () => HttpResponse.json(user)). In the browser it uses a Service Worker and in Node it hooks the request modules, so your app's real fetch code runs unchanged. Override handlers per test with server.use() to simulate errors or empty states.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MSW: Getting Started",
+        "url": "https://mswjs.io/docs/getting-started"
+      },
+      {
+        "kind": "docs",
+        "title": "MSW: Philosophy",
+        "url": "https://mswjs.io/docs/philosophy"
+      }
+    ]
+  },
+  "user-event-testing-library-user-event": {
+    "description": "@testing-library/user-event simulates full interactions, so user.type fires keydown, keypress, input and keyup for each character and user.click includes pointer events, unlike fireEvent which dispatches a single event. Create a session with const user = userEvent.setup() and await every call, since the API is async in v14.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "user-event: Introduction",
+        "url": "https://testing-library.com/docs/user-event/intro"
+      },
+      {
+        "kind": "docs",
+        "title": "user-event: Setup",
+        "url": "https://testing-library.com/docs/user-event/setup"
+      }
+    ]
+  },
+  "playwright-cypress-end-to-end": {
+    "description": "End-to-end tools drive a real browser through complete user flows. Playwright runs tests out of process across Chromium, Firefox and WebKit, supports parallelism and multiple tabs, and auto-waits on locators like getByRole. Cypress runs inside the browser with an interactive time-travel runner, historically with limits on multiple tabs and origins.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Playwright: Installation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "docs",
+        "title": "Playwright: Locators",
+        "url": "https://playwright.dev/docs/locators"
+      },
+      {
+        "kind": "docs",
+        "title": "Cypress: Why Cypress",
+        "url": "https://docs.cypress.io/app/get-started/why-cypress"
+      }
+    ]
+  },
+  "frameworks-tooling": {
+    "description": "The tools around React: build tools and dev servers like Vite, full-stack frameworks such as Next.js and React Router framework mode, content frameworks like Astro, and styling and component systems. react.dev now recommends starting with a framework, or with a build tool like Vite when you need a plain single-page app.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Creating a React App",
+        "url": "https://react.dev/learn/creating-a-react-app"
+      },
+      {
+        "kind": "official",
+        "title": "Build a React app from Scratch",
+        "url": "https://react.dev/learn/build-a-react-app-from-scratch"
+      }
+    ]
+  },
+  "meta-frameworks-bundlers": {
+    "description": "A bundler such as Vite or webpack compiles and packages your code; a meta-framework such as Next.js or React Router adds routing, data loading, server rendering and deployment conventions on top. Choose a bundler alone for client-only apps behind a login, and a framework when you need SEO, server rendering, React Server Components or file-based routes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Creating a React App",
+        "url": "https://react.dev/learn/creating-a-react-app"
+      },
+      {
+        "kind": "docs",
+        "title": "Vite: Why Vite",
+        "url": "https://vite.dev/guide/why"
+      }
+    ]
+  },
+  "remix-react-router-v7": {
+    "description": "Remix's framework features, including loaders, actions, nested routes, server rendering and progressive enhancement with forms, were merged into React Router v7 as its framework mode, and Remix v2 apps migrate there. It uses a Vite plugin, supports type-safe route modules via typegen, and can pre-render routes or run as a SPA.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "React Router: Upgrading from Remix",
+        "url": "https://reactrouter.com/upgrading/remix"
+      },
+      {
+        "kind": "article",
+        "title": "Remix blog: Merging Remix and React Router",
+        "url": "https://remix.run/blog/merging-remix-and-react-router"
+      }
+    ]
+  },
+  "vite-modern-spa-tooling": {
+    "description": "Vite serves source files as native ES modules during development, so startup is fast regardless of app size, and hot module replacement updates components while keeping state. Production builds are bundled and optimized. Create a React project with npm create vite@latest; environment variables exposed to client code must be prefixed VITE_.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vite: Getting Started",
+        "url": "https://vite.dev/guide/"
+      },
+      {
+        "kind": "docs",
+        "title": "Vite: Env Variables and Modes",
+        "url": "https://vite.dev/guide/env-and-mode"
+      }
+    ]
+  },
+  "astro-content-island-architecture": {
+    "description": "Astro renders pages to static HTML by default and ships no JavaScript unless asked. Interactive React components become islands, hydrated individually with client directives such as client:load, client:visible or client:idle, while the rest stays static. It suits content-heavy sites like blogs, docs and marketing pages with pockets of interactivity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Astro: Islands architecture",
+        "url": "https://docs.astro.build/en/concepts/islands/"
+      },
+      {
+        "kind": "docs",
+        "title": "Astro: @astrojs/react integration",
+        "url": "https://docs.astro.build/en/guides/integrations-guide/react/"
+      }
+    ]
+  },
+  "ui-styling-component-systems": {
+    "description": "Choosing how to style React components and where accessible building blocks come from: utility-first CSS like Tailwind, scoped CSS Modules, CSS-in-JS, and headless primitive libraries such as Radix paired with copy-in component kits like shadcn/ui, plus Storybook for developing and documenting components in isolation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Applying CSS styles",
+        "url": "https://react.dev/reference/react-dom/components/common#applying-css-styles"
+      },
+      {
+        "kind": "docs",
+        "title": "Storybook: Introduction",
+        "url": "https://storybook.js.org/docs"
+      }
+    ]
+  },
+  "tailwind-css": {
+    "description": "Tailwind is a utility-first CSS framework: you style elements with small classes like flex, px-4 and hover:bg-blue-600 directly in className, and the build emits only classes you use. Tailwind v4 is configured mostly in CSS with @theme. Never build class names by string concatenation, as the scanner cannot detect them; use full names and a helper like clsx.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tailwind CSS: Styling with utility classes",
+        "url": "https://tailwindcss.com/docs/styling-with-utility-classes"
+      },
+      {
+        "kind": "docs",
+        "title": "Tailwind CSS: Detecting classes in source files",
+        "url": "https://tailwindcss.com/docs/detecting-classes-in-source-files"
+      }
+    ]
+  },
+  "css-modules-postcss": {
+    "description": "A CSS Module, a file named Button.module.css, scopes class names locally by renaming them at build time; you import styles and use className={styles.primary}, avoiding global collisions with no runtime cost. PostCSS is a tool that transforms CSS with plugins such as autoprefixer, and Vite supports both out of the box.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CSS Modules specification",
+        "url": "https://github.com/css-modules/css-modules"
+      },
+      {
+        "kind": "docs",
+        "title": "Vite: CSS Modules",
+        "url": "https://vite.dev/guide/features#css-modules"
+      },
+      {
+        "kind": "docs",
+        "title": "PostCSS on GitHub",
+        "url": "https://github.com/postcss/postcss"
+      }
+    ]
+  },
+  "storybook-ui-component-workshop": {
+    "description": "Storybook runs your components in isolation in a separate UI, where each story is a named state of a component, written in Component Story Format as exported objects with args. It is used to build edge-case states without app setup, document design systems, and run interaction, accessibility and visual tests against the same stories.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Storybook: How to write stories",
+        "url": "https://storybook.js.org/docs/writing-stories"
+      },
+      {
+        "kind": "docs",
+        "title": "Storybook: Args",
+        "url": "https://storybook.js.org/docs/writing-stories/args"
+      }
+    ]
+  },
+  "shadcn-ui-radix-ui-primitives": {
+    "description": "Radix Primitives are unstyled, accessible components such as Dialog, Popover and DropdownMenu that handle focus management, keyboard navigation and ARIA for you. shadcn/ui is not an npm dependency but a CLI that copies Tailwind-styled components built on Radix into your repo, so you own and edit the code directly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Radix Primitives: Introduction",
+        "url": "https://www.radix-ui.com/primitives/docs/overview/introduction"
+      },
+      {
+        "kind": "docs",
+        "title": "shadcn/ui: Introduction",
+        "url": "https://ui.shadcn.com/docs"
+      }
+    ]
+  },
+  "html-semantics-dom": {
+    "description": "React components ultimately output real DOM elements, so choosing semantic tags like button, nav, main, label, and form gives you keyboard focus, form submission, and screen-reader landmarks automatically. Understanding DOM event bubbling and element references also explains why synthetic events and refs behave the way they do.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Introduction to the DOM",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTML: A good basis for accessibility",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML"
+      }
+    ]
+  },
+  "typescript-essentials": {
+    "description": "TypeScript catches mismatched props, missing union branches, and undefined state in React components before code ever hits the browser. Focus on typing component prop interfaces, generic hooks like useState<User | null>(null), DOM event handlers such as React.ChangeEvent<HTMLInputElement>, and discriminated unions for async UI states.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React: Using TypeScript",
+        "url": "https://react.dev/learn/typescript"
+      },
+      {
+        "kind": "official",
+        "title": "TypeScript Handbook: Narrowing",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+      }
+    ]
+  },
+  "embedding-expressions-in-jsx": {
+    "description": "Curly braces inside JSX evaluate any JavaScript expression—variables, function calls, ternaries, and array.map—to render dynamic text or attribute values, while statements like if or for must run outside the markup. Watch out for number && <Component />, because React renders the literal 0 when the left-hand count is zero.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React: JavaScript in JSX with Curly Braces",
+        "url": "https://react.dev/learn/javascript-in-jsx-with-curly-braces"
+      },
+      {
+        "kind": "official",
+        "title": "React: Conditional Rendering",
+        "url": "https://react.dev/learn/conditional-rendering"
+      }
+    ]
+  },
+  "usecallback-stable-function-identity": {
+    "description": "useCallback caches a function definition between re-renders until one of its dependencies changes, preserving referential equality. Use it when passing callbacks into React.memo children or custom hook effect dependencies; wrapping every event handler unconditionally adds memory and comparison overhead without speeding up renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React: useCallback",
+        "url": "https://react.dev/reference/react/useCallback"
+      },
+      {
+        "kind": "official",
+        "title": "React: memo",
+        "url": "https://react.dev/reference/react/memo"
+      }
+    ]
+  },
+  "useid-unique-accessibility-ids": {
+    "description": "useId generates a unique, deterministic string ID that matches between server rendering and client hydration, making it safe to wire up label htmlFor, aria-describedby, and aria-labelledby attributes in reusable components. Never pass useId values as list keys, which should come from stable item data instead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React: useId",
+        "url": "https://react.dev/reference/react/useId"
+      }
+    ]
+  },
+  "container-presentational-pattern": {
+    "description": "The container/presentational pattern splits stateful data fetching and side effects from pure UI components that simply render props. In modern React, custom hooks often replace wrapper container components, yet keeping visual components stateless and prop-driven remains valuable for Storybook previews, reuse, and fast unit tests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React: Reusing Logic with Custom Hooks",
+        "url": "https://react.dev/learn/reusing-logic-with-custom-hooks"
+      },
+      {
+        "kind": "official",
+        "title": "React: Thinking in React",
+        "url": "https://react.dev/learn/thinking-in-react"
+      }
+    ]
+  },
+  "infinite-queries-pagination": {
+    "description": "Infinite feeds and load-more lists fetch sequential pages using cursor tokens rather than fragile numeric offsets. TanStack Query's useInfiniteQuery stores pages in an array, derives the next cursor via getNextPageParam, and exposes fetchNextPage and hasNextPage so you can trigger loads on button click or IntersectionObserver.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TanStack Query: Infinite Queries",
+        "url": "https://tanstack.com/query/latest/docs/framework/react/guides/infinite-queries"
+      },
+      {
+        "kind": "official",
+        "title": "TanStack Query: Paginated / Lagged Queries",
+        "url": "https://tanstack.com/query/latest/docs/framework/react/guides/paginated-queries"
+      }
+    ]
+  },
+  "core-web-vitals-lcp-inp-cls": {
+    "description": "Core Web Vitals measure real user experience through Largest Contentful Paint (loading speed), Interaction to Next Paint (event responsiveness), and Cumulative Layout Shift (visual stability). In React apps, improving them usually means shrinking client bundles, preloading hero images, reserving layout dimensions, and moving heavy state updates into transitions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "web.dev: Core Web Vitals",
+        "url": "https://web.dev/articles/vitals"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev: Optimize Interaction to Next Paint (INP)",
+        "url": "https://web.dev/articles/optimize-inp"
+      }
+    ]
+  },
+  "next-js-app-router-ssr-rsc": {
+    "description": "Next.js's App Router builds on React Server Components, rendering async components on the server by default so data-fetching libraries stay off the client bundle while 'use client' marks interactive leaves. Nested layouts persist across navigations, Suspense boundaries stream SSR HTML progressively, and Server Actions handle form mutations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Next.js Docs: Server and Client Components",
+        "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components"
+      },
+      {
+        "kind": "official",
+        "title": "React: Server Components",
+        "url": "https://react.dev/reference/rsc/server-components"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2507 @@
+{
+  "introduction": {
+    "description": "PostgreSQL is an open-source object-relational database management system renowned for SQL standards compliance, extensibility, and rock-solid transactional reliability. Learning PostgreSQL spans relational modeling, SQL querying, administration, high availability, and query performance tuning.",
+    "resources": [
+      {
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/",
+        "kind": "official"
+      },
+      {
+        "title": "PostgreSQL Community",
+        "url": "https://www.postgresql.org/community/",
+        "kind": "official"
+      }
+    ]
+  },
+  "what-are-relational-databases": {
+    "description": "Relational databases organize information into structured tables of rows and columns linked by primary and foreign keys, enabling declarative querying with SQL. They enforce schema rules, referential integrity, and ACID transactions across concurrent users.",
+    "resources": [
+      {
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/",
+        "kind": "official"
+      },
+      {
+        "title": "Database Normalization - IBM Think",
+        "url": "https://www.ibm.com/think/topics/database-normalization",
+        "kind": "article"
+      }
+    ]
+  },
+  "rdbms-benefits-and-limitations": {
+    "description": "Relational databases excel at complex joins, strict data integrity, ad-hoc analytical queries, and multi-row ACID transactions. Their trade-offs include upfront schema evolution discipline and higher coordination cost when horizontally sharding writes across many nodes.",
+    "resources": [
+      {
+        "title": "ACID - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ACID",
+        "kind": "article"
+      },
+      {
+        "title": "Database Normalization - IBM Think",
+        "url": "https://www.ibm.com/think/topics/database-normalization",
+        "kind": "article"
+      }
+    ]
+  },
+  "postgresql-vs-other-rdbms": {
+    "description": "Compared with other relational engines such as MySQL, Oracle, or SQL Server, PostgreSQL stands out for its liberal open-source license, rich data types like JSONB and arrays, custom index methods, and extensible procedural languages. Its strict SQL compliance and MVCC architecture make it a versatile default for OLTP and analytical workloads.",
+    "resources": [
+      {
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/",
+        "kind": "official"
+      },
+      {
+        "title": "PostgreSQL Indexes - Neon",
+        "url": "https://neon.com/postgresql/indexes",
+        "kind": "article"
+      }
+    ]
+  },
+  "postgresql-vs-nosql-databases": {
+    "description": "PostgreSQL provides relational integrity, joins, and ACID guarantees alongside semi-structured JSONB columns and GIN indexing, covering many document-store use cases inside one engine. Dedicated NoSQL stores remain useful when workloads demand multi-region eventual consistency, extreme key-value throughput, or native graph traversal.",
+    "resources": [
+      {
+        "title": "ACID Database Definition - ScyllaDB",
+        "url": "https://www.scylladb.com/glossary/acid-database/",
+        "kind": "article"
+      },
+      {
+        "title": "PostgreSQL Indexes - Neon",
+        "url": "https://neon.com/postgresql/indexes",
+        "kind": "article"
+      }
+    ]
+  },
+  "basic-rdbms-concepts": {
+    "description": "Understanding how PostgreSQL structures clusters, databases, schemas, tables, rows, columns, and types gives you a clear mental model for designing schemas and navigating system catalogs. These building blocks map directly to both SQL syntax and physical storage layout.",
+    "resources": [
+      {
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/",
+        "kind": "official"
+      },
+      {
+        "title": "SQLBolt Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/",
+        "kind": "course"
+      }
+    ]
+  },
+  "object-model": {
+    "description": "PostgreSQL's object-relational model organizes everything inside a cluster hierarchically—from databases and schemas down to tables, views, indexes, sequences, and custom composite types. Every object has an owner, privileges, and an internal object identifier tracked in the system catalog.",
+    "resources": [
+      {
+        "title": "System Catalogs - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/catalogs.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "databases": {
+    "description": "A PostgreSQL cluster hosts one or more logically isolated databases, each with its own schemas, tables, and permissions. Clients connect to a single database at a time, and cross-database queries require extensions such as postgres_fdw rather than direct joins.",
+    "resources": [
+      {
+        "title": "PostgreSQL Docs: Managing Databases",
+        "url": "https://www.postgresql.org/docs/current/managing-databases.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "schemas": {
+    "description": "Schemas act as namespaces inside a PostgreSQL database so multiple teams or applications can organize tables, views, and functions without name collisions. The search_path setting determines which schemas PostgreSQL inspects when resolving unqualified object names.",
+    "resources": [
+      {
+        "title": "PostgreSQL Docs: Schemas",
+        "url": "https://www.postgresql.org/docs/current/ddl-schemas.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "tables": {
+    "description": "Tables store structured records as typed columns and rows backed by heap files divided into 8 KB pages on disk. Designing tables with clear primary keys, appropriate column types, and constraints keeps storage compact and queries predictable.",
+    "resources": [
+      {
+        "title": "PostgreSQL Docs: CREATE TABLE",
+        "url": "https://www.postgresql.org/docs/current/sql-createtable.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "columns": {
+    "description": "Each column defines a named attribute with a strict data type, optional default expression, nullability rule, and storage alignment inside a table. Ordering fixed-width columns thoughtfully and choosing minimal types reduces row padding and improves cache density.",
+    "resources": [
+      {
+        "title": "PostgreSQL Docs: Table Basics",
+        "url": "https://www.postgresql.org/docs/current/ddl-basics.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "rows": {
+    "description": "A row represents a single record in a table, stored physically in PostgreSQL as a versioned heap tuple containing user column values plus system metadata for MVCC visibility. Updates insert a new tuple version and mark the prior version dead for later vacuuming.",
+    "resources": [
+      {
+        "title": "Multiversion Concurrency Control in PostgreSQL - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/postgresql/multiversion-concurrency-control-mvcc-in-postgresql/",
+        "kind": "article"
+      }
+    ]
+  },
+  "object-model-data-types": {
+    "description": "PostgreSQL supports standard numeric, text, boolean, and date/time types alongside rich native types including UUID, JSONB, arrays, ranges, network addresses, and user-defined enums or domains. Picking native types lets PostgreSQL validate input automatically and use specialized indexes.",
+    "resources": [
+      {
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "queries": {
+    "description": "SQL queries express what data to retrieve or transform declaratively while leaving execution strategy to the PostgreSQL planner and executor. Writing sargable predicates and fetching only required columns keeps query latency and memory usage low.",
+    "resources": [
+      {
+        "title": "Mode SQL Tutorial",
+        "url": "https://mode.com/sql-tutorial/",
+        "kind": "course"
+      },
+      {
+        "title": "Using EXPLAIN - PostgreSQL Wiki",
+        "url": "https://wiki.postgresql.org/wiki/Using_EXPLAIN",
+        "kind": "docs"
+      }
+    ]
+  },
+  "relational-model": {
+    "description": "The relational model founded by E. F. Codd represents data mathematically as sets of tuples over typed domains, manipulated through relational algebra operations like selection, projection, and join. SQL adapts this theory into a practical query language for production databases.",
+    "resources": [
+      {
+        "title": "Database Normalization - IBM Think",
+        "url": "https://www.ibm.com/think/topics/database-normalization",
+        "kind": "article"
+      }
+    ]
+  },
+  "domains": {
+    "description": "In relational theory and PostgreSQL, a domain defines the set of permissible values for an attribute, optionally restricting a base data type with NOT NULL or CHECK constraints. Reusable domains centralize validation rules such as email formats or positive currency amounts across many tables.",
+    "resources": [
+      {
+        "title": "Database Normalization - IBM Think",
+        "url": "https://www.ibm.com/think/topics/database-normalization",
+        "kind": "article"
+      }
+    ]
+  },
+  "attributes": {
+    "description": "An attribute is a named property belonging to a relation, corresponding to a column in a SQL table and drawing its values from a defined domain. Well-chosen atomic attributes avoid repeating groups and make filtering and indexing straightforward.",
+    "resources": [
+      {
+        "title": "Database Normalization - IBM Think",
+        "url": "https://www.ibm.com/think/topics/database-normalization",
+        "kind": "article"
+      }
+    ]
+  },
+  "tuples": {
+    "description": "A tuple is a single ordered set of attribute values representing one entity instance in a relation, realized as a row in SQL. Inside PostgreSQL's storage engine, tuples carry transaction IDs so concurrent sessions can determine which version is visible.",
+    "resources": [
+      {
+        "title": "Multiversion Concurrency Control in PostgreSQL - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/postgresql/multiversion-concurrency-control-mvcc-in-postgresql/",
+        "kind": "article"
+      }
+    ]
+  },
+  "relations": {
+    "description": "A relation is a structured set of tuples sharing the same heading of attributes, represented in PostgreSQL by tables, views, and materialized views. PostgreSQL internally tracks relations in the pg_class system catalog.",
+    "resources": [
+      {
+        "title": "System Catalogs - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/catalogs.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "constraints": {
+    "description": "Constraints enforce data integrity directly in the database through PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, CHECK, and EXCLUSION rules. Enforcing invariants at the storage layer guarantees consistency even when multiple services or ad-hoc scripts write to the same tables.",
+    "resources": [
+      {
+        "title": "SQLBolt Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/",
+        "kind": "course"
+      }
+    ]
+  },
+  "null": {
+    "description": "NULL represents a missing or unknown value rather than zero or an empty string, and comparisons with NULL evaluate to UNKNOWN under SQL's three-valued logic. Use IS NULL, IS NOT NULL, COALESCE, and NULLIF to avoid subtle bugs in filters, joins, and unique constraints.",
+    "resources": [
+      {
+        "title": "Mode SQL Tutorial",
+        "url": "https://mode.com/sql-tutorial/",
+        "kind": "course"
+      }
+    ]
+  },
+  "high-level-database-concepts": {
+    "description": "Core database concepts—ACID transactions, MVCC concurrency, write-ahead logging, and cost-based query processing—explain how PostgreSQL delivers both correctness and throughput. Grasping these mechanisms prepares you for configuration tuning, backups, and troubleshooting.",
+    "resources": [
+      {
+        "title": "Write-Ahead Logging (WAL) - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/wal-intro.html",
+        "kind": "official"
+      },
+      {
+        "title": "ACID - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ACID",
+        "kind": "article"
+      }
+    ]
+  },
+  "acid": {
+    "description": "ACID stands for Atomicity, Consistency, Isolation, and Durability, guaranteeing that PostgreSQL transactions commit completely or roll back cleanly without leaving corrupt state after crashes or concurrent writes. WAL flushing, constraints, and MVCC snapshots work together to uphold all four properties.",
+    "resources": [
+      {
+        "title": "ACID - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ACID",
+        "kind": "article"
+      },
+      {
+        "title": "What Are ACID Transactions? - Databricks",
+        "url": "https://www.databricks.com/blog/what-are-acid-transactions",
+        "kind": "article"
+      }
+    ]
+  },
+  "mvcc": {
+    "description": "Multi-Version Concurrency Control lets PostgreSQL serve consistent snapshots to readers without blocking writers and let writers update rows without blocking readers. Because updates retain older tuple versions until no active snapshot needs them, autovacuum is required to reclaim dead space.",
+    "resources": [
+      {
+        "title": "Multiversion Concurrency Control in PostgreSQL - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/postgresql/multiversion-concurrency-control-mvcc-in-postgresql/",
+        "kind": "article"
+      },
+      {
+        "title": "VACUUM - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/sql-vacuum.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "rdbms-transactions": {
+    "description": "Transactions group multiple SQL statements into an indivisible unit bounded by BEGIN, COMMIT, SAVEPOINT, and ROLLBACK. PostgreSQL supports Read Committed, Repeatable Read, and Serializable isolation levels so applications can trade concurrency against anomaly protection.",
+    "resources": [
+      {
+        "title": "What Are ACID Transactions? - Databricks",
+        "url": "https://www.databricks.com/blog/what-are-acid-transactions",
+        "kind": "article"
+      },
+      {
+        "title": "ACID - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ACID",
+        "kind": "article"
+      }
+    ]
+  },
+  "rdbms-wal": {
+    "description": "Write-Ahead Logging records every data change sequentially into WAL segments in pg_wal before dirty table pages are flushed to disk. This sequential append-only log guarantees crash recovery, enables point-in-time recovery, and streams changes to standby replicas.",
+    "resources": [
+      {
+        "title": "Write-Ahead Logging (WAL) - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/wal-intro.html",
+        "kind": "official"
+      },
+      {
+        "title": "How PostgreSQL WAL Actually Works - DEV",
+        "url": "https://dev.to/mohhddhassan/how-postgresql-wal-actually-works-and-why-everything-depends-on-it-2g81",
+        "kind": "article"
+      }
+    ]
+  },
+  "query-processing": {
+    "description": "PostgreSQL processes each SQL statement through parsing, analysis, rule rewriting, cost-based query planning, and Volcano-style execution. Table statistics maintained by ANALYZE guide the planner when choosing scan types, join orders, and parallel workers.",
+    "resources": [
+      {
+        "title": "Using EXPLAIN - PostgreSQL Wiki",
+        "url": "https://wiki.postgresql.org/wiki/Using_EXPLAIN",
+        "kind": "docs"
+      },
+      {
+        "title": "Use The Index, Luke",
+        "url": "https://use-the-index-luke.com/",
+        "kind": "article"
+      }
+    ]
+  },
+  "installation-and-setup": {
+    "description": "Installing PostgreSQL cleanly involves selecting official PGDG packages or container images, initializing the data directory with initdb, configuring locale and encoding, and securing initial superuser access. Verifying service startup and client connectivity establishes a reliable base for further tuning.",
+    "resources": [
+      {
+        "title": "Starting the Database Server - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/server-start.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "managing-postgres": {
+    "description": "Day-to-day PostgreSQL service management covers starting, stopping, reloading configuration without downtime, checking cluster status, and inspecting server logs. Knowing when a parameter change needs a reload versus a full restart avoids unnecessary service interruptions.",
+    "resources": [
+      {
+        "title": "Starting the Database Server - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/server-start.html",
+        "kind": "official"
+      },
+      {
+        "title": "pg_ctl - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/app-pg-ctl.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "using-systemd": {
+    "description": "On modern Linux servers, systemd manages the PostgreSQL daemon lifecycle through unit files, boot startup, automatic restart policies, and journald logging. Administrators also configure logind settings such as RemoveIPC=no so systemd does not tear down PostgreSQL shared memory segments.",
+    "resources": [
+      {
+        "title": "Systemd - PostgreSQL Wiki",
+        "url": "https://wiki.postgresql.org/wiki/Systemd",
+        "kind": "docs"
+      },
+      {
+        "title": "Starting the Database Server - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/server-start.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "using-pg-ctl": {
+    "description": "The pg_ctl utility initializes, starts, stops, restarts, reloads, promotes, and checks the status of a PostgreSQL server directly against a PGDATA directory. Its shutdown modes—smart, fast, and immediate—control whether active sessions drain cleanly or abort immediately.",
+    "resources": [
+      {
+        "title": "pg_ctl - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/app-pg-ctl.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "using-pg-ctlcluster": {
+    "description": "On Debian and Ubuntu systems, pg_ctlcluster wraps pg_ctl to manage multiple PostgreSQL versions and clusters side by side with standardized configuration paths under /etc/postgresql. Paired with pg_lsclusters, it simplifies starting, reloading, and upgrading packaged clusters.",
+    "resources": [
+      {
+        "title": "pg_ctl - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/app-pg-ctl.html",
+        "kind": "official"
+      },
+      {
+        "title": "Starting the Database Server - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/server-start.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "deployment-in-cloud": {
+    "description": "Running PostgreSQL in the cloud lets teams choose between self-managed instances on VMs or Kubernetes and managed offerings like RDS, Cloud SQL, Azure Flexible Server, or Neon. Evaluating failover automation, backup retention, extension support, and network isolation determines the right hosting model.",
+    "resources": [
+      {
+        "title": "PgBouncer in Azure Database for PostgreSQL",
+        "url": "https://learn.microsoft.com/en-us/azure/postgresql/connectivity/concepts-pgbouncer",
+        "kind": "docs"
+      },
+      {
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "connect-using-psql": {
+    "description": "psql is PostgreSQL's official interactive terminal client for executing SQL queries, running scripts, and inspecting database metadata through backslash meta-commands like \\dt, \\d+, \\du, and \\x. Mastering psql flags, .psqlrc defaults, and \\watch speeds up administration and debugging.",
+    "resources": [
+      {
+        "title": "psql - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/app-psql.html",
+        "kind": "official"
+      },
+      {
+        "title": "Psql Commands - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/postgresql/postgresql-psql-commands/",
+        "kind": "article"
+      }
+    ]
+  },
+  "learn-sql": {
+    "description": "Fluency in SQL is required for both application developers and PostgreSQL DBAs, covering schema definition, data manipulation, joins, aggregations, and transactional safety. PostgreSQL supports standard ANSI SQL plus powerful extensions such as RETURNING, DISTINCT ON, and JSONB operators.",
+    "resources": [
+      {
+        "title": "SQLBolt Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/",
+        "kind": "course"
+      },
+      {
+        "title": "Mode SQL Tutorial",
+        "url": "https://mode.com/sql-tutorial/",
+        "kind": "course"
+      }
+    ]
+  },
+  "ddl-queries": {
+    "description": "Data Definition Language statements—CREATE, ALTER, and DROP—define and modify database structures including schemas, tables, constraints, and indexes. In PostgreSQL, most DDL commands are transactional, allowing failed migrations to roll back cleanly.",
+    "resources": [
+      {
+        "title": "SQLBolt Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/",
+        "kind": "course"
+      }
+    ]
+  },
+  "for-schemas": {
+    "description": "Schema DDL statements (CREATE SCHEMA, ALTER SCHEMA, DROP SCHEMA) create logical namespaces, assign ownership, and manage object separation within a single database. Organizing tables by schema simplifies permission grants, multi-tenant isolation, and migration boundaries.",
+    "resources": [
+      {
+        "title": "PostgreSQL Docs: CREATE SCHEMA",
+        "url": "https://www.postgresql.org/docs/current/sql-createschema.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "fortables": {
+    "description": "Table DDL commands create and evolve tables, add or alter columns, attach constraints, and configure partitioning or inheritance. Understanding which ALTER TABLE operations acquire ACCESS EXCLUSIVE locks prevents unexpected downtime during production schema changes.",
+    "resources": [
+      {
+        "title": "PostgreSQL Docs: Table Basics",
+        "url": "https://www.postgresql.org/docs/current/ddl-basics.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "ddl-data-types": {
+    "description": "Selecting exact column types during DDL—such as BIGINT over INT for growing IDs, TIMESTAMPTZ over TIMESTAMP, NUMERIC for money, and TEXT over arbitrary VARCHAR limits—prevents costly table rewrites later. PostgreSQL also supports custom enums, composite types, and domains.",
+    "resources": [
+      {
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "dml-queries": {
+    "description": "Data Manipulation Language statements read and modify table data through SELECT, INSERT, UPDATE, DELETE, and MERGE. Pairing DML with RETURNING clauses and ON CONFLICT upserts reduces client-server round trips and race conditions.",
+    "resources": [
+      {
+        "title": "Mode SQL Tutorial",
+        "url": "https://mode.com/sql-tutorial/",
+        "kind": "course"
+      }
+    ]
+  },
+  "querying-data": {
+    "description": "Querying data with SELECT combines projections, expressions, aliases, sorting, and pagination to fetch exactly what an application needs. Preferring keyset pagination over large OFFSET values keeps response times steady as tables grow.",
+    "resources": [
+      {
+        "title": "Mode SQL Tutorial",
+        "url": "https://mode.com/sql-tutorial/",
+        "kind": "course"
+      },
+      {
+        "title": "Use The Index, Luke",
+        "url": "https://use-the-index-luke.com/",
+        "kind": "article"
+      }
+    ]
+  },
+  "filtering-data": {
+    "description": "WHERE and HAVING clauses narrow result sets using comparison operators, boolean logic, pattern matching (LIKE, ILIKE, regex), IN lists, and EXISTS checks. Avoiding functions wrapped around indexed columns allows PostgreSQL to use index scans instead of sequential scans.",
+    "resources": [
+      {
+        "title": "Use The Index, Luke",
+        "url": "https://use-the-index-luke.com/",
+        "kind": "article"
+      }
+    ]
+  },
+  "modifying-data": {
+    "description": "INSERT, UPDATE, DELETE, and MERGE mutate stored records while honoring constraints, triggers, and MVCC visibility. Batching bulk updates and scoping statements with selective WHERE conditions limits lock contention and dead-tuple bloat.",
+    "resources": [
+      {
+        "title": "Introduction to PostgreSQL PL/pgSQL - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/introduction-to-postgresql-pl-pgsql/",
+        "kind": "article"
+      }
+    ]
+  },
+  "joining-tables": {
+    "description": "INNER, LEFT, RIGHT, FULL OUTER, and CROSS joins combine related rows across normalized tables based on matching keys or predicates. Indexing foreign key columns and understanding nested loop, hash, and merge join strategies keeps multi-table queries fast.",
+    "resources": [
+      {
+        "title": "SQLBolt Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/",
+        "kind": "course"
+      },
+      {
+        "title": "Mode SQL Tutorial",
+        "url": "https://mode.com/sql-tutorial/",
+        "kind": "course"
+      }
+    ]
+  },
+  "import-export-copy": {
+    "description": "PostgreSQL's COPY command streams bulk data directly between tables and CSV, text, or binary files much faster than row-by-row INSERT statements. Use server-side COPY for files on the database host and psql's \\copy meta-command when reading or writing files on your local client machine.",
+    "resources": [
+      {
+        "title": "COPY - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/sql-copy.html",
+        "kind": "official"
+      },
+      {
+        "title": "Postgres COPY Command Guide - Info2soft",
+        "url": "https://www.info2soft.com/blogs/postgres-copy-command.html",
+        "kind": "article"
+      }
+    ]
+  },
+  "advanced-topics": {
+    "description": "Advanced SQL constructs—transactions, subqueries, grouping sets, set operations, common table expressions, and lateral joins—let you express complex analytical and business logic directly in PostgreSQL without pulling raw tables into application memory.",
+    "resources": [
+      {
+        "title": "Window Functions Tutorial - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/tutorial-window.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "sql-transactions": {
+    "description": "Controlling transactions explicitly with BEGIN, COMMIT, ROLLBACK, and SAVEPOINT coordinates multi-statement writes and row-level locking via SELECT ... FOR UPDATE. Keeping transactions short avoids holding locks and prevents blocking autovacuum cleanup.",
+    "resources": [
+      {
+        "title": "What Are ACID Transactions? - Databricks",
+        "url": "https://www.databricks.com/blog/what-are-acid-transactions",
+        "kind": "article"
+      }
+    ]
+  },
+  "subqueries": {
+    "description": "Subqueries nest a SELECT inside another query's WHERE, FROM, or SELECT clause to compute intermediate filters, existence checks, or scalar values. Knowing when correlated subqueries can be rewritten as joins or semi-joins with EXISTS prevents quadratic execution plans.",
+    "resources": [
+      {
+        "title": "PostgreSQL Docs: Subquery Expressions",
+        "url": "https://www.postgresql.org/docs/current/functions-subquery.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "grouping": {
+    "description": "GROUP BY collapses rows into summary buckets for aggregate functions like COUNT, SUM, AVG, and JSON_AGG, with HAVING filtering post-aggregation results. PostgreSQL also supports ROLLUP, CUBE, GROUPING SETS, and FILTER clauses for multi-dimensional reporting in a single scan.",
+    "resources": [
+      {
+        "title": "PostgreSQL Docs: Table Expressions and GROUP BY",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "set-operations": {
+    "description": "UNION, UNION ALL, INTERSECT, and EXCEPT combine the outputs of multiple compatible SELECT queries using set algebra. Preferring UNION ALL whenever duplicate removal is unnecessary avoids an expensive sort or hash deduplication step.",
+    "resources": [
+      {
+        "title": "SQLBolt Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/",
+        "kind": "course"
+      }
+    ]
+  },
+  "cte": {
+    "description": "Common Table Expressions introduced with WITH break intricate queries into readable, named temporary result sets that can be referenced across a statement. Since PostgreSQL 12, non-recursive CTEs are inlined by the planner unless explicitly marked MATERIALIZED.",
+    "resources": [
+      {
+        "title": "PostgreSQL Docs: WITH Queries (CTEs)",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "lateral-join": {
+    "description": "A LATERAL join allows a subquery or set-returning function in the FROM clause to reference columns from preceding tables in the same query. It is especially effective for top-N-per-group lookups when paired with an index and LIMIT.",
+    "resources": [
+      {
+        "title": "Using EXPLAIN - PostgreSQL Wiki",
+        "url": "https://wiki.postgresql.org/wiki/Using_EXPLAIN",
+        "kind": "docs"
+      }
+    ]
+  },
+  "configuring": {
+    "description": "PostgreSQL ships with conservative defaults meant to run on modest hardware, so production deployments require tuning postgresql.conf and ALTER SYSTEM settings. Adjusting memory, WAL, checkpoints, planner costs, and autovacuum aligns the engine with your actual CPU, RAM, and disk profile.",
+    "resources": [
+      {
+        "title": "Write Ahead Log Configuration - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/runtime-config-wal.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "following-postgres-conf-configuration": {
+    "description": "The postgresql.conf file (alongside postgresql.auto.conf managed by ALTER SYSTEM) governs server behavior across connections, memory, WAL, logging, and vacuuming. Querying pg_settings shows each parameter's active value, source file, and whether changes require a reload or restart.",
+    "resources": [
+      {
+        "title": "Write Ahead Log Configuration - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/runtime-config-wal.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "resource-usage": {
+    "description": "Tuning resource usage centers on shared_buffers for PostgreSQL's shared page cache, work_mem for per-operation sorts and hashes, maintenance_work_mem for vacuum and index builds, and effective_cache_size to inform the planner about OS page cache. Over-allocating work_mem under high concurrency can trigger OOM kills.",
+    "resources": [
+      {
+        "title": "Write Ahead Log Configuration - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/runtime-config-wal.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "conf-wal": {
+    "description": "WAL configuration parameters such as wal_level, max_wal_size, min_wal_size, wal_compression, and synchronous_commit control durability, replication readiness, and disk I/O overhead. Sizing max_wal_size generously prevents frequent forced checkpoints during write bursts.",
+    "resources": [
+      {
+        "title": "Write Ahead Log Configuration - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/runtime-config-wal.html",
+        "kind": "official"
+      },
+      {
+        "title": "How PostgreSQL WAL Actually Works - DEV",
+        "url": "https://dev.to/mohhddhassan/how-postgresql-wal-actually-works-and-why-everything-depends-on-it-2g81",
+        "kind": "article"
+      }
+    ]
+  },
+  "checkpoints-background-writer": {
+    "description": "Checkpoints flush all dirty shared buffers to disk so crash recovery only needs to replay recent WAL, while the background writer steadily writes dirty pages between checkpoints to keep free buffers available. Tuning checkpoint_timeout and checkpoint_completion_target smooths write I/O spikes.",
+    "resources": [
+      {
+        "title": "Write Ahead Log Configuration - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/runtime-config-wal.html",
+        "kind": "official"
+      },
+      {
+        "title": "Write-Ahead Logging (WAL) - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/wal-intro.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "query-planner": {
+    "description": "Query planner settings such as random_page_cost, seq_page_cost, effective_cache_size, and default_statistics_target calibrate how PostgreSQL estimates scan and join costs. Lowering random_page_cost on SSD storage often encourages the planner to favor index scans appropriately.",
+    "resources": [
+      {
+        "title": "Using EXPLAIN - PostgreSQL Wiki",
+        "url": "https://wiki.postgresql.org/wiki/Using_EXPLAIN",
+        "kind": "docs"
+      }
+    ]
+  },
+  "vacuums": {
+    "description": "Autovacuum settings—including autovacuum_vacuum_scale_factor, autovacuum_cost_limit, and autovacuum_max_workers—control how aggressively PostgreSQL removes dead tuples, updates planner statistics, and freezes old transaction IDs. Tuning per-table thresholds prevents bloat on high-churn tables.",
+    "resources": [
+      {
+        "title": "VACUUM - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/sql-vacuum.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "conf-replication": {
+    "description": "Replication parameters such as max_wal_senders, max_replication_slots, wal_keep_size, and synchronous_standby_names govern how primaries stream WAL to standbys and logical subscribers. Monitoring unused replication slots is critical because abandoned slots retain WAL until disks fill.",
+    "resources": [
+      {
+        "title": "Logical Replication - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/logical-replication.html",
+        "kind": "official"
+      },
+      {
+        "title": "Write Ahead Log Configuration - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/runtime-config-wal.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "reporting-logging-statistics": {
+    "description": "Configuring log_min_duration_statement, log_checkpoints, log_lock_waits, log_autovacuum_min_duration, and log_line_prefix turns PostgreSQL logs into an actionable diagnostic feed. Pairing structured logging with statistics views exposes slow queries, lock contention, and I/O bottlenecks.",
+    "resources": [
+      {
+        "title": "PostgreSQL Docs: Error Reporting and Logging",
+        "url": "https://www.postgresql.org/docs/current/runtime-config-logging.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "adding-extra-extensions": {
+    "description": "PostgreSQL's extension ecosystem adds capabilities such as pg_stat_statements, PostGIS, pgvector, pg_trgm, and postgres_fdw via CREATE EXTENSION. Extensions requiring shared memory or hooks must also be listed in shared_preload_libraries before restarting the server.",
+    "resources": [
+      {
+        "title": "PostgreSQL Docs: CREATE EXTENSION",
+        "url": "https://www.postgresql.org/docs/current/sql-createextension.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "privilege-management": {
+    "description": "Privilege management controls which roles can connect to databases, access schemas, query or modify tables, and execute functions. Structuring permissions around group roles rather than individual logins keeps access audits clean as teams grow.",
+    "resources": [
+      {
+        "title": "Database Roles - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/user-manag.html",
+        "kind": "official"
+      },
+      {
+        "title": "Predefined Roles - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/predefined-roles.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "default-privileges": {
+    "description": "ALTER DEFAULT PRIVILEGES automatically applies GRANT or REVOKE rules to future tables, sequences, or functions created by a specified role inside a schema. Configuring default privileges eliminates recurring permission errors after running schema migrations.",
+    "resources": [
+      {
+        "title": "Database Roles - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/user-manag.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "grant-revoke": {
+    "description": "GRANT assigns specific rights—such as SELECT, INSERT, UPDATE, USAGE, or EXECUTE—to roles on database objects, while REVOKE removes them. Revoking unnecessary CREATE or USAGE rights from the PUBLIC pseudo-role is a standard hardening step.",
+    "resources": [
+      {
+        "title": "Database Roles - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/user-manag.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "object-privileges": {
+    "description": "Every PostgreSQL object type—databases, schemas, tables, columns, sequences, functions, and tablespaces—supports granular ownership and privilege flags. Granting only the narrowest privileges an application role requires limits damage if credentials leak.",
+    "resources": [
+      {
+        "title": "Predefined Roles - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/predefined-roles.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "security": {
+    "description": "Securing a PostgreSQL deployment spans network isolation, TLS encryption in transit, strong SCRAM-SHA-256 authentication, least-privilege roles, row-level security, and data masking. Defense in depth ensures no single misconfiguration exposes sensitive records.",
+    "resources": [
+      {
+        "title": "The pg_hba.conf File - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/auth-pg-hba-conf.html",
+        "kind": "official"
+      },
+      {
+        "title": "Row Security Policies - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "authentication-access-control": {
+    "description": "PostgreSQL separates authentication—verifying who is connecting via pg_hba.conf and external identity providers—from authorization, which enforces what that role can do inside the database. Combining host-restricted authentication with role hierarchies protects both network edges and data.",
+    "resources": [
+      {
+        "title": "The pg_hba.conf File - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/auth-pg-hba-conf.html",
+        "kind": "official"
+      },
+      {
+        "title": "Database Roles - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/user-manag.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "authentication-models": {
+    "description": "PostgreSQL supports multiple client authentication methods including SCRAM-SHA-256 passwords, TLS client certificates, peer and ident for local sockets, Kerberos/GSSAPI, LDAP, and PAM. Migrating legacy installations away from md5 and trust to scram-sha-256 or cert authentication strengthens credential security.",
+    "resources": [
+      {
+        "title": "The pg_hba.conf File - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/auth-pg-hba-conf.html",
+        "kind": "official"
+      },
+      {
+        "title": "PostgreSQL SSL Authentication Guide - Teleport",
+        "url": "https://goteleport.com/learn/postgresql-ssl-authentication-guide/",
+        "kind": "article"
+      }
+    ]
+  },
+  "roles": {
+    "description": "PostgreSQL unifies database users and groups into a single concept called roles, where login-capable roles represent accounts and non-login roles represent reusable privilege bundles. Using role inheritance and predefined roles like pg_monitor keeps access control clean and auditable.",
+    "resources": [
+      {
+        "title": "Predefined Roles - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/predefined-roles.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "pg-hba-conf": {
+    "description": "The pg_hba.conf file defines host-based authentication rules evaluated top-to-bottom on every incoming connection by connection type, target database, role name, client CIDR address, and auth method. Querying pg_hba_file_rules validates syntax changes before reloading the server.",
+    "resources": [
+      {
+        "title": "The pg_hba.conf File - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/auth-pg-hba-conf.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "row-level-security": {
+    "description": "Row-Level Security attaches SQL USING and WITH CHECK policies directly to tables so each query only sees or mutates rows permitted for the current role or session context. Multi-tenant SaaS databases rely on RLS as a database-enforced safeguard against accidental cross-tenant leaks.",
+    "resources": [
+      {
+        "title": "Row Security Policies - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+        "kind": "official"
+      },
+      {
+        "title": "Introduction to Postgres RLS - DEV",
+        "url": "https://dev.to/brianmmdev/an-introduction-to-postgres-row-level-security-rls-306k",
+        "kind": "article"
+      }
+    ]
+  },
+  "ssl-settings": {
+    "description": "Enabling TLS in PostgreSQL encrypts client-server traffic in transit using server certificates and enforces encrypted hostssl rules in pg_hba.conf. On the client side, setting sslmode=verify-full prevents man-in-the-middle attacks by validating both the certificate chain and hostname.",
+    "resources": [
+      {
+        "title": "Secure TCP/IP Connections with SSL - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/ssl-tcp.html",
+        "kind": "official"
+      },
+      {
+        "title": "libpq SSL Support - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/libpq-ssl.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "selinux": {
+    "description": "Security-Enhanced Linux enforces mandatory access control policies on Linux hosts so the PostgreSQL process can only read and write explicitly labeled data directories, sockets, and ports. Properly labeling custom tablespace or WAL mount points with semanage prevents permission denials.",
+    "resources": [
+      {
+        "title": "PostgreSQL Docs: sepgsql (SELinux Integration)",
+        "url": "https://www.postgresql.org/docs/current/sepgsql.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "security-advanced-topics": {
+    "description": "Advanced PostgreSQL hardening covers audit logging with pgAudit, client certificate mutual TLS, transparent column encryption, SELinux confinement, and safe data masking for non-production environments. Combining these layers helps teams satisfy regulatory and enterprise compliance controls.",
+    "resources": [
+      {
+        "title": "libpq SSL Support - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/libpq-ssl.html",
+        "kind": "official"
+      },
+      {
+        "title": "PostgreSQL Anonymizer 2.0 - PostgreSQL News",
+        "url": "https://www.postgresql.org/about/news/postgresql-anonymizer-20-better-faster-safer-2993/",
+        "kind": "article"
+      }
+    ]
+  },
+  "infrastructure-skills": {
+    "description": "Operating PostgreSQL reliably in production requires infrastructure skills across upgrades, automated backups, configuration management, Kubernetes operators, high-availability failover, connection pooling, and observability. Automating these operational workflows prevents human error during incidents.",
+    "resources": [
+      {
+        "title": "Backup and Restore - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/backup.html",
+        "kind": "official"
+      },
+      {
+        "title": "CloudNativePG Documentation",
+        "url": "https://cloudnative-pg.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "anonymization": {
+    "description": "Database anonymization strips or masks personally identifiable information before copying production snapshots into staging, analytics, or developer databases. Techniques such as pseudonymization, generalization, noise injection, and synthetic faking preserve realistic data distributions without leaking customer secrets.",
+    "resources": [
+      {
+        "title": "PostgreSQL Anonymizer 2.0 - PostgreSQL News",
+        "url": "https://www.postgresql.org/about/news/postgresql-anonymizer-20-better-faster-safer-2993/",
+        "kind": "article"
+      },
+      {
+        "title": "Dalibo Labs Open Source Tools",
+        "url": "https://labs.dalibo.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "postgresql-anonymizer": {
+    "description": "PostgreSQL Anonymizer is a declarative masking extension from Dalibo that applies substitution, faking, partial scrambling, and noise rules via SQL security labels. It supports static anonymization, role-based dynamic masking, and masked logical dumps directly through pg_dump.",
+    "resources": [
+      {
+        "title": "PostgreSQL Anonymizer 2.0 - PostgreSQL News",
+        "url": "https://www.postgresql.org/about/news/postgresql-anonymizer-20-better-faster-safer-2993/",
+        "kind": "article"
+      },
+      {
+        "title": "Dalibo Labs Open Source Tools",
+        "url": "https://labs.dalibo.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "upgrade-procedures": {
+    "description": "Minor PostgreSQL upgrades require only swapping binaries and restarting, whereas major upgrades change internal storage formats and require pg_dump/pg_restore, pg_upgrade, or logical replication. Rehearsing the upgrade on a production clone verifies extension compatibility and cutover timing.",
+    "resources": [
+      {
+        "title": "Backup and Restore - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/backup.html",
+        "kind": "official"
+      },
+      {
+        "title": "Logical Replication - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/logical-replication.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "using-pg-upgrade": {
+    "description": "The pg_upgrade utility upgrades a PostgreSQL cluster in place between major versions by migrating system catalogs while reusing existing data files via hard links (--link) or file clones. Running --check beforehand catches incompatible extensions or settings, and running vacuumdb --analyze-in-stages afterward rebuilds planner statistics.",
+    "resources": [
+      {
+        "title": "Backup and Restore - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/backup.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "upgrade-logical-replication": {
+    "description": "Using native logical replication for major upgrades streams row-level changes from an older primary to a newer PostgreSQL version running in parallel. Once the subscriber catches up, applications cut over with seconds of downtime instead of waiting for offline storage conversion.",
+    "resources": [
+      {
+        "title": "Logical Replication - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/logical-replication.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "builtin-tools": {
+    "description": "PostgreSQL ships with built-in logical and physical backup utilities—pg_dump, pg_dumpall, pg_restore, and pg_basebackup—that cover small migrations, schema exports, and base backups for point-in-time recovery. Understanding each tool's locking, parallelism, and recovery scope guides your backup design.",
+    "resources": [
+      {
+        "title": "Backup and Restore - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/backup.html",
+        "kind": "official"
+      },
+      {
+        "title": "PostgreSQL Backup Guide - Neon",
+        "url": "https://neon.com/postgresql/administration/backup-database",
+        "kind": "article"
+      }
+    ]
+  },
+  "pg-dump": {
+    "description": "pg_dump creates a consistent logical snapshot of a single PostgreSQL database as plain SQL or custom/directory archives without blocking concurrent reads or writes. Directory format (-Fd) paired with -j enables parallel dumps for faster backups on larger databases.",
+    "resources": [
+      {
+        "title": "PostgreSQL Backup Guide - Neon",
+        "url": "https://neon.com/postgresql/administration/backup-database",
+        "kind": "article"
+      },
+      {
+        "title": "Backup and Restore - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/backup.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "pg-dumpall": {
+    "description": "pg_dumpall exports every database in a PostgreSQL cluster along with cluster-wide global objects such as roles and tablespaces into a plain SQL script. Teams often pair pg_dumpall --globals-only with per-database pg_dump archives for flexible restores.",
+    "resources": [
+      {
+        "title": "PostgreSQL Backup Guide - Neon",
+        "url": "https://neon.com/postgresql/administration/backup-database",
+        "kind": "article"
+      }
+    ]
+  },
+  "pg-restore": {
+    "description": "pg_restore reloads custom, tar, or directory archives created by pg_dump into a target PostgreSQL database, supporting selective object filtering and parallel multi-job (-j) index and data restoration. It gives operators fine-grained control over ownership, schemas, and transaction boundaries during recovery.",
+    "resources": [
+      {
+        "title": "PostgreSQL Backup Guide - Neon",
+        "url": "https://neon.com/postgresql/administration/backup-database",
+        "kind": "article"
+      }
+    ]
+  },
+  "pg-basebackup": {
+    "description": "pg_basebackup takes a consistent online physical copy of an entire PostgreSQL cluster over the replication protocol without interrupting production traffic. Operators use it both to seed new streaming standbys and to create base backups for continuous WAL archiving and PITR.",
+    "resources": [
+      {
+        "title": "Backup and Restore - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/backup.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "3rd-party": {
+    "description": "Production PostgreSQL clusters above a few dozen gigabytes typically adopt third-party backup managers such as pgBackRest, WAL-G, Barman, or pg_probackup. These tools add incremental/differential backups, parallel compression, encryption, cloud object-store archiving, and automated retention policies.",
+    "resources": [
+      {
+        "title": "WAL-G on GitHub",
+        "url": "https://github.com/wal-g/wal-g",
+        "kind": "official"
+      },
+      {
+        "title": "Barman Disaster Recovery",
+        "url": "https://pgbarman.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "pgbackrest": {
+    "description": "pgBackRest is a battle-tested PostgreSQL backup and restore manager offering parallel full, differential, and incremental backups, asynchronous WAL archiving, page checksum verification, and native S3/GCS/Azure object storage support. Its delta restore speeds up recovery by copying only changed files.",
+    "resources": [
+      {
+        "title": "pgBackRest User Guide",
+        "url": "https://pgbackrest.org/user-guide.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "wal-g": {
+    "description": "WAL-G is a Go-based cloud archival and restoration tool that streams compressed, encrypted full and delta PostgreSQL backups plus WAL segments directly to object stores like S3, GCS, and Azure Blob Storage. Its daemon mode and WAL prefetching accelerate both continuous archiving and point-in-time recovery.",
+    "resources": [
+      {
+        "title": "WAL-G for PostgreSQL Documentation",
+        "url": "https://wal-g.readthedocs.io/PostgreSQL/",
+        "kind": "docs"
+      },
+      {
+        "title": "WAL-G on GitHub",
+        "url": "https://github.com/wal-g/wal-g",
+        "kind": "official"
+      }
+    ]
+  },
+  "barman": {
+    "description": "Barman (Backup and Recovery Manager) is an open-source disaster recovery tool maintained by EnterpriseDB for centrally managing hot physical backups and WAL catalogs across multiple PostgreSQL servers. It supports streaming and rsync backups, cloud object storage, retention policies, and point-in-time recovery.",
+    "resources": [
+      {
+        "title": "Barman Official Site",
+        "url": "https://pgbarman.org/",
+        "kind": "official"
+      },
+      {
+        "title": "EnterpriseDB Barman on GitHub",
+        "url": "https://github.com/EnterpriseDB/barman",
+        "kind": "official"
+      }
+    ]
+  },
+  "pg-probackup": {
+    "description": "pg_probackup manages full and page-level incremental PostgreSQL backups with parallel threads, compression, standby backups, and built-in data verification. Its PAGE, DELTA, and PTRACK incremental modes let teams shrink backup windows and storage footprints on large clusters.",
+    "resources": [
+      {
+        "title": "pg_probackup on GitHub",
+        "url": "https://github.com/postgrespro/pg_probackup",
+        "kind": "official"
+      }
+    ]
+  },
+  "backup-validation-procedures": {
+    "description": "An untested backup is not a reliable recovery plan, so teams automate periodic restore drills into isolated environments to verify backup integrity, WAL replay continuity, and actual recovery time objectives. Checking checksums, running integrity queries, and measuring restore duration catch silent corruption early.",
+    "resources": [
+      {
+        "title": "pg_probackup on GitHub",
+        "url": "https://github.com/postgrespro/pg_probackup",
+        "kind": "official"
+      },
+      {
+        "title": "Barman Official Site",
+        "url": "https://pgbarman.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "learn-to-automate": {
+    "description": "Automating PostgreSQL provisioning, configuration changes, backups, and health checks eliminates drift across environments and makes disaster recovery repeatable. DBAs combine shell scripts, general-purpose languages, configuration management, and Kubernetes operators to codify database operations.",
+    "resources": [
+      {
+        "title": "Ansible Documentation",
+        "url": "https://docs.ansible.com/",
+        "kind": "official"
+      },
+      {
+        "title": "The Missing Semester of Your CS Education - MIT",
+        "url": "https://missing.csail.mit.edu/",
+        "kind": "course"
+      }
+    ]
+  },
+  "shell-scripts": {
+    "description": "Shell scripts automate routine PostgreSQL maintenance tasks such as running psql queries, archiving WAL segments, checking replication lag, and scheduling cron jobs. Writing defensive scripts with set -euo pipefail, explicit exit codes, and .pgpass credentials prevents silent failures.",
+    "resources": [
+      {
+        "title": "The Missing Semester of Your CS Education - MIT",
+        "url": "https://missing.csail.mit.edu/",
+        "kind": "course"
+      }
+    ]
+  },
+  "any-programming-language": {
+    "description": "Using a full programming language such as Python (with psycopg) or Go (with pgx) unlocks structured error handling, API integrations, and complex orchestration beyond what shell scripts handle cleanly. DBAs rely on these languages for custom migration runners, telemetry exporters, and cluster automation.",
+    "resources": [
+      {
+        "title": "PostgreSQL Community",
+        "url": "https://www.postgresql.org/community/",
+        "kind": "official"
+      }
+    ]
+  },
+  "configuration-management": {
+    "description": "Configuration management tools codify PostgreSQL package installation, postgresql.conf templates, pg_hba.conf rules, kernel sysctls, and backup cron jobs as version-controlled declarations. Idempotent runs keep primary, standby, and staging nodes consistent without manual SSH edits.",
+    "resources": [
+      {
+        "title": "Ansible Documentation",
+        "url": "https://docs.ansible.com/",
+        "kind": "official"
+      },
+      {
+        "title": "Dalibo Labs Open Source Tools",
+        "url": "https://labs.dalibo.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "ansible": {
+    "description": "Ansible automates PostgreSQL deployments agentlessly over SSH using YAML playbooks and community collections for managing packages, roles, databases, Patroni clusters, and pgBackRest repositories. Its idempotent modules make rolling configuration updates across database fleets straightforward.",
+    "resources": [
+      {
+        "title": "Ansible Documentation",
+        "url": "https://docs.ansible.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "salt": {
+    "description": "Salt (SaltStack) provides event-driven remote execution and declarative state management for fleets of Linux database servers. Teams use Salt formulas and beacons to enforce PostgreSQL sysctl settings, package versions, and automated remediation responses across large estates.",
+    "resources": [
+      {
+        "title": "Salt Project Documentation",
+        "url": "https://docs.saltproject.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "puppet": {
+    "description": "Puppet enforces desired server state continuously through a declarative DSL and agent-master catalog runs, preventing configuration drift on long-lived PostgreSQL hosts. The puppetlabs-postgresql module manages server packages, roles, extensions, and pg_hba entries reliably.",
+    "resources": [
+      {
+        "title": "Puppet on GitHub",
+        "url": "https://github.com/puppetlabs/puppet",
+        "kind": "official"
+      }
+    ]
+  },
+  "chef": {
+    "description": "Chef models infrastructure as Ruby-based cookbooks and recipes that converge PostgreSQL servers toward a defined baseline of packages, directories, and configuration files. Organizations using Chef integrate database provisioning with automated compliance testing via InSpec.",
+    "resources": [
+      {
+        "title": "Chef Official Documentation",
+        "url": "https://docs.chef.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "kubernetes-deployment": {
+    "description": "Deploying PostgreSQL on Kubernetes combines container orchestration with persistent storage volumes, pod anti-affinity, automated failover, and GitOps workflows. Because databases are stateful, production clusters require careful storage-class selection and operator-managed lifecycle automation.",
+    "resources": [
+      {
+        "title": "Kubernetes Concepts",
+        "url": "https://kubernetes.io/docs/concepts/",
+        "kind": "official"
+      },
+      {
+        "title": "CloudNativePG Official Site",
+        "url": "https://cloudnative-pg.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "simple-stateful-setup": {
+    "description": "A basic Kubernetes PostgreSQL deployment uses a StatefulSet paired with PersistentVolumeClaims, headless Services, and ConfigMaps or Secrets to give each pod stable network identity and durable storage. While adequate for development or small workloads, manual failover makes it risky for mission-critical HA.",
+    "resources": [
+      {
+        "title": "Kubernetes Concepts",
+        "url": "https://kubernetes.io/docs/concepts/",
+        "kind": "official"
+      }
+    ]
+  },
+  "helm": {
+    "description": "Helm packages Kubernetes manifests for PostgreSQL into versioned, parameterized charts so teams can deploy reproducible instances with customized resources, storage classes, and monitoring exporters via values files. Chart upgrades still require careful review of PVC and major-version migration behavior.",
+    "resources": [
+      {
+        "title": "Helm Documentation",
+        "url": "https://helm.sh/docs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "operators": {
+    "description": "Kubernetes PostgreSQL operators such as CloudNativePG, Zalando Postgres Operator, and Crunchy PGO encode DBA workflows into custom controllers that reconcile primary/standby clusters declaratively. They automate streaming replication, failover, rolling minor updates, TLS rotation, and scheduled object-store backups.",
+    "resources": [
+      {
+        "title": "CloudNativePG Official Site",
+        "url": "https://cloudnative-pg.io/",
+        "kind": "official"
+      },
+      {
+        "title": "CloudNativePG Documentation",
+        "url": "https://cloudnative-pg.github.io/docs/1.26/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "cluster-management": {
+    "description": "High-availability cluster management coordinates primary election, replica synchronization, automatic failover, and split-brain prevention across multiple PostgreSQL nodes. Consensus stores and fencing mechanisms ensure only one primary accepts writes during network partitions.",
+    "resources": [
+      {
+        "title": "Patroni Documentation",
+        "url": "https://patroni.readthedocs.io/",
+        "kind": "official"
+      },
+      {
+        "title": "Patroni HA Guide - Percona",
+        "url": "https://docs.percona.com/postgresql/18/solutions/patroni-info.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "patroni": {
+    "description": "Patroni is a Python-based high-availability manager for PostgreSQL that uses distributed consensus stores—etcd, Consul, ZooKeeper, or Kubernetes API—to coordinate leader election and automatic failover. It manages postgresql.conf dynamically, prevents split-brain with Linux watchdogs, and exposes REST health endpoints for load balancers.",
+    "resources": [
+      {
+        "title": "Patroni Documentation",
+        "url": "https://patroni.readthedocs.io/",
+        "kind": "official"
+      },
+      {
+        "title": "Patroni on GitHub",
+        "url": "https://github.com/patroni/patroni",
+        "kind": "official"
+      }
+    ]
+  },
+  "patroni-alternatives": {
+    "description": "Alternatives to Patroni include pg_auto_failover, repmgr, Stolon, Pacemaker/Corosync, and Kubernetes-native operators like CloudNativePG. Teams evaluate them based on operational familiarity, quorum model, split-brain fencing guarantees, and whether infrastructure runs on VMs or Kubernetes.",
+    "resources": [
+      {
+        "title": "CloudNativePG on GitHub",
+        "url": "https://github.com/cloudnative-pg/cloudnative-pg",
+        "kind": "official"
+      },
+      {
+        "title": "Patroni HA Guide - Percona",
+        "url": "https://docs.percona.com/postgresql/18/solutions/patroni-info.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "replication": {
+    "description": "PostgreSQL replication propagates changes from a primary server to standby or subscriber nodes to improve high availability, disaster recovery, and read scalability. Operators choose between physical streaming replication for byte-identical standbys and logical replication for selective or cross-version synchronization.",
+    "resources": [
+      {
+        "title": "Logical Replication - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/logical-replication.html",
+        "kind": "official"
+      },
+      {
+        "title": "What is Database Replication? - Aerospike",
+        "url": "https://aerospike.com/blog/what-is-database-replication/",
+        "kind": "article"
+      }
+    ]
+  },
+  "streaming-replication": {
+    "description": "Physical streaming replication continuously ships WAL records over TCP from a primary to hot standbys so replicas stay milliseconds behind and can serve read-only queries or take over on failover. Synchronous mode guarantees zero committed-transaction loss at the cost of network round-trip latency.",
+    "resources": [
+      {
+        "title": "How PostgreSQL WAL Actually Works - DEV",
+        "url": "https://dev.to/mohhddhassan/how-postgresql-wal-actually-works-and-why-everything-depends-on-it-2g81",
+        "kind": "article"
+      },
+      {
+        "title": "What is Database Replication? - Aerospike",
+        "url": "https://aerospike.com/blog/what-is-database-replication/",
+        "kind": "article"
+      }
+    ]
+  },
+  "ha-logical-replication": {
+    "description": "Logical replication publishes row-level insert, update, and delete streams for chosen tables from a publisher to subscribers via publications and subscriptions. It supports selective table sharing, multi-source aggregation, and near-zero-downtime major-version upgrades.",
+    "resources": [
+      {
+        "title": "Logical Replication - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/logical-replication.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "connection-pooling": {
+    "description": "Because PostgreSQL spawns a dedicated backend process per client connection, opening thousands of direct application connections wastes RAM and causes CPU context-switch thrashing. Server-side connection poolers multiplex thousands of short-lived client sessions onto a small, tuned pool of backend processes.",
+    "resources": [
+      {
+        "title": "PgBouncer Official Site",
+        "url": "https://www.pgbouncer.org/",
+        "kind": "official"
+      },
+      {
+        "title": "PgBouncer in Azure Database for PostgreSQL",
+        "url": "https://learn.microsoft.com/en-us/azure/postgresql/connectivity/concepts-pgbouncer",
+        "kind": "docs"
+      }
+    ]
+  },
+  "pgbouncer": {
+    "description": "PgBouncer is a lightweight, single-threaded C connection pooler for PostgreSQL supporting session, transaction, and statement pooling modes. Transaction pooling gives the highest connection reuse for web and microservice workloads, though applications must avoid session-scoped state unless configured carefully.",
+    "resources": [
+      {
+        "title": "PgBouncer Official Site",
+        "url": "https://www.pgbouncer.org/",
+        "kind": "official"
+      },
+      {
+        "title": "PgBouncer in Azure Database for PostgreSQL",
+        "url": "https://learn.microsoft.com/en-us/azure/postgresql/connectivity/concepts-pgbouncer",
+        "kind": "docs"
+      }
+    ]
+  },
+  "pgbouncer-alternatives": {
+    "description": "Alternatives to PgBouncer include Odyssey (multithreaded pooling), Pgpool-II (pooling plus read-write query routing), PgCat (Rust pooler with sharding support), and Supavisor. Choosing among them depends on whether you need multi-core throughput, automatic read-replica splitting, or multi-tenant pooling.",
+    "resources": [
+      {
+        "title": "PgBouncer in Azure Database for PostgreSQL",
+        "url": "https://learn.microsoft.com/en-us/azure/postgresql/connectivity/concepts-pgbouncer",
+        "kind": "docs"
+      }
+    ]
+  },
+  "load-balancing-discovery": {
+    "description": "Load balancing and service discovery route application traffic dynamically to the current writable primary and healthy read replicas without requiring connection string edits during failovers. Pairing TCP proxies with health checks or DNS/KV registries keeps failover transitions fast and transparent.",
+    "resources": [
+      {
+        "title": "HAProxy Products Documentation",
+        "url": "https://www.haproxy.com/documentation/",
+        "kind": "docs"
+      },
+      {
+        "title": "HashiCorp Consul Developer Docs",
+        "url": "https://developer.hashicorp.com/consul",
+        "kind": "official"
+      }
+    ]
+  },
+  "haproxy": {
+    "description": "HAProxy is a high-performance TCP/HTTP load balancer widely placed in front of Patroni-managed PostgreSQL clusters to route read-write connections to the primary and distribute read-only traffic across replicas. It polls Patroni's HTTP health endpoints to drop failed or lagging nodes immediately.",
+    "resources": [
+      {
+        "title": "HAProxy Documentation",
+        "url": "https://docs.haproxy.org/",
+        "kind": "official"
+      },
+      {
+        "title": "HAProxy Products Documentation",
+        "url": "https://www.haproxy.com/documentation/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "keepalived": {
+    "description": "Keepalived implements the Virtual Router Redundancy Protocol (VRRP) on Linux to float a virtual IP address seamlessly between redundant HAProxy or database gateway hosts. If the active proxy host crashes, the backup node claims the VIP within seconds so clients keep using a single endpoint.",
+    "resources": [
+      {
+        "title": "Keepalived on GitHub",
+        "url": "https://github.com/acassen/keepalived",
+        "kind": "official"
+      },
+      {
+        "title": "Keepalived - ArchWiki",
+        "url": "https://wiki.archlinux.org/title/Keepalived",
+        "kind": "docs"
+      }
+    ]
+  },
+  "consul": {
+    "description": "HashiCorp Consul provides distributed key-value storage, service registration, health checking, and DNS-based service discovery across hybrid infrastructure. PostgreSQL HA stacks use Consul both as a Patroni distributed configuration store and to publish healthy primary and replica DNS records.",
+    "resources": [
+      {
+        "title": "HashiCorp Consul Developer Docs",
+        "url": "https://developer.hashicorp.com/consul",
+        "kind": "official"
+      },
+      {
+        "title": "Consul (software) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Consul_(software)",
+        "kind": "article"
+      }
+    ]
+  },
+  "etcd": {
+    "description": "etcd is a strongly consistent, Raft-backed distributed key-value store designed for critical cluster coordination state. In PostgreSQL high-availability deployments, a three- or five-node etcd quorum backs Patroni leader locks so only one primary can hold the lease at any time.",
+    "resources": [
+      {
+        "title": "etcd Official Site",
+        "url": "https://etcd.io/",
+        "kind": "official"
+      },
+      {
+        "title": "etcd Documentation",
+        "url": "https://etcd.io/docs/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "monitoring": {
+    "description": "Comprehensive PostgreSQL monitoring tracks connections, active queries, transaction wraparound age, replication lag, cache hit ratios, checkpoints, lock waits, and host CPU/disk I/O. Alerting on leading indicators like dead-tuple growth or replication slot lag prevents outages before users notice.",
+    "resources": [
+      {
+        "title": "The Cumulative Statistics System - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+        "kind": "official"
+      },
+      {
+        "title": "Prometheus Overview",
+        "url": "https://prometheus.io/docs/introduction/overview/",
+        "kind": "official"
+      }
+    ]
+  },
+  "prometheus": {
+    "description": "Prometheus scrapes time-series metrics from PostgreSQL exporters such as postgres_exporter or CloudNativePG's built-in endpoint, enabling PromQL dashboards in Grafana and threshold alerting via Alertmanager. Tracking rate-based counters for transactions, tuples fetched, and WAL bytes reveals workload shifts immediately.",
+    "resources": [
+      {
+        "title": "Prometheus Overview",
+        "url": "https://prometheus.io/docs/introduction/overview/",
+        "kind": "official"
+      }
+    ]
+  },
+  "zabbix": {
+    "description": "Zabbix is an enterprise infrastructure monitoring platform with a built-in Zabbix Agent 2 PostgreSQL plugin that discovers databases and collects metrics for locks, bloat, replication lag, and cache performance out of the box. Its trigger expressions and templates integrate database health with host OS alerts.",
+    "resources": [
+      {
+        "title": "Zabbix User Manual",
+        "url": "https://www.zabbix.com/documentation/current/en/manual",
+        "kind": "official"
+      },
+      {
+        "title": "Zabbix Documentation",
+        "url": "https://www.zabbix.com/documentation/current/en/start",
+        "kind": "docs"
+      }
+    ]
+  },
+  "temboard": {
+    "description": "temBoard is an open-source monitoring, administration, and optimization web interface built specifically for fleets of PostgreSQL servers by Dalibo. It combines real-time activity dashboards, historical metrics, alerting, and guided configuration management in one tool.",
+    "resources": [
+      {
+        "title": "temBoard on GitHub",
+        "url": "https://github.com/dalibo/temboard",
+        "kind": "official"
+      }
+    ]
+  },
+  "check-pgactivity": {
+    "description": "check_pgactivity is a Nagios-compatible monitoring plugin crafted for PostgreSQL that runs targeted health checks for connection limits, table bloat, autovacuum age, replication delay, and invalid indexes. Operations teams wire it into Nagios, Icinga, or Zabbix for actionable threshold alerts.",
+    "resources": [
+      {
+        "title": "check_pgactivity on GitHub",
+        "url": "https://github.com/OPMDG/check_pgactivity",
+        "kind": "official"
+      }
+    ]
+  },
+  "check-pgbackrest": {
+    "description": "check_pgbackrest verifies that pgBackRest backups are fresh, complete, and that WAL archives contain no missing segments needed for point-in-time recovery. Running it continuously catches stalled WAL archiving or expired retention policies before an emergency restore is needed.",
+    "resources": [
+      {
+        "title": "check_pgbackrest on GitHub",
+        "url": "https://github.com/pgstef/check_pgbackrest",
+        "kind": "official"
+      }
+    ]
+  },
+  "resource-usage-provisioning-capacity-planning": {
+    "description": "Capacity planning forecasts PostgreSQL CPU, RAM, IOPS, and storage growth from historical metrics—tracking active working set size, WAL generation rate, and peak connection concurrency. Proactive sizing ensures shared buffers and OS page cache stay warm without sudden I/O saturation.",
+    "resources": [
+      {
+        "title": "Zabbix User Manual",
+        "url": "https://www.zabbix.com/documentation/current/en/manual",
+        "kind": "official"
+      }
+    ]
+  },
+  "application-skills": {
+    "description": "Building scalable applications on PostgreSQL goes beyond writing basic queries to designing safe zero-downtime migrations, reliable background job queues, efficient bulk ingestion, and thoughtful table partitioning. Aligning application patterns with PostgreSQL's MVCC and locking model avoids production surprises.",
+    "resources": [
+      {
+        "title": "Use The Index, Luke",
+        "url": "https://use-the-index-luke.com/",
+        "kind": "article"
+      },
+      {
+        "title": "Table Partitioning - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "migrations": {
+    "description": "Schema migrations evolve PostgreSQL tables, indexes, and constraints incrementally across environments while preserving live application uptime. Treating migrations as versioned, reviewable code with lock_timeout safeguards prevents long-running DDL from blocking production traffic.",
+    "resources": [
+      {
+        "title": "PostgreSQL Docs: Modifying Tables (ALTER TABLE)",
+        "url": "https://www.postgresql.org/docs/current/ddl-alter.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "practical-patterns-antipatterns": {
+    "description": "Safe PostgreSQL migration patterns include CREATE INDEX CONCURRENTLY, adding nullable columns or NOT VALID constraints before validating them, and using expand-and-contract deployments for renames. Common antipatterns such as altering column types in place or dropping columns still referenced by running app pods cause immediate outages.",
+    "resources": [
+      {
+        "title": "Indexes - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/indexes.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "migration-related-tools": {
+    "description": "Migration tools such as Flyway, Liquibase, Goose, Atlas, Alembic, Prisma Migrate, and Sqitch track applied SQL revisions in a metadata table and apply ordered changes consistently across CI/CD pipelines. Pairing them with linters like Squawk catches lock-heavy DDL before merge.",
+    "resources": [
+      {
+        "title": "PostgreSQL Community",
+        "url": "https://www.postgresql.org/community/",
+        "kind": "official"
+      }
+    ]
+  },
+  "queues": {
+    "description": "PostgreSQL can serve as a durable, transactional job queue for moderate-throughput workloads, letting applications enqueue background work in the exact same ACID transaction that updates business state. Using FOR UPDATE SKIP LOCKED allows multiple workers to claim jobs concurrently without blocking each other.",
+    "resources": [
+      {
+        "title": "What Are ACID Transactions? - Databricks",
+        "url": "https://www.databricks.com/blog/what-are-acid-transactions",
+        "kind": "article"
+      }
+    ]
+  },
+  "queue-patterns": {
+    "description": "Effective PostgreSQL queue tables rely on SELECT ... FOR UPDATE SKIP LOCKED, visibility timeouts, bounded retries, and aggressive autovacuum or partition rotation to control dead-tuple bloat. Polling huge unindexed tables with long transactions is a classic antipattern that degrades the entire cluster.",
+    "resources": [
+      {
+        "title": "VACUUM - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/sql-vacuum.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "pgq": {
+    "description": "PgQ is a mature PostgreSQL queueing extension from the Skytools suite that stores events in rotating, batched tables to avoid vacuum bloat and lock contention under high throughput. Workers consume ordered event batches with built-in checkpointing and retry support.",
+    "resources": [
+      {
+        "title": "VACUUM - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/sql-vacuum.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "data-and-processing": {
+    "description": "Handling large datasets in PostgreSQL combines fast bulk loading, declarative table partitioning, horizontal sharding strategies, and disciplined relational normalization. Choosing the right storage structure keeps both ingestion throughput and analytical query times predictable as data grows.",
+    "resources": [
+      {
+        "title": "COPY - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/sql-copy.html",
+        "kind": "official"
+      },
+      {
+        "title": "Table Partitioning - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "bulk-loading-processing-data": {
+    "description": "High-speed bulk loading in PostgreSQL uses COPY FROM, multi-row INSERT batches, unlogged staging tables, and creating secondary indexes after data load to minimize WAL and index maintenance overhead. Running ANALYZE immediately afterward ensures the query planner has accurate row statistics.",
+    "resources": [
+      {
+        "title": "COPY - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/sql-copy.html",
+        "kind": "official"
+      },
+      {
+        "title": "Postgres COPY Command Guide - Info2soft",
+        "url": "https://www.info2soft.com/blogs/postgres-copy-command.html",
+        "kind": "article"
+      }
+    ]
+  },
+  "data-partitioning": {
+    "description": "Declarative table partitioning splits a large logical table into smaller physical child tables by RANGE, LIST, or HASH so queries prune irrelevant partitions and old data drops instantly via DETACH or DROP TABLE. Partitioning also keeps individual indexes smaller and autovacuum runs faster.",
+    "resources": [
+      {
+        "title": "Table Partitioning - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html",
+        "kind": "official"
+      },
+      {
+        "title": "PostgreSQL Partitioning Types - Fastware",
+        "url": "https://www.postgresql.fastware.com/postgresql-insider-prt-ove",
+        "kind": "article"
+      }
+    ]
+  },
+  "sharding-patterns": {
+    "description": "Horizontal sharding distributes PostgreSQL data and write load across multiple independent servers using application-level routing, foreign data wrappers (postgres_fdw), or extensions such as Citus. Selecting a co-located shard key—like tenant_id in multi-tenant SaaS—keeps common joins local to a single shard.",
+    "resources": [
+      {
+        "title": "What is Database Sharding? - AWS",
+        "url": "https://aws.amazon.com/what-is/database-sharding/",
+        "kind": "article"
+      },
+      {
+        "title": "What is Data Sharding? - Google Cloud",
+        "url": "https://cloud.google.com/discover/what-is-database-sharding",
+        "kind": "article"
+      }
+    ]
+  },
+  "normalization-normal-forms": {
+    "description": "Applying First through Third Normal Forms (and BCNF) organizes PostgreSQL schemas so each fact is stored once, eliminating update anomalies and duplicate data. Teams normalize by default for transactional integrity and denormalize selectively with materialized views or summary columns when profiling proves a join bottleneck.",
+    "resources": [
+      {
+        "title": "Database Normalization - IBM Think",
+        "url": "https://www.ibm.com/think/topics/database-normalization",
+        "kind": "article"
+      }
+    ]
+  },
+  "low-level-internals": {
+    "description": "Studying PostgreSQL internals—process architecture, shared buffers, lock tables, vacuum, heap page layout, and system catalogs—turns opaque performance incidents into diagnosable mechanics. Engineers who know how tuples and pages move between RAM and disk tune clusters with confidence.",
+    "resources": [
+      {
+        "title": "System Catalogs - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/catalogs.html",
+        "kind": "official"
+      },
+      {
+        "title": "Explicit Locking - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "core-engine-internals": {
+    "description": "PostgreSQL's core engine coordinates a postmaster supervisor, per-connection backends, auxiliary background workers, shared memory pools, and an extensible storage and index manager. Understanding how these subsystems interact clarifies CPU, memory, and I/O trade-offs under heavy load.",
+    "resources": [
+      {
+        "title": "How PostgreSQL WAL Actually Works - DEV",
+        "url": "https://dev.to/mohhddhassan/how-postgresql-wal-actually-works-and-why-everything-depends-on-it-2g81",
+        "kind": "article"
+      }
+    ]
+  },
+  "processes-memory-architecture": {
+    "description": "PostgreSQL uses a multi-process architecture where the postmaster spawns a separate backend process per client alongside dedicated background workers for checkpointer, bgwriter, walwriter, stats, and autovacuum. Shared memory holds shared_buffers, WAL buffers, and lock tables, while each backend allocates private local memory such as work_mem.",
+    "resources": [
+      {
+        "title": "PgBouncer in Azure Database for PostgreSQL",
+        "url": "https://learn.microsoft.com/en-us/azure/postgresql/connectivity/concepts-pgbouncer",
+        "kind": "docs"
+      }
+    ]
+  },
+  "vacuum-processing": {
+    "description": "VACUUM scans heap pages to remove dead tuples left by updates and deletes, updates the free space map and visibility map for index-only scans, and freezes old transaction IDs to prevent XID wraparound. Unlike VACUUM FULL, standard VACUUM runs concurrently without blocking normal reads and writes.",
+    "resources": [
+      {
+        "title": "VACUUM - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/sql-vacuum.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "buffer-management": {
+    "description": "PostgreSQL caches 8 KB table and index pages in shared_buffers using a clock-sweep eviction algorithm and delegates additional caching to the operating system page cache. Monitoring buffer hits versus disk reads reveals whether your working set fits comfortably in memory.",
+    "resources": [
+      {
+        "title": "How PostgreSQL WAL Actually Works - DEV",
+        "url": "https://dev.to/mohhddhassan/how-postgresql-wal-actually-works-and-why-everything-depends-on-it-2g81",
+        "kind": "article"
+      }
+    ]
+  },
+  "lock-management": {
+    "description": "PostgreSQL coordinates concurrency with eight table-level lock modes, row-level locks, lightweight locks (LWLocks) protecting shared memory structures, and application advisory locks. Inspecting pg_locks and pg_blocking_pids pinpoints lock queues and deadlock cycles quickly.",
+    "resources": [
+      {
+        "title": "Explicit Locking - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
+        "kind": "official"
+      },
+      {
+        "title": "PostgreSQL Locks - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/postgresql/postgresql-locks/",
+        "kind": "article"
+      }
+    ]
+  },
+  "physical-storage-and-file-layout": {
+    "description": "Inside PGDATA, PostgreSQL stores each database under base/<oid> and splits large tables and indexes into 1 GB segment files composed of 8 KB pages, accompanied by free space map (_fsm) and visibility map (_vm) forks. Oversized column values are compressed and stored out-of-line in TOAST tables.",
+    "resources": [
+      {
+        "title": "System Catalogs - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/catalogs.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "system-catalog": {
+    "description": "System catalogs in the pg_catalog schema—such as pg_class, pg_attribute, pg_index, pg_proc, and pg_namespace—store all schema definitions and internal bookkeeping as ordinary PostgreSQL tables. Querying catalogs directly powers custom admin scripts, bloat checks, and introspection tools.",
+    "resources": [
+      {
+        "title": "System Catalogs - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/catalogs.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "advanced-sql": {
+    "description": "Advanced PostgreSQL SQL features—PL/pgSQL procedural blocks, functions and procedures, triggers, recursive CTEs, and window functions—push set-based computation and data invariants close to the data. Mastering them reduces network chatter and simplifies analytical queries.",
+    "resources": [
+      {
+        "title": "PL/pgSQL Procedural Language - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/plpgsql.html",
+        "kind": "official"
+      },
+      {
+        "title": "Window Functions - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/functions-window.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "pl-pgsql": {
+    "description": "PL/pgSQL is PostgreSQL's built-in block-structured procedural language adding variables, conditionals, loops, cursors, and exception handling around standard SQL statements. It compiles and caches query plans per session to execute multi-step database routines efficiently.",
+    "resources": [
+      {
+        "title": "PL/pgSQL Procedural Language - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/plpgsql.html",
+        "kind": "official"
+      },
+      {
+        "title": "Introduction to PostgreSQL PL/pgSQL - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/introduction-to-postgresql-pl-pgsql/",
+        "kind": "article"
+      }
+    ]
+  },
+  "procedures-and-functions": {
+    "description": "PostgreSQL functions return values or row sets and can be invoked inside SELECT queries, whereas stored procedures invoked with CALL can commit or roll back transactions across steps. Marking functions IMMUTABLE, STABLE, or VOLATILE accurately lets the query planner optimize and index them safely.",
+    "resources": [
+      {
+        "title": "PL/pgSQL Procedural Language - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/plpgsql.html",
+        "kind": "official"
+      },
+      {
+        "title": "Introduction to PostgreSQL PL/pgSQL - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/introduction-to-postgresql-pl-pgsql/",
+        "kind": "article"
+      }
+    ]
+  },
+  "triggers": {
+    "description": "Triggers fire user-defined functions automatically BEFORE, AFTER, or INSTEAD OF row-level or statement-level INSERT, UPDATE, DELETE, or TRUNCATE events. Teams use triggers for audit trails, updated_at timestamps, and cross-table invariants while watching for cascading write amplification.",
+    "resources": [
+      {
+        "title": "PL/pgSQL Procedural Language - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/plpgsql.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "recursive-cte": {
+    "description": "WITH RECURSIVE common table expressions combine a non-recursive anchor query with a recursive step via UNION or UNION ALL to traverse hierarchical trees, bill-of-materials structures, and graphs in SQL. Adding cycle detection or depth limits prevents infinite loops on cyclic data.",
+    "resources": [
+      {
+        "title": "Window Functions Tutorial - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/tutorial-window.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "aggregate-and-window-functions": {
+    "description": "Aggregate functions summarize groups into single rows, while window functions with OVER (PARTITION BY ... ORDER BY ...) compute running totals, rankings (ROW_NUMBER, DENSE_RANK), and neighbor comparisons (LAG, LEAD) without collapsing individual rows. Defining explicit window frames avoids subtle defaults in LAST_VALUE.",
+    "resources": [
+      {
+        "title": "Window Functions Tutorial - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/tutorial-window.html",
+        "kind": "official"
+      },
+      {
+        "title": "Window Functions Reference - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/functions-window.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "fine-grained-tuning": {
+    "description": "Fine-grained tuning refines PostgreSQL beyond cluster-wide defaults by scoping parameters to specific roles, databases, sessions, or individual tables. Tailoring settings to distinct OLTP, OLAP, and hybrid workloads maximizes throughput without destabilizing neighboring queries.",
+    "resources": [
+      {
+        "title": "Zabbix User Manual",
+        "url": "https://www.zabbix.com/documentation/current/en/manual",
+        "kind": "official"
+      }
+    ]
+  },
+  "per-user-per-database-setting": {
+    "description": "ALTER ROLE ... SET and ALTER DATABASE ... SET apply custom defaults such as statement_timeout, lock_timeout, work_mem, or search_path automatically whenever a specific user or application connects. Scoping aggressive timeouts to web roles while giving reporting roles larger work_mem protects cluster stability.",
+    "resources": [
+      {
+        "title": "Predefined Roles - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/predefined-roles.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "storage-parameters": {
+    "description": "Per-table storage parameters configured via WITH (...)—such as fillfactor, autovacuum_vacuum_scale_factor, toast_tuple_target, and parallel_workers—tune physical storage and maintenance behavior table by table. Lowering fillfactor on update-heavy tables enables Heap-Only Tuple (HOT) updates that avoid extra index writes.",
+    "resources": [
+      {
+        "title": "VACUUM - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/sql-vacuum.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "oltp": {
+    "description": "Online Transaction Processing workloads execute high volumes of short, concurrent point lookups and small writes that demand low tail latency and strict ACID guarantees. Tuning PostgreSQL for OLTP emphasizes connection pooling, selective B-tree indexes, HOT updates, and fast SSD checkpoints.",
+    "resources": [
+      {
+        "title": "PgBouncer Official Site",
+        "url": "https://www.pgbouncer.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "olap": {
+    "description": "Online Analytical Processing workloads scan and aggregate millions of historical rows for reporting and business intelligence. Optimizing PostgreSQL for OLAP favors larger work_mem, parallel query workers, BRIN or partitioned tables, materialized views, and read replicas isolated from primary traffic.",
+    "resources": [
+      {
+        "title": "PostgreSQL Window Functions - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/postgresql/postgre-window-functions/",
+        "kind": "article"
+      }
+    ]
+  },
+  "htap": {
+    "description": "Hybrid Transactional/Analytical Processing serves live operational traffic alongside near-real-time analytics from the same PostgreSQL ecosystem. Teams commonly combine primary OLTP nodes with dedicated streaming or logical read replicas so heavy analytical scans never starve customer transactions.",
+    "resources": [
+      {
+        "title": "What is Database Replication? - Aerospike",
+        "url": "https://aerospike.com/blog/what-is-database-replication/",
+        "kind": "article"
+      }
+    ]
+  },
+  "workload-dependant-tuning": {
+    "description": "Effective PostgreSQL tuning starts by characterizing the workload—read-to-write ratio, concurrency, working set size, and query shape—rather than copying generic config templates. Benchmarking changes with pgbench and realistic production query replays verifies whether each adjustment actually improves p95 latency.",
+    "resources": [
+      {
+        "title": "PostgreSQL Docs: Server Configuration",
+        "url": "https://www.postgresql.org/docs/current/runtime-config.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "troubleshooting-techniques": {
+    "description": "Systematic PostgreSQL troubleshooting combines database statistics views, query execution plans, structured triage methods, and Linux profiling utilities to isolate bottlenecks quickly. Starting from symptoms—CPU saturation, I/O waits, or lock queues—narrows root causes without guesswork.",
+    "resources": [
+      {
+        "title": "The Cumulative Statistics System - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+        "kind": "official"
+      },
+      {
+        "title": "The USE Method - Brendan Gregg",
+        "url": "https://www.brendangregg.com/usemethod.html",
+        "kind": "article"
+      }
+    ]
+  },
+  "posgres-system-views": {
+    "description": "PostgreSQL's built-in monitoring views—pg_stat_activity, pg_stat_database, pg_stat_user_tables, pg_stat_io, pg_locks, and pg_stat_replication—expose live query states, I/O counters, lock waits, and vacuum progress directly in SQL. Knowing which views to join accelerates incident triage.",
+    "resources": [
+      {
+        "title": "The Cumulative Statistics System - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "pg-stat-activity": {
+    "description": "pg_stat_activity displays one row per server process, showing connection state (active, idle, idle in transaction), wait_event_type, wait_event, query start time, and current SQL text. DBAs query it first during incidents to spot long-running queries, stalled transactions, and lock waiters.",
+    "resources": [
+      {
+        "title": "The Cumulative Statistics System - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "pg-stat-statements": {
+    "description": "The pg_stat_statements extension aggregates execution count, total and mean time, shared buffer hits/reads, and temp block spills across normalized SQL queries. Sorting by total_exec_time or shared_blks_read immediately surfaces the highest-impact queries to optimize.",
+    "resources": [
+      {
+        "title": "The Cumulative Statistics System - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "techniques": {
+    "description": "Structured observability frameworks—USE, RED, and the Four Golden Signals—give database engineers repeatable checklists for diagnosing performance regressions. Applying them consistently ensures neither hardware saturation nor application-level latency spikes go unnoticed.",
+    "resources": [
+      {
+        "title": "The USE Method - Brendan Gregg",
+        "url": "https://www.brendangregg.com/usemethod.html",
+        "kind": "article"
+      },
+      {
+        "title": "Monitoring Distributed Systems - Google SRE Book",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+        "kind": "article"
+      }
+    ]
+  },
+  "use": {
+    "description": "Brendan Gregg's USE method checks Utilization, Saturation, and Errors for every hardware and OS resource—CPU, memory, disk I/O, and network interfaces. For PostgreSQL hosts, it rapidly distinguishes disk IOPS saturation from CPU contention or memory pressure.",
+    "resources": [
+      {
+        "title": "The USE Method - Brendan Gregg",
+        "url": "https://www.brendangregg.com/usemethod.html",
+        "kind": "article"
+      }
+    ]
+  },
+  "red": {
+    "description": "The RED method tracks request Rate, Error rate, and Duration distributions from the caller's perspective. Applied to PostgreSQL workloads, it complements hardware metrics by measuring queries per second, failed or rolled-back transactions, and p95/p99 query latency.",
+    "resources": [
+      {
+        "title": "Monitoring Distributed Systems - Google SRE Book",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+        "kind": "article"
+      }
+    ]
+  },
+  "golden-signals": {
+    "description": "Google SRE's Four Golden Signals—Latency, Traffic, Errors, and Saturation—capture the essential user-facing health and capacity headroom of a database service. Alerting on latency regressions and saturation thresholds prevents cascading timeouts across dependent microservices.",
+    "resources": [
+      {
+        "title": "Monitoring Distributed Systems - Google SRE Book",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+        "kind": "article"
+      }
+    ]
+  },
+  "posgres-tools": {
+    "description": "Dedicated PostgreSQL command-line monitors such as pgCenter and pg_activity turn raw system catalog statistics into live, top-like terminal dashboards. They let DBAs inspect active backends, wait events, replication lag, and table I/O rates without hand-writing repetitive SQL during outages.",
+    "resources": [
+      {
+        "title": "Dalibo Labs Open Source Tools",
+        "url": "https://labs.dalibo.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "pgcenter": {
+    "description": "pgCenter is a top-style terminal monitoring utility for PostgreSQL that displays real-time statistics from pg_stat_activity, pg_stat_database, pg_stat_statements, and host OS metrics side by side. It also supports recording and replaying statistics snapshots for post-incident analysis.",
+    "resources": [
+      {
+        "title": "The Cumulative Statistics System - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "query-analysis": {
+    "description": "Query analysis inspects PostgreSQL execution plans to see whether queries use indexes effectively, estimate row counts accurately, spill sorts to disk, or repeat expensive nested loops. Visualizing EXPLAIN (ANALYZE, BUFFERS) output reveals exactly where execution time and I/O are spent.",
+    "resources": [
+      {
+        "title": "Using EXPLAIN - PostgreSQL Wiki",
+        "url": "https://wiki.postgresql.org/wiki/Using_EXPLAIN",
+        "kind": "docs"
+      },
+      {
+        "title": "explain.dalibo.com Visualizer",
+        "url": "https://explain.dalibo.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "explain": {
+    "description": "EXPLAIN prints the query planner's chosen execution tree and estimated costs, while EXPLAIN (ANALYZE, BUFFERS) executes the statement to show actual row counts, loop timings, and shared buffer hits or disk reads. Comparing estimated versus actual rows quickly exposes stale statistics or bad join orders.",
+    "resources": [
+      {
+        "title": "Using EXPLAIN - PostgreSQL Wiki",
+        "url": "https://wiki.postgresql.org/wiki/Using_EXPLAIN",
+        "kind": "docs"
+      }
+    ]
+  },
+  "pev2": {
+    "description": "PEV2 (Postgres Explain Visualizer 2) is an open-source Vue component from Dalibo that renders JSON EXPLAIN plans as interactive trees highlighting slow nodes, row-estimation mismatches, and heavy buffer reads. Teams embed PEV2 locally or use explain.dalibo.com to share annotated plans.",
+    "resources": [
+      {
+        "title": "explain.dalibo.com Visualizer",
+        "url": "https://explain.dalibo.com/",
+        "kind": "official"
+      },
+      {
+        "title": "Dalibo Labs Open Source Tools",
+        "url": "https://labs.dalibo.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "depesz": {
+    "description": "explain.depesz.com is a classic web analyzer for PostgreSQL EXPLAIN ANALYZE output that computes exclusive node times, color-codes bottlenecks, and highlights disk sorts or sequential scans. Its compact tabular layout makes inspecting deeply nested execution plans effortless.",
+    "resources": [
+      {
+        "title": "explain.depesz.com with Hints - depesz",
+        "url": "https://www.depesz.com/2022/02/16/explain-depesz-com-now-with-hints/",
+        "kind": "article"
+      },
+      {
+        "title": "depesz Projects",
+        "url": "https://www.depesz.com/projects/",
+        "kind": "article"
+      }
+    ]
+  },
+  "tensor": {
+    "description": "explain.tensor.ru is a PostgreSQL query plan analyzer that turns EXPLAIN (ANALYZE, BUFFERS) output into visual timelines, flame charts, and automated diagnostic tips. It is widely used for spotting high-buffer nodes, index bloat symptoms, and memory spills in complex SQL.",
+    "resources": [
+      {
+        "title": "depesz Projects",
+        "url": "https://www.depesz.com/projects/",
+        "kind": "article"
+      }
+    ]
+  },
+  "explain-dalibo-com": {
+    "description": "explain.dalibo.com hosts the PEV2 visualizer online (with an offline standalone HTML option for sensitive queries) to turn EXPLAIN (ANALYZE, COSTS, VERBOSE, BUFFERS, FORMAT JSON) output into shareable interactive diagrams. Color-coded indicators call out costly nodes, I/O hotspots, and planner misestimates immediately.",
+    "resources": [
+      {
+        "title": "explain.dalibo.com Visualizer",
+        "url": "https://explain.dalibo.com/",
+        "kind": "official"
+      }
+    ]
+  },
+  "profiling-tools": {
+    "description": "When SQL-level metrics cannot explain a stall or CPU spike, low-level Linux profiling tools—perf, gdb, strace, core dumps, and eBPF—let engineers inspect PostgreSQL C stack frames, kernel syscalls, and hardware counters directly. Used carefully, they diagnose elusive lock contention and OS-level regressions.",
+    "resources": [
+      {
+        "title": "What is eBPF? - eBPF.io",
+        "url": "https://ebpf.io/what-is-ebpf/",
+        "kind": "docs"
+      },
+      {
+        "title": "strace(1) - Linux manual page",
+        "url": "https://man7.org/linux/man-pages/man1/strace.1.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "perf-tools": {
+    "description": "Linux perf samples CPU instruction pointers and hardware performance counters with minimal overhead to build flame graphs of busy PostgreSQL backends. Profiling with debug symbols reveals whether CPU time is spent inside executors, sorting, LWLock spinloops, or kernel filesystem calls.",
+    "resources": [
+      {
+        "title": "The USE Method - Brendan Gregg",
+        "url": "https://www.brendangregg.com/usemethod.html",
+        "kind": "article"
+      }
+    ]
+  },
+  "gdb": {
+    "description": "The GNU Debugger (gdb) attaches to running PostgreSQL backend processes or inspects crash core dumps to print C backtraces and examine internal memory structures. Because attaching pauses the target process, DBAs use gdb selectively or in non-interactive batch mode to capture stacks briefly.",
+    "resources": [
+      {
+        "title": "GDB: The GNU Project Debugger",
+        "url": "https://www.sourceware.org/gdb/",
+        "kind": "official"
+      },
+      {
+        "title": "GNU Debugger - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/GNU_Debugger",
+        "kind": "article"
+      }
+    ]
+  },
+  "strace": {
+    "description": "strace intercepts and logs Linux system calls and signals made by a PostgreSQL process—such as read, write, fsync, futex, and epoll_wait—along with their return values and durations. Because ptrace adds significant overhead, attach strace only briefly to targeted backends when diagnosing I/O or hangs.",
+    "resources": [
+      {
+        "title": "strace(1) - Linux manual page",
+        "url": "https://man7.org/linux/man-pages/man1/strace.1.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "core-dumps": {
+    "description": "A core dump captures a crashed PostgreSQL backend's full memory image at the moment of a segmentation fault or fatal signal so engineers can inspect stack traces and variables offline with gdb. Enabling ulimit -c and installing matching debuginfo packages makes post-mortem bug reports actionable.",
+    "resources": [
+      {
+        "title": "GDB: The GNU Project Debugger",
+        "url": "https://www.sourceware.org/gdb/",
+        "kind": "official"
+      },
+      {
+        "title": "GDB Guide - WWU CS Support",
+        "url": "https://support.cs.wwu.edu/home/survival_guide/tools/GDB.html",
+        "kind": "article"
+      }
+    ]
+  },
+  "ebpf": {
+    "description": "eBPF runs sandboxed, verifier-checked bytecode programs inside the Linux kernel to trace PostgreSQL syscalls, disk I/O latency histograms, network sockets, and user-space probes with negligible production overhead. Tools like bpftrace and BCC make deep kernel-to-database observability safe on live servers.",
+    "resources": [
+      {
+        "title": "What is eBPF? - eBPF.io",
+        "url": "https://ebpf.io/what-is-ebpf/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "operating-system-tools": {
+    "description": "Operating system utilities such as top, sysstat (iostat, vmstat, sar), and iotop reveal how the Linux kernel schedules PostgreSQL processes, caches pages, and services disk I/O. Correlating OS metrics with PostgreSQL statistics separates database lock waits from host hardware bottlenecks.",
+    "resources": [
+      {
+        "title": "The USE Method - Brendan Gregg",
+        "url": "https://www.brendangregg.com/usemethod.html",
+        "kind": "article"
+      }
+    ]
+  },
+  "top": {
+    "description": "top (and interactive variants like htop) displays real-time per-process CPU usage, memory footprint, load averages, and iowait percentages on Linux database servers. Watching PostgreSQL backend rows in top quickly shows whether a server is CPU-bound, waiting on disk, or swapping.",
+    "resources": [
+      {
+        "title": "top(1) — Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/top.1.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "sysstat": {
+    "description": "The sysstat suite provides iostat, mpstat, pidstat, and sar for measuring block device throughput, await latency, queue depth, per-core CPU utilization, and historical system trends. Tracking iostat -xz during checkpoints confirms whether storage IOPS or latency is throttling PostgreSQL.",
+    "resources": [
+      {
+        "title": "Sysstat Home Page",
+        "url": "https://sysstat.github.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "iotop": {
+    "description": "iotop monitors real-time disk read and write bandwidth per Linux process so DBAs can see immediately whether autovacuum, checkpointer, pg_basebackup, or a runaway query backend is saturating storage I/O.",
+    "resources": [
+      {
+        "title": "iotop(8) — Linux Manual Page",
+        "url": "https://www.man7.org/linux/man-pages/man8/iotop.8.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "log-analysis": {
+    "description": "PostgreSQL logs record slow queries, deadlocks, lock wait timeouts, checkpoints, autovacuum runs, and authentication failures over time. Parsing logs with dedicated analyzers or Unix text tools uncovers recurring errors and latency patterns that point-in-time snapshots miss.",
+    "resources": [
+      {
+        "title": "pgBadger Release Notes - PostgreSQL",
+        "url": "https://www.postgresql.org/about/news/pgbadger-v124-released-2772/",
+        "kind": "article"
+      }
+    ]
+  },
+  "pgbadger": {
+    "description": "pgBadger is a high-speed PostgreSQL log analyzer that parses standard, CSV, or syslog server logs into rich HTML reports covering slowest queries, most frequent errors, checkpoint frequency, temporary file spills, and lock waits. Running it incrementally on daily logs simplifies capacity and query reviews.",
+    "resources": [
+      {
+        "title": "pgBadger Release Notes - PostgreSQL",
+        "url": "https://www.postgresql.org/about/news/pgbadger-v124-released-2772/",
+        "kind": "article"
+      }
+    ]
+  },
+  "pgcluu": {
+    "description": "pgCluu is a PostgreSQL performance auditing tool by Gilles Darold that collects both cluster statistics and host OS sar metrics over a sampling window and generates interactive HTML reports. It pairs naturally with pgBadger during formal database health audits.",
+    "resources": [
+      {
+        "title": "pgCluu on GitHub",
+        "url": "https://github.com/darold/pgcluu",
+        "kind": "official"
+      }
+    ]
+  },
+  "awk": {
+    "description": "awk processes structured text streams field by field, letting DBAs aggregate slow-query durations, group error frequencies, and extract specific columns from PostgreSQL logs or CSV exports directly in the shell without writing a full script.",
+    "resources": [
+      {
+        "title": "GNU Awk User's Guide",
+        "url": "https://www.gnu.org/software/gawk/manual/gawk.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "grep": {
+    "description": "grep searches PostgreSQL log files rapidly using literal strings or regular expressions to isolate FATAL errors, deadlock graphs, checkpoint spikes, or specific session PIDs during live troubleshooting.",
+    "resources": [
+      {
+        "title": "GNU grep Manual",
+        "url": "https://www.gnu.org/software/grep/manual/grep.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "sed": {
+    "description": "sed performs non-interactive stream editing on text files, useful for redacting sensitive values from log excerpts, normalizing SQL dump scripts, or slicing timestamped log ranges during database diagnostics.",
+    "resources": [
+      {
+        "title": "GNU sed Manual",
+        "url": "https://www.gnu.org/software/sed/manual/sed.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "sql-optimization-techniques": {
+    "description": "SQL optimization in PostgreSQL combines rewriting inefficient query patterns, designing index-friendly schemas, keeping planner statistics fresh, and choosing specialized index types matched to actual predicates. Measuring buffer reads before and after each change confirms real performance gains.",
+    "resources": [
+      {
+        "title": "Use The Index, Luke",
+        "url": "https://use-the-index-luke.com/",
+        "kind": "article"
+      },
+      {
+        "title": "Indexes - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/indexes.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "sql-query-patterns-anti-patterns": {
+    "description": "Effective query patterns favor keyset pagination, sargable range predicates, EXISTS over bloated DISTINCT joins, and batching instead of N+1 round trips. Common antipatterns like SELECT *, leading-wildcard LIKE without trigram indexes, or implicit type casts silently defeat index scans.",
+    "resources": [
+      {
+        "title": "Use The Index, Luke",
+        "url": "https://use-the-index-luke.com/",
+        "kind": "article"
+      }
+    ]
+  },
+  "schema-design-patterns-anti-patterns": {
+    "description": "Good PostgreSQL schema design uses appropriate native types, surrogate or natural primary keys, indexed foreign keys, and narrow tables that keep hot rows compact. Antipatterns like Entity-Attribute-Value tables, comma-separated ID strings, or over-indexing every column degrade both write speed and planner accuracy.",
+    "resources": [
+      {
+        "title": "System Catalogs - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/catalogs.html",
+        "kind": "official"
+      },
+      {
+        "title": "Indexes - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/indexes.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "indexes-and-their-usecases": {
+    "description": "PostgreSQL offers six built-in index access methods—B-Tree, Hash, GiST, SP-GiST, GIN, and BRIN—plus partial, expression, and covering (INCLUDE) indexes. Matching each index type to its operators and update frequency accelerates reads while keeping write amplification under control.",
+    "resources": [
+      {
+        "title": "Indexes - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/indexes.html",
+        "kind": "official"
+      },
+      {
+        "title": "What is an Index in PostgreSQL? - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/postgresql/what-is-an-index-in-postgresql/",
+        "kind": "article"
+      }
+    ]
+  },
+  "b-tree": {
+    "description": "B-Tree is PostgreSQL's default index type, maintaining keys in sorted order to accelerate equality, range comparisons (<, <=, >=, >, BETWEEN), ORDER BY, and prefix LIKE queries. Supporting multicolumn keys, uniqueness constraints, and INCLUDE columns for index-only scans, it fits most relational lookups.",
+    "resources": [
+      {
+        "title": "Indexes - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/indexes.html",
+        "kind": "official"
+      },
+      {
+        "title": "PostgreSQL Indexes - Neon",
+        "url": "https://neon.com/postgresql/indexes",
+        "kind": "article"
+      }
+    ]
+  },
+  "brin": {
+    "description": "Block Range Indexes (BRIN) store only minimum and maximum value summaries per contiguous range of table pages, consuming orders of magnitude less space than B-Trees. They shine on huge append-only tables—such as time-series logs or events—where physical row order correlates closely with the indexed column.",
+    "resources": [
+      {
+        "title": "What is an Index in PostgreSQL? - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/postgresql/what-is-an-index-in-postgresql/",
+        "kind": "article"
+      },
+      {
+        "title": "PostgreSQL Indexes - Neon",
+        "url": "https://neon.com/postgresql/indexes",
+        "kind": "article"
+      }
+    ]
+  },
+  "gist": {
+    "description": "Generalized Search Tree (GiST) is a balanced, extensible tree framework supporting geometric shapes, PostGIS spatial queries, range overlaps, nearest-neighbor searches, and exclusion constraints. Its lossy bounding-box keys handle multidimensional data that standard B-Trees cannot order linearly.",
+    "resources": [
+      {
+        "title": "What is an Index in PostgreSQL? - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/postgresql/what-is-an-index-in-postgresql/",
+        "kind": "article"
+      },
+      {
+        "title": "PostgreSQL Indexes - Neon",
+        "url": "https://neon.com/postgresql/indexes",
+        "kind": "article"
+      }
+    ]
+  },
+  "hash": {
+    "description": "Hash indexes map column values to 32-bit hash codes optimized strictly for simple equality (=) lookups. WAL-logged and crash-safe since PostgreSQL 10, hash indexes can be smaller and slightly faster than B-Trees for long equality-only keys like URLs or hashes, though they cannot enforce uniqueness or support sorting.",
+    "resources": [
+      {
+        "title": "What is an Index in PostgreSQL? - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/postgresql/what-is-an-index-in-postgresql/",
+        "kind": "article"
+      }
+    ]
+  },
+  "sp-gist": {
+    "description": "Space-Partitioned GiST (SP-GiST) implements non-balanced partitioned search structures such as quadtrees, k-d trees, and radix trees inside PostgreSQL. It excels at indexing skewed or hierarchical datasets including IP network prefixes, phone numbers, and 2D spatial point clouds.",
+    "resources": [
+      {
+        "title": "PostgreSQL Indexes - Neon",
+        "url": "https://neon.com/postgresql/indexes",
+        "kind": "article"
+      },
+      {
+        "title": "Indexes - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/indexes.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "gin": {
+    "description": "Generalized Inverted Indexes (GIN) map individual component elements inside composite values—such as JSONB keys, arrays, full-text tsvectors, and pg_trgm trigrams—to matching heap rows. GIN delivers fast containment and full-text lookups at the cost of higher write overhead managed via pending lists.",
+    "resources": [
+      {
+        "title": "What is an Index in PostgreSQL? - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/postgresql/what-is-an-index-in-postgresql/",
+        "kind": "article"
+      }
+    ]
+  },
+  "get-involved-in-development": {
+    "description": "PostgreSQL is developed openly by a global community through public mailing lists, Commitfests, bug reports, documentation improvements, and C code patches. Participating starts with following discussions, testing beta releases, and reviewing open patches.",
+    "resources": [
+      {
+        "title": "PostgreSQL Community",
+        "url": "https://www.postgresql.org/community/",
+        "kind": "official"
+      },
+      {
+        "title": "Recognized Contributors - PostgreSQL",
+        "url": "https://www.postgresql.org/community/contributors/",
+        "kind": "official"
+      }
+    ]
+  },
+  "mailing-lists": {
+    "description": "PostgreSQL coordinates nearly all technical design, support, and patch review on public mailing lists—most notably pgsql-hackers for core development, pgsql-general for administration, and pgsql-performance for tuning. Searching the list archives reveals decades of authoritative design rationale from core committers.",
+    "resources": [
+      {
+        "title": "PostgreSQL Community",
+        "url": "https://www.postgresql.org/community/",
+        "kind": "official"
+      }
+    ]
+  },
+  "reviewing-patches": {
+    "description": "Reviewing patches during bimonthly PostgreSQL Commitfests is one of the fastest ways to help the project and learn core internals. Reviewers apply candidate patches, run regression tests, verify edge cases and documentation, and post clear feedback on pgsql-hackers.",
+    "resources": [
+      {
+        "title": "Recognized Contributors - PostgreSQL",
+        "url": "https://www.postgresql.org/community/contributors/",
+        "kind": "official"
+      }
+    ]
+  },
+  "writing-patches": {
+    "description": "Contributing code or documentation patches to PostgreSQL involves building from the official Git repository, adhering to project coding conventions and pgindent formatting, adding regression or TAP tests, and submitting git format-patch threads to pgsql-hackers and the Commitfest tracker.",
+    "resources": [
+      {
+        "title": "Recognized Contributors - PostgreSQL",
+        "url": "https://www.postgresql.org/community/contributors/",
+        "kind": "official"
+      }
+    ]
+  },
+  "package-managers": {
+    "description": "Installing PostgreSQL through official operating-system repositories such as PGDG for APT and DNF delivers timely security patches, clean service units, and matching contrib extensions. Pinning major versions avoids surprise binary-format upgrades during routine system updates.",
+    "resources": [
+      {
+        "title": "PostgreSQL Official Downloads",
+        "url": "https://www.postgresql.org/download/",
+        "kind": "official"
+      }
+    ]
+  },
+  "using-docker": {
+    "description": "Running PostgreSQL in Docker provides isolated, disposable database instances for local development, integration tests, and reproducible version upgrades. Mounting named volumes for PGDATA and configuring health checks ensures data persists cleanly across container restarts.",
+    "resources": [
+      {
+        "title": "Docker Learn: Getting Started",
+        "url": "https://docs.docker.com/learn/",
+        "kind": "official"
+      }
+    ]
+  },
+  "devops-roadmap": {
+    "description": "Operating PostgreSQL reliably in production intersects with DevOps practices including infrastructure as code, automated backups, CI/CD schema migrations, and observability. Broadening into Linux, containers, and deployment pipelines equips database engineers to manage resilient clusters at scale.",
+    "resources": [
+      {
+        "title": "DevOps Roadmap — roadmap.sh",
+        "url": "https://roadmap.sh/devops",
+        "kind": "article"
+      }
+    ]
+  }
+}

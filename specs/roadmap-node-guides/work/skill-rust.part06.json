@@ -1,0 +1,672 @@
+{
+  "async-rust-tokio": {
+    "description": "Async Rust turns waiting into state machines driven by an executor. This section covers futures and .await, the poll model, Pin, streams, and the Tokio runtime with tasks and select.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Async and Await",
+        "url": "https://doc.rust-lang.org/book/ch17-00-async-await.html"
+      },
+      {
+        "kind": "official",
+        "title": "Tokio Tutorial",
+        "url": "https://tokio.rs/tokio/tutorial"
+      }
+    ]
+  },
+  "async-foundations": {
+    "description": "An async fn returns a Future that does nothing until an executor polls it, so async code needs a runtime such as Tokio to make progress. Blocking inside a future stalls the whole executor thread, which is why blocking I/O belongs on spawn_blocking.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Futures and the Async Syntax",
+        "url": "https://doc.rust-lang.org/book/ch17-01-futures-and-syntax.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Asynchronous Programming in Rust — Async and Await",
+        "url": "https://rust-lang.github.io/async-book/part-guide/async-await.html"
+      }
+    ]
+  },
+  "async-fn-and-await-syntax": {
+    "description": "async fn desugars into a function returning impl Future, and .await suspends the current task until that future is ready, yielding the thread to the executor instead of blocking it. .await is only allowed in async contexts, so main needs #[tokio::main] or a manual runtime.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Futures and the Async Syntax",
+        "url": "https://doc.rust-lang.org/book/ch17-01-futures-and-syntax.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Keyword async",
+        "url": "https://doc.rust-lang.org/std/keyword.async.html"
+      }
+    ]
+  },
+  "future-trait-poll-based-model": {
+    "description": "Future has one method, poll, which returns Poll::Ready(value) or Poll::Pending after registering the waker so the executor knows when to poll again. Combinators such as join and select build on that contract, and forgetting to wake is how a future hangs forever.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — Trait Future",
+        "url": "https://doc.rust-lang.org/std/future/trait.Future.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Asynchronous Programming in Rust — Futures",
+        "url": "https://rust-lang.github.io/async-book/part-guide/futures.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Asynchronous Programming in Rust — Wakeups",
+        "url": "https://rust-lang.github.io/async-book/02_execution/03_wakeups.html"
+      }
+    ]
+  },
+  "pin-and-unpin-types": {
+    "description": "Pin<&mut T> guarantees the value will not move, which self-referential async state machines need because they hold pointers into themselves. Most types are Unpin and ignore the guarantee, but async blocks and futures are not, which is why combinators are written in terms of Pin.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — std::pin",
+        "url": "https://doc.rust-lang.org/std/pin/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Pin",
+        "url": "https://doc.rust-lang.org/std/pin/struct.Pin.html"
+      }
+    ]
+  },
+  "streams-async-iterator": {
+    "description": "A Stream is the async analogue of Iterator: poll_next returns Ready(Some(item)), Ready(None) at the end, or Pending. Adapters such as map, filter and buffer_unordered come from futures and tokio-stream and make async pipelines composable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Streams",
+        "url": "https://doc.rust-lang.org/book/ch17-04-streams.html"
+      },
+      {
+        "kind": "docs",
+        "title": "futures — Stream",
+        "url": "https://docs.rs/futures/latest/futures/stream/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Tokio Tutorial — Streams",
+        "url": "https://tokio.rs/tokio/tutorial/streams"
+      }
+    ]
+  },
+  "tokio-ecosystem": {
+    "description": "Tokio ships a multi-threaded work-stealing runtime, async TCP and filesystem wrappers, timers, channels and a task spawner. Crates such as axum, hyper and tonic build on it, so choosing Tokio usually decides which async ecosystem is available to you.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tokio Tutorial",
+        "url": "https://tokio.rs/tokio/tutorial"
+      },
+      {
+        "kind": "docs",
+        "title": "tokio — Documentation",
+        "url": "https://docs.rs/tokio/latest/tokio/"
+      },
+      {
+        "kind": "official",
+        "title": "Tokio on GitHub",
+        "url": "https://github.com/tokio-rs/tokio"
+      }
+    ]
+  },
+  "tokio-runtime-tokio-main": {
+    "description": "#[tokio::main] rewrites an async main into a call to Runtime::block_on, with flavor and worker count set by attributes or Builder. The current_thread flavor is lighter for tests and single-core work, while the multi_thread default requires spawned futures to be Send.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "tokio — Attribute macro main",
+        "url": "https://docs.rs/tokio/latest/tokio/attr.main.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Tokio Tutorial — Hello Tokio",
+        "url": "https://tokio.rs/tokio/tutorial/hello-tokio"
+      }
+    ]
+  },
+  "tokio-spawn-lightweight-tasks": {
+    "description": "tokio::spawn schedules a future as an independent task on the runtime and returns a JoinHandle, so the work continues even if the spawning future is dropped. The future must be Send + 'static, which is why tasks usually take owned data or Arc clones.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "tokio — task::spawn",
+        "url": "https://docs.rs/tokio/latest/tokio/task/fn.spawn.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Tokio Tutorial — Spawning",
+        "url": "https://tokio.rs/tokio/tutorial/spawning"
+      }
+    ]
+  },
+  "tokio-select-macro": {
+    "description": "select! polls several futures at once and runs the branch of the first to finish, dropping the others to cancel them. Because cancellation is just a drop, an interrupted operation can leave partial state unless it is cancel-safe.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "tokio — Macro select",
+        "url": "https://docs.rs/tokio/latest/tokio/macro.select.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Tokio Tutorial — Select",
+        "url": "https://tokio.rs/tokio/tutorial/select"
+      }
+    ]
+  },
+  "cargo-crates": {
+    "description": "This section covers Cargo's manifest and lockfile, dependency resolution from crates.io, workspaces and feature flags, plus the test, clippy, rustfmt and benchmarking tools that ship with the toolchain.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Cargo Book",
+        "url": "https://doc.rust-lang.org/cargo/"
+      },
+      {
+        "kind": "official",
+        "title": "Book — More About Cargo and Crates.io",
+        "url": "https://doc.rust-lang.org/book/ch14-00-more-about-cargo.html"
+      }
+    ]
+  },
+  "cargo-package-manager": {
+    "description": "Cargo is both build tool and dependency manager: it resolves the dependency graph, invokes rustc with the right flags, and runs the resulting binaries and tests. It also drives cargo doc, cargo publish and cargo install for distributing and installing crates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cargo Book — Getting Started",
+        "url": "https://doc.rust-lang.org/cargo/guide/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Cargo Book — cargo test",
+        "url": "https://doc.rust-lang.org/cargo/commands/cargo-test.html"
+      }
+    ]
+  },
+  "cargo-toml-and-cargo-lock": {
+    "description": "Cargo.toml declares the package, dependencies and features with semver requirements, while Cargo.lock pins the exact resolved versions and is committed for binaries. Libraries usually keep the lockfile out of the published crate so downstream projects can unify versions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cargo Book — Cargo.toml vs Cargo.lock",
+        "url": "https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Cargo Book — The Manifest Format",
+        "url": "https://doc.rust-lang.org/cargo/reference/manifest.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Cargo Book — SemVer Compatibility",
+        "url": "https://doc.rust-lang.org/cargo/reference/semver.html"
+      }
+    ]
+  },
+  "crates-io-dependency-management": {
+    "description": "Dependencies are declared with a crate name, a version requirement and optional features, and cargo unifies compatible versions into one copy per major version. Two crates requiring different major versions of the same library both get compiled, which is why duplicate-type errors appear.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cargo Book — Specifying Dependencies",
+        "url": "https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Cargo Book — SemVer Compatibility",
+        "url": "https://doc.rust-lang.org/cargo/reference/semver.html"
+      }
+    ]
+  },
+  "cargo-workspaces-monorepo-support": {
+    "description": "A workspace shares one target directory, lockfile and dependency versions across several member crates, which speeds up builds and keeps versions aligned. Members depend on each other by path, and workspace.dependencies centralizes version requirements.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cargo Book — Workspaces",
+        "url": "https://doc.rust-lang.org/cargo/reference/workspaces.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Cargo Book — The Manifest Format",
+        "url": "https://doc.rust-lang.org/cargo/reference/manifest.html"
+      }
+    ]
+  },
+  "feature-flags-default-features-optional": {
+    "description": "Features are additive compile-time switches: enabling one turns on extra code and dependencies, and default-features = false opts out of the defaults. Because features unify across the dependency graph, a feature must never remove API or change behavior in a breaking way.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cargo Book — Features",
+        "url": "https://doc.rust-lang.org/cargo/reference/features.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Conditional Compilation",
+        "url": "https://doc.rust-lang.org/reference/conditional-compilation.html"
+      }
+    ]
+  },
+  "cargo-test-unit-integration-doc-tests": {
+    "description": "cargo test builds and runs unit tests in #[cfg(test)] modules, integration tests under tests/, and doc tests embedded in documentation comments. Tests run in parallel threads by default, and appending -- --nocapture shows their output.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cargo Book — cargo test",
+        "url": "https://doc.rust-lang.org/cargo/commands/cargo-test.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Book — Test Organization",
+        "url": "https://doc.rust-lang.org/book/ch11-03-test-organization.html"
+      },
+      {
+        "kind": "docs",
+        "title": "rustdoc — Documentation Tests",
+        "url": "https://doc.rust-lang.org/rustdoc/documentation-tests.html"
+      }
+    ]
+  },
+  "cargo-clippy-strict-linter": {
+    "description": "Clippy runs hundreds of lints over your code and catches things the compiler allows, such as needless clones, redundant conversions and suspicious comparisons. Use cargo clippy -- -D warnings in CI, and allow a specific lint locally when it is wrong for the case.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Clippy — Usage",
+        "url": "https://doc.rust-lang.org/clippy/usage.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Clippy — Lint List",
+        "url": "https://doc.rust-lang.org/clippy/lints.html"
+      },
+      {
+        "kind": "official",
+        "title": "Clippy on GitHub",
+        "url": "https://github.com/rust-lang/rust-clippy"
+      }
+    ]
+  },
+  "rustfmt-code-formatting-standard": {
+    "description": "rustfmt rewrites code to a canonical style, so reviews stop arguing about line breaks and diffs stay small. Configuration lives in rustfmt.toml, though many options are nightly-only, and cargo fmt --check fails CI when formatting drifts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "rustfmt on GitHub",
+        "url": "https://github.com/rust-lang/rustfmt"
+      },
+      {
+        "kind": "docs",
+        "title": "Book — Useful Development Tools",
+        "url": "https://doc.rust-lang.org/book/appendix-04-useful-development-tools.html"
+      }
+    ]
+  },
+  "criterion-benchmarking": {
+    "description": "Criterion runs statistically rigorous benchmarks, reports confidence intervals and compares against a saved baseline instead of trusting one timing. Benchmarks live in benches/ using criterion_group!, and cargo bench builds them in release mode by default.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "criterion — Documentation",
+        "url": "https://docs.rs/criterion/latest/criterion/"
+      },
+      {
+        "kind": "official",
+        "title": "criterion.rs on GitHub",
+        "url": "https://github.com/bheisler/criterion.rs"
+      },
+      {
+        "kind": "docs",
+        "title": "Cargo Book — cargo bench",
+        "url": "https://doc.rust-lang.org/cargo/commands/cargo-bench.html"
+      }
+    ]
+  },
+  "web-systems-ecosystem": {
+    "description": "This section maps the crates you reach for outside pure language work: web frameworks and ORMs, command-line tooling, data parallelism with Rayon, and compiling to WebAssembly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Rust — Learn",
+        "url": "https://www.rust-lang.org/learn"
+      },
+      {
+        "kind": "docs",
+        "title": "Cargo Book — Specifying Dependencies",
+        "url": "https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html"
+      }
+    ]
+  },
+  "web-backend": {
+    "description": "A Rust backend pairs an async HTTP framework with an async database layer, so request parsing, handler logic and query results all stay type-checked. The common stack is axum or actix-web on Tokio, sqlx or Diesel for the database, and serde for JSON.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "axum — Documentation",
+        "url": "https://docs.rs/axum/latest/axum/"
+      },
+      {
+        "kind": "docs",
+        "title": "actix-web — Documentation",
+        "url": "https://docs.rs/actix-web/latest/actix_web/"
+      },
+      {
+        "kind": "official",
+        "title": "Tokio Tutorial",
+        "url": "https://tokio.rs/tokio/tutorial"
+      }
+    ]
+  },
+  "axum-ergonomic-web-framework": {
+    "description": "Axum builds on hyper and Tower, so handlers are async functions that extract typed data from the request and return anything implementing IntoResponse. Routing composes with Tower middleware, and shared state reaches handlers through the State extractor.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "axum — Documentation",
+        "url": "https://docs.rs/axum/latest/axum/"
+      },
+      {
+        "kind": "official",
+        "title": "axum — Examples",
+        "url": "https://github.com/tokio-rs/axum/tree/main/examples"
+      }
+    ]
+  },
+  "actix-web-high-performance-web-framework": {
+    "description": "Actix-Web is an actor-influenced framework with a mature extractor system and its own runtime layered over Tokio. Handlers are async functions taking extractors, and application state is registered with app_data rather than axum-style State.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "actix-web — Documentation",
+        "url": "https://docs.rs/actix-web/latest/actix_web/"
+      },
+      {
+        "kind": "docs",
+        "title": "Actix-Web — Getting Started",
+        "url": "https://actix.rs/docs/getting-started"
+      },
+      {
+        "kind": "official",
+        "title": "Actix-Web on GitHub",
+        "url": "https://github.com/actix/actix-web"
+      }
+    ]
+  },
+  "diesel-compile-time-orm": {
+    "description": "Diesel checks SQL against your schema at compile time through a generated schema module, so a wrong column name is a build error instead of a run-time one. It is synchronous, so async services either wrap calls in a blocking pool or choose sqlx instead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "diesel — Documentation",
+        "url": "https://docs.rs/diesel/latest/diesel/"
+      },
+      {
+        "kind": "docs",
+        "title": "Diesel — Getting Started",
+        "url": "https://diesel.rs/guides/getting-started"
+      },
+      {
+        "kind": "official",
+        "title": "Diesel on GitHub",
+        "url": "https://github.com/diesel-rs/diesel"
+      }
+    ]
+  },
+  "cli-utilities": {
+    "description": "Rust command-line tools typically combine clap for argument parsing via derive macros, anyhow for error context and serde for config files, producing one static binary. The Command Line Applications in Rust book walks through that stack end to end.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Command Line Applications in Rust",
+        "url": "https://rust-cli.github.io/book/"
+      },
+      {
+        "kind": "docs",
+        "title": "clap — Documentation",
+        "url": "https://docs.rs/clap/latest/clap/"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Process Command",
+        "url": "https://doc.rust-lang.org/std/process/struct.Command.html"
+      }
+    ]
+  },
+  "rayon-data-parallelism": {
+    "description": "Rayon turns a sequential iterator chain into a parallel one by swapping iter for par_iter, backed by a work-stealing thread pool. It requires Send bounds on closures and items, and nested parallelism is fine because the pool is shared.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "rayon — Documentation",
+        "url": "https://docs.rs/rayon/latest/rayon/"
+      },
+      {
+        "kind": "official",
+        "title": "Rayon on GitHub",
+        "url": "https://github.com/rayon-rs/rayon"
+      }
+    ]
+  },
+  "wasm-bindgen-webassembly": {
+    "description": "wasm-bindgen generates the glue that lets Rust compiled to WebAssembly call JavaScript and expose functions back to it, handling strings, structs and closures across the boundary. wasm-pack wraps the result into an npm package, and #[wasm_bindgen] marks exported items.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "wasm-bindgen — Guide",
+        "url": "https://rustwasm.github.io/docs/wasm-bindgen/"
+      },
+      {
+        "kind": "docs",
+        "title": "wasm-bindgen — Documentation",
+        "url": "https://docs.rs/wasm-bindgen/latest/wasm_bindgen/"
+      },
+      {
+        "kind": "official",
+        "title": "wasm-bindgen on GitHub",
+        "url": "https://github.com/rustwasm/wasm-bindgen"
+      }
+    ]
+  },
+  "unsafe-rust-ffi": {
+    "description": "This section covers what unsafe actually unlocks, how raw pointers differ from references, calling C through extern \"C\", and Miri, which detects undefined behavior in tests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Unsafe Rust",
+        "url": "https://doc.rust-lang.org/book/ch19-01-unsafe-rust.html"
+      },
+      {
+        "kind": "docs",
+        "title": "The Rustonomicon",
+        "url": "https://doc.rust-lang.org/nomicon/"
+      }
+    ]
+  },
+  "unsafe-rust": {
+    "description": "unsafe does not disable the borrow checker; it unlocks five extra abilities such as dereferencing raw pointers, calling unsafe functions and touching mutable statics. Every unsafe block deserves a safety comment naming the invariant it relies on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Unsafe Rust",
+        "url": "https://doc.rust-lang.org/book/ch19-01-unsafe-rust.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — What Unsafe Does",
+        "url": "https://doc.rust-lang.org/nomicon/what-unsafe-does.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Behavior Considered Undefined",
+        "url": "https://doc.rust-lang.org/reference/behavior-considered-undefined.html"
+      }
+    ]
+  },
+  "raw-pointers-const-t-mut-t": {
+    "description": "*const T and *mut T may be null, dangling or aliased, and creating one is safe while dereferencing is not. They carry no lifetime and are not Send or Sync, which is why they appear mainly in FFI and self-referential structures.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "std — std::ptr",
+        "url": "https://doc.rust-lang.org/std/ptr/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Primitive pointer",
+        "url": "https://doc.rust-lang.org/std/primitive.pointer.html"
+      },
+      {
+        "kind": "official",
+        "title": "Book — Unsafe Rust",
+        "url": "https://doc.rust-lang.org/book/ch19-01-unsafe-rust.html"
+      }
+    ]
+  },
+  "unsafe-blocks-and-functions": {
+    "description": "An unsafe fn makes the caller responsible for its preconditions, while an unsafe block asserts that the code inside upholds them. Marking a function unsafe is a promise about invariants, not a performance hint, and the block should be kept as small as possible.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Unsafe Rust",
+        "url": "https://doc.rust-lang.org/book/ch19-01-unsafe-rust.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Keyword unsafe",
+        "url": "https://doc.rust-lang.org/std/keyword.unsafe.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — What Unsafe Does",
+        "url": "https://doc.rust-lang.org/nomicon/what-unsafe-does.html"
+      }
+    ]
+  },
+  "calling-unsafe-methods-dereferencing": {
+    "description": "Dereferencing a raw pointer and calling an unsafe fn both require an unsafe block, and the compiler stops checking initialization and aliasing on that path. Typical bugs are dereferencing null, reading uninitialized memory, and holding a pointer past the free that invalidated it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Book — Unsafe Rust",
+        "url": "https://doc.rust-lang.org/book/ch19-01-unsafe-rust.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Behavior Considered Undefined",
+        "url": "https://doc.rust-lang.org/reference/behavior-considered-undefined.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — Aliasing",
+        "url": "https://doc.rust-lang.org/nomicon/aliasing.html"
+      }
+    ]
+  },
+  "miri-undefined-behavior-detection": {
+    "description": "Miri interprets Rust's MIR and flags undefined behavior such as out-of-bounds reads, use-after-free, uninitialized memory and data races. Install it with rustup component add miri and run cargo miri test; it is far slower than native execution but catches what sanitizers miss.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Miri on GitHub",
+        "url": "https://github.com/rust-lang/miri"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — Behavior Considered Undefined",
+        "url": "https://doc.rust-lang.org/reference/behavior-considered-undefined.html"
+      }
+    ]
+  },
+  "c-interop-bindings": {
+    "description": "Calling C from Rust needs an extern block declaring the signatures, a build script linking the library, and unsafe calls whose contracts the C headers define. The reverse direction exports #[no_mangle] extern \"C\" functions with a C-compatible ABI and panic strategy.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — FFI",
+        "url": "https://doc.rust-lang.org/nomicon/ffi.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rust by Example — Foreign Function Interface",
+        "url": "https://doc.rust-lang.org/rust-by-example/std_misc/ffi.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Reference — External Blocks",
+        "url": "https://doc.rust-lang.org/reference/items/external-blocks.html"
+      }
+    ]
+  },
+  "ffi-foreign-function-interface": {
+    "description": "The foreign function interface is how Rust calls C libraries and how other languages call Rust, always across an unsafe boundary with C layout rules. Strings, structs and ownership conventions differ between the sides, so wrappers convert at the edge and keep unsafe contained.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — FFI",
+        "url": "https://doc.rust-lang.org/nomicon/ffi.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Foreign function interface",
+        "url": "https://en.wikipedia.org/wiki/Foreign_function_interface"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Keyword extern",
+        "url": "https://doc.rust-lang.org/std/keyword.extern.html"
+      }
+    ]
+  },
+  "extern-c-abi": {
+    "description": "extern \"C\" selects the platform C calling convention for functions and blocks, which is what makes symbols linkable across languages. Other ABIs such as extern \"system\" and extern \"C-unwind\" exist, and a mismatched ABI is undefined behavior rather than a link error.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Reference — External Blocks",
+        "url": "https://doc.rust-lang.org/reference/items/external-blocks.html"
+      },
+      {
+        "kind": "docs",
+        "title": "std — Keyword extern",
+        "url": "https://doc.rust-lang.org/std/keyword.extern.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — FFI",
+        "url": "https://doc.rust-lang.org/nomicon/ffi.html"
+      }
+    ]
+  },
+  "bindgen-automatic-c-bindings": {
+    "description": "bindgen parses C headers with libclang and emits matching Rust extern declarations and repr(C) structs, usually from a build.rs. It saves transcribing large headers by hand, but generated bindings still need review for bitfields, macros and calling conventions it cannot express.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "bindgen on GitHub",
+        "url": "https://github.com/rust-lang/rust-bindgen"
+      },
+      {
+        "kind": "docs",
+        "title": "bindgen — Documentation",
+        "url": "https://docs.rs/bindgen/latest/bindgen/"
+      },
+      {
+        "kind": "docs",
+        "title": "Rustonomicon — FFI",
+        "url": "https://doc.rust-lang.org/nomicon/ffi.html"
+      }
+    ]
+  }
+}

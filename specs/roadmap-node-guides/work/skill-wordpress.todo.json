@@ -1,0 +1,491 @@
+{
+  "roadmapId": "skill-wordpress",
+  "roadmapTitle": "WordPress",
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": "Prerequisites & Local Environment"
+    },
+    {
+      "id": "frontend-fundamentals",
+      "title": "Frontend Fundamentals",
+      "section": "Introduction"
+    },
+    {
+      "id": "html",
+      "title": "HTML",
+      "section": "Introduction"
+    },
+    {
+      "id": "css",
+      "title": "CSS",
+      "section": "Introduction"
+    },
+    {
+      "id": "javascript",
+      "title": "JavaScript",
+      "section": "Introduction"
+    },
+    {
+      "id": "backend-fundamentals",
+      "title": "Backend Fundamentals",
+      "section": "Introduction"
+    },
+    {
+      "id": "php",
+      "title": "PHP",
+      "section": "Introduction"
+    },
+    {
+      "id": "mysql-mariadb",
+      "title": "MySQL / MariaDB",
+      "section": "Introduction"
+    },
+    {
+      "id": "what-is-a-cms",
+      "title": "What is a CMS?",
+      "section": "Introduction"
+    },
+    {
+      "id": "how-the-web-works-http",
+      "title": "How the Web Works & HTTP",
+      "section": "Introduction"
+    },
+    {
+      "id": "wordpress-org-vs-wordpress-com",
+      "title": "wordpress.org vs wordpress.com",
+      "section": "Introduction"
+    },
+    {
+      "id": "installation-setup",
+      "title": "Installation & Setup",
+      "section": "Prerequisites & Local Environment"
+    },
+    {
+      "id": "local-development-stack",
+      "title": "Local Development Stack",
+      "section": "Installation & Setup"
+    },
+    {
+      "id": "localwp",
+      "title": "LocalWP",
+      "section": "Installation & Setup"
+    },
+    {
+      "id": "docker-docker-compose",
+      "title": "Docker (docker-compose)",
+      "section": "Installation & Setup"
+    },
+    {
+      "id": "xampp-mamp",
+      "title": "XAMPP / MAMP",
+      "section": "Installation & Setup"
+    },
+    {
+      "id": "wp-cli-cli-tools",
+      "title": "WP-CLI CLI Tools",
+      "section": "Installation & Setup"
+    },
+    {
+      "id": "file-structure",
+      "title": "File Structure",
+      "section": "WordPress Architecture & The Loop"
+    },
+    {
+      "id": "wp-config-php",
+      "title": "wp-config.php",
+      "section": "File Structure"
+    },
+    {
+      "id": "wp-content-themes-plugins-uploads",
+      "title": "wp-content (themes, plugins, uploads)",
+      "section": "File Structure"
+    },
+    {
+      "id": "htaccess-nginx-rewrite-rules",
+      "title": ".htaccess / Nginx rewrite rules",
+      "section": "File Structure"
+    },
+    {
+      "id": "the-loop-queries",
+      "title": "The Loop & Queries",
+      "section": "WordPress Architecture & The Loop"
+    },
+    {
+      "id": "have-posts-the-post",
+      "title": "have_posts() & the_post()",
+      "section": "The Loop & Queries"
+    },
+    {
+      "id": "wp-query-class",
+      "title": "WP_Query Class",
+      "section": "The Loop & Queries"
+    },
+    {
+      "id": "template-tags-the-title-the-content",
+      "title": "Template Tags (the_title, the_content)",
+      "section": "The Loop & Queries"
+    },
+    {
+      "id": "pagination-custom-queries",
+      "title": "Pagination & Custom Queries",
+      "section": "The Loop & Queries"
+    },
+    {
+      "id": "hooks-actions-filters",
+      "title": "Hooks: Actions & Filters",
+      "section": "WordPress Architecture & The Loop"
+    },
+    {
+      "id": "add-action-do-action",
+      "title": "add_action() & do_action()",
+      "section": "Hooks: Actions & Filters"
+    },
+    {
+      "id": "add-filter-apply-filters",
+      "title": "add_filter() & apply_filters()",
+      "section": "Hooks: Actions & Filters"
+    },
+    {
+      "id": "hook-priority-arguments",
+      "title": "Hook Priority & Arguments",
+      "section": "Hooks: Actions & Filters"
+    },
+    {
+      "id": "common-hooks-init-wp-enqueue-scripts",
+      "title": "Common Hooks (init, wp_enqueue_scripts)",
+      "section": "Hooks: Actions & Filters"
+    },
+    {
+      "id": "style-script-enqueueing",
+      "title": "Style & Script Enqueueing",
+      "section": "WordPress Architecture & The Loop"
+    },
+    {
+      "id": "wp-enqueue-script",
+      "title": "wp_enqueue_script()",
+      "section": "Style & Script Enqueueing"
+    },
+    {
+      "id": "wp-enqueue-style",
+      "title": "wp_enqueue_style()",
+      "section": "Style & Script Enqueueing"
+    },
+    {
+      "id": "wp-localize-script-passing-data",
+      "title": "wp_localize_script() (Passing Data)",
+      "section": "Style & Script Enqueueing"
+    },
+    {
+      "id": "dependency-management-versioning",
+      "title": "Dependency Management & Versioning",
+      "section": "Style & Script Enqueueing"
+    },
+    {
+      "id": "shortcodes",
+      "title": "Shortcodes",
+      "section": "WordPress Architecture & The Loop"
+    },
+    {
+      "id": "themes-architecture",
+      "title": "Themes Architecture",
+      "section": "Themes, Block Editor & FSE"
+    },
+    {
+      "id": "block-themes-full-site-editing",
+      "title": "Block Themes (Full Site Editing)",
+      "section": "Themes Architecture"
+    },
+    {
+      "id": "classic-themes-php-based",
+      "title": "Classic Themes (PHP-based)",
+      "section": "Themes Architecture"
+    },
+    {
+      "id": "child-themes",
+      "title": "Child Themes",
+      "section": "Themes Architecture"
+    },
+    {
+      "id": "template-hierarchy",
+      "title": "Template Hierarchy",
+      "section": "Themes Architecture"
+    },
+    {
+      "id": "classic-vs-block-themes",
+      "title": "Classic vs Block Themes",
+      "section": "Themes, Block Editor & FSE"
+    },
+    {
+      "id": "classic",
+      "title": "Classic",
+      "section": "Classic vs Block Themes"
+    },
+    {
+      "id": "functions-php-style-css",
+      "title": "functions.php & style.css",
+      "section": "Classic vs Block Themes"
+    },
+    {
+      "id": "header-footer-sidebar-parts",
+      "title": "Header, Footer & Sidebar Parts",
+      "section": "Classic vs Block Themes"
+    },
+    {
+      "id": "customizer-api-widgets",
+      "title": "Customizer API & Widgets",
+      "section": "Classic vs Block Themes"
+    },
+    {
+      "id": "block-fse",
+      "title": "Block / FSE",
+      "section": "Classic vs Block Themes"
+    },
+    {
+      "id": "theme-json-configuration",
+      "title": "theme.json Configuration",
+      "section": "Classic vs Block Themes"
+    },
+    {
+      "id": "block-patterns-template-parts",
+      "title": "Block Patterns & Template Parts",
+      "section": "Classic vs Block Themes"
+    },
+    {
+      "id": "custom-gutenberg-blocks",
+      "title": "Custom Gutenberg Blocks",
+      "section": "Classic vs Block Themes"
+    },
+    {
+      "id": "page-editors",
+      "title": "Page Editors",
+      "section": "Themes, Block Editor & FSE"
+    },
+    {
+      "id": "block-editor-gutenberg",
+      "title": "Block Editor (Gutenberg)",
+      "section": "Page Editors"
+    },
+    {
+      "id": "third-party-builders-elementor-bricks",
+      "title": "Third-Party Builders (Elementor, Bricks)",
+      "section": "Page Editors"
+    },
+    {
+      "id": "custom-post-types-taxonomies",
+      "title": "Custom Post Types & Taxonomies",
+      "section": "Themes, Block Editor & FSE"
+    },
+    {
+      "id": "register-post-type",
+      "title": "register_post_type()",
+      "section": "Custom Post Types & Taxonomies"
+    },
+    {
+      "id": "register-taxonomy",
+      "title": "register_taxonomy()",
+      "section": "Custom Post Types & Taxonomies"
+    },
+    {
+      "id": "advanced-custom-fields-acf",
+      "title": "Advanced Custom Fields (ACF)",
+      "section": "Custom Post Types & Taxonomies"
+    },
+    {
+      "id": "meta-boxes-options-api",
+      "title": "Meta Boxes & Options API",
+      "section": "Custom Post Types & Taxonomies"
+    },
+    {
+      "id": "plugin-development",
+      "title": "Plugin Development",
+      "section": "Plugin Development & Advanced PHP"
+    },
+    {
+      "id": "plugin-header-architecture",
+      "title": "Plugin Header & Architecture",
+      "section": "Plugin Development"
+    },
+    {
+      "id": "admin-menu-settings-api",
+      "title": "Admin Menu & Settings API",
+      "section": "Plugin Development"
+    },
+    {
+      "id": "activation-deactivation-hooks",
+      "title": "Activation & Deactivation Hooks",
+      "section": "Plugin Development"
+    },
+    {
+      "id": "custom-database-tables-wpdb",
+      "title": "Custom Database Tables ($wpdb)",
+      "section": "Plugin Development"
+    },
+    {
+      "id": "ajax-wp-cron-jobs",
+      "title": "AJAX & WP Cron Jobs",
+      "section": "Plugin Development"
+    },
+    {
+      "id": "transients-api",
+      "title": "Transients API",
+      "section": "Plugin Development"
+    },
+    {
+      "id": "advanced-php-modern-workflows",
+      "title": "Advanced PHP & Modern Workflows",
+      "section": "Plugin Development & Advanced PHP"
+    },
+    {
+      "id": "oop-in-wordpress-psr-standards",
+      "title": "OOP in WordPress (PSR Standards)",
+      "section": "Advanced PHP & Modern Workflows"
+    },
+    {
+      "id": "composer-autoloading",
+      "title": "Composer & Autoloading",
+      "section": "Advanced PHP & Modern Workflows"
+    },
+    {
+      "id": "roots-stack-bedrock-sage",
+      "title": "Roots Stack (Bedrock, Sage)",
+      "section": "Advanced PHP & Modern Workflows"
+    },
+    {
+      "id": "wordpress-coding-standards-wpcs",
+      "title": "WordPress Coding Standards (WPCS)",
+      "section": "Advanced PHP & Modern Workflows"
+    },
+    {
+      "id": "wordpress-rest-api-headless",
+      "title": "WordPress REST API & Headless",
+      "section": "Plugin Development & Advanced PHP"
+    },
+    {
+      "id": "register-rest-route-custom-endpoints",
+      "title": "register_rest_route() Custom Endpoints",
+      "section": "WordPress REST API & Headless"
+    },
+    {
+      "id": "authentication-jwt-app-passwords",
+      "title": "Authentication (JWT, App Passwords)",
+      "section": "WordPress REST API & Headless"
+    },
+    {
+      "id": "wpgraphql-graphql-alternative",
+      "title": "WPGraphQL (GraphQL Alternative)",
+      "section": "WordPress REST API & Headless"
+    },
+    {
+      "id": "headless-frontends-next-js-astro",
+      "title": "Headless Frontends (Next.js, Astro)",
+      "section": "WordPress REST API & Headless"
+    },
+    {
+      "id": "security-hardening",
+      "title": "Security & Hardening",
+      "section": "Security, Performance & Operations"
+    },
+    {
+      "id": "sanitization-escaping-sanitize-text-field-esc-html",
+      "title": "Sanitization & Escaping (sanitize_text_field, esc_html)",
+      "section": "Security & Hardening"
+    },
+    {
+      "id": "nonces-csrf-protection",
+      "title": "Nonces & CSRF Protection",
+      "section": "Security & Hardening"
+    },
+    {
+      "id": "user-roles-capabilities-current-user-can",
+      "title": "User Roles & Capabilities (current_user_can)",
+      "section": "Security & Hardening"
+    },
+    {
+      "id": "firewalls-two-factor-authentication",
+      "title": "Firewalls & Two-Factor Authentication",
+      "section": "Security & Hardening"
+    },
+    {
+      "id": "vulnerability-scanning",
+      "title": "Vulnerability Scanning",
+      "section": "Security & Hardening"
+    },
+    {
+      "id": "performance-optimization",
+      "title": "Performance Optimization",
+      "section": "Security, Performance & Operations"
+    },
+    {
+      "id": "object-caching-redis-memcached",
+      "title": "Object Caching (Redis / Memcached)",
+      "section": "Performance Optimization"
+    },
+    {
+      "id": "page-caching-cdn-integration",
+      "title": "Page Caching & CDN Integration",
+      "section": "Performance Optimization"
+    },
+    {
+      "id": "database-indexing-query-monitor",
+      "title": "Database Indexing & Query Monitor",
+      "section": "Performance Optimization"
+    },
+    {
+      "id": "core-web-vitals-asset-minification",
+      "title": "Core Web Vitals & Asset Minification",
+      "section": "Performance Optimization"
+    },
+    {
+      "id": "devops-maintenance",
+      "title": "DevOps & Maintenance",
+      "section": "Security, Performance & Operations"
+    },
+    {
+      "id": "automated-backups-recovery",
+      "title": "Automated Backups & Recovery",
+      "section": "DevOps & Maintenance"
+    },
+    {
+      "id": "automated-deployments-ci-cd-via-github-actions",
+      "title": "Automated Deployments (CI/CD via GitHub Actions)",
+      "section": "DevOps & Maintenance"
+    },
+    {
+      "id": "site-migrations-staging-workflows",
+      "title": "Site Migrations & Staging Workflows",
+      "section": "DevOps & Maintenance"
+    },
+    {
+      "id": "update-strategies-for-core-plugins",
+      "title": "Update Strategies for Core & Plugins",
+      "section": "DevOps & Maintenance"
+    },
+    {
+      "id": "seo-multisite-accessibility",
+      "title": "SEO, Multisite & Accessibility",
+      "section": "Security, Performance & Operations"
+    },
+    {
+      "id": "basics-of-seo-schema-sitemap-opengraph",
+      "title": "Basics of SEO (Schema, Sitemap, OpenGraph)",
+      "section": "SEO, Multisite & Accessibility"
+    },
+    {
+      "id": "multisite-network-setup",
+      "title": "Multisite Network Setup",
+      "section": "SEO, Multisite & Accessibility"
+    },
+    {
+      "id": "localization-i18n-e",
+      "title": "Localization & i18n (__(), _e())",
+      "section": "SEO, Multisite & Accessibility"
+    },
+    {
+      "id": "accessibility-wcag-2-1-compliance",
+      "title": "Accessibility (WCAG 2.1 Compliance)",
+      "section": "SEO, Multisite & Accessibility"
+    }
+  ]
+}

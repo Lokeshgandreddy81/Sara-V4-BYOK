@@ -1,0 +1,1517 @@
+{
+  "introduction": {
+    "description": "Inference engineering focuses on serving trained AI models reliably in production while optimizing latency, throughput, hardware utilization, and unit cost. It bridges model architectures, GPU systems, serving runtimes, quantization, and cloud orchestration.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Inference Engineering Reading List - Baseten",
+        "url": "https://www.baseten.co/inference-engineering/book/appendix-b-recommended-reading/"
+      },
+      {
+        "kind": "docs",
+        "title": "vLLM Documentation",
+        "url": "https://docs.vllm.ai/"
+      }
+    ]
+  },
+  "basic-terminology": {
+    "description": "Core inference terminology distinguishes prompts (input tokens), completions (generated tokens), batch size, context window, KV cache, and serving SLOs such as TTFT, ITL, and tokens per second. Shared vocabulary aligns ML researchers, systems engineers, and product teams around measurable targets.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Inference Engineering Reading List - Baseten",
+        "url": "https://www.baseten.co/inference-engineering/book/appendix-b-recommended-reading/"
+      }
+    ]
+  },
+  "time-to-first-token": {
+    "description": "Time to First Token (TTFT) measures the elapsed time from when a client submits a request until the server emits the first output token, capturing queueing delay plus prompt prefill time. Interactive chat and voice agents typically enforce tight TTFT SLOs to feel responsive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AIPerf Benchmarking Tool",
+        "url": "https://github.com/ai-dynamo/aiperf"
+      }
+    ]
+  },
+  "tokens-per-second": {
+    "description": "Tokens per second (TPS) measures generation speed either per user stream (reflecting reading pace) or aggregated across an entire GPU or cluster (system throughput). Optimizing per-user speed and total cluster throughput involves an inherent batch-size trade-off.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AIPerf Benchmarking Tool",
+        "url": "https://github.com/ai-dynamo/aiperf"
+      }
+    ]
+  },
+  "open-vs-closed-models": {
+    "description": "Closed frontier APIs eliminate GPU operations and deliver strong general capability out of the box, whereas open-weights models offer predictable unit economics at scale, full data privacy, custom fine-tuning, and low-level runtime control over quantization and routing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hugging Face Transformers Documentation",
+        "url": "https://huggingface.co/docs/transformers/en/index"
+      }
+    ]
+  },
+  "inference-vs-training": {
+    "description": "Training runs both forward and backward passes over large static batches to optimize weights, maximizing FLOPs utilization across thousands of GPUs. Inference runs forward-only passes under unpredictable live traffic, making memory bandwidth, tail latency, and KV cache capacity the dominant constraints.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "From Attention to Disaggregation - arXiv",
+        "url": "https://arxiv.org/html/2511.07422v1"
+      }
+    ]
+  },
+  "shared-vs-dedicated-inf": {
+    "description": "Shared serverless endpoints bill per token and absorb bursty or low-volume traffic with zero idle GPU spend, whereas dedicated GPU deployments reserve fixed hardware for strict latency SLOs, custom model weights, private networking, and lower per-token cost at high sustained utilization.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA NIM for Developers",
+        "url": "https://developer.nvidia.com/nim"
+      }
+    ]
+  },
+  "the-inference-stack": {
+    "description": "The production inference stack spans GPU silicon and interconnects at the bottom, CUDA and custom kernels above them, serving engines like vLLM, SGLang, or TensorRT-LLM in the middle, and cache-aware routers, autoscalers, and observability gateways at the top.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA Dynamo Distributed Inference Stack",
+        "url": "https://github.com/ai-dynamo/dynamo"
+      }
+    ]
+  },
+  "neural-networks": {
+    "description": "Deep neural networks execute sequences of matrix multiplications, normalizations, and nonlinear activations across layered parameters. Understanding parameter counts, activation shapes, and precision formats lets inference engineers estimate VRAM footprints and compute latency accurately.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PyTorch Documentation",
+        "url": "https://docs.pytorch.org/docs/stable/index.html"
+      }
+    ]
+  },
+  "inter-token-latency": {
+    "description": "Inter-Token Latency (ITL), or Time Per Output Token (TPOT), measures the average interval between consecutive streamed tokens during the decode phase. Keeping ITL below human reading speed (roughly 20–50 ms per token) ensures smooth streaming UX.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AIPerf Benchmarking Tool",
+        "url": "https://github.com/ai-dynamo/aiperf"
+      }
+    ]
+  },
+  "latency-vs-throughput": {
+    "description": "Increasing concurrent batch size amortizes GPU weight reads across more requests to boost total throughput (tokens/s/GPU) and cut cost per million tokens, but raises per-request latency and KV cache pressure. Engineers plot Pareto curves to pick operating points that satisfy SLOs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "vLLM Documentation",
+        "url": "https://docs.vllm.ai/"
+      }
+    ]
+  },
+  "latency-percentiles": {
+    "description": "Averages mask slow outliers caused by long prompts, batch queueing, or cold starts, so production inference teams track p50, p95, and p99 latency distributions. Tail percentiles expose head-of-line blocking and guide chunked-prefill and autoscaling thresholds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AIPerf Benchmarking Tool",
+        "url": "https://github.com/ai-dynamo/aiperf"
+      }
+    ]
+  },
+  "end-to-end-metrics": {
+    "description": "End-to-end request latency combines network transit, tokenization, queueing, prefill, full decode generation, and tool-call round trips. Goodput measures the rate of requests completing within all client SLO targets, capturing real user-facing service capacity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AIPerf Benchmarking Tool",
+        "url": "https://github.com/ai-dynamo/aiperf"
+      }
+    ]
+  },
+  "encoder-decoder-arch": {
+    "description": "Encoder-decoder Transformers (such as T5, BART, and Whisper) process the full input with bidirectional self-attention in an encoder and generate output autoregressively via cross-attention in a decoder. They excel at translation, summarization, and speech transcription.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Attention Is All You Need - arXiv",
+        "url": "https://arxiv.org/abs/1706.03762"
+      }
+    ]
+  },
+  "large-language-models": {
+    "description": "Modern Large Language Models are predominantly decoder-only Transformers with billions of parameters that predict the next token autoregressively. Serving them efficiently requires managing huge weight footprints, growing KV caches, and variable-length prompts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Language Models are Few-Shot Learners (GPT-3) - arXiv",
+        "url": "https://arxiv.org/abs/2005.14165"
+      }
+    ]
+  },
+  "real-time-factor": {
+    "description": "Real-Time Factor (RTF) is the ratio of processing time to media duration—primarily used for speech recognition, TTS, and video streaming. An RTF strictly below 1.0 means the inference system processes audio or video faster than real time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA Speech NIM Microservices",
+        "url": "https://docs.nvidia.com/nim/speech/latest/index.html"
+      }
+    ]
+  },
+  "latency-metrics": {
+    "description": "Evaluating inference responsiveness requires tracking complementary latency signals—TTFT for initial responsiveness, ITL for streaming smoothness, queue wait time for saturation detection, and total E2E latency for batch or non-streaming callers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Locust Documentation",
+        "url": "https://docs.locust.io/"
+      }
+    ]
+  },
+  "prefill-decode-phases": {
+    "description": "LLM inference splits into two distinct phases: prefill processes all prompt tokens in parallel and is typically compute-bound, whereas decode generates one token per step sequentially while reading all weights and KV cache, making it memory-bandwidth-bound.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "From Attention to Disaggregation - arXiv",
+        "url": "https://arxiv.org/html/2511.07422v1"
+      }
+    ]
+  },
+  "online-vs-offline-inf": {
+    "description": "Online inference serves live interactive users under strict TTFT and tail-latency budgets, whereas offline batch inference processes millions of documents asynchronously to maximize total GPU throughput and minimize cost per token using aggressive batching.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "vLLM Documentation",
+        "url": "https://docs.vllm.ai/"
+      }
+    ]
+  },
+  "transformer-blocks": {
+    "description": "Each Transformer block pairs a multi-head self-attention sublayer with a position-wise feed-forward network (MLP or MoE), wrapped in residual connections and layer or RMS normalization. Linear projections inside QKV and MLP layers account for the vast majority of FLOPs and weights.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Attention Is All You Need - arXiv",
+        "url": "https://arxiv.org/abs/1706.03762"
+      }
+    ]
+  },
+  "attention-mechanism": {
+    "description": "Scaled dot-product self-attention computes pairwise relevance weights between query and key vectors to aggregate value vectors across context positions. Its quadratic $O(N^2)$ compute and memory scaling with sequence length drives specialized kernel and caching optimizations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Attention Is All You Need - arXiv",
+        "url": "https://arxiv.org/abs/1706.03762"
+      }
+    ]
+  },
+  "kv-cache": {
+    "description": "The Key-Value (KV) cache stores previously computed attention key and value tensors across decoding steps so the model avoids recomputing history for every new token. As batch size and context length grow, KV cache memory quickly rivals or exceeds model weights in VRAM.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Text Generation & KV Cache - Hugging Face Transformers",
+        "url": "https://huggingface.co/docs/transformers/main_classes/text_generation"
+      }
+    ]
+  },
+  "mixture-of-experts-moe": {
+    "description": "Mixture of Experts (MoE) architectures replace dense feed-forward layers with multiple parallel expert networks and a learned router that activates only a small subset (such as 2 of 8 or 8 of 256) per token. MoE lowers FLOPs per token while demanding high total VRAM and fast all-to-all interconnects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Outrageously Large Neural Networks: Sparsely-Gated MoE - arXiv",
+        "url": "https://arxiv.org/abs/1701.06538"
+      }
+    ]
+  },
+  "image-video-models": {
+    "description": "Generative image and video models synthesize high-dimensional visual tensors through iterative denoising or autoregressive token prediction, creating compute-heavy workloads with large activation footprints and multi-second generation latencies.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SDXL: Improving Latent Diffusion Models - arXiv",
+        "url": "https://arxiv.org/abs/2307.01952"
+      }
+    ]
+  },
+  "asynchronous-inference": {
+    "description": "Asynchronous inference decouples request submission from execution via job queues and webhooks or polling endpoints, making it ideal for slow video generation, long-horizon reasoning tasks, and bulk document pipelines that exceed synchronous HTTP timeouts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA NIM Microservices",
+        "url": "https://developer.nvidia.com/nim"
+      }
+    ]
+  },
+  "inference-phases": {
+    "description": "Different model families progress through distinct execution phases—such as prompt encoding/prefill versus autoregressive decode for LLMs, or text encoding, iterative latent denoising, and VAE decoding for diffusion models—each with its own compute and memory profile.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "From Attention to Disaggregation - arXiv",
+        "url": "https://arxiv.org/html/2511.07422v1"
+      }
+    ]
+  },
+  "ai-native-applications": {
+    "description": "AI-native applications—such as coding agents, real-time voice assistants, and multi-step RAG workflows—issue bursts of chained model calls with shared prefixes and tool outputs, shifting inference priorities toward prefix caching, structured outputs, and predictable tail latency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SGLang Serving Framework",
+        "url": "https://github.com/sgl-project/sglang"
+      }
+    ]
+  },
+  "consumer-vs-b2b": {
+    "description": "Consumer AI products face diurnal traffic spikes, strict cost sensitivity per active user, and ultra-low interactive latency expectations, whereas B2B enterprise deployments emphasize tenant isolation, compliance guarantees, predictable SLAs, and custom model hosting.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA NIM Documentation",
+        "url": "https://docs.nvidia.com/nim/index.html"
+      }
+    ]
+  },
+  "reasoning-models": {
+    "description": "Reasoning models allocate extra test-time compute by generating lengthy chain-of-thought token trajectories before producing a final answer. Long decode sequences amplify KV cache footprint, memory-bandwidth pressure, and the payoff of speculative decoding and FP8/FP4 quantization.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TensorRT-LLM Overview",
+        "url": "https://nvidia.github.io/TensorRT-LLM/overview.html"
+      }
+    ]
+  },
+  "diffusion-models": {
+    "description": "Diffusion models generate images, audio, and video by iteratively removing Gaussian noise from a latent or pixel tensor guided by conditioning embeddings. Inference latency scales linearly with the number of denoising steps and quadratically with spatial-temporal resolution.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SDXL: Improving Latent Diffusion Models - arXiv",
+        "url": "https://arxiv.org/abs/2307.01952"
+      }
+    ]
+  },
+  "image-generation-arch": {
+    "description": "Modern text-to-image pipelines combine a text encoder (CLIP/T5), a latent denoiser (U-Net or Diffusion Transformer / DiT), and a Variational Autoencoder (VAE) decoder that maps compressed latents back to RGB pixels.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SDXL: Improving Latent Diffusion Models - arXiv",
+        "url": "https://arxiv.org/abs/2307.01952"
+      }
+    ]
+  },
+  "few-step-image-generation": {
+    "description": "Few-step techniques such as consistency distillation, adversarial diffusion distillation (ADD), and rectified flow matching compress 30–50 denoising iterations down to 1–4 forward passes, enabling sub-second interactive image generation with minimal perceptual degradation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Diffusers ONNX Optimization Guide - Hugging Face",
+        "url": "https://huggingface.co/docs/diffusers/main/optimization/onnx"
+      }
+    ]
+  },
+  "video-generation-models": {
+    "description": "Video generation models extend Diffusion Transformers with 3D spatiotemporal attention and temporal VAEs, dramatically increasing token counts per clip. Serving them efficiently requires sequence parallelism, step caching, and FP8 quantization across multi-GPU nodes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TensorRT-LLM Overview",
+        "url": "https://nvidia.github.io/TensorRT-LLM/overview.html"
+      }
+    ]
+  },
+  "bottleneck-analysis": {
+    "description": "Bottleneck analysis identifies whether a workload is limited by GPU compute (FLOPs), HBM memory bandwidth, interconnect communication, CPU preprocessing, or VRAM capacity so engineers apply the right optimization instead of guessing.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Roofline model - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Roofline_model"
+      }
+    ]
+  },
+  "application-context": {
+    "description": "Every inference optimization starts from workload shape: input-to-output token ratios, concurrency, streaming requirements, acceptable accuracy tolerances, and budget ceilings determine whether to optimize for TTFT, ITL, or maximum tokens per dollar.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Inference Engineering Reading List - Baseten",
+        "url": "https://www.baseten.co/inference-engineering/book/appendix-b-recommended-reading/"
+      }
+    ]
+  },
+  "model-selection": {
+    "description": "Selecting the smallest model family, parameter count, and architecture (dense vs. MoE) that meets task accuracy goals yields larger speedups and cost reductions than any kernel micro-optimization on an oversized model.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hugging Face Transformers Documentation",
+        "url": "https://huggingface.co/docs/transformers/en/index"
+      }
+    ]
+  },
+  "model-evaluation": {
+    "description": "Systematic evaluation pairs public benchmarks with domain-specific golden datasets and automated judges to verify that model swaps, quantization, or runtime changes preserve task accuracy, formatting compliance, and safety guardrails.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA Model Optimizer",
+        "url": "https://github.com/NVIDIA/Model-Optimizer"
+      }
+    ]
+  },
+  "fine-tuning": {
+    "description": "Fine-tuning adapts a base model—often via parameter-efficient LoRA or QLoRA adapters—so a much smaller, faster model matches a larger general model on specialized domain tasks, cutting inference latency and serving cost.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "QLoRA: Efficient Finetuning of Quantized LLMs - arXiv",
+        "url": "https://arxiv.org/abs/2305.14314"
+      }
+    ]
+  },
+  "ops-byte-ratio": {
+    "description": "A hardware accelerator's ops:byte ratio (ridge point) equals peak compute FLOPs/s divided by peak memory bandwidth bytes/s—typically several hundred FLOPs per byte on modern Tensor Core GPUs. Kernels below this ratio stall waiting on memory transfers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Roofline model - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Roofline_model"
+      }
+    ]
+  },
+  "arithmetic-intensity": {
+    "description": "Arithmetic intensity measures the number of floating-point operations a kernel performs per byte loaded from memory. Single-request LLM decode has low arithmetic intensity (~1–2 FLOPs/byte in FP16), whereas batched matrix multiplies and long prefills achieve high intensity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Roofline model - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Roofline_model"
+      }
+    ]
+  },
+  "roofline-model": {
+    "description": "The roofline model plots attainable kernel throughput against arithmetic intensity bounded by two hardware ceilings: memory bandwidth (sloped roof) and peak compute FLOPs (flat roof). Plotting kernels on the roofline reveals immediately whether to reduce memory traffic or improve Tensor Core utilization.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Roofline model - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Roofline_model"
+      }
+    ]
+  },
+  "llm-bottlenecks": {
+    "description": "LLM serving shifts dynamically across bottlenecks: long prefills saturate Tensor Core compute, low-batch decode stalls on HBM weight bandwidth, huge contexts exhaust KV cache VRAM, and multi-GPU tensor parallelism hits NVLink or InfiniBand all-reduce latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "From Attention to Disaggregation - arXiv",
+        "url": "https://arxiv.org/html/2511.07422v1"
+      }
+    ]
+  },
+  "attention-optimization": {
+    "description": "Attention optimization reduces both quadratic HBM read/write traffic and KV cache fragmentation through IO-aware tiled kernels (FlashAttention), virtual-memory block paging (PagedAttention), and architectural head-sharing variants like GQA and MLA.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "FlashAttention on GitHub",
+        "url": "https://github.com/dao-ailab/flash-attention"
+      }
+    ]
+  },
+  "distillation": {
+    "description": "Knowledge distillation trains a compact student model to mimic the output logits, hidden states, or reasoning traces of a larger teacher model, compressing inference latency and GPU memory requirements while retaining high task quality.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA Model Optimizer",
+        "url": "https://github.com/NVIDIA/Model-Optimizer"
+      }
+    ]
+  },
+  "image-video-bottlenecks": {
+    "description": "Image and video generation workloads are primarily compute-bound inside large DiT/U-Net attention and convolution blocks, with secondary VRAM bottlenecks from high-resolution intermediate feature maps and VAE decoding tiles.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SDXL: Improving Latent Diffusion Models - arXiv",
+        "url": "https://arxiv.org/abs/2307.01952"
+      }
+    ]
+  },
+  "flashattention": {
+    "description": "FlashAttention computes exact scaled dot-product attention by tiling Q, K, and V blocks inside fast on-chip GPU SRAM and applying online softmax rescaling, avoiding ever materializing the $O(N^2)$ attention matrix in HBM.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "FlashAttention: Fast and Memory-Efficient Exact Attention - arXiv",
+        "url": "https://arxiv.org/abs/2205.14135"
+      },
+      {
+        "kind": "official",
+        "title": "FlashAttention on GitHub",
+        "url": "https://github.com/dao-ailab/flash-attention"
+      }
+    ]
+  },
+  "pagedattention": {
+    "description": "Introduced by vLLM, PagedAttention adapts OS virtual memory paging to KV cache management by storing attention keys and values in fixed-size non-contiguous GPU blocks, eliminating internal fragmentation and enabling zero-copy prefix sharing across requests.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Efficient Memory Management for LLM Serving with PagedAttention - arXiv",
+        "url": "https://arxiv.org/abs/2309.06180"
+      }
+    ]
+  },
+  "attention-variants": {
+    "description": "Modern LLMs shrink KV cache size via Multi-Query Attention (MQA), Grouped-Query Attention (GQA), Sliding Window Attention, and Multi-head Latent Attention (MLA), dramatically increasing the concurrent batch size that fits in GPU memory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "FlashAttention on GitHub",
+        "url": "https://github.com/dao-ailab/flash-attention"
+      }
+    ]
+  },
+  "gpu-architecture": {
+    "description": "Datacenter GPUs combine dozens to hundreds of Streaming Multiprocessors (SMs), specialized Tensor Cores for low-precision matrix math, tiered on-chip SRAM/L2 caches, and multi-terabyte-per-second HBM stacks engineered for massively parallel throughput.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CUDA Programming Guide",
+        "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/index.html"
+      }
+    ]
+  },
+  "model-strategy": {
+    "description": "A production model strategy decides when to deploy a single general model versus routing across tiered small/large models, combining LoRA adapters, and matching model precision and context limits to target GPU classes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Inference Engineering Reading List - Baseten",
+        "url": "https://www.baseten.co/inference-engineering/book/appendix-b-recommended-reading/"
+      }
+    ]
+  },
+  "compute": {
+    "description": "GPU compute performance depends on Tensor Core throughput across precisions (FP16, BF16, FP8, FP4, INT8), SM occupancy, warp scheduling, and kernel launch overhead. Matching numerical precision to native Tensor Core support unlocks 2x–4x speedups.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CUDA Programming Guide",
+        "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/index.html"
+      }
+    ]
+  },
+  "memory": {
+    "description": "GPU memory hierarchy spans tiny ultra-fast registers and per-SM shared memory (SRAM), shared L2 cache, and large High Bandwidth Memory (HBM3/HBM3e). Both HBM capacity (weights + KV cache) and HBM bandwidth (TB/s) directly cap LLM serving speed.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "NVIDIA Grace Hopper Superchip Architecture In-Depth",
+        "url": "https://developer.nvidia.com/blog/nvidia-grace-hopper-superchip-architecture-in-depth/"
+      }
+    ]
+  },
+  "instances-interconnects": {
+    "description": "Multi-GPU inference relies on high-bandwidth intra-node NVLink/NVSwitch fabrics for tensor parallelism and inter-node InfiniBand or RoCE RDMA networking for pipeline parallelism, expert parallelism, and disaggregated KV cache transfer.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "NVIDIA Grace Hopper Superchip Architecture In-Depth",
+        "url": "https://developer.nvidia.com/blog/nvidia-grace-hopper-superchip-architecture-in-depth/"
+      }
+    ]
+  },
+  "sizing-procurement": {
+    "description": "Hardware sizing computes required VRAM for weights, KV cache at peak concurrency, and activations, then evaluates GPU SKUs (L40S, H100, H200, B200) against latency SLOs, availability, and reserved versus on-demand cloud pricing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TensorRT-LLM Documentation",
+        "url": "https://nvidia.github.io/TensorRT-LLM/"
+      }
+    ]
+  },
+  "hopper": {
+    "description": "NVIDIA's Hopper architecture (H100/H200) introduced fourth-generation Tensor Cores with native FP8 Transformer Engine support, Thread Block Clusters, Tensor Memory Accelerator (TMA), and up to 141 GB of HBM3e on H200 for high-throughput LLM serving.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "NVIDIA Grace Hopper Superchip Architecture In-Depth",
+        "url": "https://developer.nvidia.com/blog/nvidia-grace-hopper-superchip-architecture-in-depth/"
+      }
+    ]
+  },
+  "blackwell": {
+    "description": "NVIDIA's Blackwell architecture (B200/GB200) pairs dual-die GPUs with fifth-generation Tensor Cores supporting native FP4 precision, 8 TB/s HBM3e bandwidth, and fifth-generation NVLink domains up to 72 GPUs for trillion-parameter MoE inference.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA Blackwell Tuning Guide",
+        "url": "https://docs.nvidia.com/cuda/blackwell-tuning-guide/index.html"
+      }
+    ]
+  },
+  "grace-vera": {
+    "description": "NVIDIA's Arm-based Grace CPU (and its successor Vera) connects coherently to Hopper and Blackwell GPUs via 900 GB/s NVLink-C2C, enabling fast CPU-GPU KV cache offloading, large unified host memory pools, and reduced PCIe transfer bottlenecks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA Grace Performance Tuning Guide",
+        "url": "https://docs.nvidia.com/dccpu/grace-perf-tuning-guide/index.html"
+      }
+    ]
+  },
+  "gpu-models": {
+    "description": "Choosing among datacenter GPUs (A100, L4, L40S, H100, H200, B200) depends on memory capacity, HBM bandwidth, native FP8/FP4 support, and NVLink topology—memory-bound LLMs favor HBM bandwidth, while diffusion models favor raw Tensor Core FLOPs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA Blackwell Tuning Guide",
+        "url": "https://docs.nvidia.com/cuda/blackwell-tuning-guide/index.html"
+      }
+    ]
+  },
+  "desktop-inference": {
+    "description": "Desktop inference runs quantized open models locally on consumer GPUs or unified-memory workstations (such as Apple Silicon Macs) using GGUF, MLX, or ONNX runtimes for private, zero-API-cost developer workflows and offline experimentation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "vLLM Metal Documentation",
+        "url": "https://docs.vllm.ai/projects/vllm-metal/en/latest/speculative_decoding/"
+      }
+    ]
+  },
+  "nvidia": {
+    "description": "NVIDIA leads datacenter inference through vertically integrated hardware (Hopper, Blackwell, NVLink), CUDA and cuBLAS/cuDNN libraries, TensorRT-LLM, Model Optimizer, Dynamo, and broad day-zero ecosystem support across vLLM and SGLang.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA TensorRT-LLM Documentation",
+        "url": "https://docs.nvidia.com/tensorrt-llm/index.html"
+      }
+    ]
+  },
+  "local-edge-inference": {
+    "description": "Local and edge inference deploys compact or aggressively quantized models directly on workstations, embedded boards, browsers, and IoT devices to eliminate network round-trip latency, preserve on-device privacy, and operate offline.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ONNX Runtime for Hugging Face",
+        "url": "https://onnxruntime.ai/huggingface"
+      }
+    ]
+  },
+  "mobile-inference": {
+    "description": "Mobile inference targets smartphones and tablets under tight RAM, thermal, and battery budgets using 4-bit quantization and hardware-accelerated delegates (Apple Core ML / Metal, Android NNAPI / Vulkan / Qualcomm NPU) via ONNX Runtime or ExecuTorch.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ONNX Runtime for Hugging Face",
+        "url": "https://onnxruntime.ai/huggingface"
+      }
+    ]
+  },
+  "other-accelerators": {
+    "description": "Beyond NVIDIA GPUs, production inference runs on AMD Instinct GPUs (ROCm), Google Cloud TPUs, AWS Inferentia/Trainium, Intel Gaudi, and specialized SRAM/ASIC chips—requiring careful evaluation of kernel maturity, quantization support, and cost per token.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SGLang Supported Hardware & Framework",
+        "url": "https://github.com/sgl-project/sglang"
+      }
+    ]
+  },
+  "cuda": {
+    "description": "CUDA is NVIDIA's parallel computing platform and C++ programming model exposing thread hierarchies (warps, thread blocks, grids), shared memory, asynchronous streams, and CUDA Graphs that eliminate CPU launch overhead during fast decode loops.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CUDA Programming Guide",
+        "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/index.html"
+      }
+    ]
+  },
+  "kernel-selection-fusion": {
+    "description": "Kernel fusion combines sequential memory-bound operations—such as RMSNorm, residual addition, RoPE, and activation scaling—into a single GPU kernel so intermediate tensors stay in registers or SRAM instead of making extra round trips to HBM.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PyTorch Documentation (torch.compile)",
+        "url": "https://docs.pytorch.org/docs/stable/index.html"
+      }
+    ]
+  },
+  "writing-custom-kernels": {
+    "description": "When framework kernels leave hardware performance on the table, engineers author custom GPU kernels in CUDA C++, CUTLASS, or OpenAI Triton to implement specialized quantized GEMMs, fused MoE routing, or custom attention masks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CUDA Programming Guide",
+        "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/index.html"
+      }
+    ]
+  },
+  "frameworks-libraries": {
+    "description": "Inference software builds on core deep learning frameworks (PyTorch, JAX) and specialized optimization libraries (TensorRT, FlashInfer, CUTLASS, Hugging Face Transformers/Diffusers) that supply graph compilation, weight loaders, and tuned GPU primitives.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PyTorch Documentation",
+        "url": "https://docs.pytorch.org/docs/stable/index.html"
+      }
+    ]
+  },
+  "safetensors": {
+    "description": "safetensors is Hugging Face's zero-copy, memory-mappable tensor serialization format that eliminates the arbitrary code execution risks of Python pickle files while accelerating model startup through direct mmap loading into GPU memory.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "safetensors Documentation - Hugging Face",
+        "url": "https://huggingface.co/docs/safetensors/index"
+      }
+    ]
+  },
+  "tensorrt": {
+    "description": "NVIDIA TensorRT is an SDK and optimizing compiler that converts neural networks into hardware-specific execution plans using layer fusion, precision calibration (FP16/FP8/INT8), and kernel auto-tuning for low-latency vision, speech, and diffusion inference.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA TensorRT Getting Started",
+        "url": "https://developer.nvidia.com/tensorrt-getting-started"
+      }
+    ]
+  },
+  "pytorch": {
+    "description": "PyTorch is the dominant deep learning framework for model authoring and serves as the runtime backbone for modern inference engines, offering torch.compile graph capture, FlashAttention SDPA kernels, distributed collectives, and native FP8 tensor support.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PyTorch Documentation",
+        "url": "https://docs.pytorch.org/docs/stable/index.html"
+      }
+    ]
+  },
+  "model-formats-runtimes": {
+    "description": "Choosing between safetensors checkpoints, ONNX graphs, TensorRT engines, or GGUF files trades off portability and fast iteration against ahead-of-time graph optimization and minimal runtime dependencies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "safetensors Documentation - Hugging Face",
+        "url": "https://huggingface.co/docs/safetensors/index"
+      },
+      {
+        "kind": "docs",
+        "title": "ONNX Runtime for Hugging Face",
+        "url": "https://onnxruntime.ai/huggingface"
+      }
+    ]
+  },
+  "onnx-runtime": {
+    "description": "ONNX Runtime is a cross-platform inference engine executing Open Neural Network Exchange graphs across CPUs, NVIDIA/AMD GPUs, mobile NPUs, and WebGPU via pluggable execution providers, making it a go-to choice for embeddings, vision, and edge models.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ONNX Runtime for Hugging Face",
+        "url": "https://onnxruntime.ai/huggingface"
+      }
+    ]
+  },
+  "transformers-diffusers": {
+    "description": "Hugging Face Transformers and Diffusers provide canonical reference implementations, tokenizers, and pipelines for thousands of language, multimodal, and diffusion models—ideal for prototyping and model validation before moving to high-throughput serving engines.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hugging Face Transformers Documentation",
+        "url": "https://huggingface.co/docs/transformers/en/index"
+      },
+      {
+        "kind": "docs",
+        "title": "Diffusers ONNX Optimization Guide - Hugging Face",
+        "url": "https://huggingface.co/docs/diffusers/main/optimization/onnx"
+      }
+    ]
+  },
+  "vllm": {
+    "description": "vLLM is an open-source high-throughput LLM serving engine built around PagedAttention, continuous batching, chunked prefill, automatic prefix caching, speculative decoding, and an OpenAI-compatible HTTP server supporting 200+ model architectures.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "vLLM Documentation",
+        "url": "https://docs.vllm.ai/"
+      },
+      {
+        "kind": "article",
+        "title": "PagedAttention Paper - arXiv",
+        "url": "https://arxiv.org/abs/2309.06180"
+      }
+    ]
+  },
+  "sglang": {
+    "description": "SGLang is a high-performance LLM and multimodal serving framework featuring RadixAttention for automatic radix-tree prefix KV cache reuse, zero-overhead CPU scheduling, fast constrained decoding, and native prefill-decode disaggregation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SGLang on GitHub",
+        "url": "https://github.com/sgl-project/sglang"
+      },
+      {
+        "kind": "docs",
+        "title": "SGLang Overview - NVIDIA Docs",
+        "url": "https://docs.nvidia.com/deeplearning/frameworks/sglang-release-notes/overview.html"
+      }
+    ]
+  },
+  "inference-engines": {
+    "description": "Dedicated inference engines replace naive request loops with iteration-level continuous batching, paged/radix KV memory management, CUDA Graphs, and distributed parallelism to deliver 10x–20x higher serving throughput than plain PyTorch.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What Is SGLang? (vLLM vs SGLang vs TensorRT-LLM)",
+        "url": "https://www.digitalocean.com/resources/articles/what-is-sglang"
+      }
+    ]
+  },
+  "aiperf": {
+    "description": "AIPerf is NVIDIA's open-source generative AI benchmarking CLI that measures TTFT, ITL, throughput, and goodput across OpenAI-compatible endpoints, supporting trace replay, parameter sweeps, and OpenTelemetry/DCGM GPU telemetry integration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AIPerf on GitHub",
+        "url": "https://github.com/ai-dynamo/aiperf"
+      }
+    ]
+  },
+  "locust": {
+    "description": "Locust is a Python-based distributed load testing framework that models realistic multi-turn user traffic patterns, arrival rates, and streaming HTTP/OpenAI clients to stress-test inference gateways and autoscalers before production launches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Locust Documentation",
+        "url": "https://docs.locust.io/"
+      },
+      {
+        "kind": "docs",
+        "title": "What is Locust?",
+        "url": "https://docs.locust.io/en/stable/what-is-locust.html"
+      }
+    ]
+  },
+  "sglang-genai-bench": {
+    "description": "SGLang's benchmarking ecosystem (including genai-bench) automates concurrency sweeps across realistic prompt and output distributions to compare throughput-latency Pareto curves across serving engines, quantization schemes, and GPU topologies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SGLang on GitHub",
+        "url": "https://github.com/sgl-project/sglang"
+      }
+    ]
+  },
+  "tensorrt-llm": {
+    "description": "NVIDIA TensorRT-LLM is an open-source library for maximizing LLM and multimodal inference performance on NVIDIA GPUs, combining in-flight batching, paged KV caching, native FP8/FP4 quantization kernels, speculative decoding, and disaggregated serving.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TensorRT-LLM Documentation",
+        "url": "https://nvidia.github.io/TensorRT-LLM/"
+      },
+      {
+        "kind": "docs",
+        "title": "NVIDIA TensorRT-LLM Docs Hub",
+        "url": "https://docs.nvidia.com/tensorrt-llm/index.html"
+      }
+    ]
+  },
+  "nvidia-dynamo": {
+    "description": "NVIDIA Dynamo is an open-source datacenter-scale distributed inference orchestration layer that coordinates vLLM, SGLang, or TensorRT-LLM workers with disaggregated prefill/decode pools, KV-cache-aware routing, SLA-driven autoscaling, and fast GPU weight streaming.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA Dynamo on GitHub",
+        "url": "https://github.com/ai-dynamo/dynamo"
+      }
+    ]
+  },
+  "benchmarking-profiling": {
+    "description": "Benchmarking quantifies end-to-end serving capacity under realistic load profiles, while GPU profiling inspects kernel timelines, memory transfers, and CPU scheduling gaps to pinpoint exactly why latency or throughput falls short of hardware limits.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Locust Documentation",
+        "url": "https://docs.locust.io/"
+      }
+    ]
+  },
+  "performance-benchmarking": {
+    "description": "Rigorous inference benchmarking warms up engines, replays production-like prompt/output length distributions, sweeps concurrency levels, and reports p50/p95/p99 TTFT, ITL, and goodput alongside hardware cost per million tokens.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "What is Locust?",
+        "url": "https://docs.locust.io/en/stable/what-is-locust.html"
+      }
+    ]
+  },
+  "profiling-performance": {
+    "description": "Tools like NVIDIA Nsight Systems, Nsight Compute, and PyTorch Profiler capture GPU kernel execution traces, CUDA Graph gaps, NCCL communication stalls, and Python scheduler overhead so engineers can verify optimization impact directly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA Blackwell Tuning Guide",
+        "url": "https://docs.nvidia.com/cuda/blackwell-tuning-guide/index.html"
+      }
+    ]
+  },
+  "quantization": {
+    "description": "Quantization represents model weights, activations, and KV caches in lower-bit numerical formats (FP8, INT8, INT4, FP4) instead of BF16/FP16, cutting VRAM usage and memory-bandwidth traffic by 2x–4x while accelerating Tensor Core throughput.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA Model Optimizer",
+        "url": "https://github.com/NVIDIA/Model-Optimizer"
+      }
+    ]
+  },
+  "quantization-approaches": {
+    "description": "Quantization schemes vary by what is compressed—weight-only (W4A16/AWQ/GPTQ) cuts decode memory traffic, weight-and-activation (W8A8/FP8/NVFP4) accelerates compute-bound GEMMs too, and KV-cache quantization expands maximum batch concurrency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TensorRT-LLM Overview",
+        "url": "https://nvidia.github.io/TensorRT-LLM/overview.html"
+      }
+    ]
+  },
+  "quantization-aware-training": {
+    "description": "Quantization-Aware Training (QAT) inserts simulated quantization and dequantization nodes during fine-tuning so model weights adapt to rounding error, preserving higher accuracy than post-training quantization at aggressive 4-bit precisions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA TensorRT Getting Started",
+        "url": "https://developer.nvidia.com/tensorrt-getting-started"
+      }
+    ]
+  },
+  "post-training-quantization": {
+    "description": "Post-Training Quantization (PTQ) calibrates scaling factors on a small representative dataset after training completes using methods like SmoothQuant, AWQ, or GPTQ, producing deployable FP8 or INT4 checkpoints in minutes to hours without full retraining.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA Model Optimizer",
+        "url": "https://github.com/NVIDIA/Model-Optimizer"
+      }
+    ]
+  },
+  "modelopt": {
+    "description": "NVIDIA TensorRT Model Optimizer (ModelOpt) is an open-source Python toolkit providing PTQ, QAT, sparsity, pruning, and distillation recipes that export pre-quantized FP8, INT4, and FP4 checkpoints directly to TensorRT-LLM, vLLM, and SGLang.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA Model Optimizer on GitHub",
+        "url": "https://github.com/NVIDIA/Model-Optimizer"
+      }
+    ]
+  },
+  "measuring-quality-impact": {
+    "description": "Validating quantized checkpoints requires checking perplexity, KL divergence against the BF16 baseline, task-specific accuracy (math, coding, tool calling), and long-context retrieval rather than relying on a single aggregate benchmark score.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA Model Optimizer on GitHub",
+        "url": "https://github.com/NVIDIA/Model-Optimizer"
+      }
+    ]
+  },
+  "speculative-decoding": {
+    "description": "Speculative decoding accelerates memory-bound autoregressive generation by proposing multiple candidate tokens cheaply and verifying them in parallel in a single target-model forward pass, preserving the exact target output distribution via rejection sampling.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Speculative Decoding - vLLM Docs",
+        "url": "https://docs.vllm.ai/en/stable/features/speculative_decoding/"
+      }
+    ]
+  },
+  "structured-outputs": {
+    "description": "Structured outputs force an LLM to emit valid JSON matching a JSON Schema, regex, or context-free grammar—critical for reliable function calling and API integrations without brittle post-processing retries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "vLLM Documentation",
+        "url": "https://docs.vllm.ai/"
+      }
+    ]
+  },
+  "constrained-decoding": {
+    "description": "Constrained decoding compiles a grammar or JSON schema into a finite-state machine or pushdown automaton (e.g., XGrammar, Outlines) that masks invalid vocabulary logits at each decode step with near-zero CPU overhead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TensorRT-LLM Overview",
+        "url": "https://nvidia.github.io/TensorRT-LLM/overview.html"
+      }
+    ]
+  },
+  "speculation-algorithms": {
+    "description": "Speculation strategies span separate small draft models, hidden-state feature predictors (EAGLE), multi-token prediction heads (MTP), and model-free n-gram or suffix lookup, trading off acceptance rate against drafting overhead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Speculative Decoding - vLLM Docs",
+        "url": "https://docs.vllm.ai/en/stable/features/speculative_decoding/"
+      }
+    ]
+  },
+  "draft-target-decoding": {
+    "description": "Draft-target speculative decoding pairs a small same-family model (such as a 0.5B–3B draft) with a large target model (such as 70B); the draft proposes $k$ tokens sequentially and the target verifies all $k+1$ positions in one batched step.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Speculative Decoding - vLLM Docs",
+        "url": "https://docs.vllm.ai/en/stable/features/speculative_decoding/"
+      }
+    ]
+  },
+  "eagle": {
+    "description": "EAGLE (Extrapolation Algorithm for Greater Language-model Efficiency) predicts future tokens by running a lightweight autoregressive head over the target model's second-to-top-layer hidden features, achieving 2.5x–4x lossless latency speedups.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty - arXiv",
+        "url": "https://arxiv.org/abs/2401.15077"
+      }
+    ]
+  },
+  "n-gram": {
+    "description": "N-gram (prompt-lookup) speculation searches the input prompt and prior output for matching token n-grams to propose continuations without running any draft neural network, delivering free speedups on code editing, RAG, and summarization workloads.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Speculative Decoding - vLLM Docs",
+        "url": "https://docs.vllm.ai/en/stable/features/speculative_decoding/"
+      }
+    ]
+  },
+  "caching": {
+    "description": "Inference caching avoids redundant computation across requests by reusing computed prefix KV states (RadixAttention / automatic prefix caching) or semantic response caches for repeated system prompts, agent loops, and shared documents.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What Is SGLang? (RadixAttention Guide)",
+        "url": "https://www.digitalocean.com/resources/articles/what-is-sglang"
+      }
+    ]
+  },
+  "caching-approaches": {
+    "description": "Prefix KV caching preserves exact token-level attention states across shared prompt prefixes, whereas semantic caching embeds incoming queries to return cached responses for near-duplicate questions when slight variation is acceptable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SGLang in llm-d (RadixAttention & HiCache)",
+        "url": "https://llm-d.ai/docs/dev/architecture/model-servers/sglang"
+      }
+    ]
+  },
+  "kv-cache-storage": {
+    "description": "Hierarchical KV cache storage offloads evicted GPU HBM blocks to host DRAM, local NVMe SSDs, or distributed memory fabrics so multi-turn conversations and long-context agents can reload cached prefixes faster than recomputing prefill.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SGLang in llm-d (RadixAttention & HiCache)",
+        "url": "https://llm-d.ai/docs/dev/architecture/model-servers/sglang"
+      }
+    ]
+  },
+  "cache-aware-routing": {
+    "description": "Cache-aware routing tracks which serving replicas hold active KV cache prefixes and steers incoming requests with matching prompt prefixes to warm workers, cutting TTFT and redundant prefill FLOPs dramatically across multi-replica clusters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA Dynamo (KV-Aware Routing)",
+        "url": "https://github.com/ai-dynamo/dynamo"
+      },
+      {
+        "kind": "docs",
+        "title": "SGLang in llm-d (Prefix-Cache Aware Routing)",
+        "url": "https://llm-d.ai/docs/dev/architecture/model-servers/sglang"
+      }
+    ]
+  },
+  "pipeline-parallelism": {
+    "description": "Pipeline parallelism partitions a model's layers sequentially across multiple GPUs or nodes and streams micro-batches through stages. It requires much lower interconnect bandwidth than tensor parallelism, making it practical across slower inter-node links.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA TensorRT-LLM Documentation",
+        "url": "https://docs.nvidia.com/tensorrt-llm/index.html"
+      }
+    ]
+  },
+  "model-parallelism": {
+    "description": "When a model's weights and KV cache exceed a single GPU's VRAM—or when single-request latency demands combined memory bandwidth—model parallelism shards layers, weight matrices, or MoE experts across multiple GPUs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA TensorRT-LLM Documentation",
+        "url": "https://docs.nvidia.com/tensorrt-llm/index.html"
+      }
+    ]
+  },
+  "long-context-handling": {
+    "description": "Serving 100K–1M+ token contexts stresses both prefill compute and KV cache memory, requiring chunked prefill, context/sequence parallelism (such as Ring Attention), KV cache quantization, and hierarchical offloading to avoid OOMs and TTFT spikes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "FlashAttention: Fast and Memory-Efficient Exact Attention - arXiv",
+        "url": "https://arxiv.org/abs/2205.14135"
+      }
+    ]
+  },
+  "tensor-parallelism": {
+    "description": "Tensor parallelism splits individual weight matrices and attention heads horizontally across GPUs within a fast NVLink domain, executing matrix multiplies in parallel and synchronizing via all-reduce per layer to cut single-request latency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TensorRT-LLM Documentation",
+        "url": "https://nvidia.github.io/TensorRT-LLM/"
+      }
+    ]
+  },
+  "expert-parallelism": {
+    "description": "Expert parallelism distributes distinct Mixture-of-Experts (MoE) feed-forward experts across GPUs and uses all-to-all token dispatch/combine collectives (such as DeepEP) so massive sparse models scale cleanly across multi-node clusters.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SGLang in llm-d (Wide Expert Parallelism)",
+        "url": "https://llm-d.ai/docs/dev/architecture/model-servers/sglang"
+      }
+    ]
+  },
+  "disaggregation": {
+    "description": "Prefill-decode disaggregation separates compute-bound prompt prefill workers from memory-bandwidth-bound decode workers and transfers KV cache directly over RDMA/NVLink, preventing long prefills from stalling concurrent streaming users' ITL.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "From Attention to Disaggregation - arXiv",
+        "url": "https://arxiv.org/html/2511.07422v1"
+      },
+      {
+        "kind": "official",
+        "title": "NVIDIA Dynamo Distributed Inference Stack",
+        "url": "https://github.com/ai-dynamo/dynamo"
+      }
+    ]
+  },
+  "multi-node-inference": {
+    "description": "Multi-node inference coordinates models too large for one 8-GPU host—or wide MoE expert pools—across InfiniBand/RoCE clusters using NCCL, NVSHMEM, and LeaderWorkerSet orchestration while minimizing cross-node synchronization overhead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA SGLang Container Overview",
+        "url": "https://docs.nvidia.com/deeplearning/frameworks/sglang-release-notes/overview.html"
+      }
+    ]
+  },
+  "vision-language-models": {
+    "description": "Vision-Language Models (VLMs) pair a vision encoder (such as ViT or SigLIP) and projection adapter with an LLM backbone, converting image patches into visual tokens that inflate prefill length and benefit from vision-encoder caching.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Learning Transferable Visual Models (CLIP) - arXiv",
+        "url": "https://arxiv.org/abs/2103.00020"
+      }
+    ]
+  },
+  "embedding-architectures": {
+    "description": "Text and multimodal embedding models map inputs into fixed-dimensional dense vectors for semantic search, clustering, and RAG retrieval. Matryoshka Representation Learning lets serving teams truncate embedding dimensions dynamically to trade storage for recall.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Matryoshka Representation Learning - arXiv",
+        "url": "https://arxiv.org/abs/2205.13147"
+      }
+    ]
+  },
+  "bert-style-models": {
+    "description": "Encoder-only BERT-style models use bidirectional self-attention in a single forward pass with no autoregressive KV cache, making them highly parallel, easy to batch dynamically, and ideal for classification, reranking, and dense embeddings.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hugging Face Transformers Documentation",
+        "url": "https://huggingface.co/docs/transformers/en/index"
+      }
+    ]
+  },
+  "video-processing-for-vlms": {
+    "description": "Feeding video into VLMs requires frame sampling, resolution tiling, and temporal token pooling so multi-minute clips do not explode visual token counts and saturate GPU prefill compute and KV cache capacity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TensorRT-LLM Overview",
+        "url": "https://nvidia.github.io/TensorRT-LLM/overview.html"
+      }
+    ]
+  },
+  "omni-modal-models": {
+    "description": "Omni-modal models natively ingest and generate text, images, audio, and video within unified architectures, requiring inference runtimes that coordinate heterogeneous encoders, streaming audio codecs, and shared KV caches under tight latency budgets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SGLang on GitHub",
+        "url": "https://github.com/sgl-project/sglang"
+      }
+    ]
+  },
+  "embedding-models": {
+    "description": "Production embedding services prioritize high document throughput, dynamic padding removal (unpadding), FP16/INT8 quantization, and low-latency query encoding to power vector databases and hybrid search pipelines at scale.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Matryoshka Representation Learning - arXiv",
+        "url": "https://arxiv.org/abs/2205.13147"
+      }
+    ]
+  },
+  "llm-based-models": {
+    "description": "Decoder-based embedding models adapt pretrained LLMs (such as Mistral or Qwen) with bidirectional attention or last-token pooling to achieve strong long-context retrieval accuracy, trading higher compute per document for superior semantic quality.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "vLLM Documentation",
+        "url": "https://docs.vllm.ai/"
+      }
+    ]
+  },
+  "embedding-model-inference": {
+    "description": "Because embedding models perform a single forward pass without decode steps, optimizing inference centers on FlashAttention with sequence packing, TensorRT or ONNX Runtime compilation, and large dynamic micro-batches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA TensorRT Getting Started",
+        "url": "https://developer.nvidia.com/tensorrt-getting-started"
+      }
+    ]
+  },
+  "speech": {
+    "description": "Voice AI pipelines chain Voice Activity Detection (VAD), Automatic Speech Recognition (ASR), LLM reasoning, and streaming Text-to-Speech (TTS) over WebRTC or WebSockets, targeting sub-500 ms turn-taking latency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA Speech NIM Microservices",
+        "url": "https://docs.nvidia.com/nim/speech/latest/index.html"
+      }
+    ]
+  },
+  "image-generation-inference": {
+    "description": "Optimizing image generation inference combines torch.compile or TensorRT engines, FP8/INT8 quantization, TeaCache/step caching, and classifier-free guidance batching to cut latency per image from seconds to hundreds of milliseconds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Diffusers ONNX Optimization Guide - Hugging Face",
+        "url": "https://huggingface.co/docs/diffusers/main/optimization/onnx"
+      }
+    ]
+  },
+  "voice-activity-detection": {
+    "description": "Voice Activity Detection (VAD) runs lightweight frame-level audio classifiers (such as Silero VAD) on CPU or edge devices to detect speech boundaries, filter silence, and trigger end-of-turn events before invoking heavier ASR and LLM stages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ONNX Runtime for Hugging Face",
+        "url": "https://onnxruntime.ai/huggingface"
+      }
+    ]
+  },
+  "auto-speech-recognition": {
+    "description": "Automatic Speech Recognition (ASR) models such as Whisper, Parakeet, and Conformer convert audio spectrograms into text transcripts, using chunked streaming, beam search tuning, and TensorRT acceleration to achieve low word-error rates and real-time latency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA Speech NIM Microservices (ASR)",
+        "url": "https://docs.nvidia.com/nim/speech/latest/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "GlmAsr Model Documentation - Hugging Face",
+        "url": "https://huggingface.co/docs/transformers/model_doc/glmasr"
+      }
+    ]
+  },
+  "image-video-generation": {
+    "description": "Serving visual generative models at scale balances heavy compute per request against bursty user traffic using asynchronous queues, pre-warmed GPU pools, LoRA adapter hot-swapping, and multi-GPU sequence parallelism for long video clips.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Diffusers ONNX Optimization Guide - Hugging Face",
+        "url": "https://huggingface.co/docs/diffusers/main/optimization/onnx"
+      }
+    ]
+  },
+  "video-generation-inference": {
+    "description": "Video generation inference accelerates spatiotemporal DiT models using Ulysses/Ring sequence parallelism, FP8 quantization, parallel VAE tiling, and distilled schedulers to bring multi-second HD clip generation within practical production budgets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA NIM Documentation",
+        "url": "https://docs.nvidia.com/nim/index.html"
+      }
+    ]
+  },
+  "text-to-speech-tts": {
+    "description": "Neural Text-to-Speech systems pair acoustic or codec language models with neural vocoders to synthesize natural voices, supporting voice cloning, emotional prosody, and low-latency audio synthesis for conversational agents.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA Speech NIM Microservices (TTS)",
+        "url": "https://docs.nvidia.com/nim/speech/latest/index.html"
+      }
+    ]
+  },
+  "streaming-tts": {
+    "description": "Streaming TTS begins synthesizing and emitting audio chunks as soon as the first sentence or clause arrives from an LLM stream, minimizing Time to First Audio (TTFA) so conversational voice agents respond naturally without awkward pauses.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA Speech NIM Microservices",
+        "url": "https://docs.nvidia.com/nim/speech/latest/index.html"
+      }
+    ]
+  },
+  "speech-to-speech-models": {
+    "description": "Native speech-to-speech models process input audio tokens directly and emit spoken audio tokens end to end without intermediate ASR/TTS text pipelines, preserving tone, laughter, and interruptions while slashing conversational latency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Text Generation Strategies - Hugging Face",
+        "url": "https://huggingface.co/docs/transformers/v4.43.0/generation_strategies"
+      }
+    ]
+  },
+  "containerization": {
+    "description": "Containerizing inference servers packages exact CUDA toolkits, cuDNN/NCCL libraries, Python runtimes, and serving engine versions into immutable Docker images launched with NVIDIA Container Toolkit for reproducible GPU deployments.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Docker Engine Security",
+        "url": "https://docs.docker.com/engine/security/"
+      }
+    ]
+  },
+  "dependency-management": {
+    "description": "Strict dependency pinning across CUDA driver compatibility, PyTorch wheels, FlashAttention binaries, and serving engine releases prevents ABI mismatches and silent kernel regressions across build and production GPU nodes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA NIM Documentation",
+        "url": "https://docs.nvidia.com/nim/index.html"
+      }
+    ]
+  },
+  "nims": {
+    "description": "NVIDIA NIM (Inference Microservices) ships pre-built, security-maintained containers wrapping TensorRT-LLM, vLLM, SGLang, or TensorRT engines behind standard OpenAI-compatible APIs with automatic GPU-profile selection and Prometheus metrics.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA NIM Documentation",
+        "url": "https://docs.nvidia.com/nim/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "NVIDIA NIM for Developers",
+        "url": "https://developer.nvidia.com/nim"
+      }
+    ]
+  },
+  "autoscaling": {
+    "description": "GPU autoscaling adjusts replica counts based on inference-specific signals—such as request queue depth, KV cache utilization, and TTFT/ITL SLO headroom—rather than raw CPU utilization, which rarely reflects GPU saturation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA Dynamo Distributed Inference Stack",
+        "url": "https://github.com/ai-dynamo/dynamo"
+      }
+    ]
+  },
+  "continuous-batching": {
+    "description": "Continuous (in-flight) batching schedules requests at the iteration level rather than waiting for an entire static batch to finish, inserting new requests as soon as a sequence emits EOS to keep GPUs saturated under uneven response lengths.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What Is SGLang? (Continuous Batching)",
+        "url": "https://www.digitalocean.com/resources/articles/what-is-sglang"
+      }
+    ]
+  },
+  "cold-starts": {
+    "description": "GPU cold starts—caused by pulling multi-gigabyte container images, downloading weights, and compiling CUDA Graphs—can take minutes unless mitigated with warm pools, local NVMe/peer-to-peer weight streaming, and pre-compiled engine caches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA Dynamo (ModelExpress Cold-Start Optimization)",
+        "url": "https://github.com/ai-dynamo/dynamo"
+      }
+    ]
+  },
+  "routing-load-balancing": {
+    "description": "Inference-aware load balancers replace naive round-robin routing with real-time awareness of per-replica queue length, KV cache occupancy, prefix overlap, and loaded LoRA adapters to avoid stragglers and maximize cache hit rates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SGLang in llm-d (Endpoint Picker Routing)",
+        "url": "https://llm-d.ai/docs/dev/architecture/model-servers/sglang"
+      }
+    ]
+  },
+  "multi-cloud": {
+    "description": "Multi-cloud inference architectures span multiple cloud providers or neoclouds to secure scarce GPU capacity, mitigate regional outages, optimize spot versus reserved pricing, and meet customer data-residency requirements.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA NIM for Developers",
+        "url": "https://developer.nvidia.com/nim"
+      }
+    ]
+  },
+  "gpu-procurement": {
+    "description": "GPU procurement balances on-demand elasticity against 1–3 year reserved commitments and multi-provider capacity pools, aligning hardware lead times with projected token growth and generational transitions (Hopper to Blackwell).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA Grace Performance Tuning Guide",
+        "url": "https://docs.nvidia.com/dccpu/grace-perf-tuning-guide/index.html"
+      }
+    ]
+  },
+  "capacity-management": {
+    "description": "Capacity management forecasts peak concurrency, token lengths, and failover headroom to keep baseline reserved GPUs highly utilized while bursting overflow traffic cleanly to elastic pools or fallback regions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA TensorRT-LLM Documentation",
+        "url": "https://docs.nvidia.com/tensorrt-llm/index.html"
+      }
+    ]
+  },
+  "geo-aware-load-balancing": {
+    "description": "Geo-aware load balancing routes clients to the nearest healthy GPU region to minimize network RTT for interactive streaming and enforce regional data-sovereignty rules, failing over gracefully when local capacity saturates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kubernetes Security & Cluster Concepts",
+        "url": "https://kubernetes.io/docs/concepts/security/"
+      }
+    ]
+  },
+  "lora-aware-routing": {
+    "description": "Multi-LoRA serving hosts dozens of fine-tuned adapters on one base model; LoRA-aware routing steers requests to replicas that already have the target adapter pinned in GPU memory to avoid thrashing adapter swaps.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "QLoRA: Efficient Finetuning of Quantized LLMs - arXiv",
+        "url": "https://arxiv.org/abs/2305.14314"
+      }
+    ]
+  },
+  "request-queueing": {
+    "description": "Bounded priority queues with fair per-tenant scheduling, admission control, and graceful load shedding (HTTP 429) protect active decode batches from unbounded TTFT blowups and OOM crashes during sudden traffic surges.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SGLang in llm-d (Queue & Saturation Signals)",
+        "url": "https://llm-d.ai/docs/dev/architecture/model-servers/sglang"
+      }
+    ]
+  },
+  "scale-to-zero": {
+    "description": "Scale-to-zero releases idle GPUs completely during zero-traffic periods to eliminate standing compute bills for infrequent or long-tail models, relying on fast weight caching and request buffering to mask cold-start wakeups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA NIM for Developers",
+        "url": "https://developer.nvidia.com/nim"
+      }
+    ]
+  },
+  "testing-deployment": {
+    "description": "Production inference CI/CD runs automated quality regression checks, synthetic latency/throughput benchmarks, and staged canary rollouts before shifting live traffic onto new model weights, quantization configs, or engine versions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Locust Documentation",
+        "url": "https://docs.locust.io/"
+      }
+    ]
+  },
+  "security-and-compliance": {
+    "description": "Securing inference infrastructure spans safetensors weight verification, tenant isolation, TLS and API authentication, prompt/output safety guardrails, PII redaction in logs, and compliance with SOC 2, HIPAA, or regional data-residency mandates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kubernetes Security Concepts",
+        "url": "https://kubernetes.io/docs/concepts/security/"
+      },
+      {
+        "kind": "docs",
+        "title": "safetensors Documentation - Hugging Face",
+        "url": "https://huggingface.co/docs/safetensors/index"
+      }
+    ]
+  },
+  "zero-downtime-deplo": {
+    "description": "Zero-downtime model deployments use blue-green or rolling canary clusters that pre-load weights, pass readiness probes, drain active streaming SSE/WebSocket connections gracefully, and support instant rollback on latency or quality regressions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA NIM Documentation",
+        "url": "https://docs.nvidia.com/nim/index.html"
+      }
+    ]
+  },
+  "cost-estimation": {
+    "description": "Inference cost modeling translates hourly GPU pricing, achieved utilization, average input/output token counts, and prefix cache hit rates into cost per million tokens or cost per user session to guide architecture and pricing decisions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Inference Engineering Reading List - Baseten",
+        "url": "https://www.baseten.co/inference-engineering/book/appendix-b-recommended-reading/"
+      }
+    ]
+  },
+  "observability": {
+    "description": "Inference observability correlates GPU hardware telemetry (DCGM utilization, HBM usage, NVLink bandwidth, thermals) with engine metrics (TTFT, ITL, KV cache occupancy, queue depth, prefix cache hit rate) and distributed request traces.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Locust Load Testing Documentation",
+        "url": "https://docs.locust.io/en/stable/what-is-locust.html"
+      }
+    ]
+  },
+  "indep-component-scaling": {
+    "description": "Independent component scaling sizes prefill pools, decode pools, vision/audio encoders, embedding workers, and routing gateways separately so each stage scales on its own hardware profile and saturation metric without over-provisioning the entire pipeline.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NVIDIA NIM Documentation",
+        "url": "https://docs.nvidia.com/nim/index.html"
+      }
+    ]
+  }
+}

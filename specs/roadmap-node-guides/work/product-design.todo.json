@@ -1,0 +1,586 @@
+{
+  "roadmapId": "product-design",
+  "roadmapTitle": "Product Design",
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": ""
+    },
+    {
+      "id": "product-design-vs-ux",
+      "title": "Product Design vs UX",
+      "section": "Introduction"
+    },
+    {
+      "id": "product-design-vs-ui",
+      "title": "Product Design vs UI",
+      "section": "Introduction"
+    },
+    {
+      "id": "defining-success",
+      "title": "Defining Success",
+      "section": ""
+    },
+    {
+      "id": "goal-setting",
+      "title": "Goal Setting",
+      "section": "Defining Success"
+    },
+    {
+      "id": "product-vision",
+      "title": "Product Vision",
+      "section": "Defining Success"
+    },
+    {
+      "id": "value-proposition",
+      "title": "Value Proposition",
+      "section": "Defining Success"
+    },
+    {
+      "id": "product-market-fit",
+      "title": "Product-Market Fit",
+      "section": "Defining Success"
+    },
+    {
+      "id": "success-metrics",
+      "title": "Success Metrics",
+      "section": "Defining Success"
+    },
+    {
+      "id": "design-principles",
+      "title": "Design Principles",
+      "section": ""
+    },
+    {
+      "id": "user-centered-design",
+      "title": "User-Centered Design",
+      "section": "Design Principles"
+    },
+    {
+      "id": "functionality-over-polish",
+      "title": "Functionality over Polish",
+      "section": "Design Principles"
+    },
+    {
+      "id": "consistency-coherence",
+      "title": "Consistency & Coherence",
+      "section": "Design Principles"
+    },
+    {
+      "id": "collaboration-by-design",
+      "title": "Collaboration by Design",
+      "section": "Design Principles"
+    },
+    {
+      "id": "iteration-over-perfection",
+      "title": "Iteration over Perfection",
+      "section": "Design Principles"
+    },
+    {
+      "id": "gathering-information",
+      "title": "Gathering Information",
+      "section": "Discover"
+    },
+    {
+      "id": "contextual-inquiry",
+      "title": "Contextual Inquiry",
+      "section": "Gathering Information"
+    },
+    {
+      "id": "surveys",
+      "title": "Surveys",
+      "section": "Gathering Information"
+    },
+    {
+      "id": "heatmaps",
+      "title": "Heatmaps",
+      "section": "Gathering Information"
+    },
+    {
+      "id": "session-recordings",
+      "title": "Session Recordings",
+      "section": "Gathering Information"
+    },
+    {
+      "id": "mapping-context",
+      "title": "Mapping Context",
+      "section": "Discover"
+    },
+    {
+      "id": "journey-mapping",
+      "title": "Journey Mapping",
+      "section": "Mapping Context"
+    },
+    {
+      "id": "task-analysis",
+      "title": "Task Analysis",
+      "section": "Mapping Context"
+    },
+    {
+      "id": "organizing-research",
+      "title": "Organizing Research",
+      "section": "Discover"
+    },
+    {
+      "id": "synthesizing-research",
+      "title": "Synthesizing Research",
+      "section": "Organizing Research"
+    },
+    {
+      "id": "research-repository",
+      "title": "Research Repository",
+      "section": "Organizing Research"
+    },
+    {
+      "id": "framing-the-problem",
+      "title": "Framing the Problem",
+      "section": "Define"
+    },
+    {
+      "id": "personas",
+      "title": "Personas",
+      "section": "Framing the Problem"
+    },
+    {
+      "id": "empathy-maps",
+      "title": "Empathy Maps",
+      "section": "Framing the Problem"
+    },
+    {
+      "id": "jobs-to-be-done",
+      "title": "Jobs-to-be-Done",
+      "section": "Framing the Problem"
+    },
+    {
+      "id": "problem-statements",
+      "title": "Problem Statements",
+      "section": "Framing the Problem"
+    },
+    {
+      "id": "how-might-we-questions",
+      "title": "How Might We Questions",
+      "section": "Framing the Problem"
+    },
+    {
+      "id": "prioritizing-opportunities",
+      "title": "Prioritizing Opportunities",
+      "section": "Define"
+    },
+    {
+      "id": "product-sense",
+      "title": "Product Sense",
+      "section": "Prioritizing Opportunities"
+    },
+    {
+      "id": "business-user-needs",
+      "title": "Business & User Needs",
+      "section": "Prioritizing Opportunities"
+    },
+    {
+      "id": "opportunity-solution-trees",
+      "title": "Opportunity Solution Trees",
+      "section": "Prioritizing Opportunities"
+    },
+    {
+      "id": "prioritization-frameworks",
+      "title": "Prioritization Frameworks",
+      "section": "Prioritizing Opportunities"
+    },
+    {
+      "id": "business-alignment",
+      "title": "Business Alignment",
+      "section": "Strategy & Planning"
+    },
+    {
+      "id": "business-understanding",
+      "title": "Business Understanding",
+      "section": "Business Alignment"
+    },
+    {
+      "id": "product-strategy",
+      "title": "Product Strategy",
+      "section": "Business Alignment"
+    },
+    {
+      "id": "business-metrics-okrs",
+      "title": "Business Metrics & OKRs",
+      "section": "Business Alignment"
+    },
+    {
+      "id": "aligning-teams",
+      "title": "Aligning Teams",
+      "section": "Strategy & Planning"
+    },
+    {
+      "id": "stakeholder-alignment",
+      "title": "Stakeholder Alignment",
+      "section": "Aligning Teams"
+    },
+    {
+      "id": "agile-ux-lean-ux",
+      "title": "Agile UX, Lean UX",
+      "section": "Aligning Teams"
+    },
+    {
+      "id": "design-workshops-sprints",
+      "title": "Design Workshops & Sprints",
+      "section": "Aligning Teams"
+    },
+    {
+      "id": "managing-risk",
+      "title": "Managing Risk",
+      "section": "Strategy & Planning"
+    },
+    {
+      "id": "assumption-mapping",
+      "title": "Assumption Mapping",
+      "section": "Managing Risk"
+    },
+    {
+      "id": "risk-identification",
+      "title": "Risk Identification",
+      "section": "Managing Risk"
+    },
+    {
+      "id": "ux-design",
+      "title": "UX Design",
+      "section": "Design the Experience"
+    },
+    {
+      "id": "information-architecture",
+      "title": "Information Architecture",
+      "section": "Design the Experience"
+    },
+    {
+      "id": "site-maps",
+      "title": "Site Maps",
+      "section": "Information Architecture"
+    },
+    {
+      "id": "navigation",
+      "title": "Navigation",
+      "section": "Information Architecture"
+    },
+    {
+      "id": "content-organization",
+      "title": "Content Organization",
+      "section": "Information Architecture"
+    },
+    {
+      "id": "user-flows",
+      "title": "User Flows",
+      "section": "Information Architecture"
+    },
+    {
+      "id": "task-flows",
+      "title": "Task Flows",
+      "section": "Information Architecture"
+    },
+    {
+      "id": "ideation",
+      "title": "Ideation",
+      "section": "Design the Experience"
+    },
+    {
+      "id": "brainstorming",
+      "title": "Brainstorming",
+      "section": "Ideation"
+    },
+    {
+      "id": "mind-maps",
+      "title": "Mind Maps",
+      "section": "Ideation"
+    },
+    {
+      "id": "sketching",
+      "title": "Sketching",
+      "section": "Ideation"
+    },
+    {
+      "id": "wireframing",
+      "title": "Wireframing",
+      "section": "Ideation"
+    },
+    {
+      "id": "prototyping",
+      "title": "Prototyping",
+      "section": "Ideation"
+    },
+    {
+      "id": "testing-designs",
+      "title": "Testing Designs",
+      "section": "Validate"
+    },
+    {
+      "id": "usability-testing",
+      "title": "Usability Testing",
+      "section": "Testing Designs"
+    },
+    {
+      "id": "accessibility-testing",
+      "title": "Accessibility Testing",
+      "section": "Testing Designs"
+    },
+    {
+      "id": "measuring-quality",
+      "title": "Measuring Quality",
+      "section": "Validate"
+    },
+    {
+      "id": "ux-benchmarking",
+      "title": "UX Benchmarking",
+      "section": "Measuring Quality"
+    },
+    {
+      "id": "expert-review",
+      "title": "Expert Review",
+      "section": "Measuring Quality"
+    },
+    {
+      "id": "improving-designs",
+      "title": "Improving Designs",
+      "section": "Validate"
+    },
+    {
+      "id": "critiques-reviews",
+      "title": "Critiques & Reviews",
+      "section": "Improving Designs"
+    },
+    {
+      "id": "visual-foundations",
+      "title": "Visual Foundations",
+      "section": "Build the Interface"
+    },
+    {
+      "id": "color",
+      "title": "Color",
+      "section": "Visual Foundations"
+    },
+    {
+      "id": "layout-grid",
+      "title": "Layout & Grid",
+      "section": "Visual Foundations"
+    },
+    {
+      "id": "icons",
+      "title": "Icons",
+      "section": "Visual Foundations"
+    },
+    {
+      "id": "visual-hierarchy",
+      "title": "Visual Hierarchy",
+      "section": "Visual Foundations"
+    },
+    {
+      "id": "interface-design",
+      "title": "Interface Design",
+      "section": "Build the Interface"
+    },
+    {
+      "id": "components",
+      "title": "Components",
+      "section": "Interface Design"
+    },
+    {
+      "id": "ui-patterns",
+      "title": "UI Patterns",
+      "section": "Interface Design"
+    },
+    {
+      "id": "design-tokens",
+      "title": "Design Tokens",
+      "section": "Interface Design"
+    },
+    {
+      "id": "interface-states",
+      "title": "Interface States",
+      "section": "Interface Design"
+    },
+    {
+      "id": "motion-interaction",
+      "title": "Motion & Interaction",
+      "section": "Build the Interface"
+    },
+    {
+      "id": "micro-interactions",
+      "title": "Micro-interactions",
+      "section": "Motion & Interaction"
+    },
+    {
+      "id": "motion-principles",
+      "title": "Motion Principles",
+      "section": "Motion & Interaction"
+    },
+    {
+      "id": "content-design",
+      "title": "Content Design",
+      "section": "Build the Interface"
+    },
+    {
+      "id": "ux-writing",
+      "title": "UX Writing",
+      "section": "Content Design"
+    },
+    {
+      "id": "voice-tone",
+      "title": "Voice & Tone",
+      "section": "Content Design"
+    },
+    {
+      "id": "microcopy",
+      "title": "Microcopy",
+      "section": "Content Design"
+    },
+    {
+      "id": "designing-responsibly",
+      "title": "Designing Responsibly",
+      "section": "Build the Interface"
+    },
+    {
+      "id": "inclusive-design",
+      "title": "Inclusive Design",
+      "section": "Designing Responsibly"
+    },
+    {
+      "id": "ethical-design",
+      "title": "Ethical Design",
+      "section": "Designing Responsibly"
+    },
+    {
+      "id": "ai-assisted-design",
+      "title": "AI-Assisted Design",
+      "section": "Build the Interface"
+    },
+    {
+      "id": "ai-product-builders",
+      "title": "AI Product Builders",
+      "section": "AI-Assisted Design"
+    },
+    {
+      "id": "technical-constraints",
+      "title": "Technical Constraints",
+      "section": "Working with Engineering"
+    },
+    {
+      "id": "stack-platform-constraints",
+      "title": "Stack & Platform Constraints",
+      "section": "Technical Constraints"
+    },
+    {
+      "id": "api-data-limitations",
+      "title": "API & Data Limitations",
+      "section": "Technical Constraints"
+    },
+    {
+      "id": "performance-constraints",
+      "title": "Performance Constraints",
+      "section": "Technical Constraints"
+    },
+    {
+      "id": "feasibility-assessment",
+      "title": "Feasibility Assessment",
+      "section": "Working with Engineering"
+    },
+    {
+      "id": "design-handoff",
+      "title": "Design Handoff",
+      "section": "Working with Engineering"
+    },
+    {
+      "id": "specs",
+      "title": "Specs",
+      "section": "Design Handoff"
+    },
+    {
+      "id": "edge-cases-states",
+      "title": "Edge Cases & States",
+      "section": "Design Handoff"
+    },
+    {
+      "id": "handoff-tools",
+      "title": "Handoff Tools",
+      "section": "Design Handoff"
+    },
+    {
+      "id": "figma-dev-mode",
+      "title": "Figma Dev Mode",
+      "section": "Design Handoff"
+    },
+    {
+      "id": "zeplin",
+      "title": "Zeplin",
+      "section": "Design Handoff"
+    },
+    {
+      "id": "launch-readiness",
+      "title": "Launch Readiness",
+      "section": "Working with Engineering"
+    },
+    {
+      "id": "developer-collaboration",
+      "title": "Developer Collaboration",
+      "section": "Working with Engineering"
+    },
+    {
+      "id": "design-systems",
+      "title": "Design Systems",
+      "section": "Ship & Scale"
+    },
+    {
+      "id": "design-system",
+      "title": "Design System",
+      "section": "Design Systems"
+    },
+    {
+      "id": "operating-at-scale",
+      "title": "Operating at Scale",
+      "section": "Ship & Scale"
+    },
+    {
+      "id": "designops",
+      "title": "DesignOps",
+      "section": "Operating at Scale"
+    },
+    {
+      "id": "multi-platform-design",
+      "title": "Multi-platform Design",
+      "section": "Ship & Scale"
+    },
+    {
+      "id": "product-performance",
+      "title": "Product Performance",
+      "section": "Measure & Iterate"
+    },
+    {
+      "id": "product-analytics",
+      "title": "Product Analytics",
+      "section": "Product Performance"
+    },
+    {
+      "id": "heart-framework",
+      "title": "HEART Framework",
+      "section": "Product Performance"
+    },
+    {
+      "id": "experimentation",
+      "title": "Experimentation",
+      "section": "Measure & Iterate"
+    },
+    {
+      "id": "a-b-testing",
+      "title": "A/B Testing",
+      "section": "Experimentation"
+    },
+    {
+      "id": "feature-flags",
+      "title": "Feature Flags",
+      "section": "Experimentation"
+    },
+    {
+      "id": "continuous-improvement",
+      "title": "Continuous Improvement",
+      "section": "Measure & Iterate"
+    }
+  ]
+}

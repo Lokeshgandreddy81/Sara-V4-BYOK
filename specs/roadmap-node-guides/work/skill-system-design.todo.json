@@ -1,0 +1,241 @@
+{
+  "roadmapId": "skill-system-design",
+  "roadmapTitle": "System Design",
+  "nodes": [
+    {
+      "id": "scalability-trade-offs",
+      "title": "Scalability & Trade-offs",
+      "section": "System Design Fundamentals & Core Metrics"
+    },
+    {
+      "id": "core-principles",
+      "title": "Core Principles",
+      "section": "Scalability & Trade-offs"
+    },
+    {
+      "id": "horizontal-vs-vertical-scaling",
+      "title": "Horizontal vs Vertical Scaling",
+      "section": "Scalability & Trade-offs"
+    },
+    {
+      "id": "latency-vs-throughput-metrics",
+      "title": "Latency vs Throughput metrics",
+      "section": "Scalability & Trade-offs"
+    },
+    {
+      "id": "availability-high-availability-99-999-sla",
+      "title": "Availability & High Availability (99.999% SLA)",
+      "section": "Scalability & Trade-offs"
+    },
+    {
+      "id": "cap-theorem-consistency-availability-partition-tolerance",
+      "title": "CAP Theorem (Consistency, Availability, Partition Tolerance)",
+      "section": "Scalability & Trade-offs"
+    },
+    {
+      "id": "pacelc-theorem",
+      "title": "PACELC Theorem",
+      "section": "Scalability & Trade-offs"
+    },
+    {
+      "id": "strong-vs-eventual-consistency",
+      "title": "Strong vs Eventual Consistency",
+      "section": "Scalability & Trade-offs"
+    },
+    {
+      "id": "back-of-the-envelope-capacity-estimation",
+      "title": "Back-of-the-envelope Capacity Estimation",
+      "section": "Scalability & Trade-offs"
+    },
+    {
+      "id": "traffic-management-cdns",
+      "title": "Traffic Management & CDNs",
+      "section": "Traffic Routing & Edge Architecture"
+    },
+    {
+      "id": "dns-geo-dns-routing",
+      "title": "DNS & Geo-DNS Routing",
+      "section": "Traffic Management & CDNs"
+    },
+    {
+      "id": "load-balancers-layer-4-vs-layer-7",
+      "title": "Load Balancers (Layer 4 vs Layer 7)",
+      "section": "Traffic Management & CDNs"
+    },
+    {
+      "id": "load-balancing-algorithms-round-robin-least-connections",
+      "title": "Load Balancing Algorithms (Round Robin, Least Connections)",
+      "section": "Traffic Management & CDNs"
+    },
+    {
+      "id": "reverse-proxies-nginx-envoy-haproxy",
+      "title": "Reverse Proxies (Nginx, Envoy, HAProxy)",
+      "section": "Traffic Management & CDNs"
+    },
+    {
+      "id": "content-delivery-networks-cdns-edge-compute",
+      "title": "Content Delivery Networks (CDNs) & Edge Compute",
+      "section": "Traffic Management & CDNs"
+    },
+    {
+      "id": "api-gateways-rate-limiting",
+      "title": "API Gateways & Rate Limiting",
+      "section": "Traffic Management & CDNs"
+    },
+    {
+      "id": "distributed-caching-patterns",
+      "title": "Distributed Caching Patterns",
+      "section": "Caching Architectures & Invalidation"
+    },
+    {
+      "id": "cache-aside-lazy-loading",
+      "title": "Cache-Aside (Lazy Loading)",
+      "section": "Distributed Caching Patterns"
+    },
+    {
+      "id": "write-through-write-behind-write-back",
+      "title": "Write-Through & Write-Behind (Write-Back)",
+      "section": "Distributed Caching Patterns"
+    },
+    {
+      "id": "refresh-ahead-caching",
+      "title": "Refresh-Ahead Caching",
+      "section": "Distributed Caching Patterns"
+    },
+    {
+      "id": "in-memory-caches-redis-memcached",
+      "title": "In-Memory Caches (Redis, Memcached)",
+      "section": "Distributed Caching Patterns"
+    },
+    {
+      "id": "eviction-policies-lru-lfu-fifo-ttl",
+      "title": "Eviction Policies (LRU, LFU, FIFO, TTL)",
+      "section": "Distributed Caching Patterns"
+    },
+    {
+      "id": "mitigating-cache-stampede-thundering-herd",
+      "title": "Mitigating Cache Stampede / Thundering Herd",
+      "section": "Distributed Caching Patterns"
+    },
+    {
+      "id": "cache-penetration-cache-breakdown-defenses",
+      "title": "Cache Penetration & Cache Breakdown Defenses",
+      "section": "Distributed Caching Patterns"
+    },
+    {
+      "id": "data-partitioning-consistency",
+      "title": "Data Partitioning & Consistency",
+      "section": "Databases, Replication & Sharding"
+    },
+    {
+      "id": "relational-rdbms-vs-nosql-vs-newsql",
+      "title": "Relational (RDBMS) vs NoSQL vs NewSQL",
+      "section": "Data Partitioning & Consistency"
+    },
+    {
+      "id": "acid-vs-base-properties",
+      "title": "ACID vs BASE properties",
+      "section": "Data Partitioning & Consistency"
+    },
+    {
+      "id": "primary-replica-replication-replication-lag",
+      "title": "Primary-Replica Replication & Replication Lag",
+      "section": "Data Partitioning & Consistency"
+    },
+    {
+      "id": "database-sharding-horizontal-partitioning",
+      "title": "Database Sharding (Horizontal Partitioning)",
+      "section": "Data Partitioning & Consistency"
+    },
+    {
+      "id": "consistent-hashing-virtual-nodes",
+      "title": "Consistent Hashing & Virtual Nodes",
+      "section": "Data Partitioning & Consistency"
+    },
+    {
+      "id": "distributed-transactions-two-phase-commit-2pc",
+      "title": "Distributed Transactions & Two-Phase Commit (2PC)",
+      "section": "Data Partitioning & Consistency"
+    },
+    {
+      "id": "saga-pattern-for-microservices-transactions",
+      "title": "Saga Pattern for Microservices Transactions",
+      "section": "Data Partitioning & Consistency"
+    },
+    {
+      "id": "message-brokers-event-streaming",
+      "title": "Message Brokers & Event Streaming",
+      "section": "Asynchronous Processing & Event Streams"
+    },
+    {
+      "id": "point-to-point-message-queues-rabbitmq-sqs",
+      "title": "Point-to-Point Message Queues (RabbitMQ, SQS)",
+      "section": "Message Brokers & Event Streaming"
+    },
+    {
+      "id": "log-based-event-streaming-apache-kafka",
+      "title": "Log-Based Event Streaming (Apache Kafka)",
+      "section": "Message Brokers & Event Streaming"
+    },
+    {
+      "id": "pub-sub-architectural-models",
+      "title": "Pub/Sub Architectural Models",
+      "section": "Message Brokers & Event Streaming"
+    },
+    {
+      "id": "delivery-semantics-at-least-once-exactly-once",
+      "title": "Delivery Semantics (At-least-once, Exactly-once)",
+      "section": "Message Brokers & Event Streaming"
+    },
+    {
+      "id": "dead-letter-queues-dlq-poison-messages",
+      "title": "Dead Letter Queues (DLQ) & Poison Messages",
+      "section": "Message Brokers & Event Streaming"
+    },
+    {
+      "id": "idempotent-consumer-pattern",
+      "title": "Idempotent Consumer Pattern",
+      "section": "Message Brokers & Event Streaming"
+    },
+    {
+      "id": "event-sourcing-cqrs-pattern",
+      "title": "Event Sourcing & CQRS Pattern",
+      "section": "Message Brokers & Event Streaming"
+    },
+    {
+      "id": "fault-tolerance-distributed-systems",
+      "title": "Fault Tolerance & Distributed Systems",
+      "section": "Resilience, Fault Tolerance & Observability"
+    },
+    {
+      "id": "circuit-breaker-pattern-hystrix-resilience4j",
+      "title": "Circuit Breaker Pattern (Hystrix, Resilience4j)",
+      "section": "Fault Tolerance & Distributed Systems"
+    },
+    {
+      "id": "rate-limiting-algorithms-token-bucket-leaky-bucket",
+      "title": "Rate Limiting Algorithms (Token Bucket, Leaky Bucket)",
+      "section": "Fault Tolerance & Distributed Systems"
+    },
+    {
+      "id": "bulkhead-graceful-degradation",
+      "title": "Bulkhead & Graceful Degradation",
+      "section": "Fault Tolerance & Distributed Systems"
+    },
+    {
+      "id": "distributed-tracing-opentelemetry-jaeger",
+      "title": "Distributed Tracing (OpenTelemetry, Jaeger)",
+      "section": "Fault Tolerance & Distributed Systems"
+    },
+    {
+      "id": "metrics-centralized-logging-alerting-prometheus-grafana-elk",
+      "title": "Metrics, Centralized Logging & Alerting (Prometheus, Grafana, ELK)",
+      "section": "Fault Tolerance & Distributed Systems"
+    },
+    {
+      "id": "zero-trust-architecture-mutual-tls-mtls",
+      "title": "Zero Trust Architecture & Mutual TLS (mTLS)",
+      "section": "Fault Tolerance & Distributed Systems"
+    }
+  ]
+}

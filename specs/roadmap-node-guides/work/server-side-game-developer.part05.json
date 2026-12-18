@@ -1,0 +1,445 @@
+{
+  "matchmaking-systems-algorithms": {
+    "description": "Matchmaking turns a pool of queued players into balanced, low-latency matches by scoring candidate groupings on rating, region, and wait time. This section covers rating systems, queue architecture, ticket lifecycles, and how constraints relax as queues age.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Open Match — Overview",
+        "url": "https://open-match.dev/site/docs/overview/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Matchmaking (video games)",
+        "url": "https://en.wikipedia.org/wiki/Matchmaking_(video_games)"
+      }
+    ]
+  },
+  "skill-based-matchmaking-sbmm": {
+    "description": "Skill-based matchmaking estimates player ability from wins, losses, and per-round performance, then pairs players with similar ratings. Systems balance match quality against queue time, often widening the acceptable rating band the longer a player waits.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Skill-based matchmaking",
+        "url": "https://en.wikipedia.org/wiki/Skill-based_matchmaking"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Matchmaking (video games)",
+        "url": "https://en.wikipedia.org/wiki/Matchmaking_(video_games)"
+      }
+    ]
+  },
+  "elo-rating-glicko-2-system": {
+    "description": "Elo updates two ratings after each game with a fixed K-factor, while Glicko-2 adds a rating deviation that shrinks with activity so uncertain players move faster. Glicko-2 also tracks volatility, which suits seasonal ladders and infrequent players.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Elo rating system",
+        "url": "https://en.wikipedia.org/wiki/Elo_rating_system"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Glicko rating system",
+        "url": "https://en.wikipedia.org/wiki/Glicko_rating_system"
+      },
+      {
+        "kind": "article",
+        "title": "Mark Glickman — The Glicko System",
+        "url": "https://glicko.net/glicko.html"
+      }
+    ]
+  },
+  "microsoft-trueskill-trueskill-2": {
+    "description": "TrueSkill models each player's skill as a Gaussian distribution and updates it through Bayesian inference, which handles team games and free-for-alls natively. TrueSkill 2 extends it with factors such as player experience and game mode for better predictions in team shooters.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — TrueSkill",
+        "url": "https://en.wikipedia.org/wiki/TrueSkill"
+      },
+      {
+        "kind": "official",
+        "title": "TrueSkill — Rating System Documentation",
+        "url": "https://trueskill.org/"
+      }
+    ]
+  },
+  "matchmaking-rating-mmr-hidden-ranking": {
+    "description": "MMR is the hidden numeric estimate of skill that matchmaking reads, while visible rank tiers are derived from it for display. Separating the two lets designers soft-reset displayed ranks each season without discarding the underlying accuracy.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Elo rating system",
+        "url": "https://en.wikipedia.org/wiki/Elo_rating_system"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Skill-based matchmaking",
+        "url": "https://en.wikipedia.org/wiki/Skill-based_matchmaking"
+      }
+    ]
+  },
+  "matchmaking-architecture": {
+    "description": "A matchmaking service queues tickets, scores candidate matches, and hands accepted groups to a server allocator or session service. Keeping tickets in a shared store lets multiple matchmaker instances run in parallel and survive restarts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Open Match — Documentation",
+        "url": "https://open-match.dev/site/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Matchmaking",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/multiplayer/matchmaking/"
+      }
+    ]
+  },
+  "open-match-cloud-native-matchmaker-engine": {
+    "description": "Open Match is an open-source matchmaker that runs on Kubernetes and separates generic queue machinery from game-specific matching logic. Developers implement a custom match function and evaluator, while the core handles tickets, profiles, and assignments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Open Match — Overview",
+        "url": "https://open-match.dev/site/docs/overview/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub — Open Match",
+        "url": "https://github.com/googleforgames/open-match"
+      },
+      {
+        "kind": "docs",
+        "title": "Open Match — Documentation",
+        "url": "https://open-match.dev/site/docs/"
+      }
+    ]
+  },
+  "matchmaking-ticket-lifecycle-pools": {
+    "description": "A ticket moves from creation and pooling through matching, assignment to a game server, and expiry or cancellation. Pools group tickets by mode and region so match functions only compare compatible players and queue statistics stay per pool.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Open Match — Overview (tickets and pools)",
+        "url": "https://open-match.dev/site/docs/overview/"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS GameLift — FlexMatch Matchmaker Overview",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/flexmatchguide/matchmaker-overview.html"
+      }
+    ]
+  },
+  "relaxing-match-quality-over-queue-time": {
+    "description": "As tickets age, the matchmaker gradually widens skill range, accepts higher latency, or allows cross-region play to avoid endless queues. The relaxation schedule should be explicit and tuned, since relaxing too early hurts fairness and too late loses players.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS GameLift — FlexMatch Matchmaker Overview",
+        "url": "https://docs.aws.amazon.com/gamelift/latest/flexmatchguide/matchmaker-overview.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Matchmaking",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/multiplayer/matchmaking/"
+      }
+    ]
+  },
+  "party-squad-weight-balancing": {
+    "description": "Groups that queue together must stay on one team, so the matchmaker treats a party as a single ticket weighted by its aggregate rating and rating uncertainty. Large parties narrow the pool and often need separate queues to avoid unfair matches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Matchmaking (video games)",
+        "url": "https://en.wikipedia.org/wiki/Matchmaking_(video_games)"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Matchmaking",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/multiplayer/matchmaking/"
+      }
+    ]
+  },
+  "lobbies-presence-social-services": {
+    "description": "Lobbies and social services hold the pre-match and between-match layer: party rosters, invitations, presence, chat, and friends. These systems are latency-tolerant compared with gameplay but must stay consistent as players join, disconnect, and move between matches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Lobby",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/multiplayer/lobby/"
+      },
+      {
+        "kind": "docs",
+        "title": "Heroic Labs — Nakama Concepts",
+        "url": "https://heroiclabs.com/docs/nakama/concepts/"
+      }
+    ]
+  },
+  "lobby-presence-management": {
+    "description": "A lobby service tracks membership, ready state, host, and player metadata, and pushes updates to members over WebSockets or polling. Lobby state is usually held in memory or Redis with a short TTL so abandoned lobbies expire automatically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Lobby",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/multiplayer/lobby/"
+      },
+      {
+        "kind": "docs",
+        "title": "Heroic Labs — Nakama Concepts",
+        "url": "https://heroiclabs.com/docs/nakama/concepts/"
+      }
+    ]
+  },
+  "party-invitations-join-leave-ready-check": {
+    "description": "Invitations carry an expiring token that authorises a specific player to join a specific party, preventing guessing of lobby IDs. Ready checks collect each member's confirmation before the host starts matchmaking, and stale members are removed on timeout.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Lobby",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/multiplayer/lobby/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Matchmaking (video games)",
+        "url": "https://en.wikipedia.org/wiki/Matchmaking_(video_games)"
+      }
+    ]
+  },
+  "player-presence-status-in-lobby-in-game-offline": {
+    "description": "Presence tracks a player's current activity such as offline, in lobby, in queue, or in match, along with joinable session details. It is updated best-effort with a heartbeat and expiry, so a crashed client eventually shows offline instead of forever in-game.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Friends (presence and social)",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/social/friends/"
+      },
+      {
+        "kind": "docs",
+        "title": "Heroic Labs — Nakama Concepts (presence)",
+        "url": "https://heroiclabs.com/docs/nakama/concepts/"
+      }
+    ]
+  },
+  "cross-platform-social-graph-friends-list": {
+    "description": "A social graph stores friend relations and pending requests per player, often mirrored from platform friend lists through provider APIs. Friend lists drive invites and party joins, and must handle blocked users and privacy settings across platform boundaries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Friends",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/features/social/friends/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Social graph",
+        "url": "https://en.wikipedia.org/wiki/Social_graph"
+      }
+    ]
+  },
+  "chat-communications": {
+    "description": "In-game chat spans global channels, direct messages, and party chat, each with different moderation and delivery needs. Services usually run chat over WebSockets with server-side rate limits, brief history retention, and moderation hooks before fan-out.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Socket.IO — Rooms",
+        "url": "https://socket.io/docs/v4/rooms/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — The WebSocket API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      }
+    ]
+  },
+  "real-time-in-game-text-global-chat-channels": {
+    "description": "Global and regional channels broadcast messages to many subscribers, so the server fans out through a pub/sub bus or channel service rather than per-client sends. Channel state such as mute lists and per-channel rate limits keeps one spammer from reaching everyone.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis — Pub/Sub",
+        "url": "https://redis.io/docs/latest/develop/pubsub/"
+      },
+      {
+        "kind": "official",
+        "title": "Socket.IO — Rooms",
+        "url": "https://socket.io/docs/v4/rooms/"
+      }
+    ]
+  },
+  "voice-chat-integration-vivox-discord-sdk-webrtc": {
+    "description": "Voice integration embeds a vendor SDK or voice service alongside WebRTC and positional audio, handling microphone capture and low-latency mixing. The game server usually manages voice channel membership and access tokens, while media flows through the voice provider.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — WebRTC API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Voice over IP",
+        "url": "https://en.wikipedia.org/wiki/Voice_over_IP"
+      }
+    ]
+  },
+  "profanity-filtering-chat-moderation-pipelines": {
+    "description": "Moderation pipelines run messages through blocklists, heuristics, or ML classifiers before they reach recipients and can escalate to human review. False positives are costly, so most systems combine fast deterministic filters with reporting, muting, and rate limits.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Profanity filter",
+        "url": "https://en.wikipedia.org/wiki/Profanity_filter"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Content moderation",
+        "url": "https://en.wikipedia.org/wiki/Content_moderation"
+      }
+    ]
+  },
+  "in-memory-state-fast-caching": {
+    "description": "In-memory data stores keep the hot state of live matches, sessions, queues, and leaderboards below a millisecond away from the server. This section covers Redis data structures, pub/sub, distributed locks, and how ephemeral state is separated from durable player data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis — Develop with Redis",
+        "url": "https://redis.io/docs/latest/develop/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — In-memory database",
+        "url": "https://en.wikipedia.org/wiki/In-memory_database"
+      }
+    ]
+  },
+  "in-memory-data-stores": {
+    "description": "In-memory databases hold the working set in RAM, trading durability guarantees and capacity for microsecond reads and writes. They typically persist through snapshots and append-only logs, so a crash can lose the last moments of writes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikipedia — In-memory database",
+        "url": "https://en.wikipedia.org/wiki/In-memory_database"
+      },
+      { "kind": "docs", "title": "Wikipedia — Redis", "url": "https://en.wikipedia.org/wiki/Redis" }
+    ]
+  },
+  "redis-sorted-sets-leaderboards-ranks": {
+    "description": "Redis sorted sets keep members ordered by a floating-point score, so ZADD updates a score and ZREVRANGE returns a ranked page in logarithmic time. Leaderboards build on these commands plus periodic snapshots, because one huge sorted set only scales so far.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis — Sorted sets",
+        "url": "https://redis.io/docs/latest/develop/data-types/sorted-sets/"
+      },
+      {
+        "kind": "official",
+        "title": "Redis — ZADD",
+        "url": "https://redis.io/docs/latest/commands/zadd/"
+      }
+    ]
+  },
+  "redis-pub-sub-keyspace-notifications": {
+    "description": "Redis pub/sub delivers messages to channel subscribers with no persistence, while keyspace notifications publish events when keys are modified or expire. Fan-out is fast, but owners must handle missed messages by resyncing from durable state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis — Keyspace Notifications",
+        "url": "https://redis.io/docs/latest/develop/use/keyspace-notifications/"
+      },
+      {
+        "kind": "official",
+        "title": "Redis — Pub/Sub",
+        "url": "https://redis.io/docs/latest/develop/pubsub/"
+      },
+      {
+        "kind": "official",
+        "title": "Redis — PSUBSCRIBE",
+        "url": "https://redis.io/docs/latest/commands/psubscribe/"
+      }
+    ]
+  },
+  "distributed-locking-mutexes-redlock": {
+    "description": "Distributed locks such as Redlock coordinate actions across server instances by setting keys with random tokens and expiry, releasing only when the token matches. Fencing tokens or idempotent operations are still required because pauses and clock drift can let two holders overlap.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis — Distributed Locks",
+        "url": "https://redis.io/docs/latest/develop/use/patterns/distributed-locks/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Lock (computer science)",
+        "url": "https://en.wikipedia.org/wiki/Lock_(computer_science)"
+      }
+    ]
+  },
+  "keydb-dragonfly-high-throughput-in-memory": {
+    "description": "KeyDB and Dragonfly are Redis-compatible in-memory stores that aim for higher throughput through multithreaded execution, snapshots, and tiered memory. They drop into existing Redis clients, but feature coverage differs, so verify the commands your game depends on.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub — Dragonfly",
+        "url": "https://github.com/dragonflydb/dragonfly"
+      },
+      { "kind": "docs", "title": "GitHub — KeyDB", "url": "https://github.com/Snapchat/KeyDB" }
+    ]
+  },
+  "session-caching-state": {
+    "description": "Session caches map a player or connection to their current server, match, and auth context, so requests route without touching a database. Entries need short TTLs and invalidation on disconnect or migration, otherwise players reconnect to dead matches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis — Patterns and Use Cases",
+        "url": "https://redis.io/docs/latest/develop/use/patterns/"
+      },
+      {
+        "kind": "official",
+        "title": "Redis — EXPIRE",
+        "url": "https://redis.io/docs/latest/commands/expire/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wikipedia — Cache (computing)",
+        "url": "https://en.wikipedia.org/wiki/Cache_(computing)"
+      }
+    ]
+  },
+  "active-game-server-allocations-heartbeats": {
+    "description": "An allocator keeps a table of active server instances with heartbeat timestamps and capacity, so a matchmaker can pick a ready server. Missing heartbeats mark instances unhealthy and free their reservations, preventing routing of players to crashed processes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Agones — Health Checking",
+        "url": "https://agones.dev/site/docs/guides/health-checking/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — PlayFab Multiplayer Servers",
+        "url": "https://learn.microsoft.com/en-us/gaming/playfab/multiplayer/servers/"
+      }
+    ]
+  },
+  "temporary-match-state-reconnect-tokens": {
+    "description": "Transient match data such as in-progress scores and reconnect tokens lives in memory or a fast store with expiry, letting disconnected players rejoin within a grace period. If the match server dies that copy is lost, so important results must be persisted as they settle.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis — EXPIRE",
+        "url": "https://redis.io/docs/latest/commands/expire/"
+      },
+      {
+        "kind": "official",
+        "title": "Agones — GameServer Lifecycle",
+        "url": "https://agones.dev/site/docs/guides/health-checking/"
+      }
+    ]
+  },
+  "relational-nosql-storage": {
+    "description": "Durable storage splits between relational databases for accounts, currency, and transactions, and NoSQL or blob stores for profiles, logs, and replay files. This section covers ACID guarantees, pooling, read replicas, and where each store type fits.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL — Documentation",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      { "kind": "docs", "title": "Wikipedia — NoSQL", "url": "https://en.wikipedia.org/wiki/NoSQL" }
+    ]
+  }
+}

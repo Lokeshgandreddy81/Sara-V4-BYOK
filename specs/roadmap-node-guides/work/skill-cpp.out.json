@@ -1,0 +1,1782 @@
+{
+  "introduction-to-language": {
+    "description": "C++ is a statically typed, compiled, multi-paradigm language designed for high-performance systems software, game engines, embedded firmware, and latency-critical services. It pairs direct hardware and memory control with zero-overhead abstractions like templates, RAII, and generic containers.",
+    "resources": [
+      {
+        "title": "Get Started with C++ — Standard C++",
+        "url": "https://isocpp.org/get-started",
+        "kind": "official"
+      }
+    ]
+  },
+  "language-overview": {
+    "description": "Created by Bjarne Stroustrup as an extension of C, C++ evolved through ISO standards from C++98 to C++23 into a modern language emphasizing type safety, deterministic resource lifetimes, and native machine-code performance. Developers choose it when predictable latency and fine-grained memory layout matter.",
+    "resources": [
+      {
+        "title": "Get Started with C++ — Standard C++",
+        "url": "https://isocpp.org/get-started",
+        "kind": "official"
+      }
+    ]
+  },
+  "what-is-c": {
+    "description": "C++ is a general-purpose compiled programming language that runs close to the hardware while supporting procedural, object-oriented, functional, and generic programming. It compiles directly to native machine instructions without requiring a garbage-collected runtime.",
+    "resources": [
+      {
+        "title": "Learn C++ — Free C++ Tutorials",
+        "url": "https://www.learncpp.com/",
+        "kind": "course"
+      }
+    ]
+  },
+  "why-use-c": {
+    "description": "Engineers reach for C++ when every microsecond or megabyte counts—in browsers, databases, trading engines, robotics, graphics pipelines, and AI inference runtimes. Deterministic destruction via RAII and direct control over memory layout enable predictable performance without GC pauses.",
+    "resources": [
+      {
+        "title": "Get Started with C++ — Standard C++",
+        "url": "https://isocpp.org/get-started",
+        "kind": "official"
+      }
+    ]
+  },
+  "c-vs-c": {
+    "description": "While C++ inherits much of C's syntax and ABI interoperability, modern C++ replaces manual malloc/free, void pointers, and preprocessor macros with RAII smart pointers, std::string, references, templates, and strong type checking. Good C++ avoids C-style casts and raw owning pointers.",
+    "resources": [
+      {
+        "title": "Standard C++ FAQ",
+        "url": "https://isocpp.org/faq",
+        "kind": "official"
+      }
+    ]
+  },
+  "core-philosophy": {
+    "description": "C++ follows the zero-overhead principle: you do not pay for language features you do not use, and features you do use should compile down as efficiently as hand-written low-level code. It trusts programmers with direct hardware access while offering high-level abstractions to express intent safely.",
+    "resources": [
+      {
+        "title": "C++ Core Guidelines",
+        "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+        "kind": "docs"
+      }
+    ]
+  },
+  "compiled-vs-interpreted": {
+    "description": "C++ is ahead-of-time compiled into platform-specific machine code, performing type checking, inlining, loop vectorization, and dead-code elimination before execution. Unlike interpreted or bytecode languages, C++ trades longer build times and platform-specific binaries for maximum runtime speed.",
+    "resources": [
+      {
+        "title": "GCC Online Documentation",
+        "url": "https://gcc.gnu.org/onlinedocs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "multi-paradigm-paradigm": {
+    "description": "Rather than forcing a single style, C++ blends procedural functions, object-oriented class hierarchies, generic template programming, and functional idioms like lambdas and ranges. Effective C++ codebases pick the cleanest paradigm for each subsystem instead of over-using inheritance.",
+    "resources": [
+      {
+        "title": "Standard C++ FAQ",
+        "url": "https://isocpp.org/faq",
+        "kind": "official"
+      }
+    ]
+  },
+  "zero-cost-abstractions": {
+    "description": "Zero-cost abstractions let developers write expressive, type-safe code—such as std::unique_ptr, std::span, range views, and constexpr functions—that the compiler optimizes into the same tight assembly as raw pointers and manual loops. This lets libraries offer safety without sacrificing throughput.",
+    "resources": [
+      {
+        "title": "C++ Core Guidelines",
+        "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+        "kind": "docs"
+      }
+    ]
+  },
+  "setting-up-your-environment": {
+    "description": "Getting productive in C++ requires installing a standards-compliant compiler toolchain (GCC, Clang, or MSVC), a debugger, a build generator like CMake, and an editor with clangd or IntelliSense support. Configuring warnings (-Wall -Wextra) and a recent C++ standard early prevents subtle bugs.",
+    "resources": [
+      {
+        "title": "Get Started with C++ — Standard C++",
+        "url": "https://isocpp.org/get-started",
+        "kind": "official"
+      }
+    ]
+  },
+  "toolchain-setup": {
+    "description": "A C++ toolchain combines a preprocessor, compiler, assembler, linker, and standard library implementation (libstdc++, libc++, or MSVC STL). Matching compiler, standard library, and ABI versions across dependencies avoids mysterious link-time errors.",
+    "resources": [
+      {
+        "title": "GCC Online Documentation",
+        "url": "https://gcc.gnu.org/onlinedocs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "installing-c": {
+    "description": "Installing C++ means installing a compiler suite for your OS: GCC or Clang via package managers on Linux, Xcode Command Line Tools on macOS, or Visual Studio Build Tools / MinGW-w64 on Windows. Verify installation by checking compiler version flags like g++ --version or clang++ --version.",
+    "resources": [
+      {
+        "title": "Learn C++ — Free C++ Tutorials",
+        "url": "https://www.learncpp.com/",
+        "kind": "course"
+      }
+    ]
+  },
+  "running-your-first-program": {
+    "description": "A minimal C++ program defines int main(), includes <iostream> (or <print> in C++23), writes output, and returns 0 on success. Compile it from the terminal with a standard flag such as g++ -std=c++20 -Wall -Wextra main.cpp -o main and run the resulting native executable.",
+    "resources": [
+      {
+        "title": "Learn C++ — Free C++ Tutorials",
+        "url": "https://www.learncpp.com/",
+        "kind": "course"
+      }
+    ]
+  },
+  "development-environment": {
+    "description": "A well-configured C++ development environment integrates compiler flags, compile_commands.json for accurate code navigation, clang-format for consistent style, and sanitizers (ASan, UBSan) for catching memory errors during local runs.",
+    "resources": [
+      {
+        "title": "Google C++ Style Guide",
+        "url": "https://google.github.io/styleguide/cppguide.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "code-editors-ides": {
+    "description": "C++ editors range from lightweight editors enhanced with clangd language servers to full IDEs providing integrated CMake presets, visual call-stack debugging, memory views, and automated refactoring across headers and translation units.",
+    "resources": [
+      {
+        "title": "Get Started with C++ — Standard C++",
+        "url": "https://isocpp.org/get-started",
+        "kind": "official"
+      }
+    ]
+  },
+  "vs-code-clion-visual-studio": {
+    "description": "Visual Studio offers the deepest native MSVC debugging and profiling experience on Windows, CLion provides cross-platform CMake and refactoring intelligence, and VS Code with the C/C++ or clangd extensions gives a fast, customizable workflow across Linux, macOS, and Windows.",
+    "resources": [
+      {
+        "title": "MSVC C/C++ Compiler Reference — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/build/reference/compiling-a-c-cpp-program?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "basic-operations": {
+    "description": "C++ provides a rich set of arithmetic, relational, logical, bitwise, and compound assignment operators with strict precedence and associativity rules. Understanding integer promotion, signed overflow undefined behavior, and short-circuit evaluation prevents hard-to-spot logic bugs.",
+    "resources": [
+      {
+        "title": "Learn C++ — Free C++ Tutorials",
+        "url": "https://www.learncpp.com/",
+        "kind": "course"
+      }
+    ]
+  },
+  "fundamental-operators": {
+    "description": "Core C++ operators cover math (+, -, *, /, %), comparisons (==, !=, <, <=>, >=), and boolean logic (&&, ||, !). Parenthesizing complex expressions makes evaluation order explicit and keeps code readable across mixed operator precedences.",
+    "resources": [
+      {
+        "title": "C++ Core Guidelines",
+        "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+        "kind": "docs"
+      }
+    ]
+  },
+  "arithmetic-operators": {
+    "description": "Arithmetic operators (+, -, *, /, %) behave differently for integer and floating-point operands: integer division truncates toward zero, while modulo computes the remainder. Watch for signed integer overflow (undefined behavior) and unintended unsigned wraparound in size calculations.",
+    "resources": [
+      {
+        "title": "Learn C++ — Free C++ Tutorials",
+        "url": "https://www.learncpp.com/",
+        "kind": "course"
+      }
+    ]
+  },
+  "logical-operators": {
+    "description": "Logical AND (&&), OR (||), and NOT (!) operate on boolean values and short-circuit from left to right, skipping the right-hand operand once the outcome is determined. Short-circuiting lets you safely write guards like if (ptr != nullptr && ptr->is_valid()).",
+    "resources": [
+      {
+        "title": "Standard C++ FAQ",
+        "url": "https://isocpp.org/faq",
+        "kind": "official"
+      }
+    ]
+  },
+  "low-level-operators": {
+    "description": "Bitwise and compound assignment operators manipulate individual bits and update variables in place, making them indispensable for bitmasks, flags, serialization protocols, graphics shaders, and hardware register programming.",
+    "resources": [
+      {
+        "title": "Google C++ Style Guide",
+        "url": "https://google.github.io/styleguide/cppguide.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "bitwise-operators": {
+    "description": "Bitwise operators (&, |, ^, ~, <<, >>) perform bit-by-bit logic and shifts on unsigned integral types for flag masks, packing fields, and fast power-of-two scaling. Always use unsigned integers for bit manipulation to avoid implementation-defined or undefined shift behavior on signed values.",
+    "resources": [
+      {
+        "title": "C++ Core Guidelines",
+        "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+        "kind": "docs"
+      }
+    ]
+  },
+  "compound-assignment-operators": {
+    "description": "Compound assignment operators (+=, -=, *=, /=, &=, |=, <<=) combine an operation with assignment in a single expression and evaluate the left-hand target only once. For user-defined types, implementing operator+= first and expressing operator+ in terms of it avoids code duplication.",
+    "resources": [
+      {
+        "title": "Standard C++ FAQ",
+        "url": "https://isocpp.org/faq",
+        "kind": "official"
+      }
+    ]
+  },
+  "control-flow-statements": {
+    "description": "Control flow statements direct execution through branches (if/else, switch) and iteration (for, while, do-while, range-based for), with early exits via break, continue, and return. Modern C++ adds init-statements inside if and switch to keep temporary variables tightly scoped.",
+    "resources": [
+      {
+        "title": "C++ Core Guidelines",
+        "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+        "kind": "docs"
+      }
+    ]
+  },
+  "conditional-branches": {
+    "description": "Conditional branching selects execution paths based on boolean predicates or discrete integral/enum values. Using if constexpr in templates discards untaken branches at compile time, preventing invalid instantiations and eliminating runtime checks.",
+    "resources": [
+      {
+        "title": "Standard C++ FAQ",
+        "url": "https://isocpp.org/faq",
+        "kind": "official"
+      }
+    ]
+  },
+  "if-else-switch-goto": {
+    "description": "Use if/else for general boolean conditions and switch for multi-way dispatch over integral or enum values (marking intentional fallthrough with [[fallthrough]]). Reserve goto strictly for rare low-level cases like breaking out of deeply nested loops, preferring RAII over cleanup labels.",
+    "resources": [
+      {
+        "title": "Google C++ Style Guide",
+        "url": "https://google.github.io/styleguide/cppguide.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "loop-constructs": {
+    "description": "C++ offers counter-controlled, condition-controlled, and range-based loops to repeat computations cleanly over indices, iterators, or collections. Choosing the right loop construct—or a standard algorithm—reduces off-by-one bugs and clarifies traversal intent.",
+    "resources": [
+      {
+        "title": "C++ Standard Library Iterators — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/standard-library/iterators?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "for-while-do-while-loops": {
+    "description": "A for loop groups initialization, condition, and increment cleanly for counted iteration; a while loop checks its condition before every iteration; and a do-while loop guarantees at least one execution before testing the exit condition.",
+    "resources": [
+      {
+        "title": "C++ Standard Library Iterators & Loops — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/standard-library/iterators?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "range-based-for-loops": {
+    "description": "Introduced in C++11, range-based for loops (for (const auto& elem : container)) iterate cleanly over any type exposing begin() and end() without manual index or iterator boilerplate. Bind by const auto& to avoid expensive copies or auto& when mutating elements in place.",
+    "resources": [
+      {
+        "title": "C++ Standard Library Iterators — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/standard-library/iterators?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "functions": {
+    "description": "Functions encapsulate reusable logic with explicit parameter types, return types, and passing semantics (by value, const reference, or rvalue reference). Modern C++ enhances functions with overloading, lambdas, default arguments, noexcept specifications, and compile-time constexpr evaluation.",
+    "resources": [
+      {
+        "title": "Function Templates & Functions — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/function-templates/",
+        "kind": "course"
+      }
+    ]
+  },
+  "overloading-mechanisms": {
+    "description": "C++ allows multiple functions or operators to share a single name as long as their parameter lists differ, letting the compiler select the best match during overload resolution at compile time. Careful overload design avoids ambiguous conversions.",
+    "resources": [
+      {
+        "title": "Function Templates & Overloading — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/function-templates/",
+        "kind": "course"
+      }
+    ]
+  },
+  "function-overloading": {
+    "description": "Function overloading defines multiple implementations under the same identifier differentiated by parameter count, parameter types, or const/ref qualifiers (not return type alone). The compiler ranks exact matches, promotions, and implicit conversions to bind the call statically.",
+    "resources": [
+      {
+        "title": "Function Templates & Overloading — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/function-templates/",
+        "kind": "course"
+      }
+    ]
+  },
+  "operator-overloading": {
+    "description": "Operator overloading lets user-defined types like matrices, complex numbers, or smart pointers support natural syntax (+, ==, <=>, [], ->, <<). Follow conventional algebraic semantics and prefer non-member friend functions for symmetric binary operators so implicit conversions work on both sides.",
+    "resources": [
+      {
+        "title": "Google C++ Style Guide",
+        "url": "https://google.github.io/styleguide/cppguide.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "callable-objects": {
+    "description": "Beyond regular function pointers, C++ supports functors (classes overloading operator()), anonymous lambdas, and type-erased std::function wrappers. Callable objects carry state cleanly into STL algorithms, callbacks, and asynchronous task queues.",
+    "resources": [
+      {
+        "title": "Introduction to Lambdas — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-lambdas-anonymous-functions/",
+        "kind": "course"
+      }
+    ]
+  },
+  "lambdas": {
+    "description": "Lambda expressions ([captures](params) -> ret { body }) define concise inline function objects on the fly, capturing enclosing variables by value ([=]) or reference ([&]). The compiler generates a unique closure type with zero call overhead, making lambdas ideal for STL predicates and callbacks.",
+    "resources": [
+      {
+        "title": "Introduction to Lambdas — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-lambdas-anonymous-functions/",
+        "kind": "course"
+      }
+    ]
+  },
+  "static-polymorphism": {
+    "description": "Static polymorphism resolves polymorphic behavior at compile time using function overloading, templates, concepts, or CRTP instead of virtual function tables. Because calls are known statically, the compiler can inline them aggressively with zero runtime dispatch overhead.",
+    "resources": [
+      {
+        "title": "Virtual Functions & Compile-Time vs Runtime Polymorphism — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/virtual-functions/",
+        "kind": "course"
+      }
+    ]
+  },
+  "data-types": {
+    "description": "C++'s type system determines object size, alignment, memory layout, and valid operations at compile time, spanning fundamental arithmetic types, fixed-width integers, enums, structs, and classes. Strong typing catches interface mismatches before code ever runs.",
+    "resources": [
+      {
+        "title": "Standard C++ ISO Status & Language Reference",
+        "url": "https://isocpp.org/std/status",
+        "kind": "official"
+      }
+    ]
+  },
+  "static-system": {
+    "description": "In a statically typed language, every variable, expression, and function parameter has a type checked by the compiler prior to code generation. Static typing allows compact memory representations without per-object type tags and eliminates whole classes of runtime type errors.",
+    "resources": [
+      {
+        "title": "C++ Core Guidelines",
+        "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+        "kind": "docs"
+      }
+    ]
+  },
+  "static-typing": {
+    "description": "Static typing binds types at compile time while tools like auto, decltype, and template argument deduction remove redundant type repetition without sacrificing type safety. Prefer strongly typed wrappers or enum class over raw integers for domain identifiers.",
+    "resources": [
+      {
+        "title": "Google C++ Style Guide",
+        "url": "https://google.github.io/styleguide/cppguide.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "fundamental-primitive-types": {
+    "description": "Fundamental types include bool, character types (char, char8_t), signed and unsigned integers (short, int, long, long long), and IEEE floating-point types (float, double). Because primitive integer widths vary by platform, use <cstdint> fixed-width types like int32_t and uint64_t when exact bit widths matter.",
+    "resources": [
+      {
+        "title": "Learn C++ — Free C++ Tutorials",
+        "url": "https://www.learncpp.com/",
+        "kind": "course"
+      }
+    ]
+  },
+  "type-introspection": {
+    "description": "Type introspection inspects type properties either at compile time (via sizeof, alignof, type traits, and concepts) or at runtime through RTTI on polymorphic hierarchies. Prefer compile-time introspection whenever possible to avoid runtime overhead.",
+    "resources": [
+      {
+        "title": "dynamic_cast & Runtime Type Checks — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/cpp/dynamic-cast-operator?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "dynamic-typing": {
+    "description": "Although C++ is statically typed, standard utilities like std::variant (type-safe discriminated union) and std::any (type-erased container) provide controlled runtime type flexibility when exact types are only known dynamically, such as parsing JSON or scripting bridges.",
+    "resources": [
+      {
+        "title": "Templates, Exceptions, Lambdas & Modern C++ — Learn Modern C++",
+        "url": "https://learnmoderncpp.com/templates-exceptions-lambdas-smart-pointers/",
+        "kind": "article"
+      }
+    ]
+  },
+  "rtti": {
+    "description": "Run-Time Type Information (RTTI) embeds type metadata in polymorphic classes (those with at least one virtual function) to power dynamic_cast and typeid. Some embedded and game engines disable RTTI (-fno-rtti) to shrink binary size and rely on virtual dispatch or custom type tags instead.",
+    "resources": [
+      {
+        "title": "dynamic_cast Operator — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/cpp/dynamic-cast-operator?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "pointers-and-references": {
+    "description": "Pointers store memory addresses that can be reassigned or null, while references act as non-null aliases bound once to an existing object. Mastering object lifetimes, ownership semantics, and smart pointers is the foundation of memory-safe C++.",
+    "resources": [
+      {
+        "title": "Introduction to Pointers — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-pointers/",
+        "kind": "course"
+      }
+    ]
+  },
+  "memory-semantics": {
+    "description": "C++ distinguishes automatic (stack), static, thread-local, and dynamic (heap) storage durations, with strict rules governing object construction, aliasing, and destruction. Understanding value vs reference semantics prevents dangling pointers and unnecessary heap allocations.",
+    "resources": [
+      {
+        "title": "Introduction to Pointers — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-pointers/",
+        "kind": "course"
+      }
+    ]
+  },
+  "references": {
+    "description": "Lvalue references (T& and const T&) alias an existing object without copying and cannot be reseated or null, making const T& the default for read-only non-trivial parameters. Rvalue references (T&&) bind to temporaries to enable move semantics and perfect forwarding.",
+    "resources": [
+      {
+        "title": "Introduction to Pointers — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-pointers/",
+        "kind": "course"
+      }
+    ]
+  },
+  "memory-model": {
+    "description": "The C++11 memory model defines how threads interact through memory, specifying sequenced-before and happens-before relationships, atomic operations, and memory orderings (relaxed, acquire-release, sequentially consistent). Data races on non-atomic shared objects cause undefined behavior.",
+    "resources": [
+      {
+        "title": "POCO & C++ Multithreading Documentation",
+        "url": "https://pocoproject.org/documentation.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "lifetime-of-objects": {
+    "description": "An object's lifetime begins once its storage is allocated and initialization completes, and ends when its destructor starts or storage is reused. Accessing an object before construction or after destruction produces dangling references and undefined behavior.",
+    "resources": [
+      {
+        "title": "std::unique_ptr & Object Lifetimes — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/stdunique_ptr/",
+        "kind": "course"
+      }
+    ]
+  },
+  "raw-pointers": {
+    "description": "A raw pointer (T*) holds a typed memory address or nullptr and supports dereferencing (*p), member access (p->m), and pointer arithmetic across contiguous arrays. In modern C++, use raw pointers strictly as non-owning observers rather than manual memory owners.",
+    "resources": [
+      {
+        "title": "Introduction to Pointers — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-pointers/",
+        "kind": "course"
+      }
+    ]
+  },
+  "new-delete-operators": {
+    "description": "The new and delete operators (and array forms new[] and delete[]) dynamically allocate and free heap objects while invoking constructors and destructors. Modern C++ discourages naked new/delete in application code in favor of std::make_unique, std::make_shared, and STL containers.",
+    "resources": [
+      {
+        "title": "std::unique_ptr vs Raw new/delete — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/stdunique_ptr/",
+        "kind": "course"
+      }
+    ]
+  },
+  "memory-leakage": {
+    "description": "A memory leak occurs when heap-allocated memory loses all reachable pointers without being freed, causing steady memory growth over long-running processes. Prevent leaks systematically with RAII containers and smart pointers, and detect them in tests using AddressSanitizer or Valgrind.",
+    "resources": [
+      {
+        "title": "std::shared_ptr & Leak Prevention — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/stdshared_ptr/",
+        "kind": "course"
+      }
+    ]
+  },
+  "smart-pointers": {
+    "description": "Smart pointers in <memory> wrap raw pointers in RAII classes that express clear ownership semantics and automatically free resources when leaving scope, even if exceptions are thrown. Choosing unique_ptr, shared_ptr, or weak_ptr documents ownership directly in the type signature.",
+    "resources": [
+      {
+        "title": "Templates, Exceptions, Lambdas & Smart Pointers — Learn Modern C++",
+        "url": "https://learnmoderncpp.com/templates-exceptions-lambdas-smart-pointers/",
+        "kind": "article"
+      }
+    ]
+  },
+  "unique-ptr": {
+    "description": "std::unique_ptr models exclusive single ownership of a heap object with zero size or runtime overhead compared to a raw pointer. It cannot be copied—only moved via std::move—and should be created with std::make_unique to guarantee exception safety.",
+    "resources": [
+      {
+        "title": "std::unique_ptr — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/stdunique_ptr/",
+        "kind": "course"
+      }
+    ]
+  },
+  "shared-ptr": {
+    "description": "std::shared_ptr manages shared ownership through an atomic reference-counted control block, destroying the managed object when the last owning shared_ptr is reset or goes out of scope. Construct it with std::make_shared so the object and control block share one contiguous allocation.",
+    "resources": [
+      {
+        "title": "std::shared_ptr — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/stdshared_ptr/",
+        "kind": "course"
+      }
+    ]
+  },
+  "weak-ptr": {
+    "description": "std::weak_ptr holds a non-owning reference to an object managed by std::shared_ptr without incrementing its strong reference count, breaking cyclic reference leaks in graphs and caches. Call lock() to safely promote it to a temporary shared_ptr if the target is still alive.",
+    "resources": [
+      {
+        "title": "std::shared_ptr & std::weak_ptr — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/stdshared_ptr/",
+        "kind": "course"
+      }
+    ]
+  },
+  "structuring-codebase": {
+    "description": "Scaling a C++ project beyond a single file requires organizing declarations and definitions cleanly across headers, source files, namespaces, and C++20 modules. Good module boundaries keep build times fast and prevent symbol collisions across libraries.",
+    "resources": [
+      {
+        "title": "User-Defined Namespaces & Header Files — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/user-defined-namespaces-and-the-scope-resolution-operator/",
+        "kind": "course"
+      }
+    ]
+  },
+  "scoping-isolation": {
+    "description": "Scoping rules determine where identifiers are visible and when automatic objects are destroyed, while namespaces partition large codebases logically to avoid global name clashes. Keeping variables in the narrowest enclosing scope prevents accidental reuse.",
+    "resources": [
+      {
+        "title": "User-Defined Namespaces & Scope — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/user-defined-namespaces-and-the-scope-resolution-operator/",
+        "kind": "course"
+      }
+    ]
+  },
+  "scope": {
+    "description": "C++ defines block, function, class, namespace, and file scopes that control identifier lookup and object lifetime. Anonymous namespaces inside .cpp files give helpers internal linkage so they stay private to that translation unit without polluting the global symbol table.",
+    "resources": [
+      {
+        "title": "User-Defined Namespaces & Scope — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/user-defined-namespaces-and-the-scope-resolution-operator/",
+        "kind": "course"
+      }
+    ]
+  },
+  "namespaces": {
+    "description": "Namespaces group related types and functions under a qualified prefix (such as std:: or mylib::net::) to prevent name collisions across libraries. Avoid writing using namespace std; in header files so downstream consumers never inherit unexpected name pollution.",
+    "resources": [
+      {
+        "title": "User-Defined Namespaces — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/user-defined-namespaces-and-the-scope-resolution-operator/",
+        "kind": "course"
+      }
+    ]
+  },
+  "compilation-units": {
+    "description": "Each .cpp file together with all of its #include headers forms a single translation unit that the compiler turns into an object file before the linker merges them. Respecting the One Definition Rule (ODR) across translation units prevents duplicate-symbol and ABI errors.",
+    "resources": [
+      {
+        "title": "MSVC C/C++ Compilation & Translation Units — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/build/reference/compiling-a-c-cpp-program?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "headers-cpp-files": {
+    "description": "Header files (.h/.hpp) expose public declarations, class layouts, and templates protected by include guards or #pragma once, while .cpp files hold out-of-line function definitions. Separating interface from implementation lets you recompile only changed .cpp files during iteration.",
+    "resources": [
+      {
+        "title": "User-Defined Namespaces & Headers — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/user-defined-namespaces-and-the-scope-resolution-operator/",
+        "kind": "course"
+      }
+    ]
+  },
+  "forward-declaration": {
+    "description": "A forward declaration (such as class Widget;) tells the compiler a type exists without including its full header definition, which suffices for pointers, references, and function signatures. Forward declarations cut compile-time header dependencies and break circular include cycles.",
+    "resources": [
+      {
+        "title": "Class Templates & Forward Declarations — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/class-templates/",
+        "kind": "course"
+      }
+    ]
+  },
+  "structures-and-classes": {
+    "description": "Structs and classes bundle data members and member functions into user-defined types with access control (public, protected, private), differing only in default visibility (public for struct, private for class). Use struct for passive data aggregates and class when enforcing invariants.",
+    "resources": [
+      {
+        "title": "Class Templates & Classes — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/class-templates/",
+        "kind": "course"
+      }
+    ]
+  },
+  "polymorphism-dispatch": {
+    "description": "Runtime polymorphism lets code manipulate diverse derived types through a common base pointer or reference using virtual methods. Understanding virtual dispatch costs, virtual destructors, and abstract interfaces keeps object-oriented hierarchies clean and leak-free.",
+    "resources": [
+      {
+        "title": "Virtual Functions & Polymorphism — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/virtual-functions/",
+        "kind": "course"
+      }
+    ]
+  },
+  "object-oriented-programming": {
+    "description": "Object-oriented programming in C++ combines encapsulation of invariants, abstraction through interfaces, and runtime polymorphism via inheritance. Prefer composition over deep inheritance trees so classes remain easy to test, copy, and reason about.",
+    "resources": [
+      {
+        "title": "Pure Virtual Functions & Abstract Interfaces — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/pure-virtual-functions-abstract-base-classes-and-interface-classes/",
+        "kind": "course"
+      }
+    ]
+  },
+  "dynamic-polymorphism": {
+    "description": "Dynamic polymorphism defers method selection until runtime based on the actual derived object behind a base pointer or reference. Always give polymorphic base classes a virtual destructor so deleting through a base pointer invokes the derived destructor properly.",
+    "resources": [
+      {
+        "title": "Virtual Functions & Polymorphism — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/virtual-functions/",
+        "kind": "course"
+      }
+    ]
+  },
+  "virtual-methods": {
+    "description": "Marking a member function virtual enables derived classes to customize its behavior, while the override keyword asks the compiler to verify an exact signature match. Pure virtual functions (= 0) define abstract interfaces that concrete subclasses must implement.",
+    "resources": [
+      {
+        "title": "Pure Virtual Functions & Interfaces — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/pure-virtual-functions-abstract-base-classes-and-interface-classes/",
+        "kind": "course"
+      }
+    ]
+  },
+  "virtual-tables": {
+    "description": "Compilers typically implement virtual dispatch by storing a hidden vptr pointer in each polymorphic object pointing to its class's static vtable of function pointers. A virtual call adds one pointer indirection and prevents inlining unless the compiler can devirtualize the concrete type.",
+    "resources": [
+      {
+        "title": "Virtual Functions & Virtual Tables — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/virtual-functions/",
+        "kind": "course"
+      }
+    ]
+  },
+  "inheritance-lifecycle": {
+    "description": "Derived objects construct base subobjects first and destroy them in reverse order, with constructors and destructors always resolving virtual calls to the currently executing class level. Careful special-member design prevents object slicing and resource corruption.",
+    "resources": [
+      {
+        "title": "Pure Virtual Functions & Destruction Order — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/pure-virtual-functions-abstract-base-classes-and-interface-classes/",
+        "kind": "course"
+      }
+    ]
+  },
+  "multiple-inheritance": {
+    "description": "C++ allows a class to inherit from more than one base class, which works cleanly when inheriting multiple stateless pure-virtual interfaces (mixins). Inheriting state from multiple concrete bases complicates memory layout, constructor order, and name ambiguity.",
+    "resources": [
+      {
+        "title": "Pure Virtual Functions & Interface Classes — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/pure-virtual-functions-abstract-base-classes-and-interface-classes/",
+        "kind": "course"
+      }
+    ]
+  },
+  "diamond-inheritance": {
+    "description": "Diamond inheritance occurs when two parent classes inherit from the same grandparent and a child inherits from both parents, duplicating the grandparent subobject by default. Declaring virtual inheritance (class B : virtual public A) merges the shared base into a single instance initialized by the most-derived class.",
+    "resources": [
+      {
+        "title": "Standard C++ FAQ",
+        "url": "https://isocpp.org/faq",
+        "kind": "official"
+      }
+    ]
+  },
+  "rule-of-zero-five-three": {
+    "description": "The Rule of Zero advises writing classes that manage resources via RAII members (std::string, std::vector, std::unique_ptr) so you declare no custom destructor, copy, or move operations. If a class manually owns a raw resource, follow the Rule of Five (or Three in C++98) by explicitly defining or deleting destructor, copy/move constructors, and copy/move assignment.",
+    "resources": [
+      {
+        "title": "Resource Ownership & Smart Pointers — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/stdshared_ptr/",
+        "kind": "course"
+      }
+    ]
+  },
+  "exception-handling": {
+    "description": "C++ exception handling separates error detection (throw) from error recovery (try/catch), unwinding the stack and invoking RAII destructors automatically along the way. Combining standard exception types with noexcept and deterministic cleanup guarantees strong exception safety.",
+    "resources": [
+      {
+        "title": "Basic Exception Handling — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/basic-exception-handling/",
+        "kind": "course"
+      }
+    ]
+  },
+  "process-level": {
+    "description": "At the operating system boundary, a C++ process communicates termination status through exit codes, terminates immediately on unhandled exceptions via std::terminate, and receives OS signals or faults when hardware memory protections are violated.",
+    "resources": [
+      {
+        "title": "Basic Exception Handling — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/basic-exception-handling/",
+        "kind": "course"
+      }
+    ]
+  },
+  "exit-codes": {
+    "description": "Returning 0 (or EXIT_SUCCESS) from main() signals normal completion to the parent shell or CI runner, whereas a non-zero integer (such as EXIT_FAILURE) reports an error. Avoid calling std::exit() deeply inside library code because it skips unwinding local stack destructors.",
+    "resources": [
+      {
+        "title": "Basic Exception Handling — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/basic-exception-handling/",
+        "kind": "course"
+      }
+    ]
+  },
+  "exception-flow": {
+    "description": "When an exception is thrown, execution leaves the current block, destroys every active local variable in reverse construction order, and transfers control to the nearest matching catch handler. Marking non-throwing move operations noexcept allows STL containers like std::vector to move rather than copy during reallocation.",
+    "resources": [
+      {
+        "title": "Basic Exception Handling — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/basic-exception-handling/",
+        "kind": "course"
+      }
+    ]
+  },
+  "exceptions": {
+    "description": "Throw standard exception objects deriving from std::exception (such as std::runtime_error or std::invalid_argument) by value and catch them by const reference (const std::exception& e) to avoid object slicing and unnecessary copies. Reserve exceptions for exceptional failures rather than routine control flow.",
+    "resources": [
+      {
+        "title": "Basic Exception Handling — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/basic-exception-handling/",
+        "kind": "course"
+      }
+    ]
+  },
+  "access-violations": {
+    "description": "An access violation (Windows) or segmentation fault / SIGSEGV (Linux/macOS) occurs when code dereferences a null, dangling, or out-of-bounds pointer into unmapped or read-only memory. Unlike C++ exceptions, hardware memory faults cannot be reliably caught with try/catch—diagnose them with AddressSanitizer and a debugger backtrace.",
+    "resources": [
+      {
+        "title": "GDB Documentation — Sourceware",
+        "url": "https://www.sourceware.org/gdb/documentation/",
+        "kind": "official"
+      }
+    ]
+  },
+  "language-concepts": {
+    "description": "Beneath everyday syntax, C++ relies on rules like type deduction, undefined behavior, argument-dependent lookup, symbol name mangling, preprocessor macros, and explicit named casts. Knowing these mechanics helps you decode compiler diagnostics and avoid subtle cross-platform bugs.",
+    "resources": [
+      {
+        "title": "Templates, Exceptions, Lambdas & Modern C++ — Learn Modern C++",
+        "url": "https://learnmoderncpp.com/templates-exceptions-lambdas-smart-pointers/",
+        "kind": "article"
+      }
+    ]
+  },
+  "core-mechanics": {
+    "description": "Core C++ compilation mechanics bridge source code and machine binaries: auto deduces types from initializers, ADL locates free functions in argument namespaces, name mangling encodes overload signatures for the linker, and undefined behavior grants optimizers aggressive assumptions.",
+    "resources": [
+      {
+        "title": "Clang Compiler User's Manual — LLVM",
+        "url": "https://clang.llvm.org/docs/UsersManual.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "auto-automatic-type-deduction": {
+    "description": "The auto keyword asks the compiler to deduce a variable's type from its initializer using template argument deduction rules, reducing verbosity for iterators, lambdas, and complex template types. Remember that plain auto strips references and top-level const, so write const auto& when binding without copying.",
+    "resources": [
+      {
+        "title": "Introduction to Lambdas & auto — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-lambdas-anonymous-functions/",
+        "kind": "course"
+      }
+    ]
+  },
+  "undefined-behavior-ub": {
+    "description": "Undefined behavior (such as out-of-bounds indexing, use-after-free, signed integer overflow, or data races) places no requirements on the program, allowing optimizing compilers to assume UB never happens and produce surprising crashes or security vulnerabilities. Run tests with -fsanitize=address,undefined to catch UB early.",
+    "resources": [
+      {
+        "title": "Clang Compiler User's Manual — LLVM",
+        "url": "https://clang.llvm.org/docs/UsersManual.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "argument-dependent-lookup-adl": {
+    "description": "Argument-Dependent Lookup (Koenig lookup) searches the namespaces of a function call's arguments in addition to the caller's scope when resolving unqualified calls. ADL is why expressions like std::cout << obj and unqualified swap(a, b) find overloaded operators and customizers defined alongside user types.",
+    "resources": [
+      {
+        "title": "User-Defined Namespaces & Lookup — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/user-defined-namespaces-and-the-scope-resolution-operator/",
+        "kind": "course"
+      }
+    ]
+  },
+  "name-mangling": {
+    "description": "Because C++ supports function overloading, namespaces, and classes, compilers encode scope and parameter types into unique linker symbol names (name mangling). When exporting C-compatible APIs or linking with C libraries, wrap declarations in extern \"C\" to disable mangling.",
+    "resources": [
+      {
+        "title": "GCC Online Documentation",
+        "url": "https://gcc.gnu.org/onlinedocs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "macros": {
+    "description": "Preprocessor macros (#define) perform blind text substitution before compilation, ignoring C++ scope, types, and debuggers. Replace function-like and constant macros with constexpr variables, inline functions, and templates, reserving macros for include guards, conditional compilation, and logging source locations.",
+    "resources": [
+      {
+        "title": "Google C++ Style Guide",
+        "url": "https://google.github.io/styleguide/cppguide.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "type-casting": {
+    "description": "C++ replaces permissive C-style casts ((T)x) with four explicit named casts—static_cast, dynamic_cast, const_cast, and reinterpret_cast—that state exact conversion intent, enforce compile-time safety checks, and stand out clearly during code review.",
+    "resources": [
+      {
+        "title": "dynamic_cast & Named Casts — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/cpp/dynamic-cast-operator?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "static-cast": {
+    "description": "static_cast performs well-defined compile-time conversions such as numeric conversions (int to double), explicit constructor calls, void* recovery, and upcasting or unchecked downcasting within an inheritance hierarchy. It rejects unrelated pointer conversions and cannot strip const qualifiers.",
+    "resources": [
+      {
+        "title": "dynamic_cast & Cast Conversions — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/cpp/dynamic-cast-operator?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "dynamic-cast": {
+    "description": "dynamic_cast safely converts pointers or references across polymorphic class hierarchies using RTTI at runtime. If a downcast fails, it returns nullptr for pointers or throws std::bad_cast for references, preventing invalid memory access on mismatched derived types.",
+    "resources": [
+      {
+        "title": "dynamic_cast Operator — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/cpp/dynamic-cast-operator?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "const-cast": {
+    "description": "const_cast adds or removes const and volatile qualifiers from pointers or references, primarily to interface with legacy non-const-correct C APIs. Modifying an object that was originally declared const after casting away constness results in undefined behavior.",
+    "resources": [
+      {
+        "title": "C++ Cast Operators — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/cpp/dynamic-cast-operator?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "reinterpret-cast": {
+    "description": "reinterpret_cast reinterprets the raw bit pattern of a pointer or integer as an unrelated type without converting the value, used in low-level serialization, hardware registers, and pointer-to-uintptr_t hashing. Violating strict aliasing rules through reinterpret_cast causes undefined behavior; prefer std::bit_cast in C++20 for value bit reinterpretation.",
+    "resources": [
+      {
+        "title": "Clang Compiler User's Manual — LLVM",
+        "url": "https://clang.llvm.org/docs/UsersManual.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "templates": {
+    "description": "Templates let you write generic functions, classes, and variables parameterized by types or compile-time values, generating specialized machine code for each instantiation. Almost the entire C++ Standard Library—containers, algorithms, and smart pointers—is built on templates.",
+    "resources": [
+      {
+        "title": "Function Templates — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/function-templates/",
+        "kind": "course"
+      }
+    ]
+  },
+  "template-specialization": {
+    "description": "Template specialization supplies a custom implementation of a template for a specific type or pattern of types when the generic definition is inefficient or invalid—for example, optimizing bit packing for std::vector<bool> or hashing custom keys.",
+    "resources": [
+      {
+        "title": "Class Templates — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/class-templates/",
+        "kind": "course"
+      }
+    ]
+  },
+  "full-template-specialization": {
+    "description": "Full (explicit) template specialization provides a completely custom definition for one exact set of template arguments using template<>. Both class templates and function templates support full specialization, though overloading is usually preferred over specializing function templates.",
+    "resources": [
+      {
+        "title": "Function Templates — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/function-templates/",
+        "kind": "course"
+      }
+    ]
+  },
+  "partial-template-specialization": {
+    "description": "Partial template specialization customizes a class or variable template for a subset of types—such as all pointer types T* or pairs with a fixed key type—while leaving remaining parameters generic. Function templates cannot be partially specialized; use overloading or C++20 concepts instead.",
+    "resources": [
+      {
+        "title": "Class Templates — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/class-templates/",
+        "kind": "course"
+      }
+    ]
+  },
+  "template-metaprogramming": {
+    "description": "Template metaprogramming performs type computations and compile-time code selection during compilation, turning runtime branches into zero-cost static dispatch. Modern C++ makes metaprogramming far more readable through constexpr, if constexpr, type traits, and C++20 concepts.",
+    "resources": [
+      {
+        "title": "Templates, Exceptions & Lambdas — Learn Modern C++",
+        "url": "https://learnmoderncpp.com/templates-exceptions-lambdas-smart-pointers/",
+        "kind": "article"
+      }
+    ]
+  },
+  "variadic-templates": {
+    "description": "Variadic templates accept an arbitrary number of template arguments via parameter packs (template<typename... Args>), expanded with pack expansion (...) or C++17 fold expressions. They power type-safe utilities like std::tuple, std::make_unique, and fmt::format without unsafe C varargs.",
+    "resources": [
+      {
+        "title": "Templates, Exceptions & Lambdas — Learn Modern C++",
+        "url": "https://learnmoderncpp.com/templates-exceptions-lambdas-smart-pointers/",
+        "kind": "article"
+      }
+    ]
+  },
+  "type-traits": {
+    "description": "The <type_traits> header offers compile-time predicates and transformations such as std::is_integral_v<T>, std::is_trivially_copyable_v<T>, and std::remove_cvref_t<T>. Libraries combine type traits with static_assert and if constexpr to enforce invariants and select fast paths like memcpy.",
+    "resources": [
+      {
+        "title": "Standard C++ ISO Status & Library Features",
+        "url": "https://isocpp.org/std/status",
+        "kind": "official"
+      }
+    ]
+  },
+  "sfinae": {
+    "description": "Substitution Failure Is Not An Error (SFINAE) causes the compiler to silently discard a function template overload when substituting template arguments produces an invalid signature, rather than aborting compilation. Classic SFINAE relies on std::enable_if, while C++20 replaces most uses with cleaner requires clauses and concepts.",
+    "resources": [
+      {
+        "title": "Function Templates & Overload Resolution — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/function-templates/",
+        "kind": "course"
+      }
+    ]
+  },
+  "standard-library-stl": {
+    "description": "The C++ Standard Library (rooted in the Standard Template Library) supplies battle-tested containers, iterators, algorithms, strings, I/O streams, chrono time utilities, and concurrency primitives. Relying on the standard library yields portable, cache-friendly, and rigorously specified code.",
+    "resources": [
+      {
+        "title": "C++ Standard Library Containers — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/standard-library/stl-containers?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "containers-algorithms": {
+    "description": "The STL decouples data structures (containers) from generic operations (algorithms) through iterators, so N containers and M algorithms interoperate with N + M implementations instead of N * M. Understanding complexity guarantees and cache locality guides container choice.",
+    "resources": [
+      {
+        "title": "C++ Standard Library Containers — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/standard-library/stl-containers?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "containers": {
+    "description": "STL containers split into sequence containers (std::vector, std::array, std::deque, std::list), ordered associative containers (std::map, std::set), unordered hash containers (std::unordered_map), and adapters (stack, queue, priority_queue). Default to std::vector unless profiling proves another structure's complexity wins.",
+    "resources": [
+      {
+        "title": "C++ Standard Library Containers — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/standard-library/stl-containers?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "iterators": {
+    "description": "Iterators generalize pointers into five capability categories—input, output, forward, bidirectional, and random-access (plus contiguous in C++20)—defining half-open ranges [begin, end). Watch container-specific iterator invalidation rules whenever inserting or erasing elements.",
+    "resources": [
+      {
+        "title": "C++ Standard Library Iterators — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/standard-library/iterators?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "algorithms": {
+    "description": "The <algorithm> and <numeric> headers provide over 100 generic operations—std::sort, std::find_if, std::transform, std::binary_search, std::accumulate—that express intent clearly and often beat hand-written loops. C++20 std::ranges:: versions accept containers directly and support composable lazy views.",
+    "resources": [
+      {
+        "title": "range-v3 & C++ Ranges Algorithms on GitHub",
+        "url": "https://github.com/ericniebler/range-v3",
+        "kind": "docs"
+      }
+    ]
+  },
+  "i-o-concurrency": {
+    "description": "Beyond containers, the standard library handles formatted and binary I/O via streams, strongly typed clocks and durations via <chrono>, and portable multithreading via <thread>, <mutex>, <atomic>, and <future>.",
+    "resources": [
+      {
+        "title": "C++ Standard Library Containers & Libraries — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/standard-library/stl-containers?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "iostream": {
+    "description": "The <iostream>, <fstream>, and <sstream> headers provide type-safe buffered input and output streams (std::cin, std::cout, std::cerr) using << and >> operators. For high-throughput logging or formatting, disable stdio sync or adopt modern <format> / {fmt} instead of stream manipulators.",
+    "resources": [
+      {
+        "title": "{fmt} Modern Formatting Library",
+        "url": "https://fmt.dev/",
+        "kind": "official"
+      }
+    ]
+  },
+  "date-time": {
+    "description": "The <chrono> library models durations, time points, and clocks (steady_clock for monotonic elapsed timing, system_clock for wall time) with compile-time unit safety so milliseconds and seconds never mix silently. C++20 extends <chrono> with calendar dates, time zones, and formatting.",
+    "resources": [
+      {
+        "title": "Standard C++ ISO Status & C++20 Chrono",
+        "url": "https://isocpp.org/std/status",
+        "kind": "official"
+      }
+    ]
+  },
+  "multithreading": {
+    "description": "Standard C++ concurrency provides std::thread (and auto-joining std::jthread in C++20), mutexes guarded with std::scoped_lock or std::unique_lock, condition variables, std::atomic lock-free primitives, and async tasks. Always synchronize shared mutable state to avoid undefined data races.",
+    "resources": [
+      {
+        "title": "POCO & C++ Multithreading Documentation",
+        "url": "https://pocoproject.org/documentation.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "idioms": {
+    "description": "C++ idioms capture battle-tested patterns that harness constructors, destructors, templates, and value semantics to enforce resource safety, ABI stability, and zero-overhead reuse. Mastering RAII, Pimpl, CRTP, and copy-and-swap marks the transition from basic syntax to idiomatic C++.",
+    "resources": [
+      {
+        "title": "RAII & Smart Pointer Idioms — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/stdshared_ptr/",
+        "kind": "course"
+      }
+    ]
+  },
+  "resource-idioms": {
+    "description": "Resource idioms bind memory, file handles, sockets, and mutex locks to object lifetimes so cleanup happens deterministically regardless of early returns or exceptions. Controlling copyability and atomic state swaps eliminates resource leaks and half-mutated objects.",
+    "resources": [
+      {
+        "title": "std::unique_ptr & RAII — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/stdunique_ptr/",
+        "kind": "course"
+      }
+    ]
+  },
+  "raii": {
+    "description": "Resource Acquisition Is Initialization (RAII) ties every acquired resource—heap memory, locks, file descriptors, GPU buffers—to a stack-owned object whose constructor acquires it and whose destructor releases it automatically. RAII makes C++ code exception-safe and leak-free without manual finally blocks.",
+    "resources": [
+      {
+        "title": "std::unique_ptr & RAII — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/stdunique_ptr/",
+        "kind": "course"
+      }
+    ]
+  },
+  "non-copyable-non-moveable": {
+    "description": "When a class owns a unique handle or mutex that must never be duplicated or relocated, explicitly mark its copy and move constructors/assignment operators as = delete. Deleting unwanted special members documents ownership constraints and produces clear compile-time errors on misuse.",
+    "resources": [
+      {
+        "title": "std::unique_ptr (Move-Only Ownership) — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/stdunique_ptr/",
+        "kind": "course"
+      }
+    ]
+  },
+  "copy-and-swap": {
+    "description": "The copy-and-swap idiom implements copy assignment by taking the parameter by value (performing the copy first), swapping its internals with *this via a noexcept swap, and letting the parameter's destructor clean up old state. It provides the strong exception guarantee and handles self-assignment automatically.",
+    "resources": [
+      {
+        "title": "Pointers, Resources & Value Swapping — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-pointers/",
+        "kind": "course"
+      }
+    ]
+  },
+  "copy-on-write": {
+    "description": "Copy-on-Write (CoW) defers duplicating an underlying buffer by sharing it across copies until one owner mutates it, at which point a private copy is made. While C++11 banned CoW for std::string due to multithreading overhead, explicit CoW handles remain useful for immutable trees and Qt value classes.",
+    "resources": [
+      {
+        "title": "Qt 6 Getting Started & Implicit Sharing",
+        "url": "https://doc.qt.io/qt-6/gettingstarted.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "design-patterns": {
+    "description": "C++-specific design patterns solve everyday problems like removing container elements cleanly, hiding private implementation details behind a stable ABI, and achieving compile-time polymorphism without virtual function overhead.",
+    "resources": [
+      {
+        "title": "Abstract Interfaces & Class Patterns — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/pure-virtual-functions-abstract-base-classes-and-interface-classes/",
+        "kind": "course"
+      }
+    ]
+  },
+  "erase-remove": {
+    "description": "Because STL algorithms like std::remove_if operate on iterators and cannot shrink a container, the erase-remove idiom passes the returned new-end iterator directly into container.erase(new_end, container.end()). C++20 simplifies this pattern into a single call: std::erase_if(vec, pred).",
+    "resources": [
+      {
+        "title": "C++ Standard Library Iterators — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/standard-library/iterators?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "pimpl": {
+    "description": "Pointer to Implementation (Pimpl) moves a class's private data members into a forward-declared struct held via std::unique_ptr<Impl> in the header, defined only in the .cpp file. Pimpl dramatically reduces header rebuild cascades and preserves binary compatibility (ABI) for shared libraries.",
+    "resources": [
+      {
+        "title": "Class Templates & Forward Declarations — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/class-templates/",
+        "kind": "course"
+      }
+    ]
+  },
+  "crtp": {
+    "description": "The Curiously Recurring Template Pattern (class Derived : public Base<Derived>) passes a derived class as a template argument to its own base class so the base can call derived methods via static_cast at compile time. CRTP delivers zero-overhead static polymorphism and reusable mixins without vtables.",
+    "resources": [
+      {
+        "title": "Virtual Functions & Static Polymorphism — Learn C++",
+        "url": "https://www.learncpp.com/cpp-tutorial/virtual-functions/",
+        "kind": "course"
+      }
+    ]
+  },
+  "standards": {
+    "description": "ISO C++ evolves on a steady three-year release cadence (C++11, C++14, C++17, C++20, C++23), adding safer abstractions and compile-time tools while preserving decades of backward compatibility. Selecting a target standard flag (-std=c++20) defines which language and library features your build enables.",
+    "resources": [
+      {
+        "title": "Current ISO C++ Standard Status — isocpp.org",
+        "url": "https://isocpp.org/std/status",
+        "kind": "official"
+      }
+    ]
+  },
+  "modern-foundations": {
+    "description": "Modern C++ began with C++11 and matured through C++14 and C++17, transforming everyday C++ from manual pointer management into value-oriented code built on move semantics, smart pointers, lambdas, auto, std::optional, and structured bindings.",
+    "resources": [
+      {
+        "title": "Templates, Exceptions, Lambdas & Modern C++ — Learn Modern C++",
+        "url": "https://learnmoderncpp.com/templates-exceptions-lambdas-smart-pointers/",
+        "kind": "article"
+      }
+    ]
+  },
+  "c-11-14": {
+    "description": "C++11 revolutionized the language with move semantics, smart pointers, lambdas, auto, range-based for loops, variadic templates, and a standard threading library; C++14 refined it with generic lambdas, std::make_unique, return-type deduction, and relaxed constexpr.",
+    "resources": [
+      {
+        "title": "Current ISO C++ Standard Status — isocpp.org",
+        "url": "https://isocpp.org/std/status",
+        "kind": "official"
+      }
+    ]
+  },
+  "c-17": {
+    "description": "C++17 introduced structured bindings, std::optional, std::variant, std::string_view, std::filesystem, if constexpr, fold expressions, class template argument deduction (CTAD), and parallel STL execution policies, making modern C++ noticeably cleaner and faster to write.",
+    "resources": [
+      {
+        "title": "Current ISO C++ Standard Status — isocpp.org",
+        "url": "https://isocpp.org/std/status",
+        "kind": "official"
+      }
+    ]
+  },
+  "contemporary-standards": {
+    "description": "C++20 and C++23 reshape large-scale C++ engineering with concepts for readable template constraints, ranges for composable data pipelines, coroutines, modules for faster builds, std::format, and monadic error handling via std::expected.",
+    "resources": [
+      {
+        "title": "range-v3 & C++20 Ranges on GitHub",
+        "url": "https://github.com/ericniebler/range-v3",
+        "kind": "docs"
+      }
+    ]
+  },
+  "c-20": {
+    "description": "C++20 delivered four landmark features—Concepts, Ranges, Coroutines, and Modules—alongside std::span, std::format, three-way comparison (<=>), std::jthread, consteval, and calendar/timezone support in <chrono>.",
+    "resources": [
+      {
+        "title": "range-v3 & C++20 Ranges on GitHub",
+        "url": "https://github.com/ericniebler/range-v3",
+        "kind": "docs"
+      }
+    ]
+  },
+  "c-23": {
+    "description": "C++23 builds on C++20 with std::expected for value-or-error returns, std::print and std::println, deducing this, std::mdspan for multidimensional views, std::flat_map, import std; standard library modules, and expanded ranges adaptors.",
+    "resources": [
+      {
+        "title": "{fmt} & C++23 std::print Design",
+        "url": "https://fmt.dev/",
+        "kind": "official"
+      }
+    ]
+  },
+  "c-0x": {
+    "description": "C++0x was the historical working name for the ISO standard originally targeted for the late 2000s that ultimately shipped as C++11. You may still encounter -std=c++0x in legacy build scripts and older documentation referencing early C++11 compiler support.",
+    "resources": [
+      {
+        "title": "Get Started with C++ — Standard C++",
+        "url": "https://isocpp.org/get-started",
+        "kind": "official"
+      }
+    ]
+  },
+  "debuggers": {
+    "description": "Interactive debuggers let you pause a running C++ binary, step line by line, set conditional breakpoints and memory watchpoints, inspect registers and heap objects, and analyze post-mortem core dumps when production crashes occur.",
+    "resources": [
+      {
+        "title": "GDB Documentation — Sourceware",
+        "url": "https://www.sourceware.org/gdb/documentation/",
+        "kind": "official"
+      }
+    ]
+  },
+  "interactive-debuggers": {
+    "description": "Every major C++ platform pairs its compiler with a native debugger—GDB on Linux, LLDB on macOS and Clang toolchains, and WinDbg or Visual Studio Debugger on Windows—capable of attaching to live processes and inspecting multi-threaded call stacks.",
+    "resources": [
+      {
+        "title": "GDB Online Manuals — Sourceware",
+        "url": "https://sourceware.org/gdb/download/onlinedocs/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "gdb": {
+    "description": "The GNU Debugger (GDB) debugs C and C++ programs on Linux and Unix-like systems with commands for breakpoints (break), stack traces (bt), frame inspection (frame, print), hardware watchpoints (watch), and reverse debugging. Pair it with -g -O0 (or -Og) builds for accurate source-level stepping.",
+    "resources": [
+      {
+        "title": "GDB Documentation — Sourceware",
+        "url": "https://www.sourceware.org/gdb/documentation/",
+        "kind": "official"
+      }
+    ]
+  },
+  "windbg": {
+    "description": "WinDbg is Microsoft's low-level Windows debugger for user-mode applications, crash minidumps, and kernel drivers, supporting PDB symbol servers, NatVis C++ container visualizers, JavaScript scripting, and Time Travel Debugging (TTD) to replay execution backward.",
+    "resources": [
+      {
+        "title": "Windows Debugger (WinDbg) Overview — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/windbg-overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "diagnostic-skills": {
+    "description": "Effective C++ debugging combines compiling with rich debug symbols, reading crash backtraces and memory layouts, and pairing interactive debuggers with AddressSanitizer, UndefinedBehaviorSanitizer, and ThreadSanitizer to pinpoint root causes quickly.",
+    "resources": [
+      {
+        "title": "GDB Online Manuals — Sourceware",
+        "url": "https://sourceware.org/gdb/download/onlinedocs/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "debugging-symbols": {
+    "description": "Debugging symbols (DWARF on Linux/macOS via -g, or PDB files on Windows via /Zi) map compiled machine addresses back to source filenames, line numbers, variable names, and type layouts. Production pipelines often strip symbols from shipped binaries while archiving split debug info for crash symbolication.",
+    "resources": [
+      {
+        "title": "GDB Online Manuals — Sourceware",
+        "url": "https://sourceware.org/gdb/download/onlinedocs/",
+        "kind": "docs"
+      }
+    ]
+  },
+  "understanding-debugger-messages": {
+    "description": "Reading debugger output—signal names (SIGSEGV, SIGABRT), frame addresses, demangled C++ template signatures, and corrupted-pointer values like 0x0 or 0xdeadbeef—reveals whether a crash stems from null dereference, stack overflow, heap corruption, or an unhandled exception.",
+    "resources": [
+      {
+        "title": "Windows Debugger (WinDbg) Overview — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/windbg-overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "compilers": {
+    "description": "C++ compilers translate source code into optimized native executables and libraries while enforcing ISO standard conformance and emitting diagnostics. Testing portable code across multiple compilers (GCC, Clang, MSVC) uncovers undefined behavior and platform-specific assumptions.",
+    "resources": [
+      {
+        "title": "GCC Online Documentation",
+        "url": "https://gcc.gnu.org/onlinedocs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "compilation-pipeline": {
+    "description": "Building a C++ binary moves through four distinct phases—preprocessing, compiling to assembly, assembling to object files, and linking object files and libraries into a final executable or shared library. Knowing which phase raised an error immediately narrows the fix.",
+    "resources": [
+      {
+        "title": "Clang Compiler User's Manual — LLVM",
+        "url": "https://clang.llvm.org/docs/UsersManual.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "compiler-stages": {
+    "description": "First the preprocessor expands #include and #define directives (-E); next the compiler parses, type-checks, instantiates templates, and optimizes into assembly (-S); then the assembler emits machine-code object files (-c); finally the linker resolves cross-unit symbols and libraries.",
+    "resources": [
+      {
+        "title": "MSVC C/C++ Compiler Reference — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/build/reference/compiling-a-c-cpp-program?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "compilers-and-features": {
+    "description": "Modern compilers provide fine-grained optimization tiers (-O0, -O2, -O3, LTO), strict warning flags (-Wall -Wextra -Wpedantic), hardware-specific SIMD codegen, and built-in sanitizers. Feature-test macros (__cpp_concepts, __cpp_lib_expected) let portable code query compiler support cleanly.",
+    "resources": [
+      {
+        "title": "MSVC C/C++ Compiler Reference — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/build/reference/compiling-a-c-cpp-program?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "major-compilers": {
+    "description": "The C++ ecosystem centers on GCC, Clang/LLVM, Microsoft Visual C++ (MSVC), MinGW-w64 for GCC on Windows, and Intel oneAPI DPC++/C++ for HPC workloads. Each uses its own default standard library and ABI, though Clang also offers a clang-cl driver compatible with MSVC.",
+    "resources": [
+      {
+        "title": "GCC Online Documentation",
+        "url": "https://gcc.gnu.org/onlinedocs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "gcc": {
+    "description": "The GNU Compiler Collection (GCC / g++) is the default open-source C++ compiler on most Linux distributions, paired with the libstdc++ standard library. It leads on wide CPU architecture support, mature optimization passes, and rapid implementation of new ISO C++ standards.",
+    "resources": [
+      {
+        "title": "GCC Online Documentation",
+        "url": "https://gcc.gnu.org/onlinedocs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "c-lang-llvm": {
+    "description": "Clang is the modular C/C++ frontend built on the LLVM optimizer and code-generation backend, serving as the default compiler on macOS and Android NDK. It is prized for clear error diagnostics, fast compile times, and companion tools like clang-tidy, clang-format, and clangd.",
+    "resources": [
+      {
+        "title": "Clang Compiler User's Manual — LLVM",
+        "url": "https://clang.llvm.org/docs/UsersManual.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "msvs-c": {
+    "description": "Microsoft Visual C++ (MSVC, cl.exe) is the flagship Windows C++ compiler integrated into Visual Studio, paired with the open-source Microsoft STL. Use /W4 /permissive- /std:c++20 to enforce strict ISO conformance and catch non-standard extensions.",
+    "resources": [
+      {
+        "title": "MSVC C/C++ Compiler Reference — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/build/reference/compiling-a-c-cpp-program?view=msvc-170",
+        "kind": "docs"
+      }
+    ]
+  },
+  "mingw": {
+    "description": "MinGW-w64 brings the GNU Compiler Collection (GCC), POSIX threading (winpthreads), and Windows API headers to 64-bit Windows, allowing developers to compile native Windows executables without a POSIX emulation layer. It is widely distributed through MSYS2.",
+    "resources": [
+      {
+        "title": "MinGW-w64 Official Documentation",
+        "url": "https://www.mingw-w64.org/",
+        "kind": "official"
+      }
+    ]
+  },
+  "intel-c": {
+    "description": "The Intel oneAPI DPC++/C++ Compiler (icx, built on LLVM) targets maximum throughput on Intel x86 CPUs and GPUs with aggressive auto-vectorization (AVX-512), OpenMP offloading, and SYCL heterogeneous parallelism for scientific and HPC codebases.",
+    "resources": [
+      {
+        "title": "Clang / LLVM Compiler User's Manual",
+        "url": "https://clang.llvm.org/docs/UsersManual.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "build-systems": {
+    "description": "Build systems automate compiling hundreds of translation units in dependency order, tracking header changes for fast incremental rebuilds, and configuring platform-specific compiler flags and library links across debug and release builds.",
+    "resources": [
+      {
+        "title": "CMake Documentation",
+        "url": "https://cmake.org/cmake/help/latest/index.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "industry-standard": {
+    "description": "Across open-source and commercial C++ projects, CMake has become the de facto meta-build standard for describing targets, include directories, compiler features, and third-party dependencies in a single cross-platform configuration.",
+    "resources": [
+      {
+        "title": "CMake Documentation",
+        "url": "https://cmake.org/cmake/help/latest/index.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "cmake": {
+    "description": "CMake reads declarative CMakeLists.txt files and generates native build files for Ninja, Make, Visual Studio, or Xcode. Modern target-based CMake uses target_link_libraries and target_include_directories with PUBLIC/PRIVATE/INTERFACE visibility to propagate usage requirements cleanly.",
+    "resources": [
+      {
+        "title": "CMake Latest Documentation",
+        "url": "https://cmake.org/cmake/help/latest/index.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "build-generators": {
+    "description": "Low-level build executors like GNU Make and Ninja read dependency graphs generated by meta-build tools (such as CMake) and invoke the compiler and linker in parallel, rebuilding only targets whose source or header inputs changed.",
+    "resources": [
+      {
+        "title": "The Ninja Build System Manual",
+        "url": "https://ninja-build.org/manual.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "makefile": {
+    "description": "GNU Make executes rules in a Makefile that map target outputs to prerequisite inputs and shell recipes, rebuilding targets whenever prerequisites have newer timestamps. While widely understood and ubiquitous on Unix systems, large projects typically generate Makefiles via CMake rather than hand-maintaining them.",
+    "resources": [
+      {
+        "title": "GNU Make Manual",
+        "url": "https://www.gnu.org/software/make/manual/make.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "ninja": {
+    "description": "Ninja is a minimal, high-speed build system designed to act like an assembler for generated build files from CMake or Meson. By avoiding high-level scripting logic and maximizing parallel compilation across CPU cores, Ninja keeps incremental C++ edit-compile cycles near-instant.",
+    "resources": [
+      {
+        "title": "The Ninja Build System Manual",
+        "url": "https://ninja-build.org/manual.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "package-managers": {
+    "description": "C++ package managers automate fetching, compiling, caching, and linking third-party libraries across compilers, architectures, and build types (Debug/Release, static/shared), replacing brittle manual source builds and system-global installs.",
+    "resources": [
+      {
+        "title": "Conan 2 CMake Integration Docs",
+        "url": "https://docs.conan.io/2/reference/tools/cmake/cmake.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "cross-platform-managers": {
+    "description": "Cross-platform C++ package managers like vcpkg and Conan integrate directly with CMake toolchains so Linux, macOS, and Windows developers resolve identical pinned dependency versions and share prebuilt binary caches in CI.",
+    "resources": [
+      {
+        "title": "vcpkg CMake Configuration Docs — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/vcpkg/maintainers/functions/vcpkg_cmake_configure",
+        "kind": "docs"
+      }
+    ]
+  },
+  "vcpkg": {
+    "description": "vcpkg is Microsoft's open-source C/C++ package manager supporting manifest mode (vcpkg.json), version pinning, binary caching, and seamless CMake integration via CMAKE_TOOLCHAIN_FILE across Windows, Linux, and macOS.",
+    "resources": [
+      {
+        "title": "vcpkg Documentation — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/vcpkg/maintainers/functions/vcpkg_cmake_configure",
+        "kind": "docs"
+      }
+    ]
+  },
+  "conan": {
+    "description": "Conan is a decentralized, Python-scripted C/C++ package manager that models exact compiler, OS, architecture, and ABI profiles, uploading and reusing precompiled binary packages from ConanCenter or private Artifactory registries.",
+    "resources": [
+      {
+        "title": "Conan 2 Documentation",
+        "url": "https://docs.conan.io/2/reference/tools/cmake/cmake.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "ecosystem-packaging": {
+    "description": "Specialized domains rely on ecosystem-specific package managers—such as Spack for supercomputing and HPC clusters with custom MPI/compiler variants, and NuGet for native Visual Studio and Windows SDK packages.",
+    "resources": [
+      {
+        "title": "Spack Documentation",
+        "url": "https://spack.readthedocs.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "spack": {
+    "description": "Spack is a flexible package manager built for supercomputers, Linux, and macOS that lets multiple versions, compilers, optimization targets, and MPI/CUDA build variants of C++ scientific libraries coexist side by side.",
+    "resources": [
+      {
+        "title": "Spack Documentation",
+        "url": "https://spack.readthedocs.io/",
+        "kind": "official"
+      }
+    ]
+  },
+  "nuget": {
+    "description": "NuGet is Microsoft's package manager primarily used in .NET, but it also distributes native C++ packages for Visual Studio and Windows SDKs (such as WinRT, DirectX, and ONNX Runtime) via MSBuild targets and props files.",
+    "resources": [
+      {
+        "title": "NuGet Documentation — Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/nuget/",
+        "kind": "official"
+      }
+    ]
+  },
+  "working-with-libraries": {
+    "description": "Real-world C++ applications compose specialized libraries for formatting, logging, networking, serialization, vision, machine learning, GUI, and unit testing. Integrating external libraries cleanly requires understanding linking modes, include paths, and open-source license obligations.",
+    "resources": [
+      {
+        "title": "CMake Documentation",
+        "url": "https://cmake.org/cmake/help/latest/index.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "dependency-integration": {
+    "description": "Integrating a C++ dependency involves choosing between header-only inclusion, static libraries (.a/.lib), or dynamic shared libraries (.so/.dylib/.dll), configuring CMake find_package or FetchContent, and verifying ABI compatibility across compiler flags.",
+    "resources": [
+      {
+        "title": "Conan 2 CMake Integration Docs",
+        "url": "https://docs.conan.io/2/reference/tools/cmake/cmake.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "library-inclusion": {
+    "description": "To consume a library in C++, supply its header search paths (-I / target_include_directories) at compile time and link its compiled archive or shared object (-l / target_link_libraries) at link time. Header-only libraries skip the link step at the cost of slightly longer compile times.",
+    "resources": [
+      {
+        "title": "CMake Documentation",
+        "url": "https://cmake.org/cmake/help/latest/index.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "licensing": {
+    "description": "Before shipping a C++ dependency in commercial software, audit its license: permissive licenses (MIT, BSD, Apache-2.0, Boost) allow static linking with attribution, whereas copyleft licenses (GPL, AGPL, and LGPL when statically linked) impose source-disclosure or relinking requirements.",
+    "resources": [
+      {
+        "title": "OpenCV License & Contribution Guidelines on GitHub",
+        "url": "https://github.com/opencv/opencv",
+        "kind": "official"
+      }
+    ]
+  },
+  "libraries": {
+    "description": "Core general-purpose C++ libraries extend the standard library with high-speed formatting, asynchronous logging, binary RPC serialization, networking, Python bindings, and functional range adaptors used across production backends.",
+    "resources": [
+      {
+        "title": "Boost C++ Libraries Documentation",
+        "url": "https://www.boost.org/doc/libs/latest/libs/format/doc/format.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "boost": {
+    "description": "Boost is a vast collection of peer-reviewed, portable C++ libraries covering asynchronous networking (Boost.Asio), graphs, geometry, multiprecision math, and serialization. Many modern ISO C++ standard features—including smart pointers, filesystem, and optional—originated in Boost.",
+    "resources": [
+      {
+        "title": "Boost C++ Libraries Documentation",
+        "url": "https://www.boost.org/doc/libs/latest/libs/format/doc/format.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "fmt": {
+    "description": "{fmt} is a fast, type-safe, Python-inspired string formatting library that catches format-string mismatches at compile time and runs significantly faster than iostreams and printf. Its design directly standardized into C++20's <format> and C++23's <print>.",
+    "resources": [
+      {
+        "title": "{fmt} Official Documentation",
+        "url": "https://fmt.dev/",
+        "kind": "official"
+      }
+    ]
+  },
+  "spdlog": {
+    "description": "spdlog is a high-performance, header-only or compiled C++ logging library built on {fmt}, offering multi-threaded synchronous and lock-free asynchronous loggers, rotating file sinks, colored console output, and custom log patterns.",
+    "resources": [
+      {
+        "title": "spdlog on GitHub",
+        "url": "https://github.com/gabime/spdlog",
+        "kind": "official"
+      }
+    ]
+  },
+  "protobuf": {
+    "description": "Protocol Buffers (protobuf) compiles language-neutral .proto schemas into compact, strongly typed C++ classes for fast binary serialization across microservices and storage formats, with built-in forward and backward schema evolution via numbered fields.",
+    "resources": [
+      {
+        "title": "Protocol Buffers C++ Tutorial",
+        "url": "https://protobuf.dev/getting-started/cpptutorial/",
+        "kind": "official"
+      }
+    ]
+  },
+  "grpc": {
+    "description": "gRPC is a high-performance open-source RPC framework over HTTP/2 and Protocol Buffers that generates C++ client stubs and server interfaces supporting unary calls, bidirectional streaming, deadlines, load balancing, and mTLS authentication.",
+    "resources": [
+      {
+        "title": "gRPC C++ Quick Start",
+        "url": "https://grpc.io/docs/languages/cpp/quickstart/",
+        "kind": "official"
+      }
+    ]
+  },
+  "pybind11": {
+    "description": "pybind11 is a lightweight header-only library that exposes C++ functions, classes, templates, and NumPy-compatible buffers to Python with minimal boilerplate. Teams use it to accelerate hot computational kernels in C++ while keeping high-level workflows in Python.",
+    "resources": [
+      {
+        "title": "pybind11 Basics Documentation",
+        "url": "https://pybind11.readthedocs.io/en/stable/basics.html",
+        "kind": "docs"
+      }
+    ]
+  },
+  "poco": {
+    "description": "POCO (Portable Components) is a modular C++ framework for network-centric, cross-platform applications, providing clean abstractions for HTTP/HTTPS servers and clients, TLS, JSON/XML parsing, SQL database access, threads, and configuration files.",
+    "resources": [
+      {
+        "title": "POCO C++ Libraries Documentation",
+        "url": "https://pocoproject.org/documentation.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "ranges-v3": {
+    "description": "Eric Niebler's range-v3 library brings composable, lazy range views and pipe syntax (vec | views::filter(...) | views::transform(...)) to C++14, C++17, and C++20. It served as the direct prototype for the C++20 std::ranges library and still offers extra views and actions.",
+    "resources": [
+      {
+        "title": "range-v3 on GitHub",
+        "url": "https://github.com/ericniebler/range-v3",
+        "kind": "official"
+      }
+    ]
+  },
+  "domain-libraries": {
+    "description": "C++ powers domain-specific native libraries for computer vision, deep learning inference, and heterogeneous GPU compute, giving applications direct access to SIMD instructions, accelerators, and zero-copy memory buffers.",
+    "resources": [
+      {
+        "title": "OpenCV on GitHub",
+        "url": "https://github.com/opencv/opencv",
+        "kind": "official"
+      }
+    ]
+  },
+  "opencv": {
+    "description": "OpenCV (Open Source Computer Vision Library) is the standard C++ toolkit for real-time image and video processing, camera calibration, feature detection, optical flow, and DNN inference, centered around the reference-counted cv::Mat matrix type.",
+    "resources": [
+      {
+        "title": "OpenCV Official Repository",
+        "url": "https://github.com/opencv/opencv",
+        "kind": "official"
+      }
+    ]
+  },
+  "tensorflow": {
+    "description": "TensorFlow's C++ API (and SavedModel/TFLite runtimes) enables executing trained computation graphs directly inside low-latency C++ services, robotics controllers, and edge devices without Python interpreter or GIL overhead.",
+    "resources": [
+      {
+        "title": "TensorFlow C++ API Reference",
+        "url": "https://www.tensorflow.org/api_docs/cc",
+        "kind": "official"
+      }
+    ]
+  },
+  "opencl": {
+    "description": "OpenCL is an open, vendor-neutral Khronos standard for parallel programming across CPUs, GPUs, DSPs, and FPGAs. Host C++ applications manage command queues and device memory buffers while executing data-parallel kernels across heterogeneous accelerators.",
+    "resources": [
+      {
+        "title": "Khronos OpenCL 2.1 Reference Guide",
+        "url": "https://www.khronos.org/developers/linkto/opencl-2.1-reference-guide",
+        "kind": "official"
+      }
+    ]
+  },
+  "frameworks-testing": {
+    "description": "Production C++ teams pair automated unit-testing frameworks (GoogleTest, Catch2) with desktop/embedded UI frameworks (Qt), native ML frontends (LibTorch), and low-overhead performance profilers (Orbit) to verify correctness and throughput.",
+    "resources": [
+      {
+        "title": "GoogleTest User's Guide",
+        "url": "https://google.github.io/googletest/",
+        "kind": "official"
+      }
+    ]
+  },
+  "gtest-gmock": {
+    "description": "GoogleTest (gtest) and GoogleMock (gmock) form the most widely used C++ unit-testing and mocking framework, featuring expressive EXPECT_/ASSERT_ assertions, parameterized tests, test fixtures, death tests, and CTest/CMake integration.",
+    "resources": [
+      {
+        "title": "GoogleTest & GoogleMock Documentation",
+        "url": "https://google.github.io/googletest/",
+        "kind": "official"
+      }
+    ]
+  },
+  "catch2": {
+    "description": "Catch2 is a modern C++ testing framework celebrated for its concise syntax—natural C++ expressions inside REQUIRE() macros, nested SECTION() blocks for clean setup reuse, BDD-style SCENARIO macros, and built-in micro-benchmarking.",
+    "resources": [
+      {
+        "title": "Catch2 on GitHub",
+        "url": "https://github.com/catchorg/catch2",
+        "kind": "official"
+      }
+    ]
+  },
+  "qt": {
+    "description": "Qt is a comprehensive cross-platform C++ application framework for desktop, mobile, and embedded UIs, combining Qt Widgets and declarative Qt Quick/QML with its signals-and-slots event mechanism, networking, and tooling.",
+    "resources": [
+      {
+        "title": "Getting Started with Qt 6",
+        "url": "https://doc.qt.io/qt-6/gettingstarted.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "pytorch-c": {
+    "description": "The PyTorch C++ frontend (LibTorch) provides a C++17 API mirroring Python PyTorch—complete with torch::Tensor, autograd, torch::nn modules, multi-threaded data loaders, and TorchScript inference—for deploying or training neural networks in pure C++.",
+    "resources": [
+      {
+        "title": "PyTorch C++ Frontend Documentation",
+        "url": "https://docs.pytorch.org/cppdocs/frontend.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "orbit-profiler": {
+    "description": "Orbit is a standalone native C/C++ performance profiler for Linux and Windows that attaches to running binaries without code changes or recompilation, combining callstack sampling, dynamic function instrumentation, and thread-scheduling timelines to locate CPU bottlenecks.",
+    "resources": [
+      {
+        "title": "Google Orbit C/C++ Profiler on GitHub",
+        "url": "https://github.com/google/orbit",
+        "kind": "official"
+      }
+    ]
+  }
+}

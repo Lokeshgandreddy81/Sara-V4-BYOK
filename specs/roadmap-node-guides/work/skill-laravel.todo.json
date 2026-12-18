@@ -1,0 +1,621 @@
+{
+  "roadmapId": "skill-laravel",
+  "roadmapTitle": "Laravel",
+  "nodes": [
+    {
+      "id": "installing-laravel",
+      "title": "Installing Laravel",
+      "section": "Phase 1 — Installing Laravel"
+    },
+    {
+      "id": "php-roadmap",
+      "title": "PHP Roadmap",
+      "section": "Installing Laravel"
+    },
+    {
+      "id": "laravel-herd",
+      "title": "Laravel Herd",
+      "section": "Installing Laravel"
+    },
+    {
+      "id": "yor-first-app",
+      "title": "Yor First App",
+      "section": "Installing Laravel"
+    },
+    {
+      "id": "what-is-laravel",
+      "title": "What is Laravel?",
+      "section": "Installing Laravel"
+    },
+    {
+      "id": "related-roadmaps",
+      "title": "Related Roadmaps",
+      "section": "Installing Laravel"
+    },
+    {
+      "id": "why-web-frameworks",
+      "title": "Why Web Frameworks?",
+      "section": "Installing Laravel"
+    },
+    {
+      "id": "laravel-for-full-stack",
+      "title": "Laravel for Full Stack",
+      "section": "Installing Laravel"
+    },
+    {
+      "id": "laravel-for-frontend",
+      "title": "Laravel for Frontend",
+      "section": "Installing Laravel"
+    },
+    {
+      "id": "inertia",
+      "title": "Inertia",
+      "section": "Installing Laravel"
+    },
+    {
+      "id": "livewire",
+      "title": "Livewire",
+      "section": "Installing Laravel"
+    },
+    {
+      "id": "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps",
+      "title": "Find the detailed version of this roadmap along with other similar roadmaps",
+      "section": "Installing Laravel"
+    },
+    {
+      "id": "create-a-new-project",
+      "title": "Create a new project",
+      "section": "Phase 1 — Installing Laravel"
+    },
+    {
+      "id": "project-structure",
+      "title": "Project Structure",
+      "section": "Create a new project"
+    },
+    {
+      "id": "app",
+      "title": "App",
+      "section": "Create a new project"
+    },
+    {
+      "id": "bootstrap",
+      "title": "Bootstrap",
+      "section": "Create a new project"
+    },
+    {
+      "id": "config",
+      "title": "Config",
+      "section": "Create a new project"
+    },
+    {
+      "id": "database",
+      "title": "Database",
+      "section": "Create a new project"
+    },
+    {
+      "id": "breeze",
+      "title": "Breeze",
+      "section": "Create a new project"
+    },
+    {
+      "id": "jetstream",
+      "title": "Jetstream",
+      "section": "Create a new project"
+    },
+    {
+      "id": "starter-kits",
+      "title": "Starter Kits",
+      "section": "Create a new project"
+    },
+    {
+      "id": "request-response-flow",
+      "title": "Request–Response Flow",
+      "section": "Phase 1 — Installing Laravel"
+    },
+    {
+      "id": "public",
+      "title": "Public",
+      "section": "Request–Response Flow"
+    },
+    {
+      "id": "resources",
+      "title": "Resources",
+      "section": "Request–Response Flow"
+    },
+    {
+      "id": "routes",
+      "title": "Routes",
+      "section": "Request–Response Flow"
+    },
+    {
+      "id": "storage",
+      "title": "Storage",
+      "section": "Request–Response Flow"
+    },
+    {
+      "id": "routing-controllers",
+      "title": "Routing & Controllers",
+      "section": "Phase 1 — Installing Laravel"
+    },
+    {
+      "id": "tests",
+      "title": "Tests",
+      "section": "Routing & Controllers"
+    },
+    {
+      "id": "vendor",
+      "title": "Vendor",
+      "section": "Routing & Controllers"
+    },
+    {
+      "id": "route-model-binding",
+      "title": "Route model binding",
+      "section": "Routing & Controllers"
+    },
+    {
+      "id": "rate-limiting",
+      "title": "Rate limiting",
+      "section": "Routing & Controllers"
+    },
+    {
+      "id": "basic-routes",
+      "title": "Basic Routes",
+      "section": "Routing & Controllers"
+    },
+    {
+      "id": "cors",
+      "title": "CORS",
+      "section": "Basic Routes"
+    },
+    {
+      "id": "caching",
+      "title": "Caching",
+      "section": "Basic Routes"
+    },
+    {
+      "id": "view-routes",
+      "title": "View Routes",
+      "section": "Phase 1 — Installing Laravel"
+    },
+    {
+      "id": "redirect-routes",
+      "title": "Redirect Routes",
+      "section": "Phase 1 — Installing Laravel"
+    },
+    {
+      "id": "advanced-routing",
+      "title": "Advanced Routing",
+      "section": "Redirect Routes"
+    },
+    {
+      "id": "route-parameters",
+      "title": "Route parameters",
+      "section": "Phase 1 — Installing Laravel"
+    },
+    {
+      "id": "named-routes",
+      "title": "Named routes",
+      "section": "Phase 2 — Named routes"
+    },
+    {
+      "id": "views-blade",
+      "title": "Views & Blade",
+      "section": "Named routes"
+    },
+    {
+      "id": "basic-controllers",
+      "title": "Basic controllers",
+      "section": "Phase 2 — Named routes"
+    },
+    {
+      "id": "route-groups",
+      "title": "Route groups",
+      "section": "Phase 2 — Named routes"
+    },
+    {
+      "id": "resource-controllers",
+      "title": "Resource controllers",
+      "section": "Phase 2 — Named routes"
+    },
+    {
+      "id": "global-vs-route",
+      "title": "Global vs Route",
+      "section": "Resource controllers"
+    },
+    {
+      "id": "crud-operations",
+      "title": "CRUD Operations",
+      "section": "Resource controllers"
+    },
+    {
+      "id": "single-action-controllers",
+      "title": "Single-action controllers",
+      "section": "Phase 2 — Named routes"
+    },
+    {
+      "id": "relationships",
+      "title": "Relationships",
+      "section": "Single-action controllers"
+    },
+    {
+      "id": "dependency-injection",
+      "title": "Dependency injection",
+      "section": "Phase 2 — Named routes"
+    },
+    {
+      "id": "casts-accessors",
+      "title": "Casts, Accessors",
+      "section": "Dependency injection"
+    },
+    {
+      "id": "middleware",
+      "title": "Middleware",
+      "section": "Dependency injection"
+    },
+    {
+      "id": "blade-templating",
+      "title": "Blade Templating",
+      "section": "Phase 2 — Named routes"
+    },
+    {
+      "id": "query-scopes",
+      "title": "Query scopes",
+      "section": "Blade Templating"
+    },
+    {
+      "id": "if-else",
+      "title": "if, else",
+      "section": "Blade Templating"
+    },
+    {
+      "id": "loops",
+      "title": "loops",
+      "section": "Blade Templating"
+    },
+    {
+      "id": "databases-eloquent",
+      "title": "Databases & Eloquent",
+      "section": "Phase 2 — Named routes"
+    },
+    {
+      "id": "configuration",
+      "title": "Configuration",
+      "section": "Databases & Eloquent"
+    },
+    {
+      "id": "eloquent-orm",
+      "title": "Eloquent ORM",
+      "section": "Configuration"
+    },
+    {
+      "id": "blade-livewire",
+      "title": "Blade + Livewire",
+      "section": "Phase 2 — Named routes"
+    },
+    {
+      "id": "query-builder",
+      "title": "Query Builder",
+      "section": "Phase 3 — Query Builder"
+    },
+    {
+      "id": "files",
+      "title": "Files",
+      "section": "Query Builder"
+    },
+    {
+      "id": "views",
+      "title": "Views",
+      "section": "Query Builder"
+    },
+    {
+      "id": "migrations-seeders",
+      "title": "Migrations, seeders",
+      "section": "Phase 3 — Query Builder"
+    },
+    {
+      "id": "json",
+      "title": "JSON",
+      "section": "Migrations, seeders"
+    },
+    {
+      "id": "redirects",
+      "title": "Redirects",
+      "section": "Migrations, seeders"
+    },
+    {
+      "id": "requests-responses",
+      "title": "Requests & Responses",
+      "section": "Phase 3 — Query Builder"
+    },
+    {
+      "id": "streamed-responses",
+      "title": "Streamed Responses",
+      "section": "Requests & Responses"
+    },
+    {
+      "id": "retrieving-data-files",
+      "title": "Retrieving data & files",
+      "section": "Requests & Responses"
+    },
+    {
+      "id": "pagination",
+      "title": "Pagination",
+      "section": "Phase 3 — Query Builder"
+    },
+    {
+      "id": "gates",
+      "title": "Gates",
+      "section": "Pagination"
+    },
+    {
+      "id": "policies",
+      "title": "Policies",
+      "section": "Pagination"
+    },
+    {
+      "id": "creating-responses",
+      "title": "Creating Responses",
+      "section": "Retrieving data & files"
+    },
+    {
+      "id": "forms",
+      "title": "Forms",
+      "section": "Creating Responses"
+    },
+    {
+      "id": "manual-validation",
+      "title": "Manual validation",
+      "section": "Creating Responses"
+    },
+    {
+      "id": "authorization",
+      "title": "Authorization",
+      "section": "Phase 3 — Query Builder"
+    },
+    {
+      "id": "logging-debugging",
+      "title": "Logging & Debugging",
+      "section": "Authorization"
+    },
+    {
+      "id": "error-messages",
+      "title": "Error messages",
+      "section": "Authorization"
+    },
+    {
+      "id": "with-starter-kits",
+      "title": "With Starter Kits",
+      "section": "Authorization"
+    },
+    {
+      "id": "validation",
+      "title": "Validation",
+      "section": "Authorization"
+    },
+    {
+      "id": "manual-authentication",
+      "title": "Manual Authentication",
+      "section": "Authorization"
+    },
+    {
+      "id": "sanctum",
+      "title": "Sanctum",
+      "section": "Authorization"
+    },
+    {
+      "id": "passport",
+      "title": "Passport",
+      "section": "Authorization"
+    },
+    {
+      "id": "authentication",
+      "title": "Authentication",
+      "section": "Phase 3 — Query Builder"
+    },
+    {
+      "id": "encryption-hashing",
+      "title": "Encryption & Hashing",
+      "section": "Phase 3 — Query Builder"
+    },
+    {
+      "id": "error-handling",
+      "title": "Error Handling",
+      "section": "Encryption & Hashing"
+    },
+    {
+      "id": "handling-exceptions",
+      "title": "Handling Exceptions",
+      "section": "Encryption & Hashing"
+    },
+    {
+      "id": "logging-basics",
+      "title": "Logging Basics",
+      "section": "Phase 3 — Query Builder"
+    },
+    {
+      "id": "pest",
+      "title": "Pest",
+      "section": "Logging Basics"
+    },
+    {
+      "id": "telescope",
+      "title": "Telescope",
+      "section": "Logging Basics"
+    },
+    {
+      "id": "debugbar",
+      "title": "Debugbar",
+      "section": "Logging Basics"
+    },
+    {
+      "id": "message-customization",
+      "title": "Message Customization",
+      "section": "Logging Basics"
+    },
+    {
+      "id": "http-exceptions",
+      "title": "HTTP Exceptions",
+      "section": "Logging Basics"
+    },
+    {
+      "id": "phpunit",
+      "title": "PHPUnit",
+      "section": "Logging Basics"
+    },
+    {
+      "id": "log-stacks-messages",
+      "title": "Log Stacks & Messages",
+      "section": "Phase 4 — Log Stacks & Messages"
+    },
+    {
+      "id": "testing",
+      "title": "Testing",
+      "section": "Log Stacks & Messages"
+    },
+    {
+      "id": "advanced-features",
+      "title": "Advanced Features",
+      "section": "Log Stacks & Messages"
+    },
+    {
+      "id": "debugging-basics",
+      "title": "Debugging basics",
+      "section": "Log Stacks & Messages"
+    },
+    {
+      "id": "unit-feature-tests",
+      "title": "Unit & Feature tests",
+      "section": "Phase 4 — Log Stacks & Messages"
+    },
+    {
+      "id": "clis",
+      "title": "CLIs",
+      "section": "Unit & Feature tests"
+    },
+    {
+      "id": "artisan",
+      "title": "Artisan",
+      "section": "Unit & Feature tests"
+    },
+    {
+      "id": "sail",
+      "title": "Sail",
+      "section": "Unit & Feature tests"
+    },
+    {
+      "id": "queues-jobs",
+      "title": "Queues & Jobs",
+      "section": "Phase 4 — Log Stacks & Messages"
+    },
+    {
+      "id": "code-style",
+      "title": "Code Style",
+      "section": "Queues & Jobs"
+    },
+    {
+      "id": "pint",
+      "title": "Pint",
+      "section": "Queues & Jobs"
+    },
+    {
+      "id": "performance",
+      "title": "Performance",
+      "section": "Queues & Jobs"
+    },
+    {
+      "id": "optimization",
+      "title": "Optimization",
+      "section": "Queues & Jobs"
+    },
+    {
+      "id": "health-route",
+      "title": "Health Route",
+      "section": "Queues & Jobs"
+    },
+    {
+      "id": "events-listeners",
+      "title": "Events & Listeners",
+      "section": "Phase 4 — Log Stacks & Messages"
+    },
+    {
+      "id": "octane",
+      "title": "Octane",
+      "section": "Events & Listeners"
+    },
+    {
+      "id": "deployment-options",
+      "title": "Deployment Options",
+      "section": "Events & Listeners"
+    },
+    {
+      "id": "notifications",
+      "title": "Notifications",
+      "section": "Phase 4 — Log Stacks & Messages"
+    },
+    {
+      "id": "monitoring",
+      "title": "Monitoring",
+      "section": "Notifications"
+    },
+    {
+      "id": "laravel-cloud",
+      "title": "Laravel Cloud",
+      "section": "Notifications"
+    },
+    {
+      "id": "task-schedulling",
+      "title": "Task Schedulling",
+      "section": "Phase 4 — Log Stacks & Messages"
+    },
+    {
+      "id": "pulse",
+      "title": "Pulse",
+      "section": "Task Schedulling"
+    },
+    {
+      "id": "laravel-forge",
+      "title": "Laravel Forge",
+      "section": "Task Schedulling"
+    },
+    {
+      "id": "localization",
+      "title": "Localization",
+      "section": "Phase 4 — Log Stacks & Messages"
+    },
+    {
+      "id": "tools-and-packages",
+      "title": "Tools and Packages",
+      "section": "Localization"
+    },
+    {
+      "id": "package-management",
+      "title": "Package Management",
+      "section": "Phase 4 — Log Stacks & Messages"
+    },
+    {
+      "id": "deployment",
+      "title": "Deployment",
+      "section": "Package Management"
+    },
+    {
+      "id": "php",
+      "title": "PHP",
+      "section": "Deployment"
+    },
+    {
+      "id": "visit-the-following-roadmaps-to-keep-learning",
+      "title": "Visit the following roadmaps to keep learning",
+      "section": "Deployment"
+    },
+    {
+      "id": "backend",
+      "title": "Backend",
+      "section": "Deployment"
+    },
+    {
+      "id": "full-stack",
+      "title": "Full Stack",
+      "section": "Deployment"
+    }
+  ]
+}

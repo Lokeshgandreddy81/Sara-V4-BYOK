@@ -1,0 +1,636 @@
+{
+  "roadmapId": "skill-openclaw",
+  "roadmapTitle": "OpenClaw",
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": "Phase 1 — Introduction"
+    },
+    {
+      "id": "openclaw-vs-claude-code",
+      "title": "OpenClaw vs Claude Code",
+      "section": "Introduction"
+    },
+    {
+      "id": "use-cases",
+      "title": "Use cases",
+      "section": "Introduction"
+    },
+    {
+      "id": "related-roadmaps",
+      "title": "Related Roadmaps",
+      "section": "Introduction"
+    },
+    {
+      "id": "understand-the-differences",
+      "title": "Understand the Differences",
+      "section": "Introduction"
+    },
+    {
+      "id": "gateway",
+      "title": "Gateway",
+      "section": "Introduction"
+    },
+    {
+      "id": "agents",
+      "title": "Agents",
+      "section": "Introduction"
+    },
+    {
+      "id": "agent-loop",
+      "title": "Agent Loop",
+      "section": "Introduction"
+    },
+    {
+      "id": "context-window",
+      "title": "Context Window",
+      "section": "Introduction"
+    },
+    {
+      "id": "channels",
+      "title": "Channels",
+      "section": "Introduction"
+    },
+    {
+      "id": "skills",
+      "title": "Skills",
+      "section": "Introduction"
+    },
+    {
+      "id": "memory-system",
+      "title": "Memory System",
+      "section": "Introduction"
+    },
+    {
+      "id": "proactive-core",
+      "title": "Proactive Core",
+      "section": "Introduction"
+    },
+    {
+      "id": "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps",
+      "title": "Find the detailed version of this roadmap along with other similar roadmaps",
+      "section": "Introduction"
+    },
+    {
+      "id": "how-openclaw-works",
+      "title": "How OpenClaw Works",
+      "section": "Phase 1 — Introduction"
+    },
+    {
+      "id": "choose-your-installation-method",
+      "title": "Choose your Installation Method",
+      "section": "How OpenClaw Works"
+    },
+    {
+      "id": "setting-up-openclaw",
+      "title": "Setting up OpenClaw",
+      "section": "Phase 1 — Introduction"
+    },
+    {
+      "id": "local-machine",
+      "title": "Local Machine",
+      "section": "Phase 1 — Introduction"
+    },
+    {
+      "id": "why-and-why-not",
+      "title": "Why and Why not?",
+      "section": "Local Machine"
+    },
+    {
+      "id": "security-best-practices",
+      "title": "Security Best Practices",
+      "section": "Local Machine"
+    },
+    {
+      "id": "raspberry-pi",
+      "title": "Raspberry Pi",
+      "section": "Local Machine"
+    },
+    {
+      "id": "mac-mini",
+      "title": "Mac Mini",
+      "section": "Local Machine"
+    },
+    {
+      "id": "pick-a-provider",
+      "title": "Pick a Provider",
+      "section": "Local Machine"
+    },
+    {
+      "id": "vps-cloud",
+      "title": "VPS/Cloud",
+      "section": "Phase 1 — Introduction"
+    },
+    {
+      "id": "dedicated-hardware",
+      "title": "Dedicated Hardware",
+      "section": "Phase 1 — Introduction"
+    },
+    {
+      "id": "installation",
+      "title": "Installation",
+      "section": "Phase 2 — Installation"
+    },
+    {
+      "id": "isolated-install",
+      "title": "Isolated Install",
+      "section": "Installation"
+    },
+    {
+      "id": "docker",
+      "title": "Docker",
+      "section": "Installation"
+    },
+    {
+      "id": "anthropic",
+      "title": "Anthropic",
+      "section": "Installation"
+    },
+    {
+      "id": "openai",
+      "title": "OpenAI",
+      "section": "Installation"
+    },
+    {
+      "id": "gemini",
+      "title": "Gemini",
+      "section": "Installation"
+    },
+    {
+      "id": "ollama",
+      "title": "Ollama",
+      "section": "Installation"
+    },
+    {
+      "id": "telegram",
+      "title": "Telegram",
+      "section": "Installation"
+    },
+    {
+      "id": "whatsapp",
+      "title": "WhatsApp",
+      "section": "Installation"
+    },
+    {
+      "id": "imessage",
+      "title": "iMessage",
+      "section": "Installation"
+    },
+    {
+      "id": "slack",
+      "title": "Slack",
+      "section": "Installation"
+    },
+    {
+      "id": "auth-model-providers",
+      "title": "Auth & Model Providers",
+      "section": "Installation"
+    },
+    {
+      "id": "discord",
+      "title": "Discord",
+      "section": "Installation"
+    },
+    {
+      "id": "signal",
+      "title": "Signal",
+      "section": "Installation"
+    },
+    {
+      "id": "adding-first-channel",
+      "title": "Adding First Channel",
+      "section": "Installation"
+    },
+    {
+      "id": "onboarding",
+      "title": "Onboarding",
+      "section": "Phase 2 — Installation"
+    },
+    {
+      "id": "agents-md",
+      "title": "AGENTS.md",
+      "section": "Onboarding"
+    },
+    {
+      "id": "soul-md",
+      "title": "SOUL.md",
+      "section": "Onboarding"
+    },
+    {
+      "id": "workspace-settings",
+      "title": "Workspace Settings",
+      "section": "Onboarding"
+    },
+    {
+      "id": "hooks",
+      "title": "Hooks",
+      "section": "Phase 2 — Installation"
+    },
+    {
+      "id": "user-md",
+      "title": "USER.md",
+      "section": "Hooks"
+    },
+    {
+      "id": "memory-md",
+      "title": "MEMORY.md",
+      "section": "Hooks"
+    },
+    {
+      "id": "memory-yyyy-mm-dd-md",
+      "title": "memory/YYYY-MM-DD.md",
+      "section": "Hooks"
+    },
+    {
+      "id": "other-workspace-files",
+      "title": "Other Workspace Files",
+      "section": "Hooks"
+    },
+    {
+      "id": "gateway-settings",
+      "title": "Gateway Settings",
+      "section": "Hooks"
+    },
+    {
+      "id": "hook-structure",
+      "title": "Hook Structure",
+      "section": "Hooks"
+    },
+    {
+      "id": "adding-daemon",
+      "title": "Adding Daemon",
+      "section": "Hooks"
+    },
+    {
+      "id": "event-types",
+      "title": "Event Types",
+      "section": "Hooks"
+    },
+    {
+      "id": "open-claw-in-action",
+      "title": "Open Claw in Action",
+      "section": "Hooks"
+    },
+    {
+      "id": "webhooks",
+      "title": "Webhooks",
+      "section": "Phase 2 — Installation"
+    },
+    {
+      "id": "command-cheatsheet",
+      "title": "Command Cheatsheet",
+      "section": "Webhooks"
+    },
+    {
+      "id": "onboard",
+      "title": "onboard",
+      "section": "Webhooks"
+    },
+    {
+      "id": "doctor",
+      "title": "doctor",
+      "section": "Webhooks"
+    },
+    {
+      "id": "doctor-deep",
+      "title": "doctor --deep",
+      "section": "Webhooks"
+    },
+    {
+      "id": "security-audit",
+      "title": "security audit",
+      "section": "Webhooks"
+    },
+    {
+      "id": "securing-webhooks",
+      "title": "Securing Webhooks",
+      "section": "Webhooks"
+    },
+    {
+      "id": "interval-active-hours",
+      "title": "Interval & Active Hours",
+      "section": "Webhooks"
+    },
+    {
+      "id": "usage-best-practices",
+      "title": "Usage Best Practices",
+      "section": "Phase 2 — Installation"
+    },
+    {
+      "id": "setup-health",
+      "title": "Setup & Health",
+      "section": "Usage Best Practices"
+    },
+    {
+      "id": "heartbeat-md",
+      "title": "HEARTBEAT.md",
+      "section": "Usage Best Practices"
+    },
+    {
+      "id": "automating-tasks",
+      "title": "Automating Tasks",
+      "section": "Usage Best Practices"
+    },
+    {
+      "id": "heartbeats",
+      "title": "Heartbeats",
+      "section": "Phase 2 — Installation"
+    },
+    {
+      "id": "gateway-start-stop-restart",
+      "title": "gateway start | stop | restart",
+      "section": "Automating Tasks"
+    },
+    {
+      "id": "managing-disabling-jobs",
+      "title": "Managing & Disabling Jobs",
+      "section": "Automating Tasks"
+    },
+    {
+      "id": "sessions",
+      "title": "Sessions",
+      "section": "Automating Tasks"
+    },
+    {
+      "id": "cron-jobs",
+      "title": "Cron Jobs",
+      "section": "Phase 3 — Automating Tasks"
+    },
+    {
+      "id": "channels-list",
+      "title": "channels list",
+      "section": "Cron Jobs"
+    },
+    {
+      "id": "channels-login",
+      "title": "channels login",
+      "section": "Cron Jobs"
+    },
+    {
+      "id": "creating-skills",
+      "title": "Creating Skills",
+      "section": "Cron Jobs"
+    },
+    {
+      "id": "installing-from-clawhub",
+      "title": "Installing from ClawHub",
+      "section": "Cron Jobs"
+    },
+    {
+      "id": "channels-add-channel",
+      "title": "channels add --channel",
+      "section": "Sessions"
+    },
+    {
+      "id": "channels-remove-channel",
+      "title": "channels remove --channel",
+      "section": "Sessions"
+    },
+    {
+      "id": "security-risks",
+      "title": "Security Risks",
+      "section": "Sessions"
+    },
+    {
+      "id": "channels-status-probe",
+      "title": "channels status --probe",
+      "section": "Skills"
+    },
+    {
+      "id": "models-list-set-status",
+      "title": "models list | set | status",
+      "section": "Skills"
+    },
+    {
+      "id": "installing-plugins",
+      "title": "Installing Plugins",
+      "section": "Skills"
+    },
+    {
+      "id": "creating-plugins",
+      "title": "Creating Plugins",
+      "section": "Skills"
+    },
+    {
+      "id": "plugins",
+      "title": "Plugins",
+      "section": "Skills"
+    },
+    {
+      "id": "models-auth-add",
+      "title": "models auth add",
+      "section": "Plugins"
+    },
+    {
+      "id": "models-auth-setup-token",
+      "title": "models auth setup-token",
+      "section": "Plugins"
+    },
+    {
+      "id": "routing-rules",
+      "title": "Routing Rules",
+      "section": "Plugins"
+    },
+    {
+      "id": "mcp",
+      "title": "MCP",
+      "section": "Plugins"
+    },
+    {
+      "id": "models",
+      "title": "Models",
+      "section": "MCP"
+    },
+    {
+      "id": "cron-list",
+      "title": "cron list",
+      "section": "MCP"
+    },
+    {
+      "id": "cron-add",
+      "title": "cron add",
+      "section": "MCP"
+    },
+    {
+      "id": "security-checkist",
+      "title": "Security checkist",
+      "section": "MCP"
+    },
+    {
+      "id": "multi-agents",
+      "title": "Multi-Agents",
+      "section": "MCP"
+    },
+    {
+      "id": "memory-index-all",
+      "title": "memory index --all",
+      "section": "Multi-Agents"
+    },
+    {
+      "id": "memory-search-query",
+      "title": "memory search \"<query>\"",
+      "section": "Multi-Agents"
+    },
+    {
+      "id": "backup-create",
+      "title": "backup create",
+      "section": "Multi-Agents"
+    },
+    {
+      "id": "memory-cron",
+      "title": "Memory & Cron",
+      "section": "Multi-Agents"
+    },
+    {
+      "id": "deploy-on-an-isolated-vps-vm-or-dedicated-device-not-your-pc",
+      "title": "Deploy on an isolated VPS, VM, or dedicated device, not your PC",
+      "section": "Multi-Agents"
+    },
+    {
+      "id": "run-openclaw-as-a-non-root-user",
+      "title": "Run OpenClaw as a non-root user",
+      "section": "Multi-Agents"
+    },
+    {
+      "id": "bind-the-gateway-to-localhost-not-0-0-0-0-and-secure-ports-18789-and-18793",
+      "title": "Bind the gateway to localhost, not `0.0.0.0` and secure ports 18789 and 18793",
+      "section": "Multi-Agents"
+    },
+    {
+      "id": "set-a-strong-gateway-auth-token-before-exposing-any-service",
+      "title": "Set a strong gateway auth token before exposing any service",
+      "section": "Multi-Agents"
+    },
+    {
+      "id": "enable-device-pairing-and-maintain-a-minimal-sender-allowlist",
+      "title": "Enable device pairing and maintain a minimal sender allowlist",
+      "section": "Multi-Agents"
+    },
+    {
+      "id": "visit-the-following-roadmaps-to-keep-learning",
+      "title": "Visit the following roadmaps to keep learning",
+      "section": "Phase 4 — Multi-Agents"
+    },
+    {
+      "id": "new",
+      "title": "/new",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "status",
+      "title": "/status",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "model",
+      "title": "/model",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "context",
+      "title": "/context",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "compact",
+      "title": "/compact",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "help",
+      "title": "/help",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "stop",
+      "title": "/stop",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "reset",
+      "title": "/reset",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "usage",
+      "title": "/usage",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "think",
+      "title": "/think",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "fast",
+      "title": "/fast",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "reasoning",
+      "title": "/reasoning",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "config",
+      "title": "/config",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "allowlist",
+      "title": "/allowlist",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "slash-commands",
+      "title": "Slash Commands (/)",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "never-trust-external-content-emails-web-pages-to-prevent-prompt-injection",
+      "title": "Never trust external content (emails, web pages) to prevent prompt injection",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "run-openclaw-security-audit-deep-after-every-config-change",
+      "title": "Run `openclaw security audit --deep` after every config change",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "update-openclaw-regularly-many-security-fixes-ship-in-patch-releases",
+      "title": "Update OpenClaw regularly: many security fixes ship in patch releases",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "rotate-all-credentials-immediately-if-a-breach-is-suspected",
+      "title": "Rotate all credentials immediately if a breach is suspected",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "claude-code",
+      "title": "Claude Code",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "vibe-coding",
+      "title": "Vibe Coding",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "ai-engineer",
+      "title": "AI Engineer",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "never-hardcode-api-keys-use-environment-variables",
+      "title": "Never hardcode API keys: use environment variables",
+      "section": "Visit the following roadmaps to keep learning"
+    },
+    {
+      "id": "start-in-read-only-mode-and-widen-permissions-deliberately",
+      "title": "Start in read-only mode and widen permissions deliberately",
+      "section": "Visit the following roadmaps to keep learning"
+    }
+  ]
+}

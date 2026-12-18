@@ -1,0 +1,426 @@
+{
+  "roadmapId": "skill-ai-red-teaming",
+  "roadmapTitle": "AI Red Teaming",
+  "nodes": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "section": "Introduction & Foundational Knowledge"
+    },
+    {
+      "id": "security-foundations",
+      "title": "Security Foundations",
+      "section": "Introduction"
+    },
+    {
+      "id": "ai-security-fundamentals",
+      "title": "AI Security Fundamentals",
+      "section": "Introduction"
+    },
+    {
+      "id": "why-red-team-ai-systems",
+      "title": "Why Red Team AI Systems?",
+      "section": "Introduction"
+    },
+    {
+      "id": "ethical-considerations",
+      "title": "Ethical Considerations",
+      "section": "Introduction"
+    },
+    {
+      "id": "role-of-red-teams",
+      "title": "Role of Red Teams",
+      "section": "Introduction"
+    },
+    {
+      "id": "foundational-knowledge",
+      "title": "Foundational Knowledge",
+      "section": "Introduction & Foundational Knowledge"
+    },
+    {
+      "id": "ai-ml-fundamentals",
+      "title": "AI / ML Fundamentals",
+      "section": "Foundational Knowledge"
+    },
+    {
+      "id": "supervised-learning",
+      "title": "Supervised Learning",
+      "section": "Foundational Knowledge"
+    },
+    {
+      "id": "unsupervised-learning",
+      "title": "Unsupervised Learning",
+      "section": "Foundational Knowledge"
+    },
+    {
+      "id": "reinforcement-learning",
+      "title": "Reinforcement Learning",
+      "section": "Foundational Knowledge"
+    },
+    {
+      "id": "neural-networks",
+      "title": "Neural Networks",
+      "section": "Foundational Knowledge"
+    },
+    {
+      "id": "generative-models",
+      "title": "Generative Models",
+      "section": "Foundational Knowledge"
+    },
+    {
+      "id": "large-language-models",
+      "title": "Large Language Models",
+      "section": "Foundational Knowledge"
+    },
+    {
+      "id": "prompt-engineering",
+      "title": "Prompt Engineering",
+      "section": "Foundational Knowledge"
+    },
+    {
+      "id": "cybersecurity-principles",
+      "title": "Cybersecurity Principles",
+      "section": "Foundational Knowledge"
+    },
+    {
+      "id": "confidentiality-integrity-availability",
+      "title": "Confidentiality, Integrity, Availability",
+      "section": "Foundational Knowledge"
+    },
+    {
+      "id": "threat-modeling",
+      "title": "Threat Modeling",
+      "section": "Foundational Knowledge"
+    },
+    {
+      "id": "risk-management",
+      "title": "Risk Management",
+      "section": "Foundational Knowledge"
+    },
+    {
+      "id": "vulnerability-assessment",
+      "title": "Vulnerability Assessment",
+      "section": "Foundational Knowledge"
+    },
+    {
+      "id": "prompt-hacking",
+      "title": "Prompt Hacking",
+      "section": "Prompt Hacking & Model Vulnerabilities"
+    },
+    {
+      "id": "adversarial-prompting",
+      "title": "Adversarial Prompting",
+      "section": "Prompt Hacking"
+    },
+    {
+      "id": "jailbreak-techniques",
+      "title": "Jailbreak Techniques",
+      "section": "Prompt Hacking"
+    },
+    {
+      "id": "safety-filter-bypasses",
+      "title": "Safety Filter Bypasses",
+      "section": "Prompt Hacking"
+    },
+    {
+      "id": "prompt-injection",
+      "title": "Prompt Injection",
+      "section": "Prompt Hacking"
+    },
+    {
+      "id": "direct-prompt-injection",
+      "title": "Direct Prompt Injection",
+      "section": "Prompt Hacking"
+    },
+    {
+      "id": "indirect-prompt-injection",
+      "title": "Indirect Prompt Injection",
+      "section": "Prompt Hacking"
+    },
+    {
+      "id": "countermeasures",
+      "title": "Countermeasures",
+      "section": "Prompt Hacking"
+    },
+    {
+      "id": "model-vulnerabilities",
+      "title": "Model Vulnerabilities",
+      "section": "Prompt Hacking & Model Vulnerabilities"
+    },
+    {
+      "id": "model-extraction",
+      "title": "Model Extraction",
+      "section": "Model Vulnerabilities"
+    },
+    {
+      "id": "model-weight-stealing",
+      "title": "Model Weight Stealing",
+      "section": "Model Vulnerabilities"
+    },
+    {
+      "id": "unauthorized-access",
+      "title": "Unauthorized Access",
+      "section": "Model Vulnerabilities"
+    },
+    {
+      "id": "model-manipulation",
+      "title": "Model Manipulation",
+      "section": "Model Vulnerabilities"
+    },
+    {
+      "id": "data-poisoning",
+      "title": "Data Poisoning",
+      "section": "Model Vulnerabilities"
+    },
+    {
+      "id": "adversarial-examples",
+      "title": "Adversarial Examples",
+      "section": "Model Vulnerabilities"
+    },
+    {
+      "id": "model-inversion",
+      "title": "Model Inversion",
+      "section": "Model Vulnerabilities"
+    },
+    {
+      "id": "defense-strategies",
+      "title": "Defense Strategies",
+      "section": "Model Vulnerabilities"
+    },
+    {
+      "id": "adversarial-training",
+      "title": "Adversarial Training",
+      "section": "Model Vulnerabilities"
+    },
+    {
+      "id": "robust-model-design",
+      "title": "Robust Model Design",
+      "section": "Model Vulnerabilities"
+    },
+    {
+      "id": "continuous-monitoring",
+      "title": "Continuous Monitoring",
+      "section": "Model Vulnerabilities"
+    },
+    {
+      "id": "system-security",
+      "title": "System Security",
+      "section": "System Security & Testing Methodologies"
+    },
+    {
+      "id": "code-injection",
+      "title": "Code Injection",
+      "section": "System Security"
+    },
+    {
+      "id": "insecure-deserialization",
+      "title": "Insecure Deserialization",
+      "section": "System Security"
+    },
+    {
+      "id": "remote-code-execution",
+      "title": "Remote Code Execution",
+      "section": "System Security"
+    },
+    {
+      "id": "infrastructure-security",
+      "title": "Infrastructure Security",
+      "section": "System Security"
+    },
+    {
+      "id": "api-protection",
+      "title": "API Protection",
+      "section": "System Security"
+    },
+    {
+      "id": "authentication",
+      "title": "Authentication",
+      "section": "System Security"
+    },
+    {
+      "id": "authorization",
+      "title": "Authorization",
+      "section": "System Security"
+    },
+    {
+      "id": "testing-methodologies",
+      "title": "Testing Methodologies",
+      "section": "System Security"
+    },
+    {
+      "id": "black-box-testing",
+      "title": "Black Box Testing",
+      "section": "System Security"
+    },
+    {
+      "id": "white-box-testing",
+      "title": "White Box Testing",
+      "section": "System Security"
+    },
+    {
+      "id": "grey-box-testing",
+      "title": "Grey Box Testing",
+      "section": "System Security"
+    },
+    {
+      "id": "automated-vs-manual",
+      "title": "Automated vs Manual",
+      "section": "System Security"
+    },
+    {
+      "id": "continuous-testing",
+      "title": "Continuous Testing",
+      "section": "System Security"
+    },
+    {
+      "id": "tools-and-frameworks",
+      "title": "Tools and Frameworks",
+      "section": "Tools, Frameworks & Professional Practice"
+    },
+    {
+      "id": "ecosystem-tooling",
+      "title": "Ecosystem Tooling",
+      "section": "Tools and Frameworks"
+    },
+    {
+      "id": "testing-platforms",
+      "title": "Testing Platforms",
+      "section": "Tools and Frameworks"
+    },
+    {
+      "id": "monitoring-solutions",
+      "title": "Monitoring Solutions",
+      "section": "Tools and Frameworks"
+    },
+    {
+      "id": "benchmark-datasets",
+      "title": "Benchmark Datasets",
+      "section": "Tools and Frameworks"
+    },
+    {
+      "id": "custom-testing-scripts",
+      "title": "Custom Testing Scripts",
+      "section": "Tools and Frameworks"
+    },
+    {
+      "id": "reporting-tools",
+      "title": "Reporting Tools",
+      "section": "Tools and Frameworks"
+    },
+    {
+      "id": "professional-development",
+      "title": "Professional Development",
+      "section": "Tools, Frameworks & Professional Practice"
+    },
+    {
+      "id": "community-engagement",
+      "title": "Community Engagement",
+      "section": "Professional Development"
+    },
+    {
+      "id": "conferences",
+      "title": "Conferences",
+      "section": "Professional Development"
+    },
+    {
+      "id": "research-groups",
+      "title": "Research Groups",
+      "section": "Professional Development"
+    },
+    {
+      "id": "forums",
+      "title": "Forums",
+      "section": "Professional Development"
+    },
+    {
+      "id": "practical-experience",
+      "title": "Practical Experience",
+      "section": "Professional Development"
+    },
+    {
+      "id": "lab-environments",
+      "title": "Lab Environments",
+      "section": "Professional Development"
+    },
+    {
+      "id": "ctf-challenges",
+      "title": "CTF Challenges",
+      "section": "Professional Development"
+    },
+    {
+      "id": "red-team-simulations",
+      "title": "Red Team Simulations",
+      "section": "Professional Development"
+    },
+    {
+      "id": "certifications",
+      "title": "Certifications",
+      "section": "Professional Development"
+    },
+    {
+      "id": "specialized-courses",
+      "title": "Specialized Courses",
+      "section": "Professional Development"
+    },
+    {
+      "id": "industry-credentials",
+      "title": "Industry Credentials",
+      "section": "Professional Development"
+    },
+    {
+      "id": "real-world-applications",
+      "title": "Real-world Applications",
+      "section": "Real-world Applications & Future Directions"
+    },
+    {
+      "id": "security-practice",
+      "title": "Security Practice",
+      "section": "Real-world Applications"
+    },
+    {
+      "id": "llm-security-testing",
+      "title": "LLM Security Testing",
+      "section": "Real-world Applications"
+    },
+    {
+      "id": "agentic-ai-security",
+      "title": "Agentic AI Security",
+      "section": "Real-world Applications"
+    },
+    {
+      "id": "responsible-disclosure",
+      "title": "Responsible Disclosure",
+      "section": "Real-world Applications"
+    },
+    {
+      "id": "future-directions",
+      "title": "Future Directions",
+      "section": "Real-world Applications & Future Directions"
+    },
+    {
+      "id": "next-horizons",
+      "title": "Next Horizons",
+      "section": "Future Directions"
+    },
+    {
+      "id": "emerging-threats",
+      "title": "Emerging Threats",
+      "section": "Future Directions"
+    },
+    {
+      "id": "advanced-techniques",
+      "title": "Advanced Techniques",
+      "section": "Future Directions"
+    },
+    {
+      "id": "research-opportunities",
+      "title": "Research Opportunities",
+      "section": "Future Directions"
+    },
+    {
+      "id": "industry-standards",
+      "title": "Industry Standards",
+      "section": "Future Directions"
+    }
+  ]
+}

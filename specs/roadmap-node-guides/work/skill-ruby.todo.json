@@ -1,0 +1,796 @@
+{
+  "roadmapId": "skill-ruby",
+  "roadmapTitle": "Ruby",
+  "nodes": [
+    {
+      "id": "introduction-setup",
+      "title": "Introduction & Setup",
+      "section": "Ruby Fundamentals"
+    },
+    {
+      "id": "version-managers-repl",
+      "title": "Version Managers & REPL",
+      "section": "Introduction & Setup"
+    },
+    {
+      "id": "rbenv",
+      "title": "rbenv",
+      "section": "Introduction & Setup"
+    },
+    {
+      "id": "asdf",
+      "title": "asdf",
+      "section": "Introduction & Setup"
+    },
+    {
+      "id": "rvm",
+      "title": "RVM",
+      "section": "Introduction & Setup"
+    },
+    {
+      "id": "irb-pry-repl",
+      "title": "IRB / Pry REPL",
+      "section": "Introduction & Setup"
+    },
+    {
+      "id": "ruby-philosophy",
+      "title": "Ruby Philosophy",
+      "section": "Introduction & Setup"
+    },
+    {
+      "id": "designed-for-programmer-happiness",
+      "title": "Designed for Programmer Happiness",
+      "section": "Introduction & Setup"
+    },
+    {
+      "id": "everything-is-an-object",
+      "title": "Everything is an Object",
+      "section": "Introduction & Setup"
+    },
+    {
+      "id": "dynamic-interpreted",
+      "title": "Dynamic & Interpreted",
+      "section": "Introduction & Setup"
+    },
+    {
+      "id": "pure-object-oriented-language",
+      "title": "Pure Object-Oriented Language",
+      "section": "Introduction & Setup"
+    },
+    {
+      "id": "variables-types",
+      "title": "Variables & Types",
+      "section": "Ruby Fundamentals"
+    },
+    {
+      "id": "variable-scopes",
+      "title": "Variable Scopes",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "local-variables-name",
+      "title": "Local Variables (name)",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "instance-variables-name",
+      "title": "Instance Variables (@name)",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "class-variables-name",
+      "title": "Class Variables (@@name)",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "global-variables-name",
+      "title": "Global Variables ($name)",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "constants-uppercase",
+      "title": "Constants (UPPERCASE)",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "core-data-types",
+      "title": "Core Data Types",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "symbols-symbol",
+      "title": "Symbols (:symbol)",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "strings-vs-symbols-immutability-memory",
+      "title": "Strings vs Symbols (immutability & memory)",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "integers-floats",
+      "title": "Integers & Floats",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "booleans-true-false",
+      "title": "Booleans (true / false)",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "nilclass-nil-is-an-object",
+      "title": "NilClass (nil is an object)",
+      "section": "Variables & Types"
+    },
+    {
+      "id": "control-flow",
+      "title": "Control Flow",
+      "section": "Ruby Fundamentals"
+    },
+    {
+      "id": "conditionals",
+      "title": "Conditionals",
+      "section": "Control Flow"
+    },
+    {
+      "id": "if-elsif-else",
+      "title": "if / elsif / else",
+      "section": "Control Flow"
+    },
+    {
+      "id": "unless-statement",
+      "title": "unless statement",
+      "section": "Control Flow"
+    },
+    {
+      "id": "ternary-operator",
+      "title": "Ternary Operator (?:)",
+      "section": "Control Flow"
+    },
+    {
+      "id": "case-when-with-matching",
+      "title": "case / when with === matching",
+      "section": "Control Flow"
+    },
+    {
+      "id": "modifier-syntax-puts-x-if-condition",
+      "title": "Modifier syntax (puts x if condition)",
+      "section": "Control Flow"
+    },
+    {
+      "id": "loops-iterators",
+      "title": "Loops & Iterators",
+      "section": "Control Flow"
+    },
+    {
+      "id": "while-and-until",
+      "title": "while and until",
+      "section": "Control Flow"
+    },
+    {
+      "id": "for-loop",
+      "title": "for loop",
+      "section": "Control Flow"
+    },
+    {
+      "id": "loop-do-with-break-next-redo",
+      "title": "loop do with break / next / redo",
+      "section": "Control Flow"
+    },
+    {
+      "id": "times-upto-downto-iterators",
+      "title": "times, upto, downto iterators",
+      "section": "Control Flow"
+    },
+    {
+      "id": "arrays-hashes",
+      "title": "Arrays & Hashes",
+      "section": "Collections & Enumerable"
+    },
+    {
+      "id": "arrays",
+      "title": "Arrays",
+      "section": "Arrays & Hashes"
+    },
+    {
+      "id": "zero-indexed-negative-indexing",
+      "title": "Zero-indexed & Negative indexing",
+      "section": "Arrays & Hashes"
+    },
+    {
+      "id": "push-pop-shift-unshift",
+      "title": "Push, Pop, Shift, Unshift (<<)",
+      "section": "Arrays & Hashes"
+    },
+    {
+      "id": "array-slicing-flattening",
+      "title": "Array slicing & flattening",
+      "section": "Arrays & Hashes"
+    },
+    {
+      "id": "set-operations",
+      "title": "Set operations (&, |, -)",
+      "section": "Arrays & Hashes"
+    },
+    {
+      "id": "w-i-literal-syntax",
+      "title": "%w / %i literal syntax",
+      "section": "Arrays & Hashes"
+    },
+    {
+      "id": "hashes",
+      "title": "Hashes",
+      "section": "Arrays & Hashes"
+    },
+    {
+      "id": "key-value-pairs-symbol-keys",
+      "title": "Key-Value pairs & Symbol keys",
+      "section": "Arrays & Hashes"
+    },
+    {
+      "id": "hash-default-values-hash-new",
+      "title": "Hash default values (Hash.new)",
+      "section": "Arrays & Hashes"
+    },
+    {
+      "id": "transform-keys-transform-values",
+      "title": "transform_keys & transform_values",
+      "section": "Arrays & Hashes"
+    },
+    {
+      "id": "merge-merge",
+      "title": "merge / merge!",
+      "section": "Arrays & Hashes"
+    },
+    {
+      "id": "digging-nested-keys-dig",
+      "title": "Digging nested keys (dig)",
+      "section": "Arrays & Hashes"
+    },
+    {
+      "id": "enumerable-module",
+      "title": "Enumerable Module",
+      "section": "Collections & Enumerable"
+    },
+    {
+      "id": "core-iterators",
+      "title": "Core Iterators",
+      "section": "Enumerable Module"
+    },
+    {
+      "id": "each-and-each-with-index",
+      "title": "each and each_with_index",
+      "section": "Enumerable Module"
+    },
+    {
+      "id": "map-collect",
+      "title": "map / collect",
+      "section": "Enumerable Module"
+    },
+    {
+      "id": "select-filter-reject",
+      "title": "select / filter & reject",
+      "section": "Enumerable Module"
+    },
+    {
+      "id": "reduce-inject",
+      "title": "reduce / inject",
+      "section": "Enumerable Module"
+    },
+    {
+      "id": "each-with-object",
+      "title": "each_with_object",
+      "section": "Enumerable Module"
+    },
+    {
+      "id": "search-grouping-lazy",
+      "title": "Search, Grouping & Lazy",
+      "section": "Enumerable Module"
+    },
+    {
+      "id": "find-detect",
+      "title": "find / detect",
+      "section": "Enumerable Module"
+    },
+    {
+      "id": "any-all-none-one",
+      "title": "any?, all?, none?, one?",
+      "section": "Enumerable Module"
+    },
+    {
+      "id": "group-by-partition",
+      "title": "group_by & partition",
+      "section": "Enumerable Module"
+    },
+    {
+      "id": "sort-sort-by",
+      "title": "sort & sort_by",
+      "section": "Enumerable Module"
+    },
+    {
+      "id": "lazy-enumerators-enumerator-lazy",
+      "title": "Lazy Enumerators (Enumerator::Lazy)",
+      "section": "Enumerable Module"
+    },
+    {
+      "id": "blocks-yield",
+      "title": "Blocks & Yield",
+      "section": "Blocks, Procs & Lambdas"
+    },
+    {
+      "id": "implicit-blocks",
+      "title": "Implicit Blocks",
+      "section": "Blocks & Yield"
+    },
+    {
+      "id": "do-end-vs-conventions",
+      "title": "do...end vs { ... } conventions",
+      "section": "Blocks & Yield"
+    },
+    {
+      "id": "yield-keyword",
+      "title": "yield keyword",
+      "section": "Blocks & Yield"
+    },
+    {
+      "id": "yield-with-arguments",
+      "title": "yield with arguments",
+      "section": "Blocks & Yield"
+    },
+    {
+      "id": "block-given-check",
+      "title": "block_given? check",
+      "section": "Blocks & Yield"
+    },
+    {
+      "id": "block-conversions",
+      "title": "Block Conversions",
+      "section": "Blocks & Yield"
+    },
+    {
+      "id": "block-argument-parameter",
+      "title": "&block argument parameter",
+      "section": "Blocks & Yield"
+    },
+    {
+      "id": "symbol-to-proc-shorthand-method",
+      "title": "Symbol to Proc shorthand (&:method)",
+      "section": "Blocks & Yield"
+    },
+    {
+      "id": "passing-blocks-between-methods",
+      "title": "Passing blocks between methods",
+      "section": "Blocks & Yield"
+    },
+    {
+      "id": "procs-vs-lambdas",
+      "title": "Procs vs Lambdas",
+      "section": "Blocks, Procs & Lambdas"
+    },
+    {
+      "id": "callable-objects",
+      "title": "Callable Objects",
+      "section": "Procs vs Lambdas"
+    },
+    {
+      "id": "proc-new-proc-method",
+      "title": "Proc.new & proc method",
+      "section": "Procs vs Lambdas"
+    },
+    {
+      "id": "lambda-literal-syntax",
+      "title": "Lambda literal syntax (->() {})",
+      "section": "Procs vs Lambdas"
+    },
+    {
+      "id": "first-class-functions-in-ruby",
+      "title": "First-class functions in Ruby",
+      "section": "Procs vs Lambdas"
+    },
+    {
+      "id": "closures-lexical-scoping",
+      "title": "Closures & Lexical Scoping",
+      "section": "Procs vs Lambdas"
+    },
+    {
+      "id": "key-differences",
+      "title": "Key Differences",
+      "section": "Procs vs Lambdas"
+    },
+    {
+      "id": "arity-checking-strict-vs-lenient",
+      "title": "Arity Checking (strict vs lenient)",
+      "section": "Procs vs Lambdas"
+    },
+    {
+      "id": "return-semantics-enclosing-method-vs-local",
+      "title": "Return Semantics (enclosing method vs local)",
+      "section": "Procs vs Lambdas"
+    },
+    {
+      "id": "method-objects-method-foo",
+      "title": "Method objects (method(:foo))",
+      "section": "Procs vs Lambdas"
+    },
+    {
+      "id": "currying-composition",
+      "title": "Currying & Composition (>> / <<)",
+      "section": "Procs vs Lambdas"
+    },
+    {
+      "id": "classes-objects",
+      "title": "Classes & Objects",
+      "section": "OOP & Metaprogramming"
+    },
+    {
+      "id": "class-primitives",
+      "title": "Class Primitives",
+      "section": "Classes & Objects"
+    },
+    {
+      "id": "class-definitions-initialize",
+      "title": "class definitions & initialize",
+      "section": "Classes & Objects"
+    },
+    {
+      "id": "attr-reader-attr-writer-attr-accessor",
+      "title": "attr_reader, attr_writer, attr_accessor",
+      "section": "Classes & Objects"
+    },
+    {
+      "id": "self-keyword",
+      "title": "self keyword",
+      "section": "Classes & Objects"
+    },
+    {
+      "id": "public-private-protected-visibility",
+      "title": "Public, Private, Protected visibility",
+      "section": "Classes & Objects"
+    },
+    {
+      "id": "inheritance-polymorphism",
+      "title": "Inheritance & Polymorphism",
+      "section": "Classes & Objects"
+    },
+    {
+      "id": "single-inheritance-superclass",
+      "title": "Single Inheritance (< Superclass)",
+      "section": "Classes & Objects"
+    },
+    {
+      "id": "super-keyword-arguments",
+      "title": "super keyword & arguments",
+      "section": "Classes & Objects"
+    },
+    {
+      "id": "class-methods-vs-instance-methods",
+      "title": "Class methods vs Instance methods",
+      "section": "Classes & Objects"
+    },
+    {
+      "id": "operator-overloading-def-other",
+      "title": "Operator Overloading (def +(other))",
+      "section": "Classes & Objects"
+    },
+    {
+      "id": "modules-mixins",
+      "title": "Modules & Mixins",
+      "section": "OOP & Metaprogramming"
+    },
+    {
+      "id": "mixins",
+      "title": "Mixins",
+      "section": "Modules & Mixins"
+    },
+    {
+      "id": "include-adds-to-ancestor-chain",
+      "title": "include (adds to ancestor chain)",
+      "section": "Modules & Mixins"
+    },
+    {
+      "id": "extend-adds-to-singleton-class",
+      "title": "extend (adds to singleton class)",
+      "section": "Modules & Mixins"
+    },
+    {
+      "id": "prepend-overrides-class-methods",
+      "title": "prepend (overrides class methods)",
+      "section": "Modules & Mixins"
+    },
+    {
+      "id": "composition-over-inheritance",
+      "title": "Composition over Inheritance",
+      "section": "Modules & Mixins"
+    },
+    {
+      "id": "namespaces-utilities",
+      "title": "Namespaces & Utilities",
+      "section": "Modules & Mixins"
+    },
+    {
+      "id": "namespacing-module-class",
+      "title": "Namespacing (Module::Class)",
+      "section": "Modules & Mixins"
+    },
+    {
+      "id": "module-function",
+      "title": "module_function",
+      "section": "Modules & Mixins"
+    },
+    {
+      "id": "activesupport-concern-pattern",
+      "title": "ActiveSupport::Concern pattern",
+      "section": "Modules & Mixins"
+    },
+    {
+      "id": "metaprogramming",
+      "title": "Metaprogramming",
+      "section": "OOP & Metaprogramming"
+    },
+    {
+      "id": "dynamic-methods-dispatch",
+      "title": "Dynamic Methods & Dispatch",
+      "section": "Metaprogramming"
+    },
+    {
+      "id": "send-and-public-send",
+      "title": "send and public_send",
+      "section": "Metaprogramming"
+    },
+    {
+      "id": "method-missing-respond-to-missing",
+      "title": "method_missing & respond_to_missing?",
+      "section": "Metaprogramming"
+    },
+    {
+      "id": "define-method-dynamically",
+      "title": "define_method dynamically",
+      "section": "Metaprogramming"
+    },
+    {
+      "id": "const-get-const-set-const-defined",
+      "title": "const_get, const_set, const_defined?",
+      "section": "Metaprogramming"
+    },
+    {
+      "id": "reflection-evaluation",
+      "title": "Reflection & Evaluation",
+      "section": "Metaprogramming"
+    },
+    {
+      "id": "singleton-class-eigenclass-metaclass",
+      "title": "Singleton Class (eigenclass / metaclass)",
+      "section": "Metaprogramming"
+    },
+    {
+      "id": "class-eval-and-instance-eval",
+      "title": "class_eval and instance_eval",
+      "section": "Metaprogramming"
+    },
+    {
+      "id": "method-lookup-chain",
+      "title": "Method Lookup Chain",
+      "section": "Metaprogramming"
+    },
+    {
+      "id": "binding-eval",
+      "title": "Binding & eval",
+      "section": "Metaprogramming"
+    },
+    {
+      "id": "exception-handling",
+      "title": "Exception Handling",
+      "section": "Error Handling & Advanced Ruby"
+    },
+    {
+      "id": "handling-exceptions",
+      "title": "Handling Exceptions",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "begin-rescue-ensure-else",
+      "title": "begin, rescue, ensure, else",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "raising-exceptions-raise-standarderror",
+      "title": "Raising exceptions (raise StandardError)",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "custom-exception-classes-standarderror",
+      "title": "Custom exception classes (< StandardError)",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "retry-statement",
+      "title": "retry statement",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "exception-hierarchy",
+      "title": "Exception Hierarchy",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "standarderror-vs-exception-hierarchy",
+      "title": "StandardError vs Exception hierarchy",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "catch-and-throw-control-jump",
+      "title": "Catch and Throw (control jump)",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "exception-causality-backtrace",
+      "title": "Exception causality & backtrace",
+      "section": "Exception Handling"
+    },
+    {
+      "id": "concurrency-modern-ruby",
+      "title": "Concurrency & Modern Ruby",
+      "section": "Error Handling & Advanced Ruby"
+    },
+    {
+      "id": "threading-synchronization",
+      "title": "Threading & Synchronization",
+      "section": "Concurrency & Modern Ruby"
+    },
+    {
+      "id": "threads-thread-new",
+      "title": "Threads (Thread.new)",
+      "section": "Concurrency & Modern Ruby"
+    },
+    {
+      "id": "global-vm-lock-gvl-gil",
+      "title": "Global VM Lock (GVL / GIL)",
+      "section": "Concurrency & Modern Ruby"
+    },
+    {
+      "id": "mutex-and-conditionvariable",
+      "title": "Mutex and ConditionVariable",
+      "section": "Concurrency & Modern Ruby"
+    },
+    {
+      "id": "queue-sizedqueue",
+      "title": "Queue & SizedQueue",
+      "section": "Concurrency & Modern Ruby"
+    },
+    {
+      "id": "ruby-3-features",
+      "title": "Ruby 3+ Features",
+      "section": "Concurrency & Modern Ruby"
+    },
+    {
+      "id": "fibers-async-fiber-scheduler",
+      "title": "Fibers & Async Fiber Scheduler",
+      "section": "Concurrency & Modern Ruby"
+    },
+    {
+      "id": "ractors-parallel-actor-model",
+      "title": "Ractors (Parallel Actor Model)",
+      "section": "Concurrency & Modern Ruby"
+    },
+    {
+      "id": "pattern-matching-in-case-syntax",
+      "title": "Pattern Matching (in / case syntax)",
+      "section": "Concurrency & Modern Ruby"
+    },
+    {
+      "id": "number-block-parameters-1-2",
+      "title": "Number Block Parameters (_1, _2)",
+      "section": "Concurrency & Modern Ruby"
+    },
+    {
+      "id": "package-management",
+      "title": "Package Management",
+      "section": "Ruby Ecosystem & Tooling"
+    },
+    {
+      "id": "bundler-rubygems",
+      "title": "Bundler & RubyGems",
+      "section": "Package Management"
+    },
+    {
+      "id": "rubygems-gem-install",
+      "title": "RubyGems (gem install)",
+      "section": "Package Management"
+    },
+    {
+      "id": "gemfile-and-gemfile-lock",
+      "title": "Gemfile and Gemfile.lock",
+      "section": "Package Management"
+    },
+    {
+      "id": "bundle-exec-command",
+      "title": "bundle exec command",
+      "section": "Package Management"
+    },
+    {
+      "id": "creating-your-own-gem-gemspec",
+      "title": "Creating your own Gem (.gemspec)",
+      "section": "Package Management"
+    },
+    {
+      "id": "build-tools-utilities",
+      "title": "Build Tools & Utilities",
+      "section": "Package Management"
+    },
+    {
+      "id": "rake-tasks-rakefile",
+      "title": "Rake Tasks & Rakefile",
+      "section": "Package Management"
+    },
+    {
+      "id": "thor-cli-builder",
+      "title": "Thor CLI builder",
+      "section": "Package Management"
+    },
+    {
+      "id": "dotenv-for-environment-management",
+      "title": "dotenv for environment management",
+      "section": "Package Management"
+    },
+    {
+      "id": "erb-templating-engine",
+      "title": "ERB templating engine",
+      "section": "Package Management"
+    },
+    {
+      "id": "testing-code-quality",
+      "title": "Testing & Code Quality",
+      "section": "Ruby Ecosystem & Tooling"
+    },
+    {
+      "id": "testing-frameworks",
+      "title": "Testing Frameworks",
+      "section": "Testing & Code Quality"
+    },
+    {
+      "id": "rspec-describe-it-expect",
+      "title": "RSpec (describe, it, expect)",
+      "section": "Testing & Code Quality"
+    },
+    {
+      "id": "minitest-built-into-ruby",
+      "title": "Minitest (built into Ruby)",
+      "section": "Testing & Code Quality"
+    },
+    {
+      "id": "factorybot-for-test-data",
+      "title": "FactoryBot for test data",
+      "section": "Testing & Code Quality"
+    },
+    {
+      "id": "webmock-vcr-for-http-stubs",
+      "title": "WebMock / VCR for HTTP stubs",
+      "section": "Testing & Code Quality"
+    },
+    {
+      "id": "static-analysis-types",
+      "title": "Static Analysis & Types",
+      "section": "Testing & Code Quality"
+    },
+    {
+      "id": "rubocop-linter-formatter",
+      "title": "RuboCop (Linter & Formatter)",
+      "section": "Testing & Code Quality"
+    },
+    {
+      "id": "sorbet-static-type-checker",
+      "title": "Sorbet (Static Type Checker)",
+      "section": "Testing & Code Quality"
+    },
+    {
+      "id": "rbs-typeprof-ruby-3-types",
+      "title": "RBS & TypeProf (Ruby 3 types)",
+      "section": "Testing & Code Quality"
+    },
+    {
+      "id": "simplecov-code-coverage",
+      "title": "SimpleCov (Code Coverage)",
+      "section": "Testing & Code Quality"
+    }
+  ]
+}

@@ -1,0 +1,3132 @@
+{
+  "foundational-overview": {
+    "description": "Introduces the mental models, visual principles, and prerequisite tooling needed to build a scalable design system. Covers how shared tokens, reusable UI components, and governance align design and engineering teams.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Design Systems 101 — Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/design-systems-101/"
+      }
+    ]
+  },
+  "concepts-principles": {
+    "description": "Establishes the shared vocabulary and guiding rules that keep a component library coherent as products grow. Covers what qualifies as a design system, core usability principles, and modular component hierarchies.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Design Systems 101 — Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/design-systems-101/"
+      }
+    ]
+  },
+  "what-is-a-design-system": {
+    "description": "A design system combines reusable UI components, design tokens, usage guidelines, and governance into a single source of truth. Unlike a static style guide or UI kit, it pairs design libraries with versioned production code so changes propagate consistently.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Design Systems 101 — Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/design-systems-101/"
+      }
+    ]
+  },
+  "core-design-principles": {
+    "description": "Actionable heuristics such as clarity, consistency, hierarchy, and accessibility that guide trade-offs when designing new patterns. Good principles are opinionated enough to settle debates—for example, prioritizing keyboard speed over visual decoration.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Design Systems 101 — Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/design-systems-101/"
+      }
+    ]
+  },
+  "atomic-design-methodology": {
+    "description": "Brad Frost's hierarchical model breaks interfaces into atoms, molecules, organisms, templates, and pages. Teams use it to reason about composition—building inputs and labels into search bars and headers—without forcing rigid folder names in code.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Brad Frost — Atomic Design & Design Systems",
+        "url": "https://bradfrost.com/tags/"
+      }
+    ]
+  },
+  "prerequisites": {
+    "description": "Covers the technical and design-tool fluency required before authoring system primitives. Comfort with modern CSS layout and Figma's component model prevents mismatches between design specs and production markup.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CSS Flexible Box Layout — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout"
+      }
+    ]
+  },
+  "modern-css-flexbox-grid": {
+    "description": "Flexbox handles one-dimensional alignment along a row or column, while CSS Grid coordinates two-dimensional tracks and responsive areas. Design system layout primitives rely on gap, minmax(), and subgrid to replace fragile margin hacks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CSS Flexible Box Layout — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout"
+      },
+      {
+        "kind": "docs",
+        "title": "CSS Grid Layout — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout"
+      }
+    ]
+  },
+  "figma-ui-fundamentals": {
+    "description": "Auto Layout, constraints, frames, and shared libraries mirror how components behave in CSS. Mastering these primitives ensures design files resize predictably across viewports and map cleanly to component props.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Variables and Tokens Studio — Tokens Studio",
+        "url": "https://docs.tokens.studio/figma/variables-overview"
+      }
+    ]
+  },
+  "design-tokens": {
+    "description": "Named, platform-agnostic variables that store visual decisions like colors, spacing, typography, and radii. Separating raw values from semantic intent lets web, iOS, and Android apps share one theme source and switch modes cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Design Tokens — Style Dictionary",
+        "url": "https://styledictionary.com/info/tokens/"
+      },
+      {
+        "kind": "article",
+        "title": "Design Tokens and Variables — Desque",
+        "url": "https://thedesque.com/blog/series/design-systems-101/design-tokens-and-variables/"
+      }
+    ]
+  },
+  "token-architecture-hierarchy": {
+    "description": "A multi-tier taxonomy that separates raw palette values from semantic roles and component overrides. Structuring tokens in layers keeps rebrands and dark mode updates localized to alias mappings rather than every component stylesheet.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Design Tokens and Variables — Desque",
+        "url": "https://thedesque.com/blog/series/design-systems-101/design-tokens-and-variables/"
+      }
+    ]
+  },
+  "global-base-tokens-colors-raw-values": {
+    "description": "Primitive tokens store context-free raw values such as blue-600, space-4, or radius-md. Components should rarely consume base tokens directly; instead, they serve as the curated palette that semantic tokens reference.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Design Tokens — Style Dictionary",
+        "url": "https://styledictionary.com/info/tokens/"
+      }
+    ]
+  },
+  "alias-semantic-tokens-primary-surface-text": {
+    "description": "Semantic tokens assign purpose to base values—such as color.surface.default, color.text.muted, or color.action.primary. Referencing intent rather than hue allows an entire product to re-theme without renaming tokens in component code.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Design Tokens and Variables — Desque",
+        "url": "https://thedesque.com/blog/series/design-systems-101/design-tokens-and-variables/"
+      }
+    ]
+  },
+  "component-specific-tokens-button-bg-card-radius": {
+    "description": "Component tokens scope visual decisions to a single widget, such as button.primary.bg or card.border.radius, usually aliasing semantic tokens. Use them selectively when components need independent overrides without bloating the token graph.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Design Tokens and Variables — Desque",
+        "url": "https://thedesque.com/blog/series/design-systems-101/design-tokens-and-variables/"
+      }
+    ]
+  },
+  "dark-mode-theming-tiers": {
+    "description": "Multi-theme systems keep component CSS unchanged while swapping semantic token bindings per theme or color scheme via CSS custom properties or data-theme attributes. Testing contrast pairs across light, dark, and brand themes catches unreadable combinations early.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Using CSS Custom Properties — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties"
+      }
+    ]
+  },
+  "token-formats-tooling": {
+    "description": "Covers standard schemas and build tools that author, validate, and compile design tokens across platforms. Using a shared machine-readable format removes manual copy-pasting between Figma and platform codebases.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Design Tokens Community Group — Style Dictionary",
+        "url": "https://styledictionary.com/info/dtcg/"
+      }
+    ]
+  },
+  "w3c-dtcg-format-specification": {
+    "description": "The W3C Design Tokens Community Group specification defines a standard JSON schema using $value, $type, and $description keys plus curly-brace alias syntax. Adopting it lets tools like Figma, Style Dictionary, and Terrazzo interoperate cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Design Tokens Community Group — Style Dictionary",
+        "url": "https://styledictionary.com/info/dtcg/"
+      }
+    ]
+  },
+  "style-dictionary-token-transform": {
+    "description": "Style Dictionary is an open-source build system that reads JSON or DTCG token files, resolves aliases, and outputs CSS variables, JavaScript modules, Swift, and Android XML. Custom transforms handle unit conversions like px-to-rem and color space formatting.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Design Tokens — Style Dictionary",
+        "url": "https://styledictionary.com/info/tokens/"
+      }
+    ]
+  },
+  "token-studio-for-figma": {
+    "description": "Tokens Studio is a Figma plugin that extends native variables with multi-file token sets, math expressions, and direct GitHub/GitLab sync. Teams use it when they need W3C DTCG export, typography composites, or PR-based token reviews.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Variables and Tokens Studio — Tokens Studio",
+        "url": "https://docs.tokens.studio/figma/variables-overview"
+      }
+    ]
+  },
+  "tokens-in-json-yaml": {
+    "description": "Storing tokens in structured JSON or YAML keeps design decisions version-controlled, diffable in pull requests, and consumable by CI pipelines. JSON matches the W3C DTCG standard natively, while YAML adds comments and terser nesting before build-time parsing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Design Tokens Community Group — Style Dictionary",
+        "url": "https://styledictionary.com/info/dtcg/"
+      }
+    ]
+  },
+  "typography": {
+    "description": "Defines the typefaces, size scale, line heights, and font-loading strategy that give a product legible hierarchy. A disciplined type system limits arbitrary font sizes and prevents layout shift as web fonts load.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Typography — Material Design 3",
+        "url": "https://m3.material.io/styles/typography/overview"
+      }
+    ]
+  },
+  "type-system-scales": {
+    "description": "Groups the typographic primitives—families, modular size ratios, line heights, and weights—into reusable text styles like heading-lg, body-md, and caption. Bundling these properties prevents teams from pairing display sizes with tight body leading.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Typography — Material Design 3",
+        "url": "https://m3.material.io/styles/typography/overview"
+      }
+    ]
+  },
+  "font-families-primary-display-mono": {
+    "description": "Most systems define three roles: a primary sans-serif for UI and body copy, an optional display face for marketing headlines, and a monospace face for code, IDs, and tabular metrics. Every stack should include system fallbacks with similar metrics.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Typography — Material Design 3",
+        "url": "https://m3.material.io/styles/typography/overview"
+      }
+    ]
+  },
+  "modular-type-scale-1-25-major-third-1-125-major-second": {
+    "description": "A modular scale multiplies a base font size (often 16px) by a constant ratio—such as 1.125 for dense enterprise apps or 1.25 for editorial hierarchy—to derive each step. Rounding values to a 4px grid keeps baselines aligned with spacing tokens.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Typography — Material Design 3",
+        "url": "https://m3.material.io/styles/typography/overview"
+      }
+    ]
+  },
+  "line-heights-relative-leading": {
+    "description": "Unitless line-height values like 1.5 for body text and 1.15 to 1.25 for headings scale proportionally when users zoom or inherit font sizes. Avoid fixed pixel line-heights on fluid text, which can cause lines to collide on multi-line wraps.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Typography — Material Design 3",
+        "url": "https://m3.material.io/styles/typography/overview"
+      }
+    ]
+  },
+  "font-weights-hierarchy": {
+    "description": "Limiting a system to three or four weights—typically 400 regular, 500 medium, 600 semibold, and 700 bold—creates clear scannability while minimizing font download size. Variable fonts can supply continuous weight axes in a single WOFF2 file.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Best Practices for Fonts — web.dev",
+        "url": "https://web.dev/articles/font-best-practices"
+      }
+    ]
+  },
+  "responsive-performance": {
+    "description": "Focuses on keeping typography readable across screen widths while minimizing network overhead and layout shifts. Covers fluid clamp() sizing, WOFF2 subsetting, overflow truncation, and fallback metric overrides.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Best Practices for Fonts — web.dev",
+        "url": "https://web.dev/articles/font-best-practices"
+      }
+    ]
+  },
+  "fluid-typography-with-clamp": {
+    "description": "CSS clamp(min, preferred, max) interpolates font size smoothly with viewport width without writing multiple media queries. Always combine vw with rem in the preferred value so browser text zoom still scales text to at least 200%.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "clamp() CSS Function — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp"
+      }
+    ]
+  },
+  "web-font-loading-subsetting-woff2": {
+    "description": "Serving fonts in WOFF2 format with unicode-range subsetting splits Latin, Cyrillic, and symbol glyphs so browsers download only the characters a page uses. Preloading critical font files and self-hosting eliminates third-party connection overhead.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Best Practices for Fonts — web.dev",
+        "url": "https://web.dev/articles/font-best-practices"
+      }
+    ]
+  },
+  "text-truncation-line-clamping": {
+    "description": "Single-line ellipsis pairs overflow: hidden with text-overflow: ellipsis, while multi-line truncation relies on CSS line-clamp. Always ensure truncated labels remain accessible via full text in tooltips, titles, or detail views.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "line-clamp CSS Property — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/line-clamp"
+      }
+    ]
+  },
+  "font-metrics-override-fout-foit-prevention": {
+    "description": "Pairing font-display: swap or optional with @font-face size-adjust, ascent-override, and descent-override aligns the fallback system font's dimensions to the web font. This prevents invisible text (FOIT) and slashes Cumulative Layout Shift on swap.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Best Practices for Fonts — web.dev",
+        "url": "https://web.dev/articles/font-best-practices"
+      }
+    ]
+  },
+  "color-palettes": {
+    "description": "Structures brand, neutral, and status colors into predictable scales and semantic roles that hold up across light, dark, and high-contrast themes. Balances visual identity with measurable contrast requirements.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Color Roles — Material Design 3",
+        "url": "https://m3.material.io/styles/color/roles"
+      }
+    ]
+  },
+  "palette-architecture": {
+    "description": "Organizes raw color ramps into functional groups—brand, neutral, semantic status, and surface tokens—so designers and engineers pick colors by purpose rather than guessing hex codes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Color Roles — Material Design 3",
+        "url": "https://m3.material.io/styles/color/roles"
+      }
+    ]
+  },
+  "primary-secondary-neutral-palettes": {
+    "description": "Primary colors anchor key actions and brand recognition, secondary colors provide supporting accents, and neutral grays carry 80 to 90 percent of UI surfaces, borders, and copy. Slightly tinting neutrals toward the brand hue often feels more cohesive than pure gray.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Color Roles — Material Design 3",
+        "url": "https://m3.material.io/styles/color/roles"
+      }
+    ]
+  },
+  "semantic-colors-success-warning-danger-info": {
+    "description": "Status palettes communicate system feedback consistently—green for success, amber for warnings, red for destructive or error states, and blue for informational notices. Each status needs paired foreground, subtle background, and border tones for accessible badges and banners.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Color Roles — Material Design 3",
+        "url": "https://m3.material.io/styles/color/roles"
+      }
+    ]
+  },
+  "color-scales-50-to-950-steps": {
+    "description": "A 10- to 12-step numeric ramp from 50 (lightest tint) to 950 (deepest shade) guarantees predictable contrast pairings—for example, any 600+ shade meeting 4.5:1 against white. Generating ramps in a perceptually uniform space avoids uneven lightness jumps across hues.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OKLCH in CSS: Why We Moved from RGB and HSL — Evil Martians",
+        "url": "https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl"
+      }
+    ]
+  },
+  "surface-background-border-tokens": {
+    "description": "Layered surface tokens (canvas, surface, surface-raised, surface-sunken) and border tokens (subtle, default, strong) establish visual separation without heavy shadows. Defining them semantically makes dark-mode elevation inversions straightforward.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Color Roles — Material Design 3",
+        "url": "https://m3.material.io/styles/color/roles"
+      }
+    ]
+  },
+  "accessibility-contrast": {
+    "description": "Ensures every foreground-background pairing in a palette remains legible for users with low vision, color vision deficiencies, or forced-colors preferences. Combines algorithmic contrast checking with perceptual color spaces and manual audits.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How to Meet WCAG 2.2 (Quick Reference) — W3C",
+        "url": "https://www.w3.org/WAI/WCAG22/quickref/"
+      }
+    ]
+  },
+  "apca-wcag-contrast-rules-4-5-1-3-1": {
+    "description": "WCAG 2.x requires 4.5:1 luminance contrast for normal text and 3:1 for large text and UI components. APCA (the candidate algorithm for WCAG 3) accounts for font weight, size, and light-on-dark polarity, making it useful alongside WCAG 2.x compliance checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2 — W3C",
+        "url": "https://www.w3.org/TR/WCAG22/"
+      }
+    ]
+  },
+  "oklch-hsl-color-spaces": {
+    "description": "HSL's lightness channel is not perceptually uniform—yellow at 50% lightness looks far brighter than blue at 50%. OKLCH separates perceptual lightness (L), chroma (C), and hue (H), allowing design systems to generate accessible multi-hue scales with consistent perceived contrast.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "oklch() CSS Function — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch"
+      },
+      {
+        "kind": "article",
+        "title": "OKLCH in CSS: Why We Moved from RGB and HSL — Evil Martians",
+        "url": "https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl"
+      }
+    ]
+  },
+  "color-blindness-simulation-auditing": {
+    "description": "Simulating protanopia, deuteranopia, tritanopia, and achromatopsia in browser DevTools or Figma verifies that charts, badges, and validation errors remain distinguishable without relying on hue alone.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How to Meet WCAG 2.2 (Quick Reference) — W3C",
+        "url": "https://www.w3.org/WAI/WCAG22/quickref/"
+      }
+    ]
+  },
+  "high-contrast-mode-themes": {
+    "description": "Users on Windows High Contrast Mode trigger the CSS forced-colors media query, which overrides background fills and strips box shadows. Testing with forced-colors: active and using transparent outlines or system color keywords ensures focus rings and button boundaries stay visible.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "forced-colors CSS Media Feature — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors"
+      }
+    ]
+  },
+  "spacing-grid": {
+    "description": "Provides the spatial rhythm, container widths, breakpoints, and layout primitives that keep screens balanced across devices. Consistent spacing scales reduce visual noise and eliminate ad-hoc pixel tweaks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "2x Grid — Carbon Design System",
+        "url": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid"
+      }
+    ]
+  },
+  "spatial-systems": {
+    "description": "Defines the base unit, discrete spacing scale, negative offsets, and maximum container widths that govern whitespace inside and between components.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "2x Grid — Carbon Design System",
+        "url": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid"
+      }
+    ]
+  },
+  "8-point-4-point-spatial-grid": {
+    "description": "Anchoring margins, padding, and dimensions to multiples of 8px (with 4px half-steps for tight badges, icons, and dense tables) scales cleanly across 1x, 1.5x, and 2x pixel densities and speeds up layout decisions between designers and developers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "2x Grid — Carbon Design System",
+        "url": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid"
+      }
+    ]
+  },
+  "spacing-tokens-4px-8px-12px-16px-24px-32px-48px-64px": {
+    "description": "A non-linear spacing scale offers fine increments (4px, 8px, 12px, 16px) for micro-component padding and larger jumps (24px, 32px, 48px, 64px) for section separation. Exposing tokens in rem lets spacing scale cleanly if the root font size changes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Theme Variables — Tailwind CSS",
+        "url": "https://tailwindcss.com/docs/theme"
+      }
+    ]
+  },
+  "negative-spacing-tokens": {
+    "description": "Negative spacing tokens invert positive scale values for deliberate overlaps such as avatar stacks, full-bleed dividers inside padded cards, or optical icon alignment. Restricting them to specific tokens prevents brittle arbitrary negative margins.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Theme Configuration — Tailwind CSS",
+        "url": "https://v2.tailwindcss.com/docs/theme"
+      }
+    ]
+  },
+  "layout-container-widths": {
+    "description": "Constrained container tokens—such as prose (65ch), narrow (768px), default (1200px), and wide (1440px)—prevent ultra-wide monitors from stretching forms and paragraphs into unreadable lines.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "2x Grid — Carbon Design System",
+        "url": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid"
+      }
+    ]
+  },
+  "grid-layout-primitives": {
+    "description": "Reusable layout components and responsive rules—breakpoints, 12-column grids, Flexbox stacks, and CSS Grid templates—that let product teams compose pages without writing custom layout CSS.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CSS Grid Layout — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout"
+      }
+    ]
+  },
+  "responsive-breakpoints-mobile-tablet-desktop-wide": {
+    "description": "Standardized min-width breakpoints (commonly around 640px, 768px, 1024px, and 1280px+) let components and page layouts adapt mobile-first. Pairing viewport breakpoints with CSS Container Queries allows reusable components to adapt to their parent slot.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Theme Variables — Tailwind CSS",
+        "url": "https://tailwindcss.com/docs/theme"
+      }
+    ]
+  },
+  "12-column-responsive-grid": {
+    "description": "A 12-column grid divides cleanly by 2, 3, 4, and 6, supporting asymmetric layouts like 8+4 dashboards alongside equal-width card rows. Columns typically collapse to 4 on mobile and 8 on tablet while adjusting outer margins and gutters.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "2x Grid — Carbon Design System",
+        "url": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid"
+      }
+    ]
+  },
+  "flexbox-layout-primitives-stack-inline-box": {
+    "description": "Layout primitives like Box (padding/surface), Stack (vertical flow with gap), and Inline/Cluster (horizontal wrapping row) encode spacing tokens directly into JSX props. They replace repetitive flex utility boilerplate and keep component spacing consistent.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CSS Flexible Box Layout — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout"
+      }
+    ]
+  },
+  "css-grid-template-primitives": {
+    "description": "Grid primitives wrap CSS Grid patterns like repeat(auto-fit, minmax(240px, 1fr)) or explicit template areas into declarative components. Using intrinsic sizing lets card grids reflow smoothly without hardcoding breakpoint column counts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CSS Grid Layout — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout"
+      }
+    ]
+  },
+  "elevation-shadows": {
+    "description": "Communicates depth, stacking order, and interactive focus through shadows, borders, surface tints, and z-index scales. A disciplined elevation system prevents z-index wars and keeps dark-mode layers legible.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Elevation — Material Design 3",
+        "url": "https://m3.material.io/styles/elevation"
+      }
+    ]
+  },
+  "elevation-layers": {
+    "description": "Defines discrete depth tiers—from flat canvas surfaces to floating popovers and modal overlays—along with how light and dark themes express separation between adjacent layers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Elevation — Material Design 3",
+        "url": "https://m3.material.io/styles/elevation"
+      }
+    ]
+  },
+  "elevation-levels-flat-raised-floating-overlay": {
+    "description": "Four semantic levels cover most interfaces: flat (page canvas), raised (cards and sticky bars), floating (dropdowns, popovers, tooltips), and overlay (modals and drawers). Naming by role instead of shadow-1 through shadow-9 clarifies where each level belongs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Elevation — Material Design 3",
+        "url": "https://m3.material.io/styles/elevation"
+      }
+    ]
+  },
+  "composite-shadows-ambient-directional": {
+    "description": "Realistic elevation layers two or more box-shadow values: a soft, wide ambient shadow and a tighter directional key shadow with a subtle 1px border ring. Layered shadows look crisp on light backgrounds without turning muddy.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "box-shadow CSS Property — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-shadow"
+      }
+    ]
+  },
+  "inner-inset-shadows-borders": {
+    "description": "Subtle 1px borders or inset box-shadows define recessed controls like text inputs, pressed buttons, and scroll containers. Using semi-transparent border tokens lets surfaces adapt cleanly across colored backgrounds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "box-shadow CSS Property — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-shadow"
+      }
+    ]
+  },
+  "dark-mode-elevation-with-surface-tints": {
+    "description": "Dark drop shadows nearly disappear against dark gray backgrounds, so dark themes express elevation by progressively lightening higher surfaces and adding crisp hairline borders. Keeping shadow opacity subtle prevents glowing halos.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Elevation — Material Design 3",
+        "url": "https://m3.material.io/styles/elevation"
+      }
+    ]
+  },
+  "z-index-surface-treatments": {
+    "description": "Manages stacking contexts, translucent backdrops, and focus-ring rendering so overlays never clip behind sticky headers or lose keyboard focus cues.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Stacking Context — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context"
+      }
+    ]
+  },
+  "z-index-scale-dropdowns-sticky-modals-tooltips-toasts": {
+    "description": "Centralizing z-index tokens (e.g., sticky 100, dropdown 200, modal 300, popover 400, toast 500) stops teams from writing z-index: 99999. Using CSS isolation: isolate or native top-layer APIs avoids stacking-context traps altogether.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Stacking Context — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context"
+      }
+    ]
+  },
+  "backdrop-blur-frost-glass-effects": {
+    "description": "CSS backdrop-filter: blur() paired with a translucent surface fill softens busy content behind sticky headers and sheets. Always test text contrast over varied imagery and provide a solid fallback when transparency is reduced or GPU cost spikes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "backdrop-filter CSS Property — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter"
+      }
+    ]
+  },
+  "focus-ring-shadows-outlines": {
+    "description": "Using CSS outline with outline-offset rather than only box-shadow preserves focus indicators in Windows High Contrast Mode, where box-shadows are stripped. A two-tone ring stays visible on any surface color.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Understanding Focus Appearance (WCAG 2.4.13) — W3C",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html"
+      }
+    ]
+  },
+  "buttons-interactive-primitives": {
+    "description": "Buttons trigger actions and set the visual language for interactive states across the entire component library. Covers variant hierarchy, sizing, loading/disabled semantics, and keyboard accessibility.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Buttons — Material Design 3",
+        "url": "https://m3.material.io/components/buttons"
+      }
+    ]
+  },
+  "button-architecture": {
+    "description": "Structures button variants, icon-only controls, size tokens, and asynchronous loading states so every action communicates its priority and current status clearly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Buttons — Material Design 3",
+        "url": "https://m3.material.io/components/buttons"
+      }
+    ]
+  },
+  "primary-secondary-tertiary-ghost-variants": {
+    "description": "Visual weight signals action priority: primary solid buttons highlight the single main call to action per view, secondary bordered or tonal buttons handle alternative actions, and tertiary/ghost buttons keep low-emphasis controls unobtrusive.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Buttons — Material Design 3",
+        "url": "https://m3.material.io/components/buttons"
+      }
+    ]
+  },
+  "icon-buttons-sizing-scales-sm-md-lg": {
+    "description": "Icon-only buttons must always provide an accessible name via aria-label or visually hidden text and pair with a tooltip for sighted users. Size scales (sm, md, lg) align button heights with adjacent inputs while preserving adequate hit targets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Buttons — Material Design 3",
+        "url": "https://m3.material.io/components/buttons"
+      }
+    ]
+  },
+  "loading-spinner-state-disabled-behavior": {
+    "description": "During async submission, keeping the button width stable while showing a spinner prevents layout jump, and using aria-disabled='true' with click suppression keeps the control focusable for screen readers unlike native disabled, which removes it from tab order.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WAI-ARIA Authoring Practices Patterns — W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/"
+      }
+    ]
+  },
+  "button-behaviors": {
+    "description": "Governs the semantic and interactive contract of clickable controls—choosing between links and buttons, supporting keyboard activation, and exposing clear focus and pressed feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "APG Patterns Examples — Button & Toggle",
+        "url": "https://masup9.github.io/apg-patterns-examples/"
+      }
+    ]
+  },
+  "link-vs-button-semantics": {
+    "description": "Use anchor elements with href when activating the control navigates to a URL (enabling right-click open-in-new-tab and URL preview), and button elements when it triggers an in-page action or form submission. Visual styling can be shared via classes without breaking HTML semantics.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "APG Patterns Examples — Link & Button",
+        "url": "https://masup9.github.io/apg-patterns-examples/"
+      }
+    ]
+  },
+  "keyboard-interaction-enter-space": {
+    "description": "Native button elements fire on both Enter (keydown) and Space (keyup), whereas links activate only on Enter. Avoid clickable div elements; if a custom role='button' is unavoidable, you must manually replicate Space scroll prevention and both key handlers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WAI-ARIA Authoring Practices Patterns — W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/"
+      }
+    ]
+  },
+  "focus-visible-states-active-cues": {
+    "description": "Using :focus-visible displays prominent focus rings for keyboard navigation while suppressing distracting outlines on mouse clicks. Distinct hover, active/pressed, and focus styles give immediate confirmation that a control received input.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": ":focus-visible CSS Pseudo-class — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible"
+      }
+    ]
+  },
+  "form-controls-inputs": {
+    "description": "Covers the full family of data-entry primitives—text inputs, selects, checkboxes, toggles—plus labeling, validation, and masking patterns that determine form completion rates and accessibility.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Text Fields — Material Design 3",
+        "url": "https://m3.material.io/components/text-fields"
+      }
+    ]
+  },
+  "input-elements": {
+    "description": "Encompasses the core interactive form widgets users type into, select from, or toggle. Consistent height, padding, focus states, and error styling across all input types keep complex forms scannable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "HTMLInputElement — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement"
+      }
+    ]
+  },
+  "text-input-with-leading-trailing-adornments": {
+    "description": "Leading and trailing slots embed currency symbols, search icons, unit labels, or clear/password-toggle buttons inside an input wrapper. Decorative icons should carry aria-hidden='true', while interactive buttons inside the slot need their own labels and tab stop.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Text Fields — Material Design 3",
+        "url": "https://m3.material.io/components/text-fields"
+      }
+    ]
+  },
+  "textarea-auto-resize-inputs": {
+    "description": "Multi-line text areas grow vertically as users type—either via CSS field-sizing: content or by syncing scrollHeight with a hidden mirror—so long comments stay readable without cramped inner scrollbars. Always set a max-height cap so huge pastes do not push submit buttons off-screen.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Text Fields — Material Design 3",
+        "url": "https://m3.material.io/components/text-fields"
+      }
+    ]
+  },
+  "select-dropdown-combobox-autocomplete": {
+    "description": "Use native select for short, static option lists and an ARIA combobox for searchable, async, or multi-select pickers. Comboboxes must support ArrowUp/ArrowDown navigation, Enter to choose, Escape to dismiss, and aria-activedescendant so focus stays in the text input.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Combobox Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/"
+      }
+    ]
+  },
+  "checkbox-radio-groups-segmented-controls": {
+    "description": "Checkboxes allow independent multi-selection (including an indeterminate mixed state for select-all rows), whereas radio groups and segmented controls enforce a single exclusive choice. Wrap groups in a fieldset with a legend or role='radiogroup' with arrow-key navigation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "APG Patterns Examples — Checkbox & Radio Group",
+        "url": "https://masup9.github.io/apg-patterns-examples/"
+      }
+    ]
+  },
+  "toggle-switch-range-slider": {
+    "description": "Switches (role='switch' with aria-checked) apply immediate on/off settings without a Save button, whereas checkboxes wait for form submission. Range sliders expose aria-valuemin, aria-valuemax, aria-valuenow, and arrow-key stepping for continuous values.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "APG Patterns Examples — Switch & Slider",
+        "url": "https://masup9.github.io/apg-patterns-examples/"
+      }
+    ]
+  },
+  "field-labeling-validation": {
+    "description": "Establishes how form fields associate labels, helper hints, required indicators, and inline error messages so both sighted and screen-reader users can recover from mistakes quickly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "HTMLInputElement — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement"
+      }
+    ]
+  },
+  "floating-vs-static-labels": {
+    "description": "Static labels placed above the input remain consistently legible, support longer copy, and never collide with browser autofill or placeholders. Floating labels save vertical space in compact forms but can hurt contrast and truncation when shrunk.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Text Fields — Material Design 3",
+        "url": "https://m3.material.io/components/text-fields"
+      }
+    ]
+  },
+  "helper-text-error-messages-field-validation": {
+    "description": "Link helper hints and validation errors to the input via aria-describedby and set aria-invalid='true' when validation fails. Validate on blur or submit rather than on the first keystroke, and clear errors immediately once the user corrects the value.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ARIA: aria-labelledby Attribute — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby"
+      }
+    ]
+  },
+  "required-field-markers": {
+    "description": "Mark required fields with both a visual cue (such as an asterisk explained at the top of the form, or an '(optional)' tag when most fields are required) and semantic required or aria-required='true' attributes so assistive tech announces them reliably.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "HTMLInputElement — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement"
+      }
+    ]
+  },
+  "input-masking-phone-currency-dates": {
+    "description": "Input masks format structured values like phone numbers, credit cards, or currency as users type while keeping the underlying raw value clean for submission. Avoid overly rigid masks that reject international phone formats or break copy-paste.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "HTMLInputElement — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement"
+      }
+    ]
+  },
+  "overlays-modals": {
+    "description": "Covers layered surfaces—dialogs, drawers, alert prompts, and popovers—that interrupt or augment the current view. Reliable overlays coordinate stacking order, backdrop scrims, scroll locking, and strict keyboard focus management.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dialog (Modal) Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+      }
+    ]
+  },
+  "modal-sheet-containers": {
+    "description": "Distinguishes centered dialogs, edge-anchored drawers, high-stakes alert dialogs, and non-modal popovers so teams pick the least disruptive container for each workflow.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dialog (Modal) Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+      }
+    ]
+  },
+  "modal-dialogs-confirmation-prompts": {
+    "description": "Modal dialogs overlay the page with aria-modal='true' and render background content inert until the user completes or cancels the task. Reserve them for focused decisions or short forms rather than deep multi-step flows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dialog (Modal) Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+      }
+    ]
+  },
+  "drawers-slide-over-sheets": {
+    "description": "Drawers slide in from the viewport edge (side sheets on desktop, bottom sheets on mobile) to house filters, detail inspectors, or navigation without losing spatial context of the underlying screen. Like dialogs, modal drawers still require focus trapping and Escape dismissal.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dialog (Modal) Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+      }
+    ]
+  },
+  "alert-dialogs-for-destructive-actions": {
+    "description": "Alert dialogs use role='alertdialog' with aria-labelledby and aria-describedby for irreversible actions like deleting an account. Unlike standard dialogs, they intentionally disable backdrop click-to-dismiss and place initial focus on the safe Cancel action.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Alert and Message Dialogs Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/"
+      }
+    ]
+  },
+  "popovers-contextual-flyouts": {
+    "description": "Popovers anchor non-modal rich content—such as filter panels, date pickers, or profile menus—to a trigger button without dimming the rest of the page. They dismiss automatically on outside click or Escape while keeping surrounding controls reachable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Getting Started — Floating UI",
+        "url": "https://floating-ui.com/docs/getting-started"
+      }
+    ]
+  },
+  "overlay-accessibility": {
+    "description": "Details the mandatory keyboard and screen-reader behaviors for modal surfaces: trapping Tab order, handling Escape, locking background scroll, and restoring focus when the overlay closes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dialog (Modal) Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+      }
+    ]
+  },
+  "focus-trap-within-modals": {
+    "description": "A focus trap cycles Tab and Shift+Tab strictly among focusable descendants inside an open modal so keyboard users never wander onto hidden controls behind the backdrop. Marking background siblings inert prevents both keyboard and screen-reader escape.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dialog (Modal) Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+      }
+    ]
+  },
+  "escape-key-to-close-click-outside-dismiss": {
+    "description": "Standard overlays close on Escape and outside pointer clicks, while nested overlays (such as a select dropdown inside a modal) must stop propagation so Escape closes only the topmost layer rather than dismissing the entire dialog.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Alert and Message Dialogs Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/"
+      }
+    ]
+  },
+  "backdrop-scrim-scroll-lock": {
+    "description": "A semi-transparent scrim visually dims inactive background content while scroll locking prevents the page behind the modal from scrolling. Compensate for the hidden scrollbar width (or use scrollbar-gutter: stable) to avoid horizontal layout jitter when opening.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Stacking Context — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context"
+      }
+    ]
+  },
+  "initial-focus-return-focus-management": {
+    "description": "On open, move focus to the first interactive field (or Cancel button in destructive alerts); on close, restore focus to the exact trigger element that opened the overlay—or to a sensible fallback if that trigger was removed from the DOM.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Alert and Message Dialogs Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/"
+      }
+    ]
+  },
+  "tooltips-feedback": {
+    "description": "Covers transient and inline messaging components—tooltips, toggletips, banners, and toasts—plus viewport-aware positioning and screen-reader announcements.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tooltip Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/"
+      }
+    ]
+  },
+  "feedback-elements": {
+    "description": "Differentiates passive hover hints, click-triggered help popovers, and persistent inline alerts so teams match message urgency and interactivity to the right component.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tooltip Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/"
+      }
+    ]
+  },
+  "instant-vs-delayed-tooltips": {
+    "description": "Tooltips open after a short hover delay (typically 300–500ms) so casual pointer movement does not flash noise across the UI, then switch to near-instant warmup transitions when moving between adjacent toolbar buttons. They must also open on keyboard focus and dismiss on Escape.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tooltip Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/"
+      }
+    ]
+  },
+  "interactive-toggletips-info-badges": {
+    "description": "Tooltips cannot contain links or buttons because they do not receive focus; when help text needs interactive elements or must work reliably on touch screens, use a click-toggled info button opening a non-modal popover (toggletip) instead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tooltip Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/"
+      }
+    ]
+  },
+  "inline-banner-alerts-callouts": {
+    "description": "Inline banners persist inside the document flow to communicate page-level warnings, outages, or form summaries without disappearing on a timer. Pair semantic color tokens with an explicit icon and clear action link.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ARIA Live Regions — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions"
+      }
+    ]
+  },
+  "positioning-screen-readers": {
+    "description": "Solves two hard problems in floating feedback UI: keeping anchored surfaces inside the viewport during scroll or resize, and announcing dynamic status updates cleanly to assistive technologies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Getting Started — Floating UI",
+        "url": "https://floating-ui.com/docs/getting-started"
+      }
+    ]
+  },
+  "floating-ui-popper-anchor-positioning": {
+    "description": "Floating UI (the successor to Popper) calculates exact coordinates for tooltips, popovers, and menus relative to a reference element, updating dynamically on scroll and resize. Modern CSS Anchor Positioning is gradually bringing declarative anchoring natively to browsers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Getting Started — Floating UI",
+        "url": "https://floating-ui.com/docs/getting-started"
+      }
+    ]
+  },
+  "collision-detection-flip-behavior": {
+    "description": "Middleware like flip(), shift(), and size() detect when an anchored popover would clip past the viewport edge and automatically flip it to the opposite side or clamp its max-height with inner scrolling.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Getting Started — Floating UI",
+        "url": "https://floating-ui.com/docs/getting-started"
+      }
+    ]
+  },
+  "aria-live-regions-for-toasts": {
+    "description": "Keep a single persistent aria-live='polite' container mounted in the DOM and inject toast text into it so screen readers announce save confirmations without stealing focus. Avoid auto-dismissing toasts that contain Undo buttons or critical error details.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ARIA: aria-live Attribute — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live"
+      }
+    ]
+  },
+  "touch-device-fallbacks-non-hover": {
+    "description": "Touch devices lack hover, so never hide essential labels or controls behind hover-only tooltips. Detect coarse pointers with @media (hover: hover) and expose key info inline or via explicit tap-to-open toggletips.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tooltip Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/"
+      }
+    ]
+  },
+  "navigation-primitives": {
+    "description": "Covers wayfinding components—sidebars, breadcrumbs, tabs, and pagination—alongside the landmark roles, skip links, and ARIA state attributes that make complex apps navigable by keyboard and screen reader.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WAI-ARIA Authoring Practices Patterns — W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/"
+      }
+    ]
+  },
+  "navigation-components": {
+    "description": "Groups the recurring UI patterns that let users orient themselves, switch views, and traverse hierarchical or paginated datasets across desktop and mobile viewports.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "APG Patterns Examples — Navigation Patterns",
+        "url": "https://masup9.github.io/apg-patterns-examples/"
+      }
+    ]
+  },
+  "responsive-sidebar-navigation-collapsing": {
+    "description": "Application sidebars collapse into icon rails on compact desktop widths and slide-over drawers on mobile. Expose the toggle button with aria-expanded and aria-controls, and provide tooltips for collapsed icon-only items.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CSS Flexible Box Layout — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout"
+      }
+    ]
+  },
+  "breadcrumbs-navigation": {
+    "description": "Breadcrumbs render an ordered list inside a <nav aria-label='Breadcrumb'> showing the user's path from the root section to the current page. Mark the final item with aria-current='page' and hide decorative slash or chevron separators with aria-hidden='true'.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WAI-ARIA Authoring Practices Patterns — W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/"
+      }
+    ]
+  },
+  "tabs-segmented-view-switchers": {
+    "description": "Tabs switch between parallel panels inside the same route without triggering full page navigation, whereas navigation links change URLs. Use manual activation (Space/Enter) when switching tabs fetches heavy data, or automatic activation on arrow keys for instant local panels.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tabs Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+      }
+    ]
+  },
+  "pagination-infinite-scroll-indicators": {
+    "description": "Numbered pagination gives users predictable URLs, footer access, and total-count orientation, while infinite scroll suits exploratory feeds. When using infinite scroll, offer a 'Load more' button fallback so keyboard users are not trapped from reaching page footers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WAI-ARIA Authoring Practices Patterns — W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/"
+      }
+    ]
+  },
+  "navigational-semantics": {
+    "description": "Applies proper HTML landmarks and WAI-ARIA relationships—tablist/tabpanel wiring, skip links, and aria-current—so assistive technologies expose the same wayfinding cues sighted users get visually.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tabs Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+      }
+    ]
+  },
+  "aria-role-tablist-role-tabpanel": {
+    "description": "A valid ARIA tabs widget pairs a container with role='tablist', button children with role='tab' (aria-selected and aria-controls), and content regions with role='tabpanel' (aria-labelledby). Only the active tab holds tabindex='0' while arrow keys move between sibling tabs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tabs Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+      }
+    ]
+  },
+  "skip-navigation-links-for-screen-readers": {
+    "description": "A visually hidden 'Skip to main content' anchor placed as the first focusable element in the document becomes visible on :focus and jumps directly to <main id='main'>. This saves keyboard users from tabbing through dozens of header links on every page load.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How to Meet WCAG 2.2 (Quick Reference) — W3C",
+        "url": "https://www.w3.org/WAI/WCAG22/quickref/"
+      }
+    ]
+  },
+  "active-page-link-aria-current-page": {
+    "description": "Setting aria-current='page' on the active link in a navbar, sidebar, or breadcrumb tells screen readers which destination is currently open—replacing visual-only active classes that assistive tech cannot interpret.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Accessible Rich Internet Applications (WAI-ARIA) 1.2 — W3C",
+        "url": "https://www.w3.org/TR/wai-aria-1.2/"
+      }
+    ]
+  },
+  "data-display-tables": {
+    "description": "Covers structured data presentation—interactive tables, virtualized grids, empty/skeleton states, cards, avatars, badges, and accordions—optimized for scannability and dense enterprise workflows.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "APG Patterns Examples — Table, Grid & Accordion",
+        "url": "https://masup9.github.io/apg-patterns-examples/"
+      }
+    ]
+  },
+  "table-primitives": {
+    "description": "Focuses on building performant, accessible data tables with sorting, resizing, virtualization, row selection, and graceful loading or empty states.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Aria Components — Adobe",
+        "url": "https://react-aria.adobe.com/"
+      }
+    ]
+  },
+  "data-tables-with-sortable-headers": {
+    "description": "Sortable column headers embed a <button> inside <th scope='col'> and reflect the current order with aria-sort='ascending', 'descending', or 'none'. Keep sort indicators visible and announce order changes clearly without hijacking the entire header cell with non-semantic click handlers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Aria Components — Adobe",
+        "url": "https://react-aria.adobe.com/"
+      }
+    ]
+  },
+  "column-resizing-virtualized-rows": {
+    "description": "Windowing/virtualization renders only visible rows plus a small overscan buffer so tables with tens of thousands of records stay responsive at 60fps. Set aria-rowcount and aria-rowindex on virtualized rows so screen readers still report the true dataset size.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Aria Components — Adobe",
+        "url": "https://react-aria.adobe.com/"
+      }
+    ]
+  },
+  "table-row-selection-bulk-actions": {
+    "description": "Checkbox columns with a tri-state header checkbox (checked, unchecked, indeterminate) enable multi-row operations surfaced in a contextual bulk-action bar. Always label each row checkbox with the record's name via aria-labelledby rather than generic 'Select row' text.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ARIA: aria-labelledby Attribute — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby"
+      }
+    ]
+  },
+  "empty-states-loading-skeleton-rows": {
+    "description": "Skeleton placeholders mimic the final row or card geometry to prevent layout shift during initial loads, while empty states explain why no data appears (zero records vs. over-filtered search) and offer a clear primary action or 'Reset filters' button.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ARIA Live Regions — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions"
+      }
+    ]
+  },
+  "display-content-cards": {
+    "description": "Encompasses compact visual building blocks—avatars, status badges, media cards, and collapsible accordions—that summarize entities and group related information cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Radix Primitives",
+        "url": "https://www.radix-ui.com/primitives"
+      }
+    ]
+  },
+  "avatar-avatar-groups": {
+    "description": "Avatars render user photos with automatic fallback to initials or a neutral icon when images fail to load. Stacked avatar groups use negative spacing tokens, contrasting cutout borders, and an overflow '+N' counter badge with accessible summary text.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction — Radix Primitives",
+        "url": "https://www.radix-ui.com/primitives/docs/overview/introduction"
+      }
+    ]
+  },
+  "badges-status-pills": {
+    "description": "Badges and status pills highlight compact metadata like 'Beta', 'Active', or unread counts. Never rely on color alone to convey status—pair semantic fills with concise text or distinct icons, and distinguish non-interactive badges from removable filter chips.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Color Roles — Material Design 3",
+        "url": "https://m3.material.io/styles/color/roles"
+      }
+    ]
+  },
+  "card-layouts-media-objects": {
+    "description": "Cards group cohesive content blocks (media, header, body, footer actions) using consistent surface, radius, and padding tokens. When an entire card is clickable, avoid nesting interactive buttons inside an anchor—use a stretched pseudo-element link on the heading instead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CSS Grid Layout — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout"
+      }
+    ]
+  },
+  "accordion-panels-collapsible-sections": {
+    "description": "Accordions vertically stack heading-wrapped trigger buttons that toggle associated panels via aria-expanded and aria-controls. Decide explicitly whether multiple panels may stay open simultaneously or whether opening one collapses siblings.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction — Radix Primitives",
+        "url": "https://www.radix-ui.com/primitives/docs/overview/introduction"
+      }
+    ]
+  },
+  "accessibility-standards-wcag-aria": {
+    "description": "Grounds a design system in formal web accessibility standards—WCAG 2.1/2.2 conformance levels, legal regulations, and WAI-ARIA roles, states, and live regions—so accessibility is built into primitives rather than bolted on later.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2 — W3C",
+        "url": "https://www.w3.org/TR/WCAG22/"
+      }
+    ]
+  },
+  "accessibility-guidelines": {
+    "description": "Summarizes the conformance tiers (AA vs. AAA), the four POUR principles, and international procurement standards that govern enterprise accessibility requirements.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2 — W3C",
+        "url": "https://www.w3.org/TR/WCAG22/"
+      }
+    ]
+  },
+  "wcag-2-1-2-2-aa-conformance": {
+    "description": "Level AA is the global baseline for accessible products, covering 4.5:1 text contrast, keyboard operability, reflow at 320px width, and WCAG 2.2 additions such as Focus Not Obscured, Dragging Movements alternatives, and 24x24px minimum target sizes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2 — W3C",
+        "url": "https://www.w3.org/TR/WCAG22/"
+      }
+    ]
+  },
+  "wcag-aaa-targets-for-contrast-typography": {
+    "description": "Level AAA raises contrast to 7:1 for normal text (4.5:1 for large text), recommends 44x44px touch targets, and enforces tighter line-length and reading-spacing criteria. While rarely required site-wide, targeting AAA on core body copy and critical controls improves readability for everyone.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How to Meet WCAG 2.2 (Quick Reference) — W3C",
+        "url": "https://www.w3.org/WAI/WCAG22/quickref/"
+      }
+    ]
+  },
+  "pour-principles-perceivable-operable-understandable-robust": {
+    "description": "WCAG organizes all criteria under four principles: Perceivable (text alternatives, contrast), Operable (keyboard access, no traps), Understandable (predictable UI, clear errors), and Robust (valid HTML/ARIA parsed reliably by assistive technologies).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2 — W3C",
+        "url": "https://www.w3.org/TR/WCAG22/"
+      }
+    ]
+  },
+  "section-508-en-301-549-compliance": {
+    "description": "Section 508 (U.S. federal procurement) and EN 301 549 (European Union public and EAA digital accessibility standard) both map web requirements directly to WCAG AA. Enterprise design systems often publish VPAT/ACR conformance reports so customers can audit compliance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Axe-core Open Source Accessibility Engine — Deque",
+        "url": "https://www.deque.com/axe/axe-core/"
+      }
+    ]
+  },
+  "wai-aria-authoring-practices": {
+    "description": "Translates the WAI-ARIA specification into concrete widget patterns—covering roles, states, accessible naming, and live announcements—following the first rule of ARIA: prefer native HTML elements whenever one exists.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WAI-ARIA 1.2 Recommendation — W3C WAI",
+        "url": "https://www.w3.org/WAI/news/2023-06-06/aria-12-rec/"
+      }
+    ]
+  },
+  "wai-aria-1-2-roles-states": {
+    "description": "WAI-ARIA 1.2 defines the taxonomy of landmark, widget, and document roles alongside dynamic states (like aria-checked or aria-selected) exposed to browser accessibility trees. Misusing roles without matching keyboard behavior creates worse usability than plain HTML.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Accessible Rich Internet Applications (WAI-ARIA) 1.2 — W3C",
+        "url": "https://www.w3.org/TR/wai-aria-1.2/"
+      }
+    ]
+  },
+  "aria-attributes-aria-expanded-aria-controls-aria-hidden": {
+    "description": "State and relationship attributes keep screen readers synchronized with visual UI changes: aria-expanded signals open/closed triggers, aria-controls links a trigger to its controlled panel ID, and aria-hidden='true' removes decorative icons from the accessibility tree (never put it on focusable elements).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Accessible Rich Internet Applications (WAI-ARIA) 1.2 — W3C",
+        "url": "https://www.w3.org/TR/wai-aria-1.2/"
+      }
+    ]
+  },
+  "accessible-names-aria-labelledby-aria-describedby": {
+    "description": "Every interactive element needs an accessible name (computed from visible text, <label>, aria-labelledby, or aria-label), while aria-describedby attaches supplementary hints or error text. Prefer aria-labelledby referencing visible headings over hidden aria-label strings so translations stay in sync.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ARIA: aria-labelledby Attribute — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby"
+      }
+    ]
+  },
+  "live-regions-aria-live-polite-assertive": {
+    "description": "aria-live='polite' queues announcements until the screen reader finishes speaking, making it right for status updates and search result counts; aria-live='assertive' interrupts immediately and should be reserved for urgent errors or session-expiry warnings.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ARIA: aria-live Attribute — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live"
+      }
+    ]
+  },
+  "keyboard-navigation-focus-management": {
+    "description": "Ensures every interactive workflow can be operated efficiently without a mouse—covering logical tab order, roving tabindex, modal focus containment, visible focus indicators, and minimum touch/pointer target sizes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "tabindex HTML Global Attribute — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex"
+      }
+    ]
+  },
+  "focus-management": {
+    "description": "Coordinates programmatic focus movement as UI surfaces mount, update, or unmount so keyboard users never lose their place or fall back to document.body.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "HTMLElement.tabIndex Property — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/tabIndex"
+      }
+    ]
+  },
+  "tab-order-sequential-navigation-tabindex-0-vs-1": {
+    "description": "Follow natural DOM order and avoid positive tabindex values (which break predictability). Use tabindex='0' to place a custom interactive widget in the Tab sequence, and tabindex='-1' to allow programmatic element.focus() (such as on error summaries or modal headings) without adding an extra Tab stop.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "tabindex HTML Global Attribute — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex"
+      }
+    ]
+  },
+  "roving-tabindex-for-menus-toolbars-grids": {
+    "description": "Composite widgets like toolbars, menus, tablists, and data grids expose a single Tab stop by giving only the active item tabindex='0' and all siblings tabindex='-1'. Arrow keys move focus and swap the active tabindex='0', keeping page Tab navigation fast.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tabs Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+      }
+    ]
+  },
+  "focus-trapping-in-modals-dialogs": {
+    "description": "Constraining keyboard focus inside an active modal prevents users from tabbing into obscured background links. Combine Tab-boundary wrapping with the HTML inert attribute on the background app root for reliable cross-browser containment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Alert and Message Dialogs Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/"
+      }
+    ]
+  },
+  "return-focus-on-element-dismissal": {
+    "description": "Whenever a modal, drawer, popover, or menu closes, programmatically return focus to the element that triggered it. If the user deleted the focused item (such as removing a table row or tag), shift focus to the next remaining item or parent container instead of dropping focus to the body.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "HTMLElement.tabIndex Property — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/tabIndex"
+      }
+    ]
+  },
+  "focus-styling-touch-targets": {
+    "description": "Pairs clear, high-contrast keyboard focus outlines with ergonomic pointer/touch hit areas and conflict-free keyboard shortcuts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Understanding Focus Appearance (WCAG 2.4.13) — W3C",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html"
+      }
+    ]
+  },
+  "focus-visible-outlines-prevent-mouse-focus-rings": {
+    "description": "The :focus-visible pseudo-class applies focus rings when the browser's heuristics detect keyboard or programmatic navigation (and always on text inputs), while suppressing rings on routine mouse clicks. Never set outline: none globally without providing a :focus-visible replacement.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": ":focus-visible CSS Pseudo-class — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible"
+      }
+    ]
+  },
+  "high-contrast-focus-indicators-minimum-3-1-contrast": {
+    "description": "WCAG 2.2 requires focus indicators to meet at least 3:1 contrast against adjacent colors (and Focus Appearance recommends a perimeter area at least 2px thick). Combining a solid 2px outline with a 2px offset guarantees contrast on both light and dark surfaces.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Understanding Focus Appearance (WCAG 2.4.13) — W3C",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html"
+      }
+    ]
+  },
+  "keyboard-shortcuts-access-keys": {
+    "description": "Single-character shortcuts (like 'j'/'k' or '/') can collide with screen-reader browse mode and voice-control dictation unless scoped or remappable. Prefer modifier-based shortcuts (Cmd/Ctrl+K) or provide a setting to disable single-key hotkeys per WCAG 2.1.4.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How to Meet WCAG 2.2 (Quick Reference) — W3C",
+        "url": "https://www.w3.org/WAI/WCAG22/quickref/"
+      }
+    ]
+  },
+  "target-size-minimums-wcag-2-5-8-24x24px-44x44px": {
+    "description": "WCAG 2.2 AA (SC 2.5.8) mandates at least 24x24 CSS pixels (or sufficient spacing) for pointer targets, while AAA and mobile guidelines recommend 44x44px. For visually compact 16px icon buttons, expand the clickable hit area with invisible padding or a pseudo-element.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2 — W3C",
+        "url": "https://www.w3.org/TR/WCAG22/"
+      }
+    ]
+  },
+  "component-api-design-patterns": {
+    "description": "Shapes how product engineers consume components—balancing strict consistency with flexible composition through compound parts, slots, polymorphic rendering, controlled/uncontrolled state, and strong TypeScript types.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction — Radix Primitives",
+        "url": "https://www.radix-ui.com/primitives/docs/overview/introduction"
+      }
+    ]
+  },
+  "composition-patterns": {
+    "description": "Replaces bloated, prop-heavy monolith components (e.g., 40 boolean flags on a Modal) with composable sub-components, slots, and polymorphic primitives that scale cleanly across diverse product layouts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Passing Data Deeply with Context — React",
+        "url": "https://react.dev/learn/passing-data-deeply-with-context"
+      }
+    ]
+  },
+  "compound-components-pattern": {
+    "description": "Compound components split a widget into coordinated sub-parts—such as Tabs.Root, Tabs.List, Tabs.Trigger, and Tabs.Content—sharing state implicitly through React Context. Callers gain full layout freedom without prop drilling or rigid configuration objects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Passing Data Deeply with Context — React",
+        "url": "https://react.dev/learn/passing-data-deeply-with-context"
+      }
+    ]
+  },
+  "slot-children-composition-pattern": {
+    "description": "Instead of passing strings and icon names as flat props, slot composition accepts JSX via children or named slot props (header, footer, prefix). This keeps components decoupled from router libraries, icon packs, and custom typography.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Aria Components — Adobe",
+        "url": "https://react-aria.adobe.com/"
+      }
+    ]
+  },
+  "polymorphic-components-as-aschild-props": {
+    "description": "Polymorphic 'as' props swap the underlying DOM tag (e.g., rendering a Button style as an anchor), while Radix's 'asChild' Slot pattern merges props, event handlers, and refs directly onto the child element—avoiding heavy generic TypeScript overhead and wrapper divs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction — Radix Primitives",
+        "url": "https://www.radix-ui.com/primitives/docs/overview/introduction"
+      }
+    ]
+  },
+  "controlled-vs-uncontrolled-state-patterns": {
+    "description": "Supporting both uncontrolled (defaultValue / defaultOpen) and controlled (value + onChange) modes lets simple usages work with zero boilerplate while complex forms retain full state ownership. Warn in development if a component switches between modes mid-lifecycle.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Radix Primitives",
+        "url": "https://www.radix-ui.com/primitives"
+      }
+    ]
+  },
+  "api-ergonomics": {
+    "description": "Focuses on predictable naming, TypeScript inference, ref forwarding, and hook-based escape hatches so every component in the library feels immediately familiar to developers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "forwardRef — React",
+        "url": "https://react.dev/reference/react/forwardRef"
+      }
+    ]
+  },
+  "consistent-prop-naming-conventions": {
+    "description": "Standardize prop names across every component—such as size ('sm' | 'md' | 'lg'), variant, isDisabled vs. disabled, and onOpenChange—so developers never have to guess whether Dialog uses isOpen while Popover uses open.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Radix Primitives",
+        "url": "https://www.radix-ui.com/primitives"
+      }
+    ]
+  },
+  "strict-typescript-prop-types-generics": {
+    "description": "Extend native HTML attribute interfaces (e.g., React.ComponentPropsWithoutRef<'button'>) and use discriminated unions or generics (such as Select<T>) so impossible prop combinations fail at compile time with crisp IDE autocomplete.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Class Variance Authority (CVA)",
+        "url": "https://cva.style/"
+      }
+    ]
+  },
+  "render-props-custom-hook-primitives": {
+    "description": "Exposing headless state hooks (like useDialog or useCombobox) or render props lets product teams build bespoke layouts when pre-styled components cannot fit a niche requirement, while still inheriting full keyboard and ARIA logic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Aria Components — Adobe",
+        "url": "https://react-aria.adobe.com/"
+      }
+    ]
+  },
+  "ref-forwarding-with-forwardref": {
+    "description": "Forwarding refs to the underlying DOM node allows parents, focus traps, tooltips, and animation libraries to measure or focus system components directly. In React 18 this uses forwardRef; in React 19 ref is passed directly as a standard prop.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "forwardRef — React",
+        "url": "https://react.dev/reference/react/forwardRef"
+      }
+    ]
+  },
+  "motion-sensory-accessibility": {
+    "description": "Establishes purposeful, tokenized motion—durations, easing curves, and layout transitions—while respecting vestibular sensitivities, screen-reader semantics, non-color cues, and 200% text zoom.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "prefers-reduced-motion CSS Media Feature — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"
+      }
+    ]
+  },
+  "motion-tokens-reduction": {
+    "description": "Codifies animation timing and physics into reusable tokens and pairs every motion pattern with a reduced-motion fallback.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "prefers-reduced-motion CSS Media Feature — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"
+      }
+    ]
+  },
+  "prefers-reduced-motion-media-queries": {
+    "description": "Wrapping parallax, slide, and zoom animations in @media (prefers-reduced-motion: reduce) lets you replace spatial movement with gentle opacity fades or instant state swaps for users prone to vestibular motion sickness.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "prefers-reduced-motion CSS Media Feature — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"
+      }
+    ]
+  },
+  "duration-tokens-100ms-200ms-300ms-500ms": {
+    "description": "Short durations (100–150ms) suit micro-interactions like hover and checkbox toggles, medium durations (200–300ms) fit dropdowns and modals, and slower timings (400–500ms) are reserved for large sheet or page transitions. Exit animations typically run 20–30% faster than entrances.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "prefers-reduced-motion CSS Media Feature — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"
+      }
+    ]
+  },
+  "easing-curves-ease-in-ease-out-spring-curves": {
+    "description": "Use ease-out (fast start, gentle settle) for elements entering the viewport, ease-in for elements exiting, and ease-in-out for on-screen state morphs. Physics-based spring curves feel natural for interruptible drag gestures like mobile drawers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Elevation — Material Design 3",
+        "url": "https://m3.material.io/styles/elevation"
+      }
+    ]
+  },
+  "flip-animation-technique": {
+    "description": "FLIP (First, Last, Invert, Play) measures an element's starting and ending bounding boxes, applies an inverse CSS transform so it visually starts at the old spot, and animates transform back to identity on the GPU—avoiding expensive layout thrashing during list reorders.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "prefers-reduced-motion CSS Media Feature — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"
+      }
+    ]
+  },
+  "assistive-technology-testing": {
+    "description": "Verifies real-world usability beyond automated linters by testing components with screen readers, non-color visual checks, and 200% browser zoom.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Axe Accessibility Testing Tools — Deque",
+        "url": "https://www.deque.com/axe/"
+      }
+    ]
+  },
+  "screen-reader-audits-voiceover-nvda-jaws": {
+    "description": "Test critical components in at least two browser/screen-reader pairings—such as Safari + VoiceOver on macOS, Firefox or Chrome + NVDA on Windows, and Chrome/Edge + JAWS—to verify announced names, roles, states, and live-region timing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WAI-ARIA 1.2 Recommendation — W3C WAI",
+        "url": "https://www.w3.org/WAI/news/2023-06-06/aria-12-rec/"
+      }
+    ]
+  },
+  "non-color-dependent-state-indicators": {
+    "description": "WCAG 1.4.1 prohibits conveying errors, active tabs, or required fields by color alone. Pair red error borders with an alert icon and error text, underline inline links, and add distinct shapes or patterns to chart series.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How to Meet WCAG 2.2 (Quick Reference) — W3C",
+        "url": "https://www.w3.org/WAI/WCAG22/quickref/"
+      }
+    ]
+  },
+  "zoom-200-text-scaling-support": {
+    "description": "Users must be able to zoom text to 200% and view pages at 320px CSS width without horizontal scrolling or clipped labels. Author font sizes and container heights in rem and min-height rather than fixed px heights so controls grow with scaled text.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "clamp() CSS Function — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp"
+      }
+    ]
+  },
+  "design-hand-off-token-syncing": {
+    "description": "Connects Figma libraries directly to source code through automated token sync, Code Connect mappings, and multi-platform build pipelines so design updates ship without manual redlining.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Figma Code Connect — Developer Docs",
+        "url": "https://developers.figma.com/docs/code-connect/"
+      }
+    ]
+  },
+  "figma-design-tools": {
+    "description": "Covers how Figma Variables, Component Sets, GitHub sync workflows, and Code Connect turn design files into structured inputs for engineering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Variables and Tokens Studio — Tokens Studio",
+        "url": "https://docs.tokens.studio/figma/variables-overview"
+      }
+    ]
+  },
+  "figma-variables-token-studio": {
+    "description": "Figma Variables natively manage color, number, string, and boolean modes (such as light/dark or compact/comfortable density), while Tokens Studio adds composite typography/shadow tokens and Git-backed branching.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Import Variables from Figma — Tokens Studio",
+        "url": "https://docs.tokens.studio/figma/import/variables/"
+      }
+    ]
+  },
+  "figma-component-sets-variants": {
+    "description": "Organizing Figma Component Sets with variant properties (size, variant, state) and boolean/instance-swap props mirrors React component APIs 1-to-1, reducing ambiguity during design reviews and engineering hand-off.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Import Variables from Figma — Tokens Studio",
+        "url": "https://docs.tokens.studio/figma/import/variables/"
+      }
+    ]
+  },
+  "design-token-sync-via-github-webhooks-actions": {
+    "description": "Connecting Tokens Studio or the Figma Variables REST API to GitHub Actions opens an automated pull request whenever designers publish token changes, running validation, visual diffs, and build checks before merging.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Variables and Tokens Studio — Tokens Studio",
+        "url": "https://docs.tokens.studio/figma/variables-overview"
+      }
+    ]
+  },
+  "figma-code-connect-dev-mode": {
+    "description": "Figma Code Connect links Figma components directly to real production code templates in your repository so Dev Mode displays accurate import statements and prop usage instead of generic auto-generated CSS.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Figma Code Connect — Developer Docs",
+        "url": "https://developers.figma.com/docs/code-connect/"
+      },
+      {
+        "kind": "docs",
+        "title": "Figma Code Connect Guide — Firefox Source Docs",
+        "url": "https://firefox-source-docs.mozilla.org/browser/components/storybook/docs/README.figma-code-connect.stories.html"
+      }
+    ]
+  },
+  "token-transformation-pipelines": {
+    "description": "Compiles a single canonical token source into platform-specific outputs—CSS custom properties, TypeScript constants, SwiftUI extensions, and Android XML resources—on every release.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Design Tokens — Style Dictionary",
+        "url": "https://styledictionary.com/info/tokens/"
+      }
+    ]
+  },
+  "automated-style-dictionary-build-pipeline": {
+    "description": "A scripted Style Dictionary config ingests DTCG JSON, runs custom name and value transforms (such as px-to-rem and OKLCH fallbacks), and emits versioned build artifacts for every target platform inside CI.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Design Tokens Community Group — Style Dictionary",
+        "url": "https://styledictionary.com/info/dtcg/"
+      }
+    ]
+  },
+  "css-custom-properties-generation-root-variables": {
+    "description": "Exporting semantic tokens as CSS custom properties on :root and scoped theme selectors (e.g., [data-theme='dark']) lets browsers switch themes at runtime without re-bundling stylesheets or re-rendering React trees.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Custom Properties (--*) — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/--*"
+      }
+    ]
+  },
+  "typescript-types-const-enums-generation": {
+    "description": "Generating literal union types (e.g., type ColorToken = 'surface.default' | 'text.muted') and readonly const maps from token JSON gives engineers compile-time autocomplete and catches deleted or renamed tokens immediately.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Design Tokens — Style Dictionary",
+        "url": "https://styledictionary.com/info/tokens/"
+      }
+    ]
+  },
+  "ios-android-platform-token-exports": {
+    "description": "Platform transforms map the same semantic token graph to SwiftUI Color/CGFloat structs (using pt) and Android Jetpack Compose or XML resources (using dp and sp), keeping native mobile apps visually aligned with web.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Design Tokens — Style Dictionary",
+        "url": "https://styledictionary.com/info/tokens/"
+      }
+    ]
+  },
+  "component-catalogs-workbenches": {
+    "description": "Isolated development environments like Storybook and Ladle let teams build, inspect, document, and test every component state—loading, error, dark mode, RTL—outside the full application.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Component Story Format (CSF) — Storybook",
+        "url": "https://storybook.js.org/docs/writing-stories/csf"
+      }
+    ]
+  },
+  "component-catalogs": {
+    "description": "Compares component workbench tools and core story authoring features—CSF 3, live Controls, viewport toggles, and theme switchers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Component Story Format (CSF) — Storybook",
+        "url": "https://storybook.js.org/docs/writing-stories/csf"
+      }
+    ]
+  },
+  "storybook-csf-3-format": {
+    "description": "Component Story Format 3 defines stories as plain, spreadable ES module objects with default render functions, concise args, and play functions for scripted interactions—making stories reusable directly inside Vitest or Playwright.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Component Story Format (CSF) — Storybook",
+        "url": "https://storybook.js.org/docs/writing-stories/csf"
+      },
+      {
+        "kind": "article",
+        "title": "Component Story Format 3.0 — Storybook Blog",
+        "url": "https://storybook.js.org/blog/component-story-format-3-0/"
+      }
+    ]
+  },
+  "ladle-fast-vite-native-alternative": {
+    "description": "Ladle is a lightweight, Vite-powered React story workbench that uses the same CSF conventions as Storybook with near-instant startup and minimal configuration—ideal for React-only libraries that do not need Storybook's full addon ecosystem.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Visual Snapshots — Ladle",
+        "url": "https://ladle.dev/docs/visual-snapshots/"
+      }
+    ]
+  },
+  "storybook-controls-args": {
+    "description": "Args pass serializable prop objects into stories, and Storybook Controls auto-generates an interactive UI panel (selects, toggles, color pickers) from TypeScript types and argTypes so designers and QA can probe edge cases without editing code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Controls — Storybook Docs",
+        "url": "https://storybook.js.org/docs/essentials/controls"
+      },
+      {
+        "kind": "docs",
+        "title": "Args — Storybook Docs",
+        "url": "https://storybook.js.org/docs/writing-stories/args"
+      }
+    ]
+  },
+  "storybook-viewport-dark-mode-addons": {
+    "description": "Global toolbar decorators and viewport addons let reviewers switch any story between mobile, tablet, desktop, light, dark, and high-contrast themes in one click—and pair with visual snapshot modes in CI.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Visual Testing for Storybook — Chromatic",
+        "url": "https://www.chromatic.com/storybook"
+      }
+    ]
+  },
+  "storybook-addons-testing": {
+    "description": "Extends a component workbench from a visual gallery into a living documentation and automated testing hub using MDX, interactive playgrounds, MSW network mocking, and browser test runners.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Test Runner — Storybook Docs",
+        "url": "https://storybook.js.org/docs/9/writing-tests/integrations/test-runner"
+      }
+    ]
+  },
+  "mdx-documentation-pages-in-storybook": {
+    "description": "MDX combines Markdown prose with embedded live Storybook canvases, prop tables, and custom React blocks so usage guidance and interactive examples stay in sync within the same repository.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDX — Storybook Docs",
+        "url": "https://storybook.js.org/docs/writing-docs/mdx"
+      }
+    ]
+  },
+  "interactive-component-playgrounds": {
+    "description": "Playgrounds pair live-editable controls or JSX editors with instant rendered previews so consumers can test prop combinations and copy working snippets directly into their product code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Controls — Storybook Docs",
+        "url": "https://storybook.js.org/docs/essentials/controls"
+      }
+    ]
+  },
+  "mock-service-worker-msw-in-stories": {
+    "description": "Mock Service Worker intercepts real fetch requests at the browser Service Worker layer inside stories, letting you deterministically render loading, empty, success, and 500 error states for data-fetching components without mutating component code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction — Mock Service Worker",
+        "url": "https://v1.mswjs.io/docs/"
+      }
+    ]
+  },
+  "storybook-test-runner": {
+    "description": "Storybook's test runner (and its Vite/Vitest addon) visits every story in a real headless browser, verifying zero console/render errors, executing play-function interaction assertions, and optionally running axe-core accessibility hooks in CI.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Test Runner — Storybook Docs",
+        "url": "https://storybook.js.org/docs/9/writing-tests/integrations/test-runner"
+      },
+      {
+        "kind": "docs",
+        "title": "Test Runner Addon — Storybook",
+        "url": "https://storybook.js.org/addons/@storybook/test-runner"
+      }
+    ]
+  },
+  "styling-strategies-css-architecture": {
+    "description": "Evaluates how a design system authors, scopes, and ships CSS—comparing utility frameworks, CSS Modules, runtime CSS-in-JS, zero-runtime compilers, custom properties, variant helpers, and cascade layers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cascade Layers — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Cascade_layers"
+      }
+    ]
+  },
+  "styling-solutions": {
+    "description": "Compares the primary CSS authoring approaches—Tailwind, CSS Modules, Emotion/styled-components, and zero-runtime Vanilla Extract or Panda CSS—across runtime cost, SSR compatibility, and theming ergonomics.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Welcome to Panda — Panda CSS",
+        "url": "https://panda-css.com/docs"
+      }
+    ]
+  },
+  "tailwind-css-with-custom-theme-tokens": {
+    "description": "Binding design tokens into Tailwind's @theme variables generates utility classes (like bg-surface-raised or p-space-4) directly from your token system while emitting standard CSS custom properties for runtime theming.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Theme Variables — Tailwind CSS",
+        "url": "https://tailwindcss.com/docs/theme"
+      }
+    ]
+  },
+  "css-modules-modern-native-css-nesting": {
+    "description": "CSS Modules locally scope class names at build time with zero runtime overhead, and modern native CSS nesting eliminates the need for Sass preprocessors while keeping styles standard, inspectable, and compatible with React Server Components.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Using CSS Custom Properties — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties"
+      }
+    ]
+  },
+  "css-in-js-emotion-styled-components": {
+    "description": "Runtime CSS-in-JS libraries colocate dynamic styles inside JavaScript components with full TypeScript props, at the trade-off of runtime style-tag injection overhead and extra configuration (or incompatibility) with React Server Components.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Welcome to Panda — Panda CSS",
+        "url": "https://panda-css.com/docs"
+      }
+    ]
+  },
+  "zero-runtime-css-vanilla-extract-panda-css": {
+    "description": "Zero-runtime engines like Vanilla Extract and Panda CSS let you author type-safe styles, themes, and recipes in TypeScript while extracting static CSS files at build time—combining CSS-in-JS ergonomics with plain-CSS runtime performance.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Styling — Vanilla Extract",
+        "url": "https://vanilla-extract.style/documentation/styling/"
+      },
+      {
+        "kind": "docs",
+        "title": "Welcome to Panda — Panda CSS",
+        "url": "https://panda-css.com/docs"
+      }
+    ]
+  },
+  "utility-variant-management": {
+    "description": "Covers the architectural glue—CSS variables, variant-class builders like CVA, and CSS @layer ordering—that keeps component styles predictable and cleanly overridable by consuming apps.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "@layer CSS At-Rule — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer"
+      }
+    ]
+  },
+  "css-custom-properties-architecture": {
+    "description": "Using custom properties for semantic tokens and component-scoped variables (--btn-bg) enables runtime theme switching, density modes, and clean descendant overrides without shipping duplicate compiled stylesheets per theme.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Custom Properties (--*) — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/--*"
+      },
+      {
+        "kind": "docs",
+        "title": "Using CSS Custom Properties — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties"
+      }
+    ]
+  },
+  "class-variance-authority-cva": {
+    "description": "Class Variance Authority (CVA) maps strongly typed variant props, defaultVariants, and compoundVariants to deterministic class strings (often paired with Tailwind or CSS Modules), eliminating fragile string-concatenation conditionals.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Class Variance Authority (CVA)",
+        "url": "https://cva.style/"
+      }
+    ]
+  },
+  "css-layering-layer-base-components-utilities": {
+    "description": "Declaring an explicit cascade order such as @layer reset, base, components, utilities; ensures utility overrides always beat component defaults regardless of stylesheet import order or selector specificity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "@layer CSS At-Rule — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer"
+      },
+      {
+        "kind": "docs",
+        "title": "Cascade Layers — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Cascade_layers"
+      }
+    ]
+  },
+  "headless-unstyled-ui-primitives": {
+    "description": "Unstyled component libraries encapsulate complex accessibility, keyboard navigation, focus trapping, and state machines while leaving 100% of visual styling to your design system's tokens and CSS.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction — Radix Primitives",
+        "url": "https://www.radix-ui.com/primitives/docs/overview/introduction"
+      }
+    ]
+  },
+  "headless-frameworks": {
+    "description": "Surveys the leading unstyled primitive libraries—Radix UI, Zag.js, Headless UI, React Aria, and Ark UI—comparing framework portability, API ergonomics, and internationalization depth.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Zag.js — State Machine UI Primitives",
+        "url": "https://zagjs.com/"
+      }
+    ]
+  },
+  "radix-ui-primitives": {
+    "description": "Radix Primitives provides accessible, unstyled React components (Dialog, Popover, Select, Tabs, Tooltip) with a consistent compound API, controlled/uncontrolled support, and the asChild Slot pattern for clean composition.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction — Radix Primitives",
+        "url": "https://www.radix-ui.com/primitives/docs/overview/introduction"
+      },
+      {
+        "kind": "official",
+        "title": "Radix Primitives",
+        "url": "https://www.radix-ui.com/primitives"
+      }
+    ]
+  },
+  "zag-js-state-machine-based": {
+    "description": "Zag.js models interactive widget behavior (menus, sliders, date pickers, dialogs) as framework-agnostic finite state machines with thin adapters for React, Vue, Solid, and Svelte—eliminating impossible UI states across multi-framework orgs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Zag.js — State Machine UI Primitives",
+        "url": "https://zagjs.com/"
+      }
+    ]
+  },
+  "headless-ui": {
+    "description": "Built by Tailwind Labs for React and Vue, Headless UI offers accessible unstyled components (Dialog, Combobox, Listbox, Menu, Switch) with built-in anchor positioning and data-hover/data-focus/data-active state attributes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Headless UI v2.0 for React — Tailwind CSS",
+        "url": "https://tailwindcss.com/blog/headless-ui-v2"
+      }
+    ]
+  },
+  "react-aria-components-adobe": {
+    "description": "Adobe's React Aria Components deliver battle-tested WAI-ARIA compliance, adaptive mouse/touch/keyboard press handling, and deep internationalization (30+ languages, RTL, and 13 calendar systems) with slot-based customization and low-level hooks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Aria Components — Adobe",
+        "url": "https://react-aria.adobe.com/"
+      }
+    ]
+  },
+  "ark-ui-chakra-ui-ecosystem": {
+    "description": "Ark UI wraps Zag.js state machines into ready-to-use, unstyled component libraries for React, Vue, and Solid with consistent data-scope and data-part selectors for styling with CSS Modules, Tailwind, or Panda CSS.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Getting Started — Ark UI",
+        "url": "https://ark-ui.com/docs/overview/getting-started"
+      }
+    ]
+  },
+  "headless-benefits": {
+    "description": "Explains why modern design systems build on headless primitives rather than wrapping opinionated styled kits or hand-rolling complex ARIA widgets from scratch.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Zag.js — State Machine UI Primitives",
+        "url": "https://zagjs.com/"
+      }
+    ]
+  },
+  "decoupling-behavior-from-appearance": {
+    "description": "Separating interaction logic (focus traps, arrow-key navigation, collision flipping) from visual tokens lets teams execute a complete rebrand without risking accessibility regressions or rewriting state machines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Zag.js — State Machine UI Primitives",
+        "url": "https://zagjs.com/"
+      }
+    ]
+  },
+  "portability-across-frontend-frameworks": {
+    "description": "Large organizations running React, Vue, Angular, or Svelte can share one behavior layer via state machines (Zag.js / Ark UI) or Web Components while consuming the exact same compiled CSS token variables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Getting Started — Ark UI",
+        "url": "https://ark-ui.com/docs/overview/getting-started"
+      }
+    ]
+  },
+  "built-in-keyboard-aria-handlers": {
+    "description": "Headless primitives ship pre-verified typeahead search, roving tabindex, screen-reader announcements, and cross-browser pointer normalization—saving months of subtle edge-case debugging on widgets like comboboxes and menus.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Getting Started — Ark UI",
+        "url": "https://ark-ui.com/docs/overview/getting-started"
+      }
+    ]
+  },
+  "custom-styling-on-headless-primitives": {
+    "description": "Headless primitives expose semantic state attributes (such as data-state='open', data-disabled, or data-focus) so you can attach Tailwind variants, CSS Modules, or Vanilla Extract recipes directly without fighting specificity overrides.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Headless UI v2.0 for React — Tailwind CSS",
+        "url": "https://tailwindcss.com/blog/headless-ui-v2"
+      }
+    ]
+  },
+  "monorepo-architecture-packaging": {
+    "description": "Organizes design tokens, icons, core components, and documentation portals inside one versioned monorepo with fast incremental builds, clean ESM/CJS exports, and coordinated multi-package releases.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Monorepo Architecture with pnpm, Turborepo & Changesets",
+        "url": "https://yasinates.com/monorepo-architecture-with-pnpm-workspace-turborepo-changesets-g0j"
+      }
+    ]
+  },
+  "monorepo-infrastructure": {
+    "description": "Covers workspace managers, task orchestrators, and package boundaries that let teams develop tokens, components, and docs side by side without publishing intermediate beta builds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction — Turborepo",
+        "url": "https://turborepo.dev/docs"
+      }
+    ]
+  },
+  "turborepo-nx-monorepo-setup": {
+    "description": "Turborepo and Nx analyze the workspace dependency graph to run builds, linters, and tests in topological order with local and remote caching—so CI rebuilds only packages affected by a pull request.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction — Turborepo",
+        "url": "https://turborepo.dev/docs"
+      },
+      {
+        "kind": "official",
+        "title": "Turborepo",
+        "url": "https://turborepo.dev/"
+      }
+    ]
+  },
+  "pnpm-workspaces": {
+    "description": "pnpm workspaces link sibling packages via workspace:* protocols, deduplicate node_modules with a content-addressable store, and prevent phantom dependencies by enforcing strict package.json isolation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Workspace — pnpm",
+        "url": "https://pnpm.io/workspaces"
+      }
+    ]
+  },
+  "package-separation-tokens-core-icons-docs": {
+    "description": "Splitting a system into @ds/tokens, @ds/icons, @ds/core, and private apps/docs lets backend, native, or non-React teams consume tokens and SVGs without pulling in React UI dependencies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Workspace — pnpm",
+        "url": "https://pnpm.io/workspaces"
+      }
+    ]
+  },
+  "distribution-bundling": {
+    "description": "Focuses on compiling TypeScript component libraries into lightweight, tree-shakeable npm packages with accurate module entry points and automated version bumps.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Monorepo Architecture with pnpm, Turborepo & Changesets",
+        "url": "https://yasinates.com/monorepo-architecture-with-pnpm-workspace-turborepo-changesets-g0j"
+      }
+    ]
+  },
+  "tsup-vite-rollup-bundling": {
+    "description": "Library bundlers like tsup (esbuild-backed), Vite library mode, and Rollup emit clean ESM/CJS bundles plus .d.ts type declarations while marking peer dependencies like react and react-dom as external so consumers never ship duplicate React instances.",
+    "resources": [
+      {
+        "title": "Vite: Building for Production & Library Mode",
+        "url": "https://vite.dev/guide/build",
+        "kind": "official"
+      }
+    ]
+  },
+  "dual-esm-cjs-module-exports-package-json-exports": {
+    "description": "Configuring the package.json exports map with explicit import, require, types, and style subpath entries ensures modern bundlers load tree-shakeable ESM while legacy CommonJS tools and TypeScript NodeNext resolution still work reliably.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Workspace — pnpm",
+        "url": "https://pnpm.io/workspaces"
+      }
+    ]
+  },
+  "tree-shaking-bundle-size-budgets": {
+    "description": "Setting sideEffects: false (or listing only CSS files in sideEffects) and avoiding top-level barrel side effects lets consumer bundlers drop unused components. Enforce per-export gzip/brotli ceilings in CI with size-limit so accidental dependency bloat is caught before merge.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Size Limit — GitHub",
+        "url": "https://github.com/ai/size-limit"
+      }
+    ]
+  },
+  "changesets-for-multi-package-versioning": {
+    "description": "Changesets stores intent-to-release markdown files inside pull requests, automatically computing coordinated semver bumps across dependent monorepo packages and opening a batched 'Version Packages' release PR.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Changesets — GitHub",
+        "url": "https://github.com/changesets/changesets"
+      }
+    ]
+  },
+  "documentation-hubs-content": {
+    "description": "Transforms a component library into a self-service product by pairing searchable reference portals with clear anatomy diagrams, usage rules, live playgrounds, and prop tables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction — Docusaurus",
+        "url": "https://docusaurus.io/docs"
+      }
+    ]
+  },
+  "documentation-platforms": {
+    "description": "Compares dedicated design-system portals like Zeroheight against code-native docs sites built with Storybook MDX, Docusaurus, or Nextra.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction — Docusaurus",
+        "url": "https://docusaurus.io/docs"
+      }
+    ]
+  },
+  "storybook-docs-mdx": {
+    "description": "Storybook Autodocs and custom MDX pages generate component documentation directly from TypeScript props, JSDoc comments, and live CSF stories—keeping code examples automatically tested against the latest build.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDX — Storybook Docs",
+        "url": "https://storybook.js.org/docs/writing-docs/mdx"
+      }
+    ]
+  },
+  "zeroheight-platform": {
+    "description": "Zeroheight is a managed design-system documentation platform that syncs Figma components, design tokens, and Storybook embeds into a WYSIWYG portal with page status badges so non-engineering designers can author guidelines directly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Design Systems Governance — Zeroheight",
+        "url": "https://zeroheight.com/governance/"
+      }
+    ]
+  },
+  "docusaurus-nextra-docs-portals": {
+    "description": "Docusaurus and Nextra power custom, Git-backed documentation portals using MDX, versioned docs, full-text search, and live React component previews—giving teams full branding and layout control without SaaS lock-in.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction — Docusaurus",
+        "url": "https://docusaurus.io/docs"
+      }
+    ]
+  },
+  "figma-to-docs-embeds": {
+    "description": "Embedding live Figma frames or synced component specs inside docs pages lets designers and engineers verify spacing, states, and token bindings side by side without hunting through stale exported PNG screenshots.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Figma Code Connect — Developer Docs",
+        "url": "https://developers.figma.com/docs/code-connect/"
+      }
+    ]
+  },
+  "component-documentation-standard": {
+    "description": "Establishes a repeatable page template for every component—anatomy, Do's and Don'ts, live code examples, accessibility notes, and prop tables—so consumers always know where to look.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDX — Storybook Docs",
+        "url": "https://storybook.js.org/docs/writing-docs/mdx"
+      }
+    ]
+  },
+  "anatomy-breakdowns-with-diagrams": {
+    "description": "Numbered anatomy diagrams label every sub-part of a component (container, leading icon, label, helper text, error slot) with its exact token and prop name so designers, writers, and engineers share one unambiguous vocabulary.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Buttons — Material Design 3",
+        "url": "https://m3.material.io/components/buttons"
+      }
+    ]
+  },
+  "do-s-and-don-ts-usage-guides": {
+    "description": "Side-by-side Do and Don't visual examples clarify judgment calls that API types cannot enforce—such as avoiding multiple primary buttons in one dialog or truncating critical alert copy.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Text Fields — Material Design 3",
+        "url": "https://m3.material.io/components/text-fields"
+      }
+    ]
+  },
+  "interactive-live-code-editors": {
+    "description": "Embedded live sandboxes (powered by Sandpack, react-live, or Storybook canvases) let engineers tweak props, compose real layouts, and copy verified JSX snippets straight out of the docs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction — Docusaurus",
+        "url": "https://docusaurus.io/docs"
+      }
+    ]
+  },
+  "props-reference-tables-with-defaults": {
+    "description": "Auto-generating prop tables from TypeScript definitions and JSDoc tags guarantees that prop names, union types, required flags, and default values never drift behind the published package.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Args — Storybook Docs",
+        "url": "https://storybook.js.org/docs/writing-stories/args"
+      }
+    ]
+  },
+  "governance-models-team-structures": {
+    "description": "Defines who owns the design system, how product teams propose or contribute changes, and what support rituals keep adoption high as an organization scales.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Design Systems Governance — Zeroheight",
+        "url": "https://zeroheight.com/governance/"
+      }
+    ]
+  },
+  "organizational-models": {
+    "description": "Compares centralized, federated, and hybrid team structures—along with cross-functional councils—to match governance overhead to company size and engineering maturity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Design Systems Governance — Zeroheight",
+        "url": "https://zeroheight.com/governance/"
+      }
+    ]
+  },
+  "centralized-core-design-system-team": {
+    "description": "A dedicated core team designs, builds, and maintains every token and component. This maximizes consistency and accessibility quality, but can become a delivery bottleneck if product teams wait weeks for new patterns.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Design Systems 101 — Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/design-systems-101/"
+      }
+    ]
+  },
+  "federated-distributed-model": {
+    "description": "Product designers and engineers across squads co-own and contribute components with no single dedicated systems team. It keeps components closely tied to real product needs, but often suffers from inconsistent APIs and neglected maintenance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Design Systems Governance — Zeroheight",
+        "url": "https://zeroheight.com/governance/"
+      }
+    ]
+  },
+  "hybrid-governance-model-recommended-for-scale": {
+    "description": "A small core team owns foundations, architecture, tooling, and final quality review while product teams contribute new components and variants via structured RFCs and PRs—balancing velocity with long-term coherence.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Design Systems Governance — Zeroheight",
+        "url": "https://zeroheight.com/governance/"
+      }
+    ]
+  },
+  "design-system-council-champions": {
+    "description": "Embedded design and engineering champions from each product area meet regularly to surface upcoming roadmap needs, review breaking changes, and help their home squads migrate smoothly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Design Systems Governance — Zeroheight",
+        "url": "https://zeroheight.com/governance/"
+      }
+    ]
+  },
+  "contribution-intake": {
+    "description": "Creates a transparent, low-friction path from 'my squad needs a new pattern' to a shipped, documented system component—using RFCs, intake trees, clear PR guidelines, and predictable support SLAs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Design Systems 101 — Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/design-systems-101/"
+      }
+    ]
+  },
+  "rfc-request-for-comments-process": {
+    "description": "Before writing production code for a new primitive or breaking API change, authors circulate a short RFC covering use cases, accessibility contract, prop API, and alternatives—preventing costly rewrites after implementation.",
+    "resources": [
+      {
+        "title": "Request for Comments (RFC) — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Request_for_Comments",
+        "kind": "article"
+      }
+    ]
+  },
+  "component-intake-decision-tree": {
+    "description": "A quick triage flowchart helps squads decide whether to reuse an existing primitive, compose a local feature pattern, extend an existing component with a new variant, or graduate a multi-team pattern into the core system.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Brad Frost — Atomic Design & Design Systems",
+        "url": "https://bradfrost.com/tags/"
+      }
+    ]
+  },
+  "figma-github-contribution-guidelines": {
+    "description": "Clear CONTRIBUTING templates specify Figma branch naming, token usage checks, required Storybook stories, unit/a11y tests, and changeset entries so external contributors pass review on the first try.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Changesets — GitHub",
+        "url": "https://github.com/changesets/changesets"
+      }
+    ]
+  },
+  "design-system-sla-office-hours": {
+    "description": "Publishing clear response SLAs for bug fixes and PR reviews alongside weekly drop-in office hours builds trust across product squads and prevents teams from forking components out of frustration.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Brad Frost — Atomic Design & Design Systems",
+        "url": "https://bradfrost.com/tags/"
+      }
+    ]
+  },
+  "versioning-deprecation-migration": {
+    "description": "Manages the lifecycle of breaking and non-breaking releases through Semantic Versioning, automated changelogs, soft deprecations, runtime warnings, and AST codemods so product teams stay on current versions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Semantic Versioning 2.0.0",
+        "url": "https://semver.org/"
+      }
+    ]
+  },
+  "release-management": {
+    "description": "Standardizes how version numbers, changelogs, git tags, and npm dist-tags communicate upgrade risk to every consuming repository.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Semantic Versioning 2.0.0",
+        "url": "https://semver.org/"
+      }
+    ]
+  },
+  "semantic-versioning-major-minor-patch": {
+    "description": "SemVer encodes compatibility in MAJOR.MINOR.PATCH: patch bumps fix bugs without API changes, minor bumps add backwards-compatible features or deprecations, and major bumps introduce breaking prop, token, or DOM changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Semantic Versioning 2.0.0",
+        "url": "https://semver.org/"
+      }
+    ]
+  },
+  "automated-changelogs-with-changesets": {
+    "description": "Generating CHANGELOG.md files automatically from PR changeset summaries links every fix, new prop, and breaking change to its originating commit and author without manual release-note assembly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Changesets — GitHub",
+        "url": "https://github.com/changesets/changesets"
+      }
+    ]
+  },
+  "github-releases-npm-tagging": {
+    "description": "Publishing GitHub Releases alongside npm dist-tags (latest, next, canary, beta) lets early adopters test major releases safely while production apps stay pinned to stable latest builds.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Monorepo Architecture with pnpm, Turborepo & Changesets",
+        "url": "https://yasinates.com/monorepo-architecture-with-pnpm-workspace-turborepo-changesets-g0j"
+      }
+    ]
+  },
+  "deprecations-codemods": {
+    "description": "Minimizes upgrade friction when retiring old props or components by combining phased deprecation windows, clear warnings, automated AST rewrites, and concise migration guides.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "jscodeshift — GitHub",
+        "url": "https://github.com/meta/jscodeshift"
+      }
+    ]
+  },
+  "component-deprecation-strategy-soft-vs-hard-deprecation": {
+    "description": "Soft deprecation marks a component or prop with @deprecated JSDoc tags, docs banners, and lint rules across at least one minor release while keeping it functional; hard deprecation removes the API in the next scheduled major release.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Semantic Versioning 2.0.0",
+        "url": "https://semver.org/"
+      }
+    ]
+  },
+  "runtime-console-deprecation-warnings": {
+    "description": "Emitting deduplicated console.warn messages in development builds (stripped in production via NODE_ENV checks) alerts engineers immediately when a deprecated prop or variant is rendered, pointing directly to the replacement API.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Semantic Versioning 2.0.0",
+        "url": "https://semver.org/"
+      }
+    ]
+  },
+  "automated-codemods-with-jscodeshift-ast-grep": {
+    "description": "AST-based codemods written with jscodeshift or ast-grep automatically rename props, update imports, and rewrite JSX across hundreds of product files in seconds—dramatically raising major-version adoption.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "jscodeshift — GitHub",
+        "url": "https://github.com/meta/jscodeshift"
+      },
+      {
+        "kind": "article",
+        "title": "ast-grep vs Semgrep: Which to Use — Since.dev",
+        "url": "https://since.dev/guides/astgrep-vs-semgrep"
+      }
+    ]
+  },
+  "migration-guides-step-by-step-upgrades": {
+    "description": "Every major release should ship a focused migration guide listing breaking changes with before/after code diffs, codemod commands, and visual regression notes so teams can budget and verify upgrades predictably.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Semantic Versioning 2.0.0",
+        "url": "https://semver.org/"
+      }
+    ]
+  },
+  "visual-regression-testing": {
+    "description": "Captures pixel-level screenshots of every component state in CI and flags unintended CSS, typography, spacing, or theme regressions before code merges.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Visual Testing for Storybook — Chromatic",
+        "url": "https://www.chromatic.com/storybook"
+      }
+    ]
+  },
+  "visual-diffs": {
+    "description": "Compares cloud-hosted and self-hosted visual diff tools—Chromatic, Percy/Applitools, and Playwright screenshots—across browsers and viewports.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Visual Comparisons — Playwright",
+        "url": "https://playwright.dev/docs/test-snapshots"
+      }
+    ]
+  },
+  "chromatic-for-storybook-git-integrated": {
+    "description": "Chromatic builds your Storybook on every pull request, captures deterministic cloud snapshots across Chrome, Firefox, Safari, and Edge, and blocks merges until a designer or engineer explicitly approves visual diffs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Visual Testing for Storybook — Chromatic",
+        "url": "https://www.chromatic.com/storybook"
+      }
+    ]
+  },
+  "percy-applitools": {
+    "description": "Percy captures DOM snapshots and renders them across cloud browsers, while Applitools adds AI layout-region comparison to ignore minor anti-aliasing or dynamic text shifts—useful for teams testing full application flows alongside Storybook.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Visual Testing for Storybook — Chromatic",
+        "url": "https://www.chromatic.com/storybook"
+      }
+    ]
+  },
+  "playwright-screenshot-visual-comparisons": {
+    "description": "Playwright's expect(page).toHaveScreenshot() compares live browser renders against committed baseline PNGs using pixelmatch, offering a free, self-hosted alternative when run inside a consistent Linux Docker image in CI.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Visual Comparisons — Playwright",
+        "url": "https://playwright.dev/docs/test-snapshots"
+      },
+      {
+        "kind": "docs",
+        "title": "Visual Snapshots — Ladle",
+        "url": "https://ladle.dev/docs/visual-snapshots/"
+      }
+    ]
+  },
+  "cross-browser-cross-device-snapshot-testing": {
+    "description": "Running snapshots across Chromium, WebKit (Safari), and Gecko (Firefox) catches subtle font-rendering, flexbox, backdrop-filter, and scrollbar differences that single-browser local testing misses.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Visual Comparisons — Playwright",
+        "url": "https://playwright.dev/docs/test-snapshots"
+      }
+    ]
+  },
+  "visual-quality-gates": {
+    "description": "Configures diff sensitivity, multi-theme and responsive coverage, and human review rules so visual tests catch real bugs without drowning teams in flaky false positives.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Visual Comparisons — Playwright",
+        "url": "https://playwright.dev/docs/test-snapshots"
+      }
+    ]
+  },
+  "thresholds-pixel-anti-aliasing-handling": {
+    "description": "Font smoothing and subpixel anti-aliasing vary across operating systems, so pin CI snapshots to one container OS, disable CSS animations during capture, and tune pixelmatch threshold and maxDiffPixels carefully to avoid masking real 1px border regressions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Visual Comparisons — Playwright",
+        "url": "https://playwright.dev/docs/test-snapshots"
+      }
+    ]
+  },
+  "dark-mode-hover-state-snapshots": {
+    "description": "Using Storybook Modes or Playwright pseudo-state forcing captures light, dark, high-contrast, hover, focus-visible, and disabled states automatically—preventing regressions in dark-theme contrast or focus rings.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Visual Testing for Storybook — Chromatic",
+        "url": "https://www.chromatic.com/storybook"
+      }
+    ]
+  },
+  "responsive-breakpoint-snapshots": {
+    "description": "Snapshotting layout-sensitive components (navbars, tables, modals, grids) across mobile, tablet, and desktop viewport widths catches wrapping bugs, overflowing buttons, and broken drawer transitions early.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Visual Testing for Storybook — Chromatic",
+        "url": "https://www.chromatic.com/storybook"
+      }
+    ]
+  },
+  "pr-approval-gatekeeping": {
+    "description": "Requiring visual-diff status checks to pass as GitHub branch-protection rules ensures intentional UI changes receive explicit designer sign-off while unintended cascade regressions are blocked before reaching main.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Running Variations of Jobs in a Workflow — GitHub Docs",
+        "url": "https://docs.github.com/actions/writing-workflows/choosing-what-your-workflow-does/running-variations-of-jobs-in-a-workflow"
+      }
+    ]
+  },
+  "component-unit-integration-testing": {
+    "description": "Verifies component behavior, keyboard interactions, ARIA state transitions, form validation, and controlled/uncontrolled contracts through fast automated tests.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Getting Started — Vitest",
+        "url": "https://vitest.dev/guide/"
+      }
+    ]
+  },
+  "component-testing": {
+    "description": "Covers the test runners and interaction libraries—Vitest/Jest, Testing Library user-event, and browser component testing—used to verify UI logic realistically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Getting Started — Vitest",
+        "url": "https://vitest.dev/guide/"
+      }
+    ]
+  },
+  "vitest-jest-test-runners": {
+    "description": "Vitest offers Jest-compatible assertions with native ESM, TypeScript, and Vite config reuse plus Browser Mode, making unit and component test suites significantly faster than legacy Babel/Jest setups.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Getting Started — Vitest",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Vitest",
+        "url": "https://vitest.dev/"
+      }
+    ]
+  },
+  "react-testing-library-user-event": {
+    "description": "React Testing Library queries elements by accessible roles and labels (getByRole, getByLabelText) rather than internal class names, while user-event dispatches full browser pointer, focus, and keyboard sequences instead of synthetic single events.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction — Testing Library user-event",
+        "url": "https://testing-library.com/docs/user-event/intro/"
+      }
+    ]
+  },
+  "playwright-cypress-component-testing": {
+    "description": "Mounting isolated components in real Chromium, Firefox, and WebKit via Playwright Component Testing or Vitest Browser Mode validates real CSS layout, focus visibility, IntersectionObserver, and scroll locking that JSDOM cannot simulate.",
+    "resources": [
+      {
+        "title": "Playwright Component Testing",
+        "url": "https://playwright.dev/docs/test-components",
+        "kind": "official"
+      }
+    ]
+  },
+  "keyboard-event-simulation-tests": {
+    "description": "Using userEvent.tab(), userEvent.keyboard('{ArrowDown}{Enter}{Escape}') asserts roving tabindex, focus trapping, typeahead search, and Escape dismissal—catching keyboard regressions that mouse-only tests overlook.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction — Testing Library user-event",
+        "url": "https://testing-library.com/docs/user-event/intro/"
+      }
+    ]
+  },
+  "test-scenarios": {
+    "description": "Defines the highest-value assertions for design-system primitives: ARIA state transitions, form submission/validation, dual state-control modes, and sensible coverage targets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction — Testing Library user-event",
+        "url": "https://testing-library.com/docs/user-event/intro/"
+      }
+    ]
+  },
+  "testing-aria-state-changes": {
+    "description": "Assert that user interactions update DOM accessibility attributes—such as aria-expanded toggling on accordions, aria-selected moving across tabs, and aria-invalid plus aria-describedby appearing on invalid fields.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction — Testing Library user-event",
+        "url": "https://testing-library.com/docs/user-event/intro/"
+      }
+    ]
+  },
+  "form-validation-submission-testing": {
+    "description": "Test native HTML form submission (FormData serialization, Enter-to-submit, reset behavior) alongside client-side error display and focus-on-first-error handling so custom controls integrate seamlessly with React Hook Form and native forms.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introduction — Testing Library user-event",
+        "url": "https://testing-library.com/docs/user-event/intro/"
+      }
+    ]
+  },
+  "testing-controlled-vs-uncontrolled-props": {
+    "description": "Write paired test cases verifying that a component manages its own state with defaultValue/defaultOpen and also reflects external prop updates cleanly without firing duplicate onChange callbacks when controlled.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest",
+        "url": "https://vitest.dev/"
+      }
+    ]
+  },
+  "coverage-thresholds-for-ui-libraries": {
+    "description": "Enforce branch and statement coverage thresholds (commonly 80–90%) on core logic, keyboard handlers, and state machines while avoiding brittle snapshot tests that inflate coverage without verifying real user behavior.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Getting Started — Vitest",
+        "url": "https://vitest.dev/guide/"
+      }
+    ]
+  },
+  "accessibility-automated-audits": {
+    "description": "Combines zero-false-positive automated axe-core scans in unit tests and Storybook with structured manual screen-reader, keyboard-only, and severity triage practices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Axe-core Open Source Accessibility Engine — Deque",
+        "url": "https://www.deque.com/axe/axe-core/"
+      }
+    ]
+  },
+  "automated-a11y-audits": {
+    "description": "Integrates axe-core into test runners and component workbenches to catch missing labels, invalid ARIA attributes, and color-contrast violations automatically on every commit.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Axe-core Open Source Accessibility Engine — Deque",
+        "url": "https://www.deque.com/axe/axe-core/"
+      }
+    ]
+  },
+  "axe-core-test-suite-integration": {
+    "description": "Deque's open-source axe-core engine audits rendered DOM trees against WCAG 2.1/2.2 AA rules with a strict zero-false-positive philosophy—catching roughly 35–50% of accessibility defects automatically when wired into CI.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Axe-core Open Source Accessibility Engine — Deque",
+        "url": "https://www.deque.com/axe/axe-core/"
+      }
+    ]
+  },
+  "jest-axe-vitest-axe-automated-matchers": {
+    "description": "Matchers like expect(await axe(container)).toHaveNoViolations() run axe-core directly inside Vitest or Jest tests across every component variant (default, error, disabled, open modal) to fail PRs immediately on ARIA or label regressions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Axe-core Open Source Accessibility Engine — Deque",
+        "url": "https://www.deque.com/axe/axe-core/"
+      }
+    ]
+  },
+  "storybook-a11y-addon-axe-powered": {
+    "description": "@storybook/addon-a11y runs axe-core live in the Storybook panel as you interact with controls and themes, highlighting violating DOM nodes visually and integrating with the test runner for automated CI gating.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Accessibility Addon — Storybook",
+        "url": "https://storybook.js.org/addons/@storybook/addon-a11y"
+      }
+    ]
+  },
+  "manual-triage-practices": {
+    "description": "Covers the essential human audits that automated scanners cannot perform—screen-reader flow, keyboard-only navigation, and prioritizing fixes by user impact.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Axe Accessibility Testing Tools — Deque",
+        "url": "https://www.deque.com/axe/"
+      }
+    ]
+  },
+  "manual-screen-reader-audits-jaws-nvda-voiceover": {
+    "description": "Automated tools cannot judge whether alt text is meaningful, whether focus lands logically after closing a drawer, or whether announcements sound verbose—making regular manual passes with VoiceOver, NVDA, and JAWS mandatory before component graduation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Axe Accessibility Testing Tools — Deque",
+        "url": "https://www.deque.com/axe/"
+      }
+    ]
+  },
+  "keyboard-only-user-testing-sessions": {
+    "description": "Unplug the mouse and complete core flows using only Tab, Shift+Tab, Enter, Space, Escape, and Arrow keys to verify visible focus indicators, logical reading order, and zero keyboard traps.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "tabindex HTML Global Attribute — MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex"
+      }
+    ]
+  },
+  "accessibility-issue-severity-triage": {
+    "description": "Categorize findings by user impact—Blocker (prevents completing a task, e.g., modal focus trap failure), Critical (missing form label or 2:1 contrast), Moderate, and Minor—so system teams prioritize high-impact fixes on every release.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Axe Accessibility Testing Tools — Deque",
+        "url": "https://www.deque.com/axe/"
+      }
+    ]
+  },
+  "ci-cd-pipeline-delivery": {
+    "description": "Automates every quality check and release step—matrix testing, token builds, docs previews, bundle-size guards, Changesets publishing, and npm provenance attestations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Running Variations of Jobs in a Workflow — GitHub Docs",
+        "url": "https://docs.github.com/actions/writing-workflows/choosing-what-your-workflow-does/running-variations-of-jobs-in-a-workflow"
+      }
+    ]
+  },
+  "continuous-integration": {
+    "description": "Runs fast, parallel PR checks—typechecking, unit/a11y tests, token builds, preview Storybook deployments, and bundle budgets—on every commit.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Running Variations of Jobs in a Workflow — GitHub Docs",
+        "url": "https://docs.github.com/actions/writing-workflows/choosing-what-your-workflow-does/running-variations-of-jobs-in-a-workflow"
+      }
+    ]
+  },
+  "github-actions-workflow-matrix": {
+    "description": "Using strategy.matrix in GitHub Actions tests your design system across multiple Node.js versions, React peer-dependency versions, and browsers in parallel while caching pnpm stores and Turborepo outputs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Running Variations of Jobs in a Workflow — GitHub Docs",
+        "url": "https://docs.github.com/actions/writing-workflows/choosing-what-your-workflow-does/running-variations-of-jobs-in-a-workflow"
+      }
+    ]
+  },
+  "automated-token-build-on-commit": {
+    "description": "Triggering Style Dictionary builds in CI whenever token JSON changes ensures generated CSS variables, TypeScript types, and mobile token artifacts stay synchronized and fail the build if an alias reference breaks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Design Tokens Community Group — Style Dictionary",
+        "url": "https://styledictionary.com/info/dtcg/"
+      }
+    ]
+  },
+  "storybook-build-cloud-deployment-vercel-cloudflare": {
+    "description": "Building static Storybook bundles on every pull request and posting preview URLs (via Vercel, Netlify, Cloudflare Pages, or Chromatic) lets designers and PMs inspect live interactive components without checking out branches locally.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Test Runner — Storybook Docs",
+        "url": "https://storybook.js.org/docs/9/writing-tests/integrations/test-runner"
+      }
+    ]
+  },
+  "bundlephobia-size-limit-pr-bot": {
+    "description": "Running size-limit as a GitHub Action comments exact minified and brotli size deltas on every pull request, preventing accidental imports of heavy date, icon, or utility libraries from bloating consumer apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Size Limit — GitHub",
+        "url": "https://github.com/ai/size-limit"
+      }
+    ]
+  },
+  "continuous-delivery-metrics": {
+    "description": "Automates secure npm publishing with provenance attestations and tracks package adoption, version drift, and build health across consuming repositories.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Generating Provenance Statements — npm Docs",
+        "url": "https://docs.npmjs.com/generating-provenance-statements/"
+      }
+    ]
+  },
+  "automated-npm-publishing-via-changesets": {
+    "description": "The official Changesets GitHub Action maintains an always-up-to-date Version Packages PR as features land on main; merging that PR automatically bumps versions, updates changelogs, tags releases, and publishes changed packages to npm.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Changesets — GitHub",
+        "url": "https://github.com/changesets/changesets"
+      },
+      {
+        "kind": "article",
+        "title": "Monorepo Architecture with pnpm, Turborepo & Changesets",
+        "url": "https://yasinates.com/monorepo-architecture-with-pnpm-workspace-turborepo-changesets-g0j"
+      }
+    ]
+  },
+  "provenance-2fa-npm-publishing-security": {
+    "description": "Publishing from GitHub Actions with npm publish --provenance (or npm Trusted Publishing via OIDC) signs packages with Sigstore and logs build provenance publicly, eliminating long-lived npm tokens while enforcing 2FA on maintainer accounts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Generating Provenance Statements — npm Docs",
+        "url": "https://docs.npmjs.com/generating-provenance-statements/"
+      }
+    ]
+  },
+  "brand-identity-voice": {
+    "description": "Brand identity and voice align visual language, copy tone, and interaction style across every product surface. Defining explicit voice traits and tone shifts helps teams write consistent labels, empty states, and error messages that reinforce trust.",
+    "resources": [
+      {
+        "title": "Atlassian Design System: Voice and Tone",
+        "url": "https://atlassian.design/foundations/content/voice-tone",
+        "kind": "docs"
+      }
+    ]
+  },
+  "html-semantics": {
+    "description": "Semantic HTML uses native elements like button, nav, main, and header to convey document structure and interactive roles to browsers and assistive technologies. Starting every component with the right native element gives keyboard behavior and screen-reader announcements without extra ARIA.",
+    "resources": [
+      {
+        "title": "MDN Glossary: Semantics",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Semantics",
+        "kind": "docs"
+      }
+    ]
+  },
+  "split-buttons-dropdown-triggers": {
+    "description": "Split buttons pair a primary action trigger with an adjacent menu trigger for secondary options, keeping high-frequency actions one click away while hiding related variants. Implementing them accessibly requires distinct focus stops, clear labels, and proper aria-expanded state management.",
+    "resources": [
+      {
+        "title": "WAI-ARIA APG: Menu Button Pattern",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/",
+        "kind": "official"
+      }
+    ]
+  },
+  "toast-notifications-snackbars": {
+    "description": "Toast notifications and snackbars deliver brief, non-blocking feedback about background operations at the edge of the viewport. Designers balance auto-dismiss timers against accessibility needs so screen-reader users and keyboard operators can read messages or trigger undo actions.",
+    "resources": [
+      {
+        "title": "Material Design 3: Snackbar Overview",
+        "url": "https://m3.material.io/components/snackbar/overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "navbar-app-shell-headers": {
+    "description": "App shell headers and navigation bars anchor top-level wayfinding, page titles, search controls, and primary account actions across views. Designing responsive header slots and scroll behavior keeps navigation predictable from mobile viewports to wide desktop layouts.",
+    "resources": [
+      {
+        "title": "Material Design 3: Top App Bar Overview",
+        "url": "https://m3.material.io/components/app-bars/overview",
+        "kind": "docs"
+      }
+    ]
+  },
+  "arrow-key-navigation-for-tabs-home-end-left-right": {
+    "description": "Accessible tablists use roving tabindex so the Tab key enters the active tab while Left, Right, Home, and End keys move focus across tabs. Choosing between automatic and manual panel activation prevents jarring layout shifts when tab panels fetch data or hold heavy content.",
+    "resources": [
+      {
+        "title": "WAI-ARIA APG: Tabs Pattern",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+        "kind": "official"
+      }
+    ]
+  },
+  "tailwind-merge-clsx-utilities": {
+    "description": "Combining clsx for conditional class assembly with tailwind-merge prevents conflicting Tailwind utility classes from colliding when consumers override component styles. Wrapping both helpers into a single cn utility gives design-system primitives predictable styling overrides.",
+    "resources": [
+      {
+        "title": "tailwind-merge on GitHub",
+        "url": "https://github.com/dcastil/tailwind-merge",
+        "kind": "docs"
+      }
+    ]
+  },
+  "lighthouse-ci-audits": {
+    "description": "Lighthouse CI runs automated performance, accessibility, and best-practices audits against every pull request in your component documentation or example apps. Enforcing score budgets catches bundle bloat, missing labels, and layout regressions before a design-system release ships.",
+    "resources": [
+      {
+        "title": "Lighthouse CI on GitHub",
+        "url": "https://github.com/googlechrome/lighthouse-ci",
+        "kind": "official"
+      }
+    ]
+  },
+  "color-contrast-automated-regression-tests": {
+    "description": "Automated contrast checks validate foreground and background token pairs against WCAG AA and AAA luminance ratios whenever palette values change. Running these checks in CI prevents subtle theme tweaks or dark-mode adjustments from breaking text legibility.",
+    "resources": [
+      {
+        "title": "WCAG 2.2: Understanding Contrast (Minimum)",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "kind": "official"
+      }
+    ]
+  },
+  "telemetry-for-component-adoption-tracking": {
+    "description": "Static code scanners parse consumer repositories to count design-system imports, prop usage, and legacy component instances across an organization. Collecting this telemetry reveals which primitives are widely adopted and where teams still rely on custom one-off overrides.",
+    "resources": [
+      {
+        "title": "react-scanner on GitHub",
+        "url": "https://github.com/moroshko/react-scanner",
+        "kind": "docs"
+      }
+    ]
+  },
+  "design-system-adoption-dashboards": {
+    "description": "Adoption dashboards aggregate component scan metrics over time so platform teams can track migration progress, deprecated prop removal, and coverage by product area. Sharing concrete adoption trends helps justify roadmap investments and prioritize high-impact deprecations.",
+    "resources": [
+      {
+        "title": "react-scanner on GitHub",
+        "url": "https://github.com/moroshko/react-scanner",
+        "kind": "docs"
+      }
+    ]
+  }
+}

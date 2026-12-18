@@ -1,0 +1,811 @@
+{
+  "roadmapId": "skill-swift",
+  "roadmapTitle": "Swift & Swift UI",
+  "nodes": [
+    {
+      "id": "variables-constants-types",
+      "title": "Variables, Constants & Types",
+      "section": "Swift Fundamentals"
+    },
+    {
+      "id": "variables-declaration",
+      "title": "Variables & Declaration",
+      "section": "Variables, Constants & Types"
+    },
+    {
+      "id": "let-immutable-constants",
+      "title": "let (Immutable Constants)",
+      "section": "Variables, Constants & Types"
+    },
+    {
+      "id": "var-mutable-variables",
+      "title": "var (Mutable Variables)",
+      "section": "Variables, Constants & Types"
+    },
+    {
+      "id": "type-inference-type-annotation",
+      "title": "Type Inference & Type Annotation",
+      "section": "Variables, Constants & Types"
+    },
+    {
+      "id": "primitive-types-int-double-float-bool-string",
+      "title": "Primitive Types (Int, Double, Float, Bool, String)",
+      "section": "Variables, Constants & Types"
+    },
+    {
+      "id": "string-interpolation-multiline-strings",
+      "title": "String Interpolation & Multiline Strings",
+      "section": "Variables, Constants & Types"
+    },
+    {
+      "id": "control-flow-conditionals",
+      "title": "Control Flow & Conditionals",
+      "section": "Variables, Constants & Types"
+    },
+    {
+      "id": "if-else-if-else",
+      "title": "if / else if / else",
+      "section": "Variables, Constants & Types"
+    },
+    {
+      "id": "switch-advanced-pattern-matching",
+      "title": "switch & Advanced Pattern Matching",
+      "section": "Variables, Constants & Types"
+    },
+    {
+      "id": "guard-statements-early-return",
+      "title": "guard Statements (Early Return)",
+      "section": "Variables, Constants & Types"
+    },
+    {
+      "id": "loops-for-in-while-repeat-while",
+      "title": "Loops: for-in, while, repeat-while",
+      "section": "Variables, Constants & Types"
+    },
+    {
+      "id": "range-operators-1-5-0-count",
+      "title": "Range Operators (1...5, 0..<count)",
+      "section": "Variables, Constants & Types"
+    },
+    {
+      "id": "optionals-safety",
+      "title": "Optionals & Safety",
+      "section": "Swift Fundamentals"
+    },
+    {
+      "id": "handling-optionals",
+      "title": "Handling Optionals",
+      "section": "Optionals & Safety"
+    },
+    {
+      "id": "optional-types-type",
+      "title": "Optional Types (Type?)",
+      "section": "Optionals & Safety"
+    },
+    {
+      "id": "optional-binding-if-let-guard-let",
+      "title": "Optional Binding (if let, guard let)",
+      "section": "Optionals & Safety"
+    },
+    {
+      "id": "nil-coalescing-operator",
+      "title": "Nil-Coalescing Operator (??)",
+      "section": "Optionals & Safety"
+    },
+    {
+      "id": "forced-unwrapping-safety-hazards",
+      "title": "Forced Unwrapping (!) & Safety Hazards",
+      "section": "Optionals & Safety"
+    },
+    {
+      "id": "implicitly-unwrapped-optionals",
+      "title": "Implicitly Unwrapped Optionals",
+      "section": "Optionals & Safety"
+    },
+    {
+      "id": "optional-chaining-errors",
+      "title": "Optional Chaining & Errors",
+      "section": "Optionals & Safety"
+    },
+    {
+      "id": "optional-chaining",
+      "title": "Optional Chaining (?.)",
+      "section": "Optionals & Safety"
+    },
+    {
+      "id": "error-handling-do-catch-blocks",
+      "title": "Error Handling: do-catch Blocks",
+      "section": "Optionals & Safety"
+    },
+    {
+      "id": "throwing-functions-throws-async-throws",
+      "title": "throwing functions (throws / async throws)",
+      "section": "Optionals & Safety"
+    },
+    {
+      "id": "try-try-and-try",
+      "title": "try, try?, and try!",
+      "section": "Optionals & Safety"
+    },
+    {
+      "id": "custom-error-enums",
+      "title": "Custom Error Enums",
+      "section": "Optionals & Safety"
+    },
+    {
+      "id": "collections-tuples",
+      "title": "Collections & Tuples",
+      "section": "Swift Data Structures & Collections"
+    },
+    {
+      "id": "standard-collections",
+      "title": "Standard Collections",
+      "section": "Collections & Tuples"
+    },
+    {
+      "id": "arrays-element",
+      "title": "Arrays ([Element])",
+      "section": "Collections & Tuples"
+    },
+    {
+      "id": "dictionaries-key-value",
+      "title": "Dictionaries ([Key: Value])",
+      "section": "Collections & Tuples"
+    },
+    {
+      "id": "sets-set-element",
+      "title": "Sets (Set<Element>)",
+      "section": "Collections & Tuples"
+    },
+    {
+      "id": "higher-order-functions-map-filter-reduce-compactmap-flatmap",
+      "title": "Higher-Order Functions (map, filter, reduce, compactMap, flatMap)",
+      "section": "Collections & Tuples"
+    },
+    {
+      "id": "tuples-enums",
+      "title": "Tuples & Enums",
+      "section": "Collections & Tuples"
+    },
+    {
+      "id": "tuples-named-unnamed",
+      "title": "Tuples (Named & Unnamed)",
+      "section": "Collections & Tuples"
+    },
+    {
+      "id": "swift-enums-with-associated-values",
+      "title": "Swift Enums with Associated Values",
+      "section": "Collections & Tuples"
+    },
+    {
+      "id": "raw-representable-enums-int-string",
+      "title": "Raw Representable Enums (Int, String)",
+      "section": "Collections & Tuples"
+    },
+    {
+      "id": "caseiterable-comparable-enums",
+      "title": "CaseIterable & Comparable Enums",
+      "section": "Collections & Tuples"
+    },
+    {
+      "id": "structs-vs-classes",
+      "title": "Structs vs Classes",
+      "section": "Swift Data Structures & Collections"
+    },
+    {
+      "id": "structs-value-types",
+      "title": "Structs (Value Types)",
+      "section": "Structs vs Classes"
+    },
+    {
+      "id": "value-semantics-copy-on-write",
+      "title": "Value Semantics & Copy-on-Write",
+      "section": "Structs vs Classes"
+    },
+    {
+      "id": "memberwise-initializers",
+      "title": "Memberwise Initializers",
+      "section": "Structs vs Classes"
+    },
+    {
+      "id": "mutating-methods-in-structs",
+      "title": "mutating methods in Structs",
+      "section": "Structs vs Classes"
+    },
+    {
+      "id": "structs-as-first-class-citizens-in-swift",
+      "title": "Structs as First-Class Citizens in Swift",
+      "section": "Structs vs Classes"
+    },
+    {
+      "id": "classes-reference-types",
+      "title": "Classes (Reference Types)",
+      "section": "Structs vs Classes"
+    },
+    {
+      "id": "reference-semantics-identity",
+      "title": "Reference Semantics & Identity (===)",
+      "section": "Structs vs Classes"
+    },
+    {
+      "id": "inheritance-subclassing",
+      "title": "Inheritance & Subclassing",
+      "section": "Structs vs Classes"
+    },
+    {
+      "id": "designated-vs-convenience-initializers",
+      "title": "Designated vs Convenience Initializers",
+      "section": "Structs vs Classes"
+    },
+    {
+      "id": "deinit-arc-automatic-reference-counting",
+      "title": "deinit & ARC (Automatic Reference Counting)",
+      "section": "Structs vs Classes"
+    },
+    {
+      "id": "weak-and-unowned-references-retain-cycle-prevention",
+      "title": "weak and unowned References (Retain Cycle Prevention)",
+      "section": "Structs vs Classes"
+    },
+    {
+      "id": "protocol-oriented-programming",
+      "title": "Protocol-Oriented Programming",
+      "section": "Protocols & Generics"
+    },
+    {
+      "id": "protocol-fundamentals",
+      "title": "Protocol Fundamentals",
+      "section": "Protocol-Oriented Programming"
+    },
+    {
+      "id": "defining-protocols-contract-requirements",
+      "title": "Defining Protocols & Contract Requirements",
+      "section": "Protocol-Oriented Programming"
+    },
+    {
+      "id": "property-method-requirements",
+      "title": "Property & Method Requirements",
+      "section": "Protocol-Oriented Programming"
+    },
+    {
+      "id": "protocol-inheritance-conformance",
+      "title": "Protocol Inheritance & Conformance",
+      "section": "Protocol-Oriented Programming"
+    },
+    {
+      "id": "protocol-composition-syntax",
+      "title": "Protocol Composition (& syntax)",
+      "section": "Protocol-Oriented Programming"
+    },
+    {
+      "id": "extensions-opaque-types",
+      "title": "Extensions & Opaque Types",
+      "section": "Protocol-Oriented Programming"
+    },
+    {
+      "id": "protocol-extensions-default-implementations",
+      "title": "Protocol Extensions & Default Implementations",
+      "section": "Protocol-Oriented Programming"
+    },
+    {
+      "id": "conditional-conformance-extension-array-where-element-equatable",
+      "title": "Conditional Conformance (extension Array where Element: Equatable)",
+      "section": "Protocol-Oriented Programming"
+    },
+    {
+      "id": "some-opaque-return-types",
+      "title": "some (Opaque Return Types)",
+      "section": "Protocol-Oriented Programming"
+    },
+    {
+      "id": "any-existential-types-performance-cost",
+      "title": "any (Existential Types & Performance cost)",
+      "section": "Protocol-Oriented Programming"
+    },
+    {
+      "id": "generics-associated-types",
+      "title": "Generics & Associated Types",
+      "section": "Protocols & Generics"
+    },
+    {
+      "id": "generic-programming",
+      "title": "Generic Programming",
+      "section": "Generics & Associated Types"
+    },
+    {
+      "id": "generic-functions-generic-types-t",
+      "title": "Generic Functions & Generic Types (<T>)",
+      "section": "Generics & Associated Types"
+    },
+    {
+      "id": "type-constraints-t-numeric",
+      "title": "Type Constraints (<T: Numeric>)",
+      "section": "Generics & Associated Types"
+    },
+    {
+      "id": "generic-where-clauses",
+      "title": "Generic where Clauses",
+      "section": "Generics & Associated Types"
+    },
+    {
+      "id": "standard-generic-collections",
+      "title": "Standard Generic Collections",
+      "section": "Generics & Associated Types"
+    },
+    {
+      "id": "associated-types-erasure",
+      "title": "Associated Types & Erasure",
+      "section": "Generics & Associated Types"
+    },
+    {
+      "id": "associatedtype-in-protocols",
+      "title": "associatedtype in Protocols",
+      "section": "Generics & Associated Types"
+    },
+    {
+      "id": "primary-associated-types-protocol-element",
+      "title": "Primary Associated Types (Protocol<Element>)",
+      "section": "Generics & Associated Types"
+    },
+    {
+      "id": "type-erasure-anyview-anycancellable",
+      "title": "Type Erasure (AnyView, AnyCancellable)",
+      "section": "Generics & Associated Types"
+    },
+    {
+      "id": "async-await-structured-concurrency",
+      "title": "Async/Await & Structured Concurrency",
+      "section": "Modern Swift Concurrency"
+    },
+    {
+      "id": "async-primitives",
+      "title": "Async Primitives",
+      "section": "Async/Await & Structured Concurrency"
+    },
+    {
+      "id": "async-await-syntax",
+      "title": "async / await Syntax",
+      "section": "Async/Await & Structured Concurrency"
+    },
+    {
+      "id": "async-properties-async-sequences",
+      "title": "Async Properties & Async Sequences",
+      "section": "Async/Await & Structured Concurrency"
+    },
+    {
+      "id": "async-let-bindings-async-let-x",
+      "title": "Async Let Bindings (async let x = ...)",
+      "section": "Async/Await & Structured Concurrency"
+    },
+    {
+      "id": "bridging-callback-apis-with-withcheckedcontinuation",
+      "title": "Bridging Callback APIs with withCheckedContinuation",
+      "section": "Async/Await & Structured Concurrency"
+    },
+    {
+      "id": "tasks-task-groups",
+      "title": "Tasks & Task Groups",
+      "section": "Async/Await & Structured Concurrency"
+    },
+    {
+      "id": "task-and-task-detached",
+      "title": "Task { } and Task.detached",
+      "section": "Async/Await & Structured Concurrency"
+    },
+    {
+      "id": "task-priority-sleep-task-sleep",
+      "title": "Task Priority & Sleep (Task.sleep)",
+      "section": "Async/Await & Structured Concurrency"
+    },
+    {
+      "id": "cooperative-cancellation-task-iscancelled",
+      "title": "Cooperative Cancellation (Task.isCancelled)",
+      "section": "Async/Await & Structured Concurrency"
+    },
+    {
+      "id": "withtaskgroup-withthrowingtaskgroup-concurrent-fan-out",
+      "title": "withTaskGroup & withThrowingTaskGroup (Concurrent Fan-out)",
+      "section": "Async/Await & Structured Concurrency"
+    },
+    {
+      "id": "actors-thread-safety",
+      "title": "Actors & Thread Safety",
+      "section": "Modern Swift Concurrency"
+    },
+    {
+      "id": "actor-model",
+      "title": "Actor Model",
+      "section": "Actors & Thread Safety"
+    },
+    {
+      "id": "actor-keyword-isolation",
+      "title": "actor Keyword & Isolation",
+      "section": "Actors & Thread Safety"
+    },
+    {
+      "id": "actor-reentrancy-suspension-points",
+      "title": "Actor Reentrancy & Suspension Points",
+      "section": "Actors & Thread Safety"
+    },
+    {
+      "id": "mainactor-ui-thread-safety-annotation",
+      "title": "@MainActor (UI Thread Safety Annotation)",
+      "section": "Actors & Thread Safety"
+    },
+    {
+      "id": "global-actors",
+      "title": "Global Actors",
+      "section": "Actors & Thread Safety"
+    },
+    {
+      "id": "data-race-safety-sendable",
+      "title": "Data-Race Safety & Sendable",
+      "section": "Actors & Thread Safety"
+    },
+    {
+      "id": "sendable-protocol-conformance",
+      "title": "Sendable Protocol & Conformance",
+      "section": "Actors & Thread Safety"
+    },
+    {
+      "id": "sendable-closures",
+      "title": "@Sendable Closures",
+      "section": "Actors & Thread Safety"
+    },
+    {
+      "id": "swift-6-strict-concurrency-checking",
+      "title": "Swift 6 Strict Concurrency Checking",
+      "section": "Actors & Thread Safety"
+    },
+    {
+      "id": "data-race-safety-by-compiler-guarantee",
+      "title": "Data Race Safety by Compiler Guarantee",
+      "section": "Actors & Thread Safety"
+    },
+    {
+      "id": "view-protocol-primitives",
+      "title": "View Protocol & Primitives",
+      "section": "SwiftUI Core Declarative UI"
+    },
+    {
+      "id": "declarative-view-hierarchy",
+      "title": "Declarative View Hierarchy",
+      "section": "View Protocol & Primitives"
+    },
+    {
+      "id": "view-protocol-body-property",
+      "title": "View Protocol & body property",
+      "section": "View Protocol & Primitives"
+    },
+    {
+      "id": "some-view-opaque-return-type",
+      "title": "some View Opaque Return Type",
+      "section": "View Protocol & Primitives"
+    },
+    {
+      "id": "view-modifiers-order-of-execution",
+      "title": "View Modifiers & Order of Execution",
+      "section": "View Protocol & Primitives"
+    },
+    {
+      "id": "custom-reusable-view-modifiers-modifier",
+      "title": "Custom Reusable View Modifiers (.modifier)",
+      "section": "View Protocol & Primitives"
+    },
+    {
+      "id": "core-controls-previews",
+      "title": "Core Controls & Previews",
+      "section": "View Protocol & Primitives"
+    },
+    {
+      "id": "text-image-sf-symbols",
+      "title": "Text, Image & SF Symbols",
+      "section": "View Protocol & Primitives"
+    },
+    {
+      "id": "button-textfield-securefield",
+      "title": "Button, TextField & SecureField",
+      "section": "View Protocol & Primitives"
+    },
+    {
+      "id": "toggle-slider-picker",
+      "title": "Toggle, Slider & Picker",
+      "section": "View Protocol & Primitives"
+    },
+    {
+      "id": "preview-macro-xcode-previews",
+      "title": "#Preview Macro (Xcode Previews)",
+      "section": "View Protocol & Primitives"
+    },
+    {
+      "id": "state-management-data-flow",
+      "title": "State Management & Data Flow",
+      "section": "SwiftUI Core Declarative UI"
+    },
+    {
+      "id": "local-view-state",
+      "title": "Local View State",
+      "section": "State Management & Data Flow"
+    },
+    {
+      "id": "state-local-view-state",
+      "title": "@State (Local View State)",
+      "section": "State Management & Data Flow"
+    },
+    {
+      "id": "binding-two-way-parent-child-binding",
+      "title": "@Binding (Two-Way Parent-Child Binding)",
+      "section": "State Management & Data Flow"
+    },
+    {
+      "id": "binding-constant-constant",
+      "title": "Binding Constant (.constant)",
+      "section": "State Management & Data Flow"
+    },
+    {
+      "id": "single-source-of-truth-principle",
+      "title": "Single Source of Truth Principle",
+      "section": "State Management & Data Flow"
+    },
+    {
+      "id": "shared-app-wide-state",
+      "title": "Shared & App-Wide State",
+      "section": "State Management & Data Flow"
+    },
+    {
+      "id": "observable-macro-swift-5-9-ios-17",
+      "title": "@Observable Macro (Swift 5.9+ / iOS 17+)",
+      "section": "State Management & Data Flow"
+    },
+    {
+      "id": "environment-custom-environmentkeys",
+      "title": "@Environment & Custom EnvironmentKeys",
+      "section": "State Management & Data Flow"
+    },
+    {
+      "id": "legacy-stateobject-observedobject-combine",
+      "title": "Legacy @StateObject & @ObservedObject (Combine)",
+      "section": "State Management & Data Flow"
+    },
+    {
+      "id": "legacy-environmentobject",
+      "title": "Legacy @EnvironmentObject",
+      "section": "State Management & Data Flow"
+    },
+    {
+      "id": "layout-containers-grids",
+      "title": "Layout Containers & Grids",
+      "section": "SwiftUI Layouts & Navigation"
+    },
+    {
+      "id": "stack-layouts-sizing",
+      "title": "Stack Layouts & Sizing",
+      "section": "Layout Containers & Grids"
+    },
+    {
+      "id": "vstack-hstack-zstack",
+      "title": "VStack, HStack, ZStack",
+      "section": "Layout Containers & Grids"
+    },
+    {
+      "id": "spacer-divider",
+      "title": "Spacer & Divider",
+      "section": "Layout Containers & Grids"
+    },
+    {
+      "id": "padding-alignment-frame",
+      "title": "Padding, Alignment & Frame",
+      "section": "Layout Containers & Grids"
+    },
+    {
+      "id": "geometryreader-coordinate-space-sizing",
+      "title": "GeometryReader (Coordinate Space & Sizing)",
+      "section": "Layout Containers & Grids"
+    },
+    {
+      "id": "scrollable-lists-grids",
+      "title": "Scrollable Lists & Grids",
+      "section": "Layout Containers & Grids"
+    },
+    {
+      "id": "scrollview-scrollviewreader",
+      "title": "ScrollView & ScrollViewReader",
+      "section": "Layout Containers & Grids"
+    },
+    {
+      "id": "list-foreach-identifiable-collections",
+      "title": "List & ForEach (Identifiable collections)",
+      "section": "Layout Containers & Grids"
+    },
+    {
+      "id": "lazyvstack-lazyhstack",
+      "title": "LazyVStack & LazyHStack",
+      "section": "Layout Containers & Grids"
+    },
+    {
+      "id": "lazyvgrid-lazyhgrid",
+      "title": "LazyVGrid & LazyHGrid",
+      "section": "Layout Containers & Grids"
+    },
+    {
+      "id": "grid-gridrow-ios-16",
+      "title": "Grid & GridRow (iOS 16+)",
+      "section": "Layout Containers & Grids"
+    },
+    {
+      "id": "navigation-modal-presentation",
+      "title": "Navigation & Modal Presentation",
+      "section": "SwiftUI Layouts & Navigation"
+    },
+    {
+      "id": "navigation-systems",
+      "title": "Navigation Systems",
+      "section": "Navigation & Modal Presentation"
+    },
+    {
+      "id": "navigationstack-ios-16-value-based",
+      "title": "NavigationStack (iOS 16+ Value-Based)",
+      "section": "Navigation & Modal Presentation"
+    },
+    {
+      "id": "navigationdestination-for",
+      "title": "navigationDestination(for:)",
+      "section": "Navigation & Modal Presentation"
+    },
+    {
+      "id": "navigationpath-programmatic-deep-linking",
+      "title": "NavigationPath (Programmatic Deep Linking)",
+      "section": "Navigation & Modal Presentation"
+    },
+    {
+      "id": "navigationsplitview-ipad-macos-support",
+      "title": "NavigationSplitView (iPad & macOS Support)",
+      "section": "Navigation & Modal Presentation"
+    },
+    {
+      "id": "sheets-modals",
+      "title": "Sheets & Modals",
+      "section": "Navigation & Modal Presentation"
+    },
+    {
+      "id": "sheet-ispresented",
+      "title": ".sheet(isPresented:)",
+      "section": "Navigation & Modal Presentation"
+    },
+    {
+      "id": "fullscreencover",
+      "title": ".fullScreenCover",
+      "section": "Navigation & Modal Presentation"
+    },
+    {
+      "id": "alert-and-confirmationdialogs",
+      "title": ".alert and ConfirmationDialogs",
+      "section": "Navigation & Modal Presentation"
+    },
+    {
+      "id": "popover-custom-overlays",
+      "title": ".popover & Custom Overlays",
+      "section": "Navigation & Modal Presentation"
+    },
+    {
+      "id": "urlsession-codable-networking",
+      "title": "URLSession & Codable Networking",
+      "section": "Data Persistence & Networking"
+    },
+    {
+      "id": "modern-networking",
+      "title": "Modern Networking",
+      "section": "URLSession & Codable Networking"
+    },
+    {
+      "id": "urlsession-shared-data-from",
+      "title": "URLSession.shared.data(from:)",
+      "section": "URLSession & Codable Networking"
+    },
+    {
+      "id": "urlrequest-http-methods-get-post-put-delete",
+      "title": "URLRequest & HTTP Methods (GET, POST, PUT, DELETE)",
+      "section": "URLSession & Codable Networking"
+    },
+    {
+      "id": "http-headers-bearer-token-authentication",
+      "title": "HTTP Headers & Bearer Token Authentication",
+      "section": "URLSession & Codable Networking"
+    },
+    {
+      "id": "httpurlresponse-status-code-validation",
+      "title": "HTTPURLResponse & Status Code Validation",
+      "section": "URLSession & Codable Networking"
+    },
+    {
+      "id": "json-serialization",
+      "title": "JSON Serialization",
+      "section": "URLSession & Codable Networking"
+    },
+    {
+      "id": "codable-encodable-decodable",
+      "title": "Codable (Encodable & Decodable)",
+      "section": "URLSession & Codable Networking"
+    },
+    {
+      "id": "jsondecoder-jsonencoder",
+      "title": "JSONDecoder & JSONEncoder",
+      "section": "URLSession & Codable Networking"
+    },
+    {
+      "id": "keydecodingstrategy-convertfromsnakecase",
+      "title": "keyDecodingStrategy (.convertFromSnakeCase)",
+      "section": "URLSession & Codable Networking"
+    },
+    {
+      "id": "datedecodingstrategy-iso8601",
+      "title": "dateDecodingStrategy (.iso8601)",
+      "section": "URLSession & Codable Networking"
+    },
+    {
+      "id": "custom-codingkeys-enum",
+      "title": "Custom CodingKeys Enum",
+      "section": "URLSession & Codable Networking"
+    },
+    {
+      "id": "data-persistence-swiftdata-core-data",
+      "title": "Data Persistence (SwiftData & Core Data)",
+      "section": "Data Persistence & Networking"
+    },
+    {
+      "id": "swiftdata-modern-persistence",
+      "title": "SwiftData (Modern Persistence)",
+      "section": "Data Persistence (SwiftData & Core Data)"
+    },
+    {
+      "id": "model-macro-swiftdata",
+      "title": "@Model Macro (SwiftData)",
+      "section": "Data Persistence (SwiftData & Core Data)"
+    },
+    {
+      "id": "modelcontainer-modelcontext",
+      "title": "ModelContainer & ModelContext",
+      "section": "Data Persistence (SwiftData & Core Data)"
+    },
+    {
+      "id": "query-macro-in-swiftui",
+      "title": "@Query Macro in SwiftUI",
+      "section": "Data Persistence (SwiftData & Core Data)"
+    },
+    {
+      "id": "predicate-sortdescriptor",
+      "title": "#Predicate & SortDescriptor",
+      "section": "Data Persistence (SwiftData & Core Data)"
+    },
+    {
+      "id": "swiftdata-relationships-cascading",
+      "title": "SwiftData Relationships & Cascading",
+      "section": "Data Persistence (SwiftData & Core Data)"
+    },
+    {
+      "id": "alternative-keychain-storage",
+      "title": "Alternative & Keychain Storage",
+      "section": "Data Persistence (SwiftData & Core Data)"
+    },
+    {
+      "id": "appstorage-userdefaults",
+      "title": "@AppStorage (UserDefaults)",
+      "section": "Data Persistence (SwiftData & Core Data)"
+    },
+    {
+      "id": "keychain-services-secure-tokens",
+      "title": "Keychain Services (Secure Tokens)",
+      "section": "Data Persistence (SwiftData & Core Data)"
+    },
+    {
+      "id": "core-data-nspersistentcontainer-nsfetchrequest",
+      "title": "Core Data (NSPersistentContainer, NSFetchRequest)",
+      "section": "Data Persistence (SwiftData & Core Data)"
+    },
+    {
+      "id": "file-manager-disk-storage",
+      "title": "File Manager & Disk Storage",
+      "section": "Data Persistence (SwiftData & Core Data)"
+    }
+  ]
+}

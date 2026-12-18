@@ -1,0 +1,637 @@
+{
+  "navigators": {
+    "description": "Xcode groups its tools into navigators: Project, Source Control, Symbol, Find, Issue, Test, Debug, Breakpoint and Report. Selecting one swaps the left sidebar while the editor stays in place, and the filter bar at the bottom narrows each list by name or status.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Configuring the Xcode project window",
+        "url": "https://developer.apple.com/documentation/xcode/configuring-the-xcode-project-window"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Finding and refactoring code",
+        "url": "https://developer.apple.com/documentation/xcode/finding-and-refactoring-code"
+      }
+    ]
+  },
+  "editors": {
+    "description": "The editor area switches between standard, assistant and version editors and can show the SwiftUI canvas, a minimap and code folding alongside the source. Inline issue bubbles and fix-its appear as you type, so editor behaviour is shaped by Xcode's issue system rather than only the text in the file.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Editing source files in Xcode",
+        "url": "https://developer.apple.com/documentation/xcode/editing-source-files-in-xcode"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Fixing issues in your code as you type",
+        "url": "https://developer.apple.com/documentation/xcode/fixing-issues-in-your-code-as-you-type"
+      }
+    ]
+  },
+  "project-files": {
+    "description": "An Xcode project is a .xcodeproj bundle whose project.pbxproj file records targets, build phases, file references and build settings. Workspaces add other projects and packages, and newer Xcode releases can synchronise folders so individual files no longer need to be listed by hand.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Managing files and folders in your Xcode project",
+        "url": "https://developer.apple.com/documentation/xcode/managing-files-and-folders-in-your-xcode-project"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Managing multiple projects and dependencies",
+        "url": "https://developer.apple.com/documentation/xcode/managing-multiple-projects-and-their-dependencies"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Updating your Xcode project configuration file format",
+        "url": "https://developer.apple.com/documentation/xcode/updating-your-xcode-project-configuration-file-format"
+      }
+    ]
+  },
+  "groups": {
+    "description": "Groups in the Project navigator organise files for humans and map to paths on disk, either mirroring a folder or existing only as a logical list. Folder-backed synchronised groups highlight discrepancies when files change outside Xcode, and a file left out of target membership compiles but fails to link.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Managing files and folders in your Xcode project",
+        "url": "https://developer.apple.com/documentation/xcode/managing-files-and-folders-in-your-xcode-project"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Updating your Xcode project configuration file format",
+        "url": "https://developer.apple.com/documentation/xcode/updating-your-xcode-project-configuration-file-format"
+      }
+    ]
+  },
+  "debugger": {
+    "description": "Xcode's debugger drives LLDB: a run pauses on breakpoints, lists threads and stack frames, and accepts commands such as po for a description or expr to evaluate an expression. The console and variables view read from the same stopped process, so evaluating an expression that mutates state changes what you are inspecting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Diagnosing and resolving bugs in your running app",
+        "url": "https://developer.apple.com/documentation/xcode/diagnosing-and-resolving-bugs-in-your-running-app"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Debugging in Xcode",
+        "url": "https://developer.apple.com/documentation/xcode/debugging"
+      }
+    ]
+  },
+  "breakpoints": {
+    "description": "Breakpoints can be line-based, conditional, symbolic or exception breakpoints that pause when an error is thrown, and each can run actions such as logging a message without stopping. Global breakpoints in the Breakpoint navigator apply across the project, and shared schemes decide whether a teammate inherits them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Setting breakpoints to pause your running app",
+        "url": "https://developer.apple.com/documentation/xcode/setting-breakpoints-to-pause-your-running-app"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Diagnosing and resolving bugs in your running app",
+        "url": "https://developer.apple.com/documentation/xcode/diagnosing-and-resolving-bugs-in-your-running-app"
+      }
+    ]
+  },
+  "debug-navigator": {
+    "description": "The Debug navigator shows the threads and queues of the paused process, with each stack frame selectable to focus the variable and inspector views. Its gauges report CPU, memory, disk and network use during a run, often the first sign of runaway work before a full profile is taken.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Diagnosing and resolving bugs in your running app",
+        "url": "https://developer.apple.com/documentation/xcode/diagnosing-and-resolving-bugs-in-your-running-app"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Diagnosing memory, thread, and crash issues early",
+        "url": "https://developer.apple.com/documentation/xcode/diagnosing-memory-thread-and-crash-issues-early"
+      }
+    ]
+  },
+  "stepping": {
+    "description": "Stepping controls move execution one source line at a time: step over runs a call without entering it, step into descends, and step out finishes the current frame. Selecting a different frame in the call stack inspects its variables without resuming, which is how you read why an earlier call returned what it did.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Stepping through code and inspecting variables",
+        "url": "https://developer.apple.com/documentation/xcode/stepping-through-code-and-inspecting-variables-to-isolate-bugs"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Setting breakpoints to pause your running app",
+        "url": "https://developer.apple.com/documentation/xcode/setting-breakpoints-to-pause-your-running-app"
+      }
+    ]
+  },
+  "grp-interface-builder": {
+    "description": "Interface Builder is the visual designer inside Xcode that lays out storyboards and XIB files and connects controls to outlets, actions and constraints. It edits XML documents compiled into storyboard and nib bundles at build time, which is why those files conflict so often in version control.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIStoryboard",
+        "url": "https://developer.apple.com/documentation/uikit/uistoryboard"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UINib",
+        "url": "https://developer.apple.com/documentation/uikit/uinib"
+      }
+    ]
+  },
+  "sub-ib": {
+    "description": "In Interface Builder the canvas previews a scene, the document outline lists views and constraints, and the Connections inspector wires outlets and actions. Designables render custom views live, but Interface Builder still instantiates your classes, so init(coder:) and awakeFromNib must work safely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIStoryboard",
+        "url": "https://developer.apple.com/documentation/uikit/uistoryboard"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UINib",
+        "url": "https://developer.apple.com/documentation/uikit/uinib"
+      }
+    ]
+  },
+  "iboutlets": {
+    "description": "An @IBOutlet property is a connection from a storyboard or nib object to a property, usually declared weak so the view hierarchy keeps the object alive. A missing connection leaves the property nil and crashes on first use, so a crash in viewDidLoad often points to a broken storyboard outlet.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIStoryboard",
+        "url": "https://developer.apple.com/documentation/uikit/uistoryboard"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UINib",
+        "url": "https://developer.apple.com/documentation/uikit/uinib"
+      }
+    ]
+  },
+  "ibactions": {
+    "description": "@IBAction methods are target-action connections invoked when a control sends an event, with the sender typed as the control or Any. Adding an action from Interface Builder writes the method into your class and links it in the storyboard, so renaming it in code silently breaks the connection.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIButton",
+        "url": "https://developer.apple.com/documentation/uikit/uibutton"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIStoryboard",
+        "url": "https://developer.apple.com/documentation/uikit/uistoryboard"
+      }
+    ]
+  },
+  "auto-layout": {
+    "description": "Auto Layout expresses layout as constraint equations on layout anchors, resolved through priorities and each view's intrinsic content size. UIStackView and size classes cover common cases, and setting translatesAutoresizingMaskIntoConstraints to false on programmatically created views avoids conflicting constraints.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — NSLayoutConstraint",
+        "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIStackView",
+        "url": "https://developer.apple.com/documentation/uikit/uistackview"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — translatesAutoresizingMaskIntoConstraints",
+        "url": "https://developer.apple.com/documentation/uikit/uiview/translatesautoresizingmaskintoconstraints"
+      }
+    ]
+  },
+  "uikit": {
+    "description": "UIKit is the imperative framework for iOS windows, views, view controllers, touch handling and animation. It runs an event loop and responder chain around your screens, and most UIKit work happens on the main thread while rendering and animation are handed to Core Animation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIKit",
+        "url": "https://developer.apple.com/documentation/uikit"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Views and Controls",
+        "url": "https://developer.apple.com/documentation/uikit/views-and-controls"
+      }
+    ]
+  },
+  "uikit-basics": {
+    "description": "UIKit basics start with UIApplication, the app delegate and scenes, then UIView and UIViewController as the building blocks of each screen. The main run loop processes touches, layout and timer events, so blocking it freezes the interface and can trigger the watchdog on launch or resume.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — App and Environment",
+        "url": "https://developer.apple.com/documentation/uikit/app-and-environment"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIApplicationDelegate",
+        "url": "https://developer.apple.com/documentation/uikit/uiapplicationdelegate"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Scenes",
+        "url": "https://developer.apple.com/documentation/uikit/scenes"
+      }
+    ]
+  },
+  "uikit-components": {
+    "description": "UIKit ships controls such as UIButton, UILabel, UITextField, UISwitch and UIStackView, each a view or UIControl with configuration and target-action support. Button and list configurations replace much manual styling, and appearance proxies set shared colours, fonts and tints across a hierarchy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Views and Controls",
+        "url": "https://developer.apple.com/documentation/uikit/views-and-controls"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIButton",
+        "url": "https://developer.apple.com/documentation/uikit/uibutton"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UILabel",
+        "url": "https://developer.apple.com/documentation/uikit/uilabel"
+      }
+    ]
+  },
+  "uikit-views": {
+    "description": "UIView is the base class for every UIKit element: it owns a layer, receives touches and draws into a Core Graphics context when draw(_:) is called. Frame is position in the superview while bounds is the view's own coordinate space, and layoutSubviews is where child geometry is applied.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIView",
+        "url": "https://developer.apple.com/documentation/uikit/uiview"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIResponder",
+        "url": "https://developer.apple.com/documentation/uikit/uiresponder"
+      }
+    ]
+  },
+  "uikit-view-controllers": {
+    "description": "UIViewController manages one screen of views and participates in containment, presentation and navigation hierarchies. Its appearance methods fire on transitions, and a container controller must forward those calls to its children or they never receive lifecycle events.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIViewController",
+        "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — View Controllers",
+        "url": "https://developer.apple.com/documentation/uikit/view-controllers"
+      }
+    ]
+  },
+  "uikit-user-interactions": {
+    "description": "UIKit delivers touches through UIResponder's touch methods, sends control events with target-action, and recognises multi-touch patterns through UIGestureRecognizer. Setting cancelsTouchesInView to false or returning false from a gesture's delegate method resolves the usual conflict between a scroll view and a custom gesture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIGestureRecognizer",
+        "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIResponder",
+        "url": "https://developer.apple.com/documentation/uikit/uiresponder"
+      }
+    ]
+  },
+  "building-simple-uis": {
+    "description": "Building simple interfaces means arranging provided components on screens with storyboards or XIB files, then checking the result on simulator and device. These nodes cover the basic pieces: labels, images, tables, storyboard scenes and constraints that hold layouts together across screen sizes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIStoryboard",
+        "url": "https://developer.apple.com/documentation/uikit/uistoryboard"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UINib",
+        "url": "https://developer.apple.com/documentation/uikit/uinib"
+      }
+    ]
+  },
+  "basic-interfaces": {
+    "description": "A basic interface combines labels, buttons, images and table views inside a constrained layout. Using system colours and text styles keeps the screen legible in dark mode and under Dynamic Type, while previews in Interface Builder catch clipped or overlapping views before a device run.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIImageView",
+        "url": "https://developer.apple.com/documentation/uikit/uiimageview"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — NSLayoutConstraint",
+        "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint"
+      }
+    ]
+  },
+  "storyboards": {
+    "description": "A storyboard is an XML document describing multiple scenes, their views and segues, with one designated initial controller and reusable prototype cells. Storyboard references split a large canvas into several files, and instantiating a controller by identifier is what lets you start at a non-initial scene.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIStoryboard",
+        "url": "https://developer.apple.com/documentation/uikit/uistoryboard"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIStoryboardSegue",
+        "url": "https://developer.apple.com/documentation/uikit/uistoryboardsegue"
+      }
+    ]
+  },
+  "xibs": {
+    "description": "A XIB is a single-view Interface Builder document compiled into a nib and loaded through UINib or a bundle load helper. Registering a nib as a table or collection view cell gives automatic reuse and lets the cell be designed separately from any storyboard scene.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UINib",
+        "url": "https://developer.apple.com/documentation/uikit/uinib"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UITableView",
+        "url": "https://developer.apple.com/documentation/uikit/uitableview"
+      }
+    ]
+  },
+  "uikit-navigation": {
+    "description": "UIKit navigation moves between screens by pushing onto a navigation controller stack, presenting modally or performing storyboard segues. These nodes cover view transitions, container controllers, navigation stacks and prepare(for:sender:), the hook that passes data to a destination scene.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UINavigationController",
+        "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIStoryboardSegue",
+        "url": "https://developer.apple.com/documentation/uikit/uistoryboardsegue"
+      }
+    ]
+  },
+  "uikit-view-transitions": {
+    "description": "View transitions animate between controllers: push and pop on a navigation stack, present and dismiss modally, or use a custom animator conforming to UIViewControllerAnimatedTransitioning. Modal presentation styles and dimming vary by idiom, with popovers rendering as sheets or popovers depending on device and size class.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — present(_:animated:completion:)",
+        "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/present(_:animated:completion:)"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIModalPresentationStyle",
+        "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle"
+      }
+    ]
+  },
+  "advanced-uikit": {
+    "description": "Advanced UIKit work covers custom container view controllers, reusable views, collection views, diffable data sources and tuned navigation. It focuses on structure and performance rather than individual controls, including keeping layout passes and data updates in step as collections change.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — View Controllers",
+        "url": "https://developer.apple.com/documentation/uikit/view_controllers"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Collection Views",
+        "url": "https://developer.apple.com/documentation/uikit/collection-views"
+      }
+    ]
+  },
+  "views-view-controllers": {
+    "description": "Custom views and container controllers break large screens into reusable parts: a child controller owns a region, and the parent forwards appearance and rotation callbacks. Diffable data sources keep collection view updates consistent with the model and animate insertions and deletions without manual index bookkeeping.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Collection Views",
+        "url": "https://developer.apple.com/documentation/uikit/collection-views"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UITableViewDataSource",
+        "url": "https://developer.apple.com/documentation/uikit/uitableviewdatasource"
+      }
+    ]
+  },
+  "navigation-controllers-segues": {
+    "description": "UINavigationController maintains a stack of view controllers, pushing and popping with animated transitions behind a navigation bar. In storyboards, segues describe those transitions and prepare(for:sender:) passes data before the destination appears, while unwind segues pop back to an earlier scene.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UINavigationController",
+        "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UIStoryboardSegue",
+        "url": "https://developer.apple.com/documentation/uikit/uistoryboardsegue"
+      }
+    ]
+  },
+  "uikit-nav-stacks": {
+    "description": "The navigation stack is managed with pushViewController, popViewController and setViewControllers, with large titles and hidesBackButton controlling the bar's appearance. Replacing the whole stack avoids a visible flash of intermediate screens, and the interactive back gesture depends on the navigation bar being left intact.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — UINavigationController",
+        "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — UITabBarController",
+        "url": "https://developer.apple.com/documentation/uikit/uitabbarcontroller"
+      }
+    ]
+  },
+  "swiftui": {
+    "description": "SwiftUI is Apple's declarative UI framework: screens are structs describing views, and state changes re-evaluate them so the framework can diff and update only what changed. It spans iOS, macOS, watchOS and tvOS, and embeds into UIKit through UIHostingController.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — SwiftUI",
+        "url": "https://developer.apple.com/documentation/swiftui"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — SwiftUI Tutorials",
+        "url": "https://developer.apple.com/tutorials/swiftui"
+      }
+    ]
+  },
+  "swiftui-basics": {
+    "description": "SwiftUI basics start with the View protocol, a body returning some View, and stacks such as VStack, HStack and ZStack. Views are value types recreated cheaply on each update, so storing expensive reference objects directly inside a view struct is a common mistake that costs performance and state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — View",
+        "url": "https://developer.apple.com/documentation/swiftui/view"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — View fundamentals",
+        "url": "https://developer.apple.com/documentation/swiftui/view-fundamentals"
+      }
+    ]
+  },
+  "declarative-syntax": {
+    "description": "SwiftUI's declarative syntax uses result builders such as ViewBuilder to turn a list of view expressions into one return type. There are no view controllers or imperative updates; you mutate state and let the framework recompute the body, and conditional branches give views distinct identities.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — ViewBuilder",
+        "url": "https://developer.apple.com/documentation/swiftui/viewbuilder"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — View fundamentals",
+        "url": "https://developer.apple.com/documentation/swiftui/view-fundamentals"
+      }
+    ]
+  },
+  "swiftui-components": {
+    "description": "SwiftUI supplies components such as Text, Button, TextField, Toggle, List, Form, ScrollView and TabView, configured through modifiers instead of subclassing. List and Form adopt platform conventions, while tab and navigation containers establish the top-level structure of an app.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Controls and Indicators",
+        "url": "https://developer.apple.com/documentation/swiftui/controls-and-indicators"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — List",
+        "url": "https://developer.apple.com/documentation/swiftui/list"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Form",
+        "url": "https://developer.apple.com/documentation/swiftui/form"
+      }
+    ]
+  },
+  "state-management": {
+    "description": "State management in SwiftUI chooses a source of truth: @State for view-local values, @Binding for a child's link to it, and @Observable or ObservableObject for models shared across views. Placing state at the wrong level causes stale screens or broad redraws when a whole view tree recomputes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — State",
+        "url": "https://developer.apple.com/documentation/swiftui/state"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — State and Data Flow",
+        "url": "https://developer.apple.com/documentation/swiftui/state-and-data-flow"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Managing User Interface State",
+        "url": "https://developer.apple.com/documentation/swiftui/managing-user-interface-state"
+      }
+    ]
+  },
+  "data-binding": {
+    "description": "Data binding connects state to controls through the $ projection of a property wrapper: a TextField writes into a Binding and a Toggle flips a Bool. A binding reads and writes the underlying storage rather than copying it, and derived values are better computed than stored as a second, drift-prone piece of state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Binding",
+        "url": "https://developer.apple.com/documentation/swiftui/binding"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — State",
+        "url": "https://developer.apple.com/documentation/swiftui/state"
+      }
+    ]
+  },
+  "simple-ui-building": {
+    "description": "Simple UI building means assembling screens from SwiftUI views, arranging them with stacks, and refining with modifiers like padding, background and font. The Xcode canvas previews changes live, and previews at several sizes or Dynamic Type values catch layout problems before a device run.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — SwiftUI Tutorials",
+        "url": "https://developer.apple.com/tutorials/swiftui"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — View fundamentals",
+        "url": "https://developer.apple.com/documentation/swiftui/view-fundamentals"
+      }
+    ]
+  },
+  "building-interfaces": {
+    "description": "Building interfaces in SwiftUI composes small views into complete screens using layout containers, alignment guides and GeometryReader when a child needs its proposed size. Adaptive layouts branch on horizontal size class or use the Layout protocol, and splitting screens into subviews keeps body expressions quick for the type checker.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Layout fundamentals",
+        "url": "https://developer.apple.com/documentation/swiftui/layout-fundamentals"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — GeometryReader",
+        "url": "https://developer.apple.com/documentation/swiftui/geometryreader"
+      }
+    ]
+  },
+  "views-and-modifiers": {
+    "description": "Every SwiftUI modifier returns a new view wrapping the previous one, so order changes the result: padding before a background extends the background, padding after adds space outside it. Custom modifiers and environment values share styling across a subtree without subclassing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — View",
+        "url": "https://developer.apple.com/documentation/swiftui/view"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Environment",
+        "url": "https://developer.apple.com/documentation/swiftui/environment"
+      }
+    ]
+  },
+  "swiftui-navigation": {
+    "description": "SwiftUI navigation centres on NavigationStack and NavigationSplitView, destination modifiers and value-based NavigationLink. These replaced the older NavigationView and isActive-driven links, which had quirks on iPad and when restoring state, and both generations still appear in existing apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Navigation",
+        "url": "https://developer.apple.com/documentation/swiftui/navigation"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — NavigationStack",
+        "url": "https://developer.apple.com/documentation/swiftui/navigationstack"
+      }
+    ]
+  },
+  "swiftui-view-transitions": {
+    "description": "Transitions describe how views appear and disappear as state changes, and matchedGeometryEffect ties one element to another across screens. Sheets, full-screen covers and popovers are the modal building blocks, with detents, backgrounds and dismissal bindings controlling how they behave.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer — Modal Presentations",
+        "url": "https://developer.apple.com/documentation/swiftui/modal-presentations"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Transition",
+        "url": "https://developer.apple.com/documentation/swiftui/transition"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer — Animation",
+        "url": "https://developer.apple.com/documentation/swiftui/animation"
+      }
+    ]
+  }
+}
