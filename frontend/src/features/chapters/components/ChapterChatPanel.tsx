@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, Layers, LoaderCircle } from "lucide-react";
-import { getModelMeta, PROVIDER_CATALOG } from "@charan-interiors/contracts";
+import { getChatModels, getModelMeta, PROVIDER_CATALOG, type ProviderId } from "@charan-interiors/contracts";
 import { authenticatedChatFetch } from "../../../app/api/chatApi";
 import {
   chatAttachmentsForContext,
@@ -80,19 +80,39 @@ interface ChapterChatPanelProps {
 const DEFAULT_MODEL = "openrouter-nemotron-3.5-lightning-free";
 const CHAPTER_MODEL_STORAGE_PREFIX = "sara:chapter-chat-model:v1:";
 
-function readSavedChapterModel(userId: string | null): AiModelId {
-  if (typeof window === "undefined") return DEFAULT_MODEL;
+function resolveConnectedChapterModel(
+  hasKey?: (provider: ProviderId) => boolean
+): AiModelId {
+  if (hasKey) {
+    const connected = getChatModels().find((m) => m.isChatModel && hasKey(m.provider));
+    if (connected) return connected.id;
+  }
+  return DEFAULT_MODEL;
+}
+
+function readSavedChapterModel(
+  userId: string | null,
+  hasKey?: (provider: ProviderId) => boolean
+): AiModelId {
+  if (typeof window === "undefined") return resolveConnectedChapterModel(hasKey);
   try {
     const stored = window.localStorage.getItem(
       `${CHAPTER_MODEL_STORAGE_PREFIX}${userId ?? "guest"}`
     );
-    if (stored && getModelMeta(stored as AiModelId)?.id) {
-      return stored as AiModelId;
+    if (
+      stored &&
+      stored !== "openrouter-nemotron-3-ultra-free" &&
+      getModelMeta(stored as AiModelId)?.id
+    ) {
+      const meta = getModelMeta(stored as AiModelId);
+      if (!hasKey || hasKey(meta.provider) || meta.provider === "custom") {
+        return stored as AiModelId;
+      }
     }
   } catch {
     // Ignore storage access errors in restricted browsing contexts.
   }
-  return DEFAULT_MODEL;
+  return resolveConnectedChapterModel(hasKey);
 }
 
 type ChapterChatPhase = "searching" | "thinking" | "responding";
@@ -231,11 +251,12 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
   const { hasKey } = useProviderKeys();
   const [scope, setScope] = useState<ChapterChatScope>("chapter");
   const [selectedModel, setSelectedModel] = useState<AiModelId>(() =>
-    readSavedChapterModel(userId)
+    readSavedChapterModel(userId, hasKey)
   );
+  const [selectedEffort, setSelectedEffort] = useState<EffortLevel>("Medium");
   useEffect(() => {
-    setSelectedModel(readSavedChapterModel(userId));
-  }, [userId]);
+    setSelectedModel(readSavedChapterModel(userId, hasKey));
+  }, [hasKey, userId]);
   useModelCatalog(selectedModel.includes("/"));
   const supportsVision = getModelMeta(selectedModel).inputModalities?.includes("image") === true;
   const [source, setSource] = useState<ChapterSource | null>(null);
@@ -1291,7 +1312,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
                         <button
                           key={label}
                           type="button"
-                          onClick={() => void sendQuestion(prompt, selectedModel)}
+                          onClick={() => void sendQuestion(prompt, selectedModel, selectedEffort)}
                           className="group flex min-h-[60px] w-full items-center justify-between gap-4 rounded-2xl bg-neutral-50/80 p-3.5 text-left text-[13px] font-medium text-neutral-900 transition-colors hover:bg-neutral-100/90 cursor-pointer"
                         >
                           <span className="flex min-w-0 flex-col gap-0.5">
@@ -1313,7 +1334,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
               {(isExtracting || sourceError) && (
                 <p
                   role={sourceError ? "alert" : "status"}
-                  className={`mt-4 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-[11.5px] border-0 ${sourceError ? "bg-amber-50 text-amber-800" : "bg-neutral-100 text-neutral-600"}`}
+                  className={`mt-4 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-[11.5px] ${sourceError ? "border border-amber-500/30 bg-amber-500/10 text-amber-500" : "border-0 bg-neutral-100 text-neutral-600"}`}
                 >
                   {isExtracting && !sourceError && (
                     <LoaderCircle size={13} className="animate-spin text-neutral-500" />
@@ -1374,7 +1395,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
         {sourceError && visibleHistory.length > 0 && (
           <p
             role="alert"
-            className="mx-6 mb-3 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800"
+            className="mx-6 mb-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-500"
           >
             {sourceError}
           </p>
@@ -1382,7 +1403,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
         {attachmentError && (
           <p
             role="alert"
-            className="mx-6 mb-3 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800"
+            className="mx-6 mb-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-500"
           >
             {attachmentError}
           </p>
@@ -1397,7 +1418,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
               setAttachmentError("Choose a vision-capable model to include image attachments.");
               return false;
             }
-            void sendQuestion(message, model, effort ?? "Medium", visibleHistory, files);
+            void sendQuestion(message, model, effort ?? selectedEffort, visibleHistory, files);
           }}
           isThinking={isSending}
           isSendDisabled={!source || isSending}
@@ -1417,6 +1438,8 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
                 : "Ask about this chapter…"
           }
           selectedModel={selectedModel}
+          selectedEffort={selectedEffort}
+          onChangeEffort={setSelectedEffort}
           onChangeModel={(model) => {
             setSelectedModel(model);
             try {
