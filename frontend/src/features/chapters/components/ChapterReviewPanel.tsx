@@ -13,12 +13,14 @@ import {
   Scissors,
   Save,
   Trash2,
+  RotateCcw,
   X,
 } from "lucide-react";
 import type { SegmentCorrectionMetadata, UncertainBoundary } from "@charan-interiors/contracts";
 import { SegmentTypePicker } from "./SegmentTypePicker";
 import {
   addSegmentAfter,
+  autoMergeSubheadingSegments,
   changeSegmentType,
   deleteSegment,
   getSavedChapterCorrection,
@@ -150,6 +152,9 @@ export const ChapterReviewPanel: React.FC<ChapterReviewPanelProps> = ({
   const [isLoadingSavedCorrection, setIsLoadingSavedCorrection] = useState(true);
   const [showUncertainties, setShowUncertainties] = useState(false);
   const [showAllUncertainties, setShowAllUncertainties] = useState(false);
+  const [preAutoMergeSnapshot, setPreAutoMergeSnapshot] = useState<
+    SegmentCorrectionMetadata[] | null
+  >(null);
   const [openActionsId, setOpenActionsId] = useState<string | null>(null);
   const [customSplitPage, setCustomSplitPage] = useState("");
   const [customSplitTitle, setCustomSplitTitle] = useState("");
@@ -277,6 +282,7 @@ export const ChapterReviewPanel: React.FC<ChapterReviewPanelProps> = ({
       });
       setCorrectionVersion(saved.version);
       setBaselineSegments(segments);
+      setPreAutoMergeSnapshot(null);
       setSuccessMessage("Corrections saved successfully.");
       onSegmentsChangeRef.current?.(segments);
       if (onSavedCorrection) {
@@ -298,6 +304,7 @@ export const ChapterReviewPanel: React.FC<ChapterReviewPanelProps> = ({
     () => summarizeReviewNotes(uncertainBoundaries),
     [uncertainBoundaries]
   );
+  const autoMergePreview = React.useMemo(() => autoMergeSubheadingSegments(segments), [segments]);
   const visibleUncertainties = showAllUncertainties
     ? groupedUncertainties
     : groupedUncertainties.slice(0, 2);
@@ -328,6 +335,44 @@ export const ChapterReviewPanel: React.FC<ChapterReviewPanelProps> = ({
           </h2>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
+          {preAutoMergeSnapshot ? (
+            <button
+              type="button"
+              onClick={() => {
+                commitSegments(preAutoMergeSnapshot);
+                setPreAutoMergeSnapshot(null);
+                setSuccessMessage("Restored chapters before auto-merge.");
+              }}
+              disabled={isSubmitting || isLoadingSavedCorrection}
+              className="inline-flex h-7 items-center justify-center gap-1 rounded-full border border-neutral-300 bg-white px-2.5 text-[11px] font-medium text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-700 focus-visible:ring-offset-2 cursor-pointer disabled:opacity-50"
+              title="Undo auto-merge"
+              aria-label="Undo auto-merge"
+            >
+              <RotateCcw className="h-3 w-3" aria-hidden="true" />
+              <span>Undo</span>
+            </button>
+          ) : null}
+          <button
+            type="button"
+            onClick={() => {
+              if (autoMergePreview.mergedCount === 0) return;
+              setPreAutoMergeSnapshot(segments);
+              setSubmissionError(null);
+              commitSegments(autoMergePreview.segments);
+              setSuccessMessage(
+                `Merged ${autoMergePreview.mergedCount} subheading${autoMergePreview.mergedCount === 1 ? "" : "s"} into parent chapters. Review and click Save to keep.`
+              );
+            }}
+            disabled={
+              isSubmitting || isLoadingSavedCorrection || autoMergePreview.mergedCount === 0
+            }
+            className="inline-flex h-7 items-center justify-center gap-1 rounded-full border border-neutral-300 bg-white px-2.5 text-[11px] font-medium text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-700 focus-visible:ring-offset-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+            title="Collapse cover lines and same-page or single-page subheadings into parent chapters"
+            aria-label="Auto-merge subheadings"
+          >
+            <GitMerge className="h-3 w-3" aria-hidden="true" />
+            <span>Auto-merge subheadings</span>
+          </button>
           <button
             type="button"
             onClick={handleSaveCorrections}
