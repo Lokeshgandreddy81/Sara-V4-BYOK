@@ -209,6 +209,41 @@ export const EmbeddableRoadmapBlock: React.FC<EmbeddableRoadmapBlockProps> = ({
       .filter((stage) => stage.nodes.length > 0);
   }, [filterText, resolved.stages]);
 
+  const graphLayout = useMemo(() => {
+    const nodes = resolved.nodes;
+    if (nodes.length === 0) {
+      return {
+        focal: null as ResolvedRoadmapBlockNode | null,
+        left: [] as ResolvedRoadmapBlockNode[],
+        right: [] as ResolvedRoadmapBlockNode[],
+      };
+    }
+    const normSection = payload.sectionQuery ? normalizeText(payload.sectionQuery) : "";
+    const focalIndex = normSection
+      ? Math.max(
+          0,
+          nodes.findIndex((n) => normalizeText(n.nodeTitle) === normSection)
+        )
+      : 0;
+    const focal = nodes[focalIndex] ?? nodes[0]!;
+    const others = nodes.filter((_, idx) => idx !== focalIndex);
+    const splitAt = Math.ceil(others.length / 2);
+    return {
+      focal,
+      left: others.slice(0, splitAt),
+      right: others.slice(splitAt),
+    };
+  }, [payload.sectionQuery, resolved.nodes]);
+
+  const selectedGraphNode = useMemo(
+    () =>
+      resolved.nodes.find((n) => n.nodeId === selectedNodeId) ??
+      graphLayout.focal ??
+      resolved.nodes[0] ??
+      null,
+    [graphLayout.focal, resolved.nodes, selectedNodeId]
+  );
+
   if (!resolved.found) {
     return (
       <div
@@ -278,37 +313,6 @@ export const EmbeddableRoadmapBlock: React.FC<EmbeddableRoadmapBlockProps> = ({
       </div>
     );
   }
-
-  const graphLayout = useMemo(() => {
-    const nodes = resolved.nodes;
-    if (nodes.length === 0) {
-      return { focal: null as ResolvedRoadmapBlockNode | null, left: [] as ResolvedRoadmapBlockNode[], right: [] as ResolvedRoadmapBlockNode[] };
-    }
-    const normSection = payload.sectionQuery ? normalizeText(payload.sectionQuery) : "";
-    const focalIndex = normSection
-      ? Math.max(
-          0,
-          nodes.findIndex((n) => normalizeText(n.nodeTitle) === normSection)
-        )
-      : 0;
-    const focal = nodes[focalIndex] ?? nodes[0]!;
-    const others = nodes.filter((_, idx) => idx !== focalIndex);
-    const splitAt = Math.ceil(others.length / 2);
-    return {
-      focal,
-      left: others.slice(0, splitAt),
-      right: others.slice(splitAt),
-    };
-  }, [payload.sectionQuery, resolved.nodes]);
-
-  const selectedGraphNode = useMemo(
-    () =>
-      resolved.nodes.find((n) => n.nodeId === selectedNodeId) ??
-      graphLayout.focal ??
-      resolved.nodes[0] ??
-      null,
-    [graphLayout.focal, resolved.nodes, selectedNodeId]
-  );
 
   return (
     <div
