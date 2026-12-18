@@ -32,6 +32,7 @@ import {
   Minimize2,
   Users,
   ArrowLeft,
+  ArrowRight,
 } from "lucide-react";
 import type { SandboxPolicyMode } from "../state/permissionGate";
 import {
@@ -102,6 +103,7 @@ import {
 } from "./composerAutocomplete";
 import { ComposerAutocompleteMenu } from "./ComposerAutocompleteMenu";
 import { TeachingPracticeModePill } from "./TeachingPracticeModePill";
+import { shouldShowNextPracticeProblemMorph } from "../state/teachingPracticeMessage";
 import {
   SLASH_DIRECTIVE_IDS,
   buildSlashDirectivePrompt,
@@ -1523,7 +1525,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       return;
     }
 
-    if (command.id === "btw" && onOpenBtwSideQuestion) {
+    if ((command.id === "btw" || command.id === "side") && onOpenBtwSideQuestion) {
       const beforeTrigger = visibleText.slice(0, activeTrigger.replaceStart).trimEnd();
       const afterTrigger = visibleText.slice(activeTrigger.replaceEnd).trim();
       setTextForCurrentDraft(beforeTrigger);
@@ -1862,7 +1864,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       return;
     }
     const trimmed = text.trim();
-    const btwMatch = trimmed.match(/^\/btw(?:\s+([\s\S]*))?$/i);
+    const btwMatch = trimmed.match(/^\/(?:btw|side)(?:\s+([\s\S]*))?$/i);
     if (btwMatch) {
       if (!onOpenBtwSideQuestion) return;
       const sideQuestion = btwMatch[1]?.trim() || undefined;
@@ -1939,7 +1941,12 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     ) {
       return;
     }
-    if (!trimmed && attachments.length === 0 && quotes.length === 0) return;
+    if (!trimmed && attachments.length === 0 && quotes.length === 0) {
+      if (showNextPracticeProblemMorph && onNextPracticeProblem) {
+        onNextPracticeProblem();
+      }
+      return;
+    }
     const compactMatch = trimmed.match(/^\/compact(?:\s+([\s\S]*))?$/i);
     if (compactMatch) {
       if (!onCompactContext || isThinking || !canCompactContext) return;
@@ -2237,6 +2244,19 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   };
 
   const showSwarmSelector = !chapterContextLabel && Boolean(onChangeSwarmMode);
+  const showNextPracticeProblemMorph = shouldShowNextPracticeProblemMorph({
+    isThinking,
+    isSendDisabled,
+    hasChapterContext: Boolean(chapterContextLabel),
+    hasOtherLearningMode: Boolean(
+      drawMetadata || notesMetadata || codingMetadata || flashcardsMetadata
+    ),
+    teachingPracticeMetadata,
+    hasNextPracticeProblemHandler: Boolean(onNextPracticeProblem),
+    draftText: visibleText,
+    attachmentCount: visibleAttachments.length,
+    quoteCount: quotes.length,
+  });
   const activeSwarmOption =
     SWARM_MODE_OPTIONS.find((option) => option.mode === swarmMode) ?? SWARM_MODE_OPTIONS[0];
   const showContextMeter = Boolean(
@@ -4228,6 +4248,18 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                     </span>
                   </button>
                 </div>
+              ) : showNextPracticeProblemMorph ? (
+                <button
+                  type="button"
+                  data-testid="composer-next-problem-button"
+                  onClick={() => onNextPracticeProblem?.()}
+                  title="Next problem (Enter)"
+                  aria-label="Next problem"
+                  className="inline-flex h-9 sm:h-[28px] shrink-0 items-center gap-1.5 rounded-full border-0 bg-neutral-900 px-3 text-[12px] font-medium text-white transition-all duration-150 hover:bg-neutral-800 active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                >
+                  <span>Next problem</span>
+                  <ArrowRight size={13.5} strokeWidth={2.25} aria-hidden="true" />
+                </button>
               ) : (
                 <button
                   type="button"
