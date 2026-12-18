@@ -93,7 +93,7 @@ Establish whether the shipped connector, plugin, and model-provider paths work e
 ### T8 — Integrate the verified audit into main
 
 - **Owner:** Coordinator
-- **Status:** `in_progress`
+- **Status:** `done` — local `main` fast-forwarded to the audit closeout tree at `c9a64a55`.
 - **Objective:** Fast-forward local `main` to the independently verified audit branch after confirming the fetched main has no diverging commits.
 - **Allowed write scope:** Git branch reference plus this audit record.
 - **Dependencies:** T4 final verification (`PASS_WITH_KNOWN_ISSUES`).
