@@ -26,6 +26,7 @@ import {
   submitChapterCorrection,
   splitSegment,
   validateSegmentsForReview,
+  autoMergeSubheadingSegments,
 } from "./chapterReviewOps.js";
 
 const sampleSegments: SegmentCorrectionMetadata[] = [
@@ -621,4 +622,104 @@ test("summarizeReviewNotes: translates raw engine diagnostics and deduplicates p
   assert.equal(notes[0]?.label, 'Check heading "PROMPT ENGINEERING: VOLUME"');
   assert.equal(notes[1]?.pageNumber, 21);
   assert.equal(notes[1]?.label, 'Duplicate title "TECHNIQUE"');
+});
+
+test("autoMergeSubheadingSegments collapses page-1 cover lines and same-page/single-page subheadings cleanly", () => {
+  const input = [
+    {
+      id: "s1",
+      title: "BUILDING RELIABLE AGENTS",
+      segment_type: "chapter" as const,
+      start_page: 1,
+      end_page: 1,
+      display_number: null,
+    },
+    {
+      id: "s2",
+      title: "A Practical Field Guide",
+      segment_type: "chapter" as const,
+      start_page: 1,
+      end_page: 1,
+      display_number: null,
+    },
+    {
+      id: "s3",
+      title: "to designing the loops that recover gracefully.",
+      segment_type: "chapter" as const,
+      start_page: 1,
+      end_page: 1,
+      display_number: null,
+    },
+    {
+      id: "s4",
+      title: "Preface",
+      segment_type: "front_matter" as const,
+      start_page: 2,
+      end_page: 2,
+      display_number: null,
+    },
+    {
+      id: "s5",
+      title: "Chapter 1: Foundations",
+      segment_type: "chapter" as const,
+      start_page: 3,
+      end_page: 3,
+      display_number: "1",
+    },
+    {
+      id: "s6",
+      title: "Core State Machine",
+      segment_type: "chapter" as const,
+      start_page: 3,
+      end_page: 3,
+      display_number: null,
+    },
+    {
+      id: "s7",
+      title: "Retry Policies",
+      segment_type: "chapter" as const,
+      start_page: 4,
+      end_page: 4,
+      display_number: null,
+    },
+    {
+      id: "s8",
+      title: "Chapter 2: Evaluation",
+      segment_type: "chapter" as const,
+      start_page: 5,
+      end_page: 8,
+      display_number: "2",
+    },
+    {
+      id: "s9",
+      title: "Appendix A: Prompts",
+      segment_type: "back_matter" as const,
+      start_page: 9,
+      end_page: 10,
+      display_number: "A",
+    },
+  ];
+
+  const firstPass = autoMergeSubheadingSegments(input);
+  assert.equal(firstPass.mergedCount, 4);
+  assert.deepEqual(
+    firstPass.segments.map((s) => ({
+      title: s.title,
+      type: s.segment_type,
+      start: s.start_page,
+      end: s.end_page,
+    })),
+    [
+      { title: "Front Matter", type: "front_matter", start: 1, end: 1 },
+      { title: "Preface", type: "front_matter", start: 2, end: 2 },
+      { title: "Chapter 1: Foundations", type: "chapter", start: 3, end: 4 },
+      { title: "Chapter 2: Evaluation", type: "chapter", start: 5, end: 8 },
+      { title: "Appendix A: Prompts", type: "back_matter", start: 9, end: 10 },
+    ]
+  );
+
+  // Idempotent on second pass
+  const secondPass = autoMergeSubheadingSegments(firstPass.segments);
+  assert.equal(secondPass.mergedCount, 0);
+  assert.deepEqual(secondPass.segments, firstPass.segments);
 });

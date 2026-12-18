@@ -860,3 +860,106 @@ export function summarizeReviewNotes(
       rawReasons: entry.rawReasons,
     }));
 }
+
+export interface AutoMergeSubheadingsResult {
+  segments: SegmentCorrectionMetadata[];
+  mergedCount: number;
+}
+
+const EXPLICIT_CHAPTER_OR_PART_RE =
+  /^(?:chapter|ch\.?|part|unit|module|section|appendix|prologue|epilogue|preface|foreword|introduction|table of contents|contents|bibliography|references|glossary|index)\b/i;
+
+function isExplicitStructuralBoundary(seg: SegmentCorrectionMetadata): boolean {
+  if (seg.segment_type === "part" || seg.segment_type === "back_matter") {
+    return true;
+  }
+  const title = seg.title.trim();
+  if (!title) return false;
+  return EXPLICIT_CHAPTER_OR_PART_RE.test(title);
+}
+
+function isCoverClusterCandidate(seg: SegmentCorrectionMetadata): boolean {
+  return (
+    seg.start_page === 1 &&
+    seg.end_page === 1 &&
+    seg.segment_type !== "part" &&
+    seg.segment_type !== "back_matter" &&
+    !EXPLICIT_CHAPTER_OR_PART_RE.test(seg.title.trim())
+  );
+}
+
+/**
+ * Collapses consecutive page-1 cover lines into a single Front Matter entry and merges
+ * same-page or single-page non-chapter micro-entries into their preceding parent chapter.
+ * Pure & idempotent: returns the merged list plus the number of collapsed entries.
+ */
+export function autoMergeSubheadingSegments(
+  segments: readonly SegmentCorrectionMetadata[]
+): AutoMergeSubheadingsResult {
+  if (segments.length <= 1) {
+    return { segments: [...segments], mergedCount: 0 };
+  }
+
+  const result: SegmentCorrectionMetadata[] = [];
+  let mergedCount = 0;
+
+  // Step 1: Collapse leading page-1 cover cluster (2+ page-1 non-chapter lines) into Front Matter.
+  let idx = 0;
+  let coverEndIdx = 0;
+  while (coverEndIdx < segments.length && isCoverClusterCandidate(segments[coverEndIdx]!)) {
+    coverEndIdx += 1;
+  }
+  if (coverEndIdx >= 2) {
+    const first = segments[0]!;
+    const last = segments[coverEndIdx - 1]!;
+    result.push({
+      ...first,
+      title: "Front Matter",
+      segment_type: "front_matter",
+      start_page: 1,
+      end_page: Math.max(1, last.end_page),
+      display_number: null,
+      ...(last.end_boundary ? { end_boundary: last.end_boundary } : {}),
+    });
+    mergedCount += coverEndIdx - 1;
+    idx = coverEndIdx;
+  }
+
+  // Step 2: Merge same-page or single-page micro-entries into their preceding parent chapter.
+  for (; idx < segments.length; idx += 1) {
+    const seg = segments[idx]!;
+    const prev = result[result.length - 1];
+    if (!prev) {
+      result.push({ ...seg });
+      continue;
+    }
+
+    const isSamePage =
+      seg.start_page === prev.start_page ||
+      (seg.start_page === prev.end_page && seg.end_page === seg.start_page);
+    const isSinglePageMicro =
+      seg.start_page === seg.end_page &&
+      prev.segment_type === "chapter" &&
+      seg.segment_type === "chapter" &&
+      !isExplicitStructuralBoundary(seg);
+
+    const shouldMergeIntoPrev =
+      !isExplicitStructuralBoundary(seg) &&
+      seg.segment_type !== "front_matter" &&
+      (isSamePage || isSinglePageMicro);
+
+    if (shouldMergeIntoPrev) {
+      const nextEndPage = Math.max(prev.end_page, seg.end_page);
+      result[result.length - 1] = {
+        ...prev,
+        end_page: nextEndPage,
+        ...(seg.end_boundary ? { end_boundary: seg.end_boundary } : {}),
+      };
+      mergedCount += 1;
+    } else {
+      result.push({ ...seg });
+    }
+  }
+
+  return { segments: result, mergedCount };
+}
