@@ -34,7 +34,7 @@ Establish whether the shipped connector, plugin, and model-provider paths work e
 - **Branch / Worktree:** `codex/audit-providers` / `/tmp/sara-connectivity-audit-providers` (base: `codex/connectivity-audit`)
 - **Status:** `in_progress`
 - **Objective:** Audit provider catalog, credential entry/storage, OAuth sign-in, model routing, provider adapters, and failure handling.
-- **Allowed write scope:** `packages/contracts/src/types/models.ts`, provider-related files in `backend/src/domains/chat/providers/` and `backend/src/domains/chat/application/`, `backend/src/domains/credentials/application/providerOAuth.ts`, `backend/src/domains/credentials/http/providerOAuth.controller.ts`, `backend/src/domains/credentials/http/credential.controller.ts`, provider-related files in `frontend/src/features/customize/` plus their owning tests.
+- **Allowed write scope:** `packages/contracts/src/types/models.ts` and its owning tests; provider-related files in `backend/src/domains/chat/providers/` and `backend/src/domains/chat/application/`; `backend/src/domains/credentials/application/providerOAuth.ts`; `backend/src/domains/credentials/http/providerOAuth.controller.ts`; `backend/src/domains/credentials/http/credential.controller.ts`; provider-related files in `frontend/src/features/customize/`; `frontend/src/features/chat/components/ModelCatalogModal.tsx` and its owning tests. The coordinator expanded scope to cover retirement handling and legacy-key removal for GitHub Models.
 - **Dependencies:** None.
 - **Constraints:** Do not touch connector or plugin implementation; preserve authenticated identity, secret handling, and provider routing contracts.
 - **Definition of Done:** Map provider key/sign-in-to-chat flow; inspect relevant implementation and tests; report exact defects or confirm no blocking defect; fix confirmed defects in scope; run owning checks and root typecheck.
@@ -51,6 +51,10 @@ Establish whether the shipped connector, plugin, and model-provider paths work e
 ## Status
 
 Audit tasks are underway on `codex/connectivity-audit`. Existing untracked `.cache/` and `backend/.cache/` entries were present before work and are preserved.
+
+- **T1:** Integrated; MCP OAuth response bodies are now bounded and cancelled on overflow (`ebb9e27c`, source commit `a8c7c450`).
+- **T2:** Integrated; plugin list writes refresh after failed initial load (`7e354ca2`, source commit `9b8abb03`).
+- **T3:** Reopened for confirmed retired-provider handling and Perplexity API listing. Focused provider suites pass (backend 135/135, frontend 23/23, contracts 13/13), root typecheck passes in its worktree. GitHub Models retirement is confirmed by current official docs; Perplexity docs show `/v1/models` while current code calls `/models`.
 
 ## Verification
 
