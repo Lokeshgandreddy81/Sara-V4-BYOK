@@ -930,7 +930,9 @@ export function useProviderKeys() {
   }, [currentUserId]);
 
   const allProviderIds = Object.keys(PROVIDER_CATALOG) as ProviderId[];
-  const connectedCount = allProviderIds.filter((id) => hasKey(id)).length;
+  const connectedCount = allProviderIds.filter(
+    (id) => hasKey(id) || unavailableProviders.includes(id)
+  ).length;
 
   return {
     baseUrls: visibleBaseUrls,

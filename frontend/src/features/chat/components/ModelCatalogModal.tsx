@@ -6,6 +6,7 @@ import {
   getModelMeta,
   PROVIDER_CATALOG,
   PROVIDER_IDS,
+  isProviderRetired,
   type ProviderId,
 } from "@charan-interiors/contracts";
 import { useModelCatalog, type DiscoveredProviderModel } from "../../customize/publicApi";
@@ -119,6 +120,7 @@ export function buildModelCatalogSections({
 
   const sections: ProviderSection[] = [];
   const freeModels = catalogModels
+    .filter((model) => !isProviderRetired(getModelMeta(model.id).provider))
     .filter((model) => getModelMeta(model.id).isFree)
     .filter((model) => matchesQuery(model, "Free OpenRouter"));
   if (
@@ -141,13 +143,18 @@ export function buildModelCatalogSections({
   }
 
   const nonFreeModels = catalogModels.filter(
-    (model) => !getModelMeta(model.id).isFree && model.id !== "custom-model"
+    (model) =>
+      !isProviderRetired(getModelMeta(model.id).provider) &&
+      !getModelMeta(model.id).isFree &&
+      model.id !== "custom-model"
   );
   const configuredCustomModelId = customModel?.modelId.trim();
   const providerOrder = [
     ...new Set([
       ...nonFreeModels.map((model) => getModelMeta(model.id).provider),
-      ...(configuredCustomModelId && customModel ? [customModel.provider] : []),
+      ...(configuredCustomModelId && customModel && !isProviderRetired(customModel.provider)
+        ? [customModel.provider]
+        : []),
     ]),
   ];
   const catalogRank = (provider: ProviderId) => PROVIDER_IDS.indexOf(provider);

@@ -13,7 +13,9 @@ import {
 } from "lucide-react";
 import {
   PROVIDER_CATALOG,
+  ACTIVE_PROVIDER_IDS,
   PROVIDER_IDS,
+  isProviderRetired,
   resolveLiveModelId,
   DEFAULT_MODEL_ID,
   providerAuthMethods,
@@ -66,8 +68,8 @@ const SlidersFilterIcon: React.FC<{ size?: number; className?: string }> = ({
   </svg>
 );
 
-// Catalog order is the display order, so every provider added to the contracts appears here.
-const PROVIDER_ORDER: readonly ProviderId[] = PROVIDER_IDS;
+// Retired providers remain in the contract for legacy credential cleanup, not discovery.
+const PROVIDER_ORDER: readonly ProviderId[] = ACTIVE_PROVIDER_IDS;
 
 const PROVIDER_LOGO_CREATOR: Record<ProviderId, string> = {
   anthropic: "anthropic",
@@ -274,6 +276,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
   }, [initialCategory]);
 
   const handleSaveProvider = async (providerId: ProviderId) => {
+    if (isProviderRetired(providerId)) return;
     const requestUserId = userId ?? null;
     if (currentUserIdRef.current !== userId || draftOwnerId !== requestUserId) return;
     const rawKey = visibleDraftKeys[providerId] ?? "";
@@ -348,6 +351,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
   };
 
   const handleTestProviderModel = async (providerId: ProviderId, modelId: string) => {
+    if (isProviderRetired(providerId)) return;
     if (currentUserIdRef.current !== userId || !modelId.trim()) return;
     const requestUserId = userId;
     const draftKey = visibleDraftKeys[providerId]?.trim();
@@ -380,6 +384,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
   };
 
   const handleVerifyProviderModels = async (providerId: ProviderId) => {
+    if (isProviderRetired(providerId)) return;
     if (providerId === "google") {
       await handleCheckGoogleModelAccess();
       return;
@@ -546,41 +551,55 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
 
   const { models: catalogModels, failed: catalogFailed } = useModelCatalog();
   const filteredProviders = useMemo(() => {
-    return PROVIDER_ORDER.map((id) => PROVIDER_CATALOG[id]).filter((provider) => {
-      if (subTab === "Yours" && !hasKey(provider.id)) {
-        return false;
-      }
-      if (providerStatusFilter === "connected" && !hasKey(provider.id)) {
-        return false;
-      }
-      if (providerStatusFilter === "unconnected" && hasKey(provider.id)) {
-        return false;
-      }
-      if (!searchQuery.trim()) return true;
-      const q = searchQuery.toLowerCase().trim();
-      const models = catalogModels.filter((model) => model.provider === provider.id);
-      return (
-        provider.name.toLowerCase().includes(q) ||
-        provider.tagline.toLowerCase().includes(q) ||
-        provider.envKeyName.toLowerCase().includes(q) ||
-        provider.keySample.toLowerCase().includes(q) ||
-        (provider.id === "custom" && customModelId.toLowerCase().includes(q)) ||
-        models.some(
-          (m: ModelMetadata) =>
-            m.name.toLowerCase().includes(q) ||
-            m.id.toLowerCase().includes(q) ||
-            m.upstreamModelId.toLowerCase().includes(q) ||
-            (m.tag && m.tag.toLowerCase().includes(q)) ||
-            (m.description && m.description.toLowerCase().includes(q))
-        )
-      );
-    });
-  }, [catalogModels, subTab, hasKey, searchQuery, customModelId, providerStatusFilter]);
+    const providerIds =
+      subTab === "Yours"
+        ? PROVIDER_IDS.filter((id) => hasKey(id) || unavailableProviders.includes(id))
+        : PROVIDER_ORDER;
+    return providerIds
+      .map((id) => PROVIDER_CATALOG[id])
+      .filter((provider) => {
+        const hasSavedProvider = hasKey(provider.id) || unavailableProviders.includes(provider.id);
+        if (providerStatusFilter === "connected" && !hasSavedProvider) {
+          return false;
+        }
+        if (providerStatusFilter === "unconnected" && hasSavedProvider) {
+          return false;
+        }
+        if (!searchQuery.trim()) return true;
+        const q = searchQuery.toLowerCase().trim();
+        const models = catalogModels.filter((model) => model.provider === provider.id);
+        return (
+          provider.name.toLowerCase().includes(q) ||
+          provider.tagline.toLowerCase().includes(q) ||
+          provider.envKeyName.toLowerCase().includes(q) ||
+          provider.keySample.toLowerCase().includes(q) ||
+          (provider.id === "custom" && customModelId.toLowerCase().includes(q)) ||
+          models.some(
+            (m: ModelMetadata) =>
+              m.name.toLowerCase().includes(q) ||
+              m.id.toLowerCase().includes(q) ||
+              m.upstreamModelId.toLowerCase().includes(q) ||
+              (m.tag && m.tag.toLowerCase().includes(q)) ||
+              (m.description && m.description.toLowerCase().includes(q))
+          )
+        );
+      });
+  }, [
+    catalogModels,
+    subTab,
+    hasKey,
+    unavailableProviders,
+    searchQuery,
+    customModelId,
+    providerStatusFilter,
+  ]);
 
   // Handle switching tabs smoothly
   useEffect(() => {
     if (subTab === "Yours") {
-      const firstConnected = PROVIDER_ORDER.find((id) => hasKey(id));
+      const firstConnected = PROVIDER_IDS.find(
+        (id) => hasKey(id) || unavailableProviders.includes(id)
+      );
       setExpandedProviderId(firstConnected || null);
     } else {
       setExpandedProviderId((curr) => {
@@ -588,7 +607,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
         return "anthropic";
       });
     }
-  }, [subTab, hasKey]);
+  }, [subTab, hasKey, unavailableProviders]);
 
   // If search filters out the currently expanded provider, select first matching or null
   useEffect(() => {
@@ -1184,7 +1203,9 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
             {/* Flat provider list */}
             <div className="mx-auto flex w-full max-w-7xl flex-col gap-3.5">
               {filteredProviders.map((provider) => {
-                const isConnected = hasKey(provider.id);
+                const isRetired = isProviderRetired(provider.id);
+                const isUnreadable = unavailableProviders.includes(provider.id);
+                const isConnected = hasKey(provider.id) || isUnreadable;
                 const isAccountConnected = hasAccountKey(provider.id);
                 // Saved keys stay in the vault and are never shown again.
                 const savedKey = "";
@@ -1206,9 +1227,8 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                   visibleDraftKeys[provider.id] !== undefined &&
                   visibleDraftKeys[provider.id]!.trim() !== savedKey;
                 const hasUnsavedDraft = hasKeyDraft || endpointChanged;
-                const canSaveProvider = Boolean(
-                  currentInput.trim() || (isConnected && endpointChanged)
-                );
+                const canSaveProvider =
+                  !isRetired && Boolean(currentInput.trim() || (isConnected && endpointChanged));
                 const saveError = visibleSaveErrorMap[provider.id];
                 const models = catalogModels.filter((model) => model.provider === provider.id);
 
@@ -1238,36 +1258,44 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                           <span className="min-w-0 text-[14px] font-medium text-neutral-900 max-lg:whitespace-normal max-lg:break-words lg:truncate sm:text-[14.5px]">
                             {provider.name}
                           </span>
-                          {hasUnsavedDraft && (
+                          {isRetired ? (
+                            <span className="rounded-full border border-neutral-300 px-2 py-0.5 text-[10px] font-medium text-neutral-600">
+                              Retired
+                            </span>
+                          ) : hasUnsavedDraft ? (
                             <span className="text-[11px] font-medium text-neutral-900 select-none">
                               Unsaved
                             </span>
-                          )}
+                          ) : null}
                         </div>
                       </button>
 
                       {/* Provider status occupies a consistent, centered column. */}
                       <span className="provider-row-status flex items-center justify-self-end gap-2 whitespace-nowrap text-[12px] text-neutral-600 select-none sm:text-[12.5px]">
                         <span>
-                          {isAccountConnected
-                            ? "Connected"
-                            : isConnected
-                              ? "Session"
-                              : "Not connected"}
+                          {isRetired
+                            ? "Retired"
+                            : isAccountConnected
+                              ? "Connected"
+                              : isConnected
+                                ? "Session"
+                                : "Not connected"}
                         </span>
                       </span>
 
                       <div className="provider-row-actions col-span-2 flex shrink-0 items-center justify-end gap-4 sm:col-span-1">
-                        <a
-                          href={provider.docsUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-md py-1 text-[12px] text-neutral-500 transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-300"
-                          title={`Get ${provider.name} API key`}
-                        >
-                          <span>Get key</span>
-                          <ExternalLink size={11} />
-                        </a>
+                        {!isRetired && (
+                          <a
+                            href={provider.docsUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-md py-1 text-[12px] text-neutral-500 transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-300"
+                            title={`Get ${provider.name} API key`}
+                          >
+                            <span>Get key</span>
+                            <ExternalLink size={11} />
+                          </a>
+                        )}
 
                         <button
                           type="button"
@@ -1292,6 +1320,15 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                     {/* Expanded Area - Zero Inset Containers, Zero Visible Borders, Minimal Dead Text, Models Dropdown */}
                     {expandedProviderId === provider.id && (
                       <div className="px-4 pb-4 pt-1 sm:px-5 sm:pb-5 sm:pt-2">
+                        {isRetired && (
+                          <p
+                            role="status"
+                            className="mb-4 rounded-xl border border-neutral-200 bg-neutral-50 px-3.5 py-2.5 text-[12px] leading-5 text-neutral-700"
+                          >
+                            GitHub Models was retired. This saved key can no longer be used. Remove
+                            it below.
+                          </p>
+                        )}
                         <div className="grid max-w-7xl grid-cols-1 gap-x-8 gap-y-5 lg:grid-cols-2">
                           <div className="min-w-0">
                             {providerAuthMethods(provider.id).includes("oauth_pkce") && (
@@ -1324,6 +1361,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                   name={`provider-key-${provider.id}`}
                                   autoComplete="new-password"
                                   type={isRevealed ? "text" : "password"}
+                                  disabled={isRetired}
                                   value={currentInput}
                                   onChange={(e) => {
                                     if (currentUserIdRef.current !== userId) return;
@@ -1343,33 +1381,39 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                     );
                                   }}
                                   placeholder={
-                                    isAccountConnected && !currentInput
-                                      ? "••••••••••••••••"
-                                      : provider.keyPlaceholder || `Paste ${provider.name} key`
+                                    isRetired
+                                      ? isUnreadable
+                                        ? "Saved key cannot be read"
+                                        : "Provider retired"
+                                      : isAccountConnected && !currentInput
+                                        ? "••••••••••••••••"
+                                        : provider.keyPlaceholder || `Paste ${provider.name} key`
                                   }
                                   className="w-full h-10 px-3 pr-8 bg-neutral-100 text-[12.5px] font-mono text-neutral-900 rounded-xl outline-none placeholder:font-sans placeholder:text-neutral-400 focus:bg-neutral-150/60 focus-visible:ring-2 focus-visible:ring-neutral-300 transition-colors border-0"
                                 />
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    if (currentUserIdRef.current !== userId) return;
-                                    setRevealedMap((prev) =>
-                                      currentUserIdRef.current === userId
-                                        ? { ...prev, [provider.id]: !prev[provider.id] }
-                                        : prev
-                                    );
-                                  }}
-                                  aria-label={isRevealed ? "Hide API key" : "Show API key"}
-                                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700 cursor-pointer"
-                                >
-                                  {isRevealed ? <EyeOff size={14} /> : <Eye size={14} />}
-                                </button>
+                                {!isRetired && (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      if (currentUserIdRef.current !== userId) return;
+                                      setRevealedMap((prev) =>
+                                        currentUserIdRef.current === userId
+                                          ? { ...prev, [provider.id]: !prev[provider.id] }
+                                          : prev
+                                      );
+                                    }}
+                                    aria-label={isRevealed ? "Hide API key" : "Show API key"}
+                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700 cursor-pointer"
+                                  >
+                                    {isRevealed ? <EyeOff size={14} /> : <Eye size={14} />}
+                                  </button>
+                                )}
                               </div>
 
                               <button
                                 type="button"
                                 onClick={() => handleSaveProvider(provider.id)}
-                                disabled={isSaving || !canSaveProvider}
+                                disabled={isRetired || isSaving || !canSaveProvider}
                                 aria-busy={isSaving}
                                 style={
                                   canSaveProvider && !isSaving
@@ -1422,7 +1466,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                           </div>
 
                           {/* Models & Live Verification */}
-                          <div className="min-w-0 flex flex-col gap-4">
+                          <div className="min-w-0 flex flex-col gap-4" hidden={isRetired}>
                             {provider.id !== "google" &&
                               (() => {
                                 const verifyState = providerVerifyState[provider.id];
@@ -1734,6 +1778,15 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                             {/* Custom Provider (OpenRouter) Minimal Controls */}
                             {provider.id === "custom" && (
                               <div className="flex flex-col gap-2 pt-1">
+                                {isProviderRetired(customModelProvider) && (
+                                  <p
+                                    role="alert"
+                                    className="m-0 text-[11.5px] leading-5 text-rose-700"
+                                  >
+                                    {PROVIDER_CATALOG[customModelProvider].name} was retired. Choose
+                                    an active provider before using this model ID.
+                                  </p>
+                                )}
                                 <span className="text-[12px] font-medium text-neutral-700">
                                   OpenRouter model
                                 </span>
@@ -1760,7 +1813,10 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                       onClick={() => setCustomProviderDropdownOpen((v) => !v)}
                                       className="h-9 px-3 bg-neutral-100 hover:bg-neutral-150/70 text-[12px] text-neutral-800 rounded-xl outline-none cursor-pointer flex items-center gap-1.5 border-0"
                                     >
-                                      <span>{PROVIDER_CATALOG[customModelProvider].name}</span>
+                                      <span>
+                                        {PROVIDER_CATALOG[customModelProvider].name}
+                                        {isProviderRetired(customModelProvider) ? " (retired)" : ""}
+                                      </span>
                                       <ChevronDown
                                         size={12}
                                         className={`text-neutral-400 transition-transform ${
@@ -1841,6 +1897,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                   name={`provider-endpoint-${provider.id}`}
                                   autoComplete="url"
                                   type="url"
+                                  disabled={isRetired}
                                   value={currentUrl}
                                   onChange={(event) => {
                                     if (currentUserIdRef.current !== userId) return;
@@ -1858,6 +1915,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                 {currentUrl !== provider.defaultBaseUrl && (
                                   <button
                                     type="button"
+                                    disabled={isRetired}
                                     onClick={() => {
                                       if (currentUserIdRef.current !== userId) return;
                                       setDraftUrls((prev) =>

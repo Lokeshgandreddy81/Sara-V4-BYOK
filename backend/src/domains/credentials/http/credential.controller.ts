@@ -3,6 +3,7 @@ import type { Request, Response } from "express";
 import {
   PROVIDER_CATALOG,
   PROVIDER_IDS,
+  isProviderRetired,
   type ProviderCredentialRequest,
   type ProviderEndpointRequest,
   type ProviderId,
@@ -381,6 +382,12 @@ export async function checkProviderModels(req: Request, res: Response): Promise<
     res.status(400).json({ error: "Invalid provider specified.", requestId: req.id });
     return;
   }
+  if (isProviderRetired(provider)) {
+    res
+      .status(410)
+      .json({ error: `${PROVIDER_CATALOG[provider].name} has been retired.`, requestId: req.id });
+    return;
+  }
   if (provider === "google") await probeGoogleModels(req, res, uid);
   else await probeProviderModels(req, res, uid, provider);
 }
@@ -608,6 +615,10 @@ export async function putCredential(req: Request, res: Response): Promise<void> 
   const uid = getAuthenticatedUid(req, res);
   if (!uid) return;
   const body = req.body as ProviderCredentialRequest;
+  if (isProviderRetired(body.provider)) {
+    res.status(410).json({ error: `${PROVIDER_CATALOG[body.provider].name} has been retired.` });
+    return;
+  }
   const apiKey = body.apiKey.trim();
   if (!isValidApiKey(apiKey)) {
     res.status(400).json({
@@ -647,6 +658,10 @@ export async function updateCredentialEndpoint(req: Request, res: Response): Pro
   const uid = getAuthenticatedUid(req, res);
   if (!uid) return;
   const body = req.body as ProviderEndpointRequest;
+  if (isProviderRetired(body.provider)) {
+    res.status(410).json({ error: `${PROVIDER_CATALOG[body.provider].name} has been retired.` });
+    return;
+  }
   let baseUrl: string | undefined;
   try {
     baseUrl = body.baseUrl ? normalizeBaseUrl(body.baseUrl) : undefined;

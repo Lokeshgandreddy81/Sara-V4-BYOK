@@ -8,6 +8,8 @@ import {
   getUnsupportedInputMessage,
   PROVIDER_CATALOG,
   PROVIDER_IDS,
+  ACTIVE_PROVIDER_IDS,
+  isProviderRetired,
   MODEL_REGISTRY,
   DEFAULT_MODEL_ID,
   resolveLiveModelId,
@@ -62,6 +64,14 @@ test("PROVIDER_IDS: keeps Milestone 1 providers stable and the custom endpoint l
   assert.ok(PROVIDER_IDS.length >= 20, "Expected OpenCode-scale provider coverage");
   const names = PROVIDER_IDS.map((id) => PROVIDER_CATALOG[id].name);
   assert.equal(new Set(names).size, names.length, "Provider names must be distinguishable");
+});
+
+test("retired providers remain addressable for cleanup but have no selectable chat models", () => {
+  assert.ok(PROVIDER_IDS.includes("github-models"));
+  assert.equal(isProviderRetired("github-models"), true);
+  assert.equal(ACTIVE_PROVIDER_IDS.includes("github-models"), false);
+  assert.deepEqual(getChatModelsForProvider("github-models"), []);
+  assert.ok(getChatModels().every((model) => !isProviderRetired(model.provider)));
 });
 
 test("PROVIDER_CATALOG: account-specific endpoints are flagged instead of silently used", () => {

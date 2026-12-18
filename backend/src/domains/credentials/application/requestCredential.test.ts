@@ -86,6 +86,30 @@ test("user-supplied header key keeps its custom baseUrl even on a free model", a
   }
 });
 
+test("retired GitHub Models requests fail before loading any saved or caller-supplied key", async () => {
+  const cleanup = setupIsolatedEnv();
+  try {
+    const userId = "github-models-retired-chat-user";
+    await saveProviderCredential(userId, "github-models", { apiKey: "github_pat_legacy" });
+    await assert.rejects(
+      resolveRequestProviderCredential(
+        makeRequest({ "x-provider-key": "github_pat_new" }, userId),
+        {
+          model: "custom-model",
+          customModel: "openai/gpt-4o-mini",
+          customProvider: "github-models",
+        }
+      ),
+      (error: unknown) =>
+        error instanceof Error &&
+        error.message.includes("GitHub Models has been retired") &&
+        (error as Error & { statusCode?: number }).statusCode === 410
+    );
+  } finally {
+    cleanup();
+  }
+});
+
 test("saved vault key keeps its saved custom baseUrl", async () => {
   const cleanup = setupIsolatedEnv();
   try {

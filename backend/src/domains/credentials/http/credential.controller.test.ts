@@ -620,6 +620,69 @@ test("listCredentials syncs saved endpoints but never returns API keys", async (
   }
 });
 
+test("retired GitHub Models keys remain listable and removable but cannot be saved or checked", async (context) => {
+  const { cleanup } = setupIsolatedEnv();
+  const fetchMock = context.mock.method(globalThis, "fetch", async () =>
+    Response.json({ data: [] })
+  );
+  try {
+    const userId = "retired-github-models-user";
+    await saveProviderCredential(userId, "github-models", { apiKey: "github_pat_legacy" });
+
+    const listed = mockResponse();
+    await listCredentials({ principal: { uid: userId } } as unknown as Request, listed);
+    assert.deepEqual((listed.body as { providers: string[] }).providers, ["github-models"]);
+    assert.doesNotMatch(JSON.stringify(listed.body), /github_pat_legacy/);
+
+    const put = mockResponse();
+    await putCredential(
+      {
+        principal: { uid: userId },
+        body: { provider: "github-models", apiKey: "github_pat_new" },
+      } as unknown as Request,
+      put
+    );
+    assert.equal(put.statusCode, 410);
+    assert.equal(
+      (await getProviderCredential(userId, "github-models"))?.apiKey,
+      "github_pat_legacy"
+    );
+
+    const check = mockResponse();
+    await checkProviderModels(
+      {
+        principal: { uid: userId },
+        params: { provider: "github-models" },
+        body: { apiKey: "github_pat_new" },
+      } as unknown as Request,
+      check
+    );
+    assert.equal(check.statusCode, 410);
+    assert.equal(fetchMock.mock.callCount(), 0);
+
+    const endpoint = mockResponse();
+    await updateCredentialEndpoint(
+      {
+        principal: { uid: userId },
+        body: { provider: "github-models", baseUrl: "https://gateway.example/v1" },
+      } as unknown as Request,
+      endpoint
+    );
+    assert.equal(endpoint.statusCode, 410);
+    assert.equal((await getProviderCredential(userId, "github-models"))?.baseUrl, undefined);
+
+    const removed = mockResponse();
+    await removeCredential(
+      { principal: { uid: userId }, params: { provider: "github-models" } } as unknown as Request,
+      removed
+    );
+    assert.equal(removed.statusCode, 204);
+    assert.equal(await getProviderCredential(userId, "github-models"), null);
+  } finally {
+    cleanup();
+  }
+});
+
 test("updateCredentialEndpoint clears a saved endpoint on an empty baseUrl and keeps the key", async () => {
   const { cleanup } = setupIsolatedEnv();
   try {

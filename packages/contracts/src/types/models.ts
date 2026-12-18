@@ -58,6 +58,8 @@ export interface ProviderMetadata {
   requiresBaseUrl?: boolean;
   /** Connection methods beyond the API key; omitted means `["api_key"]` only. */
   authMethods?: readonly ProviderAuthMethod[];
+  /** The upstream provider no longer accepts new connections; kept for legacy credential cleanup. */
+  retired?: boolean;
 }
 
 export type InputModality = "text" | "image" | "video" | "audio";
@@ -314,6 +316,7 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderMetadata> = {
     keyPlaceholder: "github_pat_...",
     docsUrl: "https://github.com/settings/personal-access-tokens",
     defaultBaseUrl: "https://models.github.ai/inference",
+    retired: true,
   },
   azure: {
     id: "azure",
@@ -360,6 +363,14 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderMetadata> = {
     supportsSwarmTools: true,
   },
 };
+
+export const ACTIVE_PROVIDER_IDS: readonly ProviderId[] = Object.freeze(
+  PROVIDER_IDS.filter((provider) => !PROVIDER_CATALOG[provider].retired)
+);
+
+export function isProviderRetired(provider: ProviderId): boolean {
+  return PROVIDER_CATALOG[provider].retired === true;
+}
 
 /** The ways a provider can be connected, always including the API key. */
 export function providerAuthMethods(provider: ProviderId): readonly ProviderAuthMethod[] {
@@ -1098,7 +1109,9 @@ export function resolveLiveModelId(modelId: string): string {
 }
 
 export function getChatModels(): ModelMetadata[] {
-  return Object.values(MODEL_REGISTRY).filter((model) => model.isChatModel);
+  return Object.values(MODEL_REGISTRY).filter(
+    (model) => model.isChatModel && !isProviderRetired(model.provider)
+  );
 }
 
 export function getModelMeta(modelId: string): ModelMetadata {
@@ -1129,6 +1142,7 @@ export function getUnsupportedInputMessage(modelId: string, modality: InputModal
 }
 
 export function getChatModelsForProvider(provider: ProviderId): ModelMetadata[] {
+  if (isProviderRetired(provider)) return [];
   return Object.values(MODEL_REGISTRY).filter(
     (model) => model.provider === provider && model.isChatModel
   );

@@ -4,6 +4,7 @@ import {
   getModelMeta,
   MODEL_REGISTRY,
   PROVIDER_CATALOG,
+  isProviderRetired,
   type ChatRequest,
   type ProviderId,
   type TeamPreset,
@@ -20,6 +21,7 @@ import {
   getSiblingOpenRouterKey,
 } from "./credentialVault.js";
 import { logEvent } from "../../../platform/observability/logger.js";
+import { AppError } from "../../../platform/errors/errors.js";
 import {
   buildPluginInstructions,
   getInstalledPlugins,
@@ -86,6 +88,12 @@ export async function resolveRequestProviderCredential(
   const headerApiKey = sanitizeApiKey(rawKey);
   const headerBaseUrl = sanitizeBaseUrl(rawBaseUrl);
   const provider = providerForModelRequest(payload);
+  if (isProviderRetired(provider)) {
+    throw new AppError(
+      `${PROVIDER_CATALOG[provider].name} has been retired. Choose another provider.`,
+      410
+    );
+  }
 
   let savedCredential = null;
   if (req.principal?.uid) {

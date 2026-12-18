@@ -7,12 +7,14 @@ import {
   CURATED_MODEL_IDS,
   PROVIDER_CATALOG,
   MODEL_REGISTRY,
+  isProviderRetired,
   getModelMeta,
   resolveLiveModelId,
   type ProviderId,
   type ChatMessage,
 } from "@charan-interiors/contracts";
 import { isValidApiKey, normalizeBaseUrl } from "../../../platform/config/index.js";
+import { AppError } from "../../../platform/errors/errors.js";
 import { logEvent, redactSecretsString } from "../../../platform/observability/logger.js";
 
 export interface LlmGenerateParams {
@@ -1559,6 +1561,12 @@ export function resolveProviderCredentials(
     modelId === "custom-model" && customProvider && customProvider in PROVIDER_CATALOG
       ? customProvider
       : modelMeta.provider;
+  if (isProviderRetired(resolvedProvider)) {
+    throw new AppError(
+      `${PROVIDER_CATALOG[resolvedProvider].name} has been retired. Choose another provider.`,
+      410
+    );
+  }
   const meta =
     modelId === "custom-model" && customModel
       ? {

@@ -38,6 +38,7 @@ import {
   PROVIDER_IDS,
   getChatModels,
   getChatModelsForProvider,
+  isProviderRetired,
   modelSupportsInput,
 } from "@charan-interiors/contracts";
 import { actionableProviderError, classifyProviderFailure } from "./providerErrors.js";
@@ -64,6 +65,20 @@ test("provider model choices only include chat models the app can select", () =>
   const openRouterModels = getChatModelsForProvider("custom");
   assert.ok(openRouterModels.length > 0);
   assert.ok(openRouterModels.every((model) => model.isChatModel));
+});
+
+test("provider credential resolution refuses a retired custom provider before dispatch", () => {
+  assert.throws(
+    () =>
+      resolveProviderCredentials(
+        "custom-model",
+        "github_pat_legacy",
+        undefined,
+        "openai/gpt-4o-mini",
+        "github-models"
+      ),
+    /GitHub Models has been retired/
+  );
 });
 
 test("Gemini Flash-Lite is a free-tier eligible model routed through the user's Google key", () => {
@@ -242,6 +257,7 @@ test("every provider routes its catalog models to the catalog endpoint and proto
     azure: "https://contoso.openai.azure.com/openai/v1",
   };
   for (const provider of PROVIDER_IDS) {
+    if (isProviderRetired(provider)) continue;
     const catalogModel = getChatModelsForProvider(provider).find(
       (model) => model.id !== "custom-model"
     );

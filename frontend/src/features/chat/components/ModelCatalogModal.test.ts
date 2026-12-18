@@ -46,6 +46,25 @@ test("buildModelCatalogSections distinguishes Free-key-required from ready and i
   ]);
 });
 
+test("buildModelCatalogSections omits retired provider models from chat choices", () => {
+  const sections = buildModelCatalogSections({
+    hasKey: (provider) => provider === "github-models",
+    customModel: { modelId: "openai/gpt-4o", provider: "github-models" },
+    discoveredModelsByProvider: {
+      "github-models": [{ id: "openai/gpt-4o", name: "GPT-4o" }],
+    },
+    query: "",
+    filter: "all",
+  });
+
+  assert.ok(sections.every((section) => section.providerId !== "github-models"));
+  assert.ok(
+    sections.every((section) =>
+      section.discoveredModels.every((model) => model.id !== "openai/gpt-4o")
+    )
+  );
+});
+
 test("buildModelCatalogSections respects connected filter and search query", () => {
   const connectedOnlyWithoutFree = buildModelCatalogSections({
     hasKey: (provider) => provider === "google",

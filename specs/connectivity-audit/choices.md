@@ -19,4 +19,4 @@
 - **Decision:** Point Perplexity's live model-list check at its documented `/v1/models` path and verify that discovered model IDs remain usable through Sara's existing provider chat path before claiming discovery works.
 - **Rationale:** Current Perplexity docs document `GET https://api.perplexity.ai/v1/models`; the current code requests `/models`. This endpoint is currently described for Agent API, so compatibility with Sara's chat route must be checked and represented honestly.
 - **Sources checked:** [GitHub Models retirement notice](https://docs.github.com/en/github-models), [Perplexity List Models reference](https://docs.perplexity.ai/api-reference/models-get), and [Perplexity Sonar migration guidance](https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview).
-- **Owner:** Coordinator
+- **Owner:** Coordinator; implemented by T3 provider audit worker
