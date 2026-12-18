@@ -50,15 +50,31 @@ export async function saveInstalledPlugins(
   return parseIds(await response.json());
 }
 
+/** Reload before mutating when the page couldn't read its initial snapshot. */
+export async function toggleInstalledPlugin(
+  userId: string,
+  id: string,
+  install: boolean,
+  fetcher: Fetcher = authenticatedChatFetch
+): Promise<string[]> {
+  const installed = await fetchInstalledPlugins(userId, fetcher);
+  const next = install
+    ? [...new Set([...installed, id])]
+    : installed.filter((plugin) => plugin !== id);
+  return saveInstalledPlugins(userId, next, fetcher);
+}
+
 export function useInstalledPlugins(userId: string | undefined) {
   const [installed, setInstalled] = useState<string[]>([]);
   const [loading, setLoading] = useState(Boolean(userId));
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const activeUserIdRef = useRef<string | undefined>(userId);
+  const loadedUserIdRef = useRef<string | undefined>(undefined);
 
   useEffect(() => {
     activeUserIdRef.current = userId;
+    loadedUserIdRef.current = undefined;
     setInstalled([]);
     setError(null);
     setSaving(false);
@@ -70,7 +86,10 @@ export function useInstalledPlugins(userId: string | undefined) {
     let cancelled = false;
     fetchInstalledPlugins(userId)
       .then((ids) => {
-        if (!cancelled) setInstalled(ids);
+        if (!cancelled) {
+          loadedUserIdRef.current = userId;
+          setInstalled(ids);
+        }
       })
       .catch((err: unknown) => {
         if (!cancelled) setError(err instanceof Error ? err.message : "Could not load plugins.");
@@ -87,10 +106,20 @@ export function useInstalledPlugins(userId: string | undefined) {
     async (id: string, install: boolean) => {
       if (!userId || loading || saving) return;
       const requestUserId = userId;
-      const next = install ? [...new Set([...installed, id])] : installed.filter((p) => p !== id);
       setSaving(true);
       setError(null);
       try {
+        if (loadedUserIdRef.current !== requestUserId) {
+          const saved = await toggleInstalledPlugin(requestUserId, id, install);
+          if (activeUserIdRef.current === requestUserId) {
+            loadedUserIdRef.current = requestUserId;
+            setInstalled(saved);
+          }
+          return;
+        }
+        const next = install
+          ? [...new Set([...installed, id])]
+          : installed.filter((plugin) => plugin !== id);
         const saved = await saveInstalledPlugins(requestUserId, next);
         if (activeUserIdRef.current === requestUserId) setInstalled(saved);
       } catch (err) {
